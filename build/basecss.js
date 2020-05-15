@@ -49,9 +49,6 @@ module.exports = function(env = 'dev') {
                         MiniCssExtractPlugin.loader,
                         {
                             loader: 'css-loader',
-                            options: {
-                                minimize: true || {},
-                            },
                         },
                         {
                             loader: 'postcss-loader',

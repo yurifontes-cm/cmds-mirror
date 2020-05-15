@@ -151,7 +151,6 @@ const CmHeaderDirectBillingNotSelectedPurpleTheme = () => (
                 transactional: true,
             },
             siteName: 'Campaign Monitor',
-            theme: 'purple',
         }}
     />
 );
@@ -264,7 +263,6 @@ const CmHeaderDirectTeamActivePurple = () => (
                 transactional: true,
             },
             siteName: 'Campaign Monitor',
-            theme: 'purple',
         }}
     />
 );
@@ -346,7 +344,6 @@ const CmHeaderDirectBillingSelectedPurple = () => (
                 transactional: true,
             },
             siteName: 'Campaign Monitor',
-            theme: 'purple',
         }}
     />
 );

@@ -1,3 +1,21 @@
+
+
+const cwd = process.cwd();
+
+const isRoot = !cwd.includes('packages');
+
+const pathToRoot = isRoot ? '.' : '../..'
+
+// necessary because Lerna symlinking and jest+react hooks do not play nice
+const testModuleResolvers = [
+    'module-resolver',
+    {
+        alias: {
+            'react': `${pathToRoot}/node_modules/react`,
+        }
+    }
+];
+
 const config = {
     env: {
         test: {
@@ -21,7 +39,9 @@ const config = {
                 '@babel/preset-react',
             ],
             sourceMap: 'inline',
-            plugins: ['@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'],
+            plugins: [
+                testModuleResolvers,
+                '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'],
             ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
         },
         legacy: {

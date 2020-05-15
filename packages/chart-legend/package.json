@@ -45,7 +45,7 @@
     "prop-types": "^15.7.2"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.9",
+    "@cm-utils/react-preview-app": "^3.3.11",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {

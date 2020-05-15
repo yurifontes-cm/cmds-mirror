@@ -2,9 +2,11 @@ import React, {Component} from 'react';
 import {AgencyHeader} from './components/AgencyHeader';
 import {DirectHeader} from './components/DirectHeader';
 import './CmHeader.scss';
-import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
+import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
 import {NotificationInboxActions} from './CmHeader.types';
+import {ActiveLayerContextProvider} from './ActiveLayerContext';
+
 import 'es7-object-polyfill';
 
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
@@ -21,8 +23,6 @@ export type ActivePage =
     | 'transactional'
     | 'insights'
     | 'integrations';
-
-export type Theme = 'purple' | 'blue';
 
 export type ChromeOptions = 'none' | 'tabs' | 'all' | string;
 
@@ -75,7 +75,6 @@ export interface CmHeaderProps {
     notifications: Notification[];
     permissions: Permissions;
     siteName: string;
-    theme: 'purple' | 'blue';
     hasErrors?: boolean;
 }
 
@@ -118,7 +117,6 @@ const CmHeader = ({
         notificationCenter: false,
     },
     siteName = 'Site',
-    theme = 'purple',
     hasErrors,
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
@@ -149,7 +147,6 @@ const CmHeader = ({
             nonadmin: !admin,
         },
         siteName,
-        theme,
         clientId,
         clientName,
         logoUrl,
@@ -158,29 +155,31 @@ const CmHeader = ({
     };
 
     return (
-        <div className="cmds-site-header">
-            {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
-                <div>
-                    <ul className="h-hide-visually" id="skip-links" tabIndex={-1}>
-                        <li>
-                            <a href={LINKS_SKIP.SKIP_PRIMARY_NAVIGATION}>{I18N.SKIP_PRIMARY_NAVIGATION}</a>
-                        </li>
-                        <li>
-                            <a href={LINKS_SKIP.SKIP_SECONDARY_NAVIGATION}>{I18N.SKIP_SECONDARY_NAVIGATION}</a>
-                        </li>
-                        <li>
-                            <a href={LINKS_SKIP.SKIP_MAIN_CONTENT}>{I18N.SKIP_MAIN_CONTENT}</a>
-                        </li>
-                    </ul>
+        <ActiveLayerContextProvider>
+            <div className="cmds-site-header">
+                {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
+                    <div>
+                        <ul className="h-hide-visually" id="skip-links" tabIndex={-1}>
+                            <li>
+                                <a href={LINKS_SKIP.SKIP_PRIMARY_NAVIGATION}>{I18N.SKIP_PRIMARY_NAVIGATION}</a>
+                            </li>
+                            <li>
+                                <a href={LINKS_SKIP.SKIP_SECONDARY_NAVIGATION}>{I18N.SKIP_SECONDARY_NAVIGATION}</a>
+                            </li>
+                            <li>
+                                <a href={LINKS_SKIP.SKIP_MAIN_CONTENT}>{I18N.SKIP_MAIN_CONTENT}</a>
+                            </li>
+                        </ul>
 
-                    {accountType === ACCOUNT_TYPES.direct ? (
-                        <DirectHeader {...headerProps} />
-                    ) : (
-                        <AgencyHeader accountType={accountType} {...headerProps} />
-                    )}
-                </div>
-            )}
-        </div>
+                        {accountType === ACCOUNT_TYPES.direct ? (
+                            <DirectHeader {...headerProps} />
+                        ) : (
+                            <AgencyHeader accountType={accountType} {...headerProps} />
+                        )}
+                    </div>
+                )}
+            </div>
+        </ActiveLayerContextProvider>
     );
 };
 

@@ -50,7 +50,7 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.9",
+    "@cm-utils/react-preview-app": "^3.3.11",
     "@cmds/css-internal": "^5.2.16",
     "@cmds/form-hint": "^4.0.0",
     "cross-env": "^7.0.2"

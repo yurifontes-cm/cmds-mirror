@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import classNames from 'classnames';
 import {ACCOUNT_TYPES} from '../CmHeader.constants';
 import {SiteNavigation} from './SiteNavigation';
@@ -6,6 +6,7 @@ import {MemberNavigation} from './MemberNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
 
 import {ActivePage, Permissions, Notification, NotificationInboxActions} from '../CmHeader.types';
+import {ActiveLayerContext} from '../ActiveLayerContext';
 
 interface DirectHeaderProps {
     active: ActivePage;
@@ -31,10 +32,15 @@ const DirectHeader = ({
     name,
     notifications,
     hasErrors,
-}: DirectHeaderProps) => (
+}: DirectHeaderProps) => {
+
+const {isHeaderLayerActive} = useContext(ActiveLayerContext);
+
+return (
     <header
         className={classNames({
             'cmds-cm-header': true,
+            'is-layer-active': isHeaderLayerActive,
             'cmds-header--theme-purple': true,
             'qa-site-header': true,
             'qa-site-header-direct': true,
@@ -64,6 +70,7 @@ const DirectHeader = ({
             </nav>
         </SiteNavigationPanel>
     </header>
-);
+)
+};
 
 export {DirectHeader};

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import classNames from 'classnames';
 import {AgencyPanel} from './AgencyPanel';
 import {hexToRgb} from '@cm-utils/hex-to-rgb';
@@ -7,7 +7,9 @@ import {SiteNavigation} from './SiteNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
 import {createAgencySiteNavigationSecondaryLinks} from '../CmHeader.paths';
 import {AccountType, ActivePage, Client, Permissions, Notification, NotificationInboxActions} from '../CmHeader.types';
+import {ActiveLayerContext} from '../ActiveLayerContext';
 import './agency-header.scss';
+
 
 const isLightHeader = (backgroundColor: string) => {
     const {red, green, blue} = hexToRgb(backgroundColor);
@@ -52,6 +54,8 @@ const AgencyHeader = ({
     name,
     notifications,
 }: AgencyHeaderProps) => {
+    const {isHeaderLayerActive} = useContext(ActiveLayerContext);
+
     const {chromeOptions} = permissions;
 
     const isTabsMode = chromeOptions === 'tabs';
@@ -62,6 +66,7 @@ const AgencyHeader = ({
         <header
             className={classNames({
                 'cmds-cm-header': true,
+                'is-layer-active': isHeaderLayerActive,
                 'qa-site-header': true,
                 't-light-header': isLightHeader(backgroundColor),
             })}

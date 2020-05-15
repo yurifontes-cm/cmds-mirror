@@ -1,3 +1,6 @@
+#### 4.1.4 (15 May 2020)
+- Remove: react preview app as a dependency as this was clearly a mistake.
+
 #### 4.1.0 (23 Mar 2020)
 
 -   Add: hasDivider prop, this prop adds a divider the overflowmenu item.

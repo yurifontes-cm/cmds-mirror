@@ -45,7 +45,7 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.9",
+    "@cm-utils/react-preview-app": "^3.3.11",
     "@cmds/css-internal": "^5.2.16"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

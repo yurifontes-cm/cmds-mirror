@@ -3,12 +3,14 @@ import {CmHeader} from './CmHeader';
 import {memberNavigationLinks} from './CmHeader.paths';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
+import {ActiveLayerContextProvider} from './ActiveLayerContext';
 
 describe('CMHeader', () => {
+
     const CmHeaderWithData = (data) => {
         return class extends Component {
             render() {
-                return <CmHeader {...data} />;
+                return <ActiveLayerContextProvider><CmHeader {...data} /></ActiveLayerContextProvider>;
             }
         };
     };
@@ -596,118 +598,117 @@ describe('CMHeader', () => {
             expect(container.querySelector('.qa-filter-results')).toBeTruthy();
         });
 
-        // it('should show a smaller subset of clients, if there is anything written in the filter', () => {
-        //     const AgencyTenClients = CmHeaderWithData({
-        //         accountType: 'Agency',
-        //         backgroundColor: '4967de',
-        //         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-        //         billingPlanSelected: true,
-        //         clientName: 'Why not zoidberg',
-        //         clientId: '900647BE60FD78D9',
-        //         email: 'hello@chriswrightdesign.com',
-        //         logoUrl: '',
-        //         name: 'Chris Wright',
-        //         permissions: {
-        //             automation: true,
-        //             campaigns: true,
-        //             insights: true,
-        //             integrations: true,
-        //             overview: true,
-        //             subscribers: true,
-        //             transactional: true
-        //         },
-        //         siteName: 'Chris Wright design',
-        //         clients: [
-        //             {id: '1', name: 'aa'},
-        //             {id: '2', name: 'awa'},
-        //             {id: '3', name: 'testymctest'},
-        //             {id: '4', name: 'wat'},
-        //             {id: '5', name: 'Why not zoidberg'},
-        //             {id: '6', name: 'aa'},
-        //             {id: '7', name: 'awa'},
-        //             {id: '8', name: 'testymctest'},
-        //             {id: '9', name: 'wat'},
-        //             {id: '10', name: 'Why not zoidberg'},
-        //             {id: '11', name: 'aa'},
-        //             {id: '12', name: 'awa'},
-        //             {id: '13', name: 'testymctest'},
-        //             {id: '14', name: 'wat'},
-        //             {id: '15', name: 'Why not zoidberg'},
-        //             {id: '16', name: 'aa'},
-        //             {id: '17', name: 'awa'},
-        //             {id: '18', name: 'testymctest'},
-        //             {id: '19', name: 'wat'},
-        //             {id: '20', name: 'Why not zoidberg'}
-        //         ]
-        //     });
+        it('should show a smaller subset of clients, if there is anything written in the filter', () => {
+            const AgencyTenClients = CmHeaderWithData({
+                accountType: 'Agency',
+                backgroundColor: '4967de',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: true,
+                clientName: 'Why not zoidberg',
+                clientId: '900647BE60FD78D9',
+                email: 'hello@chriswrightdesign.com',
+                logoUrl: '',
+                name: 'Chris Wright',
+                permissions: {
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true
+                },
+                siteName: 'Chris Wright design',
+                clients: [
+                    {id: '1', name: 'aa'},
+                    {id: '2', name: 'awa'},
+                    {id: '3', name: 'testymctest'},
+                    {id: '4', name: 'wat'},
+                    {id: '5', name: 'Why not zoidberg'},
+                    {id: '6', name: 'aa'},
+                    {id: '7', name: 'awa'},
+                    {id: '8', name: 'testymctest'},
+                    {id: '9', name: 'wat'},
+                    {id: '10', name: 'Why not zoidberg'},
+                    {id: '11', name: 'aa'},
+                    {id: '12', name: 'awa'},
+                    {id: '13', name: 'testymctest'},
+                    {id: '14', name: 'wat'},
+                    {id: '15', name: 'Why not zoidberg'},
+                    {id: '16', name: 'aa'},
+                    {id: '17', name: 'awa'},
+                    {id: '18', name: 'testymctest'},
+                    {id: '19', name: 'wat'},
+                    {id: '20', name: 'Why not zoidberg'}
+                ]
+            });
 
-        //     const {container} = render(<AgencyTenClients />);
+            const {container} = render(<AgencyTenClients />);
 
-        //     container.querySelector('.qa-client-drop-down').simulate('click');
-        //     expect(container.querySelector('.qa-search-filter')).toBeTruthy();
-        //     expect(container.querySelector('.qa-filter-results li').length).toEqual(20);
-        //     container.querySelector('.qa-search-filter').simulate('change', {
-        //         target: {value: 'zoidberg'}
-        //     });
-        //     expect(container.querySelector('.qa-filter-results li').length).toEqual(4);
-        // });
+            fireEvent.click(container.querySelector('.qa-client-drop-down'));
 
-        //     it('should highlight the currently selected client in the client dropdown', () => {
-        //         const AgencyTenClients = CmHeaderWithData({
-        //             accountType: 'Agency',
-        //             backgroundColor: '4967de',
-        //             billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-        //             billingPlanSelected: true,
-        //             clientName: 'Why not zoidberg',
-        //             clientId: '900647BE60FD78D9',
-        //             email: 'hello@chriswrightdesign.com',
-        //             logoUrl: '',
-        //             name: 'Chris Wright',
-        //             permissions: {
-        //                 automation: true,
-        //                 campaigns: true,
-        //                 insights: true,
-        //                 integrations: true,
-        //                 overview: true,
-        //                 subscribers: true,
-        //                 transactional: true
-        //             },
-        //             siteName: 'Chris Wright design',
-        //             clients: [
-        //                 {id: '1', name: 'aa'},
-        //                 {id: '2', name: 'awa'},
-        //                 {id: '3', name: 'testymctest'},
-        //                 {id: '4', name: 'wat'},
-        //                 {id: '5', name: 'Why not zoidberg'},
-        //                 {id: '6', name: 'aa'},
-        //                 {id: '7', name: 'awa'},
-        //                 {id: '8', name: 'testymctest'},
-        //                 {id: '9', name: 'wat'},
-        //                 {id: '10', name: 'Why not zoidberg'},
-        //                 {id: '11', name: 'aa'},
-        //                 {id: '12', name: 'awa'},
-        //                 {id: '13', name: 'testymctest'},
-        //                 {id: '14', name: 'wat'},
-        //                 {id: '15', name: 'Why not zoidberg'},
-        //                 {id: '16', name: 'aa'},
-        //                 {id: '17', name: 'awa'},
-        //                 {id: '18', name: 'testymctest'},
-        //                 {id: '19', name: 'wat'},
-        //                 {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
-        //             ]
-        //         });
+            expect(container.querySelector('.qa-search-filter')).toBeTruthy();
+            expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(20);
 
-        //         const {container} = render(<AgencyTenClients />);
+            fireEvent.change(container.querySelector('.qa-search-filter'), { target: { value: 'zoidberg' } })
+      
+            expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(4);
+        });
 
-        //         container.querySelector('.qa-client-drop-down').simulate('click');
-        //         expect(container.querySelector('.qa-search-filter')).toBeTruthy();
-        //         expect(container.querySelector('.qa-filter-results li').length).toEqual(20);
-        //         container.querySelector(' qa-search-filter').simulate('change', {
-        //             target: {value: 'zoidberg'}
-        //         });
-        //         expect(container.querySelector('.qa-filter-results li').length).toEqual(4);
-        //         expect(container.querySelector('.qa-filter-results li a.is-active').text()).toEqual('Why not zoidberg');
-        //     });
+        it('should highlight the currently selected client in the client dropdown', () => {
+                const AgencyTenClients = CmHeaderWithData({
+                    accountType: 'Agency',
+                    backgroundColor: '4967de',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: true,
+                    clientName: 'Why not zoidberg',
+                    clientId: '900647BE60FD78D9',
+                    email: 'hello@chriswrightdesign.com',
+                    logoUrl: '',
+                    name: 'Chris Wright',
+                    permissions: {
+                        automation: true,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true
+                    },
+                    siteName: 'Chris Wright design',
+                    clients: [
+                        {id: '1', name: 'aa'},
+                        {id: '2', name: 'awa'},
+                        {id: '3', name: 'testymctest'},
+                        {id: '4', name: 'wat'},
+                        {id: '5', name: 'Why not zoidberg'},
+                        {id: '6', name: 'aa'},
+                        {id: '7', name: 'awa'},
+                        {id: '8', name: 'testymctest'},
+                        {id: '9', name: 'wat'},
+                        {id: '10', name: 'Why not zoidberg'},
+                        {id: '11', name: 'aa'},
+                        {id: '12', name: 'awa'},
+                        {id: '13', name: 'testymctest'},
+                        {id: '14', name: 'wat'},
+                        {id: '15', name: 'Why not zoidberg'},
+                        {id: '16', name: 'aa'},
+                        {id: '17', name: 'awa'},
+                        {id: '18', name: 'testymctest'},
+                        {id: '19', name: 'wat'},
+                        {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
+                    ]
+                });
+
+                const {container} = render(<AgencyTenClients />);
+
+                fireEvent.click(container.querySelector('.qa-client-drop-down'));
+                expect(container.querySelector('.qa-search-filter')).toBeTruthy();
+                expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(20);
+                fireEvent.change(container.querySelector('.qa-search-filter'), { target: { value: 'zoidberg' } })
+                expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(4);
+                expect(container.querySelector('.qa-filter-results li a.is-active').textContent).toEqual('Why not zoidberg');
+            });
     });
 
     describe('Logo and customization', () => {

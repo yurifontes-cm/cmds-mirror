@@ -1,4 +1,4 @@
-import React, {PureComponent, useState} from 'react';
+import React, {PureComponent, useEffect, useState, useRef, useContext} from 'react';
 import classNames from 'classnames';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ArrowDownIcon} from './ArrowDownIcon';
@@ -10,6 +10,7 @@ import {Client} from '../CmHeader.types';
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 import {focusNextElementInList, focusPreviousElementInList, focusFirstElement} from '../CmHeaderUtils';
 import './agency-client-navigation.scss';
+import {ActiveLayerContext} from '../ActiveLayerContext';
 
 configure({
     ignoreTags: [],
@@ -23,96 +24,76 @@ interface AgencyClientNavigationProps {
     clientId: string;
 }
 
-interface AgencyClientNavigationState {
-    isActive: boolean;
-    searchFilter?: string;
-}
+const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientId}: AgencyClientNavigationProps) => {
 
-class AgencyClientNavigation extends PureComponent<AgencyClientNavigationProps, AgencyClientNavigationState> {
+    const [isActive, setActive] = useState(false);
+    const [searchFilter, setSearchFilter] = useState('');
 
-    menuPanel: any;
-    trigger: any;
+    const {setHeaderLayer} = useContext(ActiveLayerContext);
 
-    constructor(props: AgencyClientNavigationProps) {
-        super(props);
-        this.state = {
-            isActive: false,
-            searchFilter: undefined,
+    const menuPanel = useRef(null);
+    const trigger = useRef(null);
+
+    useEffect(() => {
+
+        setHeaderLayer(isActive);
+        // if it switches from close, focus the trigger
+
+        if (isActive === false) {
+
+            const target = trigger!.current!;
+
+            (target as HTMLElement).focus();
         }
+    }, [isActive]);
 
-        this.menuPanel = React.createRef();
-        this.trigger = React.createRef();
+    const closeMenu = () => {
+        setActive(false);
+        setSearchFilter('');
+    };
+
+    const toggleMenu = () => {
+
+        setActive(!isActive);
     }
 
-    handleFilter = (event: React.FormEvent<HTMLInputElement>) => {
+    const downMenu = (event?: KeyboardEvent) => {
+        event!.preventDefault();
+        const menu = menuPanel.current;
+
+        focusNextElementInList(menu!);
+    }
+
+    const enterMenu = (event?: KeyboardEvent) => {
+        event!.preventDefault();
+
+        setActive(true);
+
+        const menu = menuPanel.current;
+
+        focusFirstElement(menu!);
+
+    }
+
+    const upMenu = (event?: KeyboardEvent) => {
+        event!.preventDefault();
+        const menu = menuPanel.current;
+
+        focusPreviousElementInList(menu!);
+
+    }
+
+    const handleFilter = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
         const {value} = currentTarget;
 
-        this.setState(() => ({searchFilter: value}));
+        setSearchFilter(value);
     };
 
-    closeMenu = () => {
-        this.setState({
-            isActive: false,
-        }, () => {
-            const {current} = this.trigger;
 
-            current.focus();
-        });
-    };
+    const isOnlyClient = clients.length === 1 || clients.length === 0;
 
-    toggleMenu = () => {
-        this.setState((currentState) => {
-            const {isActive} = currentState;
-
-            return {
-                isActive: !isActive,
-            }
-        })
-    }
-
-    downMenu = (event?: KeyboardEvent) => {
-        event!.preventDefault();
-        const menu = this.menuPanel.current;
-
-        focusNextElementInList(menu);
-
-    }
-
-    enterMenu = (event?: KeyboardEvent) => {
-        event!.preventDefault();
-
-        this.setState((currentState) => {
-
-            const {isActive} = currentState;
-
-            return {
-                isActive: !isActive,
-            }
-        }, () => {
-            const menu = this.menuPanel.current;
-
-            focusFirstElement(menu);
-
-        });
-
-    }
-
-    upMenu = (event?: KeyboardEvent) => {
-        event!.preventDefault();
-        const menu = this.menuPanel.current;
-
-        focusPreviousElementInList(menu);
-
-    }
-
-    render() {
-        const {logoUrl, siteName, clients, clientName, clientId} = this.props;
-        const {isActive, searchFilter} = this.state;
-
-        const isOnlyClient = clients.length === 1 || clients.length === 0;
-
-        return (
+    return (
             <ul className="cmds-header__agency-client-navigation" id="main-nav">
             <li>
                 <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
@@ -130,10 +111,10 @@ class AgencyClientNavigation extends PureComponent<AgencyClientNavigationProps, 
                         keyMap={{
                         OPEN: ['ArrowDown','Space','Enter'],
                     }} handlers={{
-                        OPEN: this.enterMenu,
+                        OPEN: enterMenu,
                     }}>
                     <button
-                        ref={this.trigger}
+                        ref={trigger}
                         aria-expanded="false"
                         aria-haspopup="true"
                         className={classNames({
@@ -143,7 +124,7 @@ class AgencyClientNavigation extends PureComponent<AgencyClientNavigationProps, 
                             'is-visible': isActive,
                         })}
                         disabled={isOnlyClient}
-                        onClick={this.toggleMenu}
+                        onClick={toggleMenu}
                     >
                         <span className="c-nav-main__link__client-name js-client-name">{clientName}</span>
                         <span className="h-hide-visually">
@@ -155,7 +136,7 @@ class AgencyClientNavigation extends PureComponent<AgencyClientNavigationProps, 
                     </HotKeys>
                     {isActive && Boolean(clients) && (
                         <ReactClickOutside
-                            callback={this.closeMenu}
+                            callback={closeMenu}
                             id="agency-client-navigation"
                             excludeIds={['client-list-menu']}
                         >
@@ -165,19 +146,19 @@ class AgencyClientNavigation extends PureComponent<AgencyClientNavigationProps, 
                                 UP: ['ArrowUp'],
                                 CLOSE: ['tab', 'Escape', 'shift+tab'],
                                 }} handlers={{
-                                    CLOSE: this.closeMenu,
-                                    DOWN: this.downMenu,
-                                    UP: this.upMenu,
+                                    CLOSE: closeMenu,
+                                    DOWN: downMenu,
+                                    UP: upMenu,
                                 }}>
-                                <AgencyClientMenu handleFilter={this.handleFilter} id="clients" searchFilter={searchFilter} clientId={clientId} clients={clients} ref={this.menuPanel} />
+                                <AgencyClientMenu handleFilter={handleFilter} id="clients" searchFilter={searchFilter} clientId={clientId} clients={clients} ref={menuPanel} />
                             </HotKeys>
                         </ReactClickOutside>
                     )}
                 </div>
             </li>
         </ul>
-        )
-    }
+        );
+
 }
 
 export {AgencyClientNavigation};
