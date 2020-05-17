@@ -1,3 +1,5 @@
+### 7.6.0 (18 May 2020)
+* Add: QA hook for selected client in header menu. Allows for retrieving the selected client name from the menu in regression tests. Consistent with selector provided in the header.ascx user control - see https://git.campmon.com/Freshview/createsend.com/pull/6818/files. Used by test helper in Freshview/TestingCore#93 This change is required because Regression tests are failing for lists and subscribers when the Feature Flag ManageSubscribersPageUsingFrontEndDeploy is turned on. The reason is that the new page uses the React CmHeader which does not have the same DOM header classes.
 
 ### 7.5.0 (15 May 2020)
 * Add: Feature to manage z-index dynamically internally in the Cm-Header. This will now elevate the cm-header to z-index 10 while any menu is open, and 2 when it is not.
