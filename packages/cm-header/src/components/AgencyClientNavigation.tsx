@@ -126,7 +126,7 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
                         disabled={isOnlyClient}
                         onClick={toggleMenu}
                     >
-                        <span className="c-nav-main__link__client-name js-client-name">{clientName}</span>
+                        <span className="c-nav-main__link__client-name js-client-name qa-nav-selected-client">{clientName}</span>
                         <span className="h-hide-visually">
                             Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to
                             navigate.
