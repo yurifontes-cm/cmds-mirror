@@ -60,7 +60,7 @@ const filterDataset = [
         value: 'whale',
         label: 'Whale',
     },
-]
+];
 
 const associatedWords = {
     air: 'hawk',
@@ -81,7 +81,6 @@ interface ComponentProps {
 }
 
 const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
-
     const {componentStyle, defaultValue, connectRight, hasLabel, hasPlaceholder} = componentProps;
 
     return (
@@ -92,15 +91,19 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                     id="typeahead-example"
                     label="Name"
                     placeholder={hasPlaceholder && 'Select a name'}
-                    data={[
+                    options={[
                         {value: 'ryan', label: 'Ryan'},
                         {value: 'chris', label: 'Chris'},
                         {value: 'georgie', label: 'Georgie'},
                     ]}
                     defaultValue={defaultValue && 'Ryan'}
-                    connectRight={connectRight === 'button' && (
-                        <Button id="save" onClick={() => {}}>Save</Button>
-                    )}
+                    connectRight={
+                        connectRight === 'button' && (
+                            <Button id="save" onClick={() => {}}>
+                                Save
+                            </Button>
+                        )
+                    }
                     hideLabel={!hasLabel}
                     errorMessage="Please select an option"
                     onChange={(selected) => {
@@ -114,12 +117,16 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                     id="typeahead-example"
                     label="Song choice"
                     placeholder={hasPlaceholder && 'Select a song'}
-                    data={largeDataset}
+                    options={largeDataset}
                     isMulti={true}
                     defaultValue={defaultValue && 'Glass Onion'}
-                    connectRight={connectRight === 'button' && (
-                        <Button id="save" onClick={() => {}}>Save</Button>
-                    )}
+                    connectRight={
+                        connectRight === 'button' && (
+                            <Button id="save" onClick={() => {}}>
+                                Save
+                            </Button>
+                        )
+                    }
                     hideLabel={!hasLabel}
                     errorMessage="Please select an option"
                     onChange={(selected) => {
@@ -127,19 +134,23 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                     }}
                 />
             )}
-            {componentStyle === 'custom-filter' && (
+            {componentStyle === 'filter-option' && (
                 <Typeahead
                     {...componentProps}
                     id="typeahead-example"
                     label="Animal name"
                     placeholder={hasPlaceholder && 'Select... type “land”, “water”, or “air” for associated terms'}
-                    data={filterDataset}
+                    options={filterDataset}
                     defaultValue={defaultValue && 'Hawk'}
                     allowNewText={true}
-                    customFilter={customFilterLocation}
-                    connectRight={connectRight === 'button' && (
-                        <Button id="save" onClick={() => {}}>Save</Button>
-                    )}
+                    filterOption={customFilterLocation}
+                    connectRight={
+                        connectRight === 'button' && (
+                            <Button id="save" onClick={() => {}}>
+                                Save
+                            </Button>
+                        )
+                    }
                     hideLabel={!hasLabel}
                     errorMessage="Please select an option"
                     onChange={(selected) => {
@@ -153,11 +164,15 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                     id="typeahead-example"
                     label="Song choice"
                     placeholder={hasPlaceholder && 'Select a song'}
-                    data={largeDataset}
+                    options={largeDataset}
                     defaultValue={defaultValue && 'Glass Onion'}
-                    connectRight={connectRight === 'button' && (
-                        <Button id="save" onClick={() => {}}>Save</Button>
-                    )}
+                    connectRight={
+                        connectRight === 'button' && (
+                            <Button id="save" onClick={() => {}}>
+                                Save
+                            </Button>
+                        )
+                    }
                     hideLabel={!hasLabel}
                     errorMessage="Please select an option"
                     onChange={(selected) => {
@@ -172,15 +187,19 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                     label="Domain"
                     placeholder={hasPlaceholder && 'Select your domain'}
                     prefixText="@"
-                    data={[
+                    options={[
                         {value: 'campaignmonitor', label: 'campaignmonitor.com'},
                         {value: 'campmon', label: 'campmon.com'},
                         {value: 'devcamp', label: 'devcamp.club'},
                     ]}
                     defaultValue={defaultValue && 'devcamp.club'}
-                    connectRight={connectRight === 'button' && (
-                        <Button id="save" onClick={() => {}}>Save</Button>
-                    )}
+                    connectRight={
+                        connectRight === 'button' && (
+                            <Button id="save" onClick={() => {}}>
+                                Save
+                            </Button>
+                        )
+                    }
                     hideLabel={!hasLabel}
                     errorMessage="Please select an option"
                     onChange={(selected) => {
@@ -190,7 +209,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
             )}
         </React.Fragment>
     );
-}
+};
 
 interface TypeaheadStateProps {
     hasLabel?: boolean;
@@ -206,7 +225,7 @@ const TypeaheadExamples = () => {
         ...stateProps,
         hideLabel: !hasLabel,
         placeholder: hasPlaceholder,
-    }
+    };
 
     const codeSampleConfig = {
         componentName: `Typeahead`,
@@ -224,45 +243,49 @@ const TypeaheadExamples = () => {
                 default: {
                     label: `Name`,
                     placeholder: `Select a name`,
-                    data: [`[
+                    options: [
+                        `[
         {value: 'ryan', label: 'Ryan'},
         {value: 'chris', label: 'Chris'},
         {value: 'georgie', label: 'Georgie'},
-    ]`],
+    ]`,
+                    ],
                     defaultValue: `Ryan`,
                 },
                 ['prefix-text']: {
                     label: `Domain`,
                     placeholder: `Select your domain`, // can’t do real-time update
                     prefixText: `@`,
-                    data: [`[
+                    data: [
+                        `[
         {value: 'campaignmonitor', label: 'campaignmonitor.com'},
         {value: 'campmon', label: 'campmon.com'},
         {value: 'devcamp', label: 'devcamp.club'},
-    ]`],
+    ]`,
+                    ],
                     defaultValue: `devcamp.club`,
                 },
                 multi: {
                     label: `Song choice`,
                     placeholder: `Select a song`,
                     isMulti: [true],
-                    data: [JSON.stringify(largeDataset, null, '\t')],
+                    options: [JSON.stringify(largeDataset, null, '\t')],
                     defaultValue: `Glass Onion`,
                 },
                 ['custom-filter']: {
                     label: `Animal name`,
                     placeholder: `Select... type “land”, “water”, or “air” for associated terms`,
                     allowNewText: [true],
-                    customFilter: [`() => {console.log('add your own filter')}`],
-                    data: [JSON.stringify(filterDataset, null, '\t')],
+                    filterOption: [`() => {console.log('add your own filter')}`],
+                    options: [JSON.stringify(filterDataset, null, '\t')],
                     defaultValue: `Hawk`,
                 },
                 large: {
                     label: `Song choice`,
                     placeholder: `Select a song`,
-                    data: [JSON.stringify(largeDataset, null, '\t')],
+                    options: [JSON.stringify(largeDataset, null, '\t')],
                     defaultValue: `Glass Onion`,
-                }
+                },
             },
             hideLabel: {
                 true: {
@@ -279,8 +302,8 @@ const TypeaheadExamples = () => {
             componentStyle: {
                 type: 'string',
                 disabledBy: {
-                    componentStyle: [ 'default', 'prefix-text', 'multi', 'custom-filter', 'large' ],
-                }
+                    componentStyle: ['default', 'prefix-text', 'multi', 'filter-option', 'large'],
+                },
             },
             hideLabel: {
                 type: 'boolean',
@@ -310,7 +333,7 @@ const TypeaheadExamples = () => {
             },
             hideNoOptions: {
                 type: 'boolean',
-                disabledBy: {}
+                disabledBy: {},
             },
             connectRight: {
                 type: 'function',
@@ -330,110 +353,106 @@ const TypeaheadExamples = () => {
                 id="typeahead"
                 hasDisclaimer={true}
                 disclaimerText="* You may need to interact with the component to see this change."
-                defaultProps={
-                    {
-                        componentStyle: 'default',
-                        connectRight: 'none',
-                        defaultValue: false,
-                        hasLabel: true,
-                        hasPlaceholder: true,
-                        isInvalid: false,
-                        errorMessage: 'Please select an option',
-                    }
-                }
-                attributesData={
-                    {
-                        'Typeahead style *': [
-                            {
-                                type: 'choice',
-                                propName: 'componentStyle',
-                                value: 'default',
-                                displayName: 'Default',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'componentStyle',
-                                value: 'prefix-text',
-                                displayName: 'With prefix text',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'componentStyle',
-                                value: 'multi',
-                                displayName: 'Multi-select',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'componentStyle',
-                                value: 'custom-filter',
-                                displayName: 'With custom filter (associated words)',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'componentStyle',
-                                value: 'large',
-                                displayName: 'Large data set',
-                            },
-                        ],
-                        'Attributes': [
-                            {
-                                type: 'boolean',
-                                propName: 'hasLabel',
-                                value: true,
-                                displayName: 'Label',
-                            },
-                            {
-                                type: 'boolean',
-                                propName: 'hasPlaceholder',
-                                value: true,
-                                displayName: 'Placeholder',
-                            },
-                            {
-                                type: 'boolean',
-                                propName: 'defaultValue',
-                                value: false,
-                                displayName: 'Set default value',
-                            },
-                            {
-                                type: 'boolean',
-                                propName: 'hideNoOptions',
-                                value: false,
-                                displayName: 'Hide “No options” *',
-                            },
-                            {
-                                type: 'boolean',
-                                propName: 'isInvalid',
-                                value: false,
-                                displayName: 'Error state',
-                            },
-                            {
-                                type: 'boolean',
-                                propName: 'isDisabled',
-                                value: false,
-                                displayName: 'Disabled',
-                            },
-                        ],
-                        'Connect right': [
-                            {
-                                type: 'choice',
-                                propName: 'connectRight',
-                                value: 'none',
-                                displayName: 'None',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'connectRight',
-                                value: 'button',
-                                displayName: 'Button',
-                            },
-                        ],
-                    }
-                }
+                defaultProps={{
+                    componentStyle: 'default',
+                    connectRight: 'none',
+                    defaultValue: false,
+                    hasLabel: true,
+                    hasPlaceholder: true,
+                    isInvalid: false,
+                    errorMessage: 'Please select an option',
+                }}
+                attributesData={{
+                    'Typeahead style *': [
+                        {
+                            type: 'choice',
+                            propName: 'componentStyle',
+                            value: 'default',
+                            displayName: 'Default',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'componentStyle',
+                            value: 'prefix-text',
+                            displayName: 'With prefix text',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'componentStyle',
+                            value: 'multi',
+                            displayName: 'Multi-select',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'componentStyle',
+                            value: 'filter-option',
+                            displayName: 'With custom filter (associated words)',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'componentStyle',
+                            value: 'large',
+                            displayName: 'Large data set',
+                        },
+                    ],
+                    Attributes: [
+                        {
+                            type: 'boolean',
+                            propName: 'hasLabel',
+                            value: true,
+                            displayName: 'Label',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'hasPlaceholder',
+                            value: true,
+                            displayName: 'Placeholder',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'defaultValue',
+                            value: false,
+                            displayName: 'Set default value',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'hideNoOptions',
+                            value: false,
+                            displayName: 'Hide “No options” *',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'isInvalid',
+                            value: false,
+                            displayName: 'Error state',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'isDisabled',
+                            value: false,
+                            displayName: 'Disabled',
+                        },
+                    ],
+                    'Connect right': [
+                        {
+                            type: 'choice',
+                            propName: 'connectRight',
+                            value: 'none',
+                            displayName: 'None',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'connectRight',
+                            value: 'button',
+                            displayName: 'Button',
+                        },
+                    ],
+                }}
                 component={(componentProps) => <TypeaheadExamplePreview {...componentProps} />}
                 code={codeSample}
             />
         </React.Fragment>
     );
-}
+};
 
 export {TypeaheadExamples};

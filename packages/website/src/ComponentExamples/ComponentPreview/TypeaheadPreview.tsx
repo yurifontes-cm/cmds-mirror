@@ -10,7 +10,7 @@ const TypeaheadPreview = () => (
             onChange={(selected) => {
                 console.log('you selected', selected);
             }}
-            data={[
+            options={[
                 {value: 'ryan', label: 'Ryan'},
                 {value: 'chris', label: 'Chris'},
                 {value: 'georgie', label: 'Georgie'},
