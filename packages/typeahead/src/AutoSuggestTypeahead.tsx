@@ -29,7 +29,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
     handleChange = (value: {value: string; label: string}) => {
         this.setState({
             ...this.state,
-            value: value && value.label,
+            value: value.label,
         });
 
         this.props.onChange(value);
@@ -100,11 +100,11 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
     };
 
     // nope, can't be null
-    creatableHandleChange = (newValue: any) => {
+    creatableHandleChange = (newValue: {label: string}) => {
 
         this.setState({
             ...this.state,
-            value: newValue && newValue.label,
+            value: newValue.label,
             inputValue: '',
         });
 
