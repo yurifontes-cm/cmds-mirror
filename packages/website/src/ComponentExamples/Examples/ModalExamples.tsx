@@ -2,7 +2,7 @@ import React, {useState, PureComponent} from 'react';
 import classNames from 'classnames';
 import {InteractiveExample} from '../Content/InteractiveExample';
 import {generateCodeSample} from './exampleHelpers';
-
+import {CloseButton} from '@cmds/close-button';
 import {Modal} from '@cmds/modal';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
@@ -70,31 +70,40 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
         }
 
         return setAppearanceStyle;
-    }
+    };
 
     const isStructuredAppearance = appearance === 'structured';
 
-    const structuredInnerPaddingStyle = isStructuredAppearance ? {
-        padding: '0'
-    } : undefined;
+    const structuredInnerPaddingStyle = isStructuredAppearance
+        ? {
+              padding: '0',
+          }
+        : undefined;
 
-    const structuredHeaderStyle = isStructuredAppearance ? {
-        paddingTop: '48px'
-    } : undefined;
+    const structuredHeaderStyle = isStructuredAppearance
+        ? {
+              paddingTop: '48px',
+          }
+        : undefined;
 
-    const structuredFooterStyle = isStructuredAppearance ? {
-        borderTop: '1px solid #e9ebef',
-        paddingBottom: '24px',
-        paddingTop: '24px',
-    } : undefined;
+    const structuredFooterStyle = isStructuredAppearance
+        ? {
+              borderTop: '1px solid #e9ebef',
+              paddingBottom: '24px',
+              paddingTop: '24px',
+          }
+        : undefined;
 
-    const modalContentStyle = (isStructuredAppearance && size !== 'large') ? {
-        flexGrow: '1',
-        overflowY: 'auto',
-        padding: '0',
-    } : {
-        overflowY: 'auto',
-    }
+    const modalContentStyle =
+        isStructuredAppearance && size !== 'large'
+            ? {
+                  flexGrow: '1',
+                  overflowY: 'auto',
+                  padding: '0',
+              }
+            : {
+                  overflowY: 'auto',
+              };
 
     return (
         <React.Fragment>
@@ -108,30 +117,31 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
                         aria-modal="true"
                         className="cmds-modal__inner is-active"
                         role="dialog"
-                        style={setAppearanceStyle(appearance)}
-                    >
+                        style={setAppearanceStyle(appearance)}>
                         <div className="cmds-modal__inner-padding" style={structuredInnerPaddingStyle}>
                             <header className="cmds-modal__header" style={structuredHeaderStyle}>
-                                <h1 className="cmds-modal__heading">{isStructuredAppearance ? 'A structured modal' : 'Are you sure you want to skip?'}</h1>
+                                <h1 className="cmds-modal__heading">
+                                    {isStructuredAppearance ? 'A structured modal' : 'Are you sure you want to skip?'}
+                                </h1>
                             </header>
                             <div className="cmds-modal__content" style={modalContentStyle}>
                                 {size === 'large' ? (
                                     <React.Fragment>
                                         <Spacing between="base">
                                             <Spacing top="base">
-                                                A modal is a secondary window with information that catches the attention of
-                                                the user and temporarily covers the content of the page, but is still within
-                                                the context of the task.
+                                                A modal is a secondary window with information that catches the
+                                                attention of the user and temporarily covers the content of the page,
+                                                but is still within the context of the task.
                                             </Spacing>
                                             <div>
                                                 The Modal can be built with different sizes and anatomy to best fit the
-                                                amount of content you have. It should never completely cover the screen it
-                                                belongs to.
+                                                amount of content you have. It should never completely cover the screen
+                                                it belongs to.
                                             </div>
                                             <Spacing below="medium">
                                                 The Modal must be triggered by user interaction, but should never be
-                                                triggered from another modal – a modal should never appear inside of another
-                                                modal.
+                                                triggered from another modal – a modal should never appear inside of
+                                                another modal.
                                             </Spacing>
                                         </Spacing>
                                         <Steps step={1} status="completed" title="Your domain">
@@ -139,43 +149,61 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
                                         </Steps>
                                         <Steps step={2} status="active" title="DNS settings">
                                             <p>
-                                                You (or someone else) will need access to your domain's DNS host to complete
-                                                this.
+                                                You (or someone else) will need access to your domain's DNS host to
+                                                complete this.
                                             </p>
                                         </Steps>
                                         <Steps step={3} status="inactive" title="Confirmation" />
                                     </React.Fragment>
-                                ) : (
-                                    (isStructuredAppearance ? (
-                                        <div style={{
+                                ) : isStructuredAppearance ? (
+                                    <div
+                                        style={{
                                             maxHeight: '250px',
                                             overflowY: 'auto',
                                             padding: '0 3rem 1rem',
                                         }}>
-                                            <Spacing below="medium">
-                                                <Spacing between="medium">
-                                                    <h3 className="cmds-title">A structured modal has a flexible content area</h3>
-                                                    <p>The structured modal has a structured footer. The header is optional.</p>
-                                                    <p>The content area is flexible and comes with no padding or layout styles. This example has its own styles for the <code>children</code> prop – including a maximum height, padding, and the ability to scroll. You should use your own class name; the inline styles are merely an example.</p>
-                                                    <h3 className="cmds-title">Basic modal description</h3>
-                                                    <p>A modal is a secondary window with information that catches the attention of
-                                                        the user and temporarily covers the content of the page, but is still within
-                                                        the context of the task.</p>
-                                                    <h3 className="cmds-title">Different configurations</h3>
-                                                    <p>The Modal can be built with different sizes and anatomy to best fit the
-                                                        amount of content you have. It should never completely cover the screen it
-                                                        belongs to.</p>
-                                                    <h3 className="cmds-title">User interaction</h3>
-                                                    <p>The Modal must be triggered by user interaction, but should never be
-                                                        triggered from another modal – a modal should never appear inside of another
-                                                        modal.</p>
-                                                </Spacing>
+                                        <Spacing below="medium">
+                                            <Spacing between="medium">
+                                                <h3 className="cmds-title">
+                                                    A structured modal has a flexible content area
+                                                </h3>
+                                                <p>
+                                                    The structured modal has a structured footer. The header is
+                                                    optional.
+                                                </p>
+                                                <p>
+                                                    The content area is flexible and comes with no padding or layout
+                                                    styles. This example has its own styles for the{' '}
+                                                    <code>children</code> prop – including a maximum height, padding,
+                                                    and the ability to scroll. You should use your own class name; the
+                                                    inline styles are merely an example.
+                                                </p>
+                                                <h3 className="cmds-title">Basic modal description</h3>
+                                                <p>
+                                                    A modal is a secondary window with information that catches the
+                                                    attention of the user and temporarily covers the content of the
+                                                    page, but is still within the context of the task.
+                                                </p>
+                                                <h3 className="cmds-title">Different configurations</h3>
+                                                <p>
+                                                    The Modal can be built with different sizes and anatomy to best fit
+                                                    the amount of content you have. It should never completely cover the
+                                                    screen it belongs to.
+                                                </p>
+                                                <h3 className="cmds-title">User interaction</h3>
+                                                <p>
+                                                    The Modal must be triggered by user interaction, but should never be
+                                                    triggered from another modal – a modal should never appear inside of
+                                                    another modal.
+                                                </p>
                                             </Spacing>
-                                        </div>
-                                    ) : (
-                                        <p>Completing these actions will help you to get a good start, and get the most out of
-                                        Campaign Monitor.</p>
-                                    ))
+                                        </Spacing>
+                                    </div>
+                                ) : (
+                                    <p>
+                                        Completing these actions will help you to get a good start, and get the most out
+                                        of Campaign Monitor.
+                                    </p>
                                 )}
                             </div>
                             <footer className="cmds-modal__footer" style={structuredFooterStyle}>
@@ -200,11 +228,12 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
                                 )}
                             </footer>
                             {hasCloseButton && (
-                                <button className="cmds-modal__close" onClick={onCloseFunction}>
-                                    <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
-                                        <path d={closeSVGPath} fill="currentColor" />
-                                    </svg>
-                                </button>
+                                <CloseButton
+                                    className="cmds-modal__close"
+                                    onClick={() => {}}
+                                    size="large"
+                                    spacing="even"
+                                />
                             )}
                         </div>
                     </div>
@@ -236,12 +265,14 @@ const ModalExamples = () => {
     const bridgingStateProps = {
         ...stateProps,
         onClose: hasCloseButton,
-    }
+    };
 
     const codeSampleConfig = {
         componentName: `Modal`,
         children: `<p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>`,
-        defaultProperties: hasExtendedActions ? `id="modal-example"` : `id="modal-example"
+        defaultProperties: hasExtendedActions
+            ? `id="modal-example"`
+            : `id="modal-example"
             actions={[
                 {appearance: 'primary', text: 'Take me back', onClick: this.onClose, isDisabled: true}
             ]}`,
@@ -286,7 +317,7 @@ const ModalExamples = () => {
                     </Spacing>
                 </Spacing>
             </div>`,
-                }
+                },
             },
             size: {
                 large: {
@@ -314,7 +345,7 @@ const ModalExamples = () => {
                 </Steps>
                 <Steps step={3} status="inactive" title="Confirmation" />
             </React.Fragment>`,
-                }
+                },
             },
             onClose: {
                 true: {
@@ -326,14 +357,14 @@ const ModalExamples = () => {
                     actions: `[
                 {appearance: 'primary', text: 'Take me back', onClick: this.onClose, isDisabled: true},
                 {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
-            ]`
+            ]`,
                 },
             },
             isDismissibleOutside: {
                 true: {
                     isDismissibleOutside: [true],
-                }
-            }
+                },
+            },
         },
         properties: {
             appearance: {
@@ -346,7 +377,7 @@ const ModalExamples = () => {
                 type: 'string',
                 disabledBy: {
                     size: ['base'],
-                }
+                },
             },
             onClose: {
                 type: 'function',
@@ -356,14 +387,14 @@ const ModalExamples = () => {
                 type: 'function',
                 disabledBy: {
                     hasExtendedActions: [true],
-                }
+                },
             },
             isDismissibleOutside: {
                 type: 'boolean',
                 disabledBy: {
                     isDismissibleOutside: [false],
-                }
-            }
+                },
+            },
         },
     };
 
@@ -439,6 +470,6 @@ const ModalExamples = () => {
             code={codeSample}
         />
     );
-}
+};
 
 export {ModalExamples};
