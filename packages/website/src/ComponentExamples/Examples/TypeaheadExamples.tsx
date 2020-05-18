@@ -111,6 +111,46 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                     }}
                 />
             )}
+            {componentStyle === 'group' && (
+                <Typeahead
+                    {...componentProps}
+                    id="typeahead-example-group"
+                    label="Name"
+                    placeholder={hasPlaceholder && 'Select a name'}
+                    options={[
+                        {
+                            label: 'UI services',
+                            options: [
+                                {value: 'ryan', label: 'Ryan'},
+                                {value: 'chris', label: 'Chris'},
+                                {value: 'georgie', label: 'Georgie'},
+                            ],
+                        },
+                        {
+                            label: 'UX2',
+                            options: [
+                                {value: 'sam', label: 'Sam'},
+                                {value: 'heini', label: 'Heini'},
+                                {value: 'leo', label: 'Leo'},
+                                {value: 'amogh', label: 'Amogh'},
+                            ],
+                        },
+                    ]}
+                    defaultValue={defaultValue && 'Ryan'}
+                    connectRight={
+                        connectRight === 'button' && (
+                            <Button id="save" onClick={() => {}}>
+                                Save
+                            </Button>
+                        )
+                    }
+                    hideLabel={!hasLabel}
+                    errorMessage="Please select an option"
+                    onChange={(selected) => {
+                        console.log('you selected', selected);
+                    }}
+                />
+            )}
             {componentStyle === 'multi' && (
                 <Typeahead
                     {...componentProps}
@@ -250,6 +290,32 @@ const TypeaheadExamples = () => {
         {value: 'georgie', label: 'Georgie'},
     ]`,
                     ],
+                    defaultValue: `ryan`,
+                },
+                group: {
+                    label: `Name`,
+                    placeholder: `Select a name`,
+                    options: [
+                        `[
+    {
+        label: 'UI services',
+        options: [
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ],
+    },
+    {
+        label: 'UX2',
+        options: [
+            {value: 'sam', label: 'Sam'},
+            {value: 'heini', label: 'Heini'},
+            {value: 'leo', label: 'Leo'},
+            {value: 'amogh', label: 'Amogh'},
+        ],
+    },
+    ]`,
+                    ],
                     defaultValue: `Ryan`,
                 },
                 ['prefix-text']: {
@@ -302,7 +368,7 @@ const TypeaheadExamples = () => {
             componentStyle: {
                 type: 'string',
                 disabledBy: {
-                    componentStyle: ['default', 'prefix-text', 'multi', 'filter-option', 'large'],
+                    componentStyle: ['default', 'prefix-text', 'multi', 'group', 'filter-option', 'large'],
                 },
             },
             hideLabel: {
@@ -369,6 +435,12 @@ const TypeaheadExamples = () => {
                             propName: 'componentStyle',
                             value: 'default',
                             displayName: 'Default',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'componentStyle',
+                            value: 'group',
+                            displayName: 'Group',
                         },
                         {
                             type: 'choice',
