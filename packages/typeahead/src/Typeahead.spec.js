@@ -9,7 +9,7 @@ describe('Typeahead', () => {
             <div>
                 <Typeahead
                     id="testing"
-                    data={[
+                    options={[
                         {value: 'ryan', label: 'Ryan'},
                         {value: 'chris', label: 'Chris'},
                         {value: 'georgie', label: 'Georgie'},
@@ -29,7 +29,7 @@ describe('Typeahead', () => {
         const {container} = render(
             <Typeahead
                 id="error"
-                data={[
+                options={[
                     {value: 'ryan', label: 'Ryan'},
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
@@ -46,12 +46,12 @@ describe('Typeahead', () => {
     it('should show the creatable modifier', () => {
         const {container} = render(
             <Typeahead
-                data={[
+                options={[
                     {value: 'ryan', label: 'Ryan'},
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
                 ]}
-                isCreatable={true}
+                isCreateable={true}
             />
         );
 
@@ -62,7 +62,7 @@ describe('Typeahead', () => {
         const {container} = render(
             <Typeahead
                 id="error"
-                data={[
+                options={[
                     {value: 'ryan', label: 'Ryan'},
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
