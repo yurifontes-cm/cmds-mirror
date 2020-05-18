@@ -1,6 +1,5 @@
 import React, {useState, useEffect} from 'react';
 import {Spacing} from '@cmds/spacing';
-import {docs} from '../../docs';
 import {browseComponentsData} from '../../browseComponentsData';
 import {browseComponentsByCategory} from '../../browseComponentsByCategory';
 import {SearchIcon} from '@cmds/icon';
@@ -15,7 +14,6 @@ import './browse-explorer.scss';
 
 import {categoryNameMap} from './categoryNameMap';
 
-
 configure({
     ignoreTags: [],
 });
@@ -24,28 +22,9 @@ const ComponentThumbnailWrapper = ({id, href}) => {
     return <React.Fragment>{componentThumbnails[id] && componentThumbnails[id](href)}</React.Fragment>;
 };
 
-const groupBy = (key: string) => (arr) => {
-    return arr.reduce((acc, curr) => {
-
-        const keyVal = curr[key];
-
-        const existsInObject = Boolean(acc[keyVal]);
-
-
-        const result = {
-            ...acc,
-            [keyVal]: existsInObject ? [...acc[keyVal], curr] : [curr],
-
-        }
-
-        return result;
-    }, {});
-}
-
 const createContainsString = (arr) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
 
 const BrowseExplorer = () => {
-
     useEffect(() => {
         document.title = `Browse components | CMDS Website`;
     }, []);
@@ -67,11 +46,11 @@ const BrowseExplorer = () => {
         const keywordsString = createContainsString(keywords);
 
         return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(lowercaseSearchTest));
-    }
+    };
 
     const componentsSearched = filteredComponents.filter(filterComponentsBySearchString);
 
-    const categoriesWithContent = componentsSearched.map(item => item.category);
+    const categoriesWithContent = componentsSearched.map((item) => item.category);
 
     const keyMap = {
         CANCEL: 'escape',
@@ -83,7 +62,6 @@ const BrowseExplorer = () => {
         },
     };
 
-
     return (
         <div className="c-content">
             <Spacing bottom="small">
@@ -93,7 +71,6 @@ const BrowseExplorer = () => {
                     <Spacing top="small">
                         <Lozenge>Beta</Lozenge>
                     </Spacing>
-
                 </div>
             </Spacing>
             <div
@@ -178,6 +155,6 @@ const BrowseExplorer = () => {
             </div>
         </div>
     );
-}
+};
 
 export {BrowseExplorer};
