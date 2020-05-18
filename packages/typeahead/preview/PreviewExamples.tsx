@@ -332,6 +332,35 @@ const autoSuggestCreateable = () => {
     );
 };
 
+const group = () => (
+    <Typeahead
+        label="Default"
+        id="default"
+        menuIsOpen={true}
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        options={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {
+                value: 'georgie', label: 'Georgie'
+            },
+            {
+                label: 'Wat',
+                options: [
+                    {value: 'r', label: 'Ryan'},
+            {value: 'c', label: 'Chris'},
+            {
+                value: 'g', label: 'Georgie'
+            },
+                ]
+            }
+        ]}
+        placeholder="Select your name"
+    />
+);
+
 const examples = [
     {
         name: 'Default typeahead',
@@ -391,6 +420,11 @@ const examples = [
         name: 'AutosuggestCreateable',
         category: 'AutoSuggest',
         component: autoSuggestCreateable,
+    },
+    {
+        name: 'Group',
+        category: 'Group',
+        component: group,
     },
 ];
 
