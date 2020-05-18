@@ -91,6 +91,50 @@ const examples = [
         ),
     },
     {
+        name: 'Default',
+        category: 'descriptionAction',
+        component: () => (
+            <Input
+                id="desc-action"
+                descriptionAction={
+                    <Button appearance="link-secondary">Insert personalization</Button>
+                }
+                maxLength={30}
+                label="Favourite song"
+            />
+        ),
+    },
+    {
+        name: 'With description',
+        category: 'descriptionAction',
+        component: () => (
+            <Input
+                id="desc-action"
+                description="Don’t forget to mention the artist"
+                descriptionAction={
+                    <Button appearance="link-secondary">Insert personalization</Button>
+                }
+                label="Favourite song"
+            />
+        ),
+    },
+    {
+        name: 'With counter',
+        category: 'descriptionAction',
+        component: () => (
+            <Input
+                id="desc-action"
+                description="Don’t forget to mention the artist"
+                descriptionAction={
+                    <Button appearance="link-secondary">Insert personalization</Button>
+                }
+                isCounterVisible={true}
+                maxLength={200}
+                label="Favourite song"
+            />
+        ),
+    },
+    {
         name: 'Error',
         category: 'With counter',
         component: () => (

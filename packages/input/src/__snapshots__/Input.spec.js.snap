@@ -28,7 +28,7 @@ exports[`Input should render correctly 1`] = `
           />
         </div>
         <div
-          class="cmds-input__hints"
+          class="cmds-input__below"
         >
           <div />
         </div>
