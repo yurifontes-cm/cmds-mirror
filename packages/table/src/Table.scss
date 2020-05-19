@@ -11,62 +11,12 @@
     width: 100%;
 }
 
-/**
- * Sticky header
- *
- * 1. This will appear in any modern browser that supports @supports, so this will not show in IE11.
- *    The `not (-ms-ime-align: auto)` refers to a property that is only in Edge 18 and older; the
- *    negation means we are *not* targeting older Edge, but are including Edge 80 and newer.
- * 2. Pseudo element to the left to conceal the checkboxes when a table row is selectable. This is placed
- *    on the inner element of the `th` since the `th` has to remain sticky.
- */
+.cmds-td--left-padding:not(:first-child):not(.cmds-td--actions) {
+    padding-left: rem($cmds-table-td-left-spacing); // [2]
+}
 
-@supports (not (-ms-ime-align: auto)) and (-webkit-appearance: none) { // [1]
-    .cmds-table.cmds-table--is-sticky .cmds-th {
-        background: $cmds-g-color-white;
-        height: rem($cmds-th-sticky-base-height);
-        position: sticky;
-        vertical-align: middle;
-        z-index: $cmds-g-layer-sticky;
-    }
-
-    .cmds-table.cmds-table--is-sticky .cmds-th__border-bottom {
-        border-bottom: 1px solid $cmds-table-sticky-th-border-color;
-        bottom: 0;
-        display: inline-block;
-        height: 1px;
-        left: 0;
-        position: absolute;
-        width: 100%;
-    }
-
-    .cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
-        height: rem($cmds-th-sticky-base-compact-height);
-    }
-
-    .cmds-table.cmds-table--is-sticky {
-        &.cmds-table--data-table .cmds-th:first-child,
-        &.cmds-table--data-table .cmds-td:first-child {
-            padding-left: 0;
-        }
-
-        .cmds-th:first-child .cmds-th__inner { // [2]
-            align-items: center;
-            display: flex;
-            height: 100%;
-            position: relative;
-        }
-
-        .cmds-th:first-child .cmds-th__inner::before {
-            background-color: $cmds-g-color-white;
-            content: '';
-            height: 100%;
-            position: absolute;
-            top: 0;
-            transform: translateX(-100%);
-            width: rem($cmds-table-sticky-th-inner-width);
-        }
-    }
+.cmds-table.cmds-table--cellspacing-none .cmds-td--left-padding {
+    padding-left: 0; // [3]
 }
 
 .cmds-table tr:not(.is-disabled) > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner) {
@@ -77,303 +27,6 @@
 .cmds-table tr:not(.is-disabled):hover > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner):hover {
     color: $cmds-table-tr-hover-anchor-color;
     text-decoration: underline;
-}
-
-/**
- * Table appearance: data-table
- *
- * 13/11/2019
- * Eventually the `tr` can be replaced with `.cmds-tr` when that child component comes into regular use.
- *
- * 1. Minimum height needed so that row height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
- */
-
-.cmds-table.cmds-table--data-table {
-    tr > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner),
-    .cmds-tr:not(.is-selected) > .cmds-td a:not(.cmds-overflow-menu__item-inner) {
-        color: inherit;
-        text-decoration: none;
-    }
-
-    tr:not(.is-disabled):hover > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner),
-    .cmds-tr:not(.is-disabled):hover > .cmds-td a:not(.cmds-overflow-menu__item-inner) {
-        color: $cmds-table-tr-hover-anchor-color;
-        text-decoration: underline;
-    }
-
-    tr:hover .cmds-overflow-menu__trigger {
-        border-color: $cmds-table-tr-hover-overflow-menu-border-color;
-    }
-
-    tr:hover .cmds-overflow-menu__trigger.is-active,
-    .cmds-overflow-menu__trigger.is-active,
-    .cmds-overflow-menu__trigger.is-active:hover {
-        border-color: transparent;
-    }
-
-    .cmds-th:first-child,
-    .cmds-td:first-child {
-        padding-left: rem($cmds-table-data-th-td-left-spacing);
-    }
-
-    .cmds-td.cmds-td--actions {
-        padding-left: rem($cmds-g-space-base);
-        position: relative;
-        width: rem($cmds-table-data-td-actions-width);
-    }
-
-    .cmds-td__overflow-actions-menu {
-        align-items: center;
-        display: flex;
-    }
-
-    .cmds-td__actions-hidden {
-        min-height: rem($cmds-g-space-medium); // [1]
-    }
-
-    /**
-     * Disabled table row.
-     */
-
-    .cmds-tr.is-disabled {
-        opacity: $cmds-g-opacity-disabled;
-    }
-
-    .cmds-tr.is-disabled a {
-        pointer-events: none;
-    }
-
-    /**
-     *  Selected table row
-     *  1. Necessary sledgehammer to not break the other animated style.
-     */
-
-    .cmds-tr.is-selected .cmds-td {
-        background-color: $cmds-table-data-selected-td-background-color;
-        transition: background-color 0ms linear; // [1]
-    }
-
-    /**
-     * Active table row.
-     */
-
-    .cmds-tr .cmds-td {
-        background-color: transparent;
-        transition: background-color 1000ms linear;
-    }
-
-    .cmds-tr.is-active .cmds-td {
-        background-color: $cmds-table-data-td-active-background-color;
-    }
-
-    /**
-     * Checkboxes in selectable table rows.
-     *
-     * 1. Adjust left padding on second cell with content.
-     * 2. Add height for consistency in Edge and IE11. Can be changed to `100%` when IE11 support is dropped.
-     *    This value is specifically the height of the row.
-     *    In all browsers, a fixed height acts a min-height in tds, we give a basic padding for the data table
-     *    We are making the assumption that all rows of a table will have similar repeated content rules.
-     * 3. This will appear in any modern browser that supports @supports, so this will not show in IE11.
-     * 4. Required for IE11.
-     * 5. Override IE11 styles in modern browsers – all can be removed when we stop supporting IE11.
-     * 6. IE11 can not get the height to center position without this extra layer due to how it handles Tds
-     * 7. Absolute position translate vertical center solution for IE11+
-     */
-
-    .cmds-tr.is-selectable .cmds-td:first-child {
-        position: relative;
-    }
-
-    .cmds-tr.is-selectable .cmds-td {
-        height: rem($cmds-td-height); // [2]
-        padding-bottom: rem($cmds-table-tr-selectable-td-vertical-spacing);
-        padding-top: rem($cmds-table-tr-selectable-td-vertical-spacing);
-    }
-
-    .cmds-td__variable-height-wrapper {
-        height: 100%; // [6]
-    }
-
-    .cmds-tr.is-selectable .cmds-td:nth-child(2) {
-        padding-left: 0; // [1]
-    }
-
-    .cmds-tr.is-selectable .cmds-td__choice-wrapper {
-        left: rem(-$cmds-g-space-medium);
-        position: absolute; // [7]
-        top: 50%;
-        transform: translateY(-50%);
-    }
-
-    @supports (-webkit-appearance: none) {
-        .cmds-tr.is-selectable .cmds-td__choice-wrapper {
-            align-items: center;
-            bottom: 0;
-            display: flex;
-            left: rem(-$cmds-g-space-medium);
-            top: 0;
-            transform: none;
-        }
-    }
-
-    .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice--none .cmds-choice-input {
-        top: initial;
-    }
-
-    .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input { // [4]
-        opacity: 0;
-        transition: opacity 0.1s $cmds-g-transition-ease-out;
-    }
-
-    .cmds-tr.is-selectable.is-selected .cmds-td__choice-wrapper .cmds-choice-input,
-    .cmds-tr.is-selectable:hover .cmds-td__choice-wrapper .cmds-choice-input,
-    .cmds-tr.is-selectable:focus .cmds-td__choice-wrapper .cmds-choice-input {
-        opacity: 1; // [4]
-    }
-
-    @supports (-webkit-appearance: none) { // [3]
-        .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input,
-        .cmds-tr.is-selectable.is-selected .cmds-td__choice-wrapper .cmds-choice-input,
-        .cmds-tr.is-selectable:hover .cmds-td__choice-wrapper .cmds-choice-input,
-        .cmds-tr.is-selectable:focus .cmds-td__choice-wrapper .cmds-choice-input {
-            opacity: 0; // [5]
-        }
-
-        .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-styled {
-            opacity: 0;
-            transition: opacity 0.1s $cmds-g-transition-ease-out,
-                        box-shadow 0.1s $cmds-g-transition-ease-in-out;
-        }
-
-        .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input:focus + .cmds-choice-styled {
-            opacity: 1;
-        }
-
-        .cmds-tr.is-selectable:not(.is-selectable--hidden):hover .cmds-td__choice-wrapper .cmds-choice-styled,
-        .cmds-tr.is-selectable:not(.is-selectable--hidden):focus .cmds-td__choice-wrapper .cmds-choice-styled {
-            opacity: 1;
-        }
-    }
-
-    /**
-     * Checkboxes always visible.
-     */
-
-    .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-input,
-    .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-styled {
-        opacity: 1;
-    }
-
-    @supports (-webkit-appearance: none) { // [3]
-        .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-input {
-            opacity: 0; // [5]
-        }
-    }
-
-    /**
-     * Checkboxes hidden.
-     */
-
-    .cmds-tr.is-selectable.is-selectable--hidden {
-        .cmds-td__choice-wrapper .cmds-choice-input {
-            pointer-events: none;
-        }
-
-        .cmds-td__choice-wrapper .cmds-choice-input,
-        .cmds-td__choice-wrapper .cmds-choice-input:focus + .cmds-choice-styled,
-        .cmds-td__choice-wrapper .cmds-choice-styled {
-            opacity: 0;
-        }
-    }
-
-    /**
-     * Total annihilation of checkbox styles.
-     */
-
-    .cmds-td__choice-wrapper .cmds-choice--none .cmds-choice-styled--checkbox {
-        top: 0;
-    }
-
-    .cmds-choice-input.cmds-choice-input--checkbox {
-        height: rem($cmds-table-choice-input-size);
-        width: rem($cmds-table-choice-input-size);
-    }
-
-    .cmds-choice-styled.cmds-choice-styled--checkbox {
-        border-radius: rem($cmds-table-choice-border-radius);
-        border-width: rem($cmds-table-choice-border-width);
-        height: rem($cmds-table-choice-input-size);
-        width: rem($cmds-table-choice-input-size);
-    }
-
-    .cmds-choice--none .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
-        border-width: rem($cmds-table-choice-inner-border-width);
-        height: rem($cmds-table-choice-inner-height);
-        top: rem(4);
-        width: rem($cmds-table-choice-inner-width);
-    }
-
-    /**
-     * Rows that can be favorited.
-     *
-     * 1. Remove left padding in first cell regardless of table row selectability or not; the first cell should be
-     *    flush with the left edge of the Table.
-     * 2. Custom padding and height on favoriteable non-selectable rows to ensure height consistency is maintained.
-     * 3. Set specific height and `z-index` so input is clickable.
-     * 4. Set specific height for wrapper for Chrome only (🐛 it kills two pixels from height when rendered).
-     * 5. Position the star in the same place as the clickable input.
-     * 6. Removes vertical whitespace around the icon in an icon button.
-     */
-
-    .cmds-tr.is-favorite .cmds-td:first-child {
-        padding-left: 0; // [1]
-    }
-
-    .cmds-tr.is-favorite .cmds-td { // [2]
-        height: rem($cmds-td-height);
-        padding-bottom: rem($cmds-table-tr-favourite-vertical-spacing);
-        padding-top: rem($cmds-table-tr-favourite-vertical-spacing);
-    }
-
-    .cmds-tr__favorite-wrapper {
-        height: rem($cmds-tr-favorite-icon-dimensions); // [4]
-        margin-right: rem($cmds-table-tr-favourite-right-spacing);
-        position: relative;
-        width: rem($cmds-tr-favorite-icon-dimensions); // [4]
-    }
-
-    .cmds-tr__favorite-input {
-        height: rem($cmds-tr-favorite-icon-dimensions); // [3]
-        opacity: 0;
-        position: relative;
-        width: rem($cmds-tr-favorite-icon-dimensions); // [3]
-        z-index: $cmds-table-tr-favourite-input-zindex-layer; // [3]
-    }
-
-    .cmds-tr__favorite-input:hover + .cmds-tr__favorite-styled {
-        background-color: $cmds-table-tr-favourite-hover-background-color;
-    }
-
-    .cmds-tr__favorite-input:focus + .cmds-tr__favorite-styled {
-        background-color: $cmds-table-tr-favourite-focus-background-color;
-    }
-
-    .cmds-tr__favorite-styled {
-        align-items: center;
-        border-radius: rem($cmds-table-tr-favourite-border-radius);
-        color: $cmds-table-tr-favourite-color;
-        display: flex;
-        height: rem($cmds-tr-favorite-icon-dimensions);
-        justify-content: center;
-        position: absolute;
-        top: 0; // [5]
-        width: rem($cmds-tr-favorite-icon-dimensions);
-    }
-
-    .cmds-tr__favorite-styled .cmds-icon {
-        display: block; // [6]
-    }
 }
 
 /**
@@ -394,7 +47,8 @@
 }
 
 .cmds-th.cmds-th--cellspacing-none,
-.cmds-table.cmds-table--data-table .cmds-th.cmds-th--cellspacing-none { // [1]
+.cmds-table.cmds-table--data-table .cmds-th.cmds-th--cellspacing-none {
+    // [1]
     padding-left: 0;
 }
 
@@ -459,22 +113,6 @@
     height: auto;
 }
 
-.cmds-td--left-padding:not(:first-child):not(.cmds-td--actions) {
-    padding-left: rem($cmds-table-td-left-spacing); // [2]
-}
-
-.cmds-table.cmds-table--cellspacing-none .cmds-td--left-padding {
-    padding-left: 0; // [3]
-}
-
-/**
- * Bottom border application
- */
-
-.cmds-table:not(.cmds-table--has-border-bottom) tr:last-child .cmds-td {
-    border-bottom: 0;
-}
-
 /**
  * Cell alignment
  */
@@ -501,4 +139,12 @@
 
 .cmds-td--vertical-align-top {
     vertical-align: top;
+}
+
+/**
+ * Bottom border application
+ */
+
+.cmds-table:not(.cmds-table--has-border-bottom) tr:last-child .cmds-td {
+    border-bottom: 0;
 }

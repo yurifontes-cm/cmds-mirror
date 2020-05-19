@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 import './Table.scss';
+import './StickyTable.scss';
 
 interface Props {
     appearance?: 'data-table';
@@ -66,7 +67,7 @@ class Table extends PureComponent<Props> {
         const classList = classNames(
             {
                 'cmds-table': true,
-                [`cmds-table--is-sticky`]: isSticky,
+                [`cmds-table--is-sticky`]: appearance === 'data-table' && isSticky,
                 [`cmds-table--density-${density}`]: density,
                 [`cmds-table--${appearance}`]: appearance,
                 [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,

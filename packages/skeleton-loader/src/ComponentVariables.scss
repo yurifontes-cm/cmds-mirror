@@ -3,5 +3,11 @@
 $cmds-skeleton-loader-row-left-spacing: $cmds-g-space-small;
 $cmds-skeleton-loader-row-item-background-color: $cmds-g-color-grey-200;
 $cmds-skeleton-loader-row-item-height: 12;
-$cmds-skeleton-loader-row-item-gradient: linear-gradient(to right, $cmds-g-color-grey-100 0%, $cmds-g-color-grey-200 20%, $cmds-g-color-grey-100 40%, $cmds-g-color-grey-100 100%);
+$cmds-skeleton-loader-row-item-gradient: linear-gradient(
+    to right,
+    $cmds-g-color-grey-100 0%,
+    $cmds-g-color-grey-200 20%,
+    $cmds-g-color-grey-100 40%,
+    $cmds-g-color-grey-100 100%
+);
 $cmds-skeleton-loader-row-item-spacing-below: $cmds-g-space-tiny;

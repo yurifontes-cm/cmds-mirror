@@ -42,7 +42,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-table-sticky-th-inner-width',
-		'value': '64',
+		'value': '38',
 		category: categories.size,
         displayProperty: 'padding',
 	},
@@ -250,6 +250,19 @@ const variables = [
 		'value': '$cmds-g-spacing-2x-large',
 		category: categories.spacing,
         displayProperty: 'padding',
+	},
+	// added for x-compact
+	{
+		'id': '$cmds-table-density-x-compact-td-vertical-spacing',
+		'value': '12',
+		category: categories.spacing,
+        displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-table-density-x-compact-font-size',
+		'value': '14',
+		category: categories.type,
+		displayProperty: 'font-size',
 	},
 ];
 

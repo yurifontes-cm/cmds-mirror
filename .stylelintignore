@@ -3,3 +3,4 @@ packages/website/
 prismjs-vs.scss
 codeblock.scss
 confetti.scss
+ComponentVariables.scss

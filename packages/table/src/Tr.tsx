@@ -4,6 +4,9 @@ import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Choice} from '@cmds/choice';
 import {StarIcon} from '@cmds/icon';
+import './Tr.scss';
+import './RowSelectable.scss';
+import './RowFavourite.scss';
 
 interface RowActionsData {
     href?: string;
@@ -22,6 +25,7 @@ interface TrProps {
     isActive?: boolean;
     isActionsHidden?: boolean;
     isDisabled?: boolean;
+    isMenuVisible?: boolean;
     isFavoriteEnabled?: boolean;
     isFavorited?: boolean;
     isSelectable?: boolean;
@@ -128,6 +132,7 @@ class Tr extends PureComponent<TrProps> {
             isSelectable,
             isSelectableVisible,
             isSelected,
+            isMenuVisible = true,
             id,
             isActive,
             label,
@@ -142,6 +147,7 @@ class Tr extends PureComponent<TrProps> {
                     {
                         'cmds-tr': true,
                         'is-active': isActive,
+                        'is-menu-visible': isMenuVisible,
                         'is-disabled': isDisabled,
                         'is-selectable': isSelectable,
                         'is-selectable--visible': !isDisabled && isSelectableVisible,

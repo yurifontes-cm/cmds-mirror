@@ -1,3 +1,7 @@
+#### 10.0.0 (18 May 2020)
+* Add: `isMenuVisible` prop
+* Remove: the ability to use `isSticky` on a standard table with no appearance
+
 #### 9.2.3 (8 May 2020)
 * Fix: Padding bug in sticky header that was accidentally introduced in 9.2.1.
 

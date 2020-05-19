@@ -171,7 +171,6 @@
  * appearance: none
  */
 
-
 @supports (-webkit-appearance: none) {
     .cmds-choice-styled--radio {
         border-radius: 50%;
@@ -246,7 +245,9 @@
         top: rem(2);
     }
 
-    .cmds-choice--none .cmds-choice-input--checkbox:checked:focus + .cmds-choice-styled--checkbox:not(.is-indeterminate) {
+    .cmds-choice--none
+        .cmds-choice-input--checkbox:checked:focus
+        + .cmds-choice-styled--checkbox:not(.is-indeterminate) {
         box-shadow: $cmds-choice-styled-focus-box-shadow;
     }
 
@@ -320,7 +321,7 @@
 }
 
 .cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-description,
-.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label > .cmds-choice-description  {
+.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label > .cmds-choice-description {
     color: $cmds-choice-panel-label-checked-description-color;
 }
 
@@ -453,7 +454,10 @@ $cmds-choice-list-label-font-size: $cmds-g-font-size;
     width: rem($cmds-choice-envelope-bridge-checkbox-inner-horizontal-size);
 }
 
-.cmds-theme-envelope-bridge .cmds-choice-input--checkbox:focus + .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+.cmds-theme-envelope-bridge
+    .cmds-choice-input--checkbox:focus
+    + .cmds-choice-styled.cmds-choice-styled--checkbox
+    .cmds-choice-styled__inner {
     top: rem(4);
 }
 

@@ -164,7 +164,6 @@
 /* =Large modal
 ----------------------------------------------------------------------------- */
 .cmds-modal--size-large {
-
     /**
      * 1. Width maximum needs to be here, due to the existence of ReactClickOutside as a wrapper.
      * 2. This class needs to control the structure of contents of the large modal, as well as the padding.
@@ -175,7 +174,8 @@
         width: calc(100% - 20px) !important; // to override the inline style
     }
 
-    .cmds-modal__inner-padding { // [2]
+    .cmds-modal__inner-padding {
+        // [2]
         display: flex;
         flex-direction: column;
         height: calc(100vh - 100px);
