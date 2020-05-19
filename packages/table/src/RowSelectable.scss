@@ -144,7 +144,11 @@
     width: rem($cmds-table-choice-input-size);
 }
 
-.cmds-table:not(.cmds-table--density-x-compact) .cmds-tr .cmds-choice--none .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+.cmds-table:not(.cmds-table--density-x-compact)
+    .cmds-tr
+    .cmds-choice--none
+    .cmds-choice-styled.cmds-choice-styled--checkbox
+    .cmds-choice-styled__inner {
     border-width: rem($cmds-table-choice-inner-border-width);
     height: rem($cmds-table-choice-inner-height);
     top: rem(4);
