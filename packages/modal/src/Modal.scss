@@ -230,13 +230,9 @@
  */
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__header {
+    border-bottom: 1px solid $cmds-modal-size-large-border-color;
+    padding-bottom: rem($cmds-modal-structured-vertical-spacing);
     padding-top: rem($cmds-modal-structured-vertical-spacing);
-
-
-    // .cmds-modal__header {
-        border-bottom: 1px solid $cmds-modal-size-large-border-color;
-        padding-bottom: rem($cmds-modal-structured-vertical-spacing);
-    // }
 }
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__inner-padding {
