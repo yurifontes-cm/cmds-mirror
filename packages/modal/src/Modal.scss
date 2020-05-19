@@ -181,7 +181,8 @@
         height: calc(100vh - 100px);
         margin-left: 0;
         margin-right: 0;
-        padding-bottom: rem($cmds-modal-size-large-inner-bottom-spacing); // [2]
+        padding-bottom: rem($cmds-modal-size-large-inner-vertical-spacing); // [2]
+        padding-top: rem($cmds-modal-size-large-inner-vertical-spacing); // [2]
         top: rem($cmds-modal-size-large-inner-top-offset);
 
         // For height
@@ -198,7 +199,7 @@
     }
 
     .cmds-modal__heading {
-        line-height: 1;
+        line-height: 1.5;
     }
 
     .cmds-modal__content {
@@ -222,10 +223,20 @@
  * This modal appearance is characterised by a structured footer. A `heading` can be applied, but the content has
  * no styling or contraints so the implementer can treat this area like a blank slate. This appearance does copy
  * a couple of things from the large sized modal.
+ *
+ * 1. Reasonable maximum height value based on the height of the viewport, so that the modal’s total height does
+ *    not exceed the height of the viewport, but the content remains scrollable. This supports the minimum
+ *    viewport resolution of 1280 by 720.
  */
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__header {
-    padding-top: rem($cmds-modal-structured-header-top-spacing);
+    padding-top: rem($cmds-modal-structured-vertical-spacing);
+
+
+    // .cmds-modal__header {
+        border-bottom: 1px solid $cmds-modal-size-large-border-color;
+        padding-bottom: rem($cmds-modal-structured-vertical-spacing);
+    // }
 }
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__inner-padding {
@@ -234,6 +245,7 @@
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__content {
     flex-grow: 1;
+    max-height: calc(66vh - 150px); // [1]
     padding: 0;
 }
 

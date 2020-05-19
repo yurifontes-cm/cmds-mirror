@@ -234,7 +234,7 @@ class Modal extends PureComponent<Props> {
                                 <div
                                     className={modalContentClassList}
                                     style={{
-                                        overflowY: scrollableContent ? 'auto' : 'initial',
+                                        overflowY: (scrollableContent || appearance === 'structured') ? 'auto' : 'initial',
                                     }}>
                                     {children}
                                 </div>
