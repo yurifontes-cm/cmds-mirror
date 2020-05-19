@@ -167,6 +167,7 @@
     /**
      * 1. Width maximum needs to be here, due to the existence of ReactClickOutside as a wrapper.
      * 2. This class needs to control the structure of contents of the large modal, as well as the padding.
+     * 3. Offset for the vertical inner padding for when there is no header present.
      */
 
     .cmds-modal__inner {
@@ -206,6 +207,10 @@
         border-bottom: 1px solid $cmds-modal-size-large-border-color;
         flex-grow: 1;
         padding-bottom: rem($cmds-modal-size-large-content-bottom-spacing);
+    }
+
+    .cmds-modal__content:first-child {
+        padding-top: rem($cmds-modal-size-large-inner-vertical-spacing); // [3]
     }
 
     .cmds-modal__header + .cmds-modal__content {
