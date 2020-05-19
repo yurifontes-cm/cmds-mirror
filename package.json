@@ -84,7 +84,7 @@
     "@cmds/status-badge": "^4.0.2",
     "@cmds/status-bar": "^1.0.3",
     "@cmds/steps": "^1.2.5",
-    "@cmds/table": "^9.2.3",
+    "@cmds/table": "^10.0.1",
     "@cmds/tabs": "^4.1.1",
     "@cmds/textarea": "^7.0.0",
     "@cmds/toast": "^7.0.0",
