@@ -6,7 +6,7 @@ import './StickyTable.scss';
 
 interface Props {
     appearance?: 'data-table';
-    density?: 'compact' | 'comfortable';
+    density?: 'x-compact' | 'compact' | 'comfortable';
     cellSpacing?: 'none';
     children: React.ReactNode | React.ReactNode[];
     hasBorderBottom?: boolean;

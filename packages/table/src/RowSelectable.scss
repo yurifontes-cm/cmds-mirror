@@ -93,8 +93,8 @@
 }
 
 /**
-    * Checkboxes always visible.
-    */
+ * Checkboxes always visible.
+ */
 
 .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-input,
 .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-styled {
@@ -132,19 +132,19 @@
     top: 0;
 }
 
-.cmds-tr .cmds-choice-input.cmds-choice-input--checkbox {
+.cmds-table:not(.cmds-table--density-x-compact) .cmds-tr .cmds-choice-input.cmds-choice-input--checkbox {
     height: rem($cmds-table-choice-input-size);
     width: rem($cmds-table-choice-input-size);
 }
 
-.cmds-tr .cmds-choice-styled.cmds-choice-styled--checkbox {
+.cmds-table:not(.cmds-table--density-x-compact) .cmds-tr .cmds-choice-styled.cmds-choice-styled--checkbox {
     border-radius: rem($cmds-table-choice-border-radius);
     border-width: rem($cmds-table-choice-border-width);
     height: rem($cmds-table-choice-input-size);
     width: rem($cmds-table-choice-input-size);
 }
 
-.cmds-tr .cmds-choice--none .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+.cmds-table:not(.cmds-table--density-x-compact) .cmds-tr .cmds-choice--none .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
     border-width: rem($cmds-table-choice-inner-border-width);
     height: rem($cmds-table-choice-inner-height);
     top: rem(4);
