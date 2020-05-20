@@ -36,6 +36,7 @@ type RenderProps = {
     clientData?: Client[];
     notifications: Notification[];
     hasErrors?: boolean;
+    isHeaderReady: boolean;
 };
 
 interface HeaderDataProps {
@@ -377,12 +378,15 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
 
         const {children: render} = this.props;
 
+        const isHeaderReady = Boolean(!isLoadingNavigation && headerData && !hasErrors);
+
         return render({
             actions: {
                 actionOnNotification: this.actionOnNotification,
             },
             isLoadingNavigation,
             isLoadingClients,
+            isHeaderReady,
             headerData,
             clientData,
             hasErrors,
