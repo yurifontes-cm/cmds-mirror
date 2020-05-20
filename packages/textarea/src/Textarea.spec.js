@@ -10,45 +10,6 @@ describe('Textarea', () => {
         expect(container.querySelectorAll('.qa-textarea-testymctest').length).toEqual(1);
     });
 
-    it('should render the error block position', () => {
-        const {container} = render(
-            <Textarea
-                errorBlock={false}
-                errorMessage="shiiit"
-                id="textarea"
-                isInvalid={true}
-                label="Standard textarea"
-            />
-        );
-
-        expect(container.querySelectorAll('.cmds-form-hint--no-block').length).toEqual(1);
-    });
-
-    it('should render showRequiredStar if it is required', () => {
-        const {container: allConditions} = render(
-            <Textarea
-                errorMessage="shiiit"
-                id="textarea"
-                label="Standard textarea"
-                required={true}
-                showRequiredStar={true}
-            />
-        );
-
-        const {container: someConditions} = render(
-            <Textarea
-                errorMessage="shiiit"
-                id="textarea"
-                label="Standard textarea"
-                required={false}
-                showRequiredStar={true}
-            />
-        );
-
-        expect(allConditions.querySelector('.cmds-textarea-help-text--error').textContent).toEqual('*');
-        expect(someConditions.querySelector('.cmds-textarea-help-text--error')).toBeFalsy();
-    });
-
     it('should render focused', () => {
         const {container} = render(
             <Textarea id="focus" isFocused={true} label="Standard with focus" placeholder="Placeholder text" />

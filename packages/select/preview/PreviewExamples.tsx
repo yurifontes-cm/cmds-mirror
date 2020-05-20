@@ -118,7 +118,7 @@ const examples = [
         category: 'Default',
         component: () => (
             <div className="example">
-                <Select id="a" label="ha" showRequiredStar={true} required={true} defaultValue="">
+                <Select id="a" label="ha" required={true} defaultValue="">
                     {optionList.map(v => {
                         return <option>{v.value}</option>;
                     })}

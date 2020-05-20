@@ -8,7 +8,6 @@ exports[`Input should render correctly 1`] = `
       for="yep"
     >
       Standard input
-       
     </label>
     <div
       class=""

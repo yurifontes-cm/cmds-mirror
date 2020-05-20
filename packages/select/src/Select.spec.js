@@ -15,40 +15,6 @@ describe('Select', () => {
 
         expect(container.querySelector('.qa-select-testymctest')).toBeTruthy();
     });
-   
-
-    it('should show required star if its required and showRequired star is true', () => {
-        const {container} = render(
-            <Select id="yep" required={true} showRequiredStar={true}>
-                <option>wat</option>
-                <option>hokay</option>
-                <option>yeaaay</option>
-            </Select>
-        );
-
-        const {container: wrapperNoRequired} = render(
-            <Select id="yep" required={false} showRequiredStar={true}>
-                <option>wat</option>
-                <option>hokay</option>
-                <option>yeaaay</option>
-            </Select>
-        );
-
-        expect(container.querySelector('.cmds-input-help-text--error').textContent).toEqual('*');
-        expect(wrapperNoRequired.querySelector('.cmds-input-help-text--error')).toBeFalsy();
-    });
-
-    it('should accept the errorBlock attribute to set the position of the form-hint', () => {
-        const {container} = render(
-            <Select id="yep" errorBlock={false} errorMessage="fark" isInvalid={true}>
-                <option>wat</option>
-                <option>hokay</option>
-                <option>yeaaay</option>
-            </Select>
-        );
-
-        expect(container.querySelector('.cmds-form-hint--no-block')).toBeTruthy();
-    });
 
     it('should accept disabled', () => {
         const {container} = render(

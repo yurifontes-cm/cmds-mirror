@@ -6,7 +6,6 @@ import './Textarea.scss';
 
 interface Props {
     description?: React.ReactNode | React.ReactNode[];
-    errorBlock: boolean;
     errorMessage?: string;
     hideLabel: boolean;
     id: string;
@@ -15,7 +14,6 @@ interface Props {
     isInvalid: boolean;
     label: string;
     maxLength?: number;
-    showRequiredStar: boolean;
     required: boolean;
     resize?: 'none' | 'horizontal' | 'vertical';
     qaOverride?: string;
@@ -35,10 +33,6 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          * Allows you to set a descriptive text below the textarea.
          */
         description: PropTypes.node,
-        /**
-         * Sets the form hint to be a block or be positioned absolutely
-         */
-        errorBlock: PropTypes.bool,
         /**
          * Sets the error message, dependant on isInvalid.
          */
@@ -72,10 +66,6 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          */
         maxLength: PropTypes.number,
         /**
-         * Shows a required star next to the label.
-         */
-        showRequiredStar: PropTypes.bool,
-        /**
          * Sets the textarea to required.
          */
         required: PropTypes.bool,
@@ -90,10 +80,8 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
     };
 
     static defaultProps = {
-        errorBlock: true,
         isInvalid: false,
         isFocused: false,
-        showRequiredStar: false,
         hideLabel: false,
         required: false,
     };
@@ -102,7 +90,6 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
         const {
             children,
             description,
-            errorBlock,
             errorMessage,
             hideLabel,
             id,
@@ -113,7 +100,6 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
             maxLength,
             required,
             resize,
-            showRequiredStar,
             qaOverride,
             ...props
         } = this.props;
@@ -128,7 +114,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         'cmds-label': true,
                     })}
                     htmlFor={id}>
-                    {label} {required && showRequiredStar && <span className="cmds-textarea-help-text--error">*</span>}
+                    {label}
                 </label>
                 <textarea
                     {...props}
@@ -151,7 +137,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                     <div>
                         {Boolean(description || isInvalid) && (
                             <FormHint
-                                block={errorBlock}
+                                block={true}
                                 description={description}
                                 errorMessage={errorMessage}
                                 id={`${id}-hint`}

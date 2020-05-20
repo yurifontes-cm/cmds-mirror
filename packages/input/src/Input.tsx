@@ -23,10 +23,6 @@ interface Props {
      */
     disabled?: boolean;
     /**
-     * Sets the form hint to be a block or be positioned absolutely
-     */
-    errorBlock?: boolean;
-    /**
      * Sets the error message, dependant on isInvalid
      */
     errorMessage?: React.ReactNode;
@@ -75,10 +71,6 @@ interface Props {
      */
     required?: boolean;
     /**
-     * Shows a required star next to the label
-     */
-    showRequiredStar?: boolean;
-    /**
      * Allows setting the type
      */
     type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search';
@@ -103,7 +95,6 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
         description: PropTypes.node,
         descriptionAction: PropTypes.node,
         disabled: PropTypes.bool,
-        errorBlock: PropTypes.bool,
         errorMessage: PropTypes.string,
         hideLabel: PropTypes.bool,
         icon: PropTypes.node,
@@ -115,17 +106,14 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
         label: PropTypes.string.isRequired,
         maxLength: PropTypes.string,
         required: PropTypes.bool,
-        showRequiredStar: PropTypes.bool,
         type: PropTypes.string,
         value: PropTypes.string,
         qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
-        errorBlock: true,
         iconPosition: 'left',
         maxLength: '255',
-        showRequiredStar: false,
         type: 'text',
         hideLabel: false,
         required: false,
@@ -137,7 +125,6 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
             description,
             descriptionAction,
             disabled,
-            errorBlock,
             errorMessage,
             required,
             hideLabel,
@@ -150,7 +137,6 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
             type,
             label,
             maxLength,
-            showRequiredStar,
             ref,
             qaOverride,
             ...props
@@ -158,7 +144,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
 
         const formHint = (
             <FormHint
-                block={errorBlock}
+                block={true}
                 description={description}
                 errorMessage={errorMessage}
                 id={`${id}-hint`}
@@ -178,7 +164,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                         'cmds-label': true,
                     })}
                     htmlFor={id}>
-                    {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
+                    {label}
                 </label>
                 <div className={classNames({'cmds-input__connect-right': connectRight})}>
                     <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>

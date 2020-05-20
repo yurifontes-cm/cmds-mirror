@@ -42,7 +42,7 @@ const hiddenLabel = () => (
 );
 
 const requiredPropStar = () => (
-    <Textarea id="textarea-star" label="Eat food" required={true} showRequiredStar={true}>
+    <Textarea id="textarea-star" label="Eat food" required={true}>
         Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine
         pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak
         jerky.

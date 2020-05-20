@@ -47,11 +47,6 @@ const examples = [
         component: () => <Input id="hidelabel" hideLabel={true} label="Hide me!" />,
     },
     {
-        name: 'Required prop and required star',
-        category: 'Default',
-        component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />,
-    },
-    {
         name: 'Default',
         category: 'With counter',
         component: () => <Input id="standard" label="Standard input" isCounterVisible={true} maxLength={30} />,
@@ -161,7 +156,6 @@ const examples = [
                     label="Your alias"
                     maxLength={30}
                     required={true}
-                    showRequiredStar={true}
                     connectRight={<Button>Search</Button>}
                 />
             </div>
@@ -269,7 +263,6 @@ const examples = [
                     id="input-connectright"
                     label="Your alias"
                     required={true}
-                    showRequiredStar={true}
                     connectRight={<Button>Search</Button>}
                 />
             </div>
@@ -286,7 +279,6 @@ const examples = [
                     isInvalid={true}
                     label="Your alias"
                     required={true}
-                    showRequiredStar={true}
                     connectRight={<Button>Search</Button>}
                 />
             </div>
@@ -301,7 +293,6 @@ const examples = [
                     id="input-select-connectright"
                     label="Your full name"
                     required={true}
-                    showRequiredStar={true}
                     connectRight={
                         <Select
                             defaultValue=""
@@ -334,7 +325,6 @@ const examples = [
                     isInvalid={true}
                     label="Your full name"
                     required={true}
-                    showRequiredStar={true}
                     connectRight={
                         <Select
                             defaultValue=""

@@ -102,21 +102,6 @@ describe('Input', () => {
         expect(invalidWrapper.querySelector('.cmds-form-hint')).toBeTruthy();
         expect(invalidWrapper.querySelector('.cmds-form-hint').textContent).toContain('yep its an error');
     });
-
-    it('should render the required star', () => {
-        const {container} = render(
-            <Input id="nope" required={true} showRequiredStar={true} label="hint" errorMessage="blobby blob blob" />
-        );
-
-        const {container: wrapperNoRequired} = render(
-            <Input id="nope" required={false} showRequiredStar={true} label="hint" errorMessage="blobby blob blob" />
-        );
-
-        expect(container.querySelector('.cmds-input-help-text--error').textContent).toContain('*');
-
-        expect(wrapperNoRequired.querySelector('.cmds-input-help-text--error')).toBeFalsy();
-    });
-
     it('should render a description', () => {
         const {container} = render(
             <Input description="this is an input" id="yep" label="Place" placeholder="this is one" />
