@@ -28,6 +28,8 @@ export interface TypeaheadProps extends SelectComponentsProps {
     isDisabled?: boolean;
     /** Signals that the component is in an invalid state */
     isInvalid?: boolean;
+    /** Add default text in the input field */
+    inputValue?: string;
     /** Add prefix text in the input field */
     prefixText?: string;
     /** Allows to add new text in the input field */
@@ -48,6 +50,7 @@ const Typeahead = ({
     label,
     isDisabled,
     isInvalid,
+    inputValue,
     prefixText,
     allowNewText,
     qaOverride,
