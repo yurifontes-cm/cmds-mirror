@@ -366,7 +366,9 @@ const group = () => (
 
 const Option = (props) => (
     <components.Option className="cmds-typeahead__choice-option" {...props}>
-        <Choice name="names" onChange={() => {}} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
+        <Choice name="names" onChange={() => {
+            console.log('clicked!');
+        }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
     </components.Option>
 );
 
