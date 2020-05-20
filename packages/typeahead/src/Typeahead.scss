@@ -89,3 +89,7 @@
 .cmds-typeahead--newtext .cmds-typeahead__input input {
     opacity: 1 !important;
 }
+
+.cmds-typeahead__option.cmds-typeahead__option--is-selected {
+    background: transparent;
+}
