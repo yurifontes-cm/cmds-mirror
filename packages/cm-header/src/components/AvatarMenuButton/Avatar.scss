@@ -1,0 +1,12 @@
+@import '../tokens.scss';
+
+$cmds-header-avatar-size: 30px;
+
+.cmds-header-avatar {
+    background-color: #d8e1ed;
+    border-radius: 50%;
+    height: $cmds-header-avatar-size;
+    overflow: hidden;
+    transition: box-shadow 0.11s;
+    width: $cmds-header-avatar-size;
+}

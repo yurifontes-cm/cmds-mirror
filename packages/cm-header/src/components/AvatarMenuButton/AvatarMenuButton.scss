@@ -1,0 +1,112 @@
+@import '../tokens.scss';
+
+.cmds-header__avatar-menu {
+    align-items: center;
+    display: flex;
+    text-decoration: none;
+    height: 49.008px;
+    margin-right: -16px;
+    outline: 0;
+}
+
+.cmds-header__avatar-name {
+    letter-spacing: 0.439px;
+    align-self: center;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #d8dee3;
+    font-size: 12px;
+    font-weight: 400;
+    margin-right: 6px;
+    max-width: 260px;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+    transition: color 0.11s;
+}
+
+.cmds-icon.cmds-header__avatar-arrow {
+    fill: #d8dee3;
+    height: 4px;
+    margin-top: 4px;
+    margin-left: 8px;
+    transform: rotate(0);
+    transition: fill 0.11s;
+    width: 7px;
+}
+
+.cmds-header__avatar-menu.cmds-header__avatar-menu--agency {
+    height: 80px;
+}
+
+.cmds-header__avatar-menu--agency .cmds-header__avatar-name {
+    color: hsla(0, 0%, 100%, 0.8);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/**
+ * Stateful interactions
+ */
+
+.cmds-header__avatar-menu:focus .cmds-header__avatar-name,
+.cmds-header__avatar-menu:hover .cmds-header__avatar-name,
+.cmds-header__avatar-menu.is-visible .cmds-header__avatar-name  {
+    color: #fff;
+}
+
+.cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
+.cmds-header__avatar-menu:focus .cmds-header__avatar-image,
+.cmds-header__avatar-menu:hover .cmds-header__avatar-image {
+    box-shadow: 0 0 0 2px #19a9e5;
+}
+
+.cmds-header__avatar-menu.is-visible .cmds-header__avatar-arrow,
+.cmds-header__avatar-menu:focus .cmds-header__avatar-arrow,
+.cmds-header__avatar-menu:hover .cmds-header__avatar-arrow {
+    fill: #fff;
+}
+
+.cmds-header__avatar-menu.is-visible .cmds-header__avatar-arrow {
+    transform: rotate(180deg);
+    transform-origin: 50% 50%;
+}
+
+.cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
+.cmds-header__avatar-menu:focus .cmds-header__avatar-image,
+.cmds-header__avatar-menu:hover .cmds-header__avatar-image {
+    box-shadow: 0 0 0 2px hsla(0, 0%, 100%, 0.5);
+}
+
+.t-light-header .cmds-header__avatar-name {
+    color: rgba(51, 60, 78, 0.5);
+    font-weight: 600;
+    text-shadow: none;
+}
+
+.t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-name,
+.t-light-header .cmds-header__avatar-menu:focus .cmds-header__avatar-name,
+.t-light-header .cmds-header__avatar-menu:hover .cmds-header__avatar-name {
+    color: #333c4e;
+}
+
+.t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
+.t-light-header .cmds-header__avatar-menu:focus .cmds-header__avatar-image,
+.t-light-header .cmds-header__avatar-menu:hover .cmds-header__avatar-image {
+    box-shadow: 0 0 0 2px rgba(51, 60, 78, 0.2);
+}
+
+.t-light-header .cmds-header__avatar-arrow {
+    fill: rgba(51, 60, 78, 0.5);
+}
+
+.t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-arrow,
+.t-light-header .cmds-header__avatar-menu:focus .cmds-header__avatar-arrow,
+.t-light-header .cmds-header__avatar-menu:hover .cmds-header__avatar-arrow {
+    fill: #333c4e;
+}
+
+.cmds-header--theme-purple .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
+.cmds-header--theme-purple .cmds-header__avatar-menu:focus .cmds-header__avatar-image,
+.cmds-header--theme-purple .cmds-header__avatar-menu:hover .cmds-header__avatar-image {
+    box-shadow: 0 0 0 2px $cm-brand-purple;
+}

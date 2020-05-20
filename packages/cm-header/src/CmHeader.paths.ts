@@ -223,14 +223,4 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
     },
 ];
 
-export const GENERAL_LINKS = {
-    ADMIN: '/admin/clients/',
-    BILLING_PLAN: '/account/billing/plan?s=',
-    HELP: '/help-doc/campus-home',
-};
 
-export const LINKS_SKIP = {
-    SKIP_MAIN_CONTENT: '#main',
-    SKIP_PRIMARY_NAVIGATION: '#primary-navigation',
-    SKIP_SECONDARY_NAVIGATION: '#secondary-navigation-section',
-};

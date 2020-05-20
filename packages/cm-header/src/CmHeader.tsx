@@ -1,62 +1,17 @@
-import React, {Component} from 'react';
-import {AgencyHeader} from './components/AgencyHeader';
-import {DirectHeader} from './components/DirectHeader';
+import React from 'react';
+import {AgencyHeader} from './components/Agency/AgencyHeader';
+import {DirectHeader} from './components/Direct/DirectHeader';
 import './CmHeader.scss';
-import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
-import {LINKS_SKIP} from './CmHeader.paths';
-import {NotificationInboxActions} from './CmHeader.types';
+import {CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
+import {Notification, Permissions, NotificationInboxActions, AccountType, ActivePage, Client} from './CmHeader.types';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
+import {HeaderUserDataProvider} from './HeaderUserDataContext';
+import {ActivePageContextProvider} from './ActivePageContext';
+import {NotificationsContextProvider} from './components/Notifications/NotificationsContext';
+
+import {SkipLinks} from './components/SkipLinks/SkipLinks';
 
 import 'es7-object-polyfill';
-
-export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
-
-export type ActivePage =
-    | 'getstarted'
-    | 'account'
-    | 'team'
-    | 'billing'
-    | 'overview'
-    | 'campaigns'
-    | 'automation'
-    | 'subscribers'
-    | 'transactional'
-    | 'insights'
-    | 'integrations';
-
-export type ChromeOptions = 'none' | 'tabs' | 'all' | string;
-
-export type Client = {
-    id: string;
-    name: string;
-};
-
-export type Notification = {
-    title: string;
-    message: string;
-    timestamp: string;
-    timestampUtc: string;
-    notificationType: number;
-    read: boolean;
-    seen: boolean;
-    linkText: string;
-};
-
-export type Permissions = {
-    automation: boolean;
-    campaigns: boolean;
-    insights: boolean;
-    integrations: boolean;
-    notificationCenter: boolean;
-    overview: boolean;
-    subscribers: boolean;
-    setupguide: boolean;
-    transactional: boolean;
-    chromeOptions: ChromeOptions;
-    templates: boolean;
-    admin: boolean;
-    [key: string]: string | boolean | ChromeOptions;
-};
 
 export interface CmHeaderProps {
     accountType: AccountType;
@@ -129,57 +84,53 @@ const CmHeader = ({
 
     const lowerCaseChromeOptions = chromeOptions ? chromeOptions.toLowerCase() : chromeOptions;
 
-    const headerProps = {
+    const headerUserData = {
         accountId,
         accountType,
-        actions,
-        active,
-        backgroundColor: backgroundHexColor,
-        billingPlanSelected,
-        clients,
-        email,
-        name,
-        notifications,
+        siteName,
+        clientId,
+        clientName,
         permissions: {
             ...normalizedPermissions,
             chromeOptions: lowerCaseChromeOptions,
             isAdmin,
             nonadmin: !admin,
         },
-        siteName,
-        clientId,
-        clientName,
+        email,
+        name,
+        billingPlanSelected,
+        clients,
         logoUrl,
         billingPlanSource,
+    }
+
+    const headerProps = {
+        backgroundColor: backgroundHexColor,
         hasErrors,
     };
 
     return (
-        <ActiveLayerContextProvider>
-            <div className="cmds-site-header">
-                {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
-                    <div>
-                        <ul className="h-hide-visually" id="skip-links" tabIndex={-1}>
-                            <li>
-                                <a href={LINKS_SKIP.SKIP_PRIMARY_NAVIGATION}>{I18N.SKIP_PRIMARY_NAVIGATION}</a>
-                            </li>
-                            <li>
-                                <a href={LINKS_SKIP.SKIP_SECONDARY_NAVIGATION}>{I18N.SKIP_SECONDARY_NAVIGATION}</a>
-                            </li>
-                            <li>
-                                <a href={LINKS_SKIP.SKIP_MAIN_CONTENT}>{I18N.SKIP_MAIN_CONTENT}</a>
-                            </li>
-                        </ul>
+        <HeaderUserDataProvider headerUserData={headerUserData}>
+            <ActivePageContextProvider activePage={active}>
+                <ActiveLayerContextProvider>
+                    <NotificationsContextProvider notifications={notifications} notificationsActions={actions}>
+                    <div className="cmds-site-header">
+                        {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
+                            <div>
+                                <SkipLinks />
 
-                        {accountType === ACCOUNT_TYPES.direct ? (
-                            <DirectHeader {...headerProps} />
-                        ) : (
-                            <AgencyHeader accountType={accountType} {...headerProps} />
+                                {accountType === ACCOUNT_TYPES.direct ? (
+                                    <DirectHeader {...headerProps} />
+                                ) : (
+                                    <AgencyHeader {...headerProps} />
+                                )}
+                            </div>
                         )}
                     </div>
-                )}
-            </div>
-        </ActiveLayerContextProvider>
+                    </NotificationsContextProvider>
+                </ActiveLayerContextProvider>
+            </ActivePageContextProvider>
+        </HeaderUserDataProvider>
     );
 };
 

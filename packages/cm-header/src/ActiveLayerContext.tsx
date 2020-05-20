@@ -3,7 +3,6 @@ import React, {useState, Context} from 'react';
 interface ActiveLayerContextProps {
     isHeaderLayerActive: boolean;
     setHeaderLayer: (value: boolean) => void;
-
 }
 
 const ActiveLayerContext = React.createContext<ActiveLayerContextProps>({

@@ -1,0 +1,23 @@
+@import '../tokens.scss';
+
+.cmds-header__direct-logo {
+    align-items: center;
+    display: flex;
+    height: 53.008px;
+    margin-left: -16px;
+    max-width: 512px;
+    overflow: hidden;
+    padding-left: 16px;
+    padding-right: 16px;
+    text-decoration: none;
+}
+
+.cmds-header__direct-logo-svg {
+    color: #fff;
+    height: 14px;
+    width: 22px;
+}
+
+.cmds-header--theme-purple .cmds-header__direct-logo-svg {
+    color: $cm-brand-purple;
+}
