@@ -1,3 +1,6 @@
+#### 11.0.0 (20 May 2020)
+- Remove: `showRequiredStar` and `errorBlock` props as these are now deprecated.
+
 #### 10.1.0 (18 May 2020)
 -   Add: `descriptionAction` to supply an action alongside the description, to the right of the Input.
 
