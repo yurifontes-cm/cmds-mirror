@@ -438,9 +438,9 @@ const CmHeaderExamples = () => {
 
 const App = () => (
     <HeaderDataProvider OnHeaderDataError={() => window.location.assign('/error.aspx')} clientId={1234}>
-        {({actions, headerData, clientData, isLoadingNavigation, hasErrors, notifications}) => (
+        {({actions, isHeaderReady, headerData, clientData, isLoadingNavigation, hasErrors, notifications}) => (
                 <React.Fragment>
-                    {!isLoadingNavigation && (
+                    {isHeaderReady && (
                         <React.Fragment>
                             <CmHeader
                                 {...headerData}
