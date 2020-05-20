@@ -81,7 +81,7 @@ interface ComponentProps {
 }
 
 const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
-    const {componentStyle, defaultValue, connectRight, hasLabel, hasPlaceholder} = componentProps;
+    const {componentStyle, inputValue, connectRight, hasLabel, hasPlaceholder} = componentProps;
 
     return (
         <React.Fragment>
@@ -96,7 +96,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                         {value: 'chris', label: 'Chris'},
                         {value: 'georgie', label: 'Georgie'},
                     ]}
-                    defaultValue={defaultValue && 'Ryan'}
+                    inputValue={inputValue && 'Ryan'}
                     connectRight={
                         connectRight === 'button' && (
                             <Button id="save" onClick={() => {}}>
@@ -136,7 +136,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                             ],
                         },
                     ]}
-                    defaultValue={defaultValue && 'Ryan'}
+                    inputValue={inputValue && 'Ryan'}
                     connectRight={
                         connectRight === 'button' && (
                             <Button id="save" onClick={() => {}}>
@@ -159,7 +159,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                     placeholder={hasPlaceholder && 'Select a song'}
                     options={largeDataset}
                     isMulti={true}
-                    defaultValue={defaultValue && 'Glass Onion'}
+                    inputValue={inputValue && 'Glass Onion'}
                     connectRight={
                         connectRight === 'button' && (
                             <Button id="save" onClick={() => {}}>
@@ -181,7 +181,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                     label="Animal name"
                     placeholder={hasPlaceholder && 'Select... type “land”, “water”, or “air” for associated terms'}
                     options={filterDataset}
-                    defaultValue={defaultValue && 'Hawk'}
+                    inputValue={inputValue && 'Hawk'}
                     allowNewText={true}
                     filterOption={customFilterLocation}
                     connectRight={
@@ -205,7 +205,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                     label="Song choice"
                     placeholder={hasPlaceholder && 'Select a song'}
                     options={largeDataset}
-                    defaultValue={defaultValue && 'Glass Onion'}
+                    inputValue={inputValue && 'Glass Onion'}
                     connectRight={
                         connectRight === 'button' && (
                             <Button id="save" onClick={() => {}}>
@@ -232,7 +232,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                         {value: 'campmon', label: 'campmon.com'},
                         {value: 'devcamp', label: 'devcamp.club'},
                     ]}
-                    defaultValue={defaultValue && 'devcamp.club'}
+                    inputValue={inputValue && 'devcamp.club'}
                     connectRight={
                         connectRight === 'button' && (
                             <Button id="save" onClick={() => {}}>
@@ -290,7 +290,7 @@ const TypeaheadExamples = () => {
         {value: 'georgie', label: 'Georgie'},
     ]`,
                     ],
-                    defaultValue: `ryan`,
+                    inputValue: `ryan`,
                 },
                 group: {
                     label: `Name`,
@@ -316,7 +316,7 @@ const TypeaheadExamples = () => {
     },
     ]`,
                     ],
-                    defaultValue: `Ryan`,
+                    inputValue: `Ryan`,
                 },
                 ['prefix-text']: {
                     label: `Domain`,
@@ -329,14 +329,14 @@ const TypeaheadExamples = () => {
         {value: 'devcamp', label: 'devcamp.club'},
     ]`,
                     ],
-                    defaultValue: `devcamp.club`,
+                    inputValue: `devcamp.club`,
                 },
                 multi: {
                     label: `Song choice`,
                     placeholder: `Select a song`,
                     isMulti: [true],
                     options: [JSON.stringify(largeDataset, null, '\t')],
-                    defaultValue: `Glass Onion`,
+                    inputValue: `Glass Onion`,
                 },
                 ['custom-filter']: {
                     label: `Animal name`,
@@ -344,13 +344,13 @@ const TypeaheadExamples = () => {
                     allowNewText: [true],
                     filterOption: [`() => {console.log('add your own filter')}`],
                     options: [JSON.stringify(filterDataset, null, '\t')],
-                    defaultValue: `Hawk`,
+                    inputValue: `Hawk`,
                 },
                 large: {
                     label: `Song choice`,
                     placeholder: `Select a song`,
                     options: [JSON.stringify(largeDataset, null, '\t')],
-                    defaultValue: `Glass Onion`,
+                    inputValue: `Glass Onion`,
                 },
             },
             hideLabel: {
@@ -422,7 +422,7 @@ const TypeaheadExamples = () => {
                 defaultProps={{
                     componentStyle: 'default',
                     connectRight: 'none',
-                    defaultValue: false,
+                    inputValue: false,
                     hasLabel: true,
                     hasPlaceholder: true,
                     isInvalid: false,
@@ -482,7 +482,7 @@ const TypeaheadExamples = () => {
                         },
                         {
                             type: 'boolean',
-                            propName: 'defaultValue',
+                            propName: 'inputValue',
                             value: false,
                             displayName: 'Set default value',
                         },
