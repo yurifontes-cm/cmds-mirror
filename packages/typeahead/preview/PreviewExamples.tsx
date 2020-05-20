@@ -394,6 +394,36 @@ const checkboxTypeahead = () => (
     />
 );
 
+const ButtonOption = (props) => (
+    <components.Option className="cmds-typeahead__custom-option" {...props}>
+        {props.label}
+    </components.Option>
+);
+
+
+const buttonTypeahead = () => (
+    <Typeahead
+        label="Default"
+        id="default"
+        closeMenuOnSelect={false}
+        isMulti
+        menuIsOpen={true}
+        components={{Option: ButtonOption}}
+        hideSelectedOptions={false}
+        backspaceRemovesValue={false}
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        options={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
+        placeholder="Select your name"
+    />
+);
+
+
 const examples = [
     {
         name: 'Default typeahead',
@@ -463,7 +493,12 @@ const examples = [
         name: 'Checkbox list',
         category: 'Custom',
         component: checkboxTypeahead,
-    }
+    },
+    {
+        name: 'Button option',
+        category: 'Custom',
+        component: buttonTypeahead,
+    },
 ];
 
 export {examples};
