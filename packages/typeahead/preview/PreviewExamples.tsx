@@ -1,9 +1,11 @@
 import React, {Component, useState, useEffect} from 'react';
 import {Typeahead} from '../src/Typeahead';
+import {components} from 'react-select';
 import {AutoSuggestTypeahead} from '../src/AutoSuggestTypeahead';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
 import {Select} from '@cmds/select';
+import {Choice} from '@cmds/choice';
 
 const associatedWords: {[key: string]: string} = {
     air: 'hawk',
@@ -361,6 +363,37 @@ const group = () => (
     />
 );
 
+
+const Option = (props) => (
+    <div>
+        <components.Option {...props}>
+            <Choice name="names" onChange={() => {}} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
+        </components.Option>
+    </div>
+);
+
+const checkboxTypeahead = () => (
+    <Typeahead
+        label="Default"
+        id="default"
+        closeMenuOnSelect={false}
+        isMulti
+        menuIsOpen={true}
+        components={{Option}}
+        hideSelectedOptions={false}
+        backspaceRemovesValue={false}
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        options={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
+        placeholder="Select your name"
+    />
+);
+
 const examples = [
     {
         name: 'Default typeahead',
@@ -426,6 +459,11 @@ const examples = [
         category: 'Group',
         component: group,
     },
+    {
+        name: 'Checkbox list',
+        category: 'Custom',
+        component: checkboxTypeahead,
+    }
 ];
 
 export {examples};
