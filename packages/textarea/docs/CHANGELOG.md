@@ -1,3 +1,6 @@
+#### 8.0.0 (20 May 2020)
+- Remove: `errorblock` and `showRequiredStar` as these props are deprecated
+
 #### 7.0.0 (12 May 2020)
 -   Change: Update FormHint dependency.
 
