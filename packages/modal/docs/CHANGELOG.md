@@ -1,6 +1,10 @@
+#### 16.0.0 (20 May 2020)
+* Change: Adjust spacing (to match footer) and add bottom border to header of structured and large modals.
+* Change: Add maximum height to structured modal (based on viewport).
+
 #### 15.0.1 (19 May 2020)
 * Fix: secondary buttons now have the correct focus style
- 
+
 #### 15.0.0 (20 April 2020)
 * Change: Introduce a better way to manage consistency between our close buttons. This now brings in a dependency which will need its css brought to any app using it. (we'll need to import `@cmds/close-button/dist/component.css`)
 
