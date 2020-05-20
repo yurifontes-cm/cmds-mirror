@@ -346,7 +346,7 @@ const group = () => (
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {
-                value: 'georgie', label: 'Georgie'
+                value: 'georgie', label: 'Georgie',
             },
             {
                 label: 'Wat',
@@ -354,23 +354,24 @@ const group = () => (
                     {value: 'r', label: 'Ryan'},
             {value: 'c', label: 'Chris'},
             {
-                value: 'g', label: 'Georgie'
+                value: 'g', label: 'Georgie',
             },
-                ]
-            }
+                ],
+            },
         ]}
         placeholder="Select your name"
     />
 );
 
 
-const Option = (props) => (
-    <components.Option className="cmds-typeahead__choice-option" {...props}>
-        <Choice name="names" onChange={() => {
+const Option = (props) => {
+    return (<components.Option className="cmds-typeahead__choice-option" {...props}>
+        <Choice
+            name="names" onChange={() => {
             console.log('clicked!');
         }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
-    </components.Option>
-);
+    </components.Option>);
+};
 
 const checkboxTypeahead = () => (
     <Typeahead
@@ -394,11 +395,25 @@ const checkboxTypeahead = () => (
     />
 );
 
-const ButtonOption = (props) => (
-    <components.Option className="cmds-typeahead__custom-option" {...props}>
+const ButtonOption = (props) => {
+
+    return (<components.Option className="cmds-typeahead__custom-option" {...props}>
         {props.label}
-    </components.Option>
-);
+    </components.Option>);
+}
+
+const WtfGroup = (props) => {
+    return (
+        <div>
+            <Button
+                id="groupbutton" onClick={() => {
+                console.log('you clicked the button');
+            }}>Yep</Button>
+    <components.MenuList className="wat" {...props}>
+
+    </components.MenuList>
+    </div>)
+}
 
 
 const buttonTypeahead = () => (
@@ -407,8 +422,8 @@ const buttonTypeahead = () => (
         id="default"
         closeMenuOnSelect={false}
         isMulti
-        menuIsOpen={true}
-        components={{Option: ButtonOption}}
+        // menuIsOpen={false}
+        components={{Option: ButtonOption, MenuList: WtfGroup}}
         hideSelectedOptions={false}
         backspaceRemovesValue={false}
         onChange={(selected) => {
@@ -416,8 +431,8 @@ const buttonTypeahead = () => (
         }}
         options={[
             {value: 'ryan', label: 'Ryan'},
-            {value: 'chris', label: 'Chris'},
-            {value: 'georgie', label: 'Georgie'},
+                {value: 'chris', label: 'Chris'},
+                {value: 'georgie', label: 'Georgie'},
         ]}
         placeholder="Select your name"
     />
