@@ -222,7 +222,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
             )}
             {componentStyle === 'prefix-text' && (
                 <Typeahead
-                    {...componentProps}
+                    // {...componentProps}
                     id="typeahead-example"
                     label="Domain"
                     placeholder={hasPlaceholder && 'Select your domain'}
