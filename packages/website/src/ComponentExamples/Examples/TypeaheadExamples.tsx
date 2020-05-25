@@ -87,7 +87,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
         <React.Fragment>
             {componentStyle === 'default' && (
                 <Typeahead
-                    {...componentProps}
+                    // {...componentProps}
                     id="typeahead-example"
                     label="Name"
                     placeholder={hasPlaceholder && 'Select a name'}
@@ -113,7 +113,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
             )}
             {componentStyle === 'group' && (
                 <Typeahead
-                    {...componentProps}
+                    // {...componentProps}
                     id="typeahead-example-group"
                     label="Name"
                     placeholder={hasPlaceholder && 'Select a name'}
@@ -136,7 +136,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                             ],
                         },
                     ]}
-                    inputValue={inputValue && 'Ryan'}
+                    // inputValue={inputValue && 'Ryan'}
                     connectRight={
                         connectRight === 'button' && (
                             <Button id="save" onClick={() => {}}>
@@ -153,13 +153,13 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
             )}
             {componentStyle === 'multi' && (
                 <Typeahead
-                    {...componentProps}
+                    // {...componentProps}
                     id="typeahead-example"
                     label="Song choice"
                     placeholder={hasPlaceholder && 'Select a song'}
                     options={largeDataset}
                     isMulti={true}
-                    inputValue={inputValue && 'Glass Onion'}
+                    // inputValue={inputValue && 'Glass Onion'}
                     connectRight={
                         connectRight === 'button' && (
                             <Button id="save" onClick={() => {}}>
@@ -176,12 +176,12 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
             )}
             {componentStyle === 'filter-option' && (
                 <Typeahead
-                    {...componentProps}
+                    // {...componentProps}
                     id="typeahead-example"
                     label="Animal name"
                     placeholder={hasPlaceholder && 'Select... type “land”, “water”, or “air” for associated terms'}
                     options={filterDataset}
-                    inputValue={inputValue && 'Hawk'}
+                    // inputValue={inputValue && 'Hawk'}
                     allowNewText={true}
                     filterOption={customFilterLocation}
                     connectRight={
@@ -200,12 +200,12 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
             )}
             {componentStyle === 'large' && (
                 <Typeahead
-                    {...componentProps}
+                    // {...componentProps}
                     id="typeahead-example"
                     label="Song choice"
                     placeholder={hasPlaceholder && 'Select a song'}
                     options={largeDataset}
-                    inputValue={inputValue && 'Glass Onion'}
+                    // inputValue={inputValue && 'Glass Onion'}
                     connectRight={
                         connectRight === 'button' && (
                             <Button id="save" onClick={() => {}}>
@@ -232,7 +232,7 @@ const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
                         {value: 'campmon', label: 'campmon.com'},
                         {value: 'devcamp', label: 'devcamp.club'},
                     ]}
-                    inputValue={inputValue && 'devcamp.club'}
+                    // inputValue={inputValue && 'devcamp.club'}
                     connectRight={
                         connectRight === 'button' && (
                             <Button id="save" onClick={() => {}}>
@@ -322,7 +322,7 @@ const TypeaheadExamples = () => {
                     label: `Domain`,
                     placeholder: `Select your domain`, // can’t do real-time update
                     prefixText: `@`,
-                    data: [
+                    options: [
                         `[
         {value: 'campaignmonitor', label: 'campaignmonitor.com'},
         {value: 'campmon', label: 'campmon.com'},
