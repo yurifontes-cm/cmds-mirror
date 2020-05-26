@@ -18,7 +18,7 @@
     "preview": "cd ../.. && npm run preview @cmds/card-layout react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "structure",
@@ -45,7 +45,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "*"
+    "@cmds/css-internal": "^5.2.16"
   },
   "devDependencies": {
     "cross-env": "^7.0.2"

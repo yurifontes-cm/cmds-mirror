@@ -1,5 +1,8 @@
+#### 11.0.0 (13 May 2020)
+* Change: Update FormHint dependency.
+
 #### 10.1.0 (23 Mar 2020)
-* Add: CSS theme for `envelope-bridge` supplied by the `<ThemeSwitcher>` component. 
+* Add: CSS theme for `envelope-bridge` supplied by the `<ThemeSwitcher>` component.
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 10.0.1 (3 Dec 2019)

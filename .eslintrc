@@ -63,6 +63,7 @@
         "no-invalid-regexp": 2,
         "array-bracket-spacing": [2, "never"],
         "react-hooks/rules-of-hooks": "error",
+        "react-hooks/exhaustive-deps": "warn",
         "complexity": ["error", 30],
         "no-irregular-whitespace": 2,
         "no-unreachable": 2,

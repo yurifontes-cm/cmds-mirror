@@ -68,6 +68,12 @@ hr {
     margin-top: 2rem;
 }
 
+.doc-usage,
+.doc-install,
+.doc-changelog {
+    min-height: 100vh;
+}
+
 .doc-usage code,
 .doc-description code:not(.cmds-codeblock__code),
 .doc-longdesc__content code,

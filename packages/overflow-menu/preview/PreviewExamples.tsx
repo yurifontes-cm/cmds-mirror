@@ -49,6 +49,34 @@ const examples = [
         ),
     },
     {
+        name: 'Custom button',
+        category: 'Trigger',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu buttonSlot={<button>Hi</button>} id="yup">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        ),
+    },
+    {
+        name: 'Trigger with icon',
+        category: 'Trigger',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu buttonSlot={<button><SearchIcon /></button>} id="yup">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        ),
+    },
+    {
         name: 'Bottom viewport',
         category: 'Viewport',
         component: () => (

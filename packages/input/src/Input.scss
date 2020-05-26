@@ -115,18 +115,27 @@
 }
 
 /**
- * Character counter
+ * Below section:
+ *
+ * Description action slot and character counter
  */
 
-.cmds-input__hints {
+.cmds-input__below {
+    align-items: flex-start;
     display: flex;
     justify-content: space-between;
 }
 
+.cmds-input__below-actions {
+    align-items: center;
+    color: $cmds-input-below-actions-text-color;
+    display: flex;
+    font-size: rem($cmds-input-below-actions-font-size);
+    margin-left: rem($cmds-input-below-actions-left-spacing);
+    margin-top: rem($cmds-input-below-actions-top-spacing);
+}
+
 .cmds-input__counter {
-    color: $cmds-input-counter-text-color;
-    font-size: rem($cmds-input-counter-font-size);
     margin-left: rem($cmds-input-counter-left-spacing);
-    margin-top: rem($cmds-input-counter-top-spacing);
     white-space: nowrap;
 }

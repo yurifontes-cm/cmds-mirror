@@ -1,4 +1,4 @@
-import {mount, shallow, render} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import {Input} from './Input';
 import {Button} from '@cmds/button';
@@ -6,19 +6,19 @@ import {SearchIcon} from '@cmds/icon';
 
 describe('Input', () => {
     it('should render correctly', () => {
-        const wrapper = render(<Input id="yep" label="Standard input" />);
+        const {container} = render(<Input id="yep" label="Standard input" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should hide the label', () => {
-        const wrapper = mount(<Input hideLabel={true} id="bob" />);
+        const {container} = render(<Input hideLabel={true} id="bob" />);
 
-        expect(wrapper.find('.cmds-label.cmds-g-visuallyhidden').length).toEqual(1);
+        expect(container.querySelector('.cmds-label.cmds-g-visuallyhidden')).toBeTruthy();
     });
 
     it('should render an icon', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Input
                 id="icon-right"
                 placeholder="Search"
@@ -28,11 +28,11 @@ describe('Input', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-icon').length).toEqual(1);
+        expect(container.querySelector('.cmds-icon')).toBeTruthy();
     });
 
     it('should render an icon in a button', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Input
                 id="clickable-icon-right"
                 placeholder="Search"
@@ -46,11 +46,11 @@ describe('Input', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-button').length).toEqual(1);
+        expect(container.querySelector('.cmds-button')).toBeTruthy();
     });
 
     it('should render correct icon and wrapper position', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Input
                 id="clickable-icon-right"
                 placeholder="Search"
@@ -64,69 +64,54 @@ describe('Input', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-input-icon-wrapper--position-right').length).toEqual(1);
-        expect(wrapper.find('.cmds-input-icon--position-right').length).toEqual(1);
+        expect(container.querySelector('.cmds-input-icon-wrapper--position-right')).toBeTruthy();
+        expect(container.querySelector('.cmds-input-icon--position-right')).toBeTruthy();
     });
 
     it('should NOT render position classes if icon and iconPosition is not present', () => {
-        const wrapper = mount(<Input id="clickable-icon-right" placeholder="Search" label="Search campaign drafts" />);
+        const {container} = render(<Input id="clickable-icon-right" placeholder="Search" label="Search campaign drafts" />);
 
-        expect(wrapper.find('.cmds-input-icon-wrapper--position-left').length).toEqual(0);
-        expect(wrapper.find('.cmds-input-icon--position-left').length).toEqual(0);
+        expect(container.querySelector('.cmds-input-icon-wrapper--position-left')).toBeFalsy();
+        expect(container.querySelector('.cmds-input-icon--position-left')).toBeFalsy();
     });
 
     it('should NOT render position classes if icon is not present but iconPosition is', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Input id="clickable-icon-right" placeholder="Search" label="Search campaign drafts" iconPosition="right" />
         );
 
-        expect(wrapper.find('.cmds-input-icon-wrapper--position-right').length).toEqual(0);
-        expect(wrapper.find('.cmds-input-icon--position-right').length).toEqual(0);
+        expect(container.querySelector('.cmds-input-icon-wrapper--position-right')).toBeFalsy();
+        expect(container.querySelector('.cmds-input-icon--position-right')).toBeFalsy();
     });
 
     it('should set the max length', () => {
-        const wrapper = mount(<Input maxLength="20" id="yep" label="Standard input" />);
+        const {container} = render(<Input maxLength="20" id="yep" label="Standard input" />);
 
-        expect(wrapper.find('input').props().maxLength).toEqual('20');
+        expect(container.querySelector('input').getAttribute('maxLength')).toEqual('20');
     });
 
     it('should only show the error message if it is invalid', () => {
-        const invalidWrapper = mount(
+        const {container: invalidWrapper} = render(
             <Input id="yep" label="hint" placeholder="this is one" errorMessage="yep its an error" isInvalid={true} />
         );
 
-        const validWrapper = mount(<Input id="nope" label="hint" errorMessage="blobby blob blob" isInvalid={false} />);
+        const {container: validWrapper} = render(<Input id="nope" label="hint" errorMessage="blobby blob blob" isInvalid={false} />);
 
-        expect(validWrapper.find('.cmds-form-hint').length).toEqual(0);
+        expect(validWrapper.querySelector('.cmds-form-hint')).toBeFalsy();
 
-        expect(invalidWrapper.find('.cmds-form-hint').length).toEqual(1);
-        expect(invalidWrapper.find('.cmds-form-hint').text()).toEqual('yep its an error');
+        expect(invalidWrapper.querySelector('.cmds-form-hint')).toBeTruthy();
+        expect(invalidWrapper.querySelector('.cmds-form-hint').textContent).toContain('yep its an error');
     });
-
-    it('should render the required star', () => {
-        const wrapper = mount(
-            <Input id="nope" required={true} showRequiredStar={true} label="hint" errorMessage="blobby blob blob" />
-        );
-
-        const wrapperNoRequired = mount(
-            <Input id="nope" required={false} showRequiredStar={true} label="hint" errorMessage="blobby blob blob" />
-        );
-
-        expect(wrapper.find('.cmds-input-help-text--error').text()).toEqual('*');
-
-        expect(wrapperNoRequired.find('.cmds-input-help-text--error').length).toEqual(0);
-    });
-
     it('should render a description', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Input description="this is an input" id="yep" label="Place" placeholder="this is one" />
         );
 
-        expect(wrapper.find('.cmds-form-hint').text()).toEqual('this is an input');
+        expect(container.querySelector('.cmds-form-hint').textContent).toContain('this is an input');
     });
 
     it('should render the counter', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Input
                 description="this is an input"
                 id="yep"
@@ -137,6 +122,6 @@ describe('Input', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-input__counter').length).toEqual(1);
+        expect(container.querySelector('.cmds-input__counter')).toBeTruthy();
     });
 });

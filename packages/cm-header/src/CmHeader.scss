@@ -2,13 +2,20 @@
 @import 'components/tokens.scss';
 @import 'components/utilities.scss';
 
+$cmds-header-inactive-zindex-layer: 2;
+$cmds-header-active-zindex-layer: 10;
+
 .cmds-cm-header {
     background-color: $cm-brand-legacy-navigation-background;
     font-family: $cm-brand-font-family;
     font-size: $cm-brand-header-base-font-size;
     font-weight: 400;
     position: relative;
-    z-index: $cmds-g-layer-2;
+    z-index: $cmds-header-inactive-zindex-layer;
+}
+
+.cmds-cm-header.is-layer-active {
+    z-index: $cmds-header-active-zindex-layer;
 }
 
 .cmds-cm-header.cmds-header--theme-purple {

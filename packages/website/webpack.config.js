@@ -4,7 +4,6 @@ const webpack = require('webpack');
 const {getIfUtils} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
 const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
-const workboxPlugin = require('workbox-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const ResourceHintWebpackPlugin = require('resource-hints-webpack-plugin');
 const precss = require('precss');
@@ -12,8 +11,7 @@ const postcssImport = require('postcss-import');
 const postcssFunction = require('postcss-functions');
 const postcssVars = require('postcss-advanced-variables');
 const postcssRgba = require('postcss-hexrgba');
-
-const SW_NAME = 'sw_wb-cmds-website';
+const chalk = require('chalk');
 
 module.exports = function(env = 'dev') {
     const {ifProd} = getIfUtils(env);
@@ -116,7 +114,6 @@ module.exports = function(env = 'dev') {
                 collapseBooleanAttributes: true,
                 filename: 'index.html',
                 title: 'CMDS Website',
-                swFile: `${SW_NAME}.js`,
                 inject: true,
                 collapseInlineTagWhitespace: true,
                 collapseWhitespace: true,
@@ -146,32 +143,6 @@ module.exports = function(env = 'dev') {
             new MiniCssExtractPlugin({
                 filename: 'cmds-website.css',
             }),
-            new workboxPlugin.GenerateSW({
-                clientsClaim: true,
-                // include: [/\.html$/, /\.js$/],
-                runtimeCaching: [
-                    {
-                        handler: 'cacheFirst',
-                        urlPattern: /\.(?:png|jpg|jpeg|svg)$/,
-                        options: {
-                            expiration: {
-                                maxEntries: 60,
-                                maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
-                            },
-                            cacheName: 'cmds-images',
-                        },
-                    },
-                    {
-                        handler: 'cacheFirst',
-                        urlPattern: /vendors.+.js$/,
-                        options: {
-                            cacheName: 'cmds-vendors-cache',
-                        },
-                    },
-                ],
-                skipWaiting: true,
-                swDest: `${SW_NAME}.js`,
-            }),
         ],
 
         performance: {
@@ -191,7 +162,7 @@ module.exports = function(env = 'dev') {
                     test: /\.(t|j)sx?$/,
                     options: {
                         cacheDirectory: true,
-                    }
+                    },
                 },
                 {
                     test: /\.md$/,
@@ -207,9 +178,6 @@ module.exports = function(env = 'dev') {
                         MiniCssExtractPlugin.loader,
                         {
                             loader: 'css-loader',
-                            options: {
-                                minimize: true || {},
-                            },
                         },
                         {
                             loader: 'postcss-loader',
@@ -224,9 +192,17 @@ module.exports = function(env = 'dev') {
                                         postcssFunction({
                                             functions: {
                                                 rem(pixel) {
+                                                    if (isNaN(pixel)) {
+                                                        console.log(chalk.red('Error: Broken rem function call'));
+                                                        process.exit(1);
+                                                    }
                                                     return pixel / 16 + 'rem';
                                                 },
                                                 em(pixel) {
+                                                    if (isNaN(pixel)) {
+                                                        console.log(chalk.red('Error: Broken em function call'));
+                                                        process.exit(1);
+                                                    }
                                                     return pixel / 16 + 'em';
                                                 },
                                             },

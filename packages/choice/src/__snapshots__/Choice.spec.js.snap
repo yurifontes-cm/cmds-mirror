@@ -1,488 +1,333 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Choice should render a group of radio buttons 1`] = `
-<form>
-  <Choice
-    appearance="none"
-    disabled={false}
-    hideLabel={false}
-    id="songs_1"
-    isIndeterminate={false}
-    label="Island in the Sun 🌴"
-    name="songs"
-    type="radio"
-  >
+<div>
+  <form>
     <div
-      className="cmds-choice cmds-choice--none"
+      class="cmds-choice cmds-choice--none"
     >
       <div
-        className="cmds-choice__inner"
+        class="cmds-choice__inner"
       >
         <input
-          className="cmds-choice-input cmds-choice-input--radio qa-input-songs_1"
-          disabled={false}
+          class="cmds-choice-input cmds-choice-input--radio qa-input-songs_1"
           id="songs_1"
           name="songs"
           type="radio"
         />
         <div
-          className="cmds-choice-styled cmds-choice-styled--radio"
+          class="cmds-choice-styled cmds-choice-styled--radio"
         >
           <div
-            className="cmds-choice-styled__inner"
+            class="cmds-choice-styled__inner"
           />
         </div>
         <label
-          className="qa-choice-label-songs_1 cmds-choice-label cmds-g-break-word"
-          htmlFor="songs_1"
+          class="qa-choice-label-songs_1 cmds-choice-label cmds-g-break-word"
+          for="songs_1"
         >
           Island in the Sun 🌴
         </label>
       </div>
     </div>
-  </Choice>
-  <Choice
-    appearance="none"
-    disabled={false}
-    hideLabel={false}
-    id="songs_2"
-    isIndeterminate={false}
-    label="Video Killed the Radio Star 📼"
-    name="songs"
-    type="radio"
-  >
     <div
-      className="cmds-choice cmds-choice--none"
+      class="cmds-choice cmds-choice--none"
     >
       <div
-        className="cmds-choice__inner"
+        class="cmds-choice__inner"
       >
         <input
-          className="cmds-choice-input cmds-choice-input--radio qa-input-songs_2"
-          disabled={false}
+          class="cmds-choice-input cmds-choice-input--radio qa-input-songs_2"
           id="songs_2"
           name="songs"
           type="radio"
         />
         <div
-          className="cmds-choice-styled cmds-choice-styled--radio"
+          class="cmds-choice-styled cmds-choice-styled--radio"
         >
           <div
-            className="cmds-choice-styled__inner"
+            class="cmds-choice-styled__inner"
           />
         </div>
         <label
-          className="qa-choice-label-songs_2 cmds-choice-label cmds-g-break-word"
-          htmlFor="songs_2"
+          class="qa-choice-label-songs_2 cmds-choice-label cmds-g-break-word"
+          for="songs_2"
         >
           Video Killed the Radio Star 📼
         </label>
       </div>
     </div>
-  </Choice>
-  <Choice
-    appearance="none"
-    disabled={false}
-    hideLabel={false}
-    id="songs_3"
-    isIndeterminate={false}
-    label="Lightning Crashes 🌩"
-    name="songs"
-    type="radio"
-  >
     <div
-      className="cmds-choice cmds-choice--none"
+      class="cmds-choice cmds-choice--none"
     >
       <div
-        className="cmds-choice__inner"
+        class="cmds-choice__inner"
       >
         <input
-          className="cmds-choice-input cmds-choice-input--radio qa-input-songs_3"
-          disabled={false}
+          class="cmds-choice-input cmds-choice-input--radio qa-input-songs_3"
           id="songs_3"
           name="songs"
           type="radio"
         />
         <div
-          className="cmds-choice-styled cmds-choice-styled--radio"
+          class="cmds-choice-styled cmds-choice-styled--radio"
         >
           <div
-            className="cmds-choice-styled__inner"
+            class="cmds-choice-styled__inner"
           />
         </div>
         <label
-          className="qa-choice-label-songs_3 cmds-choice-label cmds-g-break-word"
-          htmlFor="songs_3"
+          class="qa-choice-label-songs_3 cmds-choice-label cmds-g-break-word"
+          for="songs_3"
         >
           Lightning Crashes 🌩
         </label>
       </div>
     </div>
-  </Choice>
-  <Choice
-    appearance="none"
-    disabled={false}
-    hideLabel={false}
-    id="songs_4"
-    isIndeterminate={false}
-    label="The Ballad of John and Yoko 🎶"
-    name="songs"
-    type="radio"
-  >
     <div
-      className="cmds-choice cmds-choice--none"
+      class="cmds-choice cmds-choice--none"
     >
       <div
-        className="cmds-choice__inner"
+        class="cmds-choice__inner"
       >
         <input
-          className="cmds-choice-input cmds-choice-input--radio qa-input-songs_4"
-          disabled={false}
+          class="cmds-choice-input cmds-choice-input--radio qa-input-songs_4"
           id="songs_4"
           name="songs"
           type="radio"
         />
         <div
-          className="cmds-choice-styled cmds-choice-styled--radio"
+          class="cmds-choice-styled cmds-choice-styled--radio"
         >
           <div
-            className="cmds-choice-styled__inner"
+            class="cmds-choice-styled__inner"
           />
         </div>
         <label
-          className="qa-choice-label-songs_4 cmds-choice-label cmds-g-break-word"
-          htmlFor="songs_4"
+          class="qa-choice-label-songs_4 cmds-choice-label cmds-g-break-word"
+          for="songs_4"
         >
           The Ballad of John and Yoko 🎶
         </label>
       </div>
     </div>
-  </Choice>
-</form>
+  </form>
+</div>
 `;
 
 exports[`ChoiceGroup should render 1`] = `
-<ChoiceGroup
-  id="test-1-tip"
->
+<div>
   <ul
-    className="cmds-choice-group-list"
+    class="cmds-choice-group-list"
   >
     <li>
       <div
-        className="cmds-choice cmds-choice--none"
+        class="cmds-choice cmds-choice--none"
       >
         <div
-          className="cmds-choice__inner"
+          class="cmds-choice__inner"
         >
           <input
-            checked={true}
-            className="cmds-choice-input"
+            class="cmds-choice-input cmds-choice-input--checkbox"
             id="test-1-tip"
-            key="test-1-tip"
-            onChange={[Function]}
             type="checkbox"
           />
           <div
-            className="is-indeterminate cmds-choice-styled cmds-choice-styled--checkbox"
+            class="is-indeterminate cmds-choice-styled cmds-choice-styled--checkbox"
           >
             <div
-              className="cmds-choice-styled__inner cmds-choice-styled-checkbox__inner"
+              class="cmds-choice-styled__inner cmds-choice-styled-checkbox__inner"
             />
           </div>
           <label
-            className="cmds-choice-label cmds-g-break-word"
-            htmlFor="test-1-tip"
+            class="cmds-choice-label cmds-g-break-word"
+            for="test-1-tip"
           />
         </div>
       </div>
       <ul
-        className="cmds-choice-group-child-list"
+        class="cmds-choice-group-child-list"
       >
-        <li
-          key="child1"
-        >
-          <Choice
-            appearance="none"
-            checked={true}
-            disabled={false}
-            hideLabel={false}
-            id="child1"
-            isIndeterminate={false}
-            label="food"
-            name="child1-list"
-            onChange={[Function]}
-            type="checkbox"
+        <li>
+          <div
+            class="cmds-choice cmds-choice--none"
           >
             <div
-              className="cmds-choice cmds-choice--none"
+              class="cmds-choice__inner"
             >
+              <input
+                checked=""
+                class="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
+                id="child1"
+                name="child1-list"
+                type="checkbox"
+              />
               <div
-                className="cmds-choice__inner"
+                class="cmds-choice-styled cmds-choice-styled--checkbox"
               >
-                <input
-                  checked={true}
-                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
-                  disabled={false}
-                  id="child1"
-                  name="child1-list"
-                  onChange={[Function]}
-                  type="checkbox"
-                />
                 <div
-                  className="cmds-choice-styled cmds-choice-styled--checkbox"
-                >
-                  <div
-                    className="cmds-choice-styled__inner"
-                  />
-                </div>
-                <label
-                  className="qa-choice-label-child1 cmds-choice-label cmds-g-break-word"
-                  htmlFor="child1"
-                >
-                  food
-                </label>
+                  class="cmds-choice-styled__inner"
+                />
               </div>
+              <label
+                class="qa-choice-label-child1 cmds-choice-label cmds-g-break-word"
+                for="child1"
+              >
+                food
+              </label>
             </div>
-          </Choice>
+          </div>
         </li>
-        <li
-          key="child2"
-        >
-          <Choice
-            appearance="none"
-            checked={true}
-            disabled={false}
-            hideLabel={false}
-            id="child2"
-            isIndeterminate={false}
-            label="drinks"
-            name="child2-list"
-            onChange={[Function]}
-            type="checkbox"
+        <li>
+          <div
+            class="cmds-choice cmds-choice--none"
           >
             <div
-              className="cmds-choice cmds-choice--none"
+              class="cmds-choice__inner"
             >
+              <input
+                checked=""
+                class="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
+                id="child2"
+                name="child2-list"
+                type="checkbox"
+              />
               <div
-                className="cmds-choice__inner"
+                class="cmds-choice-styled cmds-choice-styled--checkbox"
               >
-                <input
-                  checked={true}
-                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
-                  disabled={false}
-                  id="child2"
-                  name="child2-list"
-                  onChange={[Function]}
-                  type="checkbox"
-                />
                 <div
-                  className="cmds-choice-styled cmds-choice-styled--checkbox"
-                >
-                  <div
-                    className="cmds-choice-styled__inner"
-                  />
-                </div>
-                <label
-                  className="qa-choice-label-child2 cmds-choice-label cmds-g-break-word"
-                  htmlFor="child2"
-                >
-                  drinks
-                </label>
+                  class="cmds-choice-styled__inner"
+                />
               </div>
+              <label
+                class="qa-choice-label-child2 cmds-choice-label cmds-g-break-word"
+                for="child2"
+              >
+                drinks
+              </label>
             </div>
-          </Choice>
+          </div>
         </li>
-        <li
-          key="child3"
-        >
-          <Choice
-            appearance="none"
-            checked={false}
-            disabled={false}
-            hideLabel={false}
-            id="child3"
-            isIndeterminate={false}
-            label="dessert"
-            name="child3-list"
-            onChange={[Function]}
-            type="checkbox"
+        <li>
+          <div
+            class="cmds-choice cmds-choice--none"
           >
             <div
-              className="cmds-choice cmds-choice--none"
+              class="cmds-choice__inner"
             >
+              <input
+                class="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
+                id="child3"
+                name="child3-list"
+                type="checkbox"
+              />
               <div
-                className="cmds-choice__inner"
+                class="cmds-choice-styled cmds-choice-styled--checkbox"
               >
-                <input
-                  checked={false}
-                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
-                  disabled={false}
-                  id="child3"
-                  name="child3-list"
-                  onChange={[Function]}
-                  type="checkbox"
-                />
                 <div
-                  className="cmds-choice-styled cmds-choice-styled--checkbox"
-                >
-                  <div
-                    className="cmds-choice-styled__inner"
-                  />
-                </div>
-                <label
-                  className="qa-choice-label-child3 cmds-choice-label cmds-g-break-word"
-                  htmlFor="child3"
-                >
-                  dessert
-                </label>
+                  class="cmds-choice-styled__inner"
+                />
               </div>
+              <label
+                class="qa-choice-label-child3 cmds-choice-label cmds-g-break-word"
+                for="child3"
+              >
+                dessert
+              </label>
             </div>
-          </Choice>
+          </div>
         </li>
-        <li
-          key="child4"
-        >
-          <Choice
-            appearance="none"
-            checked={true}
-            disabled={false}
-            hideLabel={false}
-            id="child4"
-            isIndeterminate={false}
-            label="food"
-            name="child4-list"
-            onChange={[Function]}
-            type="checkbox"
+        <li>
+          <div
+            class="cmds-choice cmds-choice--none"
           >
             <div
-              className="cmds-choice cmds-choice--none"
+              class="cmds-choice__inner"
             >
+              <input
+                checked=""
+                class="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
+                id="child4"
+                name="child4-list"
+                type="checkbox"
+              />
               <div
-                className="cmds-choice__inner"
+                class="cmds-choice-styled cmds-choice-styled--checkbox"
               >
-                <input
-                  checked={true}
-                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
-                  disabled={false}
-                  id="child4"
-                  name="child4-list"
-                  onChange={[Function]}
-                  type="checkbox"
-                />
                 <div
-                  className="cmds-choice-styled cmds-choice-styled--checkbox"
-                >
-                  <div
-                    className="cmds-choice-styled__inner"
-                  />
-                </div>
-                <label
-                  className="qa-choice-label-child4 cmds-choice-label cmds-g-break-word"
-                  htmlFor="child4"
-                >
-                  food
-                </label>
+                  class="cmds-choice-styled__inner"
+                />
               </div>
+              <label
+                class="qa-choice-label-child4 cmds-choice-label cmds-g-break-word"
+                for="child4"
+              >
+                food
+              </label>
             </div>
-          </Choice>
+          </div>
         </li>
-        <li
-          key="child5"
-        >
-          <Choice
-            appearance="none"
-            checked={true}
-            disabled={false}
-            hideLabel={false}
-            id="child5"
-            isIndeterminate={false}
-            label="drinks"
-            name="child5-list"
-            onChange={[Function]}
-            type="checkbox"
+        <li>
+          <div
+            class="cmds-choice cmds-choice--none"
           >
             <div
-              className="cmds-choice cmds-choice--none"
+              class="cmds-choice__inner"
             >
+              <input
+                checked=""
+                class="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
+                id="child5"
+                name="child5-list"
+                type="checkbox"
+              />
               <div
-                className="cmds-choice__inner"
+                class="cmds-choice-styled cmds-choice-styled--checkbox"
               >
-                <input
-                  checked={true}
-                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
-                  disabled={false}
-                  id="child5"
-                  name="child5-list"
-                  onChange={[Function]}
-                  type="checkbox"
-                />
                 <div
-                  className="cmds-choice-styled cmds-choice-styled--checkbox"
-                >
-                  <div
-                    className="cmds-choice-styled__inner"
-                  />
-                </div>
-                <label
-                  className="qa-choice-label-child5 cmds-choice-label cmds-g-break-word"
-                  htmlFor="child5"
-                >
-                  drinks
-                </label>
+                  class="cmds-choice-styled__inner"
+                />
               </div>
+              <label
+                class="qa-choice-label-child5 cmds-choice-label cmds-g-break-word"
+                for="child5"
+              >
+                drinks
+              </label>
             </div>
-          </Choice>
+          </div>
         </li>
-        <li
-          key="child6"
-        >
-          <Choice
-            appearance="none"
-            checked={false}
-            disabled={false}
-            hideLabel={false}
-            id="child6"
-            isIndeterminate={false}
-            label="dessert"
-            name="child6-list"
-            onChange={[Function]}
-            type="checkbox"
+        <li>
+          <div
+            class="cmds-choice cmds-choice--none"
           >
             <div
-              className="cmds-choice cmds-choice--none"
+              class="cmds-choice__inner"
             >
+              <input
+                class="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
+                id="child6"
+                name="child6-list"
+                type="checkbox"
+              />
               <div
-                className="cmds-choice__inner"
+                class="cmds-choice-styled cmds-choice-styled--checkbox"
               >
-                <input
-                  checked={false}
-                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
-                  disabled={false}
-                  id="child6"
-                  name="child6-list"
-                  onChange={[Function]}
-                  type="checkbox"
-                />
                 <div
-                  className="cmds-choice-styled cmds-choice-styled--checkbox"
-                >
-                  <div
-                    className="cmds-choice-styled__inner"
-                  />
-                </div>
-                <label
-                  className="qa-choice-label-child6 cmds-choice-label cmds-g-break-word"
-                  htmlFor="child6"
-                >
-                  dessert
-                </label>
+                  class="cmds-choice-styled__inner"
+                />
               </div>
+              <label
+                class="qa-choice-label-child6 cmds-choice-label cmds-g-break-word"
+                for="child6"
+              >
+                dessert
+              </label>
             </div>
-          </Choice>
+          </div>
         </li>
       </ul>
     </li>
   </ul>
-</ChoiceGroup>
+</div>
 `;

@@ -1,6 +1,15 @@
+#### 11.0.0 (20 May 2020)
+- Remove: `showRequiredStar` and `errorBlock` props as these are now deprecated.
+
+#### 10.1.0 (18 May 2020)
+-   Add: `descriptionAction` to supply an action alongside the description, to the right of the Input.
+
+#### 10.0.0 (12 May 2020)
+-   Change: Update FormHint dependency.
+
 #### 9.3.0 (28 Apr 2020)
 
--   Add: Add the couter
+-   Add: Add character counter.
 
 #### 9.2.2 (26 Mar 2020)
 

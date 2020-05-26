@@ -1,0 +1,211 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Navigation should render direct correctly 1`] = `
+<div>
+  <nav
+    aria-label="Main navigation"
+  >
+    <ul
+      class="cmds-header__site-navigation"
+      id="main-nav"
+    >
+      <li>
+        <a
+          aria-label="home"
+          class="cmds-header__direct-logo"
+          href="/"
+          rel="home"
+        >
+          <svg
+            class="cmds-header__direct-logo-svg"
+            height="14"
+            viewBox="0 0 22 14"
+            width="22"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g
+              fill="currentColor"
+              fill-rule="evenodd"
+            >
+              <path
+                d="M21.77.344c-.264-.355-.783-.442-1.16-.193L.157 13.64c.15.2.4.334.682.333h20.248c.46 0 .834-.35.834-.785V.782c-.003-.152-.052-.304-.15-.438M1.32.15C.942-.097.423-.01.158.344.058.477.01.63.008.78v12.43L9.745 5.7 1.32.15"
+              />
+            </g>
+          </svg>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Overview is-active"
+          href="/"
+          title="Overview"
+        >
+          <span>
+            Overview
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Campaigns"
+          href="/campaigns/"
+          title="Campaigns"
+        >
+          <span>
+            Campaigns
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Automation"
+          href="/automation/"
+          title="Automation"
+        >
+          <span>
+            Automation
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Transactional"
+          href="/triggered/campaigns/"
+          title="Transactional"
+        >
+          <span>
+            Transactional
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Lists & subscribers"
+          href="/subscribers/"
+          title="Lists & subscribers"
+        >
+          <span>
+            Lists & subscribers
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Insights"
+          href="/insights/"
+          title="Insights"
+        >
+          <span>
+            Insights
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-App store"
+          href="/integrations/"
+          title="App store"
+        >
+          <span>
+            App store
+          </span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+`;
+
+exports[`Navigation should render permissions correctly 1`] = `
+<div>
+  <nav
+    aria-label="Main navigation"
+  >
+    <ul
+      class="cmds-header__site-navigation"
+      id="main-nav"
+    >
+      <li>
+        <a
+          aria-label="home"
+          class="cmds-header__direct-logo"
+          href="/"
+          rel="home"
+        >
+          <svg
+            class="cmds-header__direct-logo-svg"
+            height="14"
+            viewBox="0 0 22 14"
+            width="22"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g
+              fill="currentColor"
+              fill-rule="evenodd"
+            >
+              <path
+                d="M21.77.344c-.264-.355-.783-.442-1.16-.193L.157 13.64c.15.2.4.334.682.333h20.248c.46 0 .834-.35.834-.785V.782c-.003-.152-.052-.304-.15-.438M1.32.15C.942-.097.423-.01.158.344.058.477.01.63.008.78v12.43L9.745 5.7 1.32.15"
+              />
+            </g>
+          </svg>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Campaigns"
+          href="/campaigns/"
+          title="Campaigns"
+        >
+          <span>
+            Campaigns
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Automation"
+          href="/automation/"
+          title="Automation"
+        >
+          <span>
+            Automation
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Lists & subscribers"
+          href="/subscribers/"
+          title="Lists & subscribers"
+        >
+          <span>
+            Lists & subscribers
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Insights"
+          href="/insights/"
+          title="Insights"
+        >
+          <span>
+            Insights
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-App store"
+          href="/integrations/"
+          title="App store"
+        >
+          <span>
+            App store
+          </span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+`;

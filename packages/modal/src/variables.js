@@ -104,7 +104,7 @@ const variables = [
 		displayProperty: 'padding',
 	},
 	{
-		'id': '$cmds-modal-size-large-inner-bottom-spacing',
+		'id': '$cmds-modal-size-large-inner-vertical-spacing',
 		'value': '$cmds-g-space-base',
 		category: categories.spacing,
         displayProperty: 'padding',
@@ -135,7 +135,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-modal-size-large-header-bottom-spacing',
-		'value': '$cmds-g-space-large',
+		'value': '$cmds-g-space-base',
 		category: categories.spacing,
         displayProperty: 'padding',
 	},
@@ -154,12 +154,6 @@ const variables = [
 	{
 		'id': '$cmds-modal-size-large-footer',
 		'value': '$cmds-g-space-base',
-		category: categories.spacing,
-        displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-modal-structured-header-top-spacing',
-		'value': '$cmds-g-space-large',
 		category: categories.spacing,
         displayProperty: 'padding',
 	},

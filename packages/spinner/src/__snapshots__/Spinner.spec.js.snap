@@ -1,73 +1,81 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Spinner render correctly 1`] = `
-<div
-  className="cmds-spinner cmds-spinner--small"
->
+<div>
   <div
-    aria-live="polite"
-    className="cmds-g-visuallyhidden"
-    role="status"
+    class="cmds-spinner cmds-spinner--small"
   >
-    Loading, please wait
+    <div
+      aria-live="polite"
+      class="cmds-g-visuallyhidden"
+      role="status"
+    >
+      Loading, please wait
+    </div>
+    <div
+      aria-hidden="true"
+      class="cmds-spinner__indicator"
+    />
   </div>
-  <div
-    aria-hidden={true}
-    className="cmds-spinner__indicator"
-  />
 </div>
 `;
 
 exports[`Spinner should accept center alignment 1`] = `
-<div
-  className="cmds-spinner cmds-spinner--large"
->
+<div>
   <div
-    aria-live="polite"
-    className="cmds-g-visuallyhidden"
-    role="status"
+    class="cmds-spinner cmds-spinner--large"
   >
-    Loading, please wait
+    <div
+      aria-live="polite"
+      class="cmds-g-visuallyhidden"
+      role="status"
+    >
+      Loading, please wait
+    </div>
+    <div
+      aria-hidden="true"
+      class="cmds-spinner__indicator"
+    />
   </div>
-  <div
-    aria-hidden={true}
-    className="cmds-spinner__indicator"
-  />
 </div>
 `;
 
 exports[`Spinner should render size large 1`] = `
-<div
-  className="cmds-spinner cmds-spinner--large"
->
+<div>
   <div
-    aria-live="polite"
-    className="cmds-g-visuallyhidden"
-    role="status"
+    class="cmds-spinner cmds-spinner--large"
   >
-    Loading, please wait
+    <div
+      aria-live="polite"
+      class="cmds-g-visuallyhidden"
+      role="status"
+    >
+      Loading, please wait
+    </div>
+    <div
+      aria-hidden="true"
+      class="cmds-spinner__indicator"
+    />
   </div>
-  <div
-    aria-hidden={true}
-    className="cmds-spinner__indicator"
-  />
 </div>
 `;
 
 exports[`Spinner should render size small 1`] = `
-<div
-  className="cmds-spinner cmds-spinner--small"
->
+<div>
   <div
-    aria-live="polite"
-    className="cmds-g-visuallyhidden"
-    role="status"
+    class="cmds-spinner cmds-spinner--small"
   >
-    Loading, please wait
+    <div
+      aria-live="polite"
+      class="cmds-g-visuallyhidden"
+      role="status"
+    >
+      Loading, please wait
+    </div>
+    <div
+      aria-hidden="true"
+      class="cmds-spinner__indicator"
+    />
   </div>
-  <div
-    aria-hidden={true}
-    className="cmds-spinner__indicator"
-  />
 </div>
 `;

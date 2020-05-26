@@ -1,14 +1,15 @@
-import {mount, shallow, render} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Typeahead} from './Typeahead';
 
 describe('Typeahead', () => {
     it('should render the correct qa hook', () => {
-        const wrapper = render(
+        const {container} = render(
             <div>
                 <Typeahead
                     id="testing"
-                    data={[
+                    options={[
                         {value: 'ryan', label: 'Ryan'},
                         {value: 'chris', label: 'Chris'},
                         {value: 'georgie', label: 'Georgie'},
@@ -21,14 +22,14 @@ describe('Typeahead', () => {
             </div>
         );
 
-        expect(wrapper.find('.qa-typeahead-testing').length).toEqual(1);
+        expect(container.querySelectorAll('.qa-typeahead-testing').length).toEqual(1);
     });
 
     it('should only show the error message if it is invalid', () => {
-        const wrapper = render(
+        const {container} = render(
             <Typeahead
                 id="error"
-                data={[
+                options={[
                     {value: 'ryan', label: 'Ryan'},
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
@@ -39,29 +40,29 @@ describe('Typeahead', () => {
             />
         );
 
-        expect(wrapper.find('.qa-form-hint-error-hint').length).toEqual(1);
+        expect(container.querySelectorAll('.qa-form-hint-error-hint').length).toEqual(1);
     });
 
     it('should show the creatable modifier', () => {
-        const wrapper = render(
+        const {container} = render(
             <Typeahead
-                data={[
+                options={[
                     {value: 'ryan', label: 'Ryan'},
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
                 ]}
-                isCreatable={true}
+                isCreateable={true}
             />
         );
 
-        expect(wrapper.find('.cmds-typeahead--creatable').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-typeahead--creatable').length).toEqual(1);
     });
 
     it('should have connectRight functionality', () => {
-        const wrapper = render(
+        const {container} = render(
             <Typeahead
                 id="error"
-                data={[
+                options={[
                     {value: 'ryan', label: 'Ryan'},
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
@@ -73,6 +74,6 @@ describe('Typeahead', () => {
             />
         );
 
-        expect(wrapper.find('.qa-wat').length).toEqual(1);
+        expect(container.querySelectorAll('.qa-wat').length).toEqual(1);
     });
 });

@@ -37,6 +37,7 @@ import {CmHeaderExamples} from './CmHeaderExamples';
 import {CardLayoutExamples} from './CardLayoutExamples';
 import {DatepickerExamples} from './DatepickerExamples';
 import {StatusBarExamples} from './StatusBarExamples';
+import {FormLabelExamples} from './FormLabelExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -57,6 +58,7 @@ export const exampleRegister = {
     DropMenu: DropMenuExamples,
     EditInline: EditInlineExamples,
     FormHint: FormHintExamples,
+    FormLabel: FormLabelExamples,
     Icon: IconExamples,
     Input: InputExamples,
     Lozenge: LozengeExamples,

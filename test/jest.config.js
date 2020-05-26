@@ -2,8 +2,8 @@ const cwd = process.cwd();
 
 module.exports = {
     rootDir: cwd,
-    testURL: 'http://localhost',
-    testEnvironment: 'jsdom',
+    verbose: true,
+    // testEnvironment: 'jsdom',
     globals: {
         window: true,
         page: true,
@@ -25,6 +25,8 @@ module.exports = {
     },
     testResultsProcessor: 'jest-teamcity-reporter',
     transformIgnorePatterns: ['/.+/.+/node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
-    setupTestFrameworkScriptFile: '../../test/testSetup.js',
-    snapshotSerializers: ['enzyme-to-json/serializer']
+    setupFilesAfterEnv: ['../../test/rtl.testSetup.js'],
+
+    // setupFilesAfterEnv: ['./rtl.testSetup.js'], // react test lib
+
 };

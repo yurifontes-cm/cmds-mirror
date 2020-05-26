@@ -11,6 +11,8 @@ import {Toggle} from '@cmds/toggle';
 import {Typeahead} from '@cmds/typeahead';
 import {ColorPicker, ColorPickerDemo} from '@cmds/colorpicker';
 import {Datepicker} from '@cmds/datepicker';
+import {FormLabel} from '@cmds/form-label';
+import {StatusBar} from '@cmds/status-bar';
 
 // structure
 import {Box} from '@cmds/box';
@@ -57,6 +59,18 @@ interface ComponentThumbnailMap {
 }
 
 export const componentThumbnails: ComponentThumbnailMap = {
+    FormLabel: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <FormLabel type="single" htmlFor="single-id">
+                This is label
+            </FormLabel>
+        </ComponentThumbnail>
+    ),
+    StatusBar: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <StatusBar level={1} />
+        </ComponentThumbnail>
+    ),
     Input: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
             <Input label="Your name" id="preview" />
@@ -75,9 +89,13 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Button: (href) => (
         <ComponentThumbnail href={href} scale="0.8">
             <div className="cmds-g-layout-grouping" style={{'justify-content': 'center'}}>
-                <Button appearance="primary">Button</Button>
+                <Button id="wat" appearance="primary">
+                    Button
+                </Button>
 
-                <Button appearance="link">Cancel</Button>
+                <Button id="cancel" appearance="link">
+                    Cancel
+                </Button>
             </div>
         </ComponentThumbnail>
     ),

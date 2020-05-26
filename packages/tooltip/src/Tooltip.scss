@@ -75,7 +75,6 @@
     width: 100%;
 }
 
-
 /**
  * An area that covers up the part of the tooltip arrow that should not be visible.
  */
@@ -87,7 +86,6 @@
     transform: translateY(-50%);
     width: rem($cmds-tooltip-arrow-height); // inverted
 }
-
 
 /**
  * Position of tooltip.
@@ -221,7 +219,6 @@
 .cmds-tooltip[class*='top-'] .cmds-tooltip__arrow::after {
     top: rem(-3);
 }
-
 
 /**
  * Show tooltip on hover.

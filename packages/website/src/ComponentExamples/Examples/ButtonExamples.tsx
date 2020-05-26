@@ -60,6 +60,7 @@ const ButtonExamplePreview = ({componentProps}: ComponentProps) => {
         <Button
             id="button-example-config-preview"
             {...componentProps}
+            isIconOnly={isIconButton}
         >
             {isIconButton && <CloseCircleIcon size="32" />}
             {hasIcon && <AddIcon size="16" />}

@@ -1488,6 +1488,33 @@ const appearanceStructured = () => (
                             <p>sweet talkin’ lover</p>
                             <h3 className="cmds-title">hold on</h3>
                             <p>it’s so sad if that’s the way it’s over</p>
+                            <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                            <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                            <p>You got me runnin’</p>
+                            <h3 className="cmds-title">run run</h3>
+                            <p>you got me searchin’, hold on</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>sweet talkin’ lover</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>it’s so sad if that’s the way it’s over</p>
+                            <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                            <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                            <p>You got me runnin’</p>
+                            <h3 className="cmds-title">run run</h3>
+                            <p>you got me searchin’, hold on</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>sweet talkin’ lover</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>it’s so sad if that’s the way it’s over</p>
+                            <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                            <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                            <p>You got me runnin’</p>
+                            <h3 className="cmds-title">run run</h3>
+                            <p>you got me searchin’, hold on</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>sweet talkin’ lover</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>it’s so sad if that’s the way it’s over</p>
                         </Modal>
                     )}
                 </div>
@@ -1537,7 +1564,7 @@ const appearanceStructuredCustom = () => (
     <React.Fragment>
         <Spacing bottom="large">
             <Banner>
-                This modal has a header and footer. The content has custom styles (a max height, min height, <code>overflow-y: auto</code> and padding on the sides).
+                This modal has a header and footer. The content has custom styles (padding on the top and sides of the content area) and the width is a custom <code>820</code>.
             </Banner>
         </Spacing>
         <ModalContainer>
@@ -1551,14 +1578,11 @@ const appearanceStructuredCustom = () => (
                             heading="🛑 slow down!"
                             id="structured-modal"
                             onClose={onClose}
-                            width={666}
+                            width={820}
                             autoFocusLock={false}
                         >
                             <div style={{
-                                maxHeight: '600px',
-                                minHeight: '300px',
-                                overflowY: 'auto',
-                                padding: '0 3rem',
+                                padding: '1.5rem 3rem',
                             }}>
                                 <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
                                 <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>

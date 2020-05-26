@@ -91,7 +91,9 @@ const Content = ({data}) => {
         const targetId = document.querySelector(`#tab-name-${topic}`);
 
         if (targetId) {
-            targetId.scrollIntoView(true);
+            window.setTimeout(() => {
+                targetId.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'});
+            }, 0);
         }
     }, []);
 

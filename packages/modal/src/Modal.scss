@@ -145,7 +145,8 @@
         font-size: rem($cmds-g-font-size-small);
         text-decoration: underline;
 
-        &:hover {
+        &:hover,
+        &:focus {
             text-decoration: none;
         }
     }
@@ -163,10 +164,10 @@
 /* =Large modal
 ----------------------------------------------------------------------------- */
 .cmds-modal--size-large {
-
     /**
      * 1. Width maximum needs to be here, due to the existence of ReactClickOutside as a wrapper.
      * 2. This class needs to control the structure of contents of the large modal, as well as the padding.
+     * 3. Offset for the vertical inner padding for when there is no header present.
      */
 
     .cmds-modal__inner {
@@ -174,13 +175,15 @@
         width: calc(100% - 20px) !important; // to override the inline style
     }
 
-    .cmds-modal__inner-padding { // [2]
+    .cmds-modal__inner-padding {
+        // [2]
         display: flex;
         flex-direction: column;
         height: calc(100vh - 100px);
         margin-left: 0;
         margin-right: 0;
-        padding-bottom: rem($cmds-modal-size-large-inner-bottom-spacing); // [2]
+        padding-bottom: rem($cmds-modal-size-large-inner-vertical-spacing); // [2]
+        padding-top: rem($cmds-modal-size-large-inner-vertical-spacing); // [2]
         top: rem($cmds-modal-size-large-inner-top-offset);
 
         // For height
@@ -197,13 +200,17 @@
     }
 
     .cmds-modal__heading {
-        line-height: 1;
+        line-height: 1.5;
     }
 
     .cmds-modal__content {
         border-bottom: 1px solid $cmds-modal-size-large-border-color;
         flex-grow: 1;
         padding-bottom: rem($cmds-modal-size-large-content-bottom-spacing);
+    }
+
+    .cmds-modal__content:first-child {
+        padding-top: rem($cmds-modal-size-large-inner-vertical-spacing); // [3]
     }
 
     .cmds-modal__header + .cmds-modal__content {
@@ -221,10 +228,16 @@
  * This modal appearance is characterised by a structured footer. A `heading` can be applied, but the content has
  * no styling or contraints so the implementer can treat this area like a blank slate. This appearance does copy
  * a couple of things from the large sized modal.
+ *
+ * 1. Reasonable maximum height value based on the height of the viewport, so that the modal’s total height does
+ *    not exceed the height of the viewport, but the content remains scrollable. This supports the minimum
+ *    viewport resolution of 1280 by 720.
  */
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__header {
-    padding-top: rem($cmds-modal-structured-header-top-spacing);
+    border-bottom: 1px solid $cmds-modal-size-large-border-color;
+    padding-bottom: rem($cmds-modal-structured-vertical-spacing);
+    padding-top: rem($cmds-modal-structured-vertical-spacing);
 }
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__inner-padding {
@@ -233,6 +246,7 @@
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__content {
     flex-grow: 1;
+    max-height: calc(66vh - 150px); // [1]
     padding: 0;
 }
 

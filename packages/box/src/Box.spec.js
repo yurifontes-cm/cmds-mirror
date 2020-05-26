@@ -1,87 +1,83 @@
-import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Box} from './Box';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 
-/**
- * TESTS
- * it should render its children
- * it should render the dark appearance
- * it should render the light apperaance by default
- */
+
 describe('Box', () => {
     it('should render', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Box>
                 <p>Campaign Monitor</p>
             </Box>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toBeTruthy();
     });
 
     it('should render its children', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Box>
                 <p className="qa-box-test">Campaign Monitor</p>
             </Box>
         );
 
-        expect(wrapper.find('.qa-box-test').length).toEqual(1);
+        expect(container.textContent).toContain('Campaign Monitor');
 
     });
 
     it('should render with the dark appearance', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Box appearance="dark">
                 <p>Campaign Monitor</p>
             </Box>
         );
 
-        expect(wrapper.find('.cmds-box--dark').length).toEqual(1);
+        expect(container.querySelector('.cmds-box--dark')).toBeTruthy();
     });
 
     it('should render with the light appearance', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Box appearance="light">
                 <p>Campaign Monitor</p>
             </Box>
         );
 
-        expect(wrapper.find('.cmds-box--light').length).toEqual(1);
+        expect(container.querySelector('.cmds-box--light')).toBeTruthy();
     });
 
     it('should default to the light appearance', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Box>
                 <p>Campaign Monitor</p>
             </Box>
         );
 
-        expect(wrapper.find('.cmds-box--light').length).toEqual(1);
+        expect(container.querySelector('.cmds-box--light')).toBeTruthy();
     });
 
     it('should not render an appearance we have not defined', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Box appearance="clown">
                 <p>Campaign Monitor</p>
             </Box>
         );
 
-        expect(wrapper.find('.cmds-box--clown').length).toEqual(0);
+        expect(container.querySelector('.cmds-box--clown')).toBeFalsy();
     });
 
     it('should render a close button when `onClose` is defined', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Box onClose={() => {}}>
                 <p>Campaign Monitor</p>
             </Box>
         );
 
-        expect(wrapper.find('.cmds-box__close').length).toEqual(1);
+        expect(container.querySelector('.cmds-box__close')).toBeTruthy();
     });
 
     it('should render correct spacing', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Box
                 topSpacing="large"
                 rightSpacing="small"
@@ -92,9 +88,9 @@ describe('Box', () => {
             </Box>
         );
 
-        expect(wrapper.find('.cmds-box--spacing-top-large').length).toEqual(1);
-        expect(wrapper.find('.cmds-box--spacing-right-small').length).toEqual(1);
-        expect(wrapper.find('.cmds-box--spacing-bottom-tiny').length).toEqual(1);
-        expect(wrapper.find('.cmds-box--spacing-left-x-large').length).toEqual(1);
+        expect(container.querySelector('.cmds-box--spacing-top-large')).toBeTruthy();
+        expect(container.querySelector('.cmds-box--spacing-right-small')).toBeTruthy();
+        expect(container.querySelector('.cmds-box--spacing-bottom-tiny')).toBeTruthy();
+        expect(container.querySelector('.cmds-box--spacing-left-x-large')).toBeTruthy();
     });
 });

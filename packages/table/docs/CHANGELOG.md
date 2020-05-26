@@ -1,3 +1,17 @@
+#### 10.0.0 (18 May 2020)
+* Add: `isMenuVisible` prop
+* Remove: the ability to use `isSticky` on a standard table with no appearance
+
+#### 9.2.3 (8 May 2020)
+* Fix: Padding bug in sticky header that was accidentally introduced in 9.2.1.
+
+#### 9.2.2 (7 May 2020)
+* Fix: CSS specificity to combat inheritance issue for table row checkbox.
+* Fix: Remove box shadow override for table row checkbox to allow inheritance of focus state from peer dependency.
+
+#### 9.2.1 (1 May 2020)
+* Fix: Typo in padding variable.
+
 #### 9.2.0 (24 Apr 2020)
 * Add: Apply compact density to selectable and favoritable table types.
 

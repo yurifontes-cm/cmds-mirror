@@ -41,7 +41,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.2.14",
+    "@cmds/css-internal": "^5.2.16",
     "cross-env": "^7.0.2",
     "prop-types": "^15.7.2"
   },
@@ -50,6 +50,6 @@
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.9"
+    "@cm-utils/react-preview-app": "^3.3.11"
   }
 }

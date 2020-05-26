@@ -50,10 +50,10 @@
     "@cm-utils/rgb-to-hex": "^3.2.0",
     "@cm-utils/rgb-to-hsv": "^3.2.0",
     "@cm-utils/rgb-to-string": "^3.2.0",
-    "@cmds/css-internal": "^5.2.14"
+    "@cmds/css-internal": "^5.2.16"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.9",
+    "@cm-utils/react-preview-app": "^3.3.11",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {

@@ -1,45 +1,69 @@
+#### 8.0.0 (20 May 2020)
+- Remove: `errorblock` and `showRequiredStar` as these props are deprecated
+
+#### 7.0.0 (12 May 2020)
+-   Change: Update FormHint dependency.
+
+#### 6.4.0 (29 Apr 2020)
+
+-   Add: Add the couter
+
 #### 6.3.0 (24 Apr 2020)
 * Change: Update `description` to be ReactNode type.
 
+
 #### 6.2.0 (10 Mar 2020)
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
+-   Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 6.1.2 (4 Dec 2019)
-* Fix: Align `box-shadow` style with other form elements.
-* Fix: Apply transition to shadow.
-* Fix: Required star color.
+
+-   Fix: Align `box-shadow` style with other form elements.
+-   Fix: Apply transition to shadow.
+-   Fix: Required star color.
 
 #### 6.1.0 (20 Nov 2019)
-* Add: resize prop to set resize values of the textarea
+
+-   Add: resize prop to set resize values of the textarea
 
 #### 6.0.0 (18 Nov 2019)
-* Change: Remove `className` prop.
+
+-   Change: Remove `className` prop.
 
 #### 5.0.0 (21 Aug 2019)
-* Change: Update font size to match that of Input component.
+
+-   Change: Update font size to match that of Input component.
 
 #### 4.0.3 (11 Jun 2019)
-* Fix: Error state and focused error state.
+
+-   Fix: Error state and focused error state.
 
 #### 4.0.2 (5 Jun 2019)
-* Add: External dependency for `form-hint`.
+
+-   Add: External dependency for `form-hint`.
 
 #### 4.0.0 (18 Jan 2019)
-* Change: Rewrite component in Typescript with Type definitions.
+
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 3.1.0 (12 Dec 2018)
-* Update: `id` property to be required.
+
+-   Update: `id` property to be required.
 
 #### 3.0.0
-* Change: extract CMDS dependencies as peerDependency to prevent CSS overlap
+
+-   Change: extract CMDS dependencies as peerDependency to prevent CSS overlap
 
 #### 2.0.0
-* Change: move props extension to before controlled props to prevent sledgehammering
-* Add: qa hook by default
-* Change: move className extension to the top level
+
+-   Change: move props extension to before controlled props to prevent sledgehammering
+-   Add: qa hook by default
+-   Change: move className extension to the top level
 
 #### 1.0.2 (10 May 2018)
-* Update dependencies.
+
+-   Update dependencies.
 
 #### 1.0.0 (23 April 2018)
-* 🎉 Initial Release
+
+-   🎉 Initial Release

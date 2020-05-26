@@ -36,7 +36,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-statistic-value-font-size',
-		'value': '$cmds-g-font-size-large + 2',
+		'value': '$cmds-g-font-size-large',
 		category: categories.type,
 		displayProperty: 'font-size',
 	},

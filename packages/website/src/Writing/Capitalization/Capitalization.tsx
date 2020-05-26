@@ -3,6 +3,7 @@ import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
+import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
 
 class Capitalization extends PureComponent {
@@ -54,11 +55,13 @@ class Capitalization extends PureComponent {
                         </li>
                     </ul>
 
-                    <Banner appearance="info"
-                        className="cmds-spacing--outer-3x-large cmds-spacing--inner-large">
-                        Certain UI elements may use all caps for the sake of readability.
-                        This is controlled by the CMDS element style, and copy should still be written in sentence case.
-                    </Banner>
+                    <Spacing below="medium">
+                        <Banner appearance="info"
+                            className="cmds-spacing--outer-3x-large cmds-spacing--inner-large">
+                            Certain UI elements may use all caps for the sake of readability.
+                            This is controlled by the CMDS element style, and copy should still be written in sentence case.
+                        </Banner>
+                    </Spacing>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>

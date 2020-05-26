@@ -6,14 +6,14 @@ import './Textarea.scss';
 
 interface Props {
     description?: React.ReactNode | React.ReactNode[];
-    errorBlock: boolean;
     errorMessage?: string;
     hideLabel: boolean;
     id: string;
+    isCounterVisible?: boolean;
     isFocused: boolean;
     isInvalid: boolean;
     label: string;
-    showRequiredStar: boolean;
+    maxLength?: number;
     required: boolean;
     resize?: 'none' | 'horizontal' | 'vertical';
     qaOverride?: string;
@@ -34,10 +34,6 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          */
         description: PropTypes.node,
         /**
-         * Sets the form hint to be a block or be positioned absolutely
-         */
-        errorBlock: PropTypes.bool,
-        /**
          * Sets the error message, dependant on isInvalid.
          */
         errorMessage: PropTypes.string,
@@ -49,6 +45,10 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          * A unique identifier for the component
          */
         id: PropTypes.string.isRequired,
+        /**
+         * Display the character counter
+         */
+        isCounterVisible: PropTypes.bool,
         /**
          * Allows the textarea to become focused.
          */
@@ -62,9 +62,9 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          */
         label: PropTypes.string.isRequired,
         /**
-         * Shows a required star next to the label.
+         * Specifies the maximum number of characters allowed in the textarea
          */
-        showRequiredStar: PropTypes.bool,
+        maxLength: PropTypes.number,
         /**
          * Sets the textarea to required.
          */
@@ -72,7 +72,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
         /**
          * Sets the resize option of the textarea.
          */
-        resize: PropTypes.oneOf(['none','horizontal','vertical']),
+        resize: PropTypes.oneOf(['none', 'horizontal', 'vertical']),
         /**
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
          */
@@ -80,10 +80,8 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
     };
 
     static defaultProps = {
-        errorBlock: true,
         isInvalid: false,
         isFocused: false,
-        showRequiredStar: false,
         hideLabel: false,
         required: false,
     };
@@ -92,19 +90,21 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
         const {
             children,
             description,
-            errorBlock,
             errorMessage,
             hideLabel,
             id,
+            isCounterVisible,
             isFocused,
             isInvalid,
             label,
+            maxLength,
             required,
             resize,
-            showRequiredStar,
             qaOverride,
             ...props
         } = this.props;
+
+        const childrenContent = maxLength && children ? (children as string).substring(0, maxLength) : children;
 
         return (
             <div className="cmds-textarea-wrapper">
@@ -113,9 +113,8 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         'cmds-g-visuallyhidden': hideLabel,
                         'cmds-label': true,
                     })}
-                    htmlFor={id}
-                >
-                    {label} {required && showRequiredStar && <span className="cmds-textarea-help-text--error">*</span>}
+                    htmlFor={id}>
+                    {label}
                 </label>
                 <textarea
                     {...props}
@@ -130,19 +129,28 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         [`qa-${qaOverride}`]: qaOverride,
                     })}
                     id={id}
-                    required={required}
-                >
-                    {children}
+                    maxLength={maxLength}
+                    required={required}>
+                    {childrenContent}
                 </textarea>
-                {Boolean(description || isInvalid) && (
-                    <FormHint
-                        block={errorBlock}
-                        description={description}
-                        errorMessage={errorMessage}
-                        id={`${id}-hint`}
-                        isInvalid={isInvalid}
-                    />
-                )}
+                <div className="cmds-textarea__hints">
+                    <div>
+                        {Boolean(description || isInvalid) && (
+                            <FormHint
+                                block={true}
+                                description={description}
+                                errorMessage={errorMessage}
+                                id={`${id}-hint`}
+                                isInvalid={isInvalid}
+                            />
+                        )}
+                    </div>
+                    {isCounterVisible && (
+                        <div className="cmds-textarea__counter">
+                            {childrenContent ? (childrenContent as string).length : 0} / {maxLength}
+                        </div>
+                    )}
+                </div>
             </div>
         );
     }

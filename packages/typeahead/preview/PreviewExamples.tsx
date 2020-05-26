@@ -1,8 +1,11 @@
 import React, {Component, useState, useEffect} from 'react';
 import {Typeahead} from '../src/Typeahead';
+import {components} from 'react-select';
+import {AutoSuggestTypeahead} from '../src/AutoSuggestTypeahead';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
 import {Select} from '@cmds/select';
+import {Choice} from '@cmds/choice';
 
 const associatedWords: {[key: string]: string} = {
     air: 'hawk',
@@ -25,8 +28,8 @@ const customFilterTypeahead = () => (
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        customFilter={customFilterLocation}
-        data={[
+        filterOption={customFilterLocation}
+        options={[
             {
                 value: 'wolf',
                 label: 'Wolf',
@@ -51,7 +54,7 @@ const typeahead = () => (
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[
+        options={[
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
@@ -67,7 +70,7 @@ const prefixTextTypeahead = () => (
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[
+        options={[
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
@@ -87,7 +90,7 @@ const multiTypeahead = () => (
             console.log('you selected', selected);
         }}
         isMulti={true}
-        data={[
+        options={[
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
@@ -110,7 +113,7 @@ const multiTypeaheadPreloaded = () => (
             console.log('you selected', selected);
         }}
         isMulti={true}
-        data={preloadedOptions}
+        options={preloadedOptions}
         defaultValue={[preloadedOptions[1], preloadedOptions[2]]}
     />
 );
@@ -124,7 +127,7 @@ const disabledTypeahead = () => (
             console.log('you selected', selected);
         }}
         isDisabled={true}
-        data={[
+        options={[
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
@@ -142,7 +145,7 @@ const errorTypeahead = () => (
         }}
         errorMessage="Oh no no this is an error message"
         isInvalid={true}
-        data={[
+        options={[
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
@@ -163,7 +166,7 @@ const typeaheadConnectRightButton = () => (
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[
+        options={[
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
@@ -174,13 +177,13 @@ const typeaheadConnectRightButton = () => (
 
 const typeaheadConnectRightInput = () => (
     <Typeahead
-        connectRight={<Input id="connect" hideLabel={true} />}
+        connectRight={<Input label="blah" id="connect" hideLabel={true} />}
         label="Default"
         id="default"
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[
+        options={[
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
@@ -203,7 +206,7 @@ const typeaheadConnectRightSelect = () => (
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[
+        options={[
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
@@ -226,7 +229,7 @@ const typeaheadWithErrorConnectRightButton = () => (
         }}
         errorMessage="Oh no no this is an error message"
         isInvalid={true}
-        data={[
+        options={[
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
@@ -242,7 +245,7 @@ const longTypeahead = () => (
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[
+        options={[
             {value: '1', label: 'Across The Universe'},
             {value: '2', label: 'The Continuing Story of Bungalow Bill'},
             {value: '3', label: 'Sexy Sadie'},
@@ -287,43 +290,8 @@ const longTypeahead = () => (
     />
 );
 
-const defaultValueTypeaheadWithResetOnInvalidInput = () => {
-    const [value, setValue] = useState('initial value');
-    const [isInvalid, setIsInvalid] = useState(false);
-
-    return (
-        <div>
-            <p>Enter 'invalid' to test invalid input</p>
-            <Typeahead
-                label="Default"
-                id="default"
-                onChange={(selected) => {
-                    console.log('you selected', selected);
-                    const isValueInvalid = selected.value === 'invalid';
-                    setIsInvalid(isValueInvalid);
-                    isValueInvalid ? '' : setValue(selected.value);
-                }}
-                onInputChange={(value) => {
-                    console.log('you typed', value);
-                }}
-                data={[
-                    {value: 'ryan', label: 'Ryan'},
-                    {value: 'chris', label: 'Chris'},
-                    {value: 'georgie', label: 'Georgie'},
-                ]}
-                placeholder="Select your name"
-                prefixText="@"
-                hideNoOptions={true}
-                allowNewText={true}
-                isInvalid={isInvalid}
-                defaultValue={value}
-            />
-        </div>
-    );
-};
-
-const creatableSelect = () => {
-    const [value, setValue] = useState('');
+const autoSuggestCreateable = () => {
+    const [selectValue, setValue] = useState('');
 
     const validateValue = (val) => {
         return val === 'invalid' ? false : true;
@@ -340,30 +308,136 @@ const creatableSelect = () => {
     return (
         <div>
             <p>Enter 'invalid' to test invalid input</p>
-            <Typeahead
-                isCreatable={true}
-                data={[
+            <AutoSuggestTypeahead
+                id="invalid"
+                isCreateable={true}
+                options={[
                     {value: 'ryan', label: 'Ryan'},
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
                 ]}
                 label="Default label"
-                defaultValue={value}
-                customFilter={() => true}
+                defaultValue={selectValue}
+                filterOption={() => true}
                 isValidNewOption={validateValue}
                 prefixText="@"
                 onBlur={(e) => console.log('onBlur triggered', e)}
                 onFocus={() => console.log('onFocus triggered')}
-                onInputChange={(value) => {
+                onInputChange={(value: string) => {
                     console.log('you typed', value);
                 }}
-                onChange={(value) => {
+                onChange={(value: string) => {
                     console.log('you selected', value);
                 }}
             />
         </div>
     );
 };
+
+const group = () => (
+    <Typeahead
+        label="Default"
+        id="default"
+        menuIsOpen={true}
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        options={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {
+                value: 'georgie', label: 'Georgie',
+            },
+            {
+                label: 'Wat',
+                options: [
+                    {value: 'r', label: 'Ryan'},
+            {value: 'c', label: 'Chris'},
+            {
+                value: 'g', label: 'Georgie',
+            },
+                ],
+            },
+        ]}
+        placeholder="Select your name"
+    />
+);
+
+
+const Option = (props) => {
+    return (<components.Option className="cmds-typeahead__choice-option" {...props}>
+        <Choice
+            name="names" onChange={() => {
+            console.log('clicked!');
+        }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
+    </components.Option>);
+};
+
+const checkboxTypeahead = () => (
+    <Typeahead
+        label="Default"
+        id="default"
+        closeMenuOnSelect={false}
+        isMulti
+        menuIsOpen={true}
+        components={{Option}}
+        hideSelectedOptions={false}
+        backspaceRemovesValue={false}
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        options={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
+        placeholder="Select your name"
+    />
+);
+
+const ButtonOption = (props) => {
+
+    return (<components.Option className="cmds-typeahead__custom-option" {...props}>
+        {props.label}
+    </components.Option>);
+}
+
+const WtfGroup = (props) => {
+    return (
+        <div>
+            <Button
+                id="groupbutton" onClick={() => {
+                console.log('you clicked the button');
+            }}>Yep</Button>
+    <components.MenuList className="wat" {...props}>
+
+    </components.MenuList>
+    </div>)
+}
+
+
+const buttonTypeahead = () => (
+    <Typeahead
+        label="Default"
+        id="default"
+        closeMenuOnSelect={false}
+        isMulti
+        // menuIsOpen={false}
+        components={{Option: ButtonOption, MenuList: WtfGroup}}
+        hideSelectedOptions={false}
+        backspaceRemovesValue={false}
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        options={[
+            {value: 'ryan', label: 'Ryan'},
+                {value: 'chris', label: 'Chris'},
+                {value: 'georgie', label: 'Georgie'},
+        ]}
+        placeholder="Select your name"
+    />
+);
+
 
 const examples = [
     {
@@ -420,13 +494,25 @@ const examples = [
         category: 'connectRight',
         component: typeaheadWithErrorConnectRightButton,
     },
-    // {
-    //     name: 'Default value typeahead with reset on invalid',
-    //     component: defaultValueTypeaheadWithResetOnInvalidInput,
-    // },
     {
-        name: 'CreatableSelect',
-        component: creatableSelect,
+        name: 'AutosuggestCreateable',
+        category: 'AutoSuggest',
+        component: autoSuggestCreateable,
+    },
+    {
+        name: 'Group',
+        category: 'Group',
+        component: group,
+    },
+    {
+        name: 'Checkbox list',
+        category: 'Custom',
+        component: checkboxTypeahead,
+    },
+    {
+        name: 'Button option',
+        category: 'Custom',
+        component: buttonTypeahead,
     },
 ];
 

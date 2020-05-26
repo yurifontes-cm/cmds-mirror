@@ -1,45 +1,45 @@
 {
-    "name": "@cmds/close-button",
-    "version": "1.0.0",
-    "description": "",
-    "main": "dist",
-    "module": "dist/esm/index.js",
-    "typings": "dist/index.d.ts",
-    "scripts": {
-        "define": "tsc",
-        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
-        "typescript:watch": "tsc --watch --noEmit",
-        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "test:watch": "yarn run test -- --watch",
-        "prepublish": "cd ../.. && npm run prepub @cmds/close-button",
-        "preview": "cd ../.. && npm run preview @cmds/close-button react",
-        "tagreset": "node ../../build/tagreset.js --tagversion",
-        "start": "npm run preview"
-    },
-    "files": [
-        "dist"
-    ],
-    "status": "stable",
-    "category": "structure",
-    "component": "close-button",
-    "menuname": "CloseButton",
-    "shortdesc": "A short description goes here",
-    "webpack:entry": "src/index.ts",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "private": false,
-    "license": "ISC",
-    "dependencies": {
-        "@cmds/css-internal": "^5.2.14",
-        "@cmds/icon": "^8.1.4"
-    },
-    "devDependencies": {
-        "@cm-utils/react-preview-app": "^3.3.9",
-        "cross-env": "^5.2.0"
-    },
-    "peerDependencies": {
-        "react": ">=16.0.0"
-    }
+  "name": "@cmds/close-button",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist",
+  "module": "dist/esm/index.js",
+  "typings": "dist/index.d.ts",
+  "scripts": {
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+    "typescript:watch": "tsc --watch --noEmit",
+    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "test:watch": "yarn run test -- --watch",
+    "prepublish": "cd ../.. && npm run prepub @cmds/close-button",
+    "preview": "cd ../.. && npm run preview @cmds/close-button react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
+    "start": "npm run preview"
+  },
+  "files": [
+    "dist"
+  ],
+  "status": "stable",
+  "category": "structure",
+  "component": "close-button",
+  "menuname": "CloseButton",
+  "shortdesc": "A short description goes here",
+  "webpack:entry": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cmds/css-internal": "^5.2.16",
+    "@cmds/icon": "^8.1.4"
+  },
+  "devDependencies": {
+    "@cm-utils/react-preview-app": "^3.3.11",
+    "cross-env": "^7.0.2"
+  },
+  "peerDependencies": {
+    "react": "^16.13.1"
+  }
 }

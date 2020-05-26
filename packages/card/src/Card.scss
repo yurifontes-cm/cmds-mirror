@@ -36,7 +36,7 @@
     display: flex;
     flex-direction: column;
     transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
-                box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
     width: rem($cmds-card-width);
 }
 
@@ -260,7 +260,8 @@
     width: rem($cmds-card-favorite-icon-dimensions);
 }
 
-.cmds-card__favorite-styled .cmds-icon-wrapper { // [5]
+.cmds-card__favorite-styled .cmds-icon-wrapper {
+    // [5]
     font-size: 0;
 }
 
@@ -289,7 +290,8 @@
         top: initial;
     }
 
-    .cmds-choice-input { // [1]
+    .cmds-choice-input {
+        // [1]
         opacity: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
@@ -300,7 +302,8 @@
         opacity: 1; // [1]
     }
 
-    @supports (-webkit-appearance: none) { // [2]
+    @supports (-webkit-appearance: none) {
+        // [2]
         .cmds-choice-input,
         &.is-selected .cmds-choice-input,
         &:hover .cmds-choice-input,
@@ -310,8 +313,7 @@
 
         .cmds-choice-styled {
             opacity: 0;
-            transition: opacity 0.1s $cmds-g-transition-ease-out,
-                        box-shadow 0.1s $cmds-g-transition-ease-in-out;
+            transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
         }
 
         .cmds-choice-input:focus + .cmds-choice-styled {
@@ -334,7 +336,8 @@
         opacity: 1;
     }
 
-    @supports (-webkit-appearance: none) { // [3]
+    @supports (-webkit-appearance: none) {
+        // [3]
         &.is-selectable--visible .cmds-choice-input {
             opacity: 0;
         }

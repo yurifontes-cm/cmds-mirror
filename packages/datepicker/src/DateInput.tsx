@@ -219,7 +219,6 @@ export const DateInput = ({
                 isInvalid={isError}
                 hideLabel={hideLabel}
                 required={false}
-                showRequiredStar={false}
                 onMouseDown={onFocus}
                 type="text"
                 placeholder="yyyy-mm-dd"

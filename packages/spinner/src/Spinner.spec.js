@@ -1,4 +1,5 @@
-import {mount, shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Spinner} from './Spinner';
 
@@ -10,28 +11,28 @@ import {Spinner} from './Spinner';
  */
 describe('Spinner', () => {
     it('render correctly', () => {
-        const wrapper = shallow(<Spinner />);
+        const {container} = render(<Spinner />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render size small', () => {
-        const wrapper = shallow(<Spinner size="small" />);
+        const {container} = render(<Spinner size="small" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render size large', () => {
-        const wrapper = shallow(<Spinner size="large" />);
+        const {container} = render(<Spinner size="large" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should accept center alignment', () => {
-        const wrapper = shallow(<Spinner align="center"
+        const {container} = render(<Spinner align="center"
             size="large"
                                 />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 });

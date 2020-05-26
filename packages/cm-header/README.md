@@ -105,11 +105,6 @@ static propTypes = {
         }),
         /* Name of the site to display in the Agency panel */
         siteName: PropTypes.string,
-        /* Configurable colour theme for the header */
-        theme: PropTypes.oneOf([
-            'purple',
-            'blue',
-        ]),
 ```
 
 ### HeaderDataProvider properties

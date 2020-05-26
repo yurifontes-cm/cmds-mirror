@@ -95,9 +95,6 @@ const cssRule = {
         MiniCssExtractPlugin.loader,
         {
             loader: 'css-loader',
-            options: {
-                minimize: false,
-            },
         },
         {
             loader: 'postcss-loader',

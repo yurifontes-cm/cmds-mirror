@@ -26,7 +26,7 @@ const examples = [
         name: 'Description',
         category: 'Default',
         component: () => <Input id="desc" description={
-            <div>Write in the input, <a href="https://cmds.campmon.com/">or go to CMDS</a></div>
+            <React.Fragment>Write in the input, <a href="https://cmds.campmon.com/">or go to CMDS</a></React.Fragment>
         } label="Standard with description" />,
     },
     {
@@ -45,11 +45,6 @@ const examples = [
         name: 'Label hidden',
         category: 'Default',
         component: () => <Input id="hidelabel" hideLabel={true} label="Hide me!" />,
-    },
-    {
-        name: 'Required prop and required star',
-        category: 'Default',
-        component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />,
     },
     {
         name: 'Default',
@@ -91,6 +86,50 @@ const examples = [
         ),
     },
     {
+        name: 'Default',
+        category: 'descriptionAction',
+        component: () => (
+            <Input
+                id="desc-action"
+                descriptionAction={
+                    <Button appearance="link-secondary">Insert personalization</Button>
+                }
+                maxLength={30}
+                label="Favourite song"
+            />
+        ),
+    },
+    {
+        name: 'With description',
+        category: 'descriptionAction',
+        component: () => (
+            <Input
+                id="desc-action"
+                description="Don’t forget to mention the artist"
+                descriptionAction={
+                    <Button appearance="link-secondary">Insert personalization</Button>
+                }
+                label="Favourite song"
+            />
+        ),
+    },
+    {
+        name: 'With counter',
+        category: 'descriptionAction',
+        component: () => (
+            <Input
+                id="desc-action"
+                description="Don’t forget to mention the artist"
+                descriptionAction={
+                    <Button appearance="link-secondary">Insert personalization</Button>
+                }
+                isCounterVisible={true}
+                maxLength={200}
+                label="Favourite song"
+            />
+        ),
+    },
+    {
         name: 'Error',
         category: 'With counter',
         component: () => (
@@ -117,7 +156,6 @@ const examples = [
                     label="Your alias"
                     maxLength={30}
                     required={true}
-                    showRequiredStar={true}
                     connectRight={<Button>Search</Button>}
                 />
             </div>
@@ -225,7 +263,6 @@ const examples = [
                     id="input-connectright"
                     label="Your alias"
                     required={true}
-                    showRequiredStar={true}
                     connectRight={<Button>Search</Button>}
                 />
             </div>
@@ -242,7 +279,6 @@ const examples = [
                     isInvalid={true}
                     label="Your alias"
                     required={true}
-                    showRequiredStar={true}
                     connectRight={<Button>Search</Button>}
                 />
             </div>
@@ -257,7 +293,6 @@ const examples = [
                     id="input-select-connectright"
                     label="Your full name"
                     required={true}
-                    showRequiredStar={true}
                     connectRight={
                         <Select
                             defaultValue=""
@@ -290,7 +325,6 @@ const examples = [
                     isInvalid={true}
                     label="Your full name"
                     required={true}
-                    showRequiredStar={true}
                     connectRight={
                         <Select
                             defaultValue=""

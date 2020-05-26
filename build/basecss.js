@@ -11,6 +11,7 @@ const postcssImport = require('postcss-import');
 const postcssFunction = require('postcss-functions');
 const postcssVars = require('postcss-advanced-variables');
 const postcssRgba = require('postcss-hexrgba');
+const chalk = require('chalk');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -48,9 +49,6 @@ module.exports = function(env = 'dev') {
                         MiniCssExtractPlugin.loader,
                         {
                             loader: 'css-loader',
-                            options: {
-                                minimize: true || {},
-                            },
                         },
                         {
                             loader: 'postcss-loader',
@@ -65,9 +63,17 @@ module.exports = function(env = 'dev') {
                                         postcssFunction({
                                             functions: {
                                                 rem(pixel) {
+                                                    if (isNaN(pixel)) {
+                                                        console.log(chalk.red('Error: Broken rem function call'));
+                                                        process.exit(1);
+                                                    }
                                                     return pixel / 16 + 'rem';
                                                 },
                                                 em(pixel) {
+                                                    if (isNaN(pixel)) {
+                                                        console.log(chalk.red('Error: Broken em function call'));
+                                                        process.exit(1);
+                                                    }
                                                     return pixel / 16 + 'em';
                                                 },
                                             },

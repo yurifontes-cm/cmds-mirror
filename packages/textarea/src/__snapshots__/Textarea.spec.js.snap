@@ -1,86 +1,102 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Textarea should render focused 1`] = `
-<div
-  className="cmds-textarea-wrapper"
->
-  <label
-    className="cmds-label"
-    htmlFor="focus"
+<div>
+  <div
+    class="cmds-textarea-wrapper"
   >
-    Standard with focus
-     
-  </label>
-  <textarea
-    autoFocus={true}
-    className="cmds-textarea qa-textarea-focus"
-    id="focus"
-    placeholder="Placeholder text"
-    required={false}
-  />
+    <label
+      class="cmds-label"
+      for="focus"
+    >
+      Standard with focus
+    </label>
+    <textarea
+      class="cmds-textarea qa-textarea-focus"
+      id="focus"
+      placeholder="Placeholder text"
+    />
+    <div
+      class="cmds-textarea__hints"
+    >
+      <div />
+    </div>
+  </div>
 </div>
 `;
 
 exports[`Textarea should render with a hidden label 1`] = `
-<div
-  className="cmds-textarea-wrapper"
->
-  <label
-    className="cmds-g-visuallyhidden cmds-label"
-    htmlFor="hidden-label"
+<div>
+  <div
+    class="cmds-textarea-wrapper"
   >
-    Standard with hidden label
-     
-  </label>
-  <textarea
-    autoFocus={false}
-    className="cmds-textarea qa-textarea-hidden-label"
-    id="hidden-label"
-    required={false}
-  />
+    <label
+      class="cmds-g-visuallyhidden cmds-label"
+      for="hidden-label"
+    >
+      Standard with hidden label
+    </label>
+    <textarea
+      class="cmds-textarea qa-textarea-hidden-label"
+      id="hidden-label"
+    />
+    <div
+      class="cmds-textarea__hints"
+    >
+      <div />
+    </div>
+  </div>
 </div>
 `;
 
 exports[`Textarea should render with a placeholder 1`] = `
-<div
-  className="cmds-textarea-wrapper"
->
-  <label
-    className="cmds-label"
-    htmlFor="placeholder"
+<div>
+  <div
+    class="cmds-textarea-wrapper"
   >
-    Standard with placeholder
-     
-  </label>
-  <textarea
-    autoFocus={false}
-    className="cmds-textarea qa-textarea-placeholder"
-    id="placeholder"
-    placeholder="Placeholder text"
-    required={false}
-  />
+    <label
+      class="cmds-label"
+      for="placeholder"
+    >
+      Standard with placeholder
+    </label>
+    <textarea
+      class="cmds-textarea qa-textarea-placeholder"
+      id="placeholder"
+      placeholder="Placeholder text"
+    />
+    <div
+      class="cmds-textarea__hints"
+    >
+      <div />
+    </div>
+  </div>
 </div>
 `;
 
 exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
-<div
-  className="cmds-textarea-wrapper"
->
-  <label
-    className="cmds-label"
-    htmlFor="placeholder-pre-filled"
+<div>
+  <div
+    class="cmds-textarea-wrapper"
   >
-    Standard with placeholder and pre-filled text
-     
-  </label>
-  <textarea
-    autoFocus={false}
-    className="cmds-textarea qa-textarea-placeholder-pre-filled"
-    id="placeholder-pre-filled"
-    placeholder="Fill me out!"
-    required={false}
-  >
-    Hello!
-  </textarea>
+    <label
+      class="cmds-label"
+      for="placeholder-pre-filled"
+    >
+      Standard with placeholder and pre-filled text
+    </label>
+    <textarea
+      class="cmds-textarea qa-textarea-placeholder-pre-filled"
+      id="placeholder-pre-filled"
+      placeholder="Fill me out!"
+    >
+      Hello!
+    </textarea>
+    <div
+      class="cmds-textarea__hints"
+    >
+      <div />
+    </div>
+  </div>
 </div>
 `;

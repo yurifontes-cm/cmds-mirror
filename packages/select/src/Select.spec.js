@@ -1,11 +1,11 @@
-import {render} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import {Select} from './Select';
 
 describe('Select', () => {
 
     it('should render with the required qa hook based on id', () => {
-        const wrapper = render(
+        const {container} = render(
             <Select id="testymctest" required={true}>
                 <option>wat</option>
                 <option>hokay</option>
@@ -13,45 +13,11 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper.find('.qa-select-testymctest').length).toEqual(1);
-    });
-   
-
-    it('should show required star if its required and showRequired star is true', () => {
-        const wrapper = render(
-            <Select id="yep" required={true} showRequiredStar={true}>
-                <option>wat</option>
-                <option>hokay</option>
-                <option>yeaaay</option>
-            </Select>
-        );
-
-        const wrapperNoRequired = render(
-            <Select id="yep" required={false} showRequiredStar={true}>
-                <option>wat</option>
-                <option>hokay</option>
-                <option>yeaaay</option>
-            </Select>
-        );
-
-        expect(wrapper.find('.cmds-input-help-text--error').text()).toEqual('*');
-        expect(wrapperNoRequired.find('.cmds-input-help-text--error').length).toEqual(0);
-    });
-
-    it('should accept the errorBlock attribute to set the position of the form-hint', () => {
-        const wrapper = render(
-            <Select id="yep" errorBlock={false} errorMessage="fark" isInvalid={true}>
-                <option>wat</option>
-                <option>hokay</option>
-                <option>yeaaay</option>
-            </Select>
-        );
-
-        expect(wrapper.find('.cmds-form-hint--no-block').length).toEqual(1);
+        expect(container.querySelector('.qa-select-testymctest')).toBeTruthy();
     });
 
     it('should accept disabled', () => {
-        const wrapper = render(
+        const {container} = render(
             <Select id="yep" disabled={true}>
                 <option>wat</option>
                 <option>hokay</option>
@@ -59,11 +25,11 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper.find('select[disabled]').length).toEqual(1);
+        expect(container.querySelector('select[disabled]')).toBeTruthy();
     });
 
     it('should display an error if it is invalid and has an error message', () => {
-        const wrapper = render(
+        const {container} = render(
             <Select errorMessage="this is really invalid"
                 id="yep"
                 isInvalid={true}
@@ -73,11 +39,11 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper.find('.cmds-form-hint.is-invalid').text()).toEqual('this is really invalid');
+        expect(container.querySelector('.cmds-form-hint.is-invalid').textContent).toEqual('this is really invalid');
     });
 
     it('should display a description', () => {
-        const wrapper = render(
+        const {container} = render(
             <Select description="help meeeee"
                 id="yep"
             >
@@ -86,13 +52,13 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper.find('.cmds-form-hint').length).toEqual(1);
-        expect(wrapper.find('.cmds-form-hint').text()).toEqual('help meeeee');
+        expect(container.querySelector('.cmds-form-hint')).toBeTruthy();
+        expect(container.querySelector('.cmds-form-hint').textContent).toEqual('help meeeee');
 
     });
 
     it('should work with an optGroup', () => {
-        const wrapper = render(
+        const {container} = render(
             <Select id="yep">
                 <optgroup label="Group 1">
                     <option>Option 1.1</option>
@@ -111,11 +77,11 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper.find('optgroup').length).toBeGreaterThan(0);
+        expect(container.querySelectorAll('optgroup').length).toBeGreaterThan(0);
     });
 
     it('should render a hidden label', () => {
-        const wrapper = render(
+        const {container} = render(
             <Select hideLabel={true}
                 id="yep"
             >
@@ -124,11 +90,11 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper.find('.cmds-label.cmds-g-visuallyhidden').length).toEqual(1);
+        expect(container.querySelector('.cmds-label.cmds-g-visuallyhidden')).toBeTruthy();
     });
 
     it('should render without the placeholder', () => {
-        const wrapper = render(
+        const {container} = render(
             <Select hasPlaceholder={false}
                 id="yep"
             >
@@ -137,6 +103,6 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper.find('option[disabled]').length).toEqual(0);
+        expect(container.querySelector('option[disabled]')).toBeFalsy();
     });
 });

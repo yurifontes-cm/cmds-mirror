@@ -1,0 +1,43 @@
+@import '../tokens.scss';
+
+.cmds-header__member-navigation {
+    display: flex;
+}
+
+.cmds-header__member-navigation > li,
+.cmds-header__member-link {
+    align-items: center;
+    display: flex;
+}
+
+.cmds-header__member-link {
+    color: hsla(0,0%,100%,.8);
+    font-size: 12px;
+    height: 49px;
+    letter-spacing: 0.41px;
+    margin-right: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 0;
+    text-decoration: none;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    transition: color 0.11s;
+
+    &:hover, &:focus {
+        color: #fff;
+    }
+}
+
+.cmds-header__member-link.is-active::after {
+    background-color: #b7bbc1;
+}
+
+.t-light-header .cmds-header__member-link {
+    color: rgba(51,60,78,.5);
+    letter-spacing: .32px;
+    font-weight: 600;
+    text-shadow: none;
+    &:hover, &:focus {
+        color: #333c4e;
+    }
+}

@@ -6,7 +6,7 @@ $cmds-close-button-hover-color: $cmds-g-color-grey-500;
 $cmds-close-button-default-spacing: $cmds-g-space-small;
 $cmds-close-button-spacing-wide: 20;
 
- .cmds-close-button {
+.cmds-close-button {
     color: $cmds-close-button-color;
     padding: rem($cmds-close-button-default-spacing);
     position: absolute;
@@ -22,7 +22,7 @@ $cmds-close-button-spacing-wide: 20;
     }
 }
 
- .cmds-close-button.cmds-close-button--wide {
+.cmds-close-button.cmds-close-button--wide {
     padding-left: rem($cmds-close-button-spacing-wide);
     padding-right: rem($cmds-close-button-spacing-wide);
- }
+}

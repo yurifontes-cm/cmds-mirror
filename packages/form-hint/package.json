@@ -1,6 +1,6 @@
 {
   "name": "@cmds/form-hint",
-  "version": "3.1.2",
+  "version": "4.0.0",
   "description": "An additional piece of text to help describe form elements, or their error states",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -39,8 +39,8 @@
   "private": false,
   "license": "ISC",
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.9",
-    "@cmds/css-internal": "*",
+    "@cm-utils/react-preview-app": "^3.3.11",
+    "@cmds/css-internal": "^5.2.16",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {

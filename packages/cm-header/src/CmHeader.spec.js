@@ -1,13 +1,16 @@
-import {mount, render} from 'enzyme';
 import React, {Component} from 'react';
 import {CmHeader} from './CmHeader';
 import {memberNavigationLinks} from './CmHeader.paths';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
+import {ActiveLayerContextProvider} from './ActiveLayerContext';
 
 describe('CMHeader', () => {
+
     const CmHeaderWithData = (data) => {
         return class extends Component {
             render() {
-                return <CmHeader {...data} />;
+                return <ActiveLayerContextProvider><CmHeader {...data} /></ActiveLayerContextProvider>;
             }
         };
     };
@@ -36,24 +39,24 @@ describe('CMHeader', () => {
                     siteName: 'Campaign Monitor',
             };
     
-                const wrapper = render(<div><CmHeader {...data} /></div>);
+                const {container} = render(<div><CmHeader {...data} /></div>);
 
-                expect(wrapper.find('.qa-site-header').length).toEqual(1);
-                expect(wrapper.find('.qa-site-header-direct').length).toEqual(1);
+                expect(container.querySelector('.qa-site-header')).toBeTruthy();
+                expect(container.querySelector('.qa-site-header-direct')).toBeTruthy();
 
-                expect(wrapper.find('.qa-nav-main-link-Campaigns').length).toEqual(1);
+                expect(container.querySelector('.qa-nav-main-link-Campaigns')).toBeTruthy();
 
-                expect(wrapper.find('.qa-nav-main-link-Automation').length).toEqual(1);
-                expect(wrapper.find('.qa-nav-main-link-Transactional').length).toEqual(1);
+                expect(container.querySelector('.qa-nav-main-link-Automation')).toBeTruthy();
+                expect(container.querySelector('.qa-nav-main-link-Transactional')).toBeTruthy();
 
-                expect(wrapper.find('.qa-nav-main-link-Lists').length).toEqual(1);
+                expect(container.querySelector('.qa-nav-main-link-Lists')).toBeTruthy();
 
-                expect(wrapper.find('.qa-nav-main-link-Insights').length).toEqual(1);
+                expect(container.querySelector('.qa-nav-main-link-Insights')).toBeTruthy();
 
-                expect(wrapper.find('.qa-nav-main-link-App').length).toEqual(1);
-                expect(wrapper.find('.qa-drop-down-menu-list-link-help').length).toEqual(1);
-                expect(wrapper.find('.qa-member-menu-trigger').length).toEqual(1);
-                expect(wrapper.find('.qa-avatar').length).toEqual(1);
+                expect(container.querySelector('.qa-nav-main-link-App')).toBeTruthy();
+                expect(container.querySelector('.qa-drop-down-menu-list-link-help')).toBeTruthy();
+                expect(container.querySelector('.qa-member-menu-trigger')).toBeTruthy();
+                expect(container.querySelector('.qa-avatar')).toBeTruthy();
     
         });
     });
@@ -82,10 +85,10 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const testComponent = mount(<MyComponent />);
+            const {container} = render(<MyComponent />);
 
-            expect(testComponent.find('.qa-agency-panel').length).toEqual(0);
-            expect(testComponent.find('.qa-site-header-direct').length).toEqual(1);
+            expect(container.querySelector('.qa-agency-panel')).toBeFalsy();
+            expect(container.querySelector('.qa-site-header-direct')).toBeTruthy();
         });
 
         it('should show the Agency header, if the accountType is agency', () => {
@@ -111,10 +114,10 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const testComponent = mount(<MyComponent />);
+            const {container} = render(<MyComponent />);
 
-            expect(testComponent.find('.qa-agency-panel').length).toEqual(1);
-            expect(testComponent.find('.qa-site-header-direct').length).toEqual(0);
+            expect(container.querySelector('.qa-agency-panel')).toBeTruthy();
+            expect(container.querySelector('.qa-site-header-direct')).toBeFalsy();
         });
 
         it('should have the avatar in the site navigation panel, if the account type is direct', () => {
@@ -140,9 +143,9 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const directTest = mount(<DirectHeaderTest />);
+            const {container} = render(<DirectHeaderTest />);
 
-            expect(directTest.find('.qa-site-header-direct .qa-avatar').length).toEqual(1);
+            expect(container.querySelector('.qa-site-header-direct .qa-avatar')).toBeTruthy();
         });
 
         it('should have the avatar in the agency panel, if the account type is agency', () => {
@@ -168,10 +171,10 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const agencyTest = mount(<AgencyHeaderTest />);
+            const {container} = render(<AgencyHeaderTest />);
 
-            expect(agencyTest.find('.qa-site-header-direct .qa-avatar').length).toEqual(0);
-            expect(agencyTest.find('.qa-agency-panel .qa-avatar').length).toEqual(1);
+            expect(container.querySelector('.qa-site-header-direct .qa-avatar')).toBeFalsy();
+            expect(container.querySelector('.qa-agency-panel .qa-avatar')).toBeTruthy();
         });
 
         it('should have the additional navigation in the site navigation panel, if the account type is agency', () => {
@@ -197,9 +200,9 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const agencyTest = mount(<AgencyHeaderTest />);
+            const {container} = render(<AgencyHeaderTest />);
 
-            expect(agencyTest.find('.qa-agency-secondary-links').length).toEqual(1);
+            expect(container.querySelector('.qa-agency-secondary-links')).toBeTruthy();
         });
 
         it('should show the admin navigation, if the account type is agency, and is on one of the active navigations for admin', () => {
@@ -227,9 +230,9 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const agencyTest = mount(<AgencyHeaderTest />);
+            const {container} = render(<AgencyHeaderTest />);
 
-            expect(agencyTest.find('.qa-agency-admin-navigation').length).toEqual(1);
+            expect(container.querySelector('.qa-agency-admin-navigation')).toBeTruthy();
         });
     });
 
@@ -257,9 +260,9 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const directTest = mount(<DirectHeaderTest />);
+            const {container} = render(<DirectHeaderTest />);
 
-            expect(directTest.find('.qa-nav-main-link-Automation').length).toEqual(0);
+            expect(container.querySelector('.qa-nav-main-link-Automation')).toBeFalsy();
         });
 
         it('should have the status indicator if the permission for setup guide is enabled, and the active page is not overview', () => {
@@ -311,13 +314,13 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const directTest = mount(<DirectHeaderAutomationActiveSetupGuide />);
+            const {container} = render(<DirectHeaderAutomationActiveSetupGuide />);
 
-            const directTestOverview = mount(<DirectHeaderOverviewActiveSetupGuide />);
+            const {container: containerOverview} = render(<DirectHeaderOverviewActiveSetupGuide />);
 
-            expect(directTest.find('.qa-indicator').length).toEqual(1);
+            expect(container.querySelector('.qa-indicator')).toBeTruthy();
 
-            expect(directTestOverview.find('.qa-indicator').length).toEqual(0);
+            expect(containerOverview.querySelector('.qa-indicator')).toBeFalsy();
         });
     });
 
@@ -346,9 +349,9 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const testWrapper = mount(<DirectNoActive />);
+            const {container} = render(<DirectNoActive />);
 
-            expect(testWrapper.find('.qa-nav-main-link-Overview.is-active').length).toEqual(1);
+            expect(container.querySelector('.qa-nav-main-link-Overview.is-active')).toBeTruthy();
         });
 
         it('if any of the site navigation items are active, they should be highlighted', () => {
@@ -376,9 +379,9 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const testWrapper = mount(<DirectCampaignsActive />);
+            const {container} = render(<DirectCampaignsActive />);
 
-            expect(testWrapper.find('.qa-nav-main-link-Campaigns.is-active').length).toEqual(1);
+            expect(container.querySelector('.qa-nav-main-link-Campaigns.is-active')).toBeTruthy();
         });
 
         it('should highlight any active link in the member navigation - changing these can break monolith tests', () => {
@@ -407,11 +410,11 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const agencyTest = mount(<AgencyHeaderTest />);
+            const {container} = render(<AgencyHeaderTest />);
 
-            agencyTest.find('.qa-member-menu-trigger').simulate('click');
+            fireEvent.click(container.querySelector('.qa-member-menu-trigger'));
 
-            expect(agencyTest.find('.qa-drop-down-menu-list-link-Billing.is-active').length).toEqual(1);
+            expect(container.querySelector('.qa-drop-down-menu-list-link-Billing.is-active')).toBeTruthy();
         });
     });
 
@@ -444,11 +447,11 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const directTest = mount(<DirectHeaderTest />);
+            const {container} = render(<DirectHeaderTest />);
 
-            directTest.find('.qa-member-menu-trigger').simulate('click');
+            fireEvent.click(container.querySelector('.qa-member-menu-trigger'))
 
-            expect(directTest.find('.qa-menu-target li').length).toEqual(7);
+            expect(container.querySelectorAll('.qa-menu-target li').length).toEqual(7);
         });
 
         it('the member menu should have the correct link configuration for the agency header', () => {
@@ -476,11 +479,11 @@ describe('CMHeader', () => {
                 siteName: 'Campaign Monitor',
             });
 
-            const agencyTest = mount(<AgencyHeaderTest />);
+            const {container} = render(<AgencyHeaderTest />);
 
-            agencyTest.find('.qa-member-menu-trigger').simulate('click');
+            fireEvent.click(container.querySelector('.qa-member-menu-trigger'));
 
-            expect(agencyTest.find('.qa-menu-target li').length).toEqual(6);
+            expect(container.querySelectorAll('.qa-menu-target li').length).toEqual(6);
         });
     });
 
@@ -509,9 +512,9 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
             });
 
-            const agencyTest = mount(<AgencyNoClients />);
+            const {container} = render(<AgencyNoClients />);
 
-            expect(agencyTest.find('.qa-client-drop-down svg').length).toEqual(0);
+            expect(container.querySelector('.qa-client-drop-down svg')).toBeFalsy();
         });
 
         it('should show a dropdown and have an arrow if there are more than 1 client and less than 10', () => {
@@ -538,9 +541,9 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const agencyTest = mount(<AgencyOneClients />);
+            const {container} = render(<AgencyOneClients />);
 
-            expect(agencyTest.find('.qa-client-drop-down svg').length).toEqual(1);
+            expect(container.querySelector('.qa-client-drop-down svg')).toBeTruthy();
         });
 
         it('should show a filterable search, if there are more than 10 clients', () => {
@@ -588,125 +591,124 @@ describe('CMHeader', () => {
                 ],
             });
 
-            const agencyTest = mount(<AgencyTenClients />);
+            const {container} = render(<AgencyTenClients />);
 
-            agencyTest.find('.qa-client-drop-down').simulate('click');
-            expect(agencyTest.find('.qa-search-filter').length).toEqual(1);
-            expect(agencyTest.find('.qa-filter-results').length).toEqual(1);
+            fireEvent.click(container.querySelector('.qa-client-drop-down'));
+            expect(container.querySelector('.qa-search-filter')).toBeTruthy();
+            expect(container.querySelector('.qa-filter-results')).toBeTruthy();
         });
 
-        // it('should show a smaller subset of clients, if there is anything written in the filter', () => {
-        //     const AgencyTenClients = CmHeaderWithData({
-        //         accountType: 'Agency',
-        //         backgroundColor: '4967de',
-        //         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-        //         billingPlanSelected: true,
-        //         clientName: 'Why not zoidberg',
-        //         clientId: '900647BE60FD78D9',
-        //         email: 'hello@chriswrightdesign.com',
-        //         logoUrl: '',
-        //         name: 'Chris Wright',
-        //         permissions: {
-        //             automation: true,
-        //             campaigns: true,
-        //             insights: true,
-        //             integrations: true,
-        //             overview: true,
-        //             subscribers: true,
-        //             transactional: true
-        //         },
-        //         siteName: 'Chris Wright design',
-        //         clients: [
-        //             {id: '1', name: 'aa'},
-        //             {id: '2', name: 'awa'},
-        //             {id: '3', name: 'testymctest'},
-        //             {id: '4', name: 'wat'},
-        //             {id: '5', name: 'Why not zoidberg'},
-        //             {id: '6', name: 'aa'},
-        //             {id: '7', name: 'awa'},
-        //             {id: '8', name: 'testymctest'},
-        //             {id: '9', name: 'wat'},
-        //             {id: '10', name: 'Why not zoidberg'},
-        //             {id: '11', name: 'aa'},
-        //             {id: '12', name: 'awa'},
-        //             {id: '13', name: 'testymctest'},
-        //             {id: '14', name: 'wat'},
-        //             {id: '15', name: 'Why not zoidberg'},
-        //             {id: '16', name: 'aa'},
-        //             {id: '17', name: 'awa'},
-        //             {id: '18', name: 'testymctest'},
-        //             {id: '19', name: 'wat'},
-        //             {id: '20', name: 'Why not zoidberg'}
-        //         ]
-        //     });
+        it('should show a smaller subset of clients, if there is anything written in the filter', () => {
+            const AgencyTenClients = CmHeaderWithData({
+                accountType: 'Agency',
+                backgroundColor: '4967de',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: true,
+                clientName: 'Why not zoidberg',
+                clientId: '900647BE60FD78D9',
+                email: 'hello@chriswrightdesign.com',
+                logoUrl: '',
+                name: 'Chris Wright',
+                permissions: {
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true
+                },
+                siteName: 'Chris Wright design',
+                clients: [
+                    {id: '1', name: 'aa'},
+                    {id: '2', name: 'awa'},
+                    {id: '3', name: 'testymctest'},
+                    {id: '4', name: 'wat'},
+                    {id: '5', name: 'Why not zoidberg'},
+                    {id: '6', name: 'aa'},
+                    {id: '7', name: 'awa'},
+                    {id: '8', name: 'testymctest'},
+                    {id: '9', name: 'wat'},
+                    {id: '10', name: 'Why not zoidberg'},
+                    {id: '11', name: 'aa'},
+                    {id: '12', name: 'awa'},
+                    {id: '13', name: 'testymctest'},
+                    {id: '14', name: 'wat'},
+                    {id: '15', name: 'Why not zoidberg'},
+                    {id: '16', name: 'aa'},
+                    {id: '17', name: 'awa'},
+                    {id: '18', name: 'testymctest'},
+                    {id: '19', name: 'wat'},
+                    {id: '20', name: 'Why not zoidberg'}
+                ]
+            });
 
-        //     const agencyTest = mount(<AgencyTenClients />);
+            const {container} = render(<AgencyTenClients />);
 
-        //     agencyTest.find('.qa-client-drop-down').simulate('click');
-        //     expect(agencyTest.find('.qa-search-filter').length).toEqual(1);
-        //     expect(agencyTest.find('.qa-filter-results li').length).toEqual(20);
-        //     agencyTest.find('.qa-search-filter').simulate('change', {
-        //         target: {value: 'zoidberg'}
-        //     });
-        //     expect(agencyTest.find('.qa-filter-results li').length).toEqual(4);
-        // });
+            fireEvent.click(container.querySelector('.qa-client-drop-down'));
 
-        //     it('should highlight the currently selected client in the client dropdown', () => {
-        //         const AgencyTenClients = CmHeaderWithData({
-        //             accountType: 'Agency',
-        //             backgroundColor: '4967de',
-        //             billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-        //             billingPlanSelected: true,
-        //             clientName: 'Why not zoidberg',
-        //             clientId: '900647BE60FD78D9',
-        //             email: 'hello@chriswrightdesign.com',
-        //             logoUrl: '',
-        //             name: 'Chris Wright',
-        //             permissions: {
-        //                 automation: true,
-        //                 campaigns: true,
-        //                 insights: true,
-        //                 integrations: true,
-        //                 overview: true,
-        //                 subscribers: true,
-        //                 transactional: true
-        //             },
-        //             siteName: 'Chris Wright design',
-        //             clients: [
-        //                 {id: '1', name: 'aa'},
-        //                 {id: '2', name: 'awa'},
-        //                 {id: '3', name: 'testymctest'},
-        //                 {id: '4', name: 'wat'},
-        //                 {id: '5', name: 'Why not zoidberg'},
-        //                 {id: '6', name: 'aa'},
-        //                 {id: '7', name: 'awa'},
-        //                 {id: '8', name: 'testymctest'},
-        //                 {id: '9', name: 'wat'},
-        //                 {id: '10', name: 'Why not zoidberg'},
-        //                 {id: '11', name: 'aa'},
-        //                 {id: '12', name: 'awa'},
-        //                 {id: '13', name: 'testymctest'},
-        //                 {id: '14', name: 'wat'},
-        //                 {id: '15', name: 'Why not zoidberg'},
-        //                 {id: '16', name: 'aa'},
-        //                 {id: '17', name: 'awa'},
-        //                 {id: '18', name: 'testymctest'},
-        //                 {id: '19', name: 'wat'},
-        //                 {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
-        //             ]
-        //         });
+            expect(container.querySelector('.qa-search-filter')).toBeTruthy();
+            expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(20);
 
-        //         const agencyTest = mount(<AgencyTenClients />);
+            fireEvent.change(container.querySelector('.qa-search-filter'), { target: { value: 'zoidberg' } })
+      
+            expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(4);
+        });
 
-        //         agencyTest.find('.qa-client-drop-down').simulate('click');
-        //         expect(agencyTest.find('.qa-search-filter').length).toEqual(1);
-        //         expect(agencyTest.find('.qa-filter-results li').length).toEqual(20);
-        //         agencyTest.find(' qa-search-filter').simulate('change', {
-        //             target: {value: 'zoidberg'}
-        //         });
-        //         expect(agencyTest.find('.qa-filter-results li').length).toEqual(4);
-        //         expect(agencyTest.find('.qa-filter-results li a.is-active').text()).toEqual('Why not zoidberg');
-        //     });
+        it('should highlight the currently selected client in the client dropdown', () => {
+                const AgencyTenClients = CmHeaderWithData({
+                    accountType: 'Agency',
+                    backgroundColor: '4967de',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: true,
+                    clientName: 'Why not zoidberg',
+                    clientId: '900647BE60FD78D9',
+                    email: 'hello@chriswrightdesign.com',
+                    logoUrl: '',
+                    name: 'Chris Wright',
+                    permissions: {
+                        automation: true,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true
+                    },
+                    siteName: 'Chris Wright design',
+                    clients: [
+                        {id: '1', name: 'aa'},
+                        {id: '2', name: 'awa'},
+                        {id: '3', name: 'testymctest'},
+                        {id: '4', name: 'wat'},
+                        {id: '5', name: 'Why not zoidberg'},
+                        {id: '6', name: 'aa'},
+                        {id: '7', name: 'awa'},
+                        {id: '8', name: 'testymctest'},
+                        {id: '9', name: 'wat'},
+                        {id: '10', name: 'Why not zoidberg'},
+                        {id: '11', name: 'aa'},
+                        {id: '12', name: 'awa'},
+                        {id: '13', name: 'testymctest'},
+                        {id: '14', name: 'wat'},
+                        {id: '15', name: 'Why not zoidberg'},
+                        {id: '16', name: 'aa'},
+                        {id: '17', name: 'awa'},
+                        {id: '18', name: 'testymctest'},
+                        {id: '19', name: 'wat'},
+                        {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
+                    ]
+                });
+
+                const {container} = render(<AgencyTenClients />);
+
+                fireEvent.click(container.querySelector('.qa-client-drop-down'));
+                expect(container.querySelector('.qa-search-filter')).toBeTruthy();
+                expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(20);
+                fireEvent.change(container.querySelector('.qa-search-filter'), { target: { value: 'zoidberg' } })
+                expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(4);
+                expect(container.querySelector('.qa-filter-results li a.is-active').textContent).toEqual('Why not zoidberg');
+            });
     });
 
     describe('Logo and customization', () => {
@@ -734,9 +736,9 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const agencyTest = mount(<AgencyOneClients />);
+            const {container} = render(<AgencyOneClients />);
 
-            expect(agencyTest.find('.qa-site-header-site-name').text()).toEqual('Chris Wright design');
+            expect(container.querySelector('.qa-site-header-site-name').textContent).toContain('Chris Wright design');
         });
 
         it('should show a logo if there is a logo provided and we are in Agency mode', () => {
@@ -763,9 +765,9 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const agencyTest = mount(<AgencyOneClients />);
+            const {container} = render(<AgencyOneClients />);
 
-            expect(agencyTest.find('.qa-agency-logo').length).toEqual(1);
+            expect(container.querySelector('.qa-agency-logo')).toBeTruthy();
         });
 
         it('should have alt text matching the sitename on the logo', () => {
@@ -792,9 +794,11 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const agencyTest = mount(<AgencyOneClients />);
+            const {container} = render(<AgencyOneClients />);
 
-            expect(agencyTest.find('.qa-agency-logo').props().alt).toEqual('Chris Wright design logo');
+            
+
+            expect(screen.getByAltText('Chris Wright design logo')).toBeTruthy();
         });
 
         it('should set the agency panel to the background colour provided', () => {
@@ -821,11 +825,11 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const agencyTest = mount(<AgencyColor />);
+            const {container} = render(<AgencyColor />);
 
-            const panel = agencyTest.find('.qa-agency-panel');
+            const panel = container.querySelector('.qa-agency-panel');
 
-            expect(panel.props().style.backgroundColor).toEqual('#FF00FF');
+            expect(panel).toHaveStyle(`background-color: #FF00FF`);
         });
 
         it('should react to the background colour being light and provide high contrast', () => {
@@ -852,9 +856,9 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const agencyTest = mount(<AgencyLightColor />);
+            const {container} = render(<AgencyLightColor />);
 
-            expect(agencyTest.find('.t-light-header').length).toEqual(1);
+            expect(container.querySelector('.t-light-header')).toBeTruthy();
         });
 
         it('should react to the background colour being dark and provide high contrast', () => {
@@ -881,9 +885,9 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const agencyTest = mount(<AgencyLightColor />);
+            const {container} = render(<AgencyLightColor />);
 
-            expect(agencyTest.find('.t-light-header').length).toEqual(0);
+            expect(container.querySelector('.t-light-header')).toBeFalsy();
         });
     });
 
@@ -913,10 +917,10 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const chromeOptionsTest = mount(<AgencyChromeOptionsTabs />);
+            const {container} = render(<AgencyChromeOptionsTabs />);
 
-            expect(chromeOptionsTest.find('.qa-agency-panel').length).toEqual(0);
-            expect(chromeOptionsTest.find('.qa-site-navigation-panel').length).toEqual(1);
+            expect(container.querySelector('.qa-agency-panel')).toBeFalsy();
+            expect(container.querySelector('.qa-site-navigation-panel')).toBeTruthy();
         });
 
         it('should completely hide the navigation if chromeOptions is set to None', () => {
@@ -944,10 +948,10 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const chromeOptionsTest = mount(<AgencyChromeOptionsNone />);
+            const {container} = render(<AgencyChromeOptionsNone />);
 
-            expect(chromeOptionsTest.find('.qa-agency-panel').length).toEqual(0);
-            expect(chromeOptionsTest.find('.qa-site-navigation-panel').length).toEqual(0);
+            expect(container.querySelector('.qa-agency-panel')).toBeFalsy();
+            expect(container.querySelector('.qa-site-navigation-panel')).toBeFalsy();
         });
 
         it('should show everything if chromeOptions is set to All', () => {
@@ -975,10 +979,10 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const chromeOptionsTest = mount(<AgencyChromeOptionsAll />);
+            const {container} = render(<AgencyChromeOptionsAll />);
 
-            expect(chromeOptionsTest.find('.qa-agency-panel').length).toEqual(1);
-            expect(chromeOptionsTest.find('.qa-site-navigation-panel').length).toEqual(1);
+            expect(container.querySelector('.qa-agency-panel')).toBeTruthy();
+            expect(container.querySelector('.qa-site-navigation-panel')).toBeTruthy();
         });
 
         it('should have chromeOptions set to All by default', () => {
@@ -1005,10 +1009,10 @@ describe('CMHeader', () => {
                 clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
-            const chromeOptionsTest = mount(<AgencyChromeOptionsDefault />);
+            const {container} = render(<AgencyChromeOptionsDefault />);
 
-            expect(chromeOptionsTest.find('.qa-agency-panel').length).toEqual(1);
-            expect(chromeOptionsTest.find('.qa-site-navigation-panel').length).toEqual(1);
+            expect(container.querySelector('.qa-agency-panel')).toBeTruthy();
+            expect(container.querySelector('.qa-site-navigation-panel')).toBeTruthy();
         });
     });
 
@@ -1035,16 +1039,18 @@ describe('CMHeader', () => {
             siteName: 'Campaign Monitor',
         });
 
-        const testComponent = mount(<BillingComponent />);
+        
 
         it('should render the upgrade pill, if the billing plan is not selected and the account type is direct', () => {
-            expect(testComponent.find('.cmds-header__pill').length).toEqual(1);
+            const {container} = render(<BillingComponent />);
+            expect(container.querySelector('.cmds-header__pill')).toBeTruthy();
         });
 
         it('should link the the billingsource id if the upgrade pill is visible', () => {
-            const pill = testComponent.find('.cmds-header__pill');
+            const {container} = render(<BillingComponent />);
+            const pill = container.querySelector('.cmds-header__pill');
 
-            expect(pill.props().href).toEqual(
+            expect(pill.getAttribute('href')).toEqual(
                 '/account/billing/plan?s=87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A'
             );
         });
@@ -1073,22 +1079,28 @@ describe('CMHeader', () => {
             siteName: 'Campaign Monitor',
         });
 
-        const testComponent = mount(<AvatarTest />);
-
-        const avatar = testComponent.find('.qa-avatar');
-
-        const avatarProps = avatar.props();
 
         it('should contain a gravatar url', () => {
-            expect(avatarProps.src).toContain('gravatar.com');
+
+            const {container} = render(<AvatarTest />);
+
+            const avatar = container.querySelector('.qa-avatar');
+
+            expect(avatar.getAttribute('src')).toContain('gravatar.com');
         });
 
         it('should contain a base64 encoded version of email address in the image source', () => {
-            expect(avatarProps.src).toContain('avatar/c44f47e1f9bcc969d1b873aca4211c46');
+     
+            const {container} = render(<AvatarTest />);
+            const avatar = container.querySelector('.qa-avatar');
+
+            expect(avatar.getAttribute('src')).toContain('gravatar.com');
+            expect(avatar.getAttribute('src')).toContain('avatar/c44f47e1f9bcc969d1b873aca4211c46');
         });
 
         it('should contain descriptive alt text for the image', () => {
-            expect(avatarProps.alt).toEqual('Avatar of Chris');
+            const {container} = render(<AvatarTest />);
+            expect(screen.getByAltText(/Avatar of Chris/i)).toBeTruthy();
         });
     });
 });

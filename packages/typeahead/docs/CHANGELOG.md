@@ -1,3 +1,20 @@
+#### 8.0.0 (18 May 2020)
+* Change: Interface of Typeahead revamped to enable flexibility around our `react-select` wrapper. The philosophy of the change here is to provide styling and some custom configurations while getting out of the way of customisation. This will also make it easier to follow upgrades with react select.
+
+Most of the interface can be found at `https://react-select.com/props`
+
+Migration guide:
+- `data` becomes `options`
+- `customFilter` becomes `filterOption`
+- `isMenuOpen` becomes `menuIsOpen`
+
+There is now 2 exports available
+- AutoSuggestTypeahead (used by step 1 currently)
+- Typeahead
+
+#### 7.0.0 (13 May 2020)
+* Change: Update FormHint dependency.
+
 #### 6.5.1 (23 Apr 2020)
 * Fix: Add `option` type for `defaultValue` to allow option from dataset to be used as a value.
 * Fix: Make `errorMessage` and `isValidNewOption` optional.

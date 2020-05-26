@@ -10,7 +10,6 @@ interface Props {
     description?: string;
     defaultValue?: string;
     disabled: boolean;
-    errorBlock: boolean;
     errorMessage?: string;
     hasPlaceholder: boolean;
     hideLabel: boolean;
@@ -19,7 +18,6 @@ interface Props {
     label: string;
     required?: boolean;
     placeholderText: string;
-    showRequiredStar?: boolean;
     value?: string;
     children: React.ReactNode | React.ReactNode[];
     qaOverride?: string;
@@ -39,10 +37,6 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
          * Disable the select box
          */
         disabled: PropTypes.bool,
-        /**
-         * Sets the form hint to be a block or be positioned absolutely
-         */
-        errorBlock: PropTypes.bool,
         /**
          * Error message
          */
@@ -72,10 +66,6 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
          */
         placeholderText: PropTypes.string,
         /**
-         * Shows a required star next to the label
-         */
-        showRequiredStar: PropTypes.bool,
-        /**
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
          */
         qaOverride: PropTypes.string,
@@ -83,11 +73,9 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
 
     static defaultProps = {
         disabled: false,
-        errorBlock: true,
         hasPlaceholder: true,
         hideLabel: false,
         placeholderText: 'Select...',
-        showRequiredStar: false,
     };
 
     render() {
@@ -95,7 +83,6 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             connectRight,
             hasPlaceholder,
             placeholderText,
-            errorBlock,
             errorMessage,
             description,
             isInvalid,
@@ -105,7 +92,6 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             children,
             disabled,
             required,
-            showRequiredStar,
             qaOverride,
             ...props
         } = this.props;
@@ -123,7 +109,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                     })}
                     htmlFor={id}
                 >
-                    {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
+                    {label}
                 </label>
                 <div className={classNames({'cmds-select__connect-right': connectRight})}>
                     <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
@@ -154,7 +140,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                         </span>
                         {Boolean(description || isInvalid) && (
                             <FormHint
-                                block={errorBlock}
+                                block={true}
                                 description={description}
                                 errorMessage={errorMessage}
                                 id={`${id}-helper`}

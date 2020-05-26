@@ -1,0 +1,103 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+/**
+ * Table appearance: data-table
+ *
+ * 13/11/2019
+ * Eventually the `tr` can be replaced with `.cmds-tr` when that child component comes into regular use.
+ *
+ * 1. Minimum height needed so that row height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
+ */
+
+.cmds-tr > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner),
+.cmds-tr:not(.is-selected) > .cmds-td a:not(.cmds-overflow-menu__item-inner) {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cmds-tr:not(.is-disabled):hover > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner),
+.cmds-tr:not(.is-disabled):hover > .cmds-td a:not(.cmds-overflow-menu__item-inner) {
+    color: $cmds-table-tr-hover-anchor-color;
+    text-decoration: underline;
+}
+
+/*
+ * Because we're hiding and making it appear on hover, this will mean
+ * You can still get there with a keyboard, so instead of opacity i'm using display
+ */
+.cmds-tr .cmds-td__overflow-actions-menu {
+    align-items: center;
+    display: none;
+}
+
+/*
+ * Show the overflow menu if:
+ * 1. focused within the tr
+ * 2. hovered on the tr
+ * 3. isMenuVisible is set to true
+ */
+.cmds-tr:focus-within .cmds-td__overflow-actions-menu,
+.cmds-tr:hover .cmds-td__overflow-actions-menu,
+.cmds-tr.is-menu-visible .cmds-td__overflow-actions-menu {
+    display: flex;
+}
+
+.cmds-tr:hover .cmds-overflow-menu__trigger {
+    border-color: $cmds-table-tr-hover-overflow-menu-border-color;
+}
+
+.cmds-tr:hover .cmds-overflow-menu__trigger.is-active,
+.cmds-tr .cmds-overflow-menu__trigger.is-active,
+.cmds-tr .cmds-overflow-menu__trigger.is-active:hover {
+    border-color: transparent;
+}
+
+.cmds-tr > .cmds-th:first-child,
+.cmds-tr .cmds-td:first-child {
+    padding-left: rem($cmds-table-data-th-td-left-spacing);
+}
+
+.cmds-tr .cmds-td.cmds-td--actions {
+    padding-left: rem($cmds-g-space-base);
+    position: relative;
+    width: rem($cmds-table-data-td-actions-width);
+}
+
+.cmds-tr .cmds-td__actions-hidden {
+    min-height: rem($cmds-g-space-medium); // [1]
+}
+
+/**
+ * Disabled table row.
+ */
+.cmds-tr.is-disabled {
+    opacity: $cmds-g-opacity-disabled;
+}
+
+.cmds-tr.is-disabled a {
+    pointer-events: none;
+}
+
+/**
+ *  Selected table row
+ *  1. Necessary sledgehammer to not break the other animated style.
+ */
+
+.cmds-tr.is-selected .cmds-td {
+    background-color: $cmds-table-data-selected-td-background-color;
+    transition: background-color 0ms linear; // [1]
+}
+
+/**
+ * Active table row.
+ */
+
+.cmds-tr .cmds-td {
+    background-color: transparent;
+    transition: background-color 1000ms linear;
+}
+
+.cmds-tr.is-active .cmds-td {
+    background-color: $cmds-table-data-td-active-background-color;
+}

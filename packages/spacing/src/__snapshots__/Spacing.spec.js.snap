@@ -1,14 +1,16 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Spacing should render correctly 1`] = `
-<div
-  className="cmds-spacing--inside-top-none cmds-spacing--inside-right-none cmds-spacing--inside-bottom-none cmds-spacing--inside-left-none"
->
-  <div>
-    hello
-  </div>
-  <div>
-    goodbye
+<div>
+  <div
+    class="cmds-spacing--inside-top-none cmds-spacing--inside-right-none cmds-spacing--inside-bottom-none cmds-spacing--inside-left-none"
+  >
+    <div>
+      hello
+    </div>
+    <div>
+      goodbye
+    </div>
   </div>
 </div>
 `;

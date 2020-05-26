@@ -13,8 +13,6 @@ export type ActivePage =
     | 'insights'
     | 'integrations';
 
-export type Theme = 'purple' | 'blue';
-
 export type ChromeOptions = 'none' | 'tabs' | 'all' | string;
 
 export type Client = {
@@ -66,7 +64,6 @@ export interface CmHeaderProps {
     notifications: Notification[];
     permissions: Permissions;
     siteName: string;
-    theme: 'purple' | 'blue';
     hasErrors?: boolean;
 }
 

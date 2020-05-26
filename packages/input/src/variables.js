@@ -143,28 +143,34 @@ const variables = [
         displayProperty: 'padding',
     },
     {
-        id: '$cmds-input-counter-text-color',
+        id: '$cmds-input-below-actions-text-color',
         value: '$cmds-g-color-text-secondary-medium',
         category: categories.color,
         displayProperty: 'color',
     },
     {
-        id: '$cmds-input-counter-font-size',
+        id: '$cmds-input-below-actions-font-size',
         value: '12',
         category: categories.size,
         displayProperty: 'font-size',
+    },
+    {
+        id: '$cmds-input-below-actions-left-spacing',
+        value: '20',
+        category: categories.spacing,
+        displayProperty: 'margin-left',
+    },
+    {
+        id: '$cmds-input-below-actions-top-spacing',
+        value: '4',
+        category: categories.spacing,
+        displayProperty: 'margin-top',
     },
     {
         id: '$cmds-input-counter-left-spacing',
         value: '20',
         category: categories.spacing,
         displayProperty: 'margin-left',
-    },
-    {
-        id: '$cmds-input-counter-top-spacing',
-        value: '4',
-        category: categories.spacing,
-        displayProperty: 'margin-top',
     },
 ];
 

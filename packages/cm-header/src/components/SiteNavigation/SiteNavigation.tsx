@@ -1,0 +1,63 @@
+import React, {useContext} from 'react';
+import {DirectLogo} from '../Direct/DirectLogo';
+import {Indicator} from '../Indicator/Indicator';
+import {HeaderUserDataContext} from '../../HeaderUserDataContext';
+import classNames from 'classnames';
+import {createSiteNavigationLinks} from '../../CmHeader.paths';
+import {Permissions, ActivePage} from '../../CmHeader.types';
+import {ActivePageContext} from '../../ActivePageContext';
+import './SiteNavigation.scss';
+
+const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
+    Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');
+
+interface SiteNavigationProps {
+    hasErrors?: boolean;
+}
+
+type NavigationLink = {
+    name: string;
+    link: string;
+    id: string;
+};
+
+const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
+    const {activePage} = useContext(ActivePageContext);
+    const {permissions, isDirectAccount} = useContext(HeaderUserDataContext);
+
+    return (
+        <nav aria-label="Main navigation">
+            <ul className="cmds-header__site-navigation" id="main-nav">
+                {isDirectAccount && !hasErrors && (
+                    <li>
+                        <DirectLogo />
+                    </li>
+                )}
+                {createSiteNavigationLinks()
+                    .filter(({id}) => {
+                        return Boolean(permissions![id]);
+                    })
+                    .map(({name, link, id}: NavigationLink) => (
+                        <li key={`site-navigation-${id}`}>
+                            <a
+                                className={classNames({
+                                    'cmds-header__site-navigation-link': true,
+                                    'cmds-header__site-navigation-link--direct': isDirectAccount,
+                                    'cmds-header__site-navigation-link--agency': !isDirectAccount,
+                                    [`qa-nav-main-link-${name}`]: true,
+                                    'is-active': activePage === id,
+                                })}
+                                href={link}
+                                title={name}
+                            >
+                                <span>{name}</span>
+                                {shouldShowIndicator(permissions!, id, activePage) && <Indicator />}
+                            </a>
+                        </li>
+                    ))}
+            </ul>
+        </nav>
+    );
+};
+
+export {SiteNavigation};

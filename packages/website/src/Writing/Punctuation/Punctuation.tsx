@@ -3,6 +3,7 @@ import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Table, Th, Td} from '@cmds/table';
 import {Banner} from '@cmds/banner';
+import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
 class Punctuation extends PureComponent {
     constructor(props) {
@@ -41,12 +42,13 @@ class Punctuation extends PureComponent {
                             </a>
                         </span>.
                     </p>
-
-                    <Banner appearance="info"
-                        className="cmds-spacing--outer-3x-large cmds-spacing--auto-large cmds-spacing--inner-large">
-                        These guidelines are for full sentences only. Data in tables and code examples will have their own requirements
-                        depending on the situation.
-                    </Banner>
+                    <Spacing below="medium">
+                        <Banner appearance="info"
+                            className="cmds-spacing--outer-3x-large cmds-spacing--auto-large cmds-spacing--inner-large">
+                            These guidelines are for full sentences only. Data in tables and code examples will have their own requirements
+                            depending on the situation.
+                        </Banner>
+                    </Spacing>
                     <Table>
                         <thead>
                             <tr>

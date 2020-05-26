@@ -1,3 +1,7 @@
+#### 4.0.0 (12 May 2020)
+* Change: Remove italicised styling.
+* Change: Make regular link inherit text color.
+
 #### 3.1.0 (13 Nov 2019)
 * Change: form hint types is now react node for description and errorMessage
 

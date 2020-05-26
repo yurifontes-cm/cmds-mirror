@@ -1,6 +1,6 @@
 {
   "name": "@cmds/css-global",
-  "version": "13.2.2",
+  "version": "13.2.3",
   "description": "",
   "main": "dist/cmds.css",
   "webpack:entry": "src/index.js",
@@ -33,10 +33,10 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.2.6"
+    "@cmds/css-internal": "^5.2.16"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.9",
+    "@cm-utils/react-preview-app": "^3.3.11",
     "cross-env": "^7.0.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

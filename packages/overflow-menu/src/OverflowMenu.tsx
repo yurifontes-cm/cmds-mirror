@@ -88,6 +88,8 @@ interface Props {
     offsetVertical?: number;
     position: Position;
     qaOverride?: string;
+    buttonSlot?: React.ReactElement<HTMLButtonElement>;
+    isDisabled?: Boolean;
 }
 
 type State = {
@@ -347,7 +349,7 @@ class OverflowMenu extends PureComponent<Props, State> {
     }
 
     render() {
-        const {children, id, isActive: propActive, offsetHorizontal, offsetVertical, position, qaOverride} = this.props;
+        const {buttonSlot, isDisabled, children, id, isActive: propActive, offsetHorizontal, offsetVertical, position, qaOverride} = this.props;
         const {collisions} = this.state;
         const isActive = propActive || this.state.isActive;
         const prependedId = prependId(id);
@@ -376,29 +378,40 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
 
-        return (
-            <div className={classList} id={prependedId}>
-                <button
-                    ref={this.trigger}
-                    aria-haspopup={true}
-                    aria-controls={prependedId}
-                    aria-expanded={isActive}
-                    type="button"
-                    onKeyUp={(event) => {
-                        event.preventDefault();
-                    }}
-                    onKeyDown={(event) => {
-                        if (['Enter', 'ArrowDown', ' ', 'Spacebar'].includes(event.key)) {
-                            event.preventDefault();
-                            this.openMenuKeys(event as any);
-                        }
-                    }}
-                    onClick={this.toggleMenu}
-                    className={classNames({
+        const buttonProps = {
+            ref: this.trigger,
+            disabled: isDisabled ? true : undefined,
+            'aria-haspopup': true,
+            'aria-controls': prependedId,
+            'aria-expanded': isActive,
+            onKeyUp: (event: React.KeyboardEvent<HTMLButtonElement>) => {
+                event.preventDefault();
+            },
+            onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {
+                if (['Enter', 'ArrowDown', ' ', 'Spacebar'].includes(event.key)) {
+                    event.preventDefault();
+                    this.openMenuKeys(event as any);
+                }
+            },
+            onClick: this.toggleMenu,
+            className: classNames({
                         [`qa-button-${triggerId}`]: true,
                         'is-active': isActive,
-                    }, 'cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only')}
-                    id={triggerId}>
+                    }, 'cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only'),
+            id: triggerId,
+        }
+
+        return (
+            <div className={classList} id={prependedId}>
+                {buttonSlot ? <React.Fragment>
+                    {React.cloneElement(buttonSlot, {
+                        ...buttonProps,
+                        type: 'button',
+                    })}
+                </React.Fragment>
+                : <button
+                    {...buttonProps} type="button"
+                    >
                         <span className="cmds-button__inner">
                             <span className="cmds-button__svg-title">Additional actions</span>
                             <span className="cmds-button__text-wrapper">
@@ -406,7 +419,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                             </span>
                         </span>
                 </button>
-
+                }
                 {isActive && (
                     <GlobalHotKeys handlers={{CLOSE: this.closeMenu, CLOSE_NO_FOCUS: this.closeWithoutFocus}} keyMap={{CLOSE: ['esc', 'Escape'], CLOSE_NO_FOCUS: ['Tab', 'Shift+Tab']}}>
                         <HotKeys

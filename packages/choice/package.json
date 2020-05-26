@@ -1,6 +1,6 @@
 {
   "name": "@cmds/choice",
-  "version": "2.2.2",
+  "version": "2.4.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -45,10 +45,10 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.2.6"
+    "@cmds/css-internal": "^5.2.16"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.9",
+    "@cm-utils/react-preview-app": "^3.3.11",
     "@cmds/theme-switcher": "^0.1.1",
     "cross-env": "^7.0.2"
   },

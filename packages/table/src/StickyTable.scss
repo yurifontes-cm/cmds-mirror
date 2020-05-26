@@ -1,0 +1,63 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+/**
+ * Sticky header
+ *
+ * 1. This will appear in any modern browser that supports @supports, so this will not show in IE11.
+ *    The `not (-ms-ime-align: auto)` refers to a property that is only in Edge 18 and older; the
+ *    negation means we are *not* targeting older Edge, but are including Edge 80 and newer.
+ * 2. Pseudo element to the left to conceal the checkboxes when a table row is selectable. This is placed
+ *    on the inner element of the `th` since the `th` has to remain sticky.
+ */
+
+@supports (not (-ms-ime-align: auto)) and (-webkit-appearance: none) {
+    // [1]
+    .cmds-table.cmds-table--is-sticky .cmds-th {
+        background: $cmds-g-color-white;
+        height: rem($cmds-th-sticky-base-height);
+        position: sticky;
+        vertical-align: middle;
+        z-index: $cmds-g-layer-sticky;
+    }
+
+    .cmds-table.cmds-table--is-sticky .cmds-th__border-bottom {
+        border-bottom: 1px solid $cmds-table-sticky-th-border-color;
+        bottom: 0;
+        display: inline-block;
+        height: 1px;
+        left: 0;
+        position: absolute;
+        width: 100%;
+    }
+
+    // sticky + density compact
+    .cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
+        height: rem($cmds-th-sticky-base-compact-height);
+    }
+
+    .cmds-table.cmds-table--is-sticky {
+        .cmds-th:first-child,
+        .cmds-td:first-child {
+            padding-left: 0;
+        }
+
+        .cmds-th:first-child .cmds-th__inner {
+            // [2]
+            align-items: center;
+            display: flex;
+            height: 100%;
+            position: relative;
+        }
+
+        .cmds-th:first-child .cmds-th__inner::before {
+            background-color: $cmds-g-color-white;
+            content: '';
+            height: 100%;
+            position: absolute;
+            top: 0;
+            transform: translateX(-100%);
+            width: rem($cmds-table-sticky-th-inner-width);
+        }
+    }
+}

@@ -172,7 +172,7 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
                     <div className="cmds-choice cmds-choice--none">
                         <div className="cmds-choice__inner">
                             <input
-                                className="cmds-choice-input"
+                                className="cmds-choice-input cmds-choice-input--checkbox"
                                 ref={(input) => {
                                     this.parentInput = input;
                                 }}

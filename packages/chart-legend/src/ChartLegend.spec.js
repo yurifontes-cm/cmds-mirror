@@ -1,20 +1,12 @@
-import {mount, shallow} from 'enzyme';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {ChartLegend} from './ChartLegend';
 
-/**
- * TESTS
- * it should render with data provided
- * it should render with different shade values
- * it should use the display value to show the legend
- * it should not render if the data is not in the correct format
- * it should hide the legend if isHidden is true
- * it should stack the items if isStacked is true
- *
- */
+
 describe('ChartLegend', () => {
     it('should render', () => {
-        const wrapper = mount(
+        const {container} = render(
             <ChartLegend
                 data={[
                     {
@@ -46,10 +38,10 @@ describe('ChartLegend', () => {
             />
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
     it('should render stacked', () => {
-        const wrapper = mount(
+        const {container} = render(
             <ChartLegend
                 data={[
                     {
@@ -82,6 +74,6 @@ describe('ChartLegend', () => {
             />
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 });
