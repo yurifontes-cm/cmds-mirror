@@ -1,3 +1,6 @@
+#### 11.0.3 (28 MAy 2020)
+- Fix: A discovered breaking change from `9.3.0` is addressed here where uncontrolled inputs became impossible because of `value` always being set. This rectifies this issue.
+
 #### 11.0.0 (20 May 2020)
 - Remove: `showRequiredStar` and `errorBlock` props as these are now deprecated.
 
