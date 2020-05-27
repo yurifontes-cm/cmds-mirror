@@ -1,0 +1,188 @@
+import React from 'react';
+import {Codeblock} from '@cmds/codeblock';
+import {Highlight} from '../Highlight';
+import {Spacing} from '@cmds/spacing';
+import tsDispatcher from './hooks-ts-dispatcher.png';
+
+const ReducerHelp = () => {
+    return (
+        <React.Fragment>
+            <h3>useReducer</h3>
+            <p>useReducer is very similar to useState. The main differences are:</p>
+            <ol>
+                <li>We have access to the current state inside the reducer</li>
+                <li>We use a dispatcher to perform various actions against that state</li>
+            </ol>
+            <p>
+                We use the useReducer similar to the use state. However there is a lot more setup involved for a
+                reducer.
+            </p>
+            <p>
+                First we have to create our reducer. This is usually in a separate file to where you are going to call
+                your reducer. This is to keep each component easier to read.
+            </p>
+
+            <p>
+                Below is a typed reducer for a todos app where you can add, update, delete, and complete todos. Have a
+                read through, then we'll break it down a little.
+            </p>
+            <Codeblock>{`
+type Todo = {
+    id: string;
+    description: string;
+    done: boolean;
+}
+
+interface TodoState {
+    todos: {[key: string]: Todo};
+}
+
+export enum TodoAction {
+    Init = 'INIT',
+    AddTodo = 'ADD_TODO',
+    UpdateDescription = 'UPDATE_DESCRIPTION',
+    DeleteTodo = 'DELETE_TODO',
+    MarkAsDone = 'DONE_TODO',
+}
+
+type InitTodosAction = {
+    type: TodoAction.Init;
+    todos: Todo[];
+};
+
+type AddTodoAction = {
+    type: TodoAction.AddTodo;
+    todo: Todo;
+};
+
+type UpdateDescriptionAction = {
+    type: TodoAction.UpdateDescription;
+    todoId: string;
+    description: string;
+};
+
+type DeleteAction = {
+    type: TodoAction.DeleteTodo;
+    todoId: string;
+};
+
+type MarkAsDoneAction = {
+    type: TodoAction.MarkAsDone;
+    todoId: string;
+};
+
+type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | DeleteAction | MarkAsDoneAction;
+
+export const todoReducer: Reducer<TodoState, TodoActions> = (
+    state: TodoState,
+    action: TodoActions
+) => {
+    switch (action.type) {
+        case TodoActions.Init: {
+            const {todos} = action;
+
+            const todoObject = todos.reduce((acc,todo) => {}, {
+                return {...acc, [todo.id]: todo};
+            });
+
+            return {
+                ...state,
+                todos: todoObject,
+            };
+        }
+        case TodoActions.AddTodo: {
+            const {todos} = state;
+            const {todo} = action;
+
+            return {
+                ...state,
+                todos: {...todos, [todo.id]: todo},
+            };
+        }
+        case TodoActions.UpdateDescription: {
+            const {todos} = state;
+            const {todoId, description} = action;
+
+            return {
+                ...state,
+                todos: {...todos, [todoId]: {...todos[todoId], description}},
+            };
+        }
+        case TodoActions.DeleteTodo: {
+            const {todos} = state;
+            const {todoId} = action;
+
+            const filteredTodos = todos.filter(todo => todo.id !== todoId);
+
+            return {
+                ...state,
+                todos: filteredTodos,
+            };
+        }
+        case TodoActions.MarkAsDone: {
+            const {todos} = state;
+            const {todoId} = action;
+
+            return {
+                ...state,
+                todos: {...todos, [todoId]: {...todos[todoId], done: true}},
+            };
+        }
+        default: {
+            return state;
+        }
+    }
+};`}</Codeblock>
+            <p>
+                Now this may seem like a lot of types for not very much code, but this allows the reducer to
+                automatically let us know what is in the action at each stage of the switch. The union of different
+                types with <Highlight>|</Highlight> in <Highlight>TodoActions</Highlight> will allows use to use the
+                feature of typescript{' '}
+                <a href="https://www.typescriptlang.org/docs/handbook/unions-and-intersections.html#discriminating-unions">
+                    Discriminating Unions
+                </a>
+                By using a common key
+                <Highlight>type</Highlight> and having each <Highlight>type</Highlight> be something different for each
+                Type then typescript will infer the right object at each stage of the switch. This will also help
+                enforce typing for actions when we use the dispatcher (to be explained in a bit). Example of Union:{' '}
+                <Highlight>{`type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | DeleteAction | MarkAsDoneAction;`}</Highlight>
+            </p>
+
+            <h4>How to call the reducer in your code</h4>
+            <p>
+                You call the reducer in your code by first importing the reducer into the file. Then add the following
+                line to your functional component.
+            </p>
+            <Codeblock>{`const [todos, todoDispatcher] = useReducer(todoReducer, {todos: []});`}</Codeblock>
+            <p>
+                When we call useReducer we need to pass in the reducer we want to access, and a initial state. What is
+                returned is the state, in this case <Highlight>todos</Highlight>, and the dispatcher,{' '}
+                <Highlight>todoDispatcher</Highlight>.
+            </p>
+            <h4>What is dispatcher</h4>
+            <p>
+                The dispatcher how we call the reducer to make updates to the state. It is a function that takes an
+                action. An action is an object that we defined the types of in the reducer, see{' '}
+                <Highlight>TodoActions</Highlight>.
+            </p>
+            <Codeblock>{`
+todoDispatcher({type: TodoAction.MarkAsDone, todoId:IAmAnId});
+`}</Codeblock>
+            <p>
+                If you put the wrong data in for the <Highlight>type</Highlight> given, typescript will yell at you.
+            </p>
+
+            <Spacing>
+                <img
+                    className="c-walkthrough-image"
+                    src={tsDispatcher}
+                    alt="Feedback on what was created and how to include"
+                />
+            </Spacing>
+            <h4>Init and useEffect</h4>
+            <p>footnote with link to react docs</p>
+        </React.Fragment>
+    );
+};
+
+export {ReducerHelp};
