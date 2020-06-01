@@ -26,7 +26,7 @@ interface Props {
     isDismissibleOutside?: boolean;
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
-    isMaxHeightSet?: boolean;
+    isResponsiveContentHeight?: boolean;
     onClose: () => void;
     onCloseExclusions?: string[];
     onOpen: () => void;
@@ -63,7 +63,7 @@ class Modal extends PureComponent<Props> {
         /** Enables `body` content scrollable  */
         isHtmlBodyScrollable: PropTypes.bool,
         /** Enables maximum height for modal content in `structured` modals. */
-        isMaxHeightSet: PropTypes.bool,
+        isResponsiveContentHeight: PropTypes.bool,
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
         onClose: PropTypes.func.isRequired,
         /**
@@ -94,7 +94,7 @@ class Modal extends PureComponent<Props> {
         autoFocusLock: true,
         closeButton: true,
         isContentCenter: false,
-        isMaxHeightSet: true,
+        isResponsiveContentHeight: true,
         onClose: () => {},
         onOpen: () => {},
         scrollableContent: false,
@@ -175,7 +175,7 @@ class Modal extends PureComponent<Props> {
             id,
             isContentCenter,
             isDismissibleOutside,
-            isMaxHeightSet,
+            isResponsiveContentHeight,
             onClose,
             onOpen,
             scrollableContent,
@@ -202,7 +202,7 @@ class Modal extends PureComponent<Props> {
         const modalContentClassList = classNames({
             'cmds-modal__content': true,
             'is-center': isContentCenter,
-            'is-max-height': isMaxHeightSet,
+            'is-max-height': isResponsiveContentHeight,
         });
 
         const modalStyle = {

@@ -1523,7 +1523,7 @@ const appearanceStructured = () => (
     </React.Fragment>
 );
 
-const appearanceStructuredMaxHeightOff = () => (
+const appearanceStructuredResponsiveContentHeightOff = () => (
     <React.Fragment>
         <Spacing bottom="large">
             <Banner>
@@ -1536,7 +1536,7 @@ const appearanceStructuredMaxHeightOff = () => (
                     <Button onClick={onClose}>you gotta sloooow down</Button>
                     {isActive && (
                         <Modal
-                            isMaxHeightSet={false}
+                            isResponsiveContentHeight={false}
                             appearance="structured"
                             actions={actions}
                             id="structured-modal"
@@ -1589,7 +1589,7 @@ const appearanceStructuredMaxHeightOff = () => (
     </React.Fragment>
 );
 
-const appearanceStructuredMaxHeightOffInternalScroll = () => (
+const appearanceStructuredResponsiveContentHeightOffInternalScroll = () => (
     <React.Fragment>
         <Spacing bottom="large">
             <Banner>
@@ -1602,7 +1602,7 @@ const appearanceStructuredMaxHeightOffInternalScroll = () => (
                     <Button onClick={onClose}>you gotta sloooow down</Button>
                     {isActive && (
                         <Modal
-                            isMaxHeightSet={false}
+                            isResponsiveContentHeight={false}
                             appearance="structured"
                             actions={actions}
                             id="structured-modal"
@@ -2293,12 +2293,12 @@ const examples = [
     },
     {
         name: 'Structured – max height off',
-        component: appearanceStructuredMaxHeightOff,
+        component: appearanceStructuredResponsiveContentHeightOff,
         category: 'Appearance',
     },
     {
         name: 'Structured – max height off with internal scrollable area',
-        component: appearanceStructuredMaxHeightOffInternalScroll,
+        component: appearanceStructuredResponsiveContentHeightOffInternalScroll,
         category: 'Appearance',
     },
     {
