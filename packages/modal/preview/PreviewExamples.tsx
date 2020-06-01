@@ -1523,6 +1523,140 @@ const appearanceStructured = () => (
     </React.Fragment>
 );
 
+const appearanceStructuredMaxHeightOff = () => (
+    <React.Fragment>
+        <Spacing bottom="large">
+            <Banner>
+                This modal has a header and footer, but the content is skeleton and have no padding or layout styles.
+            </Banner>
+        </Spacing>
+        <ModalContainer>
+            {({actions, isActive, onClose}) => (
+                <div>
+                    <Button onClick={onClose}>you gotta sloooow down</Button>
+                    {isActive && (
+                        <Modal
+                            isMaxHeightSet={false}
+                            appearance="structured"
+                            actions={actions}
+                            id="structured-modal"
+                            heading="slow down!"
+                            onClose={onClose}
+                            width={666}
+                            autoFocusLock={false}
+                        >
+                            <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                            <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                            <p>You got me runnin’</p>
+                            <h3 className="cmds-title">run run</h3>
+                            <p>you got me searchin’, hold on</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>sweet talkin’ lover</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>it’s so sad if that’s the way it’s over</p>
+                            <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                            <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                            <p>You got me runnin’</p>
+                            <h3 className="cmds-title">run run</h3>
+                            <p>you got me searchin’, hold on</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>sweet talkin’ lover</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>it’s so sad if that’s the way it’s over</p>
+                            <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                            <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                            <p>You got me runnin’</p>
+                            <h3 className="cmds-title">run run</h3>
+                            <p>you got me searchin’, hold on</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>sweet talkin’ lover</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>it’s so sad if that’s the way it’s over</p>
+                            <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                            <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                            <p>You got me runnin’</p>
+                            <h3 className="cmds-title">run run</h3>
+                            <p>you got me searchin’, hold on</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>sweet talkin’ lover</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>it’s so sad if that’s the way it’s over</p>
+                        </Modal>
+                    )}
+                </div>
+            )}
+        </ModalContainer>
+    </React.Fragment>
+);
+
+const appearanceStructuredMaxHeightOffInternalScroll = () => (
+    <React.Fragment>
+        <Spacing bottom="large">
+            <Banner>
+                This modal has a header and footer, but the content is skeleton and have no padding or layout styles.
+            </Banner>
+        </Spacing>
+        <ModalContainer>
+            {({actions, isActive, onClose}) => (
+                <div>
+                    <Button onClick={onClose}>you gotta sloooow down</Button>
+                    {isActive && (
+                        <Modal
+                            isMaxHeightSet={false}
+                            appearance="structured"
+                            actions={actions}
+                            id="structured-modal"
+                            heading="slow down!"
+                            onClose={onClose}
+                            width={666}
+                            autoFocusLock={false}
+                        >
+                            <div style={{overflowY: 'auto', height: '400px'}}>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                            </div>
+                        </Modal>
+                    )}
+                </div>
+            )}
+        </ModalContainer>
+    </React.Fragment>
+);
+
 const appearanceStructuredWithoutHeading = () => (
     <React.Fragment>
         <Spacing bottom="large">
@@ -2155,6 +2289,16 @@ const examples = [
     {
         name: 'Structured',
         component: appearanceStructured,
+        category: 'Appearance',
+    },
+    {
+        name: 'Structured – max height off',
+        component: appearanceStructuredMaxHeightOff,
+        category: 'Appearance',
+    },
+    {
+        name: 'Structured – max height off with internal scrollable area',
+        component: appearanceStructuredMaxHeightOffInternalScroll,
         category: 'Appearance',
     },
     {

@@ -246,8 +246,11 @@
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__content {
     flex-grow: 1;
-    max-height: calc(66vh - 150px); // [1]
     padding: 0;
+}
+
+.cmds-modal.cmds-modal--appearance-structured .cmds-modal__content.is-max-height {
+    max-height: calc(66vh - 150px); // [1]
 }
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__footer {

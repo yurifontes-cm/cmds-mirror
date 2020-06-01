@@ -1,3 +1,6 @@
+#### 16.1.0 (1 Jun 2020)
+* Add: `isMaxHeightSet` to allow maximum height in structured modals to be turned off.
+
 #### 16.0.0 (20 May 2020)
 * Change: Adjust spacing (to match footer) and add bottom border to header of structured and large modals.
 * Change: Add maximum height to structured modal (based on viewport).
