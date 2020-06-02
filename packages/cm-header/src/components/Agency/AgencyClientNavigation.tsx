@@ -38,6 +38,7 @@ const AgencyClientNavigation = () => {
     useEffect(() => {
 
         if (shouldShowClientSwitcher) {
+
             setHeaderLayer(isActive);
             // if it switches from close, focus the trigger
 
