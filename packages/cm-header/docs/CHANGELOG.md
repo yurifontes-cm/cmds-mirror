@@ -1,3 +1,6 @@
+### 7.7.1 (2 Jun 2020)
+* Fix: Ensure that client switcher is not shown if the person has only one client and is not an admin
+
 ### 7.7.0 (20 May 2020)
 * Add: `isHeaderReady` render prop to `<HeaderDataProvider>` this is intended to be a simpler way to let the app know when the Header component is ready to render so it doesn't render default options first.
 
