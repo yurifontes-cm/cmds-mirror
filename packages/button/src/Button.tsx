@@ -40,7 +40,7 @@ class Button extends PureComponent<Props, {}> {
         /**
          * Adds a base styling to the button
          */
-        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary']),
+        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary', 'link-destructive', 'none']),
         /**
          * Disable the button.
          */
