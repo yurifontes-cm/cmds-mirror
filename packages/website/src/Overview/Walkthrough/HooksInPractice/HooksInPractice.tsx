@@ -33,27 +33,19 @@ const HooksInPractice = () => {
                 <Tab id="tab-2" title="useReducer">
                     <ReducerHelp />
                 </Tab>
-                <Tab id="tab-3" title="useEffect">
+                {/* <Tab id="tab-3" title="useEffect">
                     <EffectHelp />
                 </Tab>
                 <Tab id="tab-4" title="useContext">
-                    <h3>useContext</h3>
-                    <p>User data and useContext</p>
-                    <p>Shared data and useContext. See tags and notifications</p>
-                    <p>footnote with link to react docs</p>
+                    <p>Work in Progress</p>
                 </Tab>
 
                 <Tab id="tab-5" title="useRef">
-                    <h3>useRef</h3>
-                    <p>some usecase here. I've seen it around but haven't had to use it yet</p>
-                    <p>TypeScript fun with useRef</p>
-                    <p>footnote with link to react docs</p>
+                    <p>Work in Progress</p>
                 </Tab>
                 <Tab id="tab-6" title="useMemo">
-                    <h3>useMemo</h3>
-                    <p>Use case herey herey</p>
-                    <p>footnote with link to react docs</p>
-                </Tab>
+                    <p>Work in Progress</p>
+                </Tab> */}
             </Tabs>
         </React.Fragment>
     );

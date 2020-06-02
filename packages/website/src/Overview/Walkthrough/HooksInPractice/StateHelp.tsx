@@ -5,7 +5,6 @@ import {Highlight} from '../Highlight';
 const StateHelp = () => {
     return (
         <React.Fragment>
-            <h3>useState</h3>
             <p>
                 State is data stored on a per-component basis. When we use useState we get two things: the value stored
                 and a setter. This setter sets the state asynchronously. This is for some performance benefits (see the

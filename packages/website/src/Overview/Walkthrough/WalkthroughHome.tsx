@@ -41,7 +41,7 @@ const WalkthroughHome = () => {
                         <Link to="/walkthrough/building-an-app-with-cmds/">Building your first app with CMDS</Link>
                     </li> */}
                     <li>
-                        <Link to="/walkthrough/building-cm-app/">Choose your own adventure CM App (WIP)</Link>
+                        <Link to="/walkthrough/hooks-in-practice/">React Hooks (WIP)</Link>
                     </li>
                 </ul>
             </Spacing>
