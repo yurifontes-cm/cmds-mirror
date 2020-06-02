@@ -24,10 +24,8 @@ const AgencyClientNavigation = () => {
     const [isActive, setActive] = useState(false);
     const [searchFilter, setSearchFilter] = useState('');
 
+    const {admin} = permissions as any;
 
-    const {admin} = permissions;
-
-    console.log('permissions? ', permissions);
     const isOnlyClient = clients!.length === 1 || clients!.length === 0;
 
     const shouldShowClientSwitcher = admin || clients!.length > 1;
