@@ -30,7 +30,7 @@ $c-walkthrough-paragraph-color: $cmds-g-color-almost-black;
     color: $c-walkthrough-heading-color;
 }
 
-.c-walkthrough-typography h2 {
+.c-walkthrough-typography h2:not(.cmds-banner__heading) {
     color: $c-walkthrough-heading-color;
     font-size: 2rem;
     font-weight: 700;
@@ -53,11 +53,11 @@ $c-walkthrough-paragraph-color: $cmds-g-color-almost-black;
     font-weight: 700;
 }
 
-.c-walkthrough-typography li {
+.c-walkthrough-typography li:not(.cmds-tabs__tab) {
     margin-bottom: 0.5rem;
 }
 
-.c-walkthrough-typography ul {
+.c-walkthrough-typography ul:not(.cmds-tabs__tab-list) {
     list-style-type: disc;
 }
 
@@ -66,7 +66,7 @@ $c-walkthrough-paragraph-color: $cmds-g-color-almost-black;
 }
 
 // h2
-// p 
+// p
 // h3
 
 // ul li
