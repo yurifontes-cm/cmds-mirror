@@ -41,11 +41,11 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /* Text to display when there are no options */
     noOptionsMessage?: (obj: { inputValue: string }) => string | null;
     /* Handle blur events on the control */
-    onBlur?: (event?: React.FocusEvent<HTMLElement | HTMLInputElement>) => void;
+    onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the select */
     onChange?: (value: ValueType<OptionTypeBase>, action?: ActionMeta<OptionTypeBase>) => void;
     /* Handle focus events on the control */
-    onFocus?: (event?: React.FocusEvent<HTMLElement | HTMLInputElement>) => void;
+    onFocus?: (event: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the input */
     onInputChange?: (newValue: string, actionMeta?: InputActionMeta) => void;
     /* Handle key down events on the select */
