@@ -7,6 +7,10 @@ import {ActiveLayerContextProvider} from './ActiveLayerContext';
 
 describe('CMHeader', () => {
 
+    beforeEach(() => {
+        window.CSS = false;
+    })
+
     const CmHeaderWithData = (data) => {
         return class extends Component {
             render() {
