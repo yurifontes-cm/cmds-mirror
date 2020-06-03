@@ -1,3 +1,6 @@
+#### 10.0.0 (3 Jun 2020)
+* Change: (there was no real version 9 thanks to some publishing of @next versions) Typescript definition change to better surface and document React-select api
+
 #### 8.0.0 (18 May 2020)
 * Change: Interface of Typeahead revamped to enable flexibility around our `react-select` wrapper. The philosophy of the change here is to provide styling and some custom configurations while getting out of the way of customisation. This will also make it easier to follow upgrades with react select.
 
