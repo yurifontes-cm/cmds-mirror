@@ -38,7 +38,7 @@ interface Props {
 
 class Modal extends PureComponent<Props> {
     static propTypes = {
-        /** Adds button or text in the footer with its func. */
+        /** Adds CMDS buttons in the footer, has access to all CMDS button props.  */
         actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
         /** Adds the aria-label. By default, the title will be added if not provided. */
         ariaLabel: PropTypes.string,
