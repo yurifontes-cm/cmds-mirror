@@ -51,7 +51,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
     };
 
     handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-        this.props.onChange({value: e.target.value});
+        this.props.onChange!({value: e.target.value});
     };
 
     creatableHandleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
