@@ -70,7 +70,7 @@
     "@cmds/toast": "^7.0.0",
     "@cmds/toggle": "^6.2.1",
     "@cmds/tooltip": "^4.1.1",
-    "@cmds/typeahead": "^8.0.1",
+    "@cmds/typeahead": "^10.0.0",
     "autoprefixer": "^9.7.6",
     "clipboard": "^2.0.4",
     "core-js": "^3.4.7",
