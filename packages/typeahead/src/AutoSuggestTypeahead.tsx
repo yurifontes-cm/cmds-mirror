@@ -15,14 +15,14 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
 
         this.state = {
             inputValue: '',
-            value: props.defaultValue as string,
+            value: props.defaultValue as any,
         };
     }
 
     componentDidUpdate(prevProps: AutoSuggestTypeaheadProps) {
         // for the blank value updated asynchronously
         if (prevProps.defaultValue !== this.props.defaultValue) {
-            this.setState({...this.state, value: this.props.defaultValue as string});
+            this.setState({...this.state, value: this.props.defaultValue as any});
         }
     }
 
@@ -32,7 +32,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
             value: value.label,
         });
 
-        this.props.onChange(value);
+        this.props.onChange!(value);
     };
 
     handleInputChange = (value: string, reason: {action: string}) => {
@@ -58,7 +58,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
         this.setState({inputValue: ''});
 
         if (this.props.defaultValue && !this.state.value) {
-            this.setState({value: this.props.defaultValue as string});
+            this.setState({value: this.props.defaultValue as any});
         }
 
         if (this.props.onBlur) {
