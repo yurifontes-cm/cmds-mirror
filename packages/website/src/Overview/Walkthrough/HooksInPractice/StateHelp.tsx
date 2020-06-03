@@ -54,11 +54,11 @@ const StateHelp = () => {
             <Spacing bottom="base">
                 <Codeblock>
                     {`type Quizer {
-                    name: string; 
-                    answered: boolean;
-                }
+    name: string; 
+    answered: boolean;
+}
 
-                const [quizers, setQuizers] = useState<Quizer[]>([]);`}
+const [quizers, setQuizers] = useState<Quizer[]>([]);`}
                 </Codeblock>
             </Spacing>
 
@@ -71,34 +71,34 @@ const StateHelp = () => {
             <Spacing bottom="base">
                 <Codeblock>
                     {`const pollAnswer = (name: string, questionId: string) => {
-                        fetch('baseurl/' + questionId + '/' + name)
-                            .then(res => {
-                                if (!res.ok) {
-                                    setTimeout(() => pollAnswer(name, questionId), 3000);
-                                }
-                                return res.json;
-                            })
-                            .then(json => {
-                                if (json.answered) {
-                                    const updatedQuizers = quizers.map(quizer => {
-                                        if (quizer.name === name) {
-                                            return {name, answered: true}
-                                        }
+    fetch('baseurl/' + questionId + '/' + name)
+        .then(res => {
+            if (!res.ok) {
+                setTimeout(() => pollAnswer(name, questionId), 3000);
+            }
+            return res.json;
+        })
+        .then(json => {
+            if (json.answered) {
+                const updatedQuizers = quizers.map(quizer => {
+                    if (quizer.name === name) {
+                        return {name, answered: true}
+                    }
 
-                                        return quizer;
-                                    });
-                                    setQuizers(updatedQuizers);
-                                } else {
-                                    setTimeout(() => pollAnswer(name, questionId), 3000);
-                                }
-                            })
-                    };
-                    
-                    useEffect(() => {
-                        quizers.map(quizer => {
-                            pollAnswer(quizer.name, questionId);
-                        });
-                    }, [questionId])`}
+                    return quizer;
+                });
+                setQuizers(updatedQuizers);
+            } else {
+                setTimeout(() => pollAnswer(name, questionId), 3000);
+            }
+        })
+};
+
+useEffect(() => {
+    quizers.map(quizer => {
+        pollAnswer(quizer.name, questionId);
+    });
+}, [questionId])`}
                 </Codeblock>
             </Spacing>
             <p>

@@ -32,8 +32,7 @@ const ReducerHelp = () => {
             </p>
             <p>First we have the types:</p>
             <Spacing bottom="medium">
-                <Codeblock>{`
-type Todo = {
+                <Codeblock>{`type Todo = {
     id: string;
     description: string;
     done: boolean;
@@ -84,8 +83,7 @@ type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | D
             <p>Then we have the actual reducer, which we can export to use in our functional component.</p>
 
             <Spacing bottom="medium">
-                <Codeblock>{`
-export const todoReducer: Reducer<TodoState, TodoActions> = (
+                <Codeblock>{`export const todoReducer: Reducer<TodoState, TodoActions> = (
     state: TodoState,
     action: TodoActions
 ) => {
@@ -214,22 +212,22 @@ export const todoReducer: Reducer<TodoState, TodoActions> = (
             <Spacing bottom="medium">
                 <Codeblock>
                     {`useEffect(() => {
-                fetch(GET_TODOS)
-                .then((response) => {
-                    if (!response.ok){
-                        throw new Error(response.status)
-                    }
-                    return response.json();
-                })
-                .then((json)=>{
-                    const {todos = []} = json;
+    fetch(GET_TODOS)
+    .then((response) => {
+        if (!response.ok){
+            throw new Error(response.status)
+        }
+        return response.json();
+    })
+    .then((json)=>{
+        const {todos = []} = json;
 
-                    dispatcher({type: TodoAction.Init, todos})
-                })
-                .catch((ex) => {
-                    // do something here
-                })
-                }, []);`}
+        dispatcher({type: TodoAction.Init, todos})
+    })
+    .catch((ex) => {
+        // do something here
+    })
+    }, []);`}
                 </Codeblock>
             </Spacing>
 
