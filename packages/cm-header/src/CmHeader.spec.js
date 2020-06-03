@@ -7,6 +7,10 @@ import {ActiveLayerContextProvider} from './ActiveLayerContext';
 
 describe('CMHeader', () => {
 
+    beforeEach(() => {
+        window.CSS = false;
+    })
+
     const CmHeaderWithData = (data) => {
         return class extends Component {
             render() {
@@ -14,6 +18,135 @@ describe('CMHeader', () => {
             }
         };
     };
+
+    describe('Client Switcher', () => {
+         it('should show the client switcher if the person is an admin, and has one client', () => {
+           // agency, admin, no clients
+            const data = {
+                    accountType: 'Agency',
+                    backgroundColor: 'ffffff',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: false,
+                    clientName: 'chrisw',
+                    clientId: '7A9C2FC7378FE3A5',
+                    email: 'chrisw@campaignmonitor.com',
+                    logoUrl: '',
+                    name: 'Chris',
+                    permissions: {
+                        admin: true,
+                        automation: true,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true,
+                    },
+                    siteName: 'Campaign Monitor',
+            };
+
+
+            const {container} = render(<div><CmHeader {...data} /></div>);
+
+            // qa-nav-main-link-clients
+            expect(container.querySelector('.qa-nav-main-link-clients')).toBeTruthy();
+
+         });
+
+         it('should show the client switcher if the person is an admin and has multiple clients', () => {
+             const data = {
+                    accountType: 'Agency',
+                    backgroundColor: 'ffffff',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: false,
+                    clientName: 'chrisw',
+                    clientId: '7A9C2FC7378FE3A5',
+                    email: 'chrisw@campaignmonitor.com',
+                    logoUrl: '',
+                    name: 'Chris',
+                    permissions: {
+                        admin: true,
+                        automation: true,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true,
+                    },
+                    siteName: 'Campaign Monitor',
+            };
+
+            const dataWithClients = {
+                ...data,
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
+            }
+
+            const {container} = render(<div><CmHeader {...dataWithClients} /></div>);
+
+                   // qa-nav-main-link-clients
+            expect(container.querySelector('.qa-nav-main-link-clients')).toBeTruthy();
+         })
+
+         it('should not show the client switcher if a person has one client and is not an admin', () => {
+            const data = {
+                    accountType: 'Agency',
+                    backgroundColor: 'ffffff',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: false,
+                    clientName: 'chrisw',
+                    clientId: '7A9C2FC7378FE3A5',
+                    email: 'chrisw@campaignmonitor.com',
+                    logoUrl: '',
+                    name: 'Chris',
+                    permissions: {
+                        admin: false,
+                        automation: true,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true,
+                    },
+                    siteName: 'Campaign Monitor',
+            };
+
+            const {container} = render(<div><CmHeader {...data} /></div>);
+
+            expect(container.querySelector('.qa-nav-main-link-clients')).toBeFalsy();
+         });
+
+        it('should show the client switcher if the person has multiple clients', () => {
+            const data = {
+                    accountType: 'Agency',
+                    backgroundColor: 'ffffff',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: false,
+                    clientName: 'chrisw',
+                    clientId: '7A9C2FC7378FE3A5',
+                    email: 'chrisw@campaignmonitor.com',
+                    logoUrl: '',
+                    name: 'Chris',
+                    permissions: {
+                        admin: false,
+                        automation: true,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true,
+                    },
+                    siteName: 'Campaign Monitor',
+                    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
+            };
+
+            const {container} = render(<div><CmHeader {...data} /></div>);
+
+            expect(container.querySelector('.qa-nav-main-link-clients')).toBeTruthy();
+        });
+    });
 
     describe('Qa hooks', () => {
         it('should have the basic qa hooks available on render', () => {
@@ -38,7 +171,7 @@ describe('CMHeader', () => {
                     },
                     siteName: 'Campaign Monitor',
             };
-    
+
                 const {container} = render(<div><CmHeader {...data} /></div>);
 
                 expect(container.querySelector('.qa-site-header')).toBeTruthy();
@@ -57,7 +190,7 @@ describe('CMHeader', () => {
                 expect(container.querySelector('.qa-drop-down-menu-list-link-help')).toBeTruthy();
                 expect(container.querySelector('.qa-member-menu-trigger')).toBeTruthy();
                 expect(container.querySelector('.qa-avatar')).toBeTruthy();
-    
+
         });
     });
 
@@ -616,7 +749,7 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
                 clients: [
@@ -639,8 +772,8 @@ describe('CMHeader', () => {
                     {id: '17', name: 'awa'},
                     {id: '18', name: 'testymctest'},
                     {id: '19', name: 'wat'},
-                    {id: '20', name: 'Why not zoidberg'}
-                ]
+                    {id: '20', name: 'Why not zoidberg'},
+                ],
             });
 
             const {container} = render(<AgencyTenClients />);
@@ -650,8 +783,8 @@ describe('CMHeader', () => {
             expect(container.querySelector('.qa-search-filter')).toBeTruthy();
             expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(20);
 
-            fireEvent.change(container.querySelector('.qa-search-filter'), { target: { value: 'zoidberg' } })
-      
+            fireEvent.change(container.querySelector('.qa-search-filter'), {target: {value: 'zoidberg'}})
+
             expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(4);
         });
 
@@ -673,7 +806,7 @@ describe('CMHeader', () => {
                         integrations: true,
                         overview: true,
                         subscribers: true,
-                        transactional: true
+                        transactional: true,
                     },
                     siteName: 'Chris Wright design',
                     clients: [
@@ -696,8 +829,8 @@ describe('CMHeader', () => {
                         {id: '17', name: 'awa'},
                         {id: '18', name: 'testymctest'},
                         {id: '19', name: 'wat'},
-                        {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
-                    ]
+                        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+                    ],
                 });
 
                 const {container} = render(<AgencyTenClients />);
@@ -705,7 +838,7 @@ describe('CMHeader', () => {
                 fireEvent.click(container.querySelector('.qa-client-drop-down'));
                 expect(container.querySelector('.qa-search-filter')).toBeTruthy();
                 expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(20);
-                fireEvent.change(container.querySelector('.qa-search-filter'), { target: { value: 'zoidberg' } })
+                fireEvent.change(container.querySelector('.qa-search-filter'), {target: {value: 'zoidberg'}})
                 expect(container.querySelectorAll('.qa-filter-results li').length).toEqual(4);
                 expect(container.querySelector('.qa-filter-results li a.is-active').textContent).toEqual('Why not zoidberg');
             });
@@ -796,7 +929,7 @@ describe('CMHeader', () => {
 
             const {container} = render(<AgencyOneClients />);
 
-            
+
 
             expect(screen.getByAltText('Chris Wright design logo')).toBeTruthy();
         });
@@ -1039,10 +1172,11 @@ describe('CMHeader', () => {
             siteName: 'Campaign Monitor',
         });
 
-        
+
 
         it('should render the upgrade pill, if the billing plan is not selected and the account type is direct', () => {
             const {container} = render(<BillingComponent />);
+
             expect(container.querySelector('.cmds-header__pill')).toBeTruthy();
         });
 
@@ -1090,7 +1224,7 @@ describe('CMHeader', () => {
         });
 
         it('should contain a base64 encoded version of email address in the image source', () => {
-     
+
             const {container} = render(<AvatarTest />);
             const avatar = container.querySelector('.qa-avatar');
 
@@ -1100,6 +1234,7 @@ describe('CMHeader', () => {
 
         it('should contain descriptive alt text for the image', () => {
             const {container} = render(<AvatarTest />);
+
             expect(screen.getByAltText(/Avatar of Chris/i)).toBeTruthy();
         });
     });

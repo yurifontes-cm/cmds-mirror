@@ -1,7 +1,9 @@
 import React, {PureComponent} from 'react';
 import {Typeahead, TypeaheadProps} from './Typeahead';
 
-interface AutoSuggestTypeaheadProps extends TypeaheadProps {}
+interface AutoSuggestTypeaheadProps extends TypeaheadProps {
+    defaultValue: any;
+}
 
 interface AutoSuggestTypeaheadState {
     inputValue?: string;
@@ -15,14 +17,14 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
 
         this.state = {
             inputValue: '',
-            value: props.defaultValue as string,
+            value: props.defaultValue as any,
         };
     }
 
     componentDidUpdate(prevProps: AutoSuggestTypeaheadProps) {
         // for the blank value updated asynchronously
         if (prevProps.defaultValue !== this.props.defaultValue) {
-            this.setState({...this.state, value: this.props.defaultValue as string});
+            this.setState({...this.state, value: this.props.defaultValue as any});
         }
     }
 
@@ -32,7 +34,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
             value: value.label,
         });
 
-        this.props.onChange(value);
+        this.props.onChange!(value);
     };
 
     handleInputChange = (value: string, reason: {action: string}) => {
@@ -51,14 +53,14 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
     };
 
     handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-        this.props.onChange({value: e.target.value});
+        this.props.onChange!({value: e.target.value});
     };
 
     creatableHandleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
         this.setState({inputValue: ''});
 
         if (this.props.defaultValue && !this.state.value) {
-            this.setState({value: this.props.defaultValue as string});
+            this.setState({value: this.props.defaultValue as any});
         }
 
         if (this.props.onBlur) {

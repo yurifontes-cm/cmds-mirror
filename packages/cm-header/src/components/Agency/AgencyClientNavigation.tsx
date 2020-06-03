@@ -19,10 +19,16 @@ configure({
 
 const AgencyClientNavigation = () => {
 
-    const {logoUrl, siteName, clients, clientName, clientId} = useContext(HeaderUserDataContext);
+    const {logoUrl, siteName, clients, clientName, clientId, permissions} = useContext(HeaderUserDataContext);
 
     const [isActive, setActive] = useState(false);
     const [searchFilter, setSearchFilter] = useState('');
+
+    const {admin} = permissions as any;
+
+    const isOnlyClient = clients!.length === 1 || clients!.length === 0;
+
+    const shouldShowClientSwitcher = admin || clients!.length > 1;
 
     const {setHeaderLayer} = useContext(ActiveLayerContext);
 
@@ -31,14 +37,17 @@ const AgencyClientNavigation = () => {
 
     useEffect(() => {
 
-        setHeaderLayer(isActive);
-        // if it switches from close, focus the trigger
+        if (shouldShowClientSwitcher) {
 
-        if (isActive === false) {
+            setHeaderLayer(isActive);
+            // if it switches from close, focus the trigger
 
-            const target = trigger!.current!;
+            if (isActive === false) {
 
-            (target as HTMLElement).focus();
+                const target = trigger!.current!;
+
+                (target as HTMLElement).focus();
+            }
         }
     }, [isActive]);
 
@@ -86,13 +95,14 @@ const AgencyClientNavigation = () => {
     };
 
 
-    const isOnlyClient = clients!.length === 1 || clients!.length === 0;
 
     return (
             <ul className="cmds-header__agency-client-navigation" id="main-nav">
             <li>
                 <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
             </li>
+            {shouldShowClientSwitcher &&
+            <React.Fragment>
             <li>
                 <a className="cmds-header__agency-link  qa-nav-main-link-clients" href="/admin/clients/" rel="home">
                     <span>Clients</span>
@@ -150,6 +160,8 @@ const AgencyClientNavigation = () => {
                     )}
                 </div>
             </li>
+            </React.Fragment>
+            }
         </ul>
         );
 

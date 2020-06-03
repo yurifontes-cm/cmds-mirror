@@ -99,7 +99,14 @@ describe('Choice', () => {
     it('should render styled checkbox in compact panel appearance if isCheckboxVisible is set', () => {
         const {container} = render(
             <form>
-                <Choice isCheckboxVisible={true} appearance="compact-panel" id="songs_1" label="Island in the Sun 🌴" name="songs" type="checkbox" />
+                <Choice
+                    isCheckboxVisible={true}
+                    appearance="compact-panel"
+                    id="songs_1"
+                    label="Island in the Sun 🌴"
+                    name="songs"
+                    type="checkbox"
+                />
             </form>
         );
 
@@ -110,8 +117,21 @@ describe('Choice', () => {
     it('should not render styled checkbox if not compact panel appearance', () => {
         const {container} = render(
             <form>
-                <Choice isCheckboxVisible={true} appearance="panel" id="songs_1" label="Island in the Sun 🌴" name="songs" type="checkbox" />
-                <Choice isCheckboxVisible={true} id="songs_1" label="Island in the Sun 🌴" name="songs" type="checkbox" />
+                <Choice
+                    isCheckboxVisible={true}
+                    appearance="panel"
+                    id="songs_1"
+                    label="Island in the Sun 🌴"
+                    name="songs"
+                    type="checkbox"
+                />
+                <Choice
+                    isCheckboxVisible={true}
+                    id="songs_1"
+                    label="Island in the Sun 🌴"
+                    name="songs"
+                    type="checkbox"
+                />
             </form>
         );
 

@@ -193,7 +193,6 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                                 required={required}
                                 type={type}
                                 ref={ref}
-                                value={this.props.value}
                             />
                             {icon && iconPosition === 'right' && (
                                 <div className="cmds-input__icon cmds-input-icon--position-right">{icon}</div>

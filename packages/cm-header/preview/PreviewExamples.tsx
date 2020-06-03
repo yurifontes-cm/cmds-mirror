@@ -73,29 +73,70 @@ export const AgencyNoAdmin = () => (
     />
 );
 
-const OLAData = () => (
+
+export const AgencyNoAdminTwoClient = () => (
     <CmHeader
         {...{
             accountType: 'Agency',
             backgroundColor: null,
             billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
             billingPlanSelected: false,
-            clientName: 'Wenbridge',
+            clientName: 'Bobby droptables',
             clientId: '645B2382AC753E7B',
-            email: 'tom@blah.com',
+            email: 'bob@tables.com',
             logoUrl: '',
-            name: 'Tim Wilsan',
+            name: 'Bobby droptables',
             permissions: {
+                admin: false,
+                templates: true,
                 automation: true,
                 campaigns: true,
                 insights: true,
-                integrations: true,
+                integrations: false,
                 overview: true,
                 setupGuide: false,
                 subscribers: true,
                 transactional: true,
                 chromeOptions: null,
             },
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'BA82556ED49ADE7D', name: 'awa'},
+            ],
+            siteName: 'Emails',
+        }}
+    />
+);
+
+
+export const AgencyAdminOneClient = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: null,
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: false,
+            clientName: 'Bobby droptables',
+            clientId: '645B2382AC753E7B',
+            email: 'bob@tables.com',
+            logoUrl: '',
+            name: 'Bobby droptables',
+            permissions: {
+                admin: true,
+                templates: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: false,
+                overview: true,
+                setupGuide: false,
+                subscribers: true,
+                transactional: true,
+                chromeOptions: null,
+            },
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+            ],
             siteName: 'Emails',
         }}
     />
@@ -1299,15 +1340,21 @@ const CmHeaderAgencyBackgroundColorDarkWithNotificationCenter = () => (
 
 const examples = [
     {
-        name: 'Agency no admin',
+        name: 'Agency no admin one client',
         component: AgencyNoAdmin,
-        category: 'Agency',
+        category: 'Agency clients',
     },
     {
-        name: 'OLA investigation',
-        component: OLAData,
-        category: 'Agency',
+        name: 'Agency no admin 2 client',
+        component: AgencyNoAdminTwoClient,
+        category: 'Agency clients',
     },
+     {
+        name: 'Agency admin 1 client',
+        component: AgencyAdminOneClient,
+        category: 'Agency clients',
+    },
+
     {
         name: 'Direct upgrade',
         component: CmHeaderDirectBillingNotSelected,

@@ -26,6 +26,7 @@ interface Props {
     isDismissibleOutside?: boolean;
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
+    isResponsiveContentHeight?: boolean;
     onClose: () => void;
     onCloseExclusions?: string[];
     onOpen: () => void;
@@ -37,7 +38,7 @@ interface Props {
 
 class Modal extends PureComponent<Props> {
     static propTypes = {
-        /** Adds button or text in the footer with its func. */
+        /** Adds CMDS buttons in the footer, has access to all CMDS button props.  */
         actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
         /** Adds the aria-label. By default, the title will be added if not provided. */
         ariaLabel: PropTypes.string,
@@ -61,6 +62,8 @@ class Modal extends PureComponent<Props> {
         isDismissibleOutside: PropTypes.bool,
         /** Enables `body` content scrollable  */
         isHtmlBodyScrollable: PropTypes.bool,
+        /** Enables maximum height for modal content in `structured` modals. */
+        isResponsiveContentHeight: PropTypes.bool,
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
         onClose: PropTypes.func.isRequired,
         /**
@@ -91,6 +94,7 @@ class Modal extends PureComponent<Props> {
         autoFocusLock: true,
         closeButton: true,
         isContentCenter: false,
+        isResponsiveContentHeight: true,
         onClose: () => {},
         onOpen: () => {},
         scrollableContent: false,
@@ -171,6 +175,7 @@ class Modal extends PureComponent<Props> {
             id,
             isContentCenter,
             isDismissibleOutside,
+            isResponsiveContentHeight,
             onClose,
             onOpen,
             scrollableContent,
@@ -197,6 +202,7 @@ class Modal extends PureComponent<Props> {
         const modalContentClassList = classNames({
             'cmds-modal__content': true,
             'is-center': isContentCenter,
+            'is-max-height': isResponsiveContentHeight,
         });
 
         const modalStyle = {

@@ -1,3 +1,7 @@
+#### 2.4.1 (2 Jun 2020)
+
+-   Fix: Add `display: block` to the checkbox svg to align with tick icon.
+
 #### 2.4.0 (7 May 2020)
 
 -   Add: `isCheckboxVisible` property for panel appearance to make checkbox visible when not checked.
