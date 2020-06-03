@@ -7,6 +7,9 @@ import tsDispatcher from './hooks-ts-dispatcher.png';
 const ReducerHelp = () => {
     return (
         <React.Fragment>
+            <Spacing bottom="small">
+                <h3>Overview</h3>
+            </Spacing>
             <p>
                 useReducer helps control the state of an application. The reducer lets us manage complicated state
                 objects and allows us to use the current state when updating state.
@@ -162,7 +165,9 @@ export const todoReducer: Reducer<TodoState, TodoActions> = (
                 <Highlight>{`type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | DeleteAction | MarkAsDoneAction;`}</Highlight>
             </p>
 
-            <h3>How to call the reducer in your code</h3>
+            <Spacing bottom="small">
+                <h3>How to call the reducer in your code</h3>
+            </Spacing>
             <p>
                 You call the reducer in your code by first importing the reducer into the file. Then add the following
                 line to your functional component.
@@ -185,9 +190,7 @@ export const todoReducer: Reducer<TodoState, TodoActions> = (
                 <Highlight>TodoActions</Highlight>.
             </p>
             <Spacing bottom="medium">
-                <Codeblock>{`
-todoDispatcher({type: TodoAction.MarkAsDone, todoId:IAmAnId});
-`}</Codeblock>
+                <Codeblock>{`todoDispatcher({type: TodoAction.MarkAsDone, todoId:IAmAnId});`}</Codeblock>
             </Spacing>
             <p>
                 If you put the wrong data in for the <Highlight>type</Highlight> given, typescript will yell at you.
@@ -233,11 +236,7 @@ todoDispatcher({type: TodoAction.MarkAsDone, todoId:IAmAnId});
             <Spacing bottom="small">
                 <h3>Further reading</h3>
             </Spacing>
-            <p>
-                Highly recommend reading the{' '}
-                <a href="https://reactjs.org/docs/hooks-reference.html#usereducer">React useReducer docs</a>. It will
-                help a lot around understanding how useReducer works.
-            </p>
+            <a href="https://reactjs.org/docs/hooks-reference.html#usereducer">React useReducer docs</a>
         </React.Fragment>
     );
 };

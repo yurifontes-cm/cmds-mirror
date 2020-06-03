@@ -74,6 +74,18 @@ const Walkthrough = ({routeProps}) => {
                         </Spacing>
                     </Route>
 
+                    <Route path="/walkthrough/hooks-in-practice">
+                        <WalkthroughTypography>
+                            <HooksInPractice />
+                        </WalkthroughTypography>
+
+                        <Spacing top="large">
+                            <WalkthroughNavigation from="/walkthrough/create-app" fromTitle="Create a monolith app" />
+                        </Spacing>
+                    </Route>
+
+                    {/* Articles that are not ready yet, when an article become ready add the correct WalkthroughNavigation values */}
+
                     <Route path="/walkthrough/building-an-app-with-cmds">
                         <WalkthroughTypography>
                             <BuildingWithCMDS />
@@ -118,20 +130,7 @@ const Walkthrough = ({routeProps}) => {
                             />
                         </Spacing>
                     </Route>
-                    <Route path="/walkthrough/hooks-in-practice">
-                        <WalkthroughTypography>
-                            <HooksInPractice />
-                        </WalkthroughTypography>
 
-                        <Spacing top="large">
-                            <WalkthroughNavigation
-                                to="/walkthrough/getting-started"
-                                toTitle="Getting Started"
-                                from="/walkthrough/basic-react"
-                                fromTitle="Basic"
-                            />
-                        </Spacing>
-                    </Route>
                     <Route path="/walkthrough/building-cm-app">
                         <WalkthroughTypography>
                             <BuildACMApp />
