@@ -1,7 +1,9 @@
 import React, {PureComponent} from 'react';
 import {Typeahead, TypeaheadProps} from './Typeahead';
 
-interface AutoSuggestTypeaheadProps extends TypeaheadProps {}
+interface AutoSuggestTypeaheadProps extends TypeaheadProps {
+    defaultValue: any;
+}
 
 interface AutoSuggestTypeaheadState {
     inputValue?: string;

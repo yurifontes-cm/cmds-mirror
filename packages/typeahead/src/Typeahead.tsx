@@ -37,15 +37,15 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** Allows for options to be created on the fly */
     isCreateable?: boolean;
     /** validation */
-    isValidNewOption: (value?: string) => boolean;
+    isValidNewOption: (value: string) => boolean;
     /* Text to display when there are no options */
     noOptionsMessage?: (obj: { inputValue: string }) => string | null;
     /* Handle blur events on the control */
-    onBlur?: (event?: React.FocusEvent<HTMLElement>) => void;
+    onBlur?: (event?: React.FocusEvent<HTMLElement | HTMLInputElement>) => void;
     /* Handle change events on the select */
     onChange?: (value: ValueType<OptionTypeBase>, action?: ActionMeta<OptionTypeBase>) => void;
     /* Handle focus events on the control */
-    onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
+    onFocus?: (event?: React.FocusEvent<HTMLElement | HTMLInputElement>) => void;
     /* Handle change events on the input */
     onInputChange?: (newValue: string, actionMeta?: InputActionMeta) => void;
     /* Handle key down events on the select */
