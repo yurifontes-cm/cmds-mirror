@@ -35,7 +35,7 @@
     "@cmds/chart-legend": "^3.1.1",
     "@cmds/choice": "^2.4.1",
     "@cmds/close-button": "^1.0.0",
-    "@cmds/cm-header": "^7.7.0",
+    "@cmds/cm-header": "^7.8.0",
     "@cmds/codeblock": "^0.5.3",
     "@cmds/colorpicker": "^2.2.1",
     "@cmds/css-global": "^13.2.3",
