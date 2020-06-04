@@ -11,6 +11,11 @@ enum BannerAppearanceKeys {
     success = 'success',
 }
 
+enum BannerTypeKeys {
+    default = 'default',
+    simple = 'simple',
+}
+
 const bannerMessages = {
     info: {
         heading: 'Your engagement segments are being calculated',
@@ -40,7 +45,7 @@ interface ComponentProps {
 const BannerExamplePreview = ({componentProps}: ComponentProps) => {
     const [isActive, setActive] = useState(true);
 
-    const {appearance, hasIcon, onClose} = componentProps;
+    const {appearance, hasIcon, onClose, type} = componentProps;
 
     const getBannerMessage = (appearance: string) => {
         let bannerHeading = '';
@@ -81,7 +86,8 @@ const BannerExamplePreview = ({componentProps}: ComponentProps) => {
                     appearance={appearance}
                     hasIcon={hasIcon}
                     heading={getBannerMessage(appearance).bannerHeading}
-                    onClose={onClose && onCloseFunction}>
+                    onClose={onClose && onCloseFunction}
+                    type={type === BannerTypeKeys.default || type}>
                     {getBannerMessage(appearance).bannerText}
                 </Banner>
             ) : (
@@ -151,6 +157,12 @@ const BannerExamples = () => {
                 type: 'string',
                 disabledBy: {},
             },
+            type: {
+                type: 'string',
+                disabledBy: {
+                    type: ['default'],
+                },
+            },
             onClose: {
                 type: 'function',
                 disabledBy: {},
@@ -173,6 +185,7 @@ const BannerExamples = () => {
                 children: bannerMessages.info.text,
                 onClose: false,
                 hasIcon: true,
+                type: BannerTypeKeys.default,
             }}
             attributesData={{
                 Appearance: [
@@ -199,6 +212,20 @@ const BannerExamples = () => {
                         propName: 'appearance',
                         value: BannerAppearanceKeys.success,
                         displayName: 'Success',
+                    },
+                ],
+                Type: [
+                    {
+                        type: 'choice',
+                        propName: 'type',
+                        value: BannerTypeKeys.default,
+                        displayName: 'Default (no `type` prop required)',
+                    },
+                    {
+                        type: 'choice',
+                        propName: 'type',
+                        value: BannerTypeKeys.simple,
+                        displayName: 'Simple',
                     },
                 ],
                 Attributes: [
