@@ -1,3 +1,6 @@
+import {monthMinMax} from './monthMinMax';
+import {parse} from 'date-fns';
+
 /**
  * Calculates the number of days in a month
  *
@@ -200,3 +203,214 @@ const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => 
 };
 
 export {createCalendarBase};
+
+export const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+];
+
+export const daysList = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+export const displayDate = (date: number) => {
+
+    // safe guard for when `date` is undefined
+    if (date === null) {
+        return;
+    }
+
+    // eslint-disable-next-line
+    return date.toString().padStart(2, '0');
+};
+
+
+
+export const getCalDetails = (
+    calendar: [],
+    selectedMonth: number,
+    selectedYear: number,
+    direction: 'prev' | 'next' | 'current'
+): number[] => {
+    const cTable = generateCalendarTableArray(calendar);
+
+    let cSelectedMonth = 0;
+
+    switch (direction) {
+        case 'prev':
+            cSelectedMonth = monthMinMax(selectedMonth - 1);
+            break;
+        case 'next':
+            cSelectedMonth = monthMinMax(selectedMonth + 1);
+            break;
+        case 'current':
+            cSelectedMonth = selectedMonth;
+            break;
+        default:
+            break;
+    }
+
+    const cSelectedDisplayMonth = months[cSelectedMonth] || months[months.length - 1];
+
+    let cSelectedYear = 0;
+
+    if (direction === 'prev') {
+        cSelectedYear = cSelectedMonth === 11 ? selectedYear - 1 : selectedYear;
+    } else {
+        cSelectedYear = cSelectedMonth === 0 ? selectedYear + 1 : selectedYear;
+    }
+
+    // get the last day of the prev month
+    const [cLastLine] = cTable.slice(-1);
+    const cSelectedMonthLastDate = getLastDayIndex(cLastLine);
+
+    return [cTable, cSelectedMonth, cSelectedDisplayMonth, cSelectedYear, cSelectedMonthLastDate];
+};
+
+export const datesAreOnSameDay = (first: Date, second: Date) =>
+        first.getFullYear() === second.getFullYear() &&
+        first.getMonth() === second.getMonth() &&
+        first.getDate() === second.getDate();
+
+export const checkIfNan = (val: string) => {
+    return isNaN(parseInt(val, 10)) ? 0 : parseInt(val, 10);
+};
+
+
+export type DisableDateTypes = {
+    past?: {
+        year: string;
+        month: string;
+        day: string;
+    };
+    future?: {
+        year: string;
+        month: string;
+        day: string;
+    };
+};
+
+export const checkDisabledDate = (disableDates: DisableDateTypes, jsSelectedDate: Date) => {
+        if (disableDates) {
+            if (disableDates.past) {
+                const jsDisablePastDate = new Date(
+                    parseInt(disableDates.past.year, 10),
+                    parseInt(disableDates.past.month, 10) - 1,
+                    parseInt(disableDates.past.day, 10)
+                );
+
+                const jsDisablePastDateOn = new Date(
+                    parseInt(disableDates.past.year, 10),
+                    parseInt(disableDates.past.month, 10) - 1,
+                    parseInt(disableDates.past.day, 10) - 1
+                );
+
+                // when the selected date is on the disablePastDate
+                if (datesAreOnSameDay(jsDisablePastDateOn, jsSelectedDate)) {
+                    return 'disabledPastOn';
+                }
+
+                // when the selected date is before the disablePastDate
+                if (jsDisablePastDate > jsSelectedDate) {
+                    return 'disabledPastBefore';
+                }
+            }
+
+            // if disabled future date is passed
+            if (disableDates.future) {
+                const jsDisableFutureDate = new Date(
+                    parseInt(disableDates.future.year, 10),
+                    parseInt(disableDates.future.month, 10) - 1,
+                    parseInt(disableDates.future.day, 10)
+                );
+
+                const jsDisableFutureDateOn = new Date(
+                    parseInt(disableDates.future.year, 10),
+                    parseInt(disableDates.future.month, 10) - 1,
+                    parseInt(disableDates.future.day, 10) + 1
+                );
+
+                // when the selected date is on the disableFutureDate
+                if (datesAreOnSameDay(jsDisableFutureDateOn, jsSelectedDate)) {
+                    return 'disabledFutureOn';
+                }
+
+                // when the selected date is after the disableFutureDate
+                if (jsDisableFutureDate < jsSelectedDate) {
+                    return 'disabledFutureBefore';
+                }
+            }
+        }
+    };
+
+
+type DisableValueTypes =
+    | 'disabledPastOn'
+    | 'disabledPastBefore'
+    | 'disabledFutureOn'
+    | 'disabledFutureBefore'
+    | 'default';
+
+
+// set either .is-selected or .is-current in the button
+export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {day: number; month: number; year: number}, isCurrent: boolean) => {
+        // eslint-disable-next-line
+        const {currentDate, currentMonth, currentYear, selectedDate, selectedMonth, selectedYear} = cal;
+
+        const jsSelectedDate = new Date(selectedYear, selectedMonth, selectedDate as any);
+        const disabledDateState = checkDisabledDate(disableDates as any, jsSelectedDate);
+
+        const disableDateValues = {
+            disabledPastOn: () => {
+                if (disableDates && disableDates.past) {
+                    return isCurrent
+                        ? currentDate === day && currentMonth === month && currentYear === year
+                        : day === parseInt(disableDates.past.day, 10) &&
+                              month === parseInt(disableDates.past.month, 10) - 1 &&
+                              year === parseInt(disableDates.past.year, 10);
+                }
+            },
+            disabledPastBefore: () => {
+                if (disableDates && disableDates.past) {
+                    return isCurrent
+                        ? currentDate === day && currentMonth === month && currentYear === year
+                        : day === (selectedDate as any) + 7 && month === selectedMonth && year === selectedYear;
+                }
+            },
+            disabledFutureOn: () => {
+                if (disableDates && disableDates.future) {
+                    return isCurrent
+                        ? currentDate === day && currentMonth === month && currentYear === year
+                        : day === parseInt(disableDates.future.day, 10) &&
+                              month === parseInt(disableDates.future.month, 10) - 1 &&
+                              year === parseInt(disableDates.future.year, 10);
+                }
+            },
+            disabledFutureBefore: () => {
+                if (disableDates && disableDates.future) {
+                    return isCurrent
+                        ? currentDate === day && currentMonth === month && currentYear === year
+                        : day === (selectedDate as any) - 7 && month === selectedMonth && year === selectedYear;
+                }
+            },
+            default: () => {
+                return isCurrent
+                    ? currentDate === day && currentMonth === month && currentYear === year
+                    : selectedDate === day && selectedMonth === month && selectedYear === year;
+            },
+        };
+
+        const getDisableDateVal = (val: DisableValueTypes) => disableDateValues[val] || disableDateValues.default;
+
+        return getDisableDateVal(disabledDateState as any)();
+    };
+
+export const getJsDate (year, month, day) => parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());

@@ -1,6 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
-import {DisableDateTypes, displayDate} from './Datepicker';
+import {DisableDateTypes} from './Datepicker';
+import {displayDate, daysList} from './utils/calendarUtils';
 import './Datepicker.scss';
 
 interface CalendarTableProps {
@@ -26,8 +27,6 @@ type SelectedDateType = {
     selectedMonth: number;
     day: number;
 };
-
-const daysList = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 const CalendarTable = ({
     calendar,
