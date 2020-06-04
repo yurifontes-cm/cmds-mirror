@@ -413,4 +413,4 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
         return getDisableDateVal(disabledDateState as any)();
     };
 
-export const getJsDate (year, month, day) => parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
+export const getJsDate = (year, month, day) => parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
