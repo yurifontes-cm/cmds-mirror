@@ -29,7 +29,8 @@ const HooksInPractice = () => {
 
             <p>
                 The <a href="https://reactjs.org/docs/hooks-intro.html">React docs</a> for hooks (and the React docs in
-                general) are a really good place to start with hooks. The documentation below will mostly focus on using
+                general) are a really good place to start with hooks. Another nice reference document is this{' '}
+                <a href="https://devhints.io/react">cheatsheet</a>. The documentation below will mostly focus on using
                 hooks in the CM context with TypeScript.
             </p>
             <Tabs id="tabs-1" label="Hooks" appearance="dark">

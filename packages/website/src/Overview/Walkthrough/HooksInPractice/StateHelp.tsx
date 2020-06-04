@@ -37,11 +37,10 @@ const StateHelp = () => {
             </Spacing>
             <h4 className="cmds-font-size--large cmds-font-weight--medium">Async state, promises, and arrays/object</h4>
             <p>
-                Do you have an array/object of objects that doesn't contain the objects you were expecting? Are you
-                adding/removing/updating this array based on fetch requiests to the server. Are you polling for
-                information to set your state?
+                Do you have an array/object of objects that doesn't contain the objects you were expecting? Then you may
+                have encountered on of the gotchas around async setting of state.
             </p>
-            <p>Then you may have encountered 'everything is async' problem.</p>
+            <p>Example:</p>
             <p>
                 Lets say we have a react app for a quiz website. People can sign in using a code where they get added to
                 the quiz under a name.{' '}
@@ -63,9 +62,10 @@ const [quizers, setQuizers] = useState<Quizer[]>([]);`}
             </Spacing>
 
             <p>
-                Lets say we've already gotten all the names so we just need to poll for answers. Also lets say you
-                want/need to poll each quizer separately. (Is this over-engineering, maybe. Potentially you need to use
-                a particular api endpoint to get the answer)
+                We've done the initial setup and already have all the names so we just need to poll for answers. Every
+                time the question changes we need to poll for answers based on the new question id. Also you need to
+                poll each quizer separately. (Is this over-engineering? Maybe. But maybe you need to use a particular
+                api endpoint for some reason.)
             </p>
             <p>We get our polling function:</p>
             <Spacing bottom="base">
@@ -87,6 +87,7 @@ const [quizers, setQuizers] = useState<Quizer[]>([]);`}
 
                     return quizer;
                 });
+                
                 setQuizers(updatedQuizers);
             } else {
                 setTimeout(() => pollAnswer(name, questionId), 3000);
@@ -107,9 +108,10 @@ useEffect(() => {
                 be the current state, the could still have the old quizer values, which then gets reset when we return
                 the quizer from state, and then call setQuizers.
             </p>
+            <p>Let's walk through this with some data.</p>
             <p>
-                Say we have a list of quizers which include Sarah and Bob. Sarah and Bob answer around the same time, so
-                their fetch requests return around the same time.
+                In our list of quizers which we have Sarah and Bob. Sarah and Bob answer around the same time, so their
+                fetch requests return around the same time.
             </p>
             <p>
                 Sarah's fetch request is a little faster than Bob's. So we set Sarah to true and give the updated
@@ -128,6 +130,9 @@ useEffect(() => {
                 To avoid this gotcha you should use useReducer instead of useState for this senario, as we will have
                 access to the current state when updating state.
             </p>
+            <Spacing bottom="small">
+                <h3>Further reading</h3>
+            </Spacing>
             <a href="https://reactjs.org/docs/hooks-state.html">React useState docs</a>
         </React.Fragment>
     );
