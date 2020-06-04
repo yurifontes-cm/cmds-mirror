@@ -40,10 +40,10 @@ const HooksInPractice = () => {
                 <Tab id="tab-2" title="useReducer">
                     <ReducerHelp />
                 </Tab>
-                {/* <Tab id="tab-3" title="useEffect">
+                <Tab id="tab-3" title="useEffect">
                     <EffectHelp />
                 </Tab>
-                <Tab id="tab-4" title="useContext">
+                {/* <Tab id="tab-4" title="useContext">
                     <p>Work in Progress</p>
                 </Tab>
 
@@ -51,6 +51,9 @@ const HooksInPractice = () => {
                     <p>Work in Progress</p>
                 </Tab>
                 <Tab id="tab-6" title="useMemo">
+                    <p>Work in Progress</p>
+                </Tab>
+                <Tab id="tab-7" title="Other Gotchas">
                     <p>Work in Progress</p>
                 </Tab> */}
             </Tabs>
