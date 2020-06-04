@@ -1,5 +1,10 @@
+#### 10.1.0 (04 Jun 2020)
+
+-   Add: `type` prop to make different banner styles (at the moment, simple only).
+
 #### 10.0.0 (20 Apr 2020)
-* Change: Introduce a better way to manage consistency between our close buttons. This now brings in a dependency which will need its css brought to any app using it. (we'll need to import `@cmds/close-button/dist/component.css`)
+
+-   Change: Introduce a better way to manage consistency between our close buttons. This now brings in a dependency which will need its css brought to any app using it. (we'll need to import `@cmds/close-button/dist/component.css`)
 
 #### 9.1.0 (07 Apr 2020)
 
