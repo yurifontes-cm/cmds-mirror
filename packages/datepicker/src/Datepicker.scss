@@ -1,6 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+.cmds-datepicker .cmds-form-hint {
+    position: absolute;
+}
+
 .cmds-datepicker__nav-wrapper {
     position: absolute;
     width: $cmds-datepicker-width;

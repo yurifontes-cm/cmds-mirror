@@ -827,7 +827,7 @@ const ErrorMsg = () => {
                     label="Start Date"
                     id={startDateId}
                     onDateChange={onDateChange}
-                    isDateError={startDateError}
+                    isDateError={true}
                     isClearable={true}
                 />
                 <Datepicker

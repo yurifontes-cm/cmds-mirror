@@ -770,7 +770,7 @@ const Datepicker = ({
     // classNames
     const datepickerClassNames = classNames({
         'cmds-datepicker': true,
-        [`qa-${qaOverride}`]: qaOverride,
+        [`qa-datepicker-${qaOverride}`]: qaOverride,
         'has-no-label': hideLabel,
     });
 
@@ -805,7 +805,7 @@ const Datepicker = ({
                 {showCal && (
                     <Fragment>
                         <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
-                        <div style={curCalSize} className="cmds-datepicker__calendars-view">
+                        <div style={curCalSize} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
                             <div ref={calendars} className="cmds-datepicker__calendars">
                                 <div ref={prevCal} className="cmds-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />
