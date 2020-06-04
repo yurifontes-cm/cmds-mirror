@@ -93,4 +93,14 @@ describe('Banner', () => {
 
         expect(container.querySelector('.cmds-banner__icon')).toBeFalsy();
     });
+
+    it('should render the simple banner', () => {
+        const {container} = render(
+            <Banner appearance="info" type="simple">
+                <p>Campaign Monitor</p>
+            </Banner>
+        );
+
+        expect(container.querySelector('.cmds-banner--simple')).toBeTruthy();
+    });
 });

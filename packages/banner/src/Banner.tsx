@@ -13,6 +13,7 @@ export interface Props {
     id: string;
     onClose?: () => void;
     toggleActive?: () => void;
+    type?: 'simple';
     qaOverride?: string;
 }
 
@@ -57,6 +58,10 @@ class Banner extends PureComponent<Props, {}> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
          */
         qaOverride: PropTypes.string,
+        /**
+         * Displays in a different type.
+         */
+        type: PropTypes.oneOf(['simple']),
     };
 
     static defaultProps = {
@@ -65,13 +70,14 @@ class Banner extends PureComponent<Props, {}> {
     };
 
     render() {
-        const {appearance, children, hasIcon, heading, id, onClose, toggleActive, qaOverride} = this.props;
+        const {appearance, children, hasIcon, heading, id, onClose, toggleActive, qaOverride, type} = this.props;
 
         const callBackFn = onClose || toggleActive;
 
         const classList = classNames({
             'cmds-banner': true,
             [`cmds-banner--${appearance}`]: appearance,
+            [`cmds-banner--${type}`]: type,
             [`qa-banner--${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         });
@@ -99,7 +105,13 @@ class Banner extends PureComponent<Props, {}> {
                     </div>
                 </div>
                 {callBackFn && (
-                    <CloseButton className="cmds-banner__close" ariaLabel="Close the banner" onClick={callBackFn} size="small" spacing="wide" />
+                    <CloseButton
+                        className="cmds-banner__close"
+                        ariaLabel="Close the banner"
+                        onClick={callBackFn}
+                        size="small"
+                        spacing="wide"
+                    />
                 )}
             </div>
         );

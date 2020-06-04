@@ -178,6 +178,16 @@ const noIcon = () => (
     </BannerContainer>
 );
 
+const simpleType = () => (
+    <BannerContainer>
+        {({isActive, onClose}) => (
+            <Banner appearance="caution" type="simple">
+                <p>Oh no, something has gone wrong.</p>
+            </Banner>
+        )}
+    </BannerContainer>
+);
+
 export const examples = [
     {
         name: 'Default',
@@ -202,5 +212,9 @@ export const examples = [
     {
         name: 'No Icon',
         component: noIcon,
+    },
+    {
+        name: 'Simple type',
+        component: simpleType,
     },
 ];

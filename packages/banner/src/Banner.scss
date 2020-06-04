@@ -102,3 +102,17 @@
         color: $cmds-banner-appearance-caution-color;
     }
 }
+
+/**
+ * Type
+ */
+
+.cmds-banner--simple {
+    &::before {
+        display: none;
+    }
+
+    .cmds-banner__icon {
+        color: inherit;
+    }
+}
