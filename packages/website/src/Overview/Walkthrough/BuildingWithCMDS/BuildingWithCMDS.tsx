@@ -1,8 +1,7 @@
 import React from 'react';
 import {Spacing} from '@cmds/spacing';
-import {Highlight} from './Highlight';
-import {WalkthroughIntroduction} from './WalkthroughIntroduction';
-
+import {WalkthroughIntroduction} from './../WalkthroughIntroduction';
+import {Banner} from '@cmds/banner';
 
 const BuildingWithCMDS = () => {
     return (
@@ -10,7 +9,11 @@ const BuildingWithCMDS = () => {
             <WalkthroughIntroduction heading="Building your first app with CMDS">
                 Blah blah blah CMDS
             </WalkthroughIntroduction>
-
+            <Spacing top="small" bottom="small">
+                <Banner appearance="caution" heading="Work in progress">
+                    This article is currently being worked on please ignore or use at your own risk.
+                </Banner>
+            </Spacing>
             <p>Intro copy</p>
 
             <Spacing top="medium" bottom="small">

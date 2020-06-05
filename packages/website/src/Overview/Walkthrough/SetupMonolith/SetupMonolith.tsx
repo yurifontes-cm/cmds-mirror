@@ -1,8 +1,9 @@
 import React, {useEffect} from 'react';
 import {Spacing} from '@cmds/spacing';
-import {Highlight} from './Highlight';
+import {Highlight} from './../Highlight';
+import {WalkthroughIntroduction} from './../WalkthroughIntroduction';
+
 import yarnruntest from './yarnruntest.png';
-import {WalkthroughIntroduction} from './WalkthroughIntroduction';
 
 const CURRENT_NODE_VERSION = '12.16.0';
 

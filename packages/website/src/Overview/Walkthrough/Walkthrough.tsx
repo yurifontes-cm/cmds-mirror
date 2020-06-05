@@ -1,17 +1,22 @@
 import React, {useRef} from 'react';
 import {Link, Switch, Route} from 'react-router-dom';
+import {ScrollToTop} from '~components/ScrollToTop';
 import {Spacing} from '@cmds/spacing';
-import {SetupMonolith} from './SetupMonolith';
-import {CreateMonolithApp} from './CreateMonolithApp';
-import {LocalProxy} from './LocalProxy';
+
 import {WalkthroughTypography} from './WalkthroughTypography';
 import {WalkthroughNavigation} from './WalkthroughNavigation';
-import {BuildingWithCMDS} from './BuildingWithCMDS';
 import {WalkthroughHome} from './WalkthroughHome';
-import {ScrollToTop} from '~components/ScrollToTop';
+
+import {SetupMonolith} from './SetupMonolith/SetupMonolith';
+import {CreateMonolithApp} from './CreateMonolithApp/CreateMonolithApp';
+import {LocalProxy} from './LocalProxy/LocalProxy';
+import {BuildingWithCMDS} from './BuildingWithCMDS/BuildingWithCMDS';
+import {UsingPreviewApp} from './UsingPreviewApp/UsingPreviewApp';
+import {BasicReact} from './BasicReact/BasicReact';
+import {HooksInPractice} from './HooksInPractice/HooksInPractice';
+import {BuildACMApp} from './BuildACMApp/BuildACMApp';
 
 const Walkthrough = ({routeProps}) => {
-
     const containerRef = useRef(null);
 
     return (
@@ -69,6 +74,18 @@ const Walkthrough = ({routeProps}) => {
                         </Spacing>
                     </Route>
 
+                    <Route path="/walkthrough/hooks-in-practice">
+                        <WalkthroughTypography>
+                            <HooksInPractice />
+                        </WalkthroughTypography>
+
+                        <Spacing top="large">
+                            <WalkthroughNavigation from="/walkthrough/create-app" fromTitle="Create a monolith app" />
+                        </Spacing>
+                    </Route>
+
+                    {/* Articles that are not ready yet, when an article become ready add the correct WalkthroughNavigation values */}
+
                     <Route path="/walkthrough/building-an-app-with-cmds">
                         <WalkthroughTypography>
                             <BuildingWithCMDS />
@@ -80,6 +97,51 @@ const Walkthrough = ({routeProps}) => {
                                 toTitle="Using the preview app"
                                 from="/walkthrough/create-app"
                                 fromTitle="Create a monolith app"
+                            />
+                        </Spacing>
+                    </Route>
+
+                    <Route path="/walkthrough/using-preview-app">
+                        <WalkthroughTypography>
+                            <UsingPreviewApp />
+                        </WalkthroughTypography>
+
+                        <Spacing top="large">
+                            <WalkthroughNavigation
+                                to="/walkthrough/basic-react"
+                                toTitle="Basic React"
+                                from="/walkthrough/building-an-app-with-cmds"
+                                fromTitle="Building an app with CMDS"
+                            />
+                        </Spacing>
+                    </Route>
+
+                    <Route path="/walkthrough/basic-react">
+                        <WalkthroughTypography>
+                            <BasicReact />
+                        </WalkthroughTypography>
+
+                        <Spacing top="large">
+                            <WalkthroughNavigation
+                                to="/walkthrough/hooks-in-practice"
+                                toTitle="Hooks in Practice"
+                                from="/walkthrough/using-preview-app"
+                                fromTitle="Using the Preview App"
+                            />
+                        </Spacing>
+                    </Route>
+
+                    <Route path="/walkthrough/building-cm-app">
+                        <WalkthroughTypography>
+                            <BuildACMApp />
+                        </WalkthroughTypography>
+
+                        <Spacing top="large">
+                            <WalkthroughNavigation
+                                to="/walkthrough/getting-started"
+                                toTitle="Getting Started"
+                                from="/walkthrough/basic-react"
+                                fromTitle="Basic"
                             />
                         </Spacing>
                     </Route>
