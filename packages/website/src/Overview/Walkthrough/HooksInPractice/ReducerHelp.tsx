@@ -156,10 +156,10 @@ type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | D
                 </a>
             </p>
             <p>
-                By using a common key
-                <Highlight>type</Highlight> and having each <Highlight>type</Highlight> be something different for each
-                Type then typescript will infer the right object at each stage of the switch. This will also help
-                enforce typing for actions when we use the dispatcher (to be explained in a bit). Example of Union:{' '}
+                By using a common key <Highlight>type</Highlight> and having each <Highlight>type</Highlight> be
+                something different for each Type then typescript will infer the right object at each stage of the
+                switch. This will also help enforce typing for actions when we use the dispatcher (to be explained in a
+                bit). Example of Union:{' '}
                 <Highlight>{`type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | DeleteAction | MarkAsDoneAction;`}</Highlight>
             </p>
 
