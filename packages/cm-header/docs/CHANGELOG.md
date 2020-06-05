@@ -1,3 +1,9 @@
+### 7.8.1 (5 Jun 2020)
+* Fix: Make the 'setup guide indicator' display none by default like with header.ascx so it can be treated similarly. We may want to later add the call to check the microservice into the header, but for now this gives us some level of parity.
+
+### 7.8.0 (4 Jun 2020)
+* Add: Browser warning for unsupported browsers
+
 ### 7.7.1 (2 Jun 2020)
 * Fix: Ensure that client switcher is not shown if the person has only one client and is not an admin
 
