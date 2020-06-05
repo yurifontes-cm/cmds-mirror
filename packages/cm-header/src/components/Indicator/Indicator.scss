@@ -3,7 +3,7 @@
 .cmds-header-indicator {
     background-color: $cm-brand-indicator-color;
     border-radius: 5.008px;
-    display: none;
+    display: inline-block;
     height: $cm-brand-indicator-size;
     margin-left: 8px;
     margin-top: 3px;
