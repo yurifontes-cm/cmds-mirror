@@ -6,10 +6,11 @@ import './Toast.scss';
 
 interface Props {
     appearance: 'caution' | 'success' | 'error';
-    onClose?: () => void;
     children: React.ReactNode | React.ReactNode[];
+    heading?: string;
     id: string;
     qaOverride?: string;
+    onClose?: () => void;
 }
 
 /**
@@ -30,6 +31,10 @@ class Toast extends PureComponent<Props> {
          */
         children: PropTypes.node.isRequired,
         /**
+         * Adds a heading. If not provided, no heading will appear.
+         */
+        heading: PropTypes.string,
+        /**
          * A unique identifier for the component.
          */
         id: PropTypes.string.isRequired,
@@ -48,30 +53,25 @@ class Toast extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, children, id, onClose, qaOverride} = this.props;
+        const {appearance, children, heading, id, onClose, qaOverride} = this.props;
 
-        const toastClassList = classNames(
-            {
-                'cmds-toast': true,
-                [`cmds-toast--${appearance}`]: true,
-                [`qa-toast-${id}`]: id && !qaOverride,
-                [`qa-${qaOverride}`]: qaOverride,
-            }
-        );
+        const toastClassList = classNames({
+            'cmds-toast': true,
+            [`cmds-toast--${appearance}`]: true,
+            [`qa-toast-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        });
 
-        const toastCloseClassList = classNames(
-            {
-                'cmds-toast__close': true,
-                [`qa-toast-close-${id}`]: true,
-            }
-        );
+        const toastCloseClassList = classNames({
+            'cmds-toast__close': true,
+            [`qa-toast-close-${id}`]: true,
+        });
 
         return (
             <div className={toastClassList} role="alert">
                 <div className="cmds-toast__inner">
-                    {onClose && (
-                        <CloseButton spacing="even" className={toastCloseClassList} onClick={onClose} />
-                    )}
+                    {onClose && <CloseButton spacing="even" className={toastCloseClassList} onClick={onClose} />}
+                    {heading && <h3 className="cmds-toast__heading">{heading}</h3>}
                     {children}
                 </div>
             </div>

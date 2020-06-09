@@ -1,41 +1,46 @@
+#### 7.1.0 (9 Jun 2020)
+
+-   Add: `heading` prop as an optional to display the heading.
+
 #### 7.0.0 (20 Apr 2020)
-* Change: Introduce a better way to manage consistency between our close buttons. This now brings in a dependency which will need its css brought to any app using it. (we'll need to import `@cmds/close-button/dist/component.css`)
+
+-   Change: Introduce a better way to manage consistency between our close buttons. This now brings in a dependency which will need its css brought to any app using it. (we'll need to import `@cmds/close-button/dist/component.css`)
 
 #### 6.0.3 (13 Apr 2020)
 
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+-   Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 6.0.2 (26 Feb 2020)
 
-* Fix: Add `z-index` value to Toaster.
+-   Fix: Add `z-index` value to Toaster.
 
 #### 6.0.1 (28 Nov 2019)
 
-* Fix: Use `position: fixed` to allow fixed position of Toaster while scrolling.
+-   Fix: Use `position: fixed` to allow fixed position of Toaster while scrolling.
 
 #### 6.0.0 (26 Nov 2019)
 
-* Change: Update visual appearance of component.
-* Change: Update `appearance` values to be more consistent with other components.
-* Add: Subtle fade in animation.
-* Add: `Toaster` wrapper component to position Toast or multiple Toasts and handle spacing.
+-   Change: Update visual appearance of component.
+-   Change: Update `appearance` values to be more consistent with other components.
+-   Add: Subtle fade in animation.
+-   Add: `Toaster` wrapper component to position Toast or multiple Toasts and handle spacing.
 
 #### 5.0.0 (19 Nov 2019)
 
-* Change: make id mandatory to generate qa hook
+-   Change: make id mandatory to generate qa hook
 
 #### 4.0.0 (28 Oct 2019)
 
-* Change: Remove className property
+-   Change: Remove className property
 
 #### 3.0.0 (18 Jan 2019)
 
-* Change: Rewrite component in Typescript with Type definitions.
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 2.0.0 (27 Nov 2018)
 
-* Change: Rename `toggleActive` to `onClose`.
+-   Change: Rename `toggleActive` to `onClose`.
 
 #### 1.0.0 (14 May 2018)
 
-* 🎉 Initial Release
+-   🎉 Initial Release
