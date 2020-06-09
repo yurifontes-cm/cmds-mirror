@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toast",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
