@@ -31,7 +31,7 @@ class Toast extends PureComponent<Props> {
          */
         children: PropTypes.node.isRequired,
         /**
-         * Adds a modal heading. If not provided, no heading will appear.
+         * Adds a heading. If not provided, no heading will appear.
          */
         heading: PropTypes.string,
         /**
