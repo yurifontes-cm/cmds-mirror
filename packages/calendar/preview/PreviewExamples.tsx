@@ -43,6 +43,56 @@ const TwoMonthCalendar = () => {
     }} month={currentDate.month} year={currentDate.year} id="yep" />);
 }
 
+const CalendarInBoxExample = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (
+    <div style={{width: '338px', margin: '0 auto'}}>
+        <div style={{border: '1px solid red'}}>
+        <Calendar onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+        
+    }} id="yep" /></div>
+    </div>);
+}
+
+
+const CalendarInAbsoluteExample = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+
+    const [isActive, setActive] = useState(false);
+    console.log('current date! ', currentDate);
+    return (
+    <div style={{width: '100px', margin: '0 auto', position: 'relative'}}>
+        <button onClick={() => {
+            setActive(!isActive);
+        }}>
+            Activate
+        </button>
+        {isActive ?
+        <div style={{border: '1px solid red', position: 'absolute', top: '24px', left: '0px'}}>
+
+
+        <Calendar numberOfMonths="two" date={{day: currentDate.day, month: currentDate.month, year: currentDate.year}} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+        
+    }} id="yep" /></div> : null}
+    <div style={{width: '100px', height: '100px', background: 'purple'}}>
+
+    </div>
+    </div>);
+}
+
 // TODO: 1. demo inside of a fixed width container
 
 // TODO: 2. demo inside of an absolute container
@@ -63,6 +113,16 @@ const examples = [
         category: 'Number of months',
         component: TwoMonthCalendar,
     },
+    {
+        name: 'In box',
+        category: 'In stuff',
+        component: CalendarInBoxExample,
+    },
+    {
+        name: 'In Absolute',
+        category: 'In stuff',
+        component: CalendarInAbsoluteExample,
+    }
 ];
 
 export {examples};
