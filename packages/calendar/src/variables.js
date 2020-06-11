@@ -18,7 +18,7 @@ const variables = [
 	},
 	{
 		"id": "$cmds-calendar-visible-width",
-		"value": "318",
+		"value": "336",
 		category: categories.size,
 		displayProperty: 'padding',
 	},
