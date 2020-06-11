@@ -123,13 +123,12 @@ interface ComponentProps {
 }
 
 const ToastExamplePreview = ({componentProps}: ComponentProps) => {
-    const {appearance} = componentProps;
+    const {appearance, heading} = componentProps;
 
     return (
-        <Toast {...componentProps}>
+        <Toast appearance={appearance} heading={heading && 'Journey off'}>
             {appearance === 'caution' && (
                 <React.Fragment>
-                    <h3 className="cmds-toast__heading">Journey off</h3>
                     <p>No new subscribers will enter the journey.</p>
                     <p>
                         Existing subscribers will continue to move through the journey steps but no emails will be sent.
@@ -138,7 +137,6 @@ const ToastExamplePreview = ({componentProps}: ComponentProps) => {
             )}
             {appearance === 'success' && (
                 <React.Fragment>
-                    <h3 className="cmds-toast__heading">Signup forms</h3>
                     <p>
                         Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your
                         iPad.
@@ -167,16 +165,19 @@ const ToastExamples = () => {
         conditionalProperties: {
             appearance: {
                 caution: {
-                    children: `<h3 className="cmds-toast__heading">Journey off</h3>
-    <p>No new subscribers will enter the journey.</p>
+                    children: `<p>No new subscribers will enter the journey.</p>
     <p>Existing subscribers will continue to move through the journey steps but no emails will be sent.</p>`,
                 },
                 success: {
-                    children: `<h3 className="cmds-toast__heading">Signup forms</h3>
-    <p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>`,
+                    children: `<p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>`,
                 },
                 error: {
                     children: `<p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>`,
+                },
+            },
+            heading: {
+                true: {
+                    heading: 'Journey off',
                 },
             },
         },
@@ -184,6 +185,10 @@ const ToastExamples = () => {
             appearance: {
                 type: 'string',
                 disabledBy: {},
+            },
+            heading: {
+                type: 'string',
+                disabledBy: {heading: [false]},
             },
         },
     };
@@ -197,6 +202,7 @@ const ToastExamples = () => {
                 id="toasty"
                 defaultProps={{
                     appearance: 'caution',
+                    heading: 'Journey off',
                 }}
                 attributesData={{
                     Appearance: [
@@ -217,6 +223,14 @@ const ToastExamples = () => {
                             propName: 'appearance',
                             value: 'error',
                             displayName: 'Error',
+                        },
+                    ],
+                    Attributes: [
+                        {
+                            type: 'boolean',
+                            propName: 'heading',
+                            value: true,
+                            displayName: 'Heading',
                         },
                     ],
                 }}
