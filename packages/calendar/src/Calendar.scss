@@ -1,5 +1,117 @@
 @import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+$cmds-calendar-navigation-button-spacing-above: 16;
+$cmds-calendar-navigation-button-padding: 8;
+$cmds-calendar-inner-spacing: 20;
+$cmds-calendar-grid-spacing-above: 10;
+
+.cmds-calendar {
+    width: rem($cmds-calendar-visible-width);
+    overflow: hidden;
+    position: relative;
+}
+
+.cmds-calendar--months-two {
+    width: calc(rem($cmds-calendar-visible-width) * 2);
+}
 
 /**
- *  Calendar
+ * Navigation
  */
+
+.cmds-calendar__nav {
+    position: absolute;
+    width: 100%;
+}
+
+// navigation
+.cmds-calendar__nav-button {
+    cursor: pointer;
+    opacity: 0.6;
+    position: absolute;
+    top: rem($cmds-calendar-navigation-button-spacing-above);
+    z-index: 10;
+    padding: rem($cmds-calendar-navigation-button-padding);
+    transition: opacity 0.3s linear;
+
+    &:hover {
+        cursor: pointer;
+        opacity: 1;
+    }
+    &:active {
+        cursor: pointer;
+    }
+}
+
+.cmds-calendar__nav-button-previous {
+    left: 28px;
+    transform: rotate(180deg);
+}
+
+.cmds-calendar__nav-button-next {
+    right: 8px;
+}
+
+.cmds-calendar__grid {
+    text-align: center;
+    padding-top: rem($cmds-calendar-grid-spacing-above);
+}
+
+.cmds-calendar__heading {
+    text-align: center;
+    user-select: none;
+}
+
+/**
+ * Width of one visible calendar + inner spacing.
+ */
+.cmds-calendar__months {
+    display: flex;
+    transform: translateX(-338px); // [1]
+}
+
+/**
+ * Each calendar grid's inner spacing
+ */
+.cmds-calendar__inner {
+    padding: rem($cmds-calendar-inner-spacing);
+}
+
+
+/**
+ * Day buttons
+ */
+.cmds-calendar__day-button {
+    cursor: pointer;
+    height: rem($cmds-calendar-day-button-size);
+    outline: none;
+    width: rem($cmds-calendar-day-button-size);
+
+    &:hover {
+        border: 1px solid $cmds-calendar-day-button-hover-border-color;
+        border-radius: rem($cmds-calendar-day-button-border-radius);
+        cursor: pointer;
+    }
+
+    // required for safari
+    &:active {
+        color: inherit;
+        cursor: pointer;
+    }
+
+}
+
+.cmds-calendar__day-button.is-current-selected-date {
+    background: $cmds-calendar-day-button-selected-background-color;
+    border-radius: rem($cmds-calendar-day-button-border-radius);
+    color: $cmds-calendar-day-button-color;
+    outline: none;
+}
+
+.cmds-calendar__day-button.is-keyboard-active {
+    background: $cmds-calendar-day-button-current-background-color;
+    border-radius: rem($cmds-calendar-day-button-border-radius);
+    color: $cmds-calendar-day-button-color;
+    outline: none;
+}

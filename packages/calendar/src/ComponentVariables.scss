@@ -1,0 +1,9 @@
+@import '@cmds/css-internal/index.scss';
+
+$cmds-calendar-visible-width: 318;
+$cmds-calendar-day-button-size: 40;
+$cmds-calendar-day-button-hover-border-color: rgba($cmds-g-color-grey, 0.5);
+$cmds-calendar-day-button-border-radius: 4;
+$cmds-calendar-day-button-current-background-color: rgba($cmds-g-color-blue-600, 0.5);
+$cmds-calendar-day-button-color: $cmds-g-color-black;
+$cmds-calendar-day-button-selected-background-color: rgba($cmds-g-color-blue-600, 0.25);

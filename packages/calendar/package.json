@@ -14,7 +14,8 @@
         "prepublish": "cd ../.. && npm run prepub @cmds/calendar",
         "preview": "cd ../.. && npm run preview @cmds/calendar react",
         "tagreset": "node ../../build/tagreset.js --tagversion",
-        "start": "npm run preview"
+        "start": "npm run preview",
+        "vars": "node -r esm ../../scripts/createvariables.js"
     },
     "files": ["dist"],
     "cmds:status": "stable", 
