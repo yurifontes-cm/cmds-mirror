@@ -28,7 +28,7 @@
     position: absolute;
     top: rem($cmds-calendar-navigation-button-spacing-above);
     transition: opacity 0.3s linear;
-    z-index: 10;
+    z-index: $cmds-calendar-navigation-button-layer;
 
     &:hover {
         cursor: pointer;

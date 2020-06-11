@@ -106,6 +106,12 @@ const variables = [
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},
+	{
+		"id": "$cmds-calendar-navigation-button-layer",
+		"value": "2",
+		category: categories.layer,
+		displayProperty: 'z-index',
+	},
 ];
 
 module.exports = variables;
