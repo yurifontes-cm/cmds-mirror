@@ -24,7 +24,7 @@ const OneCalendarMonth = () => {
         year: 2020,
     })
     console.log('current date! ', currentDate);
-    return (<Calendar numberOfMonths="one" onSelectDate={({day, month, year}) => {
+    return (<Calendar numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} id="yep" />);
@@ -37,10 +37,40 @@ const TwoMonthCalendar = () => {
         year: 2020,
     })
     console.log('current date! ', currentDate);
-    return (<Calendar numberOfMonths="two" onSelectDate={({day, month, year}) => {
+    return (<Calendar numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
+
+const CalendarDisabledDatesAfter = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 1,
+        month: 1,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (<Calendar disabledDatesAfter={{day: 2, month: 1, year: 2020}} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} month={currentDate.month} year={currentDate.year} id="yep" />);
+}
+
+const CalendarDisabledDatesBefore = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 31,
+        month: 1,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (<Calendar disabledDatesBefore={{day: 10, month: 1, year: 2020}} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} month={currentDate.month} year={currentDate.year} id="yep" />);
+}
+
+const CalendarDisabledDatesBeforeAndAfter = () => {
+
 }
 
 const CalendarInBoxExample = () => {
@@ -93,15 +123,22 @@ const CalendarInAbsoluteExample = () => {
     </div>);
 }
 
-// TODO: 1. demo inside of a fixed width container
-
-// TODO: 2. demo inside of an absolute container
 
 const examples = [
     {
         name: 'Minimal inputs',
         category: 'Defaults',
         component: DefaultCalendar,
+    },
+    {
+        category: 'Disabled dates',
+        name: 'Disabled after',
+        component: CalendarDisabledDatesAfter,
+    },
+    {
+        category: 'Disabled dates',
+        name: 'Disabled before',
+        component: CalendarDisabledDatesBefore,
     },
     {
         name: 'One visible month',

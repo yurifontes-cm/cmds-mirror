@@ -74,6 +74,7 @@ const CalendarGrid = ({keyboardSelected, disabledDatesBefore, daysInMonth, disab
                                                 'cmds-calendar__day-button': true,
                                                 'is-keyboard-active': isKeyboardSelected && !isDisabled,
                                                 [`js-cmds-calendar-month-${toHumanMonth(month)}`]: true,
+                                                [`js-cmds-calendar-day-${day}`]: true,
                                                 'is-current-selected-date': isCurrentlySelectedDate && !isDisabled,
                                                 [`qa-cmds-calendar-${year}-${toHumanMonth(month)}-${day}`]: true,
                                             },
