@@ -1,7 +1,7 @@
 {
     "name": "@cmds/calendar",
     "version": "0.1.0",
-    "description": "",
+    "description": "A component primitive to build calendars and date-based and time pickers from, designed for you to build around with no added popup or input",
     "main": "dist",
     "module": "dist/esm/index.js",
     "typings": "dist/index.d.ts",
@@ -20,11 +20,15 @@
     "files": [
         "dist"
     ],
+    "keywords": [
+        "calendar", "date"
+    ],
     "cmds:status": "stable",
-    "category": "structure",
+    "category": "overlays",
     "cmds:component": "calendar",
     "cmds:menuname": "Calendar",
-    "cmds:shortdesc": "A short description goes here",
+    "cmds:qahook": "qa-calendar-${id}",
+    "cmds:shortdesc": "A component primitive to build calendars and date-based pickers from",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
