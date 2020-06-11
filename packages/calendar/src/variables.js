@@ -100,6 +100,12 @@ const variables = [
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},
+	{
+		"id": "$cmds-calendar-navigation-button-spacing-from-edge",
+		"value": "28",
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
 ];
 
 module.exports = variables;
