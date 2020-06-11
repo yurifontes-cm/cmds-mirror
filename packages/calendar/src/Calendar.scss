@@ -1,15 +1,11 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-$cmds-calendar-navigation-button-spacing-above: 16;
-$cmds-calendar-navigation-button-padding: 8;
-$cmds-calendar-inner-spacing: 20;
-$cmds-calendar-grid-spacing-above: 10;
-
 .cmds-calendar {
-    width: rem($cmds-calendar-visible-width);
+    background: $cmds-calendar-background;
     overflow: hidden;
     position: relative;
+    width: rem($cmds-calendar-visible-width);
 }
 
 .cmds-calendar--months-two {
@@ -25,7 +21,6 @@ $cmds-calendar-grid-spacing-above: 10;
     width: 100%;
 }
 
-// navigation
 .cmds-calendar__nav-button {
     cursor: pointer;
     opacity: 0.6;
@@ -45,22 +40,27 @@ $cmds-calendar-grid-spacing-above: 10;
 }
 
 .cmds-calendar__nav-button-previous {
-    left: 28px;
+    left: rem(28);
     transform: rotate(180deg);
 }
 
 .cmds-calendar__nav-button-next {
-    right: 8px;
+    right: rem(8);
 }
 
-.cmds-calendar__grid {
-    text-align: center;
-    padding-top: rem($cmds-calendar-grid-spacing-above);
-}
 
 .cmds-calendar__heading {
     text-align: center;
     user-select: none;
+}
+
+/**
+ * Calendar grid
+ */
+
+.cmds-calendar__grid {
+    text-align: center;
+    padding-top: rem($cmds-calendar-grid-spacing-above);
 }
 
 /**
@@ -78,10 +78,10 @@ $cmds-calendar-grid-spacing-above: 10;
     padding: rem($cmds-calendar-inner-spacing);
 }
 
-
 /**
  * Day buttons
  */
+
 .cmds-calendar__day-button {
     cursor: pointer;
     height: rem($cmds-calendar-day-button-size);

@@ -43,6 +43,10 @@ const TwoMonthCalendar = () => {
     }} month={currentDate.month} year={currentDate.year} id="yep" />);
 }
 
+// TODO: 1. demo inside of a fixed width container
+
+// TODO: 2. demo inside of an absolute container
+
 const examples = [
     {
         name: 'Minimal inputs',

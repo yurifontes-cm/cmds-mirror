@@ -11,6 +11,12 @@ const categories = {
 
 const variables = [
 	{
+		"id": "$cmds-calendar-background",
+		"value": "$cmds-g-color-white",
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		"id": "$cmds-calendar-visible-width",
 		"value": "318",
 		category: categories.size,
@@ -51,6 +57,30 @@ const variables = [
 		"value": "rgba($cmds-g-color-blue-600, 0.25)",
 		category: categories.color,
 		displayProperty: 'background',
+	},
+	{
+		"id": "$cmds-calendar-navigation-button-spacing-above",
+		"value": "16",
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		"id": "$cmds-calendar-navigation-button-padding",
+		"value": "8",
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		"id": "$cmds-calendar-inner-spacing",
+		"value": "20",
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		"id": "$cmds-calendar-grid-spacing-above",
+		"value": "10",
+		category: categories.spacing,
+		displayProperty: 'padding',
 	},
 ];
 
