@@ -1,28 +1,6 @@
-/**
- * if the number exceeds max, return the min
- * if the number is less than min, return max
- * otherwise return the number
- */
-export const minMax = (min: number, max: number) => (value: number) => {
-    if (value > max) {
-        return min;
-    }
-
-    if (value < min) {
-        return max;
-    }
-
-    return value;
-};
-
-
-export enum DateDifference {
-    Before = -1,
-    Same = 0,
-    After = 1
-}
-
+import {minMax} from '@cm-utils/min-max';
 import {DateType} from './Calendar';
+
 
 export interface DateObject extends DateType {
     weekDay?: number;
@@ -30,12 +8,17 @@ export interface DateObject extends DateType {
     weekNumber?: number;
 }
 
+export enum DateDifferential {
+    Before = -1,
+    Same = 0,
+    After = 1
+}
+
 /**
  * Returns if date A is greater, the same, or less than date B
  */
-export const getDateDifferential = ({currentDate, comparisonDate}: {currentDate: DateType, comparisonDate: DateType}): DateDifference => {
+export const getDateDifferential = ({currentDate, comparisonDate}: {currentDate: DateType, comparisonDate: DateType}): DateDifferential => {
 
-    // for this to work correctly we need to deal with a correct javascript date format. 0-11 months
     const currentDateConverted = new Date(currentDate.year, currentDate.month, currentDate.day).getTime();
     const comparisonDateConverted = new Date(comparisonDate.year, comparisonDate.month, comparisonDate.day).getTime();
 

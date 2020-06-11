@@ -17,8 +17,10 @@
         "start": "npm run preview",
         "vars": "node -r esm ../../scripts/createvariables.js"
     },
-    "files": ["dist"],
-    "cmds:status": "stable", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "category": "structure",
     "cmds:component": "calendar",
     "cmds:menuname": "Calendar",
@@ -31,6 +33,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
+        "@cm-utils/min-max": "^1.0.0",
         "@cmds/css-internal": "*"
     },
     "devDependencies": {
