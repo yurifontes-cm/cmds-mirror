@@ -54,6 +54,13 @@
     user-select: none;
 }
 
+.cmds-calendar__weekday-heading {
+    color: $cmds-calendar-weekday-color;
+    font-weight: $cmds-calendar-weekday-font-weight;
+    padding: rem($cmds-calendar-weekday-inside-spacing);
+    text-align: center;
+}
+
 /**
  * Calendar grid
  */

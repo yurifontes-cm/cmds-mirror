@@ -82,6 +82,24 @@ const variables = [
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},
+	{
+		"id": "$cmds-calendar-weekday-color",
+		"value": "$cmds-g-color-grey",
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
+		"id": "$cmds-calendar-weekday-font-weight",
+		"value": "400",
+		category: categories.type,
+		displayProperty: 'font-weight',
+	},
+	{
+		"id": "$cmds-calendar-weekday-inside-spacing",
+		"value": "10",
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
 ];
 
 module.exports = variables;
