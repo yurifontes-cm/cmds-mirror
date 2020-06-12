@@ -13,7 +13,6 @@ import {
     generateCalendars,
 } from './CalendarUtils';
 import {ArrowRightIcon} from '@cmds/icon';
-import {KeyDateInformation} from './CalendarGrid';
 
 import './Calendar.scss';
 
@@ -23,7 +22,7 @@ export interface DateType {
     day: number;
 }
 
-interface KeyDown extends DateType {
+export interface KeyDown extends DateType {
     key?: string;
 }
 

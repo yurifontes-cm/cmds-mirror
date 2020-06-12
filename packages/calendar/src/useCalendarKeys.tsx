@@ -7,9 +7,24 @@ import {
     getNextCalendarMonth,
 } from './CalendarUtils';
 
-import {DateType} from './Calendar';
+import {DateType, KeyDown} from './Calendar';
+import {KeyDateInformation} from './CalendarGrid';
 
-const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, calendarDate, disabledDatesAfter, disabledDatesBefore}: any) => {
+interface useCalendarKeysProps {
+    disabledDatesBefore?: DateType;
+    /** A date object day/month/year of dates to disable after */
+    disabledDatesAfter?: DateType;
+    onKeyboardUpdate: (date?: DateType) => void;
+    /** Callback for any key press on the calendar buttons */
+    onKeyDown: (keyData?: KeyDown) => void;
+    calendarDate: {
+        year: number;
+        month: number;
+    };
+    setCalendarDate: React.Dispatch<React.SetStateAction<{year: number; month: number}>>
+}
+
+const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, calendarDate, disabledDatesAfter, disabledDatesBefore}: useCalendarKeysProps) => {
      const [keyboardCalendarDate, setKeyboardCalendarDate] = useState<DateType | null>(null);
 
     const updateKeyboardDate = ({day: keyboardDay, month: keyboardMonth, year: keyboardYear}: DateType) => {
