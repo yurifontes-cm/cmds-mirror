@@ -1,0 +1,112 @@
+import React, {useState, useEffect} from 'react';
+import {
+    isDisabledDate,
+    createCalendarBase,
+    toHumanMonth,
+    getPreviousCalendarMonth,
+    getNextCalendarMonth,
+} from './CalendarUtils';
+
+import {DateType} from './Calendar';
+
+const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, calendarDate, disabledDatesAfter, disabledDatesBefore}: any) => {
+     const [keyboardCalendarDate, setKeyboardCalendarDate] = useState<DateType | null>(null);
+
+    const updateKeyboardDate = ({day: keyboardDay, month: keyboardMonth, year: keyboardYear}: DateType) => {
+
+        const humanKeyboardMonth = toHumanMonth(keyboardMonth);
+
+        if (isDisabledDate({day: keyboardDay, month: humanKeyboardMonth, year: keyboardYear}, disabledDatesBefore, disabledDatesAfter)) {
+            return;
+        }
+
+        onKeyboardUpdate({day: keyboardDay, month: humanKeyboardMonth, year: keyboardYear});
+
+        setKeyboardCalendarDate({
+            year: keyboardYear,
+            month: humanKeyboardMonth,
+            day: keyboardDay,
+        });
+    }
+
+    const onNavigateKeys = ({day: navigateDay, month: navigateMonth, year: navigateYear, daysInMonth}: KeyDateInformation)=> (event: React.KeyboardEvent) => {
+
+        const {key} = event;
+
+        onKeyDown({day: navigateDay, month: toHumanMonth(navigateMonth), year: navigateYear, key});
+
+        // prevent scroll
+        if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'ArrowLeft' || key === 'ArrowRight') {
+            event.preventDefault();
+        }
+
+        const arrowControls: {[key: string]: number} = {
+            ArrowUp: navigateDay - 7,
+            ArrowDown: navigateDay + 7,
+            ArrowLeft: navigateDay - 1,
+            ArrowRight: navigateDay + 1,
+        };
+
+        if (!arrowControls.hasOwnProperty(key)) {
+            return;
+        }
+
+        const updateCandidate = arrowControls[key];
+
+        if (updateCandidate <= 0) {
+            const previousCalendarMonth = getPreviousCalendarMonth(calendarDate);
+
+            setCalendarDate(previousCalendarMonth);
+
+            const createCalendar = createCalendarBase({weekNumbers: true});
+
+            const previousCalendarDay = createCalendar({month: previousCalendarMonth.month,
+                year: previousCalendarMonth.year}).filter((calendarDay) => !calendarDay.siblingMonth).length;
+
+            updateKeyboardDate({
+                month: previousCalendarMonth.month,
+                year: previousCalendarMonth.year,
+                day: previousCalendarDay,
+            });
+            // set the keyboard to the last day
+            return;
+        }
+
+        if (updateCandidate > daysInMonth) {
+
+            const nextCalendarMonth = getNextCalendarMonth(calendarDate);
+
+            setCalendarDate(nextCalendarMonth);
+
+            updateKeyboardDate({
+                month: nextCalendarMonth.month,
+                year: nextCalendarMonth.year,
+                day: 1,
+            });
+            return;
+        }
+
+        if (updateCandidate > 0 && updateCandidate <= daysInMonth) {
+
+            updateKeyboardDate({
+                month: navigateMonth,
+                year: navigateYear,
+                day: updateCandidate,
+            });
+        }
+
+    }
+
+    useEffect(() => {
+
+        if (keyboardCalendarDate !== null) {
+            const focusableElement = document.querySelector('.cmds-calendar__day-button.is-keyboard-active');
+
+            (focusableElement as HTMLElement).focus();
+        }
+    }, [keyboardCalendarDate]);
+
+    return {onNavigateKeys, keyboardCalendarDate, setKeyboardCalendarDate};
+}
+
+export {useCalendarKeys};
