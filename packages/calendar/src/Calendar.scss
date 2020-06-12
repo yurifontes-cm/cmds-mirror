@@ -53,7 +53,6 @@
 .cmds-calendar__nav-button-next {
     right: rem($cmds-calendar-navigation-button-spacing-from-edge);
 }
-
 .cmds-calendar__heading {
     text-align: center;
     user-select: none;
@@ -112,7 +111,6 @@
         cursor: pointer;
     }
 }
-
 .cmds-calendar__day-button.is-current-selected-date {
     background: $cmds-calendar-day-button-selected-background-color;
     border-radius: rem($cmds-calendar-day-button-border-radius);
