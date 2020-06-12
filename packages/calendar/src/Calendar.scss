@@ -54,7 +54,6 @@
     right: rem($cmds-calendar-navigation-button-spacing-from-edge);
 }
 
-
 .cmds-calendar__heading {
     text-align: center;
     user-select: none;
@@ -112,7 +111,6 @@
         color: inherit;
         cursor: pointer;
     }
-
 }
 
 .cmds-calendar__day-button.is-current-selected-date {
