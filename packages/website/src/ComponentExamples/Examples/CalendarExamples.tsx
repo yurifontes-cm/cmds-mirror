@@ -12,7 +12,7 @@ const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
     const {afterDisabled, beforeDisabled, dateDisplay, ...restProps} = componentProps;
 
     const dateProp =
-        dateDisplay === 'default'
+        dateDisplay === 'pre-selected'
             ? {day: undefined, month: undefined, year: undefined}
             : {day: 1, month: 2, year: 2020};
 
@@ -54,9 +54,29 @@ const codeSampleConfig = {
     componentName: `Calendar`,
     children: null,
     // what does it get by default?
-    implicitProperties: {},
+    implicitProperties: {
+        numberOfMonths: 'one',
+    },
     conditionalProperties: {},
-    properties: {},
+    defaultProperties: `id="wat" onSelectDate={(dateObj) => { console.log(dateObj); }}`,
+    properties: {
+        id: {
+            type: 'string',
+            disabledBy: {},
+        },
+        numberOfMonths: {
+            type: 'string',
+            disabledBy: {},
+        },
+        date: {
+            type: 'object',
+            disabledBy: {},
+        },
+        onSelectDate: {
+            type: 'function',
+            disabledBy: {},
+        },
+    },
 };
 
 const CalendarExamples = () => {
@@ -88,13 +108,13 @@ const CalendarExamples = () => {
                         {
                             type: 'choice',
                             propName: 'dateDisplay',
-                            value: 'default',
+                            value: 'pre-selected',
                             displayName: 'No date selected (today)',
                         },
                         {
                             type: 'choice',
                             propName: 'dateDisplay',
-                            value: 'pre-selected',
+                            value: 'date-set',
                             displayName: '1 Feb 2020',
                         },
                     ],
