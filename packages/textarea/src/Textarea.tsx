@@ -7,6 +7,7 @@ import './Textarea.scss';
 interface Props {
     description?: React.ReactNode | React.ReactNode[];
     errorMessage?: string;
+    height?: 'small' | 'medium' | 'large';
     hideLabel: boolean;
     id: string;
     isCounterVisible?: boolean;
@@ -37,6 +38,10 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          * Sets the error message, dependant on isInvalid.
          */
         errorMessage: PropTypes.string,
+        /**
+         * Sets the height of the textarea.
+         */
+        height: PropTypes.oneOf(['small', 'medium', 'large']),
         /**
          * Visually hides the label.
          */
@@ -91,6 +96,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
             children,
             description,
             errorMessage,
+            height,
             hideLabel,
             id,
             isCounterVisible,
@@ -127,6 +133,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         'is-invalid': isInvalid,
                         [`qa-textarea-${id}`]: id && !qaOverride,
                         [`qa-${qaOverride}`]: qaOverride,
+                        [`cmds-textarea--${height}`]: height,
                     })}
                     id={id}
                     maxLength={maxLength}

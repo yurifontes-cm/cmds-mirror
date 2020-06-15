@@ -22,14 +22,17 @@ const prefilled = () => (
 );
 
 const description = () => (
-    <Textarea description={
-        <React.Fragment>
-            Some of the <a href="https://cmds.campmon.com">foods you like to eat</a> should be written in this box.
-        </React.Fragment>
-    }
-    id="textarea-description" label="Eat food">
-        Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine pastrami doner pork
-        belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.
+    <Textarea
+        description={
+            <React.Fragment>
+                Some of the <a href="https://cmds.campmon.com">foods you like to eat</a> should be written in this box.
+            </React.Fragment>
+        }
+        id="textarea-description"
+        label="Eat food">
+        Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine
+        pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak
+        jerky.
     </Textarea>
 );
 
@@ -112,6 +115,57 @@ const examples = [
         name: 'Disabled state',
         category: 'Default',
         component: disabledState,
+    },
+    {
+        name: 'Default',
+        category: 'Heights',
+        component: () => (
+            <Textarea
+                id="textarea-standard"
+                label="Eat food"
+                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+        ),
+    },
+    {
+        name: 'Small',
+        category: 'Heights',
+        component: () => (
+            <Textarea
+                height="small"
+                id="textarea-standard"
+                label="Eat food"
+                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+        ),
+    },
+    {
+        name: 'Medium',
+        category: 'Heights',
+        component: () => (
+            <Textarea
+                height="medium"
+                id="textarea-standard"
+                label="Eat food"
+                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+        ),
+    },
+    {
+        name: 'Large',
+        category: 'Heights',
+        component: () => (
+            <Textarea
+                height="large"
+                id="textarea-standard"
+                label="Eat food"
+                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+        ),
     },
     {
         name: 'Default',
