@@ -1,3 +1,6 @@
+#### 0.1.2 
+* Fix: issue where keyboard could try and focus an invalid date
+
 #### 0.1.1 
 * Fix: internal type 'any' to a reasonable date type
 

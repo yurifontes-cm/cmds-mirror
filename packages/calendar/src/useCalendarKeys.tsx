@@ -5,6 +5,7 @@ import {
     toHumanMonth,
     getPreviousCalendarMonth,
     getNextCalendarMonth,
+    getEnabledFirstDate,
 } from './CalendarUtils';
 
 import {DateType, KeyDown} from './Calendar';
@@ -136,9 +137,14 @@ const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, currentl
                year: visibleYear,
            }
 
-           setKeyboardCalendarDate(newKeyboardCalendarDate);
-        }
+           const verifiedKeyboardDate = getEnabledFirstDate(newKeyboardCalendarDate, disabledDatesBefore, disabledDatesAfter);
 
+           if (!verifiedKeyboardDate) {
+               return;
+           }
+
+           setKeyboardCalendarDate(verifiedKeyboardDate);
+        }
 
     }
 
@@ -147,7 +153,10 @@ const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, currentl
         if (keyboardCalendarDate !== null) {
             const focusableElement = document.querySelector('.cmds-calendar__day-button.is-keyboard-active');
 
-            (focusableElement as HTMLElement).focus();
+            if (focusableElement) {
+                (focusableElement as HTMLElement).focus();
+            }
+
         }
     }, [keyboardCalendarDate]);
 

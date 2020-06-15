@@ -32,6 +32,7 @@ export const getDateDifferential = ({currentDate, comparisonDate}: {currentDate:
 
 }
 
+
 export const isDisabledDate = ({day, month, year}: DateType, disabledDatesBefore?: DateType, disabledDatesAfter?: DateType): boolean => {
 
         const disabledDateBeforeDifference = disabledDatesBefore ? getDateDifferential({
@@ -65,6 +66,25 @@ export const isDisabledDate = ({day, month, year}: DateType, disabledDatesBefore
         return false;
 }
 
+export const getEnabledFirstDate = ({day, month, year}: DateType, disabledDatesBefore?: DateType, disabledDatesAfter?: DateType) => {
+    // if it's not disabled return the date
+    if (!isDisabledDate({day, month, year}, disabledDatesBefore, disabledDatesAfter)) {
+        return {day, month, year};
+    }
+
+    // This is assuming that we don't disable all dates
+    if (disabledDatesBefore && !disabledDatesAfter) {
+        return disabledDatesBefore;
+    }
+
+    if (disabledDatesAfter && !disabledDatesBefore) {
+        return disabledDatesAfter;
+    }
+
+    // if they disable all, don't do anything
+    return null;
+
+}
 
 export const isSelectedDate = ({day, month, year}: DateType, {day: selectedDay, month: selectedMonth, year: selectedYear}: Partial<DateType>): boolean => {
     return selectedYear === year && selectedMonth === month && selectedDay === day;
