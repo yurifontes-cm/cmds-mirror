@@ -101,34 +101,6 @@ const Calendar = ({
         setKeyboardCalendarDate(update)
     }
 
-    // /**
-    //  * Keyboard control for if the entire calendar is focused
-    //  */
-    // const handleCalendarKeys = (event: React.KeyboardEvent) => {
-
-    //     const {currentTarget, target, key} = event;
-
-    //     if (['ArrowDown', 'ArrowUp'].includes(key)) {
-    //         event.preventDefault();
-    //     }
-
-    //     if (currentTarget.isSameNode(target as HTMLElement) && key === 'ArrowDown') {
-    //        const [_, currentlyVisibleCalendar] = calendars;
-
-    //        const {month: visibleMonth, year: visibleYear} = currentlyVisibleCalendar;
-
-    //        const newKeyboardCalendarDate = {
-    //            day: 1, // TODO: what should happen if it is disabled?
-    //            month: toHumanMonth(visibleMonth),
-    //            year: visibleYear,
-    //        }
-
-    //        setKeyboardCalendarDate(newKeyboardCalendarDate);
-    //     }
-
-
-    // }
-
     return (
         <div
             className={classNames({
