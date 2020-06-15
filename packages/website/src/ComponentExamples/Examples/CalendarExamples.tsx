@@ -9,9 +9,16 @@ interface ComponentProps {
 }
 
 const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
+    const {dateDisabled, dateDisplay, ...restProps} = componentProps;
+
+    const dateProp =
+        dateDisplay === 'default'
+            ? {day: undefined, month: undefined, year: undefined}
+            : {day: 1, month: 2, year: 2020};
+
     // the props are given here in a way that the interactive example understands
     // and converted to a way the component understands
-    return <Calendar onSelectDate={() => {}} id="example-calendar" date={{day: undefined, month: 5, year: 2020}} />;
+    return <Calendar date={dateProp} onSelectDate={() => {}} id="example-calendar" {...restProps} />;
 };
 
 /**
@@ -31,12 +38,15 @@ const CalendarExamples = () => {
     const [stateProps, onSetStateProps] = useState({});
 
     // state for the example to use
-    const {disableDatesAfter, disableDatesBefore, twoMonths} = stateProps as any;
+    const {dateDisplay, dateDisabled, numberOfMonths} = stateProps as any;
 
     // anything where our example prop doesn't match the actual component props
     // we can perform a translation here
     const bridgingStateProps = {
         ...stateProps,
+        numberOfMonths,
+        dateDisabled,
+        dateDisplay,
     };
 
     const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
@@ -65,19 +75,13 @@ const CalendarExamples = () => {
                     'Show Months': [
                         {
                             type: 'choice',
-                            propName: 'showMonths',
-                            value: 'default',
-                            displayName: 'Default',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'showMonths',
+                            propName: 'numberOfMonths',
                             value: 'one',
-                            displayName: 'One',
+                            displayName: 'One (default)',
                         },
                         {
                             type: 'choice',
-                            propName: 'showMonths',
+                            propName: 'numberOfMonths',
                             value: 'two',
                             displayName: 'Two',
                         },
@@ -98,7 +102,7 @@ const CalendarExamples = () => {
                         {
                             type: 'choice',
                             propName: 'dateDisabled',
-                            value: 'pre-selected',
+                            value: 'after',
                             displayName: 'After',
                         },
                     ],
