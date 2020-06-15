@@ -5,6 +5,7 @@
     background: $cmds-calendar-background;
     overflow: hidden;
     position: relative;
+    pointer-events: none;
     width: rem($cmds-calendar-visible-width);
 }
 
@@ -14,10 +15,13 @@
 
 /**
  * Navigation
+ * 1. To counteract the pointer events none on the parent
+ * Which aims to stop accidental focus of the calendar parent with mouse
  */
 
 .cmds-calendar__nav {
     position: absolute;
+    pointer-events: initial; // [1]
     width: 100%;
 }
 
@@ -77,10 +81,11 @@
 }
 
 /**
- * Each calendar grid's inner spacing
+ * Each calendar display month
  */
-.cmds-calendar__inner {
+.cmds-calendar__display-month {
     padding: rem($cmds-calendar-inner-spacing);
+    pointer-events: initial;
 }
 
 /**
@@ -91,6 +96,7 @@
     cursor: pointer;
     height: rem($cmds-calendar-day-button-size);
     outline: none;
+    pointer-events: initial;
     width: rem($cmds-calendar-day-button-size);
 
     &:hover {

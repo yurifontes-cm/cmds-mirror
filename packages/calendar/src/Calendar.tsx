@@ -45,6 +45,8 @@ interface CalendarProps {
     numberOfMonths?: 'one' | 'two';
     /** Callback whenever the months are navigated next/previous */
     onNavigateMonths?: () => void;
+    /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook */
+    qaOverride?: string;
 }
 
 const Calendar = ({
@@ -57,6 +59,7 @@ const Calendar = ({
     onKeyboardUpdate = () => {},
     onKeyDown = () => {},
     onNavigateMonths = () => {},
+    qaOverride,
 }: CalendarProps) => {
 
     const {month, day, year} = date;
@@ -106,12 +109,13 @@ const Calendar = ({
             className={classNames({
             'cmds-calendar': true,
             [`cmds-calendar--months-${numberOfMonths}`]: true,
-            [`cmds-calendar-qa-${id}`]: true,
+            [`qa-cmds-calendar-${id}`]: !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
         })} tabIndex={0} onKeyDown={handleCalendarKeys}>
             <span className="cmds-g-visuallyhidden">
                 Press the down arrow to enter the calendar. The arrow keys control the date. Enter to accept a date.
             </span>
-            <div>
+            <div className="cmds-calendar__inner">
                 <div className="cmds-calendar__nav">
                     <button
                         tabIndex={-1}
@@ -133,7 +137,7 @@ const Calendar = ({
                             const currentCalendarMonth = currentCalendarDate.toLocaleDateString('en-US', {month: 'long'});
 
                             return (
-                                <div className="cmds-calendar__inner" key={calendarsIndex}>
+                                <div className="cmds-calendar__display-month" key={calendarsIndex}>
                                     <div className="cmds-calendar__heading">{currentCalendarMonth} {calendar.year}</div>
                                     <CalendarGrid
                                         disabledDatesBefore={convertDateObjectToJsDate(disabledDatesBefore)}

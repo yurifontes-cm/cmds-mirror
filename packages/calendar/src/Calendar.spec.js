@@ -2,6 +2,7 @@ import React, {Component} from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import {Calendar} from './Calendar';
+import {act} from 'react-dom/test-utils';
 
 describe('Calendar', () => {
 
@@ -371,5 +372,66 @@ describe('Calendar', () => {
         });
 
     });
+
+    it('should enter the calendar at the first visible day when you press the down arrow from the main calendar focus', () => {
+        const mockHandleKeyboardUpdate = jest.fn();
+        const {container} = render(
+            <Calendar
+                date={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                }}
+                id="date"
+                onKeyboardUpdate={mockHandleKeyboardUpdate}
+            />);
+
+        const calendar = container.querySelector('.cmds-calendar');
+
+        // console.log('calendar: ', calendar);
+        act(() => calendar.focus());
+        fireEvent.keyDown(calendar, {key: 'ArrowDown', code: 'ArrowDown'});
+
+        // currently focused element
+        const {activeElement} = document;
+
+        // should be focused on a keyboard active button
+        expect(activeElement.classList.contains('is-keyboard-active')).toBe(true);
+
+        // focused on the 1st day of the 1st month
+        expect(activeElement.classList.contains('qa-cmds-calendar-2020-1-1')).toBe(true);
+  
+    });
+
+    it('should have its appropriate qa hook', () => {
+        const {container} = render(
+            <Calendar
+                date={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                }}
+                id="testymctest"
+            />);
+        
+        expect(container.querySelector('.qa-cmds-calendar-testymctest')).toBeTruthy();
+    });
+
+    it('should have the ability to set the qa override', () => {
+        const {container, debug} = render(
+            <Calendar
+                date={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                }}
+                id="testymctest"
+                qaOverride="wat"
+            />);
+        
+        expect(container.querySelector('.qa-wat')).toBeTruthy();
+        expect(container.querySelector('.qa-cmds-calendar-testymctest')).toBeFalsy();
+    });
+
 
 });
