@@ -92,6 +92,11 @@
  * Day buttons
  */
 
+.cmds-calendar__day-button[disabled] {
+    cursor: auto;
+    pointer-events: none;
+}
+
 .cmds-calendar__day-button {
     cursor: pointer;
     height: rem($cmds-calendar-day-button-size);
@@ -111,6 +116,7 @@
         cursor: pointer;
     }
 }
+
 .cmds-calendar__day-button.is-current-selected-date {
     background: $cmds-calendar-day-button-selected-background-color;
     border-radius: rem($cmds-calendar-day-button-border-radius);
