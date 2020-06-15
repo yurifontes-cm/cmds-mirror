@@ -26,9 +26,17 @@ export interface KeyDown extends DateType {
     key?: string;
 }
 
+export type CalendarType = 'single-date' | 'multi-date';
+
 interface CalendarProps {
     /** A date object day/month/year to select. If no actual date selected, don't set day. */
     date?: Partial<DateType>,
+    /** Multi date selection start date */
+    startDate?: Partial<DateType>,
+    /** Multi date selection end date */
+    endDate?: Partial<DateType>,
+    /** Type of calendar */
+    type?: CalendarType,
     /** Id for automatic qa hook */
     id: string;
     /** A date object day/month/year of dates to disable  efore */
@@ -55,6 +63,9 @@ const Calendar = ({
     disabledDatesAfter,
     id,
     date = {month: undefined, year: undefined, day: undefined},
+    type = 'single-date',
+    startDate = {month: undefined, year: undefined, day: undefined},
+    endDate = {month: undefined, year: undefined, day: undefined},
     onSelectDate,
     onKeyboardUpdate = () => {},
     onKeyDown = () => {},
