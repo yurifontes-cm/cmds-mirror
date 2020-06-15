@@ -10,6 +10,11 @@ import {
 import {DateType, KeyDown} from './Calendar';
 import {KeyDateInformation} from './CalendarGrid';
 
+interface YearMonth {
+    year: number;
+    month: number;
+}
+
 interface useCalendarKeysProps {
     disabledDatesBefore?: DateType;
     /** A date object day/month/year of dates to disable after */
@@ -17,16 +22,13 @@ interface useCalendarKeysProps {
     onKeyboardUpdate: (date?: DateType) => void;
     /** Callback for any key press on the calendar buttons */
     onKeyDown: (keyData?: KeyDown) => void;
-    calendarDate: {
-        year: number;
-        month: number;
-    };
-    currentlyVisibleCalendar: any;
-    setCalendarDate: React.Dispatch<React.SetStateAction<{year: number; month: number}>>
+    calendarDate: YearMonth;
+    currentlyVisibleCalendar: YearMonth;
+    setCalendarDate: React.Dispatch<React.SetStateAction<YearMonth>>
 }
 
 const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, currentlyVisibleCalendar, calendarDate, disabledDatesAfter, disabledDatesBefore}: useCalendarKeysProps) => {
-     const [keyboardCalendarDate, setKeyboardCalendarDate] = useState<DateType | null>(null);
+    const [keyboardCalendarDate, setKeyboardCalendarDate] = useState<DateType | null>(null);
 
     const updateKeyboardDate = ({day: keyboardDay, month: keyboardMonth, year: keyboardYear}: DateType) => {
 
