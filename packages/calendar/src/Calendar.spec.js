@@ -414,7 +414,7 @@ describe('Calendar', () => {
                 id="testymctest"
             />);
         
-        expect(container.querySelector('.qa-cmds-calendar-testymctest')).toBeTruthy();
+        expect(container.querySelector('.qa-calendar-testymctest')).toBeTruthy();
     });
 
     it('should have the ability to set the qa override', () => {
@@ -430,7 +430,7 @@ describe('Calendar', () => {
             />);
         
         expect(container.querySelector('.qa-wat')).toBeTruthy();
-        expect(container.querySelector('.qa-cmds-calendar-testymctest')).toBeFalsy();
+        expect(container.querySelector('.qa-calendar-testymctest')).toBeFalsy();
     });
 
 

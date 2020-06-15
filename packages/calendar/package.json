@@ -25,7 +25,7 @@
         "date"
     ],
     "cmds:status": "stable",
-    "category": "overlays",
+    "category": "forms",
     "cmds:component": "calendar",
     "cmds:menuname": "Calendar",
     "cmds:qahook": "qa-calendar-${id}",

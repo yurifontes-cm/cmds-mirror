@@ -109,7 +109,7 @@ const Calendar = ({
             className={classNames({
             'cmds-calendar': true,
             [`cmds-calendar--months-${numberOfMonths}`]: true,
-            [`qa-cmds-calendar-${id}`]: !qaOverride,
+            [`qa-calendar-${id}`]: !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         })} tabIndex={0} onKeyDown={handleCalendarKeys}>
             <span className="cmds-g-visuallyhidden">
