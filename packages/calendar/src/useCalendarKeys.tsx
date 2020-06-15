@@ -17,6 +17,7 @@ interface YearMonth {
 }
 
 interface useCalendarKeysProps {
+    id: string;
     disabledDatesBefore?: DateType;
     /** A date object day/month/year of dates to disable after */
     disabledDatesAfter?: DateType;
@@ -28,7 +29,7 @@ interface useCalendarKeysProps {
     setCalendarDate: React.Dispatch<React.SetStateAction<YearMonth>>
 }
 
-const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, currentlyVisibleCalendar, calendarDate, disabledDatesAfter, disabledDatesBefore}: useCalendarKeysProps) => {
+const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, currentlyVisibleCalendar, calendarDate, disabledDatesAfter, disabledDatesBefore}: useCalendarKeysProps) => {
     const [keyboardCalendarDate, setKeyboardCalendarDate] = useState<DateType | null>(null);
 
     const updateKeyboardDate = ({day: keyboardDay, month: keyboardMonth, year: keyboardYear}: DateType) => {
@@ -151,7 +152,8 @@ const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, currentl
     useEffect(() => {
 
         if (keyboardCalendarDate !== null) {
-            const focusableElement = document.querySelector('.cmds-calendar__day-button.is-keyboard-active');
+            const focusCalendar = document.querySelector(`.js-calendar-${id}`) as HTMLElement;
+            const focusableElement = focusCalendar.querySelector('.cmds-calendar__day-button.is-keyboard-active');
 
             if (focusableElement) {
                 (focusableElement as HTMLElement).focus();

@@ -74,6 +74,7 @@ const Calendar = ({
 
     const {onNavigateKeys, keyboardCalendarDate, setKeyboardCalendarDate, handleCalendarKeys} = useCalendarKeys({
         onKeyDown,
+        id,
         onKeyboardUpdate,
         calendarDate,
         setCalendarDate,
@@ -129,7 +130,11 @@ const Calendar = ({
                     </button>
                 </div>
                 <div className="cmds-calendar__content">
-                    <div className="cmds-calendar__months">
+                    <div
+                        className={classNames({
+                        'cmds-calendar__months': true,
+                        [`js-calendar-${id}`]: true,
+                    })}>
                         {calendars.map((calendar, calendarsIndex) => {
 
                             const currentCalendarDate = new Date(calendar.year, calendar.month, 1);
