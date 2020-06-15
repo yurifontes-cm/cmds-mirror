@@ -9,12 +9,10 @@ interface ComponentProps {
 }
 
 const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
-    const {afterDisabled, beforeDisabled, dateDisplay, ...restProps} = componentProps;
+    const {afterDisabled, beforeDisabled, date, ...restProps} = componentProps;
 
     const dateProp =
-        dateDisplay === 'pre-selected'
-            ? {day: undefined, month: undefined, year: undefined}
-            : {day: 1, month: 2, year: 2020};
+        date === 'pre-selected' ? {day: undefined, month: undefined, year: undefined} : {day: 1, month: 2, year: 2020};
 
     const disabledAfter = afterDisabled
         ? {
@@ -60,24 +58,34 @@ const codeSampleConfig = {
         beforeDisabled: false,
         disabledDatesAfter: false,
         disabledDatesBefore: false,
+        date: 'pre-selected',
     },
     conditionalProperties: {
+        date: {
+            'date-set': {
+                date: `{
+        day: 1, 
+        month: 2, 
+        year: 2020
+    }`,
+            },
+        },
         disabledDatesAfter: {
             true: {
                 disabledDatesAfter: `{
         day: 3,
         month: 2,
         year: 2020,
-}`,
+    }`,
             },
         },
         disabledDatesBefore: {
             true: {
                 disabledDatesBefore: `{
-    day: 3,
-    month: 2,
-    year: 2020,
-}`,
+        day: 3,
+        month: 2,
+        year: 2020,
+    }`,
             },
         },
     },
@@ -140,13 +148,13 @@ const CalendarExamples = () => {
                     Date: [
                         {
                             type: 'choice',
-                            propName: 'dateDisplay',
+                            propName: 'date',
                             value: 'pre-selected',
                             displayName: 'No date selected (today)',
                         },
                         {
                             type: 'choice',
-                            propName: 'dateDisplay',
+                            propName: 'date',
                             value: 'date-set',
                             displayName: '1 Feb 2020',
                         },
