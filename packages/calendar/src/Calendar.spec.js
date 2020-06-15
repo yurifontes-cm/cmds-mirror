@@ -1,0 +1,437 @@
+import React, {Component} from 'react';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
+import {Calendar} from './Calendar';
+import {act} from 'react-dom/test-utils';
+
+describe('Calendar', () => {
+
+    it('should render without a selected day', () => {
+        const {container} = render(
+                <Calendar
+                    date={{
+                        month: 3,
+                        year: 2020,
+                    }}
+                    id="date"
+                />);
+
+        expect(container.textContent).toContain('March 2020');
+    });
+
+    // months starting at 0 which we will intentionally break (thats broken)
+
+    it('should render with a human style month interface', () => {
+        const {container} = render(
+                <Calendar
+                    date={{
+                        day: 1,
+                        month: 2,
+                        year: 2020,
+                    }}
+                    onSelectDate={() => {}}
+                    id="date"
+                />);
+
+        
+        const headings = container.querySelectorAll('.cmds-calendar__heading');
+
+        const visibleMonthTitle = headings[1].textContent;
+
+        expect(visibleMonthTitle).toBe('February 2020');
+    });
+
+
+    it('should render with the correct month displayed', () => {
+        // correctly loads on the correct month because of the 1/0 issue with falsy
+         const wrapper = render(
+                <Calendar
+                    date={{
+                        day: 1,
+                        month: 1,
+                        year: 2020,
+                    }}
+                    onSelectDate={() => {}}
+                    id="date"
+                />);
+
+        const wrapper2 = render(
+                <Calendar
+                    date={{
+                        day: 31,
+                        month: 12,
+                        year: 2019,
+                    }}
+                    onSelectDate={() => {}}
+                    id="date"
+                />);
+        
+        const headings = wrapper.container.querySelectorAll('.cmds-calendar__heading');
+
+        const headingsPreviousYear = wrapper2.container.querySelectorAll('.cmds-calendar__heading');
+        const visibleMonthTitle = headings[1].textContent;
+        const visiblePreviousYearMonthTitle = headingsPreviousYear[1].textContent;
+
+        expect(visibleMonthTitle).toBe('January 2020');
+        expect(visiblePreviousYearMonthTitle).toBe('December 2019');
+        
+    });
+
+    it('should not select a date that is disabled', () => {
+        // it won't currently do anything with it, but it won't visually select it
+        // it might be an improvement to not store the selected date there either
+
+        // our keyboard control is dependent on the currently selected at the moment
+        const {container} = render(
+                <Calendar
+                    disabledDatesAfter={{
+                        day: 2,
+                        month: 1,
+                        year: 2020,
+                    }}
+                    date={{
+                        day: 3,
+                        month: 2,
+                        year: 2020,
+                    }}
+                    id="date"
+                />);
+
+
+        const selectedButton = container.querySelector('.is-current-selected-date');
+
+        // it shouldn't render a currently selected date as is selected
+
+        expect(selectedButton).toBeFalsy();
+    });
+        
+  
+
+    it('should render with a selected day', () => {
+        const {container} = render(
+                <Calendar
+                    date={{
+                        day: 2,
+                        month: 2,
+                        year: 2020,
+                    }}
+                    id="date"
+                />);
+
+        const selectedDay = container.querySelector('.is-current-selected-date')
+
+        expect(selectedDay.textContent).toBe('2');
+    });
+
+    it('should render with the correct number of months visible', () => {
+
+        const {container: containerTwoCalendar} = render(
+                <Calendar
+                    date={{
+                        day: 2,
+                        month: 2,
+                        year: 2018,
+                    }}
+                    numberOfMonths="two"
+                    id="date"
+                />);
+
+        const {container: containerOneCalendar} = render(
+                <Calendar
+                    date={{
+                        day: 2,
+                        month: 2,
+                        year: 2018,
+                    }}
+                    numberOfMonths="one"
+                    id="date"
+                />);
+
+        expect(containerOneCalendar.querySelector('.cmds-calendar--months-one')).toBeTruthy();
+        expect(containerTwoCalendar.querySelector('.cmds-calendar--months-two')).toBeTruthy();
+    });
+
+      it('should return a date object when you click a day button', () => {
+
+        const onSelectMock = jest.fn();
+
+        const {container} = render(
+                <Calendar
+                    date={{
+                        day: 2,
+                        month: 2,
+                        year: 2020,
+                    }}
+                    onSelectDate={onSelectMock}
+                    id="date"
+                />);
+        
+        const firstDayButton = container.querySelector('.qa-cmds-calendar-2020-2-1');
+
+        fireEvent.click(firstDayButton);
+        expect(onSelectMock).toHaveBeenCalled();
+        expect(onSelectMock).toHaveBeenCalledWith({
+            year: 2020,
+            month: 2,
+            day: 1,
+        });
+    });
+
+    it('should change months when you click the next navigation arrow', () => {
+
+        const {container} = render(
+                <Calendar
+                    date={{
+                        day: 2,
+                        month: 2,
+                        year: 2020,
+                    }}
+                    onSelectDate={() => {}}
+                    id="date"
+                />);
+
+        const headings = container.querySelectorAll('.cmds-calendar__heading');
+
+        const visibleMonthTitle = headings[1].textContent;
+
+        expect(visibleMonthTitle).toBe('February 2020');
+
+        const nextButton = container.querySelector('.qa-cmds-calendar-nav-forward');
+
+        fireEvent.click(nextButton);
+
+        const headingsNext = container.querySelectorAll('.cmds-calendar__heading');
+    
+        const newVisibleMonthTitle = headingsNext[1].textContent;
+
+        expect(newVisibleMonthTitle).toBe('March 2020');
+    });
+
+    it('should change months when you click the previous navigation arrow', () => {
+
+        const {container} = render(
+                <Calendar
+                    date={{
+                        day: 2,
+                        month: 2,
+                        year: 2020,
+                    }}
+                    onSelectDate={() => {}}
+                    id="date"
+                />);
+
+        const headings = container.querySelectorAll('.cmds-calendar__heading');
+
+        const visibleMonthTitle = headings[1].textContent;
+
+        expect(visibleMonthTitle).toBe('February 2020');
+
+        const previousButton = container.querySelector('.qa-cmds-calendar-nav-previous');
+
+        fireEvent.click(previousButton);
+
+        const headingsNext = container.querySelectorAll('.cmds-calendar__heading');
+    
+        const newVisibleMonthTitle = headingsNext[1].textContent;
+
+        expect(newVisibleMonthTitle).toBe('January 2020');
+    });
+
+    it('should render disabled days', () => {
+        const {container} = render(
+                <Calendar
+                    disabledDatesAfter={{
+                        day: 2,
+                        month: 1,
+                        year: 2020,
+                    }}
+                    date={{
+                        month: 2,
+                        year: 2020,
+                    }}
+                    id="date"
+                />);
+                    
+        expect(container.querySelector('button[disabled].qa-cmds-calendar-2020-1-2')).toBeFalsy();
+
+        expect(container.querySelector('button[disabled].qa-cmds-calendar-2020-1-3')).toBeTruthy();
+       
+    });
+
+    it('should be able to navigate the calendar with keyboard and select with enter', () => {
+        const onKeydownMock = jest.fn();
+
+        const {container} = render(
+                <Calendar
+                    date={{
+                        day: 2,
+                        month: 2,
+                        year: 2020,
+                    }}
+                    onKeyDown={onKeydownMock}
+                    id="date"
+                />);
+        
+        const firstDayButton = container.querySelector('.qa-cmds-calendar-2020-2-1');
+
+        fireEvent.focus(firstDayButton);
+    
+        fireEvent.keyDown(firstDayButton, {key: 'ArrowRight', code: 'ArrowRight'});
+
+        const keyboardActive = container.querySelector('.is-keyboard-active');
+
+        expect(keyboardActive).toBeTruthy();
+
+        expect(keyboardActive.textContent).toBe('2');
+
+        fireEvent.keyDown(keyboardActive, {key: 'Enter', code: 'Enter'});
+
+        expect(onKeydownMock).toHaveBeenCalledWith({
+            key: 'Enter',
+            day: 2,
+            month: 2,
+            year: 2020,
+        });
+
+        
+    });
+
+
+    it('should not navigate with keyboard to a disabled day', () => {
+
+        const mockHandleKeyboardUpdate = jest.fn();
+        const {container} = render(
+            <Calendar
+                disabledDatesAfter={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                }}
+                date={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                    }}
+                id="date"
+                onKeyboardUpdate={mockHandleKeyboardUpdate}
+            />);
+
+        const currentDayButton = container.querySelector('.qa-cmds-calendar-2020-1-2');
+
+        fireEvent.keyDown(currentDayButton, {key: 'ArrowRight', code: 'ArrowRight'});
+
+        expect(mockHandleKeyboardUpdate).not.toHaveBeenCalled();
+    });
+
+    it('should keyboard navigate to the next month if the day is above the month last day', () => {
+        const mockHandleKeyboardUpdate = jest.fn();
+        const {container} = render(
+            <Calendar
+                date={{
+                    day: 31,
+                    month: 1,
+                    year: 2020,
+                    }}
+                id="date"
+                onKeyboardUpdate={mockHandleKeyboardUpdate}
+            />);
+
+        const currentDayButton = container.querySelector('.qa-cmds-calendar-2020-1-31');
+
+        fireEvent.keyDown(currentDayButton, {key: 'ArrowRight', code: 'ArrowRight'});
+
+        expect(mockHandleKeyboardUpdate).toHaveBeenCalledWith({
+            day: 1,
+            month: 2,
+            year: 2020,
+        });
+    });
+
+    it('should keyboard navigate to the previous month if the day cant go below 1', () => {
+       const mockHandleKeyboardUpdate = jest.fn();
+        const {container} = render(
+            <Calendar
+                date={{
+                    day: 1,
+                    month: 1,
+                    year: 2020,
+                }}
+                id="date"
+                onKeyboardUpdate={mockHandleKeyboardUpdate}
+            />);
+
+
+        const currentDayButton = container.querySelector('.qa-cmds-calendar-2020-1-1');
+
+        fireEvent.keyDown(currentDayButton, {key: 'ArrowLeft', code: 'ArrowLeft'});
+
+        expect(mockHandleKeyboardUpdate).toHaveBeenCalledWith({
+            day: 31,
+            month: 12,
+            year: 2019,
+        });
+
+    });
+
+    it('should enter the calendar at the first visible day when you press the down arrow from the main calendar focus', () => {
+        const mockHandleKeyboardUpdate = jest.fn();
+        const {container} = render(
+            <Calendar
+                date={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                }}
+                id="date"
+                onKeyboardUpdate={mockHandleKeyboardUpdate}
+            />);
+
+        const calendar = container.querySelector('.cmds-calendar');
+
+        // console.log('calendar: ', calendar);
+        act(() => calendar.focus());
+        fireEvent.keyDown(calendar, {key: 'ArrowDown', code: 'ArrowDown'});
+
+        // currently focused element
+        const {activeElement} = document;
+
+        // should be focused on a keyboard active button
+        expect(activeElement.classList.contains('is-keyboard-active')).toBe(true);
+
+        // focused on the 1st day of the 1st month
+        expect(activeElement.classList.contains('qa-cmds-calendar-2020-1-1')).toBe(true);
+  
+    });
+
+    it('should have its appropriate qa hook', () => {
+        const {container} = render(
+            <Calendar
+                date={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                }}
+                id="testymctest"
+            />);
+        
+        expect(container.querySelector('.qa-calendar-testymctest')).toBeTruthy();
+    });
+
+    it('should have the ability to set the qa override', () => {
+        const {container, debug} = render(
+            <Calendar
+                date={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                }}
+                id="testymctest"
+                qaOverride="wat"
+            />);
+        
+        expect(container.querySelector('.qa-wat')).toBeTruthy();
+        expect(container.querySelector('.qa-calendar-testymctest')).toBeFalsy();
+    });
+
+
+});

@@ -140,9 +140,9 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
         return Object.keys(data).map((key, index) => {
             const attributeObject = data[key];
             const generateName = key.toLowerCase().replace(/\s+/g, '-');
-
             const isSelectType =
-                data[key][0].type === 'select' || (attributeObject[index] && attributeObject[index].type === 'select'); // checks for arrays without explicit object
+                (attributeObject && attributeObject[0] && attributeObject[0].type === 'select') ||
+                (attributeObject[index] && attributeObject[index].type === 'select'); // checks for arrays without explicit object
 
             if (key !== 'Explicit') {
                 return (

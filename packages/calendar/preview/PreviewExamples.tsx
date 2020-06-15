@@ -1,0 +1,165 @@
+import React, {useState} from 'react';
+import {Calendar} from '../src/Calendar';
+
+
+// default
+const DefaultCalendar = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (<Calendar onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+        
+    }} id="yep" />);
+}
+
+const OneCalendarMonth = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (<Calendar numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
+
+const TwoMonthCalendar = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 1,
+        month: 1,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (<Calendar numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
+
+const CalendarDisabledDatesAfter = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 1,
+        month: 1,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (<Calendar disabledDatesAfter={{day: 2, month: 1, year: 2020}} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} month={currentDate.month} year={currentDate.year} id="yep" />);
+}
+
+const CalendarDisabledDatesBefore = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 31,
+        month: 1,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (<Calendar disabledDatesBefore={{day: 10, month: 1, year: 2020}} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} month={currentDate.month} year={currentDate.year} id="yep" />);
+}
+
+const CalendarDisabledDatesBeforeAndAfter = () => {
+
+}
+
+const CalendarInBoxExample = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (
+    <div style={{width: '338px', margin: '0 auto'}}>
+        <div style={{border: '1px solid red'}}>
+        <Calendar onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+        
+    }} id="yep" /></div>
+    </div>);
+}
+
+
+const CalendarInAbsoluteExample = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+
+    const [isActive, setActive] = useState(false);
+    console.log('current date! ', currentDate);
+    return (
+    <div style={{width: '100px', margin: '0 auto', position: 'relative'}}>
+        <button onClick={() => {
+            setActive(!isActive);
+        }}>
+            Activate
+        </button>
+        {isActive ?
+        <div style={{border: '1px solid red', position: 'absolute', top: '24px', left: '0px'}}>
+
+
+        <Calendar numberOfMonths="two" date={{day: currentDate.day, month: currentDate.month, year: currentDate.year}} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+        
+    }} id="yep" /></div> : null}
+    <div style={{width: '100px', height: '100px', background: 'purple'}}>
+
+    </div>
+    </div>);
+}
+
+
+const examples = [
+    {
+        name: 'Minimal inputs',
+        category: 'Defaults',
+        component: DefaultCalendar,
+    },
+    {
+        category: 'Disabled dates',
+        name: 'Disabled after',
+        component: CalendarDisabledDatesAfter,
+    },
+    {
+        category: 'Disabled dates',
+        name: 'Disabled before',
+        component: CalendarDisabledDatesBefore,
+    },
+    {
+        name: 'One visible month',
+        category: 'Number of months',
+        component: OneCalendarMonth,
+    },
+    {
+        name: 'Two visible months',
+        category: 'Number of months',
+        component: TwoMonthCalendar,
+    },
+    {
+        name: 'In box',
+        category: 'In stuff',
+        component: CalendarInBoxExample,
+    },
+    {
+        name: 'In Absolute',
+        category: 'In stuff',
+        component: CalendarInAbsoluteExample,
+    }
+];
+
+export {examples};

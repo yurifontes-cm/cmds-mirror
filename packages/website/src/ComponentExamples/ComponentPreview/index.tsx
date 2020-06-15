@@ -4,6 +4,7 @@ import {BarChartPreview} from './BarChartPreview';
 import {BoxPreview} from './BoxPreview';
 import {ButtonPreview} from './ButtonPreview';
 import {CardPreview} from './CardPreview';
+import {CalendarPreview} from './CalendarPreview';
 import {ChartLegendPreview} from './ChartLegendPreview';
 import {ChoicePreview} from './ChoicePreview';
 import {CmHeaderPreview} from './CmHeaderPreview';
@@ -40,6 +41,7 @@ export const componentPreviewRegister = {
     Box: BoxPreview,
     Button: ButtonPreview,
     Card: CardPreview,
+    Calendar: CalendarPreview,
     ChartLegend: ChartLegendPreview,
     Choice: ChoicePreview,
     CmHeader: CmHeaderPreview,

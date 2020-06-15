@@ -38,6 +38,7 @@ import {CardLayoutExamples} from './CardLayoutExamples';
 import {DatepickerExamples} from './DatepickerExamples';
 import {StatusBarExamples} from './StatusBarExamples';
 import {FormLabelExamples} from './FormLabelExamples';
+import {CalendarExamples} from './CalendarExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -48,6 +49,7 @@ export const exampleRegister = {
     Button: ButtonExamples,
     Card: CardExamples,
     CardLayout: CardLayoutExamples,
+    Calendar: CalendarExamples,
     ChartLegend: ChartLegendExamples,
     Choice: ChoiceExamples,
     Codeblock: CodeblockExamples,

@@ -1,0 +1,198 @@
+import React, {Component, useState} from 'react';
+import {Calendar} from '@cmds/calendar';
+
+import {InteractiveExample} from '../Content/InteractiveExample';
+import {generateCodeSample} from './exampleHelpers';
+
+interface ComponentProps {
+    [key: string]: any;
+}
+
+const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
+    const {afterDisabled, beforeDisabled, date, ...restProps} = componentProps;
+
+    const dateProp =
+        date === 'pre-selected' ? {day: undefined, month: undefined, year: undefined} : {day: 1, month: 2, year: 2020};
+
+    const disabledAfter = afterDisabled
+        ? {
+              day: 3,
+              month: 2,
+              year: 2020,
+          }
+        : undefined;
+
+    const disabledBefore = beforeDisabled
+        ? {
+              day: 3,
+              month: 2,
+              year: 2020,
+          }
+        : undefined;
+
+    // the props are given here in a way that the interactive example understands
+    // and converted to a way the component understands
+    return (
+        <Calendar
+            {...restProps}
+            disabledDatesAfter={disabledAfter}
+            disabledDatesBefore={disabledBefore}
+            date={dateProp}
+            onSelectDate={() => {}}
+            id="example-calendar"
+        />
+    );
+};
+
+/**
+ * Configuration options for what to display in the code sample
+ * when different options are set
+ */
+const codeSampleConfig = {
+    componentName: `Calendar`,
+    children: null,
+    // what does it get by default?
+    implicitProperties: {
+        numberOfMonths: 'one',
+        afterDisabled: false,
+        beforeDisabled: false,
+        disabledDatesAfter: false,
+        disabledDatesBefore: false,
+        date: 'pre-selected',
+    },
+    conditionalProperties: {
+        date: {
+            'date-set': {
+                date: `{
+        day: 1, 
+        month: 2, 
+        year: 2020
+    }`,
+            },
+        },
+        disabledDatesAfter: {
+            true: {
+                disabledDatesAfter: `{
+        day: 3,
+        month: 2,
+        year: 2020,
+    }`,
+            },
+        },
+        disabledDatesBefore: {
+            true: {
+                disabledDatesBefore: `{
+        day: 3,
+        month: 2,
+        year: 2020,
+    }`,
+            },
+        },
+    },
+    defaultProperties: `id="wat" onSelectDate={(dateObj) => { console.log(dateObj); }}`,
+    properties: {
+        id: {
+            type: 'string',
+            disabledBy: {},
+        },
+        numberOfMonths: {
+            type: 'string',
+            disabledBy: {},
+        },
+        date: {
+            type: 'object',
+            disabledBy: {},
+        },
+        disabledDatesAfter: {
+            type: 'object',
+            disabledBy: {},
+        },
+        disabledDatesBefore: {
+            type: 'object',
+            disabledBy: {},
+        },
+        onSelectDate: {
+            type: 'function',
+            disabledBy: {},
+        },
+    },
+};
+
+const CalendarExamples = () => {
+    const [stateProps, onSetStateProps] = useState({});
+
+    // state for the example to use
+    const {dateDisplay, afterDisabled, beforeDisabled, numberOfMonths} = stateProps as any;
+
+    // anything where our example prop doesn't match the actual component props
+    // we can perform a translation here
+    const bridgingStateProps = {
+        ...stateProps,
+        numberOfMonths,
+        afterDisabled,
+        beforeDisabled,
+        disabledDatesAfter: afterDisabled,
+        disabledDatesBefore: beforeDisabled,
+        dateDisplay,
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
+    return (
+        <React.Fragment>
+            <InteractiveExample
+                id="calendar-sample"
+                onPropChange={(change) => onSetStateProps(change)}
+                defaultProps={{}}
+                attributesData={{
+                    Date: [
+                        {
+                            type: 'choice',
+                            propName: 'date',
+                            value: 'pre-selected',
+                            displayName: 'No date selected (today)',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'date',
+                            value: 'date-set',
+                            displayName: '1 Feb 2020',
+                        },
+                    ],
+                    'Show Months': [
+                        {
+                            type: 'choice',
+                            propName: 'numberOfMonths',
+                            value: 'one',
+                            displayName: 'One (default)',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'numberOfMonths',
+                            value: 'two',
+                            displayName: 'Two',
+                        },
+                    ],
+                    Attributes: [
+                        {
+                            type: 'boolean',
+                            propName: 'beforeDisabled',
+                            value: 'true',
+                            displayName: 'Disabled before dates',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'afterDisabled',
+                            value: 'true',
+                            displayName: 'Disabled after dates',
+                        },
+                    ],
+                }}
+                component={(componentProps) => <CalendarExamplePreview {...componentProps} />}
+                code={codeSample}
+            />
+        </React.Fragment>
+    );
+};
+
+export {CalendarExamples};

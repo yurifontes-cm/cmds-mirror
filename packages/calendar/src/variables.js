@@ -1,0 +1,117 @@
+const categories = {
+	color: 'Color',
+	type: 'Typography',
+	size: 'Size',
+	spacing: 'Spacing',
+	border: 'Border',
+	shadow: 'Shadow',
+	layer: 'Layers',
+	motion: 'Motion',
+}
+
+const variables = [
+	{
+		'id': '$cmds-calendar-background',
+		'value': '$cmds-g-color-white',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-calendar-visible-width',
+		'value': '336',
+		category: categories.size,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-calendar-day-button-size',
+		'value': '40',
+		category: categories.size,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-calendar-day-button-hover-border-color',
+		'value': 'rgba($cmds-g-color-grey, 0.5)',
+		category: categories.border,
+		displayProperty: 'border',
+	},
+	{
+		'id': '$cmds-calendar-day-button-border-radius',
+		'value': '4',
+		category: categories.border,
+		displayProperty: 'border-radius',
+	},
+	{
+		'id': '$cmds-calendar-day-button-current-background-color',
+		'value': 'rgba($cmds-g-color-blue-600, 0.5)',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-calendar-day-button-color',
+		'value': '$cmds-g-color-black',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-calendar-day-button-selected-background-color',
+		'value': 'rgba($cmds-g-color-blue-600, 0.25)',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-calendar-navigation-button-spacing-above',
+		'value': '16',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-calendar-navigation-button-padding',
+		'value': '8',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-calendar-inner-spacing',
+		'value': '20',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-calendar-grid-spacing-above',
+		'value': '10',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-calendar-weekday-color',
+		'value': '$cmds-g-color-grey',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-calendar-weekday-font-weight',
+		'value': '400',
+		category: categories.type,
+		displayProperty: 'font-weight',
+	},
+	{
+		'id': '$cmds-calendar-weekday-inside-spacing',
+		'value': '10',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-calendar-navigation-button-spacing-from-edge',
+		'value': '28',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-calendar-navigation-button-layer',
+		'value': '2',
+		category: categories.layer,
+		displayProperty: 'z-index',
+	},
+];
+
+module.exports = variables;

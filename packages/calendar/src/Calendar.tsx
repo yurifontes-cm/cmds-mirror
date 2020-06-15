@@ -1,0 +1,164 @@
+import React, {useState, useEffect} from 'react';
+import classNames from 'classnames';
+import {CalendarGrid} from './CalendarGrid';
+import {useCalendarKeys} from './useCalendarKeys';
+import {
+    toJsMonth,
+    toHumanMonth,
+    getInitialCalendar,
+    convertDateObjectToJsDate,
+    convertKeyboardDateToJsDate,
+    getPreviousCalendarMonth,
+    getNextCalendarMonth,
+    generateCalendars,
+} from './CalendarUtils';
+import {ArrowRightIcon} from '@cmds/icon';
+
+import './Calendar.scss';
+
+export interface DateType {
+    year: number;
+    month: number;
+    day: number;
+}
+
+export interface KeyDown extends DateType {
+    key?: string;
+}
+
+interface CalendarProps {
+    /** A date object day/month/year to select. If no actual date selected, don't set day. */
+    date?: Partial<DateType>,
+    /** Id for automatic qa hook */
+    id: string;
+    /** A date object day/month/year of dates to disable  efore */
+    disabledDatesBefore?: DateType;
+    /** A date object day/month/year of dates to disable after */
+    disabledDatesAfter?: DateType;
+    /** Callback which returns day/month/year when a date is selected */
+    onSelectDate: (date: DateType) => void;
+    /** Callback which returns day/month/year whenever a keyboard update happens */
+    onKeyboardUpdate?: (date?: DateType) => void;
+    /** Callback for any key press on the calendar buttons */
+    onKeyDown?: (keyData?: KeyDown) => void;
+    /** Number of months to display currently accepts 'one' and 'two' */
+    numberOfMonths?: 'one' | 'two';
+    /** Callback whenever the months are navigated next/previous */
+    onNavigateMonths?: () => void;
+    /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook */
+    qaOverride?: string;
+}
+
+const Calendar = ({
+    numberOfMonths = 'one',
+    disabledDatesBefore,
+    disabledDatesAfter,
+    id,
+    date = {month: undefined, year: undefined, day: undefined},
+    onSelectDate,
+    onKeyboardUpdate = () => {},
+    onKeyDown = () => {},
+    onNavigateMonths = () => {},
+    qaOverride,
+}: CalendarProps) => {
+
+    const {month, day, year} = date;
+
+    const initialCalendarDate = getInitialCalendar({month, year});
+
+    const [calendarDate, setCalendarDate] = useState(initialCalendarDate);
+
+    const calendars = generateCalendars(calendarDate);
+
+    const [_, currentlyVisibleCalendar] = calendars;
+
+    const {onNavigateKeys, keyboardCalendarDate, setKeyboardCalendarDate, handleCalendarKeys} = useCalendarKeys({
+        onKeyDown,
+        onKeyboardUpdate,
+        calendarDate,
+        setCalendarDate,
+        currentlyVisibleCalendar,
+        disabledDatesAfter,
+        disabledDatesBefore,
+    });
+
+    const onNextClick = () => {
+        const nextCalendarMonth = getNextCalendarMonth(calendarDate);
+
+        setCalendarDate(nextCalendarMonth);
+        onNavigateMonths();
+    }
+
+    const onPreviousClick = () => {
+        const previousCalendarMonth = getPreviousCalendarMonth(calendarDate);
+
+        setCalendarDate(previousCalendarMonth);
+        onNavigateMonths();
+    }
+
+    const onClickDate = ({day: clickedDay, month: clickedMonth, year: clickedYear}: DateType) => {
+        const update = {day: clickedDay, month: toHumanMonth(clickedMonth), year: clickedYear};
+
+        onSelectDate(update);
+
+        setKeyboardCalendarDate(update)
+    }
+
+    return (
+        <div
+            className={classNames({
+            'cmds-calendar': true,
+            [`cmds-calendar--months-${numberOfMonths}`]: true,
+            [`qa-calendar-${id}`]: !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        })} tabIndex={0} onKeyDown={handleCalendarKeys}>
+            <span className="cmds-g-visuallyhidden">
+                Press the down arrow to enter the calendar. The arrow keys control the date. Enter to accept a date.
+            </span>
+            <div className="cmds-calendar__inner">
+                <div className="cmds-calendar__nav">
+                    <button
+                        tabIndex={-1}
+                        className="cmds-calendar__nav-button qa-cmds-calendar-nav-previous cmds-calendar__nav-button-previous" onClick={onPreviousClick} type="button">
+                        <ArrowRightIcon size="16" />
+                    </button>
+                    <button
+                        tabIndex={-1}
+                        className="cmds-calendar__nav-button qa-cmds-calendar-nav-forward cmds-calendar__nav-button-next" onClick={onNextClick} type="button">
+                        <ArrowRightIcon size="16" />
+                    </button>
+                </div>
+                <div className="cmds-calendar__content">
+                    <div className="cmds-calendar__months">
+                        {calendars.map((calendar, calendarsIndex) => {
+
+                            const currentCalendarDate = new Date(calendar.year, calendar.month, 1);
+
+                            const currentCalendarMonth = currentCalendarDate.toLocaleDateString('en-US', {month: 'long'});
+
+                            return (
+                                <div className="cmds-calendar__display-month" key={calendarsIndex}>
+                                    <div className="cmds-calendar__heading">{currentCalendarMonth} {calendar.year}</div>
+                                    <CalendarGrid
+                                        disabledDatesBefore={convertDateObjectToJsDate(disabledDatesBefore)}
+                                        disabledDatesAfter={convertDateObjectToJsDate(disabledDatesAfter)}
+                                        selectedDay={day}
+                                        selectedMonth={month !== undefined ? toJsMonth(month) : month}
+                                        selectedYear={year}
+                                        keyboardSelected={convertKeyboardDateToJsDate(keyboardCalendarDate)}
+                                        daysInMonth={calendar.daysInMonth}
+                                        calendar={calendar.dayRows}
+                                        onClickDate={onClickDate}
+                                        onNavigateKeys={onNavigateKeys}
+                                    />
+                                </div>
+                            )
+                        })}
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export {Calendar};

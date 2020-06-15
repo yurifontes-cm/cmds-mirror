@@ -31,8 +31,12 @@ export const createPropertyObject = (config, stateProps) => {
         conditionalPropertyKeys.length === 0
             ? {}
             : conditionalPropertyKeys.reduce((acc, prop) => {
+                  console.log('conditional property: ', prop);
                   // todo check if current property is disabledby, if it is - early return
                   const currentProperty = properties[prop];
+
+                  console.log('current property: ', currentProperty);
+                  // it blows up here
                   const {type} = currentProperty;
 
                   const propValue = stateProps[prop];
@@ -154,7 +158,7 @@ export const generateCodeSample = (config, stateProps) => {
 
     const {children} = config;
 
-    const propObjChildren = propObj['children'];
+    const propObjChildren = propObj.children;
 
     const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n    ');
 
@@ -178,8 +182,7 @@ export const generateCodeSample = (config, stateProps) => {
 
     if (!componentName) {
         return `${generateChildrenCode(config, stateProps, propObjChildren || children)}`;
-    }
-    else if (!wrapper) {
+    } else if (!wrapper) {
         return tagString;
     }
 

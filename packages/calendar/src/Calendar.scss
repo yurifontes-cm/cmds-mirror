@@ -1,0 +1,126 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-calendar {
+    background: $cmds-calendar-background;
+    overflow: hidden;
+    pointer-events: none;
+    position: relative;
+    width: rem($cmds-calendar-visible-width);
+}
+
+.cmds-calendar--months-two {
+    width: calc(rem($cmds-calendar-visible-width) * 2);
+}
+
+/**
+ * Navigation
+ * 1. To counteract the pointer events none on the parent
+ * Which aims to stop accidental focus of the calendar parent with mouse
+ */
+
+.cmds-calendar__nav {
+    pointer-events: initial; // [1]
+    position: absolute;
+    width: 100%;
+}
+
+.cmds-calendar__nav-button {
+    cursor: pointer;
+    opacity: 0.6;
+    padding: rem($cmds-calendar-navigation-button-padding);
+    position: absolute;
+    top: rem($cmds-calendar-navigation-button-spacing-above);
+    transition: opacity 0.3s linear;
+    z-index: $cmds-calendar-navigation-button-layer;
+
+    &:hover {
+        cursor: pointer;
+        opacity: 1;
+    }
+    &:active {
+        cursor: pointer;
+    }
+}
+
+.cmds-calendar__nav-button-previous {
+    left: rem($cmds-calendar-navigation-button-spacing-from-edge);
+    transform: rotate(180deg);
+}
+
+.cmds-calendar__nav-button-next {
+    right: rem($cmds-calendar-navigation-button-spacing-from-edge);
+}
+.cmds-calendar__heading {
+    text-align: center;
+    user-select: none;
+}
+
+.cmds-calendar__weekday-heading {
+    color: $cmds-calendar-weekday-color;
+    font-weight: $cmds-calendar-weekday-font-weight;
+    padding: rem($cmds-calendar-weekday-inside-spacing);
+    text-align: center;
+}
+
+/**
+ * Calendar grid
+ */
+
+.cmds-calendar__grid {
+    padding-top: rem($cmds-calendar-grid-spacing-above);
+    text-align: center;
+}
+
+/**
+ * Width of one visible calendar + inner spacing.
+ */
+.cmds-calendar__months {
+    display: flex;
+    transform: translateX(-338px); // [1]
+}
+
+/**
+ * Each calendar display month
+ */
+.cmds-calendar__display-month {
+    padding: rem($cmds-calendar-inner-spacing);
+    pointer-events: initial;
+}
+
+/**
+ * Day buttons
+ */
+
+.cmds-calendar__day-button {
+    cursor: pointer;
+    height: rem($cmds-calendar-day-button-size);
+    outline: none;
+    pointer-events: initial;
+    width: rem($cmds-calendar-day-button-size);
+
+    &:hover {
+        border: 1px solid $cmds-calendar-day-button-hover-border-color;
+        border-radius: rem($cmds-calendar-day-button-border-radius);
+        cursor: pointer;
+    }
+
+    // required for safari
+    &:active {
+        color: inherit;
+        cursor: pointer;
+    }
+}
+.cmds-calendar__day-button.is-current-selected-date {
+    background: $cmds-calendar-day-button-selected-background-color;
+    border-radius: rem($cmds-calendar-day-button-border-radius);
+    color: $cmds-calendar-day-button-color;
+    outline: none;
+}
+
+.cmds-calendar__day-button.is-keyboard-active {
+    background: $cmds-calendar-day-button-current-background-color;
+    border-radius: rem($cmds-calendar-day-button-border-radius);
+    color: $cmds-calendar-day-button-color;
+    outline: none;
+}
