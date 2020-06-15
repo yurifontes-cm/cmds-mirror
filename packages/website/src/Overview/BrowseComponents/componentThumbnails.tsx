@@ -51,6 +51,8 @@ import {Lozenge} from '@cmds/lozenge';
 
 import {Spacing} from '@cmds/spacing';
 
+import {Calendar} from '@cmds/calendar';
+
 import {SearchIcon, TickIcon, CautionIcon, CloseCircleIcon, InfoIcon} from '@cmds/icon';
 import {ComponentThumbnail} from './ComponentThumbnail';
 
@@ -59,6 +61,17 @@ interface ComponentThumbnailMap {
 }
 
 export const componentThumbnails: ComponentThumbnailMap = {
+    Calendar: (href) => (
+        <ComponentThumbnail href={href} scale="0.5">
+            <div style={{pointerEvents: 'none', 'margin-left': '-2rem', 'margin-top': '2rem'}}>
+                <Calendar
+                    onSelectDate={() => {}}
+                    id="calendar"
+                    date={{year: undefined, month: undefined, day: undefined}}
+                />
+            </div>
+        </ComponentThumbnail>
+    ),
     FormLabel: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
             <FormLabel type="single" htmlFor="single-id">
