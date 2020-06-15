@@ -108,6 +108,9 @@ const Calendar = ({
             [`cmds-calendar--months-${numberOfMonths}`]: true,
             [`cmds-calendar-qa-${id}`]: true,
         })} tabIndex={0} onKeyDown={handleCalendarKeys}>
+            <span className="cmds-g-visuallyhidden">
+                Press the down arrow to enter the calendar. The arrow keys control the date. Enter to accept a date.
+            </span>
             <div>
                 <div className="cmds-calendar__nav">
                     <button
