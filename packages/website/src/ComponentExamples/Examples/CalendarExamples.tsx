@@ -11,7 +11,7 @@ interface ComponentProps {
 const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
     // the props are given here in a way that the interactive example understands
     // and converted to a way the component understands
-    return <Calendar onSelectDate={() => {}} id="example-calendar" date={{day: 1, month: 5, year: 2020}} />;
+    return <Calendar onSelectDate={() => {}} id="example-calendar" date={{day: undefined, month: 5, year: 2020}} />;
 };
 
 /**
@@ -48,8 +48,60 @@ const CalendarExamples = () => {
                 onPropChange={(change) => onSetStateProps(change)}
                 defaultProps={{}}
                 attributesData={{
-                    Appearance: [],
-                    Attributes: [],
+                    Date: [
+                        {
+                            type: 'choice',
+                            propName: 'dateDisplay',
+                            value: 'default',
+                            displayName: 'No date selected (today)',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'dateDisplay',
+                            value: 'pre-selected',
+                            displayName: '1 Feb 2020',
+                        },
+                    ],
+                    'Show Months': [
+                        {
+                            type: 'choice',
+                            propName: 'showMonths',
+                            value: 'default',
+                            displayName: 'Default',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'showMonths',
+                            value: 'one',
+                            displayName: 'One',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'showMonths',
+                            value: 'two',
+                            displayName: 'Two',
+                        },
+                    ],
+                    'Disabled Dates': [
+                        {
+                            type: 'choice',
+                            propName: 'dateDisabled',
+                            value: 'none',
+                            displayName: 'None',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'dateDisabled',
+                            value: 'before',
+                            displayName: 'Before',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'dateDisabled',
+                            value: 'pre-selected',
+                            displayName: 'After',
+                        },
+                    ],
                 }}
                 component={(componentProps) => <CalendarExamplePreview {...componentProps} />}
                 code={codeSample}
