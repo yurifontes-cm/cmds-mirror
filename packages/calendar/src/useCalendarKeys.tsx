@@ -21,10 +21,11 @@ interface useCalendarKeysProps {
         year: number;
         month: number;
     };
+    currentlyVisibleCalendar: any;
     setCalendarDate: React.Dispatch<React.SetStateAction<{year: number; month: number}>>
 }
 
-const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, calendarDate, disabledDatesAfter, disabledDatesBefore}: useCalendarKeysProps) => {
+const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, currentlyVisibleCalendar, calendarDate, disabledDatesAfter, disabledDatesBefore}: useCalendarKeysProps) => {
      const [keyboardCalendarDate, setKeyboardCalendarDate] = useState<DateType | null>(null);
 
     const updateKeyboardDate = ({day: keyboardDay, month: keyboardMonth, year: keyboardYear}: DateType) => {
@@ -112,6 +113,33 @@ const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, calendar
 
     }
 
+    /**
+     * Keyboard control for if the entire calendar is focused
+     */
+    const handleCalendarKeys = (event: React.KeyboardEvent) => {
+
+        const {currentTarget, target, key} = event;
+
+        if (['ArrowDown', 'ArrowUp'].includes(key)) {
+            event.preventDefault();
+        }
+
+        if (currentTarget.isSameNode(target as HTMLElement) && key === 'ArrowDown') {
+
+           const {month: visibleMonth, year: visibleYear} = currentlyVisibleCalendar;
+
+           const newKeyboardCalendarDate = {
+               day: 1,
+               month: toHumanMonth(visibleMonth),
+               year: visibleYear,
+           }
+
+           setKeyboardCalendarDate(newKeyboardCalendarDate);
+        }
+
+
+    }
+
     useEffect(() => {
 
         if (keyboardCalendarDate !== null) {
@@ -121,7 +149,7 @@ const useCalendarKeys = ({onKeyDown, setCalendarDate, onKeyboardUpdate, calendar
         }
     }, [keyboardCalendarDate]);
 
-    return {onNavigateKeys, keyboardCalendarDate, setKeyboardCalendarDate};
+    return {onNavigateKeys, keyboardCalendarDate, setKeyboardCalendarDate, handleCalendarKeys};
 }
 
 export {useCalendarKeys};

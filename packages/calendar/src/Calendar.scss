@@ -1,14 +1,8 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-/**
- * 1. As there is a tabIndex 0 added to the calendar,
- * this outline can trigger like crazy, we may need to explore some other way
- * of showing the calendar itself has focus.
- */
 .cmds-calendar {
     background: $cmds-calendar-background;
-    outline: 0; // [1]
     overflow: hidden;
     position: relative;
     width: rem($cmds-calendar-visible-width);
