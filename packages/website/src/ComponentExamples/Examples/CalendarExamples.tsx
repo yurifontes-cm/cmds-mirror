@@ -57,7 +57,18 @@ const codeSampleConfig = {
     implicitProperties: {
         numberOfMonths: 'one',
     },
-    conditionalProperties: {},
+    conditionalProperties: {
+        // why won't you work?!?!?
+        // afterDisabled: {
+        //     true: {
+        //         disabledDatesAfter: `{
+        //             day: 3,
+        //             month: 2,
+        //             year: 2020,
+        //         }`,
+        //     },
+        // },
+    },
     defaultProperties: `id="wat" onSelectDate={(dateObj) => { console.log(dateObj); }}`,
     properties: {
         id: {
@@ -69,6 +80,14 @@ const codeSampleConfig = {
             disabledBy: {},
         },
         date: {
+            type: 'object',
+            disabledBy: {},
+        },
+        disabledDatesAfter: {
+            type: 'object',
+            disabledBy: {},
+        },
+        disabledDatesBefore: {
             type: 'object',
             disabledBy: {},
         },
