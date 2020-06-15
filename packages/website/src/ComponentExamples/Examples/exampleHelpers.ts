@@ -31,8 +31,11 @@ export const createPropertyObject = (config, stateProps) => {
         conditionalPropertyKeys.length === 0
             ? {}
             : conditionalPropertyKeys.reduce((acc, prop) => {
+                  console.log('conditional property: ', prop);
                   // todo check if current property is disabledby, if it is - early return
                   const currentProperty = properties[prop];
+
+                  console.log('current property: ', currentProperty);
                   // it blows up here
                   const {type} = currentProperty;
 

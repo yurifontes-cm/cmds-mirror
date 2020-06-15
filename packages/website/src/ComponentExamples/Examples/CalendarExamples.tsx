@@ -36,12 +36,12 @@ const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
     // and converted to a way the component understands
     return (
         <Calendar
+            {...restProps}
             disabledDatesAfter={disabledAfter}
             disabledDatesBefore={disabledBefore}
             date={dateProp}
             onSelectDate={() => {}}
             id="example-calendar"
-            {...restProps}
         />
     );
 };
@@ -56,18 +56,30 @@ const codeSampleConfig = {
     // what does it get by default?
     implicitProperties: {
         numberOfMonths: 'one',
+        afterDisabled: false,
+        beforeDisabled: false,
+        disabledDatesAfter: false,
+        disabledDatesBefore: false,
     },
     conditionalProperties: {
-        // why won't you work?!?!?
-        // afterDisabled: {
-        //     true: {
-        //         disabledDatesAfter: `{
-        //             day: 3,
-        //             month: 2,
-        //             year: 2020,
-        //         }`,
-        //     },
-        // },
+        disabledDatesAfter: {
+            true: {
+                disabledDatesAfter: `{
+        day: 3,
+        month: 2,
+        year: 2020,
+}`,
+            },
+        },
+        disabledDatesBefore: {
+            true: {
+                disabledDatesBefore: `{
+    day: 3,
+    month: 2,
+    year: 2020,
+}`,
+            },
+        },
     },
     defaultProperties: `id="wat" onSelectDate={(dateObj) => { console.log(dateObj); }}`,
     properties: {
@@ -111,6 +123,8 @@ const CalendarExamples = () => {
         numberOfMonths,
         afterDisabled,
         beforeDisabled,
+        disabledDatesAfter: afterDisabled,
+        disabledDatesBefore: beforeDisabled,
         dateDisplay,
     };
 
@@ -156,13 +170,13 @@ const CalendarExamples = () => {
                             type: 'boolean',
                             propName: 'beforeDisabled',
                             value: 'true',
-                            displayName: 'Before',
+                            displayName: 'Disabled before dates',
                         },
                         {
                             type: 'boolean',
                             propName: 'afterDisabled',
                             value: 'true',
-                            displayName: 'After',
+                            displayName: 'Disabled after dates',
                         },
                     ],
                 }}
