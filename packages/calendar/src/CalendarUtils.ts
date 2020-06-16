@@ -33,20 +33,49 @@ export const getDateDifferential = ({currentDate, comparisonDate}: {currentDate:
 }
 
 interface DateRangeComparison {
-    comparisonDateA: DateType;
-    comparisonDateB: DateType;
+    date: DateType;
+    comparisonStartDate?: DateType;
+    comparisonEndDate?: DateType;
 }
 
 // we need it to return true to show a highlighted one
 // we need it to return true to let us know when to update the start date
-export const isDateWithinRange = ({comparisonDateA, comparisonDateB}: DateRangeComparison) => {
-    // if either aren't defined, it can't be true
-    const {day: dayA, month: monthA, year: yearA} = comparisonDateA;
-    const {day: dayB, month: monthB, year: yearB} = comparisonDateB;
+export const isDateWithinRange = ({date, comparisonStartDate, comparisonEndDate}: DateRangeComparison) => {
 
-    if ([dayA, dayB, monthA, monthB, yearA, yearB].some((dateItem) => dateItem === undefined)) {
+    // if date a and date b are undefined, it can't be true
+    if (comparisonStartDate === undefined || comparisonEndDate === undefined || date === undefined) {
         return false;
     }
+
+    const {day: dayA, month: monthA, year: yearA} = comparisonStartDate;
+    const {day: dayB, month: monthB, year: yearB} = comparisonEndDate;
+    const {day: dateDay, month: dateMonth, year: dateYear} = date;
+
+    // if any are undefined, there is no 'within'
+    if ([dateDay, dateMonth, dateYear, dayA, dayB, monthA, monthB, yearA, yearB].some((dateItem) => dateItem === undefined)) {
+        return false;
+    }
+
+    // check if date is after comparisonDate A
+    const isAfterStartDate = getDateDifferential({
+            currentDate: {
+                day: dateDay,
+                month: dateMonth,
+                year: dateYear,
+            },
+            comparisonDate: comparisonStartDate,
+        }) === 1;
+
+    const isBeforeEndDate = getDateDifferential({
+            currentDate: {
+                day: dateDay,
+                month: dateMonth,
+                year: dateYear,
+            },
+            comparisonDate: comparisonEndDate,
+        }) === -1;
+
+    return isAfterStartDate && isBeforeEndDate;
 }
 
 
