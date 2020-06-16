@@ -48,7 +48,7 @@ const variables = [
 	},
 	{
 		id: '$cmds-calendar-day-button-within-date-range-background-color',
-		value: 'rgba(112, 131, 159, 0.2)',
+		value: 'rgba(66,140,244, 0.2)',
 		category: categories.color,
 		displayProperty: 'background',
 	},
