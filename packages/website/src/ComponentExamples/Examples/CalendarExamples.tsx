@@ -9,10 +9,7 @@ interface ComponentProps {
 }
 
 const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
-    const {afterDisabled, beforeDisabled, date, ...restProps} = componentProps;
-
-    const dateProp =
-        date === 'pre-selected' ? {day: undefined, month: undefined, year: undefined} : {day: 1, month: 2, year: 2020};
+    const {afterDisabled, beforeDisabled, ...restProps} = componentProps;
 
     const disabledAfter = afterDisabled
         ? {
@@ -30,6 +27,12 @@ const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
           }
         : undefined;
 
+    const [calendarDate, setCalendarDate] = useState({
+        month: undefined,
+        year: undefined,
+        day: undefined,
+    });
+
     // the props are given here in a way that the interactive example understands
     // and converted to a way the component understands
     return (
@@ -37,8 +40,11 @@ const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
             {...restProps}
             disabledDatesAfter={disabledAfter}
             disabledDatesBefore={disabledBefore}
-            date={dateProp}
-            onSelectDate={() => {}}
+            date={calendarDate}
+            onSelectDate={(dateObj) => {
+                console.log('date: ', dateObj);
+                setCalendarDate(dateObj);
+            }}
             id="example-calendar"
         />
     );
@@ -61,15 +67,6 @@ const codeSampleConfig = {
         date: 'pre-selected',
     },
     conditionalProperties: {
-        date: {
-            'date-set': {
-                date: `{
-        day: 1, 
-        month: 2, 
-        year: 2020
-    }`,
-            },
-        },
         disabledDatesAfter: {
             true: {
                 disabledDatesAfter: `{
@@ -145,20 +142,6 @@ const CalendarExamples = () => {
                 onPropChange={(change) => onSetStateProps(change)}
                 defaultProps={{}}
                 attributesData={{
-                    Date: [
-                        {
-                            type: 'choice',
-                            propName: 'date',
-                            value: 'pre-selected',
-                            displayName: 'No date selected (today)',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'date',
-                            value: 'date-set',
-                            displayName: '1 Feb 2020',
-                        },
-                    ],
                     'Show Months': [
                         {
                             type: 'choice',

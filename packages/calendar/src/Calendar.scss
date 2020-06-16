@@ -118,14 +118,14 @@
 }
 
 .cmds-calendar__day-button.is-current-selected-date {
-    background: $cmds-calendar-day-button-selected-background-color;
+    background: $cmds-calendar-day-button-current-background-color;
     border-radius: rem($cmds-calendar-day-button-border-radius);
     color: $cmds-calendar-day-button-color;
     outline: none;
 }
 
 .cmds-calendar__day-button.is-keyboard-active {
-    background: $cmds-calendar-day-button-current-background-color;
+    background: $cmds-calendar-day-button-selected-background-color;
     border-radius: rem($cmds-calendar-day-button-border-radius);
     color: $cmds-calendar-day-button-color;
     outline: none;
