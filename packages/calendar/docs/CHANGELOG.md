@@ -1,3 +1,6 @@
+#### 0.1.5 
+* Fix: Calendar selected and calendar keyboard highlighted were reversed.
+
 #### 0.1.4
 * Fix: Bug that would have made it impossible to host more than one calendar on a page (a bad query selection)
 
