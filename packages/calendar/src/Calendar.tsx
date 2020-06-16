@@ -120,20 +120,23 @@ const Calendar = ({
         const update = {day: clickedDay, month: toHumanMonth(clickedMonth), year: clickedYear};
 
         const isWithinRange = isDateWithinRange({
-            date: update, // may be incorrect due to the human month
+            date: update,
             comparisonStartDate: startDate,
             comparisonEndDate: endDate,
         });
 
-        // if its all set, or nothing has been set, just update the start, 
+        // if its all set, or nothing has been set, just update the start,
         if (startDate.day === undefined && endDate.day === undefined || isWithinRange) {
             onSelectStartDate(update);
+            setKeyboardCalendarDate(update);
+
             return;
         };
 
         // if its outside, and the end day has been set
         if (!isWithinRange && endDate.day !== undefined) {
             onSelectStartDate(update);
+            setKeyboardCalendarDate(update);
             onSelectEndDate({
                 day: undefined,
                 month: undefined,
@@ -145,12 +148,14 @@ const Calendar = ({
         // if start day is defined, and you try to set end day before it. set start date
         if (startDate.day !== undefined && getDateDifferential({currentDate: (startDate as DateType), comparisonDate: update}) === 1) {
             onSelectStartDate(update);
+            setKeyboardCalendarDate(update);
             return;
         }
 
         // if its outside and the end day hasn't been set
         if (!isWithinRange && endDate.day === undefined) {
             onSelectEndDate(update);
+            setKeyboardCalendarDate(update);
         }
     }
 
