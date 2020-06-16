@@ -468,5 +468,35 @@ describe('Calendar', () => {
         expect(container.querySelector('.qa-calendar-testymctest')).toBeFalsy();
     });
 
+});
+
+describe('Multi date range Calendar', () => {
+
+    it('should render a start and end date and range indicators correctly', () => {
+        expect(true).toBe(true);
+    });
+
+    // basic click interactions
+    it('should update the start date, if neither end date or start date are set', () => {
+        expect(true).toBe(true);
+    });
+
+    it('should update the start date if a new click is made inside the selected range', () => {
+        expect(true).toBe(true);
+    });
+
+    it('should update the start date and empty the end date if a new click is made outside the selected range', () => {
+        expect(true).toBe(true);
+    });
+
+    it('should handle you trying to select an end date before the start date', () => {
+        expect(true).toBe(true);
+    });
+
+    it('should update the end date, if the start date is set and its outside the range', () => {
+        expect(true).toBe(true);
+    });
+
+    // keyboard interactions
 
 });

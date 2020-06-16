@@ -150,7 +150,7 @@
 }
 
 .cmds-calendar__day-button.is-within-date-range {
-    background: rgba(66, 140, 244, 0.2);
+    background: $cmds-calendar-day-button-within-date-range-background-color;
     border-radius: 0;
     color: $cmds-calendar-day-button-color;
     outline: none;
