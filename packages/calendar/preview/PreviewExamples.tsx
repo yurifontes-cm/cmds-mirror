@@ -127,15 +127,15 @@ const MultiDate = () => {
     });
 
     const [startDate, setStartDate] = useState({
-        day: 2,
-        month: 2,
-        year: 2020,
+        day: undefined,
+        month: undefined,
+        year: undefined,
     });
 
     const [endDate, setEndDate] = useState({
-        day: 8,
-        month: 2,
-        year: 2020,
+        day: undefined,
+        month: undefined,
+        year: undefined,
     });
 
 
@@ -145,7 +145,7 @@ const MultiDate = () => {
     }} onSelectEndDate={(dateObj) => {
         setEndDate(dateObj);
     }} type="multi-date" startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
-        console.log('setting current date to: ', {day, month, year});
+        // console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} id="yep" />);
 }

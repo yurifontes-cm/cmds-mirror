@@ -51,13 +51,14 @@ const CalendarGrid = ({type, startDate, endDate, keyboardSelected, disabledDates
                     <tr key={calendarIndex}>
                         {row.map(({day, month, year, siblingMonth}: CalendarRow, rowIndex: number) => {
 
+                            const date = {
+                                day,
+                                month,
+                                year,
+                            };
 
                             const isWithinRange = startDate.month === undefined || endDate.month === undefined ? false : isDateWithinRange({
-                                date: {
-                                    day,
-                                    month,
-                                    year,
-                                },
+                                date,
                                 comparisonStartDate: {
                                     day: startDate.day,
                                     month: toJsMonth(startDate.month),
@@ -70,39 +71,23 @@ const CalendarGrid = ({type, startDate, endDate, keyboardSelected, disabledDates
                                 },
                             });
 
-                            const isSelectedStartDate = isWithinRange || startDate.month === undefined ? false : isSelectedDate({
-                                day,
-                                month,
-                                year,
-                            }, {
+                            const isSelectedStartDate = isWithinRange || startDate.month === undefined ? false : isSelectedDate(date, {
                                 day: startDate.day,
                                 month: toJsMonth(startDate.month),
                                 year: startDate.year,
                             });
 
-                            const isSelectedEndDate = isWithinRange || endDate.month === undefined ? false : isSelectedDate({
-                                day,
-                                month,
-                                year,
-                            }, {
+                            const isSelectedEndDate = isWithinRange || endDate.month === undefined ? false : isSelectedDate(date, {
                                 day: endDate.day,
                                 month: toJsMonth(endDate.month),
                                 year: endDate.year,
                             });
 
-                            const isCurrentlySelectedDate = isSelectedDate({
-                                day,
-                                month,
-                                year,
-                            }, {day: selectedDay, month: selectedMonth, year: selectedYear});
+                            const isCurrentlySelectedDate = isSelectedDate(date, {day: selectedDay, month: selectedMonth, year: selectedYear});
 
-                            const isKeyboardSelected = isKeyboardSelectedDate({
-                                day,
-                                month,
-                                year,
-                            }, keyboardSelected);
+                            const isKeyboardSelected = isKeyboardSelectedDate(date, keyboardSelected);
 
-                            const isDisabled = isDisabledDate({day, month, year}, disabledDatesBefore, disabledDatesAfter)
+                            const isDisabled = isDisabledDate(date, disabledDatesBefore, disabledDatesAfter)
 
                             return (siblingMonth ? (
                                 <td key={rowIndex} />
