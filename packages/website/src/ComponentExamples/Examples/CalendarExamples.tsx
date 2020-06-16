@@ -11,9 +11,6 @@ interface ComponentProps {
 const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
     const {afterDisabled, beforeDisabled, date, ...restProps} = componentProps;
 
-    const dateProp =
-        date === 'pre-selected' ? {day: undefined, month: undefined, year: undefined} : {day: 1, month: 2, year: 2020};
-
     const disabledAfter = afterDisabled
         ? {
               day: 3,
@@ -30,6 +27,14 @@ const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
           }
         : undefined;
 
+    const [calendarDate, setCalendarDate] = useState({
+        month: undefined,
+        year: undefined,
+        day: undefined,
+    });
+
+    console.log('date: ', date);
+
     // the props are given here in a way that the interactive example understands
     // and converted to a way the component understands
     return (
@@ -37,8 +42,11 @@ const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
             {...restProps}
             disabledDatesAfter={disabledAfter}
             disabledDatesBefore={disabledBefore}
-            date={dateProp}
-            onSelectDate={() => {}}
+            date={date === 'preselected' ? calendarDate : {day: 1, month: 2, year: 2020}}
+            onSelectDate={(dateObj) => {
+                console.log('date: ', dateObj);
+                setCalendarDate(dateObj);
+            }}
             id="example-calendar"
         />
     );
@@ -156,7 +164,7 @@ const CalendarExamples = () => {
                             type: 'choice',
                             propName: 'date',
                             value: 'date-set',
-                            displayName: '1 Feb 2020',
+                            displayName: '1 Feb 2020 (wont set new dates)',
                         },
                     ],
                     'Show Months': [
