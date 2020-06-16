@@ -33,9 +33,9 @@ export const getDateDifferential = ({currentDate, comparisonDate}: {currentDate:
 }
 
 interface DateRangeComparison {
-    date: DateType;
-    comparisonStartDate?: DateType;
-    comparisonEndDate?: DateType;
+    date?: Partial<DateType>;
+    comparisonStartDate?: Partial<DateType>;
+    comparisonEndDate?: Partial<DateType>;
 }
 
 // we need it to return true to show a highlighted one
@@ -59,20 +59,20 @@ export const isDateWithinRange = ({date, comparisonStartDate, comparisonEndDate}
     // check if date is after comparisonDate A
     const isAfterStartDate = getDateDifferential({
             currentDate: {
-                day: dateDay,
-                month: dateMonth,
-                year: dateYear,
+                day: dateDay!,
+                month: dateMonth!,
+                year: dateYear!,
             },
-            comparisonDate: comparisonStartDate,
+            comparisonDate: comparisonStartDate as DateType,
         }) === 1;
 
     const isBeforeEndDate = getDateDifferential({
             currentDate: {
-                day: dateDay,
-                month: dateMonth,
-                year: dateYear,
+                day: dateDay!,
+                month: dateMonth!,
+                year: dateYear!,
             },
-            comparisonDate: comparisonEndDate,
+            comparisonDate: comparisonEndDate as DateType,
         }) === -1;
 
     return isAfterStartDate && isBeforeEndDate;

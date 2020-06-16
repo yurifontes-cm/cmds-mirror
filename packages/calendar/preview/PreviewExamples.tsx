@@ -121,7 +121,7 @@ const CalendarInAbsoluteExample = () => {
 
 const MultiDate = () => {
     const [currentDate, setCurrentDate] = useState({
-        day: 1,
+        day: undefined,
         month: 1,
         year: 2020,
     });
@@ -140,7 +140,11 @@ const MultiDate = () => {
 
 
     console.log('current date! ', currentDate);
-    return (<Calendar type="multi-date" startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+    return (<Calendar onSelectStartDate={(dateObj) => {
+        setStartDate(dateObj);
+    }} onSelectEndDate={(dateObj) => {
+        setEndDate(dateObj);
+    }} type="multi-date" startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} id="yep" />);

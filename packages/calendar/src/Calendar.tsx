@@ -11,6 +11,7 @@ import {
     getPreviousCalendarMonth,
     getNextCalendarMonth,
     generateCalendars,
+    isDateWithinRange,
 } from './CalendarUtils';
 import {ArrowRightIcon} from '@cmds/icon';
 
@@ -74,6 +75,8 @@ const Calendar = ({
     onKeyboardUpdate = () => {},
     onKeyDown = () => {},
     onNavigateMonths = () => {},
+    onSelectStartDate = () => {},
+    onSelectEndDate = () => {},
     qaOverride,
 }: CalendarProps) => {
 
@@ -123,10 +126,40 @@ const Calendar = ({
             return;
         }
 
-        if (startDate.day && endDate.day) {
-            
-        }
+        const isWithinRange = isDateWithinRange({
+            date: update, // may be incorrect due to the human month
+            comparisonStartDate: startDate,
+            comparisonEndDate: endDate,
+        });
+
         console.log('code reached');
+
+        console.log('within range?: ', isWithinRange);
+
+        if (isWithinRange) {
+            onSelectStartDate(update);
+            return;
+        }
+
+        if (!isWithinRange && endDate.day !== undefined) {
+            onSelectStartDate(update);
+       
+            onSelectEndDate({
+                day: undefined,
+                month: undefined,
+                year: undefined,
+            });
+        }
+
+        if (!isWithinRange && endDate.day === undefined) {
+            onSelectEndDate(update);
+        }
+
+        // who gets the update? start or end?
+
+       
+        
+        
             // start date and end date are selected
 
             // 1. the selection is outside of the range of before and after
@@ -194,6 +227,7 @@ const Calendar = ({
                                         calendar={calendar.dayRows}
                                         onClickDate={onClickDate}
                                         onNavigateKeys={onNavigateKeys}
+                                        type={type}
                                     />
                                 </div>
                             )

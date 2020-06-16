@@ -139,3 +139,21 @@
     color: $cmds-calendar-day-button-color;
     outline: none;
 }
+
+.cmds-calendar__day-button.is-selected-start-date {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.cmds-calendar__day-button.is-selected-end-date {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+
+.cmds-calendar__day-button.is-within-date-range {
+    background: #fcd9fc;
+    border-radius: 0;
+    color: $cmds-calendar-day-button-color;
+    outline: none;
+}

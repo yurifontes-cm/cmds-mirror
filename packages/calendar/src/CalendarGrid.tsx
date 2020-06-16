@@ -1,9 +1,9 @@
 import React from 'react';
 import classNames from 'classnames';
 import {CalendarGridDayHeadings} from './CalendarGridDayHeadings';
-import {isSelectedDate, isDisabledDate, isKeyboardSelectedDate, toHumanMonth, toJsMonth} from './CalendarUtils';
+import {isSelectedDate, isDisabledDate, isKeyboardSelectedDate, toHumanMonth, toJsMonth, isDateWithinRange} from './CalendarUtils';
 
-import {DateType} from './Calendar';
+import {DateType, CalendarType} from './Calendar';
 
 interface CalendarRow extends DateType {
     // a sibling month is a month that is not the current month
@@ -15,6 +15,7 @@ export interface KeyDateInformation extends DateType {
 }
 
 interface CalendarGridProps {
+    type: CalendarType,
     // an array of arrays
     calendar: CalendarRow[][];
     // there might be nothing selected
@@ -38,7 +39,7 @@ interface CalendarGridProps {
 /**
  * Renders a series of buttons in rows, we can calculate height based on the size of a button and the number of rows
  */
-const CalendarGrid = ({startDate, endDate, keyboardSelected, disabledDatesBefore, daysInMonth, disabledDatesAfter, selectedYear, selectedDay, selectedMonth, calendar, onClickDate, onNavigateKeys}: CalendarGridProps) => {
+const CalendarGrid = ({type, startDate, endDate, keyboardSelected, disabledDatesBefore, daysInMonth, disabledDatesAfter, selectedYear, selectedDay, selectedMonth, calendar, onClickDate, onNavigateKeys}: CalendarGridProps) => {
 
     return (
         <table role="presentation" className="cmds-calendar__grid">
@@ -50,7 +51,26 @@ const CalendarGrid = ({startDate, endDate, keyboardSelected, disabledDatesBefore
                     <tr key={calendarIndex}>
                         {row.map(({day, month, year, siblingMonth}: CalendarRow, rowIndex: number) => {
 
-                            const isSelectedStartDate = startDate.month === undefined ? false : isSelectedDate({
+
+                            const isWithinRange = startDate.month === undefined || endDate.month === undefined ? false : isDateWithinRange({
+                                date: {
+                                    day,
+                                    month,
+                                    year,
+                                },
+                                comparisonStartDate: {
+                                    day: startDate.day,
+                                    month: toJsMonth(startDate.month),
+                                    year: startDate.year,
+                                },
+                                comparisonEndDate: {
+                                    day: endDate.day,
+                                    month: toJsMonth(endDate.month),
+                                    year: endDate.year,
+                                },
+                            });
+
+                            const isSelectedStartDate = isWithinRange || startDate.month === undefined ? false : isSelectedDate({
                                 day,
                                 month,
                                 year,
@@ -60,7 +80,7 @@ const CalendarGrid = ({startDate, endDate, keyboardSelected, disabledDatesBefore
                                 year: startDate.year,
                             });
 
-                            const isSelectedEndDate = endDate.month === undefined ? false : isSelectedDate({
+                            const isSelectedEndDate = isWithinRange || endDate.month === undefined ? false : isSelectedDate({
                                 day,
                                 month,
                                 year,
@@ -98,9 +118,10 @@ const CalendarGrid = ({startDate, endDate, keyboardSelected, disabledDatesBefore
                                                 'is-keyboard-active': isKeyboardSelected && !isDisabled,
                                                 [`js-cmds-calendar-month-${toHumanMonth(month)}`]: true,
                                                 [`js-cmds-calendar-day-${day}`]: true,
+                                                'is-within-date-range': isWithinRange && !isDisabled,
                                                 'is-selected-start-date': isSelectedStartDate && !isDisabled,
                                                 'is-selected-end-date': isSelectedEndDate && !isDisabled,
-                                                'is-current-selected-date': isCurrentlySelectedDate && !isDisabled,
+                                                'is-current-selected-date': isCurrentlySelectedDate && !isDisabled && type !== 'multi-date',
                                                 [`qa-cmds-calendar-${year}-${toHumanMonth(month)}-${day}`]: true,
                                             },
                                         )}
