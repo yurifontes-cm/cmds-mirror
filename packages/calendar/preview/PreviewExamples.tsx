@@ -69,10 +69,6 @@ const CalendarDisabledDatesBefore = () => {
     }} month={currentDate.month} year={currentDate.year} id="yep" />);
 }
 
-const CalendarDisabledDatesBeforeAndAfter = () => {
-
-}
-
 const CalendarInBoxExample = () => {
     const [currentDate, setCurrentDate] = useState({
         day: 2,
@@ -123,12 +119,29 @@ const CalendarInAbsoluteExample = () => {
     </div>);
 }
 
+const MultiDate = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 1,
+        month: 1,
+        year: 2020,
+    })
+    console.log('current date! ', currentDate);
+    return (<Calendar numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
 
 const examples = [
     {
         name: 'Minimal inputs',
         category: 'Defaults',
         component: DefaultCalendar,
+    },
+    {
+        name: 'Multi',
+        category: 'Multi',
+        component: MultiDate,
     },
     {
         category: 'Disabled dates',
