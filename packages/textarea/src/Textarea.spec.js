@@ -94,4 +94,22 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
 
         expect(container.querySelectorAll('.cmds-textarea__counter').length).toEqual(1);
     });
+
+    it('should render small height', () => {
+        const {container} = render(<Textarea height="small" id="testymctest" label="Standard textarea" />);
+
+        expect(container.querySelectorAll('.cmds-textarea--small').length).toEqual(1);
+    });
+
+    it('should render medium height', () => {
+        const {container} = render(<Textarea height="medium" id="testymctest" label="Standard textarea" />);
+
+        expect(container.querySelectorAll('.cmds-textarea--medium').length).toEqual(1);
+    });
+
+    it('should render large height', () => {
+        const {container} = render(<Textarea height="large" id="testymctest" label="Standard textarea" />);
+
+        expect(container.querySelectorAll('.cmds-textarea--large').length).toEqual(1);
+    });
 });

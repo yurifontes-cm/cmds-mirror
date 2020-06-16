@@ -43,6 +43,22 @@
 }
 
 /**
+ * Heights
+ */
+
+.cmds-textarea--small {
+    height: rem(87);
+}
+
+.cmds-textarea--medium {
+    height: rem(129);
+}
+
+.cmds-textarea--large {
+    height: rem(213);
+}
+
+/**
  * Character counter
  */
 
