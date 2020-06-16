@@ -12,6 +12,7 @@ import {
     getNextCalendarMonth,
     generateCalendars,
     isDateWithinRange,
+    getDateDifferential,
 } from './CalendarUtils';
 import {ArrowRightIcon} from '@cmds/icon';
 
@@ -115,16 +116,8 @@ const Calendar = ({
         onNavigateMonths();
     }
 
-    const onClickDate = ({day: clickedDay, month: clickedMonth, year: clickedYear}: DateType) => {
+    const onClickDateRange = ({day: clickedDay, month: clickedMonth, year: clickedYear}: DateType) => {
         const update = {day: clickedDay, month: toHumanMonth(clickedMonth), year: clickedYear};
-
-
-        // simple case
-        if (type === 'single-date') {
-            onSelectDate(update);
-            setKeyboardCalendarDate(update);
-            return;
-        }
 
         const isWithinRange = isDateWithinRange({
             date: update, // may be incorrect due to the human month
@@ -132,47 +125,40 @@ const Calendar = ({
             comparisonEndDate: endDate,
         });
 
-        console.log('code reached');
-
-        console.log('within range?: ', isWithinRange);
-
-        if (isWithinRange) {
+        // if its all set, or nothing has been set, just update the start, 
+        if (startDate.day === undefined && endDate.day === undefined || isWithinRange) {
             onSelectStartDate(update);
             return;
-        }
+        };
 
+        // if its outside, and the end day has been set
         if (!isWithinRange && endDate.day !== undefined) {
             onSelectStartDate(update);
-       
             onSelectEndDate({
                 day: undefined,
                 month: undefined,
                 year: undefined,
             });
+            return;
         }
 
+        // if start day is defined, and you try to set end day before it. set start date
+        if (startDate.day !== undefined && getDateDifferential({currentDate: (startDate as DateType), comparisonDate: update}) === 1) {
+            onSelectStartDate(update);
+            return;
+        }
+
+        // if its outside and the end day hasn't been set
         if (!isWithinRange && endDate.day === undefined) {
             onSelectEndDate(update);
         }
+    }
 
-        // who gets the update? start or end?
+    const onClickDate = ({day: clickedDay, month: clickedMonth, year: clickedYear}: DateType) => {
+        const update = {day: clickedDay, month: toHumanMonth(clickedMonth), year: clickedYear};
 
-       
-        
-        
-            // start date and end date are selected
-
-            // 1. the selection is outside of the range of before and after
-            // - Clear the end date, select the start date
-            // the double update might cause problems
-
-            // 2. the selection is inside the range of the before and after
-            // - move the start date only
-
-
-
-
-
+        onSelectDate(update);
+        setKeyboardCalendarDate(update);
     }
 
     return (
@@ -225,7 +211,7 @@ const Calendar = ({
                                         keyboardSelected={convertKeyboardDateToJsDate(keyboardCalendarDate)}
                                         daysInMonth={calendar.daysInMonth}
                                         calendar={calendar.dayRows}
-                                        onClickDate={onClickDate}
+                                        onClickDate={type === 'single-date' ? onClickDate : onClickDateRange}
                                         onNavigateKeys={onNavigateKeys}
                                         type={type}
                                     />
