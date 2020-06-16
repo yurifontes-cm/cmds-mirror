@@ -45,6 +45,10 @@ interface CalendarProps {
     disabledDatesAfter?: DateType;
     /** Callback which returns day/month/year when a date is selected */
     onSelectDate: (date: DateType) => void;
+    /** Callback for the start date selection */
+    onSelectStartDate: (date: DateType) => void;
+     /** Callback for the end date selection */
+    onSelectEndDate: (date: DateType) => void;
     /** Callback which returns day/month/year whenever a keyboard update happens */
     onKeyboardUpdate?: (date?: DateType) => void;
     /** Callback for any key press on the calendar buttons */
@@ -111,9 +115,31 @@ const Calendar = ({
     const onClickDate = ({day: clickedDay, month: clickedMonth, year: clickedYear}: DateType) => {
         const update = {day: clickedDay, month: toHumanMonth(clickedMonth), year: clickedYear};
 
-        onSelectDate(update);
 
-        setKeyboardCalendarDate(update)
+        // simple case
+        if (type === 'single-date') {
+            onSelectDate(update);
+            setKeyboardCalendarDate(update);
+            return;
+        }
+
+        if (startDate.day && endDate.day) {
+            
+        }
+        console.log('code reached');
+            // start date and end date are selected
+
+            // 1. the selection is outside of the range of before and after
+            // - Clear the end date, select the start date
+            // the double update might cause problems
+
+            // 2. the selection is inside the range of the before and after
+            // - move the start date only
+
+
+
+
+
     }
 
     return (

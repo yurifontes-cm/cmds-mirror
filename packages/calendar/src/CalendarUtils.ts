@@ -32,6 +32,23 @@ export const getDateDifferential = ({currentDate, comparisonDate}: {currentDate:
 
 }
 
+interface DateRangeComparison {
+    comparisonDateA: DateType;
+    comparisonDateB: DateType;
+}
+
+// we need it to return true to show a highlighted one
+// we need it to return true to let us know when to update the start date
+export const isDateWithinRange = ({comparisonDateA, comparisonDateB}: DateRangeComparison) => {
+    // if either aren't defined, it can't be true
+    const {day: dayA, month: monthA, year: yearA} = comparisonDateA;
+    const {day: dayB, month: monthB, year: yearB} = comparisonDateB;
+
+    if ([dayA, dayB, monthA, monthB, yearA, yearB].some((dateItem) => dateItem === undefined)) {
+        return false;
+    }
+}
+
 
 export const isDisabledDate = ({day, month, year}: DateType, disabledDatesBefore?: DateType, disabledDatesAfter?: DateType): boolean => {
 

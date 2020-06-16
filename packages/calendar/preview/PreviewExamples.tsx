@@ -140,7 +140,7 @@ const MultiDate = () => {
 
 
     console.log('current date! ', currentDate);
-    return (<Calendar startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+    return (<Calendar type="multi-date" startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} id="yep" />);
