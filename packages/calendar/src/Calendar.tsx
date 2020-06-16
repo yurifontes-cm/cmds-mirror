@@ -48,9 +48,9 @@ interface CalendarProps {
     /** Callback which returns day/month/year when a date is selected */
     onSelectDate: (date: DateType) => void;
     /** Callback for the start date selection */
-    onSelectStartDate: (date: DateType) => void;
+    onSelectStartDate: (date: Partial<DateType>) => void;
      /** Callback for the end date selection */
-    onSelectEndDate: (date: DateType) => void;
+    onSelectEndDate: (date: Partial<DateType>) => void;
     /** Callback which returns day/month/year whenever a keyboard update happens */
     onKeyboardUpdate?: (date?: DateType) => void;
     /** Callback for any key press on the calendar buttons */
@@ -76,8 +76,8 @@ const Calendar = ({
     onKeyboardUpdate = () => {},
     onKeyDown = () => {},
     onNavigateMonths = () => {},
-    onSelectStartDate = () => {},
-    onSelectEndDate = () => {},
+    onSelectStartDate,
+    onSelectEndDate,
     qaOverride,
 }: CalendarProps) => {
 
@@ -137,11 +137,13 @@ const Calendar = ({
         if (!isWithinRange && endDate.day !== undefined) {
             onSelectStartDate(update);
             setKeyboardCalendarDate(update);
-            onSelectEndDate({
+            const emptyEndDate = {
                 day: undefined,
                 month: undefined,
                 year: undefined,
-            });
+            };
+
+            onSelectEndDate(emptyEndDate);
             return;
         }
 
