@@ -133,8 +133,7 @@
 
 .cmds-calendar__day-button.is-selected-start-date,
 .cmds-calendar__day-button.is-selected-end-date {
-    // background: $cmds-calendar-day-button-current-background-color;
-    background: #f0f;
+    background: $cmds-calendar-day-button-current-background-color;
     border-radius: rem($cmds-calendar-day-button-border-radius);
     color: $cmds-calendar-day-button-color;
     outline: none;
@@ -150,10 +149,13 @@
     border-bottom-left-radius: 0;
 }
 
-
 .cmds-calendar__day-button.is-within-date-range {
-    background: #fcd9fc;
+    background: rgba(66,140,244, 0.2);
     border-radius: 0;
     color: $cmds-calendar-day-button-color;
     outline: none;
+}
+
+.cmds-calendar__day-button.is-within-date-range.is-keyboard-active {
+    background: $cmds-calendar-day-button-selected-background-color;
 }
