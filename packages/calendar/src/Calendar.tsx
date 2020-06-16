@@ -158,6 +158,8 @@ const Calendar = ({
                                     <CalendarGrid
                                         disabledDatesBefore={convertDateObjectToJsDate(disabledDatesBefore)}
                                         disabledDatesAfter={convertDateObjectToJsDate(disabledDatesAfter)}
+                                        startDate={startDate}
+                                        endDate={endDate}
                                         selectedDay={day}
                                         selectedMonth={month !== undefined ? toJsMonth(month) : month}
                                         selectedYear={year}
