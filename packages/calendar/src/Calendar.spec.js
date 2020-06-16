@@ -388,7 +388,6 @@ describe('Calendar', () => {
 
         const calendar = container.querySelector('.cmds-calendar');
 
-        // console.log('calendar: ', calendar);
         act(() => calendar.focus());
         fireEvent.keyDown(calendar, {key: 'ArrowDown', code: 'ArrowDown'});
 
@@ -400,6 +399,42 @@ describe('Calendar', () => {
 
         // focused on the 1st day of the 1st month
         expect(activeElement.classList.contains('qa-cmds-calendar-2020-1-1')).toBe(true);
+  
+    });
+
+    it('should handle the first day being disabled when entering the calendar with keyboard', () => {
+        const mockHandleKeyboardUpdate = jest.fn();
+        const {container} = render(
+            <Calendar
+                date={{
+                    day: 5,
+                    month: 1,
+                    year: 2020,
+                }}
+
+                disabledDatesBefore={{
+                    day: 4,
+                    month: 1,
+                    year: 2020,
+                }}
+                id="date"
+                onKeyboardUpdate={mockHandleKeyboardUpdate}
+            />);
+
+        const calendar = container.querySelector('.cmds-calendar');
+
+        // console.log('calendar: ', calendar);
+        act(() => calendar.focus());
+        fireEvent.keyDown(calendar, {key: 'ArrowDown', code: 'ArrowDown'});
+
+        // currently focused element
+        const {activeElement} = document;
+
+        // should be focused on a keyboard active button
+        expect(activeElement.classList.contains('is-keyboard-active')).toBe(true);
+
+        // focused on the 1st day of the 1st month
+        expect(activeElement.classList.contains('qa-cmds-calendar-2020-1-4')).toBe(true);
   
     });
 
