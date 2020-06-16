@@ -150,6 +150,42 @@ const MultiDate = () => {
     }} id="yep" />);
 }
 
+
+const MultiDateWithDisabled = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: undefined,
+        month: 1,
+        year: 2020,
+    });
+
+    const [startDate, setStartDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+
+    console.log('current date! ', currentDate);
+    return (<Calendar onSelectStartDate={(dateObj) => {
+        setStartDate(dateObj);
+    }} onSelectEndDate={(dateObj) => {
+        setEndDate(dateObj);
+    }} type="multi-date" disabledDatesBefore={{
+        day: 2,
+        month: 5,
+        year: 2020,
+    }} disabledDatesAfter={{day: 5, month: 5, year: 2020}} startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        // console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
+
 const examples = [
     {
         name: 'Minimal inputs',
@@ -157,9 +193,14 @@ const examples = [
         component: DefaultCalendar,
     },
     {
-        name: 'Multi',
+        name: 'Standard',
         category: 'Multi',
         component: MultiDate,
+    },
+    {
+        name: 'Disabled',
+        category: 'Multi',
+        component: MultiDateWithDisabled,
     },
     {
         category: 'Disabled dates',
