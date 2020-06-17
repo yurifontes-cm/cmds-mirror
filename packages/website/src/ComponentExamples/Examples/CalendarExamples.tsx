@@ -3,7 +3,12 @@ import {Calendar} from '@cmds/calendar';
 
 import {InteractiveExample} from '../Content/InteractiveExample';
 import {generateCodeSample} from './exampleHelpers';
-import {DateType} from '@cmds/calendar/dist/Calendar';
+
+interface DateType {
+    year: number;
+    day: number;
+    month: number;
+}
 
 interface ComponentProps {
     [key: string]: any;
