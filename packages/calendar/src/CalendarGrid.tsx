@@ -57,7 +57,7 @@ const CalendarGrid = ({type, startDate, endDate, keyboardSelected, disabledDates
                                 year,
                             };
 
-                            const isWithinRange = startDate.month === undefined || endDate.month === undefined ? false : isDateWithinRange({
+                            const isWithinRange = type === 'single-date' || (startDate.month === undefined || endDate.month === undefined) ? false : isDateWithinRange({
                                 date,
                                 comparisonStartDate: {
                                     day: startDate.day,
@@ -71,19 +71,19 @@ const CalendarGrid = ({type, startDate, endDate, keyboardSelected, disabledDates
                                 },
                             });
 
-                            const isSelectedStartDate = isWithinRange || startDate.month === undefined ? false : isSelectedDate(date, {
+                            const isSelectedStartDate = type === 'single-date' || isWithinRange || startDate.month === undefined ? false : isSelectedDate(date, {
                                 day: startDate.day,
                                 month: toJsMonth(startDate.month),
                                 year: startDate.year,
                             });
 
-                            const isSelectedEndDate = isWithinRange || endDate.month === undefined ? false : isSelectedDate(date, {
+                            const isSelectedEndDate = type === 'single-date' || isWithinRange || endDate.month === undefined ? false : isSelectedDate(date, {
                                 day: endDate.day,
                                 month: toJsMonth(endDate.month),
                                 year: endDate.year,
                             });
 
-                            const isCurrentlySelectedDate = isSelectedDate(date, {day: selectedDay, month: selectedMonth, year: selectedYear});
+                            const isCurrentlySelectedDate = type === 'multi-date' ? false : isSelectedDate(date, {day: selectedDay, month: selectedMonth, year: selectedYear});
 
                             const isKeyboardSelected = isKeyboardSelectedDate(date, keyboardSelected);
 
