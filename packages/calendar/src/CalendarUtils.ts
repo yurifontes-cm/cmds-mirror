@@ -1,6 +1,6 @@
 import {minMax} from '@cm-utils/min-max';
 import {DateType} from './Calendar';
-
+import {getDateDifferential} from '@cm-utils/get-date-differential';
 
 export interface DateObject extends DateType {
     weekDay?: number;
@@ -8,95 +8,24 @@ export interface DateObject extends DateType {
     weekNumber?: number;
 }
 
-export enum DateDifferential {
-    Before = -1,
-    Same = 0,
-    After = 1
-}
-
-/**
- * Returns if date A is greater, the same, or less than date B
- */
-export const getDateDifferential = ({currentDate, comparisonDate}: {currentDate: DateType, comparisonDate: DateType}): DateDifferential => {
-
-    const currentDateConverted = new Date(currentDate.year, currentDate.month, currentDate.day).getTime();
-    const comparisonDateConverted = new Date(comparisonDate.year, comparisonDate.month, comparisonDate.day).getTime();
-
-    const comparison = (currentDateConverted - comparisonDateConverted);
-
-    if (comparison === 0) {
-        return 0;
-    }
-
-    return comparison > 0 ? 1 : -1;
-
-}
-
-interface DateRangeComparison {
-    date?: Partial<DateType>;
-    comparisonStartDate?: Partial<DateType>;
-    comparisonEndDate?: Partial<DateType>;
-}
-
-// we need it to return true to show a highlighted one
-// we need it to return true to let us know when to update the start date
-export const isDateWithinRange = ({date, comparisonStartDate, comparisonEndDate}: DateRangeComparison) => {
-
-    // if date a and date b are undefined, it can't be true
-    if (comparisonStartDate === undefined || comparisonEndDate === undefined || date === undefined) {
-        return false;
-    }
-
-    const {day: dayA, month: monthA, year: yearA} = comparisonStartDate;
-    const {day: dayB, month: monthB, year: yearB} = comparisonEndDate;
-    const {day: dateDay, month: dateMonth, year: dateYear} = date;
-
-    // if any are undefined, there is no 'within'
-    if ([dateDay, dateMonth, dateYear, dayA, dayB, monthA, monthB, yearA, yearB].some((dateItem) => dateItem === undefined)) {
-        return false;
-    }
-
-    // check if date is after comparisonDate A
-    const isAfterStartDate = getDateDifferential({
-            currentDate: {
-                day: dateDay!,
-                month: dateMonth!,
-                year: dateYear!,
-            },
-            comparisonDate: comparisonStartDate as DateType,
-        }) === 1;
-
-    const isBeforeEndDate = getDateDifferential({
-            currentDate: {
-                day: dateDay!,
-                month: dateMonth!,
-                year: dateYear!,
-            },
-            comparisonDate: comparisonEndDate as DateType,
-        }) === -1;
-
-    return isAfterStartDate && isBeforeEndDate;
-}
-
-
 export const isDisabledDate = ({day, month, year}: DateType, disabledDatesBefore?: DateType, disabledDatesAfter?: DateType): boolean => {
 
         const disabledDateBeforeDifference = disabledDatesBefore ? getDateDifferential({
-            currentDate: {
+            comparisonDateA: {
                 day,
                 month,
                 year,
             },
-            comparisonDate: disabledDatesBefore,
+            comparisonDateB: disabledDatesBefore,
         }) : 0;
 
         const disabledDateAfterDifference = disabledDatesAfter ? getDateDifferential({
-            currentDate: {
+            comparisonDateA: {
                 day,
                 month,
                 year,
             },
-            comparisonDate: disabledDatesAfter,
+            comparisonDateB: disabledDatesAfter,
         }) : 0;
 
         // is the date after the disable date - return true

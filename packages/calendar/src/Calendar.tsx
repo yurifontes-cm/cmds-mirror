@@ -2,6 +2,8 @@ import React, {useState, useEffect} from 'react';
 import classNames from 'classnames';
 import {CalendarGrid} from './CalendarGrid';
 import {useCalendarKeys} from './useCalendarKeys';
+import {getDateDifferential} from '@cm-utils/get-date-differential';
+import {isDateWithinRange} from '@cm-utils/is-date-within-range';
 import {
     toJsMonth,
     toHumanMonth,
@@ -11,8 +13,6 @@ import {
     getPreviousCalendarMonth,
     getNextCalendarMonth,
     generateCalendars,
-    isDateWithinRange,
-    getDateDifferential,
 } from './CalendarUtils';
 import {ArrowRightIcon} from '@cmds/icon';
 
@@ -148,7 +148,7 @@ const Calendar = ({
         }
 
         // if start day is defined, and you try to set end day before it. set start date
-        if (startDate.day !== undefined && getDateDifferential({currentDate: (startDate as DateType), comparisonDate: update}) === 1) {
+        if (startDate.day !== undefined && getDateDifferential({comparisonDateA: (startDate as DateType), comparisonDateB: update}) === 1) {
             onSelectStartDate(update);
             setKeyboardCalendarDate(update);
             return;

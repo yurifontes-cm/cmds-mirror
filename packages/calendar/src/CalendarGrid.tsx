@@ -1,8 +1,8 @@
 import React from 'react';
 import classNames from 'classnames';
+import {isDateWithinRange} from '@cm-utils/is-date-within-range';
 import {CalendarGridDayHeadings} from './CalendarGridDayHeadings';
-import {isSelectedDate, isDisabledDate, isKeyboardSelectedDate, toHumanMonth, toJsMonth, isDateWithinRange} from './CalendarUtils';
-
+import {isSelectedDate, isDisabledDate, isKeyboardSelectedDate, toHumanMonth, toJsMonth} from './CalendarUtils';
 import {DateType, CalendarType} from './Calendar';
 
 interface CalendarRow extends DateType {
