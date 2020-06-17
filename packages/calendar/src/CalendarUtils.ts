@@ -1,6 +1,7 @@
 import {minMax} from '@cm-utils/min-max';
 import {DateType} from './Calendar';
 import {getDateDifferential} from '@cm-utils/get-date-differential';
+import {getDaysInMonth} from '@cm-utils/get-days-in-month';
 
 export interface DateObject extends DateType {
     weekDay?: number;
@@ -102,15 +103,6 @@ export const generateCalendarTableArray = (calendar: CalendarItem[]) => {
 };
 
 /**
- * Calculates the number of days in a month
- *
- * @param  {Number} year  Year
- * @param  {Number} month Month [0-11]
- * @return {Number}       Length of the month
- */
-export const getDaysInMonth = (year: number, month: number): number => new Date(year, month + 1, 0).getDate();
-
-/**
  * Calculates the week number for a given date
  *
  * @param  {Object} date Date object
@@ -171,9 +163,9 @@ export const createCalendarBase = ({weekNumbers = false, weekStart = 0}: Calenda
     const calendar = [];
     const firstDay = date.getUTCDay();
     const firstDate = -((7 - weekStart + firstDay) % 7);
-    const lastDate = getDaysInMonth(year, month);
+    const lastDate = getDaysInMonth({year, month: month + 1});
     const lastDay = (lastDate - firstDate) % 7;
-    const lastDatePreviousMonth = getDaysInMonth(year, month - 1);
+    const lastDatePreviousMonth = getDaysInMonth({year, month});
 
     let currentDay;
     let currentDate;
@@ -336,25 +328,25 @@ export const generateCalendars = ({month, year}: YearMonth) => {
             dayRows: generateCalendarTableArray(previousCalendar as CalendarItem[]),
             month: previousCalendarMonth.month,
             year: previousCalendarMonth.year,
-            daysInMonth: getDaysInMonth(previousCalendarMonth.year, previousCalendarMonth.month),
+            daysInMonth: getDaysInMonth({year: previousCalendarMonth.year, month: previousCalendarMonth.month + 1}),
         },
         {
             dayRows: generateCalendarTableArray(currentCalendar as CalendarItem[]),
             month,
             year,
-            daysInMonth: getDaysInMonth(year, month),
+            daysInMonth: getDaysInMonth({year, month: month + 1}),
         },
         {
             dayRows: generateCalendarTableArray(nextCalendar as CalendarItem[]),
             month: nextCalendarMonth.month,
             year: nextCalendarMonth.year,
-            daysInMonth: getDaysInMonth(nextCalendarMonth.year, nextCalendarMonth.month),
+            daysInMonth: getDaysInMonth({year: nextCalendarMonth.year, month: nextCalendarMonth.month + 1}),
         },
         {
             dayRows: generateCalendarTableArray(monthAfterNextCalendar as CalendarItem[]),
             month: monthAfterNextCalendarMonth.month,
             year: monthAfterNextCalendarMonth.year,
-            daysInMonth: getDaysInMonth(monthAfterNextCalendarMonth.year, monthAfterNextCalendarMonth.month),
+            daysInMonth: getDaysInMonth({year: monthAfterNextCalendarMonth.year, month: monthAfterNextCalendarMonth.month + 1}),
         },
     ]
 }
