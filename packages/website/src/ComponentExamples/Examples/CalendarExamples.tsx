@@ -3,13 +3,14 @@ import {Calendar} from '@cmds/calendar';
 
 import {InteractiveExample} from '../Content/InteractiveExample';
 import {generateCodeSample} from './exampleHelpers';
+import {DateType} from '@cmds/calendar/dist/Calendar';
 
 interface ComponentProps {
     [key: string]: any;
 }
 
 const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
-    const {afterDisabled, beforeDisabled, ...restProps} = componentProps;
+    const {afterDisabled, type, beforeDisabled, ...restProps} = componentProps;
 
     const disabledAfter = afterDisabled
         ? {
@@ -33,6 +34,24 @@ const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
         day: undefined,
     });
 
+    const [startDate, setStartDate] = useState({
+        month: undefined,
+        year: undefined,
+        day: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        month: undefined,
+        year: undefined,
+        day: undefined,
+    });
+
+    const emptyDate = {
+        month: undefined,
+        year: undefined,
+        day: undefined,
+    };
+
     // the props are given here in a way that the interactive example understands
     // and converted to a way the component understands
     return (
@@ -41,6 +60,15 @@ const CalendarExamplePreview = ({componentProps}: ComponentProps) => {
             disabledDatesAfter={disabledAfter}
             disabledDatesBefore={disabledBefore}
             date={calendarDate}
+            startDate={type === 'multi-date' ? startDate : emptyDate}
+            endDate={type === 'multi-date' ? endDate : emptyDate}
+            type={type}
+            onSelectStartDate={(dateObj) => {
+                setStartDate(dateObj as DateType);
+            }}
+            onSelectEndDate={(dateObj) => {
+                setEndDate(dateObj as DateType);
+            }}
             onSelectDate={(dateObj) => {
                 console.log('date: ', dateObj);
                 setCalendarDate(dateObj);
@@ -142,6 +170,20 @@ const CalendarExamples = () => {
                 onPropChange={(change) => onSetStateProps(change)}
                 defaultProps={{}}
                 attributesData={{
+                    Type: [
+                        {
+                            type: 'choice',
+                            propName: 'type',
+                            value: 'single-date',
+                            displayName: 'Single Calendar',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'type',
+                            value: 'multi-date',
+                            displayName: 'Range Calendar',
+                        },
+                    ],
                     'Show Months': [
                         {
                             type: 'choice',
