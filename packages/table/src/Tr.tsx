@@ -118,7 +118,7 @@ class Tr extends PureComponent<TrProps> {
          * Function to pass to the component for `isSelectable`, which should also be true.
          */
         onSelect: PropTypes.func,
-    }
+    };
 
     render() {
         const {
@@ -143,21 +143,18 @@ class Tr extends PureComponent<TrProps> {
 
         return (
             <tr
-                className={classNames(
-                    {
-                        'cmds-tr': true,
-                        'is-active': isActive,
-                        'is-menu-visible': isMenuVisible,
-                        'is-disabled': isDisabled,
-                        'is-selectable': isSelectable,
-                        'is-selectable--visible': !isDisabled && isSelectableVisible,
-                        'is-selectable--hidden': isDisabled || isSelectableVisible === false,
-                        'is-selected': isSelected,
-                        'is-favorite': isFavoriteEnabled,
-                    }
-                )}
-            >
-                {(isSelectable && onSelect) && (
+                className={classNames({
+                    'cmds-tr': true,
+                    'is-active': isActive,
+                    'is-menu-visible': isMenuVisible,
+                    'is-disabled': isDisabled,
+                    'is-selectable': isSelectable,
+                    'is-selectable--visible': !isDisabled && isSelectableVisible,
+                    'is-selectable--hidden': isDisabled || isSelectableVisible === false,
+                    'is-selected': isSelected,
+                    'is-favorite': isFavoriteEnabled,
+                })}>
+                {isSelectable && onSelect && (
                     <td className="cmds-td">
                         <div className="cmds-td__variable-height-wrapper">
                             <div className="cmds-td__choice-wrapper">
@@ -184,15 +181,13 @@ class Tr extends PureComponent<TrProps> {
                     const hasRowHref = href && index === 0;
                     const isRowFavorite = isFavoriteEnabled && index === 0;
 
-                    const classList = classNames(
-                        {
-                            'cmds-td': true,
-                            'cmds-td--left-padding': textAlign !== 'right',
-                            'cmds-td--subtle-link': hasSubtleLink,
-                            [`cmds-td--text-align-${textAlign}`]: true,
-                            [`cmds-td--vertical-align-${verticalAlign}`]: true,
-                        }
-                    );
+                    const classList = classNames({
+                        'cmds-td': true,
+                        'cmds-td--left-padding': textAlign !== 'right',
+                        'cmds-td--subtle-link': hasSubtleLink,
+                        [`cmds-td--text-align-${textAlign}`]: true,
+                        [`cmds-td--vertical-align-${verticalAlign}`]: true,
+                    });
 
                     if (isRowFavorite) {
                         return (
@@ -209,43 +204,27 @@ class Tr extends PureComponent<TrProps> {
                                         <div className="cmds-tr__favorite-styled">
                                             <StarIcon size="16" isActive={isFavorited} />
                                         </div>
-                                        <label
-                                            className="cmds-g-visuallyhidden"
-                                            htmlFor={`tr-favorite-${id}`}
-                                        >
+                                        <label className="cmds-g-visuallyhidden" htmlFor={`tr-favorite-${id}`}>
                                             Favorite {label}
                                         </label>
                                     </div>
-                                    {(hasRowHref && !isDisabled) ? (
-                                        <a href={href}>{cellContent}</a>
-                                    ) : (
-                                        cellContent
-                                    )}
+                                    {hasRowHref && !isDisabled ? <a href={href}>{cellContent}</a> : cellContent}
                                 </div>
                             </td>
-                        )
+                        );
                     }
 
                     return (
-                        <td
-                            className={classList}
-                        >
-                            {(hasRowHref && !isDisabled) ? (
-                                <a href={href}>{cellContent}</a>
-                            ) : (
-                                cellContent
-                            )}
+                        <td className={classList}>
+                            {hasRowHref && !isDisabled ? <a href={href}>{cellContent}</a> : cellContent}
                         </td>
-                    )
+                    );
                 })}
                 {actions && (
-                    <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle">
-                        {(!isActionsHidden && !isDisabled) ? (
+                    <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle cmds-td--min-height">
+                        {!isActionsHidden && !isDisabled ? (
                             <div className="cmds-td__overflow-actions-menu">
-                                <OverflowMenu
-                                    id={`tr-${id}`}
-                                    position="bottom-left"
-                                >
+                                <OverflowMenu id={`tr-${id}`} position="bottom-left">
                                     {actions.map((actionItem, index) => (
                                         <OverflowMenuItem
                                             key={`${id}-menu-item-${index}`}
@@ -253,8 +232,7 @@ class Tr extends PureComponent<TrProps> {
                                             href={actionItem.href}
                                             onClick={actionItem.onClick}
                                             id={actionItem.id}
-                                            iconSlot={actionItem.iconSlot}
-                                        >
+                                            iconSlot={actionItem.iconSlot}>
                                             {actionItem.name}
                                         </OverflowMenuItem>
                                     ))}

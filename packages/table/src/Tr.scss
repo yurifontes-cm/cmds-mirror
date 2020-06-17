@@ -101,3 +101,11 @@
 .cmds-tr.is-active .cmds-td {
     background-color: $cmds-table-data-td-active-background-color;
 }
+
+/**
+ * Provide the min-height (e.g., when overflowmenu is hidden on hover, without setting this, the row gets small when the menu is hidden.
+ */
+
+.cmds-td--min-height {
+    height: rem(80);
+}
