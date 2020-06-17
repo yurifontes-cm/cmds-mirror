@@ -203,13 +203,13 @@ const CalendarExamples = () => {
                             type: 'boolean',
                             propName: 'beforeDisabled',
                             value: 'true',
-                            displayName: 'Disabled before dates',
+                            displayName: 'Disabled dates before 3 Feb 2020',
                         },
                         {
                             type: 'boolean',
                             propName: 'afterDisabled',
                             value: 'true',
-                            displayName: 'Disabled after dates',
+                            displayName: 'Disabled dates after 3 Feb 2020',
                         },
                     ],
                 }}
