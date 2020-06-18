@@ -1,6 +1,10 @@
-#### 10.0.1 (17 Jun 2020)
+#### 10.0.2 (17 Jun 2020)
 
 -   Fix: add height to td if there presents overflowmenu
+
+#### 10.0.1 (17 Jun 2020)
+
+-   Bumped
 
 #### 10.0.0 (18 May 2020)
 
