@@ -19,31 +19,36 @@ import {Tr} from './Tr';
  * TH should accept vertical alignment
  */
 describe('Table', () => {
-
     it('should apply the qa hook to the table', () => {
         const {container} = render(
-        <div>
-            <Table id="testymctest">
-                <thead>
-                    <tr>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
-                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
-                        <Td verticalAlign="middle" textAlign="right">blah</Td>
-                    </tr>
-                </tbody>
-            </Table>
-        </div>
+            <div>
+                <Table id="testymctest">
+                    <thead>
+                        <tr>
+                            <Th>Table heading</Th>
+                            <Th>Table heading</Th>
+                            <Th>Table heading</Th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <Td verticalAlign="middle" hasSubtleLink={true}>
+                                <a href="#">Why Don’t We Do Something</a>
+                            </Td>
+                            <Td verticalAlign="middle" textAlign="right">
+                                2 days ago
+                            </Td>
+                            <Td verticalAlign="middle" textAlign="right">
+                                blah
+                            </Td>
+                        </tr>
+                    </tbody>
+                </Table>
+            </div>
         );
 
         expect(container.querySelector('.qa-table-testymctest')).toBeTruthy();
-    })
+    });
 
     it('should render table with no padding', () => {
         const {container} = render(
@@ -57,14 +62,15 @@ describe('Table', () => {
                 <tbody>
                     <Tr id="2">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
         );
 
         expect(container.querySelector('.cmds-table--cellspacing-none')).toBeTruthy();
-
     });
 
     it('should render table with border bottom', () => {
@@ -79,14 +85,15 @@ describe('Table', () => {
                 <tbody>
                     <Tr id="2">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
         );
 
         expect(container.querySelector('.cmds-table--has-border-bottom')).toBeTruthy();
-
     });
 
     it('should render subtle link', () => {
@@ -101,43 +108,53 @@ describe('Table', () => {
                 </thead>
                 <tbody>
                     <tr>
-                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
-                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
-                        <Td verticalAlign="middle" textAlign="right">blah</Td>
+                        <Td verticalAlign="middle" hasSubtleLink={true}>
+                            <a href="#">Why Don’t We Do Something</a>
+                        </Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            2 days ago
+                        </Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            blah
+                        </Td>
                     </tr>
                 </tbody>
             </Table>
         );
 
         expect(container.querySelector('.cmds-td--subtle-link')).toBeTruthy();
-
     });
 
     it('should apply the density class to the table', () => {
-        const {container} = render(<div>
-            <Table id="dense" density="compact">
-                <thead>
-                    <tr>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
-                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
-                        <Td verticalAlign="middle" textAlign="right">blah</Td>
-                    </tr>
-                </tbody>
-            </Table>
+        const {container} = render(
+            <div>
+                <Table id="dense" density="compact">
+                    <thead>
+                        <tr>
+                            <Th>Table heading</Th>
+                            <Th>Table heading</Th>
+                            <Th>Table heading</Th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <Td verticalAlign="middle" hasSubtleLink={true}>
+                                <a href="#">Why Don’t We Do Something</a>
+                            </Td>
+                            <Td verticalAlign="middle" textAlign="right">
+                                2 days ago
+                            </Td>
+                            <Td verticalAlign="middle" textAlign="right">
+                                blah
+                            </Td>
+                        </tr>
+                    </tbody>
+                </Table>
             </div>
         );
 
         expect(container.querySelector('.cmds-table.cmds-table--density-compact')).toBeTruthy();
-
     });
-
 
     it('should render table row with 2 cells', () => {
         const {container} = render(
@@ -151,7 +168,9 @@ describe('Table', () => {
                 <tbody>
                     <Tr id="2">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -159,7 +178,6 @@ describe('Table', () => {
 
         expect(container.querySelector('.cmds-tr')).toBeTruthy();
         expect(container.querySelectorAll('.cmds-td').length).toEqual(2);
-
     });
 
     it('should render active table row', () => {
@@ -174,7 +192,9 @@ describe('Table', () => {
                 <tbody>
                     <Tr id="2" isActive={true}>
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -182,7 +202,6 @@ describe('Table', () => {
 
         expect(container.querySelector('.cmds-tr')).toBeTruthy();
         expect(container.querySelector('.is-active')).toBeTruthy();
-
     });
 
     it('should render table overflow menu', () => {
@@ -222,10 +241,11 @@ describe('Table', () => {
                                 isDestructiveAction: true,
                             },
                         ]}
-                        href="#"
-                    >
+                        href="#">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -271,10 +291,11 @@ describe('Table', () => {
                                 isDestructiveAction: true,
                             },
                         ]}
-                        href="https://cmds.campmon.com/"
-                    >
+                        href="https://cmds.campmon.com/">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -282,7 +303,9 @@ describe('Table', () => {
 
         expect(container.querySelector('.cmds-td:first-child a')).toBeTruthy();
         expect(container.querySelector('.cmds-td:first-child a').textContent).toEqual('Down to the Sea');
-        expect(container.querySelector('.cmds-td:first-child a').getAttribute('href')).toEqual('https://cmds.campmon.com/');
+        expect(container.querySelector('.cmds-td:first-child a').getAttribute('href')).toEqual(
+            'https://cmds.campmon.com/'
+        );
     });
 
     it('should render checkbox only when isSelectable is true and onSelect is supplied', () => {
@@ -324,10 +347,11 @@ describe('Table', () => {
                                 isDestructiveAction: true,
                             },
                         ]}
-                        href="https://cmds.campmon.com/"
-                    >
+                        href="https://cmds.campmon.com/">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                     <Tr
                         isSelectable={true}
@@ -357,17 +381,20 @@ describe('Table', () => {
                                 isDestructiveAction: true,
                             },
                         ]}
-                        href="https://cmds.campmon.com/"
-                    >
+                        href="https://cmds.campmon.com/">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
         );
 
         expect(container.querySelectorAll('.cmds-tr.is-selectable').length).toEqual(2);
-        expect(container.querySelectorAll('.cmds-tr.is-selectable .cmds-td:first-child .cmds-choice').length).toEqual(2);
+        expect(container.querySelectorAll('.cmds-tr.is-selectable .cmds-td:first-child .cmds-choice').length).toEqual(
+            2
+        );
     });
 
     it('should hide overflow menu if actions hidden', () => {
@@ -410,16 +437,20 @@ describe('Table', () => {
                                 isDestructiveAction: true,
                             },
                         ]}
-                        href="https://cmds.campmon.com/"
-                    >
+                        href="https://cmds.campmon.com/">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
         );
 
-        expect(container.querySelector('.cmds-tr.is-selectable .cmds-td__overflow-actions-menu .cmds-overflow-menu')).toBeFalsy();
+        expect(
+            container.querySelector('.cmds-tr.is-selectable .cmds-td__overflow-actions-menu .cmds-overflow-menu')
+        ).toBeFalsy();
+        expect(container.querySelector('.cmds-td--min-height')).toBeTruthy();
     });
 
     it('should show checkbox if isSelectableVisible is true', () => {
@@ -462,10 +493,11 @@ describe('Table', () => {
                                 isDestructiveAction: true,
                             },
                         ]}
-                        href="https://cmds.campmon.com/"
-                    >
+                        href="https://cmds.campmon.com/">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -515,10 +547,11 @@ describe('Table', () => {
                                 isDestructiveAction: true,
                             },
                         ]}
-                        href="https://cmds.campmon.com/"
-                    >
+                        href="https://cmds.campmon.com/">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -540,13 +573,11 @@ describe('Table', () => {
                     </tr>
                 </thead>
                 <tbody>
-                    <Tr
-                        isFavoriteEnabled={true}
-                        onFavorite={testFn}
-                        id="1"
-                    >
+                    <Tr isFavoriteEnabled={true} onFavorite={testFn} id="1">
                         <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -559,5 +590,4 @@ describe('Table', () => {
 
         expect(testFn).toHaveBeenCalled();
     });
-
 });

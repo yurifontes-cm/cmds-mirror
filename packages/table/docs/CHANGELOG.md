@@ -1,164 +1,218 @@
+#### 10.0.1 (17 Jun 2020)
+
+-   Fix: add height to td if there presents overflowmenu
+
 #### 10.0.0 (18 May 2020)
-* Add: `isMenuVisible` prop
-* Remove: the ability to use `isSticky` on a standard table with no appearance
+
+-   Add: `isMenuVisible` prop
+-   Remove: the ability to use `isSticky` on a standard table with no appearance
 
 #### 9.2.3 (8 May 2020)
-* Fix: Padding bug in sticky header that was accidentally introduced in 9.2.1.
+
+-   Fix: Padding bug in sticky header that was accidentally introduced in 9.2.1.
 
 #### 9.2.2 (7 May 2020)
-* Fix: CSS specificity to combat inheritance issue for table row checkbox.
-* Fix: Remove box shadow override for table row checkbox to allow inheritance of focus state from peer dependency.
+
+-   Fix: CSS specificity to combat inheritance issue for table row checkbox.
+-   Fix: Remove box shadow override for table row checkbox to allow inheritance of focus state from peer dependency.
 
 #### 9.2.1 (1 May 2020)
-* Fix: Typo in padding variable.
+
+-   Fix: Typo in padding variable.
 
 #### 9.2.0 (24 Apr 2020)
-* Add: Apply compact density to selectable and favoritable table types.
+
+-   Add: Apply compact density to selectable and favoritable table types.
 
 #### 9.1.0 (22 Apr 2020)
-* Add: `isDisabled` property to allow a row to be disabled.
-* Fix: Hide checkbox when `isSelectableVisible` is false.
+
+-   Add: `isDisabled` property to allow a row to be disabled.
+-   Fix: Hide checkbox when `isSelectableVisible` is false.
 
 #### 9.0.11 (20 Apr 2020)
-* Fix: Decrease sticky header left padding area to be flush with checkbox size.
+
+-   Fix: Decrease sticky header left padding area to be flush with checkbox size.
 
 #### 9.0.9 (14 Apr 2020)
-* Fix: Reduce sticky header `z-index` level so that action menu will always sit on top.
+
+-   Fix: Reduce sticky header `z-index` level so that action menu will always sit on top.
 
 #### 9.0.7 (3 Apr 2020)
-* Fix: Remove sticky header support for Edge 18 browsers and older.
+
+-   Fix: Remove sticky header support for Edge 18 browsers and older.
 
 #### 9.0.6 (31 Mar 2020)
-* Fix: Vertically align text in sticky header table header cell.
+
+-   Fix: Vertically align text in sticky header table header cell.
 
 #### 9.0.5 (31 Mar 2020)
-* Fix: Conceal checkboxes to the left of the sticky header when a table row is selectable.
+
+-   Fix: Conceal checkboxes to the left of the sticky header when a table row is selectable.
 
 #### 9.0.4 (26 Mar 2020)
-* Fix: Specificity issue with checkbox opacity.
+
+-   Fix: Specificity issue with checkbox opacity.
 
 #### 9.0.3 (26 Mar 2020)
-* Fix: Issue with selectable table styling which targeted Choice components regardless of where they were in the table.
+
+-   Fix: Issue with selectable table styling which targeted Choice components regardless of where they were in the table.
 
 #### 9.0.2 (26 Mar 2020)
-* Fix: Remove unnecessary CSS that caused a cell spacing bug.
+
+-   Fix: Remove unnecessary CSS that caused a cell spacing bug.
 
 #### 9.0.1 (25 Mar 2020)
-* Fix: Change `isSticky` prop to not be required.
+
+-   Fix: Change `isSticky` prop to not be required.
 
 #### 9.0.0 (20 Mar 2020)
-* Add: `isSticky` prop to Table to allow table header to remain sticky when scrolling.
-* Add: `stickyOffset` prop to `Th` component to allow top offset for sticky table headers.
+
+-   Add: `isSticky` prop to Table to allow table header to remain sticky when scrolling.
+-   Add: `stickyOffset` prop to `Th` component to allow top offset for sticky table headers.
 
 #### 8.2.0 (10 Mar 2020)
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
+-   Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 8.1.1 (19 Feb 2020)
-* Fix: Apply fixed height for cells in rows with `isFavoriteEnabled` turned on.
-* Fix: Remove whitespace around icon when used in a Button.
+
+-   Fix: Apply fixed height for cells in rows with `isFavoriteEnabled` turned on.
+-   Fix: Remove whitespace around icon when used in a Button.
 
 #### 8.1.0 (19 Feb 2020)
-* Add: `isFavoriteEnabled` property to allow a row to be favorited.
-* Fix: Allow `cellSpacing="none"` to work in first child of `Th` component in data tables.
+
+-   Add: `isFavoriteEnabled` property to allow a row to be favorited.
+-   Fix: Allow `cellSpacing="none"` to work in first child of `Th` component in data tables.
 
 #### 8.0.4 (30 Jan 2020)
-* Fix: Edge 18 issue with checkbox vertical alignment pushing to bottom.
+
+-   Fix: Edge 18 issue with checkbox vertical alignment pushing to bottom.
 
 #### 8.0.0 (22 Jan 2020)
-* Change: Tables using the data appearance now have a fixed height on their table row of 80px, this acts as a minimum height. Update and fix to the centering of the checkbox when height is variable.
+
+-   Change: Tables using the data appearance now have a fixed height on their table row of 80px, this acts as a minimum height. Update and fix to the centering of the checkbox when height is variable.
 
 #### 7.8.0 (17 Jan 2020)
-* Add: Type for onSelect to allow for Chrome focus workaround
+
+-   Add: Type for onSelect to allow for Chrome focus workaround
 
 #### 7.7.4 (8 Jan 2020)
-* Fix: Remove state from component to fix bug with persisting selected state. State to be entirely controlled by the parent app instead.
+
+-   Fix: Remove state from component to fix bug with persisting selected state. State to be entirely controlled by the parent app instead.
 
 #### 7.7.3 (31 Dec 2019)
-* Fix: Visibility of checkboxes in IE11.
+
+-   Fix: Visibility of checkboxes in IE11.
 
 #### 7.7.2 (31 Dec 2019)
-* Fix: Pass `iconSlot` to internal Overflow menu via `Tr` component.
+
+-   Fix: Pass `iconSlot` to internal Overflow menu via `Tr` component.
 
 #### 7.7.1 (30 Dec 2019)
-* Fix: Update Overflow menu dependency to fix screenreader issue.
+
+-   Fix: Update Overflow menu dependency to fix screenreader issue.
 
 #### 7.7.0 (23 Dec 2019)
-* Add: `isSelectable` to `Tr` component to add checkbox to beginning of component.
-* Add: `isSelectableVisible` to `Tr` component to visually hide checkbox.
-* Add: `label` prop to pass to checkbox.
-* Add: `onSelect` prop to pass function to checkbox.
-* Add: Minimum height for data table cell for when actions are hidden.
-* Add: `cellSpacing` prop to `Th` to allow ability to turn cell spacing off.
+
+-   Add: `isSelectable` to `Tr` component to add checkbox to beginning of component.
+-   Add: `isSelectableVisible` to `Tr` component to visually hide checkbox.
+-   Add: `label` prop to pass to checkbox.
+-   Add: `onSelect` prop to pass function to checkbox.
+-   Add: Minimum height for data table cell for when actions are hidden.
+-   Add: `cellSpacing` prop to `Th` to allow ability to turn cell spacing off.
 
 #### 7.6.0 (19 Dec 2019)
-* Add: `isSelected` prop to show the table row is active
+
+-   Add: `isSelected` prop to show the table row is active
 
 #### 7.5.0 (19 Dec 2019)
-* Add: isActionsHidden boolean - this hides the actions of the `Tr` component
+
+-   Add: isActionsHidden boolean - this hides the actions of the `Tr` component
 
 #### 7.4.0 (19 Dec 2019)
-* Add: density property to table, `comfortable` (default) and `compact` controls the vertical spacing of each cell
+
+-   Add: density property to table, `comfortable` (default) and `compact` controls the vertical spacing of each cell
 
 #### 7.3.0 (13 Dec 2019)
-* Add: background transition for the data table `Tr`
+
+-   Add: background transition for the data table `Tr`
 
 #### 7.2.0 (4 Dec 2019)
-* Add: `isActive` prop to `Tr` component to apply active state.
+
+-   Add: `isActive` prop to `Tr` component to apply active state.
 
 #### 7.1.0 (2 Dec 2019)
-* Add: `cellSpacing` prop to allow ability to specify cell spacing or turn it off.
-* Add: `hasBorderBottom` prop to turn on border on the last row of the Table.
+
+-   Add: `cellSpacing` prop to allow ability to specify cell spacing or turn it off.
+-   Add: `hasBorderBottom` prop to turn on border on the last row of the Table.
 
 #### 7.0.1 (22 Nov 2019)
-* Fix: Add padding class to left and center aligned cells using `Tr` component.
+
+-   Fix: Add padding class to left and center aligned cells using `Tr` component.
 
 #### 7.0.0 (19 Nov 2019)
-* Change: Update overflow menu dependency
+
+-   Change: Update overflow menu dependency
 
 #### 6.0.0 (19 Nov 2019)
-* Change: Remove `className` prop.
+
+-   Change: Remove `className` prop.
 
 #### 5.0.0 (19 Nov 2019)
-* Change: Add mandatory id for tabs so we can generate qa hook
+
+-   Change: Add mandatory id for tabs so we can generate qa hook
 
 #### 4.2.3 (15 Nov 2019)
-* Fix: Pass `href` in `actions` from `Tr` component.
-* Fix: Defensive styling for links in Overflow menus inside the component.
+
+-   Fix: Pass `href` in `actions` from `Tr` component.
+-   Fix: Defensive styling for links in Overflow menus inside the component.
 
 #### 4.2.2 (14 Nov 2019)
-* Fix: Linting errors.
+
+-   Fix: Linting errors.
 
 #### 4.2.1 (14 Nov 2019)
-* Change `appearance` prop to not be required.
+
+-   Change `appearance` prop to not be required.
 
 #### 4.2.0 (13 Nov 2019)
-* Add: `Tr` component to create a table row with optional actions.
-* Add: `appearance` prop.
-* Add: Data table appearance styles.
+
+-   Add: `Tr` component to create a table row with optional actions.
+-   Add: `appearance` prop.
+-   Add: Data table appearance styles.
 
 #### 4.1.0 (8 Nov 2019)
-* Add: `hasSubtleLink` prop to `Td` component to apply subtle link appearance inside of table cells.
+
+-   Add: `hasSubtleLink` prop to `Td` component to apply subtle link appearance inside of table cells.
 
 #### 4.0.1 (25 Oct 2019)
-* Change: Update border color.
+
+-   Change: Update border color.
 
 #### 4.0.0 (23 Oct 2019)
-* Change: Update visual appearance of component.
+
+-   Change: Update visual appearance of component.
 
 #### 3.0.4 (18 Jan 2019)
-* Change: th font-size to 14px to align with sketch design
+
+-   Change: th font-size to 14px to align with sketch design
 
 #### 3.0.0 (18 Jan 2019)
-* Change: Rewrite component in Typescript with Type definitions.
+
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 2.2.0 (9 Aug 2018)
-* Add `width` property to Tr component for specifying fixed widths.
+
+-   Add `width` property to Tr component for specifying fixed widths.
 
 #### 2.1.0 (11 Jan 2018)
-* Update to font style.
+
+-   Update to font style.
 
 #### 1.0.1 (24 Nov 2017)
-* Remove a test.
+
+-   Remove a test.
 
 #### 1.0.0 (23 Nov 2017)
-* 🎉 Initial Release
+
+-   🎉 Initial Release
