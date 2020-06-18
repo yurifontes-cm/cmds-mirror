@@ -98,6 +98,12 @@ const codeSampleConfig = {
             type: 'boolean',
             disabledBy: {},
         },
+        height: {
+            type: 'string',
+            disabledBy: {
+                height: ['none'],
+            },
+        },
     },
 };
 
@@ -182,6 +188,32 @@ const TextareaExamples = () => {
                             propName: 'isCounterVisible',
                             value: false,
                             displayName: 'Counter',
+                        },
+                    ],
+                    Heights: [
+                        {
+                            type: 'choice',
+                            propName: 'height',
+                            value: 'none',
+                            displayName: 'None',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'height',
+                            value: 'small',
+                            displayName: 'Small',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'height',
+                            value: 'medium',
+                            displayName: 'Medium',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'height',
+                            value: 'large',
+                            displayName: 'Large',
                         },
                     ],
                 }}
