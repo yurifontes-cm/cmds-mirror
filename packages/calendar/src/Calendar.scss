@@ -43,6 +43,13 @@
     }
 }
 
+/**
+ * Fix for awkward rotated arrow problem
+ */
+.cmds-calendar__nav-button > svg {
+    display: block;
+}
+
 .cmds-calendar__nav-button-previous {
     left: rem($cmds-calendar-navigation-button-spacing-from-edge);
     transform: rotate(180deg);

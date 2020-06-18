@@ -1,3 +1,10 @@
+
+#### 0.2.4 
+* Fix: Awkward arrow icon being off aligned
+
+#### 0.2.3
+* Fix: Change export to fix for CMDS documentation not understanding the component
+
 #### 0.2.2
 * Change: Change Calendar to be wrapped with `forwardRef` and provide ref. 
 
