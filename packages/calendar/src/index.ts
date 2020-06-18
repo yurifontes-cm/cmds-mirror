@@ -1,1 +1,3 @@
-export {Calendar} from './Calendar';
+import CalendarWithRef from './Calendar';
+
+export {CalendarWithRef as Calendar};

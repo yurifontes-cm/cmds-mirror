@@ -2,6 +2,8 @@ import React, {useState, useEffect} from 'react';
 import classNames from 'classnames';
 import {CalendarGrid} from './CalendarGrid';
 import {useCalendarKeys} from './useCalendarKeys';
+import {getDateDifferential} from '@cm-utils/get-date-differential';
+import {isDateWithinRange} from '@cm-utils/is-date-within-range';
 import {
     toJsMonth,
     toHumanMonth,
@@ -26,9 +28,17 @@ export interface KeyDown extends DateType {
     key?: string;
 }
 
+export type CalendarType = 'single-date' | 'multi-date';
+
 interface CalendarProps {
     /** A date object day/month/year to select. If no actual date selected, don't set day. */
     date?: Partial<DateType>,
+    /** Multi date selection start date */
+    startDate?: Partial<DateType>,
+    /** Multi date selection end date */
+    endDate?: Partial<DateType>,
+    /** Type of calendar */
+    type?: CalendarType,
     /** Id for automatic qa hook */
     id: string;
     /** A date object day/month/year of dates to disable  efore */
@@ -37,6 +47,10 @@ interface CalendarProps {
     disabledDatesAfter?: DateType;
     /** Callback which returns day/month/year when a date is selected */
     onSelectDate: (date: DateType) => void;
+    /** Callback for the start date selection */
+    onSelectStartDate: (date: Partial<DateType>) => void;
+     /** Callback for the end date selection */
+    onSelectEndDate: (date: Partial<DateType>) => void;
     /** Callback which returns day/month/year whenever a keyboard update happens */
     onKeyboardUpdate?: (date?: DateType) => void;
     /** Callback for any key press on the calendar buttons */
@@ -47,6 +61,7 @@ interface CalendarProps {
     onNavigateMonths?: () => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook */
     qaOverride?: string;
+    ref?: string;
 }
 
 const Calendar = ({
@@ -55,11 +70,17 @@ const Calendar = ({
     disabledDatesAfter,
     id,
     date = {month: undefined, year: undefined, day: undefined},
+    type = 'single-date',
+    startDate = {month: undefined, year: undefined, day: undefined},
+    endDate = {month: undefined, year: undefined, day: undefined},
     onSelectDate,
     onKeyboardUpdate = () => {},
     onKeyDown = () => {},
     onNavigateMonths = () => {},
+    onSelectStartDate,
+    onSelectEndDate,
     qaOverride,
+    ref,
 }: CalendarProps) => {
 
     const {month, day, year} = date;
@@ -97,12 +118,56 @@ const Calendar = ({
         onNavigateMonths();
     }
 
+    const onClickDateRange = ({day: clickedDay, month: clickedMonth, year: clickedYear}: DateType) => {
+        const update = {day: clickedDay, month: toHumanMonth(clickedMonth), year: clickedYear};
+
+        const isWithinRange = isDateWithinRange({
+            date: update,
+            comparisonStartDate: startDate,
+            comparisonEndDate: endDate,
+        });
+
+        // if its all set, or nothing has been set, just update the start,
+        if (startDate.day === undefined && endDate.day === undefined || isWithinRange) {
+            onSelectStartDate(update);
+            setKeyboardCalendarDate(update);
+
+            return;
+        };
+
+        // if its outside, and the end day has been set
+        if (!isWithinRange && endDate.day !== undefined) {
+            onSelectStartDate(update);
+            setKeyboardCalendarDate(update);
+            const emptyEndDate = {
+                day: undefined,
+                month: undefined,
+                year: undefined,
+            };
+
+            onSelectEndDate(emptyEndDate);
+            return;
+        }
+
+        // if start day is defined, and you try to set end day before it. set start date
+        if (startDate.day !== undefined && getDateDifferential({comparisonDateA: (startDate as DateType), comparisonDateB: update}) === 1) {
+            onSelectStartDate(update);
+            setKeyboardCalendarDate(update);
+            return;
+        }
+
+        // if its outside and the end day hasn't been set
+        if (!isWithinRange && endDate.day === undefined) {
+            onSelectEndDate(update);
+            setKeyboardCalendarDate(update);
+        }
+    }
+
     const onClickDate = ({day: clickedDay, month: clickedMonth, year: clickedYear}: DateType) => {
         const update = {day: clickedDay, month: toHumanMonth(clickedMonth), year: clickedYear};
 
         onSelectDate(update);
-
-        setKeyboardCalendarDate(update)
+        setKeyboardCalendarDate(update);
     }
 
     return (
@@ -131,6 +196,7 @@ const Calendar = ({
                 </div>
                 <div className="cmds-calendar__content">
                     <div
+                        ref={ref}
                         className={classNames({
                         'cmds-calendar__months': true,
                         [`js-calendar-${id}`]: true,
@@ -147,14 +213,17 @@ const Calendar = ({
                                     <CalendarGrid
                                         disabledDatesBefore={convertDateObjectToJsDate(disabledDatesBefore)}
                                         disabledDatesAfter={convertDateObjectToJsDate(disabledDatesAfter)}
+                                        startDate={startDate}
+                                        endDate={endDate}
                                         selectedDay={day}
                                         selectedMonth={month !== undefined ? toJsMonth(month) : month}
                                         selectedYear={year}
                                         keyboardSelected={convertKeyboardDateToJsDate(keyboardCalendarDate)}
                                         daysInMonth={calendar.daysInMonth}
                                         calendar={calendar.dayRows}
-                                        onClickDate={onClickDate}
+                                        onClickDate={type === 'single-date' ? onClickDate : onClickDateRange}
                                         onNavigateKeys={onNavigateKeys}
+                                        type={type}
                                     />
                                 </div>
                             )
@@ -166,4 +235,6 @@ const Calendar = ({
     )
 }
 
-export {Calendar};
+export default React.forwardRef((props: CalendarProps, ref: any) => {
+    return <Calendar {...props} ref={ref} />;
+});

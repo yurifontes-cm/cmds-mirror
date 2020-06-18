@@ -69,10 +69,6 @@ const CalendarDisabledDatesBefore = () => {
     }} month={currentDate.month} year={currentDate.year} id="yep" />);
 }
 
-const CalendarDisabledDatesBeforeAndAfter = () => {
-
-}
-
 const CalendarInBoxExample = () => {
     const [currentDate, setCurrentDate] = useState({
         day: 2,
@@ -123,12 +119,126 @@ const CalendarInAbsoluteExample = () => {
     </div>);
 }
 
+const MultiDate = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: undefined,
+        month: 1,
+        year: 2020,
+    });
+
+    const [startDate, setStartDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+
+    console.log('current date! ', currentDate);
+    return (<Calendar onSelectStartDate={(dateObj) => {
+        setStartDate(dateObj);
+    }} onSelectEndDate={(dateObj) => {
+        setEndDate(dateObj);
+    }} type="multi-date" startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        // console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
+
+
+const MultiDatePreselected = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: undefined,
+        month: 2,
+        year: 2020,
+    });
+
+    const [startDate, setStartDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: 8,
+        month: 2,
+        year: 2020,
+    });
+
+
+    console.log('current date! ', currentDate);
+    return (<Calendar onSelectStartDate={(dateObj) => {
+        setStartDate(dateObj);
+    }} onSelectEndDate={(dateObj) => {
+        setEndDate(dateObj);
+    }} type="multi-date" startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        // console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
+
+
+
+const MultiDateWithDisabled = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: undefined,
+        month: 1,
+        year: 2020,
+    });
+
+    const [startDate, setStartDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+
+    console.log('current date! ', currentDate);
+    return (<Calendar onSelectStartDate={(dateObj) => {
+        setStartDate(dateObj);
+    }} onSelectEndDate={(dateObj) => {
+        setEndDate(dateObj);
+    }} type="multi-date" disabledDatesBefore={{
+        day: 2,
+        month: 5,
+        year: 2020,
+    }} disabledDatesAfter={{day: 5, month: 5, year: 2020}} startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        // console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
 
 const examples = [
     {
         name: 'Minimal inputs',
         category: 'Defaults',
         component: DefaultCalendar,
+    },
+    {
+        name: 'Standard',
+        category: 'Multi',
+        component: MultiDate,
+    },
+    {
+        name: 'Pre-selected',
+        category: 'Multi',
+        component: MultiDatePreselected,
+    },
+    {
+        name: 'Disabled',
+        category: 'Multi',
+        component: MultiDateWithDisabled,
     },
     {
         category: 'Disabled dates',

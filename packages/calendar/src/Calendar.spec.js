@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import {Calendar} from './Calendar';
+import {Calendar} from './index';
 import {act} from 'react-dom/test-utils';
 
 describe('Calendar', () => {
@@ -466,6 +466,234 @@ describe('Calendar', () => {
         
         expect(container.querySelector('.qa-wat')).toBeTruthy();
         expect(container.querySelector('.qa-calendar-testymctest')).toBeFalsy();
+    });
+
+});
+
+describe('Multi date range Calendar', () => {
+
+    it('should render a start and end date and range indicators correctly', () => {
+        const {container} = render(
+            <Calendar
+                date={{
+                    month: 2,
+                    year: 2020,
+                }}
+                startDate={{
+                    day: 3,
+                    month: 2,
+                    year: 2020,
+                }}
+                endDate={{
+                    day: 6,
+                    month: 2,
+                    year: 2020,
+                }}
+                type="multi-date"
+                id="range"
+            />);
+
+            const start = container.querySelector('.is-selected-start-date');
+            const end = container.querySelector('.is-selected-end-date');
+
+            expect(start).toBeTruthy();
+            expect(end).toBeTruthy();
+
+            expect(start.textContent).toBe('3');
+            expect(end.textContent).toBe('6');
+
+            const range = container.querySelectorAll('.is-within-date-range');
+
+            expect(range.length).toBe(2);
+
+    });
+
+    // basic click interactions
+    it('should update the start date, if neither end date or start date are set', () => {
+        const onSelectStartDateMock = jest.fn();
+        const onSelectEndDateMock = jest.fn();
+
+        const {container, debug} = render(
+            <Calendar
+                date={{
+                    month: 2,
+                    year: 2020,
+                }}
+                type="multi-date"
+                id="range"
+                onSelectStartDate={onSelectStartDateMock}
+                onSelectEndDate={onSelectEndDateMock}
+            />);
+
+        const dayButton = container.querySelector('.qa-cmds-calendar-2020-2-2');
+
+        fireEvent.click(dayButton);
+
+        expect(onSelectStartDateMock).toHaveBeenCalled();
+        expect(onSelectEndDateMock).not.toHaveBeenCalled();
+
+        expect(onSelectStartDateMock).toHaveBeenCalledWith({
+            day: 2,
+            month: 2,
+            year: 2020,
+        });
+    });
+
+    it('should update the start date if a new click is made inside the selected range', () => {
+        const onSelectStartDateMock = jest.fn();
+        const onSelectEndDateMock = jest.fn();
+
+        const {container, debug} = render(
+            <Calendar
+                date={{
+                    month: 2,
+                    year: 2020,
+                }}
+                type="multi-date"
+                id="range"
+                startDate={{
+                    day: 1,
+                    month: 2,
+                    year: 2020,
+                }}
+                endDate={{
+                    day: 10,
+                    month: 2,
+                    year: 2020,
+                }}
+                onSelectStartDate={onSelectStartDateMock}
+                onSelectEndDate={onSelectEndDateMock}
+            />);
+
+        const dayButton = container.querySelector('.qa-cmds-calendar-2020-2-5');
+
+        fireEvent.click(dayButton);
+
+        expect(onSelectStartDateMock).toHaveBeenCalled();
+        expect(onSelectEndDateMock).not.toHaveBeenCalled();
+
+        expect(onSelectStartDateMock).toHaveBeenCalledWith({
+            day: 5,
+            month: 2,
+            year: 2020,
+        });
+    });
+
+    it('should update the start date and empty the end date if a new click is made outside the selected range', () => {
+        const onSelectStartDateMock = jest.fn();
+        const onSelectEndDateMock = jest.fn();
+
+        const {container, debug} = render(
+            <Calendar
+                date={{
+                    month: 2,
+                    year: 2020,
+                }}
+                type="multi-date"
+                id="range"
+                startDate={{
+                    day: 1,
+                    month: 2,
+                    year: 2020,
+                }}
+                endDate={{
+                    day: 10,
+                    month: 2,
+                    year: 2020,
+                }}
+                onSelectStartDate={onSelectStartDateMock}
+                onSelectEndDate={onSelectEndDateMock}
+            />);
+
+        const dayButton = container.querySelector('.qa-cmds-calendar-2020-2-12');
+
+        fireEvent.click(dayButton);
+
+        expect(onSelectStartDateMock).toHaveBeenCalled();
+        expect(onSelectEndDateMock).toHaveBeenCalled();
+
+        expect(onSelectStartDateMock).toHaveBeenCalledWith({
+            day: 12,
+            month: 2,
+            year: 2020,
+        });
+
+        expect(onSelectEndDateMock).toHaveBeenCalledWith({
+            day: undefined,
+            month: undefined,
+            year: undefined,
+        });
+    });
+
+    it('should handle you trying to select an end date before the start date', () => {
+        const onSelectStartDateMock = jest.fn();
+        const onSelectEndDateMock = jest.fn();
+
+        const {container, debug} = render(
+            <Calendar
+                date={{
+                    month: 2,
+                    year: 2020,
+                }}
+                type="multi-date"
+                id="range"
+                startDate={{
+                    day: 10,
+                    month: 2,
+                    year: 2020,
+                }}
+                onSelectStartDate={onSelectStartDateMock}
+                onSelectEndDate={onSelectEndDateMock}
+            />);
+
+        const dayButton = container.querySelector('.qa-cmds-calendar-2020-2-5');
+
+        fireEvent.click(dayButton);
+
+        expect(onSelectStartDateMock).toHaveBeenCalled();
+        expect(onSelectEndDateMock).not.toHaveBeenCalled();
+
+        expect(onSelectStartDateMock).toHaveBeenCalledWith({
+            day: 5,
+            month: 2,
+            year: 2020,
+        });
+
+    });
+
+    it('should update the end date, if the start date is set and its after the start date', () => {
+        const onSelectStartDateMock = jest.fn();
+        const onSelectEndDateMock = jest.fn();
+
+        const {container, debug} = render(
+            <Calendar
+                date={{
+                    month: 2,
+                    year: 2020,
+                }}
+                type="multi-date"
+                id="range"
+                startDate={{
+                    day: 10,
+                    month: 2,
+                    year: 2020,
+                }}
+                onSelectStartDate={onSelectStartDateMock}
+                onSelectEndDate={onSelectEndDateMock}
+            />);
+
+        const dayButton = container.querySelector('.qa-cmds-calendar-2020-2-12');
+
+        fireEvent.click(dayButton);
+
+        expect(onSelectStartDateMock).not.toHaveBeenCalled();
+        expect(onSelectEndDateMock).toHaveBeenCalled();
+
+        expect(onSelectEndDateMock).toHaveBeenCalledWith({
+            day: 12,
+            month: 2,
+            year: 2020,
+        });
     });
 
 

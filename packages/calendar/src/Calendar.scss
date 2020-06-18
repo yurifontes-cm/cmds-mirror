@@ -130,3 +130,32 @@
     color: $cmds-calendar-day-button-color;
     outline: none;
 }
+
+.cmds-calendar__day-button.is-selected-start-date,
+.cmds-calendar__day-button.is-selected-end-date {
+    background: $cmds-calendar-day-button-current-background-color;
+    border-radius: rem($cmds-calendar-day-button-border-radius);
+    color: $cmds-calendar-day-button-color;
+    outline: none;
+}
+
+.cmds-calendar__day-button.is-selected-start-date {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.cmds-calendar__day-button.is-selected-end-date {
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+}
+
+.cmds-calendar__day-button.is-within-date-range {
+    background: $cmds-calendar-day-button-within-date-range-background-color;
+    border-radius: 0;
+    color: $cmds-calendar-day-button-color;
+    outline: none;
+}
+
+.cmds-calendar__day-button.is-within-date-range.is-keyboard-active {
+    background: $cmds-calendar-day-button-selected-background-color;
+}

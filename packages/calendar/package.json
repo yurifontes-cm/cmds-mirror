@@ -1,6 +1,6 @@
 {
     "name": "@cmds/calendar",
-    "version": "0.1.5",
+    "version": "0.2.1",
     "description": "A component primitive to build calendars and date-based and time pickers from, designed for you to build around with no added popup or input",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -38,6 +38,9 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
+        "@cm-utils/get-date-differential": "^1.0.0",
+        "@cm-utils/get-days-in-month": "^1.0.0",
+        "@cm-utils/is-date-within-range": "^1.0.0",
         "@cm-utils/min-max": "^1.0.0",
         "@cmds/css-internal": "*"
     },
