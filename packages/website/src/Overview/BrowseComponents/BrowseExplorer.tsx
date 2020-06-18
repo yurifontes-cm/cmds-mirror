@@ -37,7 +37,7 @@ const BrowseExplorer = () => {
     const componentsGroupedByCategory = browseComponentsByCategory;
 
     const filterComponentsBySearchString = (cmdsComponent) => {
-        const {label, keywords} = cmdsComponent;
+        const {label = '', keywords} = cmdsComponent;
 
         const lowercaseSearchTest = searchText.toLowerCase();
 
