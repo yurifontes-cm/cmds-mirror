@@ -31,27 +31,27 @@ export interface KeyDown extends DateType {
 export type CalendarType = 'single-date' | 'multi-date';
 
 interface CalendarProps {
-    /** A date object day/month/year to select. If no actual date selected, don't set day. */
+    /** A date object {day,month,year} to select. If no actual date selected, don't set day. */
     date?: Partial<DateType>,
-    /** Multi date selection start date */
+    /** Multi date selection start date {day,month,year} */
     startDate?: Partial<DateType>,
-    /** Multi date selection end date */
+    /** Multi date selection end date {day,month,year} */
     endDate?: Partial<DateType>,
-    /** Type of calendar */
+    /** Type of calendar multi-date or single-date */
     type?: CalendarType,
     /** Id for automatic qa hook */
     id: string;
-    /** A date object day/month/year of dates to disable  efore */
+    /** A date object {day,month,year} of dates to disable before  */
     disabledDatesBefore?: DateType;
-    /** A date object day/month/year of dates to disable after */
+    /** A date object {day,month,year} of dates to disable after */
     disabledDatesAfter?: DateType;
-    /** Callback which returns day/month/year when a date is selected */
+    /** Callback which exposes {day,month,year} when a date is selected */
     onSelectDate: (date: DateType) => void;
     /** Callback for the start date selection */
     onSelectStartDate: (date: Partial<DateType>) => void;
      /** Callback for the end date selection */
     onSelectEndDate: (date: Partial<DateType>) => void;
-    /** Callback which returns day/month/year whenever a keyboard update happens */
+    /** Callback which exposes {day,month,year} whenever a keyboard update happens */
     onKeyboardUpdate?: (date?: DateType) => void;
     /** Callback for any key press on the calendar buttons */
     onKeyDown?: (keyData?: KeyDown) => void;
