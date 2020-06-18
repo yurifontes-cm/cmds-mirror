@@ -61,10 +61,11 @@ interface CalendarProps {
     onNavigateMonths?: () => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook */
     qaOverride?: string;
+    /** Ref to the container of calendar months */
     ref?: string;
 }
 
-const Calendar = ({
+const CalendarRaw = ({
     numberOfMonths = 'one',
     disabledDatesBefore,
     disabledDatesAfter,
@@ -235,6 +236,6 @@ const Calendar = ({
     )
 }
 
-export default React.forwardRef((props: CalendarProps, ref: any) => {
-    return <Calendar {...props} ref={ref} />;
+export const Calendar = React.forwardRef((props: CalendarProps, ref: any) => {
+    return <CalendarRaw {...props} ref={ref} />;
 });
