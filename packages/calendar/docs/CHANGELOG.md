@@ -1,3 +1,9 @@
+#### 0.2.2
+* Change: Change Calendar to be wrapped with `forwardRef` and provide ref. 
+
+#### 0.2.0
+* Add: Multi date calendar
+
 #### 0.1.5 
 * Fix: Calendar selected and calendar keyboard highlighted were reversed.
 
