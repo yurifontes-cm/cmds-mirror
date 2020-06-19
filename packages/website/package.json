@@ -6,7 +6,7 @@
     "scripts": {
         "audit": "package-audit",
         "start": "node docgen.js && webpack-dev-server --hot --inline --config webpack.config.js",
-        "build": "node docgen.js && webpack -p --config webpack.config.js",
+        "build": "node docgen.js && yarn run test && webpack -p --config webpack.config.js",
         "docgen": "node docgen.js",
         "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand"
     },
