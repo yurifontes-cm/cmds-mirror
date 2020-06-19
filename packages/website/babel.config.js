@@ -8,8 +8,8 @@ const moduleResolverPlugin = [
             '~examples': './src/ComponentExamples',
             '~layout': './src/Layout',
             '~overview': './src/Overview',
-        }
-    }
+        },
+    },
 ];
 
 const config = {
@@ -20,24 +20,25 @@ const config = {
                     '@babel/preset-typescript',
                     {
                         allExtensions: true,
-                        isTSX: true
-                    }
+                        isTSX: true,
+                    },
                 ],
                 [
                     '@babel/preset-env',
                     {
                         useBuiltIns: 'entry',
                         corejs: 3,
-                    }
+                    },
                 ],
-                '@babel/preset-react'
+                '@babel/preset-react',
             ],
             sourceMap: 'inline',
-            plugins: [moduleResolverPlugin, 
-                '@babel/plugin-proposal-class-properties', 
-                '@babel/plugin-proposal-object-rest-spread'
+            plugins: [
+                moduleResolverPlugin,
+                '@babel/plugin-proposal-class-properties',
+                '@babel/plugin-proposal-object-rest-spread',
             ],
-            ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))']
+            // ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))']
         },
     },
 
@@ -46,8 +47,8 @@ const config = {
             '@babel/preset-typescript',
             {
                 allExtensions: true,
-                isTSX: true
-            }
+                isTSX: true,
+            },
         ],
         [
             '@babel/preset-env',
@@ -57,16 +58,16 @@ const config = {
                 corejs: 3,
                 targets: {
                     browsers: ['ie 11', 'last 2 versions'],
-                }
-            }
+                },
+            },
         ],
-        '@babel/preset-react'
+        '@babel/preset-react',
     ],
 
     plugins: [
-        moduleResolverPlugin, 
-        '@babel/plugin-proposal-class-properties', 
-        '@babel/plugin-proposal-object-rest-spread'
+        moduleResolverPlugin,
+        '@babel/plugin-proposal-class-properties',
+        '@babel/plugin-proposal-object-rest-spread',
     ],
 };
 

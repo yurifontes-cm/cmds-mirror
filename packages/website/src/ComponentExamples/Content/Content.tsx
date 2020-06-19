@@ -17,6 +17,8 @@ import {ComponentSpecs} from './ComponentSpecs';
 const Content = ({data}) => {
     const {ga = () => {}} = window;
 
+    console.log('data', data);
+
     const {match} = data;
     const {params} = match;
     const {topic} = params;

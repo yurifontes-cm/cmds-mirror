@@ -8,24 +8,23 @@ module.exports = {
         window: true,
         page: true,
         browser: true,
-        jestPuppeteer: true
+        jestPuppeteer: true,
     },
     moduleNameMapper: {
-        '^.+\\.(css|less|scss)$': 'identity-obj-proxy'
+        '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
     },
     moduleFileExtensions: ['js', 'jsx', 'ts', 'tsx'],
     transform: {
-        '^.+\\.(j|t)sx?$': 'babel-jest'
+        '^.+\\.(j|t)sx?$': 'babel-jest',
     },
     globals: {
         window: true,
         page: true,
         browser: true,
-        jestPuppeteer: true
+        jestPuppeteer: true,
     },
-    transformIgnorePatterns: ['/.+/.+/node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
+    transformIgnorePatterns: ['/.+/.+/node_modules/(?!(@cmds/.+/.*?\\.js$))'],
     setupFilesAfterEnv: ['./rtl.testSetup.js'],
     testMatch: ['**/src/**/*.spec.js'],
     // setupFilesAfterEnv: ['./rtl.testSetup.js'], // react test lib
-
 };

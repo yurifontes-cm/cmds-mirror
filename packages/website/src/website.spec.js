@@ -5,7 +5,8 @@ import {act} from 'react-dom/test-utils';
 import {Router} from 'react-router-dom';
 import {createMemoryHistory} from 'history';
 import {BrowseExplorer} from './Overview/BrowseComponents/BrowseExplorer';
-import {SearchVariables} from './Foundation/Variables/SearchVariables';
+// import {SearchVariables} from './Foundation/Variables/SearchVariables';
+import Content from './ComponentExamples/Content/Content';
 
 describe('Browse explorer', () => {
     it('should be able to run Browse explorer', () => {
@@ -32,6 +33,55 @@ describe('Browse explorer', () => {
     });
 });
 
+it('Component documentation', () => {
+    const history = createMemoryHistory();
+
+    global.CSS.supports = () => true;
+
+    const mockData = {
+        match: {
+            isExact: true,
+            path: '/button/:topic?',
+            url: '/button',
+            params: {
+                topic: undefined,
+            },
+        },
+        folderName: '/button',
+        imports: '',
+        childComponents: [],
+        version: '1.0.0',
+        status: 'Stable',
+        name: 'Button',
+        shortdesc: 'The main button that is used as Call to Actions (CTAs) or form submit buttons.',
+        props: 'big object',
+        description: 'a button component',
+        changelog: true,
+        changelogData: '#',
+        qaHook: 'qa-somethingsomething',
+        variablesData: [],
+    };
+
+    const {container, debug} = render(
+        <Router history={history}>
+            <Content {...mockData} data={mockData} match={mockData.match} />
+        </Router>
+    );
+
+    debug();
+
+    const previewPane = container.querySelector('.doc-component-preview');
+
+    expect(container).toBeTruthy();
+
+    expect(previewPane).toBeTruthy();
+
+    expect(container.textContent).toContain('Usage');
+    expect(container.textContent).toContain('Specs');
+    expect(container.textContent).toContain('Examples');
+    expect(container.textContent).toContain('Component API');
+});
+
 // component status
 
 // colour
@@ -39,6 +89,7 @@ describe('Browse explorer', () => {
 // variable search
 
 // component example: button, preview loads, examples loads, component api loads
+// src/ComponentExamples/Content/Content.tsx
 
 // describe('Variable search', () => {
 //     it('should load the variable search correctly', () => {
