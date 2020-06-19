@@ -7,6 +7,7 @@ import {createMemoryHistory} from 'history';
 import {BrowseExplorer} from './Overview/BrowseComponents/BrowseExplorer';
 // import {SearchVariables} from './Foundation/Variables/SearchVariables';
 import Content from './ComponentExamples/Content/Content';
+import {docsByName} from './docsByName';
 
 describe('Browse explorer', () => {
     it('should be able to run Browse explorer', () => {
@@ -14,7 +15,7 @@ describe('Browse explorer', () => {
 
         global.CSS.supports = () => true;
 
-        const {container, debug} = render(
+        const {container} = render(
             <Router history={history}>
                 <BrowseExplorer />
             </Router>
@@ -33,54 +34,126 @@ describe('Browse explorer', () => {
     });
 });
 
-it('Component documentation', () => {
-    const history = createMemoryHistory();
+describe('Component documentation', () => {
+    it('should load and provide access to examples, props, installation', () => {
+        const history = createMemoryHistory();
 
-    global.CSS.supports = () => true;
+        global.CSS.supports = () => true;
 
-    const mockData = {
-        match: {
-            isExact: true,
-            path: '/button/:topic?',
-            url: '/button',
-            params: {
-                topic: undefined,
+        const libraryComponent = docsByName['Button'];
+
+        const mockData = {
+            match: {
+                isExact: true,
+                path: '/button/:topic?',
+                url: '/button',
+                params: {
+                    topic: undefined,
+                },
             },
-        },
-        folderName: '/button',
-        imports: '',
-        childComponents: [],
-        version: '1.0.0',
-        status: 'Stable',
-        name: 'Button',
-        shortdesc: 'The main button that is used as Call to Actions (CTAs) or form submit buttons.',
-        props: 'big object',
-        description: 'a button component',
-        changelog: true,
-        changelogData: '#',
-        qaHook: 'qa-somethingsomething',
-        variablesData: [],
-    };
+            folderName: 'button',
+            imports: '',
+            childComponents: [],
+            version: '1.0.0',
+            status: 'Stable',
+            name: 'Button',
+            shortdesc: 'The main button that is used as Call to Actions (CTAs) or form submit buttons.',
+            props: 'big object',
+            description: 'a button component',
+            changelog: true,
+            changelogData: '#',
+            qaHook: 'qa-somethingsomething',
+            variablesData: [],
+        };
 
-    const {container, debug} = render(
-        <Router history={history}>
-            <Content {...mockData} data={mockData} match={mockData.match} />
-        </Router>
-    );
+        const {container, debug} = render(
+            <Router history={history}>
+                <Content {...libraryComponent} data={mockData} match={mockData.match} />
+            </Router>
+        );
 
-    debug();
+        const previewPane = container.querySelector('.doc-component-preview');
 
-    const previewPane = container.querySelector('.doc-component-preview');
+        expect(container).toBeTruthy();
 
-    expect(container).toBeTruthy();
+        expect(previewPane).toBeTruthy();
 
-    expect(previewPane).toBeTruthy();
+        expect(container.textContent).toContain('Usage');
+        expect(container.textContent).toContain('Specs');
+        expect(container.textContent).toContain('Examples');
+        expect(container.textContent).toContain('Component API');
 
-    expect(container.textContent).toContain('Usage');
-    expect(container.textContent).toContain('Specs');
-    expect(container.textContent).toContain('Examples');
-    expect(container.textContent).toContain('Component API');
+        // component api, installation, and examples are the most important panes here
+
+        const installationTab = container.querySelector('#input-installation');
+
+        fireEvent.click(installationTab);
+
+        const docInstall = container.querySelector('.doc-install');
+
+        expect(docInstall.textContent).toContain('yarn add @cmds/button');
+        expect(docInstall.textContent).toContain(`@import '@cmds/button/dist/component.css'`);
+        expect(docInstall.textContent).toContain(`import {Button} from '@cmds/button';`);
+
+        const examplesTab = container.querySelector('#input-examples');
+
+        fireEvent.click(examplesTab);
+
+        const examples = container.querySelector('.doc-examples');
+
+        expect(examples).toBeTruthy();
+
+        expect(examples.textContent).toContain('Examples');
+        expect(examples.textContent).toContain('Component preview configuration');
+
+        const apiTab = container.querySelector('#input-props');
+
+        fireEvent.click(apiTab);
+
+        const propsTab = container.querySelector('#tab-props');
+
+        expect(propsTab).toBeTruthy();
+
+        expect(propsTab.textContent).toContain('Component API');
+        expect(propsTab.textContent).toContain('Name');
+        expect(propsTab.textContent).toContain('Type');
+        expect(propsTab.textContent).toContain('Description');
+    });
 });
+
+const componentDocs = Object.keys(docsByName);
+
+componentDocs
+    .filter((item) => item !== 'CardLayout')
+    .forEach((componentDoc) => {
+        describe(`Docs for ${componentDoc}`, () => {
+            const history = createMemoryHistory();
+
+            global.CSS.supports = () => true;
+
+            const routeParams = {
+                match: {
+                    params: {
+                        topic: undefined,
+                    },
+                },
+            };
+            const libraryComponent = docsByName[componentDoc];
+
+            it('should load the page and preview pane', () => {
+                const {container} = render(
+                    <Router history={history}>
+                        <Content data={{...libraryComponent, ...routeParams}} />
+                    </Router>
+                );
+                const previewPane = container.querySelector('.doc-component-preview');
+
+                expect(container).toBeTruthy();
+
+                expect(previewPane).toBeTruthy();
+            });
+        });
+    });
 
 // component status
 
