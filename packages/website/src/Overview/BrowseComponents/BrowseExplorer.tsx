@@ -65,7 +65,7 @@ const BrowseExplorer = () => {
     return (
         <div className="c-content">
             <Spacing bottom="small">
-                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny" style={{'align-items': 'center'}}>
+                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny" style={{alignItems: 'center'}}>
                     <h1 className="doc-h1">Browse components</h1>
 
                     <Spacing top="small">
@@ -78,7 +78,7 @@ const BrowseExplorer = () => {
                     position: 'sticky',
                     top: '-130px',
                     left: 0,
-                    'z-index': '5',
+                    zIndex: '5',
                     background: 'rgb(250, 250, 250)',
                     'border-bottom': '1px solid #ddd',
                 }}>
@@ -117,7 +117,7 @@ const BrowseExplorer = () => {
                                 <React.Fragment>
                                     <div style={{width: '100%'}}>
                                         <Spacing bottom="base">
-                                            <h2 style={{'font-size': '24px'}}>{categoryNameMap[categoryName].label}</h2>
+                                            <h2 style={{fontSize: '24px'}}>{categoryNameMap[categoryName].label}</h2>
                                             <p>{categoryNameMap[categoryName].description}</p>
                                         </Spacing>
                                     </div>
@@ -125,23 +125,24 @@ const BrowseExplorer = () => {
                                         <div
                                             style={{
                                                 display: 'grid',
-                                                'grid-template-columns': '1fr 1fr 1fr 1fr',
-                                                'grid-gap': '1rem',
+                                                gridTemplateColumns: '1fr 1fr 1fr 1fr',
+                                                gridGap: '1rem',
                                             }}>
                                             {filteredComponents
                                                 .filter((cmdsComponent) => cmdsComponent.category === categoryName)
                                                 .filter(filterComponentsBySearchString)
-                                                .map((cmdsComponent) => {
+                                                .map((cmdsComponent, cIndex) => {
                                                     return (
-                                                        <div style={{width: '100%'}}>
+                                                        <div
+                                                            key={cIndex}
+                                                            style={{width: '100%'}}
+                                                            className="qa-component-thumb">
                                                             <ComponentThumbnailWrapper
                                                                 href={cmdsComponent.value}
                                                                 id={cmdsComponent.label}
                                                             />
                                                             <Spacing top="tiny">
-                                                                <p style={{'font-size': '14px'}}>
-                                                                    {cmdsComponent.label}
-                                                                </p>
+                                                                <p style={{fontSize: '14px'}}>{cmdsComponent.label}</p>
                                                             </Spacing>
                                                         </div>
                                                     );
