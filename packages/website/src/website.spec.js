@@ -5,8 +5,9 @@ import {act} from 'react-dom/test-utils';
 import {Router} from 'react-router-dom';
 import {createMemoryHistory} from 'history';
 import {BrowseExplorer} from './Overview/BrowseComponents/BrowseExplorer';
+import {SearchVariables} from './Foundation/Variables/SearchVariables';
 
-describe('Website', () => {
+describe('Browse explorer', () => {
     it('should be able to run Browse explorer', () => {
         const history = createMemoryHistory();
 
@@ -30,3 +31,27 @@ describe('Website', () => {
         expect(thumbs.length).toEqual(38);
     });
 });
+
+// component status
+
+// colour
+
+// variable search
+
+// component example: button, preview loads, examples loads, component api loads
+
+// describe('Variable search', () => {
+//     it('should load the variable search correctly', () => {
+//         const history = createMemoryHistory();
+
+//         global.CSS.supports = () => true;
+
+//         const {container, debug} = render(
+//             <Router history={history}>
+//                 <SearchVariables />
+//             </Router>
+//         );
+
+//         expect(container).toBeTruthy();
+//     });
+// });
