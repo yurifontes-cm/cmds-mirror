@@ -1,3 +1,6 @@
+### 7.8.2 (22 Jun 2020)
+* Fix: Client agency search is now no longer case sensitive as expected.
+
 ### 7.8.1 (5 Jun 2020)
 * Fix: Make the 'setup guide indicator' display none by default like with header.ascx so it can be treated similarly. We may want to later add the call to check the microservice into the header, but for now this gives us some level of parity.
 

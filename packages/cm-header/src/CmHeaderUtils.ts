@@ -136,9 +136,17 @@ type ClientListItem = {
 };
 
 export const getFilteredClients = (clients: ClientListItem[], searchFilter?: string) => {
-    return searchFilter === undefined ? clients : clients.filter(({name}) => name.includes(searchFilter));
-};
+    return searchFilter === undefined ? clients : clients.filter(({name}) => {
 
+        const lowerCaseName = name.toLocaleLowerCase();
+
+        const searchFilterLowerCase = searchFilter.toLowerCase();
+
+        return lowerCaseName.includes(searchFilterLowerCase);
+
+    });
+
+}
 /**
  * Takes a domNode and returns an array of focusable elements. Excludes disabled.
  * @param domNode HTML Element
