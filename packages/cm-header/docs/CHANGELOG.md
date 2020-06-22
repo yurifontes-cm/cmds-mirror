@@ -1,3 +1,6 @@
+### 8.0.0 (22 Jun 2020)
+* Change: Bring the `GettingStarted` request logic into the CmHeader `Indicator` component.
+
 ### 7.8.2 (22 Jun 2020)
 * Fix: Client agency search is now no longer case sensitive as expected.
 

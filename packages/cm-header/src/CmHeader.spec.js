@@ -4,8 +4,17 @@ import {memberNavigationLinks} from './CmHeader.paths';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
+import 'whatwg-fetch';
+import fetchMock from 'fetch-mock';
 
 describe('CMHeader', () => {
+
+    beforeAll(() => {
+        global.fetch = fetch;
+    });
+    afterAll(() => {
+        fetchMock.restore();
+    });
 
     beforeEach(() => {
         window.CSS = false;
@@ -399,6 +408,14 @@ describe('CMHeader', () => {
         });
 
         it('should have the status indicator if the permission for setup guide is enabled, and the active page is not overview', () => {
+
+            fetchMock.mock('/gettingstarted/api/v1/7A9C2FC7378FE3A5/status', {
+                body: {
+                    status: 'InProgress',
+                }
+                
+            });
+
             const DirectHeaderAutomationActiveSetupGuide = CmHeaderWithData({
                 active: 'automation',
                 accountType: 'Direct',
@@ -454,6 +471,9 @@ describe('CMHeader', () => {
             expect(container.querySelector('.qa-indicator')).toBeTruthy();
 
             expect(containerOverview.querySelector('.qa-indicator')).toBeFalsy();
+
+
+
         });
     });
 
