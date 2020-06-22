@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React, {forwardRef, PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
@@ -15,6 +15,7 @@ interface Props {
     isInvalid: boolean;
     label: string;
     maxLength?: number;
+    ref?: string;
     required: boolean;
     resize?: 'none' | 'horizontal' | 'vertical';
     qaOverride?: string;
@@ -28,7 +29,7 @@ interface Props {
  *
  * `aria-invalid` is used to indicate that the value entered into a textarea does not conform to the format expected by the application.
  */
-class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement>> {
+class TextareaRaw extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement>> {
     static propTypes = {
         /**
          * Allows you to set a descriptive text below the textarea.
@@ -71,6 +72,10 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          */
         maxLength: PropTypes.number,
         /**
+         * Allows the usage of React refs.
+         */
+        ref: PropTypes.string,
+        /**
          * Sets the textarea to required.
          */
         required: PropTypes.bool,
@@ -104,6 +109,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
             isInvalid,
             label,
             maxLength,
+            ref,
             required,
             resize,
             qaOverride,
@@ -137,6 +143,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                     })}
                     id={id}
                     maxLength={maxLength}
+                    ref={ref}
                     required={required}>
                     {childrenContent}
                 </textarea>
@@ -162,5 +169,6 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
         );
     }
 }
-
-export {Textarea};
+export const Textarea = forwardRef((props: Props & React.HTMLProps<HTMLTextAreaElement>, ref: any) => {
+    return <TextareaRaw ref={ref} {...props} />;
+});
