@@ -429,4 +429,4 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
     };
 
 // eslint-disable-next-line
-export const getJsDate = (year: number, month: number, day: number) => parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
+export const getJsDate = (year: string, month: string, day: string) => parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
