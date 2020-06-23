@@ -13,78 +13,78 @@ import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 
 const tableActionsData = [
     {
-        id: "duplicate",
-        name: "Duplicate",
+        id: 'duplicate',
+        name: 'Duplicate',
         onClick: () => {
-            console.log("you clicked duplicate");
-        }
+            console.log('you clicked duplicate');
+        },
     },
     {
-        id: "design-spam-test",
-        name: "Run a design and spam test",
+        id: 'design-spam-test',
+        name: 'Run a design and spam test',
         onClick: () => {
-            console.log("you clicked run a design and spam test");
-        }
+            console.log('you clicked run a design and spam test');
+        },
     },
     {
-        id: "delete-campaign",
-        name: "Delete",
+        id: 'delete-campaign',
+        name: 'Delete',
         onClick: () => {
-            console.log("you clicked delete");
+            console.log('you clicked delete');
         },
         isDestructiveAction: true,
-    }
+    },
 ];
 
 const dataTableData = [
     {
-        id: "1",
-        href: "https://cmds.campmon.com/",
-        campaignName: "This Time Tomorrow",
-        lastEdited: "Just now",
+        id: '1',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'This Time Tomorrow',
+        lastEdited: 'Just now',
     },
     {
-        id: "2",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Something Sweet",
-        lastEdited: "3 minutes ago",
+        id: '2',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Something Sweet',
+        lastEdited: '3 minutes ago',
     },
     {
-        id: "3",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Wedding March",
-        lastEdited: "22 hours ago",
+        id: '3',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Wedding March',
+        lastEdited: '22 hours ago',
     },
     {
-        id: "4",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Fly Away",
-        lastEdited: "2 days ago",
+        id: '4',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Fly Away',
+        lastEdited: '2 days ago',
     },
     {
-        id: "5",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Threw It Away",
-        lastEdited: "11 November 2019",
+        id: '5',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Threw It Away',
+        lastEdited: '11 November 2019',
     },
     {
-        id: "6",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Why Are You Crying?",
-        lastEdited: "1 November 2019",
+        id: '6',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Why Are You Crying?',
+        lastEdited: '1 November 2019',
     },
     {
-        id: "7",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Meaner Than The Sea",
-        lastEdited: "17 October 2019",
+        id: '7',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Meaner Than The Sea',
+        lastEdited: '17 October 2019',
     },
     {
-        id: "8",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Vale",
-        lastEdited: "16 October 2019",
-    }
+        id: '8',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Vale',
+        lastEdited: '16 October 2019',
+    },
 ];
 
 interface SelectableTableProps {
@@ -122,6 +122,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
         this.state = {
             density: TableDensityKeys.comfortable,
             isSelectable: true,
+            isMenuVisible: true,
             selectedTableRows: [],
             favoritedTableRows: [],
         };
@@ -133,10 +134,10 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
 
         this.setState({
             selectedTableRows: isSelected
-                ? selectedTableRows.filter(id => id !== rowId)
-                : [rowId, ...selectedTableRows]
+                ? selectedTableRows.filter((id) => id !== rowId)
+                : [rowId, ...selectedTableRows],
         });
-    }
+    };
 
     onFavoriteChange = (rowId: string) => {
         const {favoritedTableRows} = this.state;
@@ -144,14 +145,14 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
 
         this.setState({
             favoritedTableRows: isFavorited
-                ? favoritedTableRows.filter(id => id !== rowId)
-                : [rowId, ...favoritedTableRows]
+                ? favoritedTableRows.filter((id) => id !== rowId)
+                : [rowId, ...favoritedTableRows],
         });
-    }
+    };
 
     deselectAll = () => {
         this.setState({selectedTableRows: []});
-    }
+    };
 
     toggleSelected = () => {
         const {selectedTableRows} = this.state;
@@ -163,27 +164,27 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
             const allRows = tableData.map((item) => item.id);
             this.setState({selectedTableRows: allRows});
         }
-    }
+    };
 
     toggleSelectableRows = () => {
         const {isSelectable} = this.state;
 
         this.setState({
-            isSelectable: !isSelectable
-        })
+            isSelectable: !isSelectable,
+        });
 
         this.deselectAll();
-    }
+    };
 
     setChoice = (choiceKey: string) => () => {
         this.setState(() => {
             const {density} = this.state;
 
             return {
-                density: choiceKey
-            }
+                density: choiceKey,
+            };
         });
-    }
+    };
 
     toggleChoice = (stateKey: string) => () => {
         this.setState((currentState) => {
@@ -191,17 +192,18 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
 
             return {
                 [stateKey]: !currentValue,
-            }
+            };
         });
-    }
+    };
 
     render() {
         const {
             density,
             isFavoriteEnabled,
             isSelectable,
+            isMenuVisible,
             favoritedTableRows,
-            selectedTableRows
+            selectedTableRows,
         } = this.state;
         const actionButtonText = selectedTableRows.length >= 2 ? 'Deselect all rows' : 'Select all rows';
 
@@ -239,8 +241,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                     appearance="secondary"
                                     size="small"
                                     isDisabled={!isSelectable ? true : false}
-                                    onClick={this.toggleSelected}
-                                >
+                                    onClick={this.toggleSelected}>
                                     {actionButtonText}
                                 </Button>
                                 <Toggle
@@ -249,6 +250,12 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                     id="toggle-selectable"
                                     label="Selectable rows"
                                     onChange={this.toggleSelectableRows}
+                                />
+                                <Toggle
+                                    checked={!isMenuVisible}
+                                    id="toggle-menuvisible"
+                                    label="Show menu on hover"
+                                    onChange={this.toggleChoice('isMenuVisible')}
                                 />
                                 <Toggle
                                     disabled={density === TableDensityKeys.compact}
@@ -263,22 +270,22 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                 <div className="doc-component-preview__label">
                                     <Lozenge>Preview</Lozenge>
                                 </div>
-                                <Table
-                                    appearance="data-table"
-                                    density={this.state.density}
-                                >
+                                <Table appearance="data-table" density={this.state.density}>
                                     <thead>
                                         <tr>
                                             {isSelectable && (
-                                                <Th
-                                                    cellSpacing={isFavoriteEnabled ? 'none' : null}
-                                                    width="0"
-                                                >
+                                                <Th cellSpacing={isFavoriteEnabled ? 'none' : null} width="0">
                                                     <span className="cmds-g-visuallyhidden">Select</span>
                                                 </Th>
                                             )}
-                                            <Th textAlign="left" cellSpacing={isSelectable || isFavoriteEnabled ? 'none' : null}>Campaign</Th>
-                                            <Th width="19%" textAlign="right">Last edited</Th>
+                                            <Th
+                                                textAlign="left"
+                                                cellSpacing={isSelectable || isFavoriteEnabled ? 'none' : null}>
+                                                Campaign
+                                            </Th>
+                                            <Th width="19%" textAlign="right">
+                                                Last edited
+                                            </Th>
                                             <Th width="72px">
                                                 <span className="cmds-g-visuallyhidden">Other actions</span>
                                             </Th>
@@ -287,21 +294,25 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                     <tbody>
                                         {dataTableData.map((item, i) => (
                                             <Tr
+                                                isMenuVisible={isMenuVisible}
                                                 isFavoriteEnabled={isFavoriteEnabled}
                                                 onFavorite={() => this.onFavoriteChange(item.id)}
                                                 isFavorited={favoritedTableRows.includes(item.id)}
                                                 onSelect={() => this.onSelectChange(item.id)}
                                                 isSelectable={isSelectable}
                                                 isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
-                                                isSelected={(isSelectable && selectedTableRows.includes(item.id)) ? true : false}
+                                                isSelected={
+                                                    isSelectable && selectedTableRows.includes(item.id) ? true : false
+                                                }
                                                 isActionsHidden={selectedTableRows.length > 0}
                                                 id={item.id}
                                                 actions={tableActionsData}
                                                 href={item.href}
-                                                label={item.campaignName}
-                                            >
+                                                label={item.campaignName}>
                                                 <Td verticalAlign="middle">{item.campaignName}</Td>
-                                                <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
+                                                <Td verticalAlign="middle" textAlign="right">
+                                                    {item.lastEdited}
+                                                </Td>
                                             </Tr>
                                         ))}
                                     </tbody>
@@ -311,61 +322,87 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                     </Box>
                 </Spacing>
             </div>
-        )
+        );
     }
 }
 
 /* eslint-disable max-len */
 const TableExamples = () => (
     <React.Fragment>
-    <Spacing below="medium">
-        <Spacing between="base">
-            <p>Only the table header element <code>&lt;thead&gt;</code> and the table body element <code>&lt;tbody&gt;</code> can be a direct child of this component. The table body element is required, but the table header is optional.</p>
-            <p>A table row must wrap each row of table cells (<code>Td</code> component) in both the table header and table body. To use a table row you can currently use the HTML element <code>&lt;tr&gt;</code>, or the <code>Tr</code> component for added functionality.</p>
-            <p>In the table header, the cells are represented by the <code>&lt;Th&gt;</code> component.</p>
+        <Spacing below="medium">
+            <Spacing between="base">
+                <p>
+                    Only the table header element <code>&lt;thead&gt;</code> and the table body element{' '}
+                    <code>&lt;tbody&gt;</code> can be a direct child of this component. The table body element is
+                    required, but the table header is optional.
+                </p>
+                <p>
+                    A table row must wrap each row of table cells (<code>Td</code> component) in both the table header
+                    and table body. To use a table row you can currently use the HTML element <code>&lt;tr&gt;</code>,
+                    or the <code>Tr</code> component for added functionality.
+                </p>
+                <p>
+                    In the table header, the cells are represented by the <code>&lt;Th&gt;</code> component.
+                </p>
+            </Spacing>
         </Spacing>
-    </Spacing>
-    <h3 className="doc-h3">Standard example</h3>
-    <Table>
-        <thead>
-            <tr>
-                <Th textAlign="left">Campaign</Th>
-                <Th width="19%" textAlign="right">Last edited</Th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <Td verticalAlign="middle">Keep on Running</Td>
-                <Td verticalAlign="middle" textAlign="right">Just now</Td>
-            </tr>
-            <tr>
-                <Td verticalAlign="middle">Down to the Sea</Td>
-                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
-            </tr>
-            <tr>
-                <Td verticalAlign="middle">Mash Potato</Td>
-                <Td verticalAlign="middle" textAlign="right">1 hour ago</Td>
-            </tr>
-            <tr>
-                <Td verticalAlign="middle">Beautiful Bad</Td>
-                <Td verticalAlign="middle" textAlign="right">1 day ago</Td>
-            </tr>
-            <tr>
-                <Td verticalAlign="middle">I’ll Race You Home</Td>
-                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
-            </tr>
-            <tr>
-                <Td verticalAlign="middle">She Knows</Td>
-                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
-            </tr>
-            <tr>
-                <Td verticalAlign="middle">Layby Eyes</Td>
-                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
-            </tr>
-        </tbody>
-    </Table>
-    <Codeblock>
-{`<Table>
+        <h3 className="doc-h3">Standard example</h3>
+        <Table>
+            <thead>
+                <tr>
+                    <Th textAlign="left">Campaign</Th>
+                    <Th width="19%" textAlign="right">
+                        Last edited
+                    </Th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <Td verticalAlign="middle">Keep on Running</Td>
+                    <Td verticalAlign="middle" textAlign="right">
+                        Just now
+                    </Td>
+                </tr>
+                <tr>
+                    <Td verticalAlign="middle">Down to the Sea</Td>
+                    <Td verticalAlign="middle" textAlign="right">
+                        3 minutes ago
+                    </Td>
+                </tr>
+                <tr>
+                    <Td verticalAlign="middle">Mash Potato</Td>
+                    <Td verticalAlign="middle" textAlign="right">
+                        1 hour ago
+                    </Td>
+                </tr>
+                <tr>
+                    <Td verticalAlign="middle">Beautiful Bad</Td>
+                    <Td verticalAlign="middle" textAlign="right">
+                        1 day ago
+                    </Td>
+                </tr>
+                <tr>
+                    <Td verticalAlign="middle">I’ll Race You Home</Td>
+                    <Td verticalAlign="middle" textAlign="right">
+                        2 days ago
+                    </Td>
+                </tr>
+                <tr>
+                    <Td verticalAlign="middle">She Knows</Td>
+                    <Td verticalAlign="middle" textAlign="right">
+                        2 days ago
+                    </Td>
+                </tr>
+                <tr>
+                    <Td verticalAlign="middle">Layby Eyes</Td>
+                    <Td verticalAlign="middle" textAlign="right">
+                        2 days ago
+                    </Td>
+                </tr>
+            </tbody>
+        </Table>
+        <Codeblock>
+            {`<Table>
     <thead>
         <tr>
             <Th textAlign="left">Campaign</Th>
@@ -403,11 +440,11 @@ const TableExamples = () => (
         </tr>
     </tbody>
 </Table>`}
-    </Codeblock>
-    <h3 className="doc-h3">Data table</h3>
-    <SelectableTable tableData={dataTableData} />
-    <Codeblock>
-{`// table actions data
+        </Codeblock>
+        <h3 className="doc-h3">Data table</h3>
+        <SelectableTable tableData={dataTableData} />
+        <Codeblock>
+            {`// table actions data
 const tableActionsData = [
     {
         id: "duplicate",
@@ -562,7 +599,7 @@ class SelectableTable extends Component {
         )
     }
 }`}
-    </Codeblock>
+        </Codeblock>
     </React.Fragment>
 );
 
