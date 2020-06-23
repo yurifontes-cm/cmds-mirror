@@ -21,8 +21,10 @@ interface CardProps {
     aboveTitleSlot?: React.ReactNode | React.ReactNode[];
     actions?: CardActionsData[];
     children?: React.ReactNode | React.ReactNode[];
+    customActionSlot?: React.ReactNode;
     href: string;
     id: string;
+    isCustomActionsAlwaysVisible?: boolean;
     isActive?: boolean;
     isActionsHidden?: boolean;
     isFavoriteEnabled?: boolean;
@@ -78,6 +80,10 @@ class Card extends PureComponent<CardProps> {
          * Child elements, which serve as supporting text for the component.
          */
         children: PropTypes.node,
+        /**
+         * A slot for additional actions next to the overflow menu actions
+         */
+        customActionSlot: PropTypes.node,
         /**
          * A `href` value for the location the component links to.
          */
@@ -165,6 +171,7 @@ class Card extends PureComponent<CardProps> {
             aboveTitleSlot,
             actions,
             children,
+            customActionSlot,
             href,
             id,
             isActionsHidden,
@@ -175,6 +182,7 @@ class Card extends PureComponent<CardProps> {
             isSelected,
             isSelectable,
             isSelectableVisible,
+            isCustomActionsAlwaysVisible,
             label,
             onFavorite,
             onSelect,
@@ -195,6 +203,7 @@ class Card extends PureComponent<CardProps> {
             'cmds-card': true,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
+            'is-custom-actions-always-visible': isCustomActionsAlwaysVisible,
             'is-active': isActive,
             'is-selectable': isSelectable,
             'is-selectable--visible': isSelectableVisible === true,
@@ -280,6 +289,11 @@ class Card extends PureComponent<CardProps> {
                                 </label>
                             </div>
                         )}
+                        {
+                            <div className="cmds-card__custom-action-slot">
+                                {customActionSlot}
+                            </div>
+                        }
                         {actions &&
                             actions.length >= 0 &&
                             (!isActionsHidden ? (

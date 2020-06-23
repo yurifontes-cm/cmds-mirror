@@ -53,6 +53,8 @@
     "@cmds/spinner": "^5.0.3"
   },
   "devDependencies": {
+    "@cmds/card-layout": "^0.3.0",
+    "@cmds/tooltip": "^4.1.1",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {

@@ -53,6 +53,12 @@ const variables = [
 		displayProperty: 'padding',
 	},
 	{
+		'id': '$cmds-card-custom-action-height',
+		value: '32',
+		category: categories.size,
+		displayProperty: 'padding',
+	},
+	{
 		'id': '$cmds-card-active-border-color',
 		'value': '$cmds-g-color-blue-600',
 		category: categories.border,
