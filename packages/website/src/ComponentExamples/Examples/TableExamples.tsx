@@ -578,6 +578,8 @@ class SelectableTable extends Component {
                     {selectableTableData.map((item, i) => (
                         <Tr
                             isFavoriteEnabled={isFavoriteEnabled}
+                            // if false, only shows menu on hover
+                            isMenuVisible={isMenuVisible}
                             onFavorite={() => this.onFavoriteChange(item.id)}
                             isFavorited={favoritedTableRows.includes(item.id)}
                             onSelect={() => this.onSelectChange(item.id)}
