@@ -96,4 +96,13 @@ describe('Codeblock', () => {
         expect(container.querySelector('.cmds-codeblock__suffix-text')).toBeFalsy();
     });
 
+    it('should render correct class for isScrollable', () => {
+        const {container} = render(
+            <Codeblock id="is-scrollable-example" isScrollable={true}>
+                hey hey!
+            </Codeblock>
+        );
+
+        expect(container.querySelector('.cmds-codeblock--is-scrollable')).toBeTruthy();
+    });
 });

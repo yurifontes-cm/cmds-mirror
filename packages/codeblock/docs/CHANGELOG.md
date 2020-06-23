@@ -1,3 +1,6 @@
+#### 1.0.0 (23 Jun 2020)
+* Add: `isScrollable` prop to allow content to be scrollable when `isButtonVisible={true}` or `language="none"`.
+
 #### 0.5.1 (19 Mar 2020)
 * Fix: Adjust visible “Copy” button to cater for non-wrapping long strings of text.
 

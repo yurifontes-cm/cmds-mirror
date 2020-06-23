@@ -14,6 +14,7 @@ interface CodeblockProps {
     suffixText?: string;
     qaOverride?: string;
     isButtonVisible?: boolean;
+    isScrollable?: boolean;
 }
 
 interface CodeblockState {
@@ -50,6 +51,10 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
          * Signals if the component’s “Copy” button is always visible. By default is only visible on hover.
          */
         isButtonVisible: PropTypes.bool,
+        /**
+         * Signals if the Codeblock content should be horizontally scrollable.
+         */
+        isScrollable: PropTypes.bool,
     }
 
     constructor(props: any) {
@@ -87,6 +92,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             suffixText,
             qaOverride,
             isButtonVisible,
+            isScrollable = false,
         } = this.props;
 
         const {isSelected} = this.state;
@@ -102,6 +108,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                 className={classNames({
                     'cmds-codeblock': true,
                     'cmds-codeblock--is-button-visible': isButtonVisible,
+                    'cmds-codeblock--is-scrollable': isScrollable,
                     [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,
                     [`qa-${qaOverride}`]: qaOverride,
                     'cmds-codeblock--no-syntax': !hasLanguageSet,
@@ -110,7 +117,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                 <pre
                     className={classNames({
                         'cmds-codeblock__inner': true,
-                        'cmds-g-break-word': true,
+                        'cmds-g-break-word': !isScrollable,
                         [`language-${language}`]: hasLanguageSet,
                     })}
                 >

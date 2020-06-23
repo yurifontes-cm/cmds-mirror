@@ -1,5 +1,7 @@
 import React, { Component } from 'react';
 import {Codeblock} from '../src';
+import {Banner} from '@cmds/banner';
+import {Spacing} from '@cmds/spacing';
 
 const exampleHtml = `<div class="cmds-spacing--inside-vertical-none cmds-spacing--inside-horizontal-none cmds-spacing--outside-xx-large">
     <div class="cmds-spacing--inside-vertical-none cmds-spacing--inside-horizontal-none cmds-spacing--children-base">
@@ -239,6 +241,12 @@ const CodeblockSuffixText = () => (
 
 const CodeblockButtonAlwaysVisible = () => (
     <React.Fragment>
+        <Spacing below="large">
+            <Banner>
+                <p>The “Copy” button is always visible in these examples.</p>
+                <p>By default, horizontal scrolling is disabled. <code>{`isScrollable={true}`}</code> needs to be applied to turn it on.</p>
+            </Banner>
+        </Spacing>
         <Codeblock language="js" id="js-example" isButtonVisible={true}>
             {exampleJs}
         </Codeblock>
@@ -263,6 +271,38 @@ const CodeblockButtonLongString = () => (
             {`https://g1eordgjtelklekljlk.deploycreatesend.com/screens/r/53EA7DB738BE17FA/sdflkgsjsf098093ikj2s909k53egd08hn3lj5ntgdf086uonhw98hdfoljgn09sdflkgsjsf098093ikj2s909k53egd08hn3lj5ntgdf086uonhw98hdfoljgn09`}
         </Codeblock>
     </React.Fragment>
+);
+
+const CodeblockScrollable = () => (
+    <React.Fragment>
+        <Spacing below="large">
+            <Banner>
+                <p>The “Copy” button is always visible in these examples.</p>
+                <p>Horizontal scrolling is enabled with <code>{`isScrollable={true}`}</code>.</p>
+            </Banner>
+        </Spacing>
+        <Codeblock language="js" id="js-example" isButtonVisible={true} isScrollable={true}>
+            {exampleJs}
+        </Codeblock>
+        <Codeblock language="none" id="none-example" isButtonVisible={true} isScrollable={true}>
+            {exampleNone}
+        </Codeblock>
+        <Codeblock language="none" id="one-line-example" isButtonVisible={true} isScrollable={true}>
+            {exampleOneLine}
+        </Codeblock>
+        <Codeblock language="none" id="appended-text" suffixText=".ripcurl.com.au" isButtonVisible={true} isScrollable={true}>
+            {exampleOneLine}
+        </Codeblock>
+        <Codeblock language="css" id="css-example" isButtonVisible={true} isScrollable={true}>
+            {exampleCss}
+        </Codeblock>
+    </React.Fragment>
+);
+
+const CodeblockScrollableNone = () => (
+    <Codeblock language="none" id="none-example" isScrollable={true}>
+        {exampleNone}
+    </Codeblock>
 );
 
 const examples = [
@@ -315,6 +355,16 @@ const examples = [
         name: 'Long string',
         category: 'Codeblock Button',
         component: CodeblockButtonLongString
+    },
+    {
+        name: 'Button always visible',
+        category: 'Scrollable',
+        component: CodeblockScrollable
+    },
+    {
+        name: 'No language, button on hover',
+        category: 'Scrollable',
+        component: CodeblockScrollableNone
     },
 ];
 
