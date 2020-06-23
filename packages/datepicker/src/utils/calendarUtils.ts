@@ -118,6 +118,7 @@ const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => 
     year: number;
     month: number;
 }) => {
+    // eslint-disable-next-line
     var date = new Date(Date.UTC(year, month, 1, 0, 0, 0, 0));
 
     year = date.getUTCFullYear();
@@ -130,6 +131,7 @@ const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => 
     const lastDay = (lastDate - firstDate) % 7;
     const lastDatePreviousMonth = getDaysInMonth(year, month - 1);
 
+    // eslint-disable-next-line
     let currentDay,
         currentDate,
         currentDateObject,
@@ -139,6 +141,7 @@ const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => 
 
     const max = lastDate - firstDate + (lastDay !== 0 ? 7 - lastDay : 0) + firstDate;
 
+    // eslint-disable-next-line
     for (let i = firstDate; i < max; i++) {
         currentDate = i + 1;
         currentDay = ((i < 1 ? 7 + i : i) + firstDay) % 7;
@@ -150,16 +153,20 @@ const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => 
             if (currentDate < 1) {
                 otherMonth = month - 1;
                 otherYear = year;
+                // eslint-disable-next-line
                 if (otherMonth < 0) {
                     otherMonth = 11;
+                    // eslint-disable-next-line
                     otherYear--;
                 }
                 currentDate = lastDatePreviousMonth + currentDate;
             } else if (currentDate > lastDate) {
                 otherMonth = month + 1;
                 otherYear = year;
+                // eslint-disable-next-line
                 if (otherMonth > 11) {
                     otherMonth = 0;
+                    // eslint-disable-next-line
                     otherYear++;
                 }
                 currentDate = i - lastDate + 1;
@@ -176,7 +183,9 @@ const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => 
             currentDateObject = {
                 day: currentDate,
                 weekDay: currentDay,
+                // eslint-disable-next-line
                 month: month,
+                // eslint-disable-next-line
                 year: year,
             };
         }
@@ -187,6 +196,7 @@ const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => 
             } else if (currentDay === 1 && currentWeekNumber === 52) {
                 currentWeekNumber = 1;
             } else if (currentDay === 1) {
+                // eslint-disable-next-line
                 currentWeekNumber++;
             }
             (currentDateObject as any).weekNumber = currentWeekNumber;
@@ -298,6 +308,7 @@ export type DisableDateTypes = {
     };
 };
 
+// eslint-disable-next-line
 export const checkDisabledDate = (disableDates: DisableDateTypes, jsSelectedDate: Date) => {
         if (disableDates) {
             if (disableDates.past) {
@@ -369,6 +380,7 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
         const disabledDateState = checkDisabledDate(disableDates as any, jsSelectedDate);
 
         const disableDateValues = {
+            // eslint-disable-next-line
             disabledPastOn: () => {
                 if (disableDates && disableDates.past) {
                     return isCurrent
@@ -378,6 +390,7 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
                               year === parseInt(disableDates.past.year, 10);
                 }
             },
+            // eslint-disable-next-line
             disabledPastBefore: () => {
                 if (disableDates && disableDates.past) {
                     return isCurrent
@@ -385,6 +398,7 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
                         : day === (selectedDate as any) + 7 && month === selectedMonth && year === selectedYear;
                 }
             },
+            // eslint-disable-next-line
             disabledFutureOn: () => {
                 if (disableDates && disableDates.future) {
                     return isCurrent
@@ -394,6 +408,7 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
                               year === parseInt(disableDates.future.year, 10);
                 }
             },
+            // eslint-disable-next-line
             disabledFutureBefore: () => {
                 if (disableDates && disableDates.future) {
                     return isCurrent
@@ -413,4 +428,5 @@ export const isSetDate = (disableDates: any, cal: any) => ({day, month, year}: {
         return getDisableDateVal(disabledDateState as any)();
     };
 
-export const getJsDate = (year, month, day) => parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
+// eslint-disable-next-line
+export const getJsDate = (year: number, month: number, day: number) => parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
