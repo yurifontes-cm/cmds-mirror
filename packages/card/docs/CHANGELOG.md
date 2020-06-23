@@ -1,3 +1,6 @@
+#### 5.3.0 (23 Jun 2020)
+* Add: `customActionSlot`, a prop allowing a space at the footer of the `Card` component to add additional buttons. This slot is only visble on hover/focus-within. To change this default behaviour a boolean `isCustomActionsAlwaysVisible` allows us to show these actions always.
+
 #### 5.2.0 (1 Apr 2020)
 * Add: `aboveTitleSlot` prop as an ability to insert overflowing content for the `title` area.
 
