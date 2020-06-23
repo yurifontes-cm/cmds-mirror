@@ -51,7 +51,7 @@
     "@cmds/breadcrumbs": "^2.0.1",
     "@cmds/button": "^10.0.1",
     "@cmds/calendar": "^0.2.4",
-    "@cmds/card": "^5.2.5",
+    "@cmds/card": "^5.3.0",
     "@cmds/card-layout": "^0.3.0",
     "@cmds/chart-legend": "^3.1.1",
     "@cmds/checkbox": "^9.1.2",
