@@ -173,6 +173,12 @@ const variables = [
 		category: categories.type,
         displayProperty: 'font-size',
 	},
+	{
+		'id': '$cmds-codeblock-button-top-spacing',
+		'value': '13',
+		category: categories.spacing,
+        displayProperty: 'top',
+	},
 ];
 
 module.exports = variables;
