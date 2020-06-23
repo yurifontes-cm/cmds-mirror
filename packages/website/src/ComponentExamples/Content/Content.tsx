@@ -47,6 +47,7 @@ const Content = ({data}) => {
     const ComponentGuidelines = guidelinesRegister[name];
 
     const analyticsPage = topic ? `/${folderName}/${topic}` : `/${folderName}`;
+
     ga('set', 'page', analyticsPage);
     ga('set', 'title', `${folderName}`);
     ga('send', 'pageview');
@@ -73,6 +74,7 @@ const Content = ({data}) => {
 
     useEffect(() => {
         const componentTitle = exampleRegister[name].name;
+
         document.title = componentTitle ? componentTitle + ` component | CMDS Website` : `CMDS Website`;
 
         // on first load, set the active tab

@@ -149,6 +149,7 @@ interface SelectableCardProps {
 }
 
 interface SelectableCardState {
+    hasCustomActions: boolean;
     hasActions: boolean;
     hasDescription: boolean;
     hasThumbnail: boolean;
@@ -163,6 +164,7 @@ enum SelectableKeys {
     hasThumbnail = 'hasThumbnail',
     hasDescription = 'hasDescription',
     hasActions = 'hasActions',
+    hasCustomActions = 'hasCustomActions',
     isLoading = 'isLoading',
 }
 
@@ -176,6 +178,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
 
         this.state = {
             hasActions: true,
+            hasCustomActions: false,
             hasDescription: true,
             hasThumbnail: true,
             isLoading: false,
@@ -252,6 +255,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
     render() {
         const {
             hasActions,
+            hasCustomActions,
             hasDescription,
             hasThumbnail,
             isLoading,
@@ -266,6 +270,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
         const {setExampleCode} = this.props;
 
         const bridgingStateProps = {
+            hasCustomActions,
             actions: hasActions,
             thumbnailUrl: hasThumbnail,
             children: hasDescription,
@@ -289,7 +294,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                 isLoading: false,
                 isSelectable: false,
             },
-            children:  '',
+            children: '',
             conditionalProperties: {
                 children: {
                     true: {
@@ -415,6 +420,15 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                     onChange={this.toggleConfigValue(SelectableKeys.hasActions)}
                                 />
                                 <Choice
+                                    disabled={selectedCards.length > 0}
+                                    checked={this.state.hasCustomActions}
+                                    type="checkbox"
+                                    name="interactive-cards"
+                                    label="Custom actions"
+                                    id="custom-actions"
+                                    onChange={this.toggleConfigValue(SelectableKeys.hasCustomActions)}
+                                />
+                                <Choice
                                     disabled={!this.state.hasThumbnail}
                                     type="checkbox"
                                     name="interactive-cards"
@@ -450,6 +464,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                             <Divider spacing="base" />
                             <CardLayout isSelectable={isSelectable}>
                                 {cards.map((card: any, index: number) => {
+                                    console.log('has custom actions', hasCustomActions);
                                     return (
                                         <Card
                                             id={card.id}
@@ -458,6 +473,15 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                             actions={hasActions && card.actions}
                                             thumbnailUrl={hasThumbnail ? card.thumbnailUrl : undefined}
                                             href={card.href}
+                                            customActionSlot={
+                                                hasCustomActions && (
+                                                    <div>
+                                                        <button style={{padding: '2px 8px', border: '1px solid #ddd'}}>
+                                                            Copy
+                                                        </button>
+                                                    </div>
+                                                )
+                                            }
                                             isLoading={isLoading}
                                             isFavoriteEnabled={isFavoriteEnabled}
                                             onFavorite={() => this.onFavoriteChange(card.id)}
