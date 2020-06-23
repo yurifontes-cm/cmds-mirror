@@ -131,3 +131,29 @@
         white-space: pre-wrap; // [1]
     }
 }
+
+/**
+ * Modifier for when scrolling is turned on. `isScrollable={true}`
+ */
+
+.cmds-codeblock.cmds-codeblock--is-scrollable {
+    .cmds-codeblock__inner {
+        overflow-y: scroll;
+        padding-right: rem($cmds-g-space-base);
+        position: initial;
+    }
+
+    .cmds-codeblock-button-wrapper {
+        position: static;
+    }
+
+    .cmds-codeblock-button {
+        position: absolute;
+        right: rem($cmds-g-space-small);
+        top: rem(13);
+    }
+
+    .cmds-codeblock__code {
+        padding-right: rem($cmds-g-space-base);
+    }
+}
