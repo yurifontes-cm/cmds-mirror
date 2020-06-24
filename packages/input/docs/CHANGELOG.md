@@ -1,3 +1,6 @@
+#### 11.1.0 (24 Jun 2020)
+– Add: `iconSlotLeft` and `iconSlotRight`. This will allow an icon to be added to either side of an Input. `icon` and `iconPosition` are flagged for deprecation in the next major version.
+
 #### 11.0.3 (28 May 2020)
 - Fix: A discovered breaking change from `9.3.0` is addressed here where uncontrolled inputs became impossible because of `value` always being set. This affected `ForwardToFriend` which is our only app which uses uncontrolled. This rectifies this issue.
 
