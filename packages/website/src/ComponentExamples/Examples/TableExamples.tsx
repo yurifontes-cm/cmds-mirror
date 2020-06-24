@@ -588,6 +588,8 @@ class SelectableTable extends Component {
                             isFavoriteEnabled={isFavoriteEnabled}
                             // if false, only shows menu on hover
                             isMenuVisible={isMenuVisible}
+                            // passing a custom div and button to the row action slot
+                            customRowActionSlot={<div style={{background: '#fff', display: 'flex', alignItems: 'center', width: '246px', justifyContent: 'flex-end', height: '100%', paddingRight: '8px'}}><button style={{background: '#fff', border: '1px solid #d2d7df', height: '32px', borderRadius: '3px', padding: '1px 8px'}} onClick={() => {console.log('you clicked it!')}}>Duplicate</button></div>}
                             onFavorite={() => this.onFavoriteChange(item.id)}
                             isFavorited={favoritedTableRows.includes(item.id)}
                             onSelect={() => this.onSelectChange(item.id)}
