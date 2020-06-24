@@ -6,18 +6,6 @@ import {Td} from './Td';
 import {Th} from './Th';
 import {Tr} from './Tr';
 
-/**
- * TESTS:
- * it should render correctly
- * it should accept children
- * TD's should accept vertical alignment
- * TD's should accept children
- * TD's should accept text alignment
- * TH should accept children
- * TH should accept text alignment
- * TH should accept width
- * TH should accept vertical alignment
- */
 describe('Table', () => {
     it('should apply the qa hook to the table', () => {
         const {container} = render(
@@ -253,6 +241,98 @@ describe('Table', () => {
 
         expect(container.querySelector('.qa-button-trigger-overflow-menu-tr-2')).toBeTruthy();
     });
+
+    it('should render table with customRowActionSlot', () => {
+        const {container} = render(
+            <Table id="customactions">
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr
+                        customRowActionSlot={<div className="qa-my-custom">
+                            <button>
+                                Duplicate
+                            </button>
+                        </div>}
+                        id="2"
+                        actions={[
+                            {
+                                id: 'duplicate',
+                                name: 'Duplicate',
+                                onClick: () => {
+                                    console.log('you clicked duplicate');
+                                },
+                            },
+                            {
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
+                                onClick: () => {
+                                    console.log('you clicked run a design and spam test');
+                                },
+                            },
+                            {
+                                id: 'delete-campaign',
+                                name: 'Delete',
+                                onClick: () => {
+                                    console.log('you clicked delete');
+                                },
+                                isDestructiveAction: true,
+                            },
+                        ]}
+                        href="#">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(container.querySelector('.qa-my-custom')).toBeTruthy();
+
+        
+    });
+
+    it('should not render table with customRowActionSlot if no overflow actions are provided', () => {
+        const {container} = render(
+            <Table id="nocustomactions">
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr
+                        customRowActionSlot={<div className="qa-my-custom">
+                            <button>
+                                Duplicate
+                            </button>
+                        </div>}
+                        id="2"
+                       
+                        href="#">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(container.querySelector('.qa-my-custom')).toBeFalsy();
+
+        
+    });
+
 
     it('should render first cell with link', () => {
         const {container} = render(

@@ -64,6 +64,24 @@
     width: rem($cmds-table-data-td-actions-width);
 }
 
+.cmds-tr:hover .cmds-td__custom-action-slot,
+.cmds-tr:focus-within .cmds-td__custom-action-slot {
+    display: block;
+}
+
+/**
+ * 1. Custom action slot needs to be positioned right because of variable widths
+ * This is a rough calculation of the width of the cell and the overflow menu button
+ */
+
+.cmds-tr .cmds-td__custom-action-slot {
+    display: none;
+    height: 100%;
+    position: absolute;
+    right: rem(48); // [1]
+    top: 0;
+}
+
 .cmds-tr .cmds-td__actions-hidden {
     min-height: rem($cmds-g-space-medium); // [1]
 }

@@ -2,10 +2,8 @@ import React, {Component, SyntheticEvent} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Banner} from '@cmds/banner';
 import {Table, Tr, Th, Td} from '../src';
-import {TickIcon, CloseCircleIcon} from '@cmds/icon';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
-import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {selectableTableData, tableActionsData} from './selectableTableData';
 
 
@@ -701,6 +699,7 @@ interface SelectableTableProps {
     tableData: DataItem[];
     isMenuVisible?: boolean;
     isBannerShown?: boolean;
+    customRowActions?: boolean;
 }
 
 interface SelectableTableState {
@@ -753,7 +752,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
 
     render() {
         const {selectedRows} = this.state;
-        const {isMenuVisible = true, isBannerShown = true,} = this.props;
+        const {isMenuVisible = true, isBannerShown = true, customRowActions} = this.props;
 
         return (
             <React.Fragment>
@@ -811,6 +810,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                             }
                                         }
                                     }}
+                                    customRowActionSlot={customRowActions && <div style={{background: '#fff', display: 'flex', alignItems: 'center', width: '246px', justifyContent: 'flex-end', height: '100%', paddingRight: '8px'}}><button style={{background: '#fff', border: '1px solid #d2d7df', height: '32px', borderRadius: '3px', padding: '1px 8px'}} onClick={() => {console.log('you clicked it!')}}>Duplicate</button></div>}
                                     isMenuVisible={isMenuVisible}
                                     isSelectable={true}
                                     isSelectableVisible={selectedRows.length >= 1 ? true : undefined}
@@ -1301,12 +1301,21 @@ const menuVisibleExample = () => (
     <SelectableTable isMenuVisible={false} isBannerShown={false} tableData={selectableTableData} />
 )
 
+const customRowActions = () => {
+    return <SelectableTable customRowActions={true} isMenuVisible={false} isBannerShown={false} tableData={selectableTableData} />
+}
+
 
 const selectableExamples = [
     {
         name: 'Default',
         category: 'Selectable table',
         component: selectableDataTable,
+    },
+    {
+        name: 'Custom row actions',
+        category: 'Table row',
+        component: customRowActions,
     },
     {
         name: 'OverflowMenu on hover',
