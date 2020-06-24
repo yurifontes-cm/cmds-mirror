@@ -8,8 +8,6 @@ import {Choice} from '@cmds/choice';
 import {Divider} from '@cmds/divider';
 import {Table, Tr, Th, Td} from '@cmds/table';
 import {Codeblock} from '@cmds/codeblock';
-import {TickIcon, CloseCircleIcon} from '@cmds/icon';
-import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 
 const tableActionsData = [
     {
@@ -125,6 +123,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
             isMenuVisible: true,
             selectedTableRows: [],
             favoritedTableRows: [],
+            hasCustomActions: false,
         };
     }
 
@@ -162,6 +161,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
             this.deselectAll();
         } else {
             const allRows = tableData.map((item) => item.id);
+
             this.setState({selectedTableRows: allRows});
         }
     };
@@ -204,6 +204,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
             isMenuVisible,
             favoritedTableRows,
             selectedTableRows,
+            hasCustomActions,
         } = this.state;
         const actionButtonText = selectedTableRows.length >= 2 ? 'Deselect all rows' : 'Select all rows';
 
@@ -250,6 +251,12 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                     id="toggle-selectable"
                                     label="Selectable rows"
                                     onChange={this.toggleSelectableRows}
+                                />
+                                <Toggle
+                                    checked={hasCustomActions}
+                                    id="toggle-hasCustomActions"
+                                    label="Custom actions (on hover)"
+                                    onChange={this.toggleChoice('hasCustomActions')}
                                 />
                                 <Toggle
                                     checked={!isMenuVisible}
@@ -304,6 +311,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                                 isSelected={
                                                     isSelectable && selectedTableRows.includes(item.id) ? true : false
                                                 }
+                                                customRowActionSlot={hasCustomActions && <div style={{background: '#fff', display: 'flex', alignItems: 'center', width: '246px', justifyContent: 'flex-end', height: '100%', paddingRight: '8px'}}><button style={{background: '#fff', border: '1px solid #d2d7df', height: '32px', borderRadius: '3px', padding: '1px 8px'}} onClick={() => {console.log('you clicked it!')}}>Duplicate</button></div>}
                                                 isActionsHidden={selectedTableRows.length > 0}
                                                 id={item.id}
                                                 actions={tableActionsData}
