@@ -270,7 +270,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
         const {setExampleCode} = this.props;
 
         const bridgingStateProps = {
-            hasCustomActions,
+            customActionSlot: hasCustomActions,
             actions: hasActions,
             thumbnailUrl: hasThumbnail,
             children: hasDescription,
@@ -299,6 +299,15 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                 children: {
                     true: {
                         children: `If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time`,
+                    },
+                },
+                customActionSlot: {
+                    true: {
+                        customActionSlot: `<div>
+        <button style={{padding: '2px 8px', border: '1px solid #ddd'}}>
+            Copy
+        </button>
+    </div>`,
                     },
                 },
                 thumbnailUrl: {
@@ -371,6 +380,10 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                 },
                 isSelectable: {
                     type: 'boolean',
+                    disabledBy: {},
+                },
+                customActionSlot: {
+                    type: 'string',
                     disabledBy: {},
                 },
                 isFavoriteEnabled: {
@@ -464,7 +477,6 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                             <Divider spacing="base" />
                             <CardLayout isSelectable={isSelectable}>
                                 {cards.map((card: any, index: number) => {
-                                    console.log('has custom actions', hasCustomActions);
                                     return (
                                         <Card
                                             id={card.id}
