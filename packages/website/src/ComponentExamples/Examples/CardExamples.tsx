@@ -424,7 +424,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                     checked={this.state.hasCustomActions}
                                     type="checkbox"
                                     name="interactive-cards"
-                                    label="Custom actions"
+                                    label="Custom actions (appear on hover)"
                                     id="custom-actions"
                                     onChange={this.toggleConfigValue(SelectableKeys.hasCustomActions)}
                                 />
