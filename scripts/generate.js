@@ -53,6 +53,7 @@ inquirer
                         input: `Component.spec.js`,
                         output: `${componentName_PascalCase}.spec.js`
                     },
+                    `variables.js`,
                     `index.ts`
                 ],
                 outputDir: `${outputDir}/src`
