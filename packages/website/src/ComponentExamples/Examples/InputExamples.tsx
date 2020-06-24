@@ -156,7 +156,7 @@ const InputExamples = () => {
         >
             <CloseIcon size="16" />
         </Button>
-`,
+    `,
                 },
             },
         },
