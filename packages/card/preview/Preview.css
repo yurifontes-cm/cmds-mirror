@@ -8,6 +8,7 @@
 @import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/choice/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
+@import '@cmds/card-layout/dist/component.css';
 
 .c-grid {
     display: flex;

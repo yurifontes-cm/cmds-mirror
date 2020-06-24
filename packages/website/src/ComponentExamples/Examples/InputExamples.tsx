@@ -3,7 +3,7 @@ import {InteractiveExample} from '../Content/InteractiveExample';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
 import {Select} from '@cmds/select';
-import {SearchIcon} from '@cmds/icon';
+import {SearchIcon, CloseIcon} from '@cmds/icon';
 import {generateCodeSample} from './exampleHelpers';
 
 interface ComponentProps {
@@ -19,7 +19,8 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
         hasDescription,
         isCounterVisible,
         placeholder,
-        icon,
+        iconSlotLeft,
+        iconSlotRight,
         required,
     } = componentProps;
 
@@ -49,8 +50,8 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
             hideLabel={!hasLabel}
             placeholder={hasPlaceholder && placeholder}
             description={hasDescription && description}
-            icon={icon !== 'none' && <SearchIcon size="16" />}
-            iconPosition={(icon === 'right' && 'right') || (icon === 'left' && 'left')}
+            iconSlotLeft={iconSlotLeft && <SearchIcon size="16" />}
+            iconSlotRight={iconSlotRight && <CloseIcon size="16" />}
             showRequiredStar={required && true}
             maxLength={isCounterVisible && '30'}
         />
@@ -90,6 +91,8 @@ const InputExamples = () => {
             isInvalid: false,
             disabled: false,
             isCounterVisible: false,
+            iconSlotLeft: false,
+            iconSlotRight: false,
         },
         conditionalProperties: {
             required: {
@@ -137,19 +140,24 @@ const InputExamples = () => {
                     connectRight: `<Button>Submit</Button>`,
                 },
             },
-            icon: {
-                left: {
-                    icon: `<SearchIcon size="16" />`,
-                    iconPosition: `left`,
-                },
-                right: {
-                    icon: `<SearchIcon size="16" />`,
-                    iconPosition: `right`,
+            iconSlotLeft: {
+                true: {
+                    iconSlotLeft: `<SearchIcon size="16" />`,
                 },
             },
-            iconPosition: {
-                left: 'what',
-                right: 'what?',
+            iconSlotRight: {
+                true: {
+                    iconSlotRight: `
+        <Button
+            onClick={() => console.log('Supply your own function')}
+            id="clear-search-button"
+            iconTitle="Clear search"
+            isIconOnly={true}
+        >
+            <CloseIcon size="16" />
+        </Button>
+`,
+                },
             },
         },
         properties: {
@@ -199,15 +207,17 @@ const InputExamples = () => {
                     connectRight: ['none'],
                 },
             },
-            icon: {
-                type: 'string',
+            iconSlotLeft: {
+                type: 'function',
                 disabledBy: {
-                    icon: ['none'],
+                    iconSlotLeft: [false],
                 },
             },
-            iconPosition: {
-                type: 'string',
-                disabledBy: {},
+            iconSlotRight: {
+                type: 'function',
+                disabledBy: {
+                    iconSlotRight: [false],
+                },
             },
         },
     };
@@ -224,7 +234,6 @@ const InputExamples = () => {
                     errorMessage: 'Please fill in this field',
                     label: 'Full name',
                     placeholder: 'Philip J. Fry',
-                    icon: 'none',
                     connectRight: 'none',
                     hasLabel: true,
                     hasPlaceholder: true,
@@ -301,21 +310,15 @@ const InputExamples = () => {
                     ],
                     Icon: [
                         {
-                            type: 'choice',
-                            propName: 'icon',
-                            value: 'none',
-                            displayName: 'None',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'icon',
-                            value: 'left',
+                            type: 'boolean',
+                            propName: 'iconSlotLeft',
+                            value: false,
                             displayName: 'Left position',
                         },
                         {
-                            type: 'choice',
-                            propName: 'icon',
-                            value: 'right',
+                            type: 'boolean',
+                            propName: 'iconSlotRight',
+                            value: false,
                             displayName: 'Right position',
                         },
                     ],

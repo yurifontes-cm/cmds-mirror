@@ -1,8 +1,10 @@
 import React, {Component, useEffect} from 'react';
 import {Input} from '../src';
 import {Button} from '@cmds/button';
-import {SearchIcon} from '@cmds/icon';
+import {SearchIcon, CloseIcon} from '@cmds/icon';
 import {Select} from '@cmds/select';
+import {Banner} from '@cmds/banner';
+import {Spacing} from '@cmds/spacing';
 
 const examples = [
     {
@@ -165,7 +167,15 @@ const examples = [
         name: 'With icon',
         category: 'With icon',
         component: () => (
-            <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="16" />} />
+            <React.Fragment>
+                <Spacing between="large">
+                    <Banner>
+                        <p>The first example below uses the new <code>iconSlotLeft</code>. The second example uses the old <code>{`icon={<Icon />}`}</code>.</p>
+                    </Banner>
+                    <Input id="searchicon" placeholder="wAOHOH!!" label="Search" iconSlotLeft={<SearchIcon size="16" />} />
+                    <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="16" />} />
+                </Spacing>
+            </React.Fragment>
         ),
     },
     {
@@ -188,13 +198,56 @@ const examples = [
         name: 'With icon on right',
         category: 'With icon',
         component: () => (
-            <Input
-                id="searchicon"
-                placeholder="Search"
-                label="Search"
-                icon={<SearchIcon size="16" />}
-                iconPosition="right"
-            />
+            <React.Fragment>
+                <Spacing between="large">
+                    <Banner>
+                        <p>The first example below uses the new <code>iconSlotLeftRight</code>. The second example uses the old <code>{`icon={<Icon />}`}</code> and <code>iconPosition="right"</code>.</p>
+                    </Banner>
+                    <Input
+                        id="searchicon"
+                        placeholder="Search"
+                        label="Search"
+                        iconSlotRight={<SearchIcon size="16" />}
+                    />
+                    <Input
+                        id="searchicon"
+                        placeholder="Search"
+                        label="Search"
+                        icon={<SearchIcon size="16" />}
+                        iconPosition="right"
+                    />
+                </Spacing>
+            </React.Fragment>
+        ),
+    },
+    {
+        name: 'Two icons',
+        category: 'With icon',
+        component: () => (
+            <React.Fragment>
+                <Spacing between="large">
+                    <Banner>
+                        <p>The example below uses <code>iconSlotLeft</code> and <code>iconSlotRight</code>.</p>
+                    </Banner>
+                    <Input
+                        id="searchicon"
+                        placeholder="Search"
+                        label="Search"
+                        iconSlotLeft={<SearchIcon size="16" />}
+                        iconSlotRight={<CloseIcon size="16" />}
+                    />
+                    <Banner appearance="caution">
+                        <p>The example below is just a joke</p>
+                    </Banner>
+                    <Input
+                        id="rainbow"
+                        placeholder="double rainbow, what does it mean!"
+                        label="double rainbow"
+                        iconSlotLeft={<div>🌈</div>}
+                        iconSlotRight={<div>🌈</div>}
+                    />
+                </Spacing>
+            </React.Fragment>
         ),
     },
     {

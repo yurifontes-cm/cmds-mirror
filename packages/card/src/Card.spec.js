@@ -5,6 +5,88 @@ import {Card} from './Card';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 
 describe('Card', () => {
+    it('should render the custom actions slot', () => {
+        const mockFn = jest.fn();
+        const {container} = render(
+            <Card
+                id="seventh"
+                title="Can I please have a hot dog?"
+                customActionSlot={<div className="qa-custom-slot"><button className="qa-custom-button" onClick={mockFn}>custom button</button></div>}
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked edit draft");
+                        }
+                    },
+                    {
+                        id: "duplicate-campaign",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate campaign");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        }
+                    }
+                ]}
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.qa-custom-slot')).toBeTruthy();
+        fireEvent.click(container.querySelector('.qa-custom-button'));
+
+        expect(mockFn).toHaveBeenCalled();
+
+    });
+
+    it('should set custom actions to always be visible', () => {
+        const {container} = render(
+            <Card
+                id="seventh"
+                title="Can I please have a hot dog?"
+                customActionSlot={<div className="qa-custom-slot"><button className="qa-custom-button">custom button</button></div>}
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked edit draft");
+                        }
+                    },
+                    {
+                        id: "duplicate-campaign",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate campaign");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        }
+                    }
+                ]}
+                isCustomActionsAlwaysVisible={true}
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.is-custom-actions-always-visible')).toBeTruthy();
+
+    })
+
+
     it('should render thumbnail if provided', () => {
         const {container} = render(
             <Card

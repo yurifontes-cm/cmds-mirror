@@ -155,6 +155,11 @@ const CodeblockExamples = () => {
                     isButtonVisible: [true]
                 }
             },
+            isScrollable: {
+                true: {
+                    isScrollable: [true]
+                }
+            },
             suffixText: {
                 true: {
                     language: 'none',
@@ -172,6 +177,12 @@ const CodeblockExamples = () => {
                 type: 'boolean',
                 disabledBy: {
                     isButtonVisible: [false],
+                },
+            },
+            isScrollable: {
+                type: 'boolean',
+                disabledBy: {
+                    isScrollable: [false],
                 },
             },
             suffixText: {
@@ -247,6 +258,16 @@ const CodeblockExamples = () => {
                                 propName: 'isButtonVisible',
                                 value: false,
                                 displayName: 'Button always visible',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'isScrollable',
+                                value: false,
+                                displayName: 'Horizontal scrolling',
+                                disabledByProps: {
+                                    language: ['js', 'html', 'css'],
+                                    hasSuffixText: [true]
+                                }
                             },
                         ],
                     }

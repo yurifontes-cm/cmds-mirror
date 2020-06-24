@@ -1,3 +1,6 @@
+## 2.4.2 (2020-06-23)
+- Fix: Navigation Arrow alignment issue.
+
 ## 2.4.1 (2020-04-01)
 
 ### 💅 Enhancement

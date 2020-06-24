@@ -58,6 +58,11 @@
     padding-right: rem($cmds-input-icon-position-right-spacing);
 }
 
+.cmds-input-icon-wrapper.cmds-input-icon-wrapper--position-left.cmds-input-icon-wrapper--position-right .cmds-input {
+    padding-left: rem($cmds-input-icon-position-left-spacing);
+    padding-right: rem($cmds-input-icon-position-right-spacing);
+}
+
 .cmds-input__icon {
     color: $cmds-input-icon-color;
     left: rem($cmds-input-icon-position-offset);

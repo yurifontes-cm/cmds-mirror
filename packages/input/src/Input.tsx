@@ -43,6 +43,14 @@ interface Props {
      */
     iconPosition?: 'left' | 'right';
     /**
+     * Allows you to add an icon to the left of the Input. Replaces `icon` and `iconPosition`.
+     */
+    iconSlotLeft?: React.ReactNode | React.ReactNode[];
+    /**
+     * Allows you to add an icon to the right of the Input. Replaces `icon` and `iconPosition`.
+     */
+    iconSlotRight?: React.ReactNode | React.ReactNode[];
+    /**
      * A unique identifier for the component.
      */
     id: string;
@@ -130,6 +138,8 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
             hideLabel,
             icon,
             iconPosition,
+            iconSlotLeft,
+            iconSlotRight,
             id,
             isCounterVisible,
             isInvalid,
@@ -156,6 +166,12 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
             console.error('You must provide a label. Use hideLabel={true} to remove it visually');
         }
 
+        if (icon || iconPosition) {
+            console.warn(
+                'CMDS Warning: The `icon` and `iconPosition` properties are soon to be deprecated. Please use `iconSlotLeft` or `iconSlotRight` instead.'
+            );
+        }
+
         return (
             <div>
                 <label
@@ -170,11 +186,12 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                     <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
                         <div
                             className={classNames({
-                                'cmds-input-icon-wrapper': icon,
-                                [`cmds-input-icon-wrapper--position-${iconPosition}`]: icon && iconPosition,
+                                'cmds-input-icon-wrapper': icon || iconSlotLeft || iconSlotRight,
+                                'cmds-input-icon-wrapper--position-left': iconSlotLeft || (icon && iconPosition === 'left'),
+                                'cmds-input-icon-wrapper--position-right': iconSlotRight || (icon && iconPosition === 'right'),
                             })}>
-                            {icon && iconPosition === 'left' && (
-                                <div className="cmds-input__icon cmds-input__icon--position-left">{icon}</div>
+                            {(iconSlotLeft || (icon && iconPosition === 'left')) && (
+                                <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft || icon}</div>
                             )}
                             <input
                                 {...props}
@@ -194,8 +211,8 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                                 type={type}
                                 ref={ref}
                             />
-                            {icon && iconPosition === 'right' && (
-                                <div className="cmds-input__icon cmds-input-icon--position-right">{icon}</div>
+                            {(iconSlotRight || (icon && iconPosition === 'right')) && (
+                                <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight || icon}</div>
                             )}
                         </div>
 

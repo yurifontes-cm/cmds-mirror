@@ -32,6 +32,7 @@ interface TrProps {
     isSelectableVisible?: boolean;
     isSelected?: boolean;
     label?: string;
+    customRowActionSlot?: React.ReactNode;
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
 }
@@ -67,6 +68,10 @@ class Tr extends PureComponent<TrProps> {
          * Child elements.
          */
         children: PropTypes.node.isRequired,
+        /**
+         * A slot for actions to appear on hover next to the overflow menu. This prop requires you to have actions to render.
+         */
+        customRowActionSlot: PropTypes.node,
         /**
          * A `href` value for the location the component links to.
          */
@@ -118,6 +123,7 @@ class Tr extends PureComponent<TrProps> {
          * Function to pass to the component for `isSelectable`, which should also be true.
          */
         onSelect: PropTypes.func,
+
     };
 
     render() {
@@ -136,6 +142,7 @@ class Tr extends PureComponent<TrProps> {
             id,
             isActive,
             label,
+            customRowActionSlot,
             onFavorite,
             onSelect,
             ...props
@@ -222,6 +229,11 @@ class Tr extends PureComponent<TrProps> {
                 })}
                 {actions && (
                     <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle cmds-td--min-height">
+                        {customRowActionSlot
+                            ? <div className="cmds-td__custom-action-slot qa-table-custom-action-slot">
+                                {customRowActionSlot}
+                            </div> : null
+                        }
                         {!isActionsHidden && !isDisabled ? (
                             <div className="cmds-td__overflow-actions-menu">
                                 <OverflowMenu id={`tr-${id}`} position="bottom-left">

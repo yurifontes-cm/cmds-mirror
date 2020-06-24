@@ -386,3 +386,25 @@
         width: rem($cmds-card-choice-checkbox-inner-width);
     }
 }
+
+/**
+ * Custom action slot
+ */
+.cmds-card__custom-action-slot {
+    display: none;
+    flex: 1;
+    height: rem($cmds-card-custom-action-height);
+    margin-top: auto;
+}
+
+.cmds-card:hover .cmds-card__custom-action-slot,
+.cmds-card:focus-within .cmds-card__custom-action-slot {
+    display: flex;
+}
+
+/**
+ * Setting to always show custom action slot
+ */
+.cmds-card.is-custom-actions-always-visible .cmds-card__custom-action-slot {
+    display: flex;
+}

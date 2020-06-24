@@ -17,6 +17,10 @@
     z-index: 10;
 }
 
+.cmds-datepicker__nav > svg {
+    display: block;
+}
+
 .cmds-datepicker__nav-prev {
     left: rem(42);
     transform: rotate(180deg);
