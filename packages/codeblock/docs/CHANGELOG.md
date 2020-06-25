@@ -1,3 +1,6 @@
+#### 1.1.0 (25 Jun 2020)
+* Add: `type` prop to allow single line display of Codeblock contents.
+
 #### 1.0.0 (23 Jun 2020)
 * Add: `isScrollable` prop to allow content to be scrollable when `isButtonVisible={true}` or `language="none"`.
 

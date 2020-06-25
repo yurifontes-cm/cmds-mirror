@@ -269,6 +269,7 @@
  * Checkboxes in selectable Cards.
  *
  * These styles are isolated to selectable Cards only. They follow the same methods used in the Tr selectable data table.
+ * ⚠️ These must be descendant selectors to avoid styles leaking into checkboxes used in the flexible content area.
  *
  * 1. Required for IE11.
  * 2. This will appear in any modern browser that supports @supports, so this will not show in IE11.
@@ -278,20 +279,21 @@
 .cmds-card.is-selectable {
     position: relative;
 
-    .cmds-choice {
+    & > .cmds-choice {
         bottom: 0;
         display: flex;
         left: rem(-$cmds-g-space-medium);
         position: absolute;
         top: 0;
     }
+}
 
-    .cmds-choice--none .cmds-choice-input {
+.cmds-card.is-selectable > .cmds-choice--none {
+    .cmds-choice-input {
         top: initial;
     }
 
-    .cmds-choice-input {
-        // [1]
+    .cmds-choice-input { // [1]
         opacity: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
@@ -301,69 +303,73 @@
     &:focus .cmds-choice-input {
         opacity: 1; // [1]
     }
+}
 
-    @supports (-webkit-appearance: none) {
-        // [2]
-        .cmds-choice-input,
-        &.is-selected .cmds-choice-input,
-        &:hover .cmds-choice-input,
-        &:focus .cmds-choice-input {
+.cmds-card.is-selectable {
+    @supports (-webkit-appearance: none) { // [2]
+        & > .cmds-choice--none .cmds-choice-input,
+        &.is-selected > .cmds-choice--none .cmds-choice-input,
+        &:hover > .cmds-choice--none .cmds-choice-input,
+        &:focus > .cmds-choice--none .cmds-choice-input {
             opacity: 0; // [3]
         }
 
-        .cmds-choice-styled {
+        & > .cmds-choice--none .cmds-choice-styled {
             opacity: 0;
             transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
         }
 
-        .cmds-choice-input:focus + .cmds-choice-styled {
+        & > .cmds-choice--none .cmds-choice-input:focus + .cmds-choice-styled {
             box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
             opacity: 1;
         }
 
-        &:hover .cmds-choice-styled,
-        &:focus .cmds-choice-styled {
+        &:hover > .cmds-choice--none .cmds-choice-styled,
+        &:focus > .cmds-choice--none .cmds-choice-styled {
             opacity: 1;
         }
     }
+}
 
-    /**
-     * Checkboxes always visible.
-     */
+/**
+ * Checkboxes always visible.
+ */
 
-    &.is-selectable--visible .cmds-choice-input,
-    &.is-selectable--visible .cmds-choice-styled {
+.cmds-card.is-selectable.is-selectable--visible > .cmds-choice--none {
+    .cmds-choice-input,
+    .cmds-choice-styled {
         opacity: 1;
     }
 
-    @supports (-webkit-appearance: none) {
-        // [3]
-        &.is-selectable--visible .cmds-choice-input {
-            opacity: 0;
-        }
-    }
-
-    /**
-     * Checkboxes hidden.
-     */
-
-    &.is-selectable--hidden {
+    @supports (-webkit-appearance: none) { // [3]
         .cmds-choice-input {
-            pointer-events: none;
-        }
-
-        .cmds-choice-input,
-        .cmds-choice-input:focus + .cmds-choice-styled,
-        .cmds-choice-styled {
             opacity: 0;
         }
     }
+}
 
-    /**
-     * Total annihilation of checkbox styles.
-     */
+/**
+ * Checkboxes hidden.
+ */
 
-    .cmds-choice--none .cmds-choice-styled--checkbox {
+.cmds-card.is-selectable.is-selectable--hidden > .cmds-choice--none {
+    .cmds-choice-input {
+        pointer-events: none;
+    }
+
+    .cmds-choice-input,
+    .cmds-choice-input:focus + .cmds-choice-styled,
+    .cmds-choice-styled {
+        opacity: 0;
+    }
+}
+
+/**
+ * Total annihilation of checkbox styles.
+ */
+
+.cmds-card.is-selectable > .cmds-choice--none {
+    .cmds-choice-styled--checkbox {
         top: 0;
     }
 
@@ -390,6 +396,7 @@
 /**
  * Custom action slot
  */
+
 .cmds-card__custom-action-slot {
     display: none;
     flex: 1;

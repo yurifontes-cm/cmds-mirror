@@ -8,13 +8,14 @@ import './Codeblock.scss';
 import 'prismjs/components/prism-jsx';
 
 interface CodeblockProps {
-    children: React.ReactNode;
+    children: string;
     id?: string;
     language?: 'html' | 'css' | 'js' | 'none';
     suffixText?: string;
     qaOverride?: string;
     isButtonVisible?: boolean;
     isScrollable?: boolean;
+    type: 'multi-line' | 'single-line';
 }
 
 interface CodeblockState {
@@ -55,6 +56,13 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
          * Signals if the Codeblock content should be horizontally scrollable.
          */
         isScrollable: PropTypes.bool,
+        /**
+         * Alters how the code is displayed.
+         */
+        type: PropTypes.oneOf([
+            'multi-line',
+            'single-line',
+        ]),
     }
 
     constructor(props: any) {
@@ -93,6 +101,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             qaOverride,
             isButtonVisible,
             isScrollable = false,
+            type = 'multi-line',
         } = this.props;
 
         const {isSelected} = this.state;
@@ -108,7 +117,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                 className={classNames({
                     'cmds-codeblock': true,
                     'cmds-codeblock--is-button-visible': isButtonVisible,
-                    'cmds-codeblock--is-scrollable': isScrollable,
+                    'cmds-codeblock--is-scrollable': isScrollable || type === 'single-line',
                     [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,
                     [`qa-${qaOverride}`]: qaOverride,
                     'cmds-codeblock--no-syntax': !hasLanguageSet,
@@ -152,6 +161,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                                 'cmds-codeblock__code': true,
                                 [`language-${language}`]: true,
                                 'is-selected': isSelected,
+                                'is-single-line': type === 'single-line',
                             })}
                             dangerouslySetInnerHTML={prismHTML}
                             ref={this.codeSnippet}
@@ -167,6 +177,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                             className={classNames({
                                 'cmds-codeblock__code': true,
                                 'is-selected': isSelected,
+                                'is-single-line': type === 'single-line',
                             })}
                             ref={this.codeSnippet}
                         >

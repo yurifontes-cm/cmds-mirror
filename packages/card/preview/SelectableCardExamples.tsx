@@ -2,6 +2,7 @@ import React, {Component} from 'react';
 import {Card, CardThumbnailIcon} from '../src/index';
 import {StarIcon, CloseIcon, DownloadIcon} from '@cmds/icon';
 import {Tooltip} from '@cmds/tooltip';
+import {Choice} from '@cmds/choice';
 import {CardLayout} from '@cmds/card-layout';
 
 
@@ -185,6 +186,55 @@ const MultipleSelectableCards = () => (
     <SelectableCards />
 );
 
+const SelectableCardInheritance = () => (
+    <Card
+        isSelectable={true}
+        onSelect={() => {
+            console.log('hello, you clicked');
+        }}
+        id="first"
+        title="Living in Another World"
+        subtitle="Last edited 31 Dec 2019"
+        actions={iconCardActions(1)}
+        thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1"
+        href="https://cmds.campmon.com/">
+        There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part that won’t
+        let go, and you tell me that it’s wrong and I should be moving on
+        <div style={{position: 'relative'}}>
+            <div style={{
+                backgroundColor: `#fff`,
+                border: '1px solid #d2d7df',
+                borderRadius: '3px',
+                marginTop: `1rem`,
+                padding: '1.5rem',
+                position: 'absolute',
+            }}>
+                <Choice
+                    type="checkbox"
+                    onChange={() => {}}
+                    id="seventies-1"
+                    label="Baby come back"
+                    name="songs"
+                />
+                <Choice
+                    type="checkbox"
+                    onChange={() => {}}
+                    id="seventies-2"
+                    label="Maggie May"
+                    name="songs"
+                />
+                <Choice
+                    type="checkbox"
+                    onChange={() => {}}
+                    id="seventies-3"
+                    label="Rasputin"
+                    name="songs"
+                />
+            </div>
+        </div>
+    </Card>
+);
+
 
 export const selectableCardExamples = [
  {
@@ -196,5 +246,10 @@ export const selectableCardExamples = [
         name: 'Multiple',
         category: 'Selectable Card',
         component: MultipleSelectableCards,
+    },
+    {
+        name: 'Choice inheritance test',
+        category: 'Selectable Card',
+        component: SelectableCardInheritance,
     },
 ]

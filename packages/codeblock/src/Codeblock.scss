@@ -26,6 +26,10 @@
         transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
     }
 
+    .cmds-codeblock__code.is-single-line {
+        white-space: nowrap;
+    }
+
     code[class*="language-css"],
     .token.attr-value {
         color: $cmds-codeblock-css-attribute-value-color;
@@ -129,6 +133,10 @@
 
     .cmds-codeblock__code {
         white-space: pre-wrap; // [1]
+    }
+
+    .cmds-codeblock__code.is-single-line {
+        white-space: nowrap;
     }
 }
 

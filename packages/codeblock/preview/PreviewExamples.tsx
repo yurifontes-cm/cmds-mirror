@@ -299,6 +299,35 @@ const CodeblockScrollable = () => (
     </React.Fragment>
 );
 
+const CodeblockTypeSingleLine = () => (
+    <React.Fragment>
+        <Spacing between="large">
+            <Banner>
+                <p>This example is <code>type="single-line"</code>.</p>
+            </Banner>
+            <Codeblock
+                language="none"
+                id="one-line-example"
+                type="single-line"
+            >
+                {`https://login.deploycreatesend.com/l/0F8C96E86323F7F9/85714F9A081D531A?ReturnUrl=%2Fcampaigns%2F3a406bcc2e2525f0%2Fdrafts%3FpageNumber%3D1&pageNumber=1`}
+            </Codeblock>
+            <Banner>
+                <p>The “Copy” button is always visible in this example.</p>
+                <p>It is <code>type="single-line"</code>.</p>
+            </Banner>
+            <Codeblock
+                language="none"
+                id="one-line-example"
+                isButtonVisible={true}
+                type="single-line"
+            >
+                {`https://login.deploycreatesend.com/l/0F8C96E86323F7F9/85714F9A081D531A?ReturnUrl=%2Fcampaigns%2F3a406bcc2e2525f0%2Fdrafts%3FpageNumber%3D1&pageNumber=1`}
+            </Codeblock>
+        </Spacing>
+    </React.Fragment>
+);
+
 const CodeblockScrollableNone = () => (
     <Codeblock language="none" id="none-example" isScrollable={true}>
         {exampleNone}
@@ -365,6 +394,11 @@ const examples = [
         name: 'No language, button on hover',
         category: 'Scrollable',
         component: CodeblockScrollableNone
+    },
+    {
+        name: 'Single line',
+        category: 'Type',
+        component: CodeblockTypeSingleLine
     },
 ];
 
