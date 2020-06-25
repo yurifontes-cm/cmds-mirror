@@ -299,6 +299,28 @@ const CodeblockScrollable = () => (
     </React.Fragment>
 );
 
+const CodeblockScrollableSingleLine = () => (
+    <React.Fragment>
+        <Spacing below="large">
+            <Banner>
+                <p>The “Copy” button is always visible in these examples.</p>
+                <p>Horizontal scrolling is enabled with <code>{`isScrollable={true}`}</code>.</p>
+                <p>Forced <code>{`white-space: nowrap`}</code> is applied in the implementation.</p>
+            </Banner>
+        </Spacing>
+        <Codeblock
+            language="none"
+            id="one-line-example"
+            isButtonVisible={true}
+            isScrollable={true}
+            type="single-line"
+        >
+            {`https://login.deploycreatesend.com/l/0F8C96E86323F7F9/85714F9A081D531A?ReturnUrl=%2Fcampaigns%2F3a406bcc2e2525f0%2Fdrafts%3FpageNumber%3D1&pageNumber=1`}
+        </Codeblock>
+
+    </React.Fragment>
+);
+
 const CodeblockScrollableNone = () => (
     <Codeblock language="none" id="none-example" isScrollable={true}>
         {exampleNone}
@@ -365,6 +387,11 @@ const examples = [
         name: 'No language, button on hover',
         category: 'Scrollable',
         component: CodeblockScrollableNone
+    },
+    {
+        name: 'Single line',
+        category: 'Scrollable',
+        component: CodeblockScrollableSingleLine
     },
 ];
 
