@@ -117,7 +117,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                 className={classNames({
                     'cmds-codeblock': true,
                     'cmds-codeblock--is-button-visible': isButtonVisible,
-                    'cmds-codeblock--is-scrollable': isScrollable,
+                    'cmds-codeblock--is-scrollable': isScrollable || type === 'single-line',
                     [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,
                     [`qa-${qaOverride}`]: qaOverride,
                     'cmds-codeblock--no-syntax': !hasLanguageSet,

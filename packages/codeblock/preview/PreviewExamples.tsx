@@ -299,25 +299,32 @@ const CodeblockScrollable = () => (
     </React.Fragment>
 );
 
-const CodeblockScrollableSingleLine = () => (
+const CodeblockTypeSingleLine = () => (
     <React.Fragment>
-        <Spacing below="large">
+        <Spacing between="large">
             <Banner>
-                <p>The “Copy” button is always visible in these examples.</p>
-                <p>Horizontal scrolling is enabled with <code>{`isScrollable={true}`}</code>.</p>
-                <p>Forced <code>{`white-space: nowrap`}</code> is applied in the implementation.</p>
+                <p>This example is <code>type="single-line"</code>.</p>
             </Banner>
+            <Codeblock
+                language="none"
+                id="one-line-example"
+                type="single-line"
+            >
+                {`https://login.deploycreatesend.com/l/0F8C96E86323F7F9/85714F9A081D531A?ReturnUrl=%2Fcampaigns%2F3a406bcc2e2525f0%2Fdrafts%3FpageNumber%3D1&pageNumber=1`}
+            </Codeblock>
+            <Banner>
+                <p>The “Copy” button is always visible in this example.</p>
+                <p>It is <code>type="single-line"</code>.</p>
+            </Banner>
+            <Codeblock
+                language="none"
+                id="one-line-example"
+                isButtonVisible={true}
+                type="single-line"
+            >
+                {`https://login.deploycreatesend.com/l/0F8C96E86323F7F9/85714F9A081D531A?ReturnUrl=%2Fcampaigns%2F3a406bcc2e2525f0%2Fdrafts%3FpageNumber%3D1&pageNumber=1`}
+            </Codeblock>
         </Spacing>
-        <Codeblock
-            language="none"
-            id="one-line-example"
-            isButtonVisible={true}
-            isScrollable={true}
-            type="single-line"
-        >
-            {`https://login.deploycreatesend.com/l/0F8C96E86323F7F9/85714F9A081D531A?ReturnUrl=%2Fcampaigns%2F3a406bcc2e2525f0%2Fdrafts%3FpageNumber%3D1&pageNumber=1`}
-        </Codeblock>
-
     </React.Fragment>
 );
 
@@ -390,8 +397,8 @@ const examples = [
     },
     {
         name: 'Single line',
-        category: 'Scrollable',
-        component: CodeblockScrollableSingleLine
+        category: 'Type',
+        component: CodeblockTypeSingleLine
     },
 ];
 
