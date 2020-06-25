@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {useEffect} from 'react';
 import {Textarea} from '../src';
 
 const defaultTextarea = () => (
@@ -212,6 +212,21 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 strip steak jerky.
             </Textarea>
         ),
+    },
+    {
+        name: 'Access DOM of Textarea',
+        category: 'ref',
+        component: () => {
+            const textareaRef = React.createRef();
+
+            useEffect(() => {
+                if (!textareaRef.current) return;
+
+                console.log('ref', textareaRef);
+            });
+
+            return <Textarea ref={textareaRef} id="standard" label="Check console log for the ref" />;
+        },
     },
 ];
 
