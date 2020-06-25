@@ -87,7 +87,7 @@ interface ComponentProps {
 }
 
 const CodeblockExamplePreview = ({componentProps}: ComponentProps) => {
-    const {language, hasSuffixText, isButtonVisible} = componentProps;
+    const {language, hasSuffixText, isButtonVisible, isSingleLine} = componentProps;
 
     let exampleCode = '';
     switch (language) {
@@ -110,6 +110,7 @@ const CodeblockExamplePreview = ({componentProps}: ComponentProps) => {
             <Codeblock {...componentProps}
                 language={hasSuffixText ? 'none' : language}
                 suffixText={hasSuffixText && '.ripcurl.com.au'}
+                type={isSingleLine && 'single-line'}
             >
                 {hasSuffixText ? `cm._domainkey` : exampleCode}
             </Codeblock>
@@ -119,22 +120,26 @@ const CodeblockExamplePreview = ({componentProps}: ComponentProps) => {
 
 interface CodeblockStateProps {
     hasSuffixText?: boolean;
+    isSingleLine?: boolean;
 }
 
 const CodeblockExamples = () => {
     const [stateProps, onSetStateProps] = useState({});
 
-    const {hasSuffixText} = stateProps as CodeblockStateProps;
+    const {hasSuffixText, isSingleLine} = stateProps as CodeblockStateProps;
 
     const bridgingStateProps = {
         ...stateProps,
         suffixText: hasSuffixText,
+        type: isSingleLine,
     }
 
     const codeSampleConfig = {
         componentName: `Codeblock`,
         children: '{`' + jsExampleCode + '`}',
-        implicitProperties: {},
+        implicitProperties: {
+            isSingleLine: false
+        },
         conditionalProperties: {
             language: {
                 javascript: {
@@ -166,6 +171,11 @@ const CodeblockExamples = () => {
                     children: '{`cm._domainkey`}',
                     suffixText: '.ripcurl.com.au',
                 }
+            },
+            type: {
+                true: {
+                    type: 'single-line',
+                }
             }
         },
         properties: {
@@ -191,6 +201,10 @@ const CodeblockExamples = () => {
                     hasSuffixText: [false],
                 }
             },
+            type: {
+                type: 'string',
+                disabledBy: {},
+            }
         },
     };
 
@@ -266,6 +280,15 @@ const CodeblockExamples = () => {
                                 displayName: 'Horizontal scrolling',
                                 disabledByProps: {
                                     language: ['js', 'html', 'css'],
+                                    hasSuffixText: [true]
+                                }
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'isSingleLine',
+                                value: false,
+                                displayName: 'Single line',
+                                disabledByProps: {
                                     hasSuffixText: [true]
                                 }
                             },
