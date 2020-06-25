@@ -1,3 +1,7 @@
+#### 9.0.0 (25 Jun 2020)
+
+-   Add: `ref` to expose the textarea.
+
 #### 8.1.0 (15 Jun 2020)
 
 -   Add: `height` with three values, `small`, `medium` and `large`.
