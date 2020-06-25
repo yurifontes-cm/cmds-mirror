@@ -1,3 +1,6 @@
+#### 5.3.1 (25 Jun 2020)
+* Fix: CSS specificity to combat inheritance issue for `isSelectable` checkbox.
+
 #### 5.3.0 (23 Jun 2020)
 * Add: `customActionSlot`, a prop allowing a space at the footer of the `Card` component to add additional buttons. This slot is only visble on hover/focus-within. To change this default behaviour a boolean `isCustomActionsAlwaysVisible` allows us to show these actions always.
 
