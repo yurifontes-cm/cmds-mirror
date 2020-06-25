@@ -67,7 +67,7 @@
         "@cmds/steps": "^1.2.5",
         "@cmds/table": "^10.1.0",
         "@cmds/tabs": "^4.1.1",
-        "@cmds/textarea": "^8.1.0",
+        "@cmds/textarea": "^9.0.0",
         "@cmds/toast": "^7.1.0",
         "@cmds/toggle": "^6.2.1",
         "@cmds/tooltip": "^4.1.1",
