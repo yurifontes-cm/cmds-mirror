@@ -49,7 +49,7 @@
   "dependencies": {
     "@cmds/css-internal": "^5.2.16",
     "@cmds/icon": "^8.1.4",
-    "@cmds/overflow-menu": "^4.1.4",
+    "@cmds/overflow-menu": "^4.2.0",
     "@cmds/spinner": "^5.0.3"
   },
   "devDependencies": {
@@ -58,7 +58,7 @@
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/overflow-menu": "^4.1.4",
+    "@cmds/overflow-menu": "^4.2.0",
     "react": "^16.13.1"
   }
 }
