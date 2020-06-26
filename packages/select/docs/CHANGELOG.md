@@ -1,3 +1,6 @@
+#### 12.0.1 (26 Jun 2020)
+* Fix: remove form-hint and theme switcher from dependencies
+
 #### 12.0.0 (20 May 2020)
 * Remove: deprecate `showRequiredStar` and `errorBlock`
 
