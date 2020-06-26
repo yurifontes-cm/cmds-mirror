@@ -1,3 +1,6 @@
+#### 11.1.2 (26 Jun 2020)
+- Remove: dependency on @cmds/form-hint
+
 #### 11.1.1 (26 Jun 2020)
 - Fix: Condition for console warning for to-be-deprecated props.
 

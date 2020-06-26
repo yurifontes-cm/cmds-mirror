@@ -43,7 +43,6 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/form-hint": "^4.0.0"
   },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
