@@ -1,53 +1,53 @@
 {
-    "name": "@cmds/calendar",
-    "version": "0.2.4",
-    "description": "A component primitive to build calendars and date-based and time pickers from, designed for you to build around with no added popup or input",
-    "main": "dist",
-    "module": "dist/esm/index.js",
-    "typings": "dist/index.d.ts",
-    "scripts": {
-        "define": "tsc",
-        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
-        "typescript:watch": "tsc --watch --noEmit",
-        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "test:watch": "yarn run test -- --watch",
-        "prepublish": "cd ../.. && npm run prepub @cmds/calendar",
-        "preview": "cd ../.. && npm run preview @cmds/calendar react",
-        "tagreset": "node ../../build/tagreset.js --tagversion",
-        "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
-    },
-    "files": [
-        "dist"
-    ],
-    "keywords": [
-        "calendar",
-        "date"
-    ],
-    "cmds:status": "experimental",
-    "category": "forms",
-    "cmds:component": "calendar",
-    "cmds:menuname": "Calendar",
-    "cmds:qahook": "qa-calendar-${id}",
-    "cmds:shortdesc": "A component primitive to build calendars and date-based pickers from",
-    "webpack:entry": "src/index.ts",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "private": false,
-    "license": "ISC",
-    "dependencies": {
-        "@cm-utils/get-date-differential": "^1.0.0",
-        "@cm-utils/get-days-in-month": "^1.0.0",
-        "@cm-utils/is-date-within-range": "^1.0.0",
-        "@cm-utils/min-max": "^1.0.0",
-        "@cmds/css-internal": "*"
-    },
-    "devDependencies": {
-        "cross-env": "^5.2.0"
-    },
-    "peerDependencies": {
-        "react": ">=16.0.0"
-    }
+  "name": "@cmds/calendar",
+  "version": "0.2.4",
+  "description": "A component primitive to build calendars and date-based and time pickers from, designed for you to build around with no added popup or input",
+  "main": "dist",
+  "module": "dist/esm/index.js",
+  "typings": "dist/index.d.ts",
+  "scripts": {
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+    "typescript:watch": "tsc --watch --noEmit",
+    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "test:watch": "yarn run test -- --watch",
+    "prepublish": "cd ../.. && npm run prepub @cmds/calendar",
+    "preview": "cd ../.. && npm run preview @cmds/calendar react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
+    "start": "npm run preview",
+    "vars": "node -r esm ../../scripts/createvariables.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "calendar",
+    "date"
+  ],
+  "cmds:status": "experimental",
+  "category": "forms",
+  "cmds:component": "calendar",
+  "cmds:menuname": "Calendar",
+  "cmds:qahook": "qa-calendar-${id}",
+  "cmds:shortdesc": "A component primitive to build calendars and date-based pickers from",
+  "webpack:entry": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cm-utils/get-date-differential": "^1.0.0",
+    "@cm-utils/get-days-in-month": "^1.0.0",
+    "@cm-utils/is-date-within-range": "^1.0.0",
+    "@cm-utils/min-max": "^1.0.0",
+    "@cmds/css-internal": "^5.2.16"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.2"
+  },
+  "peerDependencies": {
+    "react": "^16.13.1"
+  }
 }
