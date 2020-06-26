@@ -1,3 +1,6 @@
+#### 9.0.1 (26 Jun 2020)
+- Remove: @cmds/form-hint dependency
+
 #### 9.0.0 (25 Jun 2020)
 
 -   Add: `ref` to expose the textarea.

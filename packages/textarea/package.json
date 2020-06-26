@@ -43,8 +43,6 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/form-hint": "^4.0.0",
-    "prop-types": "^15.7.2"
   },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
@@ -54,7 +52,8 @@
     "@cm-utils/react-preview-app": "^3.3.11",
     "@cmds/css-internal": "^5.2.16",
     "@cmds/form-hint": "^4.0.0",
-    "cross-env": "^7.0.2"
+    "cross-env": "^7.0.2",
+    "prop-types": "^15.7.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
