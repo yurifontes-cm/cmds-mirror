@@ -1,3 +1,6 @@
+#### 1.1.1 (26 Jun 2020)
+* Fix: Make `type` prop optional.
+
 #### 1.1.0 (25 Jun 2020)
 * Add: `type` prop to allow single line display of Codeblock contents.
 

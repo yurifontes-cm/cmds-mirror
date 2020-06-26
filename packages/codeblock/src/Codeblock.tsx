@@ -15,7 +15,7 @@ interface CodeblockProps {
     qaOverride?: string;
     isButtonVisible?: boolean;
     isScrollable?: boolean;
-    type: 'multi-line' | 'single-line';
+    type?: 'multi-line' | 'single-line';
 }
 
 interface CodeblockState {
@@ -92,6 +92,12 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
         }, 1200);
     }
 
+    static defaultProps = {
+        isScrollable: false,
+        language: 'js',
+        type: 'multi-line',
+    };
+
     render() {
         const {
             children,
@@ -100,8 +106,8 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             suffixText,
             qaOverride,
             isButtonVisible,
-            isScrollable = false,
-            type = 'multi-line',
+            isScrollable,
+            type,
         } = this.props;
 
         const {isSelected} = this.state;
