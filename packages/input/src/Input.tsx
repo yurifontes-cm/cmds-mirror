@@ -166,7 +166,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
             console.error('You must provide a label. Use hideLabel={true} to remove it visually');
         }
 
-        if (icon || iconPosition) {
+        if (icon && iconPosition) {
             console.warn(
                 'CMDS Warning: The `icon` and `iconPosition` properties are soon to be deprecated. Please use `iconSlotLeft` or `iconSlotRight` instead.'
             );
