@@ -48,7 +48,7 @@
   },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
-    "@cmds/input": "^11.1.1",
+    "@cmds/input": "^11.1.2",
     "react": "^16.13.1",
     "react-select": "^3.1.0"
   },
@@ -57,7 +57,7 @@
     "@cmds/button": "^10.0.1",
     "@cmds/css-internal": "^5.2.16",
     "@cmds/form-hint": "^4.0.0",
-    "@cmds/input": "^11.1.1",
+    "@cmds/input": "^11.1.2",
     "cross-env": "^7.0.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
