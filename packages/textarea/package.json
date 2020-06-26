@@ -1,6 +1,6 @@
 {
   "name": "@cmds/textarea",
-  "version": "9.0.0",
+  "version": "9.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -42,8 +42,7 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {
-  },
+  "dependencies": {},
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
     "react": "^16.13.1"
