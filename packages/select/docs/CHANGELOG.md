@@ -1,3 +1,6 @@
+#### 12.0.0 (20 May 2020)
+* Remove: deprecate `showRequiredStar` and `errorBlock`
+
 #### 11.0.0 (13 May 2020)
 * Change: Update FormHint dependency.
 
