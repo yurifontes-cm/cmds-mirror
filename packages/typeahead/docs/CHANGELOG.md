@@ -1,3 +1,6 @@
+#### 10.0.1 (26 Jun 2020)
+* Fix: Remove additional form-hint dependency causing an older version of form hint from being installed.
+
 #### 10.0.0 (3 Jun 2020)
 * Change: (there was no real version 9 thanks to some publishing of @next versions) Typescript definition change to better surface and document React-select api
 
