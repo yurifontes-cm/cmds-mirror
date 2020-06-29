@@ -19,6 +19,9 @@ export interface ViewportData {
 }
 
 interface InlineDialogProps {
+    /**
+     * Prop to turn off autofocus, rarely recommended, but useful if you need to delay your focus.
+     */
     autofocus?: boolean;
     /**
      * Provided class name to the trigger button
@@ -85,6 +88,10 @@ interface InlineDialogProps {
      * Callback to report available space and viewport data when the dialog opens
      */
     onOpenViewportCheck?: (viewportSafety: ViewportData) => void;
+    /**
+     * Not recommended to go against the default, this will turn off focus trap behaviour.
+     */
+    isFocusTrapEnabled?: boolean;
 }
 const InlineDialog = ({
     triggerClassName = '',
@@ -103,6 +110,7 @@ const InlineDialog = ({
     onOpenViewportCheck = () => {},
     autofocus = true,
     checkViewportOnPropChange,
+    isFocusTrapEnabled = true,
 }: InlineDialogProps) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const prevDialogOpen = usePrevious(isDialogOpen);
@@ -241,7 +249,9 @@ const InlineDialog = ({
                                     returnFocusToButton();
                                 }
 
-                                focusTrap(innerDialogRef.current, event);
+                                if (isFocusTrapEnabled) {
+                                    focusTrap(innerDialogRef.current, event);
+                                }
 
                                 onKeyDown(event);
                             }}
