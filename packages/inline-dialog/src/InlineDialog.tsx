@@ -5,7 +5,7 @@ import classNames from 'classnames';
 import {focusTrap} from './focusTrap';
 import './InlineDialog.scss';
 
-interface ViewportSafety {
+export interface ViewportData {
     bottom?: number;
     top?: number;
     right?: number;
@@ -79,11 +79,11 @@ interface InlineDialogProps {
     /**
      * Additional dependency to run the viewport check on changes for dynamic data inside the dialog
      */
-    checkViewportOnPropChange: any;
+    checkViewportOnPropChange?: any;
     /**
      * Callback to report available space and viewport data when the dialog opens
      */
-    onOpenViewportCheck?: (viewportSafety: ViewportSafety) => void;
+    onOpenViewportCheck?: (viewportSafety: ViewportData) => void;
 }
 const InlineDialog = ({
     triggerClassName = '',
