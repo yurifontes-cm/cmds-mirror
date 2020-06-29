@@ -195,6 +195,16 @@ const InlineDialog = ({
 
     const isDialogControlled = isDialogControlledOpen !== undefined;
 
+    // only apply className if they opt in, otherwise they provide the classname
+    // this is a controlled vs uncontrolled thing
+    const appliedClassName = triggerClassName ? {
+        className: classNames({
+            [`${triggerClassName}`]: triggerClassName,
+            [`${triggerActiveClassName}`]: triggerActiveClassName && isDialogOpen,
+        }),
+    }
+    : {};
+
     return (
         <div className="cmds-inline-dialog" ref={inlineDialogRef}>
             <React.Fragment>
@@ -210,11 +220,8 @@ const InlineDialog = ({
                     },
                     id: `cmds-inline-dialog-trigger-button-${id}`,
                     ref: triggerRef,
-                    className: classNames({
-                        [`${triggerClassName}`]: triggerClassName,
-                        [`${triggerActiveClassName}`]: triggerActiveClassName && isDialogOpen,
-                    }),
                     type: 'button',
+                    ...appliedClassName,
                 })}
             </React.Fragment>
             {(isDialogControlled && isDialogControlledOpen) ||
