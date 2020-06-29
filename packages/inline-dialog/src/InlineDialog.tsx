@@ -19,6 +19,7 @@ export interface ViewportData {
 }
 
 interface InlineDialogProps {
+    autofocus?: boolean;
     /**
      * Provided class name to the trigger button
      */
@@ -100,6 +101,7 @@ const InlineDialog = ({
     onKeyDown = () => {},
     id,
     onOpenViewportCheck = () => {},
+    autofocus = true,
     checkViewportOnPropChange,
 }: InlineDialogProps) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
@@ -110,7 +112,7 @@ const InlineDialog = ({
     const setFocusToDialog = () => {
         const dialogElement = innerDialogRef.current;
 
-        if (dialogElement) {
+        if (dialogElement && autofocus) {
             (dialogElement as HTMLElement).focus();
         }
     };
