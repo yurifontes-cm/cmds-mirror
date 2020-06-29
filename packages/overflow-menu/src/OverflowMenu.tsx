@@ -5,12 +5,26 @@ import './OverflowMenu.scss';
 import {OverflowIcon} from '@cmds/icon';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 
-import {focusFirstElement, focusLastElement, focusNextElementInList, focusPreviousElementInList, focusFirstLetterElement} from './focusUtils';
+import {
+    focusFirstElement,
+    focusLastElement,
+    focusNextElementInList,
+    focusPreviousElementInList,
+    focusFirstLetterElement,
+} from './focusUtils';
 
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
-type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
+type Position =
+    | 'bottom-center'
+    | 'bottom-left'
+    | 'bottom-right'
+    | 'left-middle'
+    | 'right-middle'
+    | 'top-center'
+    | 'top-left'
+    | 'top-right';
 
 const prependId = (str: string) => `overflow-menu-${str}`;
 
@@ -31,8 +45,6 @@ interface DirectionDictionary {
 }
 
 const generateOffsetStyles = ({offsetHorizontal, offsetVertical, position}: OffsetStyle) => {
-
-
     if (!offsetHorizontal && !offsetVertical) {
         return {};
     }
@@ -74,16 +86,19 @@ enum SpazingSizes {
 const getMenuCollisionStyles = (collisions: Collisions) => {
     const {bottom, top} = collisions;
 
-    return bottom ? {
-        bottom: SpazingSizes.Large,
-        top: SpazingSizes.Auto,
-    } : {};
-}
+    return bottom
+        ? {
+              bottom: SpazingSizes.Large,
+              top: SpazingSizes.Auto,
+          }
+        : {};
+};
 
 interface Props {
     children: React.ReactElement<OverflowMenuItem>[] | React.ReactNode;
     id: string;
     isActive?: boolean;
+    menuTitle?: string;
     offsetHorizontal?: number;
     offsetVertical?: number;
     position: Position;
@@ -113,6 +128,10 @@ class OverflowMenu extends PureComponent<Props, State> {
          * The isActive prop can be controlled programattically, this is not recommended, and will disable the keyboard management.
          */
         isActive: PropTypes.bool,
+        /**
+         * Used for accessibility e.g., aria-label
+         */
+        menuTitle: PropTypes.string,
         /**
          * Applies a horizontal offset (in pixels) for the open menu. Will apply relative to the menu trigger.
          */
@@ -163,8 +182,6 @@ class OverflowMenu extends PureComponent<Props, State> {
         // when menu switches between closed and open, focus first focusable element
         // when the menu switches, check if there is available space and report it
         if (isActive === true && prevActive === false) {
-
-
             const {current: menu} = overflowMenu;
             const {current: sourceButton} = trigger;
 
@@ -188,49 +205,52 @@ class OverflowMenu extends PureComponent<Props, State> {
             };
 
             this.setCollisionSpace(collisions);
-
         }
     }
 
     setCollisionSpace = (collisions: Collisions) => {
         this.setState((currentState) => {
-           return {
-            ...currentState,
-            collisions,
-           }
+            return {
+                ...currentState,
+                collisions,
+            };
         });
-    }
-
+    };
 
     clickOutside = (e: MouseEvent): void => {
-
         const {id} = this.props;
 
         const prependedId = prependId(id);
 
-        domClickOutside(id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'], this.closeWithoutFocus)(e);
+        domClickOutside(
+            id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'],
+            this.closeWithoutFocus
+        )(e);
     };
 
     closeWithoutFocus = () => {
         this.setState(() => {
             return {
                 isActive: false,
-            }
+            };
         });
-    }
+    };
 
     closeMenu = (): void => {
-        this.setState(() => {
-            return {
-                isActive: false,
-            };
-        }, () => {
-            const {trigger} = this;
-            const {current: sourceButton} = trigger;
+        this.setState(
+            () => {
+                return {
+                    isActive: false,
+                };
+            },
+            () => {
+                const {trigger} = this;
+                const {current: sourceButton} = trigger;
 
-            sourceButton.focus();
-            document.removeEventListener('click', this.clickOutside);
-        });
+                sourceButton.focus();
+                document.removeEventListener('click', this.clickOutside);
+            }
+        );
     };
 
     // SPACEBAR ON THE LEFT ONE
@@ -239,31 +259,34 @@ class OverflowMenu extends PureComponent<Props, State> {
     // HITTING DOWN NOW OPENS BOTH
 
     openMenu = (): void => {
-        this.setState(() => {
-            return {
-                isActive: true,
+        this.setState(
+            () => {
+                return {
+                    isActive: true,
+                };
+            },
+            () => {
+                document.addEventListener('click', this.clickOutside);
             }
-        }, () => {
-            document.addEventListener('click', this.clickOutside);
-        });
-
+        );
     };
 
     openMenuKeys = (event: KeyboardEvent): void => {
-
         event!.preventDefault();
         document.addEventListener('click', this.clickOutside);
 
-        this.setState(() => {
-            return {
-                isActive: true,
+        this.setState(
+            () => {
+                return {
+                    isActive: true,
+                };
+            },
+            () => {
+                const menu = this.overflowMenu.current;
+
+                focusFirstElement(menu);
             }
-        }, () => {
-            const menu = this.overflowMenu.current;
-
-            focusFirstElement(menu);
-        });
-
+        );
     };
 
     toggleMenu = (): void => {
@@ -276,18 +299,16 @@ class OverflowMenu extends PureComponent<Props, State> {
         }
     };
 
-
     /**
      * Moves focus to the next menu item with a label that starts with the typed character if such an menu item exists.
      * Otherwise, focus does not move.
      */
     seekItem = (event: KeyboardEvent) => {
-        const menu = this.overflowMenu.current
+        const menu = this.overflowMenu.current;
         const {key} = event;
 
         focusFirstLetterElement(menu, key);
-
-    }
+    };
 
     /**
      * Moves focus to the first menu item.
@@ -296,7 +317,7 @@ class OverflowMenu extends PureComponent<Props, State> {
         const menu = this.overflowMenu.current;
 
         focusFirstElement(menu);
-    }
+    };
 
     /**
      * 	Moves focus to the last menu item.
@@ -305,7 +326,7 @@ class OverflowMenu extends PureComponent<Props, State> {
         const menu = this.overflowMenu.current;
 
         focusLastElement(menu);
-    }
+    };
 
     /**
      * Moves focus to the next menu item.
@@ -316,12 +337,11 @@ class OverflowMenu extends PureComponent<Props, State> {
         const menu = this.overflowMenu.current;
 
         focusNextElementInList(menu);
-
-    }
+    };
 
     preventScroll = (event?: KeyboardEvent) => {
         event!.preventDefault();
-    }
+    };
 
     /**
      * Moves focus to the previous menu item.
@@ -332,49 +352,59 @@ class OverflowMenu extends PureComponent<Props, State> {
         const menu = this.overflowMenu.current;
 
         focusPreviousElementInList(menu);
-
-    }
+    };
 
     onSelect = (event?: KeyboardEvent) => {
         // don't prevent default, but close menu
         this.setState(() => {
             return {
                 isActive: false,
-            }
+            };
         });
-    }
+    };
 
     static defaultProps = {
         position: 'bottom-left',
-    }
+    };
 
     render() {
-        const {buttonSlot, isDisabled, children, id, isActive: propActive, offsetHorizontal, offsetVertical, position, qaOverride} = this.props;
+        const {
+            buttonSlot,
+            isDisabled,
+            children,
+            id,
+            isActive: propActive,
+            menuTitle,
+            offsetHorizontal,
+            offsetVertical,
+            position,
+            qaOverride,
+        } = this.props;
         const {collisions} = this.state;
         const isActive = propActive || this.state.isActive;
         const prependedId = prependId(id);
 
         const triggerId = `trigger-${prependedId}`;
 
-        const classList = classNames(
-            {
-                'cmds-overflow-menu': true,
-                [`cmds-overflow-menu--${position}`]: position,
-                [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
-                [`qa-${qaOverride}`]: qaOverride,
-            }
-        );
+        const classList = classNames({
+            'cmds-overflow-menu': true,
+            [`cmds-overflow-menu--${position}`]: position,
+            [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        });
 
-        const handlers = !propActive ? {
-            CLOSE: this.closeMenu,
-            DOWN: this.downMenu,
-            UP: this.upMenu,
-            FIRST: this.toFirstItem,
-            LAST: this.toLastItem,
-            SEEK: this.seekItem,
-            SPACE: this.preventScroll,
-            SELECT: this.onSelect,
-        } : {}
+        const handlers = !propActive
+            ? {
+                  CLOSE: this.closeMenu,
+                  DOWN: this.downMenu,
+                  UP: this.upMenu,
+                  FIRST: this.toFirstItem,
+                  LAST: this.toLastItem,
+                  SEEK: this.seekItem,
+                  SPACE: this.preventScroll,
+                  SELECT: this.onSelect,
+              }
+            : {};
 
         const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
 
@@ -394,56 +424,88 @@ class OverflowMenu extends PureComponent<Props, State> {
                 }
             },
             onClick: this.toggleMenu,
-            className: classNames({
-                        [`qa-button-${triggerId}`]: true,
-                        'is-active': isActive,
-                    }, 'cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only'),
+            className: classNames(
+                {
+                    [`qa-button-${triggerId}`]: true,
+                    'is-active': isActive,
+                },
+                'cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only'
+            ),
             id: triggerId,
-        }
+        };
 
         return (
             <div className={classList} id={prependedId}>
-                {buttonSlot ? <React.Fragment>
-                    {React.cloneElement(buttonSlot, {
-                        ...buttonProps,
-                        type: 'button',
-                    })}
-                </React.Fragment>
-                : <button
-                    {...buttonProps} type="button"
-                    >
+                {buttonSlot ? (
+                    <React.Fragment>
+                        {React.cloneElement(buttonSlot, {
+                            ...buttonProps,
+                            type: 'button',
+                        })}
+                    </React.Fragment>
+                ) : (
+                    <button {...buttonProps} type="button">
                         <span className="cmds-button__inner">
-                            <span className="cmds-button__svg-title">Additional actions</span>
+                            <span className="cmds-button__svg-title">
+                                Additional actions {menuTitle && `for ${menuTitle}`}
+                            </span>
                             <span className="cmds-button__text-wrapper">
                                 <OverflowIcon size="16" />
                             </span>
                         </span>
-                </button>
-                }
+                    </button>
+                )}
                 {isActive && (
-                    <GlobalHotKeys handlers={{CLOSE: this.closeMenu, CLOSE_NO_FOCUS: this.closeWithoutFocus}} keyMap={{CLOSE: ['esc', 'Escape'], CLOSE_NO_FOCUS: ['Tab', 'Shift+Tab']}}>
+                    <GlobalHotKeys
+                        handlers={{CLOSE: this.closeMenu, CLOSE_NO_FOCUS: this.closeWithoutFocus}}
+                        keyMap={{CLOSE: ['esc', 'Escape'], CLOSE_NO_FOCUS: ['Tab', 'Shift+Tab']}}>
                         <HotKeys
-                            handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
-                            CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
-                            DOWN: ['ArrowDown'],
-                            SPACE: ['Space'],
-                            SELECT: ['Enter'],
-                            UP: ['ArrowUp'],
-                            LAST: ['End'],
-                            FIRST: ['Home'],
-                            SEEK: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
-                        }}>
+                            handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}}
+                            keyMap={{
+                                CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
+                                DOWN: ['ArrowDown'],
+                                SPACE: ['Space'],
+                                SELECT: ['Enter'],
+                                UP: ['ArrowUp'],
+                                LAST: ['End'],
+                                FIRST: ['Home'],
+                                SEEK: [
+                                    'a',
+                                    'b',
+                                    'c',
+                                    'd',
+                                    'e',
+                                    'f',
+                                    'g',
+                                    'h',
+                                    'i',
+                                    'j',
+                                    'k',
+                                    'l',
+                                    'm',
+                                    'n',
+                                    'o',
+                                    'p',
+                                    'q',
+                                    'r',
+                                    's',
+                                    't',
+                                    'u',
+                                    'v',
+                                    'w',
+                                    'x',
+                                    'y',
+                                    'z',
+                                ],
+                            }}>
                             <div
-                                ref={this.overflowMenu} className="cmds-overflow-menu__inner"
+                                ref={this.overflowMenu}
+                                className="cmds-overflow-menu__inner"
                                 style={{
                                     ...overflowMenuOffsetStyle,
                                     ...getMenuCollisionStyles(collisions),
                                 }}>
-                                <ul
-                                    aria-labelledby={prependedId}
-                                    className="cmds-overflow-menu__box"
-                                    role="menu"
-                                >
+                                <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu">
                                     {React.Children.toArray(children).map((overflowItem: any, index: number) => {
                                         return React.cloneElement(overflowItem, {
                                             onClose: this.closeMenu,
@@ -453,7 +515,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                                 </ul>
                             </div>
                         </HotKeys>
-                        </GlobalHotKeys>
+                    </GlobalHotKeys>
                 )}
             </div>
         );
