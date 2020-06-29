@@ -1,8 +1,8 @@
 import React, {useState, useRef, useEffect} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {usePrevious} from '@cm-utils/use-previous';
+import {focusTrap} from '@cm-utils/dom-focus';
 import classNames from 'classnames';
-import {focusTrap} from './focusTrap';
 import './InlineDialog.scss';
 
 export interface ViewportData {
