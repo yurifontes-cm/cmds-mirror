@@ -1,8 +1,14 @@
+#### 4.3.0 (30 Jun 2020)
+
+-   Add: `menuTitle` to improve the button text for screen reader
+
 #### 4.2.0 (19 May 2020)
-- Add: `buttonSlot` to allow for custom triggers, and `isDisabled` to disable the trigger button
+
+-   Add: `buttonSlot` to allow for custom triggers, and `isDisabled` to disable the trigger button
 
 #### 4.1.4 (15 May 2020)
-- Remove: react preview app as a dependency as this was clearly a mistake.
+
+-   Remove: react preview app as a dependency as this was clearly a mistake.
 
 #### 4.1.0 (23 Mar 2020)
 
