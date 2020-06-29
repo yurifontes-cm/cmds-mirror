@@ -129,7 +129,7 @@ class OverflowMenu extends PureComponent<Props, State> {
          */
         isActive: PropTypes.bool,
         /**
-         * Used for accessibility e.g., aria-label
+         * Description of the menu for accessibility `aria-label` (e.g., Georgies's campaign, Chris's list, Ryan's subscriber). The SR says "Additional actions for Georgie's campaign".
          */
         menuTitle: PropTypes.string,
         /**
