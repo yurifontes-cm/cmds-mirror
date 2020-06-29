@@ -225,6 +225,7 @@ const InlineDialog = ({
                             handleOnClose();
                         }}>
                         <div
+                            tabIndex={0}
                             onKeyDown={(event: React.KeyboardEvent) => {
                                 if (event.key === 'Escape') {
                                     handleOnClose();
@@ -246,11 +247,11 @@ const InlineDialog = ({
                                 bottom,
                                 left,
                                 right,
-                            }}
-                            tabIndex={0}
-                            className="cmds-inline-dialog__box"
-                            ref={innerDialogRef}>
+                            }} ref={innerDialogRef}
+                            className="cmds-inline-dialog__positioner">
+                        <div className="cmds-inline-dialog__box">
                             {contentSlot}
+                        </div>
                         </div>
                     </ReactClickOutside>
                 </div>
