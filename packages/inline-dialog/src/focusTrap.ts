@@ -4,6 +4,7 @@ export const focusTrap = (parentElement: HTMLElement | null, event: KeyboardEven
     if (event.key === 'Tab' && event.shiftKey && parentElement) {
         const focusableElements = getFocusableElements(parentElement);
         const [firstFocusableElement] = focusableElements;
+        const [lastFocusableElement] = focusableElements.slice(-1);
 
         if (focusableElements.length === 0) {
             event.preventDefault();
@@ -11,7 +12,7 @@ export const focusTrap = (parentElement: HTMLElement | null, event: KeyboardEven
 
         if (document.activeElement && document.activeElement.isSameNode(parentElement)) {
             event.preventDefault();
-            (firstFocusableElement as HTMLElement).focus();
+            (lastFocusableElement as HTMLElement).focus();
             return;
         }
 
