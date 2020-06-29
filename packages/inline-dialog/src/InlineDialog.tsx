@@ -1,0 +1,257 @@
+import React, {useState, useRef, useEffect} from 'react';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {usePrevious} from '@cm-utils/use-previous';
+import classNames from 'classnames';
+import {focusTrap} from './focusTrap';
+import './InlineDialog.scss';
+
+interface ViewportSafety {
+    bottom?: number;
+    top?: number;
+    right?: number;
+    left?: number;
+    height?: number;
+    width?: number;
+    availableSpaceTop?: number;
+    availableSpaceBottom?: number;
+    viewportWidth?: number;
+    viewportHeight?: number;
+}
+
+interface InlineDialogProps {
+    /**
+     * Provided class name to the trigger button
+     */
+    triggerClassName?: string;
+    /**
+     * Provided active class name
+     */
+    triggerActiveClassName?: string;
+    /**
+     * Button to supply to the Inline dialog
+     */
+    triggerButtonSlot: React.ReactNode;
+    /**
+     * Content to put in the box
+     */
+    contentSlot: React.ReactNode;
+    /**
+     * Callback for when the trigger button is clicked.
+     */
+    onTriggerClick?: (openState?: boolean) => void;
+    /**
+     * Call back for when clicked outside
+     */
+    onClose: (openState?: boolean) => void;
+    /**
+     * Keyboard controls for when the dialog is focused
+     */
+    onKeyDown?: (event?: React.KeyboardEvent) => void;
+    /**
+     * If this is set, the dialog's state is externally closed. Good for advanced cases
+     */
+    isDialogControlledOpen?: boolean;
+    /**
+     * Setting to receive clicks on the dialog and set the dialog to closed
+     */
+    enableCloseOnDialogClick?: boolean;
+    /**
+     * Id for qa hook and necessary to make unique for click outside to work
+     */
+    id: string;
+    /**
+     * Ref to handle things like focus for the button
+     */
+    triggerRef?: string;
+    /**
+     * Ref to handle things like size of the dialog for viewport detection
+     */
+    dialogRef?: string;
+    /**
+     * Offset to manually control where the dialog sits
+     */
+    offset?: {
+        top?: string;
+        left?: string;
+        bottom?: string;
+        right?: string;
+    };
+    /**
+     * Additional dependency to run the viewport check on changes for dynamic data inside the dialog
+     */
+    checkViewportOnPropChange: any;
+    /**
+     * Callback to report available space and viewport data when the dialog opens
+     */
+    onOpenViewportCheck?: (viewportSafety: ViewportSafety) => void;
+}
+const InlineDialog = ({
+    triggerClassName = '',
+    triggerActiveClassName = '',
+    isDialogControlledOpen,
+    triggerButtonSlot,
+    contentSlot,
+    triggerRef,
+    dialogRef,
+    offset = {},
+    enableCloseOnDialogClick = false,
+    onClose = () => {},
+    onTriggerClick = () => {},
+    onKeyDown = () => {},
+    id,
+    onOpenViewportCheck = () => {},
+    checkViewportOnPropChange,
+}: InlineDialogProps) => {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+    const prevDialogOpen = usePrevious(isDialogOpen);
+    const inlineDialogRef = useRef();
+    const innerDialogRef = useRef();
+
+    const setFocusToDialog = () => {
+        const dialogElement = innerDialogRef.current;
+
+        if (dialogElement) {
+            (dialogElement as HTMLElement).focus();
+        }
+    };
+
+    const getViewportDetails = () => {
+        const dialogElement = innerDialogRef!.current as HTMLElement;
+
+        const boundingClientRect = dialogElement.getBoundingClientRect();
+
+        const {height, top, bottom, right, left, width} = boundingClientRect;
+
+        const availableSpaceTop = top - height;
+
+        const viewportBottom = window.innerHeight;
+
+        const viewportRight = window.innerWidth;
+
+        const availableSpaceBottom = viewportBottom - bottom;
+
+        const viewportDetails = {
+            height,
+            width,
+            top,
+            bottom,
+            right, // how far is the right most part of it from the left
+            left, // how far is the left most part of it from the left
+            availableSpaceTop,
+            availableSpaceBottom,
+            viewportWidth: viewportRight,
+            viewportHeight: viewportBottom,
+        };
+
+        return viewportDetails;
+    };
+
+    useEffect(() => {
+        if (isDialogControlledOpen !== undefined) {
+            setDialogOpen(isDialogControlledOpen);
+        }
+        // any time this changes, make sure our dialog open matches
+    }, [isDialogControlledOpen]);
+
+    useEffect(() => {
+        if (prevDialogOpen === false) {
+            setFocusToDialog();
+
+            const viewportDetails = getViewportDetails();
+
+            onOpenViewportCheck(viewportDetails);
+        }
+    }, [isDialogOpen]);
+
+    useEffect(() => {
+        if (checkViewportOnPropChange) {
+            const viewportDetails = getViewportDetails();
+
+            onOpenViewportCheck(viewportDetails);
+        }
+    }, [checkViewportOnPropChange]);
+
+    const returnFocusToButton = () => {
+        const dialogButton = (inlineDialogRef.current as HTMLElement).querySelector('button');
+
+        if (dialogButton) {
+            dialogButton.focus();
+        }
+    };
+
+    const handleOnClose = () => {
+        setDialogOpen(false);
+        onClose();
+    };
+
+    const {top, left, bottom, right} = offset;
+
+    const isDialogControlled = isDialogControlledOpen !== undefined;
+
+    return (
+        <div className="c-inline-dialog" ref={inlineDialogRef}>
+            <React.Fragment>
+                {React.cloneElement(triggerButtonSlot as React.ReactElement, {
+                    onClick: () => {
+                        onTriggerClick(!isDialogOpen);
+                        setDialogOpen(!isDialogOpen);
+                    },
+                    onKeyDown: (event) => {
+                        if (event.key === 'Escape') {
+                            handleOnClose();
+                        }
+                    },
+                    id: `inline-dialog-trigger-button-${id}`,
+                    ref: triggerRef,
+                    className: classNames({
+                        [`${triggerClassName}`]: triggerClassName,
+                        [`${triggerActiveClassName}`]: triggerActiveClassName && isDialogOpen,
+                    }),
+                    type: 'button',
+                })}
+            </React.Fragment>
+            {(isDialogControlled && isDialogControlledOpen) ||
+            (isDialogOpen && isDialogControlledOpen === undefined) ? (
+                <div ref={dialogRef}>
+                    <ReactClickOutside
+                        excludeIds={[`inline-dialog-box-${id}`, `inline-dialog-trigger-button-${id}`]}
+                        id={`inline-dialog-box-${id}`}
+                        callback={() => {
+                            handleOnClose();
+                        }}>
+                        <div
+                            onKeyDown={(event) => {
+                                if (event.key === 'Escape') {
+                                    handleOnClose();
+                                    returnFocusToButton();
+                                }
+
+                                focusTrap(innerDialogRef.current, event);
+
+                                onKeyDown(event);
+                            }}
+                            onClick={() => {
+                                if (enableCloseOnDialogClick) {
+                                    handleOnClose();
+                                    returnFocusToButton();
+                                }
+                            }}
+                            style={{
+                                top,
+                                bottom,
+                                left,
+                                right,
+                            }}
+                            tabIndex={0}
+                            className="c-inline-dialog__box"
+                            ref={innerDialogRef}>
+                            {contentSlot}
+                        </div>
+                    </ReactClickOutside>
+                </div>
+            ) : null}
+        </div>
+    );
+};
+
+export {InlineDialog};

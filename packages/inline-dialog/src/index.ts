@@ -1,0 +1,1 @@
+export { InlineDialog } from './InlineDialog';

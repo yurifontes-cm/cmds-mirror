@@ -1,0 +1,20 @@
+@import '@cmds/css-internal/index.scss';
+
+.c-inline-dialog {
+    display: inline-block;
+    position: relative;
+}
+
+.c-inline-dialog__box {
+    animation: cmds-slightfade 0.2s forwards;
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-grey-300;
+    border-radius: 0.375rem;
+    box-shadow: 0 2px 4px 0 rgba(67, 77, 93, 0.2);
+    color: $cmds-g-color-grey-900;
+    font-size: $cmds-g-font-size;
+    min-width: 15.9375rem;
+    position: absolute;
+    width: 100%;
+    z-index: $cmds-g-layer-popover;
+}
