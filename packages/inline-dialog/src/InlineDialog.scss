@@ -1,11 +1,11 @@
 @import '@cmds/css-internal/index.scss';
 
-.c-inline-dialog {
+.cmds-inline-dialog {
     display: inline-block;
     position: relative;
 }
 
-.c-inline-dialog__box {
+.cmds-inline-dialog__box {
     animation: cmds-slightfade 0.2s forwards;
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-grey-300;

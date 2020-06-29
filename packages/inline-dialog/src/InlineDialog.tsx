@@ -194,7 +194,7 @@ const InlineDialog = ({
     const isDialogControlled = isDialogControlledOpen !== undefined;
 
     return (
-        <div className="c-inline-dialog" ref={inlineDialogRef}>
+        <div className="cmds-inline-dialog" ref={inlineDialogRef}>
             <React.Fragment>
                 {React.cloneElement(triggerButtonSlot as React.ReactElement, {
                     onClick: () => {
@@ -206,7 +206,7 @@ const InlineDialog = ({
                             handleOnClose();
                         }
                     },
-                    id: `inline-dialog-trigger-button-${id}`,
+                    id: `cmds-inline-dialog-trigger-button-${id}`,
                     ref: triggerRef,
                     className: classNames({
                         [`${triggerClassName}`]: triggerClassName,
@@ -219,8 +219,8 @@ const InlineDialog = ({
             (isDialogOpen && isDialogControlledOpen === undefined) ? (
                 <div ref={dialogRef}>
                     <ReactClickOutside
-                        excludeIds={[`inline-dialog-box-${id}`, `inline-dialog-trigger-button-${id}`]}
-                        id={`inline-dialog-box-${id}`}
+                        excludeIds={[`cmds-inline-dialog-box-${id}`, `cmds-inline-dialog-trigger-button-${id}`]}
+                        id={`cmds-inline-dialog-box-${id}`}
                         callback={() => {
                             handleOnClose();
                         }}>
@@ -248,7 +248,7 @@ const InlineDialog = ({
                                 right,
                             }}
                             tabIndex={0}
-                            className="c-inline-dialog__box"
+                            className="cmds-inline-dialog__box"
                             ref={innerDialogRef}>
                             {contentSlot}
                         </div>
