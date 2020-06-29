@@ -1,7 +1,7 @@
 {
     "name": "@cmds/inline-dialog",
     "version": "0.1.0",
-    "description": "",
+    "description": "A component for popover style behaviour which includes keyboard and focus behaviour",
     "main": "dist",
     "module": "dist/esm/index.js",
     "typings": "dist/index.d.ts",
@@ -20,11 +20,11 @@
     "files": [
         "dist"
     ],
-    "cmds:status": "stable",
-    "category": "structure",
+    "cmds:status": "experimental",
+    "category": "overlays",
     "cmds:component": "inline-dialog",
     "cmds:menuname": "InlineDialog",
-    "cmds:shortdesc": "A short description goes here",
+    "cmds:shortdesc": "A component for popover style behaviour",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
