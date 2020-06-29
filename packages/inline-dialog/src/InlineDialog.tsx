@@ -104,8 +104,8 @@ const InlineDialog = ({
 }: InlineDialogProps) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const prevDialogOpen = usePrevious(isDialogOpen);
-    const inlineDialogRef = useRef();
-    const innerDialogRef = useRef();
+    const inlineDialogRef = useRef(null);
+    const innerDialogRef = useRef(null);
 
     const setFocusToDialog = () => {
         const dialogElement = innerDialogRef.current;
@@ -116,9 +116,13 @@ const InlineDialog = ({
     };
 
     const getViewportDetails = () => {
-        const dialogElement = innerDialogRef!.current as HTMLElement;
+        const dialogElement = innerDialogRef.current;
 
-        const boundingClientRect = dialogElement.getBoundingClientRect();
+        if (!dialogElement) {
+            return {};
+        }
+
+        const boundingClientRect = (dialogElement as HTMLElement).getBoundingClientRect();
 
         const {height, top, bottom, right, left, width} = boundingClientRect;
 
@@ -172,10 +176,11 @@ const InlineDialog = ({
     }, [checkViewportOnPropChange]);
 
     const returnFocusToButton = () => {
-        const dialogButton = (inlineDialogRef.current as HTMLElement).querySelector('button');
+        const buttonRef = inlineDialogRef.current;
+        const dialogButton = buttonRef && (buttonRef as HTMLElement).querySelector('button');
 
         if (dialogButton) {
-            dialogButton.focus();
+            (dialogButton as HTMLElement).focus();
         }
     };
 
@@ -196,7 +201,7 @@ const InlineDialog = ({
                         onTriggerClick(!isDialogOpen);
                         setDialogOpen(!isDialogOpen);
                     },
-                    onKeyDown: (event) => {
+                    onKeyDown: (event: KeyboardEvent) => {
                         if (event.key === 'Escape') {
                             handleOnClose();
                         }
@@ -220,7 +225,7 @@ const InlineDialog = ({
                             handleOnClose();
                         }}>
                         <div
-                            onKeyDown={(event) => {
+                            onKeyDown={(event: React.KeyboardEvent) => {
                                 if (event.key === 'Escape') {
                                     handleOnClose();
                                     returnFocusToButton();

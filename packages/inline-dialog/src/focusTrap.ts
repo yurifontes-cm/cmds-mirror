@@ -1,7 +1,7 @@
 import {getFocusableElements} from '@cm-utils/dom-focus';
 
-export const focusTrap = (parentElement: HTMLElement, event: KeyboardEvent) => {
-    if (event.key === 'Tab' && event.shiftKey) {
+export const focusTrap = (parentElement: HTMLElement | null, event: KeyboardEvent | React.KeyboardEvent) => {
+    if (event.key === 'Tab' && event.shiftKey && parentElement) {
         const focusableElements = getFocusableElements(parentElement);
         const [firstFocusableElement] = focusableElements;
 
@@ -22,7 +22,7 @@ export const focusTrap = (parentElement: HTMLElement, event: KeyboardEvent) => {
         }
     }
 
-    if (event.key === 'Tab' && !event.shiftKey) {
+    if (event.key === 'Tab' && !event.shiftKey && parentElement) {
         const focusableElements = getFocusableElements(parentElement);
 
         const [lastFocusableElement] = focusableElements.slice(-1);
