@@ -1,1 +1,1 @@
-export { InlineDialog } from './InlineDialog';
+export {InlineDialog} from './InlineDialog';
