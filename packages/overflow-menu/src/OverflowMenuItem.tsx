@@ -26,6 +26,10 @@ interface Props {
      */
     iconSlot?: React.ReactNode;
     /**
+     * Signals if the link (`href`) should open in a new tab/window.
+     */
+    isLinkNewWindow?: boolean;
+    /**
      * Used to generate qa-hook (passed by the parent component)
      */
     parentId?: string;
@@ -64,7 +68,7 @@ class OverflowMenuItem extends PureComponent<Props> {
     };
 
     render = () => {
-        const {children, hasDivider, href, iconSlot, isDestructiveAction, onClick, parentId, id} = this.props;
+        const {children, hasDivider, href, iconSlot, isDestructiveAction, isLinkNewWindow, onClick, parentId, id} = this.props;
 
         const Tag = onClick ? 'button' : 'a';
 
@@ -73,12 +77,15 @@ class OverflowMenuItem extends PureComponent<Props> {
             'is-destructive': isDestructiveAction,
         });
 
+        const isValidLink = href && href !== '#';
+
         return (
             <li className={classList} role="none">
                 <HotKeys keyMap={{ENTER: ['Enter']}} handlers={{ENTER: this.handleEnter}}>
                     <Tag
                         className={`cmds-overflow-menu__item-inner qa-${parentId}-item-${id}`}
-                        href={href && href !== '#' ? href : undefined}
+                        href={isValidLink ? href : undefined}
+                        target={(isValidLink && isLinkNewWindow) ? '_blank' : '_self'}
                         onClick={this.handleClick}
                         onKeyUp={(event: any) => {
                             event.preventDefault();

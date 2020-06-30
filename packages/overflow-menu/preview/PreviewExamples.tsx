@@ -201,6 +201,22 @@ const examples = [
         ),
     },
     {
+        name: 'Links in new window',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu id="campaigns">
+                    <OverflowMenuItem href="https://cmds.campmon.com/" isLinkNewWindow={true}>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem href="https://cmds.campmon.com/" isLinkNewWindow={true}>
+                        Run a design and spam test
+                    </OverflowMenuItem>
+                    <OverflowMenuItem href="https://cmds.campmon.com/" isLinkNewWindow={true}>
+                        Delete
+                    </OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        ),
+    },
+    {
         name: 'With offsets',
         component: () => (
             <div style={{display: 'flex', padding: '5rem 10rem'}}>
