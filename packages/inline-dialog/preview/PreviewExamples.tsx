@@ -138,6 +138,73 @@ const PropsControlledViewportTest = () => {
     )
 }
 
+const BasicToggleButton = React.forwardRef((props, ref: any) => (
+    <button
+        ref={ref}
+        {...props}
+        style={{
+                    padding: '2px 8px',
+                    border: '1px solid #ddd',
+                }}>Toggle dialog</button>
+));
+
+const UncontrolledDialog = () => {
+
+    return (
+        <div>
+           <InlineDialog
+               id="uncontrolled"
+               triggerActiveClassName="is-active"
+               triggerClassName="c-test-dialog-button"
+               onTriggerClick={(openState) => {
+                   console.log('open time: ', openState);
+               }}
+               triggerButtonSlot={
+                <BasicToggleButton />
+               }
+               offset={{
+                   top: '38px',
+               }}
+               contentSlot={
+               <div style={{padding: '2rem'}}>
+                  Hokay
+               </div>
+            }
+           />
+        </div>
+    )
+}
+
+
+const UncontrolledDialogAutoCloseOnClick = () => {
+
+    return (
+        <div>
+           <InlineDialog
+               id="uncontrolled"
+               triggerActiveClassName="is-active"
+               triggerClassName="c-test-dialog-button"
+               onTriggerClick={(openState) => {
+                   console.log('open time: ', openState);
+               }}
+               enableCloseOnDialogClick={true}
+               triggerButtonSlot={
+                <BasicToggleButton />
+               }
+               offset={{
+                   top: '38px',
+               }}
+               contentSlot={
+               <div style={{padding: '2rem'}}>
+                  Click anywhere
+               </div>
+            }
+           />
+        </div>
+    )
+}
+
+
 const examples = [
     {
         name: 'Default',
@@ -157,12 +224,12 @@ const examples = [
      {
         name: 'Default',
         category: 'Uncontrolled',
-        component: MyWorkingComponent,
+        component: UncontrolledDialog,
     },
     {
         name: 'Close on click',
         category: 'Uncontrolled',
-        component: MyWorkingComponent,
+        component: UncontrolledDialogAutoCloseOnClick,
     },
 ];
 

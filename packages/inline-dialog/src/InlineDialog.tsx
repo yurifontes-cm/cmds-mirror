@@ -24,15 +24,15 @@ interface InlineDialogProps {
      */
     autofocus?: boolean;
     /**
-     * Provided class name to the trigger button
+     * Provided class name to the trigger button. For uncontrolled.
      */
     triggerClassName?: string;
     /**
-     * Provided active class name
+     * Provided active class name. For uncontrolled.
      */
     triggerActiveClassName?: string;
     /**
-     * Button to supply to the Inline dialog
+     * Button to supply to the Inline dialog. If this is a component, requires `forwardRef`
      */
     triggerButtonSlot: React.ReactNode;
     /**
@@ -40,23 +40,23 @@ interface InlineDialogProps {
      */
     contentSlot: React.ReactNode;
     /**
-     * Callback for when the trigger button is clicked.
+     * Callback for when the trigger button is clicked, for controlled.
      */
     onTriggerClick?: (openState?: boolean) => void;
     /**
-     * Call back for when clicked outside
+     * Call back for when clicked outside, for controlled.
      */
-    onClose: (openState?: boolean) => void;
+    onClose?: (openState?: boolean) => void;
     /**
      * Keyboard controls for when the dialog is focused
      */
     onKeyDown?: (event?: React.KeyboardEvent) => void;
     /**
-     * If this is set, the dialog's state is externally closed. Good for advanced cases
+     * If this is set, the dialog's state is externally closed. For controlled.
      */
     isDialogControlledOpen?: boolean;
     /**
-     * Setting to receive clicks on the dialog and set the dialog to closed
+     * Setting to receive clicks on the dialog and set the dialog to closed. For uncontrolled.
      */
     enableCloseOnDialogClick?: boolean;
     /**
