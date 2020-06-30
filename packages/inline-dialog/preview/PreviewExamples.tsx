@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {InlineDialog} from '../src/InlineDialog';
+import {InlineDialog, ViewportData} from '../src/InlineDialog';
 
 const MyWorkingComponent = () => <div>This definitely works</div>;
 
@@ -81,6 +81,63 @@ const PropsControlledInlineDialogWithFocusableElements = () => {
     )
 }
 
+const PropsControlledViewportTest = () => {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+    const [dialogOffset, setDialogOffset] = useState({
+        top: '38px',
+        bottom: 'auto',
+    });
+
+    const viewportCheck = (viewportData: ViewportData) => {
+        const {availableSpaceBottom} = viewportData;
+
+        if (availableSpaceBottom < 0) {
+            setDialogOffset({
+                bottom: '38px',
+                top: 'auto',
+            });
+        }
+    }
+
+    return (
+        <div style={{paddingTop: '80vh'}}>
+            <div>
+            <InlineDialog
+                onTriggerClick={(openState) => {
+                    setDialogOpen(openState)
+                }}
+                onClose={() => {
+                    setDialogOpen(false);
+                }}
+                isDialogControlledOpen={isDialogOpen}
+                id="props-controlled"
+                onOpenViewportCheck={viewportCheck}
+                triggerButtonSlot={
+                    <button
+                        style={{
+                        padding: '2px 8px',
+                        border: '1px solid #ddd',
+                        background: isDialogOpen ? '#ddd' : '#fff',
+                    }}>Toggle dialog</button>
+                }
+                offset={dialogOffset}
+                contentSlot={
+                <div style={{padding: '2rem'}}>
+                        Hokay
+                    <input type="text" />
+
+                    <button
+                        onClick={() => {
+                        setDialogOpen(false);
+                        }} type="button">Close</button>
+                </div>
+                }
+            />
+            </div>
+        </div>
+    )
+}
+
 const examples = [
     {
         name: 'Default',
@@ -95,12 +152,7 @@ const examples = [
     {
         name: 'Default',
         category: 'Viewport detection',
-        component: MyWorkingComponent,
-    },
-    {
-        name: 'Dependent on prop change',
-        category: 'Viewport detection',
-        component: MyWorkingComponent,
+        component: PropsControlledViewportTest,
     },
      {
         name: 'Default',

@@ -114,14 +114,18 @@ const InlineDialog = ({
 }: InlineDialogProps) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const prevDialogOpen = usePrevious(isDialogOpen);
-    const inlineDialogRef = useRef(null);
-    const innerDialogRef = useRef(null);
+    const inlineDialogRef = useRef<HTMLDivElement>(null!);
+    const innerDialogRef = useRef<HTMLDivElement>(null!);
 
     const setFocusToDialog = () => {
         const dialogElement = innerDialogRef.current;
 
         if (dialogElement && autofocus) {
-            (dialogElement as HTMLElement).focus();
+            // this is to manage the jump when it focuses
+            // yeah i hate this too
+            window.setTimeout(() => {
+                dialogElement.focus();
+            }, 0);
         }
     };
 
@@ -132,7 +136,7 @@ const InlineDialog = ({
             return {};
         }
 
-        const boundingClientRect = (dialogElement as HTMLElement).getBoundingClientRect();
+        const boundingClientRect = dialogElement.getBoundingClientRect();
 
         const {height, top, bottom, right, left, width} = boundingClientRect;
 
@@ -187,10 +191,10 @@ const InlineDialog = ({
 
     const returnFocusToButton = () => {
         const buttonRef = inlineDialogRef.current;
-        const dialogButton = buttonRef && (buttonRef as HTMLElement).querySelector('button');
+        const dialogButton = buttonRef && buttonRef.querySelector('button');
 
         if (dialogButton) {
-            (dialogButton as HTMLElement).focus();
+            dialogButton.focus();
         }
     };
 
