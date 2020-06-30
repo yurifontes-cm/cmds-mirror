@@ -1,13 +1,8 @@
 
 import React, {useState} from 'react';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import {InlineDialog} from './index';
-
-// it should open the modal when you click on it
-// it should close the modal when you hit escape and you have the modal focused
-// tab/shift tab shouldn't let you leave the modal
-// clicking the button when its open, should close it
-
-
 
 const PropsControlledInlineDialogWithFocusableElements = ({
     onTriggerClick = () => {},
@@ -49,7 +44,9 @@ const PropsControlledInlineDialogWithFocusableElements = ({
                <div className="qa-content" style={{padding: '2rem'}}>
                   Hokay
 
-                  <input type="text" />
+                  <input type="text" className="qa-dialog-input" />
+
+                  <input type="text" className="qa-dialog-input-two" />
 
                   <button type="button" className="qa-close-button">Close me</button>
                </div>
@@ -64,6 +61,109 @@ describe('InlineDialog', () => {
 
 
     it('should work', () => {
-        expect(true).toBe(true);
-    })
+        const {container} = render(<PropsControlledInlineDialogWithFocusableElements />);
+
+        expect(container).toBeTruthy();
+    });
+
+    it('should open the dialog when the trigger is clicked' , () => {
+
+        const {container} = render(<PropsControlledInlineDialogWithFocusableElements />);
+
+        expect(container.querySelector('.qa-content')).toBeFalsy();
+
+        fireEvent.click(container.querySelector('.qa-trigger-button'));
+
+        expect(container.querySelector('.qa-content')).toBeTruthy();
+
+    });
+
+    it('should open the dialog when the trigger is clicked' , () => {
+
+        const {container} = render(<PropsControlledInlineDialogWithFocusableElements />);
+
+        expect(container.querySelector('.qa-content')).toBeFalsy();
+
+        fireEvent.click(container.querySelector('.qa-trigger-button'));
+
+        expect(container.querySelector('.qa-content')).toBeTruthy();
+
+    });
+
+    it('should close when you click the button while the dialog is open', () => {
+
+        const {container} = render(
+        <div><PropsControlledInlineDialogWithFocusableElements /></div>);
+
+        expect(container.querySelector('.qa-content')).toBeFalsy();
+
+        fireEvent.click(container.querySelector('.qa-trigger-button'));
+
+        expect(container.querySelector('.qa-content')).toBeTruthy();
+
+        fireEvent.click(container.querySelector('.qa-trigger-button'));
+
+        expect(container.querySelector('.qa-content')).toBeFalsy();
+
+    });
+
+    it('should close when you hit escape and the dialog is focused while the dialog is open', () => {
+
+        const {container} = render(
+        <div>
+            <button type="button" className="qa-outside">outside</button>
+            <PropsControlledInlineDialogWithFocusableElements />
+        </div>);
+
+        expect(container.querySelector('.qa-content')).toBeFalsy();
+
+        fireEvent.click(container.querySelector('.qa-trigger-button'));
+
+        expect(container.querySelector('.qa-content')).toBeTruthy();
+
+        fireEvent.keyDown(container.querySelector('.qa-content'), {key: 'Escape', code: 'Escape'});
+
+        expect(container.querySelector('.qa-content')).toBeFalsy();
+
+
+    });
+
+    it('should fire callbacks when different events happen', () => {
+
+        const triggerMock = jest.fn();
+        const closeMock = jest.fn();
+         const {container} = render(
+        <div>
+            <button type="button" className="qa-outside">outside</button>
+            <PropsControlledInlineDialogWithFocusableElements onClose={closeMock} onTriggerClick={triggerMock} />
+        </div>);
+
+        fireEvent.click(container.querySelector('.qa-trigger-button'));
+
+        expect(triggerMock).toHaveBeenCalled();
+
+        fireEvent.keyDown(container.querySelector('.qa-trigger-button'), {key: 'Escape', code: 'Escape'});
+
+        expect(closeMock).toHaveBeenCalled();
+    });
+
+    it('should close the modal when you click outside the modal', () => {
+        const triggerMock = jest.fn();
+        const closeMock = jest.fn();
+         const {container} = render(
+        <div>
+            <button type="button" className="qa-outside">outside</button>
+            <PropsControlledInlineDialogWithFocusableElements onClose={closeMock} onTriggerClick={triggerMock} />
+        </div>);
+
+        fireEvent.click(container.querySelector('.qa-trigger-button'));
+
+        expect(triggerMock).toHaveBeenCalled();
+
+        fireEvent.mouseDown(container.querySelector('.qa-outside'));
+
+        expect(closeMock).toHaveBeenCalled();
+    });
+
+
 });

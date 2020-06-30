@@ -1,8 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {InlineDialog, ViewportData} from '../src/InlineDialog';
 
-const MyWorkingComponent = () => <div>This definitely works</div>;
-
 const PropsControlledInlineDialogWithoutFocusableElements = () => {
 
     const [isDialogOpen, setDialogOpen] = useState(false);
