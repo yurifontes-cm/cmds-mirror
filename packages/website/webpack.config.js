@@ -169,7 +169,7 @@ module.exports = function(env = 'dev') {
                     use: 'raw-loader',
                 },
                 {
-                    loader: 'url-loader?limit=2097152', // 2MB file limit
+                    loader: 'file-loader?limit=1024152', // 2MB file limit
                     test: /\.(gif|png|jpg)$/,
                 },
                 {
