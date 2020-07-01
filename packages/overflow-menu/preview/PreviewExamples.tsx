@@ -67,7 +67,13 @@ const examples = [
         category: 'Trigger',
         component: () => (
             <div style={{padding: '0 15rem'}}>
-                <OverflowMenu buttonSlot={<button><SearchIcon /></button>} id="yup">
+                <OverflowMenu
+                    buttonSlot={
+                        <button>
+                            <SearchIcon />
+                        </button>
+                    }
+                    id="yup">
                     <OverflowMenuItem>Duplicate</OverflowMenuItem>
                     <OverflowMenuItem>Move</OverflowMenuItem>
                     <OverflowMenuItem>Click me</OverflowMenuItem>
@@ -494,6 +500,20 @@ const examples = [
                     <OverflowMenuItem hasDivider={true}>Duplicate</OverflowMenuItem>
                     <OverflowMenuItem>Move</OverflowMenuItem>
                     <OverflowMenuItem hasDivider={true}>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        ),
+    },
+    {
+        name: 'Default',
+        category: 'Accessibility',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu menuTitle="Campaigns" id="yup">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
                     <OverflowMenuItem>Delete</OverflowMenuItem>
                 </OverflowMenu>
             </div>
