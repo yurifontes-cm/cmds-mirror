@@ -1,0 +1,29 @@
+
+@import '@cmds/css-global/dist/cmds.css';
+@import '@cmds/icon/dist/component.css';
+@import '@cmds/button/dist/component.css';
+@import '@cmds/spacing/dist/component.css';
+@import '@cmds/banner/dist/component.css';
+@import '@cmds/steps/dist/component.css';
+@import '@cmds/close-button/dist/component.css';
+
+
+.c-list {
+    list-style: disc;
+    margin: rem(8) 0 rem(16) rem(32);
+}
+
+.c-list li {
+    list-style: initial;
+}
+
+.c-list li + li {
+    margin-top: rem(4);
+}
+
+code {
+    background-color: #ececec;
+    border-radius: 0.25rem;
+    color: dodgerblue;
+    padding: 0.2em 0.5em;
+}

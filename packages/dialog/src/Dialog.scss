@@ -1,0 +1,155 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-dialog {
+    background-color: $cmds-dialog-overlay-background-color;
+    bottom: 0;
+    box-sizing: border-box;
+    left: 0;
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: $cmds-dialog-overlay-zindex-layer;
+}
+
+.cmds-dialog__position {
+    align-items: center;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    overflow: hidden;
+    padding: rem($cmds-g-space-large);
+}
+
+.cmds-dialog__inner-wrapper {
+    align-items: stretch;
+    animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    background-color: $cmds-dialog-inner-wrapper-background-color;
+    border: rem(1) solid $cmds-dialog-inner-wrapper-border-color;
+    border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-height: 100%;
+    overflow-y: auto;
+    position: relative;
+    z-index: $cmds-dialog-inner-wrapper-zindex-layer;
+}
+
+.cmds-dialog__action + .cmds-dialog__action {
+    margin-left: rem($cmds-dialog-action-between-spacing);
+}
+
+.cmds-dialog__header {
+    padding: 0 rem($cmds-dialog-horizontal-spacing);
+    padding-top: rem($cmds-dialog-vertical-spacing);
+}
+
+.cmds-dialog__footer {
+    padding: 0 rem($cmds-dialog-horizontal-spacing);
+    padding-bottom: rem($cmds-dialog-vertical-spacing);
+}
+
+.cmds-dialog__close {
+    right: rem($cmds-dialog-close-button-right-position);
+    top: rem($cmds-dialog-close-button-top-position);
+}
+
+/**
+ * CMDS Button override.
+ */
+
+.cmds-dialog__footer .cmds-button--link {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    text-decoration: underline;
+
+    &:hover,
+    &:focus {
+        text-decoration: none;
+    }
+}
+
+/**
+ * Appearance: Takeover
+ */
+
+.cmds-dialog.cmds-dialog--appearance-takeover {
+    background: $cmds-dialog-takeover-background-color;
+}
+
+.cmds-dialog.cmds-dialog--appearance-takeover .cmds-dialog__inner-wrapper {
+    animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    border: 0;
+}
+
+/**
+ * Modal with dividers.
+ *
+ * 1. Max height calculated based on viewport height minus spacing around dialog.
+ *    If the content exceeds this, it will scroll automatically.
+ *    Responsive to window changing size.
+ */
+
+.cmds-dialog.cmds-dialog--has-dividers {
+    .cmds-dialog__inner {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - 128px); // [1]
+    }
+
+    .cmds-dialog__header {
+        padding-bottom: rem($cmds-dialog-vertical-spacing);
+    }
+
+    .cmds-dialog__footer {
+        padding-top: rem($cmds-dialog-vertical-spacing);
+    }
+
+    .cmds-dialog__header + .cmds-dialog__content,
+    .cmds-dialog__content + .cmds-dialog__footer {
+        border-top: 1px solid $cmds-dialog-border-color;
+    }
+
+    .cmds-dialog__content {
+        flex-grow: 1;
+        overflow-y: auto;
+    }
+}
+
+/**
+ * Modal with height full screen.
+ *
+ * 1. Height calculated based on viewport height minus spacing around dialog.
+ *    This height will remain the same (based on vh) even if content does not fill the space.
+ *    Responsive to window changing size.
+ */
+
+.cmds-dialog.cmds-dialog--full-screen-height {
+    .cmds-dialog__inner {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 128px); // [1]
+        max-height: none;
+    }
+
+    .cmds-dialog__content {
+        flex-grow: 1;
+    }
+}
+
+/**
+ * Modal keyframe animations.
+ */
+
+@keyframes modal-fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
