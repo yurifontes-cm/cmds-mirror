@@ -293,7 +293,8 @@
         top: initial;
     }
 
-    .cmds-choice-input { // [1]
+    .cmds-choice-input {
+        // [1]
         opacity: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
@@ -306,7 +307,8 @@
 }
 
 .cmds-card.is-selectable {
-    @supports (-webkit-appearance: none) { // [2]
+    @supports (-webkit-appearance: none) {
+        // [2]
         & > .cmds-choice--none .cmds-choice-input,
         &.is-selected > .cmds-choice--none .cmds-choice-input,
         &:hover > .cmds-choice--none .cmds-choice-input,
@@ -341,7 +343,8 @@
         opacity: 1;
     }
 
-    @supports (-webkit-appearance: none) { // [3]
+    @supports (-webkit-appearance: none) {
+        // [3]
         .cmds-choice-input {
             opacity: 0;
         }
