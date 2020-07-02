@@ -1,3 +1,6 @@
+### 8.0.1 (3 Jul 2020)
+* Fix: localdev proxy version of the Agency header to be able to render the logo
+
 ### 8.0.0 (22 Jun 2020)
 * Change: Bring the `GettingStarted` request logic into the CmHeader `Indicator` component.
 

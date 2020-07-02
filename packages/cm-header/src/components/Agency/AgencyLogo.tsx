@@ -14,7 +14,7 @@ const AgencyLogo = ({logoUrl, siteName}: AgencyLogoProps) => {
     const isLocal = port !== '';
 
     const nonCreatesendBaseUrl = isLocal
-        ? 'https://img.deploycreatesend.com'
+        ? ''
         : origin;
 
     const baseUrl = isCreateSend
