@@ -308,6 +308,34 @@ const examples = [
         ),
     },
     {
+        name: 'Input added with connectRight',
+        category: 'connectRight',
+        component: () => (
+            <div>
+                <Input
+                    id="input-connectright"
+                    label="Your alias"
+                    required={true}
+                    connectRight={<Input id="yep" label="somelabel" hideLabel={true} />}
+                />
+            </div>
+        ),
+    },
+    {
+        name: 'Input added with connectRight and a div',
+        category: 'connectRight',
+        component: () => (
+            <div>
+                <Input
+                    id="input-connectright"
+                    label="Your alias"
+                    required={true}
+                    connectRight={<div><Input id="yep" label="somelabel" hideLabel={true} /></div>}
+                />
+            </div>
+        ),
+    },
+    {
         name: 'Button added with connectRight',
         category: 'connectRight',
         component: () => (

@@ -92,8 +92,12 @@
     display: flex;
 }
 
-.cmds-select__connect-right-inner {
+.cmds-input__connect-right-inner {
     flex-grow: 1;
+}
+
+.cmds-input__connect-right-inner + * {
+    margin-left: rem($cmds-input-connect-right-spacing);
 }
 
 /*
@@ -112,11 +116,6 @@
 .cmds-input__connect-right > .cmds-button {
     align-self: flex-start;
     height: rem($cmds-g-input-min-height); // this could potentially be removed if it’s baked into the button
-    margin-left: rem($cmds-input-connect-right-spacing);
-}
-
-.cmds-input__connect-right > .cmds-select {
-    margin-left: rem($cmds-input-connect-right-spacing);
 }
 
 /**

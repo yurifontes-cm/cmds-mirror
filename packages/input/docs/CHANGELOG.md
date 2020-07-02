@@ -1,3 +1,6 @@
+#### 11.1.3 (2 Jul 2020)
+- Fix: Issue where connectRight spacing was lost.
+
 #### 11.1.2 (26 Jun 2020)
 - Remove: dependency on @cmds/form-hint
 
