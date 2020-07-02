@@ -15,6 +15,7 @@
         "preview": "cd ../.. && npm run preview @cmds/dialog react",
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "vars": "node -r esm ../../scripts/createvariables.js",
+        "revars": "node -r esm ../../scripts/createjsvariables.js",
         "start": "npm run preview"
     },
     "files": ["dist"],
