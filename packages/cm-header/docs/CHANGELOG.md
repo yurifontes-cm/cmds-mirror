@@ -1,3 +1,6 @@
+### 8.0.2 (3 Jul 2020)
+* Fix: properly cater for localcreatesend.com for logo by returning origin as baseurl
+
 ### 8.0.1 (3 Jul 2020)
 * Fix: localdev proxy version of the Agency header to be able to render the logo
 
