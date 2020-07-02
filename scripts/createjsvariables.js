@@ -37,7 +37,19 @@ console.log('inputConverted: ', inputConverted);
 
 const createJSVariableFile = () => {
 
-    const preparedFile = `const variables = ${JSON.stringify(inputConverted, null, '\t')};
+    const preparedFile = `
+const categories = {
+	color: 'Color',
+	type: 'Typography',
+	size: 'Size',
+	spacing: 'Spacing',
+	border: 'Border',
+	shadow: 'Shadow',
+	layer: 'Layers',
+	motion: 'Motion',
+}
+    
+const variables = ${JSON.stringify(inputConverted, null, '\t')};
     
 export {variables};`;
     fs.writeFileSync(variableOutputPath, preparedFile);
