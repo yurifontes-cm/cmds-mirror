@@ -135,7 +135,7 @@ class Dialog extends PureComponent<DialogProps> {
             body.style.overflow = 'hidden';
         }
 
-        document.addEventListener('keydown', this.escModal, false);
+        document.addEventListener('keydown', this.escDialog, false);
 
         onOpen();
     }
@@ -148,10 +148,10 @@ class Dialog extends PureComponent<DialogProps> {
             body.style.overflow = 'visible';
         }
 
-        document.removeEventListener('keydown', this.escModal, false);
+        document.removeEventListener('keydown', this.escDialog, false);
     }
 
-    escModal = (event: KeyboardEvent) => {
+    escDialog = (event: KeyboardEvent) => {
         const {onClose, onCloseExclusions} = this.props;
 
         event.stopPropagation();
@@ -210,7 +210,7 @@ class Dialog extends PureComponent<DialogProps> {
             'cmds-dialog--has-dividers': hasDividers,
             'cmds-dialog--full-screen-height': isFullScreenHeight,
             [`cmds-dialog--appearance-${appearance}`]: true,
-            [`qa-modal-${id}`]: id && !qaOverride,
+            [`qa-dialog-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         });
 
@@ -237,7 +237,7 @@ class Dialog extends PureComponent<DialogProps> {
                             style={dialogStyle}
                         >
                             <ReactClickOutside
-                                id={`modal-${id}`}
+                                id={`dialog-${id}`}
                                 callback={isDismissibleOutside ? onClose : () => {}}
                             >
                                 <div className="cmds-dialog__inner">
