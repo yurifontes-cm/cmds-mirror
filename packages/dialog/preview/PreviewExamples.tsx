@@ -3,8 +3,12 @@ import {Dialog} from '../src';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 import {Banner} from '@cmds/banner';
+import {Input} from '@cmds/input';
+import {Textarea} from '@cmds/textarea';
+import {Codeblock} from '@cmds/codeblock';
 import {designedExamples} from './DesignedExamples';
 import {fullHeightExamples} from './FullHeightExamples';
+import {focusLockExamples} from './FocusLockExamples';
 
 const DismissibleOutside = () => {
     const [isDialogActive, setDialogActive] = useState(false);
@@ -287,6 +291,55 @@ const ScrollBodyContent = () => {
     );
 }
 
+const CloseExclusions = () => {
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    return (
+        <React.Fragment>
+            <Spacing below="large">
+                <Banner>
+                    <p>Configuration:</p>
+                    <ul className="c-list">
+                        <li>There are several focusable elements (including form elements) in the Dialog</li>
+                        <li><code>onCloseExclusions={`{['input', 'textarea']}`}</code></li>
+                        <li><code>hasDividers={`{true}`}</code></li>
+                    </ul>
+                    <p>Behaviours:</p>
+                    <ul className="c-list">
+                        <li>When the dialog is opened, the button (the first focusable element in the dialog) is automatically focused.</li>
+                        <li>Pressing the Tab key will focus on the next focusable element, the first input.</li>
+                        <li>Pressing the Esc key while the input or textarea are focused will not do anything.</li>
+                        <li>Pressing the Esc key while any button (including the close button) are focused will close the dialog.</li>
+                    </ul>
+                </Banner>
+            </Spacing>
+            <Button id="simple-dialog" onClick={() => setDialogActive(true)}>Escape from me</Button>
+            {isDialogActive && (
+                <Dialog
+                    hasDividers={true}
+                    onCloseExclusions={['input', 'textarea']}
+                    ariaLabel="Dialog escape test"
+                    headingSlot={<h1 className="cmds-font-size--large">You cannot Escape from this Modal when any input is focused</h1>}
+                    contentSlot={
+                        <Spacing inside="medium" between="base">
+                            <h2 className="cmds-title">Just try. <span role="img">😜</span></h2>
+                            <p>Use this address to share these results with anyone. They'll only see these test results, and won't have any access to your account.</p>
+                            <Button id="random-button">Some random button</Button>
+                            <Input label="Your name" />
+                            <Textarea label="Why are you here?" />
+                            <Codeblock isButtonVisible={true} language="none">
+                            {`https://g1.deploycreatesend.com/screens/r/53EA7DB738BE17FA`}
+                            </Codeblock>
+                        </Spacing>
+                    }
+                    width="666px"
+                    onClose={() => setDialogActive(false)}
+                />
+            )}
+        </React.Fragment>
+    );
+}
+
 const variants = [
     {
         name: 'Default',
@@ -303,11 +356,17 @@ const variants = [
         category: 'Page scrollable',
         component: ScrollBodyContent
     },
+    {
+        name: 'Default',
+        category: 'Escape exclusion',
+        component: CloseExclusions
+    },
 ];
 
 const examples = [
     ...designedExamples,
     ...fullHeightExamples,
+    ...focusLockExamples,
     ...variants
 ]
 
