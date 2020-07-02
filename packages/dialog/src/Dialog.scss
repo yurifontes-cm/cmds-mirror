@@ -47,6 +47,10 @@
     padding-top: rem($cmds-dialog-vertical-spacing);
 }
 
+.cmds-dialog__content {
+    color: $cmds-dialog-content-text-color;
+}
+
 .cmds-dialog__footer {
     padding: 0 rem($cmds-dialog-horizontal-spacing);
     padding-bottom: rem($cmds-dialog-vertical-spacing);

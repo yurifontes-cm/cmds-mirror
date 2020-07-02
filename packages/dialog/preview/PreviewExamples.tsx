@@ -9,6 +9,8 @@ import {Codeblock} from '@cmds/codeblock';
 import {designedExamples} from './DesignedExamples';
 import {fullHeightExamples} from './FullHeightExamples';
 import {focusLockExamples} from './FocusLockExamples';
+import {cmdsModalExamples} from './CMDSModalExamples';
+import {godModeExamples} from './GodModeExamples';
 
 const DismissibleOutside = () => {
     const [isDialogActive, setDialogActive] = useState(false);
@@ -367,7 +369,9 @@ const examples = [
     ...designedExamples,
     ...fullHeightExamples,
     ...focusLockExamples,
-    ...variants
+    ...variants,
+    ...cmdsModalExamples,
+    ...godModeExamples
 ]
 
 export {examples};

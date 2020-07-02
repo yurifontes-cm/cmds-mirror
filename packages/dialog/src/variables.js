@@ -70,6 +70,12 @@ const variables = [
         category: categories.layer,
         displayProperty: 'z-index',
 	},
+    {
+        "id": "$cmds-dialog-content-text-color",
+        "value": "$cmds-g-color-text-primary",
+        category: categories.color,
+        displayProperty: 'color',
+    },
 	{
 		"id": "$cmds-dialog-action-between-spacing",
 		"value": "$cmds-g-space-base",

@@ -17,6 +17,7 @@ interface DialogProps {
     ariaLabel: string;
     autoFocusLock?: boolean;
     contentSlot: React.ReactNode | React.ReactNode[];
+    footerSlot: React.ReactNode | React.ReactNode[];
     hasCloseButton: boolean;
     hasDividers?: boolean;
     headingSlot?: React.ReactNode | React.ReactNode[];
@@ -54,6 +55,10 @@ class Dialog extends PureComponent<DialogProps> {
          * Main content for the Dialog.
          */
         contentSlot: PropTypes.node.isRequired,
+        /**
+         * Footer slot for the Dialog. Will override `actionSlot`.
+         */
+        footerSlot: PropTypes.node,
         /**
          * Signals if the close button is present or not.
          */
@@ -185,6 +190,7 @@ class Dialog extends PureComponent<DialogProps> {
             autoFocusLock,
             appearance,
             contentSlot,
+            footerSlot,
             hasCloseButton,
             hasDividers,
             headingSlot,
@@ -214,6 +220,10 @@ class Dialog extends PureComponent<DialogProps> {
 
         const isAutofocused = autoFocusLock;
 
+        const showFooterSlot = footerSlot || (footerSlot && actionSlot !== undefined);
+
+        const showActionSlot = actionSlot !== undefined && !footerSlot;
+
         return (
             <FocusLock disabled={isFocusLockDisabled} autoFocus={isAutofocused}>
                 <div className={dialogClassList}>
@@ -239,9 +249,10 @@ class Dialog extends PureComponent<DialogProps> {
                                     <div className="cmds-dialog__content">
                                         {contentSlot}
                                     </div>
-                                    {actionSlot !== undefined && (
+                                    {showFooterSlot && footerSlot}
+                                    {showActionSlot && (
                                         <footer className="cmds-dialog__footer">
-                                            {actionSlot.map((action, index) => {
+                                            {actionSlot && actionSlot.map((action, index) => {
                                                 const {appearance: buttonAppearance, text, onClick, ...actionProps} = action;
 
                                                 return (
