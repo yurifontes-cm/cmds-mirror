@@ -1,3 +1,6 @@
+#### 10.0.2 (2 Jul 2020)
+* Fix: Make `isValidNewOption` optional.
+
 #### 10.0.1 (26 Jun 2020)
 * Fix: Remove additional form-hint dependency causing an older version of form hint from being installed.
 
