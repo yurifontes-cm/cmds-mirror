@@ -1,3 +1,6 @@
+#### 1.1.2 (2 Jul 2020)
+* Fix: copy button would submit forms because of a lack of type="button". Add type="button" to its buttons.
+
 #### 1.1.1 (26 Jun 2020)
 * Fix: Make `type` prop optional.
 
