@@ -1,4 +1,4 @@
-## 2.4.3 (2 July 2020) 
+## 2.4.5 (2 July 2020) 
 - Fix: Horizontal alignment of arrows caused by the fix of the vertical alignment.
 
 ## 2.4.2 (2020-06-23)
