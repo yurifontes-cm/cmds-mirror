@@ -18,7 +18,7 @@ const DismissibleOutside = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="dismissible-outside-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>isDismissibleOutside={`{true}`}</code></li>
@@ -31,9 +31,10 @@ const DismissibleOutside = () => {
                     </ul>
                 </Banner>
             </Spacing>
-            <Button id="alert-dialog" onClick={() => setDialogActive(true)} appearance="secondary">Open dialog, dismiss it outside</Button>
+            <Button id="dismissible-outside-dialog-button" onClick={() => setDialogActive(true)} appearance="secondary">Open dialog, dismiss it outside</Button>
             {isDialogActive && (
                 <Dialog
+                    id="dismissible-outside-dialog"
                     ariaLabel="Like dialogs"
                     isDismissibleOutside={true}
                     hasCloseButton={false}
@@ -67,7 +68,7 @@ const CustomScroll = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="custom-scroll-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>hasDividers={`{true}`}</code></li>
@@ -81,9 +82,10 @@ const CustomScroll = () => {
                     </ul>
                 </Banner>
             </Spacing>
-            <Button id="alert-dialog" onClick={() => setDialogActive(true)} appearance="secondary">Open dialog with custom scroll</Button>
+            <Button id="custom-scroll-dialog-button" onClick={() => setDialogActive(true)} appearance="secondary">Open dialog with custom scroll</Button>
             {isDialogActive && (
                 <Dialog
+                    id="custom-scroll-dialog"
                     ariaLabel="Like dialogs"
                     hasDividers={true}
                     headingSlot={<h1 className="cmds-font-size--large">I heard you like dialogs.</h1>}
@@ -138,7 +140,7 @@ const ScrollBodyContent = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="scroll-body-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>isHtmlBodyScrollable={`{true}`}</code></li>
@@ -174,10 +176,11 @@ const ScrollBodyContent = () => {
                 </p>
             </Spacing>
             <Spacing top="large" below="large">
-                <Button id="alert-dialog" onClick={() => setDialogActive(true)} appearance="secondary">Open dialog to allow scrollable page</Button>
+                <Button id="scroll-body-dialog-button" onClick={() => setDialogActive(true)} appearance="secondary">Open dialog to allow scrollable page</Button>
             </Spacing>
             {isDialogActive && (
                 <Dialog
+                    id="scroll-body-dialog"
                     ariaLabel="Like dialogs"
                     isHtmlBodyScrollable={true}
                     hasDividers={true}
@@ -299,7 +302,7 @@ const CloseExclusions = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="exclusions-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li>There are several focusable elements (including form elements) in the Dialog</li>
@@ -315,9 +318,10 @@ const CloseExclusions = () => {
                     </ul>
                 </Banner>
             </Spacing>
-            <Button id="simple-dialog" onClick={() => setDialogActive(true)}>Escape from me</Button>
+            <Button id="exclusions-dialog-button" onClick={() => setDialogActive(true)}>Escape from me</Button>
             {isDialogActive && (
                 <Dialog
+                    id="exclusions-dialog"
                     hasDividers={true}
                     onCloseExclusions={['input', 'textarea']}
                     ariaLabel="Dialog escape test"

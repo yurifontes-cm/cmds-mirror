@@ -12,7 +12,7 @@ const AlertDialog = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="alert-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>width="666px"</code></li>
@@ -29,6 +29,7 @@ const AlertDialog = () => {
             <Button id="alert-dialog" onClick={() => setDialogActive(true)}>☢️ Open alert dialog</Button>
             {isDialogActive && (
                 <Dialog
+                    id="alert"
                     ariaLabel="Delete segment"
                     headingSlot={<h1 className="cmds-font-size--large">Delete segment</h1>}
                     contentSlot={
@@ -66,7 +67,7 @@ const SimpleDialog = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="simple-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>width="666px"</code></li>
@@ -83,6 +84,7 @@ const SimpleDialog = () => {
             <Button id="simple-dialog" onClick={() => setDialogActive(true)}>🌼 Open simple dialog</Button>
             {isDialogActive && (
                 <Dialog
+                    id="simple"
                     ariaLabel="Like dialogs"
                     headingSlot={<h1 className="cmds-font-size--large">I heard you like dialogs.</h1>}
                     contentSlot={
@@ -113,7 +115,7 @@ const ConfirmationDialog = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="confirmation-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>width="1200px"</code></li>
@@ -131,6 +133,7 @@ const ConfirmationDialog = () => {
             <Button id="confirmation-dialog" onClick={() => setDialogActive(true)}>🧽 Open confirmation dialog</Button>
             {isDialogActive && (
                 <Dialog
+                    id="confirmation"
                     ariaLabel="Set up domain authentication"
                     hasDividers={true}
                     headingSlot={<h1 className="cmds-font-size--large">Set up domain authentication</h1>}

@@ -21,7 +21,7 @@ interface DialogProps {
     hasCloseButton: boolean;
     hasDividers?: boolean;
     headingSlot?: React.ReactNode | React.ReactNode[];
-    id?: string;
+    id: string;
     isDismissibleOutside?: boolean;
     isFullScreenHeight?: boolean;
     isFocusLockDisabled?: boolean;
@@ -74,7 +74,7 @@ class Dialog extends PureComponent<DialogProps> {
         /**
          * A unique identifier for the component.
          */
-        id: PropTypes.string,
+        id: PropTypes.string.isRequired,
         /**
          * Allows the Dialog to be dismissed by clicking the area outside of it.
          */

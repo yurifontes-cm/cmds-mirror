@@ -12,7 +12,7 @@ const FullScreenHeight = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="full-screen-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>width="1200px"</code></li>
@@ -30,9 +30,10 @@ const FullScreenHeight = () => {
                     </ul>
                 </Banner>
             </Spacing>
-            <Button id="full-screen-dialog" onClick={() => setDialogActive(true)}>🍵 Open dialog</Button>
+            <Button id="full-screen-dialog-button" onClick={() => setDialogActive(true)}>🍵 Open dialog</Button>
             {isDialogActive && (
                 <Dialog
+                    id="full-screen-dialog"
                     ariaLabel="Set up domain authentication"
                     hasDividers={true}
                     isFullScreenHeight={true}
@@ -103,7 +104,7 @@ const FullScreenHeightNoDivider = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="full-screen-dialog-no-divider-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>width="1200px"</code></li>
@@ -120,9 +121,10 @@ const FullScreenHeightNoDivider = () => {
                     </ul>
                 </Banner>
             </Spacing>
-            <Button id="full-screen-dialog-no-divider" onClick={() => setDialogActive(true)}>🙅🏻‍♀️ Open dialog with no dividers</Button>
+            <Button id="full-screen-dialog-no-divider-button" onClick={() => setDialogActive(true)}>🙅🏻‍♀️ Open dialog with no dividers</Button>
             {isDialogActive && (
                 <Dialog
+                    id="full-screen-dialog-no-divider"
                     ariaLabel="Set up domain authentication"
                     isFullScreenHeight={true}
                     headingSlot={<h1 className="cmds-font-size--large">Set up domain authentication</h1>}

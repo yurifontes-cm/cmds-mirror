@@ -14,7 +14,7 @@ const AllSlots = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="dqd-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>hasCloseButton={`{false}`}</code></li>

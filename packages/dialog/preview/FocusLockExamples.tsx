@@ -11,7 +11,7 @@ const FocusLockDialog = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="focus-lock-dialog-banner">
                     <p>Behaviours:</p>
                     <ul className="c-list">
                         <li>The first button can be focused with the keyboard.</li>
@@ -23,6 +23,7 @@ const FocusLockDialog = () => {
             <Button id="simple-dialog" onClick={() => setDialogActive(true)}>🎒 Open dialog</Button>
             {isDialogActive && (
                 <Dialog
+                    id="focus-lock-dialog"
                     ariaLabel="Focus lock"
                     headingSlot={<h1 className="cmds-font-size--large">Focus lock example</h1>}
                     contentSlot={
@@ -54,7 +55,7 @@ const FocusLockOff = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="focus-lock-off-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>autoFocusLock={`{false}`}</code></li>
@@ -69,6 +70,7 @@ const FocusLockOff = () => {
             <Button id="simple-dialog" onClick={() => setDialogActive(true)}>🍉 Open dialog</Button>
             {isDialogActive && (
                 <Dialog
+                    id="focus-lock-off-dialog"
                     autoFocusLock={false}
                     ariaLabel="Focus lock"
                     headingSlot={<h1 className="cmds-font-size--large">Focus lock example</h1>}
@@ -101,7 +103,7 @@ const CustomInputFocus = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="custom-input-focus-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li>There are two inputs in the Dialog</li>
@@ -117,6 +119,7 @@ const CustomInputFocus = () => {
             <Button id="simple-dialog" onClick={() => setDialogActive(true)}>🙌 Open dialog</Button>
             {isDialogActive && (
                 <Dialog
+                    id="custom-input-focus-dialog"
                     ariaLabel="Focus lock"
                     headingSlot={<h1 className="cmds-font-size--large">Custom input focus example</h1>}
                     contentSlot={

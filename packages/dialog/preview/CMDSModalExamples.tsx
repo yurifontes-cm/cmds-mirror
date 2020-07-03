@@ -13,7 +13,7 @@ const DefaultModal = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="default-cmds-modal-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>width="666px"</code></li>
@@ -24,6 +24,7 @@ const DefaultModal = () => {
             <Button id="default-cmds-modal" onClick={() => setDialogActive(true)}>🌈 Open default</Button>
             {isDialogActive && (
                 <Dialog
+                    id="default-cmds-modal"
                     ariaLabel="Are you sure you want to skip"
                     contentSlot={
                         <Spacing inside="medium" horizontal="large">
@@ -59,7 +60,7 @@ const Structured = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
-                <Banner>
+                <Banner id="structured-cmds-modal-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li><code>width="800px"</code></li>
@@ -72,6 +73,7 @@ const Structured = () => {
             <Button id="structured" onClick={() => setDialogActive(true)}>🖼 Structured</Button>
             {isDialogActive && (
                 <Dialog
+                    id="structured-cmds-modal"
                     ariaLabel="Structured modal"
                     hasDividers={true}
                     headingSlot={
