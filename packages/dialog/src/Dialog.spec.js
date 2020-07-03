@@ -6,17 +6,91 @@ import { Dialog } from './index';
 
 describe('Dialog', () => {
     it('should have a correct qa hook based on id', () => {
-        const {container} = render(<div><Dialog id="test" /></div>);
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
 
         expect(container.querySelector('.qa-dialog-test')).toBeTruthy();
 
     });
 
+    it('should apply correct class for takeover appearance', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    appearance="takeover"
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog--appearance-takeover')).toBeTruthy();
+
+    });
+
     it('should apply correct class for dividers and full screen height', () => {
-        const {container} = render(<div><Dialog id="test" hasDividers={true} isFullScreenHeight={true} /></div>);
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    hasDividers={true}
+                    isFullScreenHeight={true}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
 
         expect(container.querySelector('.cmds-dialog--has-dividers')).toBeTruthy();
         expect(container.querySelector('.cmds-dialog--full-screen-height')).toBeTruthy();
+
+    });
+
+    it('should display headingSlot', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    headingSlot={<div>Hi</div>}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog__header')).toBeTruthy();
+
+    });
+
+    it('should display actionSlot', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    actionSlot={[
+                        {
+                            appearance: 'primary',
+                            text: 'Yes',
+                            onClick: () => {
+                                setDialogActive(false);
+                            },
+                        }
+                    ]}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog__footer')).toBeTruthy();
 
     });
 
@@ -35,6 +109,8 @@ describe('Dialog', () => {
                             },
                         }
                     ]}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
                 />
             </div>
         );
@@ -47,8 +123,11 @@ describe('Dialog', () => {
         const testFn = jest.fn();
         const {container} = render(
             <Dialog
+                id="test"
                 isDismissibleOutside={true}
                 onClose={testFn}
+                contentSlot={<div>Hi</div>}
+                ariaLabel="Dialog title"
             />
         );
 
