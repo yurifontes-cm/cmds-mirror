@@ -28,7 +28,6 @@ import {ToggleExamples} from './ToggleExamples';
 import {TooltipExamples} from './TooltipExamples';
 import {TypeaheadExamples} from './TypeaheadExamples';
 import {FormHintExamples} from './FormHintExamples';
-import {DropMenuExamples} from './DropMenuExamples';
 import {OverflowMenuExamples} from './OverflowMenuExamples';
 import {CodeblockExamples} from './CodeblockExamples';
 import {ColorpickerExamples} from './ColorpickerExamples';
@@ -39,6 +38,7 @@ import {DatepickerExamples} from './DatepickerExamples';
 import {StatusBarExamples} from './StatusBarExamples';
 import {FormLabelExamples} from './FormLabelExamples';
 import {CalendarExamples} from './CalendarExamples';
+import {InlineDialogExamples} from './InlineDialogExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -57,12 +57,12 @@ export const exampleRegister = {
     Colorpicker: ColorpickerExamples,
     Datepicker: DatepickerExamples,
     Divider: DividerExamples,
-    DropMenu: DropMenuExamples,
     EditInline: EditInlineExamples,
     FormHint: FormHintExamples,
     FormLabel: FormLabelExamples,
     Icon: IconExamples,
     Input: InputExamples,
+    InlineDialog: InlineDialogExamples,
     Lozenge: LozengeExamples,
     Modal: ModalExamples,
     OverflowMenu: OverflowMenuExamples,
