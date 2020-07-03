@@ -1,6 +1,6 @@
 {
     "name": "@cmds/dialog",
-    "version": "0.1.0",
+    "version": "0.0.0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -19,11 +19,12 @@
         "start": "npm run preview"
     },
     "files": ["dist"],
-    "cmds:status": "stable", 
+    "cmds:status": "experimental",
+    "cmds:qahook": "qa-dialog-${id}",
     "category": "structure",
     "cmds:component": "dialog",
     "cmds:menuname": "Dialog",
-    "cmds:shortdesc": "A short description goes here",
+    "cmds:shortdesc": "A secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
