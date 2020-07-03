@@ -36,7 +36,7 @@ interface InlineDialogProps {
      */
     triggerButtonSlot: React.ReactNode;
     /**
-     * Content to put in the box
+     * Content to put in the dialog
      */
     contentSlot: React.ReactNode;
     /**
