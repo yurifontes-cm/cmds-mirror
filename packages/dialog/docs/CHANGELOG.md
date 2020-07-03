@@ -1,3 +1,7 @@
+#### 0.0.3 (3 Jul 2020)
+* Change: Make `id` required.
+* Fix: Export for variables file.
+
 #### 0.0.2 (3 Jul 2020)
 * Fix: Make `footerSlot` optional.
 
