@@ -17,7 +17,7 @@ interface DialogProps {
     ariaLabel: string;
     autoFocusLock?: boolean;
     contentSlot: React.ReactNode | React.ReactNode[];
-    footerSlot: React.ReactNode | React.ReactNode[];
+    footerSlot?: React.ReactNode | React.ReactNode[];
     hasCloseButton: boolean;
     hasDividers?: boolean;
     headingSlot?: React.ReactNode | React.ReactNode[];
