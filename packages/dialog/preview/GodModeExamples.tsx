@@ -27,6 +27,7 @@ const AllSlots = () => {
             <Button appearance="secondary" id="god-mode-dialog" onClick={() => setDialogActive(true)}>click me 🔥 doomguy 😡</Button>
             {isDialogActive && (
                 <Dialog
+                    id="dqd"
                     hasDividers={true}
                     hasCloseButton={false}
                     ariaLabel="Remove email addresses"
