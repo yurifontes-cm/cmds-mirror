@@ -39,6 +39,7 @@ import {DatepickerExamples} from './DatepickerExamples';
 import {StatusBarExamples} from './StatusBarExamples';
 import {FormLabelExamples} from './FormLabelExamples';
 import {CalendarExamples} from './CalendarExamples';
+import {DialogExamples} from './DialogExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -56,6 +57,7 @@ export const exampleRegister = {
     CmHeader: CmHeaderExamples,
     Colorpicker: ColorpickerExamples,
     Datepicker: DatepickerExamples,
+    Dialog: DialogExamples,
     Divider: DividerExamples,
     DropMenu: DropMenuExamples,
     EditInline: EditInlineExamples,
