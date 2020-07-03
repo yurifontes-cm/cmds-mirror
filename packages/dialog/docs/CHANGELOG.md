@@ -1,3 +1,6 @@
+#### 0.0.4 (3 Jul 2020)
+* Fix: Update package.json component category.
+
 #### 0.0.3 (3 Jul 2020)
 * Change: Make `id` required.
 * Fix: Export for variables file.
