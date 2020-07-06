@@ -26,7 +26,7 @@ class InfoIconSimple extends PureComponent<Props> {
                         <use xlinkHref="#info-a" />
                     </mask>
                     <g mask="url(#info-b)">
-                        <g transform="translate(-3 0)">
+                        <g transform="translate(-1 -1)">
                             <mask fill="#fff" id="info-d">
                                 <use xlinkHref="#info-c" />
                             </mask>
