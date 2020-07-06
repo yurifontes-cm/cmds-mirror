@@ -13,7 +13,7 @@ class InfoIconSimple extends PureComponent<Props> {
         const {color = 'currentColor'} = this.props;
 
         return (
-            <Icon viewBox="0 0 14 14" {...this.props}>
+            <Icon viewBox="0 0 18 18" {...this.props}>
                 <defs>
                     <circle cx="14" cy="14" id="info-a" r="28" />
                     <path
@@ -26,7 +26,7 @@ class InfoIconSimple extends PureComponent<Props> {
                         <use xlinkHref="#info-a" />
                     </mask>
                     <g mask="url(#info-b)">
-                        <g transform="translate(-1 -1)">
+                        <g transform="translate(0 1)">
                             <mask fill="#fff" id="info-d">
                                 <use xlinkHref="#info-c" />
                             </mask>
