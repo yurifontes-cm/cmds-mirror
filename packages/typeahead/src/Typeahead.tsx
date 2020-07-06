@@ -37,7 +37,7 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** Allows for options to be created on the fly */
     isCreateable?: boolean;
     /** validation */
-    isValidNewOption: (value: string) => boolean;
+    isValidNewOption?: (value: string) => boolean;
     /* Text to display when there are no options */
     noOptionsMessage?: (obj: { inputValue: string }) => string | null;
     /* Handle blur events on the control */

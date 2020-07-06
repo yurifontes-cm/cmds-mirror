@@ -21,6 +21,7 @@ import {TextareaGuidelines} from './TextareaGuidelines';
 import {ToggleGuidelines} from './ToggleGuidelines';
 import {TooltipGuidelines} from './TooltipGuidelines';
 import {TypeaheadGuidelines} from './TypeaheadGuidelines';
+import {InlineDialogGuidelines} from './InlineDialogGuidelines';
 
 export const guidelinesRegister = {
     Banner: BannerGuidelines,
@@ -31,6 +32,7 @@ export const guidelinesRegister = {
     Divider: DividerGuidelines,
     EditInline: EditInlineGuidelines,
     Input: InputGuidelines,
+    InlineDialog: InlineDialogGuidelines,
     Lozenge: LozengeGuidelines,
     Modal: ModalGuidelines,
     OverflowMenu: OverflowMenuGuidelines,

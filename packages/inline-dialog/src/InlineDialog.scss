@@ -1,0 +1,25 @@
+@import '@cmds/css-internal/index.scss';
+@import 'ComponentVariables.scss';
+
+.cmds-inline-dialog {
+    display: inline-block;
+    position: relative;
+}
+
+.cmds-inline-dialog__positioner {
+    outline: 0;
+    position: absolute;
+    z-index: $cmds-inline-dialog-layer;
+}
+
+.cmds-inline-dialog__box {
+    animation: cmds-slightfade 0.2s forwards;
+    background-color: $cmds-inline-dialog-box-background;
+    border: 1px solid $cmds-inline-dialog-box-border-color;
+    border-radius: rem($cmds-inline-dialog-box-border-radius);
+    box-shadow: $cmds-inline-dialog-box-shadow;
+    color: $cmds-inline-dialog-box-text-color;
+    font-size: rem($cmds-g-font-size);
+    min-width: rem($cmds-inline-dialog-box-min-width);
+    width: 100%;
+}

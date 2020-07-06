@@ -1,0 +1,10 @@
+@import '@cmds/css-internal/index.scss';
+
+$cmds-inline-dialog-layer: 7;
+$cmds-inline-dialog-box-background: $cmds-g-color-white;
+$cmds-inline-dialog-box-border-color: $cmds-g-color-grey-300;
+$cmds-inline-dialog-box-border-radius: 6;
+$cmds-inline-dialog-box-shadow: 0 2px 4px 0 rgba(67, 77, 93, 0.2);
+$cmds-inline-dialog-box-text-color: $cmds-g-color-grey-900;
+$cmds-inline-dialog-box-font-size: $cmds-g-font-size;
+$cmds-inline-dialog-box-min-width: 255;

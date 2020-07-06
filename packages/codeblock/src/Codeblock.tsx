@@ -143,6 +143,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                                     'cmds-codeblock-button': true,
                                     [`qa-codeblock-button qa-codeblock-button-${id}`]: id && !qaOverride,
                                 })}
+                                type="button"
                                 onClick={this.copyCode}
                                 ref={this.copyCodeButton}
                             >
@@ -155,6 +156,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                                 'cmds-codeblock-button': true,
                                 [`qa-codeblock-button qa-codeblock-button-${id}`]: id && !qaOverride,
                             })}
+                            type="button"
                             onClick={this.copyCode}
                             ref={this.copyCodeButton}
                         >
