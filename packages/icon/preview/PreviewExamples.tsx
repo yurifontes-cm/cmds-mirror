@@ -21,6 +21,7 @@ import {
     StepsIcon,
     TickIcon,
     ThumbnailIcon,
+    InfoIconSimple,
 } from '../src';
 
 import {Button} from '@cmds/button';
@@ -64,6 +65,43 @@ class IconContainer extends React.PureComponent<Props, State> {
 }
 
 const examples = [
+    {
+        name: 'Info Icon simple',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <InfoIconSimple size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <InfoIconSimple size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <InfoIconSimple size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <InfoIconSimple size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <InfoIconSimple size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
     {
         name: 'Tick Icon',
         component: () => <TickIcon isActive={true} size="medium" />,

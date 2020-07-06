@@ -10,6 +10,7 @@ export {DownloadIcon} from './DownloadIcon';
 export {HorizontalArrowIcon} from './HorizontalArrowIcon';
 export {Icon} from './Icon';
 export {InfoIcon} from './InfoIcon';
+export {InfoIconSimple} from './InfoIconSimple';
 export {ListIcon} from './ListIcon';
 export {OverflowIcon} from './OverflowIcon';
 export {RemoveIcon} from './RemoveIcon';
