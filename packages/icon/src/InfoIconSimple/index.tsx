@@ -15,7 +15,7 @@ class InfoIconSimple extends PureComponent<Props> {
         return (
             <Icon viewBox="0 0 14 14" {...this.props}>
                 <defs>
-                    <circle cx="14" cy="14" id="info-a" r="14" />
+                    <circle cx="14" cy="14" id="info-a" r="28" />
                     <path
                         d="M10.264 6l-1.89 5.74c-.415 1.094.296 1.231.618 1.094.298-.163.95-.525 1.312-1.026l.696.365C10.134 13.531 8.697 14 7.551 14c-2.37 0-1.057-2.26-1.057-2.26L7.82 7.344S6.12 7.034 6 7.04V6h4.264zM9 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
                         id="info-c"
