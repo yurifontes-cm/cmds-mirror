@@ -22,6 +22,8 @@ import {
     TickIcon,
     ThumbnailIcon,
     InfoIconSimple,
+    CautionIconSimple,
+    TickIconSimple,
 } from '../src';
 
 import {Button} from '@cmds/button';
@@ -103,6 +105,92 @@ const examples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <InfoIconSimple size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'Caution Icon simple',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <CautionIconSimple size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <CautionIconSimple size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <CautionIconSimple size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>28</div>
+                    <div>
+                        <CautionIconSimple size="28" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <CautionIconSimple size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <CautionIconSimple size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'Tick Icon simple',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <TickIconSimple size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <TickIconSimple size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <TickIconSimple size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>28</div>
+                    <div>
+                        <TickIconSimple size="28" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <TickIconSimple size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <TickIconSimple size="x-large" />
                     </div>
                 </div>
             </div>
