@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
+import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon, InfoIconSimple} from '@cmds/icon';
 import './Banner.scss';
 import {CloseButton} from '@cmds/close-button';
 
@@ -89,7 +89,16 @@ class Banner extends PureComponent<Props, {}> {
             caution: CautionIcon,
         };
 
-        const AppearanceIcon = iconAppearanceTypes[appearance] || InfoIcon;
+        const simpleIconTypes: AppearanceDictionary = {
+            info: InfoIconSimple,
+            success: TickIcon,
+            error: CloseCircleIcon,
+            caution: CautionIcon,
+        }
+
+        const iconTypes = type === 'simple' ? simpleIconTypes : iconAppearanceTypes
+
+        const AppearanceIcon = iconTypes[appearance] || InfoIcon;
 
         return (
             <div className={classList} role="alert">

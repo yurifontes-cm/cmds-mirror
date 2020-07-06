@@ -178,10 +178,20 @@ const noIcon = () => (
     </BannerContainer>
 );
 
-const simpleType = () => (
+const simpleTypeCaution = () => (
     <BannerContainer>
         {({isActive, onClose}) => (
             <Banner appearance="caution" type="simple">
+                <p>Oh no, something has gone wrong.</p>
+            </Banner>
+        )}
+    </BannerContainer>
+);
+
+const simpleTypeInfo = () => (
+    <BannerContainer>
+        {({isActive, onClose}) => (
+            <Banner appearance="info" type="simple">
                 <p>Oh no, something has gone wrong.</p>
             </Banner>
         )}
@@ -214,7 +224,13 @@ export const examples = [
         component: noIcon,
     },
     {
-        name: 'Simple type',
-        component: simpleType,
+        name: 'Info',
+        category: 'Simple',
+        component: simpleTypeInfo,
+    },
+    {
+        name: 'Caution',
+        category: 'Simple',
+        component: simpleTypeCaution,
     },
 ];
