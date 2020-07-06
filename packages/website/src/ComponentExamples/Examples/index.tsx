@@ -38,6 +38,7 @@ import {DatepickerExamples} from './DatepickerExamples';
 import {StatusBarExamples} from './StatusBarExamples';
 import {FormLabelExamples} from './FormLabelExamples';
 import {CalendarExamples} from './CalendarExamples';
+import {DialogExamples} from './DialogExamples';
 import {InlineDialogExamples} from './InlineDialogExamples';
 
 export const exampleRegister = {
@@ -56,6 +57,7 @@ export const exampleRegister = {
     CmHeader: CmHeaderExamples,
     Colorpicker: ColorpickerExamples,
     Datepicker: DatepickerExamples,
+    Dialog: DialogExamples,
     Divider: DividerExamples,
     EditInline: EditInlineExamples,
     FormHint: FormHintExamples,

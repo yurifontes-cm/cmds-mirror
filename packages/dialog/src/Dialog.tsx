@@ -1,0 +1,291 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import './Dialog.scss';
+import FocusLock from 'react-focus-lock';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {CloseButton} from '@cmds/close-button';
+import {Button} from '@cmds/button';
+
+interface ActionObject {
+    [key: string]: any;
+}
+
+interface DialogProps {
+    actionSlot?: ActionObject[];
+    appearance?: 'dialog' | 'takeover';
+    ariaLabel: string;
+    autoFocusLock?: boolean;
+    contentSlot: React.ReactNode | React.ReactNode[];
+    footerSlot?: React.ReactNode | React.ReactNode[];
+    hasCloseButton: boolean;
+    hasDividers?: boolean;
+    headingSlot?: React.ReactNode | React.ReactNode[];
+    id: string;
+    isDismissibleOutside?: boolean;
+    isFullScreenHeight?: boolean;
+    isFocusLockDisabled?: boolean;
+    isHtmlBodyScrollable?: boolean;
+    onClose: () => void;
+    onCloseExclusions?: string[];
+    onOpen: () => void;
+    width?: string;
+    qaOverride?: string;
+}
+
+class Dialog extends PureComponent<DialogProps> {
+    static propTypes = {
+        /**
+         * Adds CMDS buttons at the bottom of the Dialog; has access to all CMDS button props.
+         */
+        actionSlot: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
+        /**
+         * Supplies a label for the Dialog, which is usually the title.
+         */
+        ariaLabel: PropTypes.string.isRequired,
+        /**
+         * Specifies the appearance of the component.
+         */
+        appearance: PropTypes.oneOf(['dialog', 'takeover']),
+        /**
+         * Allows the default autofocus behaviour to be overridden.
+         */
+        autoFocusLock: PropTypes.bool,
+        /**
+         * Main content for the Dialog.
+         */
+        contentSlot: PropTypes.node.isRequired,
+        /**
+         * Footer slot for the Dialog. Will override `actionSlot`.
+         */
+        footerSlot: PropTypes.node,
+        /**
+         * Signals if the close button is present or not.
+         */
+        hasCloseButton: PropTypes.bool,
+        /**
+         * Signals if dividers are present between the dialog header and content, and the content and actions.
+         */
+        hasDividers: PropTypes.bool,
+        /**
+         * Heading slot for the Dialog. Should contain at least a heading element.
+         */
+        headingSlot: PropTypes.node,
+        /**
+         * A unique identifier for the component.
+         */
+        id: PropTypes.string.isRequired,
+        /**
+         * Allows the Dialog to be dismissed by clicking the area outside of it.
+         */
+        isDismissibleOutside: PropTypes.bool,
+        /**
+         * Allows the height of the Dialog to be as tall as the viewport height. The height will remain the same even if content does not
+         * fill the space.
+         */
+        isFullScreenHeight: PropTypes.bool,
+        /**
+         * Allows focus locking to be disabled.
+         */
+        isFocusLockDisabled: PropTypes.bool,
+        /**
+         * Enables the `body` content of the page to be scrollable.
+         */
+        isHtmlBodyScrollable: PropTypes.bool,
+        /**
+         * A hook to fire when the close button is clicked. To be set in the parent component.
+         */
+        onClose: PropTypes.func.isRequired,
+        /**
+         * Any HTML elements specified here will not trigger the `onClose` function on keyboard Escape when they are in focus or active.
+         */
+        onCloseExclusions: PropTypes.arrayOf(PropTypes.string),
+        /**
+         * A function that is triggered when the Dialog is open.
+         */
+        onOpen: PropTypes.func,
+        /**
+         * Sets the desired width of the Dialog. If the viewport width is smaller than the specified width, it will scale down to fit.
+         */
+        width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+         */
+        qaOverride: PropTypes.string,
+    };
+
+    static defaultProps = {
+        appearance: 'dialog',
+        autoFocusLock: true,
+        hasCloseButton: true,
+        onClose: () => {},
+        onOpen: () => {},
+    };
+
+    componentDidMount() {
+        const {
+            isDismissibleOutside,
+            isHtmlBodyScrollable,
+            onOpen,
+        } = this.props;
+
+        const body = document.querySelector('body');
+
+        if (body && !isHtmlBodyScrollable) {
+            body.style.overflow = 'hidden';
+        }
+
+        document.addEventListener('keydown', this.escDialog, false);
+
+        onOpen();
+    }
+
+    componentWillUnmount() {
+        // handle the null without `!`
+        const body = document.querySelector('body');
+
+        if (body) {
+            body.style.overflow = 'visible';
+        }
+
+        document.removeEventListener('keydown', this.escDialog, false);
+    }
+
+    escDialog = (event: KeyboardEvent) => {
+        const {onClose, onCloseExclusions} = this.props;
+
+        event.stopPropagation();
+
+        if (onCloseExclusions) {
+            const isCurrentElementExcluded = onCloseExclusions.some((item) => {
+                const currentElement = document.activeElement && document.activeElement.tagName.toLowerCase();
+
+                return item === currentElement;
+            });
+
+            if (isCurrentElementExcluded) {
+                return;
+            }
+        }
+
+        if (!this.props.hasCloseButton) {
+            return;
+        }
+
+        if (event.key === 'Esc' || event.key === 'Escape') {
+            onClose();
+        }
+    };
+
+    handleClickOutside = (event: MouseEvent) => {
+        const {onClose} = this.props;
+
+        onClose();
+    };
+
+    render() {
+        const {
+            actionSlot,
+            ariaLabel,
+            autoFocusLock,
+            appearance,
+            contentSlot,
+            footerSlot,
+            hasCloseButton,
+            hasDividers,
+            headingSlot,
+            id,
+            isDismissibleOutside,
+            isFullScreenHeight,
+            onClose,
+            onOpen,
+            width,
+            isFocusLockDisabled,
+            qaOverride,
+            ...props
+        } = this.props;
+
+        const dialogClassList = classNames({
+            'cmds-dialog': true,
+            'cmds-dialog--has-dividers': hasDividers,
+            'cmds-dialog--full-screen-height': isFullScreenHeight,
+            [`cmds-dialog--appearance-${appearance}`]: true,
+            [`qa-dialog-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        });
+
+        const dialogStyle = {
+            width: width ? `min(100%, ${width})` : 'initial',
+        };
+
+        const isAutofocused = autoFocusLock;
+
+        const showFooterSlot = footerSlot || (footerSlot && actionSlot !== undefined);
+
+        const showActionSlot = actionSlot !== undefined && !footerSlot;
+
+        return (
+            <FocusLock disabled={isFocusLockDisabled} autoFocus={isAutofocused}>
+                <div className={dialogClassList}>
+                    <div className="cmds-dialog__position">
+                        <div
+                            {...props}
+                            aria-label={ariaLabel}
+                            aria-modal="true"
+                            className="cmds-dialog__inner-wrapper"
+                            role="dialog"
+                            style={dialogStyle}
+                        >
+                            <ReactClickOutside
+                                id={`dialog-${id}`}
+                                callback={isDismissibleOutside ? onClose : () => {}}
+                            >
+                                <div className="cmds-dialog__inner">
+                                    {headingSlot && (
+                                        <header className="cmds-dialog__header">
+                                            {headingSlot}
+                                        </header>
+                                    )}
+                                    <div className="cmds-dialog__content">
+                                        {contentSlot}
+                                    </div>
+                                    {showFooterSlot && footerSlot}
+                                    {showActionSlot && (
+                                        <footer className="cmds-dialog__footer">
+                                            {actionSlot && actionSlot.map((action, index) => {
+                                                const {appearance: buttonAppearance, text, onClick, ...actionProps} = action;
+
+                                                return (
+                                                    <span className="cmds-dialog__action" key={index}>
+                                                        <Button
+                                                            {...actionProps}
+                                                            appearance={buttonAppearance}
+                                                            id={index === 0 ? `dialog-button` : `dialog-button-${id}-${index}`}
+                                                            key={index}
+                                                            onClick={onClick}>
+                                                            {text}
+                                                        </Button>
+                                                    </span>
+                                                );
+                                            })}
+                                        </footer>
+                                    )}
+                                    {hasCloseButton && (
+                                        <CloseButton
+                                            className="cmds-dialog__close"
+                                            onClick={onClose}
+                                            size="large"
+                                            spacing="even"
+                                        />
+                                    )}
+                                </div>
+                            </ReactClickOutside>
+                        </div>
+                    </div>
+                </div>
+            </FocusLock>
+        );
+    }
+};
+
+export {Dialog};
