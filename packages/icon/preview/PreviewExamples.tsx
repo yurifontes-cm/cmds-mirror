@@ -88,6 +88,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>28</div>
+                    <div>
+                        <InfoIconSimple size="28" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>32</div>
                     <div>
                         <InfoIconSimple size="medium" />
