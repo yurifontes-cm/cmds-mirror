@@ -28,7 +28,7 @@ import {Button} from '@cmds/button';
 
 const sizeStyle = {marginBottom: '8px', textAlign: 'center'};
 const colorStyle = {color: 'red'};
-const iconContainerStyle = {display: 'flex', justifyContent: 'space-between', maxWidth: '300px'};
+const iconContainerStyle = {display: 'flex', justifyContent: 'space-between', maxWidth: '450px'};
 
 type RenderProps = {
     isActive: boolean;
