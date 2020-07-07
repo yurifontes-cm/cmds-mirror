@@ -2,8 +2,7 @@ import React from 'react';
 import {docsVariablesByName} from '../../docsVariablesByName';
 import {Spacing} from '@cmds/spacing';
 import {tokenMap} from '@cmds/css-internal';
-
-// any variable string I come across needs to be interpolated
+import {Table, Td, Th} from '@cmds/table';
 
 const getInterpolatedValue = (rawValue) => {
     const interpolatedValue = tokenMap[rawValue];
@@ -23,11 +22,11 @@ const ComponentSpecs = ({name}) => {
             return !hidden && category !== 'none';
         })
         .reduce((acc, curr) => {
-            const {category, id, value} = curr;
+            const {category, id, value, displayProperty} = curr;
 
             const parsedValue = getInterpolatedValue(value);
 
-            const variable = {id, value: parsedValue};
+            const variable = {id, value: parsedValue, displayProperty};
 
             const existingCategory = acc[category];
 
@@ -49,31 +48,70 @@ const ComponentSpecs = ({name}) => {
 
     return (
         <div>
-            {Object.keys(variablesByCategory).map((categoryName) => {
+            {Object.keys(variablesByCategory).map((categoryName, catIndex) => {
                 return (
-                    <Spacing bottom="base">
-                        <Spacing bottom="small">
-                            <h2 style={{fontWeight: 700}}>{categoryName}</h2>
-                        </Spacing>
+                    <div key={catIndex}>
+                        <h2 style={{fontSize: '24px', marginBottom: '1.25rem'}}>{categoryName}</h2>
 
-                        {variablesByCategory[categoryName].map((variableItem) => {
-                            return (
-                                <p>
-                                    {variableItem.id}: {variableItem.value}
-                                </p>
-                            );
-                        })}
-                    </Spacing>
+                        <div className="c-props-table" style={{marginBottom: '2rem'}}>
+                            <Table id="variables" density="compact" hasBorderBottom={true} style={{minHeight: '100vh'}}>
+                                <thead>
+                                    <Th width="50%" textAlign="left">
+                                        Variable
+                                    </Th>
+                                    <Th textAlign="left" width="45%">
+                                        Value
+                                    </Th>
+                                </thead>
+                                <tbody>
+                                    {variablesByCategory[categoryName].map((variableItem, vId) => {
+                                        const {id, value, displayProperty} = variableItem;
+
+                                        return (
+                                            <tr key={vId}>
+                                                <React.Fragment>
+                                                    <th scope="row" className="c-props-table__row-heading">
+                                                        <Spacing vertical="small">
+                                                            <div>
+                                                                <button onClick={() => {}}>
+                                                                    <code>{id}</code>
+                                                                </button>
+                                                                <br />
+                                                                <React.Fragment></React.Fragment>
+                                                            </div>
+                                                        </Spacing>
+                                                    </th>
+                                                </React.Fragment>
+                                                <React.Fragment>
+                                                    {displayProperty === 'background' ? (
+                                                        <Td verticalAlign="middle">
+                                                            <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                                                <div className="cmds-grid__item">
+                                                                    <div
+                                                                        className="c-props-table__swatch"
+                                                                        style={{backgroundColor: value}}
+                                                                    />
+                                                                </div>
+                                                                <div className="cmds-grid__item">
+                                                                    <button onClick={() => {}}>{value}</button>
+                                                                </div>
+                                                            </div>
+                                                        </Td>
+                                                    ) : (
+                                                        <Td verticalAlign="middle">
+                                                            <button onClick={() => {}}>{value}</button>
+                                                        </Td>
+                                                    )}
+                                                </React.Fragment>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </Table>
+                        </div>
+                    </div>
                 );
             })}
-            {/*             
-            {componentVariables.map((variable) => {
-                return (
-                    <p>
-                        {variable.id} {variable.value} {variable.category}
-                    </p>
-                );
-            })} */}
         </div>
     );
 };
