@@ -5,7 +5,7 @@ import './Button.scss';
 import {Spinner} from '@cmds/spinner';
 
 export interface Props {
-    appearance: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none';
+    appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none';
     children?: React.ReactNode | React.ReactNode[];
     href?: string;
     iconTitle?: string;
