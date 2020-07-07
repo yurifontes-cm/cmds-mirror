@@ -1,3 +1,6 @@
+#### 11.0.1 (7 Jul 2020)
+- Fix: Types were not optional that should have been.
+
 #### 11.0.0 (7 Jul 2020)
 - Change: add forwardRef to Button component
 
