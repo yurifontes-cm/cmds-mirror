@@ -30,7 +30,7 @@ describe('Browse explorer', () => {
         const thumbs = container.querySelectorAll('.qa-component-thumb');
 
         // verify that all of the thumbnails are loading. This will break whenever we add a thumb. That's okay
-        expect(thumbs.length).toEqual(39);
+        expect(thumbs.length).toEqual(40);
     });
 });
 
