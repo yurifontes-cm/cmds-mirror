@@ -3,6 +3,7 @@ import {docsVariablesByName} from '../../docsVariablesByName';
 import {Spacing} from '@cmds/spacing';
 import {tokenMap} from '@cmds/css-internal';
 import {Table, Td, Th} from '@cmds/table';
+import copy from 'clipboard-copy';
 
 const getInterpolatedValue = (rawValue) => {
     const interpolatedValue = tokenMap[rawValue];
@@ -11,6 +12,14 @@ const getInterpolatedValue = (rawValue) => {
 };
 
 const ComponentSpecs = ({name}) => {
+    const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
+        const {currentTarget} = event;
+
+        const targetText = currentTarget.textContent;
+
+        copy(targetText);
+    };
+
     const componentVariables = docsVariablesByName[name];
 
     const variablesByCategory = componentVariables
@@ -73,7 +82,7 @@ const ComponentSpecs = ({name}) => {
                                                     <th scope="row" className="c-props-table__row-heading">
                                                         <Spacing vertical="small">
                                                             <div>
-                                                                <button onClick={() => {}}>
+                                                                <button onClick={copyCode}>
                                                                     <code>{id}</code>
                                                                 </button>
                                                                 <br />
@@ -93,13 +102,13 @@ const ComponentSpecs = ({name}) => {
                                                                     />
                                                                 </div>
                                                                 <div className="cmds-grid__item">
-                                                                    <button onClick={() => {}}>{value}</button>
+                                                                    <button onClick={copyCode}>{value}</button>
                                                                 </div>
                                                             </div>
                                                         </Td>
                                                     ) : (
                                                         <Td verticalAlign="middle">
-                                                            <button onClick={() => {}}>{value}</button>
+                                                            <button onClick={copyCode}>{value}</button>
                                                         </Td>
                                                     )}
                                                 </React.Fragment>
