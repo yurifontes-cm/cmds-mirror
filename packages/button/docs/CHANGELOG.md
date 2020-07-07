@@ -1,4 +1,7 @@
 #### 11.0.1 (7 Jul 2020)
+- Fix: Appearance prop was marked as mandatory, it is now optional
+
+#### 11.0.1 (7 Jul 2020)
 - Fix: Types were not optional that should have been.
 
 #### 11.0.0 (7 Jul 2020)
