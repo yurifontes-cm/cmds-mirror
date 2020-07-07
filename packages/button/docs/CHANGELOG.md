@@ -1,3 +1,6 @@
+#### 11.0.0 (7 Jul 2020)
+- Change: add forwardRef to Button component
+
 #### 10.0.0 (23 Apr 2020)
 
 -   Fix: Apply spacing between icon and text when icon has a wrapper.

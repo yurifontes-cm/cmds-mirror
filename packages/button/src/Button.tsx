@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React, {PureComponent, forwardRef} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Button.scss';
@@ -18,24 +18,14 @@ export interface Props {
     isIconOnly: boolean;
     isLoading: boolean;
     size?: 'small' | 'large' | 'full';
+    ref?: string;
     target?: string;
     /** HTML button type */
     type?: string;
     qaOverride?: string;
 }
 
-/**
- * ## Accessibility
- *
- * ### 1. Button with Link
- * Where possible, it is recomended to use native HTML buttons rather than the button role.
- * The `href` prop will generate `<a>` instead of `<button>` with `role="button"`.
- * So please use `href` props only if necessary.
- *
- * ### 2. Button with icon only
- * The icon button should provide the accessible name through the `ariaLabel` prop.
- */
-class Button extends PureComponent<Props, {}> {
+class ButtonRaw extends PureComponent<Props, {}> {
     static propTypes = {
         /**
          * Adds a base styling to the button
@@ -103,6 +93,7 @@ class Button extends PureComponent<Props, {}> {
             target,
             type,
             qaOverride,
+            ref,
             ...props
         } = this.props;
 
@@ -144,6 +135,7 @@ class Button extends PureComponent<Props, {}> {
                 disabled: isLoading || (buttonIsDisabled && !href),
                 href: href && !buttonIsDisabled ? href : undefined,
                 id,
+                ref,
                 role: href ? 'button' : null,
                 tabIndex: href && buttonIsDisabled ? -1 : undefined,
                 type: href ? undefined : type,
@@ -178,4 +170,17 @@ class Button extends PureComponent<Props, {}> {
     }
 }
 
-export {Button};
+/**
+ * ## Accessibility
+ *
+ * ### 1. Button with Link
+ * Where possible, it is recomended to use native HTML buttons rather than the button role.
+ * The `href` prop will generate `<a>` instead of `<button>` with `role="button"`.
+ * So please use `href` props only if necessary.
+ *
+ * ### 2. Button with icon only
+ * The icon button should provide the accessible name through the `ariaLabel` prop.
+ */
+export const Button = forwardRef((props: Props, ref: any) => {
+    return <ButtonRaw ref={ref} {...props} />;
+});
