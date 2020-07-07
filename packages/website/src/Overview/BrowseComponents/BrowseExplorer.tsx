@@ -39,13 +39,13 @@ const BrowseExplorer = () => {
     const filterComponentsBySearchString = (cmdsComponent) => {
         const {label = '', keywords} = cmdsComponent;
 
-        const lowercaseSearchTest = searchText.toLowerCase();
+        const lowercaseSearchText = searchText.toLowerCase().trim();
 
-        const hasLabelMatch = label.toLowerCase().includes(lowercaseSearchTest);
+        const hasLabelMatch = label.toLowerCase().includes(lowercaseSearchText);
 
         const keywordsString = createContainsString(keywords);
 
-        return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(lowercaseSearchTest));
+        return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(lowercaseSearchText));
     };
 
     const componentsSearched = filteredComponents.filter(filterComponentsBySearchString);
