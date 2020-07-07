@@ -95,7 +95,7 @@ In `App.scss` located [here](https://git.campmon.com/CMDS/cmds/blob/master/packa
 
 ## Run Website
 
-Now let's run the website. In the website root directory (`cmds/packages/website/`), run `yarn start`. Go to the menu you specified in the `package.json` above and you should be able to see your component there. Click the menu and you should see the content; for now it will be `Datepicker`.
+Now let's run the website. In the website root directory (`cmds/packages/website/`), run `yarn` and then `yarn start`. Go to the menu you specified in the `package.json` above and you should be able to see your component there. Click the menu and you should see the content; for now it will be `Datepicker`.
 
 ## Update the Examples
 
