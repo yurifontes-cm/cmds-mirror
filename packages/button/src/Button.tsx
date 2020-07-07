@@ -13,10 +13,10 @@ export interface Props {
     onBlur?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
-    disabled: boolean;
-    isDisabled: boolean;
-    isIconOnly: boolean;
-    isLoading: boolean;
+    disabled?: boolean;
+    isDisabled?: boolean;
+    isIconOnly?: boolean;
+    isLoading?: boolean;
     size?: 'small' | 'large' | 'full';
     ref?: string;
     target?: string;
