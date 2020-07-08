@@ -1,3 +1,6 @@
+#### 4.1.0 (8 Jul 2020)
+* Add: CSS Custom properties
+
 #### 4.0.0 (20 Apr 2020)
 * Change: Introduce a better way to manage consistency between our close buttons. This now brings in a dependency which will need its css brought to any app using it. (we'll need to import `@cmds/close-button/dist/component.css`)
 
