@@ -1,3 +1,6 @@
+#### 8.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 8.1.2 (07 Apr 2020)
 
 -   Fix: Add the styles for left direction for `HorizontalArrowIcon`.
