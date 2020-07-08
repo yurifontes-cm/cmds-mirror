@@ -1,3 +1,6 @@
+#### 16.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 16.1.0 (1 Jun 2020)
 * Add: `isResponsiveContentHeight` to allow maximum height in structured modals to be turned off.
 
