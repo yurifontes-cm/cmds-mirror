@@ -1,3 +1,6 @@
+#### 10.1.0 (8 Jul 2020)
+* Add: CSS Custom properties.
+
 #### 10.0.2 (2 Jul 2020)
 * Fix: Make `isValidNewOption` optional.
 
