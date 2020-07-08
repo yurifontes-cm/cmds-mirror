@@ -125,6 +125,19 @@ const variables = [
         displayProperty: 'box-shadow',
 	},
 	{
+		id: '$cmds-choice-styled-hover-box-shadow',
+		value: 'rgba(240, 240, 240, 0.5) 0 0 0 rem(6)',
+		category: categories.shadow,
+		displayProperty: 'box-shadow',
+
+	},
+	{
+		id: '$cmds-choice-styled-focus-box-shadow',
+		value: '$cmds-g-color-white 0 0 0 rem(2), $cmds-choice-styled-checked-background-color 0 0 0 rem(4)',
+		category: categories.shadow,
+		displayProperty: 'box-shadow',
+	},
+	{
 		'id': '$cmds-choice-panel-label-checked-border-color',
 		'value': '$cmds-g-color-blue-400',
 		category: categories.border,
