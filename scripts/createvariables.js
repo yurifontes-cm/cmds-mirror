@@ -28,9 +28,9 @@ const cssCustomProperties = variables.reduce((acc, curr) => {
     return `${acc}--${idWithoutDollar}: ${value};\n`;
 }, ``);
 
-const customPropertySection = `:root {\n
+const customPropertySection = variables.length > 0 ? `:root {\n
 ${cssCustomProperties}
-}`;
+}` : '';
 
 const fileOutput = `${sassFileStart}${sassVariables}\n${customPropertySection}`;
 
