@@ -1,3 +1,6 @@
+#### 4.5.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 4.4.0 (01 Jul 2020)
 
 -   Add: `menuTitle` to improve the button text for screen reader
