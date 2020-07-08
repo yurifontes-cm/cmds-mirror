@@ -8,6 +8,7 @@ import {BrowseExplorer} from './Overview/BrowseComponents/BrowseExplorer';
 // import {SearchVariables} from './Foundation/Variables/SearchVariables';
 import Content from './ComponentExamples/Content/Content';
 import {docsByName} from './docsByName';
+import 'whatwg-fetch';
 
 describe('Browse explorer', () => {
     it('should be able to run Browse explorer', () => {
@@ -41,6 +42,11 @@ describe('Browse explorer', () => {
 });
 
 describe('Component documentation', () => {
+
+    beforeAll(() => {
+        global.fetch = fetch;
+    });
+    
     it('should load and provide access to examples, props, installation', () => {
         const history = createMemoryHistory();
 
