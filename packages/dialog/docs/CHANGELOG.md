@@ -1,3 +1,6 @@
+#### 0.1.0 (8 Jul 2020)
+* Add: CSS Custom properties
+
 #### 0.0.4 (3 Jul 2020)
 * Fix: Update package.json component category.
 
