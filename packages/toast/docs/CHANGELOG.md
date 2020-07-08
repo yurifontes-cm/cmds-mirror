@@ -1,3 +1,6 @@
+#### 9.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 7.1.0 (9 Jun 2020)
 
 -   Add: `heading` prop as an optional to display the heading.
