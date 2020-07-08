@@ -49,14 +49,14 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
-    "@cmds/button": "^10.0.1",
-    "@cmds/choice": "^2.4.1",
+    "@cmds/button": "^11.1.0",
+    "@cmds/choice": "^2.5.0",
     "@cmds/css-internal": "^5.2.16",
-    "@cmds/input": "^11.1.2",
+    "@cmds/input": "^11.2.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/button": "^10.0.1",
+    "@cmds/button": "^11.1.0",
     "react": "^16.13.1"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

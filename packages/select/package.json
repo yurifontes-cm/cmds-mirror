@@ -43,14 +43,14 @@
   "dependencies": {},
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
-    "@cmds/icon": "^8.1.4",
+    "@cmds/icon": "^8.2.0",
     "react": "^16.13.1"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
     "@cmds/css-internal": "^5.2.16",
     "@cmds/form-hint": "^4.0.0",
-    "@cmds/icon": "^8.1.4",
+    "@cmds/icon": "^8.2.0",
     "@cmds/theme-switcher": "^0.1.1",
     "cross-env": "^7.0.2"
   },

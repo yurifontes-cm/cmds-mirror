@@ -42,7 +42,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-internal": "^5.2.16",
-    "core-js": "^3.4.7"
+    "core-js": "^3.6.5"
   },
   "devDependencies": {
     "cross-env": "^7.0.2"
