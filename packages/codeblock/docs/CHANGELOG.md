@@ -1,3 +1,6 @@
+#### 1.2.0 (8 Jul 2020)
+* Add: CSS Custom properties
+
 #### 1.1.2 (2 Jul 2020)
 * Fix: copy button would submit forms because of a lack of type="button". Add type="button" to its buttons.
 
