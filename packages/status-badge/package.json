@@ -1,6 +1,6 @@
 {
   "name": "@cmds/status-badge",
-  "version": "4.0.2",
+  "version": "4.1.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
