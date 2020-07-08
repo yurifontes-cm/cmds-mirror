@@ -1,3 +1,6 @@
+#### 11.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 11.1.3 (2 Jul 2020)
 - Fix: Issue where connectRight spacing was lost.
 
