@@ -1,3 +1,6 @@
+#### 9.1.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 9.0.1 (26 Jun 2020)
 - Remove: @cmds/form-hint dependency
 
