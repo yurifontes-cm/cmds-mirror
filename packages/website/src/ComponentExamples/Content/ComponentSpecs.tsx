@@ -98,7 +98,7 @@ const ComponentSpecs = ({name}) => {
                                                                 <div className="cmds-grid__item">
                                                                     <div
                                                                         className="c-props-table__swatch"
-                                                                        style={{backgroundColor: value}}
+                                                                        style={{backgroundColor: `var(--${id.slice(1)})`}}
                                                                     />
                                                                 </div>
                                                                 <div className="cmds-grid__item">
