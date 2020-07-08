@@ -1,3 +1,6 @@
+#### 5.4.0 (8 Jul 2020)
+* Add: CSS Custom properties
+
 #### 5.3.1 (25 Jun 2020)
 * Fix: CSS specificity to combat inheritance issue for `isSelectable` checkbox.
 
