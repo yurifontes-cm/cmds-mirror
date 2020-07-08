@@ -1,3 +1,6 @@
+## 2.5.0 (8 Jul 2020)
+- Add: Css custom properties
+
 ## 2.4.5 (2 July 2020) 
 - Fix: Horizontal alignment of arrows caused by the fix of the vertical alignment.
 
