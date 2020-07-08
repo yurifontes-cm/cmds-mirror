@@ -55,6 +55,9 @@ const ComponentSpecs = ({name}) => {
 
     // clean up data, provide displayProperty in data
 
+    const customPropStyles = getComputedStyle(document.documentElement);
+
+
     return (
         <div>
             {Object.keys(variablesByCategory).map((categoryName, catIndex) => {
@@ -75,6 +78,8 @@ const ComponentSpecs = ({name}) => {
                                 <tbody>
                                     {variablesByCategory[categoryName].map((variableItem, vId) => {
                                         const {id, value, displayProperty} = variableItem;
+
+                                        const computedValue = customPropStyles.getPropertyValue(`--${id.slice(1)}`);
 
                                         return (
                                             <tr key={vId}>
@@ -98,17 +103,17 @@ const ComponentSpecs = ({name}) => {
                                                                 <div className="cmds-grid__item">
                                                                     <div
                                                                         className="c-props-table__swatch"
-                                                                        style={{backgroundColor: `var(--${id.slice(1)})`}}
+                                                                        style={{backgroundColor: computedValue}}
                                                                     />
                                                                 </div>
                                                                 <div className="cmds-grid__item">
-                                                                    <button onClick={copyCode}>{value}</button>
+                                                                    <button onClick={copyCode}>{computedValue}</button>
                                                                 </div>
                                                             </div>
                                                         </Td>
                                                     ) : (
                                                         <Td verticalAlign="middle">
-                                                            <button onClick={copyCode}>{value}</button>
+                                                            <button onClick={copyCode}>{computedValue}</button>
                                                         </Td>
                                                     )}
                                                 </React.Fragment>
