@@ -1,3 +1,6 @@
+#### 11.1.0 (8 Jul 2020)
+- Add: CSS Custom properties
+
 #### 11.0.1 (7 Jul 2020)
 - Fix: Appearance prop was marked as mandatory, it is now optional
 
