@@ -15,5 +15,25 @@ $cmds-toggle-text-indicator-font-size: 13;
 $cmds-toggle-text-indicator-line-height: 19.5;
 $cmds-toggle-focus-border-color: $cmds-g-color-blue-500;
 $cmds-toggle-focus-glow-color: rgba(63, 71, 80, 0.25);
-$cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color,
-    0 0 0 2px rgba($cmds-toggle-focus-glow-color, 0.25);
+$cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px rgba($cmds-toggle-focus-glow-color, 0.25);
+
+:root {
+
+--cmds-toggle-label-text-color: $cmds-g-color-dark-grey;
+--cmds-toggle-background-color: $cmds-g-color-grey-800;
+--cmds-toggle-border-radius: 10;
+--cmds-toggle-shadow: inset 0 1px 0 hsla(218, 10%, 49%, 0.5);
+--cmds-toggle-height: 20;
+--cmds-toggle-width: 56;
+--cmds-toggle-nib-background-color: $cmds-g-color-white;
+--cmds-toggle-nib-size: 16;
+--cmds-toggle-nib-inset: 2;
+--cmds-toggle-checked-background-color: $cmds-g-color-green-700;
+--cmds-toggle-text-indicator-text-color: $cmds-g-color-white;
+--cmds-toggle-text-indicator-font-size: 13;
+--cmds-toggle-text-indicator-line-height: 19.5;
+--cmds-toggle-focus-border-color: $cmds-g-color-blue-500;
+--cmds-toggle-focus-glow-color: rgba(63, 71, 80, 0.25);
+--cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px rgba($cmds-toggle-focus-glow-color, 0.25);
+
+}

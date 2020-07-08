@@ -1,3 +1,9 @@
 @import '@cmds/css-internal/index.scss';
 
 $cmds-divider-border-color: $cmds-g-color-light-grey;
+
+:root {
+
+--cmds-divider-border-color: $cmds-g-color-light-grey;
+
+}
