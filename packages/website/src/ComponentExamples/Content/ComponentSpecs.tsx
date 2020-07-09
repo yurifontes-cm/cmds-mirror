@@ -144,8 +144,40 @@ const ComponentSpecs = ({name}) => {
                                                             </div>
                                                         </Td>
                                                     )}
+                                                    {displayProperty === 'font-size' && (
+                                                        <Td verticalAlign="left">
+                                                            <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                                                <div className="cmds-grid__item">
+                                                                    <div
+                                                                        style={{
+                                                                            background: '#000',
+                                                                            color: '#fff',
+                                                                            border: '1px solid rgba(0, 0, 0, 0.2)',
+                                                                            borderRadius: '3px',
+                                                                            height: '2rem',
+                                                                            width: '2rem',
+                                                                            display: 'flex',
+                                                                            alignItems: 'center',
+                                                                            justifyContent: 'center',
+                                                                            // backgroundColor: 'white',
+                                                                            fontSize: `${
+                                                                                computedValue.endsWith('px')
+                                                                                    ? computedValue
+                                                                                    : `${computedValue}px`
+                                                                            }`,
+                                                                        }}>
+                                                                        Aa
+                                                                    </div>
+                                                                </div>
+                                                                <div className="cmds-grid__item">
+                                                                    <button onClick={copyCode}>{computedValue}</button>
+                                                                </div>
+                                                            </div>
+                                                        </Td>
+                                                    )}
                                                     {displayProperty !== 'background' &&
-                                                        displayProperty !== 'box-shadow' && (
+                                                        displayProperty !== 'box-shadow' &&
+                                                        displayProperty !== 'font-size' && (
                                                             <Td verticalAlign="middle">
                                                                 <button onClick={copyCode}>{computedValue}</button>
                                                             </Td>

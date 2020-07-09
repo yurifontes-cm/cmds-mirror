@@ -44,7 +44,7 @@ const variables = [
 		'id': '$cmds-choice-heading-font-weight',
 		'value': '$cmds-g-font-weight-bold',
 		category: categories.type,
-        displayProperty: 'font-size',
+        displayProperty: 'font-weight',
 	},
 	{
 		'id': '$cmds-choice-description-color',
@@ -177,7 +177,7 @@ const variables = [
 		'id': '$cmds-choice-compact-panel-font-weight',
 		'value': '$cmds-g-font-weight-normal',
 		category: categories.type,
-        displayProperty: 'font-size',
+        displayProperty: 'font-weight',
 	},
 	{
 		'id': '$cmds-choice-envelope-bridge-checkbox-size',
