@@ -76,6 +76,8 @@ class Toggle extends PureComponent<Props> {
                         </legend>
                         <div className="cmds-toggle__box">
                             <input
+                                {...props}
+                                {...conditionalProps}
                                 aria-label={checked ? inputStates.On : inputStates.Off}
                                 className={classNames({
                                     'cmds-g-visuallyhidden': true,
@@ -88,8 +90,6 @@ class Toggle extends PureComponent<Props> {
                                 onChange={onChange}
                                 onClick={onClick}
                                 type="checkbox"
-                                {...props}
-                                {...conditionalProps}
                             />
                             <label
                                 className={classNames({

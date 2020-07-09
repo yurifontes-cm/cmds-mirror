@@ -1,3 +1,6 @@
+#### 6.3.1 (9 Jul 2020)
+* Fix: Focus variable interpolation issue
+
 #### 6.3.0 (8 Jul 2020)
 * Add: Css Custom properties.
 

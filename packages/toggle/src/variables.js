@@ -102,7 +102,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-toggle-focus-shadow',
-		'value': 'inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-glow-color',
+		'value': 'inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-glow-color',
 		category: categories.shadow,
         displayProperty: 'box-shadow',
 	},

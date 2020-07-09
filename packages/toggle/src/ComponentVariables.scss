@@ -15,7 +15,7 @@ $cmds-toggle-text-indicator-font-size: 13;
 $cmds-toggle-text-indicator-line-height: 19.5;
 $cmds-toggle-focus-border-color: $cmds-g-color-blue-500;
 $cmds-toggle-focus-glow-color: rgba(63, 71, 80, 0.25);
-$cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-glow-color;
+$cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-glow-color;
 
 :root {
 
@@ -34,6 +34,6 @@ $cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-togg
 --cmds-toggle-text-indicator-line-height: 19.5;
 --cmds-toggle-focus-border-color: $cmds-g-color-blue-500;
 --cmds-toggle-focus-glow-color: rgba(63, 71, 80, 0.25);
---cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-glow-color;
+--cmds-toggle-focus-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-glow-color;
 
 }
