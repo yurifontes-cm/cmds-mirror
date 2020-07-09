@@ -28,12 +28,12 @@ const popover = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white'}}>Tooltip position right-middle</h2>
+            <h2 style={{color: 'white', backgroundColor: 'salmon', height: '105px', display: 'block'}}>Tooltip position right-middle</h2>
             <TooltipPopover
                 id="position-right-middle"
                 position="right-middle"
             >
-                Today is the 9th of July
+                Today is the 9th of July and we can certainly do some really cool things today and I hope you can join me.
             </TooltipPopover>
         </div>
         <div
