@@ -26,7 +26,7 @@ const variables = [
 		'id': '$cmds-tooltip-border-radius',
 		'value': '4',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-tooltip-shadow',

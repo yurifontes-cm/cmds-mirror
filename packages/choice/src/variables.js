@@ -110,13 +110,13 @@ const variables = [
 		'id': '$cmds-choice-panel-label-border-color',
 		'value': '$cmds-g-color-border-primary',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-choice-panel-label-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-choice-panel-label-shadow',
@@ -141,13 +141,13 @@ const variables = [
 		'id': '$cmds-choice-panel-label-checked-border-color',
 		'value': '$cmds-g-color-blue-400',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-choice-panel-label-focus-border-color',
 		'value': '$cmds-g-color-blue-400',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-choice-panel-label-focus-shadow',
@@ -207,7 +207,7 @@ const variables = [
 		'id': '$cmds-choice-envelope-bridge-checkbox-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-choice-envelope-bridge-checkbox-border-width',

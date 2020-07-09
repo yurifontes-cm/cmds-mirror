@@ -32,7 +32,7 @@ const variables = [
 		'id': '$cmds-calendar-day-button-hover-border-color',
 		'value': 'rgba($cmds-g-color-grey, 0.5)',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-calendar-day-button-border-radius',

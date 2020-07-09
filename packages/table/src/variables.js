@@ -56,7 +56,7 @@ const variables = [
 		'id': '$cmds-table-tr-hover-overflow-menu-border-color',
 		'value': '$cmds-g-color-grey-300',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-table-data-th-td-left-spacing',
@@ -110,7 +110,7 @@ const variables = [
 		'id': '$cmds-table-tr-favourite-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-table-tr-favourite-color',
@@ -152,7 +152,7 @@ const variables = [
 		'id': '$cmds-table-choice-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-table-choice-border-width',
@@ -212,7 +212,7 @@ const variables = [
 		'id': '$cmds-table-td-border-color',
 		'value': '$cmds-g-color-grey-300',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
 
 	},
 	{

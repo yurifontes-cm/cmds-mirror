@@ -32,7 +32,7 @@ const variables = [
 		'id': '$cmds-progress-svg-border-radius',
 		'value': '15',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-progress-background-stroke',

@@ -31,7 +31,7 @@ const variables = [
 		'id': '$cmds-inline-dialog-box-border-radius',
 		'value': '6',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-inline-dialog-box-shadow',
@@ -49,7 +49,7 @@ const variables = [
 		'id': '$cmds-inline-dialog-box-font-size',
 		'value': '$cmds-g-font-size',
 		category: categories.type,
-		displayProperty: 'font',
+		displayProperty: 'font-size',
 	},
 	{
 		'id': '$cmds-inline-dialog-box-min-width',

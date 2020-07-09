@@ -44,7 +44,7 @@ const variables = [
         'id': '$cmds-dialog-border-color',
         'value': '$cmds-g-color-grey-200',
         category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
     },
     {
         'id': '$cmds-dialog-inner-wrapper-background-color',
@@ -56,7 +56,7 @@ const variables = [
         'id': '$cmds-dialog-inner-wrapper-border-color',
         'value': '$cmds-g-color-border-primary',
         category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
     },
     {
         'id': '$cmds-dialog-inner-wrapper-border-radius',
@@ -74,7 +74,7 @@ const variables = [
         'id': '$cmds-dialog-content-text-color',
         'value': '$cmds-g-color-text-primary',
         category: categories.color,
-        displayProperty: 'color',
+        displayProperty: 'background',
     },
     {
         'id': '$cmds-dialog-action-between-spacing',
@@ -86,13 +86,13 @@ const variables = [
         'id': '$cmds-dialog-close-button-top-position',
         'value': '8',
         category: categories.spacing,
-        displayProperty: 'top',
+        displayProperty: 'padding',
     },
     {
         'id': '$cmds-dialog-close-button-right-position',
         'value': '12',
         category: categories.spacing,
-        displayProperty: 'right',
+        displayProperty: 'padding',
     },
 ];
 

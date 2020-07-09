@@ -20,7 +20,7 @@ const variables = [
 		'id': '$cmds-steps-border-color',
 		'value': '$cmds-g-color-border-primary',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-steps-inactive-color',

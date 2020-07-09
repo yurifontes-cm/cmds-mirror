@@ -44,6 +44,7 @@ const variables = [
         id: '$cmds-textarea-border-radius',
         value: '$cmds-g-border-radius-small',
         category: categories.border,
+        displayProperty: 'border-radius'
     },
     {
         id: '$cmds-textarea-text-color',
@@ -79,7 +80,7 @@ const variables = [
         id: '$cmds-textarea-counter-text-color',
         value: '$cmds-g-color-text-secondary-medium',
         category: categories.color,
-        displayProperty: 'color',
+        displayProperty: 'background',
     },
     {
         id: '$cmds-textarea-counter-font-size',
@@ -91,13 +92,13 @@ const variables = [
         id: '$cmds-textarea-counter-left-spacing',
         value: '20',
         category: categories.spacing,
-        displayProperty: 'margin-left',
+        displayProperty: 'padding',
     },
     {
         id: '$cmds-textarea-counter-top-spacing',
         value: '4',
         category: categories.spacing,
-        displayProperty: 'margin-top',
+        displayProperty: 'padding',
     },
 ];
 

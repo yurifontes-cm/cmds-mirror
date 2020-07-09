@@ -32,7 +32,7 @@ const variables = [
 		'id': '$cmds-box-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-box-dark-background-color',

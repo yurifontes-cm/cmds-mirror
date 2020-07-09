@@ -146,7 +146,7 @@ const variables = [
         id: '$cmds-input-below-actions-text-color',
         value: '$cmds-g-color-text-secondary-medium',
         category: categories.color,
-        displayProperty: 'color',
+        displayProperty: 'background',
     },
     {
         id: '$cmds-input-below-actions-font-size',
@@ -158,19 +158,19 @@ const variables = [
         id: '$cmds-input-below-actions-left-spacing',
         value: '20',
         category: categories.spacing,
-        displayProperty: 'margin-left',
+        displayProperty: 'padding',
     },
     {
         id: '$cmds-input-below-actions-top-spacing',
         value: '4',
         category: categories.spacing,
-        displayProperty: 'margin-top',
+        displayProperty: 'padding',
     },
     {
         id: '$cmds-input-counter-left-spacing',
         value: '20',
         category: categories.spacing,
-        displayProperty: 'margin-left',
+        displayProperty: 'padding',
     },
 ];
 

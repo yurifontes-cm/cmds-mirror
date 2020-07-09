@@ -14,7 +14,7 @@ const variables = [
 		'id': '$cmds-divider-border-color',
 		'value': '$cmds-g-color-light-grey',
 		category: categories.color,
-		displayProperty: 'border',
+		displayProperty: 'background',
 	},
 ];
 

@@ -44,7 +44,7 @@ const variables = [
 		'id': '$cmds-colorpicker-border-color',
 		'value': 'rgba(0, 0, 0, 0.2)',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-colorpicker-shadow',
@@ -62,7 +62,7 @@ const variables = [
 		'id': '$cmds-colorpicker-inner-border-color',
 		'value': '$cmds-g-color-border-primary',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-colorpicker-inner-border-radius',
@@ -92,7 +92,7 @@ const variables = [
 		'id': '$cmds-colorpicker-output-border-color',
 		'value': '$cmds-g-color-light-grey',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-colorpicker-output-border-radius',

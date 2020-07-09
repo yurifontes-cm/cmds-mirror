@@ -74,7 +74,7 @@ const variables = [
 		'id': '$cmds-toast-status-line-border-radius',
 		'value': '$cmds-g-border-radius-large',
 		category: categories.border,
-        displayProperty: 'background',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-toast-status-line-width',

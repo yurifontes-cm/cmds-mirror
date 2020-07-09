@@ -57,19 +57,19 @@ const variables = [
 		'id': '$cmds-codeblock-border-color',
 		'value': '$cmds-g-color-grey-200',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-codeblock-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-codeblock-font-family',
 		'value': '$cmds-codeblock-font-family',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.type,
+        displayProperty: 'font-family',
 	},
 	{
 		'id': '$cmds-codeblock-font-size',
@@ -135,13 +135,13 @@ const variables = [
 		'id': '$cmds-codeblock-button-border-color',
 		'value': '$cmds-g-color-grey-300',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-codeblock-button-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-codeblock-button-shadow',
@@ -177,7 +177,7 @@ const variables = [
 		'id': '$cmds-codeblock-button-top-spacing',
 		'value': '13',
 		category: categories.spacing,
-        displayProperty: 'top',
+        displayProperty: 'padding',
 	},
 ];
 
