@@ -1,3 +1,6 @@
+#### 1.2.1 (9 Jul 2020)
+* Fix: Make some Custom property namespaces more unique to codeblock
+
 #### 1.2.0 (8 Jul 2020)
 * Add: CSS Custom properties
 
