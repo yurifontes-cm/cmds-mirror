@@ -7,3 +7,12 @@
 @import '@cmds/status-badge/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/input/dist/component.css';
+
+
+.c-tooltip-popover {
+    display: none;
+}
+
+.c-tooltip-popover-trigger:hover + .c-tooltip-popover {
+    display: block;
+}
