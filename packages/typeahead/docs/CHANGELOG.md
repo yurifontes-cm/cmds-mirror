@@ -1,3 +1,6 @@
+#### 10.1.1 (9 Jul 2020)
+* Fix: bad CSS property on focus shadow
+
 #### 10.1.0 (8 Jul 2020)
 * Add: CSS Custom properties.
 
