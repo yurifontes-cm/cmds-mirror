@@ -135,7 +135,11 @@ const ComponentSpecs = ({name}) => {
                                                                     </div>
                                                                 </div>
                                                                 <div className="cmds-grid__item">
-                                                                    <button onClick={copyCode}>{computedValue}</button>
+                                                                    <button
+                                                                        onClick={copyCode}
+                                                                        style={{textAlign: 'left'}}>
+                                                                        {computedValue}
+                                                                    </button>
                                                                 </div>
                                                             </div>
                                                         </Td>
