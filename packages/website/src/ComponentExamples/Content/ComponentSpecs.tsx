@@ -57,12 +57,11 @@ const ComponentSpecs = ({name}) => {
 
     const customPropStyles = getComputedStyle(document.documentElement);
 
-
     return (
         <div>
             {Object.keys(variablesByCategory).map((categoryName, catIndex) => {
                 return (
-                    <div key={catIndex}>
+                    <div style={{paddingTop: '2rem'}} key={catIndex}>
                         <h2 style={{fontSize: '24px', marginBottom: '1.25rem'}}>{categoryName}</h2>
 
                         <div className="c-props-table" style={{marginBottom: '2rem'}}>
@@ -116,10 +115,23 @@ const ComponentSpecs = ({name}) => {
                                                         <Td verticalAlign="left">
                                                             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                                                 <div className="cmds-grid__item">
-                                                                    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', width: '55px', height: '25px', background: 'transparent'}}>
                                                                     <div
-                                                                        style={{width: '50px', height: '20px', background: '#fff', boxShadow: computedValue}}
-                                                                    />
+                                                                        style={{
+                                                                            display: 'flex',
+                                                                            alignItems: 'center',
+                                                                            justifyContent: 'center',
+                                                                            width: '55px',
+                                                                            height: '25px',
+                                                                            background: 'transparent',
+                                                                        }}>
+                                                                        <div
+                                                                            style={{
+                                                                                width: '50px',
+                                                                                height: '20px',
+                                                                                background: '#fff',
+                                                                                boxShadow: computedValue,
+                                                                            }}
+                                                                        />
                                                                     </div>
                                                                 </div>
                                                                 <div className="cmds-grid__item">
@@ -128,11 +140,12 @@ const ComponentSpecs = ({name}) => {
                                                             </div>
                                                         </Td>
                                                     )}
-                                                    {displayProperty !== 'background' && displayProperty !== 'box-shadow' && (
-                                                        <Td verticalAlign="middle">
-                                                            <button onClick={copyCode}>{computedValue}</button>
-                                                        </Td>
-                                                    )}
+                                                    {displayProperty !== 'background' &&
+                                                        displayProperty !== 'box-shadow' && (
+                                                            <Td verticalAlign="middle">
+                                                                <button onClick={copyCode}>{computedValue}</button>
+                                                            </Td>
+                                                        )}
                                                 </React.Fragment>
                                             </tr>
                                         );
