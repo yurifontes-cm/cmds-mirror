@@ -26,7 +26,7 @@ const variables = [
 		'id': '$cmds-box-shadow-color',
 		'value': 'rgba(142, 154, 173, 0.1)',
 		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-box-border-radius',

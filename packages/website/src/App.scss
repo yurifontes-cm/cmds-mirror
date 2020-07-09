@@ -579,11 +579,11 @@ dd + dt {
 
 .c-props-table th,
 .c-props-table td {
-    font-size: rem($cmds-g-font-size);
+    font-size: rem(14);
 }
 
 .c-props-table th {
-    border-bottom: 3px solid $cmds-g-color-light-grey;
+    border-bottom: 2px solid $cmds-g-color-light-grey;
     color: $cmds-g-color-almost-black;
     font-weight: $cmds-g-font-weight-bold;
     padding-bottom: 0.75rem;
