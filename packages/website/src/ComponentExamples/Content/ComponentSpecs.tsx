@@ -97,7 +97,7 @@ const ComponentSpecs = ({name}) => {
                                                     </th>
                                                 </React.Fragment>
                                                 <React.Fragment>
-                                                    {displayProperty === 'background' ? (
+                                                    {displayProperty === 'background' && (
                                                         <Td verticalAlign="middle">
                                                             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                                                 <div className="cmds-grid__item">
@@ -111,7 +111,24 @@ const ComponentSpecs = ({name}) => {
                                                                 </div>
                                                             </div>
                                                         </Td>
-                                                    ) : (
+                                                    )}
+                                                    {displayProperty === 'box-shadow' && (
+                                                        <Td verticalAlign="left">
+                                                            <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                                                <div className="cmds-grid__item">
+                                                                    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', width: '55px', height: '25px', background: 'transparent'}}>
+                                                                    <div
+                                                                        style={{width: '50px', height: '20px', background: '#fff', boxShadow: computedValue}}
+                                                                    />
+                                                                    </div>
+                                                                </div>
+                                                                <div className="cmds-grid__item">
+                                                                    <button onClick={copyCode}>{computedValue}</button>
+                                                                </div>
+                                                            </div>
+                                                        </Td>
+                                                    )}
+                                                    {displayProperty !== 'background' && displayProperty !== 'box-shadow' && (
                                                         <Td verticalAlign="middle">
                                                             <button onClick={copyCode}>{computedValue}</button>
                                                         </Td>
