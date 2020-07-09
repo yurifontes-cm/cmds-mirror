@@ -249,7 +249,7 @@ const variables = [
 		'id': '$cmds-button-danger-box-shadow-color',
 		'value': '$cmds-button-danger-background-color-hover',
 		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-danger-text-shadow-color',
