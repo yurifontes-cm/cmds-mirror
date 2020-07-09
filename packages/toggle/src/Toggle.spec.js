@@ -52,12 +52,12 @@ describe('Toggle', () => {
         expect(testFn).toHaveBeenCalled();
     });
 
-    it('should have extensible class name', () => {
+    it('should not have extensible class name', () => {
         const {container} = render(<Toggle className="hi"
             id="yep"
             name="bob" />);
 
-        expect(container.querySelectorAll('.hi').length).toEqual(1);
+        expect(container.querySelectorAll('.hi').length).toEqual(0);
     });
 
     it('should apply disabled class', () => {

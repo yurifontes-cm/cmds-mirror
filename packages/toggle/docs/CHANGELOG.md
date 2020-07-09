@@ -1,5 +1,6 @@
+
 #### 6.3.1 (9 Jul 2020)
-* Fix: Focus variable interpolation issue
+* Fix: Focus variable interpolation issue, className was still extensible when it was marked as removed in version 6.0.0
 
 #### 6.3.0 (8 Jul 2020)
 * Add: Css Custom properties.
