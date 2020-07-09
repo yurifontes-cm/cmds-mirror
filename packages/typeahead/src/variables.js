@@ -56,7 +56,7 @@ const variables = [
 		'id': '$cmds-typeahead-control-line-height',
 		'value': '1.5',
 		category: categories.type,
-        displayProperty: 'font-size',
+        displayProperty: 'line-height',
 	},
 	{
 		'id': '$cmds-typeahead-control-min-height',

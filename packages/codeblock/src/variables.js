@@ -24,25 +24,25 @@ const variables = [
 
 	},
 	{
-		'id': '$cmds-button-padding-ends',
+		'id': '$cmds-codeblock-button-padding-ends',
 		'value': '$cmds-g-spacing-small',
 		category: categories.spacing,
         displayProperty: 'padding',
 	},
 	{
-		'id': '$cmds-button-padding-sides',
+		'id': '$cmds-codeblock-button-padding-sides',
 		'value': '$cmds-g-spacing-large',
 		category: categories.spacing,
         displayProperty: 'padding',
 	},
 	{
-		'id': '$cmds-button-transform-pressed',
+		'id': '$cmds-codeblock-button-transform-pressed',
 		'value': 'translateY(rem(1))',
 		category: 'none',
 		hide: true,
 	},
 	{
-		'id': '$cmds-button-transition',
+		'id': '$cmds-codeblock-button-transition',
 		'value': '0.1s',
 		category: categories.motion,
 		displayProperty: 'transition',
@@ -81,7 +81,7 @@ const variables = [
 		'id': '$cmds-codeblock-line-height',
 		'value': '1.1875',
 		category: categories.type,
-        displayProperty: 'font-size',
+        displayProperty: 'font-weight',
 	},
 	{
 		'id': '$cmds-codeblock-no-syntax-color',
@@ -159,7 +159,7 @@ const variables = [
 		'id': '$cmds-codeblock-button-font-family',
 		'value': '$cmds-g-font-family',
 		category: categories.type,
-        displayProperty: 'font-size',
+        displayProperty: 'font-family',
 	},
 	{
 		'id': '$cmds-codeblock-button-font-size',
@@ -171,7 +171,7 @@ const variables = [
 		'id': '$cmds-codeblock-button-font-weight',
 		'value': '$cmds-g-font-weight-bold',
 		category: categories.type,
-        displayProperty: 'font-size',
+        displayProperty: 'font-weight',
 	},
 	{
 		'id': '$cmds-codeblock-button-top-spacing',
