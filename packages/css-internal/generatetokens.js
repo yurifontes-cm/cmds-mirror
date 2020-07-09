@@ -68,6 +68,15 @@ const stripUnit = value => (value.endsWith('px') ? value.slice(0, -2) : value);
 
 const getTokenKeyValue = (token) => `${token.id}: ${stripUnit(token.value)};`;
 
+const convertSassVariablesToCustomProperties = (value) => {
+    return value.replace(/\$([A-Za-z0-9-])+/gim, (match, p1, p2) => {
+        return `var(--${match.slice(1)})`;
+    });
+}
+
+const getCustomPropertyKeyValue = ({id, value}) =>
+  `--${id.slice(1)}: ${stripUnit(convertSassVariablesToCustomProperties(value))};`;
+
 const getTokens = (tokenArray) =>
     tokenArray.reduce((tokenString, tokenObject) => {
 
@@ -90,9 +99,46 @@ const getTokens = (tokenArray) =>
         return `${appendedTokenString} \n${aliasVariables}`;
     }, '');
 
+
+const getCustomProperties = (tokenArray) =>
+  tokenArray.reduce((tokenString, tokenObject) => {
+    const cssVariable = getCustomPropertyKeyValue(tokenObject);
+
+    const {aliasIds} = tokenObject;
+
+    const appendedTokenString = `${tokenString} \n${cssVariable}`;
+
+    // there are no aliases
+    if (!Array.isArray(aliasIds) || aliasIds.length === 0) {
+      return appendedTokenString;
+    }
+
+    // construct aliases
+    const aliasVariables = aliasIds
+      .map((alias) => {
+        return getCustomPropertyKeyValue({
+          id: alias,
+          value: `var(--${tokenObject.id.slice(1)})`,
+        });
+      })
+      .join(' \n');
+
+    return `${appendedTokenString} \n${aliasVariables}`;
+  }, '');
+
+
+
 const variables = getTokens(allTokens);
 
+const customProperties = getCustomProperties(allTokens);
+
 const constructedCssFile = `${introPrefix}\n${variables}\n${mixinsFunctionSuffix}`;
+
+const constructedCustomPropertiesFile = `${introPrefix}
+:root {
+${customProperties}
+}
+`;
 
 const createTokenMap = () => {
     const targetFile = './tokenmap.js';
@@ -113,5 +159,11 @@ const createTokenFile = () => {
     console.log('Token file created!');
 }
 
+const createCustomProperties = () => {
+    fs.writeFileSync('./customproperties.scss', constructedCustomPropertiesFile);
+    console.log('Custom properties file created!');
+}
+
+createCustomProperties();
 createTokenFile();
 createTokenMap();
