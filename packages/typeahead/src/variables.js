@@ -131,7 +131,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-typeahead-control-focus-shadow',
-		'value': 'inset 0 0 0 0 rgba($cmds-g-color-white, 0), inset 0 0 0 1px $cmds-typeahead-hover-focus-border-color, 0 0 0 2px rgba$cmds-typeahead-hover-focus-glow-color',
+		'value': 'inset 0 0 0 0 rgba($cmds-g-color-white, 0), inset 0 0 0 1px $cmds-typeahead-hover-focus-border-color, 0 0 0 2px $cmds-typeahead-hover-focus-glow-color',
 		category: categories.shadow,
         displayProperty: 'box-shadow',
 	},
