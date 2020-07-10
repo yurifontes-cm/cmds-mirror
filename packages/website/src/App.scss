@@ -205,8 +205,8 @@ dd + dt {
     color: $cmds-g-color-almost-black;
     display: block;
     font-size: 0.9rem;
-    margin-left: 0.5rem;
-    padding: 0.5rem 0px;
+    margin-left: 0.75rem;
+    padding: 0.25rem 0px;
     text-decoration: none;
 }
 
@@ -221,6 +221,7 @@ dd + dt {
 
 .c-category-heading {
     color: $cmds-g-color-almost-black;
+    font-weight: 700;
 }
 
 @supports (display: grid) {
