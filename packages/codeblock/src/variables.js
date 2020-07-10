@@ -56,7 +56,7 @@ const variables = [
 	{
 		'id': '$cmds-codeblock-border-color',
 		'value': '$cmds-g-color-grey-200',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
@@ -134,7 +134,7 @@ const variables = [
 	{
 		'id': '$cmds-codeblock-button-border-color',
 		'value': '$cmds-g-color-grey-300',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{

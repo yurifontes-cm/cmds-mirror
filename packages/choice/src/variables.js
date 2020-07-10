@@ -109,7 +109,7 @@ const variables = [
 	{
 		'id': '$cmds-choice-panel-label-border-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
@@ -140,13 +140,13 @@ const variables = [
 	{
 		'id': '$cmds-choice-panel-label-checked-border-color',
 		'value': '$cmds-g-color-blue-400',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-choice-panel-label-focus-border-color',
 		'value': '$cmds-g-color-blue-400',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{

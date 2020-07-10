@@ -31,13 +31,13 @@ const variables = [
 	{
 		'id': '$cmds-card-border-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
+		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-card-shadow-color',
 		'value': 'rgba(142, 154, 173, 0.1)',
-		category: categories.shadow,
+		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
@@ -61,13 +61,13 @@ const variables = [
 	{
 		'id': '$cmds-card-active-border-color',
 		'value': '$cmds-g-color-blue-600',
-		category: categories.border,
+		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-card-selected-border-color',
 		'value': '$cmds-g-color-blue-600',
-		category: categories.border,
+		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
