@@ -40,7 +40,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.2.16"
+    "@cmds/css-internal": "^5.3.0"
   },
   "devDependencies": {
     "cross-env": "^7.0.2"
