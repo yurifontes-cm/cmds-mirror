@@ -1,6 +1,6 @@
 {
   "name": "@cmds/css-global",
-  "version": "13.2.3",
+  "version": "13.3.0",
   "description": "",
   "main": "dist/cmds.css",
   "webpack:entry": "src/index.js",
