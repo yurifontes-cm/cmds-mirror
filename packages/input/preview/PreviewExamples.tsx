@@ -440,7 +440,10 @@ const examples = [
                 console.log('ref', inputRef);
             });
 
-            return <Input ref={inputRef} id="standard" label="Check console log for the ref" />;
+            return <div><Input ref={inputRef} id="standard" label="Check console log for the ref" />
+            <button onClick={() => {
+                inputRef.current.focus();
+            }}>Focus the input</button></div>;
         },
     },
 ];
