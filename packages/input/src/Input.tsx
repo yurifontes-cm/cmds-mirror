@@ -1,5 +1,4 @@
-import React, {forwardRef, PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
@@ -92,87 +91,51 @@ interface Props {
     qaOverride?: string;
 }
 
-interface State {
-    counter: number;
-    value: string;
-}
+const Input = forwardRef(({
+    connectRight,
+    description,
+    descriptionAction,
+    disabled,
+    errorMessage,
+    required,
+    hideLabel,
+    icon,
+    iconPosition,
+    iconSlotLeft,
+    iconSlotRight,
+    id,
+    isCounterVisible,
+    isInvalid,
+    isFocused,
+    type,
+    label,
+    maxLength,
+    qaOverride,
+    value,
+    ...props
+}: Props & React.HTMLProps<HTMLInputElement>, ref: any) => {
 
-class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, State> {
-    static propTypes = {
-        connectRight: PropTypes.node,
-        description: PropTypes.node,
-        descriptionAction: PropTypes.node,
-        disabled: PropTypes.bool,
-        errorMessage: PropTypes.string,
-        hideLabel: PropTypes.bool,
-        icon: PropTypes.node,
-        iconPosition: PropTypes.oneOf(['left', 'right']),
-        id: PropTypes.string.isRequired,
-        isCounterVisible: PropTypes.bool,
-        isFocused: PropTypes.bool,
-        isInvalid: PropTypes.bool,
-        label: PropTypes.string.isRequired,
-        maxLength: PropTypes.string,
-        required: PropTypes.bool,
-        type: PropTypes.string,
-        value: PropTypes.string,
-        qaOverride: PropTypes.string,
-    };
+    const formHint = (
+        <FormHint
+            block={true}
+            description={description}
+            errorMessage={errorMessage}
+            id={`${id}-hint`}
+            isInvalid={isInvalid}
+        />
+    );
 
-    static defaultProps = {
-        iconPosition: 'left',
-        maxLength: '255',
-        type: 'text',
-        hideLabel: false,
-        required: false,
-    };
+    if (label === '') {
+        console.error('You must provide a label. Use hideLabel={true} to remove it visually');
+    }
 
-    render() {
-        const {
-            connectRight,
-            description,
-            descriptionAction,
-            disabled,
-            errorMessage,
-            required,
-            hideLabel,
-            icon,
-            iconPosition,
-            iconSlotLeft,
-            iconSlotRight,
-            id,
-            isCounterVisible,
-            isInvalid,
-            isFocused,
-            type,
-            label,
-            maxLength,
-            ref,
-            qaOverride,
-            ...props
-        } = this.props;
-
-        const formHint = (
-            <FormHint
-                block={true}
-                description={description}
-                errorMessage={errorMessage}
-                id={`${id}-hint`}
-                isInvalid={isInvalid}
-            />
+    if (icon && iconPosition) {
+        console.warn(
+            'CMDS Warning: The `icon` and `iconPosition` properties are soon to be deprecated. Please use `iconSlotLeft` or `iconSlotRight` instead.'
         );
+    }
 
-        if (label === '') {
-            console.error('You must provide a label. Use hideLabel={true} to remove it visually');
-        }
-
-        if (icon && iconPosition) {
-            console.warn(
-                'CMDS Warning: The `icon` and `iconPosition` properties are soon to be deprecated. Please use `iconSlotLeft` or `iconSlotRight` instead.'
-            );
-        }
-
-        return (
+    return (
             <div>
                 <label
                     className={classNames({
@@ -225,7 +188,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                                     )}
                                     {isCounterVisible && (
                                         <div className="cmds-input__counter">
-                                            {this.props.value ? this.props.value.length : 0} / {maxLength}
+                                            {value ? value.length : 0} / {maxLength}
                                         </div>
                                     )}
                                 </div>
@@ -236,16 +199,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                 </div>
             </div>
         );
-    }
-}
 
-/**
- * ## Accessibility
- *
- * `required` prop is to make the input field mandatory and will add the `required` attribute to the input field.
- *
- * `aria-invalid` is used to indicate that the value entered into an input field does not conform to the format expected by the application.
- */
-export const Input = forwardRef((props: Props & React.HTMLProps<HTMLInputElement>, ref: any) => {
-    return <InputRaw ref={ref} {...props} />;
 });
+
+export {Input};
