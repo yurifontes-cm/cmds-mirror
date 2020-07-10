@@ -1,3 +1,6 @@
+#### 12.0.0 (10 Jul 2020)
+* Change: Implement forwardRef properly, this is a breaking change, because it could have unintended consequences.
+
 #### 11.2.0 (8 Jul 2020)
 * Add: Css Custom properties.
 
