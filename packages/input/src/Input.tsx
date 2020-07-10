@@ -111,7 +111,6 @@ const Input = forwardRef(({
     label,
     maxLength = 255,
     qaOverride,
-    value,
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref: any) => {
 
@@ -188,7 +187,7 @@ const Input = forwardRef(({
                                     )}
                                     {isCounterVisible && (
                                         <div className="cmds-input__counter">
-                                            {value ? value.length : 0} / {maxLength}
+                                            {props.value ? props.value.length : 0} / {maxLength}
                                         </div>
                                     )}
                                 </div>

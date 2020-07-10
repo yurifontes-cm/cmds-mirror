@@ -1,3 +1,6 @@
+#### 12.0.1 (10 Jul 2020)
+* Fix: Properly bind the `value` prop to the Input.
+
 #### 12.0.0 (10 Jul 2020)
 * Change: Implement forwardRef properly, this is a breaking change, because it could have unintended consequences.
 
