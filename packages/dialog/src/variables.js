@@ -43,7 +43,7 @@ const variables = [
     {
         'id': '$cmds-dialog-border-color',
         'value': '$cmds-g-color-grey-200',
-        category: categories.border,
+        category: categories.color,
         displayProperty: 'background',
     },
     {
@@ -55,7 +55,7 @@ const variables = [
     {
         'id': '$cmds-dialog-inner-wrapper-border-color',
         'value': '$cmds-g-color-border-primary',
-        category: categories.border,
+        category: categories.color,
         displayProperty: 'background',
     },
     {

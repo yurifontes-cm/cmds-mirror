@@ -67,7 +67,7 @@ const variables = [
 	{
 		'id': '$cmds-typeahead-control-separator-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
@@ -114,13 +114,13 @@ const variables = [
 	{
 		'id': '$cmds-typeahead-hover-focus-border-color',
 		'value': '$cmds-g-color-blue-500',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-typeahead-hover-focus-glow-color',
 		'value': 'rgba($cmds-g-color-blue-500, 0.25)',
-		category: categories.shadow,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
@@ -144,7 +144,7 @@ const variables = [
 	{
 		'id': '$cmds-typeahead-invalid-glow-color',
 		'value': '$cmds-g-color-red-500',
-		category: categories.shadow,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{

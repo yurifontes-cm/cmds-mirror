@@ -42,7 +42,7 @@ const variables = [
 	{
 		'id': '$cmds-modal-inner-border-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
@@ -85,13 +85,13 @@ const variables = [
 		'id': '$cmds-modal-heading-font-size',
 		'value': '$cmds-g-font-size-2x-large',
 		category: categories.type,
-		displayProperty: 'font-size'
+		displayProperty: 'font-size',
 	},
 	{
 		'id': '$cmds-modal-heading-font-weight',
 		'value': '$cmds-g-font-weight-semi-bold',
 		category: categories.type,
-		displayProperty: 'font-weight'
+		displayProperty: 'font-weight',
 	},
 	{
 		'id': '$cmds-modal-content-text-color',
@@ -132,7 +132,7 @@ const variables = [
 	{
 		'id': '$cmds-modal-size-large-border-color',
 		'value': '$cmds-g-color-grey-200',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
@@ -162,7 +162,7 @@ const variables = [
 	{
 		'id': '$cmds-modal-structured-border-color',
 		'value': '$cmds-g-color-grey-200',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{

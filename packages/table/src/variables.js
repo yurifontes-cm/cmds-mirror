@@ -55,7 +55,7 @@ const variables = [
 	{
 		'id': '$cmds-table-tr-hover-overflow-menu-border-color',
 		'value': '$cmds-g-color-grey-300',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
@@ -211,7 +211,7 @@ const variables = [
 	{
 		'id': '$cmds-table-td-border-color',
 		'value': '$cmds-g-color-grey-300',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 
 	},

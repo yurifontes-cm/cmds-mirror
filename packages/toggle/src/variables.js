@@ -91,13 +91,13 @@ const variables = [
 	{
 		'id': '$cmds-toggle-focus-border-color',
 		'value': '$cmds-g-color-blue-500',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-toggle-focus-glow-color',
 		'value': 'rgba(63, 71, 80, 0.25)',
-		category: categories.shadow,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{

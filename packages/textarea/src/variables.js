@@ -44,7 +44,7 @@ const variables = [
         id: '$cmds-textarea-border-radius',
         value: '$cmds-g-border-radius-small',
         category: categories.border,
-        displayProperty: 'border-radius'
+        displayProperty: 'border-radius',
     },
     {
         id: '$cmds-textarea-text-color',

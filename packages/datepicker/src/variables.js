@@ -91,7 +91,7 @@ const variables = [
 	{
 		'id': '$cmds-datepicker-day-button-hover-border-color',
 		'value': 'rgba($cmds-g-color-grey, 0.5)',
-		category: categories.border,
+		category: categories.color,
 		displayProperty: 'background',
 	},
 	{

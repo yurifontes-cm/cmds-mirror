@@ -37,7 +37,7 @@ const variables = [
 	{
 		'id': '$cmds-overflow-menu-trigger-hover-focus-border-color',
 		'value': '$cmds-g-color-grey-300',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
@@ -54,7 +54,7 @@ const variables = [
 	{
 		'id': '$cmds-overflow-menu-box-border-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
