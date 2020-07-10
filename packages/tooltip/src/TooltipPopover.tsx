@@ -82,7 +82,7 @@ interface Props {
     /**
      * A unique identifier for the component. It is recommended to suffix the `id` with `-tip`.
      */
-    id: string;
+    id?: string;
     /**
      * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply based on the original position of the component in the direction the `position` suggests.
      */
@@ -94,7 +94,7 @@ interface Props {
     /**
      * Specifies the position of the tooltip relative to the target element.
      */
-    position: Position;
+    position?: Position;
     /**
      * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
      * pixels.

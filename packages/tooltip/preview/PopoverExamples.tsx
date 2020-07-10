@@ -1,4 +1,5 @@
 import React from 'react';
+import {Tooltip} from '../src/Tooltip';
 import {TooltipPopover} from '../src/TooltipPopover';
 
 const popover = () => (
@@ -198,6 +199,31 @@ const popoverHover = () => (
     </div>
 );
 
+const popoverWithTooltipSlotIntegration = () => (
+    <div
+        style={{
+            backgroundColor: 'teal',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '350px',
+            position: 'relative'
+        }}
+    >
+        <Tooltip
+            id="visible-tip"
+            isActive={true}
+            isInline={true}
+            tooltipSlot={<TooltipPopover>hey buddy</TooltipPopover>}
+        >
+            <p>popover with tooltipSlot</p>
+        </Tooltip>
+    </div>
+);
+
+
+
+
 const popoverExamples = [
     {
         name: 'Default',
@@ -218,6 +244,11 @@ const popoverExamples = [
         name: 'Hover implementation',
         category: 'Popover',
         component: popoverHover
+    },
+    {
+        name: 'tooltipSlot integration',
+        category: 'Popover',
+        component: popoverWithTooltipSlotIntegration
     }
 ];
 
