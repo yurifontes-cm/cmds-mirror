@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {useRef, useState} from 'react';
 import {Button} from '../src/Button';
 import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ThumbnailIcon, ListIcon} from '@cmds/icon';
 
@@ -21,7 +21,7 @@ class StateContainer extends React.PureComponent<Props, State> {
     constructor(props: Props) {
         super(props);
         this.state = {
-            isLoading: false
+            isLoading: false,
         };
     }
 
@@ -30,7 +30,7 @@ class StateContainer extends React.PureComponent<Props, State> {
             const {isLoading} = currentState;
 
             return {
-                isLoading: !isLoading
+                isLoading: !isLoading,
             };
         });
     };
@@ -41,7 +41,7 @@ class StateContainer extends React.PureComponent<Props, State> {
 
         return render({
             isLoading,
-            onClick: this.onClick
+            onClick: this.onClick,
         });
     }
 }
@@ -49,7 +49,8 @@ class StateContainer extends React.PureComponent<Props, State> {
 const defaultButton = () => <Button id="hello">Hello Button</Button>;
 
 const withEmoji = () => (
-    <Button id="withemoji"
+    <Button
+        id="withemoji"
         onClick={() => {
             console.log('clicked');
         }}
@@ -198,27 +199,44 @@ const buttonCampaignDrafts = () => (
     </div>
 );
 
+const refTest = () => {
+    const focusRef = useRef(null);
+
+    return (
+        <div>
+            <Button ref={focusRef} id="focus">
+                Test button
+            </Button>
+            <button
+                type="button" onClick={() => {
+                console.log('focusref: ', focusRef);
+                focusRef.current.focus();
+            }}>Focus test button</button>
+        </div>
+    );
+};
+
 
 const examples = [
     {
         name: 'Default',
-        component: defaultButton
+        component: defaultButton,
     },
     {
         name: 'With emoji',
-        component: withEmoji
+        component: withEmoji,
     },
     {
         name: 'Primary',
-        component: primary
+        component: primary,
     },
     {
         name: 'Secondary',
-        component: secondary
+        component: secondary,
     },
     {
         name: 'Danger',
-        component: danger
+        component: danger,
     },
     {
         name: 'None',
@@ -226,80 +244,80 @@ const examples = [
     },
     {
         name: 'Disabled – 9.2.2 and earlier',
-        component: isDisabled
+        component: isDisabled,
     },
     {
         name: 'Disabled – 9.3.0 and later',
-        component: disabled
+        component: disabled,
     },
     {
         name: 'Loading',
         category: 'Loading',
-        component: isLoading
+        component: isLoading,
     },
     {
         name: 'Loading secondary',
         category: 'Loading',
-        component: isLoadingSecondary
+        component: isLoadingSecondary,
     },
     {
         name: 'Full size',
-        component: fullSize
+        component: fullSize,
     },
     {
         name: 'Full size loading',
         category: 'Loading',
-        component: fullSizeLoading
+        component: fullSizeLoading,
     },
     {
         name: 'Full size loading to disabled button on click',
         category: 'Loading',
-        component: fullSizeLoadingDisabled
+        component: fullSizeLoadingDisabled,
     },
     {
         name: 'Button icon right',
         category: 'Icon variants',
-        component: buttonIconRight
+        component: buttonIconRight,
     },
     {
         name: 'Button icon link secondary',
         category: 'Icon variants',
-        component: buttonIconLinkSecondary
+        component: buttonIconLinkSecondary,
     },
     {
         name: 'Button icon left',
         category: 'Icon variants',
-        component: buttonIconLeft
+        component: buttonIconLeft,
     },
     {
         name: 'Button Link',
         category: 'Button link',
-        component: buttonLink
+        component: buttonLink,
     },
     {
         name: 'Button Link _blank',
         category: 'Button link',
-        component: buttonLinkBlank
+        component: buttonLinkBlank,
     },
     {
         name: 'Button Icon only',
         category: 'Icon variants',
-        component: iconOnly
+        component: iconOnly,
     },
     {
         name: 'Button link style',
         category: 'Button link',
-        component: buttonLinkStyle
+        component: buttonLinkStyle,
     },
     {
         name: 'Link style in text',
         category: 'Button link',
-        component: linkStyleInText
+        component: linkStyleInText,
     },
     {
         name: 'Link secondary',
         category: 'Button link',
-        component: linkSecondary
+        component: linkSecondary,
     },
     {
         name: 'Link destructive',
@@ -309,13 +327,18 @@ const examples = [
     {
         name: 'Link disabled',
         category: 'Button link',
-        component: linkDisabled
+        component: linkDisabled,
     },
     {
         name: 'Campaign drafts switcher',
         category: 'Switcher',
-        component: buttonCampaignDrafts
-    }
+        component: buttonCampaignDrafts,
+    },
+    {
+        name: 'Ref focus test',
+        category: 'Refs',
+        component: refTest,
+    },
 ];
 
 export {examples};
