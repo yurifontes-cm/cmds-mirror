@@ -225,9 +225,13 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 console.log('ref', textareaRef);
             });
 
-            return <Textarea ref={textareaRef} id="standard" label="Check console log for the ref" />;
+            return <div><Textarea ref={textareaRef} id="standard" label="Check console log for the ref" />
+            <button onClick={() => {
+                textareaRef.current.focus();
+            }}>Focus the textarea</button></div>;
         },
     },
+
 ];
 
 export {examples};
