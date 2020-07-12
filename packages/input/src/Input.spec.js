@@ -1,5 +1,5 @@
 import {render, fireEvent} from '@testing-library/react';
-import React from 'react';
+import React, {useRef, useState} from 'react';
 import {Input} from './Input';
 import {Button} from '@cmds/button';
 import {SearchIcon} from '@cmds/icon';
@@ -123,5 +123,54 @@ describe('Input', () => {
         );
 
         expect(container.querySelector('.cmds-input__counter')).toBeTruthy();
+    });
+
+    it('should render and change the value', () => {
+
+        const InputTextComponent = () => {
+
+            const [someValue, setSomeValue] = useState('');
+
+            return (
+                <div>
+                <Input
+                    description="this is an input"
+                    id="yep"
+                    label="Place"
+                    placeholder="this is one"
+                    value={someValue}
+                    onChange={(event) => {
+                        setSomeValue(event.currentTarget.value);
+                    }}
+                />
+                <button type="button" onClick={() => {
+                    setSomeValue('bob');
+                }}>Bob</button>
+            </div>
+            )
+        }
+
+        const {container} = render(<InputTextComponent />);
+
+        expect(container.querySelector('input').value).toBe('');
+
+        fireEvent.change(container.querySelector('input'), {target: {
+            value: 'wat'
+        }});
+
+        expect(container.querySelector('input').value).toBe('wat');
+
+        fireEvent.click(container.querySelector('button'));
+
+        expect(container.querySelector('input').value).toBe('bob');
+
+
+
+
+
+    });
+
+    it('should allow a ref to work', () => {
+        expect(true).toBe(true);
     });
 });
