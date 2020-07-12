@@ -165,12 +165,39 @@ describe('Input', () => {
         expect(container.querySelector('input').value).toBe('bob');
 
 
-
-
-
     });
 
-    it('should allow a ref to work', () => {
-        expect(true).toBe(true);
+    it('should accept React ref on Input and allow focus behaviour', () => {
+        const InputTextComponent = () => {
+
+            const [someValue, setSomeValue] = useState('');
+
+            const focusRef = useRef(null);
+
+            return (
+                <div>
+                <Input
+                    description="this is an input"
+                    id="yep"
+                    ref={focusRef}
+                    label="Place"
+                    placeholder="this is one"
+                    value={someValue}
+                    onChange={(event) => {
+                        setSomeValue(event.currentTarget.value);
+                    }}
+                />
+                <button type="button" onClick={() => {
+                    focusRef.current.focus();
+                }}>Focus</button>
+            </div>
+            )
+        }
+
+        const {container} = render(<InputTextComponent />);
+
+        fireEvent.click(container.querySelector('button'));
+
+        expect(document.activeElement).toEqual(document.querySelector('input'));
     });
 });
