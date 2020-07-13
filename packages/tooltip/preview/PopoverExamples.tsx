@@ -221,9 +221,6 @@ const popoverWithTooltipSlotIntegration = () => (
     </div>
 );
 
-
-
-
 const popoverExamples = [
     {
         name: 'Default',

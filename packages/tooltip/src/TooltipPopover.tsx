@@ -121,7 +121,7 @@ class TooltipPopover extends PureComponent<Props> {
             id,
             offset,
             offsetArrow,
-            position,
+            position = 'bottom-center',
             width,
             qaOverride
         } = this.props;
