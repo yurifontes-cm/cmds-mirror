@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {InlineDialog, ViewportData} from '../src/InlineDialog';
 
 const PropsControlledInlineDialogWithoutFocusableElements = () => {
@@ -202,6 +202,60 @@ const UncontrolledDialogAutoCloseOnClick = () => {
     )
 }
 
+const refTest = () => {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    const trigRef = useRef(null);
+
+    const dialogRef = useRef(null);
+
+    return (
+        <div>
+            <button
+                type="button" onClick={() => {
+                console.log('dialog ref height: ', dialogRef.current);
+                console.log(dialogRef.current.getBoundingClientRect());
+            }}>
+                Console log dialog dimensions
+            </button>
+           <InlineDialog
+               onTriggerClick={(openState) => {
+                setDialogOpen(openState)
+            }}
+               onClose={() => {
+            }}
+               triggerRef={trigRef}
+               ref={dialogRef}
+               isDialogControlledOpen={isDialogOpen}
+               id="props-controlled"
+               triggerButtonSlot={
+                <button
+                    style={{
+                    padding: '2px 8px',
+                    border: '1px solid #ddd',
+                    background: isDialogOpen ? '#ddd' : '#fff',
+                }}>Toggle dialog</button>
+               }
+               offset={{
+                   top: '38px',
+               }}
+               contentSlot={
+               <div style={{padding: '2rem'}}>
+                    Hokay
+                   <input type="text" />
+
+                   <button
+                       onClick={() => {
+                           console.log('trigRef: ', trigRef);
+                           trigRef.current.focus();
+                    }} type="button">Focus the trigger</button>
+               </div>
+            }
+           />
+        </div>
+    )
+}
+
 
 const examples = [
     {
@@ -228,6 +282,11 @@ const examples = [
         name: 'Close on click',
         category: 'Uncontrolled',
         component: UncontrolledDialogAutoCloseOnClick,
+    },
+    {
+        name: 'Focus trigger, dimensions dialog test',
+        category: 'refs',
+        component: refTest,
     },
 ];
 

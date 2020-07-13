@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect} from 'react';
+import React, {useState, useRef, useEffect, forwardRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {usePrevious} from '@cm-utils/use-previous';
 import {focusTrap} from '@cm-utils/dom-focus';
@@ -70,7 +70,7 @@ interface InlineDialogProps {
     /**
      * Ref to handle things like size of the dialog for viewport detection
      */
-    dialogRef?: string;
+    ref?: string;
     /**
      * Offset to manually control where the dialog sits
      */
@@ -93,14 +93,13 @@ interface InlineDialogProps {
      */
     isFocusTrapEnabled?: boolean;
 }
-const InlineDialog = ({
+const InlineDialog = forwardRef(({
     triggerClassName = '',
     triggerActiveClassName = '',
     isDialogControlledOpen,
     triggerButtonSlot,
     contentSlot,
     triggerRef,
-    dialogRef,
     offset = {},
     enableCloseOnDialogClick = false,
     onClose = () => {},
@@ -111,7 +110,7 @@ const InlineDialog = ({
     autofocus = true,
     checkViewportOnPropChange,
     isFocusTrapEnabled = true,
-}: InlineDialogProps) => {
+}: InlineDialogProps, ref: any) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const prevDialogOpen = usePrevious(isDialogOpen);
     const inlineDialogRef = useRef<HTMLDivElement>(null!);
@@ -238,7 +237,7 @@ const InlineDialog = ({
             </React.Fragment>
             {(isDialogControlled && isDialogControlledOpen) ||
             (isDialogOpen && isDialogControlledOpen === undefined) ? (
-                <div ref={dialogRef}>
+                <div ref={ref}>
                     <ReactClickOutside
                         excludeIds={[`cmds-inline-dialog-box-${id}`, `cmds-inline-dialog-trigger-button-${id}`]}
                         id={`cmds-inline-dialog-box-${id}`}
@@ -281,6 +280,6 @@ const InlineDialog = ({
             ) : null}
         </div>
     );
-};
+});
 
 export {InlineDialog};
