@@ -1,3 +1,6 @@
+#### 12.0.0 (13 Jul 2020)
+- Change: `forwardRef` was not working as intended, this is a reimplementation of `forwardRef` so the breaking version is a precaution.
+
 #### 11.1.0 (8 Jul 2020)
 - Add: CSS Custom properties
 
