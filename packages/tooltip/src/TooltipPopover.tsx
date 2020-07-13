@@ -13,6 +13,16 @@ type Position =
     | 'top-left'
     | 'top-right';
 
+type ArrowPosition =
+    | 'bottom-center'
+    | 'bottom-left'
+    | 'bottom-right'
+    | 'left-middle'
+    | 'right-middle'
+    | 'top-center'
+    | 'top-left'
+    | 'top-right';
+
 interface TooltipPositionStyle {
     offset?: number;
     offsetArrow?: number;
@@ -21,41 +31,41 @@ interface TooltipPositionStyle {
 
 interface tooltipPopoverArrowOffset {
     offsetArrow?: number;
-    position: Position;
+    arrowPosition: Position;
 }
 
 interface DirectionDictionary {
     [key: string]: object;
 }
 
-const generateTooltipPositionStyle = ({offset, position}: TooltipPositionStyle) => {
-    const getPositionDirection = () => {
-        if (!offset) {
-            return {};
-        }
+// const generateTooltipPositionStyle = ({offset, arrowPosition}: TooltipPositionStyle) => {
+//     const getPositionDirection = () => {
+//         if (!offset) {
+//             return {};
+//         }
 
-        const directions: DirectionDictionary = {
-            'bottom-center': {left: [`calc(50% + ${offset}px)`]},
-            'top-center': {left: [`calc(50% + ${offset}px)`]},
-            'top-left': {left: [`${offset}px`]},
-            'bottom-left': {left: [`${offset}px`]},
-            'bottom-right': {right: [`${offset}px`]},
-            'top-right': {right: [`${offset}px`]},
-            'left-middle': {top: [`calc(50% + ${offset}px)`]},
-            'right-middle': {top: [`calc(50% + ${offset}px)`]},
-        };
+//         const directions: DirectionDictionary = {
+//             'bottom-center': {left: [`calc(50% + ${offset}px)`]},
+//             'top-center': {left: [`calc(50% + ${offset}px)`]},
+//             'top-left': {left: [`${offset}px`]},
+//             'bottom-left': {left: [`${offset}px`]},
+//             'bottom-right': {right: [`${offset}px`]},
+//             'top-right': {right: [`${offset}px`]},
+//             'left-middle': {top: [`calc(50% + ${offset}px)`]},
+//             'right-middle': {top: [`calc(50% + ${offset}px)`]},
+//         };
 
-        return directions[position] || {};
-    };
+//         return directions[arrowPosition] || {};
+//     };
 
-    const offsetStyleMap = getPositionDirection();
+//     const offsetStyleMap = getPositionDirection();
 
-    const tooltipStyles = {...offsetStyleMap};
+//     const tooltipStyles = {...offsetStyleMap};
 
-    return Object.keys(tooltipStyles).length > 0 ? tooltipStyles : {};
-};
+//     return Object.keys(tooltipStyles).length > 0 ? tooltipStyles : {};
+// };
 
-const gettooltipPopoverArrowOffset = ({offsetArrow, position}: tooltipPopoverArrowOffset) => {
+const gettooltipPopoverArrowOffset = ({offsetArrow, arrowPosition}: tooltipPopoverArrowOffset) => {
     if (!offsetArrow) {
         return {};
     }
@@ -71,10 +81,14 @@ const gettooltipPopoverArrowOffset = ({offsetArrow, position}: tooltipPopoverArr
         'right-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
     };
 
-    return directions[position] || {};
+    return directions[arrowPosition] || {};
 };
 
 interface Props {
+    /**
+     * Specifies the position of the tooltip arrow.
+     */
+    arrowPosition?: ArrowPosition;
     /**
      * The contents of the tooltip.
      */
@@ -84,17 +98,9 @@ interface Props {
      */
     id?: string;
     /**
-     * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply based on the original position of the component in the direction the `position` suggests.
-     */
-    offset?: number;
-    /**
      * Applies a pixel value offset for the tooltip arrow.
      */
     offsetArrow?: number;
-    /**
-     * Specifies the position of the tooltip relative to the target element.
-     */
-    position?: Position;
     /**
      * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
      * pixels.
@@ -108,7 +114,8 @@ interface Props {
 
 class TooltipPopover extends PureComponent<Props> {
     static defaultProps = {
-        position: 'bottom-center',
+        // position: 'bottom-center',
+        arrowPosition: 'top-center',
     };
 
     convertPxToRem = (pxVal: number): string => {
@@ -117,11 +124,10 @@ class TooltipPopover extends PureComponent<Props> {
 
     render() {
         const {
+            arrowPosition,
             children,
             id,
-            offset,
             offsetArrow,
-            position = 'bottom-center',
             width,
             qaOverride
         } = this.props;
@@ -130,7 +136,7 @@ class TooltipPopover extends PureComponent<Props> {
 
         const classList = classNames({
             'cmds-tooltip-popover': true,
-            [`cmds-tooltip-popover--${position}`]: position,
+            [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
             [`qa-tooltip-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         });
@@ -141,16 +147,10 @@ class TooltipPopover extends PureComponent<Props> {
               }
             : {};
 
-        const tooltipPopoverStyle = generateTooltipPositionStyle({
-            offset,
-            offsetArrow,
-            position,
-        });
-
-        const tooltipPopoverArrowOffset = gettooltipPopoverArrowOffset({offsetArrow, position});
+        const tooltipPopoverArrowOffset = gettooltipPopoverArrowOffset({offsetArrow, arrowPosition});
 
         return (
-            <div className={classList} style={tooltipPopoverStyle}>
+            <div className={classList}>
                 <div className="cmds-tooltip-popover__inner" id={id} role="tooltip" style={tooltipPopoverInnerStyle}>
                     <span
                         aria-hidden={true}

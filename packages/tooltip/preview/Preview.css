@@ -9,8 +9,24 @@
 @import '@cmds/input/dist/component.css';
 
 
+.c-tooltip-popover-wrapper {
+    background-color: teal;
+    color: #fff;
+    margin: 5rem 18rem;
+    padding: 1rem;
+    position: relative;
+    width: 350px;
+}
+
 .c-tooltip-popover {
     display: none;
+    left: rem(-30);
+    top: rem(70);
+    position: absolute;
+}
+
+.c-tooltip-popover-trigger {
+    font-size: 1.5rem;
 }
 
 .c-tooltip-popover-trigger:hover + .c-tooltip-popover {

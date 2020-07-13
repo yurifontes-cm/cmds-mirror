@@ -14,7 +14,7 @@ const popover = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white'}}>Tooltip default position</h2>
+            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip default position</h2>
             <TooltipPopover id="default-tip">
                 Today is the 9th of July
             </TooltipPopover>
@@ -29,10 +29,10 @@ const popover = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white', backgroundColor: 'salmon', height: '105px', display: 'block'}}>Tooltip position right-middle</h2>
+            <h2 style={{color: 'white', backgroundColor: 'salmon', height: '105px', display: 'block' , marginBottom: '1rem'}}>Tooltip arrow position left-middle</h2>
             <TooltipPopover
-                id="position-right-middle"
-                position="right-middle"
+                id="position-left-middle"
+                arrowPosition="left-middle"
             >
                 Today is the 9th of July and we can certainly do some really cool things today and I hope you can join me.
             </TooltipPopover>
@@ -47,10 +47,10 @@ const popover = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white'}}>Tooltip position top-left</h2>
+            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position bottom-left</h2>
             <TooltipPopover
-                id="position-top-left"
-                position="top-left"
+                id="position-bottom-left"
+                arrowPosition="bottom-left"
             >
                 Today is the 9th of July
             </TooltipPopover>
@@ -70,7 +70,7 @@ const popoverOffsets = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white'}}>Tooltip default position, offset -30</h2>
+            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip default position, offset -30</h2>
             <TooltipPopover
                 id="default-tip"
                 offset={-30}
@@ -88,10 +88,10 @@ const popoverOffsets = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white'}}>Tooltip position right-middle, offset 40</h2>
+            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position left-middle, offset 40</h2>
             <TooltipPopover
-                id="position-right-middle"
-                position="right-middle"
+                id="position-left-middle"
+                arrowPosition="left-middle"
                 offset={40}
             >
                 Today is the 9th of July
@@ -107,10 +107,10 @@ const popoverOffsets = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white'}}>Tooltip position top-left, offset 60</h2>
+            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position bottom-left, offset 60</h2>
             <TooltipPopover
-                id="position-top-left"
-                position="top-left"
+                id="position-bottom-left"
+                arrowPosition="bottom-left"
                 offset={60}
             >
                 Today is the 9th of July
@@ -131,7 +131,7 @@ const popoverOffsetArrow = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white'}}>Tooltip default position, offsetArrow 70</h2>
+            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip default position, offsetArrow 70</h2>
             <TooltipPopover id="default-tip" offsetArrow={70}>
                 Today is the 9th of July
             </TooltipPopover>
@@ -146,10 +146,10 @@ const popoverOffsetArrow = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white'}}>Tooltip position right-middle, offsetArrow -8</h2>
+            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position left-middle, offsetArrow -8</h2>
             <TooltipPopover
-                id="position-right-middle"
-                position="right-middle"
+                id="position-left-middle"
+                arrowPosition="left-middle"
                 offsetArrow={-8}
             >
                 Today is the 9th of July
@@ -165,10 +165,10 @@ const popoverOffsetArrow = () => (
                 position: 'relative'
             }}
         >
-            <h2 style={{color: 'white'}}>Tooltip position top-left, offsetArrow 50</h2>
+            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position bottom-left, offsetArrow 50</h2>
             <TooltipPopover
-                id="position-top-left"
-                position="top-left"
+                id="position-bottom-left"
+                arrowPosition="bottom-left"
                 offsetArrow={50}
             >
                 Today is the 9th of July
@@ -178,23 +178,17 @@ const popoverOffsetArrow = () => (
 );
 
 const popoverHover = () => (
-    <div
-        style={{
-            backgroundColor: 'teal',
-            color: 'white',
-            margin: '5rem 18rem',
-            padding: '1rem',
-            width: '350px',
-            position: 'relative'
-        }}
-    >
-        <div className="c-tooltip-popover-trigger">
-            <h2 style={{color: 'white'}}>Custom hover applied in implementation (hover over me)</h2>
-        </div>
-        <div className="c-tooltip-popover">
-            <TooltipPopover id="default-tip-2">
-                good morning my dude
-            </TooltipPopover>
+    <div>
+        <h2>Custom hover applied in implementation</h2>
+        <div className="c-tooltip-popover-wrapper">
+            <div className="c-tooltip-popover-trigger">
+                <strong>🍉 trigger text</strong>
+            </div>
+            <div className="c-tooltip-popover">
+                <TooltipPopover id="default-tip-2">
+                    good morning my dude
+                </TooltipPopover>
+            </div>
         </div>
     </div>
 );
