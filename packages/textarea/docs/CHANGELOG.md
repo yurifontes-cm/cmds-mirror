@@ -1,3 +1,6 @@
+#### 10.0.0 (13 Jul 2020)
+* Change: `forwardRef` implementation wasn't working as intended, altered to correctly forward the ref to the textarea. This is a precautionary major version bump, as this also converts the `Textarea` component from class to function based.
+
 #### 9.1.0 (8 Jul 2020)
 * Add: Css Custom properties.
 
