@@ -1,3 +1,5 @@
+#### 0.2.6
+* Fix: ref now works as intended.
 
 #### 0.2.5 
 * Add: CSS Custom properties generated out of Sass variables.
