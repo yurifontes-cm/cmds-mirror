@@ -58,67 +58,6 @@ const popover = () => (
     </div>
 );
 
-const popoverOffsets = () => (
-    <div>
-        <div
-            style={{
-                backgroundColor: 'teal',
-                color: 'white',
-                margin: '7rem 8rem',
-                padding: '1rem',
-                width: '350px',
-                position: 'relative'
-            }}
-        >
-            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip default position, offset -30</h2>
-            <TooltipPopover
-                id="default-tip"
-                offset={-30}
-            >
-                Today is the 9th of July
-            </TooltipPopover>
-        </div>
-        <div
-            style={{
-                backgroundColor: 'teal',
-                color: 'white',
-                margin: '5rem 8rem',
-                padding: '1rem',
-                width: '350px',
-                position: 'relative'
-            }}
-        >
-            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position left-middle, offset 40</h2>
-            <TooltipPopover
-                id="position-left-middle"
-                arrowPosition="left-middle"
-                offset={40}
-            >
-                Today is the 9th of July
-            </TooltipPopover>
-        </div>
-        <div
-            style={{
-                backgroundColor: 'teal',
-                color: 'white',
-                margin: '10rem 8rem',
-                padding: '1rem',
-                width: '350px',
-                position: 'relative'
-            }}
-        >
-            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position bottom-left, offset 60</h2>
-            <TooltipPopover
-                id="position-bottom-left"
-                arrowPosition="bottom-left"
-                offset={60}
-            >
-                Today is the 9th of July
-            </TooltipPopover>
-        </div>
-    </div>
-);
-
 const popoverOffsetArrow = () => (
     <div>
         <div
@@ -190,6 +129,16 @@ const popoverHover = () => (
                 </TooltipPopover>
             </div>
         </div>
+        <div className="c-tooltip-popover-wrapper">
+            <div className="c-tooltip-popover-trigger">
+                <strong>🍉 tooltip with width</strong>
+            </div>
+            <div className="c-tooltip-popover">
+                <TooltipPopover width={120} id="default-tip-2">
+                    tooltip with width 120px
+                </TooltipPopover>
+            </div>
+        </div>
     </div>
 );
 
@@ -220,11 +169,6 @@ const popoverExamples = [
         name: 'Default',
         category: 'Popover',
         component: popover
-    },
-    {
-        name: 'Default with offsets',
-        category: 'Popover',
-        component: popoverOffsets
     },
     {
         name: 'Default with arrow offsets',

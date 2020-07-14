@@ -1,7 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-.cmds-tooltip-popover__inner {
+.cmds-tooltip-popover {
     background-color: $cmds-tooltip-background-color;
     border: 1px solid $cmds-tooltip-border-color;
     border-radius: rem($cmds-tooltip-border-radius);
@@ -147,6 +147,6 @@
  * Spacing between tooltip popup paragraphs.
  */
 
-.cmds-tooltip-popover__inner p:not(:last-child) {
+.cmds-tooltip-popover > p:not(:last-child) {
     margin-bottom: rem($cmds-g-spacing);
 }
