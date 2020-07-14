@@ -21,6 +21,21 @@ const ReducerHelp = () => {
                 aren't at risk of overwriting the previous change to the array, which is a risk with useState and
                 concurrent fetch requests.
             </p>
+
+            <Spacing bottom="small">
+                <h3>When to use useState vs useReducer</h3>
+            </Spacing>
+            <p>There are two main reasons you may want to use useReducer over useState:</p>
+            <ol>
+                <li>
+                    You have number of states that are logically grouped and often depend upon each other in some way.
+                </li>
+                <li>You need to have previous state to update the state</li>
+            </ol>
+
+            <Spacing bottom="small">
+                <h3>Details</h3>
+            </Spacing>
             <p>
                 When using useReduce we first we have to create our reducer. This is usually in a separate file to where
                 you are going to call your reducer. This is to keep each component easier to read.
