@@ -3,16 +3,6 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './TooltipPopover.scss';
 
-type Position =
-    | 'bottom-center'
-    | 'bottom-left'
-    | 'bottom-right'
-    | 'left-middle'
-    | 'right-middle'
-    | 'top-center'
-    | 'top-left'
-    | 'top-right';
-
 type ArrowPosition =
     | 'bottom-center'
     | 'bottom-left'
@@ -25,7 +15,7 @@ type ArrowPosition =
 
 interface tooltipPopoverArrowOffset {
     offsetArrow?: number;
-    arrowPosition: Position;
+    arrowPosition: ArrowPosition;
 }
 
 interface DirectionDictionary {
@@ -63,7 +53,7 @@ interface Props {
     /**
      * A unique identifier for the component. It is recommended to suffix the `id` with `-tip`.
      */
-    id?: string;
+    id: string;
     /**
      * Applies a pixel value offset for the tooltip arrow.
      */
@@ -118,7 +108,7 @@ class TooltipPopover extends PureComponent<Props> {
         return (
             <div className={classList} id={id} role="tooltip" style={tooltipPopoverStyle}>
                 <span
-                    aria-hidden={true}
+                    aria-hidden={false}
                     className="cmds-tooltip-popover__arrow"
                     style={tooltipPopoverArrowOffset}
                 />
