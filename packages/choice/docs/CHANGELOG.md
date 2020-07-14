@@ -1,3 +1,6 @@
+#### 2.5.0 (8 Jul 2020)
+- Add: CSS custom properties
+
 #### 2.4.1 (2 Jun 2020)
 
 -   Fix: Add `display: block` to the checkbox svg to align with tick icon.

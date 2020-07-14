@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {Calendar} from '../src/Calendar';
 
 
@@ -219,6 +219,25 @@ const MultiDateWithDisabled = () => {
     }} id="yep" />);
 }
 
+const refTest = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+
+    const calendarRef = useRef(null);
+
+    console.log('current date! ', currentDate);
+    return (<div><button onClick={() => {
+        console.log('dimensions: ', calendarRef.current.getBoundingClientRect());
+    }}>Get dimensions</button><Calendar ref={calendarRef} numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" /></div>);
+}
+
+
 const examples = [
     {
         name: 'Minimal inputs',
@@ -269,6 +288,11 @@ const examples = [
         name: 'In Absolute',
         category: 'In stuff',
         component: CalendarInAbsoluteExample,
+    },
+    {
+        name: 'Dimensions test',
+        category: 'refs',
+        component: refTest,
     }
 ];
 

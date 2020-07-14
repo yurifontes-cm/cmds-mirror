@@ -1,21 +1,9 @@
-import React from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
+import React, {useRef, useState} from 'react';
 
 import {Button} from './Button';
 import {AddIcon} from '@cmds/icon';
-
-/** TESTS
- * it should accept children
- * it should accept size small
- * it should accept size large
- * it should accept icon only
- * it should render a link if it has an href
- * it should have a qa hook based on its id
- * it should render disabled
- *
- *
- */
 
 describe('Button component', () => {
     it('should render', () => {
@@ -225,5 +213,31 @@ describe('Button component', () => {
 
         expect(container.querySelector('.cmds-button--link')).toBeTruthy();
 
+    });
+
+    it('should accept React ref on Button and allow focus behaviour', () => {
+        const ButtonComponent = () => {
+
+            const focusRef = useRef(null);
+
+            return (
+                <div>
+                <Button
+                    
+                    id="yep"
+                    ref={focusRef}
+                >This is a test button</Button>
+                <button className="qa-focuser" type="button" onClick={() => {
+                    focusRef.current.focus();
+                }}>Focus</button>
+            </div>
+            )
+        }
+
+        const {container} = render(<ButtonComponent />);
+
+        fireEvent.click(container.querySelector('.qa-focuser'));
+
+        expect(document.activeElement).toEqual(document.querySelector('.qa-button-yep'));
     });
 });

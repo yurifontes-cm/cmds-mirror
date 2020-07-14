@@ -1,3 +1,6 @@
+#### 5.3.0 (9 Jul 2020)
+- Add: Custom properties .scss file, this makes it possible to import `customproperties.scss` from `@cmds/css-internal`
+
 #### 5.2.14 (15 Apr 2020)
 - Add: Create the concept of global tokens which can be generated as aliases to other colours and shared with the CMDS documentation.
 

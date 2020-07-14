@@ -1,3 +1,12 @@
+#### 1.2.1 (9 Jul 2020)
+* Fix: Make some Custom property namespaces more unique to codeblock
+
+#### 1.2.0 (8 Jul 2020)
+* Add: CSS Custom properties
+
+#### 1.1.2 (2 Jul 2020)
+* Fix: copy button would submit forms because of a lack of type="button". Add type="button" to its buttons.
+
 #### 1.1.1 (26 Jun 2020)
 * Fix: Make `type` prop optional.
 

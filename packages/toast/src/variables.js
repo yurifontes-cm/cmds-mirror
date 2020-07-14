@@ -49,13 +49,13 @@ const variables = [
 	{
 		'id': '$cmds-toast-border-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-toast-border-radius',
 		'value': '$cmds-g-border-radius-large',
-		category: categories.border,
+		category: categories.color,
         displayProperty: 'background',
 	},
 	{
@@ -74,7 +74,7 @@ const variables = [
 		'id': '$cmds-toast-status-line-border-radius',
 		'value': '$cmds-g-border-radius-large',
 		category: categories.border,
-        displayProperty: 'background',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-toast-status-line-width',

@@ -52,6 +52,7 @@ import {Lozenge} from '@cmds/lozenge';
 import {Spacing} from '@cmds/spacing';
 
 import {Calendar} from '@cmds/calendar';
+import {InlineDialog} from '@cmds/inline-dialog';
 
 import {SearchIcon, TickIcon, CautionIcon, CloseCircleIcon, InfoIcon} from '@cmds/icon';
 import {ComponentThumbnail} from './ComponentThumbnail';
@@ -61,6 +62,40 @@ interface ComponentThumbnailMap {
 }
 
 export const componentThumbnails: ComponentThumbnailMap = {
+    Dialog: (href) => (
+        <ComponentThumbnail href={href} scale="0.5">
+            <div>
+                <ModalDemo>
+                    <p>Nope</p>
+                </ModalDemo>
+            </div>
+        </ComponentThumbnail>
+    ),
+    InlineDialog: (href) => (
+        <ComponentThumbnail href={href} scale="0.5">
+            <div style={{pointerEvents: 'none', 'margin-left': '-2rem', 'margin-top': '2rem'}}>
+                <InlineDialog
+                    offset={{top: '38px'}}
+                    autofocus={false}
+                    id="thumb-dialog"
+                    isDialogControlledOpen={true}
+                    isFocusTrapEnabled={false}
+                    triggerButtonSlot={
+                        <button
+                            style={{
+                                borderRadius: '.1875rem',
+                                padding: '2px 8px',
+                                border: '1px solid #d2d7df',
+                                background: '#fff',
+                            }}>
+                            Toggle dialog
+                        </button>
+                    }
+                    contentSlot={<div style={{padding: '2rem'}}>hokay</div>}
+                />
+            </div>
+        </ComponentThumbnail>
+    ),
     Calendar: (href) => (
         <ComponentThumbnail href={href} scale="0.5">
             <div style={{pointerEvents: 'none', 'margin-left': '-2rem', 'margin-top': '2rem'}}>

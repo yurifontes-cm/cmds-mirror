@@ -14,7 +14,7 @@ const variables = [
 		'id': '$cmds-typeahead-border-color',
 		'value': '$cmds-g-color-border-primary',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-typeahead-box-shadow',
@@ -32,7 +32,7 @@ const variables = [
 		'id': '$cmds-typeahead-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-typeahead-text-color',
@@ -56,7 +56,7 @@ const variables = [
 		'id': '$cmds-typeahead-control-line-height',
 		'value': '1.5',
 		category: categories.type,
-        displayProperty: 'font-size',
+        displayProperty: 'line-height',
 	},
 	{
 		'id': '$cmds-typeahead-control-min-height',
@@ -67,8 +67,8 @@ const variables = [
 	{
 		'id': '$cmds-typeahead-control-separator-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-opacity-disabled',
@@ -97,7 +97,7 @@ const variables = [
 		'id': '$cmds-typeahead-menu-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-typeahead-menu-font-size',
@@ -114,14 +114,14 @@ const variables = [
 	{
 		'id': '$cmds-typeahead-hover-focus-border-color',
 		'value': '$cmds-g-color-blue-500',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-typeahead-hover-focus-glow-color',
 		'value': 'rgba($cmds-g-color-blue-500, 0.25)',
-		category: categories.shadow,
-        displayProperty: 'box-shadow',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-typeahead-control-hover-shadow',
@@ -131,7 +131,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-typeahead-control-focus-shadow',
-		'value': 'inset 0 0 0 0 rgba($cmds-g-color-white, 0), inset 0 0 0 1px $cmds-typeahead-hover-focus-border-color, 0 0 0 2px rgba$cmds-typeahead-hover-focus-glow-color',
+		'value': 'inset 0 0 0 0 rgba($cmds-g-color-white, 0), inset 0 0 0 1px $cmds-typeahead-hover-focus-border-color, 0 0 0 2px $cmds-typeahead-hover-focus-glow-color',
 		category: categories.shadow,
         displayProperty: 'box-shadow',
 	},
@@ -139,13 +139,13 @@ const variables = [
 		'id': '$cmds-typeahead-invalid-border-color',
 		'value': '$cmds-g-color-status-error',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-typeahead-invalid-glow-color',
 		'value': '$cmds-g-color-red-500',
-		category: categories.shadow,
-        displayProperty: 'box-shadow',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-typeahead-invalid-control-shadow',

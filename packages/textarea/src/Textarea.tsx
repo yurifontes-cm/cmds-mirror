@@ -5,116 +5,81 @@ import {FormHint} from '@cmds/form-hint';
 import './Textarea.scss';
 
 interface Props {
+    /**
+     * Allows you to set a descriptive text below the textarea.
+     */
     description?: React.ReactNode | React.ReactNode[];
+    /**
+     * Sets the error message, dependant on isInvalid.
+     */
     errorMessage?: string;
+    /**
+     * Sets the height of the textarea.
+     */
     height?: 'small' | 'medium' | 'large';
-    hideLabel: boolean;
+    /**
+     * Visually hides the label.
+     */
+    hideLabel?: boolean;
+    /**
+     * A unique identifier for the component
+     */
     id: string;
+    /**
+     * Display the character counter
+     */
     isCounterVisible?: boolean;
-    isFocused: boolean;
-    isInvalid: boolean;
+    /**
+     * Allows the textarea to become focused.
+     */
+    isFocused?: boolean;
+    /**
+     * Signals that the textarea is in an invalid state.
+     */
+    isInvalid?: boolean;
+    /**
+     * Provides a label for the component. Hide with `hideLabel`.
+     */
     label: string;
+    /**
+     * Specifies the maximum number of characters allowed in the textarea
+     */
     maxLength?: number;
+    /**
+     * Allows the usage of React refs.
+     */
     ref?: string;
-    required: boolean;
+    /**
+     * Sets the textarea to required.
+     */
+    required?: boolean;
+    /**
+     * Sets the resize option of the textarea.
+     */
     resize?: 'none' | 'horizontal' | 'vertical';
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     */
     qaOverride?: string;
 }
 
-/**
- *
- * ## Accessibility
- *
- * `required` prop is to make the textarea mandatory and will add the `required` attribute to the textarea.
- *
- * `aria-invalid` is used to indicate that the value entered into a textarea does not conform to the format expected by the application.
- */
-class TextareaRaw extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement>> {
-    static propTypes = {
-        /**
-         * Allows you to set a descriptive text below the textarea.
-         */
-        description: PropTypes.node,
-        /**
-         * Sets the error message, dependant on isInvalid.
-         */
-        errorMessage: PropTypes.string,
-        /**
-         * Sets the height of the textarea.
-         */
-        height: PropTypes.oneOf(['small', 'medium', 'large']),
-        /**
-         * Visually hides the label.
-         */
-        hideLabel: PropTypes.bool,
-        /**
-         * A unique identifier for the component
-         */
-        id: PropTypes.string.isRequired,
-        /**
-         * Display the character counter
-         */
-        isCounterVisible: PropTypes.bool,
-        /**
-         * Allows the textarea to become focused.
-         */
-        isFocused: PropTypes.bool,
-        /**
-         * Signals that the textarea is in an invalid state.
-         */
-        isInvalid: PropTypes.bool,
-        /**
-         * Provides a label for the component. Hide with `hideLabel`.
-         */
-        label: PropTypes.string.isRequired,
-        /**
-         * Specifies the maximum number of characters allowed in the textarea
-         */
-        maxLength: PropTypes.number,
-        /**
-         * Allows the usage of React refs.
-         */
-        ref: PropTypes.string,
-        /**
-         * Sets the textarea to required.
-         */
-        required: PropTypes.bool,
-        /**
-         * Sets the resize option of the textarea.
-         */
-        resize: PropTypes.oneOf(['none', 'horizontal', 'vertical']),
-        /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
-         */
-        qaOverride: PropTypes.string,
-    };
-
-    static defaultProps = {
-        isInvalid: false,
-        isFocused: false,
-        hideLabel: false,
-        required: false,
-    };
-
-    render() {
-        const {
+const Textarea = forwardRef(({
             children,
             description,
             errorMessage,
             height,
-            hideLabel,
+            hideLabel = false,
             id,
             isCounterVisible,
-            isFocused,
-            isInvalid,
+            isFocused = false,
+            isInvalid = false,
             label,
             maxLength,
-            ref,
-            required,
+            required = false,
             resize,
             qaOverride,
             ...props
-        } = this.props;
+        }: Props & React.HTMLProps<HTMLTextAreaElement>, ref: any) => {
 
         const childrenContent = maxLength && children ? (children as string).substring(0, maxLength) : children;
 
@@ -167,8 +132,7 @@ class TextareaRaw extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElem
                 </div>
             </div>
         );
-    }
-}
-export const Textarea = forwardRef((props: Props & React.HTMLProps<HTMLTextAreaElement>, ref: any) => {
-    return <TextareaRaw ref={ref} {...props} />;
+
 });
+
+export {Textarea}

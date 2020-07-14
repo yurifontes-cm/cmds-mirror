@@ -1,3 +1,6 @@
+#### 3.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 3.1.0 (17 Oct 2019)
 * Add: New child components for easier construction of Skeleton loaders.
 

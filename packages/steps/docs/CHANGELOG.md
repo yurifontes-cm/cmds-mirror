@@ -1,3 +1,6 @@
+#### 1.3.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 ## [1.2.2] – 2020-01-30
 
 ### 🐛 Bug Fix

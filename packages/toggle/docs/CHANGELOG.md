@@ -1,3 +1,10 @@
+
+#### 6.3.1 (9 Jul 2020)
+* Fix: Focus variable interpolation issue, className was still extensible when it was marked as removed in version 6.0.0
+
+#### 6.3.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 6.2.0 (10 Mar 2020)
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 

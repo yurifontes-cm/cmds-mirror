@@ -8,6 +8,7 @@ import {BrowseExplorer} from './Overview/BrowseComponents/BrowseExplorer';
 // import {SearchVariables} from './Foundation/Variables/SearchVariables';
 import Content from './ComponentExamples/Content/Content';
 import {docsByName} from './docsByName';
+import 'whatwg-fetch';
 
 describe('Browse explorer', () => {
     it('should be able to run Browse explorer', () => {
@@ -29,12 +30,23 @@ describe('Browse explorer', () => {
 
         const thumbs = container.querySelectorAll('.qa-component-thumb');
 
+        // verify component thumbnails
+        const actualThumbnails = container.querySelectorAll('.c-component-thumbnail');
+
         // verify that all of the thumbnails are loading. This will break whenever we add a thumb. That's okay
-        expect(thumbs.length).toEqual(38);
+        expect(thumbs.length).toEqual(40);
+
+        // the above test verifies the item renders, this ensures the iframe renders
+        expect(actualThumbnails.length).toEqual(40);
     });
 });
 
 describe('Component documentation', () => {
+
+    beforeAll(() => {
+        global.fetch = fetch;
+    });
+    
     it('should load and provide access to examples, props, installation', () => {
         const history = createMemoryHistory();
 

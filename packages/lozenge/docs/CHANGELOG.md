@@ -1,3 +1,6 @@
+#### 3.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 3.1.0 (6 Jan 2020)
 * Add: `isUppercase` prop to make component text uppercase. Is `true` by default.
 

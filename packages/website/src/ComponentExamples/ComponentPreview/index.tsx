@@ -33,6 +33,7 @@ import {ToastPreview} from './ToastPreview';
 import {TogglePreview} from './TogglePreview';
 import {TooltipPreview} from './TooltipPreview';
 import {TypeaheadPreview} from './TypeaheadPreview';
+import {InlineDialogPreview} from './InlineDialogPreview';
 
 export const componentPreviewRegister = {
     ActivityGauge: ActivityGaugePreview,
@@ -51,6 +52,7 @@ export const componentPreviewRegister = {
     EditInline: EditInlinePreview,
     Divider: DividerPreview,
     Input: InputPreview,
+    InlineDialog: InlineDialogPreview,
     Lozenge: LozengePreview,
     Modal: ModalPreview,
     OverflowMenu: OverflowMenuPreview,

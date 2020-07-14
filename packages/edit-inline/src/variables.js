@@ -67,8 +67,8 @@ const variables = [
 	{
 		'id': '$cmds-edit-inline-underline-invalid-background-color',
 		'value': '$cmds-g-color-red-500',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-edit-inline-underline-invalid-shadow',

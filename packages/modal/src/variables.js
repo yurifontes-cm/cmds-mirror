@@ -42,14 +42,14 @@ const variables = [
 	{
 		'id': '$cmds-modal-inner-border-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-modal-inner-border-radius',
 		'value': '4',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-modal-inner-bottom-margin',
@@ -85,11 +85,13 @@ const variables = [
 		'id': '$cmds-modal-heading-font-size',
 		'value': '$cmds-g-font-size-2x-large',
 		category: categories.type,
+		displayProperty: 'font-size',
 	},
 	{
 		'id': '$cmds-modal-heading-font-weight',
 		'value': '$cmds-g-font-weight-semi-bold',
 		category: categories.type,
+		displayProperty: 'font-weight',
 	},
 	{
 		'id': '$cmds-modal-content-text-color',
@@ -130,8 +132,8 @@ const variables = [
 	{
 		'id': '$cmds-modal-size-large-border-color',
 		'value': '$cmds-g-color-grey-200',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-modal-size-large-header-bottom-spacing',
@@ -160,8 +162,8 @@ const variables = [
 	{
 		'id': '$cmds-modal-structured-border-color',
 		'value': '$cmds-g-color-grey-200',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-modal-structured-vertical-spacing',

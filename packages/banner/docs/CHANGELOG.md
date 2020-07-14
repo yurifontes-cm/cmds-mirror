@@ -1,3 +1,6 @@
+#### 10.2.0 (08 Jul 2020)
+- Add: CSS Custom properties published with this release
+
 #### 10.1.0 (04 Jun 2020)
 
 -   Add: `type` prop to make different banner styles (at the moment, simple only).

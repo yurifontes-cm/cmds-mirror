@@ -31,14 +31,14 @@ const variables = [
 	{
 		'id': '$cmds-select-control-border-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
-		displayProperty: 'border-color',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-select-control-text-color',
 		'value': '$cmds-g-color-text',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-select-control-font-size',
@@ -97,8 +97,8 @@ const variables = [
 	{
 		'id': '$cmds-select-caret-color',
 		'value': '$cmds-g-color-grey-700',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-select-caret-spacing-right',

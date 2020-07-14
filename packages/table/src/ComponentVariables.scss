@@ -42,3 +42,50 @@ $cmds-table-density-compact-td-vertical-spacing: $cmds-g-space-small;
 $cmds-table-td-left-spacing: $cmds-g-spacing-2x-large;
 $cmds-table-density-x-compact-td-vertical-spacing: 12;
 $cmds-table-density-x-compact-font-size: 14;
+
+:root {
+
+--cmds-tr-favorite-icon-dimensions: 40;
+--cmds-td-height: 80;
+--cmds-th-sticky-base-height: 76;
+--cmds-th-sticky-base-compact-height: 66;
+--cmds-table-sticky-th-border-color: $cmds-g-color-grey-300;
+--cmds-table-sticky-th-inner-width: 38;
+--cmds-table-tr-hover-anchor-color: $cmds-g-color-blue-600;
+--cmds-table-tr-hover-overflow-menu-border-color: $cmds-g-color-grey-300;
+--cmds-table-data-th-td-left-spacing: $cmds-g-space-base;
+--cmds-table-data-td-actions-left-spacing: $cmds-g-space-base;
+--cmds-table-data-td-actions-width: 72;
+--cmds-table-data-selected-td-background-color: rgba($cmds-g-color-light-grey, 0.5);
+--cmds-table-data-td-active-background-color: rgba($cmds-g-color-light-grey, 0.5);
+--cmds-table-tr-selectable-td-vertical-spacing: 13;
+--cmds-table-tr-favourite-hover-background-color: rgba($cmds-g-color-grey-200, 0.6);
+--cmds-table-tr-favourite-focus-background-color: rgba($cmds-g-color-blue-500, 0.16);
+--cmds-table-tr-favourite-border-radius: $cmds-g-border-radius-small;
+--cmds-table-tr-favourite-color: $cmds-g-color-medium-grey;
+--cmds-table-tr-favourite-input-zindex-layer: 1;
+--cmds-table-tr-favourite-height: $cmds-td-height;
+--cmds-table-tr-favourite-vertical-spacing: $cmds-g-space-small;
+--cmds-table-tr-favourite-right-spacing: $cmds-g-space-tiny;
+--cmds-table-choice-input-size: 24;
+--cmds-table-choice-border-radius: $cmds-g-border-radius-small;
+--cmds-table-choice-border-width: 2;
+--cmds-table-choice-inner-border-width: 3;
+--cmds-table-choice-inner-height: 8;
+--cmds-table-choice-inner-width: 16;
+--cmds-table-th-text-color: $cmds-g-color-grey-700;
+--cmds-table-th-font-size: $cmds-g-font-size--small;
+--cmds-table-th-font-weight: normal;
+--cmds-table-th-vertical-align: top;
+--cmds-table-th-left-spacing: $cmds-g-spacing-2x-large;
+--cmds-table-td-border-color: $cmds-g-color-grey-300;
+--cmds-table-td-text-color: $cmds-g-color-grey-900;
+--cmds-table-td-font-size: $cmds-g-font-size;
+--cmds-table-td-line-height: 1.5;
+--cmds-table-td-vertical-spacing: $cmds-g-space-base;
+--cmds-table-density-compact-td-vertical-spacing: $cmds-g-space-small;
+--cmds-table-td-left-spacing: $cmds-g-spacing-2x-large;
+--cmds-table-density-x-compact-td-vertical-spacing: 12;
+--cmds-table-density-x-compact-font-size: 14;
+
+}

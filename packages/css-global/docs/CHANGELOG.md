@@ -1,3 +1,6 @@
+#### 13.3.0 (10 Jul 2020)
+- Add: Custom properties for all css-internal properties.
+
 #### 13.2.3 (1 May 2020)
 
 -   Fix: Fix the issue with NaNrem for Label margin-bottom.

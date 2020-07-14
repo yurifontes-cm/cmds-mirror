@@ -1,6 +1,6 @@
 {
   "name": "@cmds/css-global",
-  "version": "13.2.3",
+  "version": "13.3.0",
   "description": "",
   "main": "dist/cmds.css",
   "webpack:entry": "src/index.js",
@@ -33,7 +33,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.2.16"
+    "@cmds/css-internal": "^5.3.0"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",

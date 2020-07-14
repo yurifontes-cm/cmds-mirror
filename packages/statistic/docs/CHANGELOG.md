@@ -1,3 +1,6 @@
+#### 5.1.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 5.0.0 (28 Oct 2019)
 
 * Change: Remove className property

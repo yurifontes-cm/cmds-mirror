@@ -1,6 +1,6 @@
 import {render, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import React from 'react';
+import React, {useRef} from 'react';
 import {Textarea} from './Textarea';
 
 describe('Textarea', () => {
@@ -111,5 +111,28 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
         const {container} = render(<Textarea height="large" id="testymctest" label="Standard textarea" />);
 
         expect(container.querySelectorAll('.cmds-textarea--large').length).toEqual(1);
+    });
+
+    it('should accept React ref on Textarea and allow focus behaviour', () => {
+        const TextAreaComponent = () => {
+
+
+            const focusRef = useRef(null);
+
+            return (
+                <div>
+                <Textarea ref={focusRef} height="large" id="testymctest" label="Standard textarea">wat</Textarea>
+                <button type="button" onClick={() => {
+                    focusRef.current.focus();
+                }}>Focus</button>
+            </div>
+            )
+        }
+
+        const {container} = render(<TextAreaComponent />);
+
+        fireEvent.click(container.querySelector('button'));
+
+        expect(document.activeElement).toEqual(document.querySelector('textarea'));
     });
 });

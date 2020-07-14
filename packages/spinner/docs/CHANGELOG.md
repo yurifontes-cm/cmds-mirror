@@ -1,3 +1,6 @@
+#### 5.1.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 5.0.1 (17 Dec 2019)
 * Fix: Remove whitespace underneath the spinner.
 

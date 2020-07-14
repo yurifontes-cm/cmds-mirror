@@ -1,3 +1,6 @@
+#### 3.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 3.1.0 (11 Dec 2019)
 * Add: Explicit `none` value for spacing property.
 

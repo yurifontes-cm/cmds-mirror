@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "10.0.1",
+  "version": "12.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -47,18 +47,18 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "@cmds/icon": "^8.1.4",
-    "@cmds/spinner": "^5.0.3",
+    "@cmds/icon": "^8.2.0",
+    "@cmds/spinner": "^5.1.0",
     "react": "^16.13.1"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
-    "@cmds/icon": "^8.1.4",
-    "@cmds/spinner": "^5.0.3",
+    "@cmds/icon": "^8.2.0",
+    "@cmds/spinner": "^5.1.0",
     "cross-env": "^7.0.2"
   },
   "dependencies": {
-    "@cmds/css-internal": "^5.2.16",
+    "@cmds/css-internal": "^5.3.0",
     "prop-types": "^15.7.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

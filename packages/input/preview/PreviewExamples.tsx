@@ -308,6 +308,34 @@ const examples = [
         ),
     },
     {
+        name: 'Input added with connectRight',
+        category: 'connectRight',
+        component: () => (
+            <div>
+                <Input
+                    id="input-connectright"
+                    label="Your alias"
+                    required={true}
+                    connectRight={<Input id="yep" label="somelabel" hideLabel={true} />}
+                />
+            </div>
+        ),
+    },
+    {
+        name: 'Input added with connectRight and a div',
+        category: 'connectRight',
+        component: () => (
+            <div>
+                <Input
+                    id="input-connectright"
+                    label="Your alias"
+                    required={true}
+                    connectRight={<div><Input id="yep" label="somelabel" hideLabel={true} /></div>}
+                />
+            </div>
+        ),
+    },
+    {
         name: 'Button added with connectRight',
         category: 'connectRight',
         component: () => (
@@ -412,7 +440,10 @@ const examples = [
                 console.log('ref', inputRef);
             });
 
-            return <Input ref={inputRef} id="standard" label="Check console log for the ref" />;
+            return <div><Input ref={inputRef} id="standard" label="Check console log for the ref" />
+            <button onClick={() => {
+                inputRef.current.focus();
+            }}>Focus the input</button></div>;
         },
     },
 ];

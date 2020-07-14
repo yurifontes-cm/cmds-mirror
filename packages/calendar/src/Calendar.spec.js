@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState, useRef} from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import {Calendar} from './index';
@@ -694,6 +694,44 @@ describe('Multi date range Calendar', () => {
             month: 2,
             year: 2020,
         });
+    });
+
+    it('should make ref accessible for getting dialog dimensions', () => {
+
+        const mockFn = jest.fn();
+
+        const RefTest = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+
+    const calendarRef = useRef(null);
+
+    return (<div><button className="qa-reftest" onClick={() => {
+        mockFn(calendarRef.current.getBoundingClientRect());
+    }}>Get dimensions</button><Calendar ref={calendarRef} numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" /></div>);
+    
+}
+
+    const {container} = render(<RefTest />);
+
+    fireEvent.click(container.querySelector('.qa-reftest'))
+    expect(mockFn).toHaveBeenCalled();
+    expect(mockFn).toHaveBeenCalledWith({
+        bottom: 0,
+        top: 0,
+        left: 0,
+        right: 0,
+        width: 0,
+        height: 0,
+    });
+
+
     });
 
 

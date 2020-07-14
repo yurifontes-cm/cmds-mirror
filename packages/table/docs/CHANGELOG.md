@@ -1,3 +1,6 @@
+#### 10.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 10.1.0 (24 Jun 2020)
 - Add: Provides a new property `customRowActionSlot` that allows a space to provide extra custom actions to the Tr component in the CMDS Table. This is an absolutely positioned element anchored to the overflow-menu's cell, and will only appear on hover and focus-within. This prop requires you to have actions to render.
 

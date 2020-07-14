@@ -1,3 +1,6 @@
+#### 12.1.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 12.0.1 (26 Jun 2020)
 * Fix: remove form-hint and theme switcher from dependencies
 

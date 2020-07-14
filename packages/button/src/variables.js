@@ -14,11 +14,13 @@ const variables = [
 		'id': '$cmds-button-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
+		displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-button-small-font-size',
 		'value': '$cmds-g-font-size-x-small',
 		category: categories.type,
+		displayProperty: 'font-size',
 	},
 	{
 		'id': '$cmds-button-none-color',
@@ -101,32 +103,32 @@ const variables = [
 	{
 		'id': '$cmds-button-primary-border-color',
 		'value': '$cmds-button-primary-background-color',
-		category: categories.border,
+		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-primary-border-bottom-color',
 		'value': '$cmds-g-legacy-color-green-900',
-		category: categories.border,
+		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-primary-box-shadow-color',
 		'value': '$cmds-button-primary-background-color-hover',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-primary-box-shadow-color-active',
 		'value': '$cmds-g-color-black',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-primary-text-shadow-color',
 		'value': '$cmds-g-legacy-color-green-800',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-secondary-foreground-color',
@@ -167,14 +169,14 @@ const variables = [
 	{
 		'id': '$cmds-button-secondary-border-color',
 		'value': '$cmds-g-color-grey-300',
-		category: categories.border,
+		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-secondary-box-shadow-color',
 		'value': '$cmds-g-color-white',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-danger-foreground-color',
@@ -233,27 +235,27 @@ const variables = [
 	{
 		'id': '$cmds-button-danger-border-color',
 		'value': '$cmds-button-danger-background-color',
-		category: categories.border,
+		category: categories.color,
 		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-danger-border-bottom-color',
 		'value': '$cmds-g-color-red-900',
-		category: categories.border,
+		category: categories.color,
 		displayProperty: 'background',
 
 	},
 	{
 		'id': '$cmds-button-danger-box-shadow-color',
 		'value': '$cmds-button-danger-background-color-hover',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-danger-text-shadow-color',
 		'value': '$cmds-g-color-red-800',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-disabled-foreground-color',
@@ -270,20 +272,20 @@ const variables = [
 	{
 		'id': '$cmds-button-disabled-box-shadow-color',
 		'value': '$cmds-g-color-white',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-disabled-box-shadow-color-inset',
 		'value': '$cmds-button-disabled-foreground-color',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-disabled-text-shadow-color',
 		'value': '$cmds-button-disabled-box-shadow-color',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-button-padding-ends',

@@ -65,7 +65,7 @@ interface CalendarProps {
     ref?: string;
 }
 
-const CalendarRaw = ({
+const Calendar = React.forwardRef(({
     numberOfMonths = 'one',
     disabledDatesBefore,
     disabledDatesAfter,
@@ -81,8 +81,7 @@ const CalendarRaw = ({
     onSelectStartDate,
     onSelectEndDate,
     qaOverride,
-    ref,
-}: CalendarProps) => {
+}: CalendarProps, ref: any) => {
 
     const {month, day, year} = date;
 
@@ -234,8 +233,6 @@ const CalendarRaw = ({
             </div>
         </div>
     )
-}
-
-export const Calendar = React.forwardRef((props: CalendarProps, ref: any) => {
-    return <CalendarRaw {...props} ref={ref} />;
 });
+
+export {Calendar}

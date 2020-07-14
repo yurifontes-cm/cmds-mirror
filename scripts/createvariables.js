@@ -14,10 +14,28 @@ const sassVariables = variables.reduce((acc, curr) => {
     const {id, value} = curr;
 
     return `${acc}${id}: ${value};\n`;
-}, `@import '@cmds/css-internal/index.scss';\n\n`);
+}, ``);
+
+const sassFileStart = `@import '@cmds/css-internal/index.scss';\n\n`;
+
+const cssCustomProperties = variables.reduce((acc, curr) => {
+    const {id, value} = curr;
+
+    // drop the dollar from the id
+
+    const idWithoutDollar = id.slice(1);
+
+    return `${acc}--${idWithoutDollar}: ${value};\n`;
+}, ``);
+
+const customPropertySection = variables.length > 0 ? `:root {\n
+${cssCustomProperties}
+}` : '';
+
+const fileOutput = `${sassFileStart}${sassVariables}\n${customPropertySection}`;
 
 const createVariableFile = () => {
-    fs.writeFileSync(variableOutputPath, sassVariables);
+    fs.writeFileSync(variableOutputPath, fileOutput);
     console.log('Variables file created!');
 }
 

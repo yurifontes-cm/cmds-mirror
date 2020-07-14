@@ -26,7 +26,7 @@ const variables = [
 		'id': '$cmds-toggle-border-radius',
 		'value': '10',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-toggle-shadow',
@@ -91,18 +91,18 @@ const variables = [
 	{
 		'id': '$cmds-toggle-focus-border-color',
 		'value': '$cmds-g-color-blue-500',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-toggle-focus-glow-color',
 		'value': 'rgba(63, 71, 80, 0.25)',
-		category: categories.shadow,
-        displayProperty: 'box-shadow',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-toggle-focus-shadow',
-		'value': 'inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px rgba($cmds-toggle-focus-glow-color, 0.25)',
+		'value': 'inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-glow-color',
 		category: categories.shadow,
         displayProperty: 'box-shadow',
 	},

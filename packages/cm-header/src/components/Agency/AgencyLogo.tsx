@@ -7,19 +7,9 @@ interface AgencyLogoProps {
 }
 
 const AgencyLogo = ({logoUrl, siteName}: AgencyLogoProps) => {
-    const {protocol, port, hostname, origin} = window.location;
+    const {protocol, hostname, origin} = window.location;
 
-    const isCreateSend = hostname.includes('createsend.com');
-
-    const isLocal = port !== '';
-
-    const nonCreatesendBaseUrl = isLocal
-        ? 'https://img.deploycreatesend.com'
-        : origin;
-
-    const baseUrl = isCreateSend
-        ? `${protocol}//img.${hostname.includes('deploycreatesend.com') ? 'deploycreatesend' : 'createsend1'}.com`
-        : `${nonCreatesendBaseUrl}`;
+    const baseUrl = hostname.includes('.createsend.com') ? `${protocol}//img.createsend1.com` : origin;
 
     const qualifiedSrc = (logoUrl && logoUrl.startsWith('http')) || !logoUrl ? logoUrl : `${baseUrl}${logoUrl}`;
 

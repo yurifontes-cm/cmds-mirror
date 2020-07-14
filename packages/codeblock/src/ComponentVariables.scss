@@ -1,11 +1,11 @@
 @import '@cmds/css-internal/index.scss';
 
-$cmds-codeblock-font-family: 'Consolas', 'Bitstream Vera Sans Mono', 'Courier New', Courier, monospace;
+$cmds-codeblock-font-family: "Consolas", "Bitstream Vera Sans Mono", "Courier New", Courier, monospace;
 $cmds-codeblock-select-color: #c1def1;
-$cmds-button-padding-ends: $cmds-g-spacing-small;
-$cmds-button-padding-sides: $cmds-g-spacing-large;
-$cmds-button-transform-pressed: translateY(rem(1));
-$cmds-button-transition: 0.1s;
+$cmds-codeblock-button-padding-ends: $cmds-g-spacing-small;
+$cmds-codeblock-button-padding-sides: $cmds-g-spacing-large;
+$cmds-codeblock-button-transform-pressed: translateY(rem(1));
+$cmds-codeblock-button-transition: 0.1s;
 $cmds-codeblock-background-color: $cmds-g-color-white;
 $cmds-codeblock-border-color: $cmds-g-color-grey-200;
 $cmds-codeblock-border-radius: $cmds-g-border-radius-small;
@@ -28,3 +28,36 @@ $cmds-codeblock-button-font-family: $cmds-g-font-family;
 $cmds-codeblock-button-font-size: $cmds-g-font-size;
 $cmds-codeblock-button-font-weight: $cmds-g-font-weight-bold;
 $cmds-codeblock-button-top-spacing: 13;
+
+:root {
+
+--cmds-codeblock-font-family: "Consolas", "Bitstream Vera Sans Mono", "Courier New", Courier, monospace;
+--cmds-codeblock-select-color: #c1def1;
+--cmds-codeblock-button-padding-ends: $cmds-g-spacing-small;
+--cmds-codeblock-button-padding-sides: $cmds-g-spacing-large;
+--cmds-codeblock-button-transform-pressed: translateY(rem(1));
+--cmds-codeblock-button-transition: 0.1s;
+--cmds-codeblock-background-color: $cmds-g-color-white;
+--cmds-codeblock-border-color: $cmds-g-color-grey-200;
+--cmds-codeblock-border-radius: $cmds-g-border-radius-small;
+--cmds-codeblock-font-family: $cmds-codeblock-font-family;
+--cmds-codeblock-font-size: $cmds-g-font-size;
+--cmds-codeblock-line-height: 1.1875;
+--cmds-codeblock-no-syntax-color: $cmds-g-color-grey-900;
+--cmds-codeblock-suffix-text-color: $cmds-g-color-grey-600;
+--cmds-codeblock-css-attribute-value-color: $cmds-g-color-periwinkle;
+--cmds-codeblock-css-property-color: $cmds-g-color-tangerine;
+--cmds-codeblock-css-attribute-name-color: $cmds-g-color-grey;
+--cmds-codeblock-button-background-color: $cmds-g-color-white;
+--cmds-codeblock-button-hover-background-color: $cmds-g-color-grey-50;
+--cmds-codeblock-button-focus-background-color: $cmds-g-color-grey-200;
+--cmds-codeblock-button-border-color: $cmds-g-color-grey-300;
+--cmds-codeblock-button-border-radius: $cmds-g-border-radius-small;
+--cmds-codeblock-button-shadow: inset 0 1px 0 0 $cmds-g-color-white;
+--cmds-codeblock-button-color: $cmds-g-color-grey-900;
+--cmds-codeblock-button-font-family: $cmds-g-font-family;
+--cmds-codeblock-button-font-size: $cmds-g-font-size;
+--cmds-codeblock-button-font-weight: $cmds-g-font-weight-bold;
+--cmds-codeblock-button-top-spacing: 13;
+
+}

@@ -31,20 +31,20 @@ const variables = [
 	{
 		'id': '$cmds-card-border-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
-		displayProperty: 'border',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-card-shadow-color',
 		'value': 'rgba(142, 154, 173, 0.1)',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-card-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-card-width',
@@ -61,14 +61,14 @@ const variables = [
 	{
 		'id': '$cmds-card-active-border-color',
 		'value': '$cmds-g-color-blue-600',
-		category: categories.border,
-		displayProperty: 'border',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-card-selected-border-color',
 		'value': '$cmds-g-color-blue-600',
-		category: categories.border,
-		displayProperty: 'border',
+		category: categories.color,
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-card-subtitle-font-size',
@@ -86,7 +86,7 @@ const variables = [
 		'id': '$cmds-card-thumbnail-border-color',
 		'value': '$cmds-g-color-border-primary',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-card-thumbnail-height',
@@ -133,7 +133,7 @@ const variables = [
 		'id': '$cmds-card-overflow-menu-trigger-color',
 		'value': '$cmds-g-color-border-primary',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-card-icon-spacing-right',
@@ -169,7 +169,7 @@ const variables = [
 		'id': '$cmds-card-favourite-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-card-favourite-color',
@@ -199,7 +199,7 @@ const variables = [
 		'id': '$cmds-card-choice-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-		displayProperty: 'border',
+		displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-card-choice-checkbox-inner-height',

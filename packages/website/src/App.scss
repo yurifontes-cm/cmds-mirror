@@ -36,11 +36,13 @@
 @import '@cmds/datepicker/dist/component.css';
 @import '@cmds/status-bar/dist/component.css';
 @import '@cmds/close-button/dist/component.css';
+@import '@cmds/dialog/dist/component.css';
 
 /* autoprefixer: off */
 @import '@cmds/card/dist/component.css';
 /* autoprefixer: on */
 @import '@cmds/calendar/dist/component.css';
+@import '@cmds/inline-dialog/dist/component.css';
 
 $primary: $cmds-g-color-grey-900;
 $primary-light: $cmds-g-color-grey-800;
@@ -203,8 +205,8 @@ dd + dt {
     color: $cmds-g-color-almost-black;
     display: block;
     font-size: 0.9rem;
-    margin-left: 0.5rem;
-    padding: 0.5rem 0px;
+    margin-left: 0.75rem;
+    padding: 0.25rem 0px;
     text-decoration: none;
 }
 
@@ -219,6 +221,7 @@ dd + dt {
 
 .c-category-heading {
     color: $cmds-g-color-almost-black;
+    font-weight: 700;
 }
 
 @supports (display: grid) {
@@ -577,11 +580,11 @@ dd + dt {
 
 .c-props-table th,
 .c-props-table td {
-    font-size: rem($cmds-g-font-size);
+    font-size: rem(14);
 }
 
 .c-props-table th {
-    border-bottom: 3px solid $cmds-g-color-light-grey;
+    border-bottom: 2px solid $cmds-g-color-light-grey;
     color: $cmds-g-color-almost-black;
     font-weight: $cmds-g-font-weight-bold;
     padding-bottom: 0.75rem;

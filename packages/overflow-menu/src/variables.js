@@ -20,7 +20,7 @@ const variables = [
 		'id': '$cmds-overflow-menu-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-overflow-menu-active-background-color',
@@ -37,8 +37,8 @@ const variables = [
 	{
 		'id': '$cmds-overflow-menu-trigger-hover-focus-border-color',
 		'value': '$cmds-g-color-grey-300',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-overflow-menu-inner-zindex-layer',
@@ -54,14 +54,14 @@ const variables = [
 	{
 		'id': '$cmds-overflow-menu-box-border-color',
 		'value': '$cmds-g-color-border-primary',
-		category: categories.border,
-        displayProperty: 'border',
+		category: categories.color,
+        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-overflow-menu-box-border-radius',
 		'value': '$cmds-g-border-radius-large',
 		category: categories.border,
-        displayProperty: 'border',
+        displayProperty: 'border-radius',
 	},
 	{
 		'id': '$cmds-overflow-menu-box-shadow',

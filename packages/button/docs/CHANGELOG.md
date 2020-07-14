@@ -1,3 +1,18 @@
+#### 12.0.0 (13 Jul 2020)
+- Change: `forwardRef` was not working as intended, this is a reimplementation of `forwardRef` so the breaking version is a precaution.
+
+#### 11.1.0 (8 Jul 2020)
+- Add: CSS Custom properties
+
+#### 11.0.1 (7 Jul 2020)
+- Fix: Appearance prop was marked as mandatory, it is now optional
+
+#### 11.0.1 (7 Jul 2020)
+- Fix: Types were not optional that should have been.
+
+#### 11.0.0 (7 Jul 2020)
+- Change: add forwardRef to Button component
+
 #### 10.0.0 (23 Apr 2020)
 
 -   Fix: Apply spacing between icon and text when icon has a wrapper.

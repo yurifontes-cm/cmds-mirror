@@ -78,16 +78,16 @@
     line-height: 1;
     opacity: 0;
     outline: 0;
-    padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+    padding: rem($cmds-codeblock-button-padding-ends) rem($cmds-codeblock-button-padding-sides);
     position: absolute;
     right: rem($cmds-g-space-base);
     text-decoration: none;
     text-shadow: none;
     top: rem($cmds-codeblock-button-top-spacing); // [1]
     // stylelint-disable-next-line max-line-length
-    transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
-                box-shadow $cmds-button-transition $cmds-g-transition-ease-in,
-                opacity $cmds-button-transition;
+    transition: background-color $cmds-codeblock-button-transition $cmds-g-transition-ease-in,
+                box-shadow $cmds-codeblock-button-transition $cmds-g-transition-ease-in,
+                opacity $cmds-codeblock-button-transition;
 
     &:hover {
         background-color: $cmds-codeblock-button-hover-background-color;
@@ -100,7 +100,7 @@
 
     &:active {
         text-shadow: none;
-        transform: $cmds-button-transform-pressed;
+        transform: $cmds-codeblock-button-transform-pressed;
     }
 }
 

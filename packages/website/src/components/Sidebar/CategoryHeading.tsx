@@ -13,14 +13,14 @@ const CategoryHeading = ({children, ariaControls, activeKey, onClick}) => (
             onClick={onClick}
             style={{color: 'currentColor'}}>
             {children}
-            <svg
+            {/* <svg
                 aria-hidden="true"
                 className="c-sidebar__category-button-caret"
                 fill="currentColor"
                 focusable="false"
                 viewBox="0 0 8 4">
                 <path d="M0 0l4 4 4-4" fillRule="evenodd" />
-            </svg>
+            </svg> */}
         </button>
     </h4>
 );

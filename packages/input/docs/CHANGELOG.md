@@ -1,3 +1,15 @@
+#### 12.0.1 (10 Jul 2020)
+* Fix: Properly bind the `value` prop to the Input.
+
+#### 12.0.0 (10 Jul 2020)
+* Change: Implement forwardRef properly, this is a breaking change, because it could have unintended consequences.
+
+#### 11.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
+#### 11.1.3 (2 Jul 2020)
+- Fix: Issue where connectRight spacing was lost.
+
 #### 11.1.2 (26 Jun 2020)
 - Remove: dependency on @cmds/form-hint
 

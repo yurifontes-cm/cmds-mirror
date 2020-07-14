@@ -1,112 +1,87 @@
-import React, {PureComponent} from 'react';
+import React, {PureComponent, forwardRef} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Button.scss';
 import {Spinner} from '@cmds/spinner';
 
 export interface Props {
-    appearance: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none';
+    /**
+     * Adds a base styling to the button
+     */
+    appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none';
     children?: React.ReactNode | React.ReactNode[];
+    /**
+     * Makes a button a link and the provided string should be a URL.
+     */
     href?: string;
+    /**
+     * Add icon title and, if isIconOnly prop is set to true
+     */
     iconTitle?: string;
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
     onBlur?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
-    disabled: boolean;
-    isDisabled: boolean;
-    isIconOnly: boolean;
-    isLoading: boolean;
+    /**
+     * Disable the button.
+     */
+    disabled?: boolean;
+    /**
+     * Disable the button, alias for disabled.
+     */
+    isDisabled?: boolean;
+    /**
+     * Display an icon only
+     */
+    isIconOnly?: boolean;
+    /**
+     * Applies a loading state to the button.
+     */
+    isLoading?: boolean;
+    /**
+     * Add a size of the button.
+     */
     size?: 'small' | 'large' | 'full';
+    ref?: string;
+    /**
+     * Add target attribute to a link within the button component, if a href prop is provided.
+     */
     target?: string;
     /** HTML button type */
     type?: string;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     */
     qaOverride?: string;
 }
 
 /**
  * ## Accessibility
  *
- * ### 1. Button with Link
- * Where possible, it is recomended to use native HTML buttons rather than the button role.
- * The `href` prop will generate `<a>` instead of `<button>` with `role="button"`.
- * So please use `href` props only if necessary.
- *
- * ### 2. Button with icon only
+ * ### Button with icon only
  * The icon button should provide the accessible name through the `ariaLabel` prop.
  */
-class Button extends PureComponent<Props, {}> {
-    static propTypes = {
-        /**
-         * Adds a base styling to the button
-         */
-        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary', 'link-destructive', 'none']),
-        /**
-         * Disable the button.
-         */
-        disabled: PropTypes.bool,
-        /**
-         * Makes a button a link and the provided string should be a URL.
-         */
-        href: PropTypes.string,
-        /**
-         * Add icon title and, if isIconOnly prop is set to true
-         */
-        iconTitle: PropTypes.string,
-        /**
-         * A unique identifier for the component.
-         */
-        id: PropTypes.string.isRequired,
-        /**
-         * Display an icon only
-         */
-        isIconOnly: PropTypes.bool,
-        /**
-         * Applies a loading state to the button.
-         */
-        isLoading: PropTypes.bool,
-        /**
-         * Add a size of the button.
-         */
-        size: PropTypes.oneOf(['small', 'large', 'full']),
-        /**
-         * Add target attribute to a link within the button component, if a href prop is provided.
-         */
-        target: PropTypes.string,
-        /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
-         */
-        qaOverride: PropTypes.string,
-    };
 
-    static defaultProps = {
-        appearance: 'primary',
-        disabled: false,
-        isDisabled: false,
-        isIconOnly: false,
-        isLoading: false,
-        type: 'button',
-    };
-    /* eslint-disable-next-line complexity */
-    render() {
-        const {
-            appearance,
-            children,
-            disabled,
-            href,
-            id,
-            iconTitle,
-            isIconOnly,
-            isDisabled,
-            isLoading,
-            size,
-            target,
-            type,
-            qaOverride,
-            ...props
-        } = this.props;
-
-        // 13/03/2020
+const Button = forwardRef(({
+    appearance = 'primary',
+    children,
+    disabled = false,
+    href,
+    id,
+    iconTitle,
+    isIconOnly = false,
+    isDisabled = false,
+    isLoading = false,
+    size,
+    target,
+    type = 'button',
+    qaOverride,
+    ...props
+}: Props, ref: any) => {
+// 13/03/2020
         // This const can be removed when `isDisabled` is deprecated in next major version
         const buttonIsDisabled = disabled || isDisabled;
 
@@ -125,7 +100,7 @@ class Button extends PureComponent<Props, {}> {
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        const childrenArray = React.Children.toArray(this.props.children);
+        const childrenArray = React.Children.toArray(children);
 
         // Display a warning message that `isDisabled` will be deprecated
         if (isDisabled) {
@@ -144,6 +119,7 @@ class Button extends PureComponent<Props, {}> {
                 disabled: isLoading || (buttonIsDisabled && !href),
                 href: href && !buttonIsDisabled ? href : undefined,
                 id,
+                ref,
                 role: href ? 'button' : null,
                 tabIndex: href && buttonIsDisabled ? -1 : undefined,
                 type: href ? undefined : type,
@@ -175,7 +151,7 @@ class Button extends PureComponent<Props, {}> {
                 </span>
             </span>
         );
-    }
-}
+});
 
-export {Button};
+export {Button}
+

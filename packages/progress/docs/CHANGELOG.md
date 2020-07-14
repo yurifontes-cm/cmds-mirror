@@ -1,3 +1,6 @@
+#### 4.2.0 (8 Jul 2020)
+* Add: Css Custom properties.
+
 #### 4.1.0 (15 Jan 2020)
 * Add: New `yellow` value to `color` prop.
 
