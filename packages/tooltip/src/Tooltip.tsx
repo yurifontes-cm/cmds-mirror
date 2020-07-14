@@ -130,10 +130,6 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
      */
     qaOverride?: string;
-    /**
-     * Main content for the tooltip. Must use `TooltipPopover`.
-     */
-    tooltipSlot?: React.ReactNode | React.ReactNode[];
 }
 
 class Tooltip extends PureComponent<Props> {
@@ -159,7 +155,6 @@ class Tooltip extends PureComponent<Props> {
             position,
             width,
             qaOverride,
-            tooltipSlot
         } = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
@@ -189,18 +184,6 @@ class Tooltip extends PureComponent<Props> {
         });
 
         const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
-
-        const displayTooltipSlot = (
-            <div className={classList}>
-                <Tag
-                    aria-describedby={id}
-                    className="cmds-tooltip__trigger"
-                    tabIndex={cssControlled && !isActive ? 0 : undefined}>
-                    {children}
-                </Tag>
-                {tooltipSlot}
-            </div>
-        )
 
         const displayTooltip = (
             <div className={classList}>
@@ -234,7 +217,7 @@ class Tooltip extends PureComponent<Props> {
             </div>
         )
 
-        return (tooltipSlot ? displayTooltipSlot : displayTooltip);
+        return displayTooltip;
     }
 }
 
