@@ -129,7 +129,7 @@ interface Props {
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
      */
-    qaOverride?: string,
+    qaOverride?: string;
 }
 
 class Tooltip extends PureComponent<Props> {
@@ -144,7 +144,18 @@ class Tooltip extends PureComponent<Props> {
     };
 
     render() {
-        const {children, cssControlled, id, isActive, isInline, offset, offsetArrow, position, width, qaOverride} = this.props;
+        const {
+            children,
+            cssControlled,
+            id,
+            isActive,
+            isInline,
+            offset,
+            offsetArrow,
+            position,
+            width,
+            qaOverride,
+        } = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
 
@@ -174,7 +185,7 @@ class Tooltip extends PureComponent<Props> {
 
         const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
 
-        return (
+        const displayTooltip = (
             <div className={classList}>
                 {React.Children.map(children, (child, i) => {
                     if (i === 0) {
@@ -204,7 +215,9 @@ class Tooltip extends PureComponent<Props> {
                     return child;
                 })}
             </div>
-        );
+        )
+
+        return displayTooltip;
     }
 }
 

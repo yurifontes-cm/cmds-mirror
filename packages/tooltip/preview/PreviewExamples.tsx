@@ -1,7 +1,9 @@
 import React, {Component} from 'react';
 import {Tooltip} from '../src/tooltip';
+import {TooltipPopover} from '../src/TooltipPopover';
 import {Button} from '@cmds/button';
 import {InfoIcon} from '@cmds/icon';
+import {popoverExamples} from './PopoverExamples';
 
 interface RenderProps {
     isActive: boolean;
@@ -676,7 +678,8 @@ const examples = [
         name: 'Left middle',
         category: 'Offset arrow',
         component: tooltipOffsetArrowLeftMiddle
-    }
+    },
+    ...popoverExamples
 ];
 
 export {examples};
