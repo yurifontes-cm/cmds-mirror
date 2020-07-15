@@ -1,4 +1,4 @@
-#### 4.3.0 (14 Jul 2020)
+#### 4.3.0 (15 Jul 2020)
 * Add: Exportable `TooltipPopover` component as a standalone for the tooltip bubble. Used so that tooltip trigger and positioning can be controlled independently.
 
 #### 4.2.0 (8 Jul 2020)
