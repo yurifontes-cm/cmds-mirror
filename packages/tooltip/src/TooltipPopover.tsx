@@ -85,7 +85,7 @@ class TooltipPopover extends PureComponent<Props> {
             id,
             offsetArrow,
             width,
-            qaOverride
+            qaOverride,
         } = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
