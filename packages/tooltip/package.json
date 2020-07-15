@@ -32,7 +32,11 @@
   "cmds:status": "stable",
   "cmds:component": "tooltip",
   "cmds:menuname": "Tooltip",
-  "cmds:shortdesc": "A tooltip is a type of popup that provides descriptive or advisory text, for example, a “hint” or “tip”, to a piece of text or a button. By default, it is controlled by CSS on hover.",
+  "cmds:shortdesc": "A tooltip is a type of popup that provides descriptive or advisory text, for example, a “hint” or “tip”, to a piece of text or a button. The tooltip bubble can be used on its own with full control of the trigger button and positioning, or it can be handled by the component.",
+  "cmds:imports": "Tooltip, TooltipPopover",
+  "cmds:childcomponents": [
+    "tooltip-popover"
+  ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

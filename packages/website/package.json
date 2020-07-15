@@ -74,7 +74,7 @@
     "@cmds/textarea": "^10.0.0",
     "@cmds/toast": "^7.2.0",
     "@cmds/toggle": "^6.3.1",
-    "@cmds/tooltip": "^4.2.0",
+    "@cmds/tooltip": "^4.3.0",
     "@cmds/typeahead": "^10.1.1",
     "@testing-library/dom": "^7.20.0",
     "@testing-library/jest-dom": "^5.10.1",
