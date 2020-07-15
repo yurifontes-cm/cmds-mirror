@@ -40,7 +40,7 @@ const TooltipExamplePreview = ({ componentProps }: ComponentProps) => {
 }
 
 const codeSampleConfig = (componentProps) => {
-    const isTooltipBubbleOnly = componentProps.trigger;
+    const isTooltipBubbleOnly = componentProps.trigger === 'none';
 
     return ({
         componentName: isTooltipBubbleOnly ? `TooltipPopover` : `Tooltip`,
