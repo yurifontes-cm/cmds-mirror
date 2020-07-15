@@ -32,6 +32,29 @@ const StateHelp = () => {
             <Spacing bottom="base">
                 <Codeblock>{`const [names, setNames] = useState<{[key as string]: string}>({});`}</Codeblock>
             </Spacing>
+
+            <Spacing bottom="small">
+                <h3>Functional update</h3>
+            </Spacing>
+            <p>
+                Functional updates are used if you need to set new state using old state. Initially useState shipped
+                without this, with the encouragment to use useReducer in those cases. But now we have functional updates
+                to prevent gotchas.
+            </p>
+            <p>
+                React still recommends that we use useReducer for complex or multi-level state objects, as it is safer
+                and allows the isolation of that logic.
+            </p>
+            <p>Use functional updates when:</p>
+            <ul>
+                <li>You need to update state using current state</li>
+                <li>
+                    You are using the spread syntax in your set state and you are setting it in a promise or async code
+                    path
+                </li>
+            </ul>
+            <Codeblock>{`setSomeObject(currentObject => {...currentObject, thingWeUpdate: newValue});`}</Codeblock>
+
             <Spacing bottom="small">
                 <h3>Gotchas</h3>
             </Spacing>
@@ -40,7 +63,17 @@ const StateHelp = () => {
                 Do you have an array/object of objects that doesn't contain the objects you were expecting? Then you may
                 have encountered on of the gotchas around async setting of state.
             </p>
-            <p>Example:</p>
+            <p>
+                TLDR: to avoid this gotcha you should use useReducer or a functional update instead of regular useState
+                for this senario, as we will have access to the current state when updating state. The crew will
+                recommend one over the other depending on your complexity of state and the complexity of the functional
+                component.
+            </p>
+            <p>
+                Async Count Example:{' '}
+                <a href="https://codesandbox.io/s/wandering-sunset-xgkp6?file=/src/App.js">Codesandbox</a>
+            </p>
+            <p>Array Example:</p>
             <p>
                 Lets say we have a react app for a quiz website. People can sign in using a code where they get added to
                 the quiz under a name.{' '}
@@ -125,10 +158,6 @@ useEffect(() => {
             <p>
                 This means we overwrite the Sarah value, and as we are no longer polling for Sarah's answers we are now
                 stuck in an unanswered state.
-            </p>
-            <p>
-                To avoid this gotcha you should use useReducer instead of useState for this senario, as we will have
-                access to the current state when updating state.
             </p>
             <Spacing bottom="small">
                 <h3>Further reading</h3>

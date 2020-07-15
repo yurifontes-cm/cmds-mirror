@@ -7,6 +7,7 @@ import {WalkthroughIntroduction} from '../WalkthroughIntroduction';
 import {StateHelp} from './StateHelp';
 import {ReducerHelp} from './ReducerHelp';
 import {EffectHelp} from './EffectHelp';
+import {ContextHelp} from './ContextHelp';
 
 const HooksInPractice = () => {
     return (
@@ -43,10 +44,10 @@ const HooksInPractice = () => {
                 <Tab id="tab-3" title="useEffect">
                     <EffectHelp />
                 </Tab>
-                {/* <Tab id="tab-4" title="useContext">
-                    <p>Work in Progress</p>
+                <Tab id="tab-4" title="useContext">
+                    <ContextHelp />
                 </Tab>
-
+                {/*
                 <Tab id="tab-5" title="useRef">
                     <p>Work in Progress</p>
                 </Tab>
