@@ -43,7 +43,7 @@ const gettooltipPopoverArrowOffset = ({offsetArrow, arrowPosition}: tooltipPopov
 
 interface Props {
     /**
-     * Specifies the position of the tooltip arrow.
+     * Specifies the position of the tooltip arrow on the tooltip popover. Position is a two-part hyphenated string with the first part being one of the four sides (`top`, `left`, `bottom`, `right`), and the second part being the position on the axis, e.g. `top-left`; `bottom-center`. Left and right sides have `left-middle` and `right-middle` only.
      */
     arrowPosition?: ArrowPosition;
     /**
