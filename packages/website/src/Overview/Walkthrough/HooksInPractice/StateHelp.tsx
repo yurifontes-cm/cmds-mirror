@@ -70,8 +70,7 @@ const StateHelp = () => {
                 component.
             </p>
             <p>
-                Async Count Example:{' '}
-                <a href="https://codesandbox.io/s/wandering-sunset-xgkp6?file=/src/App.js">Codesandbox</a>
+                Async Count Example: <a href="https://codesandbox.io/s/ancient-architecture-xeyqu-xeyqu">Codesandbox</a>
             </p>
             <p>Array Example:</p>
             <p>
