@@ -76,6 +76,7 @@ const DialogExamples = () => {
         componentName: `Dialog`,
         implicitProperties: {
             actionSlot: false,
+            hasCloseButton: true,
             hasDividers: false,
         },
         defaultProperties: `id="alert-dialog"
@@ -126,6 +127,11 @@ const DialogExamples = () => {
             ]`
                 }
             },
+            hasCloseButton: {
+                false: {
+                    hasCloseButton: [false],
+                }
+            },
             hasDividers: {
                 true: {
                     hasDividers: [true]
@@ -144,6 +150,12 @@ const DialogExamples = () => {
                 disabledBy: {
                     actionSlot: [false],
                 },
+            },
+            hasCloseButton: {
+                type: 'function',
+                disabledBy: {
+                    hasCloseButton: [true]
+                }
             },
             hasDividers: {
                 type: 'function',
