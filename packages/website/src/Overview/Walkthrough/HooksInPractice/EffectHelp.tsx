@@ -27,7 +27,7 @@ const EffectHelp = () => {
             <p>The effect always happens on first render (because we go from nothing to something).</p>
             <p>
                 If we only want something to happen once on first load, we pass an empty array. As nothing changes
-                between susquent renders it won't call the action again.
+                between subsequent renders it won't call the action again.
             </p>
             <p>If we want something to happen every render, we don't have to pass anything.</p>
             <Spacing bottom="medium">

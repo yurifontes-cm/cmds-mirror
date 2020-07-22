@@ -17,10 +17,10 @@ const ReducerHelp = () => {
             <p>
                 The reducer can take different types of "actions", so you can create custom handling of the information
                 before you apply state. This is particularly useful when you need update an array in state, such as
-                removing, adding, or updateing objects in that array. As you always know what the current state is, you
-                aren't at risk of overwriting the previous change to the array, which is a risk with useState and
-                concurrent fetch requests.
+                removing, adding, or updating objects in that array. As you always know what the current state is, you
+                aren't at risk of overwriting the previous change to the array.
             </p>
+            <p></p>
 
             <Spacing bottom="small">
                 <h3>When to use useState vs useReducer</h3>
@@ -28,9 +28,12 @@ const ReducerHelp = () => {
             <p>There are two main reasons you may want to use useReducer over useState:</p>
             <ol>
                 <li>
-                    You have number of states that are logically grouped and often depend upon each other in some way.
+                    You have number of values that are logically grouped and often depend upon each other in some way.
                 </li>
-                <li>You need to have previous state to update the state</li>
+                <li>
+                    You need to have current state to update the state, and that update is more than just spreading the
+                    current state object.
+                </li>
             </ol>
 
             <Spacing bottom="small">
