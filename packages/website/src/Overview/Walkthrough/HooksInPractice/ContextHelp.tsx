@@ -68,8 +68,8 @@ export {UserContext};`}</Codeblock>
                 <Highlight>UserDataContext.Provider</Highlight> and then set the value to the state of the provider.
             </p>
             <p>
-                You are setting the value to the state object because React will manage updates to state for your, and
-                if you create the object for the value on each render you will be forcing the context consumers to
+                You are setting the value to the state object because React will manage updates to state for you, and if
+                you create the object for the value on each render you will be forcing the context consumers to
                 re-render each time the provider re-renders.
             </p>
             <Spacing bottom="medium">
@@ -165,7 +165,7 @@ export {UserProvider};`}</Codeblock>
                 </li>
                 <li>
                     Use useReducer and have two contexts, one that has the reducer state as the value, and the other
-                    that has the dispacter.
+                    that has the dispatcher.
                 </li>
             </ol>
             <p>
@@ -173,9 +173,9 @@ export {UserProvider};`}</Codeblock>
                 with.
             </p>
             <p>
-                The benefits of the second is that by spliting up the state and the actions, you could update state
+                The benefits of the second is that by splitting up the state and the actions, you could update state
                 without needing to re-render the consumer that is updating that state. Also useMemo isn't always
-                relaliable, potentially causing uncessary renders (not a large issue though).
+                relaliable, potentially causing unnecessary renders (not a large issue though).
             </p>
             <p>
                 Interactive example of useReducer and useContext for notifications here:{' '}
