@@ -1,6 +1,7 @@
 import React from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Codeblock} from '@cmds/codeblock';
+import {Highlight} from '../Highlight';
 
 const ContextHelp = () => {
     return (
@@ -49,11 +50,143 @@ const ContextHelp = () => {
                 It can then pass this information to the context provider as an object. Only when state changes will it
                 make the consumers of the context re-render.
             </p>
-            <Spacing bottom="small">
-                <h3>A hooks context provider</h3>
+            <p>User data example:</p>
+            <p>
+                We often need user data throughout our app, and we get all the data we need on the first load. This
+                makes it a good option for using the provider pattern with context.
+            </p>
+            <p>First create your context:</p>
+            <Spacing bottom="medium">
+                <Codeblock>{`const UserContext = React.createContext<UserContext>({
+    // Initial context here
+});
+
+export {UserContext};`}</Codeblock>
             </Spacing>
+            <p>
+                Then create your provider. In the provider render method you call the{' '}
+                <Highlight>UserDataContext.Provider</Highlight> and then set the value to the state of the provider.
+            </p>
+            <p>
+                You are setting the value to the state object because React will manage updates to state for you, and if
+                you create the object for the value on each render you will be forcing the context consumers to
+                re-render each time the provider re-renders.
+            </p>
+            <Spacing bottom="medium">
+                <Codeblock>{`import {UserContext} from './UserContext';
+
+class UserProvider extends Component<UserProps, UserState> {
+    constructor(props: UserDataProps) {
+        super(props);
+
+        this.state = {
+            // Set your inital state here
+        };
+    }
+
+    componentDidMount() {
+        const {clientId} = this.props;
+
+        this.setState(() => ({
+            clientId,
+        }));
+
+        const clientDetailsPromise = fetchClient(clientId).then((json) => {
+            const {data: client} = json;
+
+            this.setState(() => ({
+                client,
+            }));
+        });
+
+        const memberPermissionsPromise = fetchMembers(clientId).then(
+            (json) => {
+                const {data: member} = json;
+
+                this.setState(() => ({
+                    member,
+                }));
+            }
+        );
+
+        const featureAvailabilityPromise = fetchFeatures(featureList).then(
+            (response) => {
+                const {data} = response;
+
+                this.setState(() => ({
+                    features: data,
+                }));
+            }
+        );
+
+        Promise.all([clientDetailsPromise, memberPermissionsPromise, featureAvailabilityPromise]).then(() => {
+            this.setState((state) => {
+                // make any group updates
+
+                return {
+                    // any other state updates here
+                    isUserDataLoaded: true,
+                };
+            });
+        });
+    }
+
+    render() {
+        const {children} = this.props;
+
+        return <UserContext.Provider value={this.state}>{children}</UserContext.Provider>;
+    }
+}
+
+export {UserProvider};`}</Codeblock>
+            </Spacing>
+            <p>
+                You then surround your tree with the provider, like you would other providers. If you need to update the
+                context from a child node, you can add functions to the state object that can be called by the child
+                nodes.
+            </p>
+            <p>
+                You can call this context using{' '}
+                <Highlight>const userDataContext = useContext(UserDataContext);</Highlight> in your functional
+                component.
+            </p>
+            <p>
+                This is using non-hooks react to create the provider, so it is up to you (and maybe discuss with the
+                crew beforehand) if you want to go down that route.
+            </p>
+            <Spacing bottom="small">
+                <h3>A hooks context</h3>
+            </Spacing>
+            <p>There are two ways of doing a hooks based context:</p>
+            <ol>
+                <li>
+                    Use useMemo around an object to prevent uncessary re-renders. This can be done with both useState
+                    and useReducer.
+                </li>
+                <li>
+                    Use useReducer and have two contexts, one that has the reducer state as the value, and the other
+                    that has the dispatcher.
+                </li>
+            </ol>
+            <p>
+                The benefits of the first is that it is easy to set up, and keeping it to one context is easier to work
+                with.
+            </p>
+            <p>
+                The benefits of the second is that by splitting up the state and the actions, you could update state
+                without needing to re-render the consumer that is updating that state. Also useMemo isn't always
+                relaliable, potentially causing unnecessary renders (not a large issue though).
+            </p>
+            <p>
+                Interactive example of useReducer and useContext for notifications here:{' '}
+                <a href="https://codesandbox.io/s/hooks-notifications-conext-oj03i-oj03i">CodeSandbox</a>.
+            </p>
             <Spacing bottom="small">
                 <h3>Further reading</h3>
+                <a href="https://reactjs.org/docs/hooks-reference.html#usecontext">React useContext docs</a>
+                <a href="https://hswolff.com/blog/how-to-usecontext-with-usereducer/">
+                    How to use useContext with useReducer by Harry Wolff
+                </a>
             </Spacing>
         </React.Fragment>
     );
