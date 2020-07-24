@@ -160,7 +160,7 @@ class Dialog extends PureComponent<DialogProps> {
             const isCurrentElementExcluded = onCloseExclusions.some((item) => {
                 const currentElement = document.activeElement && document.activeElement.tagName.toLowerCase();
 
-                return item === currentElement;
+                return item.toLowerCase() === currentElement;
             });
 
             if (isCurrentElementExcluded) {
