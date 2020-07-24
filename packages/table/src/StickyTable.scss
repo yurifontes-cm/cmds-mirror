@@ -31,11 +31,6 @@
         width: 100%;
     }
 
-    // sticky + density compact
-    .cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
-        height: rem($cmds-th-sticky-base-compact-height);
-    }
-
     .cmds-table.cmds-table--is-sticky {
         .cmds-th:first-child,
         .cmds-td:first-child {
@@ -59,5 +54,16 @@
             transform: translateX(-100%);
             width: rem($cmds-table-sticky-th-inner-width);
         }
+    }
+
+    // sticky + density compact
+    .cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
+        height: rem($cmds-th-sticky-base-compact-height);
+    }
+
+    // sticky + density x-compact
+    .cmds-table.cmds-table--density-x-compact.cmds-table--is-sticky .cmds-th {
+        // todo: variable this shit
+        height: rem(64);
     }
 }

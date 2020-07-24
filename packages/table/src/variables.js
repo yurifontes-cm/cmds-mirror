@@ -11,6 +11,19 @@ const categories = {
 
 const variables = [
 	{
+		'id': '$cmds-table-choice-input-size-x-compact',
+		'value': '20',
+		category: categories.size,
+        displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-table-choice-input-inner-size-x-compact',
+		'value': '6',
+		category: categories.size,
+        displayProperty: 'padding',
+	},
+
+	{
 		'id': '$cmds-tr-favorite-icon-dimensions',
 		'value': '40',
 		category: categories.size,

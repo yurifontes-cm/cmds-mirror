@@ -154,3 +154,22 @@
     top: rem(4);
     width: rem($cmds-table-choice-inner-width);
 }
+
+/**
+ * X-compact choice styled
+ */
+
+.cmds-table.cmds-table--density-x-compact .cmds-tr .cmds-choice-styled.cmds-choice-styled--checkbox {
+    border-width: rem($cmds-table-choice-border-width);
+    height: rem($cmds-table-choice-input-size-x-compact);
+    width: rem($cmds-table-choice-input-size-x-compact);
+}
+
+.cmds-table.cmds-table--density-x-compact
+    .cmds-tr
+    .cmds-choice--none
+    .cmds-choice-styled.cmds-choice-styled--checkbox
+    .cmds-choice-styled__inner {
+    height: rem($cmds-table-choice-input-inner-size-x-compact);
+    top: rem(4);
+}

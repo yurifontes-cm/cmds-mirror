@@ -1,5 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-table-choice-input-size-x-compact: 20;
+$cmds-table-choice-input-inner-size-x-compact: 6;
 $cmds-tr-favorite-icon-dimensions: 40;
 $cmds-td-height: 80;
 $cmds-th-sticky-base-height: 76;
@@ -45,6 +47,8 @@ $cmds-table-density-x-compact-font-size: 14;
 
 :root {
 
+--cmds-table-choice-input-size-x-compact: 20;
+--cmds-table-choice-input-inner-size-x-compact: 6;
 --cmds-tr-favorite-icon-dimensions: 40;
 --cmds-td-height: 80;
 --cmds-th-sticky-base-height: 76;
