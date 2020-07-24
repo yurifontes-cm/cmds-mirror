@@ -1,3 +1,6 @@
+#### 16.2.1 (24 Jul 2020)
+* Fix: onCloseExclusions are lower cased so that even if they're passed in as a non lower cased string, it will compare with a lower cased version of `document.activeElement.tagName` as expected.
+
 #### 16.2.0 (8 Jul 2020)
 * Add: Css Custom properties.
 
