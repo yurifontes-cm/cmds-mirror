@@ -1,3 +1,6 @@
+#### 10.2.1 (24 Jul 2020)
+* Fix: Checkbox size and sticky size in x-compact mode.
+
 #### 10.2.0 (8 Jul 2020)
 * Add: Css Custom properties.
 
