@@ -111,7 +111,7 @@
 .cmds-table.cmds-table--density-x-compact .cmds-td,
 .cmds-table.cmds-table--density-x-compact .cmds-tr.is-selectable .cmds-td {
     font-size: rem($cmds-table-density-x-compact-font-size);
-    height: auto;
+    height: rem($cmds-td-height-x-compact);
     padding-bottom: rem($cmds-table-density-x-compact-td-vertical-spacing);
     padding-top: rem($cmds-table-density-x-compact-td-vertical-spacing);
 }

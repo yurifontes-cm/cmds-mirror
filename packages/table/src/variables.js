@@ -10,6 +10,7 @@ const categories = {
 }
 
 const variables = [
+
 	{
 		'id': '$cmds-table-choice-input-size-x-compact',
 		'value': '20',
@@ -28,6 +29,12 @@ const variables = [
 		'value': '40',
 		category: categories.size,
         displayProperty: 'padding',
+	},
+	{
+		id: '$cmds-td-height-x-compact',
+		value: '58',
+		categories: categories.size,
+		displayProperty: 'padding',
 	},
 	{
 		'id': '$cmds-td-height',
