@@ -1,3 +1,6 @@
+#### 10.2.2 (28 Jul 2020)
+* Fix: Overflow menu bumping the row height when `isMenuVisible` is set to true and the row doesn't have much content.
+
 #### 10.2.1 (24 Jul 2020)
 * Fix: Checkbox size and sticky size in x-compact mode.
 
