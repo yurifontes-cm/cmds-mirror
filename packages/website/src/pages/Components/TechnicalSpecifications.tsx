@@ -122,6 +122,7 @@ const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
         version,
         qaHook,
         changelog,
+        changelogData,
     } = componentProps;
 
     console.log('componentProps', componentProps);
@@ -208,14 +209,18 @@ ${dependencyString}`;
                     </div>
                 )}
 
-                {/* <div className="cmds-docs-changelog">
-                    <Spacing bottom="small" top="large">
-                        <h2 className="cmds-docs-heading-size-large">Changelog</h2>
-                    </Spacing>
-                    <Spacing between="base">
-                        <ReactMarkdown source={changelog || ''} />
-                    </Spacing>
-                </div> */}
+                {Boolean(changelog) && (
+                    <div className="cmds-docs-changelog">
+                        <Spacing bottom="small" top="large">
+                            <h2 className="cmds-docs-heading-size-large">Changelog</h2>
+                        </Spacing>
+                        <Spacing between="base">
+                            <div className="cmds-docs-changelog__block">
+                                <ReactMarkdown source={changelogData || ''} />
+                            </div>
+                        </Spacing>
+                    </div>
+                )}
             </Spacing>
         </ComponentPanel>
     );
