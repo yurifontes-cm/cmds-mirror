@@ -6,6 +6,8 @@ import {ComponentPanel} from '../../components/ComponentPanel';
 import {Table, Tr, Th, Td} from '../../components/Table';
 import {CodeSample} from '../../components/CodeSample';
 import {CopyButton} from '../../components/CopyButton';
+import {GithubIcon} from '../../components/Icon';
+
 interface PropSpec {
     name: string | React.ReactNode;
     type: string;
@@ -99,7 +101,7 @@ interface TechnicalSpecifications {
 }
 
 const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
-    const {childComponents, cssDependencies, folderName, imports, name, props} = componentProps;
+    const {childComponents, cssDependencies, folderName, imports, name, props, version} = componentProps;
 
     console.log('componentProps', componentProps);
 
@@ -140,7 +142,24 @@ ${dependencyString}`;
         <ComponentPanel>
             <Spacing bottom="base">
                 <div className="cmds-docs-properties">
-                    <h2 className="cmds-docs-heading-size-large">Properties</h2>
+                    <div style={{display: 'flex', justifyContent: 'space-between', width: '100%'}}>
+                        <h2 className="cmds-docs-heading-size-large">Properties</h2>
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: '1fr 24px',
+                                alignItems: 'center',
+                                // border: '1px solid #f0f',
+                                gridGap: '1rem',
+                            }}>
+                            <p>Version {version}</p>
+                            <a
+                                style={{boxShadow: 'none'}}
+                                href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>
+                                <GithubIcon />
+                            </a>
+                        </div>
+                    </div>
                     <PropTable rows={displayPropTableRows(props)} />
                     {hasChildComponents && <ChildComponentProps />}
                 </div>
