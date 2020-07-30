@@ -55,6 +55,10 @@ const Variables = () => {
         document.title = 'CMDS Website | Variables';
     }, []);
 
+    const [inputValue, setInputValue] = useState('');
+
+    const [outputValue, setOutputValue] = useState([]);
+
     const allValues = [
         globalTokens,
         variableColours.reduce((acc: any, curr: any) => {
@@ -82,25 +86,6 @@ const Variables = () => {
         });
 
     const normalizeString = (str: string) => str.toLowerCase().trim();
-
-    useEffect(() => {
-        document.title = `Search variables | CMDS Website`;
-
-        setOutputValue(allValues as any);
-
-        const queryString = readQuery();
-
-        const searchValue = queryString.split('=')[1];
-
-        if (searchValue !== undefined && searchValue !== '') {
-            const encodedSearchValue = decodeURIComponent(searchValue);
-            // needs to be decoded
-            setInputValue(encodedSearchValue);
-            const valuesFound = searchValues(encodedSearchValue);
-
-            setOutputValue(valuesFound as any);
-        }
-    }, []);
 
     const searchValues = (searchString: string) => {
         // i put in a string, and its the value
@@ -132,9 +117,23 @@ const Variables = () => {
         return allMatching;
     };
 
-    const [inputValue, setInputValue] = useState('');
+    useEffect(() => {
+        setOutputValue(allValues as any);
 
-    const [outputValue, setOutputValue] = useState([]);
+        const queryString = readQuery();
+
+        const searchValue = queryString.split('=')[1];
+
+        if (searchValue !== undefined && searchValue !== '') {
+            const encodedSearchValue = decodeURIComponent(searchValue);
+
+            // needs to be decoded
+            setInputValue(encodedSearchValue);
+            const valuesFound = searchValues(encodedSearchValue);
+
+            setOutputValue(valuesFound as any);
+        }
+    }, []);
 
     const keyMap = {
         CANCEL: 'escape',
