@@ -4,6 +4,10 @@ import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
 const WordList = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Word list`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

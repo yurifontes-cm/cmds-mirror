@@ -4,6 +4,10 @@ import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
 const BrandsCompaniesProducts = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Brands, companies, and products`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

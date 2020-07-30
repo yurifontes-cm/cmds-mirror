@@ -8,6 +8,10 @@ import {Spacing} from '@cmds/spacing';
 import creditsPrice from './credits-price.png';
 
 const Currency = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Currency`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

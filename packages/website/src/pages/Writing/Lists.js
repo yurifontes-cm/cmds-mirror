@@ -6,6 +6,10 @@ import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
 
 const Lists = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Lists`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

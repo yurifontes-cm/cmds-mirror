@@ -4,6 +4,10 @@ import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
 const Numbers = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Numbers`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

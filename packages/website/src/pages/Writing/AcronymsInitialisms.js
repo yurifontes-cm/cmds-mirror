@@ -4,6 +4,10 @@ import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
 const AcronymsInitialisms = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Acronyms and initialisms`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

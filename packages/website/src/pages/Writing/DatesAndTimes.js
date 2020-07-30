@@ -6,6 +6,10 @@ import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
 
 const DatesAndTimes = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Dates and times`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

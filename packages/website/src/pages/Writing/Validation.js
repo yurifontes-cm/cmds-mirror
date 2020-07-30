@@ -5,6 +5,10 @@ import {UsagePanel} from '../../components/UsagePanel';
 import {Alert} from '../../components/Alert';
 
 const Validation = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Validation`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

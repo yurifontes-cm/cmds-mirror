@@ -3,6 +3,10 @@ import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 
 const AvoidList = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Words and phrases to avoid`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

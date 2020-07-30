@@ -4,6 +4,10 @@ import {Alert} from '../../components/Alert';
 import {UsagePanel} from '../../components/UsagePanel';
 
 const Capitalization = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Capitalization`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

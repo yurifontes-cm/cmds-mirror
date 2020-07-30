@@ -4,6 +4,10 @@ import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
 
 const VoiceAndTone = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Voice and tone`;
+    }, []);
+
     return (
         <div>
             <PageHeading

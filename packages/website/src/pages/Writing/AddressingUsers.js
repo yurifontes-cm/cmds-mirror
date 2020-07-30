@@ -5,6 +5,10 @@ import {UsagePanel} from '../../components/UsagePanel';
 import {Button} from '@cmds/button';
 
 const AddressingUsers = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Addressing users`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

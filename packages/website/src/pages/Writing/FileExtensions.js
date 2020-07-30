@@ -4,6 +4,10 @@ import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
 const FileExtensions = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | File extensions`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading title="File extensions" introduction="File extensions are in all caps, with no periods." />

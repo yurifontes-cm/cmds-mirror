@@ -4,6 +4,10 @@ import {Alert} from '../../components/Alert';
 import {Table, Tr, Th, Td} from '../../components/Table';
 
 const Punctuation = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Punctuation`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

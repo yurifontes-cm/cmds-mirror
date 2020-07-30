@@ -6,6 +6,10 @@ import {Alert} from '../../components/Alert';
 import {Button} from '@cmds/button';
 
 const LogInSignUp = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Log in, log out, sign up`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

@@ -5,6 +5,10 @@ import {CalloutPanel} from '../components/CalloutPanel';
 import {ContentList} from '../components/ContentList';
 
 const DebugTypography = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Debug typography`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading title="Debug typography" introduction="Hey no one should see this page except us 😋" />

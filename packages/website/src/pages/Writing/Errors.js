@@ -6,6 +6,10 @@ import {Alert} from '../../components/Alert';
 import {Spacing} from '@cmds/spacing';
 
 const Errors = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Errors`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading

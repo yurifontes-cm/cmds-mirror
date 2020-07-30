@@ -7,6 +7,10 @@ import {Button} from '@cmds/button';
 import buttonConfusion from './button-confusion.jpg';
 
 const UIElements = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | UI elements`;
+    }, []);
+
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
             <PageHeading title="UI Elements" introduction="Specific UI elements have specific guidelines." />
