@@ -5,6 +5,9 @@ import {CalendarExamples} from './CalendarExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const CalendarDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Calendar';
+    }, []);
     return (
         <div>
             <ComponentDoc

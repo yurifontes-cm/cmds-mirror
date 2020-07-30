@@ -5,6 +5,10 @@ import {DialogExamples} from './DialogExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const DialogDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Dialog';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

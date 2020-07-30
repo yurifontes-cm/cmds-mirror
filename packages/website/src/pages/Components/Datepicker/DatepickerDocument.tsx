@@ -5,6 +5,10 @@ import {DatepickerExamples} from './DatepickerExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const DatepickerDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Datepicker';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

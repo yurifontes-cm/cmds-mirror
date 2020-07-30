@@ -5,6 +5,9 @@ import {CmHeaderExamples} from './CmHeaderExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const CmHeaderDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | CmHeader';
+    }, []);
     return (
         <div>
             <ComponentDoc

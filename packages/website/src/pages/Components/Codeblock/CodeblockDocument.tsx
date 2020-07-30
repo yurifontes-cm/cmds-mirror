@@ -5,6 +5,10 @@ import {CodeblockExamples} from './CodeblockExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const CodeblockDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Codeblock';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

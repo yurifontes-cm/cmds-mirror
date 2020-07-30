@@ -5,6 +5,9 @@ import {CardExamples} from './CardExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const CardDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Card';
+    }, []);
     return (
         <div>
             <ComponentDoc

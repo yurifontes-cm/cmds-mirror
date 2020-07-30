@@ -5,6 +5,10 @@ import {ColorpickerExamples} from './ColorpickerExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const ColorpickerDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Colorpicker';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

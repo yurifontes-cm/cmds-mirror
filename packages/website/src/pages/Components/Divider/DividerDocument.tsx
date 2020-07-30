@@ -5,6 +5,10 @@ import {DividerExamples} from './DividerExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const DividerDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Divider';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

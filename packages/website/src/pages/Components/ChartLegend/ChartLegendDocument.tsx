@@ -5,6 +5,9 @@ import {ChartLegendExamples} from './ChartLegendExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const ChartLegendDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | ChartLegend';
+    }, []);
     return (
         <div>
             <ComponentDoc
