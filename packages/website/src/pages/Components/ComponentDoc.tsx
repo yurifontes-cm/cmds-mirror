@@ -71,6 +71,8 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, routeProps}: C
         }
     }, []);
 
+    console.log('component specs', componentSpecs);
+
     return (
         <div>
             <PageHeading title={name} introduction={libraryComponent.shortdesc} />
@@ -98,9 +100,11 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, routeProps}: C
                     <Tab id="technical" title="Technical specification">
                         <TechnicalSpecifications componentProps={libraryComponent} />
                     </Tab>
-                    <Tab id="design" title="Design specification">
-                        <DesignSpecs componentSpecs={componentSpecs} />
-                    </Tab>
+                    {componentSpecs.length > 0 && (
+                        <Tab id="design" title="Design specification">
+                            <DesignSpecs componentSpecs={componentSpecs} />
+                        </Tab>
+                    )}
                 </Tabs>
             </div>
         </div>
