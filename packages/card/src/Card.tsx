@@ -81,7 +81,7 @@ class Card extends PureComponent<CardProps> {
          */
         children: PropTypes.node,
         /**
-         * A slot for additional actions next to the overflow menu actions
+         * Additional actions to the left of the Overflow menu actions supplied by `actions`.
          */
         customActionSlot: PropTypes.node,
         /**
@@ -101,9 +101,13 @@ class Card extends PureComponent<CardProps> {
          */
         isActive: PropTypes.bool,
         /**
-         * Signals if the component’s actions are hidden.
+         * Signals if the component’s actions are completely hidden from the user.
          */
         isActionsHidden: PropTypes.bool,
+        /*
+         * Signals if the `customActionSlot` is visible at all times. By default, appears on hover only. Will be visible at all times if set to true.
+         */
+        isCustomActionsAlwaysVisible: PropTypes.bool,
         /**
          * Signals if the component has the ability to be favorited.
          */
@@ -161,7 +165,7 @@ class Card extends PureComponent<CardProps> {
          */
         titleIcon: PropTypes.node,
         /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
     };

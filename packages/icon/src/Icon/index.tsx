@@ -17,13 +17,13 @@ interface IconProps extends BaseIconProps {
 
 class Icon extends PureComponent<IconProps> {
     static propTypes = {
-        /** Allows you to override the existing behaviour of currentColor */
+        /** Allows you to override the existing behaviour of currentColor. */
         color: PropTypes.string,
-        /** String to describe the Icon */
+        /** A label to describe the Icon. */
         label: PropTypes.string,
         /** Allows you to choose from a number of standard sizes. */
         size: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'x-large']),
-        /** SVG viewbox */
+        /** SVG viewbox. */
         viewBox: PropTypes.string,
     };
 

@@ -23,9 +23,13 @@ class Th extends PureComponent<Props> {
          */
         cellSpacing: PropTypes.oneOf(['none']),
         /**
-         * Child elements.
+         * Contents of the table header.
          */
         children: PropTypes.node.isRequired,
+        /**
+         * Allows a CSS class to be applied to the component.
+         */
+        className: PropTypes.string,
         /**
          * Applies a pixel value offset for the Table header, applied at the top of the header. For use with sticky table headers.
          */

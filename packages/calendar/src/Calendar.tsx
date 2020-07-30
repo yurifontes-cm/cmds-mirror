@@ -31,37 +31,37 @@ export interface KeyDown extends DateType {
 export type CalendarType = 'single-date' | 'multi-date';
 
 interface CalendarProps {
-    /** A date object {day,month,year} to select. If no actual date selected, don't set day. */
+    /** A date object `{day, month, year}` to select. If no actual date selected, don’t set day. */
     date?: Partial<DateType>,
-    /** Multi date selection start date {day,month,year} */
+    /** Multi date selection start date `{day, month, year}`. */
     startDate?: Partial<DateType>,
-    /** Multi date selection end date {day,month,year} */
+    /** Multi date selection end date `{day, month, year}`. */
     endDate?: Partial<DateType>,
-    /** Type of calendar multi-date or single-date */
+    /** Specifies the type of Calendar. */
     type?: CalendarType,
-    /** Id for automatic qa hook */
+    /** A unique identifier for the component. Adds a qa hook. */
     id: string;
-    /** A date object {day,month,year} of dates to disable before  */
+    /** A date object `{day, month, year}` of dates to disable before.  */
     disabledDatesBefore?: DateType;
-    /** A date object {day,month,year} of dates to disable after */
+    /** A date object `{day, month, year}` of dates to disable after. */
     disabledDatesAfter?: DateType;
-    /** Callback which exposes {day,month,year} when a date is selected */
+    /** Callback which exposes {day, month, year} when a date is selected */
     onSelectDate: (date: DateType) => void;
     /** Callback for the start date selection */
     onSelectStartDate: (date: Partial<DateType>) => void;
      /** Callback for the end date selection */
     onSelectEndDate: (date: Partial<DateType>) => void;
-    /** Callback which exposes {day,month,year} whenever a keyboard update happens */
+    /** Callback which exposes {day, month, year} whenever a keyboard update happens */
     onKeyboardUpdate?: (date?: DateType) => void;
-    /** Callback for any key press on the calendar buttons */
+    /** Callback for any key press on the Calendar buttons */
     onKeyDown?: (keyData?: KeyDown) => void;
-    /** Number of months to display currently accepts 'one' and 'two' */
+    /** Number of months to display. */
     numberOfMonths?: 'one' | 'two';
     /** Callback whenever the months are navigated next/previous */
     onNavigateMonths?: () => void;
-    /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook */
+    /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
-    /** Ref to the container of calendar months */
+    /** Ref to the container of Calendar months. */
     ref?: string;
 }
 

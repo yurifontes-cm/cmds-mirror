@@ -32,11 +32,11 @@ interface InlineDialogProps {
      */
     triggerActiveClassName?: string;
     /**
-     * Button to supply to the Inline dialog. If this is a component, requires `forwardRef`
+     * Button to supply to the Inline dialog. If this is a component, requires `forwardRef`.
      */
     triggerButtonSlot: React.ReactNode;
     /**
-     * Content to put in the dialog
+     * Contents of the Inline dialog.
      */
     contentSlot: React.ReactNode;
     /**
@@ -48,31 +48,31 @@ interface InlineDialogProps {
      */
     onClose?: (openState?: boolean) => void;
     /**
-     * Keyboard controls for when the dialog is focused
+     * Keyboard controls for when the Inline dialog is focused.
      */
     onKeyDown?: (event?: React.KeyboardEvent) => void;
     /**
-     * If this is set, the dialog's state is externally closed. For controlled.
+     * If this is set, the Inline dialog’s state is externally closed. For controlled.
      */
     isDialogControlledOpen?: boolean;
     /**
-     * Setting to receive clicks on the dialog and set the dialog to closed. For uncontrolled.
+     * Setting to receive clicks on the Inline dialog and set the Inline dialog to closed. For uncontrolled.
      */
     enableCloseOnDialogClick?: boolean;
     /**
-     * Id for qa hook and necessary to make unique for click outside to work
+     * A unique identifier for the component. Adds a qa hook. Must be unique for click outside functionality to work.
      */
     id: string;
     /**
-     * Ref to handle things like focus for the button
+     * Ref to handle things like focus for the button.
      */
     triggerRef?: string;
     /**
-     * Ref to handle things like size of the dialog for viewport detection
+     * Ref to handle things like size of the Inline dialog for viewport detection.
      */
     ref?: string;
     /**
-     * Offset to manually control where the dialog sits
+     * Offset to manually control where the Inline dialog sits.
      */
     offset?: {
         top?: string;
@@ -81,11 +81,11 @@ interface InlineDialogProps {
         right?: string;
     };
     /**
-     * Additional dependency to run the viewport check on changes for dynamic data inside the dialog
+     * Additional dependency to run the viewport check on changes for dynamic data inside the dialog.
      */
     checkViewportOnPropChange?: any;
     /**
-     * Callback to report available space and viewport data when the dialog opens
+     * Callback to report available space and viewport data when the dialog opens.
      */
     onOpenViewportCheck?: (viewportSafety: ViewportData) => void;
     /**

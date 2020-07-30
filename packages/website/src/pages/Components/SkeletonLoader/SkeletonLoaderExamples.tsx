@@ -72,19 +72,19 @@ const conditionalProperties: ConditionalProperty[] = [
         value: 'full-composition',
         override: {
             children: `<SkeletonLoaderItem width="50%" />
+    <SkeletonLoaderItem width="20%" />
+    <SkeletonLoaderRow>
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+    </SkeletonLoaderRow>
+    <SkeletonLoaderRow>
+        <SkeletonLoaderItem width="30%" />
+        <SkeletonLoaderItem width="30%" />
         <SkeletonLoaderItem width="20%" />
-        <SkeletonLoaderRow>
-            <SkeletonLoaderItem width="25%" />
-            <SkeletonLoaderItem width="25%" />
-            <SkeletonLoaderItem width="25%" />
-            <SkeletonLoaderItem width="25%" />
-        </SkeletonLoaderRow>
-        <SkeletonLoaderRow>
-            <SkeletonLoaderItem width="30%" />
-            <SkeletonLoaderItem width="30%" />
-            <SkeletonLoaderItem width="20%" />
-            <SkeletonLoaderItem width="20%" />
-        </SkeletonLoaderRow>`,
+        <SkeletonLoaderItem width="20%" />
+    </SkeletonLoaderRow>`,
         },
     },
 ];

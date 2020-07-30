@@ -14,7 +14,7 @@ interface Props {
 class Tab extends PureComponent<Props> {
     static propTypes = {
         /**
-         * Child elements.
+         * Contents of the Tab.
          */
         children: PropTypes.node.isRequired,
         /**
@@ -26,7 +26,7 @@ class Tab extends PureComponent<Props> {
          */
         supplementaryText: PropTypes.string,
         /**
-         * Title for the component.
+         * Title for the component. Will display as the Tab text.
          */
         title: PropTypes.string,
     };

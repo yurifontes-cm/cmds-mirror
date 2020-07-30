@@ -9,7 +9,7 @@ const I18N = {
 
 interface Props {
     /**
-     * Child elements.
+     * Contents of the Skeleton loader. Must be `SkeletonLoaderItem` or `SkeletonLoaderRow`.
      */
     children: React.ReactNode | React.ReactNode[];
 }

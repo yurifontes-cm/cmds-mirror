@@ -31,19 +31,19 @@ interface AppearanceDictionary {
 class Banner extends PureComponent<Props, {}> {
     static propTypes = {
         /**
-         * Adds styling to the banner.
+         * Adds styling to the component.
          */
         appearance: PropTypes.oneOf(['error', 'info', 'caution', 'success']),
         /**
-         * Child elements.
+         * Contents of the Banner.
          */
         children: PropTypes.node.isRequired,
         /**
-         * Display an icon. (Default: true)
+         * Display an icon.
          */
         hasIcon: PropTypes.bool,
         /**
-         * Heading.
+         * A descriptive heading for the component.
          */
         heading: PropTypes.string,
         /**
@@ -59,7 +59,7 @@ class Banner extends PureComponent<Props, {}> {
          */
         qaOverride: PropTypes.string,
         /**
-         * Displays in a different type.
+         * Specifies the type of Banner.
          */
         type: PropTypes.oneOf(['simple']),
     };

@@ -40,11 +40,15 @@ type EditInlineState = {
 class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
     static propTypes = {
         /**
+         * Custom text for the edit button.
+         */
+        editButtonText: PropTypes.string.isRequired,
+        /**
          *  Provides a label for the component.
          */
         label: PropTypes.string.isRequired,
         /**
-         *  Signals if the editInline is in an invalid state
+         *  Signals if the component is in an invalid state.
          */
         isInvalid: PropTypes.bool,
         /**
@@ -67,11 +71,15 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
          */
         children: PropTypes.node,
         /**
-         * Input type of the edit mode input
+         * Sets the component to require user input for successful form submission.
+         */
+        required: PropTypes.bool,
+        /**
+         * Specifies the type of the input in editable mode.
          */
         type: PropTypes.string,
         /**
-         * Text value of the input
+         * Specifies the value inside of the input.
          */
         value: PropTypes.string,
     };

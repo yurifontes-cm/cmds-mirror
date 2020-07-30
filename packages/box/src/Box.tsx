@@ -28,7 +28,7 @@ class Box extends PureComponent<Props, {}> {
          */
         appearance: PropTypes.oneOf(['dark', 'light']),
         /**
-         * Child elements.
+         * Contents of the Box.
          */
         children: PropTypes.node.isRequired,
         /**
@@ -102,7 +102,7 @@ class Box extends PureComponent<Props, {}> {
             'none',
         ]),
         /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
     };

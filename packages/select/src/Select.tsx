@@ -30,31 +30,31 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
          */
         connectRight: PropTypes.node,
         /**
-         * Description helper text
+         * Allows you to add descriptive text below the Select.
          */
         description: PropTypes.string,
         /**
-         * Disable the select box
+         * Signals that the component is disabled.
          */
         disabled: PropTypes.bool,
         /**
-         * Error message
+         * Sets the error message, dependant on `isInvalid`.
          */
         errorMessage: PropTypes.string,
         /**
-         * Allows you to set a disabled placeholder
+         * Signals if the placeholder is present or disabled.
          */
         hasPlaceholder: PropTypes.bool,
         /**
-         * Hide the label
+         * Visually hides the label.
          */
         hideLabel: PropTypes.bool,
         /**
-         * Override the default id
+         * A unique identifier for the component.
          */
         id: PropTypes.string.isRequired,
         /**
-         * Signals that the input is in an invalid state
+         * Signals that the input is in an invalid state.
          */
         isInvalid: PropTypes.bool,
         /**
@@ -62,11 +62,11 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
          */
         label: PropTypes.string.isRequired,
         /**
-         * Allows you to set the text of the placeholder
+         * Allows you to set the placeholder text.
          */
         placeholderText: PropTypes.string,
         /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
     };

@@ -5,13 +5,13 @@ import {TickIcon, StepsIcon} from '@cmds/icon';
 import './Steps.scss';
 
 interface StepsProps {
-    /** Displays the different StepsIcon. */
+    /** Adds styling to the Step based on status. */
     status: 'completed' | 'active' | 'inactive';
-    /** Displays the number in the StepsIcon. */
+    /** The Step number. */
     step: number;
-    /** Adds the title. */
+    /** A title for the Step. */
     title: string;
-    /** Adds the children elements. */
+    /** Contents of the Step. */
     children?: React.ReactNode | string;
 }
 

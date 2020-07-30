@@ -47,7 +47,7 @@ interface Props {
      */
     arrowPosition?: ArrowPosition;
     /**
-     * The contents of the tooltip.
+     * The contents of the Tooltip.
      */
     children: React.ReactNode | React.ReactNode[];
     /**
@@ -64,7 +64,7 @@ interface Props {
      */
     width?: number;
     /**
-     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string,
 }

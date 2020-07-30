@@ -15,7 +15,7 @@ interface SpacingDictionary {
 class Divider extends PureComponent<Props> {
     static propTypes = {
         /**
-         * Specifies amount of spacing above and below the divider.
+         * Specifies amount of spacing above and below the Divider.
          */
         spacing: PropTypes.oneOf([
             'tiny',

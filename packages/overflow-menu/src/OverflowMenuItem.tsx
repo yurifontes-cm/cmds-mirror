@@ -6,11 +6,11 @@ import './OverflowMenuItem.scss';
 
 interface Props {
     /**
-     * Child elements.
+     * Contents of the menu item.
      */
     children: string;
     /**
-     * Provides class names to the component.
+     * Allows a CSS class to be applied to the component.
      */
     className?: string;
     /**
@@ -18,7 +18,7 @@ interface Props {
      */
     href?: string;
     /**
-     * Add the divider underneath of the item.
+     * Adds a divider underneath the item it is applied to.
      */
     hasDivider?: boolean;
     /**
@@ -30,11 +30,11 @@ interface Props {
      */
     isLinkNewWindow?: boolean;
     /**
-     * Used to generate qa-hook (passed by the parent component)
+     * The identifier for the parent component. Used to generate a qa-hook (passed by the parent component).
      */
     parentId?: string;
     /**
-     * Used to generate qa-hook
+     * A unique identifier for the component. Adds a qa hook.
      */
     id: string;
     /**

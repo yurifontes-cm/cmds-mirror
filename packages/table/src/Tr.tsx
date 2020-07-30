@@ -87,10 +87,11 @@ class Tr extends PureComponent<TrProps> {
         /**
          * Signals if the component is in an active state. Will apply to `data-table` appearance only.
          */
-        isDisabled: PropTypes.bool,
+        isActive: PropTypes.bool,
         /**
          * Signals if the component is in an disabled state.
          */
+        isDisabled: PropTypes.bool,
         /**
          * Signals if the component has the ability to be favorited.
          */
@@ -99,6 +100,10 @@ class Tr extends PureComponent<TrProps> {
          * Signals if the component favorite state (star) is on. `isFavoriteEnabled` should also be true.
          */
         isFavorited: PropTypes.bool,
+        /**
+         * Signails if the component’s actions are visible at all times. Will be visible only on hover if set to false.
+         */
+        isMenuVisible: PropTypes.bool,
         /**
          * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied. Will apply to `data-table` appearance only.
          */

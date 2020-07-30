@@ -117,7 +117,11 @@ class OverflowMenu extends PureComponent<Props, State> {
     trigger: any;
     static propTypes = {
         /**
-         * Child elements. Must be `<OverflowMenuItem>` component.
+         * Allows a custom button to be used for the menu.
+         */
+        buttonSlot: PropTypes.node,
+        /**
+         * Contents of the Overflow menu. Must be the `OverflowMenuItem` component.
          */
         children: PropTypes.node.isRequired,
         /**
@@ -125,11 +129,15 @@ class OverflowMenu extends PureComponent<Props, State> {
          */
         id: PropTypes.string.isRequired,
         /**
-         * The isActive prop can be controlled programattically, this is not recommended, and will disable the keyboard management.
+         * Signals if the component is active and the menu is open. Note: The isActive prop can be controlled programattically, this is not recommended, and will disable the keyboard management.
          */
         isActive: PropTypes.bool,
         /**
-         * Description of the menu for accessibility `aria-label` (e.g., Georgies's campaign, Chris's list, Ryan's subscriber). The SR says "Additional actions for Georgie's campaign".
+         * Signals if the component is disabled.
+         */
+        isDisabled: PropTypes.bool,
+        /**
+         * Description of the menu for accessibility `aria-label` (e.g., Georgie’s campaign, Chris’s list, Ryan’s subscribers). The SR (screenreader) will output "Additional actions for Georgie’s campaign".
          */
         menuTitle: PropTypes.string,
         /**
@@ -154,7 +162,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             'top-right',
         ]),
         /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
     };

@@ -18,9 +18,13 @@ interface Props {
 class Td extends PureComponent<Props> {
     static propTypes = {
         /**
-         * Child elements.
+         * Contents of the table cell.
          */
         children: PropTypes.node.isRequired,
+        /**
+         * Allows a CSS class to be applied to the component.
+         */
+        className: PropTypes.string,
         /**
          * Signals if the component includes a link that needs a subtle appearance.
          */

@@ -25,17 +25,17 @@ interface Props {
  */
 class Progress extends PureComponent<Props> {
     static propTypes = {
-        /** Adds a base styling to the progress bar */
+        /** Adds styling to the component. */
         appearance: PropTypes.oneOf(['line', 'line-top']),
-        /** Progress accepts children. */
+        /** Content that displays above the component. */
         children: PropTypes.node,
-        /** Adds a color to the progress bar */
+        /** Specifies the color of the progress bar. */
         color: PropTypes.oneOf(['green', 'yellow']),
-        /** Update the percentage of the progress bar. It should be based on 100%. */
+        /** Specifies the percentage of the progress bar, out of 100%. */
         percent: PropTypes.number.isRequired,
-        /** Adds the max number of steps. */
+        /** Adds the maximum number of increments in the component. */
         stepMax: PropTypes.number,
-        /** Adds the current step. */
+        /** Adds the value of the current increment. */
         stepNow: PropTypes.number,
     };
 

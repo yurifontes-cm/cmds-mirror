@@ -53,7 +53,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          */
         isCheckboxVisible: PropTypes.bool,
         /**
-         * Show the indeterminate visual look.
+         * Signals that the component is in an indeterminate state and will apply the appropriate visual styling.
          */
         isIndeterminate: PropTypes.bool,
         /**
@@ -70,11 +70,11 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          */
         onChange: PropTypes.func.isRequired,
         /**
-         * Sets the type.
+         * Specifies the type of Choice.
          */
         type: PropTypes.oneOf(['radio', 'checkbox']),
         /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
     };

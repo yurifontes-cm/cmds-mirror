@@ -6,16 +6,19 @@ import {Spinner} from '@cmds/spinner';
 
 export interface Props {
     /**
-     * Adds a base styling to the button
+     * Adds base styling to the Button.
      */
     appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none';
+    /**
+     * Contents of the Button.
+     */
     children?: React.ReactNode | React.ReactNode[];
     /**
      * Makes a button a link and the provided string should be a URL.
      */
     href?: string;
     /**
-     * Add icon title and, if isIconOnly prop is set to true
+     * Add icon title if `isIconOnly` prop is set to true.
      */
     iconTitle?: string;
     /**
@@ -26,34 +29,37 @@ export interface Props {
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
     /**
-     * Disable the button.
+     * Signals if the component is disabled.
      */
     disabled?: boolean;
     /**
-     * Disable the button, alias for disabled.
+     * Signals if the component is disabled (alias for `disabled`).
      */
     isDisabled?: boolean;
     /**
-     * Display an icon only
+     * Signals if the Button is an icon only.
      */
     isIconOnly?: boolean;
     /**
-     * Applies a loading state to the button.
+     * Applies a loading state to the Button.
      */
     isLoading?: boolean;
     /**
-     * Add a size of the button.
+     * Specifies the size of the Button.
      */
     size?: 'small' | 'large' | 'full';
+    /**
+     * Allows the usage of React refs.
+     */
     ref?: string;
     /**
-     * Add target attribute to a link within the button component, if a href prop is provided.
+     * Specifies the target location of a link within the component, if `href` is provided.
      */
     target?: string;
-    /** HTML button type */
+    /** Specifies the button type in HTML. */
     type?: string;
     /**
-     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
 }

@@ -35,15 +35,15 @@ export const FormLabel = ({children, htmlFor, type, ...props}: FormLabelProps) =
 
 FormLabel.propTypes = {
     /**
-     * Child elements.
+     * Contents of the Form label.
      */
     children: PropTypes.node,
     /**
-     * The id of a labelable form-related element in the same document. Only required for 'single' type.
+     * The id of a form-related element in the same document to provide association with that element. Only required for `single` type.
      */
     htmlFor: PropTypes.string,
     /**
-     * Either single for label or multi for legend.
+     * Either single for `label`, or multi for `legend`.
      */
     type: PropTypes.oneOf(['single', 'multi']),
 };

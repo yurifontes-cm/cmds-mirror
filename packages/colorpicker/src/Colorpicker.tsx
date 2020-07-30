@@ -10,11 +10,27 @@ import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './col
 import './Colorpicker.scss';
 
 type ColorPickerProps = {
+    /**
+     * Sets a default color for the Colorpicker.
+     */
     defaultColor: string;
+    /**
+     * Visually hides the label.
+     */
     hideLabel?: boolean;
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * Provides a label for the component. Hide with `hideLabel`.
+     */
     label?: string;
+
     onChange: (color: string) => void;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
 };
 

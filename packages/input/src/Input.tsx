@@ -4,13 +4,16 @@ import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
 
 interface Props {
+    /**
+     * Specifies if the Input should have autocomplete functionality or explicitly turned off. See [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for more information.
+     */
     autocomplete?: string;
     /**
      * Allows you to add a component or element that appears to the right of the Input.
      */
     connectRight?: React.ReactNode | React.ReactNode[];
     /**
-     * Allows you to set a descriptive text below the input
+     * Allows you to add descriptive text below the Input.
      */
     description?: React.ReactNode;
     /**
@@ -22,7 +25,7 @@ interface Props {
      */
     disabled?: boolean;
     /**
-     * Sets the error message, dependant on isInvalid
+     * Sets the error message, dependant on `isInvalid`.
      */
     errorMessage?: React.ReactNode;
     /**
@@ -30,7 +33,7 @@ interface Props {
      */
     ref?: string;
     /**
-     * Visually hides the label
+     * Visually hides the label.
      */
     hideLabel?: boolean;
     /**
@@ -54,7 +57,7 @@ interface Props {
      */
     id: string;
     /**
-     * Display the character counter
+     * Signals if the counter for maximum character length is visible. `maxLength` must be specified.
      */
     isCounterVisible?: boolean;
     /**
@@ -62,7 +65,7 @@ interface Props {
      */
     isFocused?: boolean;
     /**
-     * Signals that the input is in an invalid state
+     * Signals that the component is in an invalid state.
      */
     isInvalid?: boolean;
     /**
@@ -70,23 +73,23 @@ interface Props {
      */
     label: string;
     /**
-     * Specifies the maximum number of characters allowed in the input
+     * Specifies the maximum number of characters allowed in the Input.
      */
     maxLength?: number;
     /**
-     * Signals that the input is required
+     * Sets the component to require user input for successful form submission.
      */
     required?: boolean;
     /**
-     * Allows setting the type
+     * Specifies the input type.
      */
     type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search';
     /**
-     * Text value of the input
+     * Specifies the value inside of the Input.
      */
     value?: string;
     /**
-     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
 }

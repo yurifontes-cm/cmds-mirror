@@ -3,13 +3,10 @@ import classNames from 'classnames';
 import './StatusBar.scss';
 
 interface StatusBarProps {
-    /** Indicates the status ranged between 1 and 3. */
+    /** The level of the Status bar. Should be either `1`, `2`, or `3`. */
     level: number;
 }
 
-/**
- * StatusBar shows the status level by filling up the color of 3 leveled bar.
- */
 const StatusBar = ({level}: StatusBarProps) => {
     return (
         <div

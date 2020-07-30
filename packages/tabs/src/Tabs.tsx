@@ -32,7 +32,7 @@ class Tabs extends PureComponent<Props, State> {
          */
         children: PropTypes.node.isRequired,
         /**
-         * Id for qa hook generation
+         * A unique identifier for the component. Required for a qa hook.
          */
         id: PropTypes.string,
         /**
@@ -44,7 +44,7 @@ class Tabs extends PureComponent<Props, State> {
          */
         onSelect: PropTypes.func,
         /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
     };

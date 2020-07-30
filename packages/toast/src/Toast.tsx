@@ -43,7 +43,7 @@ class Toast extends PureComponent<Props> {
          */
         onClose: PropTypes.func,
         /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
     };

@@ -26,15 +26,15 @@ class Table extends PureComponent<Props> {
          */
         cellSpacing: PropTypes.oneOf(['none']),
         /**
-         * Child elements: only `<thead>` and `<tbody>` are permitted as direct children.
+         * Contents of the Table. only `<thead>` and `<tbody>` are permitted as direct children.
          */
         children: PropTypes.node.isRequired,
         /**
-         * Sets the vertical spacing of the cells, defaults to comfortable.
+         * Sets the vertical spacing of the cells; defaults to comfortable.
          */
         density: PropTypes.oneOf(['compact', 'comfortable']),
         /**
-         * Signals if the last row of the table has a border. Turned off by default.
+         * Signals if the last row of the Table has a border. Turned off by default.
          */
         hasBorderBottom: PropTypes.bool,
         /**
@@ -42,9 +42,13 @@ class Table extends PureComponent<Props> {
          */
         id: PropTypes.string,
         /**
-         * Sets the table's `th` elements to be position sticky.
+         * Sets the Table's `th` elements to be position sticky.
          */
         isSticky: PropTypes.bool,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {

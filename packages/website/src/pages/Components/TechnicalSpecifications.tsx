@@ -47,54 +47,65 @@ const PropTable = ({rows}: PropTable) => {
 };
 
 const displayPropTableRows = (componentData: {[key: string]: any}) => {
-    return Object.keys(componentData).map((key, index) => {
-        const {description, defaultValue, required, type, tsType} = componentData[key];
-        const declaredType = tsType || type;
-        const hasOptions = type && type.name === 'enum';
+    return (
+        Object.keys(componentData).map((key, index) => {
+            const {description, defaultValue, required, type, tsType} = componentData[key];
+            const declaredType = tsType || type;
+            const hasOptions = !tsType && type && type.name === 'enum';
 
-        return (
-            <PropSpec
-                name={
-                    <React.Fragment>
-                        <CopyButton style={{color: 'currentColor'}}>
-                            <span>{`${key}`}</span>
-                        </CopyButton>
-                        {required && <span className="cmds-docs-properties-highlight">required</span>}
-                    </React.Fragment>
-                }
-                type={declaredType && declaredType.name}
-                description={
-                    <div>
-                        <ReactMarkdown source={description || (tsType && tsType.raw) || ''} />
-                        {defaultValue && !hasOptions && (
-                            <Spacing top="small">
-                                <p>
-                                    Default value: <code>{defaultValue.value}</code>
-                                </p>
-                            </Spacing>
-                        )}
-                        {hasOptions && (
-                            <Spacing top="small">
-                                <p>Available values:</p>
-                                <ul className="cmds-docs-properties-list">
-                                    {type.value.map((val: {[key: string]: string}) => {
-                                        const isDefaultValue = defaultValue && defaultValue.value === val.value;
+            const hasTypedOptions = tsType && tsType.elements && tsType.elements.length > 0 && Object.values(tsType.elements)[0]['name'] === 'literal';
 
-                                        return (
-                                            <li className="cmds-docs-properties-list__item">
-                                                <code>{val.value}</code> {isDefaultValue && <span>(default)</span>}
-                                            </li>
-                                        );
-                                    })}
-                                </ul>
-                            </Spacing>
-                        )}
-                    </div>
-                }
-            />
-        );
-    });
-};
+            const AvailableValues = ({data}) => {
+                return (
+                    <Spacing top="small">
+                        <p>Available values:</p>
+                        <ul className="cmds-docs-properties-list">
+                            {data.map((val: {[key: string]: string}) => {
+                                const isDefaultValue = defaultValue && defaultValue.value === val.value;
+
+                                return (
+                                    <li className="cmds-docs-properties-list__item">
+                                        <code>{val.value}</code> {isDefaultValue && <span>(default)</span>}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </Spacing>
+                )
+            }
+
+            return (
+                <PropSpec
+                    name={
+                        <React.Fragment>
+                            <CopyButton style={{color: 'currentColor'}}><span>{`${key}`}</span></CopyButton>
+                            {required && <span className="cmds-docs-properties-highlight">required</span>}
+                        </React.Fragment>
+                    }
+                    type={declaredType && declaredType.name}
+                    description={
+                        <div>
+                            {(tsType && tsType.name === 'signature') ? tsType.raw : (
+                                <ReactMarkdown source={description || (tsType && tsType.raw) || ''} />
+                            )}
+                            {(defaultValue && !hasOptions && !hasTypedOptions) && (
+                                <Spacing top="small">
+                                    <p>Default value: <code>{defaultValue.value}</code></p>
+                                </Spacing>
+                            )}
+                            {hasOptions && (
+                                <AvailableValues data={type.value} />
+                            )}
+                            {hasTypedOptions && (
+                                <AvailableValues data={tsType.elements} />
+                            )}
+                        </div>
+                    }
+                />
+            );
+        })
+    );
+}
 
 interface TechnicalSpecifications {
     componentProps: any;

@@ -14,26 +14,26 @@ import {CalendarNav} from './CalendarNav';
 interface DatepickerProps {
     /** Objects with year, month and day. */
     date: DateTypes;
-    /** Disable the dates before the date provided. */
+    /** Specifies dates that are disabled in the calendar view. */
     disableDates?: DisableDateTypes;
     /** Visually hides the label. */
     hideLabel?: boolean;
     /** A unique identifier for the component. */
     id: string;
-    /** Add a clear icon in the input field. */
+    /** Adds a clear icon in the input field. */
     isClearable?: boolean;
-    /** Force to enable the error. */
+    /** Signals if the component is in an invalid/errored state. */
     isDateError: boolean;
     /** Add a blank date by default. It will ignore the date prop. */
     isDateBlank?: boolean;
     /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
-    /** The message when the component gets invalid. */
+    /** Sets the error message when the Datepicker is in an invalid state. */
     validateErrorMessage: string;
     /** Callback function to receive the date selected. */
     onDateChange: (dateObj: CallbackTypes) => void;
     /**
-     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
 }

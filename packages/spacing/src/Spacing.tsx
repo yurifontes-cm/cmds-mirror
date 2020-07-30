@@ -21,7 +21,7 @@ interface Props {
 class Spacing extends PureComponent<Props> {
     static propTypes = {
         /**
-         * Child elements.
+         * Contents of the Spacing area.
          */
         children: PropTypes.node.isRequired,
         /**

@@ -14,53 +14,53 @@ export interface TypeaheadProps extends SelectComponentsProps {
      * Allows you to add a component or element that appears to the right of the Typeahead.
      */
     connectRight?: React.ReactNode | React.ReactNode[];
-    /** Id, adds a qa hook and attaches the label to the input */
+    /** A unique identifier for the component. Adds a qa hook and attaches the label to the input. */
     id: string;
-    /** Sets the error message, dependant on isInvalid */
+    /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
     /** Visually hides the label. */
     hideLabel?: boolean;
-    /** Visually hides the `no options` in the dropdown */
+    /** Visually hides the “No options” text in the dropdown. */
     hideNoOptions?: boolean;
     /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
-    /** Signals if the component is disabled. */
+    /** Signals that the component is disabled. */
     isDisabled?: boolean;
-    /** Signals that the component is in an invalid state */
+    /** Signals that the component is in an invalid state. */
     isInvalid?: boolean;
-    /** Set text to the input field */
+    /** Set text to the input field. */
     inputValue?: string;
-    /** Add prefix text in the input field */
+    /** Add prefix text inside the input field. */
     prefixText?: string;
-    /** Allows to add new text in the input field */
+    /** Allows new text to be added to the input field. */
     allowNewText?: boolean;
-    /** Allows for options to be created on the fly */
+    /** Allows for options to be created on the fly. */
     isCreateable?: boolean;
     /** validation */
     isValidNewOption?: (value: string) => boolean;
-    /* Text to display when there are no options */
+    /* Text to display when there are no options. */
     noOptionsMessage?: (obj: { inputValue: string }) => string | null;
-    /* Handle blur events on the control */
+    /* Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
-    /* Handle change events on the select */
+    /* Handle change events on the select. */
     onChange?: (value: ValueType<OptionTypeBase>, action?: ActionMeta<OptionTypeBase>) => void;
-    /* Handle focus events on the control */
+    /* Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
-    /* Handle change events on the input */
+    /* Handle change events on the input field. */
     onInputChange?: (newValue: string, actionMeta?: InputActionMeta) => void;
-    /* Handle key down events on the select */
+    /* Handle key down events on the select. */
     onKeyDown?: KeyboardEventHandler;
-    /* Handle the menu opening */
+    /* Handle the menu opening. */
     onMenuOpen?: () => void;
-    /* Handle the menu closing */
+    /* Handle the menu closing. */
     onMenuClose?: () => void;
-    /** Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook */
+    /** Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook. */
     qaOverride?: string;
-    /** An array of options supplied to the typeahead */
+    /** An array of options supplied to the Typeahead. */
     options?: GroupedOptionsType<OptionTypeBase> | OptionsType<OptionTypeBase>;
-    /** Controlled way of setting what is selected in the typeahead */
+    /** Controlled way of setting what is selected in the Typeahead. */
     value?:ValueType<OptionTypeBase>;
-    /** Uncontrolled way of setting what is selected in the typeahead */
+    /** Uncontrolled way of setting what is selected in the Typeahead. */
     defaultValue?:ValueType<OptionTypeBase>;
 }
 

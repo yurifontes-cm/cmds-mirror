@@ -23,22 +23,26 @@ const inputStates = {
 
 class Toggle extends PureComponent<Props> {
     static propTypes = {
-        /** Signals that the toggle is on or off. */
+        /** Signals that the Toggle is on or off. */
         checked: PropTypes.bool,
         /** Signals that the component is disabled. */
         disabled: PropTypes.bool,
-        /** Visually hides the label */
+        /** Visually hides the label. */
         hideLabel: PropTypes.bool,
         /** A unique identifier for the component. */
         id: PropTypes.string.isRequired,
         /** Provides a label for the component. Hide with `hideLabel`. */
         label: PropTypes.string.isRequired,
-        /** On click event listener for the toggle */
+        /**
+         * A name for the Toggle pertaining to its role in a HTML form. All form elements must have a name.
+         */
+        name: PropTypes.string.isRequired,
+        /** A function that is called when the component is clicked. */
         onClick: PropTypes.func,
-        /** On change event listener for the toggle */
+        /** A function that is called when a change in the component is detected. */
         onChange: PropTypes.func,
         /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
     };

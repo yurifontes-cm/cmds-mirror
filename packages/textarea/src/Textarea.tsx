@@ -6,15 +6,15 @@ import './Textarea.scss';
 
 interface Props {
     /**
-     * Allows you to set a descriptive text below the textarea.
+     * Allows you to add descriptive text below the Textarea.
      */
     description?: React.ReactNode | React.ReactNode[];
     /**
-     * Sets the error message, dependant on isInvalid.
+     * Sets the error message, dependant on `isInvalid`.
      */
     errorMessage?: string;
     /**
-     * Sets the height of the textarea.
+     * Sets the height of the component. Will be a default height if not set.
      */
     height?: 'small' | 'medium' | 'large';
     /**
@@ -22,19 +22,19 @@ interface Props {
      */
     hideLabel?: boolean;
     /**
-     * A unique identifier for the component
+     * A unique identifier for the component.
      */
     id: string;
     /**
-     * Display the character counter
+     * Signals if the counter for maximum character length is visible. `maxLength` must be specified.
      */
     isCounterVisible?: boolean;
     /**
-     * Allows the textarea to become focused.
+     * Allows the component to become focused.
      */
     isFocused?: boolean;
     /**
-     * Signals that the textarea is in an invalid state.
+     * Signals that the component is in an invalid state.
      */
     isInvalid?: boolean;
     /**
@@ -42,7 +42,7 @@ interface Props {
      */
     label: string;
     /**
-     * Specifies the maximum number of characters allowed in the textarea
+     * Specifies the maximum number of characters allowed in the Textarea.
      */
     maxLength?: number;
     /**
@@ -50,15 +50,15 @@ interface Props {
      */
     ref?: string;
     /**
-     * Sets the textarea to required.
+     * Sets the component to require user input for successful form submission.
      */
     required?: boolean;
     /**
-     * Sets the resize option of the textarea.
+     * Signals if the component has the ability to be resized.
      */
     resize?: 'none' | 'horizontal' | 'vertical';
     /**
-     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
 }
