@@ -1,15 +1,11 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 
 interface Tr {
     children: React.ReactNode;
 }
 
 const Tr = ({children}: Tr) => {
-    return (
-        <tr className="cmds-docs-table__row">
-            {children}
-        </tr>
-    )
-}
+    return <tr className="cmds-docs-table__row">{children}</tr>;
+};
 
 export {Tr};

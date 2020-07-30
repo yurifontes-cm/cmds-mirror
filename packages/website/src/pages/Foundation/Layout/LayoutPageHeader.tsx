@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './LayoutPageHeader.css';
 
 interface LayoutPageHeader {
@@ -10,11 +10,9 @@ const LayoutPageHeader = ({children, guideSlot}: LayoutPageHeader) => {
     return (
         <div className="cmds-docs-layout-example__page-header">
             {guideSlot}
-            <div className="cmds-docs-layout-example__page-header-inner">
-                {children}
-            </div>
+            <div className="cmds-docs-layout-example__page-header-inner">{children}</div>
         </div>
-    )
-}
+    );
+};
 
 export {LayoutPageHeader};

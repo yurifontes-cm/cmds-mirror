@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './Guideline.css';
 
 interface GuidelineProps {
@@ -12,7 +12,7 @@ const Guideline = ({title, children}: GuidelineProps) => {
             <h2>{title}</h2>
             {children}
         </div>
-    )
-}
+    );
+};
 
 export {Guideline};

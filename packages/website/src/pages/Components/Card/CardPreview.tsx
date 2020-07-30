@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {Card} from '@cmds/card';
 import {StarIcon} from '@cmds/icon';
 
@@ -12,27 +12,27 @@ const CardPreview = () => (
                     subtitle="Last edited 21 Oct 2019"
                     actions={[
                         {
-                            id: "duplicate",
-                            name: "Duplicate",
+                            id: 'duplicate',
+                            name: 'Duplicate',
                             onClick: () => {
-                                console.log("you clicked duplicate");
-                            }
+                                console.log('you clicked duplicate');
+                            },
                         },
                         {
-                            id: "design-spam-test",
-                            name: "Run a design and spam test",
+                            id: 'design-spam-test',
+                            name: 'Run a design and spam test',
                             onClick: () => {
-                                console.log("you clicked run a design and spam test");
-                            }
+                                console.log('you clicked run a design and spam test');
+                            },
                         },
                         {
-                            id: "delete-campaign",
-                            name: "Delete",
+                            id: 'delete-campaign',
+                            name: 'Delete',
                             onClick: () => {
-                                console.log("you clicked delete");
+                                console.log('you clicked delete');
                             },
                             isDestructiveAction: true,
-                        }
+                        },
                     ]}
                     thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.4y2IWRL5ERzediiMHu7OowHaFj%26pid%3DApi&f=1"
                     href="https://cmds.campmon.com/"
@@ -45,33 +45,32 @@ const CardPreview = () => (
                     subtitle="Last edited 21 Oct 2019"
                     actions={[
                         {
-                            id: "eat-dango",
-                            name: "Eat dango",
+                            id: 'eat-dango',
+                            name: 'Eat dango',
                             onClick: () => {
-                                console.log("you clicked eat dango");
-                            }
+                                console.log('you clicked eat dango');
+                            },
                         },
                         {
-                            id: "share-dango",
-                            name: "Share dango",
+                            id: 'share-dango',
+                            name: 'Share dango',
                             onClick: () => {
-                                console.log("you clicked share dango");
-                            }
+                                console.log('you clicked share dango');
+                            },
                         },
                         {
-                            id: "discard-dango",
-                            name: "Discard dango",
+                            id: 'discard-dango',
+                            name: 'Discard dango',
                             onClick: () => {
-                                console.log("you clicked discard dango");
+                                console.log('you clicked discard dango');
                             },
                             isDestructiveAction: true,
-                        }
+                        },
                     ]}
                     thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F1.bp.blogspot.com%2F-bJizeS7o7U4%2FTb1QESEQHhI%2FAAAAAAAAAhc%2FYD379eOffds%2Fs1600%2FP1190136.JPG&f=1&nofb=1"
-                    
-                    href="https://en.wikipedia.org/wiki/Dango"
-                >
-                    Dango is a Japanese dumpling and sweet made from mochiko, related to mochi. It is often served with green tea.
+                    href="https://en.wikipedia.org/wiki/Dango">
+                    Dango is a Japanese dumpling and sweet made from mochiko, related to mochi. It is often served with
+                    green tea.
                 </Card>
             </div>
         </div>

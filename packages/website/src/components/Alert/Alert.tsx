@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import classNames from 'classnames';
 import './Alert.css';
 
@@ -12,11 +12,7 @@ const Alert = ({children, appearance}: Alert) => {
         [`cmds-docs-alert--${appearance}`]: appearance,
     });
 
-    return (
-        <div className={classList}>
-            {children}
-        </div>
-    )
-}
+    return <div className={classList}>{children}</div>;
+};
 
 export {Alert};

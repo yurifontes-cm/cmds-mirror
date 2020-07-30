@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './BrowseThumbnail.css';
 
 interface BrowseThumbnail {
@@ -8,16 +8,11 @@ interface BrowseThumbnail {
 const BrowseThumbnail = ({title}: BrowseThumbnail) => {
     return (
         <div className="cmds-docs-browse-thumbnail">
-            <div className="cmds-docs-browse-thumbnail__background">
+            <div className="cmds-docs-browse-thumbnail__background"></div>
 
-            </div>
-
-            <h3 className="cmds-docs-browse-thumbail__title">
-                {title}
-            </h3>
-            
+            <h3 className="cmds-docs-browse-thumbail__title">{title}</h3>
         </div>
-    )
-}
+    );
+};
 
 export {BrowseThumbnail};

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {InfoTip} from '../../../components/InfoTip';
 import copy from 'clipboard-copy';
 
@@ -9,15 +9,20 @@ interface ColorSwatch {
     size?: 'normal' | 'large';
     color?: string;
 }
-const ColorSwatch = ({id, backgroundColor = '#000', description, size = 'normal', color = 'rgba(0, 0, 0, 0.9)'}: ColorSwatch) => {
-    
+const ColorSwatch = ({
+    id,
+    backgroundColor = '#000',
+    description,
+    size = 'normal',
+    color = 'rgba(0, 0, 0, 0.9)',
+}: ColorSwatch) => {
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
         const {currentTarget} = event;
 
         const text = currentTarget.textContent;
 
         copy(text as string);
-    }
+    };
 
     return (
         <div>
@@ -25,13 +30,18 @@ const ColorSwatch = ({id, backgroundColor = '#000', description, size = 'normal'
                 id={id}
                 infoTipSlot={<span>{description}</span>}
                 infoTipTrigger={
-                    <button onClick={copyCode} className={`cmds-docs-color-swatch cmds-docs-color-swatch--${size}`} style={{backgroundColor}}>
-                        <span className="cmds-docs-color-swatch__name"><code style={{color}}>{backgroundColor}</code></span>
+                    <button
+                        onClick={copyCode}
+                        className={`cmds-docs-color-swatch cmds-docs-color-swatch--${size}`}
+                        style={{backgroundColor}}>
+                        <span className="cmds-docs-color-swatch__name">
+                            <code style={{color}}>{backgroundColor}</code>
+                        </span>
                     </button>
                 }
             />
         </div>
-    )
-}
+    );
+};
 
 export {ColorSwatch};

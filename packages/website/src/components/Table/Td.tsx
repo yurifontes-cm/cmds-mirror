@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import classNames from 'classnames';
 
 interface Td {
@@ -11,11 +11,7 @@ const Td = ({children, verticalAlign}: Td) => {
         [`cmds-docs-table__cell--align-${verticalAlign}`]: verticalAlign,
     });
 
-    return (
-        <td className={classList}>
-            {children}
-        </td>
-    )
-}
+    return <td className={classList}>{children}</td>;
+};
 
 export {Td};

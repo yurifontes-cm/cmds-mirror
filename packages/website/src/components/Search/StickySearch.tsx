@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './StickySearch.css';
 
 interface StickySearch {
@@ -6,11 +6,7 @@ interface StickySearch {
 }
 
 const StickySearch = ({children}: StickySearch) => {
-    return (
-        <div className="cmds-docs-sticky-search">
-            {children}
-        </div>
-    )
-}
+    return <div className="cmds-docs-sticky-search">{children}</div>;
+};
 
-export {StickySearch}
+export {StickySearch};

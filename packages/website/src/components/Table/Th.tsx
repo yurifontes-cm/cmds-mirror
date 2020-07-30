@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 
 interface ThTypes {
     children: React.ReactNode;
@@ -8,18 +8,14 @@ interface ThTypes {
 
 const Th = ({children, scope, width}: ThTypes) => {
     const thStyle = {
-        width: `${width}`
-    }
+        width: `${width}`,
+    };
 
     return (
-        <th
-            className="cmds-docs-table__heading"
-            scope={scope}
-            style={thStyle}
-        >
+        <th className="cmds-docs-table__heading" scope={scope} style={thStyle}>
             {children}
         </th>
-    )
-}
+    );
+};
 
 export {Th};

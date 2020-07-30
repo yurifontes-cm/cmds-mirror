@@ -1,17 +1,22 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 import {Button} from '@cmds/button';
 
-
 const AddressingUsers = () => {
     return (
         <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
-            <PageHeading title="Addressing Users" introduction="Keep things conversational, as if addressing the user directly (second person)." />
+            <PageHeading
+                title="Addressing Users"
+                introduction="Keep things conversational, as if addressing the user directly (second person)."
+            />
             <div className="cmds-docs-stage-content-block">
                 <h2 className="cmds-docs-heading-size-large">Focus on what the user can do</h2>
-                <p>When addressing a user, focus on what they can achieve with our product, rather than what our product does for them.</p>
+                <p>
+                    When addressing a user, focus on what they can achieve with our product, rather than what our
+                    product does for them.
+                </p>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
                 <UsagePanel type="correct">Create amazing things with our email builder.</UsagePanel>
@@ -25,13 +30,17 @@ const AddressingUsers = () => {
                 <UsagePanel type="correct">
                     <div className="cmds-g-layout-grouping">
                         <Button id="example-1">Sign up</Button>
-                        <Button id="example-1-secondary" appearance="link-secondary">Skip</Button>
+                        <Button id="example-1-secondary" appearance="link-secondary">
+                            Skip
+                        </Button>
                     </div>
                 </UsagePanel>
                 <UsagePanel type="incorrect">
                     <div className="cmds-g-layout-grouping">
                         <Button id="example-2">Sign up</Button>
-                        <Button id="example-2-secondary" appearance="link-secondary">Nope, I don’t wanna be cool</Button>
+                        <Button id="example-2-secondary" appearance="link-secondary">
+                            Nope, I don’t wanna be cool
+                        </Button>
                     </div>
                 </UsagePanel>
             </div>
@@ -53,7 +62,10 @@ const AddressingUsers = () => {
                     <li className="cmds-docs-writing-list__item">Change my location</li>
                 </ul>
                 <h2 className="cmds-docs-heading-size-large">Referring to Campaign Monitor and its features</h2>
-                <p>Avoid the word ‘we’ — focus on what a user can do with Campaign Monitor, rather than what we’re doing for them.</p>
+                <p>
+                    Avoid the word ‘we’ — focus on what a user can do with Campaign Monitor, rather than what we’re
+                    doing for them.
+                </p>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
                 <UsagePanel type="correct">Try these great new templates for your email campaigns.</UsagePanel>
@@ -63,7 +75,9 @@ const AddressingUsers = () => {
                 <p>An exception is if we’re personally involved in a process.</p>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
-                <UsagePanel type="correct">Thanks! We’ll review your approval information and respond within a few days.</UsagePanel>
+                <UsagePanel type="correct">
+                    Thanks! We’ll review your approval information and respond within a few days.
+                </UsagePanel>
             </div>
             <div className="cmds-docs-stage-content-block">
                 <p>Products are capitalized, but features are not.</p>
@@ -73,7 +87,7 @@ const AddressingUsers = () => {
                 <UsagePanel type="incorrect">Campaign Monitor’s Email Builder.</UsagePanel>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export {AddressingUsers};

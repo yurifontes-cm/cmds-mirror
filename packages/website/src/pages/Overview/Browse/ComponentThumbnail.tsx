@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './ComponentThumbnail.css';
 import {Link} from 'react-router-dom';
 
@@ -8,7 +8,7 @@ interface ComponentThumbnail {
     scale?: string;
     overflow?: string;
 }
-const ComponentThumbnail = ({children, href="#", scale = '0.9', overflow = 'visible'}: ComponentThumbnail) => {
+const ComponentThumbnail = ({children, href = '#', scale = '0.9', overflow = 'visible'}: ComponentThumbnail) => {
     return (
         <Link to={href} className="cmds-docs-component-thumbnail">
             <div

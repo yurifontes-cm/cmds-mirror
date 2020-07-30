@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {ComponentDoc} from '../ComponentDoc';
 import {ProgressPreview} from './ProgressPreview';
 import {ProgressExamples} from './ProgressExamples';
@@ -7,22 +7,26 @@ import {Guideline} from '../../../components/Guideline';
 const ProgressDocument = ({routeProps}: any) => {
     return (
         <div>
-            <ComponentDoc 
-routeProps={routeProps}
-                name="Progress" 
-                previewSlot={<ProgressPreview />} 
-                guideSlot={<Guideline title="Guidelines">
-                    <p>
-                        The Progress component can be used to display the loading progress of an action such as an upload. It can also be used to show the user’s progress in a flow.</p>
+            <ComponentDoc
+                routeProps={routeProps}
+                name="Progress"
+                previewSlot={<ProgressPreview />}
+                guideSlot={
+                    <Guideline title="Guidelines">
+                        <p>
+                            The Progress component can be used to display the loading progress of an action such as an
+                            upload. It can also be used to show the user’s progress in a flow.
+                        </p>
 
-<p>For loading states for small areas of text-based UI, use SkeletonLoader instead.</p>
+                        <p>For loading states for small areas of text-based UI, use SkeletonLoader instead.</p>
 
-<p>For full-page loading states, use Spinner instead.</p>
-                </Guideline>}
+                        <p>For full-page loading states, use Spinner instead.</p>
+                    </Guideline>
+                }
                 exampleSlot={<ProgressExamples />}
             />
         </div>
-    )
-}
+    );
+};
 
 export {ProgressDocument};

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 const TypographySection = ({
     title = '',
     subTitle = '',
@@ -13,11 +13,12 @@ const TypographySection = ({
                 <p className="cmds-docs-typography-section__size__subtitle">{subTitle}</p>
             </div>
             <div className="cmds-docs-typography-section__example">
-                <h3 style={exampleStyles} className={exampleClassName}>{exampleCopy}</h3>
+                <h3 style={exampleStyles} className={exampleClassName}>
+                    {exampleCopy}
+                </h3>
             </div>
-            
         </div>
-    )
-}
+    );
+};
 
 export {TypographySection};

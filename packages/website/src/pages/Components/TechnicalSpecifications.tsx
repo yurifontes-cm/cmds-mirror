@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import ReactMarkdown from 'react-markdown';
 import './TechnicalSpecifications.css';
 import {Spacing} from '@cmds/spacing';
@@ -20,14 +20,14 @@ interface PropTable {
 const PropSpec = ({name, type, description}: PropSpec) => {
     return (
         <Tr>
-            <Td><code>{name}</code></Td>
-            <Td>{type}</Td>
             <Td>
-                {description}
+                <code>{name}</code>
             </Td>
+            <Td>{type}</Td>
+            <Td>{description}</Td>
         </Tr>
     );
-}
+};
 
 const PropTable = ({rows}: PropTable) => {
     return (
@@ -39,103 +39,95 @@ const PropTable = ({rows}: PropTable) => {
                     <Th>Description</Th>
                 </Tr>
             </thead>
-            <tbody>
-                {rows}
-            </tbody>
+            <tbody>{rows}</tbody>
         </Table>
-    )
-}
+    );
+};
 
 const displayPropTableRows = (componentData: {[key: string]: any}) => {
-    return (
-        Object.keys(componentData).map((key, index) => {
-            const {description, defaultValue, required, type, tsType} = componentData[key];
-            const declaredType = tsType || type;
-            const hasOptions = type && type.name === 'enum';
+    return Object.keys(componentData).map((key, index) => {
+        const {description, defaultValue, required, type, tsType} = componentData[key];
+        const declaredType = tsType || type;
+        const hasOptions = type && type.name === 'enum';
 
-            return (
-                <PropSpec
-                    name={
-                        <React.Fragment>
-                            <CopyButton style={{color: 'currentColor'}}><span>{`${key}`}</span></CopyButton>
-                            {required && <span className="cmds-docs-properties-highlight">required</span>}
-                        </React.Fragment>
-                    }
-                    type={declaredType && declaredType.name}
-                    description={
-                        <div>
-                            <ReactMarkdown source={description || (tsType && tsType.raw) || ''} />
-                            {(defaultValue && !hasOptions) && (
-                                <Spacing top="small">
-                                    <p>Default value: <code>{defaultValue.value}</code></p>
-                                </Spacing>
-                            )}
-                            {hasOptions && (
-                                <Spacing top="small">
-                                    <p>Available values:</p>
-                                    <ul className="cmds-docs-properties-list">
-                                        {type.value.map((val: {[key: string]: string}) => {
-                                            const isDefaultValue = defaultValue && defaultValue.value === val.value;
+        return (
+            <PropSpec
+                name={
+                    <React.Fragment>
+                        <CopyButton style={{color: 'currentColor'}}>
+                            <span>{`${key}`}</span>
+                        </CopyButton>
+                        {required && <span className="cmds-docs-properties-highlight">required</span>}
+                    </React.Fragment>
+                }
+                type={declaredType && declaredType.name}
+                description={
+                    <div>
+                        <ReactMarkdown source={description || (tsType && tsType.raw) || ''} />
+                        {defaultValue && !hasOptions && (
+                            <Spacing top="small">
+                                <p>
+                                    Default value: <code>{defaultValue.value}</code>
+                                </p>
+                            </Spacing>
+                        )}
+                        {hasOptions && (
+                            <Spacing top="small">
+                                <p>Available values:</p>
+                                <ul className="cmds-docs-properties-list">
+                                    {type.value.map((val: {[key: string]: string}) => {
+                                        const isDefaultValue = defaultValue && defaultValue.value === val.value;
 
-                                            return (
-                                                <li className="cmds-docs-properties-list__item">
-                                                    <code>{val.value}</code> {isDefaultValue && <span>(default)</span>}
-                                                </li>
-                                            );
-                                        })}
-                                    </ul>
-                                </Spacing>
-                            )}
-                        </div>
-                    }
-                />
-            );
-        })
-    );
-}
+                                        return (
+                                            <li className="cmds-docs-properties-list__item">
+                                                <code>{val.value}</code> {isDefaultValue && <span>(default)</span>}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </Spacing>
+                        )}
+                    </div>
+                }
+            />
+        );
+    });
+};
 
 interface TechnicalSpecifications {
     componentProps: any;
 }
 
 const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
-    const {
-        childComponents,
-        cssDependencies,
-        folderName,
-        imports,
-        name,
-        props
-    } = componentProps;
+    const {childComponents, cssDependencies, folderName, imports, name, props} = componentProps;
 
-    console.log('componentProps', componentProps)
+    console.log('componentProps', componentProps);
 
     const ChildComponentProps = () => {
         return (
             <React.Fragment>
                 <Spacing top="large">
-                    <h2 className="cmds-docs-heading-size-large">
-                        Child component properties
-                    </h2>
+                    <h2 className="cmds-docs-heading-size-large">Child component properties</h2>
                 </Spacing>
                 {childComponents.map((component: {[key: string]: any}) => {
                     return (
                         <React.Fragment>
-                            <h3 className="cmds-docs-properties-heading-size-base">
-                                {component.displayName}
-                            </h3>
+                            <h3 className="cmds-docs-properties-heading-size-base">{component.displayName}</h3>
                             <PropTable rows={displayPropTableRows(component.props)} />
                         </React.Fragment>
                     );
                 })}
             </React.Fragment>
         );
-    }
+    };
 
     const createCSSCodeblock = (folderName: string, dependencies: []) => {
-
-        const dependencyString = dependencies ? dependencies.map(dependency => `
-@import '~${dependency}/dist/component.css';`) : '';
+        const dependencyString = dependencies
+            ? dependencies.map(
+                  (dependency) => `
+@import '~${dependency}/dist/component.css';`
+              )
+            : '';
         const importString = `@import '@cmds/${folderName}/dist/component.css';`;
 
         return `${importString}
@@ -147,29 +139,25 @@ ${dependencyString}`;
     return (
         <ComponentPanel>
             <Spacing bottom="base">
-            <div className="cmds-docs-properties">
-                <h2 className="cmds-docs-heading-size-large">Properties</h2>
-                <PropTable rows={displayPropTableRows(props)} />
-                {hasChildComponents && <ChildComponentProps />}
-            </div>
-            <div className="cmds-docs-installation">
-                <Spacing bottom="small" top="large">
-                    <h2 className="cmds-docs-heading-size-large">Installation</h2>
-                </Spacing>
-                <Spacing between="base">
-                    <p>Include this component in your application:</p>
-                    <CodeSample>
-                        {`import {${imports ? imports : name}} from '@cmds/${folderName}';`}
-                    </CodeSample>
-                    <p>Import CSS for the component:</p>
-                    <CodeSample language="css">
-                        {createCSSCodeblock(folderName,cssDependencies)}
-                    </CodeSample>
-                </Spacing>
-            </div>
+                <div className="cmds-docs-properties">
+                    <h2 className="cmds-docs-heading-size-large">Properties</h2>
+                    <PropTable rows={displayPropTableRows(props)} />
+                    {hasChildComponents && <ChildComponentProps />}
+                </div>
+                <div className="cmds-docs-installation">
+                    <Spacing bottom="small" top="large">
+                        <h2 className="cmds-docs-heading-size-large">Installation</h2>
+                    </Spacing>
+                    <Spacing between="base">
+                        <p>Include this component in your application:</p>
+                        <CodeSample>{`import {${imports ? imports : name}} from '@cmds/${folderName}';`}</CodeSample>
+                        <p>Import CSS for the component:</p>
+                        <CodeSample language="css">{createCSSCodeblock(folderName, cssDependencies)}</CodeSample>
+                    </Spacing>
+                </div>
             </Spacing>
         </ComponentPanel>
-    )
-}
+    );
+};
 
-export {TechnicalSpecifications}
+export {TechnicalSpecifications};

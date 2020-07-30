@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './LayoutPageWrapper.css';
 interface LayoutPageWrapper {
     children?: React.ReactNode;
@@ -9,11 +9,9 @@ const LayoutPageWrapper = ({children, guideSlot}: LayoutPageWrapper) => {
     return (
         <div className="cmds-docs-layout-example__page-wrapper">
             {guideSlot}
-            <div className="cmds-docs-layout-example__page-wrapper-inner">
-                {children}
-            </div>
+            <div className="cmds-docs-layout-example__page-wrapper-inner">{children}</div>
         </div>
-    )
-}
+    );
+};
 
 export {LayoutPageWrapper};

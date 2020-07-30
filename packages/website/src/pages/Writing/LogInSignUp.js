@@ -1,10 +1,9 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 import {Alert} from '../../components/Alert';
 import {Button} from '@cmds/button';
-
 
 const LogInSignUp = () => {
     return (
@@ -15,13 +14,19 @@ const LogInSignUp = () => {
             />
             <div className="cmds-docs-stage-content-block">
                 <h2 className="cmds-docs-heading-size-large">Buttons, menu items</h2>
-                <p>If the user is performing the action, by clicking a button, menu item or otherwise, you want the verb form:</p>
+                <p>
+                    If the user is performing the action, by clicking a button, menu item or otherwise, you want the
+                    verb form:
+                </p>
                 <ul className="cmds-docs-writing-list">
                     <li className="cmds-docs-writing-list__item">Log in</li>
                     <li className="cmds-docs-writing-list__item">Log out</li>
                     <li className="cmds-docs-writing-list__item">Sign up</li>
                 </ul>
-                <p>If you’re still unsure, ask yourself “what is the user doing?” If the answer is “logging in”, “logging out”, or “signing up”, then you want the verb form.</p>
+                <p>
+                    If you’re still unsure, ask yourself “what is the user doing?” If the answer is “logging in”,
+                    “logging out”, or “signing up”, then you want the verb form.
+                </p>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
                 <UsagePanel type="correct">
@@ -40,18 +45,15 @@ const LogInSignUp = () => {
                 </ul>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
-                <UsagePanel type="correct">
-                    Edit the signup form.
-                </UsagePanel>
-                <UsagePanel type="incorrect">
-                    Edit the sign up form.
-                </UsagePanel>
+                <UsagePanel type="correct">Edit the signup form.</UsagePanel>
+                <UsagePanel type="incorrect">Edit the sign up form.</UsagePanel>
             </div>
             <Alert>
-                The phrase <em>signup form</em> is being phased out &mdash; it should be referred to as a <em>subscribe form</em>.
+                The phrase <em>signup form</em> is being phased out &mdash; it should be referred to as a{' '}
+                <em>subscribe form</em>.
             </Alert>
         </div>
-    )
-}
+    );
+};
 
 export {LogInSignUp};

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './LayoutFocusHeader.css';
 
 interface LayoutFocusHeader {
@@ -9,12 +9,9 @@ const LayoutFocusHeader = ({children, guideSlot}: LayoutFocusHeader) => {
     return (
         <div className="cmds-docs-layout-focus-header">
             {guideSlot}
-            <div className="cmds-docs-layout-focus-header__inner">
-                {children}
-            </div>
-            
+            <div className="cmds-docs-layout-focus-header__inner">{children}</div>
         </div>
-    )
-}
+    );
+};
 
 export {LayoutFocusHeader};

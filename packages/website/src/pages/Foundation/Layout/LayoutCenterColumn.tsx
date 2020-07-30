@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 
 interface LayoutCenterColumn {
     children?: React.ReactNode;
@@ -7,13 +7,19 @@ interface LayoutCenterColumn {
 
 const LayoutCenterColumn = ({children, guideSlot}: LayoutCenterColumn) => {
     return (
-        <div style={{position: 'relative', background: '#e6e6e6', width: '744px', height: '100%', minHeight: '400px', margin: '0 auto'}}>
+        <div
+            style={{
+                position: 'relative',
+                background: '#e6e6e6',
+                width: '744px',
+                height: '100%',
+                minHeight: '400px',
+                margin: '0 auto',
+            }}>
             {guideSlot}
-            <div>
-                {children}
-            </div>
+            <div>{children}</div>
         </div>
-    )
-}
+    );
+};
 
 export {LayoutCenterColumn};

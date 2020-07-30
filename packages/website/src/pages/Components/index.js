@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {ActivityGaugeDocument} from './ActivityGauge';
 import {BannerDocument} from './Banner';
 import {BarChartDocument} from './BarChart';
@@ -14,7 +14,7 @@ import {ColorpickerDocument} from './Colorpicker';
 import {DatepickerDocument} from './Datepicker';
 import {EditInlineDocument} from './EditInline';
 import {InputDocument} from './Input';
-import {DividerDocument} from './Divider'
+import {DividerDocument} from './Divider';
 import {InlineDialogDocument} from './InlineDialog';
 import {LozengeDocument} from './Lozenge';
 import {ModalDocument} from './Modal';
@@ -82,8 +82,11 @@ export const componentDocumentRegister = {
 };
 
 export const LoadingComponent = ({name, routeProps}) => {
-
     const ComponentDocument = componentDocumentRegister[name];
 
-    return <div><ComponentDocument routeProps={routeProps} /></div>;
-}
+    return (
+        <div>
+            <ComponentDocument routeProps={routeProps} />
+        </div>
+    );
+};

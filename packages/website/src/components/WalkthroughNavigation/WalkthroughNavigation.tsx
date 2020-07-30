@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
@@ -29,9 +29,7 @@ const WalkthroughNavigation = ({to, from, toTitle, fromTitle}: WalkthroughNaviga
                         <div>
                             <p style={{textAlign: 'right'}}>Next step</p>
                             <p className="c-walkthrough__navigation-item">
-                                <Link to={to!}>
-                                    {toTitle}
-                                </Link>
+                                <Link to={to!}>{toTitle}</Link>
                             </p>
                         </div>
                     )}

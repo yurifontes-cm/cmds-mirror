@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './Icon.css';
 
 interface Icon {
@@ -6,11 +6,7 @@ interface Icon {
 }
 
 const Icon = ({children}: Icon) => {
-    return (
-        <div>
-            {children}
-        </div>
-    );
-}
+    return <div>{children}</div>;
+};
 
 export {Icon};

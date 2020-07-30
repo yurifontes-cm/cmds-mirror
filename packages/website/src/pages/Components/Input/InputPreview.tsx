@@ -1,13 +1,9 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {Input} from '@cmds/input';
 
 const InputPreview = () => (
     <React.Fragment>
-        <Input
-            id="name"
-            label="Your name"
-            placeholder="Jack Skellington"
-        />
+        <Input id="name" label="Your name" placeholder="Jack Skellington" />
     </React.Fragment>
 );
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {ExampleControl} from '../ExampleControls/ExampleControls';
 import {CodeSample} from '../CodeSample';
 

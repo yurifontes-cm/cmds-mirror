@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {ComponentPanel} from '../../components/ComponentPanel';
 
@@ -7,13 +7,7 @@ interface ExamplesPanelProps {
 }
 
 const ExamplesPanel = ({exampleSlot}: ExamplesPanelProps) => {
-    return (
-        <ComponentPanel>
-            
-            {exampleSlot}
-
-        </ComponentPanel>
-    );
-}
+    return <ComponentPanel>{exampleSlot}</ComponentPanel>;
+};
 
 export {ExamplesPanel};

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 
 // forms
 import {Input} from '@cmds/input';
@@ -64,29 +64,41 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Dialog: (href) => (
         <ComponentThumbnail href={href} scale="0.5">
             <div style={{pointerEvents: 'none', marginLeft: '-6rem', marginRight: '-6rem'}}>
-                <div className="cmds-dialog__inner-wrapper" style={{margin: '0 auto', width: 'min(100%, 666px)', position: 'static'}}>
+                <div
+                    className="cmds-dialog__inner-wrapper"
+                    style={{margin: '0 auto', width: 'min(100%, 666px)', position: 'static'}}>
                     <div className="cmds-dialog__inner">
                         <div className="cmds-dialog__header">
                             <h3 className="cmds-font-size--large">Are you sure you want to delete this list?</h3>
                         </div>
                         <div className="cmds-dialog__content">
                             <Spacing inside="medium" between="medium">
-                                <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
+                                <div>
+                                    You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its
+                                    subscribers. This will not affect the same subscribers in any other lists, even if
+                                    they use the same email. This action cannot be undone.
+                                </div>
                                 <Choice
                                     label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
                                     id="remove"
                                     name="example-dialog-delete"
                                     type="checkbox"
-                                    onChange={() => {console.log('Choice clicked')}}
+                                    onChange={() => {
+                                        console.log('Choice clicked');
+                                    }}
                                 />
                             </Spacing>
                         </div>
                         <div className="cmds-dialog__footer">
                             <span className="cmds-dialog__action">
-                                <Button id="example-dialog-action-1" onClick={() => {}}>Delete list</Button>
+                                <Button id="example-dialog-action-1" onClick={() => {}}>
+                                    Delete list
+                                </Button>
                             </span>
                             <span className="cmds-dialog__action">
-                                <Button appearance="link" id="example-dialog-action-2" onClick={() => {}}>No, cancel</Button>
+                                <Button appearance="link" id="example-dialog-action-2" onClick={() => {}}>
+                                    No, cancel
+                                </Button>
                             </span>
                         </div>
                     </div>
@@ -104,12 +116,8 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     isDialogControlledOpen={true}
                     isFocusTrapEnabled={false}
                     triggerButtonSlot={
-                        <Button
-                            id="search-filter"
-                            appearance="secondary"
-                            onClick={() => {}}
-                        >
-                          All types
+                        <Button id="search-filter" appearance="secondary" onClick={() => {}}>
+                            All types
                         </Button>
                     }
                     contentSlot={
@@ -135,7 +143,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                                 type="checkbox"
                                 label="Engagement segments"
                             />
-                      </Spacing>
+                        </Spacing>
                     }
                 />
             </div>
@@ -335,14 +343,18 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Toast: (href) => (
         <ComponentThumbnail href={href} scale="0.8">
             <Toast id="toastymctoast" appearance="success">
-                <p>Successfully deleted ‘21 places to visit in 2021 (copy)’ and moved to <a href="#">Deleted</a></p>
+                <p>
+                    Successfully deleted ‘21 places to visit in 2021 (copy)’ and moved to <a href="#">Deleted</a>
+                </p>
             </Toast>
         </ComponentThumbnail>
     ),
     Modal: (href) => (
         <ComponentThumbnail href={href} scale="0.5">
             <div style={{pointerEvents: 'none', marginLeft: '-6rem', marginRight: '-6rem'}}>
-                <div className="cmds-dialog__inner-wrapper" style={{margin: '0 auto', width: 'min(100%, 666px)', position: 'static'}}>
+                <div
+                    className="cmds-dialog__inner-wrapper"
+                    style={{margin: '0 auto', width: 'min(100%, 666px)', position: 'static'}}>
                     <div className="cmds-dialog__inner">
                         <div className="cmds-dialog__content">
                             <Spacing inside="medium" horizontal="large">
@@ -350,7 +362,10 @@ export const componentThumbnails: ComponentThumbnailMap = {
                                     <h3 style={{fontSize: '28px', fontWeight: 500}}>Are you sure you want to skip?</h3>
                                 </Spacing>
                                 <Spacing below="tiny">
-                                    <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                                    <p>
+                                        Completing these actions will help you to get a good start, and get the most out
+                                        of Campaign Monitor.
+                                    </p>
                                 </Spacing>
                             </Spacing>
                         </div>
@@ -358,9 +373,13 @@ export const componentThumbnails: ComponentThumbnailMap = {
                             <Spacing horizontal="small" bottom="base">
                                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                                     <Spacing right="small">
-                                        <Button id="example-modal-action-1" onClick={() => {}}>Skip</Button>
+                                        <Button id="example-modal-action-1" onClick={() => {}}>
+                                            Skip
+                                        </Button>
                                     </Spacing>
-                                    <Button id="example-modal-action-2" appearance="link" onClick={() => {}}>No, cancel</Button>
+                                    <Button id="example-modal-action-2" appearance="link" onClick={() => {}}>
+                                        No, cancel
+                                    </Button>
                                 </div>
                             </Spacing>
                         </div>
@@ -373,7 +392,9 @@ export const componentThumbnails: ComponentThumbnailMap = {
         <ComponentThumbnail href={href} scale="0.9">
             <div style={{marginLeft: '3rem', marginTop: '-7rem'}}>
                 <OverflowMenu id="campaigns" position="bottom-right" isActive={true}>
-                    <OverflowMenuItem id="over-1" onClick={() => {}}>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem id="over-1" onClick={() => {}}>
+                        Duplicate
+                    </OverflowMenuItem>
                     <OverflowMenuItem id="over-2" onClick={() => {}}>
                         Run a design and spam test
                     </OverflowMenuItem>
@@ -394,7 +415,10 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     isInline={true}
                     position="bottom-center">
                     <InfoIcon size="small" />
-                    <span>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</span>
+                    <span>
+                        We’ll analyse your subject based on length and words used. We’ll then suggest if you should
+                        review it or if it’s good to go.
+                    </span>
                 </Tooltip>
             </div>
         </ComponentThumbnail>
@@ -562,7 +586,8 @@ export const componentThumbnails: ComponentThumbnailMap = {
                         notifications: [
                             {
                                 title: 'Protect your subscribers’ data',
-                                message: 'Enable two-step verification to add a second layer of protection to your account.',
+                                message:
+                                    'Enable two-step verification to add a second layer of protection to your account.',
                                 linkText: 'Set up now',
                                 notificationType: 1,
                                 link: '',
@@ -594,28 +619,44 @@ export const componentThumbnails: ComponentThumbnailMap = {
     CardLayout: (href) => (
         <ComponentThumbnail href={href} scale="0.75">
             <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '1rem'}}>
-                <div className="cmds-docs-spacing-bg-between" style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                <div
+                    className="cmds-docs-spacing-bg-between"
+                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
                     A
                 </div>
-                <div className="cmds-docs-spacing-bg-between" style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                <div
+                    className="cmds-docs-spacing-bg-between"
+                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
                     B
                 </div>
-                <div className="cmds-docs-spacing-bg-between" style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                <div
+                    className="cmds-docs-spacing-bg-between"
+                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
                     C
                 </div>
-                <div className="cmds-docs-spacing-bg-between" style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                <div
+                    className="cmds-docs-spacing-bg-between"
+                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
                     D
                 </div>
-                <div className="cmds-docs-spacing-bg-between" style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                <div
+                    className="cmds-docs-spacing-bg-between"
+                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
                     E
                 </div>
-                <div className="cmds-docs-spacing-bg-between" style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                <div
+                    className="cmds-docs-spacing-bg-between"
+                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
                     F
                 </div>
-                <div className="cmds-docs-spacing-bg-between" style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                <div
+                    className="cmds-docs-spacing-bg-between"
+                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
                     G
                 </div>
-                <div className="cmds-docs-spacing-bg-between" style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                <div
+                    className="cmds-docs-spacing-bg-between"
+                    style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
                     H
                 </div>
             </div>
@@ -639,7 +680,8 @@ export const componentThumbnails: ComponentThumbnailMap = {
             <div style={{width: '600px'}}>
                 <Tabs appearance="dark" id="tab-thumb" label="Tabs example">
                     <Tab id="tab-id-1" title="Guidelines">
-                        Tabs should group similar information on the same page. Tab labels should clearly and simply describe the associated tab’s content, setting user expectations for what is within the tab.
+                        Tabs should group similar information on the same page. Tab labels should clearly and simply
+                        describe the associated tab’s content, setting user expectations for what is within the tab.
                     </Tab>
                     <Tab id="tab-id-2" title="Technical specification">
                         Tab content
@@ -658,9 +700,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     {
                         id: 'delete-campaign',
                         name: 'Delete',
-                        onClick: () => {
-
-                        },
+                        onClick: () => {},
                         isDestructiveAction: true,
                     },
                 ]}
@@ -681,7 +721,9 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     <Spacing between="base" horizontal="medium" vertical="medium">
                         <h2 className="cmds-heading-sub-title">Send your first email</h2>
                         <p>Try our drag-and-drop email builder</p>
-                        <Button id="box-thumb-button" appearance="primary">Create</Button>
+                        <Button id="box-thumb-button" appearance="primary">
+                            Create
+                        </Button>
                     </Spacing>
                 </Box>
             </div>

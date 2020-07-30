@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {CmHeader} from '@cmds/cm-header';
 
 const CmHeaderPreview = () => (
@@ -21,7 +21,7 @@ const CmHeaderPreview = () => (
             actions: {
                 actionOnNotification: () => {},
             },
-            
+
             notifications: [
                 {
                     title: 'Protect your subscribers’ data',
@@ -47,7 +47,7 @@ const CmHeaderPreview = () => (
             email: 'chrisw@campaignmonitor.com',
             logoUrl: '',
             name: 'Chris',
-            
+
             siteName: 'Campaign Monitor',
         }}
     />

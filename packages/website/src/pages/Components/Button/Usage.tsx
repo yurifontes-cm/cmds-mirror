@@ -1,9 +1,7 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 
 const Usage = () => {
-    return (
-        <div></div>
-    )
-}
+    return <div></div>;
+};
 
 export {Usage};

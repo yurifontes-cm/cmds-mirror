@@ -1,8 +1,9 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {Codeblock} from '@cmds/codeblock';
 
 const CodeblockPreview = () => (
-    <Codeblock language="html">{`<Spacing below="xx-large">
+    <Codeblock language="html">
+        {`<Spacing below="xx-large">
     <Spacing between="base">
         <h1 className="doc-h1">Layering</h1>
         <p className="doc-shortdesc">

@@ -1,15 +1,11 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './CalloutPanel.css';
 
 interface CalloutPanel {
     children: React.ReactNode;
 }
 const CalloutPanel = ({children}: CalloutPanel) => {
- 
-    return (
-        <div className="cmds-docs-callout-panel">
-            {children}
-        </div>);
-}
+    return <div className="cmds-docs-callout-panel">{children}</div>;
+};
 
 export {CalloutPanel};

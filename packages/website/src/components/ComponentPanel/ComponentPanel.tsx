@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './ComponentPanel.css';
 
 interface ComponentPanelProps {
@@ -6,11 +6,7 @@ interface ComponentPanelProps {
 }
 
 const ComponentPanel = ({children}: ComponentPanelProps) => {
-    return (
-        <div className="cmds-docs-component-panel">
-            {children}
-        </div>
-    )
-}
+    return <div className="cmds-docs-component-panel">{children}</div>;
+};
 
 export {ComponentPanel};

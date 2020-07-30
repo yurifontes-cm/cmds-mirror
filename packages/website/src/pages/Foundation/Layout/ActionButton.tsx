@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './ActionButton.css';
 
 interface ActionButton {
@@ -10,7 +10,7 @@ const ActionButton = ({children, onClick = () => {}}: ActionButton) => {
         <button className="cmds-docs-action-button" type="button" onClick={onClick}>
             {children}
         </button>
-    )
-}
+    );
+};
 
 export {ActionButton};

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './LayoutExample.css';
 
 interface LayoutExample {
@@ -6,11 +6,7 @@ interface LayoutExample {
 }
 
 const LayoutExample = ({children}: LayoutExample) => {
-    return (
-        <div className="cmds-docs-layout-example">
-            {children}
-        </div>
-    );
-}
+    return <div className="cmds-docs-layout-example">{children}</div>;
+};
 
 export {LayoutExample};

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import classNames from 'classnames';
 import './UsagePanel.css';
 
@@ -8,7 +8,6 @@ interface Usage {
 }
 
 const UsagePanel = ({children, type}: Usage) => {
-
     const classList = classNames({
         'cmds-docs-usage-panel': true,
         [`cmds-docs-usage-panel--${type}`]: type,
@@ -23,6 +22,6 @@ const UsagePanel = ({children, type}: Usage) => {
             {children}
         </div>
     );
-}
+};
 
 export {UsagePanel};

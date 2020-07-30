@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './Highlight.css';
 
 interface Highlight {
@@ -6,11 +6,7 @@ interface Highlight {
 }
 
 const Highlight = ({children}: Highlight) => {
-    return (
-        <mark className="cmds-docs-highlight">
-            {children}
-        </mark>
-    )
-}
+    return <mark className="cmds-docs-highlight">{children}</mark>;
+};
 
 export {Highlight};

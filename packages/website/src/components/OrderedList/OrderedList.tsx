@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './OrderedList.css';
 
 interface OrderedList {
@@ -6,12 +6,7 @@ interface OrderedList {
 }
 
 const OrderedList = ({children}: OrderedList) => {
-
-    return (
-        <ol className="cmds-docs-ordered-list">
-            {children}
-        </ol>
-    )
-}
+    return <ol className="cmds-docs-ordered-list">{children}</ol>;
+};
 
 export {OrderedList};

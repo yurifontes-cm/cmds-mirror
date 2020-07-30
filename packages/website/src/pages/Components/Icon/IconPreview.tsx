@@ -1,5 +1,26 @@
-import React from 'react';
-import {Icon, AddIcon, ArrowDownIcon, CloseCircleIcon, CaretIcon, CautionIcon, CheckIcon, CloseIcon, DownloadIcon, HorizontalArrowIcon, InfoIcon, ListIcon, OverflowIcon, RemoveIcon, ResetIcon, SearchIcon, StarIcon, StepsIcon, ThumbnailIcon, TickIcon} from '@cmds/icon';
+import React, {useEffect, useState} from 'react';
+import {
+    Icon,
+    AddIcon,
+    ArrowDownIcon,
+    CloseCircleIcon,
+    CaretIcon,
+    CautionIcon,
+    CheckIcon,
+    CloseIcon,
+    DownloadIcon,
+    HorizontalArrowIcon,
+    InfoIcon,
+    ListIcon,
+    OverflowIcon,
+    RemoveIcon,
+    ResetIcon,
+    SearchIcon,
+    StarIcon,
+    StepsIcon,
+    ThumbnailIcon,
+    TickIcon,
+} from '@cmds/icon';
 import './IconPreview.css';
 
 const SIZE = 'medium';
@@ -96,7 +117,7 @@ const IconPreview = () => {
                 <p>TickIcon</p>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export {IconPreview};

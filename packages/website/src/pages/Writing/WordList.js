@@ -1,8 +1,7 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
-
 
 const WordList = () => {
     return (
@@ -10,9 +9,13 @@ const WordList = () => {
             <PageHeading
                 title="Word list"
                 introduction={
-                    <span>What we call various things in the product. While names here are presented in sentence case, make sure to follow standard <a href="/#/writing/capitalization">capitalization</a> rules when constructing your own sentences.</span>
-                    }
-                />
+                    <span>
+                        What we call various things in the product. While names here are presented in sentence case,
+                        make sure to follow standard <a href="/#/writing/capitalization">capitalization</a> rules when
+                        constructing your own sentences.
+                    </span>
+                }
+            />
             <div className="cmds-docs-usage-panel-wrapper">
                 <UsagePanel type="correct">
                     <ul className="cmds-docs-writing-list">
@@ -32,7 +35,7 @@ const WordList = () => {
                 </UsagePanel>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export {WordList};

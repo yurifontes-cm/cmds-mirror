@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './Stage.css';
 
 interface Stage {
@@ -10,7 +10,7 @@ const Stage = ({children}: Stage) => {
         <div className="cmds-docs-stage">
             <div className="cmds-docs-stage__inner">{children}</div>
         </div>
-    )
+    );
 };
 
 export {Stage};

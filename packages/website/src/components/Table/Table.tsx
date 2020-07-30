@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import './Table.css';
 
 interface Table {
@@ -6,11 +6,7 @@ interface Table {
 }
 
 const Table = ({children}: Table) => {
-    return (
-        <table className="cmds-docs-table">
-            {children}
-        </table>
-    )
-}
+    return <table className="cmds-docs-table">{children}</table>;
+};
 
 export {Table};

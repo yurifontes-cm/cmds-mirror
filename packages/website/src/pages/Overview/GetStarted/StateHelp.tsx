@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {CodeSample} from '../../../components/CodeSample';
 import {Highlight} from '../../../components/Highlight';
 import {Spacing} from '@cmds/spacing';
@@ -7,7 +7,7 @@ const StateHelp = () => {
     return (
         <div className="cmds-docs-typography">
             <Spacing bottom="small" top="medium">
-                <h3 className='cmds-docs-heading-size-large'>Overview</h3>
+                <h3 className="cmds-docs-heading-size-large">Overview</h3>
             </Spacing>
             <p>
                 State is data stored on a per-component basis. When we use useState we get two things: the value stored
@@ -35,7 +35,7 @@ const StateHelp = () => {
             </Spacing>
 
             <Spacing bottom="small">
-                <h3 className='cmds-docs-heading-size-large'>Functional update</h3>
+                <h3 className="cmds-docs-heading-size-large">Functional update</h3>
             </Spacing>
             <p>
                 Functional updates are used if you need to set new state using old state. Initially useState shipped
@@ -55,10 +55,10 @@ const StateHelp = () => {
                 </li>
             </ul>
             <Spacing vertical="base" bottom="medium">
-            <CodeSample>{`setSomeObject(currentObject => {...currentObject, thingWeUpdate: newValue});`}</CodeSample>
+                <CodeSample>{`setSomeObject(currentObject => {...currentObject, thingWeUpdate: newValue});`}</CodeSample>
             </Spacing>
             <Spacing bottom="small">
-                <h3 className='cmds-docs-heading-size-large'>Gotchas</h3>
+                <h3 className="cmds-docs-heading-size-large">Gotchas</h3>
             </Spacing>
             <h4 className="cmds-font-size--large cmds-font-weight--medium">Async state and promises</h4>
             <p>
@@ -76,7 +76,7 @@ const StateHelp = () => {
                 differences between useState, functional update useState, and useReducer.
             </p>
             <Spacing bottom="small" top="medium">
-                <h3 className='cmds-docs-heading-size-large'>Further reading</h3>
+                <h3 className="cmds-docs-heading-size-large">Further reading</h3>
             </Spacing>
             <a href="https://reactjs.org/docs/hooks-state.html">React useState docs</a>
         </div>

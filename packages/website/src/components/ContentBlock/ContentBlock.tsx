@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 
 interface ContentBlock {
     title: React.ReactNode;
@@ -10,7 +10,7 @@ const ContentBlock = ({title, content}: ContentBlock) => {
             <h2>{title}</h2>
             {content}
         </div>
-    )
-}
+    );
+};
 
 export {ContentBlock};
