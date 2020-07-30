@@ -42,7 +42,7 @@
     "@cmds/codeblock": "^1.2.1",
     "@cmds/colorpicker": "^2.3.0",
     "@cmds/css-global": "^13.3.0",
-    "@cmds/css-internal": "^5.3.0",
+    "@cmds/css-internal": "5.3.2",
     "@cmds/datepicker": "^2.5.0",
     "@cmds/dialog": "^0.2.0",
     "@cmds/divider": "^3.2.0",
