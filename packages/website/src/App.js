@@ -94,6 +94,8 @@ import {
     AvoidList,
 } from './pages/Writing';
 
+import {DebugTypography} from './pages/DebugTypography';
+
 function Transitions() {
     const location = useLocation();
 
@@ -149,6 +151,8 @@ function Transitions() {
                     <Route exact={true} path="/writing/validation" render={() => <Validation />} />
                     <Route exact={true} path="/writing/word-list" render={() => <WordList />} />
                     <Route exact={true} path="/writing/avoid-list" render={() => <AvoidList />} />
+                    <Route exact={true} path='/debug-typography' render={() => <DebugTypography />}
+        />
 
                     {navigationData
                         .filter((el) => {
