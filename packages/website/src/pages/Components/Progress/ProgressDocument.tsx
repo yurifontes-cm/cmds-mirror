@@ -5,6 +5,10 @@ import {ProgressExamples} from './ProgressExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const ProgressDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Progress';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

@@ -5,6 +5,10 @@ import {OverflowMenuExamples} from './OverflowMenuExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const OverflowMenuDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | OverflowMenu';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

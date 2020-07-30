@@ -5,6 +5,10 @@ import {InputExamples} from './InputExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const InputDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Input';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

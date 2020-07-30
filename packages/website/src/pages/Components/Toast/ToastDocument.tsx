@@ -5,6 +5,10 @@ import {ToastExamples} from './ToastExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const ToastDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Toast';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

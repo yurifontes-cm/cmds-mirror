@@ -5,6 +5,10 @@ import {EditInlineExamples} from './EditInlineExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const EditInlineDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | EditInline';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

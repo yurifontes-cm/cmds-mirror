@@ -5,6 +5,10 @@ import {SkeletonLoaderExamples} from './SkeletonLoaderExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const SkeletonLoaderDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | SkeletonLoader';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

@@ -5,6 +5,10 @@ import {IconExamples} from './IconExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const IconDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Icon';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

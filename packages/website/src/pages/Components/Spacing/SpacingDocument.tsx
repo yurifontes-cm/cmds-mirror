@@ -6,6 +6,10 @@ import {Guideline} from '../../../components/Guideline';
 import './SpacingDocument.css';
 
 const SpacingDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Spacing';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

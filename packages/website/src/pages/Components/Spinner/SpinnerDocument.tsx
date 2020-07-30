@@ -5,6 +5,10 @@ import {SpinnerExamples} from './SpinnerExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const SpinnerDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Spinner';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

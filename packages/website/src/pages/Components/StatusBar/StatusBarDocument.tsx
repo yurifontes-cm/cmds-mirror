@@ -5,6 +5,10 @@ import {StatusBarExamples} from './StatusBarExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const StatusBarDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | StatusBar';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

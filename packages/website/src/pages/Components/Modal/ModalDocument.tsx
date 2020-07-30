@@ -5,6 +5,10 @@ import {ModalExamples} from './ModalExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const ModalDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Modal';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

@@ -5,6 +5,10 @@ import {StatusBadgeExamples} from './StatusBadgeExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const StatusBadgeDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | StatusBadge';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

@@ -5,6 +5,10 @@ import {TooltipExamples} from './TooltipExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const TooltipDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Tooltip';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

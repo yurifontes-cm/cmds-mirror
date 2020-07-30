@@ -5,6 +5,10 @@ import {TextareaExamples} from './TextareaExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const TextareaDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Textarea';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

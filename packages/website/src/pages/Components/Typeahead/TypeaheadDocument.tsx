@@ -5,6 +5,10 @@ import {TypeaheadExamples} from './TypeaheadExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const TypeaheadDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Typeahead';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

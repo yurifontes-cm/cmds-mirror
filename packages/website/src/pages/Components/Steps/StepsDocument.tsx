@@ -5,6 +5,10 @@ import {StepsExamples} from './StepsExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const StepsDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Steps';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

@@ -5,6 +5,10 @@ import {ToggleExamples} from './ToggleExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const ToggleDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Toggle';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

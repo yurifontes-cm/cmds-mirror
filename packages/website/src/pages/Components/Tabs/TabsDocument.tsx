@@ -5,6 +5,10 @@ import {TabsExamples} from './TabsExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const TabsDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Tabs';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

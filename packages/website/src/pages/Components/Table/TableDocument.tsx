@@ -5,6 +5,10 @@ import {TableExamples} from './TableExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const TableDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Table';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

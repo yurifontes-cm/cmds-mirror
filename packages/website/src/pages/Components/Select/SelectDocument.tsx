@@ -5,6 +5,10 @@ import {SelectExamples} from './SelectExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const SelectDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Select';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

@@ -5,6 +5,10 @@ import {StatisticExamples} from './StatisticExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const StatisticDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Statistic';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

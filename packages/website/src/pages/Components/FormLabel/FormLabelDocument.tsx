@@ -5,6 +5,10 @@ import {FormLabelExamples} from './FormLabelExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const FormLabelDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | FormLabel';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

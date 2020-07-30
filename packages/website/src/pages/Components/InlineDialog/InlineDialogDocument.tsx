@@ -5,6 +5,10 @@ import {InlineDialogExamples} from './InlineDialogExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const InlineDialogDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | InlineDialog';
+    }, []);
+
     return (
         <div>
             <ComponentDoc

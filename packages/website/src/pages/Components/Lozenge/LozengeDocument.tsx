@@ -5,6 +5,10 @@ import {LozengeExamples} from './LozengeExamples';
 import {Guideline} from '../../../components/Guideline';
 
 const LozengeDocument = ({routeProps}: any) => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Lozenge';
+    }, []);
+
     return (
         <div>
             <ComponentDoc
