@@ -52,8 +52,6 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, routeProps}: C
             return;
         }
 
-        document.title = `${name} component | CMDS Website`;
-
         const activeTabTopic = activeTopicMap[topic] || activeTopicMap.examples;
 
         setActiveTab(activeTabTopic);
