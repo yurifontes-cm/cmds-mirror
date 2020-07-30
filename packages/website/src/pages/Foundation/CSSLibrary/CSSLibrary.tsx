@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import './CSSLibrary.css';
 import {PageHeading} from '../../../components/PageHeading';
 import {Table, Tr, Th, Td} from '../../../components/Table';
@@ -9,13 +9,17 @@ import {LayoutCardItem} from '../Layout/LayoutCardItem';
 import {Spacing} from '@cmds/spacing';
 import {CopyButton} from '../../../components/CopyButton';
 
-
 const CSSLibrary = () => {
-
+    useEffect(() => {
+        document.title = 'CMDS Website | CSS Library';
+    }, []);
 
     return (
         <div>
-            <PageHeading title="CSS Library" introduction="CSS classes for layout, typography, visibility and positioning to help maintain consistency and save time." />
+            <PageHeading
+                title="CSS Library"
+                introduction="CSS classes for layout, typography, visibility and positioning to help maintain consistency and save time."
+            />
             <Spacing top="large">
                 <h2 className="cmds-docs-heading-size-large">Layout grouping</h2>
             </Spacing>
@@ -29,29 +33,35 @@ const CSSLibrary = () => {
                 <tbody>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-grouping</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-grouping</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Groups elements together with 24px of horizontal spacing between them.
-                        </Td>
+                        <Td>Groups elements together with 24px of horizontal spacing between them.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-grouping</code></CopyButton><br />
-                            <CopyButton><code>cmds-g-layout-grouping--small</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-grouping</code>
+                            </CopyButton>
+                            <br />
+                            <CopyButton>
+                                <code>cmds-g-layout-grouping--small</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Groups elements together with 16px of horizontal spacing between them.
-                        </Td>
+                        <Td>Groups elements together with 16px of horizontal spacing between them.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-grouping</code></CopyButton><br />
-                            <CopyButton><code>cmds-g-layout-grouping--tiny</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-grouping</code>
+                            </CopyButton>
+                            <br />
+                            <CopyButton>
+                                <code>cmds-g-layout-grouping--tiny</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Groups elements together with 8px of horizontal spacing between them.
-                        </Td>
+                        <Td>Groups elements together with 8px of horizontal spacing between them.</Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -116,24 +126,24 @@ const CSSLibrary = () => {
                 <tbody>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-vertical-center</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-vertical-center</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Vertically aligns the children of an element.
-                        </Td>
+                        <Td>Vertically aligns the children of an element.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-horizontal-center</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-horizontal-center</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Horizontally aligns the children of an element.
-                        </Td>
+                        <Td>Horizontally aligns the children of an element.</Td>
                     </Tr>
                 </tbody>
             </Table>
             <Spacing top="medium">
-            <h3 className="cmds-docs-css-library-heading-size-small">Vertically centered</h3>
+                <h3 className="cmds-docs-css-library-heading-size-small">Vertically centered</h3>
                 <LayoutExample>
                     <Spacing inside="base">
                         <div className="cmds-g-layout-vertical-center">
@@ -180,10 +190,13 @@ const CSSLibrary = () => {
                 <tbody>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-pinned</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-pinned</code>
+                            </CopyButton>
                         </Td>
                         <Td>
-                            Pins children of an element to the edges of the element. If there are more than two children it will evenly space the child elements horizontally.
+                            Pins children of an element to the edges of the element. If there are more than two children
+                            it will evenly space the child elements horizontally.
                         </Td>
                     </Tr>
                 </tbody>
@@ -224,27 +237,30 @@ const CSSLibrary = () => {
                 <tbody>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-break-word</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-break-word</code>
+                            </CopyButton>
                         </Td>
                         <Td>
-                            Breaks a very long word or string to a new line, at the point at which it would normally overflow.
+                            Breaks a very long word or string to a new line, at the point at which it would normally
+                            overflow.
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-line-clamp</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-line-clamp</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Truncates a piece of text to two lines and appends an ellipsis.
-                        </Td>
+                        <Td>Truncates a piece of text to two lines and appends an ellipsis.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-single-line-clamp</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-single-line-clamp</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Truncates a piece of text to one line and appends an ellipsis.
-                        </Td>
+                        <Td>Truncates a piece of text to one line and appends an ellipsis.</Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -265,7 +281,8 @@ const CSSLibrary = () => {
                         <div className="cmds-docs-css-library-example">
                             <Spacing inside="base">
                                 <div className="cmds-g-line-clamp">
-                                    CSS classes for layout, typography, visibility and positioning to help maintain consistency and save time.
+                                    CSS classes for layout, typography, visibility and positioning to help maintain
+                                    consistency and save time.
                                 </div>
                             </Spacing>
                         </div>
@@ -275,7 +292,8 @@ const CSSLibrary = () => {
                         <div className="cmds-docs-css-library-example">
                             <Spacing inside="base">
                                 <div className="cmds-g-single-line-clamp">
-                                    CSS classes for layout, typography, visibility and positioning to help maintain consistency and save time.
+                                    CSS classes for layout, typography, visibility and positioning to help maintain
+                                    consistency and save time.
                                 </div>
                             </Spacing>
                         </div>
@@ -296,132 +314,134 @@ const CSSLibrary = () => {
                 <tbody>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-title</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-title</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a title styling of 24px with 500 font weight.
-                        </Td>
+                        <Td>Applies a title styling of 24px with 500 font weight.</Td>
                         <Td>
                             <p className="cmds-title">Name this campaign</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-title--large</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-title--large</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a title styling of 36px with 500 font weight.
-                        </Td>
+                        <Td>Applies a title styling of 36px with 500 font weight.</Td>
                         <Td>
                             <p className="cmds-title--large">Manage subscribers</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-title--x-large</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-title--x-large</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a title styling of 42px with 500 font weight.
-                        </Td>
+                        <Td>Applies a title styling of 42px with 500 font weight.</Td>
                         <Td>
                             <p className="cmds-title--x-large">Manage subscribers</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-font-size--3x-large</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-font-size--3x-large</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a font size of 42px.
-                        </Td>
+                        <Td>Applies a font size of 42px.</Td>
                         <Td>
                             <p className="cmds-font-size--3x-large">Campaigns</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-font-size--2x-large</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-font-size--2x-large</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a font size of 36px.
-                        </Td>
+                        <Td>Applies a font size of 36px.</Td>
                         <Td>
                             <p className="cmds-font-size--2x-large">Campaigns</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-font-size--x-large</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-font-size--x-large</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a font size of 24px.
-                        </Td>
+                        <Td>Applies a font size of 24px.</Td>
                         <Td>
                             <p className="cmds-font-size--x-large">What is the subject line?</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-font-size--large</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-font-size--large</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a font size of 18px.
-                        </Td>
+                        <Td>Applies a font size of 18px.</Td>
                         <Td>
                             <p className="cmds-font-size--large">Preheader text</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-font-size--base</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-font-size--base</code>
+                            </CopyButton>
                         </Td>
+                        <Td>Applies a font size of 16px.</Td>
                         <Td>
-                            Applies a font size of 16px.
-                        </Td>
-                        <Td>
-                            <p className="cmds-font-size--base">The campaign name is shown in your reports and your email archive.</p>
+                            <p className="cmds-font-size--base">
+                                The campaign name is shown in your reports and your email archive.
+                            </p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-font-size--small</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-font-size--small</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a font size of 14px.
-                        </Td>
+                        <Td>Applies a font size of 14px.</Td>
                         <Td>
                             <p className="cmds-font-size--small">You are logged in as xyz@domainname.com.</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-font-size--x-small</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-font-size--x-small</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a font size of 12px.
-                        </Td>
+                        <Td>Applies a font size of 12px.</Td>
                         <Td>
                             <p className="cmds-font-size--x-small">2 subscribed</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-font-weight--normal</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-font-weight--normal</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a font weight of 400.
-                        </Td>
+                        <Td>Applies a font weight of 400.</Td>
                         <Td>
                             <p className="cmds-font-weight--normal">Name this campaign</p>
                         </Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-font-weight--medium</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-font-weight--medium</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a font weight of 500.
-                        </Td>
+                        <Td>Applies a font weight of 500.</Td>
                         <Td>
                             <p className="cmds-font-weight--medium">Name this campaign</p>
                         </Td>
@@ -441,27 +461,27 @@ const CSSLibrary = () => {
                 <tbody>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-visuallyhidden</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-visuallyhidden</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Hides an element visually, but keeps it screenreader-accessible.
-                        </Td>
+                        <Td>Hides an element visually, but keeps it screenreader-accessible.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-hidden</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-hidden</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Hides an element from both screenreaders and browsers.
-                        </Td>
+                        <Td>Hides an element from both screenreaders and browsers.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-invisible</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-invisible</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Hides an element visually and from screenreaders, but maintain layout.
-                        </Td>
+                        <Td>Hides an element visually and from screenreaders, but maintain layout.</Td>
                     </Tr>
                 </tbody>
             </Table>
@@ -478,74 +498,77 @@ const CSSLibrary = () => {
                 <tbody>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-position-top-left</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-position-top-left</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Positions a child element in the top left, relative to its parent.
-                        </Td>
+                        <Td>Positions a child element in the top left, relative to its parent.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-position-top-right</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-position-top-right</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Positions a child element in the top right, relative to its parent.
-                        </Td>
+                        <Td>Positions a child element in the top right, relative to its parent.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-position-bottom-right</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-position-bottom-right</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Positions a child element in the bottom right, relative to its parent.
-                        </Td>
+                        <Td>Positions a child element in the bottom right, relative to its parent.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-position-bottom-left</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-position-bottom-left</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Positions a child element in the bottom left, relative to its parent.
-                        </Td>
+                        <Td>Positions a child element in the bottom left, relative to its parent.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-position-bottom-center</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-position-bottom-center</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Positions a child element in the bottom center, relative to its parent.
-                        </Td>
+                        <Td>Positions a child element in the bottom center, relative to its parent.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-position-top-center</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-position-top-center</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Positions a child element in the top center, relative to its parent.
-                        </Td>
+                        <Td>Positions a child element in the top center, relative to its parent.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-position-center-right</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-position-center-right</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Positions a child element in the center right, relative to its parent.
-                        </Td>
+                        <Td>Positions a child element in the center right, relative to its parent.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-position-center-left</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-position-center-left</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Positions a child element in the center left, relative to its parent.
-                        </Td>
+                        <Td>Positions a child element in the center left, relative to its parent.</Td>
                     </Tr>
                 </tbody>
             </Table>
             <Spacing top="medium">
                 <h3 className="cmds-docs-css-library-heading-size-small">Positioning example</h3>
                 <Spacing bottom="base">
-                    <p>Every element in the box is a child of the same parent, that has <code>position: relative</code> set.</p>
+                    <p>
+                        Every element in the box is a child of the same parent, that has <code>position: relative</code>{' '}
+                        set.
+                    </p>
                 </Spacing>
                 <LayoutExample>
                     <Spacing inside="base" between="base">
@@ -558,8 +581,9 @@ const CSSLibrary = () => {
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
-                                }}
-                            >top left</div>
+                                }}>
+                                top left
+                            </div>
                             <div
                                 className="cmds-g-position-top-right"
                                 style={{
@@ -568,8 +592,9 @@ const CSSLibrary = () => {
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
-                                }}
-                            >top right</div>
+                                }}>
+                                top right
+                            </div>
                             <div
                                 className="cmds-g-position-bottom-right"
                                 style={{
@@ -578,8 +603,9 @@ const CSSLibrary = () => {
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
-                                }}
-                            >bottom right</div>
+                                }}>
+                                bottom right
+                            </div>
                             <div
                                 className="cmds-g-position-bottom-left"
                                 style={{
@@ -588,8 +614,9 @@ const CSSLibrary = () => {
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
-                                }}
-                            >bottom left</div>
+                                }}>
+                                bottom left
+                            </div>
                             <div
                                 className="cmds-g-position-bottom-center"
                                 style={{
@@ -598,8 +625,9 @@ const CSSLibrary = () => {
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
-                                }}
-                            >bottom center</div>
+                                }}>
+                                bottom center
+                            </div>
                             <div
                                 className="cmds-g-position-top-center"
                                 style={{
@@ -608,8 +636,9 @@ const CSSLibrary = () => {
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
-                                }}
-                            >top center</div>
+                                }}>
+                                top center
+                            </div>
                             <div
                                 className="cmds-g-position-center-right"
                                 style={{
@@ -618,8 +647,9 @@ const CSSLibrary = () => {
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
-                                }}
-                            >center right</div>
+                                }}>
+                                center right
+                            </div>
                             <div
                                 className="cmds-g-position-center-left"
                                 style={{
@@ -628,8 +658,9 @@ const CSSLibrary = () => {
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
-                                }}
-                            >center left</div>
+                                }}>
+                                center left
+                            </div>
                         </div>
                     </Spacing>
                 </LayoutExample>
@@ -647,120 +678,120 @@ const CSSLibrary = () => {
                 <tbody>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-center</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-center</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Centers a contained width layout wrapper.
-                        </Td>
+                        <Td>Centers a contained width layout wrapper.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-192</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-192</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 192px.
-                        </Td>
+                        <Td>Applies a maximum width of 192px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-232</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-232</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 232px.
-                        </Td>
+                        <Td>Applies a maximum width of 232px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-304</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-304</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 304px.
-                        </Td>
+                        <Td>Applies a maximum width of 304px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-400</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-400</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 400px.
-                        </Td>
+                        <Td>Applies a maximum width of 400px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-480</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-480</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 480px.
-                        </Td>
+                        <Td>Applies a maximum width of 480px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-560</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-560</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 560px.
-                        </Td>
+                        <Td>Applies a maximum width of 560px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-664</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-664</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 664px.
-                        </Td>
+                        <Td>Applies a maximum width of 664px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-768</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-768</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 768px.
-                        </Td>
+                        <Td>Applies a maximum width of 768px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-800</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-800</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 800px.
-                        </Td>
+                        <Td>Applies a maximum width of 800px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-896</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-896</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 896px.
-                        </Td>
+                        <Td>Applies a maximum width of 896px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-960</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-960</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 960px.
-                        </Td>
+                        <Td>Applies a maximum width of 960px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-1200</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-1200</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 1200px.
-                        </Td>
+                        <Td>Applies a maximum width of 1200px.</Td>
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton><code>cmds-g-layout-contain-1600</code></CopyButton>
+                            <CopyButton>
+                                <code>cmds-g-layout-contain-1600</code>
+                            </CopyButton>
                         </Td>
-                        <Td>
-                            Applies a maximum width of 1600px.
-                        </Td>
+                        <Td>Applies a maximum width of 1600px.</Td>
                     </Tr>
                 </tbody>
             </Table>
         </div>
-    )
-}
+    );
+};
 
 export {CSSLibrary};

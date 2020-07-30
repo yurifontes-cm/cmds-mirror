@@ -40,10 +40,9 @@ const readQuery = () => {
     }
 
     return queryString;
-}
+};
 
 const setQueryFromSearch = ({searchString = ''}) => {
-
     const cleanHash = window.location.hash.split('?')[0];
 
     window.history.replaceState({}, '', `${cleanHash}?search=${searchString}`);
@@ -52,8 +51,12 @@ const setQueryFromSearch = ({searchString = ''}) => {
 const createContainsString = (arr: string[]) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
 
 const Variables = () => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Variables';
+    }, []);
+
     const allValues = [
-       globalTokens,
+        globalTokens,
         variableColours.reduce((acc: any, curr: any) => {
             // check if current id is in the existing objects
             return acc.some((existing: any) => {
@@ -148,7 +151,6 @@ const Variables = () => {
 
     useEffect(() => {
         setQueryFromSearch({searchString: inputValue});
-
     }, [inputValue]);
 
     return (
@@ -182,32 +184,38 @@ const Variables = () => {
                 </StickySearch>
                 <Table>
                     <thead>
-                        <Th scope="col" width="65%">Variable</Th>
-                        <Th scope="col" width="35%">Value</Th>
+                        <Th scope="col" width="65%">
+                            Variable
+                        </Th>
+                        <Th scope="col" width="35%">
+                            Value
+                        </Th>
                     </thead>
                     <tbody>
                         {outputValue.length > 0 && (
                             <React.Fragment>
-                                {outputValue.map(({type, description, id, value, actualvalue, aliasIds, displayProperty}) => {
-                                    return (
-                                        <VariableRow
-                                            displayProperty={displayProperty}
-                                            actualValue={actualvalue}
-                                            description={description}
-                                            type={type}
-                                            key={id}
-                                            variableId={id}
-                                            value={value}
-                                        />
-                                    );
-                                })}
+                                {outputValue.map(
+                                    ({type, description, id, value, actualvalue, aliasIds, displayProperty}) => {
+                                        return (
+                                            <VariableRow
+                                                displayProperty={displayProperty}
+                                                actualValue={actualvalue}
+                                                description={description}
+                                                type={type}
+                                                key={id}
+                                                variableId={id}
+                                                value={value}
+                                            />
+                                        );
+                                    }
+                                )}
                             </React.Fragment>
                         )}
                     </tbody>
                 </Table>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export {Variables};

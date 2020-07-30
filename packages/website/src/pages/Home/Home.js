@@ -1,8 +1,12 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 
 import './Home.css';
 
 const Home = () => {
+    useEffect(() => {
+        document.title = 'CMDS Website';
+    }, []);
+
     return (
         <div className="cmds-docs-home">
             <h1 className="cmds-docs-home__title">
@@ -11,7 +15,7 @@ const Home = () => {
                 Design <br /> System
             </h1>
         </div>
-    )
+    );
 };
 
 export {Home};

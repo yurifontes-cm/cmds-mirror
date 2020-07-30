@@ -29,7 +29,7 @@ const SidebarCategory = ({categoryId, onOpen, title, categoryItems}: SidebarCate
                         return (
                             <li key={item.to}>
                                 <NavLink
-                                    id={item.title}
+                                    id={item.to}
                                     to={item.to}
                                     activeClassName="is-active"
                                     className="cmds-docs-sidebar__link">

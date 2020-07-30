@@ -40,6 +40,10 @@ const setQueryFromSearch = ({searchString = ''}) => {
 };
 
 const Browse = () => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Browse components';
+    }, []);
+
     const [searchText, setSearchText] = useState('');
 
     useEffect(() => {
