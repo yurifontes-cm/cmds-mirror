@@ -101,7 +101,7 @@ interface TechnicalSpecifications {
 }
 
 const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
-    const {childComponents, cssDependencies, folderName, imports, name, props, version} = componentProps;
+    const {childComponents, cssDependencies, folderName, imports, name, props, version, qaHook} = componentProps;
 
     console.log('componentProps', componentProps);
 
@@ -172,6 +172,16 @@ ${dependencyString}`;
                         <CodeSample>{`import {${imports ? imports : name}} from '@cmds/${folderName}';`}</CodeSample>
                         <p>Import CSS for the component:</p>
                         <CodeSample language="css">{createCSSCodeblock(folderName, cssDependencies)}</CodeSample>
+                    </Spacing>
+                </div>
+
+                <div className="cmds-docs-qa-hook">
+                    <Spacing bottom="small" top="large">
+                        <h2 className="cmds-docs-heading-size-large">Testing</h2>
+                    </Spacing>
+                    <Spacing between="base">
+                        <p>Use this pattern for your QA hook:</p>
+                        <CodeSample>{`${qaHook}`}</CodeSample>
                     </Spacing>
                 </div>
             </Spacing>
