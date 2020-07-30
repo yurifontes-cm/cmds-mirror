@@ -101,7 +101,17 @@ interface TechnicalSpecifications {
 }
 
 const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
-    const {childComponents, cssDependencies, folderName, imports, name, props, version, qaHook} = componentProps;
+    const {
+        childComponents,
+        cssDependencies,
+        folderName,
+        imports,
+        name,
+        props,
+        version,
+        qaHook,
+        changelog,
+    } = componentProps;
 
     console.log('componentProps', componentProps);
 
@@ -175,15 +185,26 @@ ${dependencyString}`;
                     </Spacing>
                 </div>
 
-                <div className="cmds-docs-qa-hook">
+                {Boolean(qaHook) && (
+                    <div className="cmds-docs-qa-hook">
+                        <Spacing bottom="small" top="large">
+                            <h2 className="cmds-docs-heading-size-large">Testing</h2>
+                        </Spacing>
+                        <Spacing between="base">
+                            <p>Use this pattern for your QA hook:</p>
+                            <CodeSample>{`${qaHook}`}</CodeSample>
+                        </Spacing>
+                    </div>
+                )}
+
+                {/* <div className="cmds-docs-changelog">
                     <Spacing bottom="small" top="large">
-                        <h2 className="cmds-docs-heading-size-large">Testing</h2>
+                        <h2 className="cmds-docs-heading-size-large">Changelog</h2>
                     </Spacing>
                     <Spacing between="base">
-                        <p>Use this pattern for your QA hook:</p>
-                        <CodeSample>{`${qaHook}`}</CodeSample>
+                        <ReactMarkdown source={changelog || ''} />
                     </Spacing>
-                </div>
+                </div> */}
             </Spacing>
         </ComponentPanel>
     );
