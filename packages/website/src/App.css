@@ -1,0 +1,208 @@
+@font-face {
+  font-family: 'Graphik';
+  font-weight: 400;
+  src: url(./fonts/Graphik-Regular.otf) format('opentype');
+}
+
+@font-face {
+  font-family: 'Graphik';
+  font-weight: 500;
+  src: url(./fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Hack';
+  font-weight: 300;
+  src: url(./fonts/Hack-Regular.ttf) format('truetype');
+}
+
+
+
+:root {
+  /* dimensions */
+  --sidebar-width: 328px;
+  --column-max-width: 736px;
+  --stage-max-width: 1142px;
+  --list-item-style-size: 22px;
+
+  /** layers **/
+  --layer-component-thumbnail: 0;
+  --layer-sidebar: 1;
+  --layer-stage: 1;
+  --layer-stage-inner: 2;
+  --layer-interactive-demo: 2;
+  --layer-info-tip: 3;
+  --layer-sticky-search: 5;
+
+  /** base colours */
+  --color-black: #000;
+  --color-white: #fff;
+
+  /** border colours */
+  --border-color: #EBECFF;
+  --border-color-other: #E5E9EC;
+  --border-color-darker: #c1cbd4;
+
+  /** text colours */
+  --text-heavy-color: #2a2941;
+  --text-light-color: #5a6979;
+  --text-highlight-color: #1d2b36;
+
+  /* link colours */
+  --color-link: #216a9b;
+  --color-link-underline: #d4eafb;
+  --color-link-hover-background: #f5fbff;
+
+  /* UI element colours */
+  --panel-color: #F9FAFA;
+  --color-code: #216a9b;
+  --color-code-highlight: #d4eafb;
+
+
+  /** alert boxes etc */
+  --border-radius: 0px;
+  --border-radius-round: 4px;
+
+  /** fonts */
+  --font-family: Graphik, 'Helvetica Neue', sans-serif;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+
+  --line-height-paragraph: 1.8;
+  --line-height-page-heading: 1.2;
+
+  --letter-spacing-reduced: -0.25px;
+
+  /** font size for headings */
+  --heading-font-size-app-intro: 6rem;
+  --heading-font-size-page: 4rem;
+  --heading-font-size-large: 1.5rem;
+
+  --font-weight-light: 400;
+  --font-weight-medium: 500;
+  /** in graphik, 500 is pretty heavy */
+  --font-weight-heavy: 500;
+
+  /** Spacing 4-base scale */
+  --spacing-4: 0.25rem;
+  --spacing-8: 0.5rem;
+  --spacing-12: 0.75rem;
+  --spacing-16: 1rem;
+  --spacing-20: 1.25rem;
+  --spacing-24: 1.5rem;
+  --spacing-28: 1.75rem;
+  --spacing-32: 2rem;
+  --spacing-36: 2.25rem;
+  --spacing-40: 2.5rem;
+  --spacing-48: 3rem;
+  --spacing-56: 3.5rem;
+  --spacing-64: 4rem;
+}
+
+.cmds-docs-heading-size-large {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--heading-font-size-large);
+  color: var(--text-heavy-color);
+}
+
+/**
+ * Typographic
+ */
+.cmds-docs-styled-links a {
+  box-shadow: 0 2px 0 0 var(--color-link-underline);
+  color: var(--color-link);
+  text-decoration: none;
+  transition: background 0.5s ease;
+}
+
+.cmds-docs-styled-links a:hover {
+  background-color: var(--color-link-hover-background);
+  box-shadow: 0 -4px 0 0 var(--color-link-hover-background),
+              0 4px 0 0 var(--color-link-underline);
+}
+
+.cmds-docs-responsive-images img {
+  max-width: 100%;
+  height: auto;
+}
+
+.cmds-docs-constrained-column {
+  max-width: 736px;
+}
+
+.cmds-docs-typography {
+
+}
+
+
+.cmds-docs-typography h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #253642;
+    font-weight: 500;
+}
+
+.cmds-docs-typography p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #556575
+}
+
+.cmds-docs-walkthrough-images img {
+  /** border */
+  border: 1px solid var(--border-color);
+}
+
+.cmds-docs-typography > p + p {
+    margin-top: 20px;
+}
+
+.cmds-docs-typography ul {
+    margin-top: 12px;
+}
+
+.cmds-docs-typography p + ul {
+    margin-top: 18px;
+}
+
+.cmds-docs-typography ul > li {
+    padding-left: var(--spacing-16);
+    position: relative;
+    margin-bottom: var(--spacing-4);
+    line-height: var(--line-height-paragraph);
+}
+
+.cmds-docs-typography ul > li::before {
+    content: "•";
+    font-size: var(--list-item-style-size);
+    left: 0;
+    position: absolute;
+    top: -4px;
+}
+
+@keyframes cmds-docs-slightfade {
+  0% {
+      opacity: 0;
+  }
+
+  100% {
+      opacity: 1;
+  }
+}
+
+/** Reset stuff pretty much */
+body {
+  font-family: Graphik !important;
+  font-weight: 400;
+  color: var(--text-light-color);
+  -moz-osx-font-smoothing: antialiased!important;
+  -webkit-font-smoothing: antialiased!important;
+  line-height: 1.8;
+}
+
+strong {
+  font-weight: var(--font-weight-medium);
+}

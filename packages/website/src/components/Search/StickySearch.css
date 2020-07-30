@@ -1,0 +1,11 @@
+
+.cmds-docs-sticky-search {
+    border-bottom: 1px solid var(--border-color-darker);
+    background: var(--color-white);
+    padding-bottom: 48px;
+    padding-top: 48px;
+    position: sticky;
+    top: 0px;
+    left: 0px;
+    z-index: var(--layer-sticky-search);
+}

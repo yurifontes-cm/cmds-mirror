@@ -1,0 +1,25 @@
+import React from 'react';
+import {ComponentDoc} from '../ComponentDoc';
+import {TogglePreview} from './TogglePreview';
+import {ToggleExamples} from './ToggleExamples';
+import {Guideline} from '../../../components/Guideline';
+
+const ToggleDocument = ({routeProps}: any) => {
+    return (
+        <div>
+            <ComponentDoc 
+routeProps={routeProps}
+                name="Toggle" 
+                previewSlot={<TogglePreview />} 
+                guideSlot={<Guideline title="Guidelines">
+                    <p>
+                        The Toggle is a control that switches instantaneously between two states. It should be clearly and succinctly labelled, and can form part of an interface that provides more context for its purpose. For options that are part of a form flow and are associated with submitted data, use Choice instead.
+                    </p>
+                </Guideline>}
+                exampleSlot={<ToggleExamples />}
+            />
+        </div>
+    )
+}
+
+export {ToggleDocument};

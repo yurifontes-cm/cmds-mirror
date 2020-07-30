@@ -1,0 +1,12 @@
+.cmds-docs-browse-thumbnail__background {
+    /* border: 1px solid var(--border-color-darker); */
+    border-radius: 2px;
+    width: 100%;
+    height: 250px;
+    background: var(--panel-color);
+}
+
+.cmds-docs-browse-thumbail__title {
+    text-align: center;
+    padding-top: 8px;
+}

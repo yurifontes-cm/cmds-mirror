@@ -1,0 +1,14 @@
+* + .cmds-docs-alert {
+    margin-top: var(--spacing-32);
+}
+
+.cmds-docs-alert {
+    background-color: #f5fbff;
+    border: 1px solid var(--color-link-underline);
+    border-left: 16px solid var(--color-link-underline);
+    border-radius: var(--border-radius);
+    display: block;
+    line-height: 1.8;
+    max-width: 1000px;
+    padding: var(--spacing-28) var(--spacing-32);
+}

@@ -1,0 +1,30 @@
+.cmds-docs-color-swatch {
+    border-radius: 50%;
+    width: 5rem;
+    height: 5rem; 
+    /* border: 1px solid var(--border-color); */
+    border: 1px solid transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+}
+
+.cmds-docs-color-swatch:focus {
+    outline: 0;
+}
+
+.cmds-docs-color-swatch:hover .cmds-docs-color-swatch__name {
+    opacity: 1;
+}
+
+.cmds-docs-color-swatch__name {
+    transition: opacity 0.2s linear;
+    opacity: 1;
+}
+
+.cmds-docs-color-swatch.cmds-docs-color-swatch--large {
+    width: 11rem;
+    height: 11rem;
+    font-size: 14px;
+}

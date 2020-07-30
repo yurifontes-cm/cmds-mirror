@@ -1,0 +1,18 @@
+import React from 'react';
+import './Guideline.css';
+
+interface GuidelineProps {
+    title: React.ReactNode;
+    children: React.ReactNode;
+}
+
+const Guideline = ({title, children}: GuidelineProps) => {
+    return (
+        <div className="cmds-docs-guideline">
+            <h2>{title}</h2>
+            {children}
+        </div>
+    )
+}
+
+export {Guideline};

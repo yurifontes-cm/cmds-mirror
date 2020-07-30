@@ -1,0 +1,1 @@
+export {StatisticDocument} from './StatisticDocument';

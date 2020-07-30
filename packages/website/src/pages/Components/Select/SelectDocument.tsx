@@ -1,0 +1,25 @@
+import React from 'react';
+import {ComponentDoc} from '../ComponentDoc';
+import {SelectPreview} from './SelectPreview';
+import {SelectExamples} from './SelectExamples';
+import {Guideline} from '../../../components/Guideline';
+
+const SelectDocument = ({routeProps}: any) => {
+    return (
+        <div>
+            <ComponentDoc 
+routeProps={routeProps}
+                name="Select" 
+                previewSlot={<SelectPreview />} 
+                guideSlot={<Guideline title="Guidelines">
+                    <p>
+                        The select should be used for displaying a large number of options above six where you can only select one option. The Select can have grouped options. It should not be used for navigation. For even larger lists use Typeahead.
+                    </p>
+                </Guideline>}
+                exampleSlot={<SelectExamples />}
+            />
+        </div>
+    )
+}
+
+export {SelectDocument};

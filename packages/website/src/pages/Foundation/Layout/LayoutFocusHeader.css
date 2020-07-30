@@ -1,0 +1,15 @@
+.cmds-docs-layout-focus-header {
+    position: relative;
+}
+
+.cmds-docs-layout-focus-header__inner {
+    /**
+    padding
+    */
+
+    background: #e6e6e6;
+    min-height: 2.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+
+}

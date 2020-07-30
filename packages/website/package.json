@@ -94,6 +94,8 @@
     "react-markdown": "^3.3.2",
     "react-router": "^5.2.0",
     "react-router-dom": "^5.2.0",
+    "react-spring": "^8.0.27",
+    "resize-observer-polyfill": "^1.5.1",
     "styled-components": "^5.1.1",
     "typescript": "^3.9.6"
   },

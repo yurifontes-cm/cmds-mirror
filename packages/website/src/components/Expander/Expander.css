@@ -1,0 +1,4 @@
+.c-expander {
+    will-change: transform, opacity, height;
+    overflow: hidden;
+}

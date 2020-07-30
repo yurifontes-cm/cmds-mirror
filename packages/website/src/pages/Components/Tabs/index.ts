@@ -1,0 +1,1 @@
+export {TabsDocument} from './TabsDocument';

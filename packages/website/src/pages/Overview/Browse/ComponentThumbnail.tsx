@@ -1,0 +1,29 @@
+import React from 'react';
+import './ComponentThumbnail.css';
+import {Link} from 'react-router-dom';
+
+interface ComponentThumbnail {
+    children: React.ReactNode;
+    href?: string;
+    scale?: string;
+    overflow?: string;
+}
+const ComponentThumbnail = ({children, href="#", scale = '0.9', overflow = 'visible'}: ComponentThumbnail) => {
+    return (
+        <Link to={href} className="cmds-docs-component-thumbnail">
+            <div
+                tabIndex={-1}
+                className="cmds-docs-component-thumbnail__frame"
+                style={{
+                    overflow: `${overflow}`,
+                    transform: `scale(${scale})`,
+                }}>
+                <form style={{width: '100%'}}>
+                    <fieldset disabled={true}>{children}</fieldset>
+                </form>
+            </div>
+        </Link>
+    );
+};
+
+export {ComponentThumbnail};

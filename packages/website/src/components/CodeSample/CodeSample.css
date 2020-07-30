@@ -1,0 +1,92 @@
+
+/**
+ * 1. Allows non-code text to wrap when it is really long (e.g. TXT records).
+ * 2. Custom line height to match design. Specific to Codeblock component only.
+ */
+
+.c-code-sample {
+    position: relative;
+}
+
+.c-code-sample .c-code-sample__inner {
+    background-color: var(--color-white);
+    border: none;
+    border: 1px solid var(--border-color-other);
+    margin: 0;
+    overflow-y: auto;
+    padding: var(--spacing-24);
+}
+
+.c-code-sample .c-code-sample__code {
+    color: cadetblue;
+    font-family: Hack, Consolas, Menlo, 'Courier New', monospace;
+    font-size: var(--font-size-16);
+    line-height: 1.5;
+    transition: background-color 0.2s ease;
+    width: 100%;
+}
+
+.c-code-sample.c-code-sample--no-syntax .c-code-sample__inner {
+    color: var(--text-heavy-color);
+}
+
+.c-code-sample__code.is-selected {
+    background-color: var(--color-code-highlight);
+}
+
+.c-code-sample-button {
+    background-color: var(--panel-color);
+    color: var(--text-heavy-color);
+    display: inline-block;
+    line-height: 1;
+    padding: var(--spacing-8);
+    position: absolute;
+    right: var(--spacing-16);
+    top: var(--spacing-16);
+    transition: background-color 0.1s ease-in;
+}
+
+.c-code-sample-button:hover {
+    background-color: var(--color-link-hover-background);
+}
+
+.c-code-sample-button > svg {
+    display: block;
+}
+
+/**
+ * Custom theme.
+ */
+
+.c-code-sample code[class*="language-css"],
+.c-code-sample .token.attr-value {
+    color: steelblue;
+}
+
+.c-code-sample .token.tag {
+    color: mediumorchid;
+}
+
+.c-code-sample .token.string {
+    color: mediumvioletred;
+}
+
+.c-code-sample .token.keyword {
+    color: cornflowerblue;
+}
+
+.c-code-sample .token.property {
+    color: darkcyan;
+}
+
+.c-code-sample .token.attr-name {
+    color: lightseagreen;
+}
+
+.c-code-sample .token.class-name {
+    color: darkorchid;
+}
+
+.c-code-sample .token {
+    color: slateblue;
+}

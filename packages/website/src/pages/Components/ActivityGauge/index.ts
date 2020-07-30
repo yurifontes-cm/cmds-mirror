@@ -1,0 +1,1 @@
+export {ActivityGaugeDocument} from './ActivityGaugeDocument';

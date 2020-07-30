@@ -1,0 +1,7 @@
+.cmds-docs-interactive-demo {
+    background: var(--color-white);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    padding: var(--spacing-56) var(--spacing-48);
+    position: relative;
+    z-index: var(--layer--interactive-demo);
+}

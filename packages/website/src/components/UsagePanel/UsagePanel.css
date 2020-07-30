@@ -1,0 +1,45 @@
+/**
+ * Usage panel.
+ *
+ * Do/don’t panels.
+ */
+
+:root {
+    --cmds-docs-usage-panel-background-color: rgb(249, 250, 250); 
+    --cmds-docs-usage-correct-border-color: #d6f2d1;
+    --cmds-docs-usage-incorrect-border-color: #ffe5df;
+}
+
+.cmds-docs-usage-panel {
+    background-color: var(--cmds-docs-usage-panel-background-color);
+    border-radius: var(--border-radius);
+    display: block;
+    padding: var(--spacing-24) var(--spacing-28);
+}
+
+.cmds-docs-usage-panel__label {
+    font-size: var(--font-size-18);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--spacing-16)
+}
+
+.cmds-docs-usage-panel.cmds-docs-usage-panel--correct {
+    border-top: 10px solid var(--cmds-docs-usage-correct-border-color);
+}
+
+.cmds-docs-usage-panel.cmds-docs-usage-panel--incorrect {
+    border-top: 10px solid var(--cmds-docs-usage-incorrect-border-color);
+}
+
+/**
+ * Usage panel wrapper (currently class-based only).
+ */
+
+.cmds-docs-usage-panel-wrapper {
+    display: grid;
+    grid-gap: var(--spacing-32);
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: var(--spacing-40);
+    margin-top: var(--spacing-40);
+    max-width: 1000px;
+}

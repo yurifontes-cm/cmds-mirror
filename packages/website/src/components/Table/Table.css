@@ -1,0 +1,34 @@
+.cmds-docs-table {
+    border-collapse: collapse;
+    margin-top: var(--spacing-32);
+    table-layout: fixed;
+    width: 100%;
+}
+
+.cmds-docs-table__heading {
+    border-bottom: 1px solid var(--border-color-other);
+    color: var(--text-heavy-color);
+    font-weight: var(--font-weight-medium);
+    text-align: left;
+    padding-bottom: var(--spacing-16);
+    padding-left: var(--spacing-16);
+    padding-top: var(--spacing-16);
+}
+
+.cmds-docs-table__cell {
+    border-bottom: 1px solid var(--border-color-other);
+    padding-bottom: var(--spacing-24);
+    padding-left: var(--spacing-16);
+    padding-right: var(--spacing-16);
+    padding-top: var(--spacing-24);
+    vertical-align: top;
+}
+
+.cmds-docs-table__cell.cmds-docs-table__cell--align-middle {
+    vertical-align: middle;
+}
+
+.cmds-docs-table__row:nth-child(odd) .cmds-docs-table__cell,
+.cmds-docs-table__row:nth-child(odd) .cmds-docs-table__heading[scope="row"] {
+    background-color: var(--panel-color);
+}

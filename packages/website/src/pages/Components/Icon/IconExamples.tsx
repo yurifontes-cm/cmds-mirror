@@ -1,0 +1,274 @@
+import React, {useState, useEffect} from 'react';
+import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
+import {
+    Icon,
+    AddIcon,
+    ArrowDownIcon,
+    CloseCircleIcon,
+    CaretIcon,
+    CautionIcon,
+    CheckIcon,
+    CloseIcon,
+    DownloadIcon,
+    HorizontalArrowIcon,
+    InfoIcon,
+    ListIcon,
+    OverflowIcon,
+    RemoveIcon,
+    ResetIcon,
+    SearchIcon,
+    StarIcon,
+    StepsIcon,
+    ThumbnailIcon,
+    TickIcon,
+} from '@cmds/icon';
+
+import {Button} from '@cmds/button';
+import {ExampleControls} from '../../../components/ExampleControls';
+import {ExampleRender} from '../../../components/ExampleRender';
+import {ExampleCode} from '../../../components/ExampleCode';
+import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+
+/**
+ * 1. The rules for controls, code generation also uses these to figure out what to do.
+ */
+const controls = [
+    {
+        name: 'Icon',
+        id: 'icon',
+        type: 'select',
+        values: [
+            {
+                name: 'CaretIcon',
+                id: 'CaretIcon',
+            },
+            {
+                name: 'CloseIcon',
+                id: 'CloseIcon',
+            },
+            {
+                name: 'DownloadIcon',
+                id: 'DownloadIcon',
+            },
+            {
+                name: 'OverflowIcon',
+                id: 'OverflowIcon',
+            },
+            {
+                name: 'SearchIcon',
+                id: 'SearchIcon',
+            },
+            {
+                name: 'StarIcon',
+                id: 'StarIcon',
+            },
+            {
+                name: 'ArrowDownIcon',
+                id: 'ArrowDownIcon',
+            },
+
+            {
+                name: 'HorizontalArrowIcon',
+                id: 'HorizontalArrowIcon',
+            },
+
+            {
+                name: 'CheckIcon',
+                id: 'CheckIcon',
+            },
+
+            {
+                name: 'CautionIcon',
+                id: 'CautionIcon',
+            },
+
+            {
+                name: 'CloseCircleIcon',
+                id: 'CloseCircleIcon',
+            },
+
+            {
+                name: 'InfoIcon',
+                id: 'InfoIcon',
+            },
+
+            {
+                name: 'TickIcon',
+                id: 'TickIcon',
+            },
+
+            {
+                name: 'ListIcon',
+                id: 'ListIcon',
+            },
+
+            {
+                name: 'ThumbnailIcon',
+                id: 'ThumbnailIcon',
+            },
+
+            {
+                name: 'AddIcon',
+                id: 'AddIcon',
+            },
+            {
+                name: 'ResetIcon',
+                id: 'ResetIcon',
+            },
+
+            {
+                name: 'RemoveIcon',
+                id: 'RemoveIcon',
+            },
+
+            // {
+            //     name: 'StepsIcon',
+            //     id: 'StepsIcon',
+            // },
+        ],
+    },
+    {
+        name: 'Size',
+        id: 'size',
+        type: 'union',
+        values: [
+            {
+                name: 'Tiny',
+                id: 'tiny',
+            },
+            {
+                name: 'Small',
+                id: 'small',
+            },
+            {
+                name: 'Base',
+                id: 'base',
+            },
+            {
+                name: 'Medium',
+                id: 'medium',
+            },
+            {
+                name: 'X-Large',
+                id: 'x-large',
+            },
+        ],
+    },
+];
+
+/**
+ * 2. Conditional rules used only for code generation, choose what options cause what overrides.
+ */
+const conditionalProperties: ConditionalProperty[] = [];
+
+/**
+ * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
+ */
+const mappedOptions: {[key: string]: (state: any) => void} = {};
+
+const IconExamples = () => {
+    const [exampleState, setExampleState] = useState<any>({
+        size: 'x-large',
+        icon: 'InfoIcon',
+    });
+
+    useEffect(() => {
+        const queryProps = getPropsFromQueryString();
+        const allowedProps = controls.reduce((acc, curr) => {
+            if (curr.type === 'options') {
+                const propsSet = curr.values.map((value) => {
+                    return value.id;
+                });
+
+                return [...acc, ...propsSet];
+            }
+
+            const allowedProp = curr.id;
+
+            return [...acc, allowedProp];
+        }, []);
+
+        const queryState = allowedProps.reduce((acc, curr) => {
+            const propValue = queryProps[curr];
+            if (propValue === undefined) {
+                return {...acc};
+            }
+
+            return {
+                ...acc,
+                [curr]: propValue,
+            };
+        }, {});
+
+        setExampleState({
+            ...exampleState,
+            ...queryState,
+        });
+    }, []);
+
+    useEffect(() => {
+        setQueryFromState({
+            state: exampleState,
+            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+        });
+        // any time exampleState changes, change the url
+    }, [exampleState]);
+
+    const IconByType: {[key: string]: any} = {
+        CaretIcon,
+        CloseIcon,
+        DownloadIcon,
+        OverflowIcon,
+        SearchIcon,
+        StarIcon,
+        ArrowDownIcon,
+        HorizontalArrowIcon,
+        CheckIcon,
+        CautionIcon,
+        CloseCircleIcon,
+        InfoIcon,
+        TickIcon,
+        ListIcon,
+        ThumbnailIcon,
+        AddIcon,
+        ResetIcon,
+        RemoveIcon,
+        StepsIcon,
+    };
+
+    const Tag = IconByType[exampleState.icon];
+
+    const specialProps =
+        exampleState.icon === 'TickIcon'
+            ? {
+                  isActive: true,
+              }
+            : {};
+
+    return (
+        <div>
+            <div className="cmds-docs-example-panel">
+                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
+                    <ExampleRender componentSlot={<Tag size={exampleState.size} {...specialProps} />} />
+                    <ExampleControls
+                        exampleState={exampleState}
+                        controls={controls}
+                        onChangeExampleState={(newState) => {
+                            setExampleState(newState);
+                        }}
+                    />
+                </div>
+            </div>
+            <ExampleCode
+                hiddenProps={['icon']}
+                name={exampleState.icon}
+                exampleState={exampleState}
+                controls={controls}
+                conditionalProperties={conditionalProperties}
+                mappedOptions={mappedOptions}
+            />
+        </div>
+    );
+};
+
+export {IconExamples};

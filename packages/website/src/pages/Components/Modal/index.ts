@@ -1,0 +1,1 @@
+export {ModalDocument} from './ModalDocument';

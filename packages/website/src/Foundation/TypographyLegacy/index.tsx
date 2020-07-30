@@ -1,1 +1,0 @@
-export {TypographyLegacy} from './TypographyLegacy';

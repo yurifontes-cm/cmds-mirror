@@ -1,0 +1,105 @@
+import React, {useState, useEffect} from 'react';
+import {Logo} from '../../components/Logo';
+import {Sidebar, SidebarCategory} from '../../components/Sidebar';
+import {NavLink} from 'react-router-dom';
+import {navigationData} from '../../data/navigationData';
+
+const Navigation = () => {
+    const [activeCategory, setActiveCategory] = useState('');
+
+    const componentNavigation = navigationData
+        .filter((el) => {
+            return el.name !== 'CardLayout';
+        })
+        .map((x, index) => {
+            return {
+                to: `/components/${x.folderName}`,
+                title: x.name,
+            };
+        });
+
+    const activateCategory = (categoryName) => {
+        const newActiveCategory = activeCategory === categoryName ? '' : categoryName;
+
+        setActiveCategory(newActiveCategory);
+    };
+
+    return (
+        <Sidebar
+            logoSlot={
+                <NavLink to="/">
+                    <Logo />
+                </NavLink>
+            }>
+            <SidebarCategory
+                categoryId="overview"
+                title="Overview"
+                onOpen={() => {
+                    activateCategory('getstarted');
+                }}
+                isActive={activeCategory === 'getstarted'}
+                categoryItems={[
+                    {to: '/overview/getstarted', title: 'Get started'},
+                    {to: '/overview/browse', title: 'Browse components'},
+                    {to: '/overview/status', title: 'Component status'},
+                ]}
+            />
+
+            <SidebarCategory
+                categoryId="foundation"
+                title="Foundation"
+                onOpen={() => {
+                    activateCategory('foundation');
+                }}
+                isActive={activeCategory === 'foundation'}
+                categoryItems={[
+                    {to: '/foundation/typography', title: 'Typography'},
+                    {to: '/foundation/color', title: 'Color'},
+                    {to: '/foundation/layout', title: 'Layout'},
+                    {to: '/foundation/variables', title: 'Variables'},
+                    {to: '/foundation/css-library', title: 'CSS Library'},
+                ]}
+            />
+
+            <SidebarCategory
+                categoryId="components"
+                title="Components"
+                onOpen={() => {
+                    activateCategory('components');
+                }}
+                isActive={activeCategory === 'components'}
+                categoryItems={componentNavigation}
+            />
+
+            <SidebarCategory
+                categoryId="writing"
+                title="Writing"
+                onOpen={() => {
+                    activateCategory('writing');
+                }}
+                isActive={activeCategory === 'writing'}
+                categoryItems={[
+                    {to: '/writing/voice-and-tone', title: 'Voice and tone'},
+                    {to: '/writing/acronyms-initialisms', title: 'Acronyms and initialisms'},
+                    {to: '/writing/addressing-users', title: 'Addressing users'},
+                    {to: '/writing/brands-companies-products', title: 'Brands, companies, products'},
+                    {to: '/writing/capitalization', title: 'Capitalization'},
+                    {to: '/writing/currency', title: 'Currency'},
+                    {to: '/writing/dates-and-times', title: 'Dates and times'},
+                    {to: '/writing/errors', title: 'Errors'},
+                    {to: '/writing/file-extensions', title: 'File extensions'},
+                    {to: '/writing/lists', title: 'Lists'},
+                    {to: '/writing/log-in-sign-up', title: 'Log in, sign up'},
+                    {to: '/writing/numbers', title: 'Numbers'},
+                    {to: '/writing/punctuation', title: 'Punctuation'},
+                    {to: '/writing/ui-elements', title: 'UI elements'},
+                    {to: '/writing/validation', title: 'Validation'},
+                    {to: '/writing/word-list', title: 'Word list'},
+                    {to: '/writing/avoid-list', title: 'Words and phrases to avoid'},
+                ]}
+            />
+        </Sidebar>
+    );
+};
+
+export {Navigation};

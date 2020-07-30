@@ -1,0 +1,10 @@
+.cmds-docs-layout-example__page-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.cmds-docs-layout-example__page-wrapper-inner {
+    padding-left: var(--cmds-docs-layout-scaled-48);
+    padding-right: var(--cmds-docs-layout-scaled-48);
+    padding-bottom: 0;
+}

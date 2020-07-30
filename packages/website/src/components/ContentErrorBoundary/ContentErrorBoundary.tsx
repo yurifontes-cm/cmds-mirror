@@ -1,16 +1,15 @@
 import React, {Component} from 'react';
 import {Banner} from '@cmds/banner';
-import {Codeblock} from '@cmds/codeblock';
 import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
 
-class ContentErrorBoundary extends Component {
-    constructor(props) {
+class ContentErrorBoundary extends Component<any, any> {
+    constructor(props: any) {
         super(props);
         this.state = {hasError: false};
     }
 
-    componentDidCatch(error, info) {
+    componentDidCatch(error: any, info: any) {
         this.setState({
             hasError: true,
             error,
@@ -26,7 +25,7 @@ class ContentErrorBoundary extends Component {
         if (this.state.hasError) {
             return (
                 <div className="c-content">
-                    <Banner appearance="error" heading="Unable to load component examples">
+                    <Banner id="errors" appearance="error" heading="Unable to load component examples">
                         <p>Check that an examples file for this component has been both imported and exported in <strong>Examples/index.js</strong>.</p>
                         <p>If you added a new child component, check that you’ve added it in the the component’s <strong>package.json</strong> as <code>cmds:childcomponents</code>, and also in <strong>docs/sources.js</strong>.</p>
                         <p>Check that you have run yarn in the website / root</p>

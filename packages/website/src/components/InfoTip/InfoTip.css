@@ -1,0 +1,237 @@
+.c-info-tip {
+    display: inline-block;
+    position: relative;
+}
+
+.c-info-tip__inner {
+    display: none;
+    opacity: 0;
+    position: absolute;
+    z-index: var(--layer-info-tip);
+}
+
+.c-info-tip__trigger:focus {
+    outline: 0;
+}
+
+.c-info-tip__trigger:focus + .c-info-tip__inner {
+    display: block;
+}
+
+.c-info-tip__trigger > .cmds-icon {
+    pointer-events: auto;
+}
+
+.c-info-tip__box {
+    background-color: #2a2941;
+    border-radius: var(--border-radius-round);
+    color: var(--color-white);
+    display: block;
+    font-size: var(--font-size-16);
+    font-weight: normal;
+    padding: var(--spacing-12) var(--spacing-20);
+    position: relative;
+    text-align: center;
+    text-transform: none;
+    width: 16.75rem;
+}
+
+.c-info-tip.c-info-tip--text-left .c-info-tip__box {
+    text-align: left;
+}
+
+/**
+ * Arrow for tooltip.
+ */
+
+.c-info-tip__arrow {
+    height: 0.875rem;
+    pointer-events: none;
+    position: absolute;
+    width: 1.875rem;
+}
+
+.c-info-tip__arrow::before,
+.c-info-tip__arrow::after {
+    background-color: #2a2941;
+    content: '';
+    position: absolute;
+}
+
+.c-info-tip__arrow::before {
+    height: 0.875rem;
+    left: 50%;
+    transform: rotate(45deg) translateX(-50%);
+    transform-origin: center left;
+    width: 0.875rem;
+}
+
+.c-info-tip__arrow::after {
+    height: 0.625rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+}
+
+/**
+ * An area that covers up the part of the tooltip arrow that should not be visible.
+ */
+
+.c-info-tip--left-middle .c-info-tip__arrow::after,
+.c-info-tip--right-middle .c-info-tip__arrow::after {
+    height: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.875rem;
+}
+
+/**
+ * Position of tooltip.
+ */
+
+.c-info-tip--bottom-center .c-info-tip__inner {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.c-info-tip--bottom-center .c-info-tip__arrow {
+    left: 50%;
+    transform: translate(-50%, 50%);
+}
+
+.c-info-tip--top-center .c-info-tip__inner {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.c-info-tip--top-center .c-info-tip__arrow {
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.c-info-tip--bottom-right .c-info-tip__inner {
+    left: auto;
+    right: 0;
+}
+
+.c-info-tip--bottom-right .c-info-tip__arrow {
+    margin-right: 0.25rem;
+    right: 0;
+    transform: translateY(50%);
+}
+
+.c-info-tip--top-right .c-info-tip__inner {
+    left: auto;
+    right: 0;
+}
+
+.c-info-tip--top-right .c-info-tip__arrow {
+    margin-right: 0.25rem;
+    right: 0;
+    transform: translateY(-50%);
+}
+
+.c-info-tip--top-left .c-info-tip__inner {
+    left: 0;
+    right: auto;
+}
+
+.c-info-tip--top-left .c-info-tip__arrow {
+    left: 0;
+    margin-left: 0.25rem;
+    transform: translateY(-50%);
+}
+
+.c-info-tip--bottom-left .c-info-tip__inner {
+    left: 0;
+    right: auto;
+}
+
+.c-info-tip--bottom-left .c-info-tip__arrow {
+    left: 0;
+    margin-left: 0.25rem;
+    transform: translateY(50%);
+}
+
+.c-info-tip--right-middle .c-info-tip__inner {
+    left: 100%;
+    margin-left: var(--spacing-16);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.c-info-tip--left-middle .c-info-tip__inner {
+    margin-right: var(--spacing-16);
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.c-info-tip--left-middle .c-info-tip__arrow {
+    bottom: 50%;
+    right: 0;
+    transform: translate(50%, 50%);
+}
+
+.c-info-tip--right-middle .c-info-tip__arrow {
+    bottom: 50%;
+    left: 0;
+    transform: translate(-50%, 50%);
+}
+
+.c-info-tip--right-middle .c-info-tip__arrow::after {
+    left: auto;
+    right: 0;
+}
+
+.c-info-tip--left-middle .c-info-tip__arrow::after {
+    left: 0;
+}
+
+.c-info-tip[class*='bottom-'] .c-info-tip__inner {
+    margin-top: var(--spacing-16);
+    top: 100%;
+}
+
+.c-info-tip[class*='bottom-'] .c-info-tip__arrow {
+    bottom: 100%;
+}
+
+.c-info-tip[class*='bottom-'] .c-info-tip__arrow::before {
+    box-shadow: none;
+}
+
+.c-info-tip[class*='bottom-'] .c-info-tip__arrow::after {
+    bottom: -0.1875rem;
+}
+
+.c-info-tip[class*='top-'] .c-info-tip__inner {
+    bottom: 100%;
+    margin-bottom: var(--spacing-16);
+}
+
+.c-info-tip[class*='top-'] .c-info-tip__arrow {
+    top: 100%;
+}
+
+.c-info-tip[class*='top-'] .c-info-tip__arrow::after {
+    top: -0.1875rem;
+}
+
+/**
+ * Show tooltip on hover.
+ */
+
+.c-info-tip *:first-child:hover + .c-info-tip__inner {
+    animation: cmds-docs-slightfade 0.4s forwards;
+    animation-delay: 0.4s;
+    display: block;
+}
+
+/**
+ * Spacing between tooltip popup paragraphs.
+ */
+
+.c-info-tip__box p:not(:last-child) {
+    margin-bottom: var(--spacing-16);
+}

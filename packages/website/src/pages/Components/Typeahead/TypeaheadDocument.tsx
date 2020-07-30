@@ -1,0 +1,29 @@
+import React from 'react';
+import {ComponentDoc} from '../ComponentDoc';
+import {TypeaheadPreview} from './TypeaheadPreview';
+import {TypeaheadExamples} from './TypeaheadExamples';
+import {Guideline} from '../../../components/Guideline';
+
+const TypeaheadDocument = ({routeProps}: any) => {
+    return (
+        <div>
+            <ComponentDoc 
+routeProps={routeProps}
+                name="Typeahead" 
+                previewSlot={<TypeaheadPreview />} 
+                guideSlot={<Guideline title="Guidelines">
+                    <p>
+                        Typeahead allows a list of options to be filtered when the user begins entering text into an input. This can be used to filter and browse content on a page.</p>
+
+<p>This component is a basic wrapper around React select providing styling and saving configuration where applicable.</p>
+
+<p>For scenarios involving forms and submitting data, Select should be used instead.
+                    </p>
+                </Guideline>}
+                exampleSlot={<TypeaheadExamples />}
+            />
+        </div>
+    )
+}
+
+export {TypeaheadDocument};

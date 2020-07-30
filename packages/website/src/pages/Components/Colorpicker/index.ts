@@ -1,0 +1,1 @@
+export {ColorpickerDocument} from './ColorpickerDocument';

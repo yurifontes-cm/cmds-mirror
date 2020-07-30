@@ -1,0 +1,190 @@
+import React, {useState, useEffect} from 'react';
+import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
+import {Button} from '@cmds/button';
+import {Datepicker} from '@cmds/datepicker';
+import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {ExampleControls} from '../../../components/ExampleControls';
+import {ExampleRender} from '../../../components/ExampleRender';
+import {ExampleCode} from '../../../components/ExampleCode';
+import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+
+/**
+ * 1. The rules for controls, code generation also uses these to figure out what to do.
+ */
+const controls = [
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Label',
+                id: 'label',
+            },
+            {
+                name: 'Error state',
+                id: 'isDateError',
+            },
+            {
+                name: 'Ranged calendar',
+                id: 'isRanged',
+            },
+            {
+                name: 'Show clear button (not appearing if input field is empty)',
+                id: 'isClearable',
+            },
+            {
+                name: 'Disable dates (only for Start date)',
+                id: 'hasDisabledDates',
+            },
+        ],
+    },
+];
+
+/**
+ * 2. Conditional rules used only for code generation, choose what options cause what overrides.
+ */
+const conditionalProperties: ConditionalProperty[] = [];
+
+/**
+ * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
+ */
+const mappedOptions: {[key: string]: (state: any) => void} = {};
+
+const DatepickerExamples = () => {
+    const [exampleState, setExampleState] = useState<any>({
+        isDateError: false,
+        hasDisabledDates: false,
+        label: true,
+        isClearable: false,
+    });
+
+    useEffect(() => {
+        const queryProps = getPropsFromQueryString();
+        const allowedProps = controls.reduce((acc, curr) => {
+            if (curr.type === 'options') {
+                const propsSet = curr.values.map((value) => {
+                    return value.id;
+                });
+
+                return [...acc, ...propsSet];
+            }
+
+            const allowedProp = curr.id;
+
+            return [...acc, allowedProp];
+        }, []);
+
+        const queryState = allowedProps.reduce((acc, curr) => {
+            const propValue = queryProps[curr];
+            if (propValue === undefined) {
+                return {...acc};
+            }
+
+            return {
+                ...acc,
+                [curr]: propValue,
+            };
+        }, {});
+
+        setExampleState({
+            ...exampleState,
+            ...queryState,
+        });
+    }, []);
+
+    useEffect(() => {
+        setQueryFromState({
+            state: exampleState,
+            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+        });
+        // any time exampleState changes, change the url
+    }, [exampleState]);
+
+    const disabledDateProps = exampleState.hasDisabledDates
+        ? {
+              past: {year: '2018', month: '11', day: '15'},
+              future: {year: '2018', month: '12', day: '10'},
+          }
+        : {};
+
+    return (
+        <div>
+            <div className="cmds-docs-example-panel">
+                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
+                    <ExampleRender
+                        componentSlot={
+                            <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
+                                <Datepicker
+                                    isDateError={exampleState.isDateError}
+                                    date={{year: '2018', month: '11', day: '18'}}
+                                    disableDates={disabledDateProps}
+                                    isDateBlank={true}
+                                    hideLabel={!exampleState.label}
+                                    validateErrorMessage="Formatting error"
+                                    label="Start Date"
+                                    isClearable={exampleState.isClearable}
+                                    id="start-date-example"
+                                    onDateChange={() => {}}
+                                />
+                                {exampleState.isRanged ? (
+                                    <Datepicker
+                                        isDateError={false}
+                                        date={{year: '2018', month: '12', day: '11'}}
+                                        validateErrorMessage="Formatting error"
+                                        isClearable={exampleState.isClearable}
+                                        label="End Date"
+                                        id="end-date-example"
+                                        onDateChange={() => {}}
+                                    />
+                                ) : null}
+                            </div>
+                        }
+                    />
+                    <ExampleControls
+                        exampleState={exampleState}
+                        controls={controls}
+                        onChangeExampleState={(newState) => {
+                            setExampleState(newState);
+                        }}
+                    />
+                </div>
+            </div>
+            <ExampleCode
+                hiddenProps={['isRanged', 'hasDisabledDates', 'label']}
+                name="Datepicker"
+                exampleState={exampleState}
+                controls={controls}
+                conditionalProperties={conditionalProperties}
+                mappedOptions={mappedOptions}
+                wrappingCodePrefix={``}
+                wrappingCodeSuffix={
+                    exampleState.isRanged
+                        ? `
+<Datepicker
+    isDateError={false}
+    date={{year: '2018', month: '12', day: '11'}}
+    validateErrorMessage="Formatting error"
+    isClearable={${exampleState.isClearable}}
+    label="End Date"
+    id="end-date-example"
+    onDateChange={() => {}}
+/>`
+                        : ''
+                }
+                alwaysRenderProps={`
+    onClick={() => { console.log('do something')}}
+    ${
+        exampleState.hasDisabledDates
+            ? `disableDates={{
+        past: {year: '2018', month: '11', day: '15'},
+        future: {year: '2018', month: '12', day: '10'},
+    }}`
+            : ''
+    }`}
+            />
+        </div>
+    );
+};
+
+export {DatepickerExamples};

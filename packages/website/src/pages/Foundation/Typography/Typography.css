@@ -1,0 +1,49 @@
+
+.cmds-docs-font-family {
+    border: 1px solid var(--border-color-darker);
+    border-radius: 3px;
+    background: var(--color-panel);
+    padding: 2rem;
+    text-align: center;
+    width: 100%;
+}
+
+.cmds-docs-font-family__example {
+    color: var(--text-heavy-color);
+    font-size: 5rem;
+}
+
+.cmds-docs-fontfamily-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 1.5rem;
+    max-width: 736px;
+}
+
+.cmds-docs-typography-section {
+    border-top: 1px solid #E5E9EC;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    padding-top: 28px;
+    padding-bottom: 28px;
+}
+
+.cmds-docs-typography-section__size-value {
+    width: 400px;
+    padding-right: 3rem;
+}
+
+.cmds-docs-typography-section__example {
+    padding-left: 3rem;
+}
+
+.cmds-docs-typography-section__size-value-title {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.cmds-docs-typography-section__size__subtitle {
+    font-size: 14px;
+    margin-top: 8px;
+}

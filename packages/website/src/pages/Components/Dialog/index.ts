@@ -1,0 +1,1 @@
+export {DialogDocument} from './DialogDocument';

@@ -1,2 +1,0 @@
-export {Punctuation} from './Punctuation';
-

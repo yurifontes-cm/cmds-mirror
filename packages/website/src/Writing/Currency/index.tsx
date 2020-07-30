@@ -1,2 +1,0 @@
-export {Currency} from './Currency';
-

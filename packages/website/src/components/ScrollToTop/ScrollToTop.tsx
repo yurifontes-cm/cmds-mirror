@@ -1,13 +1,16 @@
-import {useEffect} from 'react';
-import {useLocation} from 'react-router-dom';
+import {useEffect} from "react";
+import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 
-export function ScrollToTop({target}) {
-    const {pathname} = useLocation();
+export function ScrollToTop() {
+  const {pathname} = useLocation();
 
-    const scrollTarget = target || window;
-    useEffect(() => {
-        scrollTarget.scrollTo(0, 0);
-    }, [pathname]);
+  useEffect(() => {
+    window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'smooth',
+    });
+  }, [pathname]);
 
-    return null;
+  return null;
 }

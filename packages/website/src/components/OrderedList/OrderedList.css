@@ -1,0 +1,13 @@
+.cmds-docs-ordered-list {
+    list-style-type: decimal;
+    padding-left: 20px;
+}
+
+.cmds-docs-ordered-list > li {
+    padding-left: var(--spacing-16);
+    position: relative;
+    font-size: var(--font-size-16);
+    margin-bottom: var(--spacing-12);
+    color: var(--text-light-color);
+    line-height: var(--line-height-paragraph);
+}

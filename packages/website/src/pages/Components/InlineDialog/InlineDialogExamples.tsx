@@ -1,0 +1,344 @@
+import React, {useState, useEffect} from 'react';
+import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
+import {InlineDialog} from '@cmds/inline-dialog';
+import {Button} from '@cmds/button';
+import {Spacing} from '@cmds/spacing';
+import {Choice} from '@cmds/choice';
+
+import {ExampleControls} from '../../../components/ExampleControls';
+import {ExampleRender} from '../../../components/ExampleRender';
+import {ExampleCode} from '../../../components/ExampleCode';
+import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+import {ViewportData} from '@cmds/inline-dialog/dist/InlineDialog';
+
+/**
+ * 1. The rules for controls, code generation also uses these to figure out what to do.
+ */
+const controls = [
+    {
+        name: 'Offsets',
+        id: 'offset',
+        type: 'union',
+        values: [
+            {
+                name: 'Top w/viewport detect',
+                id: 'top-viewport',
+            },
+
+            {
+                name: 'Top',
+                id: 'top',
+            },
+
+            {
+                name: 'Bottom',
+                id: 'bottom',
+            },
+
+            {
+                name: 'Left',
+                id: 'left',
+            },
+
+            {
+                name: 'Right',
+                id: 'right',
+            },
+        ],
+    },
+];
+
+/**
+ * 2. Conditional rules used only for code generation, choose what options cause what overrides.
+ */
+const conditionalProperties: ConditionalProperty[] = [];
+
+/**
+ * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
+ */
+const mappedOptions: {[key: string]: (state: any) => void} = {};
+
+const InlineDialogExamples = () => {
+    const [exampleState, setExampleState] = useState<any>({
+        offset: 'top-viewport',
+    });
+
+    useEffect(() => {
+        const queryProps = getPropsFromQueryString();
+        const allowedProps = controls.reduce((acc, curr) => {
+            if (curr.type === 'options') {
+                const propsSet = curr.values.map((value) => {
+                    return value.id;
+                });
+
+                return [...acc, ...propsSet];
+            }
+
+            const allowedProp = curr.id;
+
+            return [...acc, allowedProp];
+        }, []);
+
+        const queryState = allowedProps.reduce((acc, curr) => {
+            const propValue = queryProps[curr];
+            if (propValue === undefined) {
+                return {...acc};
+            }
+
+            return {
+                ...acc,
+                [curr]: propValue,
+            };
+        }, {});
+
+        setExampleState({
+            ...exampleState,
+            ...queryState,
+        });
+    }, []);
+
+    useEffect(() => {
+        setQueryFromState({
+            state: exampleState,
+            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+        });
+        // any time exampleState changes, change the url
+    }, [exampleState]);
+
+    const [isDialogOpen, setDialogOpen] = useState(true);
+
+    const [dialogOffset, setDialogOffset] = useState<{[key: string]: string}>({
+        top: '50px',
+        bottom: 'auto',
+    });
+
+    const {offset} = exampleState;
+
+    const baseOffset: {[key: string]: {[key: string]: string}} = {
+        'top-viewport': {
+            top: '50px',
+            bottom: 'auto',
+        },
+        top: {
+            top: '50px',
+            bottom: 'auto',
+        },
+        bottom: {
+            top: 'auto',
+            bottom: '60px',
+        },
+        left: {
+            left: '60px',
+            right: 'auto',
+        },
+        right: {
+            right: '60px',
+            left: 'auto',
+        },
+    };
+
+    useEffect(() => {
+        const offsetProps = baseOffset[exampleState.offset];
+
+        setDialogOffset(offsetProps);
+    }, [offset]);
+
+    const viewportCheck = (viewportData: ViewportData) => {
+        const {availableSpaceBottom} = viewportData;
+
+        if (availableSpaceBottom && availableSpaceBottom < 0 && offset === 'top-viewport') {
+            setDialogOffset({
+                bottom: '50px',
+                top: 'auto',
+            });
+
+            return;
+        }
+        setDialogOffset({
+            top: '50px',
+            bottom: 'auto',
+        });
+    };
+
+    const insertedCodeByOffset: {[key: string]: string} = {
+        'top-viewport': `
+        \n\tconst viewportCheck = (viewportData: ViewportData) => {
+        const {availableSpaceBottom} = viewportData;
+
+        if (availableSpaceBottom && availableSpaceBottom < 0 && offset === 'top-viewport') {
+            setDialogOffset({
+                bottom: '50px',
+                top: 'auto',
+            });
+
+            return;
+        }
+
+        setDialogOffset({
+            top: '50px',
+            bottom: 'auto',
+        });
+    }\n`,
+        default: '',
+    };
+
+    const topString: {[key: string]: string} = {
+        'top-viewport': `top: '50px',`,
+        top: `top: '50px',`,
+        default: `top: 'auto'`,
+    };
+
+    const bottomString: {[key: string]: string} = {
+        bottom: `bottom: '60px'`,
+        default: `bottom: 'auto'`,
+    };
+
+    const rightString: {[key: string]: string} = {
+        right: `right: '60px',`,
+        default: `right: 'auto'`,
+    };
+
+    const leftString: {[key: string]: string} = {
+        left: `left: '60px',`,
+        default: `left: 'auto'`,
+    };
+
+    const useStateDefaultString = `{
+        ${topString[offset] || topString.default}
+        ${bottomString[offset] || bottomString.default}
+        ${rightString[offset] || rightString.default}
+        ${leftString[offset] || leftString.default}
+    }}`;
+
+    return (
+        <div>
+            <div className="cmds-docs-example-panel">
+                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
+                    <ExampleRender
+                        componentSlot={
+                            <div style={{minHeight: '200px', paddingTop: '2rem'}}>
+                                <InlineDialog
+                                    autofocus={false}
+                                    onTriggerClick={(openState) => {
+                                        setDialogOpen(openState as any);
+                                    }}
+                                    onClose={() => {
+                                        setDialogOpen(false);
+                                    }}
+                                    onOpenViewportCheck={offset === 'top-viewport' ? viewportCheck : undefined}
+                                    isFocusTrapEnabled={false}
+                                    isDialogControlledOpen={isDialogOpen}
+                                    id="dialog-preview"
+                                    triggerButtonSlot={
+                                        <Button id="search-filter" appearance="secondary" onClick={() => {}}>
+                                            All types
+                                        </Button>
+                                    }
+                                    offset={dialogOffset}
+                                    contentSlot={
+                                        <Spacing inside="base">
+                                            <Choice
+                                                id="lists"
+                                                name="recipient-type"
+                                                onChange={() => {}}
+                                                type="checkbox"
+                                                label="Lists"
+                                            />
+                                            <Choice
+                                                id="segments"
+                                                name="recipient-type"
+                                                onChange={() => {}}
+                                                type="checkbox"
+                                                label="Segments"
+                                            />
+                                            <Choice
+                                                id="engagement-segments"
+                                                name="recipient-type"
+                                                onChange={() => {}}
+                                                type="checkbox"
+                                                label="Engagement segments"
+                                            />
+                                        </Spacing>
+                                    }
+                                />
+                            </div>
+                        }
+                    />
+                    <ExampleControls
+                        exampleState={exampleState}
+                        controls={controls}
+                        onChangeExampleState={(newState) => {
+                            setExampleState(newState);
+                        }}
+                    />
+                </div>
+            </div>
+            <ExampleCode
+                name="InlineDialog"
+                hiddenProps={['offset']}
+                exampleState={exampleState}
+                controls={controls}
+                conditionalProperties={conditionalProperties}
+                mappedOptions={mappedOptions}
+                overrideOutput={`const InlineDialogWrapper = () => {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    const [dialogOffset, setDialogOffset] = useState(${useStateDefaultString});${insertedCodeByOffset[offset] ||
+                    insertedCodeByOffset.default}
+
+    return (
+        <InlineDialog
+            onClose={() => {
+                setDialogOpen(false);
+            }}
+            onTriggerClick={(openState) => {
+                setDialogOpen(openState);
+            }}
+            triggerButtonSlot={
+                <Button
+                    id="search-filter"
+                    appearance="secondary"
+                    onClick={() => {console.log('button clicked')}} // your own function
+                >
+                    All types
+                </Button>
+            }
+            contentSlot={
+                <Spacing inside="base">
+                    <Choice
+                        id="lists"
+                        name="recipient-type"
+                        onChange={() => {onCheckboxChange()}} // your own function
+                        type="checkbox"
+                        label="Lists"
+                    />
+                    <Choice
+                        id="segments"
+                        name="recipient-type"
+                        onChange={() => {onCheckboxChange()}} // your own function
+                        type="checkbox"
+                        label="Segments"
+                    />
+                    <Choice
+                        id="engagement-segments"
+                        name="recipient-type"
+                        onChange={() => {onCheckboxChange()}} // your own function
+                        type="checkbox"
+                        label="Engagement segments"
+                    />
+              </Spacing>
+            }
+            offset={dialogOffset}
+            isDialogControlledOpen={isDialogOpen}${
+                exampleState.offset === 'top-viewport' ? `\n\t\t\tonOpenViewportCheck={viewportCheck}` : ''
+            }
+            id="dialog-examplepreview"
+        />
+    );
+}`}
+            />
+        </div>
+    );
+};
+
+export {InlineDialogExamples};

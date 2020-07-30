@@ -1,0 +1,12 @@
+.cmds-docs-layout-example__page-header {
+    position: relative;
+}
+
+.cmds-docs-layout-example__page-header-inner {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    height: 80px;
+    width: 100%; 
+    justify-content: space-between;
+}

@@ -1,0 +1,23 @@
+.cmds-docs-page-heading {
+    max-width: var(--column-max-width);
+    padding-top: 158px;
+}
+
+.cmds-docs-page-heading__title {
+    font-size: var(--heading-font-size-page);
+    letter-spacing: var(--letter-spacing-reduced);
+    line-height: var(--line-height-page-heading);
+    font-weight: var(--font-weight-heavy);
+    color: var(--text-heavy-color);
+}
+
+.cmds-docs-page-heading__introduction {
+    color: var(--text-light-color);
+    line-height: var(--line-height-paragraph);
+    margin: 0 0 var(--spacing-20);
+    font-size: var(--font-size-20);
+}
+
+.cmds-docs-page-heading__title + .cmds-docs-page-heading__introduction {
+    margin-top: var(--spacing-40);
+}

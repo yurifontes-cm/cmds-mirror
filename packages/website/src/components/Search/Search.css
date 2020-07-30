@@ -1,0 +1,25 @@
+
+.cmds-docs-search .cmds-input {
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px var(--border-color-darker);
+    color: var(--text-light-color);
+}
+
+.cmds-docs-search .cmds-input:focus {
+    box-shadow: inset 0 0 0 1px #509cf6;
+}
+
+.cmds-docs-search .cmds-input__icon {
+    color: var(--text-light-color);
+}
+
+.cmds-docs-search .cmds-label {
+    /* font-weight: 500; */
+    font-size: 16px;
+}
+
+.cmds-docs-search__button {
+    align-items: center;
+    color: var(--text-light-color);
+    display: flex;
+}

@@ -1,0 +1,1 @@
+export {InlineDialogDocument} from './InlineDialogDocument';

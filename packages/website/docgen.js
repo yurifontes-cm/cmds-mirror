@@ -191,6 +191,7 @@ const categories = docs.reduce((acc, curr) => {
 
 const navigationData = docs.filter(filterChildComponents).map((component) => {
     const {name, folderName} = component;
+
     return {
         name,
         folderName,
@@ -198,37 +199,37 @@ const navigationData = docs.filter(filterChildComponents).map((component) => {
 });
 
 fs.writeFileSync(
-    path.resolve('src', 'docsVariablesByName.js'),
+    path.resolve('src/data', 'docsVariablesByName.js'),
     `export const docsVariablesByName = ${JSON.stringify(docsVariablesByName)};`,
     'utf8'
 );
 
 fs.writeFileSync(
-    path.resolve('src', 'browseComponentsData.js'),
+    path.resolve('src/data', 'browseComponentsData.js'),
     `export const browseComponentsData = ${JSON.stringify(browseComponentsData)};`,
     'utf8'
 );
 
 fs.writeFileSync(
-    path.resolve('src', 'browseComponentsByCategory.js'),
+    path.resolve('src/data', 'browseComponentsByCategory.js'),
     `export const browseComponentsByCategory = ${JSON.stringify(browseComponentsByCategory)};`,
     'utf8'
 );
 
 fs.writeFileSync(
-    path.resolve('src', 'navigationData.js'),
+    path.resolve('src/data', 'navigationData.js'),
     `export const navigationData = ${JSON.stringify(navigationData)};`,
     'utf8'
 );
 
 fs.writeFileSync(
-    path.resolve('src', 'categories.js'),
+    path.resolve('src/data', 'categories.js'),
     `export const categories = ${JSON.stringify(categories)};`,
     'utf8'
 );
 
 fs.writeFileSync(
-    path.resolve('src', 'folderNameByCategory.js'),
+    path.resolve('src/data', 'folderNameByCategory.js'),
     `export const folderNameByCategory = ${JSON.stringify(folderNameByCategory)};`,
     'utf8'
 );
@@ -236,7 +237,7 @@ fs.writeFileSync(
 fs.writeFileSync(path.resolve('src', 'docs.js'), `export const docs = ${JSON.stringify(docs)};`, 'utf8');
 
 fs.writeFileSync(
-    path.resolve('src', 'docsByName.js'),
+    path.resolve('src/data', 'docsByName.js'),
     `export const docsByName = ${JSON.stringify(docsByName)};`,
     'utf8'
 );

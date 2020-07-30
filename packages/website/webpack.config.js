@@ -50,7 +50,7 @@ module.exports = function(env = 'dev') {
             },
         },
         devtool: ifProd ? 'none' : 'cheap-source-map',
-        entry: ifProd ? './src/index.tsx' : ['react-hot-loader/patch', './src/index.tsx'],
+        entry: ifProd ? './src/index.js' : ['react-hot-loader/patch', './src/index.js'],
         mode: ifProd ? 'production' : 'development',
         output: {
             chunkFilename: '[name].bundle.js',
@@ -171,6 +171,15 @@ module.exports = function(env = 'dev') {
                 {
                     loader: 'file-loader?limit=1024152', // 2MB file limit
                     test: /\.(gif|png|jpg)$/,
+                },
+                {
+                    loader: 'file-loader',
+                    options: {
+                        name: '[name].[ext]',
+                        // outputPath: '/',
+                        // publicPath: '/',
+                    },
+                    test: /\.(otf|ttf|eot|woff|woff2)$/,
                 },
                 {
                     test: /\.scss$/,

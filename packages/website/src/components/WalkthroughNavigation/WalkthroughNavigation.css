@@ -1,0 +1,9 @@
+.c-walkthrough__navigation-item {
+    font-size: var(--font-size-24);
+    
+}
+
+.c-walkthrough__navigation-item a {
+    /* text-decoration: none; */
+    /* color: #2a53c9; */
+}

@@ -1,0 +1,17 @@
+.cmds-docs-home {
+    min-height: 100vh;
+}
+
+.cmds-docs-home__title {
+    padding-top: 158px;
+    font-size: var(--heading-font-size-app-intro);
+    font-weight: var(--font-weight-medium);
+    max-width: var(--column-max-width);
+    line-height: 1.15;
+    letter-spacing: -1.35px;
+    color: var(--text-heavy-color);
+}
+
+.cmds-docs-home__title-highlight {
+    color: var(--text-light-color);
+}

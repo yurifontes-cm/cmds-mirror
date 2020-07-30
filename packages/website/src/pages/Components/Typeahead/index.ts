@@ -1,0 +1,1 @@
+export {TypeaheadDocument} from './TypeaheadDocument';

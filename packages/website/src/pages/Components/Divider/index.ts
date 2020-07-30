@@ -1,0 +1,1 @@
+export {DividerDocument} from './DividerDocument';

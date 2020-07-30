@@ -1,0 +1,96 @@
+
+
+.cmds-docs-component-category-table__heading {
+    font-weight: var(--font-weight-medium);
+    text-align: left;
+    font-size: var(--font-size-12);
+    color: var(--text-light-color);
+    padding-bottom: var(--spacing-16);
+    border-bottom: 1px solid var(--border-color-other);
+}
+
+.cmds-docs-component-category-table__heading:not(:first-child) {
+    padding-left: var(--spacing-16);
+}
+
+.cmds-docs-component-category-table__cell {
+    color: var(--text-heavy-color);
+    font-weight: var(--font-weight-light);
+    text-align: left;
+    padding-top: var(--spacing-12);
+    padding-bottom: var(--spacing-12);
+    font-size: var(--font-size-14);
+    border-bottom: 1px solid var(--border-color-other);
+}
+
+.cmds-docs-component-category-table__cell:not(:first-child) {
+    border-left: 1px solid var(--border-color-other);
+    padding-left: var(--spacing-16);
+}
+
+.cmds-docs-component-categories > .cmds-tabs > .cmds-tabs__panel {
+    padding-top: 0;
+    color: var(--text-heavy-color);
+}
+
+.cmds-docs-component-categories .cmds-tabs__tab-list {
+    border-bottom: 1px solid var(--border-color-other);
+}
+
+.cmds-docs-component-categories .cmds-tabs.cmds-tabs--appearance-dark {
+    color: var(--text-heavy-color);
+}
+
+.cmds-docs-example-panel {
+    background: rgb(255, 255, 255) none repeat scroll 0% 0%;
+    border: 1px solid var(--border-color-other);
+    border-bottom: 0;
+    position: relative;
+    width: 100%;
+}
+
+.cmds-docs-properties-highlight {
+    color: mediumvioletred;
+    margin-left: var(--spacing-16);
+    box-shadow: 0 1px 0 0 mediumvioletred;
+}
+
+.cmds-docs-properties-list__item {
+    padding-left: var(--spacing-12);
+    position: relative;
+}
+
+.cmds-docs-properties-list__item::before {
+    content: "•";
+    font-size: var(--list-item-style-size);
+    left: 0;
+    position: absolute;
+    top: -5px;
+}
+
+* + .cmds-docs-properties-list,
+.cmds-docs-properties-list + * {
+    margin-top: var(--spacing-4);
+}
+
+.cmds-docs-properties-heading-size-base {
+    color: var(--text-heavy-color);
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-light);
+    margin-top: var(--spacing-32);
+}
+
+/**
+ * CMDS Override
+ */
+
+.cmds-docs-component-categories .cmds-tabs__input:focus+.cmds-tabs__label {
+    box-shadow: none !important;
+    user-select: none;
+}
+
+.cmds-docs-component-categories > .cmds-tabs .cmds-tabs__tab.is-active .cmds-tabs__title {
+    box-shadow: none !important;
+    font-weight: 500 !important;
+    user-select: none;
+}

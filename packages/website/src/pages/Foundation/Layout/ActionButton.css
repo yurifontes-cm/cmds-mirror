@@ -1,0 +1,13 @@
+.cmds-docs-action-button {
+    background: var(--panel-color);
+    padding: 0.5rem;
+    font-size: 14px;
+    color: var(--text-heavy-color);
+    text-align: center;
+    display: flex;
+    transition: background 0.25s ease;
+}
+
+.cmds-docs-action-button:hover {
+    background-color: var(--color-link-hover-background);
+}

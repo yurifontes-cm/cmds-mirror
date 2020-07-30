@@ -1,0 +1,188 @@
+import React, {useContext} from 'react';
+import {useTransition, animated} from 'react-spring';
+import {navigationData} from './data/navigationData';
+import {docsByName} from './data/docsByName';
+import './fonts/Graphik-Black.ttf';
+import './fonts/Graphik-Medium.ttf';
+import './fonts/Graphik-Semibold.ttf';
+import './fonts/Graphik-Regular.otf';
+import './fonts/Graphik-Bold.ttf';
+
+import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
+
+import '@cmds/css-global/dist/cmds.css';
+import '@cmds/icon/dist/component.css';
+import '@cmds/button/dist/component.css';
+import '@cmds/spinner/dist/component.css';
+import '@cmds/lozenge/dist/component.css';
+import '@cmds/spacing/dist/component.css';
+import '@cmds/input/dist/component.css';
+import '@cmds/choice/dist/component.css';
+import '@cmds/activity-gauge/dist/component.css';
+import '@cmds/banner/dist/component.css';
+import '@cmds/bar-chart/dist/component.css';
+import '@cmds/box/dist/component.css';
+import '@cmds/calendar/dist/component.css';
+import '@cmds/card/dist/component.css';
+import '@cmds/toggle/dist/component.css';
+import '@cmds/status-bar/dist/component.css';
+import '@cmds/textarea/dist/component.css';
+import '@cmds/chart-legend/dist/component.css';
+import '@cmds/cm-header/dist/component.css';
+import '@cmds/codeblock/dist/component.css';
+import '@cmds/colorpicker/dist/component.css';
+import '@cmds/datepicker/dist/component.css';
+import '@cmds/dialog/dist/component.css';
+import '@cmds/divider/dist/component.css';
+import '@cmds/edit-inline/dist/component.css';
+import '@cmds/form-label/dist/component.css';
+import '@cmds/close-button/dist/component.css';
+import '@cmds/inline-dialog/dist/component.css';
+import '@cmds/overflow-menu/dist/component.css';
+import '@cmds/progress/dist/component.css';
+import '@cmds/select/dist/component.css';
+import '@cmds/skeleton-loader/dist/component.css';
+import '@cmds/tooltip/dist/component.css';
+import '@cmds/toast/dist/component.css';
+import '@cmds/table/dist/component.css';
+import '@cmds/tabs/dist/component.css';
+import '@cmds/status-badge/dist/component.css';
+import '@cmds/form-hint/dist/component.css';
+import '@cmds/statistic/dist/component.css';
+import '@cmds/steps/dist/component.css';
+import '@cmds/modal/dist/component.css';
+import '@cmds/typeahead/dist/component.css';
+
+import './App.css';
+
+import {ScrollToTop} from './components/ScrollToTop';
+import {LoadingComponent} from './pages/Components';
+
+import {Navigation} from './pages/Navigation';
+
+import {Home} from './pages/Home';
+import {Stage} from './components/Stage';
+
+import {
+    ComponentStatus,
+    GetStarted,
+    Browse,
+    SetupFrontend,
+    LocalProxy,
+    CreateMonolithApp,
+    HooksInPractice,
+} from './pages/Overview';
+import {Color, Typography, CSSLibrary, Layout, Variables} from './pages/Foundation';
+
+import {
+    VoiceAndTone,
+    AcronymsInitialisms,
+    AddressingUsers,
+    BrandsCompaniesProducts,
+    Capitalization,
+    Currency,
+    DatesAndTimes,
+    Errors,
+    FileExtensions,
+    Lists,
+    LogInSignUp,
+    Numbers,
+    Punctuation,
+    UIElements,
+    Validation,
+    WordList,
+    AvoidList,
+} from './pages/Writing';
+
+function Transitions() {
+    const location = useLocation();
+
+    const transitions = useTransition(location, (locationItem) => locationItem.pathname, {
+        from: {opacity: '0', position: 'absolute', height: '100%', width: '100%'},
+        enter: {opacity: '1'},
+        leave: {opacity: '0'},
+    });
+
+    return transitions.map(({item, props, key}) => (
+        <animated.div style={{...props}} key={key}>
+            <Stage>
+                <Switch location={item}>
+                    {/* Home */}
+                    <Route exact={true} path="/" render={() => <Home />} />
+
+                    {/* Overview */}
+                    <Route exact={true} path="/overview/status" render={() => <ComponentStatus />} />
+                    <Route exact={true} path="/overview/browse" render={() => <Browse />} />
+
+                    <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
+                    <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} />
+                    <Route exact={true} path="/overview/local-proxy" render={() => <LocalProxy />} />
+                    <Route exact={true} path="/overview/create-monolith-app" render={() => <CreateMonolithApp />} />
+                    <Route exact={true} path="/overview/hooks-in-practice" render={() => <HooksInPractice />} />
+
+                    {/* Foundation */}
+                    <Route exact={true} path="/foundation/color" render={() => <Color />} />
+                    <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
+                    <Route exact={true} path="/foundation/layout" render={() => <Layout />} />
+                    <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
+                    <Route exact={true} path="/foundation/css-library" render={() => <CSSLibrary />} />
+
+                    {/* Writing */}
+                    <Route exact={true} path="/writing/voice-and-tone" render={() => <VoiceAndTone />} />
+                    <Route exact={true} path="/writing/acronyms-initialisms" render={() => <AcronymsInitialisms />} />
+                    <Route exact={true} path="/writing/addressing-users" render={() => <AddressingUsers />} />
+                    <Route
+                        exact={true}
+                        path="/writing/brands-companies-products"
+                        render={() => <BrandsCompaniesProducts />}
+                    />
+                    <Route exact={true} path="/writing/capitalization" render={() => <Capitalization />} />
+                    <Route exact={true} path="/writing/currency" render={() => <Currency />} />
+                    <Route exact={true} path="/writing/dates-and-times" render={() => <DatesAndTimes />} />
+                    <Route exact={true} path="/writing/errors" render={() => <Errors />} />
+                    <Route exact={true} path="/writing/file-extensions" render={() => <FileExtensions />} />
+                    <Route exact={true} path="/writing/lists" render={() => <Lists />} />
+                    <Route exact={true} path="/writing/log-in-sign-up" render={() => <LogInSignUp />} />
+                    <Route exact={true} path="/writing/numbers" render={() => <Numbers />} />
+                    <Route exact={true} path="/writing/punctuation" render={() => <Punctuation />} />
+                    <Route exact={true} path="/writing/ui-elements" render={() => <UIElements />} />
+                    <Route exact={true} path="/writing/validation" render={() => <Validation />} />
+                    <Route exact={true} path="/writing/word-list" render={() => <WordList />} />
+                    <Route exact={true} path="/writing/avoid-list" render={() => <AvoidList />} />
+
+                    {navigationData
+                        .filter((el) => {
+                            return el.name !== 'CardLayout';
+                        })
+                        .map((x, index) => {
+                            return (
+                                <Route
+                                    exact={true}
+                                    key={`route-${index}`}
+                                    path={`/components/${x.folderName}/:topic?`}
+                                    render={(routeProps) => (
+                                        <LoadingComponent routeProps={routeProps} name={x.name} key={x.folderName} />
+                                    )}
+                                />
+                            );
+                        })}
+                </Switch>
+            </Stage>
+        </animated.div>
+    ));
+}
+
+function App() {
+    return (
+        <Router>
+            <ScrollToTop />
+            <div className="cmds-docs">
+                <Navigation />
+
+                <Transitions />
+            </div>
+        </Router>
+    );
+}
+
+export default App;

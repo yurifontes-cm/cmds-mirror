@@ -1,0 +1,19 @@
+
+.cmds-docs-icon-preview {
+    display: grid;
+    grid-gap: 3rem;
+    grid-template-columns: 1fr 1fr 1fr 1fr; 
+    text-align: center;
+    color: var(--text-heavy-color);
+    padding: 1.5rem;
+    
+}
+
+.cmds-docs-icon-preview__icon {
+    font-size: 12px;
+    
+}
+
+.cmds-docs-icon-preview__icon > p {
+    margin-top: 4px;
+}

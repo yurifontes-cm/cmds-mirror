@@ -1,0 +1,36 @@
+.c-component-status {
+    display: inline-block;
+    position: relative;
+    text-transform: capitalize;
+}
+
+.c-component-status::before {
+    border-radius: 50%;
+    content: '';
+    display: inline-block;
+    height: 0.75rem;
+    margin-right: 0.5rem;
+    width: 0.75rem;
+}
+
+.c-component-status::after {
+    border-bottom: 1px dotted var(--color-link);
+    bottom: 4px;
+    content: '';
+    height: 1px;
+    left: 20px;
+    position: absolute;
+    width: calc(100% - 20px);
+}
+
+.c-component-status.c-component-status--stable::before {
+    background-color: #5abe36;
+}
+
+.c-component-status.c-component-status--deprecated::before {
+    background-color: #ea6242;
+}
+
+.c-component-status.c-component-status--experimental::before {
+    background-color: #d585e6;
+}

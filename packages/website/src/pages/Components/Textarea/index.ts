@@ -1,0 +1,1 @@
+export {TextareaDocument} from './TextareaDocument';

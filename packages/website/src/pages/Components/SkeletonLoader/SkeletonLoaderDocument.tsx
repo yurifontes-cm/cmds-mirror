@@ -1,0 +1,26 @@
+import React from 'react';
+import {ComponentDoc} from '../ComponentDoc';
+import {SkeletonLoaderPreview} from './SkeletonLoaderPreview';
+import {SkeletonLoaderExamples} from './SkeletonLoaderExamples';
+import {Guideline} from '../../../components/Guideline';
+
+const SkeletonLoaderDocument = ({routeProps}: any) => {
+    return (
+        <div>
+            <ComponentDoc 
+routeProps={routeProps}
+                name="SkeletonLoader" 
+                previewSlot={<SkeletonLoaderPreview />} 
+                guideSlot={<Guideline title="Guidelines"><p>
+                    The SkeletonLoader component as the loading state of text-based UI. As it is a placeholder and will only be seen for a very brief period of time, it should have enough rows to roughly represent the loaded UI, but it does not need to have each row exactly the same widths as the UI that will load in its place.
+
+</p><p>For full-page loading states, use Spinner instead.</p>
+
+<p>For displaying progress of an action or flow, use Progress instead.</p></Guideline>}
+                exampleSlot={<SkeletonLoaderExamples />}
+            />
+        </div>
+    )
+}
+
+export {SkeletonLoaderDocument};

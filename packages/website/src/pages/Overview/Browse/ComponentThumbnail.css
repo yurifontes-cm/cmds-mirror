@@ -1,0 +1,82 @@
+
+.cmds-docs-component-thumbnail {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    display: flex;
+    text-decoration: none;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    overflow: hidden;
+    background: var(--panel-color);
+    box-shadow: none !important;
+    line-height: 1.5;
+    filter: grayscale(1);
+    /* border: 1px solid rgba(0, 0, 0, 0.1); */
+    /* background: #fff; */
+    transition: background 0.3s linear, filter 0.3s linear;
+}
+
+.cmds-docs-component-thumbnail:hover,
+.cmds-docs-component-thumbnail:focus {
+    filter: grayscale(0);
+    background: var(--panel-color);
+    box-shadow: none;
+    /* background: #f5f5fb; */
+}
+
+.cmds-docs-component-thumbnail:active {
+    background: var(--panel-color);
+    box-shadow: none;
+    /* background: #d2d2d2; */
+}
+.cmds-docs-component-thumbnail__frame {
+    color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    width: 100%;
+    padding: 16px;
+    z-index: var(--layer-component-thumbnail);
+    transition: transform 0.3s ease;
+    /* transform: scale(0.8); */
+}
+
+.cmds-docs-component-thumbnail:hover .cmds-docs-component-thumbnail__frame {
+    transform: scale(1);
+}
+
+.cmds-docs-component-thumbnail .cmds-button:disabled {
+    box-shadow: initial;
+    color: currentColor;
+}
+
+.cmds-docs-component-thumbnail .cmds-button:not(.cmds-overflow-menu__trigger.is-active):disabled {
+    background: initial;
+}
+
+.cmds-docs-component-thumbnail .cmds-spinner__indicator {
+    animation: none;
+    transform: rotate(180deg);
+}
+
+.c-component-thumbnail .cmds-skeleton-loader__row-item::after {
+    animation: none;
+}
+
+.c-component-thumbnail .cmds-modal {
+    position: absolute;
+    overflow-y: initial;
+    bottom: initial;
+    right: initial;
+}
+
+.c-component-thumbnail .cmds-modal__inner {
+    left: 40%;
+    top: -90px;
+}
+
+.c-component-thumbnail .colorpicker__preview-text {
+    /* background: #fff; */
+}

@@ -1,0 +1,25 @@
+import React from 'react';
+import {ComponentDoc} from '../ComponentDoc';
+import {StatusBarPreview} from './StatusBarPreview';
+import {StatusBarExamples} from './StatusBarExamples';
+import {Guideline} from '../../../components/Guideline';
+
+const StatusBarDocument = ({routeProps}: any) => {
+    return (
+        <div>
+            <ComponentDoc 
+routeProps={routeProps}
+                name="StatusBar" 
+                previewSlot={<StatusBarPreview />} 
+                guideSlot={<Guideline title="Guidelines">
+                    <p>
+                        The StatusBar is used as an indicator of strength and is typically used with an Input or Typeahead.
+                    </p>
+                </Guideline>}
+                exampleSlot={<StatusBarExamples />}
+            />
+        </div>
+    )
+}
+
+export {StatusBarDocument};

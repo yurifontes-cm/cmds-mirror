@@ -1,0 +1,19 @@
+
+.c-variables-table-swatch {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    display: block;
+    height: 1.75rem;
+    vertical-align: middle;
+    width: 1.75rem;
+}
+
+.c-variables-table-button {
+    text-align: left;
+}
+
+.c-variables-table-description {
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-light);
+    padding-top: var(--spacing-8);
+}

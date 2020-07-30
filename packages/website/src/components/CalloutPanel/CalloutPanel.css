@@ -1,0 +1,15 @@
+
+
+.cmds-docs-callout-panel {
+    background: var(--panel-color);
+    padding: var(--spacing-40);
+    border: 1px solid var(--border-color);
+}
+
+/* Heading is separate */
+.cmds-docs-callout-panel__heading {
+    padding-bottom: var(--spacing-32);
+    font-size: var(--font-size-24);
+    color: var(--text-dark-color);
+    font-weight: var(--font-weight-medium);
+}

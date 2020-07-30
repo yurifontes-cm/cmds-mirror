@@ -1,0 +1,51 @@
+
+
+.cmds-docs-guideline {
+    max-width: 736px;
+}
+
+.cmds-docs-guideline h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #253642;
+    font-weight: 500;
+}
+
+.cmds-docs-guideline p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #556575
+}
+
+.cmds-docs-guideline > p + p {
+    margin-top: 20px;
+}
+
+.cmds-docs-guideline ul {
+    margin-top: 12px;
+}
+
+.cmds-docs-guideline p + ul {
+    margin-top: 18px;
+}
+
+.cmds-docs-guideline ul li {
+    padding-left: var(--spacing-16);
+    position: relative;
+    font-size: var(--font-size-16);
+    color: var(--text-light-color);
+    line-height: var(--line-height-paragraph);
+}
+
+.cmds-docs-guideline ul li:before {
+    content: "•";
+    font-size: 17px;
+    left: 0;
+    position: absolute;
+    top: -1px;
+}
+
+.cmds-docs-guideline ul > li + li {
+    margin-top: 8px;
+    
+}

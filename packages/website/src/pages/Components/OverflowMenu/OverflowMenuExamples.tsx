@@ -1,0 +1,242 @@
+import React, {useState, useEffect} from 'react';
+import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
+import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
+import {Button} from '@cmds/button';
+import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {ExampleControls} from '../../../components/ExampleControls';
+import {ExampleRender} from '../../../components/ExampleRender';
+import {ExampleCode} from '../../../components/ExampleCode';
+import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+
+/**
+ * 1. The rules for controls, code generation also uses these to figure out what to do.
+ */
+const controls = [
+    {
+        name: 'Menu position',
+        id: 'position',
+        type: 'union',
+        values: [
+            {
+                name: 'Bottom center',
+                id: 'bottom-center',
+            },
+            {
+                name: 'Bottom left (default)',
+                id: 'bottom-left',
+            },
+            {
+                name: 'Bottom right',
+                id: 'bottom-right',
+            },
+            {
+                name: 'Middle left',
+                id: 'right-middle',
+            },
+            {
+                name: 'Middle right',
+                id: 'left-middle',
+            },
+            {
+                name: 'Top center',
+                id: 'top-center',
+            },
+            {
+                name: 'Top right',
+                id: 'top-right',
+            },
+        ],
+    },
+
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Menu remains open',
+                id: 'isActive',
+            },
+            {
+                name: 'Divider after a menu item',
+                id: 'hasDivider',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isLinkNewWindow === true;
+                },
+            },
+            {
+                name: 'With links opening new window',
+                id: 'isLinkNewWindow',
+                disableRule: (exampleState: any) => {
+                    return exampleState.hasDivider === true;
+                },
+            },
+        ],
+    },
+];
+
+/**
+ * 2. Conditional rules used only for code generation, choose what options cause what overrides.
+ */
+const conditionalProperties: ConditionalProperty[] = [];
+
+/**
+ * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
+ */
+const mappedOptions: {[key: string]: (state: any) => void} = {};
+
+const OverflowMenuExamples = () => {
+    const [exampleState, setExampleState] = useState<any>({
+        position: 'bottom-left',
+        isActive: true,
+    });
+
+    useEffect(() => {
+        const queryProps = getPropsFromQueryString();
+        const allowedProps = controls.reduce((acc, curr) => {
+            if (curr.type === 'options') {
+                const propsSet = curr.values.map((value) => {
+                    return value.id;
+                });
+
+                return [...acc, ...propsSet];
+            }
+
+            const allowedProp = curr.id;
+
+            return [...acc, allowedProp];
+        }, []);
+
+        const queryState = allowedProps.reduce((acc, curr) => {
+            const propValue = queryProps[curr];
+            if (propValue === undefined) {
+                return {...acc};
+            }
+
+            return {
+                ...acc,
+                [curr]: propValue,
+            };
+        }, {});
+
+        setExampleState({
+            ...exampleState,
+            ...queryState,
+        });
+    }, []);
+
+    useEffect(() => {
+        setQueryFromState({
+            state: exampleState,
+            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+        });
+        // any time exampleState changes, change the url
+    }, [exampleState]);
+
+    return (
+        <div>
+            <div className="cmds-docs-example-panel">
+                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
+                    <ExampleRender
+                        componentSlot={
+                            <OverflowMenu
+                                id="example-overflow-menu"
+                                {...{
+                                    isActive: exampleState.isActive,
+                                    position: exampleState.position,
+                                }}>
+                                {exampleState.isLinkNewWindow ? (
+                                    <React.Fragment>
+                                        <OverflowMenuItem
+                                            id="example-item-1"
+                                            href="https://campaignmonitor.com/"
+                                            isLinkNewWindow={true}>
+                                            Campaign Monitor
+                                        </OverflowMenuItem>
+                                        <OverflowMenuItem
+                                            id="example-item-2"
+                                            href="https://cmds.campmon.com/"
+                                            isLinkNewWindow={true}>
+                                            CMDS docs
+                                        </OverflowMenuItem>
+                                    </React.Fragment>
+                                ) : (
+                                    <React.Fragment>
+                                        <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
+                                            Duplicate
+                                        </OverflowMenuItem>
+                                        <OverflowMenuItem
+                                            id="example-item-2"
+                                            hasDivider={exampleState.hasDivider}
+                                            onClick={() => console.log('Run a design and spam test')}>
+                                            Run a design and spam test
+                                        </OverflowMenuItem>
+                                        <OverflowMenuItem
+                                            id="example-item-3"
+                                            isDestructiveAction={true}
+                                            onClick={() => console.log('Delete!')}>
+                                            Delete
+                                        </OverflowMenuItem>
+                                    </React.Fragment>
+                                )}
+                            </OverflowMenu>
+                        }
+                    />
+                    <ExampleControls
+                        exampleState={exampleState}
+                        controls={controls}
+                        onChangeExampleState={(newState) => {
+                            setExampleState(newState);
+                        }}
+                    />
+                </div>
+            </div>
+            <ExampleCode
+                hiddenProps={['isLinkNewWindow', 'hasDivider']}
+                name="OverflowMenu"
+                exampleState={exampleState}
+                controls={controls}
+                conditionalProperties={conditionalProperties}
+                mappedOptions={mappedOptions}
+                customChildProps={`${
+                    exampleState.isLinkNewWindow
+                        ? `<OverflowMenuItem
+        id="example-item-1"
+        href="https://campaignmonitor.com/"
+        isLinkNewWindow={true}
+    >
+        Campaign Monitor
+    </OverflowMenuItem>
+    <OverflowMenuItem
+        id="example-item-2"
+        href="https://cmds.campmon.com/"
+        isLinkNewWindow={true}
+    >
+        CMDS docs
+    </OverflowMenuItem>`
+                        : `<OverflowMenuItem
+        id="example-item-1"
+        onClick={() => console.log('Duplicate')}
+    >
+        Duplicate
+    </OverflowMenuItem>
+    <OverflowMenuItem
+        id="example-item-2" ${exampleState.hasDivider ? `\n\t\thasDivider={true}` : ''}
+        onClick={() => console.log('Run a design and spam test')}
+    >
+        Run a design and spam test
+    </OverflowMenuItem>
+    <OverflowMenuItem
+        id="example-item-3"
+        isDestructiveAction={true}
+        onClick={() => console.log('Delete!')}
+    >
+        Delete
+    </OverflowMenuItem>`
+                }`}
+            />
+        </div>
+    );
+};
+
+export {OverflowMenuExamples};

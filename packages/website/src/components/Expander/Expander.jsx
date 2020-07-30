@@ -1,0 +1,51 @@
+import React, {useState, usEffect, useEffect} from 'react';
+import {useSpring, animated} from 'react-spring';
+import {useMeasure} from './helpers';
+import {Spacing} from '@cmds/spacing';
+import {usePrevious} from '@cm-utils/use-previous';
+import './Expander.css';
+
+
+// check previous
+const Expander = ({children, triggerSlot , isActive = false}) => {
+
+    const [isOpen, setOpen] = useState(false);
+
+    const previousOpen = usePrevious(isOpen);
+
+    useEffect(() => {
+
+        if (previousOpen !== true) {
+            setOpen(isActive);
+        }
+        
+    }, [isActive]);
+    
+    // @ts-ignore
+    const [bind, {height: viewHeight}] = useMeasure();
+
+    // @ts-ignore
+    const {height, opacity, transform} = useSpring({
+        from: {height: 0, opacity: 0, display: 'none', pointerEvents: 'none'},
+        to: {
+            height: isOpen ? viewHeight : 0,
+            opacity: isOpen ? 1 : 0,
+            display: 'block',
+        },
+    });
+
+    return (
+        <div className="c-expander">
+            {React.cloneElement(triggerSlot, {
+                onClick: () => {
+                    setOpen(!isOpen);
+                }
+            })}
+            <animated.div style={{opacity, height: isOpen && previousOpen === isOpen ? 'auto' : height}}>
+                <animated.div style={{transform}} {...bind} children={children} />
+            </animated.div>
+        </div>
+    );
+};
+
+export {Expander};

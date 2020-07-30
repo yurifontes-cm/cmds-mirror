@@ -1,0 +1,166 @@
+import React, {useState, useEffect} from 'react';
+import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
+import {Lozenge} from '@cmds/lozenge';
+import {ExampleControls} from '../../../components/ExampleControls';
+import {ExampleRender} from '../../../components/ExampleRender';
+import {ExampleCode} from '../../../components/ExampleCode';
+import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+
+/**
+ * 1. The rules for controls, code generation also uses these to figure out what to do.
+ */
+const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Light',
+                id: 'light',
+                default: true,
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'Attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Uppercase (default)',
+                id: 'isUppercase',
+            },
+        ],
+    },
+];
+
+const conditionalProperties: ConditionalProperty[] = [
+    {
+        prop: 'appearance',
+        value: 'light',
+        override: {
+            children: 'Developer',
+        },
+    },
+    {
+        prop: 'appearance',
+        value: 'dark',
+        override: {
+            children: 'New tier',
+        },
+    },
+    {
+        prop: 'isUppercase',
+        value: true,
+        override: {
+            isUppercase: null,
+        },
+    },
+];
+
+const mappedOptions: {[key: string]: (state: any) => void} = {};
+
+const LozengeExamples = () => {
+    const [exampleState, setExampleState] = useState<any>({
+        appearance: 'light',
+        isUppercase: true,
+    });
+
+    useEffect(() => {
+        const queryProps = getPropsFromQueryString();
+        const allowedProps = controls.reduce((acc, curr) => {
+            if (curr.type === 'options') {
+                const propsSet = curr.values.map((value) => {
+                    return value.id;
+                });
+
+                return [...acc, ...propsSet];
+            }
+
+            const allowedProp = curr.id;
+
+            return [...acc, allowedProp];
+        }, []);
+
+        const queryState = allowedProps.reduce((acc, curr) => {
+            const propValue = queryProps[curr];
+
+            if (propValue === undefined) {
+                return {...acc};
+            }
+
+            return {
+                ...acc,
+                [curr]: propValue,
+            };
+        }, {});
+
+        setExampleState({
+            ...exampleState,
+            ...queryState,
+        });
+    }, []);
+
+    useEffect(() => {
+        setQueryFromState({
+            state: exampleState,
+            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+        });
+        // any time exampleState changes, change the url
+    }, [exampleState]);
+
+    const lozengeText = (appearance: string) => {
+        let lozengeText = '';
+
+        switch (appearance) {
+            case 'dark':
+                lozengeText = 'New tier';
+                break;
+            default:
+                lozengeText = 'Developer';
+        }
+
+        return lozengeText;
+    };
+
+    return (
+        <div>
+            <div className="cmds-docs-example-panel">
+                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
+                    <ExampleRender
+                        componentSlot={
+                            <Lozenge
+                                {...{
+                                    isUppercase: exampleState.isUppercase,
+                                    ...exampleState,
+                                }}>
+                                {lozengeText(exampleState.appearance)}
+                            </Lozenge>
+                        }
+                    />
+                    <ExampleControls
+                        exampleState={exampleState}
+                        controls={controls}
+                        onChangeExampleState={(newState) => {
+                            setExampleState(newState);
+                        }}
+                    />
+                </div>
+            </div>
+            <ExampleCode
+                name="Lozenge"
+                exampleState={exampleState}
+                controls={controls}
+                conditionalProperties={conditionalProperties}
+                mappedOptions={mappedOptions}
+            />
+        </div>
+    );
+};
+
+export {LozengeExamples};

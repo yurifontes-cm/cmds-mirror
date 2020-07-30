@@ -1,1 +1,0 @@
-export {SearchVariables} from './SearchVariables';
