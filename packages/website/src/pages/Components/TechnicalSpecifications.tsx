@@ -175,7 +175,7 @@ ${dependencyString}`;
                             }}>
                             <p>Version {version}</p>
                             <a
-                                style={{boxShadow: 'none'}}
+                                style={{boxShadow: 'none', display: 'inline-flex'}}
                                 href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>
                                 <GithubIcon />
                             </a>

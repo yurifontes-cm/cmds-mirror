@@ -20,7 +20,6 @@ interface Props {
     closeButton: boolean;
     footerText?: string;
     heading?: string;
-    height?: number;
     id?: string;
     isContentCenter?: boolean;
     isDismissibleOutside?: boolean;
@@ -46,7 +45,7 @@ class Modal extends PureComponent<Props> {
         appearance: PropTypes.oneOf(['modal', 'takeover', 'structured']),
         /* Allows us to override the autofocus behaviour, you can not turn on for scrollableContent */
         autoFocusLock: PropTypes.bool,
-        /** Child elements. */
+        /** Contents of the Modal. */
         children: PropTypes.node.isRequired,
         /** Turns on/off close button */
         closeButton: PropTypes.bool,
@@ -60,6 +59,10 @@ class Modal extends PureComponent<Props> {
         isContentCenter: PropTypes.bool,
         /** Allows the Modal to be dismissed by clicking the area outside of it. */
         isDismissibleOutside: PropTypes.bool,
+        /**
+         * Signals if the focus lock is disabled.
+         */
+        isFocusLockDisabled: PropTypes.bool,
         /** Enables `body` content scrollable  */
         isHtmlBodyScrollable: PropTypes.bool,
         /** Enables maximum height for modal content in `structured` modals. */

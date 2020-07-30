@@ -28,7 +28,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
 
     static propTypes = {
         /**
-         * Child elements. Text is preformatted, so does not need any HTML to add line breaks or spacing.
+         * Contents of the Codeblock. Text is preformatted, so does not need any HTML to add line breaks or spacing.
          */
         children: PropTypes.node.isRequired,
         /**

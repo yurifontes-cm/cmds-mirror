@@ -65,7 +65,7 @@ class Tr extends PureComponent<TrProps> {
             isDestructiveAction: PropTypes.bool,
         }),
         /**
-         * Child elements.
+         * Contents of the table row. Should be the `th` or `td` elements or `Th` or `Td` components.
          */
         children: PropTypes.node.isRequired,
         /**

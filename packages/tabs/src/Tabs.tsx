@@ -24,11 +24,11 @@ class Tabs extends PureComponent<Props, State> {
          */
         activeTab: PropTypes.number,
         /**
-         * Allows for different themes.
+         * Adds visual styling to the component.
          */
         appearance: PropTypes.oneOf(['bright', 'dark']),
         /**
-         * Child elements. Must be `<Tab>` component.
+         * Conents of the Tabs. Must be the `Tab` component.
          */
         children: PropTypes.node.isRequired,
         /**
@@ -40,7 +40,7 @@ class Tabs extends PureComponent<Props, State> {
          */
         label: PropTypes.string.isRequired,
         /**
-         * Function that is called when a Tab is selected.
+         * A function that is called when a Tab is selected.
          */
         onSelect: PropTypes.func,
         /**

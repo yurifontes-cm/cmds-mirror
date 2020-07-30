@@ -26,9 +26,17 @@ interface Props {
 class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
     static propTypes = {
         /**
+         * Contents of the Select. Must be `option` elements.
+         */
+        children: PropTypes.node,
+        /**
          * Allows you to add a component or element that appears to the right of the Select.
          */
         connectRight: PropTypes.node,
+        /**
+         * Specifies the default selected value of the component.
+         */
+        defaultValue: PropTypes.string,
         /**
          * Allows you to add descriptive text below the Select.
          */
@@ -69,6 +77,14 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Sets the component to require user input for successful form submission.
+         */
+        required: PropTypes.string,
+        /**
+         * Specifies the value of the Select.
+         */
+        value: PropTypes.string,
     };
 
     static defaultProps = {

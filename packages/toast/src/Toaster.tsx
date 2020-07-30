@@ -10,7 +10,7 @@ interface ToasterProps {
 class Toaster extends PureComponent<ToasterProps> {
     static propTypes = {
         /**
-         * Child elements.
+         * Contents of the Toaster. Should be the `Toast` component.
          */
         children: PropTypes.node.isRequired,
         /**

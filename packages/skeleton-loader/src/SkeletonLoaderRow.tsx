@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 
 interface Props {
-    /** Child elements. */
+    /** Contents of the Skeleton loader. Must be `SkeletonLoaderItem`. */
     children: React.ReactNode | React.ReactNode[];
 }
 

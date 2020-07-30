@@ -27,11 +27,11 @@ class Toast extends PureComponent<Props> {
          */
         appearance: PropTypes.oneOf(['caution', 'success', 'error']),
         /**
-         * Child elements.
+         * Contents of the Toast.
          */
         children: PropTypes.node.isRequired,
         /**
-         * Adds a heading. If not provided, no heading will appear.
+         * An optional heading for the component.
          */
         heading: PropTypes.string,
         /**

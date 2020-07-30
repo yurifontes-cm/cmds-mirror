@@ -43,7 +43,7 @@ class Banner extends PureComponent<Props, {}> {
          */
         hasIcon: PropTypes.bool,
         /**
-         * A descriptive heading for the component.
+         * An optional heading for the component.
          */
         heading: PropTypes.string,
         /**

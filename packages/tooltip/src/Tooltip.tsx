@@ -90,7 +90,7 @@ const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
 
 interface Props {
     /**
-     * Child elements.
+     * Contents of the component. Should include the tooltip trigger as the first element and the tooltip bubble content as the second element.
      */
     children: React.ReactNode | React.ReactNode[];
     /**

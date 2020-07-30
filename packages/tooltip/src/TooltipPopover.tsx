@@ -47,7 +47,7 @@ interface Props {
      */
     arrowPosition?: ArrowPosition;
     /**
-     * The contents of the Tooltip.
+     * The contents of the tooltip bubble.
      */
     children: React.ReactNode | React.ReactNode[];
     /**

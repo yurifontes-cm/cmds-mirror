@@ -4,7 +4,7 @@ import './CardLayout.scss';
 
 interface CardLayoutProps {
     /**
-     * Child elements. Must be `<Card>` component.
+     * Contents of the Card layout. Must be `<Card>` component.
      */
     children: React.ReactNode | React.ReactNode[];
     /**
