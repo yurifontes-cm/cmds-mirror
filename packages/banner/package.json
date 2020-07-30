@@ -34,7 +34,7 @@
   "cmds:status": "stable",
   "cmds:component": "banner",
   "cmds:menuname": "Banner",
-  "cmds:shortdesc": "The Banner is a small notification box displaying different types of messages. The Banner can also be dismissed with an onClose event.",
+  "cmds:shortdesc": "The Banner is a notification box displaying different types of status messages.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
