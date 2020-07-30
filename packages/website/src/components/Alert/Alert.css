@@ -12,3 +12,8 @@
     max-width: 1000px;
     padding: var(--spacing-28) var(--spacing-32);
 }
+
+.cmds-docs-alert.cmds-docs-alert--error {
+    background-color: #fffbfb;
+    border-color: #f1d0d0;
+}
