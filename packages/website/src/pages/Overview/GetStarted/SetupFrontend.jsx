@@ -7,6 +7,10 @@ import tests from './tests.png';
 import {WalkthroughNavigation} from '../../../components/WalkthroughNavigation';
 
 const SetupFrontend = () => {
+
+    useEffect(() => {
+        document.title = 'CMDS Website | Set up your front-end';
+    }, []);
     return (
         <div className="cmds-docs-styled-links cmds-docs-responsive-images">
             <PageHeading

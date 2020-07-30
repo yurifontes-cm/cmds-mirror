@@ -14,6 +14,9 @@ import {Link} from 'react-router-dom';
 import {WalkthroughNavigation} from '../../../components/WalkthroughNavigation';
 
 const HooksInPractice = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | Hooks in practice`;
+    }, []);
     return (
         <div className="cmds-docs-styled-links cmds-docs-responsive-images cmds-docs-constrained-column">
             <PageHeading
