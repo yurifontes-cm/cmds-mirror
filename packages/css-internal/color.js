@@ -90,6 +90,7 @@ export const color = [
         groupName: 'Primary',
         keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
+    
     {
         aliasIds: [],
         id: '$cmds-g-color-coral',
@@ -438,10 +439,10 @@ export const color = [
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
-        aliasIds: [],
+        aliasIds: ['$cmds-g-color-stateful-selected'],
         id: '$cmds-g-color-blue-100',
         type: 'color',
-        value: '#cae1fc',
+        value: '#d1e2fc',
         groupName: 'Blues',
         category: 'legacy',
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
@@ -457,10 +458,10 @@ export const color = [
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
-        aliasIds: [],
+        aliasIds: ['$cmds-g-color-stateful-selected-active'],
         id: '$cmds-g-color-blue-300',
         type: 'color',
-        value: '#96c4fa',
+        value: '#a2c6fa',
         groupName: 'Blues',
         category: 'legacy',
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
