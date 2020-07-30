@@ -32,7 +32,7 @@
   "cmds:status": "stable",
   "cmds:component": "steps",
   "cmds:menuname": "Steps",
-  "cmds:shortdesc": "Steps component adds the counter beside each section.",
+  "cmds:shortdesc": "A visual helper for guiding a user through a flow.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

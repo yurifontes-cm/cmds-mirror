@@ -29,7 +29,7 @@
   "cmds:component": "calendar",
   "cmds:menuname": "Calendar",
   "cmds:qahook": "qa-calendar-${id}",
-  "cmds:shortdesc": "A component primitive to build calendars and date-based pickers from",
+  "cmds:shortdesc": "A component primitive to build calendars and date-based pickers from.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

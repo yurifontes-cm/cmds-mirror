@@ -33,7 +33,7 @@
   "cmds:status": "stable",
   "cmds:component": "table",
   "cmds:menuname": "Table",
-  "cmds:shortdesc": "A component that is used for displaying tabular data. Used in conjunction with the Tr, Th and Td components.",
+  "cmds:shortdesc": "A component that is used for displaying tabular data with built-in options for actions and sticky headers.",
   "cmds:imports": "Table, Tr, Th, Td",
   "cmds:childcomponents": [
     "tr",

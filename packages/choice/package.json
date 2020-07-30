@@ -35,7 +35,7 @@
   "cmds:status": "stable",
   "cmds:component": "choice",
   "cmds:menuname": "Choice",
-  "cmds:shortdesc": "The Choice component lets you create single or multiple choice lists with different appearance options. Radio buttons allow a single choice and checkboxes allow multiple choice.",
+  "cmds:shortdesc": "The Choice component lets you create single or multiple radio/checkbox lists with different appearance options.",
   "category": "forms",
   "webpack:entry": "src/index.ts",
   "publishConfig": {

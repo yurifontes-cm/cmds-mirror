@@ -24,7 +24,7 @@
   "category": "overlays",
   "cmds:component": "inline-dialog",
   "cmds:menuname": "InlineDialog",
-  "cmds:shortdesc": "A component for popover style behaviour",
+  "cmds:shortdesc": "A component for popover style behaviour.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

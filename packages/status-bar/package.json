@@ -28,7 +28,7 @@
   "cmds:status": "stable",
   "cmds:component": "status-bar",
   "cmds:menuname": "StatusBar",
-  "cmds:shortdesc": "StatusBar shows the status level by filling up the color of 3 leveled bar.",
+  "cmds:shortdesc": "A three-level visual indicator of strength",
   "cmds:imports": "StatusBar",
   "webpack:entry": "src/index.ts",
   "publishConfig": {

@@ -28,7 +28,7 @@
   "files": [
     "dist"
   ],
-  "cmds:shortdesc": "A typeahead allows us to hint to users about the input options they have while still giving them control",
+  "cmds:shortdesc": "A typeahead allows us to hint to users about the input options they have while still giving them control.",
   "category": "forms",
   "cmds:qahook": "qa-typeahead-${id}",
   "cmds:status": "stable",

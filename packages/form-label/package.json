@@ -23,7 +23,7 @@
   "category": "forms",
   "cmds:component": "form-label",
   "cmds:menuname": "FormLabel",
-  "cmds:shortdesc": "It creates either label or legend element.",
+  "cmds:shortdesc": "A primitive for applying labelling to form elements.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
