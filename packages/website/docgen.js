@@ -234,7 +234,7 @@ fs.writeFileSync(
     'utf8'
 );
 
-fs.writeFileSync(path.resolve('src', 'docs.js'), `export const docs = ${JSON.stringify(docs)};`, 'utf8');
+fs.writeFileSync(path.resolve('src/data', 'docs.js'), `export const docs = ${JSON.stringify(docs)};`, 'utf8');
 
 fs.writeFileSync(
     path.resolve('src/data', 'docsByName.js'),
