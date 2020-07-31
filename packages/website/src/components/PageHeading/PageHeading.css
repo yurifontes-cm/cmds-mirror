@@ -4,7 +4,7 @@
 }
 
 .cmds-docs-page-heading__title {
-    font-size: var(--heading-font-size-page);
+    font-size: var(--cmds-docs-font-size-heading-page);
     letter-spacing: var(--letter-spacing-reduced);
     line-height: var(--line-height-page-heading);
     font-weight: var(--cmds-docs-font-weight-heavy);

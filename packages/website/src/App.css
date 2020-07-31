@@ -16,6 +16,11 @@
     src: url(./fonts/Hack-Regular.ttf) format('truetype');
 }
 
+/**
+ all variable name spaces
+ --cmds-docs-{type}-{specifictype if necesary}-{specificname}
+*/
+
 :root {
     /* dimensions */
     --cmds-docs-dimensions-sidebar-width: 328px;
@@ -74,9 +79,9 @@
     --letter-spacing-reduced: -0.25px;
 
     /** font size for headings */
-    --heading-font-size-app-intro: 6rem;
-    --heading-font-size-page: 4rem;
-    --heading-font-size-large: 1.5rem;
+    --cmds-docs-font-size-heading-app-intro: 6rem;
+    --cmds-docs-font-size-heading-page: 4rem;
+    --cmds-docs-font-size-heading-large: 1.5rem;
 
     --cmds-docs-font-weight-light: 400;
     --cmds-docs-font-weight-medium: 500;
@@ -101,7 +106,7 @@
 
 .cmds-docs-heading-size-large {
     font-weight: var(--cmds-docs-font-weight-medium);
-    font-size: var(--heading-font-size-large);
+    font-size: var(--cmds-docs-font-size-heading-large);
     color: var(--cmds-docs-color-text-heavy);
 }
 

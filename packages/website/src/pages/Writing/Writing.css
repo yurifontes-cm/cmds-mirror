@@ -41,7 +41,7 @@
 }
 
 .cmds-docs-stage-content-block h2 {
-    font-size: var(--heading-font-size-large);
+    font-size: var(--cmds-docs-font-size-heading-large);
     padding-top: var(--cmds-docs-spacing-12);
     margin-bottom: var(--cmds-docs-spacing-24);
     font-weight: var(--cmds-docs-font-weight-medium);
