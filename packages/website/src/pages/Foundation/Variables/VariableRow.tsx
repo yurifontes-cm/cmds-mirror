@@ -5,11 +5,11 @@ import {DisplayVariable} from './DisplayVariable';
 
 interface VariableRow {
     variableId: string;
-    value: string; 
+    value: string;
     type: string;
     description: string;
     category?: string;
-    actualValue: string; 
+    actualValue: string;
     displayProperty: string;
 }
 
@@ -26,12 +26,12 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
         <Tr>
             <Th scope="row">
                 <div>
-                    <button className="c-variables-table-button" onClick={copyCode}>
+                    <button className="cmds-docs-variables-table-button" onClick={copyCode}>
                         <code>{variableId}</code>
                     </button>
                     <br />
                     {type === 'global-token' && (
-                        <div className="c-variables-table-description">{description}</div>
+                        <div className="cmds-docs-variables-table-description">{description}</div>
                     )}
                 </div>
             </Th>
@@ -49,14 +49,14 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
                         <Td verticalAlign="middle">
                             <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
                                 <div>
-                                    <div className="c-variables-table-swatch" style={{backgroundColor: value}}></div>
+                                    <div className="cmds-docs-variables-table-swatch" style={{backgroundColor: value}}></div>
                                 </div>
-                                <div><button className="c-variables-table-button" onClick={copyCode}>{value}</button></div>
+                                <div><button className="cmds-docs-variables-table-button" onClick={copyCode}>{value}</button></div>
                             </div>
                         </Td>
                     ) : (
                         <Td verticalAlign="middle">
-                            <div><button className="c-variables-table-button" onClick={copyCode}>{value}</button></div>
+                            <div><button className="cmds-docs-variables-table-button" onClick={copyCode}>{value}</button></div>
                         </Td>
                     )}
                 </React.Fragment>

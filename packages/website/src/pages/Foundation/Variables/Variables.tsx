@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import {Spacing} from '@cmds/spacing';
 import {PageHeading} from '../../../components/PageHeading';
 import {Table, Tr, Th, Td} from '../../../components/Table';
 import {Search, StickySearch} from '../../../components/Search';
@@ -177,9 +176,9 @@ const Variables = () => {
                             id="variables-search"
                         />
                     </HotKeys>
-                    <Spacing top="base">
+                    <div className="cmds-docs-variables-search-result">
                         {outputLength} {pluralize('variable', outputLength)} found.
-                    </Spacing>
+                    </div>
                 </StickySearch>
                 <Table>
                     <thead>

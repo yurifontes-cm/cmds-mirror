@@ -21,10 +21,10 @@ const DisplayVariable = ({variable, displayProperty, copyCode}: DisplayVariable)
     return (
         <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
             <div>
-                <div className="c-variables-table-swatch" style={displayPropertyStyle}></div>
+                <div className="cmds-docs-variables-table-swatch" style={displayPropertyStyle}></div>
             </div>
             <div>
-                <button className="c-variables-table-button" onClick={copyCode}>
+                <button className="cmds-docs-variables-table-button" onClick={copyCode}>
                     {variable}
                 </button>
             </div>

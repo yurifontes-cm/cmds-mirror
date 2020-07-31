@@ -1,4 +1,8 @@
-.c-variables-table-swatch {
+.cmds-docs-variables-search-result {
+    margin-top: var(--cmds-docs-spacing-24);
+}
+
+.cmds-docs-variables-table-swatch {
     border: 1px solid rgba(0, 0, 0, 0.2);
     border-radius: 3px;
     display: block;
@@ -7,11 +11,11 @@
     width: 1.75rem;
 }
 
-.c-variables-table-button {
+.cmds-docs-variables-table-button {
     text-align: left;
 }
 
-.c-variables-table-description {
+.cmds-docs-variables-table-description {
     font-size: var(--cmds-docs-font-size-14);
     font-weight: var(--cmds-docs-font-weight-light);
     padding-top: var(--cmds-docs-spacing-8);
