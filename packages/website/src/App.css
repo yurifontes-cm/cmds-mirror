@@ -131,7 +131,7 @@
 }
 
 .cmds-docs-constrained-column {
-    max-width: 736px;
+    max-width: var(--cmds-docs-dimensions-column-max-width);
 }
 
 .cmds-docs-typography {
