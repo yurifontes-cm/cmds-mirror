@@ -27,13 +27,11 @@ const Errors = () => {
                 don&rsquo;t read the content. If you have to use red, use it sparingly.
             </Alert>
             <div className="cmds-docs-typography">
-                <Spacing top="medium">
-                    <h2>Be specific, be sincere</h2>
-                    <p>
-                        Non-specific, or “humorous” error messages can quickly become infuriating, especially after
-                        seeing them multiple times.
-                    </p>
-                </Spacing>
+                <h2>Be specific, be sincere</h2>
+                <p>
+                    Non-specific, or “humorous” error messages can quickly become infuriating, especially after
+                    seeing them multiple times.
+                </p>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
                 <UsagePanel type="correct">Sorry, we couldn&rsquo;t contact our servers</UsagePanel>

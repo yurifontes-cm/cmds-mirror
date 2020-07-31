@@ -28,7 +28,7 @@ const UIElements = () => {
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
                 <UsagePanel type="correct">
-                    <div style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                    <div style={{textAlign: 'center', paddingBottom: '1rem', fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'}}>
                         <div style={{marginBottom: '1rem'}}>
                             Copy the <strong>new business</strong> template to <strong>this client</strong>?
                         </div>
@@ -41,7 +41,7 @@ const UIElements = () => {
                     </div>
                 </UsagePanel>
                 <UsagePanel type="incorrect">
-                    <div style={{textAlign: 'center', paddingTop: '1rem', paddingBottom: '1rem'}}>
+                    <div style={{textAlign: 'center', paddingBottom: '1rem'}}>
                         <div style={{marginBottom: '1rem'}}>
                             Copy the <strong>new business</strong> template to <strong>this client</strong>?
                         </div>

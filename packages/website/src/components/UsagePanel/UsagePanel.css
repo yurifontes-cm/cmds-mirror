@@ -31,6 +31,10 @@
     border-top: 10px solid var(--cmds-docs-usage-incorrect-border-color);
 }
 
+.cmds-docs-usage-panel * + p {
+    margin-top: var(--cmds-docs-spacing-16);
+}
+
 /**
  * Usage panel wrapper (currently class-based only).
  */
