@@ -1,4 +1,3 @@
-
 /**
  * 1. Allows non-code text to wrap when it is really long (e.g. TXT records).
  * 2. Custom line height to match design. Specific to Codeblock component only.
@@ -9,9 +8,9 @@
 }
 
 .c-code-sample .c-code-sample__inner {
-    background-color: var(--color-white);
+    background-color: var(--cmds-docs-color-white);
     border: none;
-    border: 1px solid var(--border-color-other);
+    border: 1px solid var(--cmds-docs-color-border-other);
     margin: 0;
     overflow-y: auto;
     padding: var(--spacing-24);
@@ -31,7 +30,7 @@
 }
 
 .c-code-sample__code.is-selected {
-    background-color: var(--color-code-highlight);
+    background-color: var(--cmds-docs-color-code-highlight);
 }
 
 .c-code-sample-button {
@@ -47,7 +46,7 @@
 }
 
 .c-code-sample-button:hover {
-    background-color: var(--color-link-hover-background);
+    background-color: var(--cmds-docs-color-link-hover-background);
 }
 
 .c-code-sample-button > svg {
@@ -58,7 +57,7 @@
  * Custom theme.
  */
 
-.c-code-sample code[class*="language-css"],
+.c-code-sample code[class*='language-css'],
 .c-code-sample .token.attr-value {
     color: steelblue;
 }

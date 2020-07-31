@@ -25,7 +25,7 @@
 .c-info-tip__box {
     background-color: #2a2941;
     border-radius: var(--border-radius-round);
-    color: var(--color-white);
+    color: var(--cmds-docs-color-white);
     display: block;
     font-size: var(--font-size-16);
     font-weight: normal;

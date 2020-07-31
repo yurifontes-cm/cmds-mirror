@@ -14,7 +14,7 @@
 }
 
 .c-component-status::after {
-    border-bottom: 1px dotted var(--color-link);
+    border-bottom: 1px dotted var(--cmds-docs-color-link);
     bottom: 4px;
     content: '';
     height: 1px;

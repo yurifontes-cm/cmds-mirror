@@ -1,5 +1,4 @@
-
-import React, { useEffect } from 'react';
+import React, {useEffect} from 'react';
 import {Choice} from '@cmds/choice';
 import {Select} from '@cmds/select';
 import {Spacing} from '@cmds/spacing';
@@ -70,142 +69,183 @@ interface ExampleControls {
     /**
      * Emits changes for a setState.
      */
-    onChangeExampleState?: (state: any) => void
+    onChangeExampleState?: (state: any) => void;
 }
 
 const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {}}: ExampleControls) => {
+    const onSetPropery = (
+        type: string,
+        controlId: string,
+        enableRule?: (event: React.FormEvent<HTMLInputElement | HTMLSelectElement>, state: any) => {}
+    ) => (event: React.FormEvent<HTMLInputElement | HTMLSelectElement>) => {
+        const enableRuleState = enableRule ? enableRule(event, exampleState) : {};
 
-    const onSetPropery = (type: string, controlId: string, enableRule?: (event: React.FormEvent<HTMLInputElement | HTMLSelectElement>, state: any) => {}) => (event: React.FormEvent<HTMLInputElement | HTMLSelectElement>) => {
+        if (type === 'select') {
+            const newState = {
+                ...exampleState,
+                [controlId]: event.currentTarget.value,
+            };
 
-            const enableRuleState = enableRule ? enableRule(event, exampleState) : {};
+            onChangeExampleState({
+                ...newState,
+                ...enableRuleState,
+            });
+            return;
+        }
 
-            if (type === 'select') {
-                const newState = {
-                    ...exampleState,
-                    [controlId]: event.currentTarget.value,
-                }
+        const {currentTarget} = event as React.FormEvent<HTMLInputElement>;
 
-                onChangeExampleState({
-                    ...newState,
-                    ...enableRuleState,
-                });
-                return;
-            }
+        if (type === 'input') {
+            onChangeExampleState({
+                ...exampleState,
+                [controlId]: currentTarget.value,
+                ...enableRuleState,
+            });
+            return;
+        }
 
-            const {currentTarget} = (event as React.FormEvent<HTMLInputElement>);
+        if (type === 'union') {
+            onChangeExampleState({
+                ...exampleState,
+                [controlId]: currentTarget.id,
+                ...enableRuleState,
+            });
+            return;
+        }
 
-            if (type === 'input') {
-                onChangeExampleState({
-                    ...exampleState,
-                    [controlId]: currentTarget.value,
-                    ...enableRuleState,
-                });
-                return;
-            }
-
-            if (type === 'union') {
-
-                onChangeExampleState({
-                    ...exampleState,
-                    [controlId]: currentTarget.id,
-                    ...enableRuleState,
-                });
-                return;
-            }
-
-            if (type === 'options') {
-            
-                onChangeExampleState({
-                    ...exampleState,
-                    [currentTarget.id]: !exampleState[currentTarget.id],
-                    ...enableRuleState,
-                });
-                return;
-            }
-
-    }
+        if (type === 'options') {
+            onChangeExampleState({
+                ...exampleState,
+                [currentTarget.id]: !exampleState[currentTarget.id],
+                ...enableRuleState,
+            });
+            return;
+        }
+    };
 
     return (
-        <div className="cmds-docs-example-controls" style={{background: 'var(--panel-color)' ,borderLeft: '1px solid var(--border-color-other)', padding: '24px'}}>
+        <div
+            className="cmds-docs-example-controls"
+            style={{
+                background: 'var(--panel-color)',
+                borderLeft: '1px solid var(--cmds-docs-color-border-other)',
+                padding: '24px',
+            }}>
             <h3 style={{fontWeight: 500, paddingBottom: '16px'}}>Configuration</h3>
 
             <Spacing between="small" top="small">
-            {controls.map((control: any, controlIndex: number) => {
+                {controls.map((control: any, controlIndex: number) => {
+                    const {
+                        type,
+                        name,
+                        values,
+                        id,
+                        enableRule: enableRuleControl,
+                        disableRule: disableRuleControl,
+                        renderControlWhen = () => true,
+                    } = control;
 
-                const {type, name, values, id, enableRule: enableRuleControl, disableRule: disableRuleControl, renderControlWhen = () => true} = control;
+                    const isControlDisabled = disableRuleControl && disableRuleControl(exampleState);
 
-                const isControlDisabled = disableRuleControl && disableRuleControl(exampleState);
-                
-                return renderControlWhen ? (
-                <div>
-                    <h4 style={{fontSize: '12px', fontWeight: 500, paddingBottom: '8px'}}>{name}</h4>
-                    <div className="cmds-docs-example-controls__items">
-                    {type === 'input' && 
-                        <React.Fragment>
-                            {values.map((value: any, vIndex: number) => {
+                    return renderControlWhen ? (
+                        <div>
+                            <h4 style={{fontSize: '12px', fontWeight: 500, paddingBottom: '8px'}}>{name}</h4>
+                            <div className="cmds-docs-example-controls__items">
+                                {type === 'input' && (
+                                    <React.Fragment>
+                                        {values.map((value: any, vIndex: number) => {
+                                            const {disableRule, enableRule} = value;
 
-                                const {disableRule, enableRule} = value;
+                                            const isDisabled = disableRule && disableRule(exampleState);
 
-                                const isDisabled = disableRule && disableRule(exampleState);
+                                            return (
+                                                <div key={value.id}>
+                                                    <Input
+                                                        disabled={isDisabled}
+                                                        id={value.id}
+                                                        hideLabel={true}
+                                                        onChange={onSetPropery(type, id, enableRule)}
+                                                        label={name}
+                                                        value={exampleState[value.id]}
+                                                    />
+                                                </div>
+                                            );
+                                        })}
+                                    </React.Fragment>
+                                )}
+                                {type === 'union' && (
+                                    <React.Fragment>
+                                        {values.map((value: any, vIndex: number) => {
+                                            const {disableRule, enableRule} = value;
 
-                                return (<div key={value.id}>
-                                    <Input disabled={isDisabled} id={value.id} hideLabel={true} onChange={onSetPropery(type, id, enableRule)} label={name} value={exampleState[value.id]} />
-                                </div>)
-                            })}
-                            
-                        </React.Fragment>
-                    }
-                    {type === 'union' &&
-                        <React.Fragment>
-                            {values.map((value: any, vIndex: number) => {
+                                            const isDisabled = disableRule && disableRule(exampleState);
 
-                                const {disableRule, enableRule} = value;
+                                            return (
+                                                <div key={value.id}>
+                                                    <Choice
+                                                        label={value.name}
+                                                        disabled={isDisabled}
+                                                        type="radio"
+                                                        checked={exampleState[id] === value.id}
+                                                        onChange={onSetPropery(type, id, enableRule)}
+                                                        id={value.id}
+                                                        name={id}
+                                                    />
+                                                </div>
+                                            );
+                                        })}
+                                    </React.Fragment>
+                                )}
+                                {type === 'options' && (
+                                    <React.Fragment>
+                                        {values.map((value: any, vIndex: number) => {
+                                            const {disableRule, enableRule} = value;
+                                            const isDisabled = disableRule && disableRule(exampleState);
 
-                                const isDisabled = disableRule && disableRule(exampleState);
-
-                                return (
-                                    <div key={value.id}>
-                                        <Choice label={value.name} disabled={isDisabled} type="radio" checked={exampleState[id] === value.id} onChange={onSetPropery(type, id, enableRule)} id={value.id} name={id} />
-                                    </div>
-                                )
-                            })}
-                        </React.Fragment>
-                    }
-                    {type === 'options' &&
-                        <React.Fragment>
-                            {values.map((value: any, vIndex: number) => {
-
-                                const {disableRule, enableRule} = value;
-                                const isDisabled = disableRule && disableRule(exampleState);
-
-                                return (
-                                    <div key={value.id}>
-                                        <Choice label={value.name} disabled={isDisabled} type="checkbox" checked={exampleState[value.id]}  onChange={onSetPropery(type, id, enableRule)} id={value.id} name={id} />
-                                    </div>
-                                )
-                            })}
-                        </React.Fragment>
-                    }
-                    {type === 'select' &&
-                        <React.Fragment>
-                            <Select disabled={isControlDisabled} value={exampleState[id]} hideLabel={true} label={name} onChange={onSetPropery(type, id, enableRuleControl)} id={id}>
-
-                                {values.map((value: any, vIndex: number) => {
-                                const {disableRule} = value;
-                                const isDisabled = disableRule && disableRule(exampleState);
-                                return (
-                                    <option disabled={isDisabled} key={value.id} value={value.id}>{value.name}</option>
-                                )
-                            })}
-                            </Select>
-                        </React.Fragment>
-                    }
-                    </div>
-                </div>
-            ) : null})}
+                                            return (
+                                                <div key={value.id}>
+                                                    <Choice
+                                                        label={value.name}
+                                                        disabled={isDisabled}
+                                                        type="checkbox"
+                                                        checked={exampleState[value.id]}
+                                                        onChange={onSetPropery(type, id, enableRule)}
+                                                        id={value.id}
+                                                        name={id}
+                                                    />
+                                                </div>
+                                            );
+                                        })}
+                                    </React.Fragment>
+                                )}
+                                {type === 'select' && (
+                                    <React.Fragment>
+                                        <Select
+                                            disabled={isControlDisabled}
+                                            value={exampleState[id]}
+                                            hideLabel={true}
+                                            label={name}
+                                            onChange={onSetPropery(type, id, enableRuleControl)}
+                                            id={id}>
+                                            {values.map((value: any, vIndex: number) => {
+                                                const {disableRule} = value;
+                                                const isDisabled = disableRule && disableRule(exampleState);
+                                                return (
+                                                    <option disabled={isDisabled} key={value.id} value={value.id}>
+                                                        {value.name}
+                                                    </option>
+                                                );
+                                            })}
+                                        </Select>
+                                    </React.Fragment>
+                                )}
+                            </div>
+                        </div>
+                    ) : null;
+                })}
             </Spacing>
         </div>
     );
-}
+};
 
 export {ExampleControls};

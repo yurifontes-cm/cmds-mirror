@@ -19,6 +19,6 @@
 }
 
 .cmds-docs-stage code:not(.cmds-codeblock__code) {
-    color: var(--color-code);
+    color: var(--cmds-docs-color-code);
     font-family: Hack, Consolas, Menlo, 'Courier New', monospace;
 }

@@ -3,7 +3,7 @@
     flex-direction: column;
     font-size: var(--font-size-16);
     z-index: var(--cmds-docs-layer-sidebar);
-    background: var(--color-white);
+    background: var(--cmds-docs-color-white);
     position: fixed;
     width: 100%;
     box-sizing: border-box;
@@ -53,7 +53,7 @@
 
 .cmds-docs-sidebar__link:hover {
     background: var(--panel-color);
-    box-shadow: inset 8px 0 0 0 var(--color-link-underline);
+    box-shadow: inset 8px 0 0 0 var(--cmds-docs-color-link-underline);
     padding-left: var(--spacing-24);
 }
 

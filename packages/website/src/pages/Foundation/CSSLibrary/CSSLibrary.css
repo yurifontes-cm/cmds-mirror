@@ -20,7 +20,7 @@
 }
 
 .cmds-docs-css-library-example {
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--cmds-docs-color-border);
     flex-grow: 1;
     position: relative;
     width: 100%;

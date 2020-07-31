@@ -33,13 +33,13 @@
     --cmds-docs-layer-sticky-search: 5;
 
     /** base colours */
-    --color-black: #000;
-    --color-white: #fff;
+    --cmds-docs-color-black: #000;
+    --cmds-docs-color-white: #fff;
 
     /** border colours */
-    --border-color: #ebecff;
-    --border-color-other: #e5e9ec;
-    --border-color-darker: #c1cbd4;
+    --cmds-docs-color-border: #ebecff;
+    --cmds-docs-color-border-other: #e5e9ec;
+    --cmds-docs-color-border-darker: #c1cbd4;
 
     /** text colours */
     --text-heavy-color: #2a2941;
@@ -47,14 +47,14 @@
     --text-highlight-color: #1d2b36;
 
     /* link colours */
-    --color-link: #216a9b;
-    --color-link-underline: #d4eafb;
-    --color-link-hover-background: #f5fbff;
+    --cmds-docs-color-link: #216a9b;
+    --cmds-docs-color-link-underline: #d4eafb;
+    --cmds-docs-color-link-hover-background: #f5fbff;
 
     /* UI element colours */
     --panel-color: #f9fafa;
-    --color-code: #216a9b;
-    --color-code-highlight: #d4eafb;
+    --cmds-docs-color-code: #216a9b;
+    --cmds-docs-color-code-highlight: #d4eafb;
 
     /** alert boxes etc */
     --border-radius: 0px;
@@ -109,15 +109,15 @@
  * Typographic
  */
 .cmds-docs-styled-links a {
-    box-shadow: 0 2px 0 0 var(--color-link-underline);
-    color: var(--color-link);
+    box-shadow: 0 2px 0 0 var(--cmds-docs-color-link-underline);
+    color: var(--cmds-docs-color-link);
     text-decoration: none;
     transition: background 0.5s ease;
 }
 
 .cmds-docs-styled-links a:hover {
-    background-color: var(--color-link-hover-background);
-    box-shadow: 0 -4px 0 0 var(--color-link-hover-background), 0 4px 0 0 var(--color-link-underline);
+    background-color: var(--cmds-docs-color-link-hover-background);
+    box-shadow: 0 -4px 0 0 var(--cmds-docs-color-link-hover-background), 0 4px 0 0 var(--cmds-docs-color-link-underline);
 }
 
 .cmds-docs-responsive-images img {
@@ -147,7 +147,7 @@
 
 .cmds-docs-walkthrough-images img {
     /** border */
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--cmds-docs-color-border);
 }
 
 .cmds-docs-typography > p + p {

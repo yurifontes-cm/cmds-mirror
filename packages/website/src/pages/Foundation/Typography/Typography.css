@@ -1,8 +1,7 @@
-
 .cmds-docs-font-family {
-    border: 1px solid var(--border-color-darker);
+    border: 1px solid var(--cmds-docs-color-border-darker);
     border-radius: 3px;
-    background: var(--color-panel);
+    background: var(--cmds-docs-color-panel);
     padding: 2rem;
     text-align: center;
     width: 100%;
@@ -21,7 +20,7 @@
 }
 
 .cmds-docs-typography-section {
-    border-top: 1px solid #E5E9EC;
+    border-top: 1px solid #e5e9ec;
     min-height: 200px;
     display: flex;
     align-items: center;

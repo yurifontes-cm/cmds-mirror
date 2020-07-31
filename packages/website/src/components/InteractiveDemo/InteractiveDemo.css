@@ -1,5 +1,5 @@
 .cmds-docs-interactive-demo {
-    background: var(--color-white);
+    background: var(--cmds-docs-color-white);
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     padding: var(--spacing-56) var(--spacing-48);
     position: relative;

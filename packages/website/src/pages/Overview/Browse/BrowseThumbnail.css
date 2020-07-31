@@ -1,5 +1,5 @@
 .cmds-docs-browse-thumbnail__background {
-    /* border: 1px solid var(--border-color-darker); */
+    /* border: 1px solid var(--cmds-docs-color-border-darker); */
     border-radius: 2px;
     width: 100%;
     height: 250px;

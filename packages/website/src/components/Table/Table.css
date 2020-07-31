@@ -6,7 +6,7 @@
 }
 
 .cmds-docs-table__heading {
-    border-bottom: 1px solid var(--border-color-other);
+    border-bottom: 1px solid var(--cmds-docs-color-border-other);
     color: var(--text-heavy-color);
     font-weight: var(--font-weight-medium);
     text-align: left;
@@ -16,7 +16,7 @@
 }
 
 .cmds-docs-table__cell {
-    border-bottom: 1px solid var(--border-color-other);
+    border-bottom: 1px solid var(--cmds-docs-color-border-other);
     padding-bottom: var(--spacing-24);
     padding-left: var(--spacing-16);
     padding-right: var(--spacing-16);
@@ -29,6 +29,6 @@
 }
 
 .cmds-docs-table__row:nth-child(odd) .cmds-docs-table__cell,
-.cmds-docs-table__row:nth-child(odd) .cmds-docs-table__heading[scope="row"] {
+.cmds-docs-table__row:nth-child(odd) .cmds-docs-table__heading[scope='row'] {
     background-color: var(--panel-color);
 }

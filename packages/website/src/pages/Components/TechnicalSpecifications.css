@@ -4,7 +4,7 @@
     font-size: var(--font-size-12);
     color: var(--text-light-color);
     padding-bottom: var(--spacing-16);
-    border-bottom: 1px solid var(--border-color-other);
+    border-bottom: 1px solid var(--cmds-docs-color-border-other);
 }
 
 .cmds-docs-component-category-table__heading:not(:first-child) {
@@ -18,11 +18,11 @@
     padding-top: var(--spacing-12);
     padding-bottom: var(--spacing-12);
     font-size: var(--font-size-14);
-    border-bottom: 1px solid var(--border-color-other);
+    border-bottom: 1px solid var(--cmds-docs-color-border-other);
 }
 
 .cmds-docs-component-category-table__cell:not(:first-child) {
-    border-left: 1px solid var(--border-color-other);
+    border-left: 1px solid var(--cmds-docs-color-border-other);
     padding-left: var(--spacing-16);
 }
 
@@ -32,7 +32,7 @@
 }
 
 .cmds-docs-component-categories .cmds-tabs__tab-list {
-    border-bottom: 1px solid var(--border-color-other);
+    border-bottom: 1px solid var(--cmds-docs-color-border-other);
 }
 
 .cmds-docs-component-categories .cmds-tabs.cmds-tabs--appearance-dark {
@@ -41,7 +41,7 @@
 
 .cmds-docs-example-panel {
     background: rgb(255, 255, 255) none repeat scroll 0% 0%;
-    border: 1px solid var(--border-color-other);
+    border: 1px solid var(--cmds-docs-color-border-other);
     border-bottom: 0;
     position: relative;
     width: 100%;
@@ -96,7 +96,7 @@
 .cmds-docs-changelog__block {
     background: var(--panel-color);
     padding: var(--spacing-40);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--cmds-docs-color-border);
 }
 
 .cmds-docs-changelog__block > div {

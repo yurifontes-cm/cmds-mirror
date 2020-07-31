@@ -1,9 +1,7 @@
-
-
 .cmds-docs-callout-panel {
     background: var(--panel-color);
     padding: var(--spacing-40);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--cmds-docs-color-border);
 }
 
 /* Heading is separate */

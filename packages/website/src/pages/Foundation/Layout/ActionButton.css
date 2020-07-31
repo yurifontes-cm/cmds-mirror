@@ -9,5 +9,5 @@
 }
 
 .cmds-docs-action-button:hover {
-    background-color: var(--color-link-hover-background);
+    background-color: var(--cmds-docs-color-link-hover-background);
 }
