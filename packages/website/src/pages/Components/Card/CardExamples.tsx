@@ -222,38 +222,42 @@ const CardExamples = () => {
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <Card
-                                id="card-1"
-                                title="Juice"
-                                subtitle={exampleState.hasSubtitle ? `27 Feb 2020` : undefined}
-                                href="https://cmds.campmon.com/"
-                                label="Juice"
-                                isLoading={exampleState.isLoading}
-                                isFavoriteEnabled={exampleState.isFavoriteEnabled}
-                                onFavorite={() => onFavoriteChange('card-1')}
-                                isFavorited={favoritedCards.includes('card-1')}
-                                thumbnailUrl={
-                                    exampleState.hasThumbnail
-                                        ? `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1`
-                                        : undefined
-                                }
-                                actions={exampleState.hasActions ? cardActions : undefined}
-                                isSelectable={exampleState.isSelectable}
-                                onSelect={() => onSelectChange('card-1')}
-                                isSelected={
-                                    exampleState.isSelectable && selectedCards.includes('card-1') ? true : false
-                                }
-                                isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
-                                customActionSlot={
-                                    exampleState.hasCustomActions ? (
-                                        <div>
-                                            <button style={{padding: '2px 8px', border: '1px solid #ddd'}}>Copy</button>
-                                        </div>
-                                    ) : (
-                                        undefined
-                                    )
-                                }
-                            />
+                            <div style={{minHeight: '435px'}}>
+                                <Card
+                                    id="card-1"
+                                    title="Juice"
+                                    subtitle={exampleState.hasSubtitle ? `27 Feb 2020` : undefined}
+                                    href="https://cmds.campmon.com/"
+                                    label="Juice"
+                                    isLoading={exampleState.isLoading}
+                                    isFavoriteEnabled={exampleState.isFavoriteEnabled}
+                                    onFavorite={() => onFavoriteChange('card-1')}
+                                    isFavorited={favoritedCards.includes('card-1')}
+                                    thumbnailUrl={
+                                        exampleState.hasThumbnail
+                                            ? `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1`
+                                            : undefined
+                                    }
+                                    actions={exampleState.hasActions ? cardActions : undefined}
+                                    isSelectable={exampleState.isSelectable}
+                                    onSelect={() => onSelectChange('card-1')}
+                                    isSelected={
+                                        exampleState.isSelectable && selectedCards.includes('card-1') ? true : false
+                                    }
+                                    isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
+                                    customActionSlot={
+                                        exampleState.hasCustomActions ? (
+                                            <div>
+                                                <button style={{padding: '2px 8px', border: '1px solid #ddd'}}>
+                                                    Copy
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            undefined
+                                        )
+                                    }
+                                />
+                            </div>
                         }
                     />
                     <ExampleControls
