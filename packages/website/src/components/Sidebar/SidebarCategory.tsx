@@ -28,11 +28,7 @@ const SidebarCategory = ({categoryId, onOpen, title, categoryItems}: SidebarCate
                     {categoryItems.map((item, index) => {
                         return (
                             <li key={item.to}>
-                                <NavLink
-                                    id={item.to}
-                                    to={item.to}
-                                    activeClassName="is-active"
-                                    className="cmds-docs-sidebar__link">
+                                <NavLink to={item.to} activeClassName="is-active" className="cmds-docs-sidebar__link">
                                     {item.title}
                                 </NavLink>
                             </li>
