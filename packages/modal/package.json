@@ -28,7 +28,7 @@
     "dist"
   ],
   "category": "overlays",
-  "cmds:status": "stable",
+  "cmds:status": "deprecated",
   "cmds:qahook": "qa-modal-${id}",
   "cmds:component": "modal",
   "cmds:menuname": "Modal",
