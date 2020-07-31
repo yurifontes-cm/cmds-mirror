@@ -1,48 +1,48 @@
 .cmds-docs-font-family {
     border: 1px solid var(--cmds-docs-color-border-darker);
-    border-radius: 3px;
+    border-radius: var(--cmds-docs-border-radius-not-quite-square);
     background: var(--cmds-docs-color-panel);
-    padding: 2rem;
+    padding: var(--cmds-docs-spacing-32);
     text-align: center;
     width: 100%;
 }
 
 .cmds-docs-font-family__example {
     color: var(--cmds-docs-color-text-heavy);
-    font-size: 5rem;
+    font-size: var(--cmds-docs-font-size-display-font-weight);
 }
 
 .cmds-docs-fontfamily-section {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    grid-gap: 1.5rem;
-    max-width: 736px;
+    grid-gap: var(--cmds-docs-spacing-24);
+    max-width: var(--cmds-docs-dimensions-column-max-width);
 }
 
 .cmds-docs-typography-section {
-    border-top: 1px solid #e5e9ec;
+    border-top: 1px solid var(--cmds-docs-color-border-other);
     min-height: 200px;
     display: flex;
     align-items: center;
-    padding-top: 28px;
-    padding-bottom: 28px;
+    padding-top: var(--cmds-docs-spacing-28);
+    padding-bottom: var(--cmds-docs-spacing-28);
 }
 
 .cmds-docs-typography-section__size-value {
     width: 400px;
-    padding-right: 3rem;
+    padding-right: var(--cmds-docs-spacing-48);
 }
 
 .cmds-docs-typography-section__example {
-    padding-left: 3rem;
+    padding-left: var(--cmds-docs-spacing-48);
 }
 
 .cmds-docs-typography-section__size-value-title {
-    font-size: 18px;
-    font-weight: 500;
+    font-size: var(--cmds-docs-font-size-18);
+    font-weight: var(--cmds-docs-font-weight-medium);
 }
 
 .cmds-docs-typography-section__size__subtitle {
-    font-size: 14px;
-    margin-top: 8px;
+    font-size: var(--cmds-docs-font-size-14);
+    margin-top: var(--cmds-docs-spacing-8);
 }

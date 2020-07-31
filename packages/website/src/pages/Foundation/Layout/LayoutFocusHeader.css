@@ -2,14 +2,12 @@
     position: relative;
 }
 
+:root {
+    --cmds-docs-color-layout-focus-header-inner: #e6e6e6;
+}
 .cmds-docs-layout-focus-header__inner {
-    /**
-    padding
-    */
-
-    background: #e6e6e6;
+    background: var(--cmds-docs-color-layout-focus-header-inner);
     min-height: 2.5rem;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-
+    padding-left: var(--cmds-docs-spacing-24);
+    padding-right: var(--cmds-docs-spacing-24);
 }

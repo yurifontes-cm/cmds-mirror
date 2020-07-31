@@ -61,12 +61,16 @@
     --cmds-docs-color-code: #216a9b;
     --cmds-docs-color-code-highlight: #d4eafb;
 
+    --cmds-docs-color-library-icon: #e1e1e4;
+
     /** alert boxes etc */
     --cmds-docs-border-radius: 0px;
+    --cmds-docs-border-radius-not-quite-square: 2px;
     --cmds-docs-border-radius-round: 4px;
 
     /** fonts */
     --cmds-docs-font-family: Graphik, 'Helvetica Neue', sans-serif;
+    --cmds-docs-font-size-12: 0.75rem;
     --cmds-docs-font-size-14: 0.875rem;
     --cmds-docs-font-size-16: 1rem;
     --cmds-docs-font-size-18: 1.125rem;
@@ -80,6 +84,7 @@
 
     /** font size for headings */
     --cmds-docs-font-size-heading-app-intro: 6rem;
+    --cmds-docs-font-size-display-font-weight: 5rem;
     --cmds-docs-font-size-heading-page: 4rem;
     --cmds-docs-font-size-heading-large: 1.5rem;
 

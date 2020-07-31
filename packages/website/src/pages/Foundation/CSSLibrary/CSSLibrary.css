@@ -27,7 +27,7 @@
 }
 
 .cmds-docs-css-library-icon {
-    background-color: #e1e1e4;
+    background-color: var(--cmds-docs-color-library-icon);
     border-radius: 50%;
     display: block;
     height: var(--cmds-docs-spacing-20);
@@ -35,5 +35,5 @@
 }
 
 .cmds-docs-css-library-icon.cmds-docs-css-library-icon--square {
-    border-radius: 2px;
+    border-radius: var(--cmds-docs-border-radius-not-quite-square);
 }
