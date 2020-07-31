@@ -22,6 +22,7 @@ const TableDocument = ({routeProps}: any) => {
                             icons. The icons may perform actions when clicked, or open an Overflow menu. The Table
                             should never contain images.
                         </p>
+                        <p>x-compact density is our default for any data/action based table.</p>
                     </Guideline>
                 }
                 exampleSlot={<TableExamples />}
