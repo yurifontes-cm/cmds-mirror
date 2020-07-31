@@ -20,7 +20,7 @@
     padding-left: var(--cmds-docs-spacing-16);
     position: relative;
     margin-bottom: var(--cmds-docs-spacing-4);
-    line-height: var(--line-height-paragraph);
+    line-height: var(--cmds-docs-line-height-paragraph);
 }
 
 .cmds-docs-writing-list__item::before {
@@ -51,7 +51,7 @@
 .cmds-docs-stage-content-block p {
     font-size: var(--cmds-docs-font-size-16);
     color: var(--cmds-docs-color-text-light);
-    line-height: var(--line-height-paragraph);
+    line-height: var(--cmds-docs-line-height-paragraph);
     margin: 0 0 var(--cmds-docs-spacing-24);
 }
 

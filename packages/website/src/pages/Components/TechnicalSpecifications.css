@@ -119,7 +119,7 @@
     font-size: var(--cmds-docs-font-size-16);
     margin-bottom: var(--cmds-docs-spacing-12);
     color: var(--cmds-docs-color-text-light);
-    line-height: var(--line-height-paragraph);
+    line-height: var(--cmds-docs-line-height-paragraph);
     max-width: 736px;
 }
 

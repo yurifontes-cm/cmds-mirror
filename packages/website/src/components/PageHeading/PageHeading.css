@@ -5,15 +5,15 @@
 
 .cmds-docs-page-heading__title {
     font-size: var(--cmds-docs-font-size-heading-page);
-    letter-spacing: var(--letter-spacing-reduced);
-    line-height: var(--line-height-page-heading);
+    letter-spacing: var(--cmds-docs-letter-spacing-reduced);
+    line-height: var(--cmds-docs-line-height-page-heading);
     font-weight: var(--cmds-docs-font-weight-heavy);
     color: var(--cmds-docs-color-text-heavy);
 }
 
 .cmds-docs-page-heading__introduction {
     color: var(--cmds-docs-color-text-light);
-    line-height: var(--line-height-paragraph);
+    line-height: var(--cmds-docs-line-height-paragraph);
     margin: 0 0 var(--cmds-docs-spacing-20);
     font-size: var(--cmds-docs-font-size-20);
 }

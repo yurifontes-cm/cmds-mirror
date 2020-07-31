@@ -73,10 +73,10 @@
     --cmds-docs-font-size-20: 1.25rem;
     --cmds-docs-font-size-24: 1.5rem;
 
-    --line-height-paragraph: 1.8;
-    --line-height-page-heading: 1.2;
+    --cmds-docs-line-height-paragraph: 1.8;
+    --cmds-docs-line-height-page-heading: 1.2;
 
-    --letter-spacing-reduced: -0.25px;
+    --cmds-docs-letter-spacing-reduced: -0.25px;
 
     /** font size for headings */
     --cmds-docs-font-size-heading-app-intro: 6rem;
@@ -138,16 +138,16 @@
 }
 
 .cmds-docs-typography h2 {
-    font-size: 24px;
-    margin-bottom: 20px;
+    font-size: var(--cmds-docs-font-size-24);
+    margin-bottom: var(--cmds-docs-spacing-20);
     color: #253642;
     font-weight: 500;
 }
 
 .cmds-docs-typography p {
-    font-size: 16px;
+    font-size: var(--cmds-docs-font-size-16);
     line-height: 1.8;
-    color: #556575;
+    color: var(--cmds-docs-color-text-light);
 }
 
 .cmds-docs-walkthrough-images img {
@@ -156,7 +156,7 @@
 }
 
 .cmds-docs-typography > p + p {
-    margin-top: 20px;
+    margin-top: var(--cmds-docs-spacing-20);
 }
 
 .cmds-docs-typography ul {
@@ -171,7 +171,7 @@
     padding-left: var(--cmds-docs-spacing-16);
     position: relative;
     margin-bottom: var(--cmds-docs-spacing-4);
-    line-height: var(--line-height-paragraph);
+    line-height: var(--cmds-docs-line-height-paragraph);
 }
 
 .cmds-docs-typography ul > li::before {
