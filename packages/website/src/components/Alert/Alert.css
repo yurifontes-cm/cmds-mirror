@@ -17,3 +17,8 @@
     background-color: #fffbfb;
     border-color: #f1d0d0;
 }
+
+.cmds-docs-alert.cmds-docs-alert--caution {
+    background-color: #fffaf6;
+    border-color: peachpuff;
+}

@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import './Alert.css';
 
 interface Alert {
-    appearance: 'info' | 'error';
+    appearance: 'info' | 'error' | 'caution';
     children: React.ReactNode;
 }
 const Alert = ({children, appearance}: Alert) => {

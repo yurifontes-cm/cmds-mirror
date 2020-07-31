@@ -3,6 +3,7 @@ import {PageHeading} from '../components/PageHeading';
 import {UsagePanel} from '../components/UsagePanel';
 import {CalloutPanel} from '../components/CalloutPanel';
 import {ContentList} from '../components/ContentList';
+import {Alert} from '../components/Alert';
 
 const DebugTypography = () => {
     useEffect(() => {
@@ -21,6 +22,7 @@ const DebugTypography = () => {
                     <ContentList items={[<li>Christopher Wright</li>, <li>Ryan Yu</li>, <li>Georgie Cooke</li>]} />
                 </CalloutPanel>
             </div>
+            <Alert appearance="caution">⚠️ Beware! UI Services is amazing</Alert>
             <div className="cmds-docs-typography">
                 <h2>
                     I am a h2 heading, no class name
@@ -37,6 +39,7 @@ const DebugTypography = () => {
                     Spacing between currency symbol and number is important, and where it exists should be non-breaking.
                     Negative numbers can also be represented differently depending on country and language.
                 </p>
+                <Alert appearance="error">Oh my, you have seriously fucked up the docs. 🤭</Alert>
                 <h2>
                     Neon Trees – Skeleton Boy
                 </h2>
@@ -79,6 +82,7 @@ const DebugTypography = () => {
                         to there being less numbers.
                     </li>
                 </ul>
+                <Alert>Don’t forget that CMDS is the best design system.</Alert>
                 <h3>Considerations is a h3</h3>
                 <ul>
                     <li>Don't mix minor currency formatting with major.</li>
