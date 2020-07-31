@@ -4,6 +4,7 @@ import './Typography.css';
 import {PageHeading} from '../../../components/PageHeading';
 import {TypographySection} from './TypographySection';
 import {FontFamily} from './FontFamily';
+import {CopyButton} from '../../../components/CopyButton';
 
 const Typography = () => {
     useEffect(() => {
@@ -55,7 +56,7 @@ const Typography = () => {
 
                     <TypographySection
                         title="Size 42"
-                        subTitle=".cmds-title--x-large"
+                        subTitle={<CopyButton>.cmds-title--x-large</CopyButton>}
                         exampleCopy="Manage subscribers"
                         exampleClassName="cmds-title--x-large"
                         exampleStyles={{fontFamily: 'Helvetica Neue, Arial'}}
@@ -63,7 +64,7 @@ const Typography = () => {
 
                     <TypographySection
                         title="Size 36"
-                        subTitle=".cmds-title--large"
+                        subTitle={<CopyButton>.cmds-title--large</CopyButton>}
                         exampleCopy="Manage subscribers"
                         exampleClassName="cmds-title--large"
                         exampleStyles={{fontFamily: 'Helvetica Neue, Arial'}}
@@ -71,7 +72,7 @@ const Typography = () => {
 
                     <TypographySection
                         title="Size 24"
-                        subTitle=".cmds-title"
+                        subTitle={<CopyButton>.cmds-title</CopyButton>}
                         exampleCopy="Manage subscribers"
                         exampleClassName="cmds-title"
                         exampleStyles={{fontFamily: 'Helvetica Neue, Arial'}}

@@ -1,11 +1,20 @@
 import React, {useEffect, useState} from 'react';
+
+interface TypographySection {
+    title?: string;
+    subTitle?: React.ReactNode;
+    exampleCopy?: React.ReactNode;
+    exampleStyles: any;
+    exampleClassName?: string;
+}
+
 const TypographySection = ({
     title = '',
     subTitle = '',
     exampleCopy = '',
     exampleStyles = {},
     exampleClassName = '',
-}) => {
+}: TypographySection) => {
     return (
         <div className="cmds-docs-typography-section">
             <div className="cmds-docs-typography-section__size-value">
