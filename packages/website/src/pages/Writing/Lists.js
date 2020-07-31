@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {Alert} from '../../components/Alert';
 import {CalloutPanel} from '../../components/CalloutPanel';

@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
@@ -23,10 +22,10 @@ const AcronymsInitialisms = () => {
                     If the acronym or initialism begins with a vowel, whether you prefix it with a or an depends on
                     pronunciation.
                 </p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">An ESP</li>
-                    <li className="cmds-docs-writing-list__item">An IP</li>
-                    <li className="cmds-docs-writing-list__item">A URL</li>
+                <ul>
+                    <li>An ESP</li>
+                    <li>An IP</li>
+                    <li>A URL</li>
                 </ul>
             </div>
         </div>

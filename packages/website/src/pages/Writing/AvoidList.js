@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 
 const AvoidList = () => {
@@ -15,12 +14,12 @@ const AvoidList = () => {
             />
             <div className="cmds-docs-typography">
                 <h2>ESP-specific</h2>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>
                         <strong>Clean</strong> &mdash; specifically to do with lists. There are &ldquo;list
                         cleaning&rdquo; services that are illegitimate operators. Use &ldquo;list health&rdquo; instead.
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Received</strong> &mdash; we can&rsquo;t always guarantee someone will receive an email.
                         Use &ldquo;sent&rdquo; instead.
                     </li>
@@ -30,32 +29,32 @@ const AvoidList = () => {
                     There are exceptions when you want to emphasise security with users. Otherwise, don&rsquo;t use the
                     words below.
                 </p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>
                         <strong>Absolutely</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Always</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Best</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Certainly</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Definitely</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Every time</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Never</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Worst</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Will</strong> &mdash; This is a maybe, depending on context. If you can&rsquo;t
                         guarantee something will happen, don&rsquo;t use it.
                     </li>
@@ -65,20 +64,20 @@ const AvoidList = () => {
                     Speak to the reader as if they&rsquo;re an equal. The following words and phrases run the risk of
                     sounding condescending.
                 </p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>
                         <strong>Clearly</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Just</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Obviously</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Of course</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Only</strong>
                     </li>
                 </ul>
@@ -87,55 +86,55 @@ const AvoidList = () => {
                     There are exceptions when you want to emphasise security with users. Otherwise, don&rsquo;t use the
                     words below.
                 </p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>
                         <strong>Can&rsquo;t</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Don&rsquo;t</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Shouldn&rsquo;t</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Won&rsquo;t</strong>
                     </li>
                 </ul>
                 <h2>Weasel words</h2>
                 <p>These words can make your sentence sound unsure, or are superfluous.</p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>
                         <strong>Could</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Few</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>If</strong> &mdash; There are exceptions, but &ldquo;if&rdquo; can make your sentence
                         wordy.
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Many</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>May</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Maybe</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Might</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Mostly</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Possibly</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Quite</strong>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         <strong>Very</strong>
                     </li>
                 </ul>

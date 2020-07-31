@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
@@ -20,21 +19,21 @@ const WordList = () => {
                     </span>
                 }
             />
-            <div className="cmds-docs-usage-panel-wrapper">
+            <div className="cmds-docs-usage-panel-wrapper cmds-docs-typography">
                 <UsagePanel type="correct">
-                    <ul className="cmds-docs-writing-list">
-                        <li className="cmds-docs-writing-list__item">Email builder</li>
-                        <li className="cmds-docs-writing-list__item">Ecommerce</li>
-                        <li className="cmds-docs-writing-list__item">Journey designer</li>
-                        <li className="cmds-docs-writing-list__item">Subscribe page</li>
+                    <ul>
+                        <li>Email builder</li>
+                        <li>Ecommerce</li>
+                        <li>Journey designer</li>
+                        <li>Subscribe page</li>
                     </ul>
                 </UsagePanel>
                 <UsagePanel type="incorrect">
-                    <ul className="cmds-docs-writing-list">
-                        <li className="cmds-docs-writing-list__item">Email Builder, email designer</li>
-                        <li className="cmds-docs-writing-list__item">E-commerce, eCommerce</li>
-                        <li className="cmds-docs-writing-list__item">Journey builder</li>
-                        <li className="cmds-docs-writing-list__item">Hosted subscribe form</li>
+                    <ul>
+                        <li>Email Builder, email designer</li>
+                        <li>E-commerce, eCommerce</li>
+                        <li>Journey builder</li>
+                        <li>Hosted subscribe form</li>
                     </ul>
                 </UsagePanel>
             </div>

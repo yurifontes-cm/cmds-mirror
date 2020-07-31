@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
@@ -29,12 +28,12 @@ const Numbers = () => {
             <div className="cmds-docs-typography">
                 <h2>Values that are four digits or longer</h2>
                 <p>When using values four digits or longer in length, comma delineate.</p>
+                <ul>
+                    <li>200</li>
+                    <li>1,567</li>
+                    <li>2,523,908</li>
+                </ul>
             </div>
-            <ul className="cmds-docs-writing-list">
-                <li className="cmds-docs-writing-list__item">200</li>
-                <li className="cmds-docs-writing-list__item">1,567</li>
-                <li className="cmds-docs-writing-list__item">2,523,908</li>
-            </ul>
         </div>
     );
 };

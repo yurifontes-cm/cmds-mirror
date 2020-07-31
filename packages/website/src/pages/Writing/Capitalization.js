@@ -16,12 +16,12 @@ const Capitalization = () => {
             />
             <div className="cmds-docs-typography">
                 <p>There are only a few situations where sentence case isn&rsquo;t used:</p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">Positions and departments (further detail below)</li>
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>Positions and departments (further detail below)</li>
+                    <li>
                         <a href="/#/writing/brands-companies-products">Brands, companies, and products</a>
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         The title for a piece of work. For this, you should use title case. For example, &ldquo;The Wind
                         in the Willows&rdquo;, or &ldquo;Don&rsquo;t Be a Menace to South Central While Drinking Your
                         Juice in the Hood&rdquo;.

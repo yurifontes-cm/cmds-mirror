@@ -1,9 +1,7 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 import {Alert} from '../../components/Alert';
-import {Spacing} from '@cmds/spacing';
 
 const Errors = () => {
     useEffect(() => {

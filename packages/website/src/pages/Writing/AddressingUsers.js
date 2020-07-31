@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 import {Button} from '@cmds/button';
@@ -60,10 +59,10 @@ const AddressingUsers = () => {
             <div className="cmds-docs-typography">
                 <h2>I, me, and my</h2>
                 <p>Only use these when you need to write from the user’s point of view. For example:</p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">I agree with the terms and conditions</li>
-                    <li className="cmds-docs-writing-list__item">Remind me tomorrow</li>
-                    <li className="cmds-docs-writing-list__item">Change my location</li>
+                <ul>
+                    <li>I agree with the terms and conditions</li>
+                    <li>Remind me tomorrow</li>
+                    <li>Change my location</li>
                 </ul>
                 <h2>Referring to Campaign Monitor and its features</h2>
                 <p>

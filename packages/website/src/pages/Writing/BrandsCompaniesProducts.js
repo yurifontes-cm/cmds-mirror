@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 
@@ -28,10 +27,10 @@ const BrandsCompaniesProducts = () => {
                     Try to spell the company name as the company itself spells it. There are exceptions when the company
                     uses:
                 </p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">All caps and isn’t an acronym/initalism.</li>
-                    <li className="cmds-docs-writing-list__item">Punctuation that causes comprehension problems.</li>
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>All caps and isn’t an acronym/initalism.</li>
+                    <li>Punctuation that causes comprehension problems.</li>
+                    <li>
                         Spelling or punctuation that disrupts the flow of the sentence.
                     </li>
                 </ul>

@@ -15,7 +15,7 @@ const DebugTypography = () => {
             <div className="cmds-docs-typography">
                 <p>Well hello I am a paragraph, this begins stuff wrapped in <code>cmds-docs-typography</code></p>
             </div>
-            <div className="cmds-docs-stage-content-block">
+            <div className="cmds-docs-constrained-column">
                 <CalloutPanel>
                     <h3 className="cmds-docs-callout-panel__heading">UI Services is:</h3>
                     <ContentList items={[<li>Christopher Wright</li>, <li>Ryan Yu</li>, <li>Georgie Cooke</li>]} />
@@ -63,27 +63,26 @@ const DebugTypography = () => {
                 <p>Many currencies, like the Japanese yen, don’t have a minor component.</p>
                 <h4>Good afternoon! I am a glorious h4</h4>
                 <p>
-                    Do you like the below list? It has <code>cmds-docs-writing-list</code> for the <code>ul</code> and{' '}
-                    <code>cmds-docs-writing-list__item</code> for the list items
+                    Do you like the below list? Scoped by <code>cmds-docs-typography</code>
                 </p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>
                         Email credit costs can include values that are less than one unit of minor currency. For
                         example, values of less than 1 US cent.
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         The width of the container is very small, and to represent the currency using its major
                         component would take up too much space.
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         The individual credits cost so little, that using the minor currency increases readability due
                         to there being less numbers.
                     </li>
                 </ul>
                 <h3>Considerations is a h3</h3>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">Don't mix minor currency formatting with major.</li>
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>Don't mix minor currency formatting with major.</li>
+                    <li>
                         In a list of prices, make sure to use the same number of significant figures.
                     </li>
                 </ul>

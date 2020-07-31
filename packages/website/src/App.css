@@ -187,6 +187,7 @@
 
 .cmds-docs-typography ul {
     margin-top: 12px;
+    max-width: var(--cmds-docs-dimensions-column-max-width);
 }
 
 .cmds-docs-typography p + ul {

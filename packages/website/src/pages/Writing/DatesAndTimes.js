@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
@@ -42,30 +41,30 @@ const DatesAndTimes = () => {
                     You can also use relative, approximate times. Round down to the largest and most recent date or time
                     unit.
                 </p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">In 7 minutes</li>
-                    <li className="cmds-docs-writing-list__item">3 days ago</li>
-                    <li className="cmds-docs-writing-list__item">About a week ago</li>
-                    <li className="cmds-docs-writing-list__item">About two weeks ago</li>
-                    <li className="cmds-docs-writing-list__item">Last month</li>
+                <ul>
+                    <li>In 7 minutes</li>
+                    <li>3 days ago</li>
+                    <li>About a week ago</li>
+                    <li>About two weeks ago</li>
+                    <li>Last month</li>
                 </ul>
                 <h2>Time zones</h2>
                 <p>
                     For time zones, use UTC. Make sure to respect daylight saving shifts. Formatting may change
                     depending on dropdown requirements. Standard formats are:
                 </p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">6:00am AEDST (UTC+11:00)</li>
-                    <li className="cmds-docs-writing-list__item">(UTC+11:00) Canberra, Melbourne, Sydney</li>
-                    <li className="cmds-docs-writing-list__item">(UTC+10:00) Canberra, Melbourne, Sydney</li>
+                <ul>
+                    <li>6:00am AEDST (UTC+11:00)</li>
+                    <li>(UTC+11:00) Canberra, Melbourne, Sydney</li>
+                    <li>(UTC+10:00) Canberra, Melbourne, Sydney</li>
                 </ul>
                 <h2>Date and time combinations</h2>
                 <p>For combinations of date and time, try to minimise the commas used.</p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">23 September 2018, 7:00pm</li>
-                    <li className="cmds-docs-writing-list__item">23 October 2018, 7:00pm AEDST (UTC+11:00)</li>
-                    <li className="cmds-docs-writing-list__item">Today, 7:00pm</li>
-                    <li className="cmds-docs-writing-list__item">Sunday, 23 Sep, 9:00am</li>
+                <ul>
+                    <li>23 September 2018, 7:00pm</li>
+                    <li>23 October 2018, 7:00pm AEDST (UTC+11:00)</li>
+                    <li>Today, 7:00pm</li>
+                    <li>Sunday, 23 Sep, 9:00am</li>
                 </ul>
             </div>
         </div>

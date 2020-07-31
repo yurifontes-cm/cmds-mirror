@@ -216,24 +216,24 @@ const Currency = () => {
                     <img src={creditsPrice} alt="The credits pricing box in Campaign Monitor" />
                 </div>
                 <p>This is because:</p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>
                         Email credit costs can include values that are less than one unit of minor currency. For
                         example, values of less than 1 US cent.
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         The width of the container is very small, and to represent the currency using its major
                         component would take up too much space.
                     </li>
-                    <li className="cmds-docs-writing-list__item">
+                    <li>
                         The individual credits cost so little, that using the minor currency increases readability due
                         to there being less numbers.
                     </li>
                 </ul>
                 <h3>Considerations</h3>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">Don't mix minor currency formatting with major.</li>
-                    <li className="cmds-docs-writing-list__item">
+                <ul>
+                    <li>Don't mix minor currency formatting with major.</li>
+                    <li>
                         In a list of prices, make sure to use the same number of significant figures.
                     </li>
                 </ul>

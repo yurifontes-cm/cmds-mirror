@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import './Writing.css';
 import {PageHeading} from '../../components/PageHeading';
 import {UsagePanel} from '../../components/UsagePanel';
 import {Alert} from '../../components/Alert';
@@ -22,10 +21,10 @@ const LogInSignUp = () => {
                     If the user is performing the action, by clicking a button, menu item or otherwise, you want the
                     verb form:
                 </p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">Log in</li>
-                    <li className="cmds-docs-writing-list__item">Log out</li>
-                    <li className="cmds-docs-writing-list__item">Sign up</li>
+                <ul>
+                    <li>Log in</li>
+                    <li>Log out</li>
+                    <li>Sign up</li>
                 </ul>
                 <p>
                     If you’re still unsure, ask yourself “what is the user doing?” If the answer is “logging in”,
@@ -43,9 +42,9 @@ const LogInSignUp = () => {
             <div className="cmds-docs-typography">
                 <h2>The page or form itself</h2>
                 <p>If you’re referring to the login page or signup form itself, you want the noun form:</p>
-                <ul className="cmds-docs-writing-list">
-                    <li className="cmds-docs-writing-list__item">The login page</li>
-                    <li className="cmds-docs-writing-list__item">The signup form</li>
+                <ul>
+                    <li>The login page</li>
+                    <li>The signup form</li>
                 </ul>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
