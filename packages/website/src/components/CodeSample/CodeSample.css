@@ -26,7 +26,7 @@
 }
 
 .c-code-sample.c-code-sample--no-syntax .c-code-sample__inner {
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
 }
 
 .c-code-sample__code.is-selected {
@@ -34,8 +34,8 @@
 }
 
 .c-code-sample-button {
-    background-color: var(--panel-color);
-    color: var(--text-heavy-color);
+    background-color: var(--cmds-docs-color-background-panel);
+    color: var(--cmds-docs-color-text-heavy);
     display: inline-block;
     line-height: 1;
     padding: var(--spacing-8);

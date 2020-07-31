@@ -1,5 +1,5 @@
 .cmds-docs-highlight {
-    background: var(--panel-color);
+    background: var(--cmds-docs-color-background-panel);
     padding: 4px;
     border-radius: 4px;
 }

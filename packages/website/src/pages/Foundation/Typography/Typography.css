@@ -8,7 +8,7 @@
 }
 
 .cmds-docs-font-family__example {
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
     font-size: 5rem;
 }
 

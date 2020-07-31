@@ -1,5 +1,3 @@
-
-
 .cmds-docs-guideline {
     max-width: 736px;
 }
@@ -14,7 +12,7 @@
 .cmds-docs-guideline p {
     font-size: 16px;
     line-height: 1.8;
-    color: #556575
+    color: #556575;
 }
 
 .cmds-docs-guideline > p + p {
@@ -33,12 +31,12 @@
     padding-left: var(--spacing-16);
     position: relative;
     font-size: var(--font-size-16);
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);
 }
 
 .cmds-docs-guideline ul li:before {
-    content: "•";
+    content: '•';
     font-size: 17px;
     left: 0;
     position: absolute;
@@ -47,5 +45,4 @@
 
 .cmds-docs-guideline ul > li + li {
     margin-top: 8px;
-    
 }

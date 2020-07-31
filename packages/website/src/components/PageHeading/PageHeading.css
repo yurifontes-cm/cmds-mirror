@@ -8,11 +8,11 @@
     letter-spacing: var(--letter-spacing-reduced);
     line-height: var(--line-height-page-heading);
     font-weight: var(--font-weight-heavy);
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
 }
 
 .cmds-docs-page-heading__introduction {
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);
     margin: 0 0 var(--spacing-20);
     font-size: var(--font-size-20);

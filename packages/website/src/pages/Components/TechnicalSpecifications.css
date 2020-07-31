@@ -2,7 +2,7 @@
     font-weight: var(--font-weight-medium);
     text-align: left;
     font-size: var(--font-size-12);
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
     padding-bottom: var(--spacing-16);
     border-bottom: 1px solid var(--cmds-docs-color-border-other);
 }
@@ -12,7 +12,7 @@
 }
 
 .cmds-docs-component-category-table__cell {
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
     font-weight: var(--font-weight-light);
     text-align: left;
     padding-top: var(--spacing-12);
@@ -28,7 +28,7 @@
 
 .cmds-docs-component-categories > .cmds-tabs > .cmds-tabs__panel {
     padding-top: 0;
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
 }
 
 .cmds-docs-component-categories .cmds-tabs__tab-list {
@@ -36,7 +36,7 @@
 }
 
 .cmds-docs-component-categories .cmds-tabs.cmds-tabs--appearance-dark {
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
 }
 
 .cmds-docs-example-panel {
@@ -72,7 +72,7 @@
 }
 
 .cmds-docs-properties-heading-size-base {
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
     font-size: var(--font-size-24);
     font-weight: var(--font-weight-light);
     margin-top: var(--spacing-32);
@@ -94,7 +94,7 @@
 }
 
 .cmds-docs-changelog__block {
-    background: var(--panel-color);
+    background: var(--cmds-docs-color-background-panel);
     padding: var(--spacing-40);
     border: 1px solid var(--cmds-docs-color-border);
 }
@@ -118,7 +118,7 @@
     position: relative;
     font-size: var(--font-size-16);
     margin-bottom: var(--spacing-12);
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);
     max-width: 736px;
 }

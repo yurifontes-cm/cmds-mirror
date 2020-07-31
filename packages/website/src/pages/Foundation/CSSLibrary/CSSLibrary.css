@@ -1,5 +1,5 @@
 .cmds-docs-css-library-heading-size-small {
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
     font-size: var(--font-size-18);
     font-weight: var(--font-weight-light);
     margin-bottom: var(--spacing-16);

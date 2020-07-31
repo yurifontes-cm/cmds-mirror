@@ -1,7 +1,7 @@
 .cmds-docs-search .cmds-input {
     border-radius: 3px;
     box-shadow: inset 0 0 0 1px var(--cmds-docs-color-border-darker);
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
 }
 
 .cmds-docs-search .cmds-input:focus {
@@ -9,7 +9,7 @@
 }
 
 .cmds-docs-search .cmds-input__icon {
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
 }
 
 .cmds-docs-search .cmds-label {
@@ -19,6 +19,6 @@
 
 .cmds-docs-search__button {
     align-items: center;
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
     display: flex;
 }

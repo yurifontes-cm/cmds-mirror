@@ -7,7 +7,7 @@
     justify-content: center;
     height: 200px;
     overflow: hidden;
-    background: var(--panel-color);
+    background: var(--cmds-docs-color-background-panel);
     box-shadow: none !important;
     line-height: 1.5;
     filter: grayscale(1);
@@ -19,13 +19,13 @@
 .cmds-docs-component-thumbnail:hover,
 .cmds-docs-component-thumbnail:focus {
     filter: grayscale(0);
-    background: var(--panel-color);
+    background: var(--cmds-docs-color-background-panel);
     box-shadow: none;
     /* background: #f5f5fb; */
 }
 
 .cmds-docs-component-thumbnail:active {
-    background: var(--panel-color);
+    background: var(--cmds-docs-color-background-panel);
     box-shadow: none;
     /* background: #d2d2d2; */
 }

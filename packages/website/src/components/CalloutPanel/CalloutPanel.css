@@ -1,5 +1,5 @@
 .cmds-docs-callout-panel {
-    background: var(--panel-color);
+    background: var(--cmds-docs-color-background-panel);
     padding: var(--spacing-40);
     border: 1px solid var(--cmds-docs-color-border);
 }

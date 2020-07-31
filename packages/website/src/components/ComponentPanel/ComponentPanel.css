@@ -1,7 +1,6 @@
-
 .cmds-docs-component-panel {
     /* padding: var(--spacing-48); */
     padding-top: var(--spacing-64);
-    /* background: var(--panel-color); */
+    /* background: var(--cmds-docs-color-background-panel); */
     min-height: 50vh;
 }

@@ -1,6 +1,6 @@
 .cmds-docs-content-block {
     max-width: var(--cmds-docs-dimensions-column-max-width);
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
 }
 
 .cmds-docs-content-block h2 {
@@ -9,12 +9,12 @@
     margin-top: var(--spacing-40);
     margin-bottom: var(--spacing-20);
     font-weight: var(--font-weight-medium);
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
 }
 
 .cmds-docs-content-block p {
     font-size: var(--font-size-16);
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);
     margin: 0 0 var(--spacing-20);
 }

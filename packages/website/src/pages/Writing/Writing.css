@@ -1,5 +1,5 @@
 .cmds-docs-writing-content-block h3:not(.cmds-docs-callout-panel__heading) {
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
     font-size: var(--font-size-24);
     font-weight: var(--font-weight-light);
     margin-top: var(--spacing-32);
@@ -45,12 +45,12 @@
     padding-top: var(--spacing-12);
     margin-bottom: var(--spacing-24);
     font-weight: var(--font-weight-medium);
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
 }
 
 .cmds-docs-stage-content-block p {
     font-size: var(--font-size-16);
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);
     margin: 0 0 var(--spacing-24);
 }

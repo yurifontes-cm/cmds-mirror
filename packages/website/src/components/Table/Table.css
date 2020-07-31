@@ -7,7 +7,7 @@
 
 .cmds-docs-table__heading {
     border-bottom: 1px solid var(--cmds-docs-color-border-other);
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
     font-weight: var(--font-weight-medium);
     text-align: left;
     padding-bottom: var(--spacing-16);
@@ -30,5 +30,5 @@
 
 .cmds-docs-table__row:nth-child(odd) .cmds-docs-table__cell,
 .cmds-docs-table__row:nth-child(odd) .cmds-docs-table__heading[scope='row'] {
-    background-color: var(--panel-color);
+    background-color: var(--cmds-docs-color-background-panel);
 }

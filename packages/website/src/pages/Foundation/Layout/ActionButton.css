@@ -1,8 +1,8 @@
 .cmds-docs-action-button {
-    background: var(--panel-color);
+    background: var(--cmds-docs-color-background-panel);
     padding: 0.5rem;
     font-size: 14px;
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
     text-align: center;
     display: flex;
     transition: background 0.25s ease;

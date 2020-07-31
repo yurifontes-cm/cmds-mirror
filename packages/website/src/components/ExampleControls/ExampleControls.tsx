@@ -127,7 +127,7 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
         <div
             className="cmds-docs-example-controls"
             style={{
-                background: 'var(--panel-color)',
+                background: 'var(--cmds-docs-color-background-panel)',
                 borderLeft: '1px solid var(--cmds-docs-color-border-other)',
                 padding: '24px',
             }}>

@@ -42,9 +42,9 @@
     --cmds-docs-color-border-darker: #c1cbd4;
 
     /** text colours */
-    --text-heavy-color: #2a2941;
-    --text-light-color: #5a6979;
-    --text-highlight-color: #1d2b36;
+    --cmds-docs-color-text-heavy: #2a2941;
+    --cmds-docs-color-text-light: #5a6979;
+    --cmds-docs-color-text-highlight: #1d2b36;
 
     /* link colours */
     --cmds-docs-color-link: #216a9b;
@@ -52,7 +52,7 @@
     --cmds-docs-color-link-hover-background: #f5fbff;
 
     /* UI element colours */
-    --panel-color: #f9fafa;
+    --cmds-docs-color-background-panel: #f9fafa;
     --cmds-docs-color-code: #216a9b;
     --cmds-docs-color-code-highlight: #d4eafb;
 
@@ -102,7 +102,7 @@
 .cmds-docs-heading-size-large {
     font-weight: var(--font-weight-medium);
     font-size: var(--heading-font-size-large);
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
 }
 
 /**
@@ -191,7 +191,7 @@
 body {
     font-family: Graphik !important;
     font-weight: 400;
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
     -moz-osx-font-smoothing: antialiased !important;
     -webkit-font-smoothing: antialiased !important;
     line-height: 1.8;

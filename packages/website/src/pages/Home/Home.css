@@ -9,9 +9,9 @@
     max-width: var(--cmds-docs-dimensions-column-max-width);
     line-height: 1.15;
     letter-spacing: -1.35px;
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
 }
 
 .cmds-docs-home__title-highlight {
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
 }

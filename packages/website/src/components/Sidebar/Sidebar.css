@@ -16,7 +16,7 @@
 }
 
 .cmds-docs-sidebar__link-primary {
-    color: var(--text-heavy-color);
+    color: var(--cmds-docs-color-text-heavy);
     display: block;
     text-decoration: none;
     font-size: var(--font-size-18);
@@ -31,7 +31,7 @@
 }
 
 .cmds-docs-sidebar__link {
-    color: var(--text-light-color);
+    color: var(--cmds-docs-color-text-light);
     background: transparent;
     display: block;
     text-decoration: none;
@@ -52,7 +52,7 @@
 }
 
 .cmds-docs-sidebar__link:hover {
-    background: var(--panel-color);
+    background: var(--cmds-docs-color-background-panel);
     box-shadow: inset 8px 0 0 0 var(--cmds-docs-color-link-underline);
     padding-left: var(--spacing-24);
 }
