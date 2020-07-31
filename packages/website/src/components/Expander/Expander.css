@@ -1,4 +1,4 @@
-.c-expander {
+.c-expander__inner {
     will-change: transform, opacity, height;
     overflow: hidden;
 }

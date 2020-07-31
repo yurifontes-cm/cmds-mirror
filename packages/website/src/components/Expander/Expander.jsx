@@ -18,9 +18,9 @@ const Expander = ({children, triggerSlot , isActive = false}) => {
         if (previousOpen !== true) {
             setOpen(isActive);
         }
-        
+
     }, [isActive]);
-    
+
     // @ts-ignore
     const [bind, {height: viewHeight}] = useMeasure();
 
@@ -39,11 +39,13 @@ const Expander = ({children, triggerSlot , isActive = false}) => {
             {React.cloneElement(triggerSlot, {
                 onClick: () => {
                     setOpen(!isOpen);
-                }
+                },
             })}
-            <animated.div style={{opacity, height: isOpen && previousOpen === isOpen ? 'auto' : height}}>
-                <animated.div style={{transform}} {...bind} children={children} />
-            </animated.div>
+            <div className="c-expander__inner">
+                <animated.div tabIndex={isOpen ? -1 : undefined} style={{opacity, height: isOpen && previousOpen === isOpen ? 'auto' : height}}>
+                    <animated.div style={{transform}} {...bind} children={children} />
+                </animated.div>
+            </div>
         </div>
     );
 };
