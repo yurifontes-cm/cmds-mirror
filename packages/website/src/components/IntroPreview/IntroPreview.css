@@ -6,6 +6,10 @@
     line-height: 1.5;
 }
 
+.cmds-docs-intro-preview__inner {
+    padding: var(--cmds-docs-spacing-16);
+}
+
 .cmds-docs-intro-preview .cmds-lozenge {
     font-weight: 500;
     padding-top: 6px;
