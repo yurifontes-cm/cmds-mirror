@@ -30,6 +30,11 @@
     outline: 0;
 }
 
+.cmds-docs-sidebar__link-primary:hover,
+.cmds-docs-sidebar__link-primary:focus {
+    color: var(--cmds-docs-color-text-light);
+}
+
 .cmds-docs-sidebar__link-group {
     padding-top: var(--cmds-docs-spacing-4);
 }
