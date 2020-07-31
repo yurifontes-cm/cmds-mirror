@@ -9,7 +9,7 @@ const Punctuation = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Punctuation"
                 introduction={

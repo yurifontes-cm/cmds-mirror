@@ -9,7 +9,7 @@ const AcronymsInitialisms = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Acronyms and initialisms"
                 introduction="Acronyms and initalisms are in all caps, with no periods."
@@ -18,7 +18,7 @@ const AcronymsInitialisms = () => {
                 <UsagePanel type="correct">Campaign Monitor is an ESP.</UsagePanel>
                 <UsagePanel type="incorrect">Campaign Monitor is an E.S.P.</UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
+            <div className="cmds-docs-typography">
                 <p>
                     If the acronym or initialism begins with a vowel, whether you prefix it with a or an depends on
                     pronunciation.

@@ -9,7 +9,7 @@ const BrandsCompaniesProducts = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Brands, companies, and products"
                 introduction="Companies are singular, not plural. Refer to a company as “it”, not “they”. Likewise, use “has” and not “have”."
@@ -22,8 +22,8 @@ const BrandsCompaniesProducts = () => {
                     Google have released a new algorithm today. They claim it’s the fastest yet.
                 </UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Spelling and capitalization</h2>
+            <div className="cmds-docs-typography">
+                <h2>Spelling and capitalization</h2>
                 <p>
                     Try to spell the company name as the company itself spells it. There are exceptions when the company
                     uses:

@@ -19,7 +19,7 @@ const ComponentStatus = () => {
     const sortedComponents = sortComponents(components);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Component status"
                 introduction="Quick reference for the status and version number of all CMDS components."

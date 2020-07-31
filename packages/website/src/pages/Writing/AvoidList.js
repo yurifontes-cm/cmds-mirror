@@ -8,13 +8,13 @@ const AvoidList = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Words and phrases to avoid"
                 introduction="In addition to words that are discriminatory or offensive, there are certain words and phrases that should be avoided when writing UX copy. Usually this is related to promising too much, but sometimes there may be certain connotations attached to a word that should be avoided."
             />
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">ESP-specific</h2>
+            <div className="cmds-docs-typography">
+                <h2>ESP-specific</h2>
                 <ul className="cmds-docs-writing-list">
                     <li className="cmds-docs-writing-list__item">
                         <strong>Clean</strong> &mdash; specifically to do with lists. There are &ldquo;list
@@ -25,7 +25,7 @@ const AvoidList = () => {
                         Use &ldquo;sent&rdquo; instead.
                     </li>
                 </ul>
-                <h2 className="cmds-docs-heading-size-large">Absolutes</h2>
+                <h2>Absolutes</h2>
                 <p>
                     There are exceptions when you want to emphasise security with users. Otherwise, don&rsquo;t use the
                     words below.
@@ -60,7 +60,7 @@ const AvoidList = () => {
                         guarantee something will happen, don&rsquo;t use it.
                     </li>
                 </ul>
-                <h2 className="cmds-docs-heading-size-large">Exclusionaries</h2>
+                <h2>Exclusionaries</h2>
                 <p>
                     Speak to the reader as if they&rsquo;re an equal. The following words and phrases run the risk of
                     sounding condescending.
@@ -82,7 +82,7 @@ const AvoidList = () => {
                         <strong>Only</strong>
                     </li>
                 </ul>
-                <h2 className="cmds-docs-heading-size-large">Negatives</h2>
+                <h2>Negatives</h2>
                 <p>
                     There are exceptions when you want to emphasise security with users. Otherwise, don&rsquo;t use the
                     words below.
@@ -101,7 +101,7 @@ const AvoidList = () => {
                         <strong>Won&rsquo;t</strong>
                     </li>
                 </ul>
-                <h2 className="cmds-docs-heading-size-large">Weasel words</h2>
+                <h2>Weasel words</h2>
                 <p>These words can make your sentence sound unsure, or are superfluous.</p>
                 <ul className="cmds-docs-writing-list">
                     <li className="cmds-docs-writing-list__item">

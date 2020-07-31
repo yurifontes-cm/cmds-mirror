@@ -10,13 +10,13 @@ const AddressingUsers = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Addressing Users"
                 introduction="Keep things conversational, as if addressing the user directly (second person)."
             />
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Focus on what the user can do</h2>
+            <div className="cmds-docs-typography">
+                <h2>Focus on what the user can do</h2>
                 <p>
                     When addressing a user, focus on what they can achieve with our product, rather than what our
                     product does for them.
@@ -26,11 +26,11 @@ const AddressingUsers = () => {
                 <UsagePanel type="correct">Create amazing things with our email builder.</UsagePanel>
                 <UsagePanel type="incorrect">Our email builder lets you create amazing things.</UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">No user shame</h2>
+            <div className="cmds-docs-typography">
+                <h2>No user shame</h2>
                 <p>Don’t bully a user into a choice, or make them feel that their choice is wrong.</p>
             </div>
-            <div className="cmds-docs-usage-panel-wrapper">
+            <div className="cmds-docs-usage-panel-wrapper" style={{fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'}}>
                 <UsagePanel type="correct">
                     <div className="cmds-g-layout-grouping">
                         <Button id="example-1">Sign up</Button>
@@ -48,8 +48,8 @@ const AddressingUsers = () => {
                     </div>
                 </UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">You and your</h2>
+            <div className="cmds-docs-typography">
+                <h2>You and your</h2>
                 <p>Use these wherever appropriate, as if talking directly to the user.</p>
                 <p>Even if someone technically doesn’t own, or didn’t create something, still use “your”.</p>
             </div>
@@ -57,15 +57,15 @@ const AddressingUsers = () => {
                 <UsagePanel type="correct">Copy your templates to another account.</UsagePanel>
                 <UsagePanel type="incorrect">Copy the templates to another account.</UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">I, me, and my</h2>
+            <div className="cmds-docs-typography">
+                <h2>I, me, and my</h2>
                 <p>Only use these when you need to write from the user’s point of view. For example:</p>
                 <ul className="cmds-docs-writing-list">
                     <li className="cmds-docs-writing-list__item">I agree with the terms and conditions</li>
                     <li className="cmds-docs-writing-list__item">Remind me tomorrow</li>
                     <li className="cmds-docs-writing-list__item">Change my location</li>
                 </ul>
-                <h2 className="cmds-docs-heading-size-large">Referring to Campaign Monitor and its features</h2>
+                <h2>Referring to Campaign Monitor and its features</h2>
                 <p>
                     Avoid the word ‘we’ — focus on what a user can do with Campaign Monitor, rather than what we’re
                     doing for them.
@@ -75,7 +75,7 @@ const AddressingUsers = () => {
                 <UsagePanel type="correct">Try these great new templates for your email campaigns.</UsagePanel>
                 <UsagePanel type="incorrect">We’ve made these great new templates, just for you!</UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
+            <div className="cmds-docs-typography">
                 <p>An exception is if we’re personally involved in a process.</p>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">
@@ -83,7 +83,7 @@ const AddressingUsers = () => {
                     Thanks! We’ll review your approval information and respond within a few days.
                 </UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
+            <div className="cmds-docs-typography">
                 <p>Products are capitalized, but features are not.</p>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">

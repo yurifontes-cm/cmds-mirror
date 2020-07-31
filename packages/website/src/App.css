@@ -138,16 +138,42 @@
 }
 
 .cmds-docs-typography h2 {
-    font-size: var(--cmds-docs-font-size-24);
+    color: var(--cmds-docs-color-text-heavy);
+    font-size: var(--cmds-docs-font-size-heading-large);
+    font-weight: var(--cmds-docs-font-weight-medium);
+    margin-bottom: var(--cmds-docs-spacing-24);
+    margin-top: var(--cmds-docs-spacing-36);
+}
+
+.cmds-docs-typography h3 {
+    color: var(--cmds-docs-color-text-heavy);
+    font-size: var(--cmds-docs-font-size-20);
+    font-weight: var(--cmds-docs-font-weight-light);
     margin-bottom: var(--cmds-docs-spacing-20);
-    color: #253642;
-    font-weight: 500;
+    margin-top: var(--cmds-docs-spacing-36);
+}
+
+.cmds-docs-typography h4 {
+    font-size: var(--cmds-docs-font-size-18);
+    font-weight: var(--cmds-docs-font-weight-light);
+    margin-bottom: var(--cmds-docs-spacing-20);
+    margin-top: var(--cmds-docs-spacing-36);
 }
 
 .cmds-docs-typography p {
     font-size: var(--cmds-docs-font-size-16);
-    line-height: 1.8;
-    color: var(--cmds-docs-color-text-light);
+    color: #556575;
+    line-height: var(--cmds-docs-line-height-paragraph);
+    margin: var(--cmds-docs-spacing-24) 0;
+    max-width: var(--cmds-docs-dimensions-column-max-width);
+}
+
+.cmds-docs-typography p + p {
+    margin-top: var(--cmds-docs-spacing-24);
+}
+
+.cmds-docs-typography p:first-child {
+    margin-top: var(--cmds-docs-spacing-36);
 }
 
 .cmds-docs-walkthrough-images img {

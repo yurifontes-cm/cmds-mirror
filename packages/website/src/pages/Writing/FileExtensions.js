@@ -9,7 +9,7 @@ const FileExtensions = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading title="File extensions" introduction="File extensions are in all caps, with no periods." />
             <div className="cmds-docs-usage-panel-wrapper">
                 <UsagePanel type="correct">GIF, PNG, XLS, CSV.</UsagePanel>

@@ -9,12 +9,12 @@ const Capitalization = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Capitalization"
                 introduction="Use sentence case everywhere, including headings, buttons, navigation, menu items and regular copy. This includes features found within Campaign Monitor. When in doubt, don’t capitalize."
             />
-            <div className="cmds-docs-stage-content-block">
+            <div className="cmds-docs-typography">
                 <p>There are only a few situations where sentence case isn&rsquo;t used:</p>
                 <ul className="cmds-docs-writing-list">
                     <li className="cmds-docs-writing-list__item">Positions and departments (further detail below)</li>
@@ -44,8 +44,8 @@ const Capitalization = () => {
                 <UsagePanel type="correct">Open the email builder.</UsagePanel>
                 <UsagePanel type="incorrect">Open the Email Builder.</UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Positions and departments</h2>
+            <div className="cmds-docs-typography">
+                <h2>Positions and departments</h2>
                 <p>
                     Positions and departments are spelled in title case. If you need to add the word &ldquo;team&rdquo;
                     or &ldquo;department&rdquo;, they are spelled lower case.

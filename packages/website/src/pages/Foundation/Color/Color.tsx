@@ -64,7 +64,7 @@ const Color = () => {
                 introduction="Our color palette creates visual hierarchy between elements on a page, below are sets of color applied to different aspects of our user interfaces."
             />
 
-            <div style={{paddingBottom: '20px', paddingTop: '40px'}}>
+            <div className="cmds-docs-typography" style={{paddingBottom: '20px', marginTop: '48px'}}>
                 <h2 className="cmds-docs-heading-size-large">Typography</h2>
 
                 <div
@@ -120,8 +120,8 @@ const Color = () => {
                 </div>
             </div>
 
-            <div>
-                <h2 className="cmds-docs-heading-size-large">Links</h2>
+            <div className="cmds-docs-typography">
+                <h2>Links</h2>
                 <div>
                     <div
                         style={{
@@ -156,8 +156,8 @@ const Color = () => {
                 </div>
             </div>
 
-            <div>
-                <h2 className="cmds-docs-heading-size-large">Stateful interactions</h2>
+            <div className="cmds-docs-typography">
+                <h2>Stateful interactions</h2>
                 <div>
                     <div
                         style={{
@@ -198,8 +198,8 @@ const Color = () => {
                 </div>
             </div>
 
-            <div>
-                <h2 className="cmds-docs-heading-size-large">Statuses</h2>
+            <div className="cmds-docs-typography">
+                <h2>Statuses</h2>
                 <div>
                     <div
                         style={{
@@ -240,8 +240,8 @@ const Color = () => {
                 </div>
             </div>
 
-            <div>
-                <h2 className="cmds-docs-heading-size-large">Borders</h2>
+            <div className="cmds-docs-typography">
+                <h2>Borders</h2>
                 <div
                     style={{
                         display: 'grid',
@@ -273,8 +273,8 @@ const Color = () => {
                 </div>
             </div>
 
-            <div>
-                <h2 className="cmds-docs-heading-size-large">Backgrounds</h2>
+            <div className="cmds-docs-typography">
+                <h2>Backgrounds</h2>
                 <div
                     style={{
                         display: 'grid',

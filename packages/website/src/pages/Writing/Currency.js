@@ -4,7 +4,6 @@ import {UsagePanel} from '../../components/UsagePanel';
 import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
 import {Table, Tr, Th, Td} from '../../components/Table';
-import {Spacing} from '@cmds/spacing';
 import creditsPrice from './credits-price.png';
 
 const Currency = () => {
@@ -13,7 +12,7 @@ const Currency = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Currency"
                 introduction="Campaign Monitor supports six currencies. How you format these currencies, including spacing, digit grouping, and how negative numbers are represented, can change depending on region, country, and whether or not multiple languages are spoken within a country. It can also change depending on where you are referring to the currency."
@@ -32,9 +31,9 @@ const Currency = () => {
                         ]}
                     />
                 </CalloutPanel>
-                <Spacing top="medium">
-                    <h2 className="cmds-docs-heading-size-large">Currency formatting</h2>
-                </Spacing>
+            </div>
+            <div className="cmds-docs-typography">
+                <h2>Currency formatting</h2>
                 <p>We reference the work Microsoft has done in Windows for formatting currencies.</p>
                 <p>
                     Below is a table of the countries that use the currencies we currently support, and how to format
@@ -44,7 +43,7 @@ const Currency = () => {
                     Spacing between currency symbol and number is important, and where it exists should be non-breaking.
                     Negative numbers can also be represented differently depending on country and language.
                 </p>
-                <p className="cmds-spacing--auto-large cmds-spacing--outer-3x-large">
+                <p>
                     Countries that have multiple formats depending on language include Canada, Cyprus, and Luxembourg.
                 </p>
             </div>
@@ -176,7 +175,7 @@ const Currency = () => {
                     </Tr>
                 </tbody>
             </Table>
-            <div className="cmds-docs-stage-content-block">
+            <div className="cmds-docs-typography">
                 <h3>Disambiguating the dollar</h3>
                 <p>
                     Multiple countries use the $ symbol to identify their currency. This creates a situation where we
@@ -205,7 +204,7 @@ const Currency = () => {
                 <UsagePanel type="correct">$0.10</UsagePanel>
                 <UsagePanel type="incorrect">10¢</UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
+            <div className="cmds-docs-typography">
                 <p>Many currencies, like the Japanese yen, don’t have a minor component.</p>
                 <h4>Exception: values less than one unit of minor currency</h4>
                 <p>
@@ -259,8 +258,8 @@ const Currency = () => {
                     </p>
                 </UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Multiple currencies on one page</h2>
+            <div className="cmds-docs-typography">
+                <h2>Multiple currencies on one page</h2>
                 <p>
                     When including multiple currencies on the one page, start with the currency code, followed by a
                     non-breaking space, then the numerical amount with no currency symbol.

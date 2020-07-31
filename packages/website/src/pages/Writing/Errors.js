@@ -11,13 +11,13 @@ const Errors = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Errors"
                 introduction="How we handle errors defines our personality as a company. Here more than anywhere, it&rsquo;s important to be human and understanding, while not insulting the reader&rsquo;s intelligence. Depending on the severity of the error, sometimes the copy will need to reassure the reader as well."
             />
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Be direct, be specific, and use an imperative voice</h2>
+            <div className="cmds-docs-typography">
+                <h2>Be direct, be specific, and use an imperative voice</h2>
                 <p>
                     Most importantly, <strong>be honest</strong>. Things break on the internet, and the more up front we
                     are, the better our reputation will be with customers. If we&rsquo;re trying to hide why something
@@ -28,9 +28,9 @@ const Errors = () => {
                 Red text or a red background worries people. For long sentences, they see the color and often
                 don&rsquo;t read the content. If you have to use red, use it sparingly.
             </Alert>
-            <div className="cmds-docs-stage-content-block">
+            <div className="cmds-docs-typography">
                 <Spacing top="medium">
-                    <h2 className="cmds-docs-heading-size-large">Be specific, be sincere</h2>
+                    <h2>Be specific, be sincere</h2>
                     <p>
                         Non-specific, or “humorous” error messages can quickly become infuriating, especially after
                         seeing them multiple times.
@@ -41,8 +41,8 @@ const Errors = () => {
                 <UsagePanel type="correct">Sorry, we couldn&rsquo;t contact our servers</UsagePanel>
                 <UsagePanel type="incorrect">Something broke!</UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Give the reader something to do</h2>
+            <div className="cmds-docs-typography">
+                <h2>Give the reader something to do</h2>
                 <p>
                     If a reader can possibly resolve an issue themselves, give them the agency to do so. If not, show
                     respect for their time and let them know we’re aware of the problem.
@@ -66,8 +66,8 @@ const Errors = () => {
                     <p>They&rsquo;ll be back in a few minutes.</p>
                 </UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">
+            <div className="cmds-docs-typography">
+                <h2>
                     Don’t be too technical, but don’t insult their intelligence
                 </h2>
                 <p>

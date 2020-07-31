@@ -12,10 +12,10 @@ const UIElements = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading title="UI Elements" introduction="Specific UI elements have specific guidelines." />
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Be direct, be specific, and use an imperative voice</h2>
+            <div className="cmds-docs-typography">
+                <h2>Be direct, be specific, and use an imperative voice</h2>
                 <p>
                     Most importantly, <strong>be honest</strong>. Things break on the internet, and the more up front we
                     are, the better our reputation will be with customers. If we&rsquo;re trying to hide why something
@@ -55,8 +55,8 @@ const UIElements = () => {
                     </div>
                 </UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Button labels</h2>
+            <div className="cmds-docs-typography">
+                <h2>Button labels</h2>
                 <p>Always make clear exactly what action each button represents, unlike this classic screenshot.</p>
                 <div>
                     <img
@@ -134,8 +134,8 @@ const UIElements = () => {
                     </Tr>
                 </tbody>
             </Table>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Headings and subheadings</h2>
+            <div className="cmds-docs-typography">
+                <h2>Headings and subheadings</h2>
                 <p>
                     Headings and subheadings have no periods. Subheadings should be no longer than one sentence in
                     length.
@@ -151,8 +151,8 @@ const UIElements = () => {
                     <p>Import manually, or drag a CSV file into the box.</p>
                 </UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Links</h2>
+            <div className="cmds-docs-typography">
+                <h2>Links</h2>
                 <p>If a sentence ends with a link, don’t follow it with a period.</p>
             </div>
             <div className="cmds-docs-usage-panel-wrapper">

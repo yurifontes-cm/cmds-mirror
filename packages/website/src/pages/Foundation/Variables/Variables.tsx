@@ -154,7 +154,7 @@ const Variables = () => {
 
     return (
         <div>
-            <div className="cmds-docs-writing-content-block">
+            <div>
                 <PageHeading title="Variables" />
                 <StickySearch>
                     <HotKeys keyMap={keyMap} handlers={handlers}>

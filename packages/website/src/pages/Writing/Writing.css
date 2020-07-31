@@ -1,21 +1,3 @@
-.cmds-docs-writing-content-block h3:not(.cmds-docs-callout-panel__heading) {
-    color: var(--cmds-docs-color-text-heavy);
-    font-size: var(--cmds-docs-font-size-24);
-    font-weight: var(--cmds-docs-font-weight-light);
-    margin-top: var(--cmds-docs-spacing-32);
-    margin-bottom: var(--cmds-docs-spacing-20);
-}
-
-.cmds-docs-writing-content-block h4 {
-    font-size: var(--cmds-docs-font-size-20);
-    font-weight: var(--cmds-docs-font-weight-light);
-    margin-bottom: var(--cmds-docs-spacing-16);
-}
-
-.cmds-docs-writing-content-block p + p {
-    margin-top: var(--cmds-docs-spacing-24);
-}
-
 .cmds-docs-writing-list__item {
     padding-left: var(--cmds-docs-spacing-16);
     position: relative;
@@ -38,23 +20,4 @@
 
 .cmds-docs-stage-content-block {
     max-width: var(--cmds-docs-dimensions-column-max-width);
-}
-
-.cmds-docs-stage-content-block h2 {
-    font-size: var(--cmds-docs-font-size-heading-large);
-    padding-top: var(--cmds-docs-spacing-12);
-    margin-bottom: var(--cmds-docs-spacing-24);
-    font-weight: var(--cmds-docs-font-weight-medium);
-    color: var(--cmds-docs-color-text-heavy);
-}
-
-.cmds-docs-stage-content-block p {
-    font-size: var(--cmds-docs-font-size-16);
-    color: var(--cmds-docs-color-text-light);
-    line-height: var(--cmds-docs-line-height-paragraph);
-    margin: 0 0 var(--cmds-docs-spacing-24);
-}
-
-.cmds-docs-stage-content-block__inner {
-    padding-top: var(--cmds-docs-spacing-48);
 }

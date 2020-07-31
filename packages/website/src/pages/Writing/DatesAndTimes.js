@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import './Writing.css';
-import {Spacing} from '@cmds/spacing';
 import {PageHeading} from '../../components/PageHeading';
 import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
@@ -11,7 +10,7 @@ const DatesAndTimes = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Dates and times"
                 introduction="Dates can be formatted in several ways, depending on where they’re being displayed, space available, and dropdown requirements."
@@ -32,13 +31,13 @@ const DatesAndTimes = () => {
                         ]}
                     />
                 </CalloutPanel>
-                <Spacing top="medium">
-                    <p>
-                        Times should always include minutes, and am or pm indicators. Ranges are indicated by an{' '}
-                        <code>&amp;ndash;</code> &mdash; see <a href="/#/writing/punctuation">punctuation</a> for proper
-                        formatting with En dashes.
-                    </p>
-                </Spacing>
+            </div>
+            <div className="cmds-docs-typography">
+                <p>
+                    Times should always include minutes, and am or pm indicators. Ranges are indicated by an{' '}
+                    <code>&amp;ndash;</code> &mdash; see <a href="/#/writing/punctuation">punctuation</a> for proper
+                    formatting with En dashes.
+                </p>
                 <p>
                     You can also use relative, approximate times. Round down to the largest and most recent date or time
                     unit.
@@ -50,7 +49,7 @@ const DatesAndTimes = () => {
                     <li className="cmds-docs-writing-list__item">About two weeks ago</li>
                     <li className="cmds-docs-writing-list__item">Last month</li>
                 </ul>
-                <h2 className="cmds-docs-heading-size-large">Time zones</h2>
+                <h2>Time zones</h2>
                 <p>
                     For time zones, use UTC. Make sure to respect daylight saving shifts. Formatting may change
                     depending on dropdown requirements. Standard formats are:
@@ -60,7 +59,7 @@ const DatesAndTimes = () => {
                     <li className="cmds-docs-writing-list__item">(UTC+11:00) Canberra, Melbourne, Sydney</li>
                     <li className="cmds-docs-writing-list__item">(UTC+10:00) Canberra, Melbourne, Sydney</li>
                 </ul>
-                <h2 className="cmds-docs-heading-size-large">Date and time combinations</h2>
+                <h2>Date and time combinations</h2>
                 <p>For combinations of date and time, try to minimise the commas used.</p>
                 <ul className="cmds-docs-writing-list">
                     <li className="cmds-docs-writing-list__item">23 September 2018, 7:00pm</li>

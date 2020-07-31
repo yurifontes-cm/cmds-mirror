@@ -11,7 +11,7 @@ const Lists = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Lists"
                 introduction={
@@ -24,7 +24,7 @@ const Lists = () => {
                     </span>
                 }
             />
-            <div className="cmds-docs-stage-content-block">
+            <div className="cmds-docs-constrained-column">
                 <CalloutPanel>
                     <ContentList
                         items={[

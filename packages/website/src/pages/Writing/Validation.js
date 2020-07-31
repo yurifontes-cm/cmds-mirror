@@ -10,13 +10,13 @@ const Validation = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Validation"
                 introduction="Validation is performed as a result of user input. When the user misses something, or doesn’t get a format correct, the message should be direct, specific, in an imperative voice, and non-blaming. The goal is to resolve the issue as quickly as possible."
             />
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Be direct, be specific, and use an imperative voice</h2>
+            <div className="cmds-docs-typography">
+                <h2>Be direct, be specific, and use an imperative voice</h2>
                 <p>We want users to be able to resolve issues as quickly as possible.</p>
             </div>
             <Alert>
@@ -37,8 +37,8 @@ const Validation = () => {
                 </UsagePanel>
                 <UsagePanel type="incorrect">You’ve used the wrong date format</UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Don’t soften the tone unless it’s our fault</h2>
+            <div className="cmds-docs-typography">
+                <h2>Don’t soften the tone unless it’s our fault</h2>
                 <p>
                     With validation messaging, <em>sorry</em> and <em>please</em> get in the way of resolving the issue
                     quickly.

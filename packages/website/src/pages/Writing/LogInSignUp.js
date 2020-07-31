@@ -11,13 +11,13 @@ const LogInSignUp = () => {
     }, []);
 
     return (
-        <div className="cmds-docs-writing-content-block cmds-docs-styled-links">
+        <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Log in, log out, sign up"
                 introduction="Or is it login, logout, signup? Grammar mistakes are frequently made around login and signup elements. Here’s how to make sure you get things right every time."
             />
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">Buttons, menu items</h2>
+            <div className="cmds-docs-typography">
+                <h2>Buttons, menu items</h2>
                 <p>
                     If the user is performing the action, by clicking a button, menu item or otherwise, you want the
                     verb form:
@@ -32,7 +32,7 @@ const LogInSignUp = () => {
                     “logging out”, or “signing up”, then you want the verb form.
                 </p>
             </div>
-            <div className="cmds-docs-usage-panel-wrapper">
+            <div className="cmds-docs-usage-panel-wrapper" style={{fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'}}>
                 <UsagePanel type="correct">
                     <Button id="example-1">Log in</Button>
                 </UsagePanel>
@@ -40,8 +40,8 @@ const LogInSignUp = () => {
                     <Button id="example-2">Login</Button>
                 </UsagePanel>
             </div>
-            <div className="cmds-docs-stage-content-block">
-                <h2 className="cmds-docs-heading-size-large">The page or form itself</h2>
+            <div className="cmds-docs-typography">
+                <h2>The page or form itself</h2>
                 <p>If you’re referring to the login page or signup form itself, you want the noun form:</p>
                 <ul className="cmds-docs-writing-list">
                     <li className="cmds-docs-writing-list__item">The login page</li>
