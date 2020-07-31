@@ -1,14 +1,14 @@
 .cmds-docs-writing-content-block h3:not(.cmds-docs-callout-panel__heading) {
     color: var(--cmds-docs-color-text-heavy);
-    font-size: var(--font-size-24);
-    font-weight: var(--font-weight-light);
+    font-size: var(--cmds-docs-font-size-24);
+    font-weight: var(--cmds-docs-font-weight-light);
     margin-top: var(--spacing-32);
     margin-bottom: var(--spacing-20);
 }
 
 .cmds-docs-writing-content-block h4 {
-    font-size: var(--font-size-20);
-    font-weight: var(--font-weight-light);
+    font-size: var(--cmds-docs-font-size-20);
+    font-weight: var(--cmds-docs-font-weight-light);
     margin-bottom: var(--spacing-16);
 }
 
@@ -44,12 +44,12 @@
     font-size: var(--heading-font-size-large);
     padding-top: var(--spacing-12);
     margin-bottom: var(--spacing-24);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-medium);
     color: var(--cmds-docs-color-text-heavy);
 }
 
 .cmds-docs-stage-content-block p {
-    font-size: var(--font-size-16);
+    font-size: var(--cmds-docs-font-size-16);
     color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);
     margin: 0 0 var(--spacing-24);

@@ -57,16 +57,16 @@
     --cmds-docs-color-code-highlight: #d4eafb;
 
     /** alert boxes etc */
-    --border-radius: 0px;
-    --border-radius-round: 4px;
+    --cmds-docs-border-radius: 0px;
+    --cmds-docs-border-radius-round: 4px;
 
     /** fonts */
-    --font-family: Graphik, 'Helvetica Neue', sans-serif;
-    --font-size-14: 0.875rem;
-    --font-size-16: 1rem;
-    --font-size-18: 1.125rem;
-    --font-size-20: 1.25rem;
-    --font-size-24: 1.5rem;
+    --cmds-docs-font-family: Graphik, 'Helvetica Neue', sans-serif;
+    --cmds-docs-font-size-14: 0.875rem;
+    --cmds-docs-font-size-16: 1rem;
+    --cmds-docs-font-size-18: 1.125rem;
+    --cmds-docs-font-size-20: 1.25rem;
+    --cmds-docs-font-size-24: 1.5rem;
 
     --line-height-paragraph: 1.8;
     --line-height-page-heading: 1.2;
@@ -78,10 +78,10 @@
     --heading-font-size-page: 4rem;
     --heading-font-size-large: 1.5rem;
 
-    --font-weight-light: 400;
-    --font-weight-medium: 500;
+    --cmds-docs-font-weight-light: 400;
+    --cmds-docs-font-weight-medium: 500;
     /** in graphik, 500 is pretty heavy */
-    --font-weight-heavy: 500;
+    --cmds-docs-font-weight-heavy: 500;
 
     /** Spacing 4-base scale */
     --spacing-4: 0.25rem;
@@ -100,7 +100,7 @@
 }
 
 .cmds-docs-heading-size-large {
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-medium);
     font-size: var(--heading-font-size-large);
     color: var(--cmds-docs-color-text-heavy);
 }
@@ -198,5 +198,5 @@ body {
 }
 
 strong {
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-medium);
 }

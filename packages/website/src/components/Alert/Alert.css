@@ -6,7 +6,7 @@
     background-color: #f5fbff;
     border: 1px solid var(--cmds-docs-color-link-underline);
     border-left: 16px solid var(--cmds-docs-color-link-underline);
-    border-radius: var(--border-radius);
+    border-radius: var(--cmds-docs-border-radius);
     display: block;
     line-height: 1.8;
     max-width: 1000px;

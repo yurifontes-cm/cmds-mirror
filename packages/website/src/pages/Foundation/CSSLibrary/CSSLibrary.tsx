@@ -577,7 +577,7 @@ const CSSLibrary = () => {
                                 className="cmds-g-position-top-left"
                                 style={{
                                     backgroundColor: 'mistyrose',
-                                    borderRadius: 'var(--border-radius-round)',
+                                    borderRadius: 'var(--cmds-docs-border-radius-round)',
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
@@ -588,7 +588,7 @@ const CSSLibrary = () => {
                                 className="cmds-g-position-top-right"
                                 style={{
                                     backgroundColor: 'antiquewhite',
-                                    borderRadius: 'var(--border-radius-round)',
+                                    borderRadius: 'var(--cmds-docs-border-radius-round)',
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
@@ -599,7 +599,7 @@ const CSSLibrary = () => {
                                 className="cmds-g-position-bottom-right"
                                 style={{
                                     backgroundColor: 'lemonchiffon',
-                                    borderRadius: 'var(--border-radius-round)',
+                                    borderRadius: 'var(--cmds-docs-border-radius-round)',
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
@@ -610,7 +610,7 @@ const CSSLibrary = () => {
                                 className="cmds-g-position-bottom-left"
                                 style={{
                                     backgroundColor: 'aliceblue',
-                                    borderRadius: 'var(--border-radius-round)',
+                                    borderRadius: 'var(--cmds-docs-border-radius-round)',
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
@@ -621,7 +621,7 @@ const CSSLibrary = () => {
                                 className="cmds-g-position-bottom-center"
                                 style={{
                                     backgroundColor: '#e1f5d3',
-                                    borderRadius: 'var(--border-radius-round)',
+                                    borderRadius: 'var(--cmds-docs-border-radius-round)',
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
@@ -632,7 +632,7 @@ const CSSLibrary = () => {
                                 className="cmds-g-position-top-center"
                                 style={{
                                     backgroundColor: 'whitesmoke',
-                                    borderRadius: 'var(--border-radius-round)',
+                                    borderRadius: 'var(--cmds-docs-border-radius-round)',
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
@@ -643,7 +643,7 @@ const CSSLibrary = () => {
                                 className="cmds-g-position-center-right"
                                 style={{
                                     backgroundColor: 'lavenderblush',
-                                    borderRadius: 'var(--border-radius-round)',
+                                    borderRadius: 'var(--cmds-docs-border-radius-round)',
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
@@ -654,7 +654,7 @@ const CSSLibrary = () => {
                                 className="cmds-g-position-center-left"
                                 style={{
                                     backgroundColor: 'lavender',
-                                    borderRadius: 'var(--border-radius-round)',
+                                    borderRadius: 'var(--cmds-docs-border-radius-round)',
                                     padding: 'var(--spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',

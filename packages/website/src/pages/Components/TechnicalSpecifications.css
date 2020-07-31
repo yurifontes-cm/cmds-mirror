@@ -1,7 +1,7 @@
 .cmds-docs-component-category-table__heading {
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-medium);
     text-align: left;
-    font-size: var(--font-size-12);
+    font-size: var(--cmds-docs-font-size-12);
     color: var(--cmds-docs-color-text-light);
     padding-bottom: var(--spacing-16);
     border-bottom: 1px solid var(--cmds-docs-color-border-other);
@@ -13,11 +13,11 @@
 
 .cmds-docs-component-category-table__cell {
     color: var(--cmds-docs-color-text-heavy);
-    font-weight: var(--font-weight-light);
+    font-weight: var(--cmds-docs-font-weight-light);
     text-align: left;
     padding-top: var(--spacing-12);
     padding-bottom: var(--spacing-12);
-    font-size: var(--font-size-14);
+    font-size: var(--cmds-docs-font-size-14);
     border-bottom: 1px solid var(--cmds-docs-color-border-other);
 }
 
@@ -73,8 +73,8 @@
 
 .cmds-docs-properties-heading-size-base {
     color: var(--cmds-docs-color-text-heavy);
-    font-size: var(--font-size-24);
-    font-weight: var(--font-weight-light);
+    font-size: var(--cmds-docs-font-size-24);
+    font-weight: var(--cmds-docs-font-weight-light);
     margin-top: var(--spacing-32);
 }
 
@@ -116,7 +116,7 @@
 .cmds-docs-changelog__block ul > li {
     padding-left: var(--spacing-16);
     position: relative;
-    font-size: var(--font-size-16);
+    font-size: var(--cmds-docs-font-size-16);
     margin-bottom: var(--spacing-12);
     color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);

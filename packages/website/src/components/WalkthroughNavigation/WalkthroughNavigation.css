@@ -1,6 +1,5 @@
 .c-walkthrough__navigation-item {
-    font-size: var(--font-size-24);
-    
+    font-size: var(--cmds-docs-font-size-24);
 }
 
 .c-walkthrough__navigation-item a {

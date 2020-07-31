@@ -6,7 +6,7 @@
 .cmds-docs-ordered-list > li {
     padding-left: var(--spacing-16);
     position: relative;
-    font-size: var(--font-size-16);
+    font-size: var(--cmds-docs-font-size-16);
     margin-bottom: var(--spacing-12);
     color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);

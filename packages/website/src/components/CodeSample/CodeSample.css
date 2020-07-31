@@ -19,7 +19,7 @@
 .c-code-sample .c-code-sample__code {
     color: cadetblue;
     font-family: Hack, Consolas, Menlo, 'Courier New', monospace;
-    font-size: var(--font-size-16);
+    font-size: var(--cmds-docs-font-size-16);
     line-height: 1.5;
     transition: background-color 0.2s ease;
     width: 100%;

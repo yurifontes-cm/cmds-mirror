@@ -1,7 +1,7 @@
 .cmds-docs-sidebar {
     display: flex;
     flex-direction: column;
-    font-size: var(--font-size-16);
+    font-size: var(--cmds-docs-font-size-16);
     z-index: var(--cmds-docs-layer-sidebar);
     background: var(--cmds-docs-color-white);
     position: fixed;
@@ -19,10 +19,10 @@
     color: var(--cmds-docs-color-text-heavy);
     display: block;
     text-decoration: none;
-    font-size: var(--font-size-18);
+    font-size: var(--cmds-docs-font-size-18);
     padding-top: var(--spacing-8);
     padding-bottom: var(--spacing-8);
-    font-weight: var(--font-weight-light);
+    font-weight: var(--cmds-docs-font-weight-light);
     outline: 0;
 }
 
@@ -35,11 +35,11 @@
     background: transparent;
     display: block;
     text-decoration: none;
-    font-size: var(--font-size-16);
+    font-size: var(--cmds-docs-font-size-16);
     padding-top: var(--spacing-8);
     padding-bottom: var(--spacing-8);
     padding-left: var(--spacing-16);
-    font-weight: var(--font-weight-light);
+    font-weight: var(--cmds-docs-font-weight-light);
     transition: background 0.2s ease, box-shadow 0.15s ease, padding 0.15s ease;
     position: relative;
 }

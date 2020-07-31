@@ -24,10 +24,10 @@
 
 .c-info-tip__box {
     background-color: #2a2941;
-    border-radius: var(--border-radius-round);
+    border-radius: var(--cmds-docs-border-radius-round);
     color: var(--cmds-docs-color-white);
     display: block;
-    font-size: var(--font-size-16);
+    font-size: var(--cmds-docs-font-size-16);
     font-weight: normal;
     padding: var(--spacing-12) var(--spacing-20);
     position: relative;

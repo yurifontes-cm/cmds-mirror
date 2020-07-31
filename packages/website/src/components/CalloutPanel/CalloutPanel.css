@@ -7,7 +7,7 @@
 /* Heading is separate */
 .cmds-docs-callout-panel__heading {
     padding-bottom: var(--spacing-32);
-    font-size: var(--font-size-24);
+    font-size: var(--cmds-docs-font-size-24);
     color: var(--text-dark-color);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-medium);
 }
