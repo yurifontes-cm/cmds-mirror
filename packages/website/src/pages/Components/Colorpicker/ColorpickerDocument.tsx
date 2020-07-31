@@ -18,7 +18,7 @@ const ColorpickerDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
-                            The colorpicker allows you to select a color, and will give the user feedback in form of a
+                            The Colorpicker allows you to select a color, and will give the user feedback in form of a
                             hex code and color swatch.
                         </p>
                     </Guideline>

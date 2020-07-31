@@ -17,10 +17,10 @@ const InlineDialogDocument = ({routeProps}: any) => {
                 previewSlot={<InlineDialogPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>
+                        <p className="cmds-docs-styled-links">
                             The Inline Dialog is a user triggered popup which can contain anything except menu items and
                             contains focus behaviour and keyboard interactions for closing. For menu items, use
-                            OverflowMenu.
+                            <a href="/#/components/overflow-menu">OverflowMenu</a>.
                         </p>
                     </Guideline>
                 }

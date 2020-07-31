@@ -23,9 +23,9 @@ const SkeletonLoaderDocument = ({routeProps}: any) => {
                             represent the loaded UI, but it does not need to have each row exactly the same widths as
                             the UI that will load in its place.
                         </p>
-                        <p>For full-page loading states, use Spinner instead.</p>
+                        <p className="cmds-docs-styled-links">For full-page loading states, use <a href="/#/components/spinner">Spinner</a> instead.</p>
 
-                        <p>For displaying progress of an action or flow, use Progress instead.</p>
+                        <p className="cmds-docs-styled-links">For displaying progress of an action or flow, use <a href="/#/components/progress">Progress</a> instead.</p>
                     </Guideline>
                 }
                 exampleSlot={<SkeletonLoaderExamples />}

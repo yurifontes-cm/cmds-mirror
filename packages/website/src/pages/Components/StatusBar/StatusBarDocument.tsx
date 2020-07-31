@@ -17,9 +17,9 @@ const StatusBarDocument = ({routeProps}: any) => {
                 previewSlot={<StatusBarPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>
-                            The StatusBar is used as an indicator of strength and is typically used with an Input or
-                            Typeahead.
+                        <p className="cmds-docs-styled-links">
+                            The StatusBar is used as an indicator of strength and is typically used with an <a href="/#/components/input">Input</a> or
+                            <a href="/#/components/typeahead">Typeahead</a>.
                         </p>
                     </Guideline>
                 }

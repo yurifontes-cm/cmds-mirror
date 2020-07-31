@@ -17,10 +17,10 @@ const SelectDocument = ({routeProps}: any) => {
                 previewSlot={<SelectPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>
+                        <p className="cmds-docs-styled-links">
                             The select should be used for displaying a large number of options above six where you can
                             only select one option. The Select can have grouped options. It should not be used for
-                            navigation. For even larger lists use Typeahead.
+                            navigation. For even larger lists use <a href="/#/components/typeahead">Typeahead</a>.
                         </p>
                     </Guideline>
                 }

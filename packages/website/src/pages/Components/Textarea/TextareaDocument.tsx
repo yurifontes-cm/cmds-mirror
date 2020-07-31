@@ -17,7 +17,7 @@ const TextareaDocument = ({routeProps}: any) => {
                 previewSlot={<TextareaPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>A textarea is designed for multi-line editable text. For a single-line, use Input.</p>
+                        <p className="cmds-docs-styled-links">A textarea is designed for multi-line editable text. For a single-line, use <a href="/#/components/Input">Input</a>.</p>
                     </Guideline>
                 }
                 exampleSlot={<TextareaExamples />}

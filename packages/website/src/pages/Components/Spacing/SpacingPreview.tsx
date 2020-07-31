@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {Spacing} from '@cmds/spacing';
 
 const SpacingPreview = () => (
-    <div className="doc-c-bg-grey-box">
+    <div className="cmds-docs-spacing-bg-outer">
         <Spacing inside="medium">
             <div className="doc-c-bg-white">
                 <p>

@@ -22,9 +22,9 @@ const SpinnerDocument = ({routeProps}: any) => {
                             page (e.g. the content area beneath a header).
                         </p>
 
-                        <p>For loading states for small areas of text-based UI, use SkeletonLoader instead.</p>
+                        <p className="cmds-docs-styled-links">For loading states for small areas of text-based UI, use <a href="/#/components/skeleton-loader">SkeletonLoader</a> instead.</p>
 
-                        <p>For displaying progress of an action or flow, use Progress instead.</p>
+                        <p className="cmds-docs-styled-links">For displaying progress of an action or flow, use <a href="/#/components/progress">Progress</a> instead.</p>
                     </Guideline>
                 }
                 exampleSlot={<SpinnerExamples />}

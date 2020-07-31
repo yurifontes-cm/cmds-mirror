@@ -22,9 +22,9 @@ const ProgressDocument = ({routeProps}: any) => {
                             upload. It can also be used to show the user’s progress in a flow.
                         </p>
 
-                        <p>For loading states for small areas of text-based UI, use SkeletonLoader instead.</p>
+                        <p className="cmds-docs-styled-links">For loading states for small areas of text-based UI, use <a href="/#/skeleton-loader">SkeletonLoader</a> instead.</p>
 
-                        <p>For full-page loading states, use Spinner instead.</p>
+                        <p className="cmds-docs-styled-links">For full-page loading states, use <a href="/#/components/spinner">Spinner</a> instead.</p>
                     </Guideline>
                 }
                 exampleSlot={<ProgressExamples />}

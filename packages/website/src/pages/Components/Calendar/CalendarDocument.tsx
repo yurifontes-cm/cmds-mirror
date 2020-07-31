@@ -16,9 +16,9 @@ const CalendarDocument = ({routeProps}: any) => {
                 previewSlot={<CalendarPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>
+                        <p className="cmds-docs-styled-links">
                             The Calendar acts as a base for building up components and can exist either standalone or as
-                            part of an inline dialog.
+                            part of an <a href="/#/components/inline-dialog">InlineDialog</a>.
                         </p>
                     </Guideline>
                 }

@@ -17,13 +17,13 @@ const InputDocument = ({routeProps}: any) => {
                 previewSlot={<InputPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>
-                            An input is designed as a single line of editable text. For a multi-line input, use Textarea
+                        <p className="cmds-docs-styled-links">
+                            An input is designed as a single line of editable text. For a multi-line input, use <a href="/#/components/textarea">Textarea</a>
                             instead.
                         </p>
-                        <p>
-                            An Input can have an icon inside of it. This icon can be an icon Button. If required, an
-                            Input can have a Button or Select to the right of it.
+                        <p className="cmds-docs-styled-links">
+                            An Input can have an icon inside of it. This icon can be an icon <a href="/#/components/button">Button</a>. If required, an
+                            Input can have a Button or <a href="/#/components/select">Select</a> to the right of it.
                         </p>
                     </Guideline>
                 }

@@ -18,7 +18,7 @@ const CodeblockDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
-                            The codeblock is used to demonstrate a sample of code, it is restricted to one language at a
+                            The Codeblock is used to demonstrate a sample of code, it is restricted to one language at a
                             time and is not intended to be editable. It optionally can contain a copy button which will
                             copy all text in the block.
                         </p>

@@ -17,10 +17,10 @@ const DatepickerDocument = ({routeProps}: any) => {
                 previewSlot={<DatepickerPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>
-                            The datepicker provides an input that has a dialog with a calendar inside of it. It allows
+                        <p className="cmds-docs-styled-links">
+                            The Datepicker provides an input that has a dialog with a calendar inside of it. It allows
                             you to type a date, or select the date within the calendar. For more advanced usages, use
-                            Calendar.
+                            <a href="/#/components/calendar">Calendar</a>.
                         </p>
                     </Guideline>
                 }

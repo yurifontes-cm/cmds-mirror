@@ -63,6 +63,10 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             'multi-line',
             'single-line',
         ]),
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+         */
+        qaOverride: PropTypes.string,
     }
 
     constructor(props: any) {

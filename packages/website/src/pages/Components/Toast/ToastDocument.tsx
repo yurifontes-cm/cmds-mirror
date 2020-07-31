@@ -18,7 +18,7 @@ const ToastDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
-                            The toast is a non-invasive message that appears at the bottom of the screen to provide
+                            The Toast is a non-invasive message that appears at the bottom of the screen to provide
                             feedback on the outcome of an action.
                         </p>
                     </Guideline>

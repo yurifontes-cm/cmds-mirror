@@ -18,8 +18,8 @@ const DialogDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
-                            The dialog is designed to be a fully flexible modal implementation giving you control over
-                            anything that is used within the content area, and the size of the dialog itself.
+                            The Dialog is designed to be a fully flexible modal implementation giving you control over
+                            anything that is used within the content area, and the size of the Dialog itself.
                         </p>
                     </Guideline>
                 }

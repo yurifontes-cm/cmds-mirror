@@ -27,7 +27,7 @@ const TypeaheadDocument = ({routeProps}: any) => {
                             configuration where applicable.
                         </p>
 
-                        <p>For scenarios involving forms and submitting data, Select should be used instead.</p>
+                        <p className="cmds-docs-styled-links">For scenarios involving forms and submitting data, <a href="/#/components/select/">Select</a> should be used instead.</p>
                     </Guideline>
                 }
                 exampleSlot={<TypeaheadExamples />}
