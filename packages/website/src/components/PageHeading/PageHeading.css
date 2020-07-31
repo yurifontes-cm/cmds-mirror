@@ -1,5 +1,5 @@
 .cmds-docs-page-heading {
-    max-width: var(--column-max-width);
+    max-width: var(--cmds-docs-dimensions-column-max-width);
     padding-top: 158px;
 }
 

@@ -1,23 +1,22 @@
 .cmds-docs-stage {
-    margin-left: var(--sidebar-width);
+    margin-left: var(--cmds-docs-dimensions-sidebar-width);
     padding: 0 var(--spacing-16);
     height: 100%;
     margin-top: 0;
-    z-index: var(--layer-stage);
+    z-index: var(--cmds-docs-layer-stage);
     position: relative;
 }
 
 .cmds-docs-stage__inner {
     position: relative;
-    z-index: var(--layer-stage-inner);
+    z-index: var(--cmds-docs-layer-stage-inner);
     margin-left: auto;
     margin-right: auto;
-    max-width: var(--stage-max-width);
+    max-width: var(--cmds-docs-dimensions-stage-max-width);
     padding-left: var(--spacing-16);
     padding-right: var(--spacing-16);
     padding-bottom: var(--spacing-32);
 }
-
 
 .cmds-docs-stage code:not(.cmds-codeblock__code) {
     color: var(--color-code);

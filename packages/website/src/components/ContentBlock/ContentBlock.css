@@ -1,5 +1,5 @@
 .cmds-docs-content-block {
-    max-width: var(--column-max-width);
+    max-width: var(--cmds-docs-dimensions-column-max-width);
     color: var(--text-heavy-color);
 }
 

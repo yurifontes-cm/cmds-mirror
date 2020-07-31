@@ -1,4 +1,3 @@
-
 .cmds-docs-component-thumbnail {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     display: flex;
@@ -38,7 +37,7 @@
     pointer-events: none;
     width: 100%;
     padding: 16px;
-    z-index: var(--layer-component-thumbnail);
+    z-index: var(--cmds-docs-layer-component-thumbnail);
     transition: transform 0.3s ease;
     /* transform: scale(0.8); */
 }

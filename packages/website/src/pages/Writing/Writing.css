@@ -24,8 +24,8 @@
 }
 
 .cmds-docs-writing-list__item::before {
-    content: "•";
-    font-size: var(--list-item-style-size);
+    content: '•';
+    font-size: var(--cmds-docs-dimensions-list-item-style-size);
     left: 0;
     position: absolute;
     top: -4px;
@@ -37,7 +37,7 @@
 }
 
 .cmds-docs-stage-content-block {
-    max-width: var(--column-max-width);
+    max-width: var(--cmds-docs-dimensions-column-max-width);
 }
 
 .cmds-docs-stage-content-block h2 {

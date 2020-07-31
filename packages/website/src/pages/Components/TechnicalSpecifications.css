@@ -60,7 +60,7 @@
 
 .cmds-docs-properties-list__item::before {
     content: '•';
-    font-size: var(--list-item-style-size);
+    font-size: var(--cmds-docs-dimensions-list-item-style-size);
     left: 0;
     position: absolute;
     top: -5px;
