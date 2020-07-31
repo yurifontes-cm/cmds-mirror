@@ -4,6 +4,14 @@
     padding: 24px;
 }
 
+.cmds-docs-example-controls__inner {
+    padding-top: var(--cmds-docs-spacing-16);
+}
+
+.cmds-docs-example-controls__inner > * + * {
+    margin-top: var(--cmds-docs-spacing-16);
+}
+
 .cmds-docs-example-controls__items > * + * {
     margin-top: 4px;
 }

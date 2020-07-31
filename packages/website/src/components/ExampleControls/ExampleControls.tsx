@@ -1,7 +1,6 @@
 import React, {useEffect} from 'react';
 import {Choice} from '@cmds/choice';
 import {Select} from '@cmds/select';
-import {Spacing} from '@cmds/spacing';
 import {Input} from '@cmds/input';
 import './ExampleControls.css';
 
@@ -132,8 +131,7 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                 padding: '24px',
             }}>
             <h3 style={{fontWeight: 500, paddingBottom: '16px'}}>Configuration</h3>
-
-            <Spacing between="small" top="small">
+            <div className="cmds-docs-example-controls__inner">
                 {controls.map((control: any, controlIndex: number) => {
                     const {
                         type,
@@ -243,7 +241,7 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                         </div>
                     ) : null;
                 })}
-            </Spacing>
+            </div>
         </div>
     );
 };
