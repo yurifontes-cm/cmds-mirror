@@ -15,6 +15,10 @@
     padding-bottom: 0;
 }
 
+.cmds-docs-sidebar__logo {
+    padding-bottom: var(--cmds-docs-spacing-32);
+}
+
 .cmds-docs-sidebar__link-primary {
     color: var(--cmds-docs-color-text-heavy);
     display: block;
