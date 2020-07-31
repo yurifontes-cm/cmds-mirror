@@ -578,7 +578,7 @@ const CSSLibrary = () => {
                                 style={{
                                     backgroundColor: 'mistyrose',
                                     borderRadius: 'var(--cmds-docs-border-radius-round)',
-                                    padding: 'var(--spacing-16)',
+                                    padding: 'var(--cmds-docs-spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
                                 }}>
@@ -589,7 +589,7 @@ const CSSLibrary = () => {
                                 style={{
                                     backgroundColor: 'antiquewhite',
                                     borderRadius: 'var(--cmds-docs-border-radius-round)',
-                                    padding: 'var(--spacing-16)',
+                                    padding: 'var(--cmds-docs-spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
                                 }}>
@@ -600,7 +600,7 @@ const CSSLibrary = () => {
                                 style={{
                                     backgroundColor: 'lemonchiffon',
                                     borderRadius: 'var(--cmds-docs-border-radius-round)',
-                                    padding: 'var(--spacing-16)',
+                                    padding: 'var(--cmds-docs-spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
                                 }}>
@@ -611,7 +611,7 @@ const CSSLibrary = () => {
                                 style={{
                                     backgroundColor: 'aliceblue',
                                     borderRadius: 'var(--cmds-docs-border-radius-round)',
-                                    padding: 'var(--spacing-16)',
+                                    padding: 'var(--cmds-docs-spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
                                 }}>
@@ -622,7 +622,7 @@ const CSSLibrary = () => {
                                 style={{
                                     backgroundColor: '#e1f5d3',
                                     borderRadius: 'var(--cmds-docs-border-radius-round)',
-                                    padding: 'var(--spacing-16)',
+                                    padding: 'var(--cmds-docs-spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
                                 }}>
@@ -633,7 +633,7 @@ const CSSLibrary = () => {
                                 style={{
                                     backgroundColor: 'whitesmoke',
                                     borderRadius: 'var(--cmds-docs-border-radius-round)',
-                                    padding: 'var(--spacing-16)',
+                                    padding: 'var(--cmds-docs-spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
                                 }}>
@@ -644,7 +644,7 @@ const CSSLibrary = () => {
                                 style={{
                                     backgroundColor: 'lavenderblush',
                                     borderRadius: 'var(--cmds-docs-border-radius-round)',
-                                    padding: 'var(--spacing-16)',
+                                    padding: 'var(--cmds-docs-spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
                                 }}>
@@ -655,7 +655,7 @@ const CSSLibrary = () => {
                                 style={{
                                     backgroundColor: 'lavender',
                                     borderRadius: 'var(--cmds-docs-border-radius-round)',
-                                    padding: 'var(--spacing-16)',
+                                    padding: 'var(--cmds-docs-spacing-16)',
                                     textAlign: 'center',
                                     width: '180px',
                                 }}>

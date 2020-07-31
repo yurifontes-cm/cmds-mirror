@@ -2,12 +2,12 @@
     color: var(--cmds-docs-color-text-heavy);
     font-size: var(--cmds-docs-font-size-18);
     font-weight: var(--cmds-docs-font-weight-light);
-    margin-bottom: var(--spacing-16);
+    margin-bottom: var(--cmds-docs-spacing-16);
 }
 
 .cmds-docs-css-library-example-grid {
     display: grid;
-    grid-gap: var(--spacing-32);
+    grid-gap: var(--cmds-docs-spacing-32);
 }
 
 .cmds-docs-css-library-example-grid.cmds-docs-css-library-example-grid--3-col {
@@ -30,8 +30,8 @@
     background-color: #e1e1e4;
     border-radius: 50%;
     display: block;
-    height: var(--spacing-20);
-    width: var(--spacing-20);
+    height: var(--cmds-docs-spacing-20);
+    width: var(--cmds-docs-spacing-20);
 }
 
 .cmds-docs-css-library-icon.cmds-docs-css-library-icon--square {

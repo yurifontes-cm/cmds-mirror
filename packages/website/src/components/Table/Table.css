@@ -1,6 +1,6 @@
 .cmds-docs-table {
     border-collapse: collapse;
-    margin-top: var(--spacing-32);
+    margin-top: var(--cmds-docs-spacing-32);
     table-layout: fixed;
     width: 100%;
 }
@@ -10,17 +10,17 @@
     color: var(--cmds-docs-color-text-heavy);
     font-weight: var(--cmds-docs-font-weight-medium);
     text-align: left;
-    padding-bottom: var(--spacing-16);
-    padding-left: var(--spacing-16);
-    padding-top: var(--spacing-16);
+    padding-bottom: var(--cmds-docs-spacing-16);
+    padding-left: var(--cmds-docs-spacing-16);
+    padding-top: var(--cmds-docs-spacing-16);
 }
 
 .cmds-docs-table__cell {
     border-bottom: 1px solid var(--cmds-docs-color-border-other);
-    padding-bottom: var(--spacing-24);
-    padding-left: var(--spacing-16);
-    padding-right: var(--spacing-16);
-    padding-top: var(--spacing-24);
+    padding-bottom: var(--cmds-docs-spacing-24);
+    padding-left: var(--cmds-docs-spacing-16);
+    padding-right: var(--cmds-docs-spacing-16);
+    padding-top: var(--cmds-docs-spacing-24);
     vertical-align: top;
 }
 

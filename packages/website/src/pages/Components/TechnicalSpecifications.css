@@ -3,27 +3,27 @@
     text-align: left;
     font-size: var(--cmds-docs-font-size-12);
     color: var(--cmds-docs-color-text-light);
-    padding-bottom: var(--spacing-16);
+    padding-bottom: var(--cmds-docs-spacing-16);
     border-bottom: 1px solid var(--cmds-docs-color-border-other);
 }
 
 .cmds-docs-component-category-table__heading:not(:first-child) {
-    padding-left: var(--spacing-16);
+    padding-left: var(--cmds-docs-spacing-16);
 }
 
 .cmds-docs-component-category-table__cell {
     color: var(--cmds-docs-color-text-heavy);
     font-weight: var(--cmds-docs-font-weight-light);
     text-align: left;
-    padding-top: var(--spacing-12);
-    padding-bottom: var(--spacing-12);
+    padding-top: var(--cmds-docs-spacing-12);
+    padding-bottom: var(--cmds-docs-spacing-12);
     font-size: var(--cmds-docs-font-size-14);
     border-bottom: 1px solid var(--cmds-docs-color-border-other);
 }
 
 .cmds-docs-component-category-table__cell:not(:first-child) {
     border-left: 1px solid var(--cmds-docs-color-border-other);
-    padding-left: var(--spacing-16);
+    padding-left: var(--cmds-docs-spacing-16);
 }
 
 .cmds-docs-component-categories > .cmds-tabs > .cmds-tabs__panel {
@@ -49,12 +49,12 @@
 
 .cmds-docs-properties-highlight {
     color: mediumvioletred;
-    margin-left: var(--spacing-16);
+    margin-left: var(--cmds-docs-spacing-16);
     box-shadow: 0 1px 0 0 mediumvioletred;
 }
 
 .cmds-docs-properties-list__item {
-    padding-left: var(--spacing-12);
+    padding-left: var(--cmds-docs-spacing-12);
     position: relative;
 }
 
@@ -68,14 +68,14 @@
 
 * + .cmds-docs-properties-list,
 .cmds-docs-properties-list + * {
-    margin-top: var(--spacing-4);
+    margin-top: var(--cmds-docs-spacing-4);
 }
 
 .cmds-docs-properties-heading-size-base {
     color: var(--cmds-docs-color-text-heavy);
     font-size: var(--cmds-docs-font-size-24);
     font-weight: var(--cmds-docs-font-weight-light);
-    margin-top: var(--spacing-32);
+    margin-top: var(--cmds-docs-spacing-32);
 }
 
 /**
@@ -95,7 +95,7 @@
 
 .cmds-docs-changelog__block {
     background: var(--cmds-docs-color-background-panel);
-    padding: var(--spacing-40);
+    padding: var(--cmds-docs-spacing-40);
     border: 1px solid var(--cmds-docs-color-border);
 }
 
@@ -114,10 +114,10 @@
 }
 
 .cmds-docs-changelog__block ul > li {
-    padding-left: var(--spacing-16);
+    padding-left: var(--cmds-docs-spacing-16);
     position: relative;
     font-size: var(--cmds-docs-font-size-16);
-    margin-bottom: var(--spacing-12);
+    margin-bottom: var(--cmds-docs-spacing-12);
     color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);
     max-width: 736px;

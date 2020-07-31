@@ -1,6 +1,6 @@
 .cmds-docs-intro-preview {
     background: var(--cmds-docs-color-background-panel);
-    padding: var(--spacing-56) var(--spacing-40);
+    padding: var(--cmds-docs-spacing-56) var(--cmds-docs-spacing-40);
     position: relative;
     font-family: 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.5;

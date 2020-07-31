@@ -5,9 +5,9 @@
 
 .cmds-docs-content-block h2 {
     font-size: var(--heading-font-size-large);
-    padding-top: var(--spacing-12);
-    margin-top: var(--spacing-40);
-    margin-bottom: var(--spacing-20);
+    padding-top: var(--cmds-docs-spacing-12);
+    margin-top: var(--cmds-docs-spacing-40);
+    margin-bottom: var(--cmds-docs-spacing-20);
     font-weight: var(--cmds-docs-font-weight-medium);
     color: var(--cmds-docs-color-text-heavy);
 }
@@ -16,5 +16,5 @@
     font-size: var(--cmds-docs-font-size-16);
     color: var(--cmds-docs-color-text-light);
     line-height: var(--line-height-paragraph);
-    margin: 0 0 var(--spacing-20);
+    margin: 0 0 var(--cmds-docs-spacing-20);
 }

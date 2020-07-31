@@ -29,7 +29,7 @@
     display: block;
     font-size: var(--cmds-docs-font-size-16);
     font-weight: normal;
-    padding: var(--spacing-12) var(--spacing-20);
+    padding: var(--cmds-docs-spacing-12) var(--cmds-docs-spacing-20);
     position: relative;
     text-align: center;
     text-transform: none;
@@ -155,13 +155,13 @@
 
 .c-info-tip--right-middle .c-info-tip__inner {
     left: 100%;
-    margin-left: var(--spacing-16);
+    margin-left: var(--cmds-docs-spacing-16);
     top: 50%;
     transform: translateY(-50%);
 }
 
 .c-info-tip--left-middle .c-info-tip__inner {
-    margin-right: var(--spacing-16);
+    margin-right: var(--cmds-docs-spacing-16);
     right: 100%;
     top: 50%;
     transform: translateY(-50%);
@@ -189,7 +189,7 @@
 }
 
 .c-info-tip[class*='bottom-'] .c-info-tip__inner {
-    margin-top: var(--spacing-16);
+    margin-top: var(--cmds-docs-spacing-16);
     top: 100%;
 }
 
@@ -207,7 +207,7 @@
 
 .c-info-tip[class*='top-'] .c-info-tip__inner {
     bottom: 100%;
-    margin-bottom: var(--spacing-16);
+    margin-bottom: var(--cmds-docs-spacing-16);
 }
 
 .c-info-tip[class*='top-'] .c-info-tip__arrow {
@@ -233,5 +233,5 @@
  */
 
 .c-info-tip__box p:not(:last-child) {
-    margin-bottom: var(--spacing-16);
+    margin-bottom: var(--cmds-docs-spacing-16);
 }

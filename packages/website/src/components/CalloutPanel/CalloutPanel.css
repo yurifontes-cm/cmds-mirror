@@ -1,12 +1,12 @@
 .cmds-docs-callout-panel {
     background: var(--cmds-docs-color-background-panel);
-    padding: var(--spacing-40);
+    padding: var(--cmds-docs-spacing-40);
     border: 1px solid var(--cmds-docs-color-border);
 }
 
 /* Heading is separate */
 .cmds-docs-callout-panel__heading {
-    padding-bottom: var(--spacing-32);
+    padding-bottom: var(--cmds-docs-spacing-32);
     font-size: var(--cmds-docs-font-size-24);
     color: var(--text-dark-color);
     font-weight: var(--cmds-docs-font-weight-medium);

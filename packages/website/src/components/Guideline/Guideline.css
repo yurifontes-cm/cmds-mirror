@@ -28,7 +28,7 @@
 }
 
 .cmds-docs-guideline ul li {
-    padding-left: var(--spacing-16);
+    padding-left: var(--cmds-docs-spacing-16);
     position: relative;
     font-size: var(--cmds-docs-font-size-16);
     color: var(--cmds-docs-color-text-light);
