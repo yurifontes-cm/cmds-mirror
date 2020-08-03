@@ -104,7 +104,7 @@ class Card extends PureComponent<CardProps> {
          * Signals if the component’s actions are completely hidden from the user.
          */
         isActionsHidden: PropTypes.bool,
-        /*
+        /**
          * Signals if the `customActionSlot` is visible at all times. By default, appears on hover only. Will be visible at all times if set to true.
          */
         isCustomActionsAlwaysVisible: PropTypes.bool,
