@@ -45,7 +45,9 @@ interface Props {
      * Specifies the maximum number of characters allowed in the Textarea.
      */
     maxLength?: number;
-
+    /**
+     * A function that is called when a change in the component is detected.
+     */
     onChange: (event: React.FormEvent<HTMLInputElement>) => void;
     /**
      * Allows the usage of React refs.
