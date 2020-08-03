@@ -23,8 +23,7 @@ describe('Input', () => {
                 id="icon-right"
                 placeholder="Search"
                 label="Search campaign drafts"
-                icon={<SearchIcon size="32" />}
-                iconPosition="right"
+                iconSlotLeft={<SearchIcon size="32" />}
             />
         );
 
@@ -37,12 +36,11 @@ describe('Input', () => {
                 id="clickable-icon-right"
                 placeholder="Search"
                 label="Search campaign drafts"
-                icon={
+                iconSlotLeft={
                     <Button id="search-button" iconTitle="Search" isIconOnly={true}>
                         <SearchIcon size="32" />
                     </Button>
                 }
-                iconPosition="right"
             />
         );
 
@@ -55,12 +53,11 @@ describe('Input', () => {
                 id="clickable-icon-right"
                 placeholder="Search"
                 label="Search campaign drafts"
-                icon={
+                iconSlotRight={
                     <Button id="search-button" iconTitle="Search" isIconOnly={true}>
                         <SearchIcon size="32" />
                     </Button>
                 }
-                iconPosition="right"
             />
         );
 
@@ -68,18 +65,11 @@ describe('Input', () => {
         expect(container.querySelector('.cmds-input-icon--position-right')).toBeTruthy();
     });
 
-    it('should NOT render position classes if icon and iconPosition is not present', () => {
+    it('should NOT render position classes if icon not present', () => {
         const {container} = render(<Input id="clickable-icon-right" placeholder="Search" label="Search campaign drafts" />);
 
         expect(container.querySelector('.cmds-input-icon-wrapper--position-left')).toBeFalsy();
         expect(container.querySelector('.cmds-input-icon--position-left')).toBeFalsy();
-    });
-
-    it('should NOT render position classes if icon is not present but iconPosition is', () => {
-        const {container} = render(
-            <Input id="clickable-icon-right" placeholder="Search" label="Search campaign drafts" iconPosition="right" />
-        );
-
         expect(container.querySelector('.cmds-input-icon-wrapper--position-right')).toBeFalsy();
         expect(container.querySelector('.cmds-input-icon--position-right')).toBeFalsy();
     });

@@ -1,3 +1,7 @@
+#### 13.0.0 (3 Aug 2020)
+* Remove: `icon` and `iconPosition` props. These are now deprecated. Use `iconSlotLeft` and `iconSlotRight` instead.
+* Remove: `isFocused` prop. Use `autoFocus` instead.
+
 #### 12.0.1 (10 Jul 2020)
 * Fix: Properly bind the `value` prop to the Input.
 
