@@ -1,11 +1,13 @@
 import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
+import classNames from 'classnames';
 
 interface Props {
     children: React.ReactNode | React.ReactNode[];
     id: string;
     supplementaryText?: string;
     title: string;
+    topSpacing?: 'none';
 }
 
 /**
@@ -29,13 +31,31 @@ class Tab extends PureComponent<Props> {
          * Title for the component. Will display as the Tab text.
          */
         title: PropTypes.string,
+        /**
+         * Set Tab top spacing. The Tab has has top spacing by default; `none` will turn it off.
+         */
+        topSpacing: PropTypes.oneOf(['none']),
     };
 
     render() {
-        const {children, id, supplementaryText, title, ...props} = this.props;
+        const {children, id, supplementaryText, title, topSpacing, ...props} = this.props;
+
+        const classList = classNames(
+            {
+                'cmds-tabs__panel': true,
+                [`qa-tab-${id}`]: true,
+                [`cmds-tabs__panel--top-spacing-${topSpacing}`]: topSpacing,
+            }
+        );
 
         return (
-            <div aria-labelledby={`tab-name-${id}`} className={`cmds-tabs__panel qa-tab-${id}`} id={`tab-${id}`} role="tabpanel" {...props}>
+            <div
+                aria-labelledby={`tab-name-${id}`}
+                className={classList}
+                id={`tab-${id}`}
+                role="tabpanel"
+                {...props}
+            >
                 {children}
             </div>
         );

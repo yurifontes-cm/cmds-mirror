@@ -152,4 +152,22 @@ describe('Tabs', () => {
 
         expect(container.querySelectorAll('.cmds-tabs__panel').length).toEqual(1);
     });
+
+    it('should render no top spacing', () => {
+        const {container} = render(
+            <Tabs id="showtabpanel" label="Subscribers">
+                <Tab
+                    id="active"
+                    supplementaryText="1,520,300"
+                    title="Active"
+                    topSpacing="none"
+                >
+                    Active subscribers
+                </Tab>
+            </Tabs>
+        );
+
+        expect(container.querySelectorAll('.cmds-tabs__panel').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-tabs__panel--top-spacing-none').length).toEqual(1);
+    });
 });
