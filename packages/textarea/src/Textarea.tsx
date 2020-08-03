@@ -6,6 +6,10 @@ import './Textarea.scss';
 
 interface Props {
     /**
+     * Allows the input area to become automatically focused. Only one element in a form is permitted to have this set to `true`.
+     */
+    autoFocus?: boolean;
+    /**
      * Allows you to add descriptive text below the Textarea.
      */
     description?: React.ReactNode | React.ReactNode[];
@@ -30,10 +34,6 @@ interface Props {
      */
     isCounterVisible?: boolean;
     /**
-     * Allows the component to become focused.
-     */
-    isFocused?: boolean;
-    /**
      * Signals that the component is in an invalid state.
      */
     isInvalid?: boolean;
@@ -45,6 +45,8 @@ interface Props {
      * Specifies the maximum number of characters allowed in the Textarea.
      */
     maxLength?: number;
+
+    onChange: (event: React.FormEvent<HTMLInputElement>) => void;
     /**
      * Allows the usage of React refs.
      */
@@ -61,27 +63,32 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Contents of the Textarea.
+     */
+    value?: string;
 }
 
 const Textarea = forwardRef(({
-            children,
             description,
             errorMessage,
             height,
             hideLabel = false,
             id,
             isCounterVisible,
-            isFocused = false,
+            autoFocus = false,
             isInvalid = false,
             label,
             maxLength,
+            onChange,
             required = false,
             resize,
             qaOverride,
+            value,
             ...props
         }: Props & React.HTMLProps<HTMLTextAreaElement>, ref: any) => {
 
-        const childrenContent = maxLength && children ? (children as string).substring(0, maxLength) : children;
+        const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 
         return (
             <div className="cmds-textarea-wrapper">
@@ -97,7 +104,7 @@ const Textarea = forwardRef(({
                     {...props}
                     aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                     aria-invalid={isInvalid || undefined}
-                    autoFocus={isFocused}
+                    autoFocus={autoFocus}
                     className={classNames({
                         'cmds-textarea': true,
                         [`cmds-textarea--resize-${resize}`]: resize,
@@ -108,10 +115,11 @@ const Textarea = forwardRef(({
                     })}
                     id={id}
                     maxLength={maxLength}
+                    onChange={onChange}
                     ref={ref}
-                    required={required}>
-                    {childrenContent}
-                </textarea>
+                    required={required}
+                    value={textareaValue}
+                />
                 <div className="cmds-textarea__hints">
                     <div>
                         {Boolean(description || isInvalid) && (
@@ -126,7 +134,7 @@ const Textarea = forwardRef(({
                     </div>
                     {isCounterVisible && (
                         <div className="cmds-textarea__counter">
-                            {childrenContent ? (childrenContent as string).length : 0} / {maxLength}
+                            {value ? (value as string).length : 0} / {maxLength}
                         </div>
                     )}
                 </div>

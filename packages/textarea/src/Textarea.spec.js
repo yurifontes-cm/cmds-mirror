@@ -12,7 +12,7 @@ describe('Textarea', () => {
 
     it('should render focused', () => {
         const {container} = render(
-            <Textarea id="focus" isFocused={true} label="Standard with focus" placeholder="Placeholder text" />
+            <Textarea id="focus" autoFocus={true} label="Standard with focus" placeholder="Placeholder text" />
         );
 
         expect(container).toMatchSnapshot();
@@ -30,12 +30,10 @@ describe('Textarea', () => {
 
     it('should render with pre-filled text', () => {
         const {container} = render(
-            <Textarea id="pre-filled" label="Standard with pre-filled text">
-                Hello!
-            </Textarea>
+            <Textarea id="pre-filled" label="Standard with pre-filled text" value="Hello!" onChange={() => {}} />
         );
 
-        expect(container.querySelector('.cmds-textarea').textContent).toEqual('Hello!');
+        expect(container.querySelector('.cmds-textarea').value).toEqual('Hello!');
     });
 
     it('should render with a placeholder and pre-filled text', () => {
@@ -43,9 +41,10 @@ describe('Textarea', () => {
             <Textarea
                 id="placeholder-pre-filled"
                 label="Standard with placeholder and pre-filled text"
-                placeholder="Fill me out!">
-                Hello!
-            </Textarea>
+                placeholder="Fill me out!"
+                value="Hello!"
+                onChange={() => {}}
+            />
         );
 
         expect(container).toMatchSnapshot();
@@ -87,9 +86,7 @@ describe('Textarea', () => {
                 id="textarea-standard"
                 label="Eat food"
                 isCounterVisible={true}
-                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
-
-Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+                maxLength={500} />
         );
 
         expect(container.querySelectorAll('.cmds-textarea__counter').length).toEqual(1);
@@ -121,7 +118,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
 
             return (
                 <div>
-                <Textarea ref={focusRef} height="large" id="testymctest" label="Standard textarea">wat</Textarea>
+                <Textarea ref={focusRef} height="large" id="testymctest" label="Standard textarea" />
                 <button type="button" onClick={() => {
                     focusRef.current.focus();
                 }}>Focus</button>
