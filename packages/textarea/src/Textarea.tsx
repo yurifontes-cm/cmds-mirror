@@ -68,7 +68,7 @@ interface Props {
     /**
      * Contents of the Textarea.
      */
-    value?: string;
+    value: string;
 }
 
 const Textarea = forwardRef(({
