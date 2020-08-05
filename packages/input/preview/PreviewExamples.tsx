@@ -170,10 +170,9 @@ const examples = [
             <React.Fragment>
                 <Spacing between="large">
                     <Banner>
-                        <p>The first example below uses the new <code>iconSlotLeft</code>. The second example uses the old <code>{`icon={<Icon />}`}</code>.</p>
+                        <p>The example below uses <code>iconSlotLeft</code>.</p>
                     </Banner>
                     <Input id="searchicon" placeholder="wAOHOH!!" label="Search" iconSlotLeft={<SearchIcon size="16" />} />
-                    <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="16" />} />
                 </Spacing>
             </React.Fragment>
         ),
@@ -182,16 +181,23 @@ const examples = [
         name: 'With clickable icon',
         category: 'With icon',
         component: () => (
-            <Input
-                id="clickable-icon"
-                placeholder="oh hooii!!"
-                label="Search"
-                icon={
-                    <Button id="search-button" iconTitle="Search" isIconOnly={true}>
-                        <SearchIcon size="16" />
-                    </Button>
-                }
-            />
+            <React.Fragment>
+                <Spacing between="large">
+                    <Banner>
+                        <p>The example below uses an icon in a button, using <code>iconSlotLeft</code>.</p>
+                    </Banner>
+                    <Input
+                        id="clickable-icon"
+                        placeholder="oh hooii!!"
+                        label="Search"
+                        iconSlotLeft={
+                            <Button id="search-button" iconTitle="Search" isIconOnly={true}>
+                                <SearchIcon size="16" />
+                            </Button>
+                        }
+                    />
+                </Spacing>
+            </React.Fragment>
         ),
     },
     {
@@ -201,20 +207,13 @@ const examples = [
             <React.Fragment>
                 <Spacing between="large">
                     <Banner>
-                        <p>The first example below uses the new <code>iconSlotLeftRight</code>. The second example uses the old <code>{`icon={<Icon />}`}</code> and <code>iconPosition="right"</code>.</p>
+                        <p>The example below uses the new <code>iconSlotLeftRight</code>.</p>
                     </Banner>
                     <Input
                         id="searchicon"
                         placeholder="Search"
                         label="Search"
                         iconSlotRight={<SearchIcon size="16" />}
-                    />
-                    <Input
-                        id="searchicon"
-                        placeholder="Search"
-                        label="Search"
-                        icon={<SearchIcon size="16" />}
-                        iconPosition="right"
                     />
                 </Spacing>
             </React.Fragment>
@@ -254,57 +253,84 @@ const examples = [
         name: 'With clickable icon on right',
         category: 'With icon',
         component: () => (
-            <Input
-                id="clickable-icon-right"
-                placeholder="Search"
-                label="Search campaign drafts"
-                icon={
-                    <Button id="search-button" iconTitle="Search" isIconOnly={true}>
-                        <SearchIcon size="16" />
-                    </Button>
-                }
-                iconPosition="right"
-            />
+            <React.Fragment>
+                <Spacing between="large">
+                    <Banner>
+                        <p>The example below uses an icon in a button, using <code>iconSlotRight</code>.</p>
+                    </Banner>
+                    <Input
+                        id="clickable-icon-right"
+                        placeholder="Search"
+                        label="Search campaign drafts"
+                        iconSlotRight={
+                            <Button id="search-button" iconTitle="Search" isIconOnly={true}>
+                                <SearchIcon size="16" />
+                            </Button>
+                        }
+                    />
+                </Spacing>
+            </React.Fragment>
         ),
     },
     {
         name: 'With icon and hidden label',
         category: 'With icon',
         component: () => (
-            <Input
-                hideLabel={true}
-                id="searchicon-hidden-label"
-                placeholder="Search the site"
-                label="Search"
-                icon={<SearchIcon size="16" />}
-            />
+            <React.Fragment>
+                <Spacing between="large">
+                    <Banner>
+                        <p>The example below uses an icon in <code>iconSlotLeft</code> and <code>hideLabel={`{true}`}</code>.</p>
+                    </Banner>
+                    <Input
+                        hideLabel={true}
+                        id="searchicon-hidden-label"
+                        placeholder="Search the site"
+                        label="Search"
+                        iconSlotLeft={<SearchIcon size="16" />}
+                    />
+                </Spacing>
+            </React.Fragment>
         ),
     },
     {
         name: 'With icon and description',
         category: 'With icon',
         component: () => (
-            <Input
-                description="It’s fun to stay at the YMCA"
-                placeholder="wAOHOH!!"
-                id="searchicon-description"
-                label="Search"
-                icon={<SearchIcon size="16" />}
-            />
+            <React.Fragment>
+                <Spacing between="large">
+                    <Banner>
+                        <p>The example below uses an icon in <code>iconSlotLeft</code> and a <code>description</code>.</p>
+                    </Banner>
+                    <Input
+                        description="It’s fun to stay at the YMCA"
+                        placeholder="wAOHOH!!"
+                        id="searchicon-description"
+                        label="Search"
+                        iconSlotLeft={<SearchIcon size="16" />}
+                    />
+                </Spacing>
+            </React.Fragment>
         ),
     },
     {
         name: 'With icon and error',
         category: 'With icon',
         component: () => (
-            <Input
-                errorMessage="It’s not fun to stay at the YMCA"
-                isInvalid={true}
-                placeholder="wAOHOH!!"
-                id="searchicon-description"
-                label="Search"
-                icon={<SearchIcon size="16" />}
-            />
+            <React.Fragment>
+                <Spacing between="large">
+                    <Banner>
+                        <p>The example below uses an icon in <code>iconSlotLeft</code> and <code>isInvalid={`{true}`}</code> with an <code>errorMessage</code>.</p>
+                    </Banner>
+                    <Input
+                        errorMessage="It’s not fun to stay at the YMCA"
+                        isInvalid={true}
+                        placeholder="wAOHOH!!"
+                        id="searchicon-description"
+                        label="Search"
+                        iconSlotLeft={<SearchIcon size="16" />}
+                    />
+                </Spacing>
+            </React.Fragment>
         ),
     },
     {
