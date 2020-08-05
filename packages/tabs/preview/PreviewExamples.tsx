@@ -109,6 +109,27 @@ const examples = [
             </Tabs>
         ),
     },
+    {
+        name: 'No top spacing',
+        component: () => (
+            <Tabs
+                label="UI Services"
+                onSelect={(index, tabId) => {
+                    console.log('clicked id: ', tabId);
+                    console.log('tab number: ', index);
+                }}>
+                <Tab topSpacing="none" id="ryan" supplementaryText="2017" title="Ryan Yu">
+                    Ryan likes basketball
+                </Tab>
+                <Tab topSpacing="none" id="chris" supplementaryText="2015" title="Chris Wright">
+                    Chris likes avocado
+                </Tab>
+                <Tab topSpacing="none" id="georgie" supplementaryText="2015" title="Georgie Cooke">
+                    Georgie likes orange
+                </Tab>
+            </Tabs>
+        ),
+    },
 ];
 
 export {examples};
