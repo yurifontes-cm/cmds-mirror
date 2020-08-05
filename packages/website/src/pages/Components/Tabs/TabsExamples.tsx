@@ -36,6 +36,11 @@ const controls = [
                 name: 'Supplementary text',
                 id: 'supplementaryText',
             },
+            {
+                name: 'No top spacing in Tab',
+                id: 'noTopSpacing',
+
+            },
         ],
     },
 ];
@@ -43,7 +48,22 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [];
+const conditionalProperties: ConditionalProperty[] = [
+    {
+        prop: 'noTopSpacing',
+        value: true,
+        override: {
+            noTopSpacing: null
+        }
+    },
+    {
+        prop: 'noTopSpacing',
+        value: false,
+        override: {
+            noTopSpacing: null
+        }
+    }
+];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -54,6 +74,7 @@ const TabsExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'dark',
         supplementaryText: false,
+        noTopSpacing: false,
     });
 
     useEffect(() => {
@@ -112,18 +133,21 @@ const TabsExamples = () => {
                                         appearance: exampleState.appearance,
                                     }}>
                                     <Tab
+                                        topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
                                         id="example-ryan"
                                         title="Ryan Yu"
                                         supplementaryText={exampleState.supplementaryText && '2017'}>
                                         Ryan likes basketball
                                     </Tab>
                                     <Tab
+                                        topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
                                         id="example-chris"
                                         title="Chris Wright"
                                         supplementaryText={exampleState.supplementaryText && '2015'}>
                                         Chris likes avocado
                                     </Tab>
                                     <Tab
+                                        topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
                                         id="example-georgie"
                                         title="Georgie Cooke"
                                         supplementaryText={exampleState.supplementaryText && '2015'}>
@@ -153,19 +177,25 @@ const TabsExamples = () => {
     label="UI Services"`}
                 customChildProps={`<Tab
         id="example-tabs-ryan"
-        title="Ryan Yu"${exampleState.supplementaryText ? `\n\t\tsupplementaryText="2017"` : ''}
+        title="Ryan Yu"${exampleState.supplementaryText ?
+            `\n\t\tsupplementaryText="2017"` : ''} ${exampleState.noTopSpacing ?
+            `\n\t\ttopSpacing="none"` : ''}
     >
         Ryan likes basketball
     </Tab>
     <Tab
         id="example-tabs-chris"
-        title="Chris Wright"${exampleState.supplementaryText ? `\n\t\tsupplementaryText="2015"` : ''}
+        title="Chris Wright"${exampleState.supplementaryText ?
+            `\n\t\tsupplementaryText="2015"` : ''} ${exampleState.noTopSpacing ?
+            `\n\t\ttopSpacing="none"` : ''}
     >
         Chris likes avocado
     </Tab>
     <Tab
         id="example-tabs-georgie"
-        title="Georgie Cooke"${exampleState.supplementaryText ? `\n\t\tsupplementaryText="2015"` : ''}
+        title="Georgie Cooke"${exampleState.supplementaryText ?
+            `\n\t\tsupplementaryText="2015"` : ''} ${exampleState.noTopSpacing ?
+            `\n\t\ttopSpacing="none"` : ''}
     >
         Georgie likes orange
     </Tab>`}
