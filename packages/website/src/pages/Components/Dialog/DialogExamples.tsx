@@ -327,7 +327,8 @@ const DialogExamples = () => {
         },
     ]}`
             : ''
-    } ${exampleState.footer === 'hasFooterSlot' ? `footerSlot={
+    }${exampleState.footer === 'hasFooterSlot' ?
+    `footerSlot={
         <Spacing vertical="base" horizontal="medium">
             <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                 <div className="cmds-g-layout-grouping">
