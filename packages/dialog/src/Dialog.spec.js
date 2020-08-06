@@ -119,6 +119,42 @@ describe('Dialog', () => {
 
     });
 
+    it('should render bottom divider if custom footerSlot is used and hasDividers is true', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    footerSlot={<div>Hi</div>}
+                    hasDividers={true}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog.cmds-dialog--has-dividers')).toBeTruthy();
+        expect(container.querySelector('.cmds-dialog__content')).toBeTruthy();
+        expect(container.querySelector('.cmds-dialog__footer')).toBeTruthy();
+
+    });
+
+    it('should NOT render padding inside footer if custom footerSlot is used and hasDividers is true', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    footerSlot={<div>Hi</div>}
+                    hasDividers={true}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog__footer.cmds-dialog__footer--footerslot')).toBeTruthy();
+
+    });
+
     it('should trigger onClose function when dismissible by close button and outside', () => {
         const testFn = jest.fn();
         const {container} = render(
