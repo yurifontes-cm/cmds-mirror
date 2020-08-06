@@ -121,6 +121,15 @@
         flex-grow: 1;
         overflow-y: auto;
     }
+
+    /**
+     * Targets the footer class that is used when you have `footerSlot` and `hasDividers={true}`.
+     * Removes the padding so the slot is still fully custom.
+     */
+
+    .cmds-dialog__footer.cmds-dialog__footer--footerslot {
+        padding: 0;
+    }
 }
 
 /**

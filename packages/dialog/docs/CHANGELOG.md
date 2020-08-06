@@ -1,3 +1,6 @@
+#### 0.2.2 (6 Aug 2020)
+* Fix: Make all dividers available when `footerSlot` is used over `actionSlot`.
+
 #### 0.2.1 (24 Jul 2020)
 * Fix: onCloseExclusions are lower cased so that even if they're passed in as a non lower cased string, it will compare with a lower cased version of `document.activeElement.tagName` as expected.
 
