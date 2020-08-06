@@ -17,6 +17,7 @@ const ModalDocument = ({routeProps}: any) => {
                 previewSlot={<ModalPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
+                        <p className="cmds-docs-styled-links"><strong>The Modal is currently deprecated</strong>. It has been replaced with <a href="/#/components/dialog/">Dialog</a>.</p>
                         <p>
                             The Modal can be built with different sizes and anatomy to best fit the amount of content
                             you have. It should never completely cover the screen it belongs to.

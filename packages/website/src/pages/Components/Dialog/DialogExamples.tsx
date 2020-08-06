@@ -29,7 +29,6 @@ const controls = [
             },
         ],
     },
-
     {
         name: 'Dialog contents',
         id: 'contents',
@@ -43,9 +42,20 @@ const controls = [
                 name: 'Full screen height',
                 id: 'isFullScreenHeight',
             },
+        ],
+    },
+    {
+        name: 'Dialog footer',
+        id: 'footer',
+        type: 'union',
+        values: [
             {
-                name: 'Show actions',
+                name: 'Action slot',
                 id: 'hasActions',
+            },
+            {
+                name: 'Custom footer slot (will override actionSlot)',
+                id: 'hasFooterSlot',
             },
         ],
     },
@@ -91,6 +101,20 @@ const conditionalProperties: ConditionalProperty[] = [
             isDismissibleOutside: null,
         },
     },
+    {
+        prop: 'footer',
+        value: 'hasActions',
+        override: {
+            footer: null,
+        },
+    },
+    {
+        prop: 'footer',
+        value: 'hasFooterSlot',
+        override: {
+            footer: null,
+        },
+    },
 ];
 
 /**
@@ -104,6 +128,7 @@ const DialogExamples = () => {
         hasDividers: true,
         hasActions: true,
         hasCloseButton: true,
+        footer: 'hasActions',
     });
 
     useEffect(() => {
@@ -200,7 +225,7 @@ const DialogExamples = () => {
                                         width="666px"
                                         onClose={() => setDialogActive(false)}
                                         actionSlot={
-                                            exampleState.hasActions
+                                            exampleState.footer === 'hasActions'
                                                 ? [
                                                       {
                                                           appearance: 'primary',
@@ -218,6 +243,22 @@ const DialogExamples = () => {
                                                       },
                                                   ]
                                                 : undefined
+                                        }
+                                        footerSlot={
+                                            exampleState.footer === 'hasFooterSlot'
+                                                ? (
+                                                    <Spacing vertical="base" horizontal="medium">
+                                                        <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                                            <div className="cmds-g-layout-grouping">
+                                                                <Button onClick={() => {setDialogActive(false)}}>Next</Button>
+                                                                <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                                                            </div>
+                                                            <div style={{color: '#8e9aad'}}>
+                                                                Step 1 of 2
+                                                            </div>
+                                                        </div>
+                                                    </Spacing>
+                                                ) : undefined
                                         }
                                         {...{
                                             appearance: exampleState.appearance,
@@ -268,7 +309,7 @@ const DialogExamples = () => {
         }
     }
     ${
-        exampleState.hasActions
+        exampleState.footer === 'hasActions'
             ? `actionSlot={[
         {
             appearance: 'primary',
@@ -286,7 +327,20 @@ const DialogExamples = () => {
         },
     ]}`
             : ''
-    }`}
+    } ${exampleState.footer === 'hasFooterSlot' ? `footerSlot={
+        <Spacing vertical="base" horizontal="medium">
+            <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                <div className="cmds-g-layout-grouping">
+                    <Button onClick={() => {setDialogActive(false)}}>Next</Button>
+                    <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                </div>
+                <div>
+                    Step 1 of 2
+                </div>
+            </div>
+        </Spacing>
+    }`
+        : ''}`}
             />
         </div>
     );
