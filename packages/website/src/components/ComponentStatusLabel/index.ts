@@ -1,0 +1,1 @@
+export {ComponentStatusLabel} from './ComponentStatusLabel';

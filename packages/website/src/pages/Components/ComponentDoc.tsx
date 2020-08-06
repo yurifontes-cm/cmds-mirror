@@ -73,7 +73,7 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, routeProps}: C
 
     return (
         <div>
-            <PageHeading title={name} introduction={libraryComponent.shortdesc} />
+            <PageHeading title={name} introduction={libraryComponent.shortdesc} status={libraryComponent.status} />
 
             <IntroPreview>{previewSlot}</IntroPreview>
 
