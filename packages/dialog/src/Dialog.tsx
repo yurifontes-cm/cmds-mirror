@@ -225,9 +225,9 @@ class Dialog extends PureComponent<DialogProps> {
         const displayFooter = (hasDividers: boolean | undefined) => {
             if (hasDividers) {
                 return (
-                    <div className="cmds-dialog__footer cmds-dialog__footer--footerslot">
+                    <footer className="cmds-dialog__footer cmds-dialog__footer--footerslot">
                         {footerSlot}
-                    </div>
+                    </footer>
                 );
             } else {
                 return footerSlot;
