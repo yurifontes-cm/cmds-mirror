@@ -19,7 +19,7 @@ const ToastDocument = ({routeProps}: any) => {
                     <Guideline title="Guidelines">
                         <p>
                             The Toast is a non-invasive message that appears at the bottom of the screen to provide
-                            feedback on the outcome of an action.
+                            feedback on the outcome of an action. The Toaster is used to wrap multiple Toast components and handle positioning and spacing.
                         </p>
                     </Guideline>
                 }
