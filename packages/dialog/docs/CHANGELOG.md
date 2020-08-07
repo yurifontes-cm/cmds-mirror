@@ -1,3 +1,6 @@
+#### 0.2.3 (7 Aug 2020)
+* Fix: Linting errors.
+
 #### 0.2.2 (6 Aug 2020)
 * Fix: Make all dividers available when `footerSlot` is used over `actionSlot`.
 

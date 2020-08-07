@@ -222,16 +222,15 @@ class Dialog extends PureComponent<DialogProps> {
 
         const showFooterSlot = footerSlot || (footerSlot && actionSlot !== undefined);
 
-        const displayFooter = (hasDividers: boolean | undefined) => {
-            if (hasDividers) {
+        const displayFooter = (displayDividers: boolean | undefined) => {
+            if (displayDividers) {
                 return (
                     <footer className="cmds-dialog__footer cmds-dialog__footer--footerslot">
                         {footerSlot}
                     </footer>
                 );
-            } else {
-                return footerSlot;
             }
+            return footerSlot;
         }
 
         const showActionSlot = actionSlot !== undefined && !footerSlot;
