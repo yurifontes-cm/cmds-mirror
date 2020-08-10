@@ -112,7 +112,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                             <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
                                                                 <div>
                                                                     <div
-                                                                        className="c-variables-table-swatch"
+                                                                        className="cmds-docs-variables-table-swatch"
                                                                         style={{backgroundColor: value}}></div>
                                                                 </div>
                                                                 <div>
