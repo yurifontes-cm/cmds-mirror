@@ -1,3 +1,6 @@
+#### 4.4.0 (11 Aug 2020)
+* Add: `tooltipSlot` and `tooltipTriggerSlot` to supply contents for the tooltip bubble and its trigger, instead of relying on the structure of child elements. The usage of `children` will be deprecated in an upcoming major version.
+
 #### 4.3.0 (15 Jul 2020)
 * Add: Exportable `TooltipPopover` component as a standalone for the tooltip bubble. Used so that tooltip trigger and positioning can be controlled independently.
 
