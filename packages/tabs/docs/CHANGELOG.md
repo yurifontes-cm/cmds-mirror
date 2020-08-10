@@ -1,8 +1,11 @@
+#### 4.3.0 (3 Aug 2020)
+* Add: `topSpacing` property for Tab, which allows the default top spacing to be removed.
+
 #### 4.2.0 (8 Jul 2020)
-* Add: Css Custom properties.
+* Add: CSS Custom properties.
 
 #### 4.1.0 (10 Mar 2020)
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+* Add: `qaOverride` prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 4.0.0 (19 Nov 2019)
 * Change: Add mandatory id for tabs so we can generate qa hook

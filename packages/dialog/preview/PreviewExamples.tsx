@@ -4,6 +4,7 @@ import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 import {Banner} from '@cmds/banner';
 import {Input} from '@cmds/input';
+import {Choice} from '@cmds/choice';
 import {Textarea} from '@cmds/textarea';
 import {Codeblock} from '@cmds/codeblock';
 import {designedExamples} from './DesignedExamples';
@@ -52,6 +53,62 @@ const DismissibleOutside = () => {
                                 The Dialog must be triggered by user interaction, but should never be
                                 triggered from another dialog – a dialog should never appear inside of
                                 another dialog.</div>
+                        </Spacing>
+                    }
+                    width="666px"
+                    onClose={() => setDialogActive(false)}
+                />
+            )}
+        </React.Fragment>
+    );
+}
+
+const FooterSlot = () => {
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    return (
+        <React.Fragment>
+            <Spacing below="large">
+                <Banner id="footerslot-dialog-banner">
+                    <p>Configuration:</p>
+                    <ul className="c-list">
+                        <li><code>hasDividers={`{true}`}</code></li>
+                        <li><code>width="666px"</code></li>
+                        <li>contains <code>headingSlot</code>, <code>contentSlot</code>, <code>footerSlot</code></li>
+                    </ul>
+                </Banner>
+            </Spacing>
+            <Button appearance="secondary" id="footerslot-dialog" onClick={() => setDialogActive(true)}>footerSlot with dividers</Button>
+            {isDialogActive && (
+                <Dialog
+                    id="footerslot"
+                    hasDividers={true}
+                    ariaLabel="Remove email addresses"
+                    headingSlot={
+                        <h1 style={{fontSize: '18px'}}>Remove email addresses</h1>
+                    }
+                    contentSlot={
+                        <Spacing inside="medium">
+                            <Spacing between="base">
+                                <p>You are about to remove <strong>50 email addresses</strong>.</p>
+                                <p>These email addresses can now be imported or subscribed to any of your regular lists. We recommend that you do not remove bounced emails.</p>
+                                <Choice label="Yes, remove these emails" id="remove" type="checkbox" />
+                            </Spacing>
+                        </Spacing>
+                    }
+                    footerSlot={
+                        <Spacing vertical="base" horizontal="medium">
+                            <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                                    <Spacing right="small">
+                                        <Button onClick={() => {setDialogActive(false)}}>Next</Button>
+                                    </Spacing>
+                                    <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                                </div>
+                                <div style={{color: '#8e9aad'}}>
+                                    Step 1 of 2
+                                </div>
+                            </div>
                         </Spacing>
                     }
                     width="666px"
@@ -351,6 +408,11 @@ const variants = [
         name: 'Default',
         category: 'Dismissible outside',
         component: DismissibleOutside
+    },
+    {
+        name: 'With dividers',
+        category: 'footerSlot',
+        component: FooterSlot
     },
     {
         name: 'Default',

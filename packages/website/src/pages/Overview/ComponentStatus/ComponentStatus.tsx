@@ -1,8 +1,8 @@
 import React, {useEffect} from 'react';
-import './ComponentStatus.css';
 import {PageHeading} from '../../../components/PageHeading';
 import {Table, Tr, Th, Td} from '../../../components/Table';
 import {InfoTip} from '../../../components/InfoTip';
+import {ComponentStatusLabel} from '../../../components/ComponentStatusLabel';
 import {docs} from '../../../data/docs';
 import {GithubIcon} from '../../../components/Icon';
 
@@ -73,12 +73,7 @@ const ComponentStatus = () => {
                                             id={component.folderName}
                                             infoTipSlot={<span>{getStatusDescription(component.status)}</span>}
                                             infoTipTrigger={
-                                                <span
-                                                    className={`${'c-component-status c-component-status'}--${
-                                                        component.status
-                                                    }`}>
-                                                    {component.status}
-                                                </span>
+                                                <ComponentStatusLabel status={component.status} />
                                             }
                                         />
                                     </Td>

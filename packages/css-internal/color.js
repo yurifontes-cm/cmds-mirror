@@ -90,7 +90,6 @@ export const color = [
         groupName: 'Primary',
         keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
-    
     {
         aliasIds: [],
         id: '$cmds-g-color-coral',

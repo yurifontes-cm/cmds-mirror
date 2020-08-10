@@ -33,6 +33,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          */
         checked: PropTypes.bool,
         /**
+         * Signals the default checked state of the component.
+         */
+        defaultChecked: PropTypes.bool,
+        /**
          * Signals that the component is disabled.
          */
         disabled: PropTypes.bool,
@@ -69,6 +73,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          * Primary action for the component.
          */
         onChange: PropTypes.func.isRequired,
+        /**
+         * Sets the component to require user input for successful form submission.
+         */
+        required: PropTypes.bool,
         /**
          * Specifies the type of Choice.
          */

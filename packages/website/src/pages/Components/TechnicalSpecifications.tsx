@@ -51,9 +51,16 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
         Object.keys(componentData).map((key, index) => {
             const {description, defaultValue, required, type, tsType} = componentData[key];
             const declaredType = tsType || type;
-            const hasOptions = !tsType && type && type.name === 'enum';
+            const hasPropTypeOptions = !tsType && type && type.name === 'enum';
 
-            const hasTypedOptions = tsType && tsType.elements && tsType.elements.length > 0 && Object.values(tsType.elements)[0]['name'] === 'literal';
+            const hasSingleTypedOptions = tsType && tsType.name === 'literal';
+
+            const hasMultipleTypedOptions =
+                (tsType &&
+                tsType.elements && tsType.elements.length > 0 &&
+                Object.values(tsType.elements)[0]['name'] === 'literal');
+
+            const showDefaultValue = defaultValue && !hasPropTypeOptions && !hasMultipleTypedOptions;
 
             const AvailableValues = ({data}) => {
                 return (
@@ -74,6 +81,14 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
                 )
             }
 
+            const DefaultValue = ({value}) => {
+                return (
+                    <Spacing top="small">
+                        <p>Default value: <code>{value}</code></p>
+                    </Spacing>
+                )
+            }
+
             return (
                 <PropSpec
                     name={
@@ -88,15 +103,23 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
                             {(tsType && tsType.name === 'signature') ? tsType.raw : (
                                 <ReactMarkdown source={description || (tsType && tsType.raw) || ''} />
                             )}
-                            {(defaultValue && !hasOptions && !hasTypedOptions) && (
+                            {showDefaultValue && (
+                                <DefaultValue value={defaultValue.value} />
+                            )}
+                            {hasSingleTypedOptions && (
                                 <Spacing top="small">
-                                    <p>Default value: <code>{defaultValue.value}</code></p>
+                                    <p>Available values:</p>
+                                    <ul className="cmds-docs-properties-list">
+                                        <li className="cmds-docs-properties-list__item">
+                                            <code>{tsType.value}</code>
+                                        </li>
+                                    </ul>
                                 </Spacing>
                             )}
-                            {hasOptions && (
+                            {hasPropTypeOptions && (
                                 <AvailableValues data={type.value} />
                             )}
-                            {hasTypedOptions && (
+                            {hasMultipleTypedOptions && (
                                 <AvailableValues data={tsType.elements} />
                             )}
                         </div>
@@ -125,7 +148,7 @@ const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
         changelogData,
     } = componentProps;
 
-    console.log('componentProps', componentProps);
+    // console.log('componentProps', componentProps);
 
     const ChildComponentProps = () => {
         return (

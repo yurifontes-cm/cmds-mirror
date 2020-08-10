@@ -56,7 +56,7 @@ class Dialog extends PureComponent<DialogProps> {
          */
         contentSlot: PropTypes.node.isRequired,
         /**
-         * Footer slot for the Dialog. Will override `actionSlot`.
+         * Custom footer slot for the Dialog. Will override `actionSlot`, so no styles (e.g. spacing) will be applied.
          */
         footerSlot: PropTypes.node,
         /**
@@ -64,7 +64,7 @@ class Dialog extends PureComponent<DialogProps> {
          */
         hasCloseButton: PropTypes.bool,
         /**
-         * Signals if dividers are present between the dialog header and content, and the content and actions.
+         * Signals if dividers are present between the dialog header and content, and the content and actions. If `footerSlot` is used, the divider will also appear above the footer, but the slot will remain flexible.
          */
         hasDividers: PropTypes.bool,
         /**
@@ -222,6 +222,17 @@ class Dialog extends PureComponent<DialogProps> {
 
         const showFooterSlot = footerSlot || (footerSlot && actionSlot !== undefined);
 
+        const displayFooter = (displayDividers: boolean | undefined) => {
+            if (displayDividers) {
+                return (
+                    <footer className="cmds-dialog__footer cmds-dialog__footer--footerslot">
+                        {footerSlot}
+                    </footer>
+                );
+            }
+            return footerSlot;
+        }
+
         const showActionSlot = actionSlot !== undefined && !footerSlot;
 
         return (
@@ -249,7 +260,7 @@ class Dialog extends PureComponent<DialogProps> {
                                     <div className="cmds-dialog__content">
                                         {contentSlot}
                                     </div>
-                                    {showFooterSlot && footerSlot}
+                                    {showFooterSlot && displayFooter(hasDividers)}
                                     {showActionSlot && (
                                         <footer className="cmds-dialog__footer">
                                             {actionSlot && actionSlot.map((action, index) => {

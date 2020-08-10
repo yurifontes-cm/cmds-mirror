@@ -5,7 +5,6 @@ import {Button} from '@cmds/button';
 import {Banner} from '@cmds/banner';
 import {Steps} from '@cmds/steps';
 import {Tabs, Tab} from '@cmds/tabs';
-import {Divider} from '@cmds/divider';
 import {Choice} from '@cmds/choice';
 
 const AllSlots = () => {
@@ -53,7 +52,6 @@ const AllSlots = () => {
                     }
                     footerSlot={
                         <React.Fragment>
-                            <Divider />
                             <Spacing vertical="base" horizontal="medium">
                                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                     <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">

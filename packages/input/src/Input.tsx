@@ -9,6 +9,10 @@ interface Props {
      */
     autocomplete?: string;
     /**
+     * Allows the input to become automatically focused. Only one element in a form is permitted to have this set to `true`.
+     */
+    autoFocus?: boolean;
+    /**
      * Allows you to add a component or element that appears to the right of the Input.
      */
     connectRight?: React.ReactNode | React.ReactNode[];
@@ -37,19 +41,11 @@ interface Props {
      */
     hideLabel?: boolean;
     /**
-     * Allows you to add an icon to the Input.
-     */
-    icon?: React.ReactNode | React.ReactNode[];
-    /**
-     * Specifies the position of the icon. By default, it appears on the left.
-     */
-    iconPosition?: 'left' | 'right';
-    /**
-     * Allows you to add an icon to the left of the Input. Replaces `icon` and `iconPosition`.
+     * Allows you to add an icon to the left of the Input.
      */
     iconSlotLeft?: React.ReactNode | React.ReactNode[];
     /**
-     * Allows you to add an icon to the right of the Input. Replaces `icon` and `iconPosition`.
+     * Allows you to add an icon to the right of the Input.
      */
     iconSlotRight?: React.ReactNode | React.ReactNode[];
     /**
@@ -60,10 +56,6 @@ interface Props {
      * Signals if the counter for maximum character length is visible. `maxLength` must be specified.
      */
     isCounterVisible?: boolean;
-    /**
-     * Allows the input to become focused – only one element in a form is permitted to have this set to `true`.
-     */
-    isFocused?: boolean;
     /**
      * Signals that the component is in an invalid state.
      */
@@ -95,6 +87,7 @@ interface Props {
 }
 
 const Input = forwardRef(({
+    autoFocus,
     connectRight,
     description,
     descriptionAction,
@@ -102,14 +95,11 @@ const Input = forwardRef(({
     errorMessage,
     required = false,
     hideLabel = false,
-    icon,
-    iconPosition = 'left',
     iconSlotLeft,
     iconSlotRight,
     id,
     isCounterVisible,
     isInvalid,
-    isFocused,
     type = 'text',
     label,
     maxLength = 255,
@@ -131,12 +121,6 @@ const Input = forwardRef(({
         console.error('You must provide a label. Use hideLabel={true} to remove it visually');
     }
 
-    if (icon && iconPosition) {
-        console.warn(
-            'CMDS Warning: The `icon` and `iconPosition` properties are soon to be deprecated. Please use `iconSlotLeft` or `iconSlotRight` instead.'
-        );
-    }
-
     return (
             <div>
                 <label
@@ -151,18 +135,18 @@ const Input = forwardRef(({
                     <div className={classNames({'cmds-input__connect-right-inner': connectRight})}>
                         <div
                             className={classNames({
-                                'cmds-input-icon-wrapper': icon || iconSlotLeft || iconSlotRight,
-                                'cmds-input-icon-wrapper--position-left': iconSlotLeft || (icon && iconPosition === 'left'),
-                                'cmds-input-icon-wrapper--position-right': iconSlotRight || (icon && iconPosition === 'right'),
+                                'cmds-input-icon-wrapper': iconSlotLeft || iconSlotRight,
+                                'cmds-input-icon-wrapper--position-left': iconSlotLeft,
+                                'cmds-input-icon-wrapper--position-right': iconSlotRight,
                             })}>
-                            {(iconSlotLeft || (icon && iconPosition === 'left')) && (
-                                <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft || icon}</div>
+                            {iconSlotLeft && (
+                                <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft}</div>
                             )}
                             <input
                                 {...props}
                                 aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                                 aria-invalid={isInvalid || undefined}
-                                autoFocus={isFocused}
+                                autoFocus={autoFocus}
                                 className={classNames({
                                     'cmds-input': true,
                                     [`qa-input-${id}`]: id && !qaOverride,
@@ -176,8 +160,8 @@ const Input = forwardRef(({
                                 type={type}
                                 ref={ref}
                             />
-                            {(iconSlotRight || (icon && iconPosition === 'right')) && (
-                                <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight || icon}</div>
+                            {iconSlotRight && (
+                                <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
                             )}
                         </div>
 

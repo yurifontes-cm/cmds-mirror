@@ -1,24 +1,42 @@
-import React, {useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 import {Textarea} from '../src';
+import {Banner} from '@cmds/banner';
+import {Spacing} from '@cmds/spacing';
 
-const defaultTextarea = () => (
-    <Textarea
-        id="textarea-standard"
-        label="Eat food">{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+const defaultTextarea = () => {
+    const value = `Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
-Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
-);
+    Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`;
 
-const automaticFocus = () => <Textarea isFocused={true} id="textarea-focussed" label="FOCUS!" />;
+    const [textareaValue, setTextareaValue] = useState(value);
+
+    return (
+        <React.Fragment>
+            <Spacing between="large">
+                <Banner>
+                    <p>This Textarea has some pre-filled text using <code>value</code> and supplies an <code>onChange</code> event that allows the contents to be updated.</p>
+                </Banner>
+                <Textarea
+                    id="textarea-standard"
+                    label="Eat food"
+                    onChange={(event) => {
+                        const {currentTarget} = event;
+                        const {value} = currentTarget;
+
+                        setTextareaValue(value);
+                        console.log('value', value)
+                    }}
+                    value={textareaValue}
+                />
+            </Spacing>
+        </React.Fragment>
+    )
+};
+
+const automaticFocus = () => <Textarea autoFocus={true} id="textarea-focussed" label="The Textarea should be automatically focused on load." />;
 
 const placeholder = () => (
     <Textarea id="textarea-placeholder" label="Eat food" placeholder="Tofu, eggs, cheese, omelette!" />
-);
-
-const prefilled = () => (
-    <Textarea id="textarea-pre-filled" label="Eat food">
-        I will eat all the food, I promise!
-    </Textarea>
 );
 
 const description = () => (
@@ -29,27 +47,15 @@ const description = () => (
             </React.Fragment>
         }
         id="textarea-description"
-        label="Eat food">
-        Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine
-        pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak
-        jerky.
-    </Textarea>
+        label="Eat food" />
 );
 
 const hiddenLabel = () => (
-    <Textarea hideLabel={true} id="textarea-hidden-label" label="Eat food">
-        Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine
-        pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak
-        jerky.
-    </Textarea>
+    <Textarea hideLabel={true} id="textarea-hidden-label" label="Eat food" />
 );
 
 const requiredPropStar = () => (
-    <Textarea id="textarea-star" label="Eat food" required={true}>
-        Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine
-        pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak
-        jerky.
-    </Textarea>
+    <Textarea id="textarea-star" label="Eat food" required={true} />
 );
 
 const errorMessage = () => (
@@ -57,17 +63,11 @@ const errorMessage = () => (
         errorMessage="Oh no, you need to add more content"
         id="textarea-error-message"
         isInvalid={true}
-        label="Eat food">
-        Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine
-        pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak
-        jerky.
-    </Textarea>
+        label="Eat food" />
 );
 
 const disabledState = () => (
-    <Textarea disabled={true} id="textarea-disabled" label="Eat food">
-        You cannot click in here
-    </Textarea>
+    <Textarea disabled={true} id="textarea-disabled" label="Eat food" value="You cannot click in here"/>
 );
 
 const examples = [
@@ -85,11 +85,6 @@ const examples = [
         name: 'With placeholder',
         category: 'Default',
         component: placeholder,
-    },
-    {
-        name: 'With pre-filled text',
-        category: 'Default',
-        component: prefilled,
     },
     {
         name: 'With description',
@@ -123,9 +118,12 @@ const examples = [
             <Textarea
                 id="textarea-standard"
                 label="Eat food"
-                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+                maxLength={500}
+                onChange={() => {}}
+                value={`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
-Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}
+            />
         ),
     },
     {
@@ -136,9 +134,12 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 height="small"
                 id="textarea-standard"
                 label="Eat food"
-                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+                maxLength={500}
+                onChange={() => {}}
+                value={`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
-Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}
+            />
         ),
     },
     {
@@ -149,9 +150,12 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 height="medium"
                 id="textarea-standard"
                 label="Eat food"
-                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+                maxLength={500}
+                onChange={() => {}}
+                value={`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
-Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}
+            />
         ),
     },
     {
@@ -162,9 +166,12 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 height="large"
                 id="textarea-standard"
                 label="Eat food"
-                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+                maxLength={500}
+                onChange={() => {}}
+                value={`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
-Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}
+            />
         ),
     },
     {
@@ -175,9 +182,12 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 id="textarea-standard"
                 label="Eat food"
                 isCounterVisible={true}
-                maxLength={500}>{`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+                maxLength={500}
+                onChange={() => {}}
+                value={`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
-Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}
+            />
         ),
     },
     {
@@ -189,11 +199,12 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 id="textarea-description"
                 label="Eat food"
                 isCounterVisible={true}
-                maxLength={100}>
-                Bacon !% 23 ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin,
+                maxLength={100}
+                onChange={() => {}}
+                value={`Bacon !% 23 ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin,
                 pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow
-                drumstick strip steak jerky.
-            </Textarea>
+                drumstick strip steak jerky.`}
+            />
         ),
     },
     {
@@ -206,11 +217,12 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 isCounterVisible={true}
                 isInvalid={true}
                 label="Eat food"
-                maxLength={500}>
-                Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta
+                maxLength={500}
+                onChange={() => {}}
+                value={`Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta
                 swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick
-                strip steak jerky.
-            </Textarea>
+                strip steak jerky.`}
+            />
         ),
     },
     {

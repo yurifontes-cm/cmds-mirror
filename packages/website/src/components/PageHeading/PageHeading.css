@@ -21,3 +21,8 @@
 .cmds-docs-page-heading__title + .cmds-docs-page-heading__introduction {
     margin-top: var(--cmds-docs-spacing-40);
 }
+
+.cmds-docs-page-heading__status {
+    margin-bottom: var(--cmds-docs-spacing-36);
+    margin-top: var(--cmds-docs-spacing-8);
+}

@@ -69,7 +69,7 @@ class Tr extends PureComponent<TrProps> {
          */
         children: PropTypes.node.isRequired,
         /**
-         * A slot for actions to appear on hover next to the overflow menu. This prop requires you to have actions to render.
+         * A slot for actions to appear next to the overflow menu. The actions will only appear **on hover**. This prop requires you to have actions to render.
          */
         customRowActionSlot: PropTypes.node,
         /**

@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Toast} from '@cmds/toast';
+import {Toast, Toaster} from '@cmds/toast';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -38,6 +38,21 @@ const controls = [
             {
                 name: 'Heading',
                 id: 'hasHeading',
+            },
+        ],
+    },
+    {
+        name: 'Composition',
+        id: 'composition',
+        type: 'union',
+        values: [
+            {
+                name: 'Single',
+                id: 'single',
+            },
+            {
+                name: 'Multiple (Toaster)',
+                id: 'multiple',
             },
         ],
     },
@@ -94,6 +109,7 @@ const ToastExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'caution',
         hasHeading: false,
+        composition: 'single',
     });
 
     useEffect(() => {
@@ -147,37 +163,115 @@ const ToastExamples = () => {
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <Toast
-                                {...{
-                                    appearance: exampleState.appearance,
-                                    heading: exampleState.hasHeading && headingText(exampleState.appearance),
-                                }}
-                                id="toast-example">
-                                {exampleState.appearance === 'caution' && (
-                                    <React.Fragment>
-                                        <p>No new subscribers will enter the journey.</p>
-                                        <p>
-                                            Existing subscribers will continue to move through the journey steps but no
-                                            emails will be sent.
-                                        </p>
-                                    </React.Fragment>
-                                )}
-                                {exampleState.appearance === 'success' && (
-                                    <React.Fragment>
-                                        <p>
-                                            Make it easy for <a href="#">people to join your list</a> from your site,
-                                            Facebook, or your iPad.
-                                        </p>
-                                    </React.Fragment>
-                                )}
-                                {exampleState.appearance === 'error' && (
-                                    <React.Fragment>
-                                        <p>
-                                            Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a>
-                                        </p>
-                                    </React.Fragment>
-                                )}
-                            </Toast>
+                            exampleState.composition === 'single' ? (
+                                <Toast
+                                    {...{
+                                        appearance: exampleState.appearance,
+                                        heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                                    }}
+                                    id="toast-example">
+                                    {exampleState.appearance === 'caution' && (
+                                        <React.Fragment>
+                                            <p>No new subscribers will enter the journey.</p>
+                                            <p>
+                                                Existing subscribers will continue to move through the journey steps but no
+                                                emails will be sent.
+                                            </p>
+                                        </React.Fragment>
+                                    )}
+                                    {exampleState.appearance === 'success' && (
+                                        <React.Fragment>
+                                            <p>
+                                                Make it easy for <a href="#">people to join your list</a> from your site,
+                                                Facebook, or your iPad.
+                                            </p>
+                                        </React.Fragment>
+                                    )}
+                                    {exampleState.appearance === 'error' && (
+                                        <React.Fragment>
+                                            <p>
+                                                Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a>
+                                            </p>
+                                        </React.Fragment>
+                                    )}
+                                </Toast>
+                            ) : (
+                                <Toaster position="bottom-left">
+                                    {exampleState.appearance === 'caution' && (
+                                        <React.Fragment>
+                                            <Toast
+                                                appearance="caution"
+                                                id="toast-example-caution-1"
+                                            >
+                                                Copying ‘21 places to visit in 2021’
+                                            </Toast>
+                                            <Toast
+                                                appearance="caution"
+                                                id="toast-example-caution-2"
+                                                {...{
+                                                    heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                                                }}
+                                            >
+                                                <p>No new subscribers will enter the journey.</p>
+                                                <p>
+                                                    Existing subscribers will continue to move through the journey steps but no
+                                                    emails will be sent.
+                                                </p>
+                                            </Toast>
+                                        </React.Fragment>
+                                    )}
+                                    {exampleState.appearance === 'success' && (
+                                        <React.Fragment>
+                                            <Toast
+                                                appearance="success"
+                                                id="toast-example-success-1"
+                                            >
+                                                <p>
+                                                    Successfully deleted 3 campaigns and moved to <a href="#">Deleted</a>
+                                                </p>
+                                            </Toast>
+                                            <Toast
+                                                appearance="success"
+                                                id="toast-example-success-2"
+                                                {...{
+                                                    heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                                                }}
+                                            >
+                                                <p>
+                                                    Make it easy for <a href="#">people to join your list</a> from your site,
+                                                    Facebook, or your iPad.
+                                                </p>
+                                            </Toast>
+                                        </React.Fragment>
+                                    )}
+                                    {exampleState.appearance === 'error' && (
+                                        <React.Fragment>
+                                            <Toast
+                                                appearance="error"
+                                                id="toast-example-error-1"
+                                                {...{
+                                                    heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                                                }}
+                                            >
+                                                <p>
+                                                    Can’t duplicate ‘Thanks for signing up!’ right now. <a href="#">Refresh</a>
+                                                </p>
+                                            </Toast>
+                                            <Toast
+                                                appearance="error"
+                                                id="toast-example-error-2"
+                                                {...{
+                                                    heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                                                }}
+                                            >
+                                                <p>
+                                                    Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a>
+                                                </p>
+                                            </Toast>
+                                        </React.Fragment>
+                                    )}
+                                </Toaster>
+                            )
                         }
                     />
                     <ExampleControls
@@ -190,15 +284,64 @@ const ToastExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['hasHeading']}
+                hiddenProps={['hasHeading', 'composition']}
                 name="Toast"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\t${
-                    exampleState.hasHeading ? `heading="${headingText(exampleState.appearance)}"` : ''
+                alwaysRenderProps={`\n\tid="toast-example" ${
+                    exampleState.hasHeading ? `\n\theading="${headingText(exampleState.appearance)}"` : ''
                 }`}
+                overrideOutput={
+                    exampleState.composition === 'multiple' && (
+`<Toaster position="bottom-left"> ${exampleState.appearance === 'caution'
+    ? `\n\t<Toast
+        appearance="caution"
+        id="toast-example-caution-1"
+    >
+        Copying ‘21 places to visit in 2021’
+    </Toast>
+    <Toast
+        appearance="caution"
+        id="toast-example-caution-2" ${exampleState.hasHeading
+            ? `\n\t\theading="${headingText(exampleState.appearance)}"` : ''}
+    >
+        <p>No new subscribers will enter the journey.</p>
+        <p>Existing subscribers will continue to move through the journey steps but no
+            emails will be sent.</p>
+    </Toast>` : ''} ${exampleState.appearance === 'success'
+    ? `\n\t<Toast
+        appearance="success"
+        id="toast-example-success-1"
+    >
+        <p>Successfully deleted 3 campaigns and moved to <a href="#">Deleted</a></p>
+    </Toast>
+    <Toast
+        appearance="success"
+        id="toast-example-success-2" ${exampleState.hasHeading
+            ? `\n\t\theading="${headingText(exampleState.appearance)}"` : ''}
+    >
+        <p>Make it easy for <a href="#">people to join your list</a> from your site,
+            Facebook, or your iPad.</p>
+    </Toast>` : ''} ${exampleState.appearance === 'error'
+    ? `\n\t<Toast
+        appearance="error"
+        id="toast-example-error-1" ${exampleState.hasHeading
+            ? `\n\t\theading="${headingText(exampleState.appearance)}"` : ''}
+    >
+        <p>Can’t duplicate ‘Thanks for signing up!’ right now. <a href="#">Refresh</a></p>
+    </Toast>
+    <Toast
+        appearance="error"
+        id="toast-example-error-2" ${exampleState.hasHeading
+            ? `\n\t\theading="${headingText(exampleState.appearance)}"` : ''}
+    >
+        <p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>
+    </Toast>` : ''}
+</Toaster>`
+                    )
+                }
             />
         </div>
     );
