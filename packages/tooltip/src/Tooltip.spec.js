@@ -263,6 +263,88 @@ describe('Tooltip', () => {
     });
 });
 
+describe('Tooltip Slot', () => {
+    it('should have the correct qa hook', () => {
+        const {container} = render(
+            <Tooltip id="test-1-tip"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelectorAll('.qa-tooltip-test-1-tip').length).toEqual(1);
+    });
+
+    it('should output correct custom width', () => {
+        const {container} = render(
+            <Tooltip id="test-1-tip" width={120}
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelector('.cmds-tooltip__box')).toHaveStyle(`width: 7.50rem`);
+    });
+
+    it('should always be visible if isActive is true', () => {
+        const {container} = render(
+            <Tooltip id="test-tooltip" isActive={true}
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`display: block`);
+    });
+
+    it('should never be visible when isActive is false and cssControlled is false', () => {
+        const {container} = render(
+            <Tooltip id="test-tooltip" cssControlled={false} isActive={false}
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        fireEvent.mouseOver(container.querySelector('.cmds-tooltip__trigger'));
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('display: none');
+    });
+
+    it('should output correct position (top left)', () => {
+        const {container} = render(
+            <Tooltip id="test-tooltip" position="top-left"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--top-left').length).toEqual(1);
+    });
+
+    it('should output correct offset (left middle)', () => {
+        const {container} = render(
+            <Tooltip id="test-tooltip" position="left-middle" offset="5"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--left-middle').length).toEqual(1);
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`top: calc(50% + 5px)`)
+    });
+
+    it('should output correct arrow offset (right middle)', () => {
+        const {container} = render(
+            <Tooltip id="test-tooltip" position="right-middle" offsetArrow="-4"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--right-middle').length).toEqual(1);
+        expect(container.querySelector('.cmds-tooltip__arrow')).toHaveStyle(`bottom: calc(50% - -4px)`);
+    });
+});
+
 describe('Tooltip Popover', () => {
     it('should have the correct qa hook', () => {
         const {container} = render(
