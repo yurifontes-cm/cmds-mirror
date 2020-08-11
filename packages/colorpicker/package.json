@@ -36,7 +36,7 @@
   "cmds:menuname": "Colorpicker",
   "cmds:shortdesc": "A Colorpicker is used to allow users to select a color visually.",
   "cmds:imports": "ColorPicker",
-  "webpack:entry": "src/index.js",
+  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
