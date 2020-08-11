@@ -242,6 +242,13 @@ class Tooltip extends PureComponent<Props> {
             </div>
         )
 
+        // Display a warning message that `children` will be deprecated
+        if (children) {
+            console.warn(
+                'CMDS Warning: The `children` property is being replaced with `tooltipSlot` and `tooltipTriggerSlot`. Please use these instead.'
+            );
+        }
+
         return (tooltipSlot && tooltipTriggerSlot ? displayTooltipSlot : displayTooltip);
     }
 }
