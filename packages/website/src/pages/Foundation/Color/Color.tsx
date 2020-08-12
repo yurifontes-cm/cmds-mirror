@@ -31,14 +31,6 @@ const colorTokens = (globalTokens as ColourItem[]).filter((token) => {
     return !token.hidden && colorTokenCategories.includes(token.category);
 });
 
-const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
-    const {currentTarget} = event;
-
-    const targetText = currentTarget.textContent;
-
-    copy(targetText as string);
-};
-
 const colorTokensByCategory = colorTokens.reduce((tokenGroups, token) => {
     const {category} = token;
 
@@ -274,6 +266,54 @@ const Color = () => {
             </div>
 
             <div className="cmds-docs-typography">
+                <h2>Backgrounds</h2>
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: '5rem 5rem 5rem 5rem 5rem 5rem',
+                        gridGap: '1rem',
+                        padding: '1rem 0',
+                    }}>
+                    <ColorSwatch
+                        id="background-dark"
+                        backgroundColor="#434d5d"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Background grey dark"
+                    />
+                    <ColorSwatch
+                        id="background-medium"
+                        backgroundColor="#e9ebef"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Background grey medium"
+                    />
+                    <ColorSwatch
+                        id="background-light"
+                        backgroundColor="#f5f6f8"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Background grey light"
+                    />
+
+                    <ColorSwatch
+                        id="background-primary-green"
+                        backgroundColor="#61962b"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Background green dark"
+                    />
+                    <ColorSwatch
+                        id="background-secondary-green"
+                        backgroundColor="#81b245"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Background green light"
+                    />
+                </div>
+            </div>
+
+            <div className="cmds-docs-typography">
                 <h2>Data visualization</h2>
                 <div
                     style={{
@@ -361,51 +401,35 @@ const Color = () => {
             </div>
 
             <div className="cmds-docs-typography">
-                <h2>Backgrounds</h2>
+                <h2>Code syntax highlight</h2>
                 <div
                     style={{
                         display: 'grid',
-                        gridTemplateColumns: '5rem 5rem 5rem 5rem 5rem 5rem',
+                        gridTemplateColumns: '5rem 5rem 5rem 5rem 5rem',
                         gridGap: '1rem',
                         padding: '1rem 0',
                     }}>
                     <ColorSwatch
-                        id="background-dark"
-                        backgroundColor="#434d5d"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        description="Background grey dark"
-                    />
-                    <ColorSwatch
-                        id="background-medium"
-                        backgroundColor="#e9ebef"
+                        id="attribute-color"
+                        backgroundColor="#5675dc"
                         color="rgba(0,0,0,0.8)"
                         size="normal"
-                        description="Background grey medium"
+                        description="Attribute color"
                     />
                     <ColorSwatch
-                        id="background-light"
-                        backgroundColor="#f5f6f8"
+                        id="css-color"
+                        backgroundColor="#dc7e56"
                         color="rgba(0,0,0,0.8)"
                         size="normal"
-                        description="Background grey light"
-                    />
-
-                    <ColorSwatch
-                        id="background-primary-green"
-                        backgroundColor="#61962b"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        description="Background green dark"
+                        description="CSS Color"
                     />
                     <ColorSwatch
-                        id="background-secondary-green"
-                        backgroundColor="#81b245"
+                        id="css-attribute-color"
+                        backgroundColor="#8a8b93"
                         color="rgba(0,0,0,0.8)"
                         size="normal"
-                        description="Background green light"
+                        description="CSS Attribute color"
                     />
-                    {/* <ColorSwatch id="background-secondary-green" backgroundColor="#81b245" color="rgba(0,0,0,0.8)" size="normal" description="Background green 3" /> */}
                 </div>
             </div>
         </div>
