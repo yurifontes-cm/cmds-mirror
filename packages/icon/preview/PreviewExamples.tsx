@@ -9,9 +9,11 @@ import {
     CautionIcon,
     CheckIcon,
     CloseCircleIcon,
+    CloseDropdownIcon,
     DownloadIcon,
     HorizontalArrowIcon,
     InfoIcon,
+    OpenDropdownIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
@@ -615,6 +617,82 @@ const examples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <BackIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'Open dropdown icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <OpenDropdownIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <OpenDropdownIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <OpenDropdownIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <OpenDropdownIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <OpenDropdownIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'Close dropdown icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <CloseDropdownIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <CloseDropdownIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <CloseDropdownIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <CloseDropdownIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <CloseDropdownIcon size="x-large" />
                     </div>
                 </div>
             </div>
