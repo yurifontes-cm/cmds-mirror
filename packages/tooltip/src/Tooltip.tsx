@@ -90,9 +90,9 @@ const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
 
 interface Props {
     /**
-     * Contents of the component. Should include the tooltip trigger as the first element and the tooltip bubble content as the second element.
+     * Contents of the component. Should include the tooltip trigger as the first element and the tooltip bubble content as the second element. Alternatively, use `tooltipTriggerSlot` and `tooltipSlot`.
      */
-    children: React.ReactNode | React.ReactNode[];
+    children?: React.ReactNode | React.ReactNode[];
     /**
      * Determines if the tooltip is controlled by CSS on hover.
      */
@@ -130,6 +130,14 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Main content for the tooltip. Must be used with `tooltipTriggerSlot`.
+     */
+    tooltipSlot?: React.ReactNode | React.ReactNode[];
+    /**
+     * Trigger for the tooltip. Must be used with `tooltipSlot`.
+     */
+    tooltipTriggerSlot?: React.ReactNode | React.ReactNode[];
 }
 
 class Tooltip extends PureComponent<Props> {
@@ -155,6 +163,8 @@ class Tooltip extends PureComponent<Props> {
             position,
             width,
             qaOverride,
+            tooltipSlot,
+            tooltipTriggerSlot
         } = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
@@ -185,39 +195,61 @@ class Tooltip extends PureComponent<Props> {
 
         const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
 
+        const displayTooltipTrigger = (trigger: React.ReactNode) => {
+            return (
+                <Tag
+                    aria-describedby={id}
+                    className="cmds-tooltip__trigger"
+                    tabIndex={cssControlled && !isActive ? 0 : undefined}>
+                    {trigger}
+                </Tag>
+            );
+        }
+
+        const displayTooltipBubble = (content: React.ReactNode) => {
+            return (
+                <Tag className="cmds-tooltip__inner" style={toolTipStyle}>
+                    <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipStyle}>
+                        <span
+                            aria-hidden={true}
+                            className="cmds-tooltip__arrow"
+                            style={tooltipArrowOffset}
+                        />
+                        {content}
+                    </Tag>
+                </Tag>
+            );
+        }
+
+        const displayTooltipSlot = (
+            <div className={classList}>
+                {displayTooltipTrigger(tooltipTriggerSlot)}
+                {displayTooltipBubble(tooltipSlot)}
+            </div>
+        )
+
         const displayTooltip = (
             <div className={classList}>
                 {React.Children.map(children, (child, i) => {
                     if (i === 0) {
-                        return (
-                            <Tag
-                                aria-describedby={id}
-                                className="cmds-tooltip__trigger"
-                                tabIndex={cssControlled && !isActive ? 0 : undefined}>
-                                {child}
-                            </Tag>
-                        );
+                        return displayTooltipTrigger(child);
                     }
                     if (i === childrenArray.length - 1) {
-                        return (
-                            <Tag className="cmds-tooltip__inner" style={toolTipStyle}>
-                                <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipStyle}>
-                                    <span
-                                        aria-hidden={true}
-                                        className="cmds-tooltip__arrow"
-                                        style={tooltipArrowOffset}
-                                    />
-                                    {child}
-                                </Tag>
-                            </Tag>
-                        );
+                        return displayTooltipBubble(child);
                     }
                     return child;
                 })}
             </div>
         )
 
-        return displayTooltip;
+        // Display a warning message that `children` will be deprecated
+        if (children) {
+            console.warn(
+                'CMDS Warning: The `children` property is being replaced with `tooltipSlot` and `tooltipTriggerSlot`. Please use these instead.'
+            );
+        }
+
+        return (tooltipSlot && tooltipTriggerSlot ? displayTooltipSlot : displayTooltip);
     }
 }
 
