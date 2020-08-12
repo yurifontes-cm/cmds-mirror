@@ -90,6 +90,7 @@ const examples = [
     },
     {
         name: 'Search icon',
+        category: 'General',
         component: () => (
             <div style={iconContainerStyle}>
                 <div>
