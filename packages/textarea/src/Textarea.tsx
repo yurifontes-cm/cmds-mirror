@@ -48,7 +48,7 @@ interface Props {
     /**
      * A function that is called when a change in the component is detected.
      */
-    onChange: (event: React.FormEvent<HTMLInputElement>) => void;
+    onChange: (event: React.FormEvent<HTMLTextAreaElement>) => void;
     /**
      * Allows the usage of React refs.
      */
