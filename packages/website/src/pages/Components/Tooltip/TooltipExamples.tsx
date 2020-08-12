@@ -197,39 +197,26 @@ const TooltipExamples = () => {
                                                 suggest if you should review it or if it’s good to go.
                                             </div>
                                         </TooltipPopover>
-                                    ) : exampleState.trigger === 'inline' ? (
+                                    ) : (
                                         <React.Fragment>
-                                            If you want to{' '}
+                                            {exampleState.trigger === 'inline' && `If you want to `}
                                             <Tooltip
                                                 id="example-tooltip"
+                                                tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>add a tooltip</strong> : <InfoIcon size="16" />}
+                                                tooltipSlot={
+                                                    <div>
+                                                        We’ll analyse your subject based on length and words used. We’ll
+                                                        then suggest if you should review it or if it’s good to go.
+                                                    </div>
+                                                }
                                                 {...{
                                                     position: exampleState.position,
-                                                    cssControlled: !exampleState.alwaysVisible,
-                                                    isActive: exampleState.alwaysVisible,
-                                                }}>
-                                                <strong>add a tooltip</strong>
-                                                <div>
-                                                    We’ll analyse your subject based on length and words used. We’ll
-                                                    then suggest if you should review it or if it’s good to go.
-                                                </div>
-                                            </Tooltip>{' '}
-                                            to your page
+                                                    cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                    isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                }}
+                                            />
+                                            {exampleState.trigger === 'inline' && ` to your page`}
                                         </React.Fragment>
-                                    ) : (
-                                        <Tooltip
-                                            id="example-tooltip"
-                                            {...{
-                                                position: exampleState.position,
-                                                cssControlled:
-                                                    !exampleState.alwaysVisible || exampleState.trigger === 'none',
-                                                isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
-                                            }}>
-                                            <InfoIcon size="16" />
-                                            <div>
-                                                We’ll analyse your subject based on length and words used. We’ll then
-                                                suggest if you should review it or if it’s good to go.
-                                            </div>
-                                        </Tooltip>
                                     )}
                                 </Spacing>
                             </Spacing>
@@ -251,13 +238,14 @@ const TooltipExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                customChildProps={`${
+                alwaysRenderProps={`\n\t${
                     !exampleState.isTooltipOnly && exampleState.trigger === 'inline'
-                        ? `<strong>add a tooltip</strong>\n\t`
+                        ? `tooltipTriggerSlot={<strong>add a tooltip</strong>}`
                         : ''
                 }${
-                    !exampleState.isTooltipOnly && exampleState.trigger === 'icon' ? `<InfoIcon size="16" />\n\t` : ''
-                }<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>`}
+                    !exampleState.isTooltipOnly && exampleState.trigger === 'icon' ? `tooltipTriggerSlot={<InfoIcon size="16" />}` : ''
+                }
+    tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}`}
                 overrideOutput={`${
                     exampleState.isTooltipOnly
                         ? `<TooltipPopover
