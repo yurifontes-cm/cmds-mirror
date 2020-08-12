@@ -1,3 +1,14 @@
+#### 8.3.0 (12 Aug 2020)
+* Add: New icon, `BackIcon`. Will eventually replace left direction for `HorizontalArrowIcon`.
+* Add: New icon, `CloseDropdownIcon`.
+* Add: New icon, `OpenDropdownIcon`.
+* Add: New icon, `CopyIcon`.
+* Add: New icon, `DeleteIcon`.
+* Add: New icon, `EditIcon`.
+* Add: New icon, `HideIcon`.
+* Add: New icon, `PreviewIcon`.
+* Add: New icon, `TagIcon`.
+
 #### 8.2.0 (8 Jul 2020)
 * Add: Css Custom properties.
 
