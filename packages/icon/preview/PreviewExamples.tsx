@@ -4,24 +4,24 @@ import {
     AddIcon,
     ArrowRightIcon,
     ArrowDownIcon,
+    BackIcon,
     CaretIcon,
     CautionIcon,
     CheckIcon,
     CloseCircleIcon,
-    CloseIcon,
     DownloadIcon,
     HorizontalArrowIcon,
     InfoIcon,
-    ListIcon,
-    OverflowIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
     StarIcon,
     StepsIcon,
     TickIcon,
-    ThumbnailIcon,
 } from '../src';
+
+import {componentIconExamples} from './ComponentIconExamples';
+import {campaignActionsIconExamples} from './CampaignActionsIconExamples';
 
 import {Button} from '@cmds/button';
 
@@ -459,43 +459,6 @@ const examples = [
         ),
     },
     {
-        name: 'Close icon',
-        component: () => (
-            <div style={iconContainerStyle}>
-                <div>
-                    <div style={sizeStyle}>8</div>
-                    <div>
-                        <CloseIcon size="tiny" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>16</div>
-                    <div>
-                        <CloseIcon size="small" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>24</div>
-                    <div>
-                        <CloseIcon size="base" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>32</div>
-                    <div>
-                        <CloseIcon size="medium" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>64</div>
-                    <div>
-                        <CloseIcon size="x-large" />
-                    </div>
-                </div>
-            </div>
-        ),
-    },
-    {
         name: 'Caret icon',
         component: () => (
             <div style={iconContainerStyle}>
@@ -527,227 +490,6 @@ const examples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <CaretIcon size="x-large" />
-                    </div>
-                </div>
-            </div>
-        ),
-    },
-    {
-        name: 'Overflow icon',
-        component: () => (
-            <div style={iconContainerStyle}>
-                <div>
-                    <div style={sizeStyle}>8</div>
-                    <div>
-                        <OverflowIcon size="tiny" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>16</div>
-                    <div>
-                        <OverflowIcon size="small" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>24</div>
-                    <div>
-                        <OverflowIcon size="base" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>32</div>
-                    <div>
-                        <OverflowIcon size="medium" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>64</div>
-                    <div>
-                        <OverflowIcon size="x-large" />
-                    </div>
-                </div>
-            </div>
-        ),
-    },
-    {
-        name: 'Star icon',
-        component: () => (
-            <div style={iconContainerStyle}>
-                <div>
-                    <div style={sizeStyle}>8</div>
-                    <div>
-                        <StarIcon size="tiny" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>16</div>
-                    <div>
-                        <StarIcon size="small" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>24</div>
-                    <div>
-                        <StarIcon size="base" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>32</div>
-                    <div>
-                        <StarIcon size="medium" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>64</div>
-                    <div>
-                        <StarIcon size="x-large" />
-                    </div>
-                </div>
-            </div>
-        ),
-    },
-    {
-        name: 'Star icon filled',
-        component: () => (
-            <div style={iconContainerStyle}>
-                <div>
-                    <div style={sizeStyle}>8</div>
-                    <div>
-                        <StarIcon isActive={true} size="tiny" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>16</div>
-                    <div>
-                        <StarIcon isActive={true} size="small" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>24</div>
-                    <div>
-                        <StarIcon isActive={true} size="base" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>32</div>
-                    <div>
-                        <StarIcon isActive={true} size="medium" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>64</div>
-                    <div>
-                        <StarIcon isActive={true} size="x-large" />
-                    </div>
-                </div>
-            </div>
-        ),
-    },
-    {
-        name: 'Star Icon interactive',
-        component: () => (
-            <IconContainer>
-                {({isActive, toggleActive}) => (
-                    <div style={iconContainerStyle}>
-                        <div>
-                            <StarIcon isActive={isActive} size="medium" />
-                            <div style={{marginTop: '2rem'}}>
-                                <Button onClick={toggleActive}>{!isActive ? 'Activate' : 'Deactivate'}</Button>
-                            </div>
-                        </div>
-                    </div>
-                )}
-            </IconContainer>
-        ),
-    },
-    {
-        name: 'Steps icon',
-        component: () => (
-            <div style={iconContainerStyle}>
-                <div>
-                    <div style={sizeStyle}>28 - default (inactive)</div>
-                    <div>
-                        <StepsIcon step={1} />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>28 (active)</div>
-                    <div>
-                        <StepsIcon step={2} isActive={true} />
-                    </div>
-                </div>
-            </div>
-        ),
-    },
-    {
-        name: 'List icon',
-        component: () => (
-            <div style={iconContainerStyle}>
-                <div>
-                    <div style={sizeStyle}>8</div>
-                    <div>
-                        <ListIcon size="tiny" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>16</div>
-                    <div>
-                        <ListIcon size="small" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>24</div>
-                    <div>
-                        <ListIcon size="base" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>32</div>
-                    <div>
-                        <ListIcon size="medium" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>64</div>
-                    <div>
-                        <ListIcon size="x-large" />
-                    </div>
-                </div>
-            </div>
-        ),
-    },
-    {
-        name: 'Thumbnail icon',
-        component: () => (
-            <div style={iconContainerStyle}>
-                <div>
-                    <div style={sizeStyle}>8</div>
-                    <div>
-                        <ThumbnailIcon size="tiny" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>16</div>
-                    <div>
-                        <ThumbnailIcon size="small" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>24</div>
-                    <div>
-                        <ThumbnailIcon size="base" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>32</div>
-                    <div>
-                        <ThumbnailIcon size="medium" />
-                    </div>
-                </div>
-                <div>
-                    <div style={sizeStyle}>64</div>
-                    <div>
-                        <ThumbnailIcon size="x-large" />
                     </div>
                 </div>
             </div>
@@ -839,6 +581,46 @@ const examples = [
             </div>
         ),
     },
+    {
+        name: 'Back icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <BackIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <BackIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <BackIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <BackIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <BackIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    ...componentIconExamples,
+    ...campaignActionsIconExamples,
 ];
 
 export {examples};
