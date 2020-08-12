@@ -274,6 +274,93 @@ const Color = () => {
             </div>
 
             <div className="cmds-docs-typography">
+                <h2>Data visualization</h2>
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: '5rem 5rem 5rem 5rem 5rem',
+                        gridGap: '1rem',
+                        padding: '1rem 0',
+                    }}>
+                    <ColorSwatch
+                        id="comparison-1"
+                        backgroundColor="#cae1fc"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 1"
+                    />
+                    <ColorSwatch
+                        id="comparison-2"
+                        backgroundColor="#96c4fa"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 2"
+                    />
+                    <ColorSwatch
+                        id="comparison-3"
+                        backgroundColor="#509cf6"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 3"
+                    />
+                    <ColorSwatch
+                        id="comparison-4"
+                        backgroundColor="#347df1"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 4"
+                    />
+                    <ColorSwatch
+                        id="comparison-5"
+                        backgroundColor="#104ce8"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 5"
+                    />
+
+                    <ColorSwatch
+                        id="positive-bg"
+                        backgroundColor="#bae8cf"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Positive change background color"
+                    />
+
+                    <ColorSwatch
+                        id="positive-text"
+                        backgroundColor="#016a19"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Positive change text colour"
+                    />
+
+                    <ColorSwatch
+                        id="negative-bg"
+                        backgroundColor="#f9cbc7"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Negative change background color"
+                    />
+
+                    <ColorSwatch
+                        id="negative-text"
+                        backgroundColor="#ad0201"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Negative change text color"
+                    />
+
+                    <ColorSwatch
+                        id="neutral-bg"
+                        backgroundColor="#e9ebef"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Neutral"
+                    />
+                </div>
+            </div>
+
+            <div className="cmds-docs-typography">
                 <h2>Backgrounds</h2>
                 <div
                     style={{
