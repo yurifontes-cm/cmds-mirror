@@ -1,3 +1,6 @@
+#### 11.0.1 (12 Aug 2020)
+* Fix: Change `onChange` type definition to use HTMLTextAreaElement.
+
 #### 11.0.0 (3 Aug 2020)
 * Change: Replace use of children text by making `value` prop available. `onChange` will be passed to the component.
 * Remove: `isFocused` prop. Use `autoFocus` instead.
