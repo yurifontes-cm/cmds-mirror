@@ -164,7 +164,7 @@ class Tooltip extends PureComponent<Props> {
             width,
             qaOverride,
             tooltipSlot,
-            tooltipTriggerSlot
+            tooltipTriggerSlot,
         } = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
