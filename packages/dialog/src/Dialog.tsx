@@ -27,7 +27,6 @@ interface DialogProps {
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
     onClose: () => void;
-    onCloseExclusions?: string[];
     onOpen: () => void;
     width?: string;
     qaOverride?: string;
@@ -97,10 +96,6 @@ class Dialog extends PureComponent<DialogProps> {
          */
         onClose: PropTypes.func.isRequired,
         /**
-         * Any HTML elements specified here will not trigger the `onClose` function on keyboard Escape when they are in focus or active.
-         */
-        onCloseExclusions: PropTypes.arrayOf(PropTypes.string),
-        /**
          * A function that is triggered when the Dialog is open.
          */
         onOpen: PropTypes.func,
@@ -152,21 +147,10 @@ class Dialog extends PureComponent<DialogProps> {
     }
 
     escDialog = (event: KeyboardEvent) => {
-        const {onClose, onCloseExclusions} = this.props;
+        const {onClose} = this.props;
 
         event.stopPropagation();
 
-        if (onCloseExclusions) {
-            const isCurrentElementExcluded = onCloseExclusions.some((item) => {
-                const currentElement = document.activeElement && document.activeElement.tagName.toLowerCase();
-
-                return item.toLowerCase() === currentElement;
-            });
-
-            if (isCurrentElementExcluded) {
-                return;
-            }
-        }
 
         if (!this.props.hasCloseButton) {
             return;
