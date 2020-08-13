@@ -18,6 +18,7 @@ import {
     HorizontalArrowIcon,
     Icon,
     InfoIcon,
+    ListIcon,
     OpenDropdownIcon,
     OverflowIcon,
     PreviewIcon,
@@ -27,6 +28,7 @@ import {
     StarIcon,
     StepsIcon,
     TagIcon,
+    ThumbnailIcon,
     TickIcon,
 } from './index';
 
@@ -135,6 +137,12 @@ describe('Icon', () => {
         expect(container).toMatchSnapshot();
     });
 
+    it('should render ListIcon', () => {
+        const {container} = render(<ListIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
     it('should render OpenDropdownIcon', () => {
         const {container} = render(<OpenDropdownIcon color="red" size="16" />);
 
@@ -185,6 +193,12 @@ describe('Icon', () => {
 
     it('should render TagIcon', () => {
         const {container} = render(<TagIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render ThumbnailIcon', () => {
+        const {container} = render(<ThumbnailIcon color="red" size="16" />);
 
         expect(container).toMatchSnapshot();
     });
