@@ -1,8 +1,12 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {PageHeading} from '../../../components/PageHeading';
 import {Spacing} from '@cmds/spacing';
 
 const AddingToTheLibrary = () => {
+    useEffect(() => {
+        document.title = 'CMDS Website | Adding to the library';
+    }, []);
+
     return (
         <div className="">
             <PageHeading
