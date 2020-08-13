@@ -39,6 +39,10 @@ const controls = [
                 name: 'Heading',
                 id: 'hasHeading',
             },
+            {
+                name: 'Dismissible',
+                id: 'isDismissible'
+            }
         ],
     },
     {
@@ -110,6 +114,7 @@ const ToastExamples = () => {
         appearance: 'caution',
         hasHeading: false,
         composition: 'single',
+        isDismissible: false,
     });
 
     useEffect(() => {
@@ -166,6 +171,9 @@ const ToastExamples = () => {
                             exampleState.composition === 'single' ? (
                                 <Toast
                                     {...{
+                                        onClose: exampleState.isDismissible ? () => {
+                                            console.log('close it!');
+                                        } : undefined,
                                         appearance: exampleState.appearance,
                                         heading: exampleState.hasHeading && headingText(exampleState.appearance),
                                     }}
@@ -284,15 +292,21 @@ const ToastExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['hasHeading', 'composition']}
+                hiddenProps={['hasHeading', 'composition', 'isDismissible']}
                 name="Toast"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tid="toast-example" ${
-                    exampleState.hasHeading ? `\n\theading="${headingText(exampleState.appearance)}"` : ''
-                }`}
+                alwaysRenderProps={`
+    id="toast-example" ${
+exampleState.hasHeading ? `
+    heading="${headingText(exampleState.appearance)}"` : ''
+}${exampleState.isDismissible ? `
+    onClose={() => {
+        console.log('close it!');
+    }}` : ''}
+`}
                 overrideOutput={
                     exampleState.composition === 'multiple' && (
 `<Toaster position="bottom-left"> ${exampleState.appearance === 'caution'
