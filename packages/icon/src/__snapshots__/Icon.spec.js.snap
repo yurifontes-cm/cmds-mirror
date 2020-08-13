@@ -7,11 +7,22 @@ exports[`Icon should render AddIcon 1`] = `
     class="cmds-icon cmds-icon--size-16"
     fill="red"
     focusable="false"
-    viewBox="0 0 10 10"
+    viewBox="0 0 24 24"
   >
-    <path
-      d="M10 4H6V0H4v4H0v2h4v4h2V6h4V4z"
-    />
+    <svg
+      fill="none"
+      height="24"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      width="24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 5v14M5 12h14"
+      />
+    </svg>
   </svg>
 </div>
 `;
@@ -595,12 +606,34 @@ exports[`Icon should render OverflowIcon 1`] = `
     class="cmds-icon cmds-icon--size-16"
     fill="currentColor"
     focusable="false"
-    viewBox="-6 0 16 16"
+    viewBox="0 0 24 24"
   >
-    <path
-      d="M2 12.113a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm0-5.625a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm.018-5.59a1.494 1.494 0 1 1 0 2.989 1.494 1.494 0 0 1 0-2.989z"
-      fill-rule="evenodd"
-    />
+    <svg
+      fill="none"
+      height="24"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      width="24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        cx="12"
+        cy="12"
+        r="1"
+      />
+      <circle
+        cx="12"
+        cy="5"
+        r="1"
+      />
+      <circle
+        cx="12"
+        cy="19"
+        r="1"
+      />
+    </svg>
   </svg>
 </div>
 `;
