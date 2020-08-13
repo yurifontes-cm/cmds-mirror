@@ -1,8 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Textarea} from '@cmds/textarea';
-import {Button} from '@cmds/button';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -200,6 +198,8 @@ const TextareaExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const [textValue, setTextValue] = useState('');
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -208,6 +208,10 @@ const TextareaExamples = () => {
                         componentSlot={
                             <div style={{width: '100%'}}>
                                 <Textarea
+                                    onChange={(event) => {
+                                        setTextValue(event.currentTarget.value);
+                                    }}
+                                    value={textValue}
                                     id="textarea-example"
                                     label="Favourite CMDS component and why"
                                     {...{
@@ -243,7 +247,13 @@ const TextareaExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tlabel="Favourite CMDS component and why"`}
+                alwaysRenderProps={`
+    label="Favourite CMDS component and why"
+    value={"${textValue}"}
+    onChange={(event) => {
+        console.log('event' , event.currentTarget.value);
+    }}
+`}
             />
         </div>
     );
