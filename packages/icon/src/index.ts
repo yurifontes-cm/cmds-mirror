@@ -19,3 +19,7 @@ export {StarIcon} from './StarIcon';
 export {StepsIcon} from './StepsIcon';
 export {ThumbnailIcon} from './ThumbnailIcon';
 export {TickIcon} from './TickIcon';
+
+
+export {CloseIconDeprecated} from './CloseIconDeprecated';
+export {SearchIconDeprecated} from './SearchIconDeprecated';
