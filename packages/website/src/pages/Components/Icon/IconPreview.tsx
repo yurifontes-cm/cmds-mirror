@@ -3,21 +3,30 @@ import {
     Icon,
     AddIcon,
     ArrowDownIcon,
+    BackIcon,
     CloseCircleIcon,
-    CaretIcon,
+    CloseDropdownIcon,
+    // CaretIcon,
     CautionIcon,
     CheckIcon,
     CloseIcon,
+    CopyIcon,
     DownloadIcon,
-    HorizontalArrowIcon,
+    DeleteIcon,
+    EditIcon,
+    HideIcon,
+    // HorizontalArrowIcon,
     InfoIcon,
     ListIcon,
+    OpenDropdownIcon,
     OverflowIcon,
+    PreviewIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
     StarIcon,
     StepsIcon,
+    TagIcon,
     ThumbnailIcon,
     TickIcon,
 } from '@cmds/icon';
@@ -37,12 +46,16 @@ const IconPreview = () => {
                 <p>ArrowDown</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
+                <BackIcon size={SIZE} />
+                <p>Back</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
                 <CloseCircleIcon size={SIZE} />
                 <p>CloseCircle</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
-                <CaretIcon size={SIZE} />
-                <p>Caret</p>
+                <CloseDropdownIcon size={SIZE} />
+                <p>CloseDropdown</p>
             </div>
 
             {/* Row 2 */}
@@ -58,15 +71,29 @@ const IconPreview = () => {
                 <CloseIcon size={SIZE} />
                 <p>Close</p>
             </div>
+
+            {/* Row 3 */}
+            <div className="cmds-docs-icon-preview__icon">
+                <CopyIcon size={SIZE} />
+                <p>Copy</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
+                <DeleteIcon size={SIZE} />
+                <p>Delete</p>
+            </div>
             <div className="cmds-docs-icon-preview__icon">
                 <DownloadIcon size={SIZE} />
                 <p>Download</p>
             </div>
-
-            {/* Row 3 */}
             <div className="cmds-docs-icon-preview__icon">
-                <HorizontalArrowIcon size={SIZE} />
-                <p>HorizontalArrow</p>
+                <EditIcon size={SIZE} />
+                <p>Edit</p>
+            </div>
+
+            {/* Row 4 */}
+            <div className="cmds-docs-icon-preview__icon">
+                <HideIcon size={SIZE} />
+                <p>Hide</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
                 <InfoIcon size={SIZE} />
@@ -77,12 +104,19 @@ const IconPreview = () => {
                 <p>List</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
+                <OpenDropdownIcon size={SIZE} />
+                <p>OpenDropdown</p>
+            </div>
+
+            {/* Row 5 */}
+            <div className="cmds-docs-icon-preview__icon">
                 <OverflowIcon size={SIZE} />
                 <p>Overflow</p>
             </div>
-
-            {/** StepsIcon, ThumbnailIcon, TickIcon */}
-            {/* Row 4 */}
+            <div className="cmds-docs-icon-preview__icon">
+                <PreviewIcon size={SIZE} />
+                <p>Preview</p>
+            </div>
             <div className="cmds-docs-icon-preview__icon">
                 <RemoveIcon size={SIZE} />
                 <p>Remove</p>
@@ -91,6 +125,8 @@ const IconPreview = () => {
                 <ResetIcon size={SIZE} />
                 <p>Reset</p>
             </div>
+
+            {/* Row 6 */}
             <div className="cmds-docs-icon-preview__icon">
                 <SearchIcon size={SIZE} />
                 <p>Search</p>
@@ -99,19 +135,16 @@ const IconPreview = () => {
                 <StarIcon size={SIZE} />
                 <p>Star</p>
             </div>
-
-            {/* Row 5 */}
-            {/* <div className="cmds-docs-icon-preview__icon">
-                <div style={{display: 'flex', justifyContent: 'center'}}>
-                <StepsIcon step={1} />
-                </div>
-                <p>StepsIcon</p>
-            </div> */}
-
+            <div className="cmds-docs-icon-preview__icon">
+                <TagIcon size={SIZE} />
+                <p>Tag</p>
+            </div>
             <div className="cmds-docs-icon-preview__icon">
                 <ThumbnailIcon size={SIZE} />
                 <p>ThumbnailIcon</p>
             </div>
+
+            {/* Row 7 */}
             <div className="cmds-docs-icon-preview__icon">
                 <TickIcon size={SIZE} isActive={true} />
                 <p>TickIcon</p>
