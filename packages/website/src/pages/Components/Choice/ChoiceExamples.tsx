@@ -79,6 +79,10 @@ const controls = [
                     return exampleState.appearance !== 'compact-panel';
                 },
             },
+            {
+                name: 'Horizontal',
+                id: 'isHorizontal',
+            },
         ],
     },
 ];
@@ -142,6 +146,7 @@ const ChoiceExamples = () => {
         appearance: 'none',
         type: 'checkbox',
         isCheckboxVisible: false,
+        isHorizontal: false,
     });
 
     useEffect(() => {
@@ -186,7 +191,16 @@ const ChoiceExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
-    console.log('exampleState: ', exampleState);
+    const horizontalParentStyles = {
+        width: '700px',
+        display: 'grid',
+        gridGap: '8px',
+        gridTemplateColumns: '1fr 1fr 1fr',
+    };
+
+    const parentStyles = exampleState.isHorizontal
+        ? horizontalParentStyles
+        : {display: 'grid', gridGap: '8px', width: '350px'};
 
     return (
         <div>
@@ -194,8 +208,8 @@ const ChoiceExamples = () => {
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <div style={{width: '350px'}}>
-                                <Spacing between="tiny">
+                            <div style={parentStyles}>
+                                <div>
                                     <Choice
                                         {...{
                                             appearance: exampleState.appearance,
@@ -207,6 +221,8 @@ const ChoiceExamples = () => {
                                         label="Apples"
                                         id="example-choice-1"
                                     />
+                                </div>
+                                <div>
                                     <Choice
                                         {...{
                                             appearance: exampleState.appearance,
@@ -218,6 +234,8 @@ const ChoiceExamples = () => {
                                         label="Pears"
                                         id="example-choice-2"
                                     />
+                                </div>
+                                <div>
                                     <Choice
                                         {...{
                                             appearance: exampleState.appearance,
@@ -229,7 +247,7 @@ const ChoiceExamples = () => {
                                         label="Bananas"
                                         id="example-choice-3"
                                     />
-                                </Spacing>
+                                </div>
                             </div>
                         }
                     />
@@ -244,6 +262,7 @@ const ChoiceExamples = () => {
             </div>
             <ExampleCode
                 name="Choice"
+                hiddenProps={['isHorizontal']}
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
