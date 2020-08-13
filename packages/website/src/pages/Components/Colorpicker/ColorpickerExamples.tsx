@@ -109,7 +109,9 @@ const ColorpickerExamples = () => {
                                     hideLabel={!exampleState.label}
                                     defaultColor="#cc0000"
                                     id="example"
-                                    onChange={() => {}}
+                                    onChange={(color) => {
+                                        console.log('chosen color', color);
+                                    }}
                                 />
                             </div>
                         }
@@ -129,9 +131,12 @@ const ColorpickerExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tid="example-colorpicker"
-    defaultColor="#ff0000"
-    onChange={() => { console.log('supply your own function')}}`}
+                alwaysRenderProps={`
+    id="example-colorpicker"
+    defaultColor="#cc0000"
+    onChange={(color) => {
+        console.log('chosen color', color);
+    }}}`}
             />
         </div>
     );
