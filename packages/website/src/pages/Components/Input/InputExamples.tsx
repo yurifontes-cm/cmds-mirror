@@ -307,8 +307,19 @@ const InputExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`${exampleState.iconSlotLeft ? `\n\ticonSlotLeft={<SearchIcon size="16" />}` : ''} ${
-                    exampleState.iconSlotRight ? `\n\ticonSlotRight={<CloseIcon size="16" />}` : ''
+                alwaysRenderProps={`
+    id="full-name"
+    onChange={(event) => {
+        console.log('event:' , event.currentTarget.value);
+    }}
+    onBlur={(event) => {
+        // can also handle blur events and anything an input can use
+        console.log('event:' , event.currentTarget.value);
+    }}
+                ${exampleState.iconSlotLeft ? `
+    iconSlotLeft={<SearchIcon size="16" />}` : ''} ${
+                    exampleState.iconSlotRight ? `
+    iconSlotRight={<CloseIcon size="16" />}` : ''
                 } ${
                     exampleState.connectRight === 'select'
                         ? `\n\tconnectRight={
