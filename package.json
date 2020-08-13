@@ -71,7 +71,7 @@
     "@cmds/drop-menu": "^1.0.3",
     "@cmds/edit-inline": "^8.1.0",
     "@cmds/form-hint": "^4.0.0",
-    "@cmds/icon": "^8.3.0",
+    "@cmds/icon": "^8.3.1",
     "@cmds/inline-dialog": "^0.1.1",
     "@cmds/input": "^13.0.0",
     "@cmds/input-select": "^4.0.2",
