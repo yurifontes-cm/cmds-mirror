@@ -66,6 +66,7 @@ import {Stage} from './components/Stage';
 import {
     ComponentStatus,
     GetStarted,
+    AddingToTheLibrary,
     Browse,
     SetupFrontend,
     LocalProxy,
@@ -115,6 +116,7 @@ function Transitions() {
                     {/* Overview */}
                     <Route exact={true} path="/overview/status" render={() => <ComponentStatus />} />
                     <Route exact={true} path="/overview/browse" render={() => <Browse />} />
+                    <Route exact={true} path="/overview/adding-to-the-library" render={() => <AddingToTheLibrary />} />
 
                     <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
                     <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} />
@@ -151,8 +153,7 @@ function Transitions() {
                     <Route exact={true} path="/writing/validation" render={() => <Validation />} />
                     <Route exact={true} path="/writing/word-list" render={() => <WordList />} />
                     <Route exact={true} path="/writing/avoid-list" render={() => <AvoidList />} />
-                    <Route exact={true} path='/debug-typography' render={() => <DebugTypography />}
-        />
+                    <Route exact={true} path="/debug-typography" render={() => <DebugTypography />} />
 
                     {navigationData
                         .filter((el) => {
