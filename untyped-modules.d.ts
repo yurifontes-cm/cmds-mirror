@@ -1,7 +1,6 @@
 declare module 'react-dates';
 declare module 'react-addons-shallow-compare';
 declare module 'downshift';
-declare module '@cmds/icon';
 declare module 'uuid';
 declare module 'idb';
 declare module 'react-dates/lib/defaultPhrases';
