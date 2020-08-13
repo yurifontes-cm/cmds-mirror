@@ -33,10 +33,6 @@ export interface Props {
      */
     disabled?: boolean;
     /**
-     * Signals if the component is disabled (alias for `disabled`).
-     */
-    isDisabled?: boolean;
-    /**
      * Signals if the Button is an icon only.
      */
     isIconOnly?: boolean;
@@ -79,7 +75,6 @@ const Button = forwardRef(({
     id,
     iconTitle,
     isIconOnly = false,
-    isDisabled = false,
     isLoading = false,
     size,
     target,
@@ -87,9 +82,6 @@ const Button = forwardRef(({
     qaOverride,
     ...props
 }: Props, ref: any) => {
-// 13/03/2020
-        // This const can be removed when `isDisabled` is deprecated in next major version
-        const buttonIsDisabled = disabled || isDisabled;
 
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';
@@ -98,7 +90,7 @@ const Button = forwardRef(({
             'cmds-button': true,
             [`cmds-button--${appearance}`]: appearance && !isIconOnly,
             [`cmds-button--${size}`]: size,
-            'is-disabled': isLoading || (buttonIsDisabled && href),
+            'is-disabled': isLoading || (disabled && href),
             'is-loading': isLoading,
             'cmds-button--none': isIconOnly,
             'cmds-button--icon-only': isIconOnly,
@@ -108,26 +100,19 @@ const Button = forwardRef(({
 
         const childrenArray = React.Children.toArray(children);
 
-        // Display a warning message that `isDisabled` will be deprecated
-        if (isDisabled) {
-            console.warn(
-                'CMDS Warning: The `isDisabled` property is being replaced for consistency with other components. Please use `disabled` instead.'
-            );
-        }
-
         return React.createElement(
             Tag,
             {
                 ...props,
-                'aria-disabled': buttonIsDisabled && href ? true : undefined,
+                'aria-disabled': disabled && href ? true : undefined,
                 'aria-live': 'polite',
                 className: classList,
-                disabled: isLoading || (buttonIsDisabled && !href),
-                href: href && !buttonIsDisabled ? href : undefined,
+                disabled: isLoading || (disabled && !href),
+                href: href && !disabled ? href : undefined,
                 id,
                 ref,
                 role: href ? 'button' : null,
-                tabIndex: href && buttonIsDisabled ? -1 : undefined,
+                tabIndex: href && disabled ? -1 : undefined,
                 type: href ? undefined : type,
                 target: href && target ? target : undefined,
             },
