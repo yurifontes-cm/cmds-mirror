@@ -213,7 +213,7 @@ class ActivityGauge extends PureComponent<Props, {}> {
                             <Tooltip id={tooltipId} position="right-middle" width={144}>
                                 <div className="cmds-activity-gauge__info">
                                     <span className="cmds-activity-gauge__info-value">{percentageValue(valuePercentage)}</span>
-                                    <StatusBadge badgeValue={statusBadgeValue} result={statusBadgeResult} status={statusBadgeStatus} />
+                                    <StatusBadge id={`activity-gauge-comparison-${id}`} badgeValue={statusBadgeValue} result={statusBadgeResult} status={statusBadgeStatus} />
                                 </div>
                                 <div>
                                     <div className="cmds-activity-gauge__additional-info-label">{heading}</div>
@@ -241,7 +241,7 @@ class ActivityGauge extends PureComponent<Props, {}> {
                                 <span aria-hidden={true} className="cmds-activity-gauge__info-value">
                                     {percentageValue(valuePercentage)}
                                 </span>
-                                <StatusBadge status="neutral" />
+                                <StatusBadge id={`activity-gauge-neutral-${id}`} status="neutral" />
                             </span>
                         )}
                     </div>
