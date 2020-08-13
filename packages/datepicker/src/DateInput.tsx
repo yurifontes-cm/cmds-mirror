@@ -16,7 +16,6 @@ interface DateInputProps {
     closeCal: () => void;
     onBlur: (inputVal: string, event?: string | null) => void;
     onChangeDate: ({year, month, day}: ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
-    onDateChange: (dateObj: CallbackTypes) => void;
     onFocus: () => void;
     setIsError: (error: boolean) => void;
 }
@@ -26,6 +25,8 @@ type ChangeDateTypes = {
     month: number;
     day: number;
 };
+
+const toInt = (numString: string) => parseInt(numString, 10);
 
 export const DateInput = ({
     dateValue,
@@ -39,44 +40,11 @@ export const DateInput = ({
     closeCal,
     onBlur,
     onChangeDate,
-    onDateChange,
     onFocus,
     setIsError,
 }: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
     const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
-
-    const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-        const {key} = event;
-
-        // close the calendar with esc
-        if (key === 'Escape') {
-            closeCal();
-            return;
-        }
-
-        if (key === 'Enter') {
-            handleBlur('click');
-            closeCal();
-            return;
-        }
-
-        if (event.shiftKey && key === 'Tab') {
-            closeCal();
-        }
-
-        if (key === 'ArrowDown') {
-            event.preventDefault();
-
-            const focusableElement = document.querySelector<HTMLDivElement>('.is-selected.cmds-datepicker__day--btn');
-
-            if (focusableElement === null) {
-                onFocus();
-            } else {
-                focusableElement.focus();
-            }
-        }
-    };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const inputValue = e.target.value;
@@ -139,9 +107,9 @@ export const DateInput = ({
                 .split('-');
 
             const sendDate = {
-                day: parseInt(dayFormatted),
-                month: parseInt(monthFormatted) - 1,
-                year: parseInt(yearFormatted),
+                day: toInt(dayFormatted),
+                month: toInt(monthFormatted) - 1,
+                year: toInt(yearFormatted),
             };
 
             setErrorMessage('');
@@ -173,7 +141,7 @@ export const DateInput = ({
                 .replace(' ', '')
                 .split('-');
 
-            const newDateValue = `${year}-${displayDate(parseInt(month))}-${displayDate(parseInt(day))}`;
+            const newDateValue = `${year}-${displayDate(toInt(month))}-${displayDate(toInt(day))}`;
 
             setInputVal(newDateValue);
             onBlur(inputVal, event);
@@ -188,8 +156,42 @@ export const DateInput = ({
         }
     };
 
+    const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+        const {key} = event;
+
+        // close the calendar with esc
+        if (key === 'Escape') {
+            closeCal();
+            return;
+        }
+
+        if (key === 'Enter') {
+            handleBlur('click');
+            closeCal();
+            return;
+        }
+
+        if (event.shiftKey && key === 'Tab') {
+            closeCal();
+        }
+
+        if (key === 'ArrowDown') {
+            event.preventDefault();
+
+            const focusableElement = document.querySelector<HTMLDivElement>('.is-selected.cmds-datepicker__day--btn');
+
+            if (focusableElement === null) {
+                onFocus();
+            } else {
+                focusableElement.focus();
+            }
+        }
+    };
+
     useEffect(() => {
-        if (inputFlag) setInputVal(dateValue);
+        if (inputFlag) {
+setInputVal(dateValue);
+}
     }, [dateValue]);
 
     // Update the error message
@@ -199,7 +201,9 @@ export const DateInput = ({
 
     useEffect(() => {
         // safe guard when keypressdown on date (button)
-        if (inputVal === '-undefined-undefined') setInputVal('');
+        if (inputVal === '-undefined-undefined') {
+setInputVal('');
+}
     });
 
     return (

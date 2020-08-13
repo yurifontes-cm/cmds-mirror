@@ -28,6 +28,8 @@ type SelectedDateType = {
     day: number;
 };
 
+const toInt = (numString: string) => parseInt(numString, 10);
+
 const CalendarTable = ({
     calendar,
     selectedMonth,
@@ -41,8 +43,8 @@ const CalendarTable = ({
     const checkDisabled = ({day, selectedMonth: month, selectedYear: year}: SelectedDateType) => {
         if (disableDates !== null) {
             const {past, future} = disableDates || {} as DisableDateTypes;
-    
-            const currentDate = new Date(year, month + 1, parseInt(displayDate(day) as any), 10);
+
+            const currentDate = new Date(year, month + 1, toInt(displayDate(day)!));
 
             // disable past dates
             if (past) {
@@ -80,11 +82,11 @@ const CalendarTable = ({
             <tbody>
                 {calendar.map((row: any, index) => (
                     <tr key={index}>
-                        {row.map(({day, siblingMonth}: {day: number; siblingMonth: number}, index: number) =>
-                            siblingMonth ? (
-                                <td key={index} />
+                        {row.map(({day, siblingMonth}: {day: number; siblingMonth: number}, rIndex: number) =>
+                            (siblingMonth ? (
+                                <td key={rIndex} />
                             ) : (
-                                <td key={index}>
+                                <td key={rIndex}>
                                     <button
                                         disabled={checkDisabled({day, selectedMonth, selectedYear})}
                                         tabIndex={!focusable ? -1 : 0}
@@ -125,7 +127,7 @@ const CalendarTable = ({
                                         {day}
                                     </button>
                                 </td>
-                            )
+                            ))
                         )}
                     </tr>
                 ))}
