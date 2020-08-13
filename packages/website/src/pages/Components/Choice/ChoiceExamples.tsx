@@ -266,6 +266,10 @@ const ChoiceExamples = () => {
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
+                alwaysRenderProps={`
+    onChange={(event) => {
+        console.log('checked: ', event.currentTarget.checked);
+    }}`}
                 mappedOptions={mappedOptions}
             />
         </div>
