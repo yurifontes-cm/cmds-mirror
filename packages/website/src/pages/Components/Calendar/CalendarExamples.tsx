@@ -146,6 +146,24 @@ const CalendarExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const [startDate, setStartDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [singleDate, setSingleDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    });
+
     const disabledDate = {
         day: 3,
         month: 2,
@@ -159,16 +177,18 @@ const CalendarExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <Calendar
-                                date={{
-                                    day: 2,
-                                    month: 2,
-                                    year: 2020,
+                                date={singleDate}
+                                onSelectStartDate={(dateObj) => {
+                                    setStartDate(dateObj);
                                 }}
-                                onSelectStartDate={() => {}}
-                                onSelectEndDate={() => {}}
+                                onSelectEndDate={(dateObj) => {
+                                    setEndDate(dateObj);
+                                }}
+                                startDate={startDate}
+                                endDate={endDate}
                                 disabledDatesAfter={exampleState.disabledAfter ? disabledDate : undefined}
                                 disabledDatesBefore={exampleState.disabledBefore ? disabledDate : undefined}
-                                onSelectDate={() => {}}
+                                onSelectDate={setSingleDate}
                                 numberOfMonths={exampleState.numberOfMonths}
                                 type={exampleState.type}
                                 id="calendar-example"
@@ -191,19 +211,21 @@ const CalendarExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 alwaysRenderProps={`
-    id="example"
+    id="example"${
+        exampleState.type === 'single-date'
+            ? `
     date={{
         day: 2,
         month: 2,
         year: 2020,
-    }}${
-        exampleState.type === 'single-date'
-            ? `
+    }}
     onSelectDate={(dateObj) => { console.log(dateObj); }}`
             : ''
     }${
                     exampleState.type === 'multi-date'
                         ? `
+    startDate={startDate}
+    endDate={endDate}
     onSelectStartDate={(dateObj) => { console.log(dateObj); }}
     onSelectEndDate={(dateObj) => { console.log(dateObj); }}`
                         : ''
