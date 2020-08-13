@@ -28,3 +28,9 @@ export {StepsIcon} from './StepsIcon';
 export {TagIcon} from './TagIcon';
 export {ThumbnailIcon} from './ThumbnailIcon';
 export {TickIcon} from './TickIcon';
+
+
+export {AddIconDeprecated} from './AddIconDeprecated';
+export {OverflowIconDeprecated} from './OverflowIconDeprecated';
+export {ListIconDeprecated} from './ListIconDeprecated';
+export {ThumbnailIconDeprecated} from './ThumbnailIconDeprecated';
