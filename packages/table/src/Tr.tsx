@@ -37,7 +37,7 @@ interface TrProps {
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
 }
 
-class Tr extends PureComponent<TrProps> {
+class Tr extends PureComponent<TrProps & React.HTMLProps<HTMLTableRowElement>> {
     static propTypes = {
         /**
          * Supplementary actions, which will automatically display in an Overflow menu on the table row.
@@ -155,6 +155,7 @@ class Tr extends PureComponent<TrProps> {
 
         return (
             <tr
+                {...props}
                 className={classNames({
                     'cmds-tr': true,
                     'is-active': isActive,
