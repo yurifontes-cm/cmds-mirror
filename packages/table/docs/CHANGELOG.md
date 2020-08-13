@@ -1,3 +1,6 @@
+#### 10.2.3 (13 Aug 2020)
+* Fix: Issue were you couldn't put a `key` on the `Tr` component. The `Tr` component now accepts anything the Tr Element accepts.
+
 #### 10.2.2 (28 Jul 2020)
 * Fix: Overflow menu bumping the row height when `isMenuVisible` is set to true and the row doesn't have much content.
 
