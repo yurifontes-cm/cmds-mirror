@@ -185,14 +185,12 @@ yarn add @cmds/whateverpackage@latest
 
 We then either add or modify the examples file related to the component.
 
-#### Helpful files to know about:
-- Component examples are found in a directory like: `src/ComponentExamples/Examples/ButtonExamples.tsx`
-- The intro previews to each component are found in a directory like: `src/ComponentExamples/ComponentPreview/ButtonPreview.tsx`
-- The Guidelines are found in a directory like: `src/ComponentExamples/Guidelines/ButtonGuidelines.tsx`
-- To register a new component to the examples register you add it to: `src/ComponentExamples/Examples/index.tsx`
-
-#### Help! my component isn't opening the correct category in the sidebar!
-To ensure that it's correctly matching go to `src/components/Sidebar` and check in any of the `routes.js` files
+#### What to do next:
+- Go to /packages/website/src/pages/Components and duplicate one of the other components
+- Making button as an example: Its guidelines are written in `ButtonDocument.tsx`
+- The preview at the top of the page is in `ButtonPreview.tsx`
+- The examples are in `ButtonExamples.tsx`
+- Learn the main concepts of how the examples are put together within `ButtonExamples`. 
 
 ### Other useful information for display
 We try to keep meta data related to components local to the components, when it comes to displaying examples we leave this up to the website setup. Most of this data is found in the `package.json` in the components.
