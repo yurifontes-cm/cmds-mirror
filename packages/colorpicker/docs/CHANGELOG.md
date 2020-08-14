@@ -1,3 +1,6 @@
+#### 2.4.0 (14 Aug 2020)
+* Add: Ability to control the popup of colorpicker manually. Added `onInputClick` to callback when the input is focused, `onClose` a callback for whenever a close related event is triggered either by clicking outside, or hitting escape, and `isColorpickerControlledOpen` a boolean, to tell the colorpicker to open or close.
+
 #### 2.3.0 (8 Jul 2020)
 * Add: CSS Custom properties
 
