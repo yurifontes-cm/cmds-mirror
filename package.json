@@ -61,7 +61,7 @@
     "@cmds/close-button": "^1.0.0",
     "@cmds/cm-header": "^8.0.2",
     "@cmds/codeblock": "^1.2.1",
-    "@cmds/colorpicker": "^2.3.3",
+    "@cmds/colorpicker": "^2.4.0",
     "@cmds/confetti": "^2.0.1",
     "@cmds/css-global": "^13.3.0",
     "@cmds/css-internal": "5.3.2",
