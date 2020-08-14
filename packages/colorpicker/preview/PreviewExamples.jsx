@@ -18,7 +18,7 @@ class ColorSelectorApp extends Component {
     handleColorChange = (color) => {
         console.log(color);
 
-        this.setState({color: color});
+        this.setState({color});
     };
 
     render() {
@@ -45,6 +45,32 @@ const ColorpickerLabel = () => {
     return <ColorPicker defaultColor={color} onChange={handleColorChange} label="Form color" id="form-color" />;
 };
 
+const ColorpickerManual = () => {
+    const [color, setColor] = useState('#cc0000');
+
+    const [isPickerActive, setPickerActive] = useState(true);
+
+    const handleColorChange = (colorstring) => {
+        console.log(colorstring);
+
+        setColor(colorstring);
+    };
+
+    return (<ColorPicker
+        defaultColor={color}
+        onInputClick={() => {
+            setPickerActive(true);
+        }}
+        onClose={() => {
+            setPickerActive(false);
+        }}
+        isColorpickerControlledOpen={isPickerActive}
+        onChange={handleColorChange}
+        label="Form color"
+        id="form-color"
+    />);
+};
+
 const MyWorkingComponent = () => {
     return <ColorSelectorApp />;
 };
@@ -59,9 +85,14 @@ const examples = [
         component: ColorpickerLabel,
     },
     {
+        name: 'Colorpicker',
+        category: 'Manual open',
+        component: ColorpickerManual,
+    },
+    {
         name: 'Demo box',
         component: ColorPickerDemo,
-    }
+    },
 ];
 
 export {examples};
