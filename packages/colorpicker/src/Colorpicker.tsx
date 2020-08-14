@@ -26,8 +26,22 @@ type ColorPickerProps = {
      * Provides a label for the component. Hide with `hideLabel`.
      */
     label?: string;
-
+    /**
+     * Triggers any time a color changes, returns a color string.
+     */
     onChange: (color: string) => void;
+    /**
+     * Provide a way to detect clicks on the input for manual triggering.
+     */
+    onInputClick?: () => void;
+    /**
+     * Triggers when the popup closes, such as clicking outside or hitting escape.
+     */
+    onClose?: () => void;
+    /**
+     * Manually sets the colorpicker open.
+     */
+    isColorpickerControlledOpen?: boolean;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -105,10 +119,25 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         });
     };
 
+    onToggleClosed = () => {
+        const {onClose = () => {}} = this.props;
+
+        onClose();
+
+        this.setState(() => {
+            return {
+                isActive: false,
+            }
+        })
+    }
+
     onFocus = () => {
+        const {onInputClick = () => {}} = this.props;
+
+        onInputClick();
         if (this.state.initLoading) {
-this.setState({initLoading: false});
-}
+            this.setState({initLoading: false});
+        }
 
         (this.inputRef as any).current.focus();
 
@@ -121,10 +150,6 @@ this.setState({initLoading: false});
             color: hsvColor,
             inputValue: hex,
         }));
-    };
-
-    onBlur = () => {
-        this.setState(() => ({isActive: false}));
     };
 
     update = (color: number[]) => {
@@ -167,7 +192,15 @@ this.setState({initLoading: false});
     };
 
     render() {
-        const {id, label, hideLabel, defaultColor, qaOverride} = this.props;
+        const {
+            id,
+            label,
+            hideLabel,
+            defaultColor,
+            qaOverride,
+            isColorpickerControlledOpen,
+            onClose = () => {},
+        } = this.props;
         const {color, isActive, inputValue, initLoading} = this.state;
         const [hue, saturation, value] = color;
 
@@ -177,6 +210,8 @@ this.setState({initLoading: false});
         });
 
         const displayColor = initLoading ? defaultColor : inputValue;
+
+        const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isActive;
 
 
         return (
@@ -205,7 +240,7 @@ this.setState({initLoading: false});
                                     onClick={this.onToggleActive}
                                 />
                                 <input
-                                    onBlur={this.onBlur}
+                                    onBlur={this.onToggleClosed}
                                     onFocus={this.onFocus}
                                     className="cmds-colorpicker__preview-text"
                                     type="text"
@@ -217,9 +252,12 @@ this.setState({initLoading: false});
                                     id={id}
                                 />
                             </div>
-                            {isActive && (
-                                <ReactClickOutside id="colorpicker1" excludeIds={['colorpicker1']} callback={() => {}}>
-                                    <ColorKeys keyMap={{Escape: this.onToggleActive}}>
+                            {activeProperty && (
+                                <ReactClickOutside
+                                    id="colorpicker1" excludeIds={['colorpicker1']} callback={() => {
+                                    onClose();
+                                }}>
+                                    <ColorKeys keyMap={{Escape: this.onToggleClosed}}>
                                         <div className="cmds-colorpicker">
                                             <div className="cmds-colorpicker__hue-slider">
                                                 <PureSlider
