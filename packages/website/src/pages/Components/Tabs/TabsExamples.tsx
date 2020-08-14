@@ -119,6 +119,8 @@ const TabsExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    //
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -129,6 +131,10 @@ const TabsExamples = () => {
                                 <Tabs
                                     id="example-tabs"
                                     label="UI Services"
+                                    onSelect={(index, tabId) => {
+                                        console.log('you selected number: ', index);
+                                        console.log('it has an id of: ', tabId);
+                                    }}
                                     {...{
                                         appearance: exampleState.appearance,
                                     }}>
@@ -173,7 +179,12 @@ const TabsExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tid="example-tabs"
+                alwaysRenderProps={`
+    id="example-tabs"
+    onSelect={(index, tabId) => {
+        console.log('you selected number: ', index);
+        console.log('it has an id of: ', tabId);
+    }}
     label="UI Services"`}
                 customChildProps={`<Tab
         id="example-tabs-ryan"
