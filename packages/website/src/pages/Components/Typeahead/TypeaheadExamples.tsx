@@ -286,7 +286,8 @@ const TypeaheadExamples = () => {
     onChange={(selected) => {
         console.log('you selected', selected);
     }}
-    label="Default typeahead"\n\toptions={${JSON.stringify(
+    label="Default typeahead"
+    options={${JSON.stringify(
                     renderedOptions
                 )}}\n\t${renderConnectRight}${renderCustomFilter}`}
                 name="Typeahead"

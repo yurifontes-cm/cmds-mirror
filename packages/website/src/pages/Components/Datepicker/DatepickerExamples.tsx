@@ -125,7 +125,9 @@ const DatepickerExamples = () => {
                                     label="Start Date"
                                     isClearable={exampleState.isClearable}
                                     id="start-date-example"
-                                    onDateChange={() => {}}
+                                    onDateChange={(dateObj) => {
+                                        console.log('dateObj: ', dateObj);
+                                    }}
                                 />
                                 {exampleState.isRanged ? (
                                     <Datepicker
@@ -168,11 +170,16 @@ const DatepickerExamples = () => {
     isClearable={${exampleState.isClearable}}
     label="End Date"
     id="end-date-example"
-    onDateChange={() => {}}
+    onDateChange={(dateObj) => {
+        console.log('dateObj: ', dateObj);
+    }}
 />`
                         : ''
                 }
                 alwaysRenderProps={`
+    onDateChange={(dateObj) => {
+        console.log('dateObj: ', dateObj);
+    }}
     onClick={() => { console.log('do something')}}
     ${
         exampleState.hasDisabledDates
