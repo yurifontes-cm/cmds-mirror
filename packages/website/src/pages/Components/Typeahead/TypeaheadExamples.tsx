@@ -282,7 +282,11 @@ const TypeaheadExamples = () => {
                         : ''
                 }
                 hiddenProps={['variant', 'connectRight', 'hasLabel', 'hasPlaceholder', 'hasDefaultValue', 'hasError']}
-                alwaysRenderProps={`\n\tlabel="Default typeahead"\n\toptions={${JSON.stringify(
+                alwaysRenderProps={`
+    onChange={(selected) => {
+        console.log('you selected', selected);
+    }}
+    label="Default typeahead"\n\toptions={${JSON.stringify(
                     renderedOptions
                 )}}\n\t${renderConnectRight}${renderCustomFilter}`}
                 name="Typeahead"
