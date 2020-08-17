@@ -134,22 +134,6 @@ const OverflowMenuExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
-    const horizontalOffset: {[key: string]: number} = {
-        'top-left': 10,
-        'top-center': 10,
-        'top-right': 0,
-    };
-
-    const verticalOffset: {[key: string]: number} = {
-        'top-left': 10,
-        'top-center': 10,
-        'top-right': 10,
-    };
-
-    const presetHorizontalOffset = horizontalOffset[exampleState.position] || 0;
-
-    const presetVerticalOffset = verticalOffset[exampleState.position] || 0;
-
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -157,8 +141,6 @@ const OverflowMenuExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <OverflowMenu
-                                offsetHorizontal={presetHorizontalOffset}
-                                offsetVertical={presetVerticalOffset}
                                 id="example-overflow-menu"
                                 {...{
                                     isActive: exampleState.isActive,
@@ -217,10 +199,6 @@ const OverflowMenuExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`
-    offsetHorizontal={${presetHorizontalOffset}}
-    offsetVertical={${presetVerticalOffset}}
-                `}
                 customChildProps={`${
                     exampleState.isLinkNewWindow
                         ? `<OverflowMenuItem
