@@ -73,7 +73,8 @@ import {
     CreateMonolithApp,
     HooksInPractice,
 } from './pages/Overview';
-import {Color, Typography, CSSLibrary, Layout, Variables} from './pages/Foundation';
+
+import {Color, Typography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
 
 import {
     VoiceAndTone,
@@ -130,6 +131,7 @@ function Transitions() {
                     <Route exact={true} path="/foundation/layout" render={() => <Layout />} />
                     <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
                     <Route exact={true} path="/foundation/css-library" render={() => <CSSLibrary />} />
+                    <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
 
                     {/* Writing */}
                     <Route exact={true} path="/writing/voice-and-tone" render={() => <VoiceAndTone />} />
