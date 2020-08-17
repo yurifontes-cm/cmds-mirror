@@ -81,6 +81,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
             <h2 className="cmds-docs-heading-size-large">Design specs</h2>
             {Object.keys(variablesByCategory).map((categoryName, catIndex) => {
                 const categoryHeading = categoryHeadings[categoryName.toLowerCase()] || categoryHeadings.default;
+
                 return (
                     <div>
                         <div className="c-props-table" style={{marginBottom: '2rem'}}>

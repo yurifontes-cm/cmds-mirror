@@ -54,9 +54,9 @@
 }
 
 .cmds-docs-sidebar__link.is-active {
-    background-color: #eff6fa;
-    box-shadow: inset 8px 0 0 0 #b8d8ef;
-    color: #1d2b36;
+    background-color: var(--cmds-docs-color-background-link-sidebar-active);
+    box-shadow: inset 8px 0 0 0 var(--cmds-docs-color-border-link-sidebar-active);
+    color: var(--cmds-docs-color-link-sidebar-active);
     padding-left: var(--cmds-docs-spacing-24);
 }
 

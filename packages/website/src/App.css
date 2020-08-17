@@ -56,6 +56,10 @@
     --cmds-docs-color-link-underline: #d4eafb;
     --cmds-docs-color-link-hover-background: #f5fbff;
 
+    --cmds-docs-color-background-link-sidebar-active: #eff6fa;
+    --cmds-docs-color-link-sidebar-active: #1d2b36;
+    --cmds-docs-color-border-link-sidebar-active: #b8d8ef;
+
     /* UI element colours */
     --cmds-docs-color-background-panel: #f9fafa;
     --cmds-docs-color-code: #216a9b;
@@ -137,9 +141,6 @@
 
 .cmds-docs-constrained-column {
     max-width: var(--cmds-docs-dimensions-column-max-width);
-}
-
-.cmds-docs-typography {
 }
 
 .cmds-docs-typography h2 {
@@ -236,4 +237,15 @@ body {
 
 strong {
     font-weight: var(--cmds-docs-font-weight-medium);
+}
+
+kbd {
+    background-color: var(--cmds-docs-color-link-hover-background);
+    border: 1px solid var(--cmds-docs-color-border-link-sidebar-active);
+    border-radius: var(--cmds-docs-border-radius-round);
+    color: var(--cmds-docs-color-link);
+    font-family: inherit;
+    padding: 0.35rem 0.45rem;
+    margin-left: 0.1rem;
+    margin-right: 0.1rem;
 }
