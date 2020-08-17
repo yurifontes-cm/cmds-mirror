@@ -20,20 +20,18 @@ export interface TypeaheadProps extends SelectComponentsProps {
     errorMessage?: string;
     /** Visually hides the label. */
     hideLabel?: boolean;
-    /** Visually hides the “No options” text in the dropdown. */
-    hideNoOptions?: boolean;
     /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
     /** Signals that the component is disabled. */
     isDisabled?: boolean;
     /** Signals that the component is in an invalid state. */
     isInvalid?: boolean;
+    /** Visually hides the “No options” text in the dropdown. */
+    isNoOptionsTextVisible?: boolean;
     /** Set text to the input field. */
     inputValue?: string;
     /** Add prefix text inside the input field. */
     prefixText?: string;
-    /** Allows new text to be added to the input field. */
-    allowNewText?: boolean;
     /** Allows for options to be created on the fly. */
     isCreateable?: boolean;
     /** validation */
@@ -72,13 +70,12 @@ const Typeahead = ({
     errorMessage,
     id,
     hideLabel,
-    hideNoOptions,
     label,
     isDisabled,
     isInvalid,
+    isNoOptionsTextVisible = true,
     inputValue,
     prefixText,
-    allowNewText,
     qaOverride,
     ...reactSelectProps
 }: TypeaheadProps) => {
@@ -102,7 +99,7 @@ const Typeahead = ({
         singleValue: (styles: Styles) => ({...styles, ...prefixTextStyles(prefixText)}),
     };
 
-    const noOptionsMessage = (inputObj: any) => (hideNoOptions ? null : 'No options');
+    const noOptionsMessage = (inputObj: any) => (isNoOptionsTextVisible === false ? null : 'No options');
 
     const selectStyles = Boolean(prefixText) && colourStyles;
 
@@ -162,7 +159,6 @@ const Typeahead = ({
     return (
         <div
             className={classNames({
-                'cmds-typeahead--newtext': allowNewText,
                 'cmds-typeahead': true,
                 [`qa-typeahead-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
