@@ -1,3 +1,6 @@
+#### 5.0.0 (14 Aug 2020)
+* Change: Update spacing between trigger and menu to be 8px, in all orientations
+
 #### 4.5.0 (8 Jul 2020)
 * Add: Css Custom properties.
 

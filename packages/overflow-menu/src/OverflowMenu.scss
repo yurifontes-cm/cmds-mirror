@@ -72,13 +72,13 @@
 
 .cmds-overflow-menu--right-middle .cmds-overflow-menu__inner {
     left: 100%;
-    margin-left: rem($cmds-g-spacing);
+    margin-left: rem($cmds-g-space-tiny);
     top: 50%;
     transform: translateY(-50%);
 }
 
 .cmds-overflow-menu--left-middle .cmds-overflow-menu__inner {
-    margin-right: rem($cmds-g-spacing);
+    margin-right: rem($cmds-g-space-tiny);
     right: 100%;
     top: 50%;
     transform: translateY(-50%);
@@ -89,5 +89,5 @@
 }
 
 .cmds-overflow-menu[class*='top-'] .cmds-overflow-menu__inner {
-    bottom: 100%;
+    bottom: calc(100% + rem($cmds-g-space-tiny));
 }
