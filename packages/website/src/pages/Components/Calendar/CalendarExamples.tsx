@@ -1,8 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Calendar} from '@cmds/calendar';
-import {Button} from '@cmds/button';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -55,6 +53,10 @@ const controls = [
                 name: 'Disabled dates after 3 Feb 2020',
                 id: 'disabledAfter',
             },
+            {
+                name: 'Disable 5th - 10th every month',
+                id: 'disabledCustom',
+            },
         ],
     },
 ];
@@ -102,6 +104,7 @@ const CalendarExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         type: 'single-date',
         numberOfMonths: 'one',
+        disabledCustom: false,
     });
 
     useEffect(() => {
@@ -122,6 +125,7 @@ const CalendarExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -179,11 +183,24 @@ const CalendarExamples = () => {
                             <Calendar
                                 date={singleDate}
                                 onSelectStartDate={(dateObj) => {
-                                    setStartDate(dateObj);
+                                    setStartDate(dateObj as any);
                                 }}
                                 onSelectEndDate={(dateObj) => {
-                                    setEndDate(dateObj);
+                                    setEndDate(dateObj as any);
                                 }}
+                                disabledDatesBy={
+                                    exampleState.disabledCustom
+                                        ? (dateObj) => {
+                                              const {day, month, year} = dateObj;
+
+                                              if (day > 5 && day < 10) {
+                                                  return true;
+                                              }
+
+                                              return false;
+                                          }
+                                        : () => false
+                                }
                                 startDate={startDate}
                                 endDate={endDate}
                                 disabledDatesAfter={exampleState.disabledAfter ? disabledDate : undefined}
@@ -208,6 +225,7 @@ const CalendarExamples = () => {
                 name="Calendar"
                 exampleState={exampleState}
                 controls={controls}
+                hiddenProps={['disabledCustom']}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 alwaysRenderProps={`
@@ -245,6 +263,19 @@ const CalendarExamples = () => {
         day: 3,
         month: 2,
         year: 2020,
+    }}`
+                        : ''
+                }${
+                    exampleState.disabledCustom
+                        ? `
+    disabledDatesBy={(dateObj) => {
+        const {day, month, year} = dateObj;
+
+        if (day > 5 && day < 10) {
+            return true;
+        }
+
+        return false;
     }}`
                         : ''
                 }
