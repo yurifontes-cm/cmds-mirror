@@ -63,7 +63,7 @@ interface CalendarProps {
     qaOverride?: string;
     /** Ref to the container of Calendar months. */
     ref?: string;
-    disabledDatesBy: (date: DateType) => boolean;
+    disabledDatesBy?: (date: DateType) => boolean;
 }
 
 const Calendar = React.forwardRef(({
