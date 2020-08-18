@@ -1,3 +1,6 @@
+#### 8.4.0 (18 Aug 2020)
+* Add: New icon, `ExternalLinkIcon`.
+
 #### 8.3.0 (12 Aug 2020)
 * Add: New icon, `BackIcon`. Will eventually replace left direction for `HorizontalArrowIcon`.
 * Add: New icon, `CloseDropdownIcon`.
