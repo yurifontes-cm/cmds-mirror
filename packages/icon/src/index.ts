@@ -12,6 +12,7 @@ export {CopyIcon} from './CopyIcon';
 export {DeleteIcon} from './DeleteIcon';
 export {DownloadIcon} from './DownloadIcon';
 export {EditIcon} from './EditIcon';
+export {ExternalLinkIcon} from './ExternalLinkIcon';
 export {HideIcon} from './HideIcon';
 export {HorizontalArrowIcon} from './HorizontalArrowIcon';
 export {Icon} from './Icon';

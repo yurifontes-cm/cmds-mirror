@@ -11,6 +11,7 @@ import {
     CloseCircleIcon,
     CloseDropdownIcon,
     DownloadIcon,
+    ExternalLinkIcon,
     HorizontalArrowIcon,
     InfoIcon,
     OpenDropdownIcon,
@@ -693,6 +694,44 @@ const examples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <CloseDropdownIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'External link icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <ExternalLinkIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <ExternalLinkIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <ExternalLinkIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <ExternalLinkIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <ExternalLinkIcon size="x-large" />
                     </div>
                 </div>
             </div>

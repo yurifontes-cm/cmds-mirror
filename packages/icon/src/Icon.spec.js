@@ -14,6 +14,7 @@ import {
     DeleteIcon,
     DownloadIcon,
     EditIcon,
+    ExternalLinkIcon,
     HideIcon,
     HorizontalArrowIcon,
     Icon,
@@ -113,6 +114,12 @@ describe('Icon', () => {
 
     it('should render EditIcon', () => {
         const {container} = render(<EditIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render ExternalLinkIcon', () => {
+        const {container} = render(<ExternalLinkIcon color="red" size="16" />);
 
         expect(container).toMatchSnapshot();
     });
