@@ -1,3 +1,6 @@
+#### 0.4.0 
+* Add: `isSiblingMonthsVisible` allows the Calendar to show but disable adjacent month days.
+
 #### 0.3.0
 * Add: function based disabling with property `disabledDatesBy`
 * Add: `PageUp` and `PageDown` support.

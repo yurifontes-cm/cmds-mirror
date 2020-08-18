@@ -23,6 +23,7 @@ interface CalendarGridProps {
     selectedDay?: number;
     selectedMonth?: number;
     daysInMonth: number;
+    isSiblingMonthsVisible: boolean;
     startDate: Partial<DateType>;
     endDate: Partial<DateType>;
     keyboardSelected?: DateType | null;
@@ -40,7 +41,23 @@ interface CalendarGridProps {
 /**
  * Renders a series of buttons in rows, we can calculate height based on the size of a button and the number of rows
  */
-const CalendarGrid = ({type, startDate, endDate, keyboardSelected, disabledDatesBefore, daysInMonth, disabledDatesAfter, disabledDatesBy = () => false, selectedYear, selectedDay, selectedMonth, calendar, onClickDate, onNavigateKeys}: CalendarGridProps) => {
+const CalendarGrid = ({
+    type,
+    startDate,
+    endDate,
+    keyboardSelected,
+    disabledDatesBefore,
+    daysInMonth,
+    disabledDatesAfter,
+    disabledDatesBy = () => false,
+    selectedYear,
+    selectedDay,
+    selectedMonth,
+    calendar,
+    onClickDate,
+    onNavigateKeys,
+    isSiblingMonthsVisible,
+}: CalendarGridProps) => {
 
     return (
         <table role="presentation" className="cmds-calendar__grid">
@@ -91,7 +108,32 @@ const CalendarGrid = ({type, startDate, endDate, keyboardSelected, disabledDates
                             const isDisabled = disabledDatesBy(date) || isDisabledDate(date, disabledDatesBefore, disabledDatesAfter);
 
                             return (siblingMonth ? (
-                                <td key={rowIndex} />
+                                <React.Fragment>
+                                    {isSiblingMonthsVisible ? <td
+                                        key={rowIndex}
+                                        className={classNames({
+                                        'cmds-calendar__day-button': true,
+                                        'is-keyboard-active': isKeyboardSelected,
+                                        'is-cell-button': true,
+                                        [`qa-cmds-calendar-cell-${year}-${toHumanMonth(month)}-${day}`]: true,
+                                    })}
+                                    >
+                                    <button
+                                        disabled={true}
+                                        tabIndex={-1}
+                                        className={classNames(
+                                            {
+                                                'cmds-calendar__day-button': true,
+                                                [`js-cmds-calendar-month-${toHumanMonth(month)}`]: true,
+                                                [`js-cmds-calendar-day-${day}`]: true,
+                                                'is-sibling-month': true,
+                                                [`qa-cmds-calendar-${year}-${toHumanMonth(month)}-${day}`]: true,
+                                            },
+                                        )}>
+                                        {day}
+                                    </button>
+                                </td>: <td key={rowIndex} />}
+                                </React.Fragment>
                             ) : (
                                 <td
                                     key={rowIndex}

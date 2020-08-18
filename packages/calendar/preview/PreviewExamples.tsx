@@ -350,6 +350,23 @@ const ComplexDisablingSingle = () => {
     }} id="yep" />);
 }
 
+const SiblingMonths = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+
+    console.log('current date! ', currentDate);
+    return (<Calendar
+        isSiblingMonthsVisible={true}
+        date={currentDate}
+        onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+
+    }} id="yep" />);
+}
 
 
 const examples = [
@@ -392,6 +409,11 @@ const examples = [
         category: 'Disabled dates',
         name: 'Complex disabling single',
         component: ComplexDisablingSingle,
+    },
+    {
+        name: 'Show sibling months',
+        category: 'Sibling months',
+        component: SiblingMonths,
     },
     {
         name: 'One visible month',
