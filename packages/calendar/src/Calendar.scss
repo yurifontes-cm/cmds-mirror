@@ -3,8 +3,8 @@
 
 .cmds-calendar {
     background: $cmds-calendar-background;
-    overflow: hidden;
     outline: 0;
+    overflow: hidden;
     pointer-events: none;
     position: relative;
     width: rem($cmds-calendar-visible-width);
