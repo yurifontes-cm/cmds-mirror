@@ -224,7 +224,7 @@
  * Show tooltip on hover.
  */
 
-.cmds-tooltip *:first-child:hover + .cmds-tooltip__inner {
+.cmds-tooltip .cmds-tooltip__trigger:hover + .cmds-tooltip__inner {
     display: block;
 }
 
