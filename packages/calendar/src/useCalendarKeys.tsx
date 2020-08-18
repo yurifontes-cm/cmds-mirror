@@ -1,11 +1,9 @@
 import React, {useState, useEffect} from 'react';
 import {
-    isDisabledDate,
     createCalendarBase,
     toHumanMonth,
     getPreviousCalendarMonth,
     getNextCalendarMonth,
-    getEnabledFirstDate,
 } from './CalendarUtils';
 
 import {DateType, KeyDown} from './Calendar';
@@ -29,16 +27,12 @@ interface useCalendarKeysProps {
     setCalendarDate: React.Dispatch<React.SetStateAction<YearMonth>>
 }
 
-const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, currentlyVisibleCalendar, calendarDate, disabledDatesAfter, disabledDatesBefore}: useCalendarKeysProps) => {
+const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, currentlyVisibleCalendar, calendarDate}: useCalendarKeysProps) => {
     const [keyboardCalendarDate, setKeyboardCalendarDate] = useState<DateType | null>(null);
 
     const updateKeyboardDate = ({day: keyboardDay, month: keyboardMonth, year: keyboardYear}: DateType) => {
 
         const humanKeyboardMonth = toHumanMonth(keyboardMonth);
-
-        if (isDisabledDate({day: keyboardDay, month: humanKeyboardMonth, year: keyboardYear}, disabledDatesBefore, disabledDatesAfter)) {
-            return;
-        }
 
         onKeyboardUpdate({day: keyboardDay, month: humanKeyboardMonth, year: keyboardYear});
 
@@ -53,10 +47,12 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
 
         const {key} = event;
 
-        onKeyDown({day: navigateDay, month: toHumanMonth(navigateMonth), year: navigateYear, key});
+        const humanNavigatedDate = {day: navigateDay, month: toHumanMonth(navigateMonth), year: navigateYear};
+
+        onKeyDown({...humanNavigatedDate, key});
 
         // prevent scroll
-        if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'ArrowLeft' || key === 'ArrowRight') {
+        if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End'].includes(key)) {
             event.preventDefault();
         }
 
@@ -65,6 +61,10 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
             ArrowDown: navigateDay + 7,
             ArrowLeft: navigateDay - 1,
             ArrowRight: navigateDay + 1,
+            PageUp: -1,
+            PageDown: 32,
+            Home: 1,
+            End: daysInMonth,
         };
 
         if (!arrowControls.hasOwnProperty(key)) {
@@ -138,13 +138,7 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
                year: visibleYear,
            }
 
-           const verifiedKeyboardDate = getEnabledFirstDate(newKeyboardCalendarDate, disabledDatesBefore, disabledDatesAfter);
-
-           if (!verifiedKeyboardDate) {
-               return;
-           }
-
-           setKeyboardCalendarDate(verifiedKeyboardDate);
+           setKeyboardCalendarDate(newKeyboardCalendarDate);
         }
 
     }
@@ -153,6 +147,7 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
 
         if (keyboardCalendarDate !== null) {
             const focusCalendar = document.querySelector(`.js-calendar-${id}`) as HTMLElement;
+
             const focusableElement = focusCalendar.querySelector('.cmds-calendar__day-button.is-keyboard-active');
 
             if (focusableElement) {

@@ -297,7 +297,7 @@ describe('Calendar', () => {
     });
 
 
-    it('should not navigate with keyboard to a disabled day', () => {
+    it('should navigate with keyboard to a disabled day', () => {
 
         const mockHandleKeyboardUpdate = jest.fn();
         const {container} = render(
@@ -320,7 +320,7 @@ describe('Calendar', () => {
 
         fireEvent.keyDown(currentDayButton, {key: 'ArrowRight', code: 'ArrowRight'});
 
-        expect(mockHandleKeyboardUpdate).not.toHaveBeenCalled();
+        expect(mockHandleKeyboardUpdate).toHaveBeenCalled();
     });
 
     it('should keyboard navigate to the next month if the day is above the month last day', () => {
@@ -425,16 +425,14 @@ describe('Calendar', () => {
 
         // console.log('calendar: ', calendar);
         act(() => calendar.focus());
+        
         fireEvent.keyDown(calendar, {key: 'ArrowDown', code: 'ArrowDown'});
 
         // currently focused element
         const {activeElement} = document;
 
-        // should be focused on a keyboard active button
-        expect(activeElement.classList.contains('is-keyboard-active')).toBe(true);
-
         // focused on the 1st day of the 1st month
-        expect(activeElement.classList.contains('qa-cmds-calendar-2020-1-4')).toBe(true);
+        expect(activeElement.classList.contains('qa-cmds-calendar-cell-2020-1-1')).toBe(true);
   
     });
 

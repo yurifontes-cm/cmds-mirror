@@ -63,6 +63,7 @@ interface CalendarProps {
     qaOverride?: string;
     /** Ref to the container of Calendar months. */
     ref?: string;
+    disabledDatesBy: (date: DateType) => boolean;
 }
 
 const Calendar = React.forwardRef(({
@@ -81,6 +82,7 @@ const Calendar = React.forwardRef(({
     onSelectStartDate,
     onSelectEndDate,
     qaOverride,
+    disabledDatesBy = () => false,
 }: CalendarProps, ref: any) => {
 
     const {month, day, year} = date;
@@ -100,8 +102,6 @@ const Calendar = React.forwardRef(({
         calendarDate,
         setCalendarDate,
         currentlyVisibleCalendar,
-        disabledDatesAfter,
-        disabledDatesBefore,
     });
 
     const onNextClick = () => {
@@ -211,6 +211,7 @@ const Calendar = React.forwardRef(({
                                 <div className="cmds-calendar__display-month" key={calendarsIndex}>
                                     <div className="cmds-calendar__heading">{currentCalendarMonth} {calendar.year}</div>
                                     <CalendarGrid
+                                        disabledDatesBy={disabledDatesBy}
                                         disabledDatesBefore={convertDateObjectToJsDate(disabledDatesBefore)}
                                         disabledDatesAfter={convertDateObjectToJsDate(disabledDatesAfter)}
                                         startDate={startDate}
