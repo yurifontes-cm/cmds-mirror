@@ -14,6 +14,7 @@ import {
     DownloadIcon,
     DeleteIcon,
     EditIcon,
+    ExternalLinkIcon,
     HideIcon,
     // HorizontalArrowIcon,
     InfoIcon,
@@ -92,6 +93,10 @@ const IconPreview = () => {
 
             {/* Row 4 */}
             <div className="cmds-docs-icon-preview__icon">
+                <ExternalLinkIcon size={SIZE} />
+                <p>ExternalLink</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
                 <HideIcon size={SIZE} />
                 <p>Hide</p>
             </div>
@@ -103,12 +108,12 @@ const IconPreview = () => {
                 <ListIcon size={SIZE} />
                 <p>List</p>
             </div>
+
+            {/* Row 5 */}
             <div className="cmds-docs-icon-preview__icon">
                 <OpenDropdownIcon size={SIZE} />
                 <p>OpenDropdown</p>
             </div>
-
-            {/* Row 5 */}
             <div className="cmds-docs-icon-preview__icon">
                 <OverflowIcon size={SIZE} />
                 <p>Overflow</p>
@@ -121,12 +126,12 @@ const IconPreview = () => {
                 <RemoveIcon size={SIZE} />
                 <p>Remove</p>
             </div>
+
+            {/* Row 6 */}
             <div className="cmds-docs-icon-preview__icon">
                 <ResetIcon size={SIZE} />
                 <p>Reset</p>
             </div>
-
-            {/* Row 6 */}
             <div className="cmds-docs-icon-preview__icon">
                 <SearchIcon size={SIZE} />
                 <p>Search</p>
@@ -139,12 +144,12 @@ const IconPreview = () => {
                 <TagIcon size={SIZE} />
                 <p>Tag</p>
             </div>
+
+            {/* Row 7 */}
             <div className="cmds-docs-icon-preview__icon">
                 <ThumbnailIcon size={SIZE} />
                 <p>ThumbnailIcon</p>
             </div>
-
-            {/* Row 7 */}
             <div className="cmds-docs-icon-preview__icon">
                 <TickIcon size={SIZE} isActive={true} />
                 <p>TickIcon</p>
