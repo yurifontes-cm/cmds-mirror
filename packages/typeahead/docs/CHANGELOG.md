@@ -1,3 +1,7 @@
+#### 11.0.0 (18 Aug 2020)
+* Remove: `allowNewText` prop as its functionality is no longer needed.
+* Change: Rename `hideNoOptions` to `isNoOptionsTextVisible` – this means that the value is reversed, i.e. `hideNoOptions={true}` is equal to `isNoOptionsTextVisible={false}`.
+
 #### 10.1.1 (9 Jul 2020)
 * Fix: bad CSS property on focus shadow
 
