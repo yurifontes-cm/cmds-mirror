@@ -69,8 +69,7 @@ const none = () => (
 );
 const secondary = () => <Button id="secondary" appearance="secondary">Hello Button1</Button>;
 const danger = () => <Button id="danger" appearance="danger">Hello Button</Button>;
-const isDisabled = () => <Button id="disabled" isDisabled={true}>Hello Button</Button>;
-const disabled = () => <Button id="disabled" disabled={true}>I am disabled</Button>;
+const disabled = () => <Button id="disabled" disabled={true}>Hello Button</Button>;
 const isLoading = () => (
     <Button id="isLoading" appearance="primary" isLoading={true}>
         Hello Button
@@ -102,7 +101,7 @@ const fullSizeLoading = () => (
 const fullSizeLoadingDisabled = () => (
     <StateContainer>
         {({isLoading, onClick}) => (
-            <Button id="fullprimaryLoadingDisabled" appearance="primary" isLoading={isLoading} isDisabled={isLoading} onClick={onClick}>
+            <Button id="fullprimaryLoadingDisabled" appearance="primary" isLoading={isLoading} disabled={isLoading} onClick={onClick}>
                 Save card
             </Button>
         )}
@@ -175,7 +174,7 @@ const linkDestructive = () => <Button id="link-destructive" appearance="link-des
 
 
 const linkDisabled = () => (
-    <Button appearance="link" id="disabledLink" isDisabled={true}>
+    <Button appearance="link" id="disabledLink" disabled={true}>
         I look like a link but actually button.
     </Button>
 );
@@ -243,11 +242,7 @@ const examples = [
         component: none,
     },
     {
-        name: 'Disabled – 9.2.2 and earlier',
-        component: isDisabled,
-    },
-    {
-        name: 'Disabled – 9.3.0 and later',
+        name: 'Disabled',
         component: disabled,
     },
     {
