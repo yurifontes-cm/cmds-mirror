@@ -10,7 +10,7 @@ const DisplayVariable = ({variable, displayProperty, copyCode}: DisplayVariable)
     const displayPropertyDefaultStyles: {[key: string]: any} = {
         background: {},
         padding: {},
-        'box-shadow': {},
+        boxShadow: {},
     };
 
     const displayPropertyStyle = {
