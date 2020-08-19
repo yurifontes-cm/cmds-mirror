@@ -42,7 +42,7 @@
     "@cm-utils/get-days-in-month": "^1.0.0",
     "@cm-utils/is-date-within-range": "^1.0.0",
     "@cm-utils/min-max": "^1.0.0",
-    "@cmds/css-internal": "^5.3.0"
+    "@cmds/css-internal": "5.3.2"
   },
   "devDependencies": {
     "cross-env": "^7.0.2"

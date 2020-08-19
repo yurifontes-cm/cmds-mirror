@@ -51,16 +51,16 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
-    "@cmds/button": "^11.1.0",
-    "@cmds/css-internal": "^5.3.0",
+    "@cmds/button": "^12.0.0",
+    "@cmds/css-internal": "5.3.2",
     "@cmds/divider": "^3.2.0",
-    "@cmds/icon": "^8.2.0",
+    "@cmds/icon": "^8.4.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/button": "^11.1.0",
+    "@cmds/button": "^12.0.0",
     "@cmds/divider": "^3.2.0",
-    "@cmds/icon": "^8.2.0",
+    "@cmds/icon": "^8.4.0",
     "react": "^16.13.1"
   }
 }
