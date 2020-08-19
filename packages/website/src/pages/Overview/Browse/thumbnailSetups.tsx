@@ -411,15 +411,16 @@ export const componentThumbnails: ComponentThumbnailMap = {
                 <Tooltip
                     isActive={true}
                     id="browse-tooltip-example"
-                    cssControlled={false}
+                    isCssControlled={false}
                     isInline={true}
-                    position="bottom-center">
-                    <InfoIcon size="small" />
+                    tooltipTriggerSlot={<InfoIcon size="16" />}
+                    tooltipSlot={
+                        <div>
                     <span>
                         We’ll analyse your subject based on length and words used. We’ll then suggest if you should
                         review it or if it’s good to go.
-                    </span>
-                </Tooltip>
+                    </span></div>}
+                    position="bottom-center" />
             </div>
         </ComponentThumbnail>
     ),
