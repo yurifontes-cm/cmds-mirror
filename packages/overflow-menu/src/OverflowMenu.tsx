@@ -279,6 +279,24 @@ class OverflowMenu extends PureComponent<Props, State> {
         );
     };
 
+    openMenuFocusLast = (event: KeyboardEvent): void => {
+        event!.preventDefault();
+        document.addEventListener('click', this.clickOutside);
+
+        this.setState(
+            () => {
+                return {
+                    isActive: true,
+                };
+            },
+            () => {
+                const menu = this.overflowMenu.current;
+
+                focusLastElement(menu);
+            }
+        );
+    };
+
     openMenuKeys = (event: KeyboardEvent): void => {
         event!.preventDefault();
         document.addEventListener('click', this.clickOutside);
@@ -429,6 +447,10 @@ class OverflowMenu extends PureComponent<Props, State> {
                 if (['Enter', 'ArrowDown', ' ', 'Spacebar'].includes(event.key)) {
                     event.preventDefault();
                     this.openMenuKeys(event as any);
+                }
+                if (event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    this.openMenuFocusLast(event as any);
                 }
             },
             onClick: this.toggleMenu,
