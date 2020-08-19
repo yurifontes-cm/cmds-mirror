@@ -1,6 +1,6 @@
 {
   "name": "@cmds/banner",
-  "version": "10.2.0",
+  "version": "10.2.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -47,17 +47,16 @@
     "prop-types": "^15.7.2"
   },
   "peerDependencies": {
+    "@cmds/close-button": "^1.0.0",
     "@cmds/icon": "^8.2.0",
-    "react": "^16.13.1",
-    "@cmds/close-button": "^1.0.0"
+    "react": "^16.13.1"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
-    "cross-env": "^7.0.2",
+    "@cmds/close-button": "^1.0.0",
     "@cmds/icon": "^8.2.0",
-    "np": "2.17.0",
-    "@cmds/close-button": "^1.0.0"
-    
+    "cross-env": "^7.0.2",
+    "np": "2.17.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
