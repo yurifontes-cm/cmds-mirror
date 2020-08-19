@@ -99,22 +99,6 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('button.cmds-overflow-menu__item-inner')).toBeTruthy();
     });
 
-    it('should render item as button if both onClick and href provided', () => {
-        const {container} = render(
-            <div>
-                <OverflowMenu id="href">
-                    <OverflowMenuItem href="https://cmds.campmon.com/" onClick={() => {console.log('hello')}}>Do Stuff</OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        );
-
-        expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
-
-        // Menu triggered
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
-        expect(container.querySelector('button.cmds-overflow-menu__item-inner')).toBeTruthy();
-    });
-
     it('should register event listener when triger triggered for click outside', () => {
         const {container} = render(
             <div>
