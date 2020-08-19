@@ -5,11 +5,10 @@ import {useLocation} from 'react-router-dom';
 
 interface SidebarCategory {
     categoryId: string;
-    onOpen: () => void;
     title: string;
     categoryItems: any[];
 }
-const SidebarCategory = ({categoryId, onOpen, title, categoryItems}: SidebarCategory) => {
+const SidebarCategory = ({categoryId, title, categoryItems}: SidebarCategory) => {
     const location = useLocation();
     const pathsplit = location.pathname.split('/');
 
