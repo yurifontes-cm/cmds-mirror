@@ -1,3 +1,6 @@
+#### 5.0.2 (19 Aug 2020)
+* Fix: Move Dependencies with CSS into peer dependencies.
+
 #### 5.0.1 (19 Aug 2020)
 * Fix: Up arrow while the trigger is focused, will now open the menu focused on the last item
 * Fix: Links in the overflow items will now correctly navigate.

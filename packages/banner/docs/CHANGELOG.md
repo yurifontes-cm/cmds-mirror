@@ -1,3 +1,6 @@
+#### 10.2.1 (19 Aug 2020)
+- Fix: Move Dependencies with CSS into peer dependencies.
+
 #### 10.2.0 (08 Jul 2020)
 - Add: CSS Custom properties published with this release
 

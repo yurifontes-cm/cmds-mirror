@@ -1,3 +1,6 @@
+#### 5.0.1 (19 Aug 2020)
+* Fix: Move Dependencies with CSS into peer dependencies.
+
 #### 5.0.0 (18 Aug 2020)
 * Remove: `children` prop. This is now deprecated. Use `tooltipSlot` and `tooltipTriggerSlot` instead.
 * Change: Make `tooltipSlot` and `tooltipTriggerSlot` required.

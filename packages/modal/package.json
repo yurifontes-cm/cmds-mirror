@@ -42,7 +42,6 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/react-click-outside": "^2.3.0",
-    "@cmds/close-button": "^1.0.0",
     "focus-lock": "0.6.6",
     "prop-types": "^15.7.2",
     "react-focus-lock": "1.17.0"
@@ -53,11 +52,13 @@
     "@cmds/choice": "^2.5.0",
     "@cmds/css-internal": "^5.3.0",
     "@cmds/input": "^11.2.0",
-    "cross-env": "^7.0.2"
+    "cross-env": "^7.0.2",
+    "@cmds/close-button": "^1.0.0"
   },
   "peerDependencies": {
     "@cmds/button": "^11.1.0",
-    "react": "^16.13.1"
+    "react": "^16.13.1",
+    "@cmds/close-button": "^1.0.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
