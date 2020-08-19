@@ -4,7 +4,7 @@ import {Divider} from '@cmds/divider';
 import {HotKeys} from 'react-hotkeys';
 import './OverflowMenuItem.scss';
 
-export interface OverflowMenuItem {
+export interface OverflowMenuItemProps {
     /**
      * Contents of the menu item.
      */
@@ -62,7 +62,7 @@ const OverflowMenuItem = ({
     isLinkNewWindow,
     isDestructiveAction,
     iconSlot,
-}: OverflowMenuItem) => {
+}: OverflowMenuItemProps) => {
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
 
         onClick(event);

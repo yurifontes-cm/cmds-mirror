@@ -1,13 +1,11 @@
 import React, {Component} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
-import {Button} from '@cmds/button';
-import {OverflowIcon} from '@cmds/icon';
 
 class StateContainer extends React.PureComponent<any, any> {
     constructor(props: any) {
         super(props);
         this.state = {
-            isActive: true
+            isActive: true,
         };
     }
 
@@ -29,16 +27,17 @@ const OverflowMenuPreview = () => (
                 {({isActive}: any) => {
                     return (
                         <OverflowMenu id="campaigns" isActive={true}>
-                            <OverflowMenuItem id="1" onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
-                            <OverflowMenuItem id="2" onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
-                            <OverflowMenuItem id="3"
-                                isDestructiveAction={true}
-                                onClick={() => console.log('Delete!')}
-                            >
+                            <OverflowMenuItem id="1" onClick={() => console.log('Duplicate')}>
+                                Duplicate
+                            </OverflowMenuItem>
+                            <OverflowMenuItem id="2" onClick={() => console.log('Run a design and spam test')}>
+                                Run a design and spam test
+                            </OverflowMenuItem>
+                            <OverflowMenuItem id="3" isDestructiveAction={true} onClick={() => console.log('Delete!')}>
                                 Delete
                             </OverflowMenuItem>
                         </OverflowMenu>
-                    )
+                    );
                 }}
             </StateContainer>
         </div>

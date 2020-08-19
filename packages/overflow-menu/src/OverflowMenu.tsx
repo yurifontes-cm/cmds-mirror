@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
 import {domClickOutside} from '@cm-utils/dom-click-outside';
-import {OverflowMenuItem} from './OverflowMenuItem';
+import {OverflowMenuItem, OverflowMenuItemProps} from './OverflowMenuItem';
 import './OverflowMenu.scss';
 import {OverflowIcon} from '@cmds/icon';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
@@ -95,7 +95,7 @@ const getMenuCollisionStyles = (collisions: Collisions) => {
 };
 
 interface Props {
-    children: React.ReactElement<OverflowMenuItem>[] | React.ReactNode;
+    children: React.ReactElement<OverflowMenuItemProps>[] | React.ReactNode;
     id: string;
     isActive?: boolean;
     menuTitle?: string;
