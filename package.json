@@ -45,7 +45,7 @@
     "@cm-utils/react-preview-app": "^3.3.11",
     "@cm-utils/react-toggle-active": "^2.2.0",
     "@cm-utils/use-previous": "^1.0.1",
-    "@cmds/activity-gauge": "^4.2.0",
+    "@cmds/activity-gauge": "^4.2.1",
     "@cmds/banner": "^10.2.1",
     "@cmds/bar-chart": "^4.2.0",
     "@cmds/box": "^4.1.1",
