@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import classNames from 'classnames';
 import {Divider} from '@cmds/divider';
-import {HotKeys} from 'react-hotkeys';
 import './OverflowMenuItem.scss';
 
 export interface OverflowMenuItemProps {
