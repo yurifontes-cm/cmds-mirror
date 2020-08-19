@@ -1,3 +1,6 @@
+#### 1.0.0 (19 Aug 2020)
+* 🚀 First stable release
+
 #### 0.2.4 (13 Aug 2020)
 * Remove: onCloseExclusions, recommendation is to manage this behaviour via the onClose function
 
