@@ -26,7 +26,7 @@
     "takeover",
     "popup"
   ],
-  "cmds:status": "experimental",
+  "cmds:status": "stable",
   "cmds:qahook": "qa-dialog-${id}",
   "category": "overlays",
   "cmds:component": "dialog",
