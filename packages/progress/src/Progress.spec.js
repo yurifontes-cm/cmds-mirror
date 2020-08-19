@@ -1,5 +1,6 @@
 import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
+import {Button} from '@cmds/button';
 import {Progress} from './Progress';
 
 describe('Progress', () => {
@@ -77,5 +78,23 @@ describe('Progress', () => {
         // commented because it couldn't find it, even though it was there
         // expect(container.querySelector('[aria-valuemin="0"]')).toBeTruthy();
         expect(container.querySelector('[role="progressbar"]')).toBeTruthy();
+    });
+
+    it('should render descriptionSlot', () => {
+        const {container} = render(<Progress descriptionSlot="Uploading FILENAME.csv / Uploading subscribers..." />);
+
+        expect(container.querySelector('.cmds-progress__heading')).toBeTruthy();
+    });
+
+    it('should render percentSlot', () => {
+        const {container} = render(<Progress percentSlot="25%" />);
+
+        expect(container.querySelector('.cmds-progress__percent-slot')).toBeTruthy();
+    });
+
+    it('should render actionSlot', () => {
+        const {container} = render(<Progress actionSlot={<Button appearance="link-secondary">Cancel</Button>} />);
+
+        expect(container.querySelector('.cmds-progress__action-slot')).toBeTruthy();
     });
 });
