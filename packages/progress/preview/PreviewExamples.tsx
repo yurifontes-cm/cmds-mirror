@@ -1,21 +1,14 @@
 import React, {Component} from 'react';
+import {Button} from '@cmds/button';
 import {Progress} from '../src';
 
 const ProgressInner = ({children}) => {
-    return (
-        <div style={{margin: '50px auto', width: '50%'}}>
-            {children}
-        </div>
-    )
-}
+    return <div style={{margin: '50px auto', width: '50%'}}>{children}</div>;
+};
 
 const ProgressButton = ({children}) => {
-    return (
-        <div className="c-progress-button">
-            {children}
-        </div>
-    )
-}
+    return <div className="c-progress-button">{children}</div>;
+};
 
 type State = {
     percent: number;
@@ -24,10 +17,10 @@ type State = {
 };
 
 type RenderProps = {
-    percent: number,
-    stepMax: number,
-    stepNow: number,
-    text: string,
+    percent: number;
+    stepMax: number;
+    stepNow: number;
+    text: string;
     updateProgress: (progress: boolean) => void;
 };
 
@@ -43,27 +36,27 @@ class ProgressContainer extends React.PureComponent<Props, State> {
         this.state = {
             percent: 50.1,
             curStep: 3,
-            totalStep: 6
+            totalStep: 6,
         };
     }
 
-    updateStep = progress => {
+    updateStep = (progress) => {
         if (progress) {
             if (this.state.curStep < this.state.totalStep) {
-                this.setState(state => ({curStep: state.curStep + 1}));
+                this.setState((state) => ({curStep: state.curStep + 1}));
             }
         } else if (this.state.curStep > 0) {
-            this.setState(state => ({curStep: state.curStep - 1}));
+            this.setState((state) => ({curStep: state.curStep - 1}));
         }
     };
 
-    updateProgress = progress => {
+    updateProgress = (progress) => {
         if (progress) {
             if (this.state.percent < 100) {
-                this.setState(state => ({percent: state.percent + 16.7}));
+                this.setState((state) => ({percent: state.percent + 16.7}));
             }
         } else if (this.state.percent > 0.5) {
-            this.setState(state => ({percent: state.percent - 16.7}));
+            this.setState((state) => ({percent: state.percent - 16.7}));
         }
 
         this.updateStep(progress);
@@ -79,7 +72,7 @@ class ProgressContainer extends React.PureComponent<Props, State> {
             stepMax: this.state.totalStep,
             stepNow: this.state.curStep,
             text,
-            updateProgress: this.updateProgress
+            updateProgress: this.updateProgress,
         });
     }
 }
@@ -101,13 +94,34 @@ const examples = [
                     </ProgressInner>
                 )}
             </ProgressContainer>
-        )
+        ),
+    },
+    {
+        name: 'All slots',
+        component: () => (
+            <ProgressContainer>
+                {({percent, stepMax, stepNow, text, updateProgress}) => (
+                    <ProgressInner>
+                        <Progress
+                            actionSlot={<Button appearance="link-secondary">Cancel</Button>}
+                            descriptionSlot="Uploading FILENAME.csv / Uploading subscribers..."
+                            percentSlot="25%"
+                            percent={percent}
+                            stepMax={stepMax}
+                            stepNow={stepNow}
+                        />
+                        <ProgressButton>
+                            <button onClick={() => updateProgress(false)}>-5</button>
+                            <button onClick={() => updateProgress(true)}>+5</button>
+                        </ProgressButton>
+                    </ProgressInner>
+                )}
+            </ProgressContainer>
+        ),
     },
     {
         name: 'Yellow color',
-        component: () => (
-            <Progress percent={30} stepMax={10} stepNow={2} color="yellow" />
-        )
+        component: () => <Progress percent={30} stepMax={10} stepNow={2} color="yellow" />,
     },
     {
         name: 'Line top',
@@ -123,8 +137,8 @@ const examples = [
                     </ProgressInner>
                 )}
             </ProgressContainer>
-        )
-    }
+        ),
+    },
 ];
 
 export {examples};
