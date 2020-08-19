@@ -1,6 +1,6 @@
 {
   "name": "@cmds/close-button",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -36,11 +36,11 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
-    "cross-env": "^7.0.2",
-    "@cmds/icon": "^8.2.0"
+    "@cmds/icon": "^8.2.0",
+    "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "react": "^16.13.1",
-    "@cmds/icon": "^8.2.0"
+    "@cmds/icon": "^8.2.0",
+    "react": "^16.13.1"
   }
 }
