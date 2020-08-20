@@ -65,8 +65,8 @@ const controls = [
             },
 
             {
-                name: 'Hide no options',
-                id: 'hideNoOptions',
+                name: 'Show “No options” text',
+                id: 'isNoOptionsTextVisible',
             },
             {
                 name: 'Error state',
@@ -135,7 +135,7 @@ const TypeaheadExamples = () => {
         hasLabel: true,
         isDisabled: false,
         isInvalid: false,
-        hideNoOptions: false,
+        isNoOptionsTextVisible: true,
     });
 
     useEffect(() => {
@@ -257,7 +257,7 @@ const TypeaheadExamples = () => {
                                     isDisabled={exampleState.isDisabled}
                                     errorMessage="Please select an option"
                                     isInvalid={exampleState.isInvalid}
-                                    hideNoOptions={exampleState.hideNoOptions}
+                                    isNoOptionsTextVisible={exampleState.isNoOptionsTextVisible}
                                 />
                             </div>
                         }

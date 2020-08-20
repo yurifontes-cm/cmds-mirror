@@ -26,7 +26,7 @@ export interface TypeaheadProps extends SelectComponentsProps {
     isDisabled?: boolean;
     /** Signals that the component is in an invalid state. */
     isInvalid?: boolean;
-    /** Visually hides the “No options” text in the dropdown. */
+    /** Signals if the “No options” text in the dropdown is visible. */
     isNoOptionsTextVisible?: boolean;
     /** Set text to the input field. */
     inputValue?: string;
