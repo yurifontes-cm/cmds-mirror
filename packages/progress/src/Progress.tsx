@@ -99,7 +99,7 @@ class Progress extends PureComponent<Props> {
 
         return (
             <div {...props} className={classList}>
-                {(children || descriptionSlot) && (
+                {(children || descriptionSlot) && appearance !== 'line-top' && (
                     <div aria-live="polite" className="cmds-progress__heading">
                         {children}
                         {descriptionSlot}
@@ -124,7 +124,7 @@ class Progress extends PureComponent<Props> {
                         />
                     </svg>
                 </div>
-                {(percentSlot || actionSlot) && (
+                {(percentSlot || actionSlot) && appearance !== 'line-top' && (
                     <div className="cmds-progress__details cmds-g-layout-pinned">
                         {percentSlot && <div className="cmds-progress__percent-slot">{percentSlot}</div>}
                         {actionSlot && <div className="cmds-progress__action-slot">{actionSlot}</div>}
