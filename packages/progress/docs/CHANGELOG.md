@@ -1,3 +1,7 @@
+#### 4.3.1 (20 Aug 2020)
+
+-   Change: Do not display `descriptionSlot`, `percentSlot` and `actionSlot` if the `appearance` is `line-top`.
+
 #### 4.3.0 (19 Aug 2020)
 
 -   Add: `percentSlot` for the left side underneath the progress bar and `actionSlot` for the right side underneath the progress bar.

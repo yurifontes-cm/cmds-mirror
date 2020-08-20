@@ -129,7 +129,15 @@ const examples = [
             <ProgressContainer>
                 {({percent, stepMax, stepNow, text, updateProgress}) => (
                     <ProgressInner>
-                        <Progress appearance="line-top" percent={percent} stepMax={stepMax} stepNow={stepNow} />
+                        <Progress
+                            actionSlot={<Button appearance="link-secondary">Cancel</Button>}
+                            descriptionSlot="Uploading FILENAME.csv / Uploading subscribers..."
+                            percentSlot="25%"
+                            appearance="line-top"
+                            percent={percent}
+                            stepMax={stepMax}
+                            stepNow={stepNow}
+                        />
                         <ProgressButton>
                             <button onClick={() => updateProgress(false)}>-5</button>
                             <button onClick={() => updateProgress(true)}>+5</button>

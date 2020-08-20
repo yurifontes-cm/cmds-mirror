@@ -46,6 +46,14 @@ describe('Progress', () => {
         expect(container.querySelector('.cmds-progress--line-top')).toBeTruthy();
     });
 
+    it('should not render the descriptionSlot, percentSlot and actionSlot if the appearance is line-top', () => {
+        const {container} = render(<Progress appearance="line-top" />);
+
+        expect(container.querySelector('.cmds-progress--descriptionSlot')).toBeFalsy();
+        expect(container.querySelector('.cmds-progress--percentSlot')).toBeFalsy();
+        expect(container.querySelector('.cmds-progress--actionSlot')).toBeFalsy();
+    });
+
     it('should not render an appearance we have not preset', () => {
         const {container} = render(<Progress appearance="juicy-fruit" />);
 
