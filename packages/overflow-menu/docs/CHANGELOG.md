@@ -1,4 +1,4 @@
-#### 5.0.2 (19 Aug 2020)
+#### 5.0.3 (19 Aug 2020)
 * Fix: Move Dependencies with CSS into peer dependencies.
 
 #### 5.0.1 (19 Aug 2020)
