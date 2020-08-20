@@ -1,3 +1,6 @@
+#### 5.5.0 (19 Aug 2020)
+* Add: `defaultMenuPosition` to customise which direction the card's action menu opens.
+
 #### 5.4.1 (19 Aug 2020)
 * Fix: Move Dependencies with CSS into peer dependencies.
 

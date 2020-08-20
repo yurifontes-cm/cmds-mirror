@@ -213,6 +213,33 @@ const AdditionalSlotsAlwaysVisibleExample = () => {
 }
 
 
+const CustomOverflowPosition = () => {
+    return (<CardLayout>
+        <Card
+            id="first"
+            isCustomActionsAlwaysVisible={true}
+            title="This is a Box in disguise"
+            subtitle="Last edited 21 Oct 2019"
+            defaultMenuPosition="top-left"
+            actions={genericCardActions(1)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/">
+            Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
+        </Card>
+        <Card
+            id="second"
+            isCustomActionsAlwaysVisible={true}
+            title="Card no supp text"
+            defaultMenuPosition="top-right"
+            subtitle="Last edited 21 Oct 2019"
+            actions={genericCardActions(2)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fsmallworlddoggie.com%2Fwp-content%2Fuploads%2F2014%2F04%2Fdogs1.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/"
+        />
+    </CardLayout>);
+}
+
+
 
 const examples = [
     ...cardExamples,
@@ -235,6 +262,11 @@ const examples = [
         name: 'With favourite',
         category: 'Custom action slot',
         component: AdditionalSlotsWithFavouriteExample,
+    },
+    {
+        name: 'With custom overflow position',
+        category: 'Card',
+        component: CustomOverflowPosition,
     },
     ...cardStatesExamples,
     ...selectableCardExamples,
