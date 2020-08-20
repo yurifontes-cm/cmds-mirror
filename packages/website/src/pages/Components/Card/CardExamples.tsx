@@ -51,6 +51,10 @@ const controls = [
                     return exampleState.hasThumbnail === false;
                 },
             },
+            {
+                name: 'Menu position',
+                id: 'isMenuPositionChanged',
+            },
         ],
     },
 ];
@@ -124,6 +128,7 @@ const CardExamples = () => {
         isFavoriteEnabled: false,
         isLoading: false,
         hasCustomActions: false,
+        isMenuPositionChanged: false,
     });
 
     useEffect(() => {
@@ -144,6 +149,7 @@ const CardExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -226,6 +232,7 @@ const CardExamples = () => {
                                 <Card
                                     id="card-1"
                                     title="Juice"
+                                    defaultMenuPosition={exampleState.isMenuPositionChanged ? "top-right" : undefined}
                                     subtitle={exampleState.hasSubtitle ? `27 Feb 2020` : undefined}
                                     href="https://cmds.campmon.com/"
                                     label="Juice"
@@ -270,7 +277,7 @@ const CardExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['hasThumbnail', 'hasActions', 'hasSubtitle', 'hasCustomActions']}
+                hiddenProps={['isMenuPositionChanged', 'hasThumbnail', 'hasActions', 'hasSubtitle', 'hasCustomActions']}
                 name="Card"
                 exampleState={exampleState}
                 controls={controls}
@@ -313,6 +320,9 @@ const CardExamples = () => {
         },
     ]}`
                         : ''
+                }${
+                   exampleState.isMenuPositionChanged ? `
+    defaultMenuPosition="top-right"` : ''
                 }`}
             />
         </div>
