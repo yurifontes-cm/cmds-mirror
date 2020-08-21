@@ -95,7 +95,7 @@ const Variables = () => {
         }
 
         const valuesMatching = allValues.filter((el) => {
-            const {value, id, aliasIds, keywords} = el;
+            const {value, id, aliasIds, keywords, actualvalue = ''} = el;
 
             const aliasIdAggregate = createContainsString(aliasIds);
 
@@ -105,6 +105,7 @@ const Variables = () => {
 
             return (
                 normalizeString(value).includes(normalizedSearchString) ||
+                normalizeString(actualvalue).includes(normalizedSearchString) ||
                 normalizeString(id).includes(normalizedSearchString) ||
                 (aliasIdAggregate && normalizeString(aliasIdAggregate).includes(normalizedSearchString)) ||
                 (keywords && (keywordAggregate as any).includes(normalizedSearchString))
