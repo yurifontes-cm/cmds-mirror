@@ -7,7 +7,7 @@ export function ScrollToTop() {
     const {pathname} = location;
 
     useEffect(() => {
-        if (location.hash !== '') {
+        if (location.hash === '') {
             window.scrollTo({
                 top: 0,
                 left: 0,
