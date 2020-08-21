@@ -181,17 +181,17 @@ const Variables = () => {
                         {outputLength} {pluralize('variable', outputLength)} found.
                     </div>
                 </StickySearch>
-                <Table>
-                    <thead>
-                        <Th scope="col" width="65%">
-                            Variable
-                        </Th>
-                        <Th scope="col" width="35%">
-                            Value
-                        </Th>
-                    </thead>
-                    <tbody>
-                        {outputValue.length > 0 && (
+                {outputValue.length > 0 && (
+                    <Table>
+                        <thead>
+                            <Th scope="col" width="65%">
+                                Variable
+                            </Th>
+                            <Th scope="col" width="35%">
+                                Value
+                            </Th>
+                        </thead>
+                        <tbody>
                             <React.Fragment>
                                 {outputValue.map(
                                     ({type, description, id, value, actualvalue, aliasIds, displayProperty}) => {
@@ -209,9 +209,9 @@ const Variables = () => {
                                     }
                                 )}
                             </React.Fragment>
-                        )}
-                    </tbody>
-                </Table>
+                        </tbody>
+                    </Table>
+                )}
             </div>
         </div>
     );
