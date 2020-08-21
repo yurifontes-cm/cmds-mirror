@@ -24,7 +24,7 @@ class ContentErrorBoundary extends Component<any, any> {
         if (this.state.hasError) {
             return (
                 <Alert appearance="error">
-                    <p>
+                    {/* <p>
                         Check that an examples file for this component has been both imported and exported in{' '}
                         <strong>Examples/index.js</strong>.
                     </p>
@@ -33,7 +33,7 @@ class ContentErrorBoundary extends Component<any, any> {
                         <strong>package.json</strong> as <code>cmds:childcomponents</code>, and also in{' '}
                         <strong>docs/sources.js</strong>.
                     </p>
-                    <p>Check that you have run yarn in the website / root</p>
+                    <p>Check that you have run yarn in the website / root</p> */}
 
                     <Spacing between="tiny">
                         <p>Logged errors:</p>
