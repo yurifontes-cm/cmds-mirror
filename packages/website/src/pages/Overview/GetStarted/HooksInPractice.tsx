@@ -9,9 +9,6 @@ import {EffectHelp} from './EffectHelp';
 import {ContextHelp} from './ContextHelp';
 
 import {PageHeading} from '../../../components/PageHeading';
-import {Highlight} from '../../../components/Highlight';
-import {Link} from 'react-router-dom';
-import {WalkthroughNavigation} from '../../../components/WalkthroughNavigation';
 
 const HooksInPractice = () => {
     useEffect(() => {
@@ -23,7 +20,7 @@ const HooksInPractice = () => {
                 title="Hooks in Practice"
                 introduction="Hooks, we're using them. Here is a handy guide using the various hooks."
             />
-            <Spacing bottom="large">
+            <Spacing bottom="small">
                 <div className="cmds-docs-typography">
                     <p>
                         React Hooks are tools React provides to help manage state and behaviour in your javascript

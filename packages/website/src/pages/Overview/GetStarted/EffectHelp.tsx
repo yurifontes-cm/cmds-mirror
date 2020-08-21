@@ -1,20 +1,15 @@
-import React, {useEffect, useState} from 'react';
-import {Spacing} from '@cmds/spacing';
+import React from 'react';
 import {CodeSample} from '../../../components/CodeSample';
 
 const EffectHelp = () => {
     return (
-        <React.Fragment>
-            <Spacing bottom="small">
-                <h3>Overview</h3>
-            </Spacing>
+        <div className="cmds-docs-typography">
+            <h3>Overview</h3>
             <p>
                 Effects are actions that should happen after render has occurred. They are "side effects" of a render.
             </p>
             <p>useEffect takes two parameters: a function, and an optional array</p>
-            <Spacing bottom="medium">
-                <CodeSample>{`useEffect(()=> {}, []);`}</CodeSample>
-            </Spacing>
+            <CodeSample>{`useEffect(()=> {}, []);`}</CodeSample>
             <p>The function that we pass the useEffect is the action that occurs after a render.</p>
             <p>
                 However we may not want that action to occur after every render, which is where the second parameter
@@ -30,11 +25,9 @@ const EffectHelp = () => {
                 between subsequent renders it won't call the action again.
             </p>
             <p>If we want something to happen every render, we don't have to pass anything.</p>
-            <Spacing bottom="medium">
-                <CodeSample>{`useEffect(()=> {}, []); // after first render
+            <CodeSample>{`useEffect(()=> {}, []); // after first render
 useEffect(() => {}, [something]); // after first render and when 'something' changes
 useEffect(() => {}); // after every render`}</CodeSample>
-            </Spacing>
             <p>
                 In CM we usually use useEffect to fetch data on load of a component, or as a side effect of state or
                 props changing. The React docs point out this article{' '}
@@ -44,16 +37,13 @@ useEffect(() => {}); // after every render`}</CodeSample>
                 as it walks you through how useEffect is used with useState and useReducer to fetch and store data.
             </p>
 
-            <Spacing bottom="small">
-                <h3>Clean up</h3>
-            </Spacing>
+            <h3>Clean up</h3>
             <p>
                 Potentially you want to clean up something when the component unmounts or before the next effect. You
                 can do this by returning a function from the function that you give the useEffect.
             </p>
 
-            <Spacing bottom="medium">
-                <CodeSample>{`useEffect(() => {
+            <CodeSample>{`useEffect(() => {
     return () => {
         // this will happen when the component unmounts
         console.log('cleanup');
@@ -63,15 +53,13 @@ useEffect(() => {}); // after every render`}</CodeSample>
 useEffect(() => {
     console.log(something);
     return () => {
-        // this will happen before the next effect caused by 'something' changing
+        // this will happen before the next effect
+        // caused by 'something' changing
         console.log('cleanup ' + something);
     };
 }, [something]);`}</CodeSample>
-            </Spacing>
 
-            <Spacing bottom="small">
-                <h3>Further reading</h3>
-            </Spacing>
+            <h3>Further reading</h3>
             <a href="https://reactjs.org/docs/hooks-effect.html">React useEffect docs</a>
             <p>
                 This first section of{' '}
@@ -80,7 +68,7 @@ useEffect(() => {
                 </a>{' '}
                 goes into useEffect optimisations
             </p>
-        </React.Fragment>
+        </div>
     );
 };
 
