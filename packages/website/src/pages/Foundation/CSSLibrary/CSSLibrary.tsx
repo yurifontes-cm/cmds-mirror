@@ -11,24 +11,8 @@ import {CopyButton} from '../../../components/CopyButton';
 import {useLocation} from 'react-router-dom';
 
 const CSSLibrary = ({routeProps}) => {
-    const {match} = routeProps;
-    const {params} = match;
-    const {topic} = params;
-
-    const location = useLocation();
-
     useEffect(() => {
         document.title = 'CMDS Website | CSS Library';
-    }, []);
-
-    useEffect(() => {
-        const activeHeading = location.hash !== '' ? document.querySelector(`${location.hash}`) : undefined;
-
-        if (activeHeading) {
-            setTimeout(() => {
-                activeHeading.scrollIntoView();
-            }, 0);
-        }
     }, []);
 
     return (

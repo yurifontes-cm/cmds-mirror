@@ -131,11 +131,7 @@ function Transitions() {
                     <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
                     <Route exact={true} path="/foundation/layout" render={() => <Layout />} />
                     <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
-                    <Route
-                        exact={true}
-                        path="/foundation/css-library/:topic?"
-                        render={(routeProps) => <CSSLibrary routeProps={routeProps} />}
-                    />
+                    <Route exact={true} path="/foundation/css-library" render={(routeProps) => <CSSLibrary />} />
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
 
                     {/* Writing */}
