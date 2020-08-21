@@ -9,9 +9,26 @@ import {LayoutCardItem} from '../Layout/LayoutCardItem';
 import {Spacing} from '@cmds/spacing';
 import {CopyButton} from '../../../components/CopyButton';
 
-const CSSLibrary = () => {
+const CSSLibrary = ({routeProps}) => {
+    const {match} = routeProps;
+    const {params} = match;
+    const {topic} = params;
+
     useEffect(() => {
         document.title = 'CMDS Website | CSS Library';
+    }, []);
+
+    useEffect(() => {
+        if (topic === undefined) {
+            return;
+            // return;
+        }
+
+        const activeHeading = document.querySelector(`#${topic}`);
+
+        if (activeHeading) {
+            activeHeading.scrollIntoView();
+        }
     }, []);
 
     return (
@@ -21,7 +38,7 @@ const CSSLibrary = () => {
                 introduction="CSS classes for layout, typography, visibility and positioning to help maintain consistency and save time."
             />
             <div className="cmds-docs-typography">
-                <h2>Layout grouping</h2>
+                <h2 id="layout-grouping">Layout grouping</h2>
             </div>
             <Table>
                 <thead>
@@ -108,7 +125,7 @@ const CSSLibrary = () => {
                         </div>
                     </Spacing>
                 </LayoutExample>
-                <h2>Layout center alignment</h2>
+                <h2 id="layout-center-alignment">Layout center alignment</h2>
                 <Table>
                     <thead>
                         <Tr>
@@ -166,7 +183,7 @@ const CSSLibrary = () => {
                         </div>
                     </Spacing>
                 </LayoutExample>
-                <h2>Pinned layout</h2>
+                <h2 id="pinned-layout">Pinned layout</h2>
                 <Table>
                     <thead>
                         <Tr>
@@ -182,8 +199,8 @@ const CSSLibrary = () => {
                                 </CopyButton>
                             </Td>
                             <Td>
-                                Pins children of an element to the edges of the element. If there are more than two children
-                                it will evenly space the child elements horizontally.
+                                Pins children of an element to the edges of the element. If there are more than two
+                                children it will evenly space the child elements horizontally.
                             </Td>
                         </Tr>
                     </tbody>
@@ -207,7 +224,7 @@ const CSSLibrary = () => {
                         </div>
                     </Spacing>
                 </LayoutExample>
-                <h2>Text content utilities</h2>
+                <h2 id="text-content">Text content utilities</h2>
                 <Table>
                     <thead>
                         <Tr>
@@ -279,7 +296,7 @@ const CSSLibrary = () => {
                         </div>
                     </div>
                 </div>
-                <h2>Typography</h2>
+                <h2 id="typography">Typography</h2>
                 <Table>
                     <thead>
                         <Tr>
@@ -425,7 +442,7 @@ const CSSLibrary = () => {
                         </Tr>
                     </tbody>
                 </Table>
-                <h2>Visibility</h2>
+                <h2 id="visibility">Visibility</h2>
                 <Table>
                     <thead>
                         <Tr>
@@ -460,79 +477,79 @@ const CSSLibrary = () => {
                         </Tr>
                     </tbody>
                 </Table>
-                <h2>Positioning</h2>
-            <Table>
-                <thead>
-                    <Tr>
-                        <Th width="35%">Class</Th>
-                        <Th>Description</Th>
-                    </Tr>
-                </thead>
-                <tbody>
-                    <Tr>
-                        <Td>
-                            <CopyButton>
-                                <code>cmds-g-position-top-left</code>
-                            </CopyButton>
-                        </Td>
-                        <Td>Positions a child element in the top left, relative to its parent.</Td>
-                    </Tr>
-                    <Tr>
-                        <Td>
-                            <CopyButton>
-                                <code>cmds-g-position-top-right</code>
-                            </CopyButton>
-                        </Td>
-                        <Td>Positions a child element in the top right, relative to its parent.</Td>
-                    </Tr>
-                    <Tr>
-                        <Td>
-                            <CopyButton>
-                                <code>cmds-g-position-bottom-right</code>
-                            </CopyButton>
-                        </Td>
-                        <Td>Positions a child element in the bottom right, relative to its parent.</Td>
-                    </Tr>
-                    <Tr>
-                        <Td>
-                            <CopyButton>
-                                <code>cmds-g-position-bottom-left</code>
-                            </CopyButton>
-                        </Td>
-                        <Td>Positions a child element in the bottom left, relative to its parent.</Td>
-                    </Tr>
-                    <Tr>
-                        <Td>
-                            <CopyButton>
-                                <code>cmds-g-position-bottom-center</code>
-                            </CopyButton>
-                        </Td>
-                        <Td>Positions a child element in the bottom center, relative to its parent.</Td>
-                    </Tr>
-                    <Tr>
-                        <Td>
-                            <CopyButton>
-                                <code>cmds-g-position-top-center</code>
-                            </CopyButton>
-                        </Td>
-                        <Td>Positions a child element in the top center, relative to its parent.</Td>
-                    </Tr>
-                    <Tr>
-                        <Td>
-                            <CopyButton>
-                                <code>cmds-g-position-center-right</code>
-                            </CopyButton>
-                        </Td>
-                        <Td>Positions a child element in the center right, relative to its parent.</Td>
-                    </Tr>
-                    <Tr>
-                        <Td>
-                            <CopyButton>
-                                <code>cmds-g-position-center-left</code>
-                            </CopyButton>
-                        </Td>
-                        <Td>Positions a child element in the center left, relative to its parent.</Td>
-                    </Tr>
+                <h2 id="positioning">Positioning</h2>
+                <Table>
+                    <thead>
+                        <Tr>
+                            <Th width="35%">Class</Th>
+                            <Th>Description</Th>
+                        </Tr>
+                    </thead>
+                    <tbody>
+                        <Tr>
+                            <Td>
+                                <CopyButton>
+                                    <code>cmds-g-position-top-left</code>
+                                </CopyButton>
+                            </Td>
+                            <Td>Positions a child element in the top left, relative to its parent.</Td>
+                        </Tr>
+                        <Tr>
+                            <Td>
+                                <CopyButton>
+                                    <code>cmds-g-position-top-right</code>
+                                </CopyButton>
+                            </Td>
+                            <Td>Positions a child element in the top right, relative to its parent.</Td>
+                        </Tr>
+                        <Tr>
+                            <Td>
+                                <CopyButton>
+                                    <code>cmds-g-position-bottom-right</code>
+                                </CopyButton>
+                            </Td>
+                            <Td>Positions a child element in the bottom right, relative to its parent.</Td>
+                        </Tr>
+                        <Tr>
+                            <Td>
+                                <CopyButton>
+                                    <code>cmds-g-position-bottom-left</code>
+                                </CopyButton>
+                            </Td>
+                            <Td>Positions a child element in the bottom left, relative to its parent.</Td>
+                        </Tr>
+                        <Tr>
+                            <Td>
+                                <CopyButton>
+                                    <code>cmds-g-position-bottom-center</code>
+                                </CopyButton>
+                            </Td>
+                            <Td>Positions a child element in the bottom center, relative to its parent.</Td>
+                        </Tr>
+                        <Tr>
+                            <Td>
+                                <CopyButton>
+                                    <code>cmds-g-position-top-center</code>
+                                </CopyButton>
+                            </Td>
+                            <Td>Positions a child element in the top center, relative to its parent.</Td>
+                        </Tr>
+                        <Tr>
+                            <Td>
+                                <CopyButton>
+                                    <code>cmds-g-position-center-right</code>
+                                </CopyButton>
+                            </Td>
+                            <Td>Positions a child element in the center right, relative to its parent.</Td>
+                        </Tr>
+                        <Tr>
+                            <Td>
+                                <CopyButton>
+                                    <code>cmds-g-position-center-left</code>
+                                </CopyButton>
+                            </Td>
+                            <Td>Positions a child element in the center left, relative to its parent.</Td>
+                        </Tr>
                     </tbody>
                 </Table>
                 <h3>Positioning example</h3>
@@ -634,7 +651,7 @@ const CSSLibrary = () => {
                         </div>
                     </Spacing>
                 </LayoutExample>
-                <h2>Contained widths</h2>
+                <h2 id="contained-widths">Contained widths</h2>
                 <Table>
                     <thead>
                         <Tr>
