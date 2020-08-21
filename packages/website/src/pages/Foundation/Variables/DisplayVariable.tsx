@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {CopyButton} from '../../../components/CopyButton';
 
 interface DisplayVariable {
     variable: any;
@@ -24,9 +25,9 @@ const DisplayVariable = ({variable, displayProperty, copyCode}: DisplayVariable)
                 <div className="cmds-docs-variables-table-swatch" style={displayPropertyStyle}></div>
             </div>
             <div>
-                <button className="cmds-docs-variables-table-button" onClick={copyCode}>
+                <CopyButton>
                     {variable}
-                </button>
+                </CopyButton>
             </div>
         </div>
     );

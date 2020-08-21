@@ -11,10 +11,6 @@
     width: 1.75rem;
 }
 
-.cmds-docs-variables-table-button {
-    text-align: left;
-}
-
 .cmds-docs-variables-table-description {
     font-size: var(--cmds-docs-font-size-14);
     font-weight: var(--cmds-docs-font-weight-light);
