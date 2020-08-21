@@ -8,7 +8,6 @@ export function ScrollToTop() {
 
     useEffect(() => {
         if (location.hash === '') {
-            console.log('scroll no hash');
             window.scrollTo({
                 top: 0,
                 left: 0,
