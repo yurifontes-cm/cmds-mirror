@@ -8,7 +8,10 @@ import {LayoutPagePrimaryButton} from '../Layout/LayoutPagePrimaryButton';
 import {LayoutCardItem} from '../Layout/LayoutCardItem';
 import {Spacing} from '@cmds/spacing';
 import {CopyButton} from '../../../components/CopyButton';
-import {useLocation} from 'react-router-dom';
+import {LinkIcon} from '../../../components/Icon';
+import {useLocation, Link} from 'react-router-dom';
+
+import {HeadingWithLink} from '../../../components/HeadingLink';
 
 const CSSLibrary = ({routeProps}) => {
     useEffect(() => {
@@ -22,7 +25,7 @@ const CSSLibrary = ({routeProps}) => {
                 introduction="CSS classes for layout, typography, visibility and positioning to help maintain consistency and save time."
             />
             <div className="cmds-docs-typography">
-                <h2 id="layout-grouping">Layout grouping</h2>
+                <HeadingWithLink component={<h2>Layout grouping</h2>} id="layout-grouping" />
             </div>
             <Table>
                 <thead>
@@ -109,7 +112,7 @@ const CSSLibrary = ({routeProps}) => {
                         </div>
                     </Spacing>
                 </LayoutExample>
-                <h2 id="layout-center-alignment">Layout center alignment</h2>
+                <HeadingWithLink component={<h2>Layout center alignment</h2>} id="layout-center-alignment" />
                 <Table>
                     <thead>
                         <Tr>
@@ -167,7 +170,7 @@ const CSSLibrary = ({routeProps}) => {
                         </div>
                     </Spacing>
                 </LayoutExample>
-                <h2 id="pinned-layout">Pinned layout</h2>
+                <HeadingWithLink component={<h2>Pinned layout</h2>} id="pinned-layout" />
                 <Table>
                     <thead>
                         <Tr>
@@ -208,7 +211,7 @@ const CSSLibrary = ({routeProps}) => {
                         </div>
                     </Spacing>
                 </LayoutExample>
-                <h2 id="text-content">Text content utilities</h2>
+                <HeadingWithLink component={<h2>Text content utilities</h2>} id="text-content" />
                 <Table>
                     <thead>
                         <Tr>
@@ -280,7 +283,7 @@ const CSSLibrary = ({routeProps}) => {
                         </div>
                     </div>
                 </div>
-                <h2 id="typography">Typography</h2>
+                <HeadingWithLink component={<h2>Typography</h2>} id="typography" />
                 <Table>
                     <thead>
                         <Tr>
@@ -426,7 +429,7 @@ const CSSLibrary = ({routeProps}) => {
                         </Tr>
                     </tbody>
                 </Table>
-                <h2 id="visibility">Visibility</h2>
+                <HeadingWithLink component={<h2>Visibility</h2>} id="visibility" />
                 <Table>
                     <thead>
                         <Tr>
@@ -461,7 +464,7 @@ const CSSLibrary = ({routeProps}) => {
                         </Tr>
                     </tbody>
                 </Table>
-                <h2 id="positioning">Positioning</h2>
+                <HeadingWithLink component={<h2>Positioning</h2>} id="positioning" />
                 <Table>
                     <thead>
                         <Tr>
@@ -635,7 +638,7 @@ const CSSLibrary = ({routeProps}) => {
                         </div>
                     </Spacing>
                 </LayoutExample>
-                <h2 id="contained-widths">Contained widths</h2>
+                <HeadingWithLink component={<h2>Contained widths</h2>} id="contained-widths" />
                 <Table>
                     <thead>
                         <Tr>

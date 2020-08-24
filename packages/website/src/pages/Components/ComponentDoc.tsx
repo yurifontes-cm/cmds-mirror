@@ -10,6 +10,7 @@ import {docsVariablesByName} from '../../data/docsVariablesByName';
 import {TechnicalSpecifications} from './TechnicalSpecifications';
 import {ExamplesPanel} from './ExamplesPanel';
 import {DesignSpecs} from './DesignSpecs';
+import {useLocation} from 'react-router-dom';
 
 interface ComponentDoc {
     name: any;
@@ -48,8 +49,12 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
         2: 'design',
     };
 
+    const location = useLocation();
+
     useEffect(() => {
-        if (topic === undefined) {
+        const {pathname} = location;
+
+        if (topic === undefined && location.hash === '') {
             setActiveTab('examples');
             return;
         }
@@ -60,7 +65,7 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
 
         const targetId = document.querySelector(`#tab-name-${topic}`);
 
-        if (targetId) {
+        if (targetId && location.hash === '') {
             window.setTimeout(() => {
                 targetId.scrollIntoView({
                     behavior: 'smooth',
@@ -70,6 +75,20 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
             }, 0);
         }
     }, []);
+
+    useEffect(() => {
+        if (location.hash !== '') {
+            const selection = location.hash.includes('?') ? location.hash.split('?')[0] : location.hash;
+            const activeHeading = location.hash !== '' ? document.querySelector(`${selection}`) : undefined;
+
+            if (activeHeading) {
+                // i don't actually know why its 300ms, but if i make it any shorter, it does not work
+                setTimeout(() => {
+                    activeHeading.scrollIntoView();
+                }, 300);
+            }
+        }
+    }, [currentTab]);
 
     return (
         <div>

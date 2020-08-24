@@ -16,7 +16,8 @@ export function ScrollToTop() {
         }
 
         if (location.hash !== '') {
-            const activeHeading = location.hash !== '' ? document.querySelector(`${location.hash}`) : undefined;
+            const selection = location.hash.includes('?') ? location.hash.split('?')[0] : location.hash;
+            const activeHeading = location.hash !== '' ? document.querySelector(`${selection}`) : undefined;
 
             if (activeHeading) {
                 // i don't actually know why its 300ms, but if i make it any shorter, it does not work
