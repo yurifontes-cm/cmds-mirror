@@ -235,3 +235,40 @@
 .cmds-tooltip__box p:not(:last-child) {
     margin-bottom: rem($cmds-g-spacing);
 }
+
+/**
+ * Infotip type.
+ */
+
+$cmds-choice-styled-checked-background-color: $cmds-g-color-blue-400;
+.cmds-tooltip.cmds-tooltip--infotip {
+    .cmds-tooltip__inner {
+        opacity: 0;
+    }
+
+    .cmds-tooltip__box {
+        background-color: $cmds-tooltip-type-infotip-background-color;
+        border: none;
+        box-shadow: none;
+        color: $cmds-tooltip-type-infotip-text-color;
+        padding-bottom: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
+        padding-top: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
+        text-align: center;
+    }
+
+    .cmds-tooltip__arrow::before,
+    .cmds-tooltip__arrow::after {
+        background-color: $cmds-tooltip-type-infotip-arrow-color;
+        border: none;
+        box-shadow: none;
+    }
+
+    .cmds-tooltip__trigger:hover + .cmds-tooltip__inner {
+        animation: cmds-slightfade $cmds-g-transition-slow forwards;
+        animation-delay: 0.4s;
+    }
+
+    .cmds-tooltip__trigger:focus + .cmds-tooltip__inner {
+        opacity: 1;
+    }
+}
