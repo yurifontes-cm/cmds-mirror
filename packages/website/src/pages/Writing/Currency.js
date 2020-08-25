@@ -4,6 +4,7 @@ import {UsagePanel} from '../../components/UsagePanel';
 import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
 import {Table, Tr, Th, Td} from '../../components/Table';
+import {HeadingWithLink} from '../../components/HeadingLink';
 import creditsPrice from './credits-price.png';
 
 const Currency = () => {
@@ -33,7 +34,7 @@ const Currency = () => {
                 </CalloutPanel>
             </div>
             <div className="cmds-docs-typography">
-                <h2>Currency formatting</h2>
+                <HeadingWithLink component={<h2>Currency formatting</h2>} id="formatting" />
                 <p>We reference the work Microsoft has done in Windows for formatting currencies.</p>
                 <p>
                     Below is a table of the countries that use the currencies we currently support, and how to format
@@ -259,7 +260,7 @@ const Currency = () => {
                 </UsagePanel>
             </div>
             <div className="cmds-docs-typography">
-                <h2>Multiple currencies on one page</h2>
+                <HeadingWithLink component={<h2>Multiple currencies on one page</h2>} id="multiple-currencies" />
                 <p>
                     When including multiple currencies on the one page, start with the currency code, followed by a
                     non-breaking space, then the numerical amount with no currency symbol.

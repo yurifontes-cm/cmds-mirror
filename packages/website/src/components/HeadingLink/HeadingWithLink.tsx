@@ -15,7 +15,7 @@ const HeadingWithLink = ({component, id}: HeadingLinkProps) => {
         {
             ...componentProps,
             id,
-            className: `cmds-docs-linked-heading ${componentProps.className}`
+            className: `cmds-docs-linked-heading${componentProps.className ? ' ' + componentProps.className : ''}`
         },
         <React.Fragment>
             <Link className="cmds-docs-action-button cmds-docs-linked-heading-icon" to={`#${id}`}>

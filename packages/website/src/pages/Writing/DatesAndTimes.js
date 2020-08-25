@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {PageHeading} from '../../components/PageHeading';
 import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
+import {HeadingWithLink} from '../../components/HeadingLink';
 
 const DatesAndTimes = () => {
     useEffect(() => {
@@ -48,7 +49,9 @@ const DatesAndTimes = () => {
                     <li>About two weeks ago</li>
                     <li>Last month</li>
                 </ul>
-                <h2>Time zones</h2>
+            </div>
+            <div className="cmds-docs-typography">
+                <HeadingWithLink component={<h2>Time zones</h2>} id="time-zones" />
                 <p>
                     For time zones, use UTC. Make sure to respect daylight saving shifts. Formatting may change
                     depending on dropdown requirements. Standard formats are:
