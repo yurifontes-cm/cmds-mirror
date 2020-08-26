@@ -463,3 +463,17 @@ describe('Tooltip Popover', () => {
         expect(container.querySelector('.cmds-tooltip-popover__arrow')).toHaveStyle(`bottom: calc(50% - -4px)`);
     });
 });
+
+describe('Tooltip Infotip', () => {
+    it('should output correct appearance', () => {
+        const {container} = render(
+            <Tooltip id="test-1-tip"
+                type="infotip"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--infotip').length).toEqual(1);
+    });
+});

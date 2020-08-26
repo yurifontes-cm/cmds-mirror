@@ -52,6 +52,7 @@ const generateTooltipVisibilityStyle = ({isCssControlled, isActive, offset, posi
         if (isActive) {
             return {
                 display: 'block',
+                opacity: 1,
             }
         }
         if (!isActive && !isCssControlled) {
@@ -134,6 +135,10 @@ interface Props {
      * Trigger for the tooltip. Must be used with `tooltipSlot`.
      */
     tooltipTriggerSlot: React.ReactNode | React.ReactNode[];
+    /**
+     * Specifies the type of Tooltip.
+     */
+    type: 'tooltip' | 'infotip';
 }
 
 class Tooltip extends PureComponent<Props> {
@@ -141,6 +146,7 @@ class Tooltip extends PureComponent<Props> {
         isCssControlled: true,
         isInline: true,
         position: 'bottom-center',
+        type: 'tooltip',
     };
 
     convertPxToRem = (pxVal: number): string => {
@@ -156,6 +162,7 @@ class Tooltip extends PureComponent<Props> {
             offset,
             offsetArrow,
             position,
+            type,
             width,
             qaOverride,
             tooltipSlot,
@@ -164,6 +171,7 @@ class Tooltip extends PureComponent<Props> {
 
         const classList = classNames({
             'cmds-tooltip': true,
+            [`cmds-tooltip--${type}`]: type,
             [`cmds-tooltip--${position}`]: position,
             'cmds-tooltip--block': !isInline,
             [`qa-tooltip-${id}`]: id && !qaOverride,

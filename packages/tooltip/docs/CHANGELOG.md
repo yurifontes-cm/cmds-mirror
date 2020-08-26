@@ -1,3 +1,6 @@
+#### 5.1.0 (26 Aug 2020)
+* Add: New `type` prop with `tooltip` (default) and `infotip` options.
+
 #### 5.0.1 (19 Aug 2020)
 * Fix: Move Dependencies with CSS into peer dependencies.
 
