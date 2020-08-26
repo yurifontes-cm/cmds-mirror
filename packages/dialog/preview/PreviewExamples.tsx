@@ -369,7 +369,7 @@ const RecipientsCalc = () => {
             <Spacing top="large" below="large">
                 <Button id="scroll-body-dialog-button" onClick={() => setDialogActive(true)} appearance="secondary">Open dialog to allow scrollable page</Button>
             </Spacing>
-        
+        {isDialogActive ?
         <Dialog
             autoFocusLock={false}
             ariaLabel="How are the total recipients calculated?"
@@ -388,7 +388,7 @@ const RecipientsCalc = () => {
             width="800px"
             contentSlot={
                 <div>
-                    <div style={{height: '300vh'}}>
+                    <div style={{height: '1000px'}}>
                         Gonna make a scrollbar
                     </div>
                     
@@ -407,7 +407,7 @@ const RecipientsCalc = () => {
                         </div>
                     </Spacing>
                 </div>
-            }></Dialog></div>
+            }></Dialog> : null}</div>
     )
 }
 

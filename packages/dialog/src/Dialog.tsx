@@ -161,12 +161,6 @@ class Dialog extends PureComponent<DialogProps> {
         }
     };
 
-    handleClickOutside = (event: MouseEvent) => {
-        const {onClose} = this.props;
-
-        onClose();
-    };
-
     render() {
         const {
             actionSlot,
@@ -227,13 +221,16 @@ class Dialog extends PureComponent<DialogProps> {
                             {...props}
                             aria-label={ariaLabel}
                             aria-modal="true"
+                            id={`dialog-wrapper-${id}`}
                             className="cmds-dialog__inner-wrapper"
                             role="dialog"
                             style={dialogStyle}
                         >
                             <ReactClickOutside
                                 id={`dialog-${id}`}
-                                callback={isDismissibleOutside ? onClose : () => {}}
+                                excludeIds={[`dialog-wrapper-${id}`]}
+                                callback={isDismissibleOutside ? onClose : () => {
+                                }}
                             >
                                 <div className="cmds-dialog__inner">
                                     {headingSlot && (
