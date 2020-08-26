@@ -152,7 +152,7 @@
     "@cm-tools/package-audit": "^1.0.0",
     "@cm-tools/scaffold": "^1.1.0",
     "@cmds/spinner": "^5.1.0",
-    "@cmds/tooltip": "^5.0.1",
+    "@cmds/tooltip": "^5.1.0",
     "@types/classnames": "^2.2.10",
     "@types/gsap": "^1.20.2",
     "@types/jest": "^25.1.3",

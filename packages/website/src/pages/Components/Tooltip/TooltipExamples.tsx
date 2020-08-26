@@ -15,6 +15,27 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Tooltip (default)',
+                id: 'tooltip',
+                // disableRule: (exampleState: any) => {
+                //     return exampleState.isTooltipOnly === true;
+                // },
+            },
+            {
+                name: 'Infotip',
+                id: 'infotip',
+                // disableRule: (exampleState: any) => {
+                //     return exampleState.isTooltipOnly === true;
+                // },
+            },
+        ],
+    },
+    {
         name: 'Tooltip position',
         id: 'position',
         type: 'union',
@@ -127,6 +148,13 @@ const conditionalProperties: ConditionalProperty[] = [
             cssControlled: false,
         },
     },
+    {
+        prop: 'type',
+        value: 'tooltip',
+        override: {
+            type: null,
+        },
+    },
 ];
 
 /**
@@ -138,6 +166,7 @@ const TooltipExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         position: 'bottom-right',
         trigger: 'inline',
+        type: 'tooltip',
     });
 
     useEffect(() => {
@@ -198,25 +227,45 @@ const TooltipExamples = () => {
                                             </div>
                                         </TooltipPopover>
                                     ) : (
-                                        <React.Fragment>
-                                            {exampleState.trigger === 'inline' && `If you want to `}
-                                            <Tooltip
-                                                id="example-tooltip"
-                                                tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>add a tooltip</strong> : <InfoIcon size="16" />}
-                                                tooltipSlot={
-                                                    <div>
-                                                        We’ll analyse your subject based on length and words used. We’ll
-                                                        then suggest if you should review it or if it’s good to go.
-                                                    </div>
-                                                }
-                                                {...{
-                                                    position: exampleState.position,
-                                                    cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
-                                                    isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
-                                                }}
-                                            />
-                                            {exampleState.trigger === 'inline' && ` to your page`}
-                                        </React.Fragment>
+                                        exampleState.type === 'tooltip' ? (
+                                            <React.Fragment>
+                                                {exampleState.trigger === 'inline' && `If you want to `}
+                                                <Tooltip
+                                                    id="example-tooltip"
+                                                    tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>add a tooltip</strong> : <InfoIcon size="16" />}
+                                                    tooltipSlot={
+                                                        <div>
+                                                            We’ll analyse your subject based on length and words used. We’ll
+                                                            then suggest if you should review it or if it’s good to go.
+                                                        </div>
+                                                    }
+                                                    {...{
+                                                        position: exampleState.position,
+                                                        cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                        isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                    }}
+                                                />
+                                                {exampleState.trigger === 'inline' && ` to your page`}
+                                            </React.Fragment>
+                                        ) : (
+                                            <React.Fragment>
+                                                <Tooltip
+                                                    type="infotip"
+                                                    id="example-tooltip"
+                                                    tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>Coffee cup list</strong> : <InfoIcon size="16" />}
+                                                    tooltipSlot={
+                                                        <div>
+                                                            You can select to exclude this segment in the Exclude step
+                                                        </div>
+                                                    }
+                                                    {...{
+                                                        position: exampleState.position,
+                                                        cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                        isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                    }}
+                                                />
+                                            </React.Fragment>
+                                        )
                                     )}
                                 </Spacing>
                             </Spacing>
@@ -240,7 +289,7 @@ const TooltipExamples = () => {
                 mappedOptions={mappedOptions}
                 alwaysRenderProps={`\n\t${
                     !exampleState.isTooltipOnly && exampleState.trigger === 'inline'
-                        ? `tooltipTriggerSlot={<strong>add a tooltip</strong>}`
+                        ? `tooltipTriggerSlot={<strong>${exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'}</strong>}`
                         : ''
                 }${
                     !exampleState.isTooltipOnly && exampleState.trigger === 'icon' ? `tooltipTriggerSlot={<InfoIcon size="16" />}` : ''
