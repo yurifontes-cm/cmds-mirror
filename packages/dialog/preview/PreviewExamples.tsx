@@ -361,6 +361,56 @@ const ScrollBodyContent = () => {
     );
 }
 
+const RecipientsCalc = () => {
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    return (
+        <div>
+            <Spacing top="large" below="large">
+                <Button id="scroll-body-dialog-button" onClick={() => setDialogActive(true)} appearance="secondary">Open dialog to allow scrollable page</Button>
+            </Spacing>
+        
+        <Dialog
+            autoFocusLock={false}
+            ariaLabel="How are the total recipients calculated?"
+            headingSlot={
+                <h1 className="cmds-font-size--large cmds-font-weight--medium">
+                    How are the total recipients calculated?
+                </h1>
+            }
+            isDismissibleOutside={true}
+            onClose={() => {
+                console.log('on close fired');
+                // onClose();
+                setDialogActive(false);
+            }}
+            id="recipient-calculation-modal"
+            width="800px"
+            contentSlot={
+                <div>
+                    <div style={{height: '300vh'}}>
+                        Gonna make a scrollbar
+                    </div>
+                    
+                    <Spacing bottom="small" left="medium" right="medium" top="medium">
+                        <div className="c-recipient-calculation-total-wrapper">
+                            <Spacing bottom="small" top="small">
+                                <div className="c-recipient-calculation-total">
+                                    <div>
+                                        <p className="cmds-font-size--large">Total unique recipients</p>
+                                    </div>
+                                    <p className="cmds-font-size--large c-recipient-calculation-total-value">
+                                       1000000
+                                    </p>
+                                </div>
+                            </Spacing>
+                        </div>
+                    </Spacing>
+                </div>
+            }></Dialog></div>
+    )
+}
+
 const variants = [
     {
         name: 'Default',
@@ -381,6 +431,12 @@ const variants = [
         name: 'Default',
         category: 'Page scrollable',
         component: ScrollBodyContent,
+    },
+
+    {
+        name: 'Default',
+        category: 'Scrollbar',
+        component: RecipientsCalc,
     },
 ];
 
