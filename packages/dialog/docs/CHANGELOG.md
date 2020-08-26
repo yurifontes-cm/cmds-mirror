@@ -1,8 +1,11 @@
+#### 1.0.1 (26 Aug 2020)
+* Fix: issue where click outside triggered inside.
+
 #### 1.0.0 (19 Aug 2020)
-* 🚀 First stable release
+* 🚀 First stable release.
 
 #### 0.2.4 (13 Aug 2020)
-* Remove: onCloseExclusions, recommendation is to manage this behaviour via the onClose function
+* Remove: onCloseExclusions, recommendation is to manage this behaviour via the onClose function.
 
 #### 0.2.3 (7 Aug 2020)
 * Fix: Linting errors.
@@ -14,7 +17,7 @@
 * Fix: onCloseExclusions are lower cased so that even if they're passed in as a non lower cased string, it will compare with a lower cased version of `document.activeElement.tagName` as expected.
 
 #### 0.1.0 (8 Jul 2020)
-* Add: CSS Custom properties
+* Add: CSS Custom properties.
 
 #### 0.0.4 (3 Jul 2020)
 * Fix: Update package.json component category.
@@ -27,4 +30,4 @@
 * Fix: Make `footerSlot` optional.
 
 #### 0.0.1 (3 Jul 2020)
-* 🧪 Experimental release
+* 🧪 Experimental release.
