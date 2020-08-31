@@ -40,6 +40,9 @@ const GetStarted = () => {
                                 <li>
                                     <Link to="/overview/create-monolith-app">Create a monolith app</Link>
                                 </li>,
+                                <li>
+                                    <Link to="/overview/hooks-in-practice">Hooks in practice</Link>
+                                </li>,
                             ]}
                         />
                     </Spacing>

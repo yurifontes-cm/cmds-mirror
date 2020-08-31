@@ -9,6 +9,7 @@ import {EffectHelp} from './EffectHelp';
 import {ContextHelp} from './ContextHelp';
 
 import {PageHeading} from '../../../components/PageHeading';
+import {WalkthroughNavigation} from '../../../components/WalkthroughNavigation';
 
 const HooksInPractice = () => {
     useEffect(() => {
@@ -49,17 +50,14 @@ const HooksInPractice = () => {
                 <Tab id="tab-4" title="useContext">
                     <ContextHelp />
                 </Tab>
-                {/*
-                <Tab id="tab-5" title="useRef">
-                    <p>Work in Progress</p>
-                </Tab>
-                <Tab id="tab-6" title="useMemo">
-                    <p>Work in Progress</p>
-                </Tab>
-                <Tab id="tab-7" title="Other Gotchas">
-                    <p>Work in Progress</p>
-                </Tab> */}
             </Tabs>
+
+            <WalkthroughNavigation
+                fromTitle="Create monolith app"
+                from="/overview/create-monolith-app"
+                toTitle="Get started"
+                to="/overview/getstarted"
+            />
         </div>
     );
 };
