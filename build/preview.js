@@ -204,7 +204,13 @@ const baseConfiguration = {
         extensions: ['.js', '.jsx', '.css', '.ts', '.tsx', '.mjs'],
     },
     module: {
-        rules: [javascriptRule, cssRule],
+        rules: [{
+                    test: /\.(ttf|eot|woff|woff2|svg|png|jpg|gif|ico)(\?v=[0-9]\.[0-9]\.[0-9])?$/,
+                    loader: 'file-loader',
+                    options: {
+                        name: 'fonts/[name].[ext]',
+                    },
+                }, javascriptRule, cssRule],
     },
 };
 
@@ -226,7 +232,13 @@ module.exports = function(env = 'dev') {
         entry: ['@cm-utils/polyfills', 'react-hot-loader/patch', './index.js'],
         mode: 'development',
         module: {
-            rules: [cssRule, javascriptRule],
+            rules: [{
+                    test: /\.(ttf|eot|woff|woff2|svg|png|jpg|gif|ico)(\?v=[0-9]\.[0-9]\.[0-9])?$/,
+                    loader: 'file-loader',
+                    options: {
+                        name: 'fonts/[name].[ext]',
+                    },
+                }, cssRule, javascriptRule,],
         },
         output: {
             chunkFilename: '[name].bundle.js',
