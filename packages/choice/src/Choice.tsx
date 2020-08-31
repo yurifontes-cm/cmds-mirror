@@ -175,7 +175,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             {heading && label &&
                                 <p
                                     className={classNames({
-                                        'cmds-g-visuallyhidden': label && hideLabel,
+                                        'cmds-g-visuallyhidden': hideLabel,
                                         'cmds-choice-description': true,
                                     })}
                                 >
