@@ -164,8 +164,24 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                                 [`qa-${qaOverride}`]: qaOverride,
                             })}
                             htmlFor={id}>
-                            <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
-                            {heading && label && <p className="cmds-choice-description">{label}</p>}
+                            <h2
+                                className={classNames({
+                                    'cmds-g-visuallyhidden': label && !heading && hideLabel,
+                                    'cmds-choice-heading': true,
+                                })}
+                            >
+                                {heading ? heading : label}
+                            </h2>
+                            {heading && label &&
+                                <p
+                                    className={classNames({
+                                        'cmds-g-visuallyhidden': label && hideLabel,
+                                        'cmds-choice-description': true,
+                                    })}
+                                >
+                                    {label}
+                                </p>
+                            }
                         </label>
                         <span className="cmds-choice-icon">
                             <CheckIcon size="16" />

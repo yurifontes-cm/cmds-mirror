@@ -166,6 +166,66 @@ describe('Choice', () => {
         expect(container.querySelector('.cmds-choice-label').textContent).toContain('This is a label');
     });
 
+    it('should visually hide the label in all appearances', () => {
+        const {container} = render(
+            <form>
+                <Choice
+                    id="songs_1"
+                    label="Island in the Sun 🌴"
+                    hideLabel={true} // cmds-choice-label visually hidden
+                    name="songs"
+                    type="checkbox"
+                />
+                <Choice
+                    appearance="list"
+                    id="songs_2"
+                    label="Island in the Sun 🌴"
+                    hideLabel={true} // cmds-choice-label visually hidden
+                    name="songs"
+                    type="checkbox"
+                />
+                <Choice
+                    appearance="panel"
+                    id="songs_3"
+                    label="Island in the Sun 🌴"
+                    hideLabel={true} // cmds-choice-heading visually hidden
+                    name="songs"
+                    type="checkbox"
+                />
+                <Choice
+                    appearance="compact-panel"
+                    id="songs_4"
+                    label="Island in the Sun 🌴"
+                    hideLabel={true} // cmds-choice-heading visually hidden
+                    name="songs"
+                    type="checkbox"
+                />
+                <Choice
+                    appearance="panel"
+                    id="songs_5"
+                    heading="Weezer"
+                    label="Island in the Sun 🌴"
+                    hideLabel={true} // cmds-choice-description visually hidden
+                    name="songs"
+                    type="checkbox"
+                />
+                <Choice
+                    appearance="compact-panel"
+                    id="songs_6"
+                    heading="Weezer"
+                    label="Island in the Sun 🌴"
+                    hideLabel={true} // cmds-choice-description visually hidden
+                    name="songs"
+                    type="checkbox"
+                />
+            </form>
+        );
+
+        expect(container.querySelectorAll('.cmds-choice-label.cmds-g-visuallyhidden').length).toEqual(2);
+        expect(container.querySelectorAll('.cmds-choice-heading.cmds-g-visuallyhidden').length).toEqual(2);
+        expect(container.querySelectorAll('.cmds-choice-description.cmds-g-visuallyhidden').length).toEqual(2);
+    });
+
     it('should render the styled radio', () => {
         const {container} = render(<Choice id="choice" label="This is a label" type="radio" />);
 
