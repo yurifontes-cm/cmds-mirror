@@ -1,6 +1,6 @@
 {
   "name": "@cmds/choice",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -50,8 +50,8 @@
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
     "@cmds/theme-switcher": "^0.1.1",
-    "cross-env": "^7.0.2",
-    "@testing-library/react": "^10.4.4"
+    "@testing-library/react": "^10.4.4",
+    "cross-env": "^7.0.2"
   },
   "peerDependencies": {
     "react": "^16.13.1"
