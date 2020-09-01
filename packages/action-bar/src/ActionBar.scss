@@ -1,9 +1,45 @@
 @import '@cmds/css-internal/index.scss';
+@import '@cmds/button/dist/component.css';
+@import '@cmds/choice/dist/component.css';
+@import '@cmds/close-button/dist/component.css';
+@import '@cmds/dialog/dist/component.css';
+@import '@cmds/inline-dialog/dist/component.css';
+@import '@cmds/spacing/dist/component.css';
 
 /**
  *  ActionBar
  */
 
-.c-action-bar {
-    background-color: #fff;
+.cmds-action-bar {
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-border-primary-light;
+    box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+}
+
+.cmds-action-bar__description {
+    padding: rem($cmds-g-space-small) rem($cmds-g-space-regular);
+}
+
+.cmds-action-bar__button {
+    margin: 0;
+    outline: 0;
+    padding: rem($cmds-g-space-small) rem($cmds-g-space-regular);
+    transition: background-color $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+
+    &:hover {
+        background-color: $cmds-g-color-grey-50;
+    }
+}
+
+/**
+ * Override CMDS
+ */
+
+.cmds-action-bar .cmds-inline-dialog {
+    margin-left: 0;
+}
+
+// Removes the extra margin added to the button when the dialog is open.
+.cmds-action-bar__button ~ div[data-focus-lock-disabled] {
+    margin-left: 0;
 }
