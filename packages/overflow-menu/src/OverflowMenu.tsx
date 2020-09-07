@@ -459,7 +459,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                     [`qa-button-${triggerId}`]: true,
                     'is-active': isActive,
                 },
-                'cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only'
+                'cmds-overflow-menu__trigger js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only'
             ),
             id: triggerId,
         };
