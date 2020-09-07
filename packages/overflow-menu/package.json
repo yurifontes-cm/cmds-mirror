@@ -1,6 +1,6 @@
 {
   "name": "@cmds/overflow-menu",
-  "version": "5.0.3",
+  "version": "5.0.4",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
