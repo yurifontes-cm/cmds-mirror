@@ -87,7 +87,7 @@ const OverflowMenuItem = ({
         return (
             <li className={classList} role="none">
                     <Tag
-                        className={`cmds-overflow-menu__item-inner qa-${parentId}-item-${id}`}
+                        className={`cmds-overflow-menu__item-inner js-overflow-menu-item qa-${parentId}-item-${id}`}
                         href={isValidLink ? href : undefined}
                         target={(isValidLink && isLinkNewWindow) ? '_blank' : '_self'}
                         onClick={handleClick}

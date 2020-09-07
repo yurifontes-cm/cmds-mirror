@@ -15,7 +15,6 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('.qa-overflow-menu')).toBeTruthy();
 
         expect(container.querySelector('.qa-overflow-menu-testymctest')).toBeTruthy();
-
     });
 
     it('should render a qa hook on the child item with its id', () => {
@@ -29,22 +28,25 @@ describe('OverflowMenu', () => {
     });
 
 
-    it('should toggle the menu on/off when clicking trigger', () => {
+    it('should toggle the menu on/off when clicking trigger and render js classes as expected', () => {
         const {container} = render(
             <OverflowMenu id="hamburger">
                 <OverflowMenuItem>Do Stuff</OverflowMenuItem>
             </OverflowMenu>
         );
 
+        expect(container.querySelector('.js-overflow-menu-trigger')).toBeTruthy();
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
 
         // Menu opened
         fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        expect(container.querySelector('.js-overflow-menu-item')).toBeTruthy();
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeTruthy();
 
         // Menu closed when clicking trigger
         fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
+        expect(container.querySelector('.js-overflow-menu-item')).toBeFalsy();
     });
 
     it('should toggle the menu on/off when clicking one of the menu items', () => {
@@ -99,7 +101,7 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('button.cmds-overflow-menu__item-inner')).toBeTruthy();
     });
 
-    it('should register event listener when triger triggered for click outside', () => {
+    it('should register event listener when trigger triggered for click outside', () => {
         const {container} = render(
             <div>
                 <div id="outside" />

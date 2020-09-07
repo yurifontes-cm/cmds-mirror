@@ -1,3 +1,7 @@
+#### 5.0.4 (07 Sep 2020)
+* Add: `js-overflow-menu-trigger` to make it easier to tell when the overflow menu trigger element is active
+* Add: `js-overflow-menu-item` to make it easier to tell when the overflow menu item element is active
+
 #### 5.0.3 (19 Aug 2020)
 * Fix: Move Dependencies with CSS into peer dependencies.
 
