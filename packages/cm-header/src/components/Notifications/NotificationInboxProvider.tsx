@@ -6,6 +6,7 @@ import {
     hasNoNotifications,
     fetchNotificationData,
     NOTIFICATION_API_URL,
+    fetchNotificationsFeature,
 } from '../../CmHeaderUtils';
 import {NotificationInboxActions, NotificationInboxAction} from '../../CmHeader.types';
 
@@ -38,6 +39,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
 
         this.state = {
             notifications: [],
+            useAccountManagementApiForNotifications: false,
         };
     }
 
@@ -50,11 +52,18 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
     }
 
     fetchNotifications = () => {
+        let useAccountManagementApi = false;
+
         if (hasNoNotifications()) {
             return;
         }
 
-        fetchNotificationData().then((notifications) => {
+        fetchNotificationsFeature().then((useAccountManagementApi: boolean) => {
+            useAccountManagementApi = useAccountManagementApi;
+            this.setState({useAccountManagementApiForNotifications: useAccountManagementApi});
+        });
+
+        fetchNotificationData(useAccountManagementApi).then((notifications) => {
             this.setState({notifications});
         });
     };
@@ -83,7 +92,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
 
     // eslint-disable-next-line max-statements
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
-        const {notifications} = this.state;
+        const {notifications, useAccountManagementApiForNotifications} = this.state;
 
         const messageBody: NotificationMessageBody = {
             [action]: true,
@@ -136,7 +145,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
             }
         }
 
-        sendNotificationApiRequest(NOTIFICATION_API_URL, messageBody, action);
+        sendNotificationApiRequest(useAccountManagementApiForNotifications, messageBody, action);
     };
 
     render() {

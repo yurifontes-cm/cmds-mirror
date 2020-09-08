@@ -13,7 +13,7 @@ import {
     hasNoNotifications,
     fetchNotificationData,
     sendNotificationApiRequest,
-    NOTIFICATION_API_URL,
+    fetchNotificationsFeature,
 } from './CmHeaderUtils';
 
 type Client = {
@@ -94,6 +94,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
         this.state = {
             isLoadingClients: true,
             isLoadingNavigation: true,
+            useAccountManagementApiForNotifications: false,
             notifications: [],
         };
 
@@ -284,11 +285,18 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     };
 
     fetchNotifications = () => {
+        let useAccountManagementApi = false;
+
         if (hasNoNotifications()) {
             return;
         }
 
-        fetchNotificationData().then((notifications) => {
+        fetchNotificationsFeature().then((useAccountManagementApi: boolean) => {
+            useAccountManagementApi = useAccountManagementApi;
+            this.setState({useAccountManagementApiForNotifications: useAccountManagementApi});
+        });
+
+        fetchNotificationData(useAccountManagementApi).then((notifications) => {
             this.setState({notifications});
         });
     };
@@ -317,7 +325,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
 
     // eslint-disable-next-line max-statements
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
-        const {notifications} = this.state;
+        const {notifications, useAccountManagementApiForNotifications} = this.state;
 
         const messageBody: NotificationMessageBody = {
             [action]: true,
@@ -370,7 +378,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
             }
         }
 
-        sendNotificationApiRequest(NOTIFICATION_API_URL, messageBody, action);
+        sendNotificationApiRequest(useAccountManagementApiForNotifications, messageBody, action);
     };
 
     render() {
