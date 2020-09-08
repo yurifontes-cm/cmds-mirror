@@ -64,6 +64,7 @@
 
 .cmds-select__icon {
     color: $cmds-select-caret-color;
+    display: block;
     pointer-events: none;
     position: absolute;
     right: rem($cmds-select-caret-spacing-right);
