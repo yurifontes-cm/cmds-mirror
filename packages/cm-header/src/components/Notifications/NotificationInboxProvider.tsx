@@ -5,7 +5,6 @@ import {
     sendNotificationApiRequest,
     hasNoNotifications,
     fetchNotificationData,
-    NOTIFICATION_API_URL,
     fetchNotificationsFeature,
 } from '../../CmHeaderUtils';
 import {NotificationInboxActions, NotificationInboxAction} from '../../CmHeader.types';

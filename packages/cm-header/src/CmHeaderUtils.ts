@@ -18,7 +18,7 @@ const handleErrors = (response: Response): Response => {
 };
 
 const getNotificationApiUrl = (useAccountManagementApi: boolean) => {
-    return useAccountManagementApi ? NOTIFICATION_API_URL : NOTIFICATION_API_URL;
+    return useAccountManagementApi ? ACCOUNT_MANAGEMENT_NOTIFICATION_API_URL : NOTIFICATION_API_URL;
 };
 
 const getNotificationsFeatureQueryString = () => {
