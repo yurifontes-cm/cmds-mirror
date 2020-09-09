@@ -17,6 +17,7 @@ interface NotificationInboxProps {
 
 interface NotificationInboxState {
     notifications: Notification[];
+    useAccountManagementApiForNotifications: boolean;
 }
 
 type RenderProps = {
@@ -52,20 +53,23 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
     }
 
     fetchNotifications = () => {
-        let useAccountManagementApi = false;
-
         if (hasNoNotifications()) {
             return;
         }
 
-        fetchNotificationsFeature().then((useAccountManagementApi: boolean) => {
-            useAccountManagementApi = useAccountManagementApi;
-            this.setState({useAccountManagementApiForNotifications: useAccountManagementApi});
-        });
+        const featureCheck = fetchNotificationsFeature()
+            .then((useAccountManagementApi: boolean) => {
+                this.setState({useAccountManagementApiForNotifications: useAccountManagementApi});
+            });
 
-        fetchNotificationData(useAccountManagementApi).then((notifications) => {
-            this.setState({notifications});
-        });
+        featureCheck
+            .then(() => {
+                const {useAccountManagementApiForNotifications} = this.state;
+
+                fetchNotificationData(useAccountManagementApiForNotifications).then((notifications) => {
+                    this.setState({notifications});
+                });
+            });
     };
 
     updateNotificationsState = (action: NotificationInboxAction): boolean => {

@@ -55,6 +55,7 @@ type HeaderDataState = {
     headerData?: CmHeaderProps;
     clientData?: Client[];
     notifications: Notification[];
+    useAccountManagementApiForNotifications: boolean;
     hasErrors?: boolean;
     errorCode?: number;
 };
@@ -94,8 +95,8 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
         this.state = {
             isLoadingClients: true,
             isLoadingNavigation: true,
-            useAccountManagementApiForNotifications: false,
             notifications: [],
+            useAccountManagementApiForNotifications: false,
         };
 
         this.isPrivateMode = false;
@@ -285,20 +286,23 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     };
 
     fetchNotifications = () => {
-        let useAccountManagementApi = false;
-
         if (hasNoNotifications()) {
             return;
         }
 
-        fetchNotificationsFeature().then((useAccountManagementApi: boolean) => {
-            useAccountManagementApi = useAccountManagementApi;
-            this.setState({useAccountManagementApiForNotifications: useAccountManagementApi});
-        });
+        const featureCheck = fetchNotificationsFeature()
+            .then((useAccountManagementApi: boolean) => {
+                this.setState({useAccountManagementApiForNotifications: useAccountManagementApi});
+            });
 
-        fetchNotificationData(useAccountManagementApi).then((notifications) => {
-            this.setState({notifications});
-        });
+        featureCheck
+            .then(() => {
+                const {useAccountManagementApiForNotifications} = this.state;
+
+                fetchNotificationData(useAccountManagementApiForNotifications).then((notifications) => {
+                    this.setState({notifications});
+                });
+            });
     };
 
     updateNotificationsState = (action: NotificationInboxAction): boolean => {

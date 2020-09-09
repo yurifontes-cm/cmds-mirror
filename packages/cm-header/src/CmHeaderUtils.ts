@@ -21,7 +21,7 @@ const getNotificationApiUrl = (useAccountManagementApi: boolean) => {
     return useAccountManagementApi ? NOTIFICATION_API_URL : NOTIFICATION_API_URL;
 };
 
-const getNotificationsFeatureQueryString = () => {    
+const getNotificationsFeatureQueryString = () => {
     return `?id=${FEATURE_FOR_NOTIFICATIONS_FROM_ACCOUNT_MANAGEMENT_API}`;
 };
 
@@ -43,6 +43,7 @@ export const fetchNotificationsFeature = (): Promise<boolean> => {
         })
         .then((response) => {
             const notificationsFeature = response.data;
+
             return notificationsFeature[FEATURE_FOR_NOTIFICATIONS_FROM_ACCOUNT_MANAGEMENT_API] || false;
         });
 };
