@@ -133,7 +133,7 @@ export const sendNotificationApiRequest = (useAccountManagementApiForNotificatio
             }
 
             // eslint-disable-next-line dot-notation
-            const link = response.data['_links'].action.href;
+            const link = useAccountManagementApiForNotifications ? response['_links'].action.href : response.data['_links'].action.href;
 
             if (link) {
                 window.location.assign(link);
