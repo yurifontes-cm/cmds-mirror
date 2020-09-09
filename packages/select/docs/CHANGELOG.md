@@ -1,3 +1,6 @@
+#### 12.1.1 (9 Sep 2020)
+* Fix: vertical alignment of caret.
+
 #### 12.1.0 (8 Jul 2020)
 * Add: Css Custom properties.
 
