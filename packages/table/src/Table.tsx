@@ -43,6 +43,10 @@ class Table extends PureComponent<Props> {
         id: PropTypes.string,
         /**
          * Sets the Table's `th` elements to be position sticky.
+         *
+         * Requirements:
+         * - `appearance="data-table"`
+         * - table rows in `tbody` must use `Tr` component
          */
         isSticky: PropTypes.bool,
         /**

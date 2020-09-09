@@ -472,7 +472,7 @@ const tableRowLeft = () => (
 
 
 const checkboxTable = () => (
-    <Table style={{tableLayout: 'auto'}}>
+    <Table>
         <thead>
             <tr>
                 <Th width="2%" textAlign="left"><span className="cmds-g-visuallyhidden">Checkbox</span></Th>
@@ -484,78 +484,78 @@ const checkboxTable = () => (
             </tr>
         </thead>
         <tbody>
-            <tr>
+            <Tr>
                 <Td><Choice type="checkbox" id="check-1" /></Td>
                 <Td><a href="https://cmds.campmon.com">Keep on Running</a></Td>
                 <Td>Tuesday, 9 July 2019</Td>
                 <Td>14</Td>
                 <Td>100%</Td>
                 <Td>50%</Td>
-            </tr>
-            <tr>
+            </Tr>
+            <Tr>
                 <Td><Choice type="checkbox" id="check-2" /></Td>
                 <Td><a href="https://cmds.campmon.com">Murder on the Dancefloor</a></Td>
                 <Td>Thursday, 4 July 2019</Td>
                 <Td>380</Td>
                 <Td>26.31%</Td>
                 <Td>0%</Td>
-            </tr>
-            <tr>
+            </Tr>
+            <Tr>
                 <Td><Choice type="checkbox" id="check-3" /></Td>
                 <Td><a href="https://cmds.campmon.com">Why Don’t We Do Something</a></Td>
                 <Td>Thursday, 4 July 2019</Td>
                 <Td>1,206</Td>
                 <Td>82.91%</Td>
                 <Td>80%</Td>
-            </tr>
-            <tr>
+            </Tr>
+            <Tr>
                 <Td><Choice type="checkbox" id="check-4" /></Td>
                 <Td><a href="https://cmds.campmon.com">Test campaign – 1 July 2019</a></Td>
                 <Td>Monday, 1 July 2019</Td>
                 <Td>38</Td>
                 <Td>39.47%</Td>
                 <Td>66.67%</Td>
-            </tr>
-            <tr>
+            </Tr>
+            <Tr>
                 <Td><Choice type="checkbox" id="check-5" /></Td>
                 <Td><a href="https://cmds.campmon.com">This Old Heart of Mine</a></Td>
                 <Td>Thursday, 13 June 2019</Td>
                 <Td>94</Td>
                 <Td>96.81%</Td>
                 <Td>100%</Td>
-            </tr>
-            <tr>
+            </Tr>
+            <Tr>
                 <Td><Choice type="checkbox" id="check-6" /></Td>
                 <Td><a href="https://cmds.campmon.com">Superboy and Supergirl</a></Td>
                 <Td>Wednesday, 12 June 2019</Td>
                 <Td>9,109</Td>
                 <Td>94.16%</Td>
                 <Td>99.92%</Td>
-            </tr>
-            <tr>
+            </Tr>
+            <Tr>
                 <Td><Choice type="checkbox" id="check-7" /></Td>
                 <Td><a href="https://cmds.campmon.com">Love Really Hurts Without You</a></Td>
                 <Td>Wednesday, 5 June 2019</Td>
                 <Td>344</Td>
                 <Td>58.14%</Td>
                 <Td>87.5%</Td>
-            </tr>
-            <tr>
+            </Tr>
+            <Tr>
                 <Td><Choice type="checkbox" id="check-8" /></Td>
                 <Td><a href="https://cmds.campmon.com">Everybody Wants to Rule the World</a></Td>
                 <Td>Friday, 23 November 2018</Td>
                 <Td>92</Td>
                 <Td>100%</Td>
                 <Td>95.65%</Td>
-            </tr>
-            <tr>
+            </Tr>
+            <Tr>
                 <Td><Choice type="checkbox" id="check-9" /></Td>
                 <Td><a href="https://cmds.campmon.com">I bless the rains down in Africa!</a></Td>
                 <Td>Wednesday, 21 November 2018</Td>
                 <Td>4</Td>
                 <Td>100%</Td>
                 <Td>25%</Td>
-            </tr>
+            </Tr>
         </tbody>
     </Table>
 );
