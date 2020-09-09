@@ -168,7 +168,7 @@ const Typeahead = ({
                     'cmds-g-visuallyhidden': hideLabel,
                     'cmds-label': true,
                 })}
-                htmlFor={id}>
+                htmlFor={`react-select-${id}-input`}>
                 {label}
             </label>
             <div className={classNames({'cmds-typeahead__connect-right': connectRight})}>
