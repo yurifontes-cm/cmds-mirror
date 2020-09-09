@@ -13,7 +13,7 @@ import {
     hasNoNotifications,
     fetchNotificationData,
     sendNotificationApiRequest,
-    NOTIFICATION_API_URL,
+    fetchNotificationsFeature,
 } from './CmHeaderUtils';
 
 type Client = {
@@ -55,6 +55,7 @@ type HeaderDataState = {
     headerData?: CmHeaderProps;
     clientData?: Client[];
     notifications: Notification[];
+    useAccountManagementApiForNotifications: boolean;
     hasErrors?: boolean;
     errorCode?: number;
 };
@@ -95,6 +96,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
             isLoadingClients: true,
             isLoadingNavigation: true,
             notifications: [],
+            useAccountManagementApiForNotifications: false,
         };
 
         this.isPrivateMode = false;
@@ -288,9 +290,19 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
             return;
         }
 
-        fetchNotificationData().then((notifications) => {
-            this.setState({notifications});
-        });
+        const featureCheck = fetchNotificationsFeature()
+            .then((useAccountManagementApi: boolean) => {
+                this.setState({useAccountManagementApiForNotifications: useAccountManagementApi});
+            });
+
+        featureCheck
+            .then(() => {
+                const {useAccountManagementApiForNotifications} = this.state;
+
+                fetchNotificationData(useAccountManagementApiForNotifications).then((notifications) => {
+                    this.setState({notifications});
+                });
+            });
     };
 
     updateNotificationsState = (action: NotificationInboxAction): boolean => {
@@ -317,7 +329,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
 
     // eslint-disable-next-line max-statements
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
-        const {notifications} = this.state;
+        const {notifications, useAccountManagementApiForNotifications} = this.state;
 
         const messageBody: NotificationMessageBody = {
             [action]: true,
@@ -370,7 +382,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
             }
         }
 
-        sendNotificationApiRequest(NOTIFICATION_API_URL, messageBody, action);
+        sendNotificationApiRequest(useAccountManagementApiForNotifications, messageBody, action);
     };
 
     render() {
