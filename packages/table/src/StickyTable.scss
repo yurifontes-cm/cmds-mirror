@@ -32,9 +32,8 @@
     }
 
     .cmds-table.cmds-table--is-sticky {
-        .cmds-th:first-child,
-        .cmds-td:first-child {
-            padding-left: 0;
+        .cmds-th:first-child {
+            padding-left: rem($cmds-table-data-th-td-left-spacing);
         }
 
         .cmds-th:first-child .cmds-th__inner {

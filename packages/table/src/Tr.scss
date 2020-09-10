@@ -53,8 +53,7 @@
     border-color: transparent;
 }
 
-.cmds-tr > .cmds-th:first-child,
-.cmds-tr .cmds-td:first-child {
+.cmds-tr:not(.cmds-tr--is-selectable) .cmds-td:first-child {
     padding-left: rem($cmds-table-data-th-td-left-spacing);
 }
 

@@ -108,7 +108,10 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
                         {tsType && tsType.name === 'signature' ? (
                             tsType.raw
                         ) : (
-                            <ReactMarkdown source={description || (tsType && tsType.raw) || ''} />
+                            <ReactMarkdown
+                                className="cmds-docs-properties-description"
+                                source={description || (tsType && tsType.raw) || ''}
+                            />
                         )}
                         {showDefaultValue && <DefaultValue value={defaultValue.value} />}
                         {hasSingleTypedOptions && (

@@ -229,7 +229,7 @@ const TableExamples = () => {
                                             {exampleState.isSelectable && (
                                                 <Th
                                                     cellSpacing={exampleState.isFavoriteEnabled ? 'none' : undefined}
-                                                    width="0">
+                                                    width="24px">
                                                     <span className="cmds-g-visuallyhidden">Select</span>
                                                 </Th>
                                             )}

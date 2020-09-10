@@ -1,3 +1,6 @@
+#### 10.2.4 (9 Sep 2020)
+* Fix: Apply left spacing to first cell of `data-table` appearance when rows are not selectable.
+
 #### 10.2.3 (13 Aug 2020)
 * Fix: Issue were you couldn't put a `key` on the `Tr` component. The `Tr` component now accepts anything the Tr Element accepts.
 
