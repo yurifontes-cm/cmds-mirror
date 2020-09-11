@@ -572,7 +572,7 @@ const StickyComfortable = () => {
 }
 
 const StickyXCompact = () => {
-    return (<Table isSticky={true} appearance="data-table" density="x-compact">
+    return (<Table isSticky={true} appearance="data-table" density="x-compact" cellSpacing="none">
         <thead>
             <tr>
                 <Th textAlign="left">Campaign</Th>
