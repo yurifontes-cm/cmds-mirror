@@ -49,7 +49,7 @@
 }
 
 .cmds-table.cmds-table--data-table .cmds-th:first-child {
-    padding-left: rem($cmds-table-data-th-first-child-left-spacing) // [1]
+    padding-left: rem($cmds-table-data-th-first-child-left-spacing); // [1]
 }
 
 .cmds-th.cmds-th--cellspacing-none,
