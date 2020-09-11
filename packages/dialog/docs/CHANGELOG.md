@@ -1,3 +1,7 @@
+#### 2.0.0 (11 Sep 2020)
+* Change: `hasCloseButton: false` now no longer prevents the escape key from triggering the `onClose` function, as newer Dialogs now don't have close buttons.
+* Change: The id's on Button actions has changed as this was carried over from our older Modal components, the pattern is now always `dialog-button-${id}-${index}`
+
 #### 1.0.1 (26 Aug 2020)
 * Fix: issue where click outside triggered inside.
 

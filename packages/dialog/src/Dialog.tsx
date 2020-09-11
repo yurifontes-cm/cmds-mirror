@@ -151,11 +151,6 @@ class Dialog extends PureComponent<DialogProps> {
 
         event.stopPropagation();
 
-
-        if (!this.props.hasCloseButton) {
-            return;
-        }
-
         if (event.key === 'Esc' || event.key === 'Escape') {
             onClose();
         }
@@ -252,7 +247,7 @@ class Dialog extends PureComponent<DialogProps> {
                                                         <Button
                                                             {...actionProps}
                                                             appearance={buttonAppearance}
-                                                            id={index === 0 ? `dialog-button` : `dialog-button-${id}-${index}`}
+                                                            id={`dialog-button-${id}-${index}`}
                                                             key={index}
                                                             onClick={onClick}>
                                                             {text}
