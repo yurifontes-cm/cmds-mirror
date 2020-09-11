@@ -44,7 +44,7 @@
     "@cmds/css-global": "^13.3.0",
     "@cmds/css-internal": "^5.4.0",
     "@cmds/datepicker": "^2.5.0",
-    "@cmds/dialog": "^1.0.0",
+    "@cmds/dialog": "^2.0.0",
     "@cmds/divider": "^3.2.0",
     "@cmds/drop-menu": "^1.0.3",
     "@cmds/edit-inline": "^8.1.0",
