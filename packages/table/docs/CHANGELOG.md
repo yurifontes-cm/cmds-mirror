@@ -1,5 +1,5 @@
 #### 10.2.5 (11 Sep 2020)
-* Fix: Add padding to left of Th in `data-table` appearance.
+* Fix: Add padding to left of first Th in `data-table` appearance.
 * Fix: Reduce specificity of default left padding between cells.
 * Fix: Remove padding between Th (except for first child) when Table `cellSpacing="none"`.
 
