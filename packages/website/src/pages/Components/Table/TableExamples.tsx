@@ -129,18 +129,6 @@ const TableExamples = () => {
             campaignName: 'Why Are You Crying?',
             lastEdited: '1 November 2019',
         },
-        {
-            id: '7',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'Meaner Than The Sea',
-            lastEdited: '17 October 2019',
-        },
-        {
-            id: '8',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'Vale',
-            lastEdited: '16 October 2019',
-        },
     ];
 
     const [exampleState, setExampleState] = useState<any>({
@@ -229,7 +217,7 @@ const TableExamples = () => {
                                             {exampleState.isSelectable && (
                                                 <Th
                                                     cellSpacing={exampleState.isFavoriteEnabled ? 'none' : undefined}
-                                                    width="24px">
+                                                    width={exampleState.isFavoriteEnabled ? '0' : '24px'}>
                                                     <span className="cmds-g-visuallyhidden">Select</span>
                                                 </Th>
                                             )}
@@ -332,7 +320,9 @@ const TableExamples = () => {
         exampleState.isSelectable
             ? `\n\t\t<Th${
                   exampleState.isFavoriteEnabled ? ` cellSpacing="none"` : ''
-              } width="0"><span className="cmds-g-visuallyhidden">Select</span></Th>`
+              } width="${exampleState.isFavoriteEnabled ? '0' : '24px'}">
+            <span className="cmds-g-visuallyhidden">Select</span>
+        </Th>`
             : ``
     }
         <Th textAlign="left"${
