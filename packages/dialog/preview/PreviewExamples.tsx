@@ -12,6 +12,7 @@ import {fullHeightExamples} from './FullHeightExamples';
 import {focusLockExamples} from './FocusLockExamples';
 import {cmdsModalExamples} from './CMDSModalExamples';
 import {godModeExamples} from './GodModeExamples';
+import {interactiveExamples} from './WithInteractiveElementExamples';
 
 const DismissibleOutside = () => {
     const [isDialogActive, setDialogActive] = useState(false);
@@ -447,6 +448,7 @@ const examples = [
     ...variants,
     ...cmdsModalExamples,
     ...godModeExamples,
+    ...interactiveExamples,
 ]
 
 export {examples};

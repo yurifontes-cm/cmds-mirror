@@ -152,6 +152,23 @@ class Dialog extends PureComponent<DialogProps> {
         event.stopPropagation();
 
         if (event.key === 'Esc' || event.key === 'Escape') {
+
+            const {activeElement} = document;
+
+            // prevent escape firing it is focused on an overflow menu
+            if (activeElement?.classList.contains('js-overflow-menu-trigger')) {
+                return;
+            }
+
+            // prevent escape firing if it is a cmds input with populated text
+            if (activeElement?.classList.contains('cmds-input') && (activeElement as HTMLInputElement).value !== undefined) {
+                return;
+            }
+
+            // prevent escape firing if we're in an inline dialog
+            if (activeElement?.id.includes('cmds-inline-dialog-trigger-button')) {
+                return;
+            }
             onClose();
         }
     };

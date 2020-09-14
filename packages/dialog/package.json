@@ -43,6 +43,8 @@
     "@cmds/css-internal": "5.3.2"
   },
   "devDependencies": {
+    "@cmds/inline-dialog": "^0.1.1",
+    "@cmds/overflow-menu": "^5.0.4",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
