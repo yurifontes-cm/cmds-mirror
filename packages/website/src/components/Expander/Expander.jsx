@@ -6,7 +6,7 @@ import './Expander.css';
 
 
 // check previous
-const Expander = ({children, triggerSlot, isActive = false}) => {
+const Expander = ({targetSlot, triggerSlot, isActive = false}) => {
 
     const [isOpen, setOpen] = useState(false);
 
@@ -52,7 +52,13 @@ const Expander = ({children, triggerSlot, isActive = false}) => {
             })}
             <div className="c-expander__inner">
                 <animated.div style={{opacity, height: isOpen && previousOpen === isOpen ? 'auto' : height}}>
-                    <animated.div style={{transform}} {...bind} children={children} />
+                    <animated.div
+                        style={{transform}}
+                        {...bind}
+                        children={React.cloneElement(targetSlot, {
+                            isExpanded: isOpen,
+                        })}
+                    />
                 </animated.div>
             </div>
         </div>

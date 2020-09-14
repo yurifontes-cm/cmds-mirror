@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {NavLink} from 'react-router-dom';
 import {Expander} from '../Expander';
 import {useLocation} from 'react-router-dom';
+import {SidebarItems} from './SidebarItems';
 
 interface SidebarCategory {
     categoryId: string;
@@ -22,19 +23,8 @@ const SidebarCategory = ({categoryId, title, categoryItems}: SidebarCategory) =>
                     <button className="cmds-docs-sidebar__link-primary" type="button">
                         {title}
                     </button>
-                }>
-                <ul className="cmds-docs-sidebar__link-group">
-                    {categoryItems.map((item, index) => {
-                        return (
-                            <li key={item.to}>
-                                <NavLink to={item.to} activeClassName="is-active" className="cmds-docs-sidebar__link">
-                                    {item.title}
-                                </NavLink>
-                            </li>
-                        );
-                    })}
-                </ul>
-            </Expander>
+                }
+                targetSlot={<SidebarItems categoryItems={categoryItems} />}></Expander>
         </div>
     );
 };
