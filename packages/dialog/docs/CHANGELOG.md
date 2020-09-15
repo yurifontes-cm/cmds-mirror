@@ -1,3 +1,6 @@
+#### 2.1.1 (15 Sep 2020)
+* Remove: the in-built exclusion for inputs while we investigate why it wasn't working as expected.
+
 #### 2.1.0 (11 Sep 2020)
 * Add: in-built exclusions to escape key interaction in the modal to reduce the need for writing the same code over and over. If an overflow-menu or an inline-dialog is focused we prevent escape key triggering. If a CMDS Input is focused and it has text in it, we prevent the escape key triggering. This is to prevent scenarios where we have search fields inside of Dialogs that need to be cleared by escape key and scenarios where we have menus or inline-dialogs inside of a dialog that need the escape key to stay local to those elements.
 

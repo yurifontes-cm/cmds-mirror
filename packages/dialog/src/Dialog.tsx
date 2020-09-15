@@ -160,11 +160,6 @@ class Dialog extends PureComponent<DialogProps> {
                 return;
             }
 
-            // prevent escape firing if it is a cmds input with populated text
-            if (activeElement?.classList.contains('cmds-input') && (activeElement as HTMLInputElement).value !== undefined) {
-                return;
-            }
-
             // prevent escape firing if we're in an inline dialog
             if (activeElement?.id.includes('cmds-inline-dialog-trigger-button')) {
                 return;
