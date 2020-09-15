@@ -316,22 +316,24 @@ const TableExamples = () => {
     appearance="data-table"
     density="${exampleState.density}"
 >
-    <thead>${
+    <thead>
+        <tr>${
         exampleState.isSelectable
-            ? `\n\t\t<Th${
+            ? `\n\t\t\t<Th${
                   exampleState.isFavoriteEnabled ? ` cellSpacing="none"` : ''
               } width="${exampleState.isFavoriteEnabled ? '0' : '24px'}">
-            <span className="cmds-g-visuallyhidden">Select</span>
-        </Th>`
+                <span className="cmds-g-visuallyhidden">Select</span>
+            </Th>`
             : ``
     }
-        <Th textAlign="left"${
-            exampleState.isFavoriteEnabled || exampleState.isSelectable ? ` cellSpacing="none"` : ''
-        }>Campaign</Th>
-        <Th width="19%" textAlign="right">Last edited</Th>
-        <Th width="72px">
-            <span className="cmds-g-visuallyhidden">Other actions</span>
-        </Th>
+            <Th textAlign="left"${
+                exampleState.isFavoriteEnabled || exampleState.isSelectable ? ` cellSpacing="none"` : ''
+            }>Campaign</Th>
+            <Th width="19%" textAlign="right">Last edited</Th>
+            <Th width="72px">
+                <span className="cmds-g-visuallyhidden">Other actions</span>
+            </Th>
+        </tr>
     </thead>
     <tbody>
         <Tr
