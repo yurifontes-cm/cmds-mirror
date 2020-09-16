@@ -115,6 +115,12 @@ const variables = [
         displayProperty: 'background',
     },
     {
+        'id': '$cmds-table-data-td-highlighted-background-color',
+        'value': 'rgba($cmds-g-color-blue-600, 0.05)',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
         'id': '$cmds-table-tr-selectable-td-vertical-spacing',
         'value': '13',
         category: categories.spacing,

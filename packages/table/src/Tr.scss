@@ -120,6 +120,15 @@
 }
 
 /**
+ * Highlighted table row.
+ * Visually indicates a transition in the row.
+ */
+
+.cmds-tr.is-highlighted .cmds-td {
+    background-color: $cmds-table-data-td-highlighted-background-color;
+}
+
+/**
  * Provide the min-height (e.g., when overflowmenu is hidden on hover, without setting this, the row gets small when the menu is hidden.
  */
 

@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Choice} from '@cmds/choice';
@@ -9,128 +8,142 @@ import './RowSelectable.scss';
 import './RowFavourite.scss';
 
 interface RowActionsData {
+    /**
+     * A `href` value for the location the component links to.
+     */
     href?: string;
+    /**
+     * A unique identifier for the action.
+     */
     id: string;
+    /**
+     * The name of the action.
+     */
     name: string;
+    /**
+     * A function that calls when clicked.
+     */
     onClick?: () => void;
+    /**
+     * Signals if the action is a destructive action and should be highlighted.
+     */
     isDestructiveAction?: boolean;
+    /**
+     * An optional icon for the action item.
+     */
     iconSlot?: React.ReactNode | React.ReactNode[];
 }
 
 interface TrProps {
+    /**
+     * Supplementary actions, which will automatically display in an Overflow menu on the table row.
+     */
     actions?: RowActionsData[];
+    /**
+     * Contents of the table row. Should be the `th` or `td` elements or `Th` or `Td` components.
+     */
     children: React.ReactNode | React.ReactNode[];
+    /**
+     * A `href` value for the location the component links to.
+     */
     href?: string;
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * Signals if the component is in an active state.
+     *
+     * Requirements:
+     * - `appearance="data-table"`
+     */
     isActive?: boolean;
+    /**
+     * Signals if the component’s actions are hidden.
+     *
+     * Requirements:
+     * - `appearance="data-table"`
+     */
     isActionsHidden?: boolean;
+    /**
+     * Signals if the component is in an disabled state.
+     */
     isDisabled?: boolean;
+    /**
+     * Signals if the component is highlighted.
+     *
+     * Requirements:
+     * - `appearance="data-table"`
+     */
+    isHighlighted?: boolean;
+    /**
+     * Signals if the component’s actions are visible at all times. Will be visible only on hover if set to false.
+     */
     isMenuVisible?: boolean;
+    /**
+     * Signals if the component has the ability to be favorited.
+     */
     isFavoriteEnabled?: boolean;
+    /**
+     * Signals if the component favorite state (star) is on.
+     *
+     * Requirements:
+     * - `isFavoriteEnabled={true}`
+     */
     isFavorited?: boolean;
+    /**
+     * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover.
+     *
+     * Requirements:
+     * - `appearance="data-table"`
+     * - `onSelect` must be defined
+     */
     isSelectable?: boolean;
+    /**
+     * Signals if the selectable checkboxes are visible.
+     *
+     * Requirements:
+     * - `appearance="data-table"`
+     */
     isSelectableVisible?: boolean;
+    /**
+     * Signals if the component is selected. Controls the checkbox.
+     *
+     * Requirements:
+     * - `isSelectable={true}`
+     */
     isSelected?: boolean;
+    /**
+     * Descriptive label for the component. `isSelectable` should also be true.
+     *
+     * Requirements:
+     * - `isSelectable={true}`
+     */
     label?: string;
+    /**
+     * A slot for actions to appear next to the overflow menu. The actions will only appear **on hover**.
+     *
+     * Requirements:
+     * - `actions` must be defined
+     */
     customRowActionSlot?: React.ReactNode;
+    /**
+     * Function to pass to the component for `isFavoriteEnabled`.
+     *
+     * Requirements:
+     * - `isFavoriteEnabled={true}`
+     */
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
+    /**
+     * Function to pass to the component for `isSelectable`.
+     *
+     * Requirements:
+     * - `isSelectable={true}`
+     */
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
 }
 
 class Tr extends PureComponent<TrProps & React.HTMLProps<HTMLTableRowElement>> {
-    static propTypes = {
-        /**
-         * Supplementary actions, which will automatically display in an Overflow menu on the table row.
-         */
-        actions: PropTypes.shape({
-            /**
-             * A `href` value for the location the component links to.
-             */
-            href: PropTypes.string,
-            /**
-             * A unique identifier for the action.
-             */
-            id: PropTypes.string.isRequired,
-            /**
-             * The name of the action.
-             */
-            name: PropTypes.string.isRequired,
-            /**
-             * A function that calls when clicked.
-             */
-            onClick: PropTypes.func,
-            /**
-             * Signals if the action is a destructive action and should be highlighted.
-             */
-            isDestructiveAction: PropTypes.bool,
-        }),
-        /**
-         * Contents of the table row. Should be the `th` or `td` elements or `Th` or `Td` components.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * A slot for actions to appear next to the overflow menu. The actions will only appear **on hover**. This prop requires you to have actions to render.
-         */
-        customRowActionSlot: PropTypes.node,
-        /**
-         * A `href` value for the location the component links to.
-         */
-        href: PropTypes.string,
-        /**
-         * A unique identifier for the component.
-         */
-        id: PropTypes.string.isRequired,
-        /**
-         * Signals if the component’s actions are hidden. Will apply to `data-table` appearance only.
-         */
-        isActionsHidden: PropTypes.bool,
-        /**
-         * Signals if the component is in an active state. Will apply to `data-table` appearance only.
-         */
-        isActive: PropTypes.bool,
-        /**
-         * Signals if the component is in an disabled state.
-         */
-        isDisabled: PropTypes.bool,
-        /**
-         * Signals if the component has the ability to be favorited.
-         */
-        isFavoriteEnabled: PropTypes.bool,
-        /**
-         * Signals if the component favorite state (star) is on. `isFavoriteEnabled` should also be true.
-         */
-        isFavorited: PropTypes.bool,
-        /**
-         * Signails if the component’s actions are visible at all times. Will be visible only on hover if set to false.
-         */
-        isMenuVisible: PropTypes.bool,
-        /**
-         * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied. Will apply to `data-table` appearance only.
-         */
-        isSelectable: PropTypes.bool,
-        /**
-         * Signals if the selectable checkboxes are visible. Will apply to `data-table` appearance only.
-         */
-        isSelectableVisible: PropTypes.bool,
-        /**
-         * Signals if the component is selected. Controls the checkbox. `isSelectable` should also be true.
-         */
-        isSelected: PropTypes.bool,
-        /**
-         * Descriptive label for the component. `isSelectable` should also be true.
-         */
-        label: PropTypes.string,
-        /**
-         * Function to pass to the component for `isFavoriteEnabled`, which should also be true.
-         */
-        onFavorite: PropTypes.func,
-        /**
-         * Function to pass to the component for `isSelectable`, which should also be true.
-         */
-        onSelect: PropTypes.func,
-
-    };
-
     render() {
         const {
             actions,
@@ -140,6 +153,7 @@ class Tr extends PureComponent<TrProps & React.HTMLProps<HTMLTableRowElement>> {
             isDisabled,
             isFavoriteEnabled,
             isFavorited,
+            isHighlighted,
             isSelectable,
             isSelectableVisible,
             isSelected,
@@ -159,6 +173,7 @@ class Tr extends PureComponent<TrProps & React.HTMLProps<HTMLTableRowElement>> {
                 className={classNames({
                     'cmds-tr': true,
                     'is-active': isActive,
+                    'is-highlighted': isHighlighted,
                     'is-menu-visible': isMenuVisible,
                     'is-disabled': isDisabled,
                     'is-selectable': isSelectable,
