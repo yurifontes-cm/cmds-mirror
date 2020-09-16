@@ -1,3 +1,7 @@
+#### 11.0.0 (16 Sep 2020)
+* Change: Update border color of table row.
+* Add: `isHighlighted` prop for highlighting a table row when it is in a transitioning state.
+
 #### 10.2.5 (11 Sep 2020)
 * Fix: Add padding to left of first Th in `data-table` appearance.
 * Fix: Reduce specificity of default left padding between cells.
