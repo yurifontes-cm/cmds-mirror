@@ -66,7 +66,7 @@ interface TrProps {
      */
     isActionsHidden?: boolean;
     /**
-     * Signals if the component is in an disabled state.
+     * Signals if the component is in a disabled state.
      */
     isDisabled?: boolean;
     /**
@@ -104,17 +104,22 @@ interface TrProps {
      *
      * Requirements:
      * - `appearance="data-table"`
+     * - `isSelectable={true}`
+     * - `onSelect` must be defined
      */
     isSelectableVisible?: boolean;
     /**
      * Signals if the component is selected. Controls the checkbox.
      *
      * Requirements:
+     * - `appearance="data-table"`
      * - `isSelectable={true}`
+     * - `onSelect` must be defined
+     * - cannot be disabled
      */
     isSelected?: boolean;
     /**
-     * Descriptive label for the component. `isSelectable` should also be true.
+     * Descriptive label for the component.
      *
      * Requirements:
      * - `isSelectable={true}`
