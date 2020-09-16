@@ -1,3 +1,6 @@
+#### 5.6.0 (16 Sep 2020)
+* Add: ability for `customActionSlot` to be standalone and not require `actions` to render. This will always be visible if this is used in this way.
+
 #### 5.5.0 (19 Aug 2020)
 * Add: `defaultMenuPosition` to customise which direction the card's action menu opens.
 

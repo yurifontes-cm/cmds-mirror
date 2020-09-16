@@ -207,13 +207,13 @@ class Card extends PureComponent<CardProps> {
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
 
-        const hasActionsOrFavorite = actions || isFavoriteEnabled;
+        const hasActionsOrFavorite = actions || isFavoriteEnabled || customActionSlot;
 
         const classList = classNames({
             'cmds-card': true,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
-            'is-custom-actions-always-visible': isCustomActionsAlwaysVisible,
+            'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
             'is-active': isActive,
             'is-selectable': isSelectable,
             'is-selectable--visible': isSelectableVisible === true,
