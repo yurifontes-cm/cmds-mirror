@@ -1,3 +1,6 @@
+#### 11.0.1 (17 Sep 2020)
+* Fix: Update border color of table row (missing from previous publish).
+
 #### 11.0.0 (16 Sep 2020)
 * Change: Update border color of table row.
 * Add: `isHighlighted` prop for highlighting a table row when it is in a transitioning state.

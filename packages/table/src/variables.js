@@ -242,7 +242,7 @@ const variables = [
     },
     {
         'id': '$cmds-table-td-border-color',
-        'value': '$cmds-g-color-grey-300',
+        'value': '$cmds-g-color-border-primary-light',
         category: categories.color,
         displayProperty: 'background',
 
