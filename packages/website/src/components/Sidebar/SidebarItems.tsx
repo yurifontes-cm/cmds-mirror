@@ -18,7 +18,7 @@ const SidebarItems = ({categoryItems, isExpanded}: SidebarItemsProps) => {
                     <li key={item.to}>
                         <NavLink
                             to={item.to}
-                            tabIndex={isExpanded ? 0 : -1}
+                            tabIndex={isExpanded ? undefined : -1}
                             activeClassName="is-active"
                             className="cmds-docs-sidebar__link">
                             {item.title}
