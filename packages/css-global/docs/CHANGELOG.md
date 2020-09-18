@@ -1,3 +1,6 @@
+#### 13.4.0 (18 Sep 2020)
+- Add: `.cmds-font-graphik` as a class to wrap around any form element to give it a 500 weight, Graphik font style
+
 #### 13.3.0 (10 Jul 2020)
 - Add: Custom properties for all css-internal properties.
 
