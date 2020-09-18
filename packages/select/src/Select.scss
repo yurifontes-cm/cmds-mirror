@@ -72,6 +72,10 @@
     transform: translateY(-50%);
 }
 
+.cmds-select__icon svg {
+    display: block;
+}
+
 .cmds-select.is-disabled .cmds-select__icon {
     opacity: $cmds-g-opacity-disabled;
 }

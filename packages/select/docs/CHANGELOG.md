@@ -1,3 +1,6 @@
+#### 12.1.2 (18 Sep 2020)
+* Fix: selector not matching svg.
+
 #### 12.1.1 (9 Sep 2020)
 * Fix: vertical alignment of caret.
 
