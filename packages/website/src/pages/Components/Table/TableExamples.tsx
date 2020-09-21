@@ -48,10 +48,6 @@ const controls = [
                 name: 'Show menu on hover',
                 id: 'showMenuOnHover',
             },
-            {
-                name: 'Favourite enabled',
-                id: 'isFavoriteEnabled',
-            },
         ],
     },
 ];
@@ -132,7 +128,6 @@ const TableExamples = () => {
     ];
 
     const [exampleState, setExampleState] = useState<any>({
-        isFavoriteEnabled: false,
         isSelectable: false,
         showMenuOnHover: false,
         hasCustomActions: false,
@@ -140,7 +135,6 @@ const TableExamples = () => {
     });
 
     const [selectedTableRows, updateSelectedTableRows] = useState([] as any);
-    const [favoritedTableRows, updateFavoritedTableRows] = useState([] as any);
 
     const onSelectChange = (rowId: string) => {
         const isSelected = (selectedTableRows as any).includes(rowId);
@@ -149,16 +143,6 @@ const TableExamples = () => {
             updateSelectedTableRows(selectedTableRows.filter((id: string) => id !== rowId));
         } else {
             updateSelectedTableRows([rowId, ...selectedTableRows]);
-        }
-    };
-
-    const onFavoriteChange = (rowId: string) => {
-        const isFavorited = (favoritedTableRows as any).includes(rowId);
-
-        if (isFavorited) {
-            updateFavoritedTableRows(favoritedTableRows.filter((id: string) => id !== rowId));
-        } else {
-            updateFavoritedTableRows([rowId, ...favoritedTableRows]);
         }
     };
 
@@ -215,16 +199,14 @@ const TableExamples = () => {
                                     <thead>
                                         <tr>
                                             {exampleState.isSelectable && (
-                                                <Th
-                                                    cellSpacing={exampleState.isFavoriteEnabled ? 'none' : undefined}
-                                                    width={exampleState.isFavoriteEnabled ? '0' : '24px'}>
+                                                <Th width="24px">
                                                     <span className="cmds-g-visuallyhidden">Select</span>
                                                 </Th>
                                             )}
                                             <Th
                                                 textAlign="left"
                                                 cellSpacing={
-                                                    exampleState.isSelectable || exampleState.isFavoriteEnabled
+                                                    exampleState.isSelectable
                                                         ? 'none'
                                                         : undefined
                                                 }>
@@ -242,9 +224,6 @@ const TableExamples = () => {
                                         {dataTableData.map((item, i) => (
                                             <Tr
                                                 isMenuVisible={!exampleState.showMenuOnHover}
-                                                isFavoriteEnabled={exampleState.isFavoriteEnabled}
-                                                onFavorite={() => onFavoriteChange(item.id)}
-                                                isFavorited={favoritedTableRows.includes(item.id)}
                                                 onSelect={() => onSelectChange(item.id)}
                                                 isSelectable={exampleState.isSelectable}
                                                 isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
@@ -319,15 +298,13 @@ const TableExamples = () => {
     <thead>
         <tr>${
         exampleState.isSelectable
-            ? `\n\t\t\t<Th${
-                  exampleState.isFavoriteEnabled ? ` cellSpacing="none"` : ''
-              } width="${exampleState.isFavoriteEnabled ? '0' : '24px'}">
+            ? `\n\t\t\t<Th width="24px">
                 <span className="cmds-g-visuallyhidden">Select</span>
             </Th>`
             : ``
     }
             <Th textAlign="left"${
-                exampleState.isFavoriteEnabled || exampleState.isSelectable ? ` cellSpacing="none"` : ''
+                exampleState.isSelectable ? ` cellSpacing="none"` : ''
             }>Campaign</Th>
             <Th width="19%" textAlign="right">Last edited</Th>
             <Th width="72px">
@@ -367,12 +344,7 @@ const TableExamples = () => {
                     ? `\n\t\t\tisSelectable={true}
             onSelect={() => {onSelectChange()}} // write your own function`
                     : ''
-            } ${
-                    exampleState.isFavoriteEnabled
-                        ? `\n\t\t\tisFavoriteEnabled={true}
-            onFavorite={() => {onFavoriteChange()}} // write your own function`
-                        : ''
-                } ${exampleState.showMenuOnHover === true ? `\n\t\t\tisMenuVisible={false}` : ''} ${
+            } ${exampleState.showMenuOnHover === true ? `\n\t\t\tisMenuVisible={false}` : ''} ${
                     exampleState.hasCustomActions
                         ? `\n\t\t\tcustomRowActionSlot={
                 <button onClick={() => {console.log('you clicked duplicate')}}>
