@@ -1,3 +1,6 @@
+#### 11.0.2 (22 Sep 2020)
+* Fix: Increase area of checkbox input for selectable table row in `x-compact` density.
+
 #### 11.0.1 (17 Sep 2020)
 * Fix: Update border color of table row (missing from previous publish).
 

@@ -159,6 +159,11 @@
  * X-compact choice styled
  */
 
+.cmds-table.cmds-table--density-x-compact .cmds-tr .cmds-choice-input.cmds-choice-input--checkbox {
+    height: rem($cmds-table-choice-input-size-x-compact);
+    width: rem($cmds-table-choice-input-size-x-compact);
+}
+
 .cmds-table.cmds-table--density-x-compact .cmds-tr .cmds-choice-styled.cmds-choice-styled--checkbox {
     border-width: rem($cmds-table-choice-border-width);
     height: rem($cmds-table-choice-input-size-x-compact);
