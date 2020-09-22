@@ -146,9 +146,13 @@ interface TrProps {
      * - `isSelectable={true}`
      */
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
+    /**
+     * React key to pass onto the table row
+     */
+    key?: React.Key;
 }
 
-class Tr extends PureComponent<TrProps & React.HTMLProps<HTMLTableRowElement>> {
+class Tr extends PureComponent<TrProps> {
     render() {
         const {
             actions,
@@ -169,12 +173,14 @@ class Tr extends PureComponent<TrProps & React.HTMLProps<HTMLTableRowElement>> {
             customRowActionSlot,
             onFavorite,
             onSelect,
+            key,
             ...props
         } = this.props;
 
         return (
             <tr
                 {...props}
+                key={key}
                 className={classNames({
                     'cmds-tr': true,
                     'is-active': isActive,
