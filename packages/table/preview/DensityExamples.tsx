@@ -8,38 +8,6 @@ import {Choice} from '@cmds/choice';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {selectableTableData, tableActionsData} from './selectableTableData';
 
-const densityCompactTable = () => {
-    return (
-        <Table density="compact">
-        <thead>
-            <tr>
-                <Th>Table heading</Th>
-                <Th>Table heading</Th>
-                <Th>Table heading</Th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <Td>Table data cell</Td>
-                <Td>Table data cell</Td>
-                <Td>Table data cell</Td>
-            </tr>
-            <tr>
-                <Td>Table data cell</Td>
-                <Td>Table data cell</Td>
-                <Td>Table data cell</Td>
-            </tr>
-            <tr>
-                <Td>Table data cell</Td>
-                <Td>Table data cell</Td>
-                <Td>Table data cell</Td>
-            </tr>
-        </tbody>
-    </Table>
-    );
-}
-
-
 const DensityTable = ({density = 'comfortable'}) => {
     return (
         <Table density={density}>
@@ -71,64 +39,6 @@ const DensityTable = ({density = 'comfortable'}) => {
     );
 }
 
-const DensityCompactSelectable = () => {
-    return (
-        <React.Fragment>
-            <Table density="compact" isSticky={true} appearance="data-table">
-                <thead>
-                    <tr>
-                        <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
-                        <Th textAlign="left" cellSpacing="none">Campaign</Th>
-                        <Th width="19%" textAlign="left">Last edited</Th>
-                        <Th width="72">
-                            <span className="cmds-g-visuallyhidden">Other actions</span>
-                        </Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {selectableTableData.map((item, i) => (
-                        <Tr
-                            onSelect={(event) => {
-
-                                const isUnchecked = !(event as React.FormEvent<HTMLInputElement>).currentTarget.checked;
-
-                                const isMouseEvent = (event as React.MouseEvent).nativeEvent.offsetX;
-
-                                this.onSelectChange(item.id);
-                                if (event && isMouseEvent && isUnchecked) {
-                                    const element = (document.activeElement as HTMLElement);
-
-                                    if (element) {
-                                        element.blur();
-                                    }
-                                }
-                            }}
-                            isSelectableVisible={true}
-                            isSelectable={true}
-                            id={item.id}
-                            actions={tableActionsData}
-                            href={item.href}
-                            label={item.campaignName}
-                        >
-                            <Td verticalAlign="middle">{item.campaignName}</Td>
-                            <Td verticalAlign="middle" textAlign="left">
-                                <div>
-                                <div>{item.lastEdited}</div>
-                                {item.extra ?
-                                <div>{item.extra}</div> : null}
-                                {item.additional ?
-                                        <div>{item.additional}</div> : null
-                                }
-                                </div>
-                            </Td>
-                        </Tr>
-                    ))}
-                </tbody>
-            </Table>
-        </React.Fragment>
-    );
-}
-
 
 const DensitySelectable = ({density = "compact"}) => {
     return (
@@ -136,7 +46,7 @@ const DensitySelectable = ({density = "compact"}) => {
             <Table density={density} isSticky={true} appearance="data-table">
                 <thead>
                     <tr>
-                        <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th width="16px"><span className="cmds-g-visuallyhidden">Select</span></Th>
                         <Th textAlign="left" cellSpacing="none">Campaign</Th>
                         <Th width="19%" textAlign="left">Last edited</Th>
                         <Th width="72">
@@ -188,13 +98,13 @@ const DensitySelectable = ({density = "compact"}) => {
     );
 }
 
-const DensityCompactMultiLine = () => {
+const densityXCompactSelectableMultiLine = () => {
     return (
         <React.Fragment>
-            <Table density="compact" isSticky={true} appearance="data-table">
+            <Table density="x-compact" isSticky={true} appearance="data-table">
                 <thead>
                     <tr>
-                        <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th width="16px"><span className="cmds-g-visuallyhidden">Select</span></Th>
                         <Th textAlign="left" cellSpacing="none">Campaign</Th>
                         <Th width="19%" textAlign="left">Last edited</Th>
                         <Th width="72">
@@ -249,7 +159,7 @@ const DensityCompactMultiLine = () => {
     );
 }
 
-const DensityCompactFavorite = () => {
+const densityXCompactFavorite = () => {
     return (
         <React.Fragment>
             <Spacing below="large">
@@ -258,7 +168,7 @@ const DensityCompactFavorite = () => {
                     <pre>&lt;Th width="0"&gt;&lt;span className="cmds-g-visuallyhidden"&gt;Select&lt;/span&gt;&lt;/Th&gt;</pre>
                 </Banner>
             </Spacing>
-            <Table density="compact" isSticky={true} appearance="data-table">
+            <Table density="x-compact" isSticky={true} appearance="data-table">
                 <thead>
                     <tr>
                         <Th width="0"><span className="cmds-g-visuallyhidden">Select</span></Th>
@@ -354,12 +264,6 @@ const densityXCompactSelectable = () => (
 );
 
 const densityExamples = [
-
-    {
-        name: 'Compact',
-        category: 'Density',
-        component: densityCompactTable,
-    },
     {
         name: 'Comfortable',
         category: 'Density',
@@ -376,19 +280,14 @@ const densityExamples = [
         component: densityXCompactSelectable,
     },
     {
-        name: 'Compact selectable',
+        name: 'X compact selectable & multi line',
         category: 'Density',
-        component: DensityCompactSelectable,
+        component: densityXCompactSelectableMultiLine,
     },
     {
-        name: 'Compact selectable and multi line',
+        name: 'X compact selectable and favorite',
         category: 'Density',
-        component: DensityCompactMultiLine,
-    },
-    {
-        name: 'Compact selectable and favorite',
-        category: 'Density',
-        component: DensityCompactFavorite,
+        component: densityXCompactFavorite,
     },
 ];
 

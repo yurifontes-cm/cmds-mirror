@@ -55,14 +55,8 @@
         }
     }
 
-    // sticky + density compact
-    .cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
-        height: rem($cmds-th-sticky-base-compact-height);
-    }
-
     // sticky + density x-compact
     .cmds-table.cmds-table--density-x-compact.cmds-table--is-sticky .cmds-th {
-        // todo: variable this shit
-        height: rem(64);
+        height: rem($cmds-th-sticky-base-x-compact-height);
     }
 }

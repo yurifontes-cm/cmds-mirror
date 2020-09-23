@@ -11,7 +11,7 @@ const selectableDataTableVisible = () => (
     <Table appearance="data-table">
         <thead>
             <tr>
-                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                <Th width="16px"><span className="cmds-g-visuallyhidden">Select</span></Th>
                 <Th textAlign="left" cellSpacing="none">Campaign</Th>
                 <Th width="19%" textAlign="right">Last edited</Th>
                 <Th width="72">
@@ -238,7 +238,7 @@ const selectableDataTableHidden = () => (
         <Table appearance="data-table">
             <thead>
                 <tr>
-                    <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                    <Th width="16px"><span className="cmds-g-visuallyhidden">Select</span></Th>
                     <Th textAlign="left" cellSpacing="none">Campaign</Th>
                     <Th width="19%" textAlign="right">Last edited</Th>
                     <Th width="72">
@@ -466,7 +466,7 @@ const selectableDataTableChoices = () => (
         <Table appearance="data-table">
             <thead>
                 <tr>
-                    <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                    <Th width="16px"><span className="cmds-g-visuallyhidden">Select</span></Th>
                     <Th textAlign="left" cellSpacing="none">Campaign</Th>
                     <Th width="19%" textAlign="right">Last edited</Th>
                     <Th width="72">
@@ -784,7 +784,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                     <Table appearance="data-table">
                         <thead>
                             <tr>
-                                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                                <Th width="16px"><span className="cmds-g-visuallyhidden">Select</span></Th>
                                 <Th textAlign="left" cellSpacing="none">Campaign</Th>
                                 <Th width="19%" textAlign="right">Last edited</Th>
                                 <Th width="72">
@@ -920,7 +920,7 @@ const disabledRow = () => {
             <Table appearance="data-table">
                 <thead>
                     <tr>
-                        <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th width="16px"><span className="cmds-g-visuallyhidden">Select</span></Th>
                         <Th textAlign="left" cellSpacing="none">Campaign</Th>
                         <Th width="19%" textAlign="left">Last edited</Th>
                         <Th width="72">
