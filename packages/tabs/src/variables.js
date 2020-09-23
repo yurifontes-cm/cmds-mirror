@@ -45,7 +45,7 @@ const variables = [
 		category: categories.type,
 	},
 	{
-		'id': '$cmds-tabs-tab-label-spacing-bottom',
+		'id': '$cmds-tabs-tab-label-spacing-vertical',
 		'value': '$cmds-g-space-tiny',
 		category: categories.spacing,
         displayProperty: 'padding',
@@ -97,6 +97,12 @@ const variables = [
 		'value': '$cmds-g-space-small',
 		category: categories.spacing,
         displayProperty: 'padding',
+	},
+	{
+		id: '$cmds-tabs-tab-label-spacing-horizontal',
+		value: '$cmds-g-space-small',
+		category: categories.spacing,
+		displayProperty: 'padding',
 	},
 	{
 		'id': '$cmds-tabs-supplementary-text-color',

@@ -27,13 +27,14 @@
 .cmds-tabs__tab {
     cursor: pointer;
     margin-right: rem($cmds-tabs-tab-spacing-right);
+    user-select: none;
 }
 
 .cmds-tabs__label {
     border-bottom: rem($cmds-tabs-tab-label-border-thickness) solid transparent;
     display: block;
     font-size: rem($cmds-tabs-tab-label-font-size);
-    padding-bottom: rem($cmds-tabs-tab-label-spacing-bottom);
+    padding: rem($cmds-tabs-tab-label-spacing-vertical) rem($cmds-tabs-tab-label-spacing-horizontal);
 }
 
 .cmds-tabs__input:focus + .cmds-tabs__label {
