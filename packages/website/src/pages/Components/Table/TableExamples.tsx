@@ -22,10 +22,6 @@ const controls = [
                 id: 'comfortable',
             },
             {
-                name: 'Compact',
-                id: 'compact',
-            },
-            {
                 name: 'X-compact',
                 id: 'x-compact',
             },
@@ -199,7 +195,7 @@ const TableExamples = () => {
                                     <thead>
                                         <tr>
                                             {exampleState.isSelectable && (
-                                                <Th width="24px">
+                                                <Th width="16px">
                                                     <span className="cmds-g-visuallyhidden">Select</span>
                                                 </Th>
                                             )}
@@ -298,7 +294,7 @@ const TableExamples = () => {
     <thead>
         <tr>${
         exampleState.isSelectable
-            ? `\n\t\t\t<Th width="24px">
+            ? `\n\t\t\t<Th width="16px">
                 <span className="cmds-g-visuallyhidden">Select</span>
             </Th>`
             : ``
