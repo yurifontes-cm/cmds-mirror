@@ -109,22 +109,12 @@
     word-wrap: break-word; // [1]
 }
 
-.cmds-table.cmds-table--density-compact .cmds-td {
-    padding-bottom: rem($cmds-table-density-compact-td-vertical-spacing);
-    padding-top: rem($cmds-table-density-compact-td-vertical-spacing);
-}
-
 .cmds-table.cmds-table--density-x-compact .cmds-td,
 .cmds-table.cmds-table--density-x-compact .cmds-tr.is-selectable .cmds-td {
     font-size: rem($cmds-table-density-x-compact-font-size);
     height: rem($cmds-td-height-x-compact);
     padding-bottom: rem($cmds-table-density-x-compact-td-vertical-spacing);
     padding-top: rem($cmds-table-density-x-compact-td-vertical-spacing);
-}
-
-.cmds-table.cmds-table--density-compact .cmds-tr.is-favorite .cmds-td,
-.cmds-table.cmds-table--density-compact .cmds-tr.is-selectable .cmds-td {
-    height: auto;
 }
 
 /**
