@@ -36,7 +36,7 @@ export const createSiteNavigationLinks = () => [
     {
         id: 'integrations',
         link: '/integrations/',
-        name: 'App store',
+        name: 'Integrations',
     },
 ];
 
@@ -103,7 +103,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         accountType: 'Direct',
         link: '/integrations/',
         permissions: ['integrations'],
-        name: 'App store',
+        name: 'Integrations',
         id: 'integrations',
         qaHook: 'integrationstore',
         exclusions: [],

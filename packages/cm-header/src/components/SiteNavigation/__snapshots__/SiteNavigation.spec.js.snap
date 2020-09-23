@@ -102,12 +102,12 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-App store"
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Integrations"
           href="/integrations/"
-          title="App store"
+          title="Integrations"
         >
           <span>
-            App store
+            Integrations
           </span>
         </a>
       </li>
@@ -196,12 +196,12 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-App store"
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Integrations"
           href="/integrations/"
-          title="App store"
+          title="Integrations"
         >
           <span>
-            App store
+            Integrations
           </span>
         </a>
       </li>
