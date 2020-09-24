@@ -11,7 +11,7 @@ interface Props {
     actionSlot?: React.ReactNode | React.ReactNode[];
     appearance: 'line' | 'line-top';
     children?: React.ReactNode | React.ReactNode[];
-    color: 'green' | 'yellow';
+    color: 'green' | 'yellow' | 'pulse';
     descriptionSlot?: React.ReactNode | React.ReactNode[];
     percent: number;
     percentSlot?: React.ReactNode | React.ReactNode[];
@@ -35,7 +35,7 @@ class Progress extends PureComponent<Props> {
         /** (Deprecated - use descriptionSlot) Content that displays above the component. */
         children: PropTypes.node,
         /** Specifies the color of the progress bar. */
-        color: PropTypes.oneOf(['green', 'yellow']),
+        color: PropTypes.oneOf(['green', 'yellow', 'pulse']),
         /** Content that displays above the component. */
         descriptionSlot: PropTypes.node,
         /** Specifies the percentage of the progress bar, out of 100%. */
@@ -79,6 +79,7 @@ class Progress extends PureComponent<Props> {
         const colorTypes = {
             green: 'green',
             yellow: 'yellow',
+            pulse: 'pulse',
         };
 
         const colorType = colorTypes[color];
@@ -111,18 +112,70 @@ class Progress extends PureComponent<Props> {
                     aria-valuenow={stepNow || percent}
                     className="cmds-progress__bar"
                     role="progressbar">
-                    <svg
-                        aria-hidden="true"
-                        className="cmds-progress__svg"
-                        preserveAspectRatio="none"
-                        viewBox="0 0 100 4">
-                        <path className="cmds-progress__path cmds-progress__bg" d={svgPath.line} />
-                        <path
-                            className="cmds-progress__path cmds-progress__fg"
-                            d={svgPath.line}
-                            style={progressStyle}
-                        />
-                    </svg>
+                    {color === 'pulse' ? (
+                        <svg
+                            aria-hidden="true"
+                            className="cmds-progress__svg"
+                            preserveAspectRatio="none"
+                            viewBox="0 0 100 4">
+                            <defs>
+                                <linearGradient id="gradient" x1="100%" y1="0%" x2="0%" y2="0%">
+                                    <stop offset="0%" stop-color="#61962b" />
+                                    <stop offset="35%" stop-color="#61962b" />
+                                    <stop offset="50%" stop-color="#81b245" />
+                                    <stop offset="65%" stop-color="#61962b" />
+                                    <stop offset="100%" stop-color="#61962b" />
+                                </linearGradient>
+                            </defs>
+
+                            <pattern id="pattern" x="0" y="0" width="500%" height="100%" patternUnits="userSpaceOnUse">
+                                <rect x="-150%" y="0" width="250%" height="100%" fill="url(#gradient)">
+                                    <animate
+                                        attributeType="XML"
+                                        attributeName="x"
+                                        from="-150%"
+                                        to="50%"
+                                        dur="3s"
+                                        repeatCount="indefinite"
+                                    />
+                                </rect>
+                                <rect x="-350%" y="0" width="250%" height="100%" fill="url(#gradient)">
+                                    <animate
+                                        attributeType="XML"
+                                        attributeName="x"
+                                        from="-350%"
+                                        to="-150%"
+                                        dur="3s"
+                                        repeatCount="indefinite"
+                                    />
+                                </rect>
+                            </pattern>
+
+                            <path className="cmds-progress__path cmds-progress__bg" d={svgPath.line} />
+                            <line
+                                className="cmds-progress__path cmds-progress__fg"
+                                x1="0"
+                                x2="100%"
+                                y1="0"
+                                y2="0"
+                                stroke="url(#pattern)"
+                                style={progressStyle}
+                            />
+                        </svg>
+                    ) : (
+                        <svg
+                            aria-hidden="true"
+                            className="cmds-progress__svg"
+                            preserveAspectRatio="none"
+                            viewBox="0 0 100 4">
+                            <path className="cmds-progress__path cmds-progress__bg" d={svgPath.line} />
+                            <path
+                                className="cmds-progress__path cmds-progress__fg"
+                                d={svgPath.line}
+                                style={progressStyle}
+                            />
+                        </svg>
+                    )}
                 </div>
                 {(percentSlot || actionSlot) && appearance !== 'line-top' && (
                     <div className="cmds-progress__details cmds-g-layout-pinned">
