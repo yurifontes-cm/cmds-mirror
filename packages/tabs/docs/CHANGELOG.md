@@ -1,3 +1,6 @@
+#### 5.0.1 (24 Sep 2020)
+* Fix: Missing key in generated items provided some annoying console log noise.
+
 #### 5.0.0 (22 Sep 2020)
 * Change: Tabs spacing horizontal adjusted per design change. It now has 16px on either side.
 * Add: `user-select: none` to prevent accidental dragging on text.
