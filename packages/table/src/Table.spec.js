@@ -116,7 +116,7 @@ describe('Table', () => {
     it('should apply the density class to the table', () => {
         const {container} = render(
             <div>
-                <Table id="dense" density="compact">
+                <Table id="dense" density="x-compact">
                     <thead>
                         <tr>
                             <Th>Table heading</Th>
@@ -141,7 +141,7 @@ describe('Table', () => {
             </div>
         );
 
-        expect(container.querySelector('.cmds-table.cmds-table--density-compact')).toBeTruthy();
+        expect(container.querySelector('.cmds-table.cmds-table--density-x-compact')).toBeTruthy();
     });
 
     it('should render table row with 2 cells', () => {
@@ -296,7 +296,7 @@ describe('Table', () => {
 
         expect(container.querySelector('.qa-my-custom')).toBeTruthy();
 
-        
+
     });
 
     it('should not render table with customRowActionSlot if no overflow actions are provided', () => {
@@ -317,7 +317,7 @@ describe('Table', () => {
                             </button>
                         </div>}
                         id="2"
-                       
+
                         href="#">
                         <Td verticalAlign="middle">Down to the Sea</Td>
                         <Td verticalAlign="middle" textAlign="right">
@@ -330,7 +330,7 @@ describe('Table', () => {
 
         expect(container.querySelector('.qa-my-custom')).toBeFalsy();
 
-        
+
     });
 
 

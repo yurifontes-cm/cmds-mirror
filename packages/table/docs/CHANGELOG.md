@@ -1,3 +1,10 @@
+#### 12.0.0 (23 Sep 2020)
+* Change: Deprecate support for IE11. In IE11, expect that checkboxes in selectable rows are functional, but always visible, and may not be visually aligned.
+* Change: Deprecate `compact` density, as `x-compact` should be used in its place.
+* Change: Update all checkboxes in selectable table rows to match the checkboxes used in `x-compact` density.
+* Change: Reduce left spacing of first cell of `data-table` appearance from 24px to 16px.
+* Fix: Update border color of sticky table header to match border color of table row.
+
 #### 11.0.3 (22 Sep 2020)
 * Fix: Increase area of checkbox input for selectable table row in `x-compact` density.
 

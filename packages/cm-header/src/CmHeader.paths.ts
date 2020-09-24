@@ -2,7 +2,7 @@
  * Links for Site Navigation
  */
 
-export const createSiteNavigationLinks = () => [
+export const createSiteNavigationLinks = (clientId: string) => [
     {
         id: 'overview',
         link: '/',
@@ -10,27 +10,27 @@ export const createSiteNavigationLinks = () => [
     },
     {
         id: 'campaigns',
-        link: '/campaigns/',
+        link: `/campaigns/${clientId}`,
         name: 'Campaigns',
     },
     {
         id: 'automation',
-        link: '/automation/',
+        link: `/automation/${clientId}`,
         name: 'Automation',
     },
     {
         id: 'transactional',
-        link: '/triggered/campaigns/',
+        link: `/triggered/campaigns/${clientId}`,
         name: 'Transactional',
     },
     {
         id: 'subscribers',
-        link: '/subscribers/',
+        link: `/subscribers/manage/${clientId}`,
         name: 'Lists & subscribers',
     },
     {
         id: 'insights',
-        link: '/insights/',
+        link: `/insights/${clientId}/`,
         name: 'Insights',
     },
     {

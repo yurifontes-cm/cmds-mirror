@@ -12,13 +12,13 @@ const categories = {
 const variables = [
 
     {
-        'id': '$cmds-table-choice-input-size-x-compact',
+        'id': '$cmds-table-choice-input-size',
         'value': '20',
         category: categories.size,
         displayProperty: 'padding',
     },
     {
-        'id': '$cmds-table-choice-input-inner-size-x-compact',
+        'id': '$cmds-table-choice-input-inner-size',
         'value': '6',
         category: categories.size,
         displayProperty: 'padding',
@@ -56,13 +56,13 @@ const variables = [
     },
     {
         'id': '$cmds-table-sticky-th-border-color',
-        'value': '$cmds-g-color-grey-300',
+        'value': '$cmds-g-color-border-primary-light',
         category: categories.color,
         displayProperty: 'background',
     },
     {
         'id': '$cmds-table-sticky-th-inner-width',
-        'value': '56',
+        'value': '48',
         category: categories.size,
         displayProperty: 'padding',
     },
@@ -80,13 +80,13 @@ const variables = [
     },
     {
         'id': '$cmds-table-data-th-first-child-left-spacing',
-        'value': '$cmds-g-space-base',
+        'value': '$cmds-g-space-small',
         category: categories.spacing,
         displayProperty: 'padding',
     },
     {
         'id': '$cmds-table-data-th-td-left-spacing',
-        'value': '$cmds-g-space-base',
+        'value': '$cmds-g-space-small',
         category: categories.spacing,
         displayProperty: 'padding',
     },
@@ -175,12 +175,6 @@ const variables = [
         displayProperty: 'padding',
     },
     {
-        'id': '$cmds-table-choice-input-size',
-        'value': '24',
-        category: categories.size,
-        displayProperty: 'padding',
-    },
-    {
         'id': '$cmds-table-choice-border-radius',
         'value': '$cmds-g-border-radius-small',
         category: categories.border,
@@ -191,24 +185,6 @@ const variables = [
         'value': '2',
         category: categories.border,
         displayProperty: 'border',
-    },
-    {
-        'id': '$cmds-table-choice-inner-border-width',
-        'value': '3',
-        category: categories.border,
-        displayProperty: 'border',
-    },
-    {
-        'id': '$cmds-table-choice-inner-height',
-        'value': '8',
-        category: categories.size,
-        displayProperty: 'padding',
-    },
-    {
-        'id': '$cmds-table-choice-inner-width',
-        'value': '16',
-        category: categories.size,
-        displayProperty: 'padding',
     },
     {
         'id': '$cmds-table-th-text-color',
@@ -268,12 +244,6 @@ const variables = [
     {
         'id': '$cmds-table-td-vertical-spacing',
         'value': '$cmds-g-space-base',
-        category: categories.spacing,
-        displayProperty: 'padding',
-    },
-    {
-        'id': '$cmds-table-density-compact-td-vertical-spacing',
-        'value': '$cmds-g-space-small',
         category: categories.spacing,
         displayProperty: 'padding',
     },
