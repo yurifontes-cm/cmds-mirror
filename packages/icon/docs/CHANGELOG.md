@@ -1,3 +1,6 @@
+#### 8.4.1 (24 Sep 2020)
+* Fix: SVG syntax to camelCase.
+
 #### 8.4.0 (18 Aug 2020)
 * Add: New icon, `ExternalLinkIcon`.
 
