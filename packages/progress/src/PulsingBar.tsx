@@ -10,11 +10,11 @@ const PulsingBar = ({progressStyle, line, pulseColor}: PulsingBarProps) => (
     <svg aria-hidden="true" className="cmds-progress__svg" preserveAspectRatio="none" viewBox="0 0 100 4">
         <defs>
             <linearGradient id="gradient" x1="100%" y1="0%" x2="0%" y2="0%">
-                <stop offset="0%" stop-color={pulseColor.dark} />
-                <stop offset="35%" stop-color={pulseColor.dark} />
-                <stop offset="50%" stop-color={pulseColor.light} />
-                <stop offset="65%" stop-color={pulseColor.dark} />
-                <stop offset="100%" stop-color={pulseColor.dark} />
+                <stop offset="0%" stopColor={pulseColor.dark} />
+                <stop offset="35%" stopColor={pulseColor.dark} />
+                <stop offset="50%" stopColor={pulseColor.light} />
+                <stop offset="65%" stopColor={pulseColor.dark} />
+                <stop offset="100%" stopColor={pulseColor.dark} />
             </linearGradient>
         </defs>
 
