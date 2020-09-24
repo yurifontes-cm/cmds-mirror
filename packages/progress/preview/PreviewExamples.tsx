@@ -153,12 +153,7 @@ const examples = [
             <ProgressContainer>
                 {({percent, stepMax, stepNow, text, updateProgress}) => (
                     <ProgressInner>
-                        <Progress
-                            percent={percent}
-                            stepMax={stepMax}
-                            stepNow={stepNow}
-                            color="pulse"
-                            appearance="line-top">
+                        <Progress percent={percent} stepMax={stepMax} stepNow={stepNow} color="green" isPulsing={true}>
                             {text}
                         </Progress>
                         <ProgressButton>

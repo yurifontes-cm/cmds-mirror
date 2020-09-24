@@ -55,7 +55,7 @@
         stroke: $cmds-progress-yellow-background-color;
     }
 
-    .cmds-progress--pulse & {
+    &.cmds-progress--pulse {
         stroke-width: 8;
     }
 }
