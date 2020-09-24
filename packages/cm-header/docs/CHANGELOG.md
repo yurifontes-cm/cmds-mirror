@@ -1,4 +1,4 @@
-### 8.0.3 (24 Sep 2020)
+### 9.0.0 (24 Sep 2020)
 * Change: For the integrations tab, to use the name 'Integrations' instead of 'App Store'
 
 ### 8.0.3 (9 Sep 2020)
