@@ -1,3 +1,6 @@
+### 8.0.4 (24 Sep 2020)
+* Fix: ClientId's missing in site navigation links for Automation/Transactional/Campaigns/Subscribers.
+
 ### 8.0.3 (9 Sep 2020)
 * Change: Use feature flag check (486) to switch in-app notification fetch URLs to CmAPI.AccountManagement.
 * Fix: Local storage cache signaling there are no in-app notifications to show now implements correct expiry period of 24 hours.
