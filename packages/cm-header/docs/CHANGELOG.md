@@ -1,3 +1,6 @@
+### 8.0.3 (24 Sep 2020)
+* Change: For the integrations tab, to use the name 'Integrations' instead of 'App Store'
+
 ### 8.0.3 (9 Sep 2020)
 * Change: Use feature flag check (486) to switch in-app notification fetch URLs to CmAPI.AccountManagement.
 * Fix: Local storage cache signaling there are no in-app notifications to show now implements correct expiry period of 24 hours.
