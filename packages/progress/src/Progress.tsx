@@ -2,9 +2,17 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Progress.scss';
+import {PulsingBar} from './PulsingBar';
 
 const reversePercent = (percent: number): number => {
     return 100 - percent;
+};
+
+const pulseColor: {[color: string]: {light: string; dark: string}} = {
+    green: {
+        light: '#81b245',
+        dark: '#61962b',
+    },
 };
 
 interface Props {
@@ -13,6 +21,7 @@ interface Props {
     children?: React.ReactNode | React.ReactNode[];
     color: 'green' | 'yellow';
     descriptionSlot?: React.ReactNode | React.ReactNode[];
+    isPulsing?: boolean;
     percent: number;
     percentSlot?: React.ReactNode | React.ReactNode[];
     stepMax: number;
@@ -38,6 +47,8 @@ class Progress extends PureComponent<Props> {
         color: PropTypes.oneOf(['green', 'yellow']),
         /** Content that displays above the component. */
         descriptionSlot: PropTypes.node,
+        /** Add a pulsing animation to the bar */
+        isPulsing: PropTypes.bool,
         /** Specifies the percentage of the progress bar, out of 100%. */
         percent: PropTypes.number.isRequired,
         /** Content that displays percent related text on the left side underneath the progress bar */
@@ -62,6 +73,7 @@ class Progress extends PureComponent<Props> {
             children,
             color,
             descriptionSlot,
+            isPulsing,
             percentSlot,
             percent,
             stepMax,
@@ -83,10 +95,12 @@ class Progress extends PureComponent<Props> {
 
         const colorType = colorTypes[color];
 
+        const showPulsingBar = isPulsing && pulseColor[colorType];
+
         const classList = classNames({
             'cmds-progress': true,
             [`cmds-progress--${appearanceType}`]: appearanceType,
-            [`cmds-progress--${color}`]: colorType,
+            [`cmds-progress--${color}`]: colorType && !showPulsingBar,
         });
 
         const svgPath = {
@@ -111,18 +125,26 @@ class Progress extends PureComponent<Props> {
                     aria-valuenow={stepNow || percent}
                     className="cmds-progress__bar"
                     role="progressbar">
-                    <svg
-                        aria-hidden="true"
-                        className="cmds-progress__svg"
-                        preserveAspectRatio="none"
-                        viewBox="0 0 100 4">
-                        <path className="cmds-progress__path cmds-progress__bg" d={svgPath.line} />
-                        <path
-                            className="cmds-progress__path cmds-progress__fg"
-                            d={svgPath.line}
-                            style={progressStyle}
+                    {showPulsingBar ? (
+                        <PulsingBar
+                            progressStyle={progressStyle}
+                            line={svgPath.line}
+                            pulseColor={pulseColor[colorType]}
                         />
-                    </svg>
+                    ) : (
+                        <svg
+                            aria-hidden="true"
+                            className="cmds-progress__svg"
+                            preserveAspectRatio="none"
+                            viewBox="0 0 100 4">
+                            <path className="cmds-progress__path cmds-progress__bg" d={svgPath.line} />
+                            <path
+                                className="cmds-progress__path cmds-progress__fg"
+                                d={svgPath.line}
+                                style={progressStyle}
+                            />
+                        </svg>
+                    )}
                 </div>
                 {(percentSlot || actionSlot) && appearance !== 'line-top' && (
                     <div className="cmds-progress__details cmds-g-layout-pinned">

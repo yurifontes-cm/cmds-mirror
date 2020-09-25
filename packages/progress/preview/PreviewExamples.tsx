@@ -147,6 +147,24 @@ const examples = [
             </ProgressContainer>
         ),
     },
+    {
+        name: 'Pulsing',
+        component: () => (
+            <ProgressContainer>
+                {({percent, stepMax, stepNow, text, updateProgress}) => (
+                    <ProgressInner>
+                        <Progress percent={percent} stepMax={stepMax} stepNow={stepNow} color="green" isPulsing={true}>
+                            {text}
+                        </Progress>
+                        <ProgressButton>
+                            <button onClick={() => updateProgress(false)}>-5</button>
+                            <button onClick={() => updateProgress(true)}>+5</button>
+                        </ProgressButton>
+                    </ProgressInner>
+                )}
+            </ProgressContainer>
+        ),
+    },
 ];
 
 export {examples};

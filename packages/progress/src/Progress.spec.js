@@ -105,4 +105,17 @@ describe('Progress', () => {
 
         expect(container.querySelector('.cmds-progress__action-slot')).toBeTruthy();
     });
+
+    it('should render pulsing animation when isPulsing', () => {
+        const {container} = render(<Progress color="green" isPulsing={true} />);
+
+        expect(container.querySelector('.cmds-progress--pulse')).toBeTruthy();
+    });
+
+    it('should render default bar when invalid pulse color', () => {
+        const {container} = render(<Progress color="yellow" isPulsing={true} />);
+
+        expect(container.querySelector('.cmds-progress--pulse')).toBeFalsy();
+        expect(container.querySelector('.cmds-progress--yellow')).toBeTruthy();
+    });
 });
