@@ -1,3 +1,6 @@
+#### 4.4.0 (25 Sep 2020)
+-   Add: New `isPulsing` value to props.
+
 #### 4.3.1 (20 Aug 2020)
 
 -   Change: Do not display `descriptionSlot`, `percentSlot` and `actionSlot` if the `appearance` is `line-top`.
