@@ -1338,7 +1338,43 @@ const CmHeaderAgencyBackgroundColorDarkWithNotificationCenter = () => (
     />
 );
 
+
+const CmHeaderAgencyTemplatesActive = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            active: 'templates',
+            backgroundColor: '000',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                notificationCenter: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
+
 const examples = [
+    {
+        name: 'Agency templates active',
+        component: CmHeaderAgencyTemplatesActive,
+        category: 'Agency'
+    },
     {
         name: 'Agency no admin one client',
         component: AgencyNoAdmin,

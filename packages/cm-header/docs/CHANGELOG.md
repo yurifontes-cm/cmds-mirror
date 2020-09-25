@@ -1,3 +1,6 @@
+### 8.1.0 (25 Sep 2020)
+* Add: ability to use `templates` and `client-settings` as active pages in the header component.
+
 ### 8.0.4 (24 Sep 2020)
 * Fix: ClientId's missing in site navigation links for Automation/Transactional/Campaigns/Subscribers.
 

@@ -204,12 +204,14 @@ interface AgencySecondaryLink {
     permissions: string[];
     chromeOptions: string[];
     qaHook: string;
+    id: string;
 }
 
 export const createAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
     {
         link: '/templates/',
         name: 'My templates',
+        id: 'templates',
         permissions: ['templates'],
         chromeOptions: ['all'],
         qaHook: 'templates',
@@ -217,6 +219,7 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
     {
         link: `/admin/client/settings/${clientId}`,
         name: 'Client settings',
+        id: 'client-settings',
         permissions: ['admin'],
         chromeOptions: ['all'],
         qaHook: 'client-settings',
