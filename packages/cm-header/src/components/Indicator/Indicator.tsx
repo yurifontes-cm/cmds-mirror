@@ -27,11 +27,8 @@ const Indicator = () => {
 
     }
 
-    useEffect(() => {
-        let isMounted = true;
-
-        if (!isGettingStartedComplete()) {
-            fetch(SETUP_GUIDE_URL)
+    const fetchGettingStartedStatus = () => {
+        return fetch(SETUP_GUIDE_URL)
             .then(response => {
                 if (!response.ok) {
                     throw Error(response.statusText);
@@ -47,10 +44,7 @@ const Indicator = () => {
                 const isEnabled = isStatusEnabled(body.status);
 
                 // we have a body status we need to check here
-                if (isMounted) {
-                    setIndicatorEnabled(isEnabled);
-                }
-
+                setIndicatorEnabled(isEnabled);
                 try {
                     localStorage.setItem(storageKey, body.status);
                 } catch(e) {
@@ -61,9 +55,14 @@ const Indicator = () => {
             .catch((error) => {
                 console.error(error);
             });
+    }
+
+    useEffect(() => {
+
+        if (!isGettingStartedComplete()) {
+            fetchGettingStartedStatus();
         };
 
-        return () => { isMounted = false;}
     }, []);
 
 return (<span
