@@ -4,8 +4,8 @@ const MyWorkingComponent = () => <div>This definitely works</div>;
 
 const examples = [
     {
-        name: 'It might work',
-        category: 'You can add a Category',
+        name: 'Default',
+        category: 'Default',
         component: MyWorkingComponent,
     },
 ];

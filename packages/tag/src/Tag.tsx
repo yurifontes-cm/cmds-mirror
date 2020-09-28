@@ -1,35 +1,41 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React from 'react';
 import classNames from 'classnames';
+import {CloseIcon} from '@cmds/icon';
 import './Tag.scss';
 
 interface TagProps {
-    children: React.ReactNode | React.ReactNode[];
-    someProp: string;
+    ariaLabel: string;
+    children: React.ReactNode;
+    id: string;
+    isDismissible?: boolean;
+    onDismiss?: () => void;
+    isDisabled?: boolean;
+    qaOverride?: string;
 }
-/**
- * Write your component purpose here.
- */
-class Tag extends PureComponent<TagProps> {
-    static propTypes = {
-        children: PropTypes.node,
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string,
-    };
 
-    static defaultProps = {
-        someProp: 'yep',
-    }
-
-    render() {
-        const {children} = this.props;
-
-        return (
-            <div>
-                {children}
+const Tag = ({children, id, isDismissible, isDisabled, onDismiss, ariaLabel, qaOverride}: TagProps) => {
+    return (
+        <div
+            className={classNames({
+                'cmds-tag': true,
+                [`qa-tag-${id}`]: !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
+            })}>
+            <div className="cmds-tag__inner">
+                <div className="cmds-tag__label">{children}</div>
+                {isDismissible ? (
+                    <button
+                        aria-label={`Remove ${ariaLabel} tag`}
+                        className="cmds-tag__remove-button"
+                        disabled={isDisabled}
+                        onClick={onDismiss}
+                        type="button">
+                        <CloseIcon size="tiny" />
+                    </button>
+                ) : null}
             </div>
-        )
-    }
+        </div>
+    );
 };
 
 export {Tag};

@@ -1,5 +1,110 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-tag-spacing: 6;
+$cmds-tag-border-radius: 3;
+$cmds-tag-font-size: 12;
+$cmds-tag-height: 22;
+
+// $cmds-tag-text-color: #434d5d;
+$cmds-tag-text-color: #8a8b93;
+$cmds-tag-delete-button-hover-text-color: #5d5d65;
+$cmds-tag-delete-button-focus-background-color: #d1e2fc;
+$cmds-tag-add-button-text-color: #509cf6;
+
+$cmds-tag-label-padding-vertical: 5;
+$cmds-tag-label-padding-horizontal: 8;
+
+$cmds-tag-grid-spacing: 6;
+
+.cmds-tag-group {
+    align-items: center;
+    display: flex;
+    font-size: rem($cmds-tag-font-size);
+    flex-wrap: wrap;
+    padding-top: rem($cmds-tag-grid-spacing);
+    margin-left: calc(rem($cmds-tag-grid-spacing) * -1);
+    margin-top: calc(rem($cmds-tag-grid-spacing) * -1);
+    min-width: 0;
+}
+
+.cmds-tag-group > * {
+    margin-left: rem($cmds-tag-grid-spacing);
+    margin-top: rem($cmds-tag-grid-spacing);
+}
+
+.cmds-tag {
+    display: flex;
+    line-height: 1;
+}
+
+.cmds-tag:hover .cmds-tag__remove-button {
+    color: $cmds-tag-delete-button-hover-text-color;
+}
+
+// for the React router link use case
+.cmds-tag a {
+    color: currentColor;
+    text-decoration: none;
+}
+
+.cmds-tag__inner {
+    align-items: center;
+    background-color: $cmds-g-color-light-grey;
+    border-radius: rem($cmds-tag-border-radius);
+    color: $cmds-tag-text-color;
+    display: flex;
+    min-width: 0; // flex bug protection
+}
+
+.cmds-tag__label {
+    color: currentColor;
+    height: rem($cmds-tag-height);
+    overflow: hidden;
+    padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cmds-tag__remove-button {
+    align-items: center;
+    border-radius: rem($cmds-tag-border-radius);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    color: currentColor;
+    display: flex;
+    padding: rem(7) rem(6);
+    transition: background 0.2s linear;
+
+    &:focus {
+        background: $cmds-tag-delete-button-focus-background-color;
+        color: $cmds-tag-text-color;
+        outline: 0;
+    }
+}
+
+.cmds-tag__add-button {
+    align-items: center;
+    background-color: $cmds-g-color-light-grey;
+    border-radius: rem($cmds-tag-border-radius);
+    color: $cmds-tag-add-button-text-color;
+    line-height: 1;
+    display: flex;
+    min-width: 0; // flex bug protection
+    padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+
+    &:focus {
+        // this will switch to the dropdown anyway when done correctly
+        outline: 0;
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+}
+
 /**
- *  Tag
+ * Todo: move into css global
  */
+.cmds-reveal {
+    opacity: 0;
+}
