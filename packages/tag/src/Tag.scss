@@ -98,7 +98,6 @@ $cmds-tag-grid-spacing: 6;
     padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
 
     &:focus {
-        // this will switch to the dropdown anyway when done correctly
         outline: 0;
     }
 
