@@ -36,7 +36,7 @@ const TagGroupExample = () => (<div>
 </div>);
 
 const TagGroupHasReveal = () => (<div>
-    wat
+   Focus the 2020 button or hover the area
     <div className="cmds-g-reveal" style={{width: '500px', height: '200px', border: '1xp solid #f0f'}}>
     <TagGroup>
         <Tag id="newsletter" ariaLabel="Newsletter">Newsletter</Tag>
