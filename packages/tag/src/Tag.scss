@@ -1,19 +1,5 @@
 @import '@cmds/css-internal/index.scss';
-
-$cmds-tag-spacing: 6;
-$cmds-tag-border-radius: 3;
-$cmds-tag-font-size: 12;
-$cmds-tag-height: 22;
-
-$cmds-tag-text-color: #8a8b93;
-$cmds-tag-delete-button-hover-text-color: #5d5d65;
-$cmds-tag-delete-button-focus-background-color: #d1e2fc;
-$cmds-tag-add-button-text-color: #509cf6;
-
-$cmds-tag-label-padding-vertical: 5;
-$cmds-tag-label-padding-horizontal: 8;
-
-$cmds-tag-grid-spacing: 6;
+@import './ComponentVariables.scss';
 
 .cmds-tag-group {
     align-items: center;
