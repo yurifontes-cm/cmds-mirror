@@ -1,5 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-tag-height: 22;
 $cmds-tag-spacing: 6;
 $cmds-tag-grid-spacing: 6;
 $cmds-tag-label-padding-vertical: 5;
@@ -13,6 +14,7 @@ $cmds-tag-add-button-text-color: #509cf6;
 
 :root {
 
+--cmds-tag-height: 22;
 --cmds-tag-spacing: 6;
 --cmds-tag-grid-spacing: 6;
 --cmds-tag-label-padding-vertical: 5;

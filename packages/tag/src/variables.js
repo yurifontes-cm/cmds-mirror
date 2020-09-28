@@ -11,6 +11,12 @@ const categories = {
 
 const variables = [
 	{
+		'id': '$cmds-tag-height',
+		'value': '22',
+		category: categories.size,
+		displayProperty: 'padding',
+	},
+	{
 		'id': '$cmds-tag-spacing',
 		'value': '6',
 		category: categories.spacing,
