@@ -22,7 +22,6 @@ $cmds-tag-grid-spacing: 6;
     font-size: rem($cmds-tag-font-size);
     margin-left: calc(rem($cmds-tag-grid-spacing) * -1);
     margin-top: calc(rem($cmds-tag-grid-spacing) * -1);
-    min-width: 0;
     padding-top: rem($cmds-tag-grid-spacing);
 }
 
@@ -41,14 +40,16 @@ $cmds-tag-grid-spacing: 6;
     color: $cmds-tag-delete-button-hover-text-color;
 }
 
-// for the React router link use case
+/**
+ * 1. Anchors (react router use case) and buttons follow the tag color
+ */
 .cmds-tag a {
-    color: currentColor;
+    color: currentColor; // [1]
     text-decoration: none;
 }
 
 .cmds-tag button {
-    color: currentColor;
+    color: currentColor; // [1]
 }
 
 .cmds-tag__inner {
@@ -57,7 +58,6 @@ $cmds-tag-grid-spacing: 6;
     border-radius: rem($cmds-tag-border-radius);
     color: $cmds-tag-text-color;
     display: flex;
-    min-width: 0; // flex bug protection
 }
 
 .cmds-tag__label {
@@ -69,6 +69,9 @@ $cmds-tag-grid-spacing: 6;
     white-space: nowrap;
 }
 
+/**
+ * 1. Padding to ensure enough hit area, but also meet the edge of the tag
+ */
 .cmds-tag__remove-button {
     align-items: center;
     border-radius: rem($cmds-tag-border-radius);
@@ -76,7 +79,7 @@ $cmds-tag-grid-spacing: 6;
     border-top-left-radius: 0;
     color: currentColor;
     display: flex;
-    padding: rem(7) rem(6);
+    padding: rem(7) rem(6); // [1]
     transition: background 0.2s linear;
 
     &:focus {
@@ -93,7 +96,6 @@ $cmds-tag-grid-spacing: 6;
     color: $cmds-tag-add-button-text-color;
     display: flex;
     line-height: 1;
-    min-width: 0; // flex bug protection
     padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
 
     &:focus {
