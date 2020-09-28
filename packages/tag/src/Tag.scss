@@ -48,6 +48,10 @@ $cmds-tag-grid-spacing: 6;
     text-decoration: none;
 }
 
+.cmds-tag button {
+    color: currentColor;
+}
+
 .cmds-tag__inner {
     align-items: center;
     background-color: $cmds-g-color-light-grey;

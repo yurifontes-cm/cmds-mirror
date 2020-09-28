@@ -40,7 +40,7 @@ const TagGroupHasReveal = () => (<div>
     <div className="cmds-g-reveal" style={{width: '500px', height: '200px', border: '1xp solid #f0f'}}>
     <TagGroup>
         <Tag id="newsletter" ariaLabel="Newsletter">Newsletter</Tag>
-        <Tag id="2020" ariaLabel="2020">2020</Tag>
+        <Tag id="2020" ariaLabel="2020"><button>2020</button></Tag>
         <Tag id="dango-fan-club" ariaLabel="Dango fan club">Dango fan club</Tag>
         <TagAddButton hasReveal={true} id="add-tag" onClick={() => {}}>+ Add tag</TagAddButton>
     </TagGroup>
