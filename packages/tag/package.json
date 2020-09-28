@@ -18,8 +18,10 @@
         "vars": "node -r esm ../../scripts/createvariables.js",
         "start": "npm run preview"
     },
-    "files": ["dist"],
-    "cmds:status": "stable", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "category": "structure",
     "cmds:component": "tag",
     "cmds:menuname": "Tag",
@@ -35,6 +37,7 @@
         "@cmds/css-internal": "5.2.16"
     },
     "devDependencies": {
+        "@cmds/css-global": "^13.4.0",
         "cross-env": "^5.2.0"
     },
     "peerDependencies": {

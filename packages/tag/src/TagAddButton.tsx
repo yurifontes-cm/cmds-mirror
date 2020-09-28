@@ -23,7 +23,7 @@ const TagAddButton = React.forwardRef<HTMLButtonElement, TagAddButtonProps>(
                 onClick={onClick}
                 className={classNames({
                     'cmds-tag__add-button': true,
-                    'cmds-reveal': hasReveal,
+                    'cmds-g-reveal__target': hasReveal,
                     [`qa-tag-add-${id}`]: !qaOverride,
                     [`qa-${qaOverride}`]: qaOverride,
                 })}>

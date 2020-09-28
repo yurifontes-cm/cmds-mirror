@@ -34,10 +34,11 @@ $cmds-tag-grid-spacing: 6;
 
 .cmds-tag {
     display: flex;
+    font-size: rem($cmds-tag-font-size);
     line-height: 1;
 }
 
-.cmds-tag:hover .cmds-tag__remove-button {
+.cmds-tag:hover .cmds-tag__remove-button:not([disabled]) {
     color: $cmds-tag-delete-button-hover-text-color;
 }
 
@@ -100,11 +101,4 @@ $cmds-tag-grid-spacing: 6;
     &:active {
         transform: translateY(1px);
     }
-}
-
-/**
- * Todo: move into css global
- */
-.cmds-reveal {
-    opacity: 0;
 }

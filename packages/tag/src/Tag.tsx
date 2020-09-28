@@ -27,6 +27,7 @@ const Tag = ({children, id, isDismissible, isDisabled, onDismiss, ariaLabel, qaO
                     <button
                         aria-label={`Remove ${ariaLabel} tag`}
                         className="cmds-tag__remove-button"
+                        id={`cmds-tag-${id}`}
                         disabled={isDisabled}
                         onClick={onDismiss}
                         type="button">
