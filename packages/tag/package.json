@@ -1,7 +1,7 @@
 {
     "name": "@cmds/tag",
     "version": "0.1.0",
-    "description": "",
+    "description": "A component that allows us to categorize pieces of content.",
     "main": "dist",
     "module": "dist/esm/index.js",
     "typings": "dist/index.d.ts",
@@ -21,7 +21,7 @@
     "files": [
         "dist"
     ],
-    "cmds:status": "stable",
+    "cmds:status": "experimental",
     "category": "structure",
     "cmds:component": "tag",
     "cmds:menuname": "Tag",
