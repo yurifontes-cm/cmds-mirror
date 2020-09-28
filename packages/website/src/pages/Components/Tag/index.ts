@@ -1,0 +1,1 @@
+export {TagDocument} from './TagDocument';

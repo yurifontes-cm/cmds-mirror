@@ -38,6 +38,7 @@ import {TypeaheadDocument} from './Typeahead';
 import {DialogDocument} from './Dialog';
 import {IconDocument} from './Icon';
 import {FormLabelDocument} from './FormLabel';
+import {TagDocument} from './Tag';
 
 export const componentDocumentRegister = {
     ActivityGauge: ActivityGaugeDocument,
@@ -79,6 +80,7 @@ export const componentDocumentRegister = {
     Dialog: DialogDocument,
     Icon: IconDocument,
     FormLabel: FormLabelDocument,
+    Tag: TagDocument,
 };
 
 export const LoadingComponent = ({name, routeProps}) => {
