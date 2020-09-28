@@ -94,6 +94,7 @@
     "@cmds/steps": "^1.3.1",
     "@cmds/table": "^12.0.0",
     "@cmds/tabs": "^4.3.0",
+    "@cmds/tag": "^0.0.1",
     "@cmds/textarea": "^11.0.1",
     "@cmds/toast": "^9.2.1",
     "@cmds/toggle": "^6.3.1",
