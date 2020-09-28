@@ -51,3 +51,18 @@
         clear: both;
     }
 }
+
+/*
+* Hide element visually by default, overriden by some parent components such as `Tr`
+* reveal when focused within / hovered
+* this is not intended for use outside of CMDS
+*/
+
+.cmds-g-reveal:hover .cmds-g-reveal-target,
+.cmds-g-reveal:focus-within .cmds-g-reveal-target {
+    opacity: 1;   
+}
+
+.cmds-g-reveal__target {
+    opacity: 0;
+}
