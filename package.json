@@ -81,7 +81,7 @@
     "@cmds/meter": "^0.3.6",
     "@cmds/modal": "^16.2.1",
     "@cmds/overflow-menu": "^5.0.4",
-    "@cmds/progress": "^4.3.1",
+    "@cmds/progress": "^4.4.0",
     "@cmds/radio": "^4.0.1",
     "@cmds/radio-panel": "^5.0.2",
     "@cmds/search": "^4.0.1",
