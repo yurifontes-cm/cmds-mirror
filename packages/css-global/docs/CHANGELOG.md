@@ -1,3 +1,6 @@
+#### 13.4.1 (28 Sep 2020)
+- Fix: named child of `cmds-g-reveal` correctly.
+
 #### 13.4.0 (25 Sep 2020)
 - Add: `cmds-g-reveal` Hide target element visually (opacity) by default, with the ability for a parent element to then show that element when hovered. Not intended for use outside of CMDS components.
 - Add: `.cmds-font-graphik` as a class to wrap around any form element to give it a 500 weight, Graphik font style

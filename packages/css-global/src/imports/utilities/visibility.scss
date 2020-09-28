@@ -58,8 +58,8 @@
 * this is not intended for use outside of CMDS
 */
 
-.cmds-g-reveal:hover .cmds-g-reveal-target,
-.cmds-g-reveal:focus-within .cmds-g-reveal-target {
+.cmds-g-reveal:hover .cmds-g-reveal__target,
+.cmds-g-reveal:focus-within .cmds-g-reveal__target {
     opacity: 1;   
 }
 
