@@ -1,85 +1,28 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Select} from '@cmds/select';
-import {Button} from '@cmds/button';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+import {Tag} from '@cmds/tag';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
 const controls = [
     {
-        name: 'Menu options',
-        id: 'menu',
-        type: 'union',
-        values: [
-            {
-                name: 'Default',
-                id: 'default',
-            },
-            {
-                name: 'Pre-selected option',
-                id: 'pre-selected',
-            },
-            {
-                name: 'Has disabled options',
-                id: 'disabled-options',
-            },
-        ],
-    },
-    {
-        name: 'Connect right',
-        id: 'connectRight',
-        type: 'union',
-        values: [
-            {
-                name: 'None',
-                id: 'none',
-            },
-            {
-                name: 'Button',
-                id: 'button',
-            },
-        ],
-    },
-    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
         values: [
             {
-                name: 'Required',
-                id: 'required',
-            },
-            {
-                name: 'Label',
-                id: 'hasLabel',
-            },
-            {
-                name: 'Placeholder',
-                id: 'hasPlaceholder',
-                disableRule: (exampleState: any) => {
-                    return exampleState.hasCustomPlaceholder === true;
-                },
-            },
-            {
-                name: 'Custom placeholder',
-                id: 'hasCustomPlaceholder',
-                enableRule: (event: any, exampleState: any) => {
-                    return {hasPlaceholder: true};
-                },
-            },
-            {
-                name: 'Error state',
-                id: 'isInvalid',
-            },
-            {
                 name: 'Disabled',
                 id: 'disabled',
+            },
+            {
+                name: 'Dismissible',
+                id: 'dismissible',
             },
         ],
     },
@@ -88,76 +31,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'hasLabel',
-        value: true,
-        override: {
-            hasLabel: null,
-            label: `What beverage would you like to order?`,
-        },
-    },
-    {
-        prop: 'hasLabel',
-        value: false,
-        override: {
-            hasLabel: null,
-            label: `What beverage would you like to order?`,
-            hideLabel: true,
-        },
-    },
-    {
-        prop: 'isInvalid',
-        value: true,
-        override: {
-            isInvalid: true,
-            errorMessage: `Please select an option`,
-        },
-    },
-    {
-        prop: 'isInvalid',
-        value: false,
-        override: {
-            isInvalid: null,
-        },
-    },
-    {
-        prop: 'required',
-        value: false,
-        override: {
-            required: null,
-        },
-    },
-    {
-        prop: 'hasCustomPlaceholder',
-        value: true,
-        override: {
-            hasCustomPlaceholder: null,
-            placeholderText: `Choose a beverage`,
-        },
-    },
-    {
-        prop: 'hasCustomPlaceholder',
-        value: false,
-        override: {
-            hasCustomPlaceholder: null,
-        },
-    },
-    {
-        prop: 'hasPlaceholder',
-        value: true,
-        override: {
-            hasPlaceholder: null,
-        },
-    },
-    {
-        prop: 'disabled',
-        value: false,
-        override: {
-            disabled: null,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -166,13 +40,8 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const TagExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        menu: 'default',
-        connectRight: 'none',
-        hasLabel: true,
-        required: false,
-        isInvalid: false,
-        hasPlaceholder: true,
-        hasCustomPlaceholder: false,
+        disabled: false,
+        dismissible: false,
     });
 
     useEffect(() => {
@@ -224,42 +93,9 @@ const TagExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={{width: '100%'}}>
-                                <Select
-                                    id="example-input"
-                                    label="What beverage would you like to order?"
-                                    placeholderText={
-                                        exampleState.hasCustomPlaceholder ? 'Choose a beverage' : undefined
-                                    }
-                                    {...{
-                                        connectRight: exampleState.connectRight === 'button' && (
-                                            <Button id="select-connect-right">Order</Button>
-                                        ),
-                                        required: exampleState.required,
-                                        hideLabel: !exampleState.hasLabel,
-                                        hasPlaceholder: exampleState.hasPlaceholder,
-                                        errorMessage: exampleState.isInvalid && 'Please select an option',
-                                        disabled: exampleState.disabled,
-                                        isInvalid: exampleState.isInvalid,
-                                    }}>
-                                    <option>Green tea</option>
-                                    <option>Filter coffee</option>
-                                    <option>Full cream milk</option>
-                                    <option>Chocolate milk</option>
-                                    <option>Berry fruit juice</option>
-                                    <option>Vegetable juice</option>
-                                    <option selected={exampleState.menu === 'pre-selected' && true}>
-                                        Vegan protein shake
-                                    </option>
-                                    <option disabled={exampleState.menu === 'disabled-options' && true}>
-                                        Coca Cola
-                                    </option>
-                                    <option disabled={exampleState.menu === 'disabled-options' && true}>
-                                        Coke No Sugar
-                                    </option>
-                                    <option disabled={exampleState.menu === 'disabled-options' && true}>Sprite</option>
-                                    <option>Tap water</option>
-                                    <option>Sparkling water</option>
-                                </Select>
+                                <Tag ariaLabel="Newsletters" id="newsletter">
+                                    Newsletters
+                                </Tag>
                             </div>
                         }
                     />
@@ -273,30 +109,13 @@ const TagExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['menu', 'connectRight']}
-                name="Select"
+                name="Tag"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tid="example-select"
-    onChange={(event) => {setSelectedValue(event.currentTarget.value)}} // use a hook ${
-        exampleState.connectRight === 'button'
-            ? `\n\tconnectRight={<Button id="select-connect-right">Order</Button>}`
-            : ''
-    }`}
-                customChildProps={`<option>Green tea</option>
-    <option>Filter coffee</option>
-    <option>Full cream milk</option>
-    <option>Chocolate milk</option>
-    <option>Berry fruit juice</option>
-    <option>Vegetable juice</option>
-    <option${exampleState.menu === 'pre-selected' ? ` selected={true}` : ''}>Vegan protein shake</option>
-    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coca Cola</option>
-    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coke No Sugar</option>
-    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Sprite</option>
-    <option>Tap water</option>
-    <option>Sparkling water</option>`}
+                overrideOutput={`
+                Wee`}
             />
         </div>
     );
