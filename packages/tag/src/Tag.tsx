@@ -4,16 +4,37 @@ import {CloseIcon} from '@cmds/icon';
 import './Tag.scss';
 
 interface TagProps {
+    /**
+     * Allows us to associate a screenreader-friendly label to the children of Tag.
+     */
     ariaLabel: string;
+    /**
+     * Tag children, intended for text, button, or link.
+     */
     children: React.ReactNode;
+    /**
+     * Unique identifier to allow us to generate QA hooks.
+     */
     id: string;
+    /**
+     * Ability to enable the dismiss button to render.
+     */
     isDismissible?: boolean;
+    /**
+     * Callback for when the dismiss button is fired.
+     */
     onDismiss?: () => void;
+    /**
+     * Disabled will prevent the dismiss button from being clicked on.
+     */
     isDisabled?: boolean;
+    /**
+     * Ability to override the generated qa hook.
+     */
     qaOverride?: string;
 }
 
-const Tag = ({children, id, isDismissible, isDisabled, onDismiss, ariaLabel, qaOverride}: TagProps) => {
+const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ariaLabel, qaOverride}: TagProps) => {
     return (
         <div
             className={classNames({
