@@ -13,6 +13,7 @@ import {ColorPicker} from '@cmds/colorpicker';
 import {Datepicker} from '@cmds/datepicker';
 import {FormLabel} from '@cmds/form-label';
 import {StatusBar} from '@cmds/status-bar';
+import {Tag, TagGroup} from '@cmds/tag';
 
 // structure
 import {Box} from '@cmds/box';
@@ -61,6 +62,28 @@ interface ComponentThumbnailMap {
 }
 
 export const componentThumbnails: ComponentThumbnailMap = {
+    Tag: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <div style={{pointerEvents: 'none', marginLeft: '0', marginRight: '-6rem'}}>
+                <TagGroup>
+                    <Tag
+                        id="newsletters"
+                        ariaLabel="newsletters"
+                        isDisabled={true}
+                        isDismissible={true}
+                        onDismiss={() => {}}>
+                        Newsletters
+                    </Tag>
+                    <Tag id="winter" ariaLabel="winter" isDisabled={true} isDismissible={true} onDismiss={() => {}}>
+                        Winter sales
+                    </Tag>
+                    <Tag id="food" ariaLabel="Food eaters" isDisabled={true} isDismissible={true} onDismiss={() => {}}>
+                        Food eaters
+                    </Tag>
+                </TagGroup>
+            </div>
+        </ComponentThumbnail>
+    ),
     Dialog: (href) => (
         <ComponentThumbnail href={href} scale="0.5">
             <div style={{pointerEvents: 'none', marginLeft: '-6rem', marginRight: '-6rem'}}>
@@ -416,11 +439,14 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     tooltipTriggerSlot={<InfoIcon size="16" />}
                     tooltipSlot={
                         <div>
-                    <span>
-                        We’ll analyse your subject based on length and words used. We’ll then suggest if you should
-                        review it or if it’s good to go.
-                    </span></div>}
-                    position="bottom-center" />
+                            <span>
+                                We’ll analyse your subject based on length and words used. We’ll then suggest if you
+                                should review it or if it’s good to go.
+                            </span>
+                        </div>
+                    }
+                    position="bottom-center"
+                />
             </div>
         </ComponentThumbnail>
     ),
