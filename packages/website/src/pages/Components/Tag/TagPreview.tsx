@@ -1,16 +1,25 @@
 import React, {useEffect, useState} from 'react';
-import {Select} from '@cmds/select';
+import {Tag, TagGroup} from '@cmds/tag';
 
 const TagPreview = () => (
     <React.Fragment>
-        <Select id="beatles" label="Choose a Beatles song">
-            <option>Eleanor Rigby</option>
-            <option>Love Me Do</option>
-            <option>Paperback Writer</option>
-            <option>Something</option>
-            <option>Yellow Submarine</option>
-            <option>Yesterday</option>
-        </Select>
+        <TagGroup>
+            <Tag
+                ariaLabel="Preview tags"
+                id="preview-tag1"
+                isDismissible={true}
+                onDismiss={() => {
+                    console.log('dismiss!');
+                }}>
+                Newsletter
+            </Tag>
+            <Tag ariaLabel="Preview tags second" id="preview-tag2">
+                My favourite things
+            </Tag>
+            <Tag ariaLabel="Preview tags third" id="preview-tag2">
+                Partae
+            </Tag>
+        </TagGroup>
     </React.Fragment>
 );
 
