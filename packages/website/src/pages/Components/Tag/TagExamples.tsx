@@ -115,7 +115,9 @@ const TagExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-                Wee`}
+<Tag>
+    Newsletter
+</Tag>`}
             />
         </div>
     );
