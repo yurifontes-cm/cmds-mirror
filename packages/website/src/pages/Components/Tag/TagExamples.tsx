@@ -1,6 +1,5 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -93,7 +92,14 @@ const TagExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={{width: '100%'}}>
-                                <Tag ariaLabel="Newsletters" id="newsletter">
+                                <Tag
+                                    ariaLabel="Newsletters"
+                                    id="newsletter"
+                                    isDisabled={exampleState.disabled}
+                                    isDismissible={exampleState.dismissible}
+                                    onDismiss={() => {
+                                        console.log('dismissed!');
+                                    }}>
                                     Newsletters
                                 </Tag>
                             </div>
@@ -115,7 +121,22 @@ const TagExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-<Tag>
+<Tag 
+    ariaLabel="Newsletter" 
+    id="newsletter"${
+        exampleState.disabled
+            ? `
+    isDisabled={true}`
+            : ``
+    }${
+                    exampleState.dismissible
+                        ? `
+    isDismissible={true}
+    onDismiss={() => {
+        console.log('dismissed!');
+    }}`
+                        : ``
+                }>
     Newsletter
 </Tag>`}
             />
