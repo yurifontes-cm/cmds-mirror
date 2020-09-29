@@ -36,7 +36,7 @@ const variables = [
 	},
 		{
 		'id': '$cmds-tag-label-padding-horizontal',
-		'value': '8',
+		'value': '$cmds-g-space-tiny',
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},

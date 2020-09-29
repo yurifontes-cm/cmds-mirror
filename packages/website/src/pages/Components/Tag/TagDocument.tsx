@@ -19,7 +19,7 @@ const TagDocument = ({routeProps}: any) => {
                     <Guideline title="Guidelines">
                         <p className="cmds-docs-styled-links">
                             The Tag is generally used to identify and categorize pieces of content, such as a campaign,
-                            it should be used as a categorization tool, not as a label. For that purpose,{' '}
+                            it should be used as a categorization tool, not as a label. For that purpose, use{' '}
                             <a href="/#/components/lozenge">Lozenge</a>.
                         </p>
                     </Guideline>

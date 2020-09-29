@@ -66,7 +66,7 @@
     color: currentColor;
     display: flex;
     padding: rem(7) rem(6); // [1]
-    transition: background 0.2s linear;
+    transition: background $cmds-g-transition-instant linear;
 
     &:focus {
         background: $cmds-tag-delete-button-focus-background-color;
