@@ -64,7 +64,7 @@ interface ComponentThumbnailMap {
 export const componentThumbnails: ComponentThumbnailMap = {
     Tag: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
-            <div style={{pointerEvents: 'none', marginLeft: '-1rem', marginRight: '-6rem'}}>
+            <div style={{pointerEvents: 'none', marginLeft: '0', marginRight: '-6rem'}}>
                 <TagGroup>
                     <Tag
                         id="newsletters"
