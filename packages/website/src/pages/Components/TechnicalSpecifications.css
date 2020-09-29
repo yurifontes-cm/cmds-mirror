@@ -94,7 +94,7 @@
  * CMDS Override
  */
 
-.cmds-docs-component-categories .cmds-tabs__input:focus + .cmds-tabs__label {
+.cmds-docs-component-categories > .cmds-tabs > .cmds-tabs__tab-list .cmds-tabs__input:focus + .cmds-tabs__label {
     box-shadow: none !important;
     user-select: none;
 }
