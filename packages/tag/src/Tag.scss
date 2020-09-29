@@ -6,8 +6,8 @@
     display: flex;
     flex-wrap: wrap;
     font-size: rem($cmds-tag-font-size);
-    margin-left: calc(rem($cmds-tag-grid-spacing) * -1);
-    margin-top: calc(rem($cmds-tag-grid-spacing) * -1);
+    margin-left: calc(-1 * rem($cmds-tag-grid-spacing));
+    margin-top: calc(-1 * rem($cmds-tag-grid-spacing));
     padding-top: rem($cmds-tag-grid-spacing);
 }
 
