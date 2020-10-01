@@ -55,7 +55,7 @@ const variables = [
 
 	{
 		'id': '$cmds-tag-text-color',
-		'value': '$cmds-g-color-grey',
+		'value': '$cmds-g-color-text-primary',
 		category: categories.color,
 		displayProperty: 'background',
 	},
