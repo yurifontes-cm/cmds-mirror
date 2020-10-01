@@ -1,6 +1,6 @@
 {
     "name": "@cmds/tag",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "description": "A component that allows us to categorize pieces of content.",
     "main": "dist",
     "module": "dist/esm/index.js",
