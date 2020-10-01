@@ -45,20 +45,24 @@ interface CalendarProps {
     disabledDatesBefore?: DateType;
     /** A date object `{day, month, year}` of dates to disable after. */
     disabledDatesAfter?: DateType;
+    /** Custom function to disable specific days */
+    disabledDatesBy?: (date: DateType) => boolean;
+    /** Shows the previous months days on the calendar */
+    isSiblingMonthsVisible?: boolean;
+    /** Number of months to display. */
+    numberOfMonths?: 'one' | 'two';
+    /** Callback for any key press on the Calendar buttons */
+    onKeyDown?: (keyData?: KeyDown) => void;
+    /** Callback which exposes {day, month, year} whenever a keyboard update happens */
+    onKeyboardUpdate?: (date?: DateType) => void;
+    /** Callback whenever the months are navigated next/previous */
+    onNavigateMonths?: () => void;
     /** Callback which exposes {day, month, year} when a date is selected */
     onSelectDate: (date: DateType) => void;
     /** Callback for the start date selection */
-    onSelectStartDate: (date: Partial<DateType>) => void;
+    onSelectStartDate?: (date: Partial<DateType>) => void;
      /** Callback for the end date selection */
-    onSelectEndDate: (date: Partial<DateType>) => void;
-    /** Callback which exposes {day, month, year} whenever a keyboard update happens */
-    onKeyboardUpdate?: (date?: DateType) => void;
-    /** Callback for any key press on the Calendar buttons */
-    onKeyDown?: (keyData?: KeyDown) => void;
-    /** Number of months to display. */
-    numberOfMonths?: 'one' | 'two';
-    /** Callback whenever the months are navigated next/previous */
-    onNavigateMonths?: () => void;
+    onSelectEndDate?: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
     /** Ref to the container of Calendar months. */
@@ -66,20 +70,22 @@ interface CalendarProps {
 }
 
 const Calendar = React.forwardRef(({
-    numberOfMonths = 'one',
+    date = {month: undefined, year: undefined, day: undefined},
     disabledDatesBefore,
     disabledDatesAfter,
-    id,
-    date = {month: undefined, year: undefined, day: undefined},
-    type = 'single-date',
-    startDate = {month: undefined, year: undefined, day: undefined},
+    disabledDatesBy = () => false,
     endDate = {month: undefined, year: undefined, day: undefined},
+    id,
+    isSiblingMonthsVisible = false,
+    numberOfMonths = 'one',
     onSelectDate,
     onKeyboardUpdate = () => {},
     onKeyDown = () => {},
     onNavigateMonths = () => {},
     onSelectStartDate,
     onSelectEndDate,
+    startDate = {month: undefined, year: undefined, day: undefined},
+    type = 'single-date',
     qaOverride,
 }: CalendarProps, ref: any) => {
 
@@ -100,8 +106,6 @@ const Calendar = React.forwardRef(({
         calendarDate,
         setCalendarDate,
         currentlyVisibleCalendar,
-        disabledDatesAfter,
-        disabledDatesBefore,
     });
 
     const onNextClick = () => {
@@ -129,7 +133,7 @@ const Calendar = React.forwardRef(({
 
         // if its all set, or nothing has been set, just update the start,
         if (startDate.day === undefined && endDate.day === undefined || isWithinRange) {
-            onSelectStartDate(update);
+            onSelectStartDate!(update);
             setKeyboardCalendarDate(update);
 
             return;
@@ -137,7 +141,7 @@ const Calendar = React.forwardRef(({
 
         // if its outside, and the end day has been set
         if (!isWithinRange && endDate.day !== undefined) {
-            onSelectStartDate(update);
+            onSelectStartDate!(update);
             setKeyboardCalendarDate(update);
             const emptyEndDate = {
                 day: undefined,
@@ -145,20 +149,20 @@ const Calendar = React.forwardRef(({
                 year: undefined,
             };
 
-            onSelectEndDate(emptyEndDate);
+            onSelectEndDate!(emptyEndDate);
             return;
         }
 
         // if start day is defined, and you try to set end day before it. set start date
         if (startDate.day !== undefined && getDateDifferential({comparisonDateA: (startDate as DateType), comparisonDateB: update}) === 1) {
-            onSelectStartDate(update);
+            onSelectStartDate!(update);
             setKeyboardCalendarDate(update);
             return;
         }
 
         // if its outside and the end day hasn't been set
         if (!isWithinRange && endDate.day === undefined) {
-            onSelectEndDate(update);
+            onSelectEndDate!(update);
             setKeyboardCalendarDate(update);
         }
     }
@@ -211,8 +215,10 @@ const Calendar = React.forwardRef(({
                                 <div className="cmds-calendar__display-month" key={calendarsIndex}>
                                     <div className="cmds-calendar__heading">{currentCalendarMonth} {calendar.year}</div>
                                     <CalendarGrid
+                                        disabledDatesBy={disabledDatesBy}
                                         disabledDatesBefore={convertDateObjectToJsDate(disabledDatesBefore)}
                                         disabledDatesAfter={convertDateObjectToJsDate(disabledDatesAfter)}
+                                        isSiblingMonthsVisible={isSiblingMonthsVisible}
                                         startDate={startDate}
                                         endDate={endDate}
                                         selectedDay={day}

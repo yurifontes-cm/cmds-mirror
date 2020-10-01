@@ -5,15 +5,10 @@
  * Checkboxes in selectable table rows.
  *
  * 1. Adjust left padding on second cell with content.
- * 2. Add height for consistency in Edge and IE11. Can be changed to `100%` when IE11 support is dropped.
+ * 2. Add height for consistency in Edge and IE11.
  *    This value is specifically the height of the row.
  *    In all browsers, a fixed height acts a min-height in tds, we give a basic padding for the data table
  *    We are making the assumption that all rows of a table will have similar repeated content rules.
- * 3. This will appear in any modern browser that supports @supports, so this will not show in IE11.
- * 4. Required for IE11.
- * 5. Override IE11 styles in modern browsers – all can be removed when we stop supporting IE11.
- * 6. IE11 can not get the height to center position without this extra layer due to how it handles Tds
- * 7. Absolute position translate vertical center solution for IE11+
  */
 
 .cmds-tr.is-selectable .cmds-td:first-child {
@@ -26,86 +21,44 @@
     padding-top: rem($cmds-table-tr-selectable-td-vertical-spacing);
 }
 
-.cmds-tr .cmds-td__variable-height-wrapper {
-    height: 100%; // [6]
-}
-
 .cmds-tr.is-selectable .cmds-td:nth-child(2) {
     padding-left: 0; // [1]
 }
 
 .cmds-tr.is-selectable .cmds-td__choice-wrapper {
+    align-items: center;
+    bottom: 0;
+    display: flex;
     left: rem(-$cmds-g-space-medium);
-    position: absolute; // [7]
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-@supports (-webkit-appearance: none) {
-    .cmds-tr.is-selectable .cmds-td__choice-wrapper {
-        align-items: center;
-        bottom: 0;
-        display: flex;
-        left: rem(-$cmds-g-space-medium);
-        top: 0;
-        transform: none;
-    }
+    position: absolute;
+    top: 0;
+    transform: none;
 }
 
 .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice--none .cmds-choice-input {
     top: initial;
 }
 
-.cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input {
-    // [4]
+.cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-styled {
     opacity: 0;
-    transition: opacity 0.1s $cmds-g-transition-ease-out;
+    transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
 }
 
-.cmds-tr.is-selectable.is-selected .cmds-td__choice-wrapper .cmds-choice-input,
-.cmds-tr.is-selectable:hover .cmds-td__choice-wrapper .cmds-choice-input,
-.cmds-tr.is-selectable:focus .cmds-td__choice-wrapper .cmds-choice-input {
-    opacity: 1; // [4]
+.cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input:focus + .cmds-choice-styled {
+    opacity: 1;
 }
 
-@supports (-webkit-appearance: none) {
-    // [3]
-    .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input,
-    .cmds-tr.is-selectable.is-selected .cmds-td__choice-wrapper .cmds-choice-input,
-    .cmds-tr.is-selectable:hover .cmds-td__choice-wrapper .cmds-choice-input,
-    .cmds-tr.is-selectable:focus .cmds-td__choice-wrapper .cmds-choice-input {
-        opacity: 0; // [5]
-    }
-
-    .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-styled {
-        opacity: 0;
-        transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
-    }
-
-    .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input:focus + .cmds-choice-styled {
-        opacity: 1;
-    }
-
-    .cmds-tr.is-selectable:not(.is-selectable--hidden):hover .cmds-td__choice-wrapper .cmds-choice-styled,
-    .cmds-tr.is-selectable:not(.is-selectable--hidden):focus .cmds-td__choice-wrapper .cmds-choice-styled {
-        opacity: 1;
-    }
+.cmds-tr.is-selectable:not(.is-selectable--hidden):hover .cmds-td__choice-wrapper .cmds-choice-styled,
+.cmds-tr.is-selectable:not(.is-selectable--hidden):focus .cmds-td__choice-wrapper .cmds-choice-styled {
+    opacity: 1;
 }
 
 /**
  * Checkboxes always visible.
  */
 
-.cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-input,
 .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-styled {
     opacity: 1;
-}
-
-@supports (-webkit-appearance: none) {
-    // [3]
-    .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-input {
-        opacity: 0; // [5]
-    }
 }
 
 /**
@@ -132,44 +85,18 @@
     top: 0;
 }
 
-.cmds-table:not(.cmds-table--density-x-compact) .cmds-tr .cmds-choice-input.cmds-choice-input--checkbox {
+.cmds-table .cmds-tr .cmds-choice-input.cmds-choice-input--checkbox {
     height: rem($cmds-table-choice-input-size);
     width: rem($cmds-table-choice-input-size);
 }
 
-.cmds-table:not(.cmds-table--density-x-compact) .cmds-tr .cmds-choice-styled.cmds-choice-styled--checkbox {
-    border-radius: rem($cmds-table-choice-border-radius);
+.cmds-table .cmds-tr .cmds-choice-styled.cmds-choice-styled--checkbox {
     border-width: rem($cmds-table-choice-border-width);
     height: rem($cmds-table-choice-input-size);
     width: rem($cmds-table-choice-input-size);
 }
 
-.cmds-table:not(.cmds-table--density-x-compact)
-    .cmds-tr
-    .cmds-choice--none
-    .cmds-choice-styled.cmds-choice-styled--checkbox
-    .cmds-choice-styled__inner {
-    border-width: rem($cmds-table-choice-inner-border-width);
-    height: rem($cmds-table-choice-inner-height);
-    top: rem(4);
-    width: rem($cmds-table-choice-inner-width);
-}
-
-/**
- * X-compact choice styled
- */
-
-.cmds-table.cmds-table--density-x-compact .cmds-tr .cmds-choice-styled.cmds-choice-styled--checkbox {
-    border-width: rem($cmds-table-choice-border-width);
-    height: rem($cmds-table-choice-input-size-x-compact);
-    width: rem($cmds-table-choice-input-size-x-compact);
-}
-
-.cmds-table.cmds-table--density-x-compact
-    .cmds-tr
-    .cmds-choice--none
-    .cmds-choice-styled.cmds-choice-styled--checkbox
-    .cmds-choice-styled__inner {
-    height: rem($cmds-table-choice-input-inner-size-x-compact);
+.cmds-table .cmds-tr .cmds-choice--none .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+    height: rem($cmds-table-choice-input-inner-size);
     top: rem(4);
 }

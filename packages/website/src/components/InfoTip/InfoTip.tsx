@@ -6,25 +6,50 @@ interface InfoTipProps {
     id: string;
     infoTipSlot: React.ReactNode;
     infoTipTrigger: React.ReactNode;
+    isActive?: boolean;
+    isCssControlled?: boolean;
     textAlign?: 'left';
     width?: number;
 }
 
-const InfoTip = ({id, infoTipSlot, infoTipTrigger, textAlign, width}: InfoTipProps) => {
+const InfoTip = ({id, infoTipSlot, infoTipTrigger, isActive, isCssControlled = true, textAlign, width}: InfoTipProps) => {
     const convertPxToRem = (pxVal: number): string => {
         return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
     };
 
-    const infoTipWidth = width ? {width: convertPxToRem(width)} : {};
-
     const classList = classNames({
         'c-info-tip c-info-tip--top-center': true,
         [`c-info-tip--text-${textAlign}`]: textAlign,
+        [`is-active`]: isActive,
     });
+
+    const infoTipStyles = () => {
+        const infoTipWidth = width ? {width: convertPxToRem(width)} : {};
+
+        const getJavaScriptInfoTipStyle = () => {
+            if (isActive) {
+                return {
+                    display: 'block',
+                }
+            }
+            if (!isActive && !isCssControlled) {
+                return {
+                    display: 'none',
+                }
+            }
+            return {};
+        };
+
+        const javaScriptControlledStyleMap = getJavaScriptInfoTipStyle();
+
+        const infoTipStyles = {...infoTipWidth, ...javaScriptControlledStyleMap};
+
+        return Object.keys(infoTipStyles).length > 0 ? infoTipStyles : {};
+    }
 
     const displayInfoTipSlot = (
         <span className="c-info-tip__inner">
-            <span className="c-info-tip__box" id={id} role="tooltip" style={infoTipWidth}>
+            <span className="c-info-tip__box" id={id} role="tooltip" style={infoTipStyles()}>
                 <span aria-hidden={true} className="c-info-tip__arrow" />
                 {infoTipSlot}
             </span>
@@ -32,7 +57,11 @@ const InfoTip = ({id, infoTipSlot, infoTipTrigger, textAlign, width}: InfoTipPro
     );
 
     const displayInfoTipTrigger = (
-        <span aria-describedby={id} className="c-info-tip__trigger" tabIndex={0}>
+        <span
+            aria-describedby={id}
+            className="c-info-tip__trigger"
+            tabIndex={isCssControlled && !isActive ? 0 : undefined}
+        >
             {infoTipTrigger}
         </span>
     );

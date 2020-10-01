@@ -8,13 +8,17 @@ const TooltipPreview = () => (
         <Spacing below="x-large">
             <Spacing horizontal="x-large">
                 <Tooltip
-                    cssControlled={false}
-                    id="example"
+                    isCssControlled={false}
                     isActive={true}
-                >
-                    <InfoIcon size="16" />
-                    <div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>
-                </Tooltip>
+                    id="example-tooltip"
+                    tooltipTriggerSlot={<InfoIcon size="16" />}
+                    tooltipSlot={
+                        <div>
+                            We’ll analyse your subject based on length and words used. We’ll then suggest if you should
+                            review it or if it’s good to go.
+                        </div>
+                    }
+                />
             </Spacing>
         </Spacing>
     </React.Fragment>

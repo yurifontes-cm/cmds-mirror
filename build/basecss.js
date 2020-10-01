@@ -32,6 +32,13 @@ module.exports = function(env = 'dev') {
         module: {
             rules: [
                 {
+                    test: /\.(ttf|eot|woff|woff2)$/,
+                    loader: 'file-loader',
+                    options: {
+                        name: 'fonts/[name].[ext]',
+                    },
+                },
+                {
                     test: /\.(j|t)sx?$/,
                     use: [
                         {

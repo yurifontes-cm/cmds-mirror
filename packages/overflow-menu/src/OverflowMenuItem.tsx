@@ -1,10 +1,9 @@
-import React, {PureComponent} from 'react';
+import React, {useEffect, useState} from 'react';
 import classNames from 'classnames';
 import {Divider} from '@cmds/divider';
-import {HotKeys} from 'react-hotkeys';
 import './OverflowMenuItem.scss';
 
-interface Props {
+export interface OverflowMenuItemProps {
     /**
      * Contents of the menu item.
      */
@@ -51,43 +50,61 @@ interface Props {
     onClose?: () => void;
 }
 
-class OverflowMenuItem extends PureComponent<Props> {
-    handleClick = (event: React.MouseEvent<HTMLElement>) => {
-        const {onClose = () => {}, href, onClick = () => {}} = this.props;
+const OverflowMenuItem = ({
+    onClose = () => {},
+    href,
+    onClick = () => {},
+    children,
+    hasDivider,
+    parentId,
+    id,
+    isLinkNewWindow,
+    isDestructiveAction,
+    iconSlot,
+}: OverflowMenuItemProps) => {
+    const handleClick = (event: React.MouseEvent<HTMLElement>) => {
 
         onClick(event);
         onClose();
     };
 
-    handleEnter = (event?: KeyboardEvent) => {
+    const handleEnter = (event?: React.KeyboardEvent) => {
         event!.preventDefault();
-        const {onClose = () => {}, href, onClick = () => {}} = this.props;
 
         onClick(event as any);
         onClose();
     };
 
-    render = () => {
-        const {children, hasDivider, href, iconSlot, isDestructiveAction, isLinkNewWindow, onClick, parentId, id} = this.props;
+    const Tag = !href ? 'button' : 'a';
 
-        const Tag = onClick ? 'button' : 'a';
+    const classList = classNames({
+        'cmds-overflow-menu__item': true,
+        'is-destructive': isDestructiveAction,
+    });
 
-        const classList = classNames({
-            'cmds-overflow-menu__item': true,
-            'is-destructive': isDestructiveAction,
-        });
-
-        const isValidLink = href && href !== '#';
+    const isValidLink = href && href !== '#';
 
         return (
             <li className={classList} role="none">
-                <HotKeys keyMap={{ENTER: ['Enter']}} handlers={{ENTER: this.handleEnter}}>
                     <Tag
-                        className={`cmds-overflow-menu__item-inner qa-${parentId}-item-${id}`}
+                        className={`cmds-overflow-menu__item-inner js-overflow-menu-item qa-${parentId}-item-${id}`}
                         href={isValidLink ? href : undefined}
                         target={(isValidLink && isLinkNewWindow) ? '_blank' : '_self'}
-                        onClick={this.handleClick}
-                        onKeyUp={(event: any) => {
+                        onClick={handleClick}
+                        onKeyDown={(event: React.KeyboardEvent) => {
+                            if (event.key !== 'Enter') {
+                                return
+                            }
+                             if (href) {
+                                (event.currentTarget as HTMLElement).click();
+                                return;
+                            }
+                            if (!href) {
+                                handleEnter(event);
+                            }
+                        }}
+                        onKeyUp={(event: React.KeyboardEvent) => {
+                            // stops spacebar from auto triggering in firefox
                             event.preventDefault();
                         }}
                         role="menuitem"
@@ -95,11 +112,9 @@ class OverflowMenuItem extends PureComponent<Props> {
                         {iconSlot && <span className="cmds-overflow-menu__item-icon">{iconSlot}</span>}
                         <span className="cmds-overflow-menu__item-text">{children}</span>
                     </Tag>
-                </HotKeys>
                 {hasDivider && <Divider />}
             </li>
         );
-    };
 }
 
 export {OverflowMenuItem};

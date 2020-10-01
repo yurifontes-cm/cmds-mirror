@@ -2,7 +2,7 @@
  * Links for Site Navigation
  */
 
-export const createSiteNavigationLinks = () => [
+export const createSiteNavigationLinks = (clientId: string) => [
     {
         id: 'overview',
         link: '/',
@@ -10,33 +10,33 @@ export const createSiteNavigationLinks = () => [
     },
     {
         id: 'campaigns',
-        link: '/campaigns/',
+        link: `/campaigns/${clientId}`,
         name: 'Campaigns',
     },
     {
         id: 'automation',
-        link: '/automation/',
+        link: `/automation/${clientId}`,
         name: 'Automation',
     },
     {
         id: 'transactional',
-        link: '/triggered/campaigns/',
+        link: `/triggered/campaigns/${clientId}`,
         name: 'Transactional',
     },
     {
         id: 'subscribers',
-        link: '/subscribers/',
+        link: `/subscribers/manage/${clientId}`,
         name: 'Lists & subscribers',
     },
     {
         id: 'insights',
-        link: '/insights/',
+        link: `/insights/${clientId}/`,
         name: 'Insights',
     },
     {
         id: 'integrations',
         link: '/integrations/',
-        name: 'App store',
+        name: 'Integrations',
     },
 ];
 
@@ -103,7 +103,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         accountType: 'Direct',
         link: '/integrations/',
         permissions: ['integrations'],
-        name: 'App store',
+        name: 'Integrations',
         id: 'integrations',
         qaHook: 'integrationstore',
         exclusions: [],
@@ -204,12 +204,14 @@ interface AgencySecondaryLink {
     permissions: string[];
     chromeOptions: string[];
     qaHook: string;
+    id: string;
 }
 
 export const createAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
     {
         link: '/templates/',
         name: 'My templates',
+        id: 'templates',
         permissions: ['templates'],
         chromeOptions: ['all'],
         qaHook: 'templates',
@@ -217,6 +219,7 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
     {
         link: `/admin/client/settings/${clientId}`,
         name: 'Client settings',
+        id: 'client-settings',
         permissions: ['admin'],
         chromeOptions: ['all'],
         qaHook: 'client-settings',

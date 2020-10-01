@@ -1,3 +1,11 @@
+#### 0.4.0 
+* Add: `isSiblingMonthsVisible` allows the Calendar to show but disable adjacent month days.
+
+#### 0.3.0
+* Add: function based disabling with property `disabledDatesBy`
+* Add: `PageUp` and `PageDown` support.
+* Change: the way in which focus works on disabled days. You can now focus them, but not select them.
+
 #### 0.2.6
 * Fix: ref now works as intended.
 

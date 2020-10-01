@@ -11,6 +11,7 @@
 @import '@cmds/choice/dist/component.css';
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/close-button/dist/component.css';
+@import '@cmds/overflow-menu/dist/component.css';
 
 
 .c-list {

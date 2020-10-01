@@ -17,9 +17,9 @@ class OpenDropdownIcon extends PureComponent<Props, {}> {
                     height="24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                 >
                     <path d="M6 9l6 6 6-6" />
                 </svg>

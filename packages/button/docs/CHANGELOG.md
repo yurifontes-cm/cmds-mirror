@@ -1,3 +1,6 @@
+#### 13.0.0 (18 Aug 2020)
+- Remove: `isDisabled` prop as this is now deprecated. Use `disabled` instead.
+
 #### 12.0.0 (13 Jul 2020)
 - Change: `forwardRef` was not working as intended, this is a reimplementation of `forwardRef` so the breaking version is a precaution.
 

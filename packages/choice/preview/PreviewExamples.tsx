@@ -580,6 +580,74 @@ const examples = [
         ),
     },
     {
+        name: 'Compact panel; hidden labels',
+        category: 'Radio',
+        component: () => (
+            <StoryOuter>
+                <StatePanel>
+                    {({toggleRadio, checked}) => {
+                        return (
+                            <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="radio"
+                                        checked={checked === '1'}
+                                        heading="1 – 10"
+                                        name="story"
+                                        label="That is small"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('1')}
+                                        hideLabel={true}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="radio"
+                                        checked={checked === '2'}
+                                        name="story"
+                                        heading="11 - 100"
+                                        label="Somewhat small"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('2')}
+                                        hideLabel={true}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="radio"
+                                        checked={checked === '3'}
+                                        name="story"
+                                        heading="101 - 1,000"
+                                        label="Moderate"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('3')}
+                                        hideLabel={true}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="radio"
+                                        checked={checked === '4'}
+                                        heading="1,000+ "
+                                        name="story"
+                                        label="Quite a lot"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('4')}
+                                        hideLabel={true}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </StoryOuter>
+        ),
+    },
+    {
         name: 'Stateful panel',
         category: 'Radio',
         component: () => (

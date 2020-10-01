@@ -275,6 +275,14 @@ const Color = () => {
                         padding: '1rem 0',
                     }}>
                     <ColorSwatch
+                        id="main-bg-color"
+                        backgroundColor="#fff"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Background white color"
+                        style={{border: '1px solid #ddd'}}
+                    />
+                    <ColorSwatch
                         id="background-dark"
                         backgroundColor="#434d5d"
                         color="rgba(255,255,255,0.8)"
@@ -410,25 +418,55 @@ const Color = () => {
                         padding: '1rem 0',
                     }}>
                     <ColorSwatch
-                        id="attribute-color"
+                        id="syntax-bg-color"
+                        backgroundColor="#fff"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Syntax background color"
+                        style={{border: '1px solid #ddd'}}
+                    />
+                    <ColorSwatch
+                        id="syntax-text-color"
+                        backgroundColor="#393A34"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Default text color"
+                    />
+                    <ColorSwatch
+                        id="syntax-comment-color"
+                        backgroundColor="#008000"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Comment color"
+                    />
+
+                    <ColorSwatch
+                        id="syntax-markup-component-color"
+                        backgroundColor="#2B91AF"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Markup component color"
+                    />
+                    <ColorSwatch
+                        id="syntax-attribute-color"
                         backgroundColor="#5675dc"
                         color="rgba(0,0,0,0.8)"
                         size="normal"
-                        description="Attribute color"
+                        description="Attribute name color"
                     />
                     <ColorSwatch
-                        id="css-color"
+                        id="syntax-css-color"
                         backgroundColor="#dc7e56"
                         color="rgba(0,0,0,0.8)"
                         size="normal"
                         description="CSS Color"
                     />
                     <ColorSwatch
-                        id="css-attribute-color"
+                        id="syntax-css-attribute-color"
                         backgroundColor="#8a8b93"
                         color="rgba(0,0,0,0.8)"
                         size="normal"
-                        description="CSS Attribute color"
+                        description="CSS Attribute name color"
                     />
                 </div>
             </div>

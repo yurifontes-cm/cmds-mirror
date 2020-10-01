@@ -151,20 +151,21 @@ class Dialog extends PureComponent<DialogProps> {
 
         event.stopPropagation();
 
-
-        if (!this.props.hasCloseButton) {
-            return;
-        }
-
         if (event.key === 'Esc' || event.key === 'Escape') {
+
+            const {activeElement} = document;
+
+            // prevent escape firing it is focused on an overflow menu
+            if (activeElement?.classList.contains('js-overflow-menu-trigger')) {
+                return;
+            }
+
+            // prevent escape firing if we're in an inline dialog
+            if (activeElement?.id.includes('cmds-inline-dialog-trigger-button')) {
+                return;
+            }
             onClose();
         }
-    };
-
-    handleClickOutside = (event: MouseEvent) => {
-        const {onClose} = this.props;
-
-        onClose();
     };
 
     render() {
@@ -227,13 +228,16 @@ class Dialog extends PureComponent<DialogProps> {
                             {...props}
                             aria-label={ariaLabel}
                             aria-modal="true"
+                            id={`dialog-wrapper-${id}`}
                             className="cmds-dialog__inner-wrapper"
                             role="dialog"
                             style={dialogStyle}
                         >
                             <ReactClickOutside
                                 id={`dialog-${id}`}
-                                callback={isDismissibleOutside ? onClose : () => {}}
+                                excludeIds={[`dialog-wrapper-${id}`]}
+                                callback={isDismissibleOutside ? onClose : () => {
+                                }}
                             >
                                 <div className="cmds-dialog__inner">
                                     {headingSlot && (
@@ -255,7 +259,7 @@ class Dialog extends PureComponent<DialogProps> {
                                                         <Button
                                                             {...actionProps}
                                                             appearance={buttonAppearance}
-                                                            id={index === 0 ? `dialog-button` : `dialog-button-${id}-${index}`}
+                                                            id={`dialog-button-${id}-${index}`}
                                                             key={index}
                                                             onClick={onClick}>
                                                             {text}

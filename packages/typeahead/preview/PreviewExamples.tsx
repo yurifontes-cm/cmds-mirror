@@ -77,8 +77,7 @@ const prefixTextTypeahead = () => (
         ]}
         placeholder="Select your name"
         prefixText="@"
-        hideNoOptions={true}
-        allowNewText={true}
+        isNoOptionsTextVisible={false}
     />
 );
 

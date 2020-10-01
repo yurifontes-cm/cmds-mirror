@@ -1,3 +1,6 @@
+#### 9.2.1 (19 Aug 2020)
+* Fix: Move Dependencies with CSS into peer dependencies.
+
 #### 9.2.0 (8 Jul 2020)
 * Add: Css Custom properties.
 

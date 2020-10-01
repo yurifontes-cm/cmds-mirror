@@ -1,16 +1,32 @@
-import {useEffect} from "react";
+import {useEffect} from 'react';
 import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 
 export function ScrollToTop() {
-  const {pathname} = useLocation();
+    const location = useLocation();
 
-  useEffect(() => {
-    window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'smooth',
-    });
-  }, [pathname]);
+    const {pathname} = location;
 
-  return null;
+    useEffect(() => {
+        if (location.hash === '') {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: 'smooth',
+            });
+        }
+
+        if (location.hash !== '') {
+            const selection = location.hash.includes('?') ? location.hash.split('?')[0] : location.hash;
+            const activeHeading = location.hash !== '' ? document.querySelector(`${selection}`) : undefined;
+
+            if (activeHeading) {
+                // i don't actually know why its 300ms, but if i make it any shorter, it does not work
+                setTimeout(() => {
+                    activeHeading.scrollIntoView();
+                }, 300);
+            }
+        }
+    }, [pathname]);
+
+    return null;
 }

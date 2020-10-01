@@ -11,8 +11,8 @@ import './fonts/Graphik-Bold.ttf';
 import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 
 import '@cmds/css-global/dist/cmds.css';
-import '@cmds/icon/dist/component.css';
 import '@cmds/button/dist/component.css';
+import '@cmds/icon/dist/component.css';
 import '@cmds/spinner/dist/component.css';
 import '@cmds/lozenge/dist/component.css';
 import '@cmds/spacing/dist/component.css';
@@ -38,7 +38,7 @@ import '@cmds/edit-inline/dist/component.css';
 import '@cmds/form-label/dist/component.css';
 import '@cmds/close-button/dist/component.css';
 import '@cmds/inline-dialog/dist/component.css';
-import '@cmds/overflow-menu/dist/component.css';
+
 import '@cmds/progress/dist/component.css';
 import '@cmds/select/dist/component.css';
 import '@cmds/skeleton-loader/dist/component.css';
@@ -52,6 +52,8 @@ import '@cmds/statistic/dist/component.css';
 import '@cmds/steps/dist/component.css';
 import '@cmds/modal/dist/component.css';
 import '@cmds/typeahead/dist/component.css';
+import '@cmds/overflow-menu/dist/component.css';
+import '@cmds/tag/dist/component.css';
 
 import './App.css';
 
@@ -130,7 +132,7 @@ function Transitions() {
                     <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
                     <Route exact={true} path="/foundation/layout" render={() => <Layout />} />
                     <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
-                    <Route exact={true} path="/foundation/css-library" render={() => <CSSLibrary />} />
+                    <Route exact={true} path="/foundation/css-library" render={(routeProps) => <CSSLibrary />} />
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
 
                     {/* Writing */}

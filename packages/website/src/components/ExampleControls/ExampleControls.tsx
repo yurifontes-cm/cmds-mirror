@@ -146,7 +146,7 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                     const isControlDisabled = disableRuleControl && disableRuleControl(exampleState);
 
                     return renderControlWhen ? (
-                        <div>
+                        <div key={controlIndex}>
                             <h4 style={{fontSize: '12px', fontWeight: 500, paddingBottom: '8px'}}>{name}</h4>
                             <div className="cmds-docs-example-controls__items">
                                 {type === 'input' && (

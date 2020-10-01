@@ -243,7 +243,7 @@ const examples = [
         component: () => (
             <div style={{padding: '0 15rem'}}>
                 <OverflowMenu id="stuff">
-                    <OverflowMenuItem href="https://campaignmonitor.com/">help! I am a link to CM</OverflowMenuItem>
+                    <OverflowMenuItem href="https://campaignmonitor.com/" isLinkNewWindow={true}>help! I am a link to CM</OverflowMenuItem>
                     <OverflowMenuItem href="https://cmds.campmon.com/">CMDS docs</OverflowMenuItem>
                     <OverflowMenuItem onClick={() => console.log('Ooooo HELLLo')}>
                         button will console log ⚡️

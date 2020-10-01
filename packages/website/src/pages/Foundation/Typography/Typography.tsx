@@ -5,6 +5,7 @@ import {PageHeading} from '../../../components/PageHeading';
 import {TypographySection} from './TypographySection';
 import {FontFamily} from './FontFamily';
 import {CopyButton} from '../../../components/CopyButton';
+import {HeadingWithLink} from '../../../components/HeadingLink';
 
 const Typography = () => {
     useEffect(() => {
@@ -20,7 +21,7 @@ const Typography = () => {
             <Spacing top="medium" between="x-large">
                 <div>
                     <Spacing bottom="base">
-                        <h2 className="cmds-docs-heading-size-large">Font weights</h2>
+                        <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Font weights</h2>} id="font-weights" />
                     </Spacing>
 
                     <div className="cmds-docs-fontfamily-section">
@@ -47,7 +48,7 @@ const Typography = () => {
 
                 <div>
                     <Spacing bottom="medium" between="small">
-                        <h2 className="cmds-docs-heading-size-large">Heading sizes</h2>
+                        <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Heading sizes</h2>} id="heading-sizes" />
                         <p>
                             When using headings, the elements <code>h1</code> through to <code>h6</code> should be used
                             and correctly represent hierarchy.
@@ -81,7 +82,7 @@ const Typography = () => {
 
                 <div>
                     <Spacing bottom="large" between="small">
-                        <h2 className="cmds-docs-heading-size-large">UI Copy font sizes</h2>
+                        <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">UI Copy font sizes</h2>} id="ui-copy" />
                         <p>General font sizes applied to various UI elements.</p>
                     </Spacing>
 

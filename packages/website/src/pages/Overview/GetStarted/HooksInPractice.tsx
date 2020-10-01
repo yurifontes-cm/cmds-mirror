@@ -9,8 +9,6 @@ import {EffectHelp} from './EffectHelp';
 import {ContextHelp} from './ContextHelp';
 
 import {PageHeading} from '../../../components/PageHeading';
-import {Highlight} from '../../../components/Highlight';
-import {Link} from 'react-router-dom';
 import {WalkthroughNavigation} from '../../../components/WalkthroughNavigation';
 
 const HooksInPractice = () => {
@@ -23,7 +21,7 @@ const HooksInPractice = () => {
                 title="Hooks in Practice"
                 introduction="Hooks, we're using them. Here is a handy guide using the various hooks."
             />
-            <Spacing bottom="large">
+            <Spacing bottom="small">
                 <div className="cmds-docs-typography">
                     <p>
                         React Hooks are tools React provides to help manage state and behaviour in your javascript
@@ -52,17 +50,14 @@ const HooksInPractice = () => {
                 <Tab id="tab-4" title="useContext">
                     <ContextHelp />
                 </Tab>
-                {/*
-                <Tab id="tab-5" title="useRef">
-                    <p>Work in Progress</p>
-                </Tab>
-                <Tab id="tab-6" title="useMemo">
-                    <p>Work in Progress</p>
-                </Tab>
-                <Tab id="tab-7" title="Other Gotchas">
-                    <p>Work in Progress</p>
-                </Tab> */}
             </Tabs>
+
+            <WalkthroughNavigation
+                fromTitle="Create monolith app"
+                from="/overview/create-monolith-app"
+                toTitle="Get started"
+                to="/overview/getstarted"
+            />
         </div>
     );
 };

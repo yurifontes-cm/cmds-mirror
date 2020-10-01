@@ -6,7 +6,7 @@ $cmds-tabs-tab-list-border-color: $cmds-g-color-grey-400;
 $cmds-tabs-tab-spacing-right: $cmds-g-space-large;
 $cmds-tabs-tab-label-border-thickness: 5;
 $cmds-tabs-tab-label-font-size: $cmds-g-font-size;
-$cmds-tabs-tab-label-spacing-bottom: $cmds-g-space-tiny;
+$cmds-tabs-tab-label-spacing-vertical: $cmds-g-space-tiny;
 $cmds-tabs-tab-label-focus-border-color: $cmds-g-color-blue-400;
 $cmds-tabs-tab-label-focus-glow-color-1: rgba($cmds-g-color-grey-400, 0.3);
 $cmds-tabs-tab-label-focus-glow-color-2: rgba($cmds-g-color-blue-500, 0.5);
@@ -15,6 +15,7 @@ $cmds-tabs-tab-title-active-font-weight: $cmds-g-font-weight-bold;
 $cmds-tabs-tab-title-text-color: $cmds-g-color-grey-900;
 $cmds-tabs-panel-text-color: $cmds-g-color-grey-900;
 $cmds-tabs-panel-spacing-above: $cmds-g-space-small;
+$cmds-tabs-tab-label-spacing-horizontal: $cmds-g-space-small;
 $cmds-tabs-supplementary-text-color: $cmds-g-color-grey-900;
 
 :root {
@@ -25,7 +26,7 @@ $cmds-tabs-supplementary-text-color: $cmds-g-color-grey-900;
 --cmds-tabs-tab-spacing-right: $cmds-g-space-large;
 --cmds-tabs-tab-label-border-thickness: 5;
 --cmds-tabs-tab-label-font-size: $cmds-g-font-size;
---cmds-tabs-tab-label-spacing-bottom: $cmds-g-space-tiny;
+--cmds-tabs-tab-label-spacing-vertical: $cmds-g-space-tiny;
 --cmds-tabs-tab-label-focus-border-color: $cmds-g-color-blue-400;
 --cmds-tabs-tab-label-focus-glow-color-1: rgba($cmds-g-color-grey-400, 0.3);
 --cmds-tabs-tab-label-focus-glow-color-2: rgba($cmds-g-color-blue-500, 0.5);
@@ -34,6 +35,7 @@ $cmds-tabs-supplementary-text-color: $cmds-g-color-grey-900;
 --cmds-tabs-tab-title-text-color: $cmds-g-color-grey-900;
 --cmds-tabs-panel-text-color: $cmds-g-color-grey-900;
 --cmds-tabs-panel-spacing-above: $cmds-g-space-small;
+--cmds-tabs-tab-label-spacing-horizontal: $cmds-g-space-small;
 --cmds-tabs-supplementary-text-color: $cmds-g-color-grey-900;
 
 }

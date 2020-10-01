@@ -238,7 +238,7 @@ const InlineDialogExamples = () => {
                                     contentSlot={
                                         <Spacing inside="base">
                                             <Choice
-                                                id="lists"
+                                                id="lists-inline-dialog"
                                                 name="recipient-type"
                                                 onChange={() => {}}
                                                 type="checkbox"
@@ -246,14 +246,14 @@ const InlineDialogExamples = () => {
                                             />
                                             <Choice
                                                 id="segments"
-                                                name="recipient-type"
+                                                name="lists-inline-dialog"
                                                 onChange={() => {}}
                                                 type="checkbox"
                                                 label="Segments"
                                             />
                                             <Choice
                                                 id="engagement-segments"
-                                                name="recipient-type"
+                                                name="lists-inline-dialog"
                                                 onChange={() => {}}
                                                 type="checkbox"
                                                 label="Engagement segments"

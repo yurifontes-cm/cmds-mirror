@@ -3,6 +3,7 @@
 
 .cmds-calendar {
     background: $cmds-calendar-background;
+    outline: 0;
     overflow: hidden;
     pointer-events: none;
     position: relative;
@@ -101,6 +102,10 @@
 
 .cmds-calendar__day-button[disabled] {
     cursor: auto;
+    pointer-events: none;
+}
+
+.cmds-calendar__day-button.is-cell-button {
     pointer-events: none;
 }
 

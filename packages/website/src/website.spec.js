@@ -1,193 +1,143 @@
-// import React, {Component} from 'react';
-// import {render, screen, fireEvent} from '@testing-library/react';
+import React, {Component} from 'react';
+import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-// import {act} from 'react-dom/test-utils';
-// import {Router} from 'react-router-dom';
-// import {createMemoryHistory} from 'history';
-// import {BrowseExplorer} from './Overview/BrowseComponents/BrowseExplorer';
-// import {SearchVariables} from './Foundation/Variables/SearchVariables';
-// import Content from './ComponentExamples/Content/Content';
-// import {docsByName} from './docsByName';
+import {act} from 'react-dom/test-utils';
+import {Router} from 'react-router-dom';
+import {createMemoryHistory} from 'history';
+import {Browse} from './pages/Overview/Browse/Browse';
+import {Color, Typography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
 import 'whatwg-fetch';
+import {docsByName} from './data/docsByName';
+import {LoadingComponent} from './pages/Components';
 
-describe('Browse explorer', () => {
-    it('should be able to run Browse explorer', () => {
-        expect(true).toBe(true);
-        // const history = createMemoryHistory();
+describe('Variable search', () => {
+    it('should load the variable search correctly', () => {
+        const history = createMemoryHistory();
 
-        // global.CSS.supports = () => true;
+        global.CSS.supports = () => true;
 
-        // const {container} = render(
-        //     <Router history={history}>
-        //         <BrowseExplorer />
-        //     </Router>
-        // );
+        const {container} = render(
+            <Router history={history}>
+                <Variables />
+            </Router>
+        );
 
-        // expect(container).toBeTruthy();
-
-        // const heading = container.querySelector('.doc-h1');
-        // // check if the page is loading
-        // expect(heading.textContent).toBe('Browse components');
-
-        // const thumbs = container.querySelectorAll('.qa-component-thumb');
-
-        // // verify component thumbnails
-        // const actualThumbnails = container.querySelectorAll('.c-component-thumbnail');
-
-        // // verify that all of the thumbnails are loading. This will break whenever we add a thumb. That's okay
-        // expect(thumbs.length).toEqual(40);
-
-        // // the above test verifies the item renders, this ensures the iframe renders
-        // expect(actualThumbnails.length).toEqual(40);
+        expect(container).toBeTruthy();
     });
 });
 
-// describe('Component documentation', () => {
-// beforeAll(() => {
-//     global.fetch = fetch;
-// });
+describe('Browse explorer', () => {
+    it('should be able to run Browse explorer', () => {
+        const NUM_COMPONENTS = 40;
 
-// it('should load and provide access to examples, props, installation', () => {
-//     const history = createMemoryHistory();
+        const history = createMemoryHistory();
 
-//     global.CSS.supports = () => true;
+        global.CSS.supports = () => true;
 
-//     const libraryComponent = docsByName['Button'];
+        const {container} = render(
+            <Router history={history}>
+                <Browse />
+            </Router>
+        );
 
-//     const mockData = {
-//         match: {
-//             isExact: true,
-//             path: '/button/:topic?',
-//             url: '/button',
-//             params: {
-//                 topic: undefined,
-//             },
-//         },
-//         folderName: 'button',
-//         imports: '',
-//         childComponents: [],
-//         version: '1.0.0',
-//         status: 'Stable',
-//         name: 'Button',
-//         shortdesc: 'The main button that is used as Call to Actions (CTAs) or form submit buttons.',
-//         props: 'big object',
-//         description: 'a button component',
-//         changelog: true,
-//         changelogData: '#',
-//         qaHook: 'qa-somethingsomething',
-//         variablesData: [],
-//     };
+        expect(container).toBeTruthy();
 
-//     const {container, debug} = render(
-//         <Router history={history}>
-//             <Content {...libraryComponent} data={mockData} match={mockData.match} />
-//         </Router>
-//     );
+        const heading = container.querySelector('.cmds-docs-page-heading__title');
+        // // check if the page is loading
 
-//     const previewPane = container.querySelector('.doc-component-preview');
+        expect(heading.textContent).toBe('Browse components');
 
-//     expect(container).toBeTruthy();
+        const thumbs = container.querySelectorAll('.qa-component-thumb');
 
-//     expect(previewPane).toBeTruthy();
+        // // verify component thumbnails
+        const actualThumbnails = container.querySelectorAll('.cmds-docs-component-thumbnail');
 
-//     expect(container.textContent).toContain('Usage');
-//     expect(container.textContent).toContain('Specs');
-//     expect(container.textContent).toContain('Examples');
-//     expect(container.textContent).toContain('Component API');
+        // // verify that all of the thumbnails are loading. This will break whenever we add a thumb. That's okay
+        expect(thumbs.length).toEqual(NUM_COMPONENTS);
 
-//     // component api, installation, and examples are the most important panes here
+        // // the above test verifies the item renders, this ensures the iframe renders
+        expect(actualThumbnails.length).toEqual(NUM_COMPONENTS);
+    });
+});
 
-//     const installationTab = container.querySelector('#input-installation');
+describe('Component documentation', () => {
+    beforeAll(() => {
+        global.fetch = fetch;
+    });
 
-//     fireEvent.click(installationTab);
+    it('should load and provide access to examples, props, installation', () => {
+        const history = createMemoryHistory();
 
-//     const docInstall = container.querySelector('.doc-install');
+        global.CSS.supports = () => true;
 
-//     expect(docInstall.textContent).toContain('yarn add @cmds/button');
-//     expect(docInstall.textContent).toContain(`@import '@cmds/button/dist/component.css'`);
-//     expect(docInstall.textContent).toContain(`import {Button} from '@cmds/button';`);
+        const libraryComponent = docsByName.Button;
 
-//     const examplesTab = container.querySelector('#input-examples');
+        const mockData = {
+            match: {
+                isExact: true,
+                path: '/components/button/:topic?',
+                url: '/components/button',
+                params: {
+                    topic: undefined,
+                },
+            },
+        };
 
-//     fireEvent.click(examplesTab);
+        const {container, debug} = render(
+            <Router history={history}>
+                <LoadingComponent name="Button" routeProps={mockData} />
+            </Router>
+        );
 
-//     const examples = container.querySelector('.doc-examples');
+        expect(container).toBeTruthy();
 
-//     expect(examples).toBeTruthy();
+        const previewPane = container.querySelector('.cmds-docs-intro-preview');
 
-//     expect(examples.textContent).toContain('Examples');
-//     expect(examples.textContent).toContain('Component preview configuration');
+        expect(previewPane).toBeTruthy();
 
-//     const apiTab = container.querySelector('#input-props');
+        expect(container.textContent).toContain('Technical specification');
+        expect(container.textContent).toContain('Design specification');
+        expect(container.textContent).toContain('Examples');
 
-//     fireEvent.click(apiTab);
+        const technicalTab = container.querySelector('#tab-name-technical');
 
-//     const propsTab = container.querySelector('#tab-props');
+        fireEvent.click(technicalTab);
 
-//     expect(propsTab).toBeTruthy();
+        const properties = container.querySelector('.cmds-docs-properties');
 
-//     expect(propsTab.textContent).toContain('Component API');
-//     expect(propsTab.textContent).toContain('Name');
-//     expect(propsTab.textContent).toContain('Type');
-//     expect(propsTab.textContent).toContain('Description');
-// });
-// });
+        expect(properties.textContent).toContain('Properties');
+    });
 
-// const componentDocs = Object.keys(docsByName);
+    const componentDocs = Object.keys(docsByName);
 
-// componentDocs
-//     .filter((item) => item !== 'CardLayout')
-//     .forEach((componentDoc) => {
-//         describe(`Docs for ${componentDoc}`, () => {
-//             const history = createMemoryHistory();
+    componentDocs
+        .filter((item) => item !== 'CardLayout')
+        .forEach((componentDoc) => {
+            describe(`Docs for ${componentDoc}`, () => {
+                const history = createMemoryHistory();
 
-//             global.CSS.supports = () => true;
+                global.CSS.supports = () => true;
 
-//             const routeParams = {
-//                 match: {
-//                     params: {
-//                         topic: undefined,
-//                     },
-//                 },
-//             };
-//             const libraryComponent = docsByName[componentDoc];
+                const routeParams = {
+                    match: {
+                        params: {
+                            topic: undefined,
+                        },
+                    },
+                };
 
-//             it('should load the page and preview pane', () => {
-//                 const {container} = render(
-//                     <Router history={history}>
-//                         <Content data={{...libraryComponent, ...routeParams}} />
-//                     </Router>
-//                 );
-//                 const previewPane = container.querySelector('.doc-component-preview');
+                it('should load the page and preview pane', () => {
+                    const {container} = render(
+                        <Router history={history}>
+                            <LoadingComponent name={componentDoc} routeProps={routeParams} />
+                        </Router>
+                    );
+                    const previewPane = container.querySelector('.cmds-docs-intro-preview');
 
-//                 expect(container).toBeTruthy();
+                    expect(container).toBeTruthy();
 
-//                 expect(previewPane).toBeTruthy();
-//             });
-//         });
-//     });
-
-// component status
-
-// colour
-
-// variable search
-
-// component example: button, preview loads, examples loads, component api loads
-// src/ComponentExamples/Content/Content.tsx
-
-// describe('Variable search', () => {
-//     it('should load the variable search correctly', () => {
-//         const history = createMemoryHistory();
-
-//         global.CSS.supports = () => true;
-
-//         const {container, debug} = render(
-//             <Router history={history}>
-//                 <SearchVariables />
-//             </Router>
-//         );
-
-//         expect(container).toBeTruthy();
-//     });
-// });
+                    expect(previewPane).toBeTruthy();
+                });
+            });
+        });
+});

@@ -1,3 +1,14 @@
+#### 5.0.4 (07 Sep 2020)
+* Add: `js-overflow-menu-trigger` to make it easier to tell when the overflow menu trigger element is active
+* Add: `js-overflow-menu-item` to make it easier to tell when the overflow menu item element is active
+
+#### 5.0.3 (19 Aug 2020)
+* Fix: Move Dependencies with CSS into peer dependencies.
+
+#### 5.0.1 (19 Aug 2020)
+* Fix: Up arrow while the trigger is focused, will now open the menu focused on the last item
+* Fix: Links in the overflow items will now correctly navigate.
+
 #### 5.0.0 (14 Aug 2020)
 * Change: Update spacing between trigger and menu to be 8px, in all orientations
 

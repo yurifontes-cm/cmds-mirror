@@ -62,6 +62,18 @@ const controls = [
             {
                 name: 'Placeholder',
                 id: 'hasPlaceholder',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.hasCustomPlaceholder === true
+                    );
+                },
+            },
+            {
+                name: 'Custom placeholder',
+                id: 'hasCustomPlaceholder',
+                enableRule: (event: any, exampleState: any) => {
+                    return {hasPlaceholder: true};
+                },
             },
             {
                 name: 'Error state',
@@ -119,16 +131,23 @@ const conditionalProperties: ConditionalProperty[] = [
         },
     },
     {
-        prop: 'hasPlaceholder',
+        prop: 'hasCustomPlaceholder',
         value: true,
         override: {
-            hasPlaceholder: null,
+            hasCustomPlaceholder: null,
             placeholderText: `Choose a beverage`,
         },
     },
     {
-        prop: 'hasPlaceholder',
+        prop: 'hasCustomPlaceholder',
         value: false,
+        override: {
+            hasCustomPlaceholder: null,
+        },
+    },
+    {
+        prop: 'hasPlaceholder',
+        value: true,
         override: {
             hasPlaceholder: null,
         },
@@ -155,6 +174,7 @@ const SelectExamples = () => {
         required: false,
         isInvalid: false,
         hasPlaceholder: true,
+        hasCustomPlaceholder: false,
     });
 
     useEffect(() => {
@@ -209,13 +229,14 @@ const SelectExamples = () => {
                                 <Select
                                     id="example-input"
                                     label="What beverage would you like to order?"
+                                    placeholderText={exampleState.hasCustomPlaceholder ? 'Choose a beverage' : undefined}
                                     {...{
                                         connectRight: exampleState.connectRight === 'button' && (
                                             <Button id="select-connect-right">Order</Button>
                                         ),
                                         required: exampleState.required,
                                         hideLabel: !exampleState.hasLabel,
-                                        placeholderText: exampleState.placeholderText && 'Choose a beverage',
+                                        hasPlaceholder: exampleState.hasPlaceholder,
                                         errorMessage: exampleState.isInvalid && 'Please select an option',
                                         disabled: exampleState.disabled,
                                         isInvalid: exampleState.isInvalid,

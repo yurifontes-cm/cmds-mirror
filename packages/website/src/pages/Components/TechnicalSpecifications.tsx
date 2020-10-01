@@ -6,7 +6,8 @@ import {ComponentPanel} from '../../components/ComponentPanel';
 import {Table, Tr, Th, Td} from '../../components/Table';
 import {CodeSample} from '../../components/CodeSample';
 import {CopyButton} from '../../components/CopyButton';
-import {GithubIcon} from '../../components/Icon';
+import {GithubIcon, LinkIcon} from '../../components/Icon';
+import {HeadingWithLink} from '../../components/HeadingLink';
 
 interface PropSpec {
     name: string | React.ReactNode;
@@ -47,88 +48,90 @@ const PropTable = ({rows}: PropTable) => {
 };
 
 const displayPropTableRows = (componentData: {[key: string]: any}) => {
-    return (
-        Object.keys(componentData).map((key, index) => {
-            const {description, defaultValue, required, type, tsType} = componentData[key];
-            const declaredType = tsType || type;
-            const hasPropTypeOptions = !tsType && type && type.name === 'enum';
+    return Object.keys(componentData).map((key, index) => {
+        const {description, defaultValue, required, type, tsType} = componentData[key];
+        const declaredType = tsType || type;
+        const hasPropTypeOptions = !tsType && type && type.name === 'enum';
 
-            const hasSingleTypedOptions = tsType && tsType.name === 'literal';
+        const hasSingleTypedOptions = tsType && tsType.name === 'literal';
 
-            const hasMultipleTypedOptions =
-                (tsType &&
-                tsType.elements && tsType.elements.length > 0 &&
-                Object.values(tsType.elements)[0]['name'] === 'literal');
+        const hasMultipleTypedOptions =
+            tsType &&
+            tsType.elements &&
+            tsType.elements.length > 0 &&
+            Object.values(tsType.elements)[0]['name'] === 'literal';
 
-            const showDefaultValue = defaultValue && !hasPropTypeOptions && !hasMultipleTypedOptions;
+        const showDefaultValue = defaultValue && !hasPropTypeOptions && !hasMultipleTypedOptions;
 
-            const AvailableValues = ({data}) => {
-                return (
-                    <Spacing top="small">
-                        <p>Available values:</p>
-                        <ul className="cmds-docs-properties-list">
-                            {data.map((val: {[key: string]: string}) => {
-                                const isDefaultValue = defaultValue && defaultValue.value === val.value;
-
-                                return (
-                                    <li className="cmds-docs-properties-list__item">
-                                        <code>{val.value}</code> {isDefaultValue && <span>(default)</span>}
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </Spacing>
-                )
-            }
-
-            const DefaultValue = ({value}) => {
-                return (
-                    <Spacing top="small">
-                        <p>Default value: <code>{value}</code></p>
-                    </Spacing>
-                )
-            }
-
+        const AvailableValues = ({data}) => {
             return (
-                <PropSpec
-                    name={
-                        <React.Fragment>
-                            <CopyButton style={{color: 'currentColor'}}><span>{`${key}`}</span></CopyButton>
-                            {required && <span className="cmds-docs-properties-highlight">required</span>}
-                        </React.Fragment>
-                    }
-                    type={declaredType && declaredType.name}
-                    description={
-                        <div>
-                            {(tsType && tsType.name === 'signature') ? tsType.raw : (
-                                <ReactMarkdown source={description || (tsType && tsType.raw) || ''} />
-                            )}
-                            {showDefaultValue && (
-                                <DefaultValue value={defaultValue.value} />
-                            )}
-                            {hasSingleTypedOptions && (
-                                <Spacing top="small">
-                                    <p>Available values:</p>
-                                    <ul className="cmds-docs-properties-list">
-                                        <li className="cmds-docs-properties-list__item">
-                                            <code>{tsType.value}</code>
-                                        </li>
-                                    </ul>
-                                </Spacing>
-                            )}
-                            {hasPropTypeOptions && (
-                                <AvailableValues data={type.value} />
-                            )}
-                            {hasMultipleTypedOptions && (
-                                <AvailableValues data={tsType.elements} />
-                            )}
-                        </div>
-                    }
-                />
+                <Spacing top="small">
+                    <p>Available values:</p>
+                    <ul className="cmds-docs-properties-list">
+                        {data.map((val: {[key: string]: string}) => {
+                            const isDefaultValue = defaultValue && defaultValue.value === val.value;
+
+                            return (
+                                <li className="cmds-docs-properties-list__item">
+                                    <code>{val.value}</code> {isDefaultValue && <span>(default)</span>}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </Spacing>
             );
-        })
-    );
-}
+        };
+
+        const DefaultValue = ({value}) => {
+            return (
+                <Spacing top="small">
+                    <p>
+                        Default value: <code>{value}</code>
+                    </p>
+                </Spacing>
+            );
+        };
+
+        return (
+            <PropSpec
+                name={
+                    <React.Fragment>
+                        <CopyButton style={{color: 'currentColor'}}>
+                            <span>{`${key}`}</span>
+                        </CopyButton>
+                        {required && <span className="cmds-docs-properties-highlight">required</span>}
+                    </React.Fragment>
+                }
+                type={declaredType && declaredType.name}
+                description={
+                    <div>
+                        {tsType && tsType.name === 'signature' ? (
+                            tsType.raw
+                        ) : (
+                            <ReactMarkdown
+                                className="cmds-docs-properties-description"
+                                source={description || (tsType && tsType.raw) || ''}
+                            />
+                        )}
+                        {showDefaultValue && <DefaultValue value={defaultValue.value} />}
+                        {hasSingleTypedOptions && (
+                            <Spacing top="small">
+                                <p>Available values:</p>
+                                <ul className="cmds-docs-properties-list">
+                                    <li className="cmds-docs-properties-list__item">
+                                        <code>{tsType.value}</code>
+                                    </li>
+                                </ul>
+                            </Spacing>
+                        )}
+                        {hasPropTypeOptions && <AvailableValues data={type.value} />}
+                        {hasMultipleTypedOptions && <AvailableValues data={tsType.elements} />}
+                    </div>
+                }
+            />
+        );
+    });
+};
 
 interface TechnicalSpecifications {
     componentProps: any;
@@ -147,8 +150,6 @@ const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
         changelog,
         changelogData,
     } = componentProps;
-
-    // console.log('componentProps', componentProps);
 
     const ChildComponentProps = () => {
         return (
@@ -194,7 +195,6 @@ ${dependencyString}`;
                                 display: 'grid',
                                 gridTemplateColumns: '1fr 24px',
                                 alignItems: 'center',
-                                // border: '1px solid #f0f',
                                 gridGap: '1rem',
                             }}>
                             <p>Version {version}</p>
@@ -235,7 +235,10 @@ ${dependencyString}`;
                 {Boolean(changelog) && (
                     <div className="cmds-docs-changelog">
                         <Spacing bottom="small" top="large">
-                            <h2 className="cmds-docs-heading-size-large">Changelog</h2>
+                            <HeadingWithLink
+                                id="changelog"
+                                component={<h2 className="cmds-docs-heading-size-large">Changelog</h2>}
+                            />
                         </Spacing>
                         <Spacing between="base">
                             <div className="cmds-docs-changelog__block">

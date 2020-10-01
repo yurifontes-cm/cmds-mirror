@@ -1,5 +1,6 @@
 import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
+import {Button} from '@cmds/button';
 import {Progress} from './Progress';
 
 describe('Progress', () => {
@@ -45,6 +46,14 @@ describe('Progress', () => {
         expect(container.querySelector('.cmds-progress--line-top')).toBeTruthy();
     });
 
+    it('should not render the descriptionSlot, percentSlot and actionSlot if the appearance is line-top', () => {
+        const {container} = render(<Progress appearance="line-top" />);
+
+        expect(container.querySelector('.cmds-progress--descriptionSlot')).toBeFalsy();
+        expect(container.querySelector('.cmds-progress--percentSlot')).toBeFalsy();
+        expect(container.querySelector('.cmds-progress--actionSlot')).toBeFalsy();
+    });
+
     it('should not render an appearance we have not preset', () => {
         const {container} = render(<Progress appearance="juicy-fruit" />);
 
@@ -77,5 +86,36 @@ describe('Progress', () => {
         // commented because it couldn't find it, even though it was there
         // expect(container.querySelector('[aria-valuemin="0"]')).toBeTruthy();
         expect(container.querySelector('[role="progressbar"]')).toBeTruthy();
+    });
+
+    it('should render descriptionSlot', () => {
+        const {container} = render(<Progress descriptionSlot="Uploading FILENAME.csv / Uploading subscribers..." />);
+
+        expect(container.querySelector('.cmds-progress__heading')).toBeTruthy();
+    });
+
+    it('should render percentSlot', () => {
+        const {container} = render(<Progress percentSlot="25%" />);
+
+        expect(container.querySelector('.cmds-progress__percent-slot')).toBeTruthy();
+    });
+
+    it('should render actionSlot', () => {
+        const {container} = render(<Progress actionSlot={<Button appearance="link-secondary">Cancel</Button>} />);
+
+        expect(container.querySelector('.cmds-progress__action-slot')).toBeTruthy();
+    });
+
+    it('should render pulsing animation when isPulsing', () => {
+        const {container} = render(<Progress color="green" isPulsing={true} />);
+
+        expect(container.querySelector('.cmds-progress--pulse')).toBeTruthy();
+    });
+
+    it('should render default bar when invalid pulse color', () => {
+        const {container} = render(<Progress color="yellow" isPulsing={true} />);
+
+        expect(container.querySelector('.cmds-progress--pulse')).toBeFalsy();
+        expect(container.querySelector('.cmds-progress--yellow')).toBeTruthy();
     });
 });

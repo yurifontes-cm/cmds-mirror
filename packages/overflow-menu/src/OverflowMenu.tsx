@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
 import {domClickOutside} from '@cm-utils/dom-click-outside';
-import {OverflowMenuItem} from './OverflowMenuItem';
+import {OverflowMenuItem, OverflowMenuItemProps} from './OverflowMenuItem';
 import './OverflowMenu.scss';
 import {OverflowIcon} from '@cmds/icon';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
@@ -95,7 +95,7 @@ const getMenuCollisionStyles = (collisions: Collisions) => {
 };
 
 interface Props {
-    children: React.ReactElement<OverflowMenuItem>[] | React.ReactNode;
+    children: React.ReactElement<OverflowMenuItemProps>[] | React.ReactNode;
     id: string;
     isActive?: boolean;
     menuTitle?: string;
@@ -279,6 +279,24 @@ class OverflowMenu extends PureComponent<Props, State> {
         );
     };
 
+    openMenuFocusLast = (event: KeyboardEvent): void => {
+        event!.preventDefault();
+        document.addEventListener('click', this.clickOutside);
+
+        this.setState(
+            () => {
+                return {
+                    isActive: true,
+                };
+            },
+            () => {
+                const menu = this.overflowMenu.current;
+
+                focusLastElement(menu);
+            }
+        );
+    };
+
     openMenuKeys = (event: KeyboardEvent): void => {
         event!.preventDefault();
         document.addEventListener('click', this.clickOutside);
@@ -430,6 +448,10 @@ class OverflowMenu extends PureComponent<Props, State> {
                     event.preventDefault();
                     this.openMenuKeys(event as any);
                 }
+                if (event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    this.openMenuFocusLast(event as any);
+                }
             },
             onClick: this.toggleMenu,
             className: classNames(
@@ -437,7 +459,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                     [`qa-button-${triggerId}`]: true,
                     'is-active': isActive,
                 },
-                'cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only'
+                'cmds-overflow-menu__trigger js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only'
             ),
             id: triggerId,
         };

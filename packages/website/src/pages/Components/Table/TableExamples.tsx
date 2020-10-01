@@ -22,10 +22,6 @@ const controls = [
                 id: 'comfortable',
             },
             {
-                name: 'Compact',
-                id: 'compact',
-            },
-            {
                 name: 'X-compact',
                 id: 'x-compact',
             },
@@ -47,10 +43,6 @@ const controls = [
             {
                 name: 'Show menu on hover',
                 id: 'showMenuOnHover',
-            },
-            {
-                name: 'Favourite enabled',
-                id: 'isFavoriteEnabled',
             },
         ],
     },
@@ -129,22 +121,9 @@ const TableExamples = () => {
             campaignName: 'Why Are You Crying?',
             lastEdited: '1 November 2019',
         },
-        {
-            id: '7',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'Meaner Than The Sea',
-            lastEdited: '17 October 2019',
-        },
-        {
-            id: '8',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'Vale',
-            lastEdited: '16 October 2019',
-        },
     ];
 
     const [exampleState, setExampleState] = useState<any>({
-        isFavoriteEnabled: false,
         isSelectable: false,
         showMenuOnHover: false,
         hasCustomActions: false,
@@ -152,7 +131,6 @@ const TableExamples = () => {
     });
 
     const [selectedTableRows, updateSelectedTableRows] = useState([] as any);
-    const [favoritedTableRows, updateFavoritedTableRows] = useState([] as any);
 
     const onSelectChange = (rowId: string) => {
         const isSelected = (selectedTableRows as any).includes(rowId);
@@ -161,16 +139,6 @@ const TableExamples = () => {
             updateSelectedTableRows(selectedTableRows.filter((id: string) => id !== rowId));
         } else {
             updateSelectedTableRows([rowId, ...selectedTableRows]);
-        }
-    };
-
-    const onFavoriteChange = (rowId: string) => {
-        const isFavorited = (favoritedTableRows as any).includes(rowId);
-
-        if (isFavorited) {
-            updateFavoritedTableRows(favoritedTableRows.filter((id: string) => id !== rowId));
-        } else {
-            updateFavoritedTableRows([rowId, ...favoritedTableRows]);
         }
     };
 
@@ -227,16 +195,14 @@ const TableExamples = () => {
                                     <thead>
                                         <tr>
                                             {exampleState.isSelectable && (
-                                                <Th
-                                                    cellSpacing={exampleState.isFavoriteEnabled ? 'none' : undefined}
-                                                    width="0">
+                                                <Th width="16px">
                                                     <span className="cmds-g-visuallyhidden">Select</span>
                                                 </Th>
                                             )}
                                             <Th
                                                 textAlign="left"
                                                 cellSpacing={
-                                                    exampleState.isSelectable || exampleState.isFavoriteEnabled
+                                                    exampleState.isSelectable
                                                         ? 'none'
                                                         : undefined
                                                 }>
@@ -254,9 +220,6 @@ const TableExamples = () => {
                                         {dataTableData.map((item, i) => (
                                             <Tr
                                                 isMenuVisible={!exampleState.showMenuOnHover}
-                                                isFavoriteEnabled={exampleState.isFavoriteEnabled}
-                                                onFavorite={() => onFavoriteChange(item.id)}
-                                                isFavorited={favoritedTableRows.includes(item.id)}
                                                 onSelect={() => onSelectChange(item.id)}
                                                 isSelectable={exampleState.isSelectable}
                                                 isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
@@ -328,20 +291,22 @@ const TableExamples = () => {
     appearance="data-table"
     density="${exampleState.density}"
 >
-    <thead>${
+    <thead>
+        <tr>${
         exampleState.isSelectable
-            ? `\n\t\t<Th${
-                  exampleState.isFavoriteEnabled ? ` cellSpacing="none"` : ''
-              } width="0"><span className="cmds-g-visuallyhidden">Select</span></Th>`
+            ? `\n\t\t\t<Th width="16px">
+                <span className="cmds-g-visuallyhidden">Select</span>
+            </Th>`
             : ``
     }
-        <Th textAlign="left"${
-            exampleState.isFavoriteEnabled || exampleState.isSelectable ? ` cellSpacing="none"` : ''
-        }>Campaign</Th>
-        <Th width="19%" textAlign="right">Last edited</Th>
-        <Th width="72px">
-            <span className="cmds-g-visuallyhidden">Other actions</span>
-        </Th>
+            <Th textAlign="left"${
+                exampleState.isSelectable ? ` cellSpacing="none"` : ''
+            }>Campaign</Th>
+            <Th width="19%" textAlign="right">Last edited</Th>
+            <Th width="72px">
+                <span className="cmds-g-visuallyhidden">Other actions</span>
+            </Th>
+        </tr>
     </thead>
     <tbody>
         <Tr
@@ -375,12 +340,7 @@ const TableExamples = () => {
                     ? `\n\t\t\tisSelectable={true}
             onSelect={() => {onSelectChange()}} // write your own function`
                     : ''
-            } ${
-                    exampleState.isFavoriteEnabled
-                        ? `\n\t\t\tisFavoriteEnabled={true}
-            onFavorite={() => {onFavoriteChange()}} // write your own function`
-                        : ''
-                } ${exampleState.showMenuOnHover === true ? `\n\t\t\tisMenuVisible={false}` : ''} ${
+            } ${exampleState.showMenuOnHover === true ? `\n\t\t\tisMenuVisible={false}` : ''} ${
                     exampleState.hasCustomActions
                         ? `\n\t\t\tcustomRowActionSlot={
                 <button onClick={() => {console.log('you clicked duplicate')}}>

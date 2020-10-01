@@ -1,25 +1,39 @@
+#### 4.4.0 (25 Sep 2020)
+-   Add: New `isPulsing` value to props.
+
+#### 4.3.1 (20 Aug 2020)
+
+-   Change: Do not display `descriptionSlot`, `percentSlot` and `actionSlot` if the `appearance` is `line-top`.
+
+#### 4.3.0 (19 Aug 2020)
+
+-   Add: `percentSlot` for the left side underneath the progress bar and `actionSlot` for the right side underneath the progress bar.
+-   Change: Deprecate `children` and replace it with `descriptionSlot`.
+
 #### 4.2.0 (8 Jul 2020)
-* Add: Css Custom properties.
+
+-   Add: Css Custom properties.
 
 #### 4.1.0 (15 Jan 2020)
-* Add: New `yellow` value to `color` prop.
+
+-   Add: New `yellow` value to `color` prop.
 
 #### 4.0.0 (28 Oct 2018)
 
-* Change: remove className property
+-   Change: remove className property
 
 #### 3.0.4 (2 Jul 2019)
 
-* Fix: Remove `text` prop that was not included in render.
+-   Fix: Remove `text` prop that was not included in render.
 
 #### 3.0.0 (18 Jan 2019)
 
-* Change: Rewrite component in Typescript with Type definitions.
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 2.0.0 (13 Feb 2018)
 
-* Update to font size and bottom margin.
+-   Update to font size and bottom margin.
 
 #### 1.0.0 (30 Jan 2018)
 
-* 🎉 Initial Release
+-   🎉 Initial Release

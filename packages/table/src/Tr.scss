@@ -53,8 +53,7 @@
     border-color: transparent;
 }
 
-.cmds-tr > .cmds-th:first-child,
-.cmds-tr .cmds-td:first-child {
+.cmds-tr:not(.cmds-tr--is-selectable) .cmds-td:first-child {
     padding-left: rem($cmds-table-data-th-td-left-spacing);
 }
 
@@ -118,6 +117,15 @@
 
 .cmds-tr.is-active .cmds-td {
     background-color: $cmds-table-data-td-active-background-color;
+}
+
+/**
+ * Highlighted table row.
+ * Visually indicates a transition in the row.
+ */
+
+.cmds-tr.is-highlighted .cmds-td {
+    background-color: $cmds-table-data-td-highlighted-background-color;
 }
 
 /**

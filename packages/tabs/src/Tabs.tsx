@@ -127,7 +127,7 @@ class Tabs extends PureComponent<Props, State> {
                     const isCurrentTab = index === currentTab || tabId === currentTab;
 
                     return isCurrentTab ? (
-                        <React.Fragment>{item}</React.Fragment>
+                        <React.Fragment key={tabId}>{item}</React.Fragment>
                     ) : null
                 })}
             </div>

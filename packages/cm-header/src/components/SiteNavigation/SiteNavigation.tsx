@@ -23,7 +23,7 @@ type NavigationLink = {
 
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
-    const {permissions, isDirectAccount} = useContext(HeaderUserDataContext);
+    const {permissions, isDirectAccount, clientId} = useContext(HeaderUserDataContext);
 
     return (
         <nav aria-label="Main navigation">
@@ -33,7 +33,7 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                         <DirectLogo />
                     </li>
                 )}
-                {createSiteNavigationLinks()
+                {createSiteNavigationLinks(clientId!)
                     .filter(({id}) => {
                         return Boolean(permissions![id]);
                     })

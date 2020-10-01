@@ -11,7 +11,9 @@ export type ActivePage =
     | 'subscribers'
     | 'transactional'
     | 'insights'
-    | 'integrations';
+    | 'integrations'
+    | 'templates'
+    | 'client-settings';
 
 export type ChromeOptions = 'none' | 'tabs' | 'all' | string;
 

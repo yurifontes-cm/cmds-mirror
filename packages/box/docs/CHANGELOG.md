@@ -1,3 +1,6 @@
+#### 4.1.1 (19 Aug 2020)
+* Fix: Move Dependencies with CSS into peer dependencies.
+
 #### 4.1.0 (8 Jul 2020)
 * Add: CSS Custom properties
 

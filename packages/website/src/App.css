@@ -134,6 +134,30 @@
     box-shadow: 0 -4px 0 0 var(--cmds-docs-color-link-hover-background), 0 4px 0 0 var(--cmds-docs-color-link-underline);
 }
 
+.cmds-docs-linked-heading {
+    position: relative;
+}
+
+.cmds-docs-linked-heading:hover .cmds-docs-linked-heading-icon {
+    opacity: 1;
+}
+
+.cmds-docs-linked-heading .cmds-docs-linked-heading-icon {
+    box-shadow: none;
+    color: initial;
+    opacity: 0;
+    position: absolute;
+    transform: translateX(calc(-100% - var(--cmds-docs-spacing-8)));
+}
+
+.cmds-docs-linked-heading .cmds-docs-linked-heading-icon:hover {
+    box-shadow: none;
+}
+
+.cmds-docs-linked-heading-icon.cmds-docs-action-button {
+    transition: opacity 0.2s ease;
+}
+
 .cmds-docs-responsive-images img {
     max-width: 100%;
     height: auto;
