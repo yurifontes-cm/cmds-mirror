@@ -6,6 +6,7 @@ import {Dialog} from '@cmds/dialog';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
 import {ActionBar} from '../src/ActionBar';
+import {ActionBarButton} from '../src/ActionBarButton';
 
 const withInlineDialog = () => {
     const [isDialogOpen, setDialogOpen] = useState(false);
@@ -29,15 +30,12 @@ const withInlineDialog = () => {
                 </Button>
             }
             buttonGroup={[
-                <button
-                    className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+                <ActionBarButton
+                    text="Preview"
                     onClick={() => {
-                        console.log('button clicked');
-                    }} // your own function
-                >
-                    <PreviewIcon size="base" />
-                    <span>Preview</span>
-                </button>,
+                        console.log('preview clicked');
+                    }}
+                />,
                 <InlineDialog
                     onClose={() => {
                         setDialogOpen(false);
