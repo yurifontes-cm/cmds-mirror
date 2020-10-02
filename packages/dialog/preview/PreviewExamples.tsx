@@ -12,6 +12,7 @@ import {fullHeightExamples} from './FullHeightExamples';
 import {focusLockExamples} from './FocusLockExamples';
 import {cmdsModalExamples} from './CMDSModalExamples';
 import {godModeExamples} from './GodModeExamples';
+import {interactiveExamples} from './WithInteractiveElementExamples';
 
 const DismissibleOutside = () => {
     const [isDialogActive, setDialogActive] = useState(false);
@@ -92,7 +93,7 @@ const FooterSlot = () => {
                             <Spacing between="base">
                                 <p>You are about to remove <strong>50 email addresses</strong>.</p>
                                 <p>These email addresses can now be imported or subscribed to any of your regular lists. We recommend that you do not remove bounced emails.</p>
-                                <Choice label="Yes, remove these emails" id="remove" type="checkbox" />
+                                <Choice onChange={() => {}} name="what" label="Yes, remove these emails" id="remove" type="checkbox" />
                             </Spacing>
                         </Spacing>
                     }
@@ -101,9 +102,17 @@ const FooterSlot = () => {
                             <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                                     <Spacing right="small">
-                                        <Button onClick={() => {setDialogActive(false)}}>Next</Button>
+                                        <Button
+                                            id="fff"
+                                            onClick={() => {
+setDialogActive(false)
+}}>Next</Button>
                                     </Spacing>
-                                    <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                                    <Button
+                                        id="hokay"
+                                        appearance="link-secondary" onClick={() => {
+setDialogActive(false)
+}}>Cancel</Button>
                                 </div>
                                 <div style={{color: '#8e9aad'}}>
                                     Step 1 of 2
@@ -353,81 +362,82 @@ const ScrollBodyContent = () => {
     );
 }
 
-const CloseExclusions = () => {
+const RecipientsCalc = () => {
     const [isDialogActive, setDialogActive] = useState(false);
 
     return (
-        <React.Fragment>
-            <Spacing below="large">
-                <Banner id="exclusions-dialog-banner">
-                    <p>Configuration:</p>
-                    <ul className="c-list">
-                        <li>There are several focusable elements (including form elements) in the Dialog</li>
-                        <li><code>onCloseExclusions={`{['input', 'textarea']}`}</code></li>
-                        <li><code>hasDividers={`{true}`}</code></li>
-                    </ul>
-                    <p>Behaviours:</p>
-                    <ul className="c-list">
-                        <li>When the dialog is opened, the button (the first focusable element in the dialog) is automatically focused.</li>
-                        <li>Pressing the Tab key will focus on the next focusable element, the first input.</li>
-                        <li>Pressing the Esc key while the input or textarea are focused will not do anything.</li>
-                        <li>Pressing the Esc key while any button (including the close button) are focused will close the dialog.</li>
-                    </ul>
-                </Banner>
+        <div>
+            <Spacing top="large" below="large">
+                <Button id="scroll-body-dialog-button" onClick={() => setDialogActive(true)} appearance="secondary">Open dialog to allow scrollable page</Button>
             </Spacing>
-            <Button id="exclusions-dialog-button" onClick={() => setDialogActive(true)}>Escape from me</Button>
-            {isDialogActive && (
-                <Dialog
-                    id="exclusions-dialog"
-                    hasDividers={true}
-                    onCloseExclusions={['input', 'textarea']}
-                    ariaLabel="Dialog escape test"
-                    headingSlot={<h1 className="cmds-font-size--large">You cannot Escape from this Modal when any input is focused</h1>}
-                    contentSlot={
-                        <Spacing inside="medium" between="base">
-                            <h2 className="cmds-title">Just try. <span role="img">😜</span></h2>
-                            <p>Use this address to share these results with anyone. They'll only see these test results, and won't have any access to your account.</p>
-                            <Button id="random-button">Some random button</Button>
-                            <Input label="Your name" />
-                            <Textarea label="Why are you here?" />
-                            <Codeblock isButtonVisible={true} language="none">
-                            {`https://g1.deploycreatesend.com/screens/r/53EA7DB738BE17FA`}
-                            </Codeblock>
-                        </Spacing>
-                    }
-                    width="666px"
-                    onClose={() => setDialogActive(false)}
-                />
-            )}
-        </React.Fragment>
-    );
+        {isDialogActive ?
+        <Dialog
+            autoFocusLock={false}
+            ariaLabel="How are the total recipients calculated?"
+            headingSlot={
+                <h1 className="cmds-font-size--large cmds-font-weight--medium">
+                    How are the total recipients calculated?
+                </h1>
+            }
+            isDismissibleOutside={true}
+            onClose={() => {
+                console.log('on close fired');
+                // onClose();
+                setDialogActive(false);
+            }}
+            id="recipient-calculation-modal"
+            width="800px"
+            contentSlot={
+                <div>
+                    <div style={{height: '1000px'}}>
+                        Gonna make a scrollbar
+                    </div>
+                    
+                    <Spacing bottom="small" left="medium" right="medium" top="medium">
+                        <div className="c-recipient-calculation-total-wrapper">
+                            <Spacing bottom="small" top="small">
+                                <div className="c-recipient-calculation-total">
+                                    <div>
+                                        <p className="cmds-font-size--large">Total unique recipients</p>
+                                    </div>
+                                    <p className="cmds-font-size--large c-recipient-calculation-total-value">
+                                       1000000
+                                    </p>
+                                </div>
+                            </Spacing>
+                        </div>
+                    </Spacing>
+                </div>
+            }></Dialog> : null}</div>
+    )
 }
 
 const variants = [
     {
         name: 'Default',
         category: 'Dismissible outside',
-        component: DismissibleOutside
+        component: DismissibleOutside,
     },
     {
         name: 'With dividers',
         category: 'footerSlot',
-        component: FooterSlot
+        component: FooterSlot,
     },
     {
         name: 'Default',
         category: 'Custom contentSlot',
-        component: CustomScroll
+        component: CustomScroll,
     },
     {
         name: 'Default',
         category: 'Page scrollable',
-        component: ScrollBodyContent
+        component: ScrollBodyContent,
     },
+
     {
         name: 'Default',
-        category: 'Escape exclusion',
-        component: CloseExclusions
+        category: 'Scrollbar',
+        component: RecipientsCalc,
     },
 ];
 
@@ -437,7 +447,8 @@ const examples = [
     ...focusLockExamples,
     ...variants,
     ...cmdsModalExamples,
-    ...godModeExamples
+    ...godModeExamples,
+    ...interactiveExamples,
 ]
 
 export {examples};

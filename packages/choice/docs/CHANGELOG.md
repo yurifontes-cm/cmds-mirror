@@ -1,3 +1,7 @@
+#### 2.5.1 (31 Aug 2020)
+* Fix: Correctly apply `hideLabel` to panel appearances.
+* Fix: Move dependencies with CSS into peer dependencies.
+
 #### 2.5.0 (8 Jul 2020)
 - Add: CSS custom properties
 

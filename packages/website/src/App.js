@@ -11,8 +11,8 @@ import './fonts/Graphik-Bold.ttf';
 import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 
 import '@cmds/css-global/dist/cmds.css';
-import '@cmds/icon/dist/component.css';
 import '@cmds/button/dist/component.css';
+import '@cmds/icon/dist/component.css';
 import '@cmds/spinner/dist/component.css';
 import '@cmds/lozenge/dist/component.css';
 import '@cmds/spacing/dist/component.css';
@@ -38,7 +38,7 @@ import '@cmds/edit-inline/dist/component.css';
 import '@cmds/form-label/dist/component.css';
 import '@cmds/close-button/dist/component.css';
 import '@cmds/inline-dialog/dist/component.css';
-import '@cmds/overflow-menu/dist/component.css';
+
 import '@cmds/progress/dist/component.css';
 import '@cmds/select/dist/component.css';
 import '@cmds/skeleton-loader/dist/component.css';
@@ -52,6 +52,8 @@ import '@cmds/statistic/dist/component.css';
 import '@cmds/steps/dist/component.css';
 import '@cmds/modal/dist/component.css';
 import '@cmds/typeahead/dist/component.css';
+import '@cmds/overflow-menu/dist/component.css';
+import '@cmds/tag/dist/component.css';
 
 import './App.css';
 
@@ -66,13 +68,15 @@ import {Stage} from './components/Stage';
 import {
     ComponentStatus,
     GetStarted,
+    AddingToTheLibrary,
     Browse,
     SetupFrontend,
     LocalProxy,
     CreateMonolithApp,
     HooksInPractice,
 } from './pages/Overview';
-import {Color, Typography, CSSLibrary, Layout, Variables} from './pages/Foundation';
+
+import {Color, Typography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
 
 import {
     VoiceAndTone,
@@ -115,6 +119,7 @@ function Transitions() {
                     {/* Overview */}
                     <Route exact={true} path="/overview/status" render={() => <ComponentStatus />} />
                     <Route exact={true} path="/overview/browse" render={() => <Browse />} />
+                    <Route exact={true} path="/overview/adding-to-the-library" render={() => <AddingToTheLibrary />} />
 
                     <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
                     <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} />
@@ -127,7 +132,8 @@ function Transitions() {
                     <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
                     <Route exact={true} path="/foundation/layout" render={() => <Layout />} />
                     <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
-                    <Route exact={true} path="/foundation/css-library" render={() => <CSSLibrary />} />
+                    <Route exact={true} path="/foundation/css-library" render={(routeProps) => <CSSLibrary />} />
+                    <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
 
                     {/* Writing */}
                     <Route exact={true} path="/writing/voice-and-tone" render={() => <VoiceAndTone />} />
@@ -151,8 +157,7 @@ function Transitions() {
                     <Route exact={true} path="/writing/validation" render={() => <Validation />} />
                     <Route exact={true} path="/writing/word-list" render={() => <WordList />} />
                     <Route exact={true} path="/writing/avoid-list" render={() => <AvoidList />} />
-                    <Route exact={true} path='/debug-typography' render={() => <DebugTypography />}
-        />
+                    <Route exact={true} path="/debug-typography" render={() => <DebugTypography />} />
 
                     {navigationData
                         .filter((el) => {

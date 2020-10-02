@@ -27,7 +27,6 @@ interface DialogProps {
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
     onClose: () => void;
-    onCloseExclusions?: string[];
     onOpen: () => void;
     width?: string;
     qaOverride?: string;
@@ -97,10 +96,6 @@ class Dialog extends PureComponent<DialogProps> {
          */
         onClose: PropTypes.func.isRequired,
         /**
-         * Any HTML elements specified here will not trigger the `onClose` function on keyboard Escape when they are in focus or active.
-         */
-        onCloseExclusions: PropTypes.arrayOf(PropTypes.string),
-        /**
          * A function that is triggered when the Dialog is open.
          */
         onOpen: PropTypes.func,
@@ -152,35 +147,25 @@ class Dialog extends PureComponent<DialogProps> {
     }
 
     escDialog = (event: KeyboardEvent) => {
-        const {onClose, onCloseExclusions} = this.props;
+        const {onClose} = this.props;
 
         event.stopPropagation();
 
-        if (onCloseExclusions) {
-            const isCurrentElementExcluded = onCloseExclusions.some((item) => {
-                const currentElement = document.activeElement && document.activeElement.tagName.toLowerCase();
+        if (event.key === 'Esc' || event.key === 'Escape') {
 
-                return item.toLowerCase() === currentElement;
-            });
+            const {activeElement} = document;
 
-            if (isCurrentElementExcluded) {
+            // prevent escape firing it is focused on an overflow menu
+            if (activeElement?.classList.contains('js-overflow-menu-trigger')) {
                 return;
             }
-        }
 
-        if (!this.props.hasCloseButton) {
-            return;
-        }
-
-        if (event.key === 'Esc' || event.key === 'Escape') {
+            // prevent escape firing if we're in an inline dialog
+            if (activeElement?.id.includes('cmds-inline-dialog-trigger-button')) {
+                return;
+            }
             onClose();
         }
-    };
-
-    handleClickOutside = (event: MouseEvent) => {
-        const {onClose} = this.props;
-
-        onClose();
     };
 
     render() {
@@ -243,13 +228,16 @@ class Dialog extends PureComponent<DialogProps> {
                             {...props}
                             aria-label={ariaLabel}
                             aria-modal="true"
+                            id={`dialog-wrapper-${id}`}
                             className="cmds-dialog__inner-wrapper"
                             role="dialog"
                             style={dialogStyle}
                         >
                             <ReactClickOutside
                                 id={`dialog-${id}`}
-                                callback={isDismissibleOutside ? onClose : () => {}}
+                                excludeIds={[`dialog-wrapper-${id}`]}
+                                callback={isDismissibleOutside ? onClose : () => {
+                                }}
                             >
                                 <div className="cmds-dialog__inner">
                                     {headingSlot && (
@@ -271,7 +259,7 @@ class Dialog extends PureComponent<DialogProps> {
                                                         <Button
                                                             {...actionProps}
                                                             appearance={buttonAppearance}
-                                                            id={index === 0 ? `dialog-button` : `dialog-button-${id}-${index}`}
+                                                            id={`dialog-button-${id}-${index}`}
                                                             key={index}
                                                             onClick={onClick}>
                                                             {text}

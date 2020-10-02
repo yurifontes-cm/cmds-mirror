@@ -1,3 +1,34 @@
+#### 12.0.0 (23 Sep 2020)
+* Change: Deprecate support for IE11. In IE11, expect that checkboxes in selectable rows are functional, but always visible, and may not be visually aligned.
+* Change: Deprecate `compact` density, as `x-compact` should be used in its place.
+* Change: Update all checkboxes in selectable table rows to match the checkboxes used in `x-compact` density.
+* Change: Reduce left spacing of first cell of `data-table` appearance from 24px to 16px.
+* Fix: Update border color of sticky table header to match border color of table row.
+
+#### 11.0.3 (22 Sep 2020)
+* Fix: Increase area of checkbox input for selectable table row in `x-compact` density.
+
+#### 11.0.2 (22 Sep 2020)
+* Fix: Types on Tr now no longer join with React HTML Props Tr, but instead expose key directly.
+
+#### 11.0.1 (17 Sep 2020)
+* Fix: Update border color of table row (missing from previous publish).
+
+#### 11.0.0 (16 Sep 2020)
+* Change: Update border color of table row.
+* Add: `isHighlighted` prop for highlighting a table row when it is in a transitioning state.
+
+#### 10.2.5 (11 Sep 2020)
+* Fix: Add padding to left of first Th in `data-table` appearance.
+* Fix: Reduce specificity of default left padding between cells.
+* Fix: Remove padding between Th (except for first child) when Table `cellSpacing="none"`.
+
+#### 10.2.4 (9 Sep 2020)
+* Fix: Apply left spacing to first cell of `data-table` appearance when rows are not selectable.
+
+#### 10.2.3 (13 Aug 2020)
+* Fix: Issue were you couldn't put a `key` on the `Tr` component. The `Tr` component now accepts anything the Tr Element accepts.
+
 #### 10.2.2 (28 Jul 2020)
 * Fix: Overflow menu bumping the row height when `isMenuVisible` is set to true and the row doesn't have much content.
 

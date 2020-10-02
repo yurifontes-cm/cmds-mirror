@@ -169,8 +169,8 @@ const CreateMonolithApp = () => {
                 <WalkthroughNavigation
                     fromTitle="Set up local proxy"
                     from="/overview/local-proxy"
-                    toTitle="Get started"
-                    to="/overview/getstarted"
+                    toTitle="Hooks in practice"
+                    to="/overview/hooks-in-practice"
                 />
             </div>
         </div>

@@ -17,7 +17,7 @@ const IconDocument = ({routeProps}: any) => {
                 previewSlot={<IconPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>For visual indicators, the icon is the preferred method.</p>
+                        <p>Icons are used as a visual aid to differentiate actions and labels.</p>
                     </Guideline>
                 }
                 exampleSlot={<IconExamples />}

@@ -8,6 +8,7 @@ interface ColorSwatch {
     description: string;
     size?: 'normal' | 'large';
     color?: string;
+    style?: any;
 }
 const ColorSwatch = ({
     id,
@@ -15,6 +16,7 @@ const ColorSwatch = ({
     description,
     size = 'normal',
     color = 'rgba(0, 0, 0, 0.9)',
+    style = {},
 }: ColorSwatch) => {
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
         const {currentTarget} = event;
@@ -33,7 +35,7 @@ const ColorSwatch = ({
                     <button
                         onClick={copyCode}
                         className={`cmds-docs-color-swatch cmds-docs-color-swatch--${size}`}
-                        style={{backgroundColor}}>
+                        style={{backgroundColor, ...style}}>
                         <span className="cmds-docs-color-swatch__name">
                             <code style={{color}}>{backgroundColor}</code>
                         </span>

@@ -110,8 +110,8 @@ const ToggleExamples = () => {
                                 id="example-toggle"
                                 name="email-notifications"
                                 label="Email notifications for updates"
-                                onChange={() => {
-                                    console.log('Toggle clicked');
+                                onChange={(event) => {
+                                    console.log('Toggle clicked', event.currentTarget.checked);
                                 }}
                             />
                         }
@@ -134,7 +134,15 @@ const ToggleExamples = () => {
                 alwaysRenderProps={`\n\tid="example-toggle"
     name="email-notifications"
     label="Email notifications for updates"
-    onChange={() => {console.log('Toggle clicked')}}`}
+    onChange={(event) => {
+        console.log('Toggle clicked', event.currentTarget.checked);
+    }}
+    onClick={(event) => {
+        // optionally you can use the onClick if you need to block the toggle
+        // when using this with a fetch call and event.preventDefault();
+        // there is an example of this in the Journeys 'on' switch
+    }}
+    `}
             />
         </div>
     );

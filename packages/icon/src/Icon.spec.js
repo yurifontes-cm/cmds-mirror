@@ -3,21 +3,31 @@ import {
     AddIcon,
     ArrowDownIcon,
     ArrowRightIcon,
+    BackIcon,
     CaretIcon,
     CautionIcon,
     CheckIcon,
     CloseCircleIcon,
+    CloseDropdownIcon,
     CloseIcon,
+    CopyIcon,
+    DeleteIcon,
     DownloadIcon,
+    EditIcon,
+    ExternalLinkIcon,
+    HideIcon,
     HorizontalArrowIcon,
     Icon,
     InfoIcon,
+    OpenDropdownIcon,
     OverflowIcon,
+    PreviewIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
     StarIcon,
     StepsIcon,
+    TagIcon,
     TickIcon,
 } from './index';
 
@@ -38,6 +48,12 @@ describe('Icon', () => {
 
     it('should render ArrowRightIcon', () => {
         const {container} = render(<ArrowRightIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render BackIcon', () => {
+        const {container} = render(<BackIcon color="red" size="16" />);
 
         expect(container).toMatchSnapshot();
     });
@@ -66,14 +82,50 @@ describe('Icon', () => {
         expect(container).toMatchSnapshot();
     });
 
+    it('should render CloseDropdownIcon', () => {
+        const {container} = render(<CloseDropdownIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
     it('should render CloseIcon', () => {
         const {container} = render(<CloseIcon color="red" size="16" />);
 
         expect(container).toMatchSnapshot();
     });
 
+    it('should render CopyIcon', () => {
+        const {container} = render(<CopyIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render DeleteIcon', () => {
+        const {container} = render(<DeleteIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
     it('should render DownloadIcon', () => {
         const {container} = render(<DownloadIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render EditIcon', () => {
+        const {container} = render(<EditIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render ExternalLinkIcon', () => {
+        const {container} = render(<ExternalLinkIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render HideIcon', () => {
+        const {container} = render(<HideIcon color="red" size="16" />);
 
         expect(container).toMatchSnapshot();
     });
@@ -90,8 +142,20 @@ describe('Icon', () => {
         expect(container).toMatchSnapshot();
     });
 
+    it('should render OpenDropdownIcon', () => {
+        const {container} = render(<OpenDropdownIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
     it('should render OverflowIcon', () => {
         const {container} = render(<OverflowIcon size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render PreviewIcon', () => {
+        const {container} = render(<PreviewIcon color="red" size="16" />);
 
         expect(container).toMatchSnapshot();
     });
@@ -122,6 +186,12 @@ describe('Icon', () => {
 
     it('should render StepsIcon', () => {
         const {container} = render(<StepsIcon step={2} />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render TagIcon', () => {
+        const {container} = render(<TagIcon color="red" size="16" />);
 
         expect(container).toMatchSnapshot();
     });

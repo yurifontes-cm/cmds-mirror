@@ -4,6 +4,7 @@ export const spacing = [
                id: '$cmds-g-spacing-2x-small',
                value: '4px',
                type: 'spacing',
+               hidden: true,
                keywords: ['spacing', 'space', 'padding', 'legacy'],
            },
            {
@@ -18,6 +19,7 @@ export const spacing = [
                id: '$cmds-g-spacing-x-small',
                value: '8px',
                type: 'spacing',
+               hidden: true,
                keywords: ['spacing', 'space', 'padding', 'legacy', '0.5rem'],
            },
            {
@@ -25,6 +27,7 @@ export const spacing = [
                id: '$cmds-g-spacing-small',
                value: '12px',
                type: 'spacing',
+               hidden: true,
                keywords: ['spacing', 'space', 'padding', 'legacy', '1.333rem'],
            },
            {
@@ -39,6 +42,7 @@ export const spacing = [
                id: '$cmds-g-spacing',
                value: '16px',
                type: 'spacing',
+               hidden: true,
                keywords: ['spacing', 'space', 'padding', 'legacy', '1rem'],
            },
            {
@@ -53,6 +57,7 @@ export const spacing = [
                id: '$cmds-g-spacing-x-large',
                value: '32px',
                type: 'spacing',
+               hidden: true,
                keywords: ['spacing', 'space', 'padding', 'legacy', '2rem'],
            },
            {
@@ -67,6 +72,7 @@ export const spacing = [
                id: '$cmds-g-spacing-2x-large',
                value: '40px',
                type: 'spacing',
+               hidden: true,
                keywords: ['spacing', 'space', 'padding', 'legacy', '2.5rem'],
            },
            {
@@ -74,6 +80,7 @@ export const spacing = [
                id: '$cmds-g-spacing-3x-large',
                value: '48px',
                type: 'spacing',
+               hidden: true,
                keywords: ['spacing', 'space', 'padding', '3rem', 'legacy', '3rem'],
            },
            {
@@ -88,6 +95,7 @@ export const spacing = [
                id: '$cmds-g-spacing-4x-large',
                value: '56px',
                type: 'spacing',
+               hidden: true,
                keywords: ['spacing', 'space', 'padding', 'legacy', '3.5rem'],
            },
            {
@@ -102,6 +110,7 @@ export const spacing = [
                id: '$cmds-g-spacing-5x-large',
                value: '72px',
                type: 'spacing',
+               hidden: true,
                keywords: ['spacing', 'space', 'padding', 'legacy', '4.5rem'],
            },
            {
@@ -115,6 +124,7 @@ export const spacing = [
                aliasIds: [],
                id: '$cmds-g-spacing-6x-large',
                value: '96px',
+               hidden: true,
                type: 'spacing',
                keywords: ['spacing', 'space', 'padding', '6rem', 'legacy'],
            },

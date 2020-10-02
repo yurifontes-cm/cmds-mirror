@@ -1,5 +1,6 @@
 import React, {useRef} from 'react';
 import {Tr, Th, Td} from '../../../components/Table';
+import {CopyButton} from '../../../components/CopyButton';
 import copy from 'clipboard-copy';
 import {DisplayVariable} from './DisplayVariable';
 
@@ -26,9 +27,7 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
         <Tr>
             <Th scope="row">
                 <div>
-                    <button className="cmds-docs-variables-table-button" onClick={copyCode}>
-                        <code>{variableId}</code>
-                    </button>
+                    <CopyButton><code>{variableId}</code></CopyButton>
                     <br />
                     {type === 'global-token' && (
                         <div className="cmds-docs-variables-table-description">{description}</div>
@@ -51,12 +50,12 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
                                 <div>
                                     <div className="cmds-docs-variables-table-swatch" style={{backgroundColor: value}}></div>
                                 </div>
-                                <div><button className="cmds-docs-variables-table-button" onClick={copyCode}>{value}</button></div>
+                                <CopyButton>{value}</CopyButton>
                             </div>
                         </Td>
                     ) : (
                         <Td verticalAlign="middle">
-                            <div><button className="cmds-docs-variables-table-button" onClick={copyCode}>{value}</button></div>
+                            <CopyButton>{value}</CopyButton>
                         </Td>
                     )}
                 </React.Fragment>

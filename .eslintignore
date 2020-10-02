@@ -13,10 +13,8 @@ proxyrep.sample.config.js
 packages/**/docs/
 packages/**/node_modules/
 packages/**/dist/
-packages/**/stories/
 packages/**/src/**/*.spec.js
 packages/website/**/*
-packages/datepicker/**/*
 coverage
 packages/**/preview/
 proxyrep.config.js

@@ -14,7 +14,7 @@ type Position =
     | 'top-right';
 
 interface ToolTipVisibilityStyle {
-    cssControlled: boolean;
+    isCssControlled: boolean;
     isActive?: boolean;
     offset?: number;
     offsetArrow?: number;
@@ -30,7 +30,7 @@ interface DirectionDictionary {
     [key: string]: object;
 }
 
-const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, position}: ToolTipVisibilityStyle) => {
+const generateTooltipVisibilityStyle = ({isCssControlled, isActive, offset, position}: ToolTipVisibilityStyle) => {
     const getPositionDirection = () => {
         if (!offset) {
             return {};
@@ -52,9 +52,10 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
         if (isActive) {
             return {
                 display: 'block',
+                opacity: 1,
             }
         }
-        if (!isActive && !cssControlled) {
+        if (!isActive && !isCssControlled) {
             return {
                 display: 'none',
             }
@@ -90,14 +91,6 @@ const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
 
 interface Props {
     /**
-     * Contents of the component. Should include the tooltip trigger as the first element and the tooltip bubble content as the second element. Alternatively, use `tooltipTriggerSlot` and `tooltipSlot`.
-     */
-    children?: React.ReactNode | React.ReactNode[];
-    /**
-     * Determines if the tooltip is controlled by CSS on hover.
-     */
-    cssControlled: boolean;
-    /**
      * A unique identifier for the component. It is recommended to suffix the `id` with `-tip`.
      */
     id: string;
@@ -105,6 +98,10 @@ interface Props {
      * Signals if the tooltip is active and always visible.
      */
     isActive?: boolean;
+    /**
+     * Determines if the tooltip is controlled by CSS on hover.
+     */
+    isCssControlled: boolean;
     /**
      * Signals if the tooltip is inline, i.e. within a paragraph of text.
      */
@@ -133,18 +130,23 @@ interface Props {
     /**
      * Main content for the tooltip. Must be used with `tooltipTriggerSlot`.
      */
-    tooltipSlot?: React.ReactNode | React.ReactNode[];
+    tooltipSlot: React.ReactNode | React.ReactNode[];
     /**
      * Trigger for the tooltip. Must be used with `tooltipSlot`.
      */
-    tooltipTriggerSlot?: React.ReactNode | React.ReactNode[];
+    tooltipTriggerSlot: React.ReactNode | React.ReactNode[];
+    /**
+     * Specifies the type of Tooltip.
+     */
+    type: 'tooltip' | 'infotip';
 }
 
 class Tooltip extends PureComponent<Props> {
     static defaultProps = {
-        cssControlled: true,
+        isCssControlled: true,
         isInline: true,
         position: 'bottom-center',
+        type: 'tooltip',
     };
 
     convertPxToRem = (pxVal: number): string => {
@@ -153,24 +155,23 @@ class Tooltip extends PureComponent<Props> {
 
     render() {
         const {
-            children,
-            cssControlled,
+            isCssControlled,
             id,
             isActive,
             isInline,
             offset,
             offsetArrow,
             position,
+            type,
             width,
             qaOverride,
             tooltipSlot,
-            tooltipTriggerSlot
+            tooltipTriggerSlot,
         } = this.props;
-
-        const childrenArray = React.Children.toArray(this.props.children);
 
         const classList = classNames({
             'cmds-tooltip': true,
+            [`cmds-tooltip--${type}`]: type,
             [`cmds-tooltip--${position}`]: position,
             'cmds-tooltip--block': !isInline,
             [`qa-tooltip-${id}`]: id && !qaOverride,
@@ -186,7 +187,7 @@ class Tooltip extends PureComponent<Props> {
         const Tag = isInline ? 'span' : 'div';
 
         const toolTipStyle = generateTooltipVisibilityStyle({
-            cssControlled,
+            isCssControlled,
             isActive,
             offset,
             offsetArrow,
@@ -200,7 +201,7 @@ class Tooltip extends PureComponent<Props> {
                 <Tag
                     aria-describedby={id}
                     className="cmds-tooltip__trigger"
-                    tabIndex={cssControlled && !isActive ? 0 : undefined}>
+                    tabIndex={isCssControlled && !isActive ? 0 : undefined}>
                     {trigger}
                 </Tag>
             );
@@ -228,28 +229,7 @@ class Tooltip extends PureComponent<Props> {
             </div>
         )
 
-        const displayTooltip = (
-            <div className={classList}>
-                {React.Children.map(children, (child, i) => {
-                    if (i === 0) {
-                        return displayTooltipTrigger(child);
-                    }
-                    if (i === childrenArray.length - 1) {
-                        return displayTooltipBubble(child);
-                    }
-                    return child;
-                })}
-            </div>
-        )
-
-        // Display a warning message that `children` will be deprecated
-        if (children) {
-            console.warn(
-                'CMDS Warning: The `children` property is being replaced with `tooltipSlot` and `tooltipTriggerSlot`. Please use these instead.'
-            );
-        }
-
-        return (tooltipSlot && tooltipTriggerSlot ? displayTooltipSlot : displayTooltip);
+        return displayTooltipSlot;
     }
 }
 

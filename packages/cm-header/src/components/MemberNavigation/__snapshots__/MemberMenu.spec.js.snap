@@ -104,7 +104,7 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
               href="/integrations/"
               tabindex="0"
             >
-              App store
+              Integrations
             </a>
           </li>
           <li

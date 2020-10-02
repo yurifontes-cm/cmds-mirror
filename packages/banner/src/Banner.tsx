@@ -18,7 +18,7 @@ export interface Props {
 }
 
 interface AppearanceDictionary {
-    [key: string]: string;
+    [key: string]: React.ReactNode;
 }
 
 /**
@@ -89,7 +89,7 @@ class Banner extends PureComponent<Props, {}> {
             caution: CautionIcon,
         };
 
-        const AppearanceIcon = iconAppearanceTypes[appearance] || InfoIcon;
+        const AppearanceIcon = iconAppearanceTypes[appearance] as any || InfoIcon;
 
         return (
             <div className={classList} role="alert">

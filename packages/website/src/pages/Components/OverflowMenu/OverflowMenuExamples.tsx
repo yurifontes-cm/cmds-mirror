@@ -54,10 +54,6 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Menu remains open',
-                id: 'isActive',
-            },
-            {
                 name: 'Divider after a menu item',
                 id: 'hasDivider',
                 disableRule: (exampleState: any) => {
@@ -88,7 +84,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const OverflowMenuExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         position: 'bottom-left',
-        isActive: true,
+        isActive: false,
     });
 
     useEffect(() => {
@@ -109,6 +105,7 @@ const OverflowMenuExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -192,7 +189,7 @@ const OverflowMenuExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['isLinkNewWindow', 'hasDivider']}
+                hiddenProps={['isLinkNewWindow', 'hasDivider', 'isActive']}
                 name="OverflowMenu"
                 exampleState={exampleState}
                 controls={controls}

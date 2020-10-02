@@ -53,11 +53,21 @@
     box-shadow: 0 1px 0 0 mediumvioletred;
 }
 
+.cmds-docs-properties-description ul {
+    margin-top: var(--cmds-docs-spacing-4);
+}
+
+.cmds-docs-properties-description > * + * {
+    margin-top: var(--cmds-docs-spacing-16);
+}
+
+.cmds-docs-properties-description li,
 .cmds-docs-properties-list__item {
     padding-left: var(--cmds-docs-spacing-12);
     position: relative;
 }
 
+.cmds-docs-properties-description li::before,
 .cmds-docs-properties-list__item::before {
     content: '•';
     font-size: var(--cmds-docs-dimensions-list-item-style-size);
@@ -67,7 +77,9 @@
 }
 
 * + .cmds-docs-properties-list,
-.cmds-docs-properties-list + * {
+.cmds-docs-properties-list + *,
+* + .cmds-docs-properties-description ul,
+.cmds-docs-properties-description ul + * {
     margin-top: var(--cmds-docs-spacing-4);
 }
 
@@ -82,7 +94,7 @@
  * CMDS Override
  */
 
-.cmds-docs-component-categories .cmds-tabs__input:focus + .cmds-tabs__label {
+.cmds-docs-component-categories > .cmds-tabs > .cmds-tabs__tab-list .cmds-tabs__input:focus + .cmds-tabs__label {
     box-shadow: none !important;
     user-select: none;
 }

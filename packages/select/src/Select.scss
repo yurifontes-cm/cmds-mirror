@@ -64,11 +64,16 @@
 
 .cmds-select__icon {
     color: $cmds-select-caret-color;
+    display: block;
     pointer-events: none;
     position: absolute;
     right: rem($cmds-select-caret-spacing-right);
     top: 50%;
     transform: translateY(-50%);
+}
+
+.cmds-select__icon svg {
+    display: block;
 }
 
 .cmds-select.is-disabled .cmds-select__icon {

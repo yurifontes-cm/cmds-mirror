@@ -32,6 +32,8 @@ interface DatepickerProps {
     validateErrorMessage: string;
     /** Callback function to receive the date selected. */
     onDateChange: (dateObj: CallbackTypes) => void;
+    /** Add optional keyboard functionality */
+    onKeyChange?: (event: React.KeyboardEvent) => void;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -89,6 +91,7 @@ const Datepicker = ({
     disableDates,
     isClearable,
     onDateChange,
+    onKeyChange = () => {},
     qaOverride,
 }: DatepickerProps) => {
     const date = {
@@ -564,10 +567,12 @@ const Datepicker = ({
 
     return (
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
-            <div className={datepickerClassNames}>
+            <div
+                className={datepickerClassNames} onKeyDown={(event) => {
+                onKeyChange(event);
+            }}>
                 <div className="cmds-datepicker__input-wrapper">
                     <DateInput
-                        onDateChange={onDateChange}
                         onChangeDate={onChangeDate}
                         onFocus={handleInputFocus}
                         onBlur={handleInputBlur}

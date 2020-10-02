@@ -1,3 +1,22 @@
+#### 2.1.1 (15 Sep 2020)
+* Remove: the in-built exclusion for inputs while we investigate why it wasn't working as expected.
+
+#### 2.1.0 (11 Sep 2020)
+* Add: in-built exclusions to escape key interaction in the modal to reduce the need for writing the same code over and over. If an overflow-menu or an inline-dialog is focused we prevent escape key triggering. If a CMDS Input is focused and it has text in it, we prevent the escape key triggering. This is to prevent scenarios where we have search fields inside of Dialogs that need to be cleared by escape key and scenarios where we have menus or inline-dialogs inside of a dialog that need the escape key to stay local to those elements.
+
+#### 2.0.0 (11 Sep 2020)
+* Change: `hasCloseButton: false` now no longer prevents the escape key from triggering the `onClose` function, as newer Dialogs now don't have close buttons.
+* Change: The id's on Button actions has changed as this was carried over from our older Modal components, the pattern is now always `dialog-button-${id}-${index}`
+
+#### 1.0.1 (26 Aug 2020)
+* Fix: issue where click outside triggered inside.
+
+#### 1.0.0 (19 Aug 2020)
+* 🚀 First stable release.
+
+#### 0.2.4 (13 Aug 2020)
+* Remove: onCloseExclusions, recommendation is to manage this behaviour via the onClose function.
+
 #### 0.2.3 (7 Aug 2020)
 * Fix: Linting errors.
 
@@ -8,7 +27,7 @@
 * Fix: onCloseExclusions are lower cased so that even if they're passed in as a non lower cased string, it will compare with a lower cased version of `document.activeElement.tagName` as expected.
 
 #### 0.1.0 (8 Jul 2020)
-* Add: CSS Custom properties
+* Add: CSS Custom properties.
 
 #### 0.0.4 (3 Jul 2020)
 * Fix: Update package.json component category.
@@ -21,4 +40,4 @@
 * Fix: Make `footerSlot` optional.
 
 #### 0.0.1 (3 Jul 2020)
-* 🧪 Experimental release
+* 🧪 Experimental release.

@@ -18,6 +18,7 @@ import {LayoutCenterColumn} from './LayoutCenterColumn';
 import {ActionButton} from './ActionButton';
 import {ActionButtonLayout} from './ActionButtonLayout';
 import {EyeIcon, EyeOffIcon} from '../../../components/Icon';
+import {HeadingWithLink} from '../../../components/HeadingLink';
 import {LayoutCards} from './LayoutCards';
 
 const Layout = () => {
@@ -42,7 +43,7 @@ const Layout = () => {
 
             <Spacing top="medium" bottom="medium">
                 <Spacing below="small">
-                    <h2 className="cmds-docs-heading-size-large">Sidebar layout</h2>
+                    <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Sidebar layout</h2>} id="sidebar-layout" />
                 </Spacing>
                 <Spacing between="small">
                     <p style={{maxWidth: '736px'}}>
@@ -162,7 +163,7 @@ const Layout = () => {
 
             <Spacing top="large" bottom="medium">
                 <Spacing below="small">
-                    <h2 className="cmds-docs-heading-size-large">Focus task layout</h2>
+                    <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Focus task layout</h2>} id="focus-task-layout" />
                 </Spacing>
                 <Spacing between="small">
                     <p style={{maxWidth: '736px'}}>
@@ -266,7 +267,7 @@ const Layout = () => {
 
             <Spacing top="large" bottom="large">
                 <Spacing below="small">
-                    <h2 className="cmds-docs-heading-size-large">Tube layout</h2>
+                    <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Tube layout</h2>} id="tube-layout" />
                 </Spacing>
                 <Spacing between="small">
                     <p style={{maxWidth: '736px'}}>
@@ -339,7 +340,7 @@ const Layout = () => {
 
             <Spacing top="large" bottom="large">
                 <Spacing below="small">
-                    <h2 className="cmds-docs-heading-size-large">Card layout</h2>
+                    <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Card layout</h2>} id="card-layout" />
                 </Spacing>
                 <Spacing between="small">
                     <p style={{maxWidth: '736px'}}>

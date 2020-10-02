@@ -1,3 +1,9 @@
+#### 5.0.0 (24 Sep 2020)
+* Change: Tabs spacing horizontal adjusted per design change. It now has 16px on either side.
+* Fix: `user-select: none` to prevent accidental dragging on text.
+* Fix: Missing key in generated items provided some annoying console log noise.
+
+
 #### 4.3.0 (3 Aug 2020)
 * Add: `topSpacing` property for Tab, which allows the default top spacing to be removed.
 

@@ -2,7 +2,9 @@ import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Typeahead} from '@cmds/typeahead';
 import {Button} from '@cmds/button';
+import {components} from 'react-select';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {Choice} from '@cmds/choice';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -33,6 +35,14 @@ const controls = [
                 name: 'Custom filter',
                 id: 'custom-filter',
             },
+            {
+                name: 'Customized MenuList',
+                id: 'custom-menulist',
+            },
+            {
+                name: 'Customized Options',
+                id: 'custom-options',
+            }
         ],
     },
     {
@@ -65,8 +75,8 @@ const controls = [
             },
 
             {
-                name: 'Hide no options',
-                id: 'hideNoOptions',
+                name: 'Show “No options” text',
+                id: 'isNoOptionsTextVisible',
             },
             {
                 name: 'Error state',
@@ -84,13 +94,6 @@ const controls = [
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
 const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'hasLabel',
-        value: false,
-        override: {
-            hideLabel: true,
-        },
-    },
 ];
 
 /**
@@ -127,6 +130,27 @@ const customFilterLocation = (candidate: any, input: any) => {
     return true;
 };
 
+
+    const CustomOption = (props) => {
+        return (<components.Option className="cmds-typeahead__choice-option" {...props}>
+            <Choice
+                name="names" onChange={() => {
+                console.log('clicked!');
+            }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
+        </components.Option>);
+    };
+
+    const CustomMenuList = (props) => {
+        return (
+            <div>
+                <Button
+                    id="groupbutton" onClick={() => {
+                    console.log('you clicked the button');
+                }}>Click me</Button>
+                    <components.MenuList className="wat" {...props} />
+                </div>)
+    }
+
 const TypeaheadExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         variant: 'default',
@@ -135,7 +159,7 @@ const TypeaheadExamples = () => {
         hasLabel: true,
         isDisabled: false,
         isInvalid: false,
-        hideNoOptions: false,
+        isNoOptionsTextVisible: true,
     });
 
     useEffect(() => {
@@ -189,9 +213,6 @@ const TypeaheadExamples = () => {
     const connectRightOption: {[key: string]: any} = {
         button: <Button id="click">Click me</Button>,
     };
-    const renderConnectRight =
-        exampleState.connectRight !== 'none' ? `\n\tconnectRight={${connectRightType[exampleState.connectRight]}}` : '';
-
     const renderedOptionsByVariant: {[key: string]: any} = {
         group: [
             {
@@ -220,19 +241,16 @@ const TypeaheadExamples = () => {
         ],
     };
 
-    const renderCustomFilter =
-        exampleState.variant === 'custom-filter'
-            ? `
-    filterOption={(candidate, input) => {
-        if (input) {
-            return candidate.value.includes(input) || associatedWords[input] === candidate.value;
-        }
-
-        return true;
-    }}`
-            : '';
-
     const renderedOptions = renderedOptionsByVariant[exampleState.variant] || renderedOptionsByVariant.default;
+
+    const componentList =  {
+        'custom-menulist': {MenuList: CustomMenuList},
+        'custom-options': {Option: CustomOption},
+    }
+
+    const components = componentList[exampleState.variant] || undefined;
+
+    console.log('components: ', components);
 
     return (
         <div>
@@ -248,6 +266,7 @@ const TypeaheadExamples = () => {
                                     onChange={(selected) => {
                                         console.log('you selected', selected);
                                     }}
+                                    components={components}
                                     isMulti={exampleState.isMulti}
                                     prefixText={exampleState.variant === 'prefix' ? `@` : undefined}
                                     options={renderedOptions}
@@ -257,7 +276,7 @@ const TypeaheadExamples = () => {
                                     isDisabled={exampleState.isDisabled}
                                     errorMessage="Please select an option"
                                     isInvalid={exampleState.isInvalid}
-                                    hideNoOptions={exampleState.hideNoOptions}
+                                    isNoOptionsTextVisible={exampleState.isNoOptionsTextVisible}
                                 />
                             </div>
                         }
@@ -272,24 +291,73 @@ const TypeaheadExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                wrappingCodePrefix={
-                    exampleState.variant === 'custom-filter'
-                        ? `const associatedWords: {[key: string]: string} = {
-    air: 'hawk',
-    water: 'whale',
-    land: 'wolf',
-};\n\n`
-                        : ''
-                }
-                hiddenProps={['variant', 'connectRight', 'hasLabel', 'hasPlaceholder', 'hasDefaultValue', 'hasError']}
-                alwaysRenderProps={`\n\tlabel="Default typeahead"\n\toptions={${JSON.stringify(
-                    renderedOptions
-                )}}\n\t${renderConnectRight}${renderCustomFilter}`}
                 name="Typeahead"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
+                overrideOutput={
+                `${exampleState.variant === 'custom-filter'
+                        ? `
+const associatedWords: {[key: string]: string} = {
+    air: 'hawk',
+    water: 'whale',
+    land: 'wolf',
+};`
+                        : ''}${exampleState.variant === 'custom-menulist' ? `
+import {components} from 'react-select';
+
+const CustomMenuList = (props) => {
+    return (
+        <div>
+            <Button
+                id="groupbutton" onClick={() => {
+                console.log('you clicked the button');
+            }}>Click me</Button>
+                <components.MenuList className="custom-classname" {...props} />
+        </div>);
+}` : ``}${exampleState.variant === 'custom-options' ? `
+import {components} from 'react-select';
+
+const CustomOption = (props) => {
+    return (<components.Option className="cmds-typeahead__choice-option" {...props}>
+        <Choice
+            name="names" onChange={() => {
+            console.log('clicked!');
+        }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
+    </components.Option>);
+};` : ``}
+
+const MyTypeahead = () => (
+    <Typeahead ${exampleState.isMulti ? `
+        isMulti={true}`  :  ''}${exampleState.variant === 'prefix' ? `
+        prefixText="@"` : ''}${!exampleState.hideLabel ? `
+        hideLabel={true}` : ``}${exampleState.isDisabled ? `
+        isDisabled={true}` : ``}${exampleState.isInvalid ? `
+        isInvalid={true}` : ``}${exampleState.isNoOptionsTextVisible ? `
+        isNoOptionsTextVisible={true}` : ``}${exampleState.connectRight !== 'none' ? `
+        connectRight={${connectRightType[exampleState.connectRight]}}` : ''}${exampleState.variant === 'custom-filter' ? `
+        filterOption={(candidate, input) => {
+            if (input) {
+                return candidate.value.includes(input) || associatedWords[input] === candidate.value;
+            }
+
+            return true;
+        }}` : ``}${exampleState.variant === 'custom-menulist' ? `
+        components={{MenuList: CustomMenuList}}` : ``}${exampleState.variant === 'custom-options' ? `
+        components={{Option: CustomOption}}` : ``}
+        placeholder="Select your name"
+        errorMessage="Please select an option"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        label="Default typeahead"
+        options={${JSON.stringify(
+                        renderedOptions
+                    )}}
+    />);`
+    
+                }
             />
         </div>
     );

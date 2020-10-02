@@ -1,6 +1,6 @@
 {
   "name": "@cmds/datepicker",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -43,7 +43,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.3.0"
+    "@cmds/css-internal": "5.3.2"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",

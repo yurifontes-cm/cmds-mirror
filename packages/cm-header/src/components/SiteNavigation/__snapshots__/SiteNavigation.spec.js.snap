@@ -48,7 +48,7 @@ exports[`Navigation should render direct correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Campaigns"
-          href="/campaigns/"
+          href="/campaigns/123"
           title="Campaigns"
         >
           <span>
@@ -59,7 +59,7 @@ exports[`Navigation should render direct correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Automation"
-          href="/automation/"
+          href="/automation/123"
           title="Automation"
         >
           <span>
@@ -70,7 +70,7 @@ exports[`Navigation should render direct correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Transactional"
-          href="/triggered/campaigns/"
+          href="/triggered/campaigns/123"
           title="Transactional"
         >
           <span>
@@ -81,7 +81,7 @@ exports[`Navigation should render direct correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Lists & subscribers"
-          href="/subscribers/"
+          href="/subscribers/manage/123"
           title="Lists & subscribers"
         >
           <span>
@@ -92,7 +92,7 @@ exports[`Navigation should render direct correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Insights"
-          href="/insights/"
+          href="/insights/123/"
           title="Insights"
         >
           <span>
@@ -102,12 +102,12 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-App store"
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Integrations"
           href="/integrations/"
-          title="App store"
+          title="Integrations"
         >
           <span>
-            App store
+            Integrations
           </span>
         </a>
       </li>
@@ -153,7 +153,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Campaigns"
-          href="/campaigns/"
+          href="/campaigns/123"
           title="Campaigns"
         >
           <span>
@@ -164,7 +164,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Automation"
-          href="/automation/"
+          href="/automation/123"
           title="Automation"
         >
           <span>
@@ -175,7 +175,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Lists & subscribers"
-          href="/subscribers/"
+          href="/subscribers/manage/123"
           title="Lists & subscribers"
         >
           <span>
@@ -186,7 +186,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Insights"
-          href="/insights/"
+          href="/insights/123/"
           title="Insights"
         >
           <span>
@@ -196,12 +196,12 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-App store"
+          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Integrations"
           href="/integrations/"
-          title="App store"
+          title="Integrations"
         >
           <span>
-            App store
+            Integrations
           </span>
         </a>
       </li>

@@ -1,3 +1,14 @@
+#### 5.1.0 (26 Aug 2020)
+* Add: New `type` prop with `tooltip` (default) and `infotip` options.
+
+#### 5.0.1 (19 Aug 2020)
+* Fix: Move Dependencies with CSS into peer dependencies.
+
+#### 5.0.0 (18 Aug 2020)
+* Remove: `children` prop. This is now deprecated. Use `tooltipSlot` and `tooltipTriggerSlot` instead.
+* Change: Make `tooltipSlot` and `tooltipTriggerSlot` required.
+* Change: Rename `cssControlled` to `isCssControlled`.
+
 #### 4.4.0 (11 Aug 2020)
 * Add: `tooltipSlot` and `tooltipTriggerSlot` to supply contents for the tooltip bubble and its trigger, instead of relying on the structure of child elements. The usage of `children` will be deprecated in an upcoming major version.
 

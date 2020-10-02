@@ -1,10 +1,7 @@
 import React, {Component} from 'react';
 import {Card, CardThumbnailIcon} from '../src/index';
-import {StarIcon, CloseIcon, DownloadIcon} from '@cmds/icon';
-import {Tooltip} from '@cmds/tooltip';
 import {CardLayout} from '@cmds/card-layout';
 import './Preview.css';
-import {Spacing} from '@cmds/spacing';
 import {titleContentExamples} from './TitleContentExamples';
 import {favouriteExamples} from './FavouriteExamples';
 import {cardExamples} from './CardExamples';
@@ -155,6 +152,28 @@ const AdditionalSlotsExample = () => {
     </CardLayout>);
 }
 
+const SoloAdditionalSlotsExample = () => {
+    return (<CardLayout>
+        <Card
+            id="first"
+            title="This is a Box in disguise"
+            subtitle="Last edited 21 Oct 2019"
+            customActionSlot={<div style={{display: 'flex', alignItems: 'stretch', height: '32px', marginRight: '8px', paddingLeft: '8px'}}><a href="#">Select</a></div>}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/">
+            Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
+        </Card>
+        <Card
+            id="second"
+            title="Card no supp text"
+            customActionSlot={<div style={{display: 'flex', alignItems: 'stretch', height: '32px', marginRight: '8px'}}><button style={{border: '1px solid #ddd', fontSize: '14px', verticalAlign: 'middle', padding: '2px 8px'}} onClick={() => {console.log('wee')}}>Copy</button></div>}
+            subtitle="Last edited 21 Oct 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fsmallworlddoggie.com%2Fwp-content%2Fuploads%2F2014%2F04%2Fdogs1.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/"
+        />
+    </CardLayout>);
+}
+
 
 const AdditionalSlotsWithFavouriteExample = () => {
     return (<CardLayout>
@@ -213,6 +232,33 @@ const AdditionalSlotsAlwaysVisibleExample = () => {
 }
 
 
+const CustomOverflowPosition = () => {
+    return (<CardLayout>
+        <Card
+            id="first"
+            isCustomActionsAlwaysVisible={true}
+            title="This is a Box in disguise"
+            subtitle="Last edited 21 Oct 2019"
+            defaultMenuPosition="top-left"
+            actions={genericCardActions(1)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/">
+            Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
+        </Card>
+        <Card
+            id="second"
+            isCustomActionsAlwaysVisible={true}
+            title="Card no supp text"
+            defaultMenuPosition="top-right"
+            subtitle="Last edited 21 Oct 2019"
+            actions={genericCardActions(2)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fsmallworlddoggie.com%2Fwp-content%2Fuploads%2F2014%2F04%2Fdogs1.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/"
+        />
+    </CardLayout>);
+}
+
+
 
 const examples = [
     ...cardExamples,
@@ -227,6 +273,11 @@ const examples = [
         component: AdditionalSlotsExample,
     },
     {
+        name: 'No actions',
+        category: 'Custom action slot',
+        component: SoloAdditionalSlotsExample,
+    },
+    {
         name: 'Always visible',
         category: 'Custom action slot',
         component: AdditionalSlotsAlwaysVisibleExample,
@@ -235,6 +286,11 @@ const examples = [
         name: 'With favourite',
         category: 'Custom action slot',
         component: AdditionalSlotsWithFavouriteExample,
+    },
+    {
+        name: 'With custom overflow position',
+        category: 'Card',
+        component: CustomOverflowPosition,
     },
     ...cardStatesExamples,
     ...selectableCardExamples,

@@ -1,3 +1,6 @@
+## 2.6.0 (14 Aug 2020)
+- Add: onKeyChange event to allow for custom actions to happen on keys being pressed while the datepicker is open
+
 ## 2.5.0 (8 Jul 2020)
 - Add: Css custom properties
 

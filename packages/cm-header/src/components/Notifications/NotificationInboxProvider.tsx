@@ -5,7 +5,7 @@ import {
     sendNotificationApiRequest,
     hasNoNotifications,
     fetchNotificationData,
-    NOTIFICATION_API_URL,
+    fetchNotificationsFeature,
 } from '../../CmHeaderUtils';
 import {NotificationInboxActions, NotificationInboxAction} from '../../CmHeader.types';
 
@@ -16,6 +16,7 @@ interface NotificationInboxProps {
 
 interface NotificationInboxState {
     notifications: Notification[];
+    useAccountManagementApiForNotifications: boolean;
 }
 
 type RenderProps = {
@@ -38,6 +39,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
 
         this.state = {
             notifications: [],
+            useAccountManagementApiForNotifications: false,
         };
     }
 
@@ -54,9 +56,19 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
             return;
         }
 
-        fetchNotificationData().then((notifications) => {
-            this.setState({notifications});
-        });
+        const featureCheck = fetchNotificationsFeature()
+            .then((useAccountManagementApi: boolean) => {
+                this.setState({useAccountManagementApiForNotifications: useAccountManagementApi});
+            });
+
+        featureCheck
+            .then(() => {
+                const {useAccountManagementApiForNotifications} = this.state;
+
+                fetchNotificationData(useAccountManagementApiForNotifications).then((notifications) => {
+                    this.setState({notifications});
+                });
+            });
     };
 
     updateNotificationsState = (action: NotificationInboxAction): boolean => {
@@ -83,7 +95,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
 
     // eslint-disable-next-line max-statements
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
-        const {notifications} = this.state;
+        const {notifications, useAccountManagementApiForNotifications} = this.state;
 
         const messageBody: NotificationMessageBody = {
             [action]: true,
@@ -136,7 +148,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
             }
         }
 
-        sendNotificationApiRequest(NOTIFICATION_API_URL, messageBody, action);
+        sendNotificationApiRequest(useAccountManagementApiForNotifications, messageBody, action);
     };
 
     render() {

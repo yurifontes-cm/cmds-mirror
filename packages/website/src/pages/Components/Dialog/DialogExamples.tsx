@@ -9,6 +9,20 @@ import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 
+const DialogForm = ({children, isForm, onClose}) => {
+    return isForm ? (
+        <form
+            onSubmit={(event) => {
+                event.preventDefault();
+                onClose();
+            }}>
+            {children}
+        </form>
+    ) : (
+        <React.Fragment>{children}</React.Fragment>
+    );
+};
+
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
@@ -72,6 +86,10 @@ const controls = [
                 name: 'Dismissible outside',
                 id: 'isDismissibleOutside',
             },
+            {
+                name: 'As a form (enter submits)',
+                id: 'isFormSubmit',
+            },
         ],
     },
 ];
@@ -129,6 +147,7 @@ const DialogExamples = () => {
         hasActions: true,
         hasCloseButton: true,
         footer: 'hasActions',
+        isFormSubmit: false,
     });
 
     useEffect(() => {
@@ -149,6 +168,7 @@ const DialogExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -186,88 +206,102 @@ const DialogExamples = () => {
                                     Open dialog example
                                 </Button>
                                 {isDialogActive && (
-                                    <Dialog
-                                        id="example-dialog"
-                                        ariaLabel="CMDS example Dialog"
-                                        headingSlot={
-                                            <h1 className="cmds-font-size--large">
-                                                Are you sure you want to delete this list?
-                                            </h1>
-                                        }
-                                        contentSlot={
-                                            exampleState.hasDividers ? (
-                                                <Spacing inside="medium" between="medium">
-                                                    <div>
-                                                        You are about to delete{' '}
-                                                        <strong>1a COVID-19 New South Wales</strong> and all of its
-                                                        subscribers. This will not affect the same subscribers in any
-                                                        other lists, even if they use the same email. This action cannot
-                                                        be undone.
-                                                    </div>
-                                                    <div>Are you sure you want to do this?</div>
-                                                    <Choice
-                                                        label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
-                                                        id="remove"
-                                                        name="example-dialog-delete"
-                                                        type="checkbox"
-                                                        onChange={() => {
-                                                            console.log('Choice clicked');
-                                                        }}
-                                                    />
-                                                </Spacing>
-                                            ) : (
-                                                <Spacing inside="medium">
-                                                    The list <strong>1a COVID-19 New South Wales</strong> will be
-                                                    deleted.
-                                                </Spacing>
-                                            )
-                                        }
-                                        width="666px"
+                                    <DialogForm
                                         onClose={() => setDialogActive(false)}
-                                        actionSlot={
-                                            exampleState.footer === 'hasActions'
-                                                ? [
-                                                      {
-                                                          appearance: 'primary',
-                                                          text: 'Delete list',
-                                                          onClick: () => {
-                                                              setDialogActive(false);
+                                        isForm={exampleState.isFormSubmit}>
+                                        <Dialog
+                                            id="example-dialog"
+                                            ariaLabel="CMDS example Dialog"
+                                            headingSlot={
+                                                <h1 className="cmds-font-size--large">
+                                                    Are you sure you want to delete this list?
+                                                </h1>
+                                            }
+                                            contentSlot={
+                                                exampleState.hasDividers ? (
+                                                    <Spacing inside="medium" between="medium">
+                                                        <div>
+                                                            You are about to delete{' '}
+                                                            <strong>1a COVID-19 New South Wales</strong> and all of its
+                                                            subscribers. This will not affect the same subscribers in
+                                                            any other lists, even if they use the same email. This
+                                                            action cannot be undone.
+                                                        </div>
+                                                        <div>Are you sure you want to do this?</div>
+                                                        <Choice
+                                                            label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
+                                                            id="remove"
+                                                            name="example-dialog-delete"
+                                                            type="checkbox"
+                                                            onChange={() => {
+                                                                console.log('Choice clicked');
+                                                            }}
+                                                        />
+                                                    </Spacing>
+                                                ) : (
+                                                    <Spacing inside="medium">
+                                                        The list <strong>1a COVID-19 New South Wales</strong> will be
+                                                        deleted.
+                                                    </Spacing>
+                                                )
+                                            }
+                                            width="666px"
+                                            onClose={() => setDialogActive(false)}
+                                            actionSlot={
+                                                exampleState.footer === 'hasActions'
+                                                    ? [
+                                                          {
+                                                              appearance: 'primary',
+                                                              text: 'Delete list',
+                                                              onClick: () => {
+                                                                  setDialogActive(false);
+                                                              },
                                                           },
-                                                      },
-                                                      {
-                                                          appearance: 'link',
-                                                          text: 'No, cancel',
-                                                          onClick: () => {
-                                                              setDialogActive(false);
+                                                          {
+                                                              appearance: 'link',
+                                                              text: 'No, cancel',
+                                                              onClick: () => {
+                                                                  setDialogActive(false);
+                                                              },
                                                           },
-                                                      },
-                                                  ]
-                                                : undefined
-                                        }
-                                        footerSlot={
-                                            exampleState.footer === 'hasFooterSlot'
-                                                ? (
+                                                      ]
+                                                    : undefined
+                                            }
+                                            footerSlot={
+                                                exampleState.footer === 'hasFooterSlot' ? (
                                                     <Spacing vertical="base" horizontal="medium">
                                                         <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                                             <div className="cmds-g-layout-grouping">
-                                                                <Button onClick={() => {setDialogActive(false)}}>Next</Button>
-                                                                <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                                                                <Button
+                                                                    onClick={() => {
+                                                                        setDialogActive(false);
+                                                                    }}>
+                                                                    Next
+                                                                </Button>
+                                                                <Button
+                                                                    appearance="link-secondary"
+                                                                    onClick={() => {
+                                                                        setDialogActive(false);
+                                                                    }}>
+                                                                    Cancel
+                                                                </Button>
                                                             </div>
-                                                            <div style={{color: '#8e9aad'}}>
-                                                                Step 1 of 2
-                                                            </div>
+                                                            <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
                                                         </div>
                                                     </Spacing>
-                                                ) : undefined
-                                        }
-                                        {...{
-                                            appearance: exampleState.appearance,
-                                            hasCloseButton: exampleState.hasCloseButton,
-                                            hasDividers: exampleState.hasDividers,
-                                            isDismissibleOutside: exampleState.isDismissibleOutside,
-                                            isFullScreenHeight: exampleState.isFullScreenHeight,
-                                        }}
-                                    />
+                                                ) : (
+                                                    undefined
+                                                )
+                                            }
+                                            {...{
+                                                appearance: exampleState.appearance,
+                                                hasCloseButton: exampleState.hasCloseButton,
+                                                hasDividers: exampleState.hasDividers,
+                                                isDismissibleOutside: exampleState.isDismissibleOutside,
+                                                isFullScreenHeight: exampleState.isFullScreenHeight,
+                                            }}
+                                        />
+                                    </DialogForm>
                                 )}
                             </div>
                         }
@@ -286,9 +320,22 @@ const DialogExamples = () => {
                 name="Dialog"
                 exampleState={exampleState}
                 controls={controls}
+                wrappingCodePrefix={
+                    exampleState.isFormSubmit
+                        ? `<form>
+  `
+                        : undefined
+                }
+                wrappingCodeSuffix={
+                    exampleState.isFormSubmit
+                        ? `
+</form>`
+                        : undefined
+                }
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tonClose={() => setDialogActive(false)} // use a hook
+                alwaysRenderProps={`
+    onClose={() => setDialogActive(false)} // use a hook
     headingSlot={<h1 className="cmds-font-size--large">Are you sure you want to delete this list?</h1>}
     contentSlot={
         ${
@@ -327,8 +374,9 @@ const DialogExamples = () => {
         },
     ]}`
             : ''
-    }${exampleState.footer === 'hasFooterSlot' ?
-    `footerSlot={
+    }${
+                    exampleState.footer === 'hasFooterSlot'
+                        ? `footerSlot={
         <Spacing vertical="base" horizontal="medium">
             <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                 <div className="cmds-g-layout-grouping">
@@ -341,7 +389,8 @@ const DialogExamples = () => {
             </div>
         </Spacing>
     }`
-        : ''}`}
+                        : ''
+                }`}
             />
         </div>
     );

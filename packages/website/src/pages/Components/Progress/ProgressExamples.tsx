@@ -48,8 +48,16 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Has text',
-                id: 'hasText',
+                name: 'Has description slot',
+                id: 'hasDescriptionSlot',
+            },
+            {
+                name: 'Has percent slot',
+                id: 'hasPercentSlot',
+            },
+            {
+                name: 'Has action slot',
+                id: 'hasActionSlot',
             },
         ],
     },
@@ -69,7 +77,9 @@ const ProgressExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         color: 'green',
         appearance: 'line',
-        hasText: true,
+        hasDescriptionSlot: true,
+        hasPercentSlot: true,
+        hasActionSlot: true,
     });
 
     useEffect(() => {
@@ -121,13 +131,17 @@ const ProgressExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <Progress
+                                actionSlot={
+                                    exampleState.hasActionSlot && <Button appearance="link-secondary">Cancel</Button>
+                                }
+                                descriptionSlot={exampleState.hasDescriptionSlot && `You have completed 3 of 6 actions`}
+                                percentSlot={exampleState.hasPercentSlot && `3/6`}
                                 percent={50}
                                 {...{
                                     color: exampleState.color,
                                     appearance: exampleState.appearance,
-                                }}>
-                                {exampleState.hasText && `You have completed 3 of 6 actions`}
-                            </Progress>
+                                }}
+                            />
                         }
                     />
                     <ExampleControls
@@ -140,9 +154,9 @@ const ProgressExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['hasText']}
+                hiddenProps={['hasDescriptionSlot']}
                 customChildProps={
-                    exampleState.hasText && `You have completed {completedActions} of {totalActions} actions`
+                    exampleState.hasDescriptionSlot && `You have completed {completedActions} of {totalActions} actions`
                 }
                 name="Progress"
                 exampleState={exampleState}

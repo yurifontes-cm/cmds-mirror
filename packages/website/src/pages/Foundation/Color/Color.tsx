@@ -31,14 +31,6 @@ const colorTokens = (globalTokens as ColourItem[]).filter((token) => {
     return !token.hidden && colorTokenCategories.includes(token.category);
 });
 
-const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
-    const {currentTarget} = event;
-
-    const targetText = currentTarget.textContent;
-
-    copy(targetText as string);
-};
-
 const colorTokensByCategory = colorTokens.reduce((tokenGroups, token) => {
     const {category} = token;
 
@@ -283,6 +275,14 @@ const Color = () => {
                         padding: '1rem 0',
                     }}>
                     <ColorSwatch
+                        id="main-bg-color"
+                        backgroundColor="#fff"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Background white color"
+                        style={{border: '1px solid #ddd'}}
+                    />
+                    <ColorSwatch
                         id="background-dark"
                         backgroundColor="#434d5d"
                         color="rgba(255,255,255,0.8)"
@@ -318,7 +318,156 @@ const Color = () => {
                         size="normal"
                         description="Background green light"
                     />
-                    {/* <ColorSwatch id="background-secondary-green" backgroundColor="#81b245" color="rgba(0,0,0,0.8)" size="normal" description="Background green 3" /> */}
+                </div>
+            </div>
+
+            <div className="cmds-docs-typography">
+                <h2>Data visualization</h2>
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: '5rem 5rem 5rem 5rem 5rem',
+                        gridGap: '1rem',
+                        padding: '1rem 0',
+                    }}>
+                    <ColorSwatch
+                        id="comparison-1"
+                        backgroundColor="#cae1fc"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 1"
+                    />
+                    <ColorSwatch
+                        id="comparison-2"
+                        backgroundColor="#96c4fa"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 2"
+                    />
+                    <ColorSwatch
+                        id="comparison-3"
+                        backgroundColor="#509cf6"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 3"
+                    />
+                    <ColorSwatch
+                        id="comparison-4"
+                        backgroundColor="#347df1"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 4"
+                    />
+                    <ColorSwatch
+                        id="comparison-5"
+                        backgroundColor="#104ce8"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Similar data comparison point 5"
+                    />
+
+                    <ColorSwatch
+                        id="positive-bg"
+                        backgroundColor="#bae8cf"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Positive change background color"
+                    />
+
+                    <ColorSwatch
+                        id="positive-text"
+                        backgroundColor="#016a19"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Positive change text colour"
+                    />
+
+                    <ColorSwatch
+                        id="negative-bg"
+                        backgroundColor="#f9cbc7"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Negative change background color"
+                    />
+
+                    <ColorSwatch
+                        id="negative-text"
+                        backgroundColor="#ad0201"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Negative change text color"
+                    />
+
+                    <ColorSwatch
+                        id="neutral-bg"
+                        backgroundColor="#e9ebef"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Neutral"
+                    />
+                </div>
+            </div>
+
+            <div className="cmds-docs-typography">
+                <h2>Code syntax highlight</h2>
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: '5rem 5rem 5rem 5rem 5rem',
+                        gridGap: '1rem',
+                        padding: '1rem 0',
+                    }}>
+                    <ColorSwatch
+                        id="syntax-bg-color"
+                        backgroundColor="#fff"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Syntax background color"
+                        style={{border: '1px solid #ddd'}}
+                    />
+                    <ColorSwatch
+                        id="syntax-text-color"
+                        backgroundColor="#393A34"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Default text color"
+                    />
+                    <ColorSwatch
+                        id="syntax-comment-color"
+                        backgroundColor="#008000"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Comment color"
+                    />
+
+                    <ColorSwatch
+                        id="syntax-markup-component-color"
+                        backgroundColor="#2B91AF"
+                        color="rgba(255,255,255,0.8)"
+                        size="normal"
+                        description="Markup component color"
+                    />
+                    <ColorSwatch
+                        id="syntax-attribute-color"
+                        backgroundColor="#5675dc"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="Attribute name color"
+                    />
+                    <ColorSwatch
+                        id="syntax-css-color"
+                        backgroundColor="#dc7e56"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="CSS Color"
+                    />
+                    <ColorSwatch
+                        id="syntax-css-attribute-color"
+                        backgroundColor="#8a8b93"
+                        color="rgba(0,0,0,0.8)"
+                        size="normal"
+                        description="CSS Attribute name color"
+                    />
                 </div>
             </div>
         </div>

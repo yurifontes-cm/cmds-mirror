@@ -4,21 +4,29 @@ import {
     Icon,
     AddIcon,
     ArrowDownIcon,
+    BackIcon,
     CloseCircleIcon,
-    CaretIcon,
+    CloseDropdownIcon,
     CautionIcon,
     CheckIcon,
     CloseIcon,
+    CopyIcon,
+    DeleteIcon,
     DownloadIcon,
-    HorizontalArrowIcon,
+    EditIcon,
+    ExternalLinkIcon,
+    HideIcon,
     InfoIcon,
     ListIcon,
+    OpenDropdownIcon,
     OverflowIcon,
+    PreviewIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
     StarIcon,
     StepsIcon,
+    TagIcon,
     ThumbnailIcon,
     TickIcon,
 } from '@cmds/icon';
@@ -39,12 +47,48 @@ const controls = [
         type: 'select',
         values: [
             {
-                name: 'CaretIcon',
-                id: 'CaretIcon',
+                name: 'BackIcon',
+                id: 'BackIcon',
             },
             {
                 name: 'CloseIcon',
                 id: 'CloseIcon',
+            },
+            {
+                name: 'CloseDropdownIcon',
+                id: 'CloseDropdownIcon',
+            },
+            {
+                name: 'OpenDropdownIcon',
+                id: 'OpenDropdownIcon',
+            },
+            {
+                name: 'CopyIcon',
+                id: 'CopyIcon',
+            },
+            {
+                name: 'DeleteIcon',
+                id: 'DeleteIcon',
+            },
+            {
+                name: 'PreviewIcon',
+                id: 'PreviewIcon',
+            },
+            {
+                name: 'EditIcon',
+                id: 'EditIcon',
+            },
+            {
+                name: 'ExternalLinkIcon',
+                id: 'ExternalLinkIcon',
+            },
+            {
+                name: 'HideIcon',
+                id: 'HideIcon',
+            },
+            {
+                name: 'TagIcon',
+                id: 'TagIcon',
             },
             {
                 name: 'DownloadIcon',
@@ -66,47 +110,34 @@ const controls = [
                 name: 'ArrowDownIcon',
                 id: 'ArrowDownIcon',
             },
-
-            {
-                name: 'HorizontalArrowIcon',
-                id: 'HorizontalArrowIcon',
-            },
-
             {
                 name: 'CheckIcon',
                 id: 'CheckIcon',
             },
-
             {
                 name: 'CautionIcon',
                 id: 'CautionIcon',
             },
-
             {
                 name: 'CloseCircleIcon',
                 id: 'CloseCircleIcon',
             },
-
             {
                 name: 'InfoIcon',
                 id: 'InfoIcon',
             },
-
             {
                 name: 'TickIcon',
                 id: 'TickIcon',
             },
-
             {
                 name: 'ListIcon',
                 id: 'ListIcon',
             },
-
             {
                 name: 'ThumbnailIcon',
                 id: 'ThumbnailIcon',
             },
-
             {
                 name: 'AddIcon',
                 id: 'AddIcon',
@@ -115,12 +146,10 @@ const controls = [
                 name: 'ResetIcon',
                 id: 'ResetIcon',
             },
-
             {
                 name: 'RemoveIcon',
                 id: 'RemoveIcon',
             },
-
             // {
             //     name: 'StepsIcon',
             //     id: 'StepsIcon',
@@ -215,14 +244,22 @@ const IconExamples = () => {
     }, [exampleState]);
 
     const IconByType: {[key: string]: any} = {
-        CaretIcon,
+        BackIcon,
+        CloseDropdownIcon,
+        OpenDropdownIcon,
         CloseIcon,
+        CopyIcon,
+        DeleteIcon,
+        EditIcon,
+        ExternalLinkIcon,
+        HideIcon,
+        PreviewIcon,
+        TagIcon,
         DownloadIcon,
         OverflowIcon,
         SearchIcon,
         StarIcon,
         ArrowDownIcon,
-        HorizontalArrowIcon,
         CheckIcon,
         CautionIcon,
         CloseCircleIcon,

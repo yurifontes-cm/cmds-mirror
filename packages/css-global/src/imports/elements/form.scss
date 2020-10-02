@@ -26,3 +26,8 @@ $cmds-label-spacing-below: $cmds-g-form-label-spacing-below;
     position: absolute;
     width: 1px;
 }
+
+.cmds-font-graphik .cmds-label {
+    font-weight: $cmds-g-font-weight--medium;
+    font-family: Graphik, Helvetica Neue, Arial, sans-serif;
+}

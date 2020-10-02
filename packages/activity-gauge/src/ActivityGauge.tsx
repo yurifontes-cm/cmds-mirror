@@ -210,12 +210,11 @@ class ActivityGauge extends PureComponent<Props, {}> {
                     {Boolean(comparisonPercentage) && comparisonRing}
                     <div className="cmds-activity-gauge__info-wrapper">
                         {renderTooltipInfo ? (
-                            <Tooltip id={tooltipId} position="right-middle" width={144}>
-                                <div className="cmds-activity-gauge__info">
+                            <Tooltip
+                                tooltipTriggerSlot={<div className="cmds-activity-gauge__info">
                                     <span className="cmds-activity-gauge__info-value">{percentageValue(valuePercentage)}</span>
-                                    <StatusBadge badgeValue={statusBadgeValue} result={statusBadgeResult} status={statusBadgeStatus} />
-                                </div>
-                                <div>
+                                    <StatusBadge id={`activity-gauge-comparison-${id}`} badgeValue={statusBadgeValue} result={statusBadgeResult} status={statusBadgeStatus} />
+                                </div>} tooltipSlot={<div>
                                     <div className="cmds-activity-gauge__additional-info-label">{heading}</div>
                                     <div className="cmds-activity-gauge__additional-info-value">
                                         <span className="cmds-g-visuallyhidden"> whole number: </span>
@@ -233,15 +232,14 @@ class ActivityGauge extends PureComponent<Props, {}> {
                                             </span>
                                         </div>
                                     </div>
-                                </div>
-                            </Tooltip>
+                                </div>} id={tooltipId} position="right-middle" width={144} />
                         ) : (
                             <span className="cmds-activity-gauge__info">
                                 <span className="cmds-g-visuallyhidden">Currently no data available.</span>
                                 <span aria-hidden={true} className="cmds-activity-gauge__info-value">
                                     {percentageValue(valuePercentage)}
                                 </span>
-                                <StatusBadge status="neutral" />
+                                <StatusBadge id={`activity-gauge-neutral-${id}`} status="neutral" />
                             </span>
                         )}
                     </div>

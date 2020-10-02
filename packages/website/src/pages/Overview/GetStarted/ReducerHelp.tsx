@@ -6,10 +6,8 @@ import tsDispatcher from './hooks-ts-dispatcher.png';
 
 const ReducerHelp = () => {
     return (
-        <React.Fragment>
-            <Spacing bottom="small">
-                <h3>Overview</h3>
-            </Spacing>
+        <div className="cmds-docs-typography">
+            <h3>Overview</h3>
             <p>
                 useReducer helps control the state of an application. The reducer lets us manage complicated state
                 objects and allows us to use the current state when updating state.
@@ -22,11 +20,9 @@ const ReducerHelp = () => {
             </p>
             <p></p>
 
-            <Spacing bottom="small">
-                <h3>When to use useState vs useReducer</h3>
-            </Spacing>
+            <h3>When to use useState vs useReducer</h3>
             <p>There are two main reasons you may want to use useReducer over useState:</p>
-            <ol>
+            <ul>
                 <li>
                     You have number of values that are logically grouped and often depend upon each other in some way.
                 </li>
@@ -34,11 +30,9 @@ const ReducerHelp = () => {
                     You need to have current state to update the state, and that update is more than just spreading the
                     current state object.
                 </li>
-            </ol>
+            </ul>
 
-            <Spacing bottom="small">
-                <h3>Details</h3>
-            </Spacing>
+            <h3>Details</h3>
             <p>
                 When using useReduce we first we have to create our reducer. This is usually in a separate file to where
                 you are going to call your reducer. This is to keep each component easier to read.
@@ -49,8 +43,7 @@ const ReducerHelp = () => {
                 are two main parts of the file.
             </p>
             <p>First we have the types:</p>
-            <Spacing bottom="medium">
-                <CodeSample>{`type Todo = {
+            <CodeSample>{`type Todo = {
     id: string;
     description: string;
     done: boolean;
@@ -96,12 +89,10 @@ type MarkAsDoneAction = {
 
 type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | DeleteAction | MarkAsDoneAction;
 `}</CodeSample>
-            </Spacing>
 
             <p>Then we have the actual reducer, which we can export to use in our functional component.</p>
 
-            <Spacing bottom="medium">
-                <CodeSample>{`export const todoReducer: Reducer<TodoState, TodoActions> = (
+            <CodeSample>{`export const todoReducer: Reducer<TodoState, TodoActions> = (
     state: TodoState,
     action: TodoActions
 ) => {
@@ -133,7 +124,10 @@ type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | D
 
             return {
                 ...state,
-                todos: {...todos, [todoId]: {...todos[todoId], description}},
+                todos: {
+                    ...todos,
+                    [todoId]: {...todos[todoId], description}
+                },
             };
         }
         case TodoActions.DeleteTodo: {
@@ -142,10 +136,7 @@ type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | D
 
             const filteredTodos = todos.filter(todo => todo.id !== todoId);
 
-            return {
-                ...state,
-                todos: filteredTodos,
-            };
+            return {...state, todos: filteredTodos};
         }
         case TodoActions.MarkAsDone: {
             const {todos} = state;
@@ -153,7 +144,10 @@ type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | D
 
             return {
                 ...state,
-                todos: {...todos, [todoId]: {...todos[todoId], done: true}},
+                todos: {
+                    ...todos,
+                    [todoId]: {...todos[todoId], done: true}
+                },
             };
         }
         default: {
@@ -161,7 +155,6 @@ type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | D
         }
     }
 };`}</CodeSample>
-            </Spacing>
             <p>
                 Now this may seem like a lot of types for not very much code, but this allows the reducer to
                 automatically let us know what is in the action at each stage of the switch.
@@ -181,55 +174,42 @@ type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | D
                 <Highlight>{`type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | DeleteAction | MarkAsDoneAction;`}</Highlight>
             </p>
 
-            <Spacing bottom="small">
-                <h3>How to call the reducer in your code</h3>
-            </Spacing>
+            <h3>How to call the reducer in your code</h3>
             <p>
                 You call the reducer in your code by first importing the reducer into the file. Then add the following
                 line to your functional component.
             </p>
-            <Spacing bottom="medium">
-                <CodeSample>{`const [todos, todoDispatcher] = useReducer(todoReducer, {todos: []});`}</CodeSample>
-            </Spacing>
+            <CodeSample>{`const [todos, todoDispatcher] = useReducer(todoReducer, {todos: []});`}</CodeSample>
             <p>
                 When we call useReducer we need to pass in the reducer we want to access, and a initial state. What is
                 returned is the state, in this case <Highlight>todos</Highlight>, and the dispatcher,{' '}
                 <Highlight>todoDispatcher</Highlight>.
             </p>
 
-            <Spacing bottom="small">
-                <h3>What is dispatcher</h3>
-            </Spacing>
+            <h3>What is dispatcher</h3>
             <p>
                 The dispatcher how we call the reducer to make updates to the state. It is a function that takes an
                 action. An action is an object that we defined the types of in the reducer, see{' '}
                 <Highlight>TodoActions</Highlight>.
             </p>
-            <Spacing bottom="medium">
-                <CodeSample>{`todoDispatcher({type: TodoAction.MarkAsDone, todoId:IAmAnId});`}</CodeSample>
-            </Spacing>
+            <CodeSample>{`todoDispatcher({type: TodoAction.MarkAsDone, todoId:IAmAnId});`}</CodeSample>
             <p>
                 If you put the wrong data in for the <Highlight>type</Highlight> given, typescript will yell at you.
             </p>
 
-            <Spacing bottom="medium">
-                <img
-                    className="c-walkthrough-image"
-                    src={tsDispatcher}
-                    alt="Feedback on what was created and how to include"
-                />
-            </Spacing>
-            <Spacing bottom="small">
-                <h3>Init and useEffect</h3>
-            </Spacing>
+            <img
+                className="c-walkthrough-image"
+                src={tsDispatcher}
+                alt="Feedback on what was created and how to include"
+            />
+            <h3>Init and useEffect</h3>
             <p>
                 Say most of your intial reducer state comes from one or many fetch requests when you load that
                 component. To get this information into the reducer state we create an Init action and call it on a
                 useEffect that happens on mount of the component.
             </p>
-            <Spacing bottom="medium">
-                <CodeSample>
-                    {`useEffect(() => {
+            <CodeSample>
+                {`useEffect(() => {
     fetch(GET_TODOS)
     .then((response) => {
         if (!response.ok){
@@ -246,14 +226,10 @@ type TodoActions = InitTodosAction | AddTodoAction | UpdateDescriptionAction | D
         // do something here
     })
     }, []);`}
-                </CodeSample>
-            </Spacing>
-
-            <Spacing bottom="small">
-                <h3>Further reading</h3>
-            </Spacing>
+            </CodeSample>
+            <h3>Further reading</h3>
             <a href="https://reactjs.org/docs/hooks-reference.html#usereducer">React useReducer docs</a>
-        </React.Fragment>
+        </div>
     );
 };
 

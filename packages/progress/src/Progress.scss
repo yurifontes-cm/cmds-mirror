@@ -1,5 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
+@import '@cmds/button/dist/component.css';
 
 .cmds-progress {
     &.cmds-progress--line-top {
@@ -53,4 +54,13 @@
     .cmds-progress--yellow & {
         stroke: $cmds-progress-yellow-background-color;
     }
+
+    &.cmds-progress--pulse {
+        stroke-width: 8;
+    }
+}
+
+.cmds-progress__details {
+    color: $cmds-g-color-text-secondary-medium;
+    margin-top: rem($cmds-g-spacing-x-small);
 }

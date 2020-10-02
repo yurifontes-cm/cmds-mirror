@@ -1,6 +1,6 @@
 {
   "name": "@cmds/dialog",
-  "version": "0.2.3",
+  "version": "2.1.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -26,7 +26,7 @@
     "takeover",
     "popup"
   ],
-  "cmds:status": "experimental",
+  "cmds:status": "stable",
   "cmds:qahook": "qa-dialog-${id}",
   "category": "overlays",
   "cmds:component": "dialog",
@@ -40,9 +40,11 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.3.0"
+    "@cmds/css-internal": "5.3.2"
   },
   "devDependencies": {
+    "@cmds/inline-dialog": "^0.1.1",
+    "@cmds/overflow-menu": "^5.0.4",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {

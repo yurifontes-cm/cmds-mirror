@@ -1,0 +1,29 @@
+@import '@cmds/css-internal/index.scss';
+
+$cmds-tag-height: 22;
+$cmds-tag-spacing: 6;
+$cmds-tag-grid-spacing: 6;
+$cmds-tag-label-padding-vertical: 5;
+$cmds-tag-label-padding-horizontal: $cmds-g-space-tiny;
+$cmds-tag-border-radius: $cmds-g-border-radius-small;
+$cmds-tag-font-size: $cmds-g-font-size--x-small;
+$cmds-tag-text-color: $cmds-g-color-text-primary;
+$cmds-tag-delete-button-hover-text-color: $cmds-g-color-dark-grey;
+$cmds-tag-delete-button-focus-background-color: $cmds-g-color-blue-100;
+$cmds-tag-add-button-text-color: $cmds-g-color-blue-500;
+
+:root {
+
+--cmds-tag-height: 22;
+--cmds-tag-spacing: 6;
+--cmds-tag-grid-spacing: 6;
+--cmds-tag-label-padding-vertical: 5;
+--cmds-tag-label-padding-horizontal: $cmds-g-space-tiny;
+--cmds-tag-border-radius: $cmds-g-border-radius-small;
+--cmds-tag-font-size: $cmds-g-font-size--x-small;
+--cmds-tag-text-color: $cmds-g-color-text-primary;
+--cmds-tag-delete-button-hover-text-color: $cmds-g-color-dark-grey;
+--cmds-tag-delete-button-focus-background-color: $cmds-g-color-blue-100;
+--cmds-tag-add-button-text-color: $cmds-g-color-blue-500;
+
+}

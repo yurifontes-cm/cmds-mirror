@@ -1,13 +1,12 @@
 import React, {useState, usEffect, useEffect} from 'react';
 import {useSpring, animated} from 'react-spring';
 import {useMeasure} from './helpers';
-import {Spacing} from '@cmds/spacing';
 import {usePrevious} from '@cm-utils/use-previous';
 import './Expander.css';
 
 
 // check previous
-const Expander = ({children, triggerSlot , isActive = false}) => {
+const Expander = ({targetSlot, triggerSlot, isActive = false}) => {
 
     const [isOpen, setOpen] = useState(false);
 
@@ -17,6 +16,16 @@ const Expander = ({children, triggerSlot , isActive = false}) => {
 
         if (previousOpen !== true) {
             setOpen(isActive);
+
+        }
+
+        const sidebarLinkActive = document.querySelector('.cmds-docs-sidebar__link.is-active');
+
+        if (previousOpen !== true && isActive === true && sidebarLinkActive) {
+
+            setTimeout(() => {
+                sidebarLinkActive.scrollIntoView(true);
+            }, 0);
         }
 
     }, [isActive]);
@@ -43,7 +52,13 @@ const Expander = ({children, triggerSlot , isActive = false}) => {
             })}
             <div className="c-expander__inner">
                 <animated.div style={{opacity, height: isOpen && previousOpen === isOpen ? 'auto' : height}}>
-                    <animated.div style={{transform}} {...bind} children={children} />
+                    <animated.div
+                        style={{transform}}
+                        {...bind}
+                        children={React.cloneElement(targetSlot, {
+                            isExpanded: isOpen,
+                        })}
+                    />
                 </animated.div>
             </div>
         </div>

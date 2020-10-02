@@ -1,0 +1,94 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-tag-group {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: rem($cmds-tag-font-size);
+    margin-left: calc(-1 * rem($cmds-tag-grid-spacing));
+    margin-top: calc(-1 * rem($cmds-tag-grid-spacing));
+    padding-top: rem($cmds-tag-grid-spacing);
+}
+
+.cmds-tag-group > * {
+    margin-left: rem($cmds-tag-grid-spacing);
+    margin-top: rem($cmds-tag-grid-spacing);
+}
+
+.cmds-tag {
+    display: flex;
+    font-size: rem($cmds-tag-font-size);
+    line-height: 1;
+}
+
+.cmds-tag:hover .cmds-tag__remove-button:not([disabled]) {
+    color: $cmds-tag-delete-button-hover-text-color;
+}
+
+/**
+ * 1. Anchors (react router use case) and buttons follow the tag color
+ */
+.cmds-tag a {
+    color: currentColor; // [1]
+    text-decoration: none;
+}
+
+.cmds-tag button {
+    color: currentColor; // [1]
+}
+
+.cmds-tag__inner {
+    align-items: center;
+    background-color: $cmds-g-color-light-grey;
+    border-radius: rem($cmds-tag-border-radius);
+    color: $cmds-tag-text-color;
+    display: flex;
+}
+
+.cmds-tag__label {
+    color: currentColor;
+    height: rem($cmds-tag-height);
+    overflow: hidden;
+    padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/**
+ * 1. Padding to ensure enough hit area, but also meet the edge of the tag
+ */
+.cmds-tag__remove-button {
+    align-items: center;
+    border-radius: rem($cmds-tag-border-radius);
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+    color: currentColor;
+    display: flex;
+    padding: rem(7) rem(6); // [1]
+    transition: background $cmds-g-transition-instant linear;
+
+    &:focus {
+        background: $cmds-tag-delete-button-focus-background-color;
+        color: $cmds-tag-text-color;
+        outline: 0;
+    }
+}
+
+.cmds-tag__add-button {
+    align-items: center;
+    background-color: $cmds-g-color-light-grey;
+    border-radius: rem($cmds-tag-border-radius);
+    color: $cmds-tag-add-button-text-color;
+    display: flex;
+    line-height: 1;
+    padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+
+    &:focus {
+        outline: 0;
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+}

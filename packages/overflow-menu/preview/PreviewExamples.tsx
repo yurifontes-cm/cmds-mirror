@@ -38,13 +38,83 @@ const examples = [
     {
         name: 'Default',
         component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu id="yup">
-                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                    <OverflowMenuItem>Move</OverflowMenuItem>
-                    <OverflowMenuItem>Click me</OverflowMenuItem>
-                    <OverflowMenuItem>Delete</OverflowMenuItem>
-                </OverflowMenu>
+            <div>
+                <div style={{display: 'flex', padding: '10rem'}}>
+                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                        <OverflowMenu id="menu-1" position="bottom-left">
+                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                            <OverflowMenuItem>Delete</OverflowMenuItem>
+                            <OverflowMenuItem>Move</OverflowMenuItem>
+                            <OverflowMenuItem>Something else</OverflowMenuItem>
+                        </OverflowMenu>
+                        <div style={{paddingTop: '1rem'}}>(bottom left)</div>
+                    </div>
+                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                        <OverflowMenu id="menu-2" position="bottom-right">
+                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                            <OverflowMenuItem>Delete</OverflowMenuItem>
+                            <OverflowMenuItem>Move</OverflowMenuItem>
+                            <OverflowMenuItem>Something else</OverflowMenuItem>
+                        </OverflowMenu>
+                        <div style={{paddingTop: '1rem'}}>(bottom right)</div>
+                    </div>
+                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                        <OverflowMenu id="menu-3" position="top-left">
+                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                            <OverflowMenuItem>Delete</OverflowMenuItem>
+                            <OverflowMenuItem>Move</OverflowMenuItem>
+                            <OverflowMenuItem>Something else</OverflowMenuItem>
+                        </OverflowMenu>
+                        <div style={{paddingTop: '1rem'}}>(top left)</div>
+                    </div>
+                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                        <OverflowMenu id="menu-4" position="left-middle">
+                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                            <OverflowMenuItem>Delete</OverflowMenuItem>
+                            <OverflowMenuItem>Move</OverflowMenuItem>
+                            <OverflowMenuItem>Something else</OverflowMenuItem>
+                        </OverflowMenu>
+                        <div style={{paddingTop: '1rem'}}>(left middle)</div>
+                    </div>
+                </div>
+                <div style={{display: 'flex', padding: '10rem'}}>
+                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                        <OverflowMenu id="menu-5" position="right-middle">
+                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                            <OverflowMenuItem>Delete</OverflowMenuItem>
+                            <OverflowMenuItem>Move</OverflowMenuItem>
+                            <OverflowMenuItem>Something else</OverflowMenuItem>
+                        </OverflowMenu>
+                        <div style={{paddingTop: '1rem'}}>(right middle)</div>
+                    </div>
+                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                        <OverflowMenu id="menu-6" position="top-right">
+                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                            <OverflowMenuItem>Delete</OverflowMenuItem>
+                            <OverflowMenuItem>Move</OverflowMenuItem>
+                            <OverflowMenuItem>Something else</OverflowMenuItem>
+                        </OverflowMenu>
+                        <div style={{paddingTop: '1rem'}}>(top right)</div>
+                    </div>
+                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                        <OverflowMenu id="menu-7" position="top-center">
+                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                            <OverflowMenuItem>Delete</OverflowMenuItem>
+                            <OverflowMenuItem>Move</OverflowMenuItem>
+                            <OverflowMenuItem>Something else</OverflowMenuItem>
+                        </OverflowMenu>
+                        <div style={{paddingTop: '1rem'}}>(top center)</div>
+                    </div>
+                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                        <OverflowMenu id="menu-8" position="bottom-center">
+                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                            <OverflowMenuItem>Delete</OverflowMenuItem>
+                            <OverflowMenuItem>Move</OverflowMenuItem>
+                            <OverflowMenuItem>Something else</OverflowMenuItem>
+                        </OverflowMenu>
+                        <div style={{paddingTop: '1rem'}}>(bottom center)</div>
+                    </div>
+                </div>
             </div>
         ),
     },
@@ -173,7 +243,7 @@ const examples = [
         component: () => (
             <div style={{padding: '0 15rem'}}>
                 <OverflowMenu id="stuff">
-                    <OverflowMenuItem href="https://campaignmonitor.com/">help! I am a link to CM</OverflowMenuItem>
+                    <OverflowMenuItem href="https://campaignmonitor.com/" isLinkNewWindow={true}>help! I am a link to CM</OverflowMenuItem>
                     <OverflowMenuItem href="https://cmds.campmon.com/">CMDS docs</OverflowMenuItem>
                     <OverflowMenuItem onClick={() => console.log('Ooooo HELLLo')}>
                         button will console log ⚡️

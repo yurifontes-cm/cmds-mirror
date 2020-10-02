@@ -1,8 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {ColorPicker} from '@cmds/colorpicker';
-import {Button} from '@cmds/button';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -20,6 +18,10 @@ const controls = [
             {
                 name: 'Label',
                 id: 'label',
+            },
+            {
+                name: 'Manual control',
+                id: 'isManual',
             },
         ],
     },
@@ -53,6 +55,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const ColorpickerExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         label: true,
+        isManual: false,
     });
 
     useEffect(() => {
@@ -73,6 +76,7 @@ const ColorpickerExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -97,6 +101,8 @@ const ColorpickerExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const [isPickerActive, setPickerActive] = useState(true);
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -109,7 +115,16 @@ const ColorpickerExamples = () => {
                                     hideLabel={!exampleState.label}
                                     defaultColor="#cc0000"
                                     id="example"
-                                    onChange={() => {}}
+                                    onInputClick={() => {
+                                        setPickerActive(true);
+                                    }}
+                                    onClose={() => {
+                                        setPickerActive(false);
+                                    }}
+                                    isColorpickerControlledOpen={exampleState.isManual ? isPickerActive : undefined}
+                                    onChange={(color) => {
+                                        console.log('chosen color', color);
+                                    }}
                                 />
                             </div>
                         }
@@ -129,9 +144,34 @@ const ColorpickerExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tid="example-colorpicker"
-    defaultColor="#ff0000"
-    onChange={() => { console.log('supply your own function')}}`}
+                hiddenProps={['isManual']}
+                wrappingCodeSuffix={`);`}
+                wrappingCodePrefix={
+                    exampleState.isManual
+                        ? `
+const [isPickerActive, setPickerActive] = useState(true);
+
+return (
+`
+                        : undefined
+                }
+                alwaysRenderProps={`${
+                    exampleState.isManual
+                        ? `
+    onInputClick={() => {
+        setPickerActive(true);
+    }}
+    onClose={() => {
+        setPickerActive(false);
+    }}
+    isColorpickerControlledOpen={isPickerActive}`
+                        : ``
+                }
+    id="example-colorpicker"
+    defaultColor="#cc0000"
+    onChange={(color) => {
+        console.log('chosen color', color);
+    }}}`}
             />
         </div>
     );

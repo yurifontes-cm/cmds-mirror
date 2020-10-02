@@ -9,11 +9,13 @@ const DefaultCalendar = () => {
         month: 2,
         year: 2020,
     })
+
     console.log('current date! ', currentDate);
-    return (<Calendar onSelectDate={({day, month, year}) => {
+    return (<Calendar
+        onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
-        
+
     }} id="yep" />);
 }
 
@@ -23,8 +25,10 @@ const OneCalendarMonth = () => {
         month: 2,
         year: 2020,
     })
+
     console.log('current date! ', currentDate);
-    return (<Calendar numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
+    return (<Calendar
+        numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} id="yep" />);
@@ -36,8 +40,10 @@ const TwoMonthCalendar = () => {
         month: 1,
         year: 2020,
     })
+
     console.log('current date! ', currentDate);
-    return (<Calendar numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+    return (<Calendar
+        numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} id="yep" />);
@@ -49,8 +55,10 @@ const CalendarDisabledDatesAfter = () => {
         month: 1,
         year: 2020,
     })
+
     console.log('current date! ', currentDate);
-    return (<Calendar disabledDatesAfter={{day: 2, month: 1, year: 2020}} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+    return (<Calendar
+        disabledDatesAfter={{day: 2, month: 1, year: 2020}} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} month={currentDate.month} year={currentDate.year} id="yep" />);
@@ -62,8 +70,10 @@ const CalendarDisabledDatesBefore = () => {
         month: 1,
         year: 2020,
     })
+
     console.log('current date! ', currentDate);
-    return (<Calendar disabledDatesBefore={{day: 10, month: 1, year: 2020}} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+    return (<Calendar
+        disabledDatesBefore={{day: 10, month: 1, year: 2020}} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} month={currentDate.month} year={currentDate.year} id="yep" />);
@@ -75,14 +85,16 @@ const CalendarInBoxExample = () => {
         month: 2,
         year: 2020,
     })
+
     console.log('current date! ', currentDate);
     return (
     <div style={{width: '338px', margin: '0 auto'}}>
         <div style={{border: '1px solid red'}}>
-        <Calendar onSelectDate={({day, month, year}) => {
+        <Calendar
+            onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
-        
+
     }} id="yep" /></div>
     </div>);
 }
@@ -96,22 +108,25 @@ const CalendarInAbsoluteExample = () => {
     })
 
     const [isActive, setActive] = useState(false);
+
     console.log('current date! ', currentDate);
     return (
     <div style={{width: '100px', margin: '0 auto', position: 'relative'}}>
-        <button onClick={() => {
+        <button
+            onClick={() => {
             setActive(!isActive);
         }}>
             Activate
         </button>
-        {isActive ?
-        <div style={{border: '1px solid red', position: 'absolute', top: '24px', left: '0px'}}>
+        {isActive
+        ? <div style={{border: '1px solid red', position: 'absolute', top: '24px', left: '0px'}}>
 
 
-        <Calendar numberOfMonths="two" date={{day: currentDate.day, month: currentDate.month, year: currentDate.year}} onSelectDate={({day, month, year}) => {
+        <Calendar
+            numberOfMonths="two" date={{day: currentDate.day, month: currentDate.month, year: currentDate.year}} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
-        
+
     }} id="yep" /></div> : null}
     <div style={{width: '100px', height: '100px', background: 'purple'}}>
 
@@ -140,7 +155,8 @@ const MultiDate = () => {
 
 
     console.log('current date! ', currentDate);
-    return (<Calendar onSelectStartDate={(dateObj) => {
+    return (<Calendar
+        onSelectStartDate={(dateObj) => {
         setStartDate(dateObj);
     }} onSelectEndDate={(dateObj) => {
         setEndDate(dateObj);
@@ -172,7 +188,8 @@ const MultiDatePreselected = () => {
 
 
     console.log('current date! ', currentDate);
-    return (<Calendar onSelectStartDate={(dateObj) => {
+    return (<Calendar
+        onSelectStartDate={(dateObj) => {
         setStartDate(dateObj);
     }} onSelectEndDate={(dateObj) => {
         setEndDate(dateObj);
@@ -205,7 +222,8 @@ const MultiDateWithDisabled = () => {
 
 
     console.log('current date! ', currentDate);
-    return (<Calendar onSelectStartDate={(dateObj) => {
+    return (<Calendar
+        onSelectStartDate={(dateObj) => {
         setStartDate(dateObj);
     }} onSelectEndDate={(dateObj) => {
         setEndDate(dateObj);
@@ -229,12 +247,125 @@ const refTest = () => {
     const calendarRef = useRef(null);
 
     console.log('current date! ', currentDate);
-    return (<div><button onClick={() => {
+    return (<div><button
+        onClick={() => {
         console.log('dimensions: ', calendarRef.current.getBoundingClientRect());
-    }}>Get dimensions</button><Calendar ref={calendarRef} numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
+    }}>Get dimensions</button><Calendar
+        ref={calendarRef} numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
         console.log('setting current date to: ', {day, month, year});
         setCurrentDate({day, month, year});
     }} id="yep" /></div>);
+}
+
+const ComplexDisablingMulti = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: undefined,
+        month: 1,
+        year: 2020,
+    });
+
+    const [startDate, setStartDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const disableSingleDay = (dateObj: any) => {
+        const {day, month, year} = dateObj;
+
+        if (day <= 5) {
+            return true;
+        }
+
+        return false;
+    }
+
+    // used disabledDatesBy to disable dates after a date
+    // use disabledDatesBy to disable dates before a date
+    // use disabledDatesBy to disable a specific day
+
+    console.log('current date! ', currentDate);
+    return (<Calendar
+        disabledDatesBy={disableSingleDay}
+        onSelectStartDate={(dateObj) => {
+        setStartDate(dateObj);
+    }} onSelectEndDate={(dateObj) => {
+        setEndDate(dateObj);
+    }} type="multi-date" startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        // console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
+
+
+const ComplexDisablingSingle = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: undefined,
+        month: 1,
+        year: 2020,
+    });
+
+    const [startDate, setStartDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const disableSingleDay = (dateObj: any) => {
+        const {day, month, year} = dateObj;
+
+        if (day >= 11 && day <= 20) {
+            return true;
+        }
+
+        return false;
+    }
+
+    // used disabledDatesBy to disable dates after a date
+    // use disabledDatesBy to disable dates before a date
+    // use disabledDatesBy to disable a specific day
+
+    console.log('current date! ', currentDate);
+    return (<Calendar
+        disabledDatesBy={disableSingleDay}
+        onSelectStartDate={(dateObj) => {
+        setStartDate(dateObj);
+    }} onSelectEndDate={(dateObj) => {
+        setEndDate(dateObj);
+    }} type="single-date" startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        // console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />);
+}
+
+const SiblingMonths = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+
+    console.log('current date! ', currentDate);
+    return (<Calendar
+        isSiblingMonthsVisible={true}
+        date={currentDate}
+        onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+
+    }} id="yep" />);
 }
 
 
@@ -270,6 +401,21 @@ const examples = [
         component: CalendarDisabledDatesBefore,
     },
     {
+        category: 'Disabled dates',
+        name: 'Complex disabling multi',
+        component: ComplexDisablingMulti,
+    },
+    {
+        category: 'Disabled dates',
+        name: 'Complex disabling single',
+        component: ComplexDisablingSingle,
+    },
+    {
+        name: 'Show sibling months',
+        category: 'Sibling months',
+        component: SiblingMonths,
+    },
+    {
         name: 'One visible month',
         category: 'Number of months',
         component: OneCalendarMonth,
@@ -293,7 +439,7 @@ const examples = [
         name: 'Dimensions test',
         category: 'refs',
         component: refTest,
-    }
+    },
 ];
 
 export {examples};

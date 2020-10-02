@@ -22,6 +22,7 @@ interface CardProps {
     actions?: CardActionsData[];
     children?: React.ReactNode | React.ReactNode[];
     customActionSlot?: React.ReactNode;
+    defaultMenuPosition?: 'bottom-left' | 'top-left' | 'top-right',
     href: string;
     id: string;
     isCustomActionsAlwaysVisible?: boolean;
@@ -84,6 +85,10 @@ class Card extends PureComponent<CardProps> {
          * Additional actions to the left of the Overflow menu actions supplied by `actions`.
          */
         customActionSlot: PropTypes.node,
+         /**
+         * Allows customising what direction the overflow menu will open.
+         */
+        defaultMenuPosition: PropTypes.string,
         /**
          * A `href` value for the location the component links to.
          */
@@ -176,6 +181,7 @@ class Card extends PureComponent<CardProps> {
             actions,
             children,
             customActionSlot,
+            defaultMenuPosition = 'bottom-left',
             href,
             id,
             isActionsHidden,
@@ -201,13 +207,13 @@ class Card extends PureComponent<CardProps> {
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
 
-        const hasActionsOrFavorite = actions || isFavoriteEnabled;
+        const hasActionsOrFavorite = actions || isFavoriteEnabled || customActionSlot;
 
         const classList = classNames({
             'cmds-card': true,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
-            'is-custom-actions-always-visible': isCustomActionsAlwaysVisible,
+            'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
             'is-active': isActive,
             'is-selectable': isSelectable,
             'is-selectable--visible': isSelectableVisible === true,
@@ -302,7 +308,7 @@ class Card extends PureComponent<CardProps> {
                             actions.length >= 0 &&
                             (!isActionsHidden ? (
                                 <div className="cmds-card__overflow-actions-menu">
-                                    <OverflowMenu id={id} position="bottom-left">
+                                    <OverflowMenu id={id} position={defaultMenuPosition}>
                                         {actions.map((actionItem, index) => (
                                             <OverflowMenuItem
                                                 key={`${id}-menu-item-${index}`}
