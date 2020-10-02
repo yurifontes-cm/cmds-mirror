@@ -1,3 +1,11 @@
+#### 9.0.0 (2 Oct 2020)
+* Update: Visual appearance of `AddIcon`.
+* Update: Visual appearance of `CloseIcon`.
+* Update: Visual appearance of `ListIcon`.
+* Update: Visual appearance of `OverflowIcon`.
+* Update: Visual appearance of `SearchIcon`.
+* Update: Visual appearance of `ThumbnailIcon`.
+
 #### 8.4.1 (24 Sep 2020)
 * Fix: SVG syntax to camelCase.
 
