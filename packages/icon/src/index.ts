@@ -33,3 +33,7 @@ export {TickIcon} from './TickIcon';
 
 export {CloseIconDeprecated} from './CloseIconDeprecated';
 export {SearchIconDeprecated} from './SearchIconDeprecated';
+export {AddIconDeprecated} from './AddIconDeprecated';
+export {OverflowIconDeprecated} from './OverflowIconDeprecated';
+export {ListIconDeprecated} from './ListIconDeprecated';
+export {ThumbnailIconDeprecated} from './ThumbnailIconDeprecated';
