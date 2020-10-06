@@ -145,7 +145,7 @@ const withInlineDialog = () => {
                     )}
                 </React.Fragment>,
             ]}
-            descriptionSlot="this is description"
+            description="this is description"
         />
     );
 };
@@ -199,7 +199,7 @@ const examples = [
                     //     },
                     // },
                 ]}
-                descriptionSlot="this is description"
+                description="this is description"
             />
         ),
     },
