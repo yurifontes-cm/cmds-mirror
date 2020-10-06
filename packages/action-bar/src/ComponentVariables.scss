@@ -1,0 +1,9 @@
+@import '@cmds/css-internal/index.scss';
+
+$cmds-actionbar-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+
+:root {
+
+--cmds-actionbar-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+
+}

@@ -1,4 +1,5 @@
 @import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
 
 /**
  *  ActionBar
@@ -7,7 +8,7 @@
 .cmds-action-bar {
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-border-primary-light;
-    box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+    box-shadow: $cmds-actionbar-shadow;
 }
 
 .cmds-action-bar__description {
