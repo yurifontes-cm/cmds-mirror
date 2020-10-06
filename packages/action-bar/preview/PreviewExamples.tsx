@@ -31,6 +31,7 @@ const withInlineDialog = () => {
             }
             buttonGroup={[
                 <ActionBarButton
+                    icon={<PreviewIcon size="base" />}
                     text="Preview"
                     onClick={() => {
                         console.log('preview clicked');
