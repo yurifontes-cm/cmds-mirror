@@ -184,20 +184,6 @@ const examples = [
                         <DeleteIcon size="base" />
                         <span>Delete</span>
                     </button>,
-                    // {
-                    //     icon: <CopyIcon size="base" />,
-                    //     text: 'Copy',
-                    //     action: () => {
-                    //         console.log('Copied');
-                    //     },
-                    // },
-                    // {
-                    //     icon: <DeleteIcon size="base" />,
-                    //     text: 'Remove',
-                    //     action: () => {
-                    //         console.log('Removed');
-                    //     },
-                    // },
                 ]}
                 description="this is description"
             />
