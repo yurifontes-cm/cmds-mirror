@@ -8,6 +8,9 @@
 .cmds-table {
     border-collapse: collapse;
     table-layout: fixed;
+}
+
+.cmds-table.cmds-table--is-flexible {
     width: 100%;
 }
 
