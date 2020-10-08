@@ -3,7 +3,7 @@ import {PreviewIcon} from '@cmds/icon';
 import './ActionBar.scss';
 
 interface ActionBarButonProps {
-    icon: React.ReactNode | React.ReactNode[];
+    icon?: React.ReactNode | React.ReactNode[];
     text: string;
     onClick: (event: React.FormEvent<HTMLButtonElement>) => void;
 }

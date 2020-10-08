@@ -37,6 +37,12 @@ const withInlineDialog = () => {
                         console.log('preview clicked');
                     }}
                 />,
+                <ActionBarButton
+                    text="No Icon"
+                    onClick={() => {
+                        console.log('preview clicked');
+                    }}
+                />,
                 <InlineDialog
                     onClose={() => {
                         setDialogOpen(false);
