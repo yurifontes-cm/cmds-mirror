@@ -2,6 +2,8 @@
    TYPOGRAPHY (CORE)
    ========================================================================= */
 
+$font-family-graphik: Graphik, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
 /* Root element
    ========================================================================= */
 
@@ -12,6 +14,65 @@ html {
     font-weight: $cmds-g-font-weight-normal;
     line-height: $cmds-g-line-height;
 }
+
+/* Envelope typography
+   ========================================================================= */
+.cmds-typography-title-xl {
+    font-family: $font-family-graphik;
+    font-size: rem(42);
+    font-weight: $cmds-g-font-weight--medium;
+    line-height: 1.19;
+}
+
+.cmds-typography-title-1 {
+    font-family: $font-family-graphik;
+    font-size: rem(36);
+    font-weight: $cmds-g-font-weight--medium;
+    line-height: 1.17;
+}
+
+.cmds-typography-title-2 {
+    font-family: $font-family-graphik;
+    font-size: rem(24);
+    font-weight: $cmds-g-font-weight--medium;
+    line-height: 1.42;
+}
+
+.cmds-typography-subtitle {
+    font-family: $font-family-graphik;
+    font-size: rem(18);
+    font-weight: $cmds-g-font-weight--medium;
+    line-height: 1.33;
+}
+
+.cmds-typography-body {
+    font-family: $font-family-graphik;
+    font-size: rem(16);
+    font-weight: $cmds-g-font-weight--normal;
+    line-height: 1.5;
+}
+
+.cmds-typography-small {
+    font-family: $font-family-graphik;
+    font-size: rem(14);
+    font-weight: $cmds-g-font-weight--normal;
+    line-height: 1.57;
+}
+
+.cmds-typography-mini {
+    font-family: $font-family-graphik;
+    font-size: rem(12);
+    font-weight: $cmds-g-font-weight--normal;
+    line-height: 1;
+}
+
+.cmds-typography-code {
+    font-family: Courier, monospace;
+    font-size: rem(16);
+    font-weight: $cmds-g-font-weight--normal;
+    line-height: 1.5;
+}
+
 
 /* Font sizes
    ========================================================================= */

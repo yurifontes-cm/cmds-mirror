@@ -1,3 +1,6 @@
+#### 13.5.0 (9 Oct 2020)
+* Add: Envelope typography styles.
+
 #### 13.4.1 (28 Sep 2020)
 - Fix: named child of `cmds-g-reveal` correctly.
 
