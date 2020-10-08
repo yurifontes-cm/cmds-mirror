@@ -20,7 +20,7 @@ const withInlineDialog = () => {
 
     return (
         <ActionBar
-            actionSlot={
+            descriptionSlot={
                 <Button
                     appearance="link"
                     onClick={() => {
@@ -29,7 +29,7 @@ const withInlineDialog = () => {
                     Select All
                 </Button>
             }
-            buttonGroup={[
+            actionSlot={[
                 <ActionBarButton
                     icon={<PreviewIcon size="base" />}
                     text="Preview"
@@ -163,7 +163,7 @@ const examples = [
         category: 'Default',
         component: () => (
             <ActionBar
-                actionSlot={
+                descriptionSlot={
                     <Button
                         appearance="link"
                         onClick={() => {
@@ -172,7 +172,7 @@ const examples = [
                         Select All
                     </Button>
                 }
-                buttonGroup={[
+                actionSlot={[
                     <button
                         className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
                         onClick={() => {
