@@ -11,6 +11,19 @@ class Preview extends Component {
     }
 }
 
+const EnvelopeTypographyExample = () => (
+    <div>
+        <h2 className="cmds-typography-title-xl">Title XL</h2>
+        <h2 className="cmds-typography-title-1">Title 1</h2>
+        <h2 className="cmds-typography-title-2">Title 2</h2>
+        <h3 className="cmds-typography-subtitle">Subtitle</h3>
+        <p className="cmds-typography-body">Body</p>
+        <p className="cmds-typography-small">Small</p>
+        <p className="cmds-typography-mini">Mini</p>
+        <code className="cmds-typography-code">codey mccodeoooo</code>
+    </div>
+);
+
 const LabelExample = () => (
     <div>
         <label className="cmds-label" htmlFor="something">How does html work?</label>
@@ -1032,6 +1045,10 @@ const listNumberedNestedNumbered = () => (
 );
 
 const examples = [
+    {
+        name: 'Envelope typography',
+        component: EnvelopeTypographyExample
+    },
     {
         name: 'Grid layout: 2 column',
         component: gridLayout2col
