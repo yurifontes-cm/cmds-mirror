@@ -12,7 +12,8 @@ const ActionBarButton = ({icon, text, onClick}: ActionBarButonProps) => {
     return (
         <button
             className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
-            onClick={onClick}>
+            onClick={onClick}
+            type="button">
             {icon}
             <span>{text}</span>
         </button>
