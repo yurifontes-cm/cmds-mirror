@@ -17,41 +17,41 @@ const Typography = () => {
             <PageHeading
                 title="Typography"
                 introduction={
-                    <p className="cmds-docs-styled-links">Typography consists of heading sizes, font sizes, and font weights. Where possible, an existing heading class should be used. <a href="/#/foundation/legacy-typography">View the legacy typography</a>.
+                    <p className="cmds-docs-styled-links">
+                        Typography consists of heading sizes, font sizes, and font weights. Where possible, an existing
+                        heading class should be used.{' '}
+                        <a href="/#/foundation/legacy-typography">View the legacy typography</a>.
                     </p>
                 }
             />
             <Spacing top="medium" between="x-large">
                 <div>
                     <Spacing bottom="base">
-                        <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Font weights</h2>} id="font-weights" />
+                        <HeadingWithLink
+                            component={<h2 className="cmds-docs-heading-size-large">Font weights</h2>}
+                            id="font-weights"
+                        />
                     </Spacing>
 
                     <div className="cmds-docs-fontfamily-section">
                         <FontFamily
-                            title="Helvetica Neue Regular"
-                            exampleStyle={{fontFamily: 'Helvetica Neue, Arial', fontWeight: 400}}
+                            title="Graphik Regular"
+                            exampleStyle={{fontFamily: 'Graphik, Helvetica Neue, Arial', fontWeight: 400}}
                         />
 
                         <FontFamily
-                            title="Helvetica Neue Semibold"
-                            exampleStyle={{fontFamily: 'Helvetica Neue, Arial', fontWeight: 500}}
-                        />
-
-                        <FontFamily
-                            title={
-                                <React.Fragment>
-                                    Helvetica Neue <br /> Bold
-                                </React.Fragment>
-                            }
-                            exampleStyle={{fontFamily: 'Helvetica Neue, Arial', fontWeight: 700}}
+                            title="Graphik Medium"
+                            exampleStyle={{fontFamily: 'Grpahik, Helvetica Neue, Arial', fontWeight: 500}}
                         />
                     </div>
                 </div>
 
                 <div>
                     <Spacing bottom="medium" between="small">
-                        <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Envelope titles and copy</h2>} id="typography-envelope" />
+                        <HeadingWithLink
+                            component={<h2 className="cmds-docs-heading-size-large">Envelope titles and copy</h2>}
+                            id="typography-envelope"
+                        />
                         <p>
                             When using titles, the elements <code>h1</code> through to <code>h6</code> should be used
                             and correctly represent hierarchy.
