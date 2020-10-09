@@ -76,7 +76,7 @@ import {
     HooksInPractice,
 } from './pages/Overview';
 
-import {Color, Typography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
+import {Color, Typography, LegacyTypography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
 
 import {
     VoiceAndTone,
@@ -129,6 +129,7 @@ function Transitions() {
 
                     {/* Foundation */}
                     <Route exact={true} path="/foundation/color" render={() => <Color />} />
+                    <Route exact={true} path="/foundation/legacy-typography" render={() => <LegacyTypography />} />
                     <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
                     <Route exact={true} path="/foundation/layout" render={() => <Layout />} />
                     <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
