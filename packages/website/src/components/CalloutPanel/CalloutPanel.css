@@ -9,5 +9,5 @@
     padding-bottom: var(--cmds-docs-spacing-32);
     font-size: var(--cmds-docs-font-size-24);
     color: var(--text-dark-color);
-    font-weight: var(--cmds-docs-font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-heavy);
 }

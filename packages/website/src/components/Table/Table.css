@@ -8,7 +8,7 @@
 .cmds-docs-table__heading {
     border-bottom: 1px solid var(--cmds-docs-color-border-other);
     color: var(--cmds-docs-color-text-heavy);
-    font-weight: var(--cmds-docs-font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-heavy);
     text-align: left;
     padding-bottom: var(--cmds-docs-spacing-16);
     padding-left: var(--cmds-docs-spacing-16);

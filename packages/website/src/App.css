@@ -7,6 +7,12 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 500;
+    src: url(./fonts/Graphik-Medium.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 600;
     src: url(./fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
@@ -95,7 +101,7 @@
     --cmds-docs-font-weight-light: 400;
     --cmds-docs-font-weight-medium: 500;
     /** in graphik, 500 is pretty heavy */
-    --cmds-docs-font-weight-heavy: 500;
+    --cmds-docs-font-weight-heavy: 600;
 
     /** Spacing 4-base scale */
     --cmds-docs-spacing-4: 0.25rem;
@@ -114,7 +120,7 @@
 }
 
 .cmds-docs-heading-size-large {
-    font-weight: var(--cmds-docs-font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-heavy);
     font-size: var(--cmds-docs-font-size-heading-large);
     color: var(--cmds-docs-color-text-heavy);
 }
@@ -170,7 +176,7 @@
 .cmds-docs-typography h2 {
     color: var(--cmds-docs-color-text-heavy);
     font-size: var(--cmds-docs-font-size-heading-large);
-    font-weight: var(--cmds-docs-font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-heavy);
     margin-bottom: var(--cmds-docs-spacing-24);
     margin-top: var(--cmds-docs-spacing-36);
 }
@@ -260,7 +266,7 @@ body {
 }
 
 strong {
-    font-weight: var(--cmds-docs-font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-heavy);
 }
 
 kbd {

@@ -39,7 +39,7 @@
 
 .cmds-docs-typography-section__size-value-title {
     font-size: var(--cmds-docs-font-size-18);
-    font-weight: var(--cmds-docs-font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-heavy);
 }
 
 .cmds-docs-typography-section__size__subtitle {
