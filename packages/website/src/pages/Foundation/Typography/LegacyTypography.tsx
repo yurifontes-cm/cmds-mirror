@@ -17,13 +17,19 @@ const LegacyTypography = () => {
             <PageHeading
                 title="Legacy typography"
                 introduction={
-                    <p className="cmds-docs-styled-links">Legacy typography classes for various heading sizes and font sizes. <a href="/#/foundation/typography">View the current typography</a>.</p>
+                    <p className="cmds-docs-styled-links">
+                        Legacy typography classes for various heading sizes and font sizes.{' '}
+                        <a href="/#/foundation/typography">View the current typography</a>.
+                    </p>
                 }
             />
-            <Spacing top="medium" between="x-large">
+            <Spacing top="medium" between="large">
                 <div>
                     <Spacing bottom="medium" between="small">
-                        <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Heading sizes</h2>} id="heading-sizes" />
+                        <HeadingWithLink
+                            component={<h2 className="cmds-docs-heading-size-large">Heading sizes</h2>}
+                            id="heading-sizes"
+                        />
                         <p>
                             When using headings, the elements <code>h1</code> through to <code>h6</code> should be used
                             and correctly represent hierarchy.
@@ -57,7 +63,10 @@ const LegacyTypography = () => {
 
                 <div>
                     <Spacing bottom="large" between="small">
-                        <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">UI Copy font sizes</h2>} id="ui-copy" />
+                        <HeadingWithLink
+                            component={<h2 className="cmds-docs-heading-size-large">UI Copy font sizes</h2>}
+                            id="ui-copy"
+                        />
                         <p>General font sizes applied to various UI elements.</p>
                     </Spacing>
 
