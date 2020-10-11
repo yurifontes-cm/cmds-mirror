@@ -63,7 +63,7 @@
     "@cmds/codeblock": "^1.2.1",
     "@cmds/colorpicker": "^2.4.0",
     "@cmds/confetti": "^2.0.1",
-    "@cmds/css-global": "^13.4.1",
+    "@cmds/css-global": "^13.5.0",
     "@cmds/css-internal": "^5.4.0",
     "@cmds/datepicker": "^2.6.0",
     "@cmds/dialog": "^2.1.1",
