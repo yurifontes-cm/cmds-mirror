@@ -1,6 +1,8 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Tooltip} from '../src/Tooltip';
 import {TooltipPopover} from '../src/TooltipPopover';
+import {Button} from '@cmds/button';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 
 const popover = () => (
     <div>
@@ -142,6 +144,31 @@ const popoverHover = () => (
     </div>
 );
 
+const popoverClickOutside = () => {
+    const [isActive, setActive] = useState(true);
+
+    const onClose = () => {
+        setActive(false);
+    }
+
+    return (
+        <div>
+            <h2>ReactClickOutside applied in implementation</h2>
+            <Button onClick={() => setActive(true)}>show tooltip</Button>
+            {isActive &&
+                <ReactClickOutside
+                    id="tooltip-click-outside"
+                    callback={onClose}
+                >
+                    <TooltipPopover id="default-tip-2">
+                        click outside the tooltip to dismiss
+                    </TooltipPopover>
+                </ReactClickOutside>
+            }
+        </div>
+    );
+}
+
 const popoverExamples = [
     {
         name: 'Default',
@@ -157,6 +184,11 @@ const popoverExamples = [
         name: 'Hover implementation',
         category: 'Popover',
         component: popoverHover
+    },
+    {
+        name: 'ReactClickOutside implementation',
+        category: 'Popover',
+        component: popoverClickOutside
     },
 ];
 

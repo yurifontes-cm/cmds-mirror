@@ -5,6 +5,7 @@ import {Spacing} from '@cmds/spacing';
 import {InfoIcon} from '@cmds/icon';
 import {Button} from '@cmds/button';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -22,16 +23,13 @@ const controls = [
             {
                 name: 'Tooltip (default)',
                 id: 'tooltip',
-                // disableRule: (exampleState: any) => {
-                //     return exampleState.isTooltipOnly === true;
-                // },
             },
             {
                 name: 'Infotip',
                 id: 'infotip',
-                // disableRule: (exampleState: any) => {
-                //     return exampleState.isTooltipOnly === true;
-                // },
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
             },
         ],
     },
@@ -127,6 +125,9 @@ const controls = [
             {
                 name: 'Tooltip only (TooltipPopover)',
                 id: 'isTooltipOnly',
+                disableRule: (exampleState: any) => {
+                    return exampleState.type === 'infotip';
+                },
                 enableRule: (event: any, exampleState: any) => {
                     return {alwaysVisible: true};
                 },
@@ -168,6 +169,8 @@ const TooltipExamples = () => {
         trigger: 'inline',
         type: 'tooltip',
     });
+
+    const [isPopoverActive, setPopoverActive] = useState(true);
 
     useEffect(() => {
         const queryProps = getPropsFromQueryString();
@@ -211,6 +214,33 @@ const TooltipExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const exampleTooltipPopover = () => {
+        const onClose = () => {
+            setPopoverActive(false);
+        }
+
+        return (
+            <div style={{position: 'relative', display: 'flex', justifyContent: 'center'}}>
+                <Button appearance="secondary" onClick={() => setPopoverActive(true)}>Show tooltip</Button>
+                {isPopoverActive &&
+                    <div style={{position: 'absolute', top: 'calc(100% + 16px)'}}>
+                        <ReactClickOutside
+                            id="tooltip-click-outside"
+                            callback={onClose}
+                        >
+                            <TooltipPopover
+                                id="example-tooltip-click-outside"
+                                arrowPosition="top-center"
+                            >
+                                Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside. Write your own CSS to position the tooltip.
+                            </TooltipPopover>
+                        </ReactClickOutside>
+                    </div>
+                }
+            </div>
+        );
+    }
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -219,14 +249,8 @@ const TooltipExamples = () => {
                         componentSlot={
                             <Spacing below="x-large">
                                 <Spacing horizontal="x-large">
-                                    {exampleState.isTooltipOnly ? (
-                                        <TooltipPopover id="example-tooltip-popover">
-                                            <div>
-                                                We’ll analyse your subject based on length and words used. We’ll then
-                                                suggest if you should review it or if it’s good to go.
-                                            </div>
-                                        </TooltipPopover>
-                                    ) : (
+                                    {exampleState.isTooltipOnly ? exampleTooltipPopover()
+                                    : (
                                         exampleState.type === 'tooltip' ? (
                                             <React.Fragment>
                                                 {exampleState.trigger === 'inline' && `If you want to `}
@@ -295,16 +319,36 @@ const TooltipExamples = () => {
                     !exampleState.isTooltipOnly && exampleState.trigger === 'icon' ? `tooltipTriggerSlot={<InfoIcon size="16" />}` : ''
                 }
     tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}`}
-                overrideOutput={`${
-                    exampleState.isTooltipOnly
-                        ? `<TooltipPopover
-    id="example-tooltip-popover"
-    arrowPosition="top-center" // top-center is default; note that the value is based on the arrow position
->
-    <div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>
-</TooltipPopover>`
-                        : ''
-                }`}
+                overrideOutput={`${exampleState.isTooltipOnly
+? `// Use ReactClickOutside if you would like the tooltip popover to be dismissed when clicked outside
+// import {ReactClickOutside} from '@cm-utils/react-click-outside';
+
+const tooltipPopoverClickOutside = () => {
+    const [isPopoverActive, setPopoverActive] = useState(true);
+
+    const onClose = () => {
+        setPopoverActive(false);
+    }
+
+    return (
+        <div>
+            <Button onClick={() => setPopoverActive(true)}>Show tooltip</Button>
+            {isPopoverActive &&
+                <ReactClickOutside
+                    id="tooltip-click-outside"
+                    callback={onClose}
+                >
+                    <TooltipPopover
+                        id="example-tooltip-click-outside"
+                        arrowPosition="top-center" // top-center is default; note that the value is based on the arrow position
+                    >
+                        Click outside the tooltip to dismiss
+                    </TooltipPopover>
+                </ReactClickOutside>
+            }
+        </div>
+    );
+}` : ''}`}
             />
         </div>
     );
