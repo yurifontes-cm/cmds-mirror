@@ -21,13 +21,18 @@ const withInlineDialog = () => {
     return (
         <ActionBar
             descriptionSlot={
-                <Button
-                    appearance="link"
-                    onClick={() => {
-                        console.log('Clicked the action');
-                    }}>
-                    Select All
-                </Button>
+                <React.Fragment>
+                    <div>this is description</div>
+                    <div>
+                        <Button
+                            appearance="link"
+                            onClick={() => {
+                                console.log('Clicked the action');
+                            }}>
+                            Select All
+                        </Button>
+                    </div>
+                </React.Fragment>
             }
             actionSlot={[
                 <ActionBarButton
@@ -152,7 +157,6 @@ const withInlineDialog = () => {
                     )}
                 </React.Fragment>,
             ]}
-            description="this is description"
         />
     );
 };
@@ -164,13 +168,18 @@ const examples = [
         component: () => (
             <ActionBar
                 descriptionSlot={
-                    <Button
-                        appearance="link"
-                        onClick={() => {
-                            console.log('Clicked the action');
-                        }}>
-                        Select All
-                    </Button>
+                    <React.Fragment>
+                        <div>this is description</div>
+                        <div>
+                            <Button
+                                appearance="link"
+                                onClick={() => {
+                                    console.log('Clicked the action');
+                                }}>
+                                Select All
+                            </Button>
+                        </div>
+                    </React.Fragment>
                 }
                 actionSlot={[
                     <button
@@ -192,7 +201,6 @@ const examples = [
                         <span>Delete</span>
                     </button>,
                 ]}
-                description="this is description"
             />
         ),
     },
