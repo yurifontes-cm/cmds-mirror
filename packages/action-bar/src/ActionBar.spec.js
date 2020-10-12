@@ -14,16 +14,21 @@ describe('ActionBar', () => {
     it('should render', () => {
         const {container} = render(
             <ActionBar
-                actionSlot={
-                    <Button
-                        appearance="link"
-                        onClick={() => {
-                            console.log('Clicked the action');
-                        }}>
-                        Select All
-                    </Button>
+                descriptionSlot={
+                    <React.Fragment>
+                        <div>this is description</div>
+                        <div>
+                            <Button
+                                appearance="link"
+                                onClick={() => {
+                                    console.log('Clicked the action');
+                                }}>
+                                Select All
+                            </Button>
+                        </div>
+                    </React.Fragment>
                 }
-                buttonGroup={[
+                actionSlot={[
                     <ActionBarButton
                         text="Preview"
                         onClick={() => {
@@ -31,7 +36,6 @@ describe('ActionBar', () => {
                         }}
                     />,
                 ]}
-                description="this is description"
             />
         );
 
@@ -41,16 +45,21 @@ describe('ActionBar', () => {
     it('should render the description', () => {
         const {container} = render(
             <ActionBar
-                actionSlot={
-                    <Button
-                        appearance="link"
-                        onClick={() => {
-                            console.log('Clicked the action');
-                        }}>
-                        Select All
-                    </Button>
+                descriptionSlot={
+                    <React.Fragment>
+                        <div>this is description</div>
+                        <div>
+                            <Button
+                                appearance="link"
+                                onClick={() => {
+                                    console.log('Clicked the action');
+                                }}>
+                                Select All
+                            </Button>
+                        </div>
+                    </React.Fragment>
                 }
-                buttonGroup={[
+                actionSlot={[
                     <ActionBarButton
                         text="Preview"
                         onClick={() => {
@@ -58,7 +67,6 @@ describe('ActionBar', () => {
                         }}
                     />,
                 ]}
-                description="this is description"
             />
         );
 
@@ -68,16 +76,21 @@ describe('ActionBar', () => {
     it('should render the buttonGrouop', () => {
         const {container} = render(
             <ActionBar
-                actionSlot={
-                    <Button
-                        appearance="link"
-                        onClick={() => {
-                            console.log('Clicked the action');
-                        }}>
-                        Select All
-                    </Button>
+                descriptionSlot={
+                    <React.Fragment>
+                        <div>this is description</div>
+                        <div>
+                            <Button
+                                appearance="link"
+                                onClick={() => {
+                                    console.log('Clicked the action');
+                                }}>
+                                Select All
+                            </Button>
+                        </div>
+                    </React.Fragment>
                 }
-                buttonGroup={[
+                actionSlot={[
                     <ActionBarButton
                         text="Preview"
                         onClick={() => {
@@ -85,7 +98,6 @@ describe('ActionBar', () => {
                         }}
                     />,
                 ]}
-                description="this is description"
             />
         );
 
