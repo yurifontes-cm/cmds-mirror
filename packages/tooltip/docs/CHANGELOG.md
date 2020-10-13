@@ -1,3 +1,7 @@
+#### 5.1.1 (13 Oct 2020)
+* Fix: Make `infotip` type available to `TooltipPopover`.
+* Fix: Make `offset` available to positions `top-center` and `bottom-center`.
+
 #### 5.1.0 (26 Aug 2020)
 * Add: New `type` prop with `tooltip` (default) and `infotip` options.
 

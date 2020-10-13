@@ -37,6 +37,8 @@ const generateTooltipVisibilityStyle = ({isCssControlled, isActive, offset, posi
         }
 
         const directions: DirectionDictionary = {
+            'bottom-center': {left: [`${offset}px`]},
+            'top-center': {left: [`${offset}px`]},
             'top-left': {left: [`${offset}px`]},
             'bottom-left': {left: [`${offset}px`]},
             'bottom-right': {right: [`${offset}px`]},
@@ -107,7 +109,7 @@ interface Props {
      */
     isInline: boolean;
     /**
-     * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply based on the original position of the component in the direction the `position` suggests.
+     * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply along the x or y axis depending on `position`. `top-right` and `bottom-right` will calculate the offset from the right hand side.
      */
     offset?: number;
     /**

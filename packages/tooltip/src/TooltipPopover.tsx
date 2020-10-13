@@ -66,7 +66,11 @@ interface Props {
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
-    qaOverride?: string,
+    qaOverride?: string;
+    /**
+     * Specifies the type of TooltipPopover.
+     */
+    type?: 'tooltip' | 'infotip';
 }
 
 class TooltipPopover extends PureComponent<Props> {
@@ -86,6 +90,7 @@ class TooltipPopover extends PureComponent<Props> {
             offsetArrow,
             width,
             qaOverride,
+            type,
         } = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
@@ -93,6 +98,7 @@ class TooltipPopover extends PureComponent<Props> {
         const classList = classNames({
             'cmds-tooltip-popover': true,
             [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
+            [`cmds-tooltip-popover--${type}`]: type,
             [`qa-tooltip-popover-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         });

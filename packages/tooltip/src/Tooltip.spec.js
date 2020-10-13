@@ -135,6 +135,36 @@ describe('Tooltip Slot', () => {
         expect(container.querySelectorAll('.cmds-tooltip--left-middle').length).toEqual(1);
     });
 
+    it('should output correct offset (top center)', () => {
+        const {container} = render(
+            <Tooltip
+                id="test-tooltip"
+                position="top-center"
+                offset="2"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--top-center').length).toEqual(1);
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('left: 2px');
+    });
+
+    it('should output correct offset (bottom center)', () => {
+        const {container} = render(
+            <Tooltip
+                id="test-tooltip"
+                position="bottom-center"
+                offset="2"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--bottom-center').length).toEqual(1);
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('left: 2px');
+    });
+
     it('should output correct offset (top left)', () => {
         const {container} = render(
             <Tooltip
@@ -475,5 +505,18 @@ describe('Tooltip Infotip', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--infotip').length).toEqual(1);
+    });
+});
+
+describe('TooltipPopover Infotip', () => {
+    it('should output correct appearance', () => {
+        const {container} = render(
+            <TooltipPopover id="test-1-tip"
+                type="infotip">
+                Tooltip text
+            </TooltipPopover>
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip-popover--infotip').length).toEqual(1);
     });
 });

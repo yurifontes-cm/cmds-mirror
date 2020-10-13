@@ -60,6 +60,58 @@ const popover = () => (
     </div>
 );
 
+const popoverInfotip = () => {
+    const [isActive, setActive] = useState(true);
+
+    const onClose = () => {
+        setActive(false);
+    }
+
+    return (
+        <div>
+            <div
+                style={{
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '7rem 8rem',
+                    padding: '1rem',
+                    width: '350px',
+                    position: 'relative'
+                }}
+            >
+                <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip default position</h2>
+                <TooltipPopover type="infotip" id="info-tip">
+                    Today is the 9th of July
+                </TooltipPopover>
+            </div>
+            <div className="c-tooltip-popover-wrapper">
+                <button className="c-tooltip-popover-trigger">
+                    <strong>hover me</strong>
+                </button>
+                <div className="c-tooltip-popover">
+                    <TooltipPopover type="infotip" id="info-tip-2">
+                        good morning my dude
+                    </TooltipPopover>
+                </div>
+            </div>
+            <div>
+                <h2>ReactClickOutside applied in implementation</h2>
+                <Button onClick={() => setActive(true)}>show tooltip</Button>
+                {isActive &&
+                    <ReactClickOutside
+                        id="tooltip-click-outside"
+                        callback={onClose}
+                    >
+                        <TooltipPopover type="infotip" id="info-tip-3">
+                            click outside the tooltip to dismiss
+                        </TooltipPopover>
+                    </ReactClickOutside>
+                }
+            </div>
+        </div>
+    );
+}
+
 const popoverOffsetArrow = () => (
     <div>
         <div
@@ -122,9 +174,9 @@ const popoverHover = () => (
     <div>
         <h2>Custom hover applied in implementation</h2>
         <div className="c-tooltip-popover-wrapper">
-            <div className="c-tooltip-popover-trigger">
+            <button className="c-tooltip-popover-trigger">
                 <strong>🍉 trigger text</strong>
-            </div>
+            </button>
             <div className="c-tooltip-popover">
                 <TooltipPopover id="default-tip-2">
                     good morning my dude
@@ -132,9 +184,9 @@ const popoverHover = () => (
             </div>
         </div>
         <div className="c-tooltip-popover-wrapper">
-            <div className="c-tooltip-popover-trigger">
+            <button className="c-tooltip-popover-trigger">
                 <strong>🍉 tooltip with width</strong>
-            </div>
+            </button>
             <div className="c-tooltip-popover">
                 <TooltipPopover width={120} id="default-tip-2">
                     tooltip with width 120px
@@ -174,6 +226,11 @@ const popoverExamples = [
         name: 'Default',
         category: 'Popover',
         component: popover
+    },
+    {
+        name: 'Infotip type',
+        category: 'Popover',
+        component: popoverInfotip
     },
     {
         name: 'Default with arrow offsets',
