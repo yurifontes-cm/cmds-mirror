@@ -255,6 +255,36 @@ describe('Tooltip Slot', () => {
         expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`top: calc(50% + 2px)`);
     });
 
+    it('should output correct arrow offset (top center)', () => {
+        const {container} = render(
+            <Tooltip
+                id="test-tooltip"
+                position="top-center"
+                offsetArrow="5"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--top-center').length).toEqual(1);
+        expect(container.querySelector('.cmds-tooltip__arrow')).toHaveStyle(`left: 5px`);
+    });
+
+    it('should output correct arrow offset (bottom center)', () => {
+        const {container} = render(
+            <Tooltip
+                id="test-tooltip"
+                position="bottom-center"
+                offsetArrow="5"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--bottom-center').length).toEqual(1);
+        expect(container.querySelector('.cmds-tooltip__arrow')).toHaveStyle(`left: 5px`);
+    });
+
     it('should output correct arrow offset (top left)', () => {
         const {container} = render(
             <Tooltip

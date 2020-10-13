@@ -504,8 +504,8 @@ const tooltipTriggerBottomLeft = () => (
             width={150}
             id="frown-tip"
             isInline={true}
-            offset={-9}
-            position="bottom-left"
+            offset={10}
+            position="top-center"
             tooltipTriggerSlot={<p>
                 <strong>☹️</strong>
             </p>}

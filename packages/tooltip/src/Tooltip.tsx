@@ -80,6 +80,8 @@ const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
     }
 
     const directions: DirectionDictionary = {
+        'bottom-center': {left: [`${offsetArrow}px`]},
+        'top-center': {left: [`${offsetArrow}px`]},
         'top-left': {left: [`${offsetArrow}px`]},
         'bottom-left': {left: [`${offsetArrow}px`]},
         'bottom-right': {right: [`${offsetArrow}px`]},
