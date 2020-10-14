@@ -5,7 +5,7 @@ interface ActionBarProps {
     /** Adds description and actionable elements on the left side. */
     descriptionSlot: React.ReactNode | React.ReactNode[];
     /** Adds actions in a group on the right side. The component will handle the spacing for multiple children elements. */
-    actionSlot?: React.ReactNode[];
+    actionSlot: React.ReactNode[];
 }
 
 /**
