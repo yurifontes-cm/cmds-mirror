@@ -26,8 +26,9 @@ const TooltipDocument = ({routeProps}: any) => {
                             When using the TooltipPopover and implementing the hover behaviour, ensure that you use an
                             interactive element such as a <code>button</code> for the trigger, so that it remains
                             accessible. If this is not possible due to other interactive elements being used in the
-                            trigger (such as an <code>input</code>), make use of the <code>cmds-g-visually-hidden</code>
-                            helper class to provide helper text to assistive technologies.
+                            trigger (such as an <code>input</code>), make use of
+                            the <code>cmds-g-visually-hidden</code> helper class to provide helper text to assistive
+                            technologies.
                         </p>
                     </Guideline>
                 }
