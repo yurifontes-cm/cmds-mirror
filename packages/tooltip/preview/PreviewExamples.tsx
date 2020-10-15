@@ -489,6 +489,34 @@ const tooltipProtip = () => (
     </div>
 );
 
+const tooltipTriggerTopCenter = () => (
+    <div
+        style={{
+            backgroundColor: 'teal',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '350px'
+        }}
+    >
+        <Tooltip
+            isActive={true}
+            width={150}
+            id="frown-tip"
+            isInline={true}
+            offset={10}
+            position="top-center"
+            tooltipTriggerSlot={<p>
+                <strong>☹️</strong>
+            </p>}
+            tooltipSlot={
+                <span>that is some tiny tooltip trigger text</span>
+            }
+        />
+    </div>
+);
+
+
 const tooltipTriggerBottomLeft = () => (
     <div
         style={{
@@ -730,6 +758,11 @@ const examples = [
         name: 'Tooltip width: PRO TIP 🤣',
         category: 'Custom tooltip width',
         component: tooltipProtip
+    },
+    {
+        name: 'Top center',
+        category: 'Offset',
+        component: tooltipTriggerTopCenter
     },
     {
         name: 'Bottom left',
