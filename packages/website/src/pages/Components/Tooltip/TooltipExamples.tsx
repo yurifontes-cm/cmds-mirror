@@ -27,9 +27,6 @@ const controls = [
             {
                 name: 'Infotip',
                 id: 'infotip',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
         ],
     },
@@ -125,9 +122,6 @@ const controls = [
             {
                 name: 'Tooltip only (TooltipPopover)',
                 id: 'isTooltipOnly',
-                disableRule: (exampleState: any) => {
-                    return exampleState.type === 'infotip';
-                },
                 enableRule: (event: any, exampleState: any) => {
                     return {alwaysVisible: true};
                 },
@@ -231,6 +225,7 @@ const TooltipExamples = () => {
                             <TooltipPopover
                                 id="example-tooltip-click-outside"
                                 arrowPosition="top-center"
+                                type={exampleState.type}
                             >
                                 Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside. Write your own CSS to position the tooltip.
                             </TooltipPopover>

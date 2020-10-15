@@ -153,7 +153,7 @@
     "@cm-tools/package-audit": "^1.0.0",
     "@cm-tools/scaffold": "^1.1.0",
     "@cmds/spinner": "^5.1.0",
-    "@cmds/tooltip": "^5.1.0",
+    "@cmds/tooltip": "^5.1.1",
     "@testing-library/user-event": "^12.1.6",
     "@types/classnames": "^2.2.10",
     "@types/gsap": "^1.20.2",
