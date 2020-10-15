@@ -1,6 +1,6 @@
 {
     "name": "@cmds/action-bar",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -18,8 +18,10 @@
         "vars": "node -r esm ../../scripts/createvariables.js",
         "start": "npm run preview"
     },
-    "files": ["dist"],
-    "cmds:status": "stable", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "category": "structure",
     "cmds:component": "action-bar",
     "cmds:menuname": "ActionBar",

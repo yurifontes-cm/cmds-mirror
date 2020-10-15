@@ -11,6 +11,7 @@ import './fonts/Graphik-Bold.ttf';
 import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 
 import '@cmds/css-global/dist/cmds.css';
+import '@cmds/action-bar/dist/component.css';
 import '@cmds/button/dist/component.css';
 import '@cmds/icon/dist/component.css';
 import '@cmds/spinner/dist/component.css';
