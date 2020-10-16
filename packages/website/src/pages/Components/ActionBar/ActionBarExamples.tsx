@@ -4,7 +4,7 @@ import {ActionBar} from '@cmds/action-bar';
 import {ActionBarButton} from '@cmds/action-bar';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
-import {CopyIcon, DeleteIcon, PreviewIcon} from '@cmds/icon';
+import {CopyIcon, DeleteIcon, PreviewIcon, TagIcon} from '@cmds/icon';
 import {Dialog} from '@cmds/dialog';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
@@ -16,7 +16,42 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
-const controls = [];
+const controls = [
+    {
+        name: 'Description',
+        id: 'description',
+        type: 'union',
+        values: [
+            {
+                name: 'Description only',
+                id: 'descOnly',
+            },
+            {
+                name: 'With link button',
+                id: 'hasButton',
+            },
+        ],
+    },
+    {
+        name: 'Actions',
+        id: 'actionType',
+        type: 'union',
+        values: [
+            {
+                name: 'Buttons',
+                id: 'button',
+            },
+            {
+                name: 'With inline dialog',
+                id: 'inlineDialog',
+            },
+            {
+                name: 'With dialog (click Delete button)',
+                id: 'dialog',
+            },
+        ],
+    },
+];
 
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
@@ -50,6 +85,20 @@ const conditionalProperties: ConditionalProperty[] = [
             deleteButton: null,
         },
     },
+    {
+        prop: 'description',
+        value: 'hasButton',
+        override: {
+            description: null,
+        }
+    },
+    {
+        prop: 'description',
+        value: 'descOnly',
+        override: {
+            description: null,
+        }
+    },
 ];
 
 /**
@@ -58,18 +107,18 @@ const conditionalProperties: ConditionalProperty[] = [
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const ActionBarExamples = () => {
-    const [isDialogOpen, setDialogOpen] = useState(false);
-    const [dialogOffset, setDialogOffset] = useState({
+    const [isInlineDialogOpen, setInlineDialogOpen] = useState(true);
+    const [inlineDialogOffset, setInlineDialogOffset] = useState({
         top: '60px',
         bottom: 'auto',
-        right: 'auto',
+        right: '0',
         left: 'auto',
     });
     const [dialogActive, setDialogActive] = useState(false);
 
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'primary',
-        size: 'large',
+        description: 'hasButton',
+        actionType: 'button',
     });
 
     useEffect(() => {
@@ -114,155 +163,166 @@ const ActionBarExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const actionSlotButtons = [
+        <ActionBarButton
+            icon={<CopyIcon size="base" />}
+            text="Copy"
+            onClick={() => {
+                console.log('Copy button clicked');
+            }}
+        />,
+        <ActionBarButton
+            icon={<DeleteIcon size="base" />}
+            text="Delete"
+            onClick={() => {
+                console.log('Delete button clicked');
+            }}
+        />
+    ];
+
+    const actionSlotInlineDialog = [
+        <ActionBarButton
+            icon={<CopyIcon size="base" />}
+            text="Copy"
+            onClick={() => {
+                console.log('Copy button clicked');
+            }}
+        />,
+        <InlineDialog
+            onClose={() => {
+                setInlineDialogOpen(false);
+            }}
+            onTriggerClick={(openState) => {
+                setInlineDialogOpen(openState);
+            }}
+            triggerButtonSlot={
+                <button
+                    className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+                    onClick={() => {
+                        console.log('Tag button clicked');
+                    }}
+                >
+                    <TagIcon size="base" />
+                    <span>Tag</span>
+                </button>
+            }
+            contentSlot={
+                <Spacing inside="base">
+                    <Choice
+                        id="shopping"
+                        name="tag-name"
+                        onChange={() => {
+                            console.log('Option clicked');
+                        }}
+                        type="checkbox"
+                        label="🛍 Shopping"
+                    />
+                    <Choice
+                        id="newsletters"
+                        name="tag-name"
+                        onChange={() => {
+                            console.log('Option clicked');
+                        }}
+                        type="checkbox"
+                        label="🗞 Newsletters"
+                    />
+                    <Choice
+                        id="cooking"
+                        name="tag-name"
+                        onChange={() => {
+                            console.log('Option clicked');
+                        }}
+                        type="checkbox"
+                        label="🥘 Cooking"
+                    />
+                </Spacing>
+            }
+            offset={inlineDialogOffset}
+            isDialogControlledOpen={isInlineDialogOpen}
+            id="dialog-examplepreview"
+        />,
+    ];
+
+    const actionSlotDialog = [
+        <React.Fragment>
+            <button
+                className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+                onClick={() => {
+                    setDialogActive(true);
+                }}
+            >
+                <DeleteIcon size="base" />
+                <span>Delete</span>
+            </button>
+            {dialogActive && (
+                <Dialog
+                    appearance="dialog"
+                    onClose={() => setDialogActive(false)}
+                    headingSlot={
+                        <h1 className="cmds-font-size--large">
+                            Delete ‘dancing with a ghost (copy 6)’?
+                        </h1>
+                    }
+                    contentSlot={
+                        <Spacing inside="medium" between="medium">
+                            <div>
+                                You can restore this campaign from the <strong>Deleted</strong> view
+                                for 30 days after deletion.
+                            </div>
+                        </Spacing>
+                    }
+                    actionSlot={[
+                        {
+                            appearance: 'primary',
+                            text: 'Yes, delete',
+                            onClick: () => {
+                                setDialogActive(false);
+                            },
+                        },
+                        {
+                            appearance: 'link-secondary',
+                            text: 'No, keep',
+                            onClick: () => {
+                                setDialogActive(false);
+                            },
+                        },
+                    ]}
+                />
+            )}
+        </React.Fragment>,
+    ];
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <ActionBar
-                                descriptionSlot={
-                                    <React.Fragment>
-                                        <div>this is description</div>
-                                        <div>
-                                            <Button
-                                                appearance="link"
-                                                onClick={() => {
-                                                    console.log('Clicked the action');
-                                                }}>
-                                                Select All
-                                            </Button>
-                                        </div>
-                                    </React.Fragment>
-                                }
-                                actionSlot={[
-                                    <ActionBarButton
-                                        icon={<PreviewIcon size="base" />}
-                                        text="Preview"
-                                        onClick={() => {
-                                            console.log('preview clicked');
-                                        }}
-                                    />,
-                                    <ActionBarButton
-                                        text="No Icon"
-                                        onClick={() => {
-                                            console.log('preview clicked');
-                                        }}
-                                    />,
-                                    <InlineDialog
-                                        onClose={() => {
-                                            setDialogOpen(false);
-                                        }}
-                                        onTriggerClick={(openState) => {
-                                            setDialogOpen(openState);
-                                        }}
-                                        triggerButtonSlot={
-                                            <button
-                                                className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
-                                                onClick={() => {
-                                                    console.log('button clicked');
-                                                }} // your own function
-                                            >
-                                                <CopyIcon size="base" />
-                                                <span>Copy</span>
-                                            </button>
-                                        }
-                                        contentSlot={
-                                            <Spacing inside="base">
-                                                <Choice
-                                                    id="lists"
-                                                    name="recipient-type"
-                                                    onChange={() => {
-                                                        console.log('button clicked');
-                                                    }} // your own function
-                                                    type="checkbox"
-                                                    label="Lists"
-                                                />
-                                                <Choice
-                                                    id="segments"
-                                                    name="recipient-type"
-                                                    onChange={() => {
-                                                        console.log('button clicked');
-                                                    }} // your own function
-                                                    type="checkbox"
-                                                    label="Segments"
-                                                />
-                                                <Choice
-                                                    id="engagement-segments"
-                                                    name="recipient-type"
-                                                    onChange={() => {
-                                                        console.log('button clicked');
-                                                    }} // your own function
-                                                    type="checkbox"
-                                                    label="Engagement segments"
-                                                />
-                                            </Spacing>
-                                        }
-                                        offset={dialogOffset}
-                                        isDialogControlledOpen={isDialogOpen}
-                                        id="dialog-examplepreview"
-                                    />,
-                                    <React.Fragment>
-                                        <button
-                                            className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
-                                            onClick={() => {
-                                                setDialogActive(true);
-                                            }} // your own function
-                                        >
-                                            <DeleteIcon size="base" />
-                                            <span>Delete</span>
-                                        </button>
-                                        {dialogActive && (
-                                            <Dialog
-                                                appearance="dialog"
-                                                hasDividers={true}
-                                                onClose={() => setDialogActive(false)} // use a hook
-                                                headingSlot={
-                                                    <h1 className="cmds-font-size--large">
-                                                        Are you sure you want to delete this list?
-                                                    </h1>
-                                                }
-                                                contentSlot={
-                                                    <Spacing inside="medium" between="medium">
-                                                        <div>
-                                                            You are about to delete{' '}
-                                                            <strong>1a COVID-19 New South Wales</strong> and all of its
-                                                            subscribers. This will not affect the same subscribers in
-                                                            any other lists, even if they use the same email. This
-                                                            action cannot be undone.
-                                                        </div>
-                                                        <Choice
-                                                            label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
-                                                            id="remove"
-                                                            name="example-dialog-delete"
-                                                            type="checkbox"
-                                                            onChange={() => {
-                                                                console.log('Choice clicked');
-                                                            }}
-                                                        />
-                                                    </Spacing>
-                                                }
-                                                actionSlot={[
-                                                    {
-                                                        appearance: 'primary',
-                                                        text: 'Delete list',
-                                                        onClick: () => {
-                                                            setDialogActive(false);
-                                                        },
-                                                    },
-                                                    {
-                                                        appearance: 'link',
-                                                        text: 'No, cancel',
-                                                        onClick: () => {
-                                                            setDialogActive(false);
-                                                        },
-                                                    },
-                                                ]}
-                                            />
-                                        )}
-                                    </React.Fragment>,
-                                ]}
-                            />
+                            <div style={{width: '100%'}}>
+                                <ActionBar
+                                    descriptionSlot={
+                                        <React.Fragment>
+                                            <div>1 campaign selected</div>
+                                            {exampleState.description === 'hasButton' && (
+                                                <div>
+                                                    <Button
+                                                        appearance="link"
+                                                        onClick={() => {
+                                                            console.log('Clicked the action');
+                                                        }}>
+                                                        Select All
+                                                    </Button>
+                                                </div>
+                                            )}
+                                        </React.Fragment>
+                                    }
+                                    actionSlot={
+                                        exampleState.actionType === 'button' && actionSlotButtons ||
+                                        exampleState.actionType === 'inlineDialog' && actionSlotInlineDialog ||
+                                        exampleState.actionType === 'dialog' && actionSlotDialog
+                                    }
+                                />
+                            </div>
                         }
                     />
                     <ExampleControls
@@ -275,28 +335,28 @@ const ActionBarExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['hasIcon']}
                 name="Button"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tonClick={() => { console.log('do something')}}`}
-                overrideOutput={`
-const [isDialogOpen, setDialogOpen] = useState(false);
-const [dialogOffset, setDialogOffset] = useState({
+                overrideOutput={
+                    `${exampleState.actionType === 'inlineDialog' ? `const [isInlineDialogOpen, setInlineDialogOpen] = useState(false);
+const [inlineDialogOffset, setInlineDialogOffset] = useState({
     top: '60px',
     bottom: 'auto',
-    right: 'auto',
+    right: '0',
     left: 'auto',
 });
-const [dialogActive, setDialogActive] = useState(false);
 
-return(
+` : ''}${exampleState.actionType === 'dialog' ? `const [dialogActive, setDialogActive] = useState(false);
+
+` : ''}return (
     <ActionBar
-        descriptionSlot={
+        descriptionSlot={${exampleState.description === 'descOnly' ? `
+            <div>1 campaign selected</div>` : ''} ${exampleState.description === 'hasButton' ? `
             <React.Fragment>
-                <div>this is description</div>
+                <div>1 campaign selected</div>
                 <div>
                     <Button
                         appearance="link"
@@ -306,81 +366,89 @@ return(
                         Select All
                     </Button>
                 </div>
-            </React.Fragment>
+            </React.Fragment>` : ''}
         }
-        actionSlot={[
+        actionSlot={[${exampleState.actionType === 'button' ? `
             <ActionBarButton
-                icon={<PreviewIcon size="base" />}
-                text="Preview"
+                icon={<CopyIcon size="base" />}
+                text="Copy"
                 onClick={() => {
-                    console.log('preview clicked');
+                    console.log('Copy button clicked');
                 }}
             />,
             <ActionBarButton
-                text="No Icon"
+                icon={<DeleteIcon size="base" />}
+                text="Delete"
                 onClick={() => {
-                    console.log('preview clicked');
+                    console.log('Delete button clicked');
+                }}
+            />` : ''} ${exampleState.actionType === 'inlineDialog' ? `
+            <ActionBarButton
+                icon={<CopyIcon size="base" />}
+                text="Copy"
+                onClick={() => {
+                    console.log('Copy button clicked');
                 }}
             />,
             <InlineDialog
                 onClose={() => {
-                    setDialogOpen(false);
+                    setInlineDialogOpen(false);
                 }}
                 onTriggerClick={(openState) => {
-                    setDialogOpen(openState);
+                    setInlineDialogOpen(openState);
                 }}
                 triggerButtonSlot={
                     <button
                         className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
                         onClick={() => {
-                            console.log('button clicked');
-                        }} // your own function
+                            console.log('Tag button clicked');
+                        }}
                     >
-                        <CopyIcon size="base" />
-                        <span>Copy</span>
+                        <TagIcon size="base" />
+                        <span>Tag</span>
                     </button>
                 }
                 contentSlot={
                     <Spacing inside="base">
                         <Choice
-                            id="lists"
-                            name="recipient-type"
+                            id="shopping"
+                            name="tag-name"
                             onChange={() => {
-                                console.log('button clicked');
-                            }} // your own function
+                                console.log('Option clicked');
+                            }}
                             type="checkbox"
-                            label="Lists"
+                            label="🛍 Shopping"
                         />
                         <Choice
-                            id="segments"
-                            name="recipient-type"
+                            id="newsletters"
+                            name="tag-name"
                             onChange={() => {
-                                console.log('button clicked');
-                            }} // your own function
+                                console.log('Option clicked');
+                            }}
                             type="checkbox"
-                            label="Segments"
+                            label="🗞 Newsletters"
                         />
                         <Choice
-                            id="engagement-segments"
-                            name="recipient-type"
+                            id="cooking"
+                            name="tag-name"
                             onChange={() => {
-                                console.log('button clicked');
-                            }} // your own function
+                                console.log('Option clicked');
+                            }}
                             type="checkbox"
-                            label="Engagement segments"
+                            label="🥘 Cooking"
                         />
                     </Spacing>
                 }
-                offset={dialogOffset}
-                isDialogControlledOpen={isDialogOpen}
-                id="dialog-examplepreview"
-            />,
+                offset={inlineDialogOffset}
+                isDialogControlledOpen={isInlineDialogOpen}
+                id="action-bar-inline-dialog-preview"
+            />` : ''} ${exampleState.actionType === 'dialog' ? `
             <React.Fragment>
                 <button
                     className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
                     onClick={() => {
                         setDialogActive(true);
-                    }} // your own function
+                    }}
                 >
                     <DeleteIcon size="base" />
                     <span>Delete</span>
@@ -388,44 +456,31 @@ return(
                 {dialogActive && (
                     <Dialog
                         appearance="dialog"
-                        hasDividers={true}
-                        onClose={() => setDialogActive(false)} // use a hook
+                        onClose={() => setDialogActive(false)}
                         headingSlot={
                             <h1 className="cmds-font-size--large">
-                                Are you sure you want to delete this list?
+                                Delete ‘dancing with a ghost (copy 6)’?
                             </h1>
                         }
                         contentSlot={
                             <Spacing inside="medium" between="medium">
                                 <div>
-                                    You are about to delete{' '}
-                                    <strong>1a COVID-19 New South Wales</strong> and all of its
-                                    subscribers. This will not affect the same subscribers in
-                                    any other lists, even if they use the same email. This
-                                    action cannot be undone.
+                                    You can restore this campaign from the <strong>Deleted</strong> view
+                                    for 30 days after deletion.
                                 </div>
-                                <Choice
-                                    label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
-                                    id="remove"
-                                    name="example-dialog-delete"
-                                    type="checkbox"
-                                    onChange={() => {
-                                        console.log('Choice clicked');
-                                    }}
-                                />
                             </Spacing>
                         }
                         actionSlot={[
                             {
                                 appearance: 'primary',
-                                text: 'Delete list',
+                                text: 'Yes, delete',
                                 onClick: () => {
                                     setDialogActive(false);
                                 },
                             },
                             {
-                                appearance: 'link',
-                                text: 'No, cancel',
+                                appearance: 'link-secondary',
+                                text: 'No, keep',
                                 onClick: () => {
                                     setDialogActive(false);
                                 },
@@ -433,7 +488,7 @@ return(
                         ]}
                     />
                 )}
-            </React.Fragment>,
+            </React.Fragment>` : ''}
         ]}
     />
 }`}

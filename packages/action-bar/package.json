@@ -25,7 +25,7 @@
     "category": "structure",
     "cmds:component": "action-bar",
     "cmds:menuname": "ActionBar",
-    "cmds:shortdesc": "The ActionBar is an actionable panel containing a descriptionSlot and an actionSlot.",
+    "cmds:shortdesc": "The ActionBar is a panel that appears on top of page content. It surfaces quick actions that can be performed on a single item, or for more than one item when selected in bulk.",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",

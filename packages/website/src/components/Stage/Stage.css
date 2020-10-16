@@ -21,4 +21,5 @@
 .cmds-docs-stage code:not(.cmds-codeblock__code) {
     color: var(--cmds-docs-color-code);
     font-family: Hack, Consolas, Menlo, 'Courier New', monospace;
+    font-weight: var(--cmds-docs-font-weight-light);
 }
