@@ -471,6 +471,15 @@ class OverflowMenu extends PureComponent<Props, State> {
                         {React.cloneElement(buttonSlot, {
                             ...buttonProps,
                             type: 'button',
+                            className: classNames(
+                                {
+                                    [`qa-button-${triggerId}`]: true,
+                                    'is-active': isActive,
+                                    'cmds-overflow-menu__trigger': !buttonSlot.props.className,
+                                    [`${buttonSlot.props.className}`]: buttonSlot.props.className,
+                                },
+                                `js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only`
+                            ),
                         })}
                     </React.Fragment>
                 ) : (
