@@ -29,6 +29,8 @@ import {
     TagIcon,
     ThumbnailIcon,
     TickIcon,
+    UserCheckIcon,
+    UserCrossIcon,
 } from '@cmds/icon';
 
 import {Button} from '@cmds/button';
@@ -149,6 +151,14 @@ const controls = [
             {
                 name: 'RemoveIcon',
                 id: 'RemoveIcon',
+            },
+            {
+                name: 'UserCheckIcon',
+                id: 'UserCheckIcon',
+            },
+            {
+                name: 'UserCrossIcon',
+                id: 'UserCrossIcon',
             },
             // {
             //     name: 'StepsIcon',

@@ -29,6 +29,8 @@ import {
     StepsIcon,
     TagIcon,
     TickIcon,
+    UserCheckIcon,
+    UserCrossIcon,
 } from './index';
 
 import {render, fireEvent} from '@testing-library/react';
@@ -198,6 +200,18 @@ describe('Icon', () => {
 
     it('should render TickIcon', () => {
         const {container} = render(<TickIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render UserCheckIcon', () => {
+        const {container} = render(<UserCheckIcon size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render UserCrossIcon', () => {
+        const {container} = render(<UserCrossIcon size="16" />);
 
         expect(container).toMatchSnapshot();
     });
