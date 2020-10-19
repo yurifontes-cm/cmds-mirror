@@ -29,3 +29,5 @@ export {StepsIcon} from './StepsIcon';
 export {TagIcon} from './TagIcon';
 export {ThumbnailIcon} from './ThumbnailIcon';
 export {TickIcon} from './TickIcon';
+export {UserCheckIcon} from './UserCheckIcon';
+export {UserCrossIcon} from './UserCrossIcon';
