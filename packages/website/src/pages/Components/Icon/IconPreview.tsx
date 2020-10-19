@@ -30,6 +30,8 @@ import {
     TagIcon,
     ThumbnailIcon,
     TickIcon,
+    UserCheckIcon,
+    UserCrossIcon,
 } from '@cmds/icon';
 import './IconPreview.css';
 
@@ -153,6 +155,14 @@ const IconPreview = () => {
             <div className="cmds-docs-icon-preview__icon">
                 <TickIcon size={SIZE} isActive={true} />
                 <p>TickIcon</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
+                <UserCheckIcon size={SIZE} />
+                <p>UserCheckIcon</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
+                <UserCrossIcon size={SIZE} />
+                <p>UserCrossIcon</p>
             </div>
         </div>
     );
