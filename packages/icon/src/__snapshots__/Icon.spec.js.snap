@@ -775,3 +775,47 @@ exports[`Icon should render TickIcon 1`] = `
   </span>
 </div>
 `;
+
+exports[`Icon should render UserCheckIcon 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="currentColor"
+    focusable="false"
+    viewBox="0 0 24 24"
+  >
+    <svg
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M8.5 11a4 4 0 100-8 4 4 0 000 8zM17 11l2 2 4-4"
+      />
+    </svg>
+  </svg>
+</div>
+`;
+
+exports[`Icon should render UserCrossIcon 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="currentColor"
+    focusable="false"
+    viewBox="0 0 24 24"
+  >
+    <svg
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M8.5 11a4 4 0 100-8 4 4 0 000 8zM18 8l5 5M23 8l-5 5"
+      />
+    </svg>
+  </svg>
+</div>
+`;
