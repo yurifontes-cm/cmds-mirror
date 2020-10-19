@@ -12,7 +12,6 @@ interface Props {
     appearance: Appearance;
     children: React.ReactNode | React.ReactNode[];
     onClose?: () => void;
-    toggleActive?: () => void;
     spacing?: Sizes;
     bottomSpacing?: Sizes;
     topSpacing?: Sizes;

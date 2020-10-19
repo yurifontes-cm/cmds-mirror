@@ -1,3 +1,6 @@
+#### 4.1.2 (19 Oct 2020)
+* Fix: Remove unused `toggleActive` from types.
+
 #### 4.1.1 (19 Aug 2020)
 * Fix: Move Dependencies with CSS into peer dependencies.
 
