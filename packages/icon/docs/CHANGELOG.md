@@ -1,3 +1,7 @@
+#### 8.5.0 (19 Oct 2020)
+* Add: New icon, `UserCheckIcon`
+* Add: New icon, `UserCrossIcon`
+
 #### 8.4.1 (24 Sep 2020)
 * Fix: SVG syntax to camelCase.
 
