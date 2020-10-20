@@ -14,6 +14,10 @@ export interface Props {
      */
     children?: React.ReactNode | React.ReactNode[];
     /**
+     * Allow the button to be attached to a specific form. Should only be used for actual button.
+     */
+    form?: string;
+    /**
      * Makes a button a link and the provided string should be a URL.
      */
     href?: string;
@@ -72,6 +76,7 @@ const Button = forwardRef(({
     children,
     disabled = false,
     href,
+    form,
     id,
     iconTitle,
     isIconOnly = false,
@@ -109,6 +114,7 @@ const Button = forwardRef(({
                 className: classList,
                 disabled: isLoading || (disabled && !href),
                 href: href && !disabled ? href : undefined,
+                form: !href && form,
                 id,
                 ref,
                 role: href ? 'button' : null,
