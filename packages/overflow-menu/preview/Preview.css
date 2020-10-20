@@ -14,6 +14,10 @@
     padding: 12px;
 }
 
+.jimmy:hover {
+    color: white;
+}
+
 .jimmy.is-active, 
 .jimmy.is-active:hover, 
 .jimmy.is-active:focus {
