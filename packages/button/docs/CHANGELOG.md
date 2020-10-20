@@ -1,3 +1,6 @@
+#### 13.1.0 (20 Oct 2020)
+- Add: `form` attribute to allow button to be attached to a form it is not within.
+
 #### 13.0.0 (18 Aug 2020)
 - Remove: `isDisabled` prop as this is now deprecated. Use `disabled` instead.
 
