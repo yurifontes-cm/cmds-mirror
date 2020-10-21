@@ -98,6 +98,13 @@
 }
 
 /**
+ * 1. Somewhat of a hack to handle the non visible months height not affecting the visible months height.
+ */
+.is-month-hidden.cmds-calendar__display-month {
+    max-height: rem(300); // [1]
+}
+
+/**
  * Day buttons
  */
 

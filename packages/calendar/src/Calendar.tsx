@@ -212,7 +212,13 @@ const Calendar = React.forwardRef(({
                             const currentCalendarMonth = currentCalendarDate.toLocaleDateString('en-US', {month: 'long'});
 
                             return (
-                                <div className="cmds-calendar__display-month" key={calendarsIndex}>
+                                <div
+                                    className={classNames({
+                                    'cmds-calendar__display-month': true,
+                                    'is-month-hidden': numberOfMonths === 'one' && calendarsIndex !== 1 || numberOfMonths === 'two' && (calendarsIndex === 0 || calendarsIndex === 3),
+                                    [`cmds-calendar__display-monthIndex-${calendar.month}`]: true,
+                                    [`cmds-calendar__display-calendarIndex-${calendarsIndex}`]: true,
+                                })} key={calendarsIndex}>
                                     <div className="cmds-calendar__heading">{currentCalendarMonth} {calendar.year}</div>
                                     <CalendarGrid
                                         disabledDatesBy={disabledDatesBy}
