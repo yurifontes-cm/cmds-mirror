@@ -438,4 +438,17 @@ describe('Card', () => {
 
         expect(testFn).toHaveBeenCalled();
     });
+
+
+    it('should show highlighted color when isHighlighted is true', () => {
+        const testFn = jest.fn();
+        const {container} = render(
+            <Card
+                id="highlight"
+                isHighlighted={true}
+            />
+        );
+
+        expect(container.querySelector('.cmds-card.is-highlighted')).toBeTruthy();
+    });
 });

@@ -30,6 +30,7 @@ interface CardProps {
     isActionsHidden?: boolean;
     isFavoriteEnabled?: boolean;
     isFavorited?: boolean;
+    isHighlighted?: boolean;
     isLoading?: boolean;
     isSelectable?: boolean;
     isSelectableVisible?: boolean;
@@ -122,6 +123,13 @@ class Card extends PureComponent<CardProps> {
          */
         isFavorited: PropTypes.bool,
         /**
+         * Signals if the component is highlighted.
+         *
+         * Requirements:
+         * - `appearance="data-table"`
+         */
+        isHighlighted: PropTypes.bool,
+        /**
          * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied.
          */
         isSelectable: PropTypes.bool,
@@ -193,6 +201,7 @@ class Card extends PureComponent<CardProps> {
             isSelectable,
             isSelectableVisible,
             isCustomActionsAlwaysVisible,
+            isHighlighted,
             label,
             onFavorite,
             onSelect,
@@ -214,6 +223,7 @@ class Card extends PureComponent<CardProps> {
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
+            'is-highlighted': isHighlighted,
             'is-active': isActive,
             'is-selectable': isSelectable,
             'is-selectable--visible': isSelectableVisible === true,

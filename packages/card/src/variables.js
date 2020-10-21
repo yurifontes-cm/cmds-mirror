@@ -65,6 +65,12 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
+		'id': '$cmds-card-highlighted-background-color',
+		'value': '#f0f4fa',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-card-selected-border-color',
 		'value': '$cmds-g-color-blue-600',
 		category: categories.color,

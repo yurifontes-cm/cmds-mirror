@@ -61,6 +61,10 @@
     border-color: $cmds-card-active-border-color;
 }
 
+.cmds-card.is-highlighted {
+    background-color: $cmds-card-highlighted-background-color;
+}
+
 .cmds-card.is-selected {
     border-color: $cmds-card-selected-border-color;
     box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
