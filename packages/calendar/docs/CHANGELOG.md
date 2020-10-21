@@ -1,3 +1,6 @@
+#### 0.5.0
+* Add: `border-radius` to calendar so it more easily fits within an `InlineDialog`.
+
 #### 0.4.0 
 * Add: `isSiblingMonthsVisible` allows the Calendar to show but disable adjacent month days.
 

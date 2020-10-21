@@ -17,6 +17,12 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
+		'id': '$cmds-calendar-border-radius',
+		'value': '$cmds-g-border-radius-large',
+		category: categories.border,
+		displayProperty: 'border-radius',
+	},
+	{
 		'id': '$cmds-calendar-visible-width',
 		'value': '336',
 		category: categories.size,

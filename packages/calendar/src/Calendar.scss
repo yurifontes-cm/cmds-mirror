@@ -3,6 +3,7 @@
 
 .cmds-calendar {
     background: $cmds-calendar-background;
+    border-radius: rem($cmds-calendar-border-radius);
     outline: 0;
     overflow: hidden;
     pointer-events: none;

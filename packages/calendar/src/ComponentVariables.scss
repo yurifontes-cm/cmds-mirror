@@ -1,6 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 
 $cmds-calendar-background: $cmds-g-color-white;
+$cmds-calendar-border-radius: $cmds-g-border-radius-large;
 $cmds-calendar-visible-width: 336;
 $cmds-calendar-day-button-size: 40;
 $cmds-calendar-day-button-hover-border-color: rgba($cmds-g-color-grey, 0.5);
@@ -22,6 +23,7 @@ $cmds-calendar-navigation-button-layer: 2;
 :root {
 
 --cmds-calendar-background: $cmds-g-color-white;
+--cmds-calendar-border-radius: $cmds-g-border-radius-large;
 --cmds-calendar-visible-width: 336;
 --cmds-calendar-day-button-size: 40;
 --cmds-calendar-day-button-hover-border-color: rgba($cmds-g-color-grey, 0.5);
