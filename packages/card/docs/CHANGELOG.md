@@ -1,3 +1,6 @@
+#### 5.7.0 (21 Oct 2020)
+* Add: `isHighlighted` prop for highlighting a Card when it is in a transitioning state.
+
 #### 5.6.0 (16 Sep 2020)
 * Add: ability for `customActionSlot` to be standalone and not require `actions` to render. This will always be visible if this is used in this way.
 
