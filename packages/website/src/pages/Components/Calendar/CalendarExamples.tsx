@@ -5,7 +5,7 @@ import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
-
+import {InlineDialog} from '@cmds/inline-dialog';
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
@@ -57,6 +57,10 @@ const controls = [
                 name: 'Disable 5th - 10th every month',
                 id: 'disabledCustom',
             },
+            {
+                name: 'Within popup',
+                id: 'isWithinPopup',
+            },
         ],
     },
 ];
@@ -76,7 +80,10 @@ const CalendarExamples = () => {
         type: 'single-date',
         numberOfMonths: 'one',
         disabledCustom: false,
+        isWithinPopup: false,
     });
+
+    const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(true);
 
     useEffect(() => {
         const queryProps = getPropsFromQueryString();
@@ -145,42 +152,151 @@ const CalendarExamples = () => {
         year: 2020,
     };
 
+    const calendarProps = {
+        date: singleDate,
+        onSelectStartDate: (dateObj) => {
+            setStartDate(dateObj as any);
+        },
+        onSelectEndDate: (dateObj) => {
+            setEndDate(dateObj as any);
+        },
+        disabledDatesBy: exampleState.disabledCustom
+            ? (dateObj) => {
+                  const {day, month, year} = dateObj;
+
+                  if (day > 5 && day < 10) {
+                      return true;
+                  }
+
+                  return false;
+              }
+            : () => false,
+        startDate,
+        endDate,
+        disabledDatesAfter: exampleState.disabledAfter ? disabledDate : undefined,
+        disabledDatesBefore: exampleState.disabledBefore ? disabledDate : undefined,
+        onSelectDate: setSingleDate,
+        numberOfMonths: exampleState.numberOfMonths,
+        type: exampleState.type,
+        id: 'calendar-example',
+    };
+
+    const calendarCodeOutput = `
+    <Calendar
+        id="example"
+        numberOfMonths="${exampleState.numberOfMonths}"${
+        exampleState.type === 'single-date'
+            ? `
+        date={{
+            day: 2,
+            month: 2,
+            year: 2020,
+        }}
+        type="single-date"
+        onSelectDate={(dateObj) => { console.log(dateObj); }}`
+            : ''
+    }${
+        exampleState.type === 'multi-date'
+            ? `
+        startDate={startDate}
+        endDate={endDate}
+        type="multi-date"
+        onSelectStartDate={(dateObj) => { console.log(dateObj); }}
+        onSelectEndDate={(dateObj) => { console.log(dateObj); }}`
+            : ''
+    }${
+        exampleState.disabledAfter
+            ? `
+        disabledDatesAfter={{
+            day: 3,
+            month: 2,
+            year: 2020,
+        }}`
+            : ''
+    }${
+        exampleState.disabledBefore
+            ? `
+        disabledDatesBefore={{
+            day: 3,
+            month: 2,
+            year: 2020,
+        }}`
+            : ''
+    }${
+        exampleState.disabledCustom
+            ? `
+        disabledDatesBy={(dateObj) => {
+            const {day, month, year} = dateObj;
+
+            if (day > 5 && day < 10) {
+                return true;
+            }
+
+            return false;
+        }}`
+            : ''
+    }
+/>`;
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <Calendar
-                                date={singleDate}
-                                onSelectStartDate={(dateObj) => {
-                                    setStartDate(dateObj as any);
-                                }}
-                                onSelectEndDate={(dateObj) => {
-                                    setEndDate(dateObj as any);
-                                }}
-                                disabledDatesBy={
-                                    exampleState.disabledCustom
-                                        ? (dateObj) => {
-                                              const {day, month, year} = dateObj;
-
-                                              if (day > 5 && day < 10) {
-                                                  return true;
-                                              }
-
-                                              return false;
-                                          }
-                                        : () => false
-                                }
-                                startDate={startDate}
-                                endDate={endDate}
-                                disabledDatesAfter={exampleState.disabledAfter ? disabledDate : undefined}
-                                disabledDatesBefore={exampleState.disabledBefore ? disabledDate : undefined}
-                                onSelectDate={setSingleDate}
-                                numberOfMonths={exampleState.numberOfMonths}
-                                type={exampleState.type}
-                                id="calendar-example"
-                            />
+                            <div>
+                                {exampleState.isWithinPopup ? (
+                                    <InlineDialog
+                                        onClose={() => {
+                                            setCalendarPopupOpen(false);
+                                        }}
+                                        onTriggerClick={(openState) => {
+                                            setCalendarPopupOpen(true);
+                                        }}
+                                        triggerButtonSlot={
+                                            <button
+                                                style={{
+                                                    backgroundColor: 'rgba(66,140,244,.25)',
+                                                    borderRadius: '.1875rem',
+                                                    color: '#434d5d',
+                                                    padding: 'calc(.5rem - 1px)',
+                                                }}>
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth="2"
+                                                    style={{
+                                                        display: 'block',
+                                                        width: '20px',
+                                                        height: '20px',
+                                                    }}
+                                                    viewBox="0 0 24 24">
+                                                    <defs />
+                                                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                                                    <path d="M16 2v4M8 2v4M3 10h18" />
+                                                </svg>
+                                            </button>
+                                        }
+                                        offset={{
+                                            top: '38px',
+                                            left: 'auto',
+                                            right: '0',
+                                        }}
+                                        contentSlot={
+                                            <div>
+                                                <Calendar {...calendarProps} />
+                                            </div>
+                                        }
+                                        isDialogControlledOpen={isCalendarPopupOpen}
+                                        id="dialog-calendar"
+                                    />
+                                ) : (
+                                    <Calendar {...calendarProps} />
+                                )}
+                            </div>
                         }
                     />
                     <ExampleControls
@@ -199,61 +315,22 @@ const CalendarExamples = () => {
                 hiddenProps={['disabledCustom']}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Calendar
-    id="example"
-    numberOfMonths="${exampleState.numberOfMonths}"${
-                    exampleState.type === 'single-date'
+                overrideOutput={
+                    exampleState.isWithinPopup
                         ? `
-    date={{
-        day: 2,
-        month: 2,
-        year: 2020,
-    }}
-    type="single-date"
-    onSelectDate={(dateObj) => { console.log(dateObj); }}`
-                        : ''
-                }${
-                    exampleState.type === 'multi-date'
-                        ? `
-    startDate={startDate}
-    endDate={endDate}
-    type="multi-date"
-    onSelectStartDate={(dateObj) => { console.log(dateObj); }}
-    onSelectEndDate={(dateObj) => { console.log(dateObj); }}`
-                        : ''
-                }${
-                    exampleState.disabledAfter
-                        ? `
-    disabledDatesAfter={{
-        day: 3,
-        month: 2,
-        year: 2020,
-    }}`
-                        : ''
-                }${
-                    exampleState.disabledBefore
-                        ? `
-    disabledDatesBefore={{
-        day: 3,
-        month: 2,
-        year: 2020,
-    }}`
-                        : ''
-                }${
-                    exampleState.disabledCustom
-                        ? `
-    disabledDatesBy={(dateObj) => {
-        const {day, month, year} = dateObj;
-
-        if (day > 5 && day < 10) {
-            return true;
+    <InlineDialog
+        onClose={() => {}}
+        onTriggerClick={(openState) => {}}
+        triggerButtonSlot={
+            <DateButton />
         }
-
-        return false;
-    }}`
-                        : ''
+        offset={popupOffset}
+        contentSlot={${`${calendarCodeOutput}`}}
+        isDialogControlledOpen={true}
+        id="dialog-calendar"
+    />`
+                        : `${calendarCodeOutput}`
                 }
-/>`}
             />
         </div>
     );
