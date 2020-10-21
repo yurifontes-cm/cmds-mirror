@@ -64,36 +64,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'disabledBefore',
-        value: true,
-        override: {
-            disabledBefore: null,
-        },
-    },
-    {
-        prop: 'disabledBefore',
-        value: false,
-        override: {
-            disabledBefore: null,
-        },
-    },
-    {
-        prop: 'disabledAfter',
-        value: true,
-        override: {
-            disabledAfter: null,
-        },
-    },
-    {
-        prop: 'disabledAfter',
-        value: false,
-        override: {
-            disabledAfter: null,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -228,22 +199,25 @@ const CalendarExamples = () => {
                 hiddenProps={['disabledCustom']}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`
-    id="example"${
-        exampleState.type === 'single-date'
-            ? `
+                overrideOutput={`<Calendar
+    id="example"
+    numberOfMonths="${exampleState.numberOfMonths}"${
+                    exampleState.type === 'single-date'
+                        ? `
     date={{
         day: 2,
         month: 2,
         year: 2020,
     }}
+    type="single-date"
     onSelectDate={(dateObj) => { console.log(dateObj); }}`
-            : ''
-    }${
+                        : ''
+                }${
                     exampleState.type === 'multi-date'
                         ? `
     startDate={startDate}
     endDate={endDate}
+    type="multi-date"
     onSelectStartDate={(dateObj) => { console.log(dateObj); }}
     onSelectEndDate={(dateObj) => { console.log(dateObj); }}`
                         : ''
@@ -279,8 +253,7 @@ const CalendarExamples = () => {
     }}`
                         : ''
                 }
-    
-    `}
+/>`}
             />
         </div>
     );
