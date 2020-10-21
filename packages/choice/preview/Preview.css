@@ -2,6 +2,7 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
+@import '@cmds/css-internal/index.scss';
 
 .story-outer {
     margin: 50px auto;
@@ -15,4 +16,36 @@
 .checkbox-outer {
     margin: 50px auto;
     width: 50%;
+}
+
+/**
+ * stuff ripped from prototype
+ */
+
+ .c-design-email-options__label {
+    align-items: center;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 8px;
+    text-align: center;
+}
+
+.c-design-email-options__label>*+* {
+    margin-top: 1.5rem;
+}
+
+
+ .c-design-email-options__icon {
+    background-color: #e9ebef;
+    border-radius: 50%;
+    height: 10rem;
+    width: 10rem;
+}
+
+.c-design-email-options__title {
+    font-family: Graphik, Helvetica Neue;
+    font-size: 1.125rem;
+    font-weight: 500;
 }

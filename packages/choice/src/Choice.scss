@@ -354,6 +354,21 @@
 }
 
 /**
+ * Base panel
+ */
+
+.cmds-choice--panel.cmds-choice--base-panel .cmds-choice-label {
+    background-color: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+.cmds-choice--panel.cmds-choice--base-panel .cmds-choice-input:focus + .cmds-choice-label, 
+.cmds-choice--panel.cmds-choice--base-panel .cmds-choice-input.is-checkbox-visible:focus ~ .cmds-choice-label {
+    box-shadow: none;
+}
+
+/**
  * Choice
  * type: checkbox
  *

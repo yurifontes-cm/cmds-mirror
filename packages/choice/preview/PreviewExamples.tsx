@@ -438,6 +438,121 @@ const examples = [
         ),
     },
     {
+        name: 'Panel extensible',
+        category: 'Base panel',
+        component: () => (
+            <StoryOuter>
+                <StatePanel>
+                    {({toggleRadio, checked}) => {
+                        return (
+                            <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="base-panel"
+                                        type="radio"
+                                        disabled={true}
+                                        checked={checked === '1'}
+                                        label={
+                                            <div className="c-design-email-options__label">
+                                                <div className="c-design-email-options__icon" />
+                                                <h2 className="c-design-email-options__title">Disabled</h2>
+                                                <p className="c-design-email-options__description cmds-font-size--small">
+                                                    Perfect for saving time if this email is similar to a previous one.
+                                                </p>
+                                            </div>
+                                        }
+                                        name="radio-panel"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('1')}
+                                    />
+                                </div>
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="base-panel"
+                                        type="radio"
+                                        checked={checked === '2'}
+                                        name="radio-panel"
+                                        label={
+                                            <div className="c-design-email-options__label">
+                                                <div className="c-design-email-options__icon" />
+                                                <h2 className="c-design-email-options__title">Reuse a past email</h2>
+                                                <p className="c-design-email-options__description cmds-font-size--small">
+                                                    Perfect for saving time if this email is similar to a previous one.
+                                                </p>
+                                            </div>
+                                        }
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('2')}
+                                    />
+                                </div>
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="base-panel"
+                                        type="radio"
+                                        checked={checked === '3'}
+                                        label={
+                                            <div className="c-design-email-options__label">
+                                                <div className="c-design-email-options__icon" />
+                                                <h2 className="c-design-email-options__title">Reuse a past email</h2>
+                                                <p className="c-design-email-options__description cmds-font-size--small">
+                                                    Perfect for saving time if this email is similar to a previous one.
+                                                </p>
+                                            </div>
+                                        }
+                                        name="radio-panel"
+                                        heading="Christopher Wright"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('3')}
+                                    />
+                                </div>
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="base-panel"
+                                        type="radio"
+                                        checked={checked === '4'}
+                                        label={
+                                            <div className="c-design-email-options__label">
+                                                <div className="c-design-email-options__icon" />
+                                                <h2 className="c-design-email-options__title">Reuse a past email</h2>
+                                                <p className="c-design-email-options__description cmds-font-size--small">
+                                                    Perfect for saving time if this email is similar to a previous one.
+                                                </p>
+                                            </div>
+                                        }
+                                        name="radio-panel"
+                                        heading="Gumbo"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('4')}
+                                    />
+                                </div>
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="base-panel"
+                                        type="radio"
+                                        id="five"
+                                        checked={checked === '5'}
+                                        label={
+                                            <div className="c-design-email-options__label">
+                                                <div className="c-design-email-options__icon" />
+                                                <h2 className="c-design-email-options__title">Reuse a past email</h2>
+                                                <p className="c-design-email-options__description cmds-font-size--small">
+                                                    Perfect for saving time if this email is similar to a previous one.
+                                                </p>
+                                            </div>
+                                        }
+                                        name="radio-panel"
+                                        heading="Mitchell Busby"
+                                        onChange={toggleRadio('5')}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </StoryOuter>
+        ),
+    },
+    {
         name: 'Panel with disabled options',
         category: 'Radio',
         component: () => (
