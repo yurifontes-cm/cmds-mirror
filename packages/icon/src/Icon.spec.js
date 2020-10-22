@@ -4,6 +4,7 @@ import {
     ArrowDownIcon,
     ArrowRightIcon,
     BackIcon,
+    CalendarIcon,
     CaretIcon,
     CautionIcon,
     CheckIcon,
@@ -56,6 +57,12 @@ describe('Icon', () => {
 
     it('should render BackIcon', () => {
         const {container} = render(<BackIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render CalendarIcon', () => {
+        const {container} = render(<CalendarIcon color="red" size="16" />);
 
         expect(container).toMatchSnapshot();
     });

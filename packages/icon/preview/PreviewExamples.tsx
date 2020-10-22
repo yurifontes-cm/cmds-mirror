@@ -5,6 +5,7 @@ import {
     ArrowRightIcon,
     ArrowDownIcon,
     BackIcon,
+    CalendarIcon,
     CaretIcon,
     CautionIcon,
     CheckIcon,
@@ -810,6 +811,44 @@ const examples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <UserCrossIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'Calendar Icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <CalendarIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <CalendarIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <CalendarIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <CalendarIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <CalendarIcon size="x-large" />
                     </div>
                 </div>
             </div>
