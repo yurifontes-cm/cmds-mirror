@@ -5,6 +5,7 @@ import {
     AddIcon,
     ArrowDownIcon,
     BackIcon,
+    CalendarIcon,
     CloseCircleIcon,
     CloseDropdownIcon,
     CautionIcon,
@@ -51,6 +52,10 @@ const controls = [
             {
                 name: 'BackIcon',
                 id: 'BackIcon',
+            },
+            {
+                name: 'CalendarIcon',
+                id: 'CalendarIcon',
             },
             {
                 name: 'CloseIcon',
@@ -257,6 +262,7 @@ const IconExamples = () => {
         BackIcon,
         CloseDropdownIcon,
         OpenDropdownIcon,
+        CalendarIcon,
         CloseIcon,
         CopyIcon,
         DeleteIcon,
