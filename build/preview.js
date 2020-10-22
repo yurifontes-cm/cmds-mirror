@@ -204,13 +204,16 @@ const baseConfiguration = {
         extensions: ['.js', '.jsx', '.css', '.ts', '.tsx', '.mjs'],
     },
     module: {
-        rules: [{
-                    test: /\.(ttf|eot|woff|woff2|svg|png|jpg|gif|ico)(\?v=[0-9]\.[0-9]\.[0-9])?$/,
-                    loader: 'file-loader',
-                    options: {
-                        name: 'fonts/[name].[ext]',
-                    },
-                }, javascriptRule, cssRule],
+        rules: [
+            {
+                loader: 'file-loader',
+                options: {
+                    name: '[name].[ext]',
+                    // outputPath: '/',
+                    // publicPath: '/',
+                },
+                test: /\.(otf|ttf|eot|woff|woff2)$/,
+            }, javascriptRule, cssRule],
     },
 };
 
@@ -233,11 +236,13 @@ module.exports = function(env = 'dev') {
         mode: 'development',
         module: {
             rules: [{
-                    test: /\.(ttf|eot|woff|woff2|svg|png|jpg|gif|ico)(\?v=[0-9]\.[0-9]\.[0-9])?$/,
-                    loader: 'file-loader',
-                    options: {
-                        name: 'fonts/[name].[ext]',
-                    },
+                loader: 'file-loader',
+                options: {
+                    name: '[name].[ext]',
+                    // outputPath: '/',
+                    // publicPath: '/',
+                },
+                test: /\.(otf|ttf|eot|woff|woff2)$/,
                 }, cssRule, javascriptRule,],
         },
         output: {
