@@ -55,7 +55,7 @@ import {Spacing} from '@cmds/spacing';
 import {Calendar} from '@cmds/calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 
-import {SearchIcon, TickIcon, CautionIcon, CloseCircleIcon, InfoIcon, PreviewIcon} from '@cmds/icon';
+import {SearchIcon, TickIcon, CopyIcon, CautionIcon, CloseCircleIcon, InfoIcon, PreviewIcon} from '@cmds/icon';
 import {ComponentThumbnail} from './ComponentThumbnail';
 
 interface ComponentThumbnailMap {
@@ -206,31 +206,40 @@ export const componentThumbnails: ComponentThumbnailMap = {
     ),
     ActionBar: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
-            <ActionBar
-                descriptionSlot={
-                    <React.Fragment>
-                        <div>this is description</div>
-                        <div>
-                            <Button
-                                appearance="link"
-                                onClick={() => {
-                                    console.log('Clicked the action');
-                                }}>
-                                Select All
-                            </Button>
-                        </div>
-                    </React.Fragment>
-                }
-                actionSlot={[
-                    <ActionBarButton
-                        icon={<PreviewIcon size="base" />}
-                        text="Preview"
-                        onClick={() => {
-                            console.log('preview clicked');
-                        }}
-                    />,
-                ]}
-            />
+            <div style={{width: '1000px'}}>
+                <ActionBar
+                    descriptionSlot={
+                        <React.Fragment>
+                            <div>1 campaign selected</div>
+                            <div>
+                                <Button
+                                    appearance="link"
+                                    onClick={() => {
+                                        console.log('Clicked the action');
+                                    }}>
+                                    Select All
+                                </Button>
+                            </div>
+                        </React.Fragment>
+                    }
+                    actionSlot={[
+                        <ActionBarButton
+                            icon={<PreviewIcon size="base" />}
+                            text="Preview"
+                            onClick={() => {
+                                console.log('preview clicked');
+                            }}
+                        />,
+                        <ActionBarButton
+                            icon={<CopyIcon size="base" />}
+                            text="Copy"
+                            onClick={() => {
+                                console.log('Copy button clicked');
+                            }}
+                        />,
+                    ]}
+                />
+            </div>
         </ComponentThumbnail>
     ),
     Datepicker: (href) => (
