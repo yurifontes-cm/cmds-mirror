@@ -1,3 +1,6 @@
+#### 5.5.0 (22 Oct 2020)
+* Add: `$cmds-g-color-stateful-highlight`.
+
 #### 5.4.0 (24 Aug 2020)
 * Add: hidden:true to documentation where variables were now out of date.
 
