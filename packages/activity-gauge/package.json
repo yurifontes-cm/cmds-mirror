@@ -42,10 +42,10 @@
   "license": "ISC",
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
-    "@cmds/css-internal": "5.3.2",
+    "@cmds/css-internal": "^5.5.0",
     "@cmds/divider": "^3.2.0",
     "@cmds/status-badge": "^4.1.0",
-    "@cmds/tooltip": "^5.0.1",
+    "@cmds/tooltip": "^5.1.1",
     "cross-env": "^7.0.2",
     "esm": "^3.2.25",
     "prop-types": "^15.7.2"
@@ -53,7 +53,7 @@
   "peerDependencies": {
     "@cmds/divider": "^3.2.0",
     "@cmds/status-badge": "^4.1.0",
-    "@cmds/tooltip": "^5.0.1",
+    "@cmds/tooltip": "^5.1.1",
     "react": "^16.13.1"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

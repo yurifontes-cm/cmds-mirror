@@ -54,8 +54,8 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
-    "@cmds/button": "^12.0.0",
-    "@cmds/css-internal": "5.3.2",
+    "@cmds/button": "^13.0.0",
+    "@cmds/css-internal": "^5.5.0",
     "@cmds/form-hint": "^4.0.0",
     "@cmds/input": "^13.0.0",
     "cross-env": "^7.0.2"

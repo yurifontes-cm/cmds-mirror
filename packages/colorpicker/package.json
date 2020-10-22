@@ -50,7 +50,7 @@
     "@cm-utils/rgb-to-hex": "^3.2.0",
     "@cm-utils/rgb-to-hsv": "^3.2.0",
     "@cm-utils/rgb-to-string": "^3.2.0",
-    "@cmds/css-internal": "5.3.2"
+    "@cmds/css-internal": "^5.5.0"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",

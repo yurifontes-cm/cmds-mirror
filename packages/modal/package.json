@@ -48,15 +48,15 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.11",
-    "@cmds/button": "^12.0.0",
-    "@cmds/choice": "^2.5.0",
+    "@cmds/button": "^13.0.0",
+    "@cmds/choice": "^2.6.1",
     "@cmds/close-button": "^1.0.1",
-    "@cmds/css-internal": "5.3.2",
+    "@cmds/css-internal": "^5.5.0",
     "@cmds/input": "^13.0.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/button": "^12.0.0",
+    "@cmds/button": "^13.0.0",
     "@cmds/close-button": "^1.0.1",
     "react": "^16.13.1"
   },
