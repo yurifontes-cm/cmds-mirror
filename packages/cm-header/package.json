@@ -60,7 +60,7 @@
   },
   "devDependencies": {
     "@cm-tools/proxyrep": "^1.2.1",
-    "@cm-utils/react-preview-app": "^3.3.11",
+    "@cm-utils/react-preview-app": "^4.0.1",
     "@cmds/css-global": "^13.5.0",
     "@cmds/css-internal": "^5.5.0",
     "@cmds/icon": "^8.6.0",

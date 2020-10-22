@@ -42,7 +42,7 @@
     "@cm-utils/polyfills": "^3.4.3",
     "@cm-utils/react-click-outside": "^2.3.0",
     "@cm-utils/react-key-controls": "^2.2.0",
-    "@cm-utils/react-preview-app": "^3.3.11",
+    "@cm-utils/react-preview-app": "^4.0.1",
     "@cm-utils/react-toggle-active": "^2.2.0",
     "@cm-utils/use-previous": "^1.0.1",
     "@cmds/activity-gauge": "^4.2.1",
