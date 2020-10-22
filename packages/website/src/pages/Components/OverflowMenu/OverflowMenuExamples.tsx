@@ -7,6 +7,7 @@ import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+import {CloseIcon, DownloadIcon, StarIcon, SearchIcon} from '@cmds/icon';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
@@ -67,6 +68,10 @@ const controls = [
                     return exampleState.hasDivider === true;
                 },
             },
+            {
+                name: 'Custom trigger',
+                id: 'hasCustomTrigger',
+            }
         ],
     },
 ];
@@ -85,6 +90,7 @@ const OverflowMenuExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         position: 'bottom-left',
         isActive: false,
+        hasCustomTrigger: false,
     });
 
     useEffect(() => {
@@ -141,7 +147,7 @@ const OverflowMenuExamples = () => {
                                 {...{
                                     isActive: exampleState.isActive,
                                     position: exampleState.position,
-                                }}>
+                                }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
                                 {exampleState.isLinkNewWindow ? (
                                     <React.Fragment>
                                         <OverflowMenuItem
@@ -196,7 +202,9 @@ const OverflowMenuExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-    <OverflowMenu position="${exampleState.position}">${
+    <OverflowMenu ${exampleState.hasCustomTrigger ? `
+        buttonSlot={<button><SearchIcon /></button>}`: ``}
+        position="${exampleState.position}">${
                     exampleState.isLinkNewWindow
                         ? `
         <OverflowMenuItem
