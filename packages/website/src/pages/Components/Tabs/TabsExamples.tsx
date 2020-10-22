@@ -39,7 +39,6 @@ const controls = [
             {
                 name: 'No top spacing in Tab',
                 id: 'noTopSpacing',
-
             },
         ],
     },
@@ -48,22 +47,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'noTopSpacing',
-        value: true,
-        override: {
-            noTopSpacing: null
-        }
-    },
-    {
-        prop: 'noTopSpacing',
-        value: false,
-        override: {
-            noTopSpacing: null
-        }
-    }
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -157,7 +141,7 @@ const TabsExamples = () => {
                                         id="example-georgie"
                                         title="Georgie Cooke"
                                         supplementaryText={exampleState.supplementaryText && '2015'}>
-                                        Georgie likes orange
+                                        Georgie likes blue
                                     </Tab>
                                 </Tabs>
                             </div>
@@ -173,43 +157,45 @@ const TabsExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['supplementaryText']}
+                hiddenProps={['supplementaryText', 'noTopSpacing']}
                 name="Tabs"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`
+                overrideOutput={`<Tabs 
     id="example-tabs"
+    appearance="${exampleState.appearance}"
     onSelect={(index, tabId) => {
         console.log('you selected number: ', index);
         console.log('it has an id of: ', tabId);
     }}
-    label="UI Services"`}
-                customChildProps={`<Tab
+    label="UI Services">
+    <Tab
         id="example-tabs-ryan"
-        title="Ryan Yu"${exampleState.supplementaryText ?
-            `\n\t\tsupplementaryText="2017"` : ''} ${exampleState.noTopSpacing ?
-            `\n\t\ttopSpacing="none"` : ''}
+        title="Ryan Yu"${exampleState.supplementaryText ? `\n\t\tsupplementaryText="2017"` : ''} ${
+                    exampleState.noTopSpacing ? `\n\t\ttopSpacing="none"` : ''
+                }
     >
         Ryan likes basketball
     </Tab>
     <Tab
         id="example-tabs-chris"
-        title="Chris Wright"${exampleState.supplementaryText ?
-            `\n\t\tsupplementaryText="2015"` : ''} ${exampleState.noTopSpacing ?
-            `\n\t\ttopSpacing="none"` : ''}
+        title="Chris Wright"${exampleState.supplementaryText ? `\n\t\tsupplementaryText="2015"` : ''} ${
+                    exampleState.noTopSpacing ? `\n\t\ttopSpacing="none"` : ''
+                }
     >
         Chris likes avocado
     </Tab>
     <Tab
         id="example-tabs-georgie"
-        title="Georgie Cooke"${exampleState.supplementaryText ?
-            `\n\t\tsupplementaryText="2015"` : ''} ${exampleState.noTopSpacing ?
-            `\n\t\ttopSpacing="none"` : ''}
+        title="Georgie Cooke"${exampleState.supplementaryText ? `\n\t\tsupplementaryText="2015"` : ''} ${
+                    exampleState.noTopSpacing ? `\n\t\ttopSpacing="none"` : ''
+                }
     >
-        Georgie likes orange
-    </Tab>`}
+        Georgie likes blue
+    </Tab>
+</Tabs>`}
             />
         </div>
     );
