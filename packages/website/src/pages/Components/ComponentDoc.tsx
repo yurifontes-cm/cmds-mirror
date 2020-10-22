@@ -103,7 +103,7 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
             <div className="cmds-docs-component-categories">
                 <Tabs
                     id={`tab-${componentName}`}
-                    label="UI Services"
+                    label="Component categories"
                     appearance="dark"
                     activeTab={currentTab}
                     onSelect={(tab, tabId) => {

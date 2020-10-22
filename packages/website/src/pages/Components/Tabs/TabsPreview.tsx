@@ -3,24 +3,15 @@ import {Tabs, Tab} from '@cmds/tabs';
 
 const TabsPreview = () => (
     <React.Fragment>
-        <Tabs id="tabs-preview" appearance="dark" label="UI Services">
-            <Tab
-                id="ryan"
-                title="Ryan Yu"
-            >
-                Ryan likes basketball
+        <Tabs id="tabs-preview" appearance="dark" label="Apps">
+            <Tab id="campaigns" title="Journeys">
+                Journeys
             </Tab>
-            <Tab
-                id="chris"
-                title="Chris Wright"
-            >
-                Chris likes avocado
+            <Tab id="lists" title="Lists">
+                Lists
             </Tab>
-            <Tab
-                id="georgie"
-                title="Georgie Cooke"
-            >
-                Georgie likes orange
+            <Tab id="campaigns" title="Campaigns">
+                Campaigns
             </Tab>
         </Tabs>
     </React.Fragment>
