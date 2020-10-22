@@ -71,6 +71,12 @@ const variables = [
         displayProperty: 'padding',
 	},
 	{
+		id: '$cmds-choice-background-highlight-color',
+		value: '#f0f4fa',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-choice-styled-border-color',
 		'value': '$cmds-g-color-medium-grey',
 		category: categories.color,
