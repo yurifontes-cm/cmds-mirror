@@ -1,3 +1,6 @@
+#### 12.1.0 (7 Oct 2020)
+* Add: `isFlexible` to table and `minWidth` to Th elements in order to make it easier to wrap the table in `overflow-x: auto`.
+
 #### 12.0.0 (23 Sep 2020)
 * Change: Deprecate support for IE11. In IE11, expect that checkboxes in selectable rows are functional, but always visible, and may not be visually aligned.
 * Change: Deprecate `compact` density, as `x-compact` should be used in its place.

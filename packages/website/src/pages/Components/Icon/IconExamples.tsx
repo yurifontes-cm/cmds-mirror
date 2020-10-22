@@ -5,6 +5,7 @@ import {
     AddIcon,
     ArrowDownIcon,
     BackIcon,
+    CalendarIcon,
     CloseCircleIcon,
     CloseDropdownIcon,
     CautionIcon,
@@ -29,6 +30,8 @@ import {
     TagIcon,
     ThumbnailIcon,
     TickIcon,
+    UserCheckIcon,
+    UserCrossIcon,
 } from '@cmds/icon';
 
 import {Button} from '@cmds/button';
@@ -49,6 +52,10 @@ const controls = [
             {
                 name: 'BackIcon',
                 id: 'BackIcon',
+            },
+            {
+                name: 'CalendarIcon',
+                id: 'CalendarIcon',
             },
             {
                 name: 'CloseIcon',
@@ -150,6 +157,14 @@ const controls = [
                 name: 'RemoveIcon',
                 id: 'RemoveIcon',
             },
+            {
+                name: 'UserCheckIcon',
+                id: 'UserCheckIcon',
+            },
+            {
+                name: 'UserCrossIcon',
+                id: 'UserCrossIcon',
+            },
             // {
             //     name: 'StepsIcon',
             //     id: 'StepsIcon',
@@ -247,6 +262,7 @@ const IconExamples = () => {
         BackIcon,
         CloseDropdownIcon,
         OpenDropdownIcon,
+        CalendarIcon,
         CloseIcon,
         CopyIcon,
         DeleteIcon,

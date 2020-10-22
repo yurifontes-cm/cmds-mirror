@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {ActionBarDocument} from './ActionBar';
 import {ActivityGaugeDocument} from './ActivityGauge';
 import {BannerDocument} from './Banner';
 import {BarChartDocument} from './BarChart';
@@ -41,6 +42,7 @@ import {FormLabelDocument} from './FormLabel';
 import {TagDocument} from './Tag';
 
 export const componentDocumentRegister = {
+    ActionBar: ActionBarDocument,
     ActivityGauge: ActivityGaugeDocument,
     Banner: BannerDocument,
     BarChart: BarChartDocument,

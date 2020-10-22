@@ -1181,10 +1181,46 @@ const DataTableNoSpacing = () => {
 }
 
 
+const horizontalOverflowTable = () => (
+    <div style={{overflowX: 'auto', maxWidth: '800px'}}>
+        <Table id="horizontal" isFlexible={false}>
+            <thead>
+                <tr>
+                    <Th minWidth="1000px">Table heading</Th>
+                    <Th minWidth="500px">Table heading</Th>
+                    <Th minWidth="500px">Table heading</Th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                </tr>
+                <tr>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                </tr>
+                <tr>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                </tr>
+            </tbody>
+        </Table>
+    </div>
+);
+
+
 const basicExamples = [
 {
         name: 'Default',
         component: defaultTable,
+    },
+    {
+        name: 'Horizontal overflow',
+        component: horizontalOverflowTable,
     },
     {
         name: 'Fixed headers',

@@ -11,6 +11,7 @@ import './fonts/Graphik-Bold.ttf';
 import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 
 import '@cmds/css-global/dist/cmds.css';
+import '@cmds/action-bar/dist/component.css';
 import '@cmds/button/dist/component.css';
 import '@cmds/icon/dist/component.css';
 import '@cmds/spinner/dist/component.css';
@@ -76,7 +77,7 @@ import {
     HooksInPractice,
 } from './pages/Overview';
 
-import {Color, Typography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
+import {Color, Typography, LegacyTypography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
 
 import {
     VoiceAndTone,
@@ -129,6 +130,7 @@ function Transitions() {
 
                     {/* Foundation */}
                     <Route exact={true} path="/foundation/color" render={() => <Color />} />
+                    <Route exact={true} path="/foundation/legacy-typography" render={() => <LegacyTypography />} />
                     <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
                     <Route exact={true} path="/foundation/layout" render={() => <Layout />} />
                     <Route exact={true} path="/foundation/variables" render={() => <Variables />} />

@@ -6,6 +6,7 @@ interface Props {
     className?: string;
     cellSpacing?: 'none';
     children?: React.ReactNode | React.ReactNode[];
+    minWidth?: string;
     stickyOffset: number;
     textAlign: string;
     verticalAlign: string;
@@ -30,6 +31,10 @@ class Th extends PureComponent<Props> {
          * Allows a CSS class to be applied to the component.
          */
         className: PropTypes.string,
+        /**
+         * Allows you to set the minimum width of the column.
+         */
+        minWidth: PropTypes.string,
         /**
          * Applies a pixel value offset for the Table header, applied at the top of the header. For use with sticky table headers.
          */
@@ -59,6 +64,7 @@ class Th extends PureComponent<Props> {
             cellSpacing,
             children,
             className,
+            minWidth = 'auto',
             stickyOffset,
             textAlign,
             verticalAlign,
@@ -84,6 +90,7 @@ class Th extends PureComponent<Props> {
 
         const cellStyle = {
             top: `${stickyOffset}px`,
+            minWidth,
             width: `${width}`,
         };
 

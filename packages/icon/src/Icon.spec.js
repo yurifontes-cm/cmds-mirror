@@ -4,6 +4,7 @@ import {
     ArrowDownIcon,
     ArrowRightIcon,
     BackIcon,
+    CalendarIcon,
     CaretIcon,
     CautionIcon,
     CheckIcon,
@@ -31,6 +32,8 @@ import {
     TagIcon,
     ThumbnailIcon,
     TickIcon,
+    UserCheckIcon,
+    UserCrossIcon,
 } from './index';
 
 import {render, fireEvent} from '@testing-library/react';
@@ -56,6 +59,12 @@ describe('Icon', () => {
 
     it('should render BackIcon', () => {
         const {container} = render(<BackIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render CalendarIcon', () => {
+        const {container} = render(<CalendarIcon color="red" size="16" />);
 
         expect(container).toMatchSnapshot();
     });
@@ -212,6 +221,18 @@ describe('Icon', () => {
 
     it('should render TickIcon', () => {
         const {container} = render(<TickIcon color="red" size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render UserCheckIcon', () => {
+        const {container} = render(<UserCheckIcon size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render UserCrossIcon', () => {
+        const {container} = render(<UserCrossIcon size="16" />);
 
         expect(container).toMatchSnapshot();
     });

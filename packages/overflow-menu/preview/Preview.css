@@ -6,3 +6,22 @@
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/status-badge/dist/component.css';
 @import '@cmds/button/dist/component.css';
+
+.jimmy {
+    color: white;
+    background-color: green;
+    width: 200px;
+    padding: 12px;
+}
+
+.jimmy:hover {
+    color: white;
+}
+
+.jimmy.is-active, 
+.jimmy.is-active:hover, 
+.jimmy.is-active:focus {
+    background-color: purple;
+    border-color: transparent;
+    color: white;
+}

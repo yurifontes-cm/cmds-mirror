@@ -16,6 +16,7 @@ import {StatusBar} from '@cmds/status-bar';
 import {Tag, TagGroup} from '@cmds/tag';
 
 // structure
+import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Box} from '@cmds/box';
 import {Card} from '@cmds/card';
 import {Steps} from '@cmds/steps';
@@ -54,7 +55,7 @@ import {Spacing} from '@cmds/spacing';
 import {Calendar} from '@cmds/calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 
-import {SearchIcon, TickIcon, CautionIcon, CloseCircleIcon, InfoIcon} from '@cmds/icon';
+import {SearchIcon, TickIcon, CautionIcon, CloseCircleIcon, InfoIcon, PreviewIcon} from '@cmds/icon';
 import {ComponentThumbnail} from './ComponentThumbnail';
 
 interface ComponentThumbnailMap {
@@ -201,6 +202,35 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Input: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
             <Input label="Your name" id="preview" />
+        </ComponentThumbnail>
+    ),
+    ActionBar: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <ActionBar
+                descriptionSlot={
+                    <React.Fragment>
+                        <div>this is description</div>
+                        <div>
+                            <Button
+                                appearance="link"
+                                onClick={() => {
+                                    console.log('Clicked the action');
+                                }}>
+                                Select All
+                            </Button>
+                        </div>
+                    </React.Fragment>
+                }
+                actionSlot={[
+                    <ActionBarButton
+                        icon={<PreviewIcon size="base" />}
+                        text="Preview"
+                        onClick={() => {
+                            console.log('preview clicked');
+                        }}
+                    />,
+                ]}
+            />
         </ComponentThumbnail>
     ),
     Datepicker: (href) => (

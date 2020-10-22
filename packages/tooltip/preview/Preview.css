@@ -29,6 +29,7 @@
     font-size: 1.5rem;
 }
 
-.c-tooltip-popover-trigger:hover + .c-tooltip-popover {
+.c-tooltip-popover-trigger:hover + .c-tooltip-popover,
+.c-tooltip-popover-trigger:focus + .c-tooltip-popover {
     display: block;
 }

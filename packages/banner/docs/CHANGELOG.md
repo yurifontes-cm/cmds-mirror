@@ -1,3 +1,6 @@
+#### 11.0.0 (19 Oct 2020)
+* Change: Remove `toggleActive` as it has now been replaced with `onClose.`
+
 #### 10.2.1 (19 Aug 2020)
 - Fix: Move Dependencies with CSS into peer dependencies.
 

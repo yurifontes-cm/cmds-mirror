@@ -4,6 +4,7 @@ import {
     AddIcon,
     ArrowDownIcon,
     BackIcon,
+    CalendarIcon,
     CloseCircleIcon,
     CloseDropdownIcon,
     // CaretIcon,
@@ -30,6 +31,8 @@ import {
     TagIcon,
     ThumbnailIcon,
     TickIcon,
+    UserCheckIcon,
+    UserCrossIcon,
 } from '@cmds/icon';
 import './IconPreview.css';
 
@@ -51,6 +54,12 @@ const IconPreview = () => {
                 <p>Back</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
+                <CalendarIcon size={SIZE} />
+                <p>Calendar</p>
+            </div>
+
+            {/* Row 2 */}
+            <div className="cmds-docs-icon-preview__icon">
                 <CloseCircleIcon size={SIZE} />
                 <p>CloseCircle</p>
             </div>
@@ -58,8 +67,6 @@ const IconPreview = () => {
                 <CloseDropdownIcon size={SIZE} />
                 <p>CloseDropdown</p>
             </div>
-
-            {/* Row 2 */}
             <div className="cmds-docs-icon-preview__icon">
                 <CautionIcon size={SIZE} />
                 <p>Caution</p>
@@ -68,12 +75,12 @@ const IconPreview = () => {
                 <CheckIcon size={SIZE} />
                 <p>Check</p>
             </div>
+
+            {/* Row 3 */}
             <div className="cmds-docs-icon-preview__icon">
                 <CloseIcon size={SIZE} />
                 <p>Close</p>
             </div>
-
-            {/* Row 3 */}
             <div className="cmds-docs-icon-preview__icon">
                 <CopyIcon size={SIZE} />
                 <p>Copy</p>
@@ -86,12 +93,12 @@ const IconPreview = () => {
                 <DownloadIcon size={SIZE} />
                 <p>Download</p>
             </div>
+
+            {/* Row 4 */}
             <div className="cmds-docs-icon-preview__icon">
                 <EditIcon size={SIZE} />
                 <p>Edit</p>
             </div>
-
-            {/* Row 4 */}
             <div className="cmds-docs-icon-preview__icon">
                 <ExternalLinkIcon size={SIZE} />
                 <p>ExternalLink</p>
@@ -104,12 +111,12 @@ const IconPreview = () => {
                 <InfoIcon size={SIZE} />
                 <p>Info</p>
             </div>
+
+            {/* Row 5 */}
             <div className="cmds-docs-icon-preview__icon">
                 <ListIcon size={SIZE} />
                 <p>List</p>
             </div>
-
-            {/* Row 5 */}
             <div className="cmds-docs-icon-preview__icon">
                 <OpenDropdownIcon size={SIZE} />
                 <p>OpenDropdown</p>
@@ -122,12 +129,12 @@ const IconPreview = () => {
                 <PreviewIcon size={SIZE} />
                 <p>Preview</p>
             </div>
+
+            {/* Row 6 */}
             <div className="cmds-docs-icon-preview__icon">
                 <RemoveIcon size={SIZE} />
                 <p>Remove</p>
             </div>
-
-            {/* Row 6 */}
             <div className="cmds-docs-icon-preview__icon">
                 <ResetIcon size={SIZE} />
                 <p>Reset</p>
@@ -140,12 +147,12 @@ const IconPreview = () => {
                 <StarIcon size={SIZE} />
                 <p>Star</p>
             </div>
+
+            {/* Row 7 */}
             <div className="cmds-docs-icon-preview__icon">
                 <TagIcon size={SIZE} />
                 <p>Tag</p>
             </div>
-
-            {/* Row 7 */}
             <div className="cmds-docs-icon-preview__icon">
                 <ThumbnailIcon size={SIZE} />
                 <p>ThumbnailIcon</p>
@@ -153,6 +160,16 @@ const IconPreview = () => {
             <div className="cmds-docs-icon-preview__icon">
                 <TickIcon size={SIZE} isActive={true} />
                 <p>TickIcon</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
+                <UserCheckIcon size={SIZE} />
+                <p>UserCheckIcon</p>
+            </div>
+
+            {/* Row 8 */}
+            <div className="cmds-docs-icon-preview__icon">
+                <UserCrossIcon size={SIZE} />
+                <p>UserCrossIcon</p>
             </div>
         </div>
     );

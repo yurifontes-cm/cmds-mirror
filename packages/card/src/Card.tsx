@@ -30,6 +30,7 @@ interface CardProps {
     isActionsHidden?: boolean;
     isFavoriteEnabled?: boolean;
     isFavorited?: boolean;
+    isHighlighted?: boolean;
     isLoading?: boolean;
     isSelectable?: boolean;
     isSelectableVisible?: boolean;
@@ -99,6 +100,9 @@ class Card extends PureComponent<CardProps> {
         id: PropTypes.string,
         /**
          * Signals if the component is in a loading state.
+         *
+         * Requirements:
+         * - `thumbnailUrl` or `thumbnailSlot` must be defined
          */
         isLoading: PropTypes.bool,
         /**
@@ -107,6 +111,9 @@ class Card extends PureComponent<CardProps> {
         isActive: PropTypes.bool,
         /**
          * Signals if the component’s actions are completely hidden from the user.
+         *
+         * Requirements:
+         * - `actions` must be defined
          */
         isActionsHidden: PropTypes.bool,
         /**
@@ -118,23 +125,44 @@ class Card extends PureComponent<CardProps> {
          */
         isFavoriteEnabled: PropTypes.bool,
         /**
-         * Signals if the component favorite state (star) is on. `isFavoriteEnabled` should also be true.
+         * Signals if the component favorite state (star) is on.
+         *
+         * Requirements:
+         * - `isFavoriteEnabled={true}`
          */
         isFavorited: PropTypes.bool,
         /**
-         * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied.
+         * Signals if the component is highlighted.
+         */
+        isHighlighted: PropTypes.bool,
+        /**
+         * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover.
+         *
+         * Requirements:
+         * - `onSelect` must be defined
          */
         isSelectable: PropTypes.bool,
         /**
          * Signals if the selectable checkboxes are visible.
+         *
+         * Requirements:
+         * - `isSelectable={true}`
+         * - `onSelect` must be defined
          */
         isSelectableVisible: PropTypes.bool,
         /**
-         * Signals if the component is selected. Controls the checkbox. `isSelectable` should also be true.
+         * Signals if the component is selected. Controls the checkbox.
+         *
+         * Requirements:
+         * - `isSelectable={true}`
          */
         isSelected: PropTypes.bool,
         /**
-         * Descriptive label for the component. `isSelectable` should also be true.
+         * Descriptive label for the component.
+         *
+         * Requirements:
+         * - `isSelectable={true}`
+         * - `onSelect` must be defined
          */
         label: PropTypes.string,
         /**
@@ -142,7 +170,10 @@ class Card extends PureComponent<CardProps> {
          */
         onFavorite: PropTypes.func,
         /**
-         * Function to pass to the component. `isSelectable` should also be true.
+         * Function to pass to the component.
+         *
+         * Requirements:
+         * - `isSelectable={true}`
          */
         onSelect: PropTypes.func,
         /**
@@ -150,7 +181,7 @@ class Card extends PureComponent<CardProps> {
          */
         subtitle: PropTypes.node,
         /**
-         * A thumbnail image or substitute message for the component, e.g. as an `img` tag, a component importing an SVG, or a message in a `p`. Will override `thumbnailUrl`.
+         * A thumbnail image or substitute message for the component, e.g. as an `img` tag with `srcset` support, a component importing an SVG, or a message in a `p`. Will override `thumbnailUrl`.
          */
         thumbnailSlot: PropTypes.node,
         /**
@@ -162,11 +193,11 @@ class Card extends PureComponent<CardProps> {
          */
         title: PropTypes.string.isRequired,
         /**
-         * Title content allows us to pass elements into the title rendering. Allows (wbr, em, span, strong).
+         * Title content allows us to pass elements into the title rendering. Allows (`wbr`, `em`, `span`, `strong`).
          */
         titleContent: PropTypes.string,
         /**
-         * An optional icon that appears inline before the component’s title.
+         * An icon that appears inline before the component’s title.
          */
         titleIcon: PropTypes.node,
         /**
@@ -193,6 +224,7 @@ class Card extends PureComponent<CardProps> {
             isSelectable,
             isSelectableVisible,
             isCustomActionsAlwaysVisible,
+            isHighlighted,
             label,
             onFavorite,
             onSelect,
@@ -214,6 +246,7 @@ class Card extends PureComponent<CardProps> {
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
+            'is-highlighted': isHighlighted,
             'is-active': isActive,
             'is-selectable': isSelectable,
             'is-selectable--visible': isSelectableVisible === true,

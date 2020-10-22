@@ -1,6 +1,6 @@
 {
   "name": "@cmds/icon",
-  "version": "8.4.1",
+  "version": "8.6.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",

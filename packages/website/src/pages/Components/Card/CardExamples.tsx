@@ -22,13 +22,6 @@ const controls = [
                 id: 'isSelectable',
             },
             {
-                name: 'Thumbnail image',
-                id: 'hasThumbnail',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isLoading === true;
-                },
-            },
-            {
                 name: 'Subtitle',
                 id: 'hasSubtitle',
             },
@@ -48,12 +41,40 @@ const controls = [
                 name: 'Loading state',
                 id: 'isLoading',
                 disableRule: (exampleState: any) => {
-                    return exampleState.hasThumbnail === false;
+                    return exampleState.thumbnail === 'none';
                 },
             },
             {
                 name: 'Menu position',
                 id: 'isMenuPositionChanged',
+            },
+        ],
+    },
+    {
+        name: 'Thumbnail image',
+        id: 'thumbnail',
+        type: 'union',
+        values: [
+            {
+                name: 'URL',
+                id: 'url',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isLoading === true;
+                },
+            },
+            {
+                name: 'Image tag',
+                id: 'slot',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isLoading === true;
+                },
+            },
+            {
+                name: 'None',
+                id: 'none',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isLoading === true;
+                },
             },
         ],
     },
@@ -106,10 +127,25 @@ const conditionalProperties: ConditionalProperty[] = [
         },
     },
     {
-        prop: 'hasThumbnail',
-        value: true,
+        prop: 'thumbnail',
+        value: 'url',
         override: {
+            thumbnail: null,
             thumbnailUrl: `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1}`,
+        },
+    },
+    {
+        prop: 'thumbnail',
+        value: 'slot',
+        override: {
+            thumbnail: null,
+        },
+    },
+    {
+        prop: 'thumbnail',
+        value: 'none',
+        override: {
+            thumbnail: null,
         },
     },
 ];
@@ -121,7 +157,8 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const CardExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        hasThumbnail: true,
+        thumbnail: 'url',
+        // hasThumbnail: true,
         isSelectable: true,
         hasActions: true,
         hasSubtitle: true,
@@ -241,7 +278,7 @@ const CardExamples = () => {
                                     onFavorite={() => onFavoriteChange('card-1')}
                                     isFavorited={favoritedCards.includes('card-1')}
                                     thumbnailUrl={
-                                        exampleState.hasThumbnail
+                                        exampleState.thumbnail === 'url' || exampleState.thumbnail === 'slot'
                                             ? `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1`
                                             : undefined
                                     }
@@ -283,19 +320,27 @@ const CardExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tid="example-card-1"
+                alwaysRenderProps={`
+    id="example-card-1"
     label="Juice"
-    href="https://cmds.campmon.com/" ${
-        exampleState.hasCustomActions
-            ? `\n\tcustomActionSlot={
+    href="https://cmds.campmon.com/" ${exampleState.thumbnail === 'slot'
+    ? `
+    thumbnailSlot={
+        <img
+            src="lizzo.jpg"
+            alt="A Black woman wearing an animal print coat, holding the collar under her chin. She’s in front of a golden yellow backdrop"
+            srcset="lizzo.jpg,
+                    lizzo-2x.jpg 2x"
+        />
+    }` : ''} ${exampleState.hasCustomActions
+    ? `
+    customActionSlot={
         <button onClick={() => {console.log('you clicked copy')}}>
             Copy
         </button>
-    }`
-            : ''
-    } ${
-                    exampleState.hasActions
-                        ? `\n\tactions={[
+    }` : ''} ${exampleState.hasActions
+    ? `
+    actions={[
         {
             id: 'duplicate',
             name: 'Duplicate',
@@ -318,12 +363,9 @@ const CardExamples = () => {
             },
             isDestructiveAction: true,
         },
-    ]}`
-                        : ''
-                }${
-                   exampleState.isMenuPositionChanged ? `
-    defaultMenuPosition="top-right"` : ''
-                }`}
+    ]}` : ''} ${exampleState.isMenuPositionChanged ? `
+    defaultMenuPosition="top-right"` : ''}
+                `}
             />
         </div>
     );

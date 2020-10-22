@@ -1,4 +1,4 @@
-import React, {Component, PureComponent} from 'react';
+import React, {Component, PureComponent, useState} from 'react';
 
 import {Choice, ChoiceGroup} from '../src';
 import uuid from 'uuid';
@@ -436,6 +436,178 @@ const examples = [
                 </StatePanel>
             </StoryOuter>
         ),
+    },
+    {
+        name: 'Radio',
+        category: 'Base panel',
+        component: () => {
+
+            const [checkedItem, setCheckedItem] = useState('');
+
+            return (
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr 1fr',
+                    gridGap: '8px',
+                }}>
+                    <div>
+                    <Choice
+                        appearance="base-panel"
+                        type="radio"
+                        disabled={false}
+                        checked={checkedItem === '1'}
+                        label={
+                            <div className="c-design-email-options__label">
+                                <div className="c-design-email-options__icon" />
+                                <h2 className="c-design-email-options__title">Reuse</h2>
+                                <p className="c-design-email-options__description cmds-font-size--small">
+                                    Perfect for saving time if this email is similar to a previous one.
+                                </p>
+                            </div>
+                        }
+                        name="radio-panel"
+                        id={'radio-1'}
+                        onChange={() => {
+                            setCheckedItem('1')
+                        }}
+                    />
+                    </div>
+                    <div>
+                    <Choice
+                        appearance="base-panel"
+                        type="radio"
+                        disabled={false}
+                        checked={checkedItem === '2'}
+                        label={
+                            <div className="c-design-email-options__label">
+                                <div className="c-design-email-options__icon" />
+                                <h2 className="c-design-email-options__title">Template</h2>
+                                <p className="c-design-email-options__description cmds-font-size--small">
+                                    Perfect for saving time if this email is similar to a previous one.
+                                </p>
+                            </div>
+                        }
+                        name="radio-panel"
+                        id={'radio-2'}
+                        onChange={() => {
+                            setCheckedItem('2')
+                        }}
+                    />
+                    </div>
+                    <div>
+                    <Choice
+                        appearance="base-panel"
+                        type="radio"
+                        disabled={false}
+                        checked={checkedItem === '3'}
+                        label={
+                            <div className="c-design-email-options__label">
+                                <div className="c-design-email-options__icon" />
+                                <h2 className="c-design-email-options__title">HTML</h2>
+                                <p className="c-design-email-options__description cmds-font-size--small">
+                                    Perfect for saving time if this email is similar to a previous one.
+                                </p>
+                            </div>
+                        }
+                        name="radio-panel"
+                        id={'radio-3'}
+                        onChange={() => {
+                            setCheckedItem('3')
+                        }}
+                    />
+                    </div>
+                </div>
+            )
+        },
+    },
+    {
+        name: 'Checkbox',
+        category: 'Base panel',
+        component: () => {
+
+            const [checkedItems, setCheckedItems] = useState([]);
+
+            const toggleItem = (id: string) => {
+                if (checkedItems.includes(id)) {
+                    setCheckedItems(checkedItems.filter((item) => {
+                        return item !== id;
+                    }));
+                } else {
+                    setCheckedItems(checkedItems.concat(id));
+                }
+            }
+
+            return (
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr 1fr',
+                    gridGap: '8px'
+                }}>
+                    <div>
+                    <Choice
+                        appearance="base-panel"
+                        type="checkbox"
+                        checked={checkedItems.includes('1')}
+                        label={
+                            <div className="c-design-email-options__label">
+                                <div className="c-design-email-options__icon" />
+                                <h2 className="c-design-email-options__title">Templates</h2>
+                                <p className="c-design-email-options__description cmds-font-size--small">
+                                    Perfect for saving time if this email is similar to a previous one.
+                                </p>
+                            </div>
+                        }
+                        name="check-panel"
+                        id={'yep-1'}
+                        onChange={() => {
+                            toggleItem('1');
+                        }}
+                    />
+                </div>
+                    <div>
+                    <Choice
+                        appearance="base-panel"
+                        type="checkbox"
+                        checked={checkedItems.includes('2')}
+                        label={
+                            <div className="c-design-email-options__label">
+                                <div className="c-design-email-options__icon" />
+                                <h2 className="c-design-email-options__title">Import HTML</h2>
+                                <p className="c-design-email-options__description cmds-font-size--small">
+                                    Perfect for saving time if this email is similar to a previous one.
+                                </p>
+                            </div>
+                        }
+                        name="check-panel"
+                        id={'yep-2'}
+                        onChange={() => {
+                            toggleItem('2');
+                        }}
+                    />
+                </div>     
+                <div>
+                    <Choice
+                        appearance="base-panel"
+                        type="checkbox"
+                        checked={checkedItems.includes('3')}
+                        label={
+                            <div className="c-design-email-options__label">
+                                <div className="c-design-email-options__icon" />
+                                <h2 className="c-design-email-options__title">Reuse a past email</h2>
+                                <p className="c-design-email-options__description cmds-font-size--small">
+                                    Perfect for saving time if this email is similar to a previous one.
+                                </p>
+                            </div>
+                        }
+                        name="check-panel"
+                        id={'yep-3'}
+                        onChange={() => {
+                            toggleItem('3');
+                        }}
+                    />
+                </div>
+                </div> );
+        }
     },
     {
         name: 'Panel with disabled options',

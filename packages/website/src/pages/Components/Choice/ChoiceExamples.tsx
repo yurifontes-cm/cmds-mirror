@@ -1,13 +1,10 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Button} from '@cmds/button';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {Choice} from '@cmds/choice';
-import {Spacing} from '@cmds/spacing';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
@@ -90,51 +87,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'appearance',
-        value: 'none',
-        override: {
-            appearance: null,
-            label: 'Apples',
-        },
-    },
-    {
-        prop: 'appearance',
-        value: 'list',
-        override: {
-            label: 'Apples',
-        },
-    },
-    {
-        prop: 'appearance',
-        value: 'panel',
-        override: {
-            label: 'Apples',
-        },
-    },
-    {
-        prop: 'appearance',
-        value: 'compact-panel',
-        override: {
-            label: 'Apples',
-        },
-    },
-    {
-        prop: 'isCheckboxVisible',
-        value: false,
-        override: {
-            isCheckboxVisible: null,
-        },
-    },
-    {
-        prop: 'isCheckboxVisible',
-        value: true,
-        override: {
-            isCheckboxVisible: true,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -266,11 +219,20 @@ const ChoiceExamples = () => {
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
-                alwaysRenderProps={`
+                mappedOptions={mappedOptions}
+                overrideOutput={`<Choice
     onChange={(event) => {
         console.log('checked: ', event.currentTarget.checked);
-    }}`}
-                mappedOptions={mappedOptions}
+    }}
+    label="Apples"${
+        exampleState.isCheckboxVisible
+            ? `
+    isCheckboxVisible={true}`
+            : ``
+    }
+    type="${exampleState.type}"
+    appearance="${exampleState.appearance}"
+/>`}
             />
         </div>
     );

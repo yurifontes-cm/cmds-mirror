@@ -1,4 +1,8 @@
+#### 0.4.1 
+* Fix: non visible months affecting actual visible months height.
+
 #### 0.4.0 
+* Add: `border-radius` to calendar so it more easily fits within an `InlineDialog`.
 * Add: `isSiblingMonthsVisible` allows the Calendar to show but disable adjacent month days.
 
 #### 0.3.0

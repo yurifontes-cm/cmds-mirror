@@ -2,6 +2,7 @@ export {AddIcon} from './AddIcon';
 export {ArrowDownIcon} from './ArrowDownIcon';
 export {ArrowRightIcon} from './ArrowRightIcon';
 export {BackIcon} from './BackIcon';
+export {CalendarIcon} from './CalendarIcon';
 export {CaretIcon} from './CaretIcon';
 export {CautionIcon} from './CautionIcon';
 export {CheckIcon} from './CheckIcon';
@@ -29,7 +30,8 @@ export {StepsIcon} from './StepsIcon';
 export {TagIcon} from './TagIcon';
 export {ThumbnailIcon} from './ThumbnailIcon';
 export {TickIcon} from './TickIcon';
-
+export {UserCheckIcon} from './UserCheckIcon';
+export {UserCrossIcon} from './UserCrossIcon';
 
 export {CloseIconDeprecated} from './CloseIconDeprecated';
 export {SearchIconDeprecated} from './SearchIconDeprecated';

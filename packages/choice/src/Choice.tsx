@@ -5,7 +5,7 @@ import {CheckIcon} from '@cmds/icon';
 import './Choice.scss';
 
 interface ChoiceProps {
-    appearance: 'none' | 'list' | 'panel' | 'compact-panel';
+    appearance: 'none' | 'list' | 'panel' | 'compact-panel' | 'base-panel';
     checked?: boolean;
     disabled?: boolean;
     defaultChecked?: boolean;
@@ -27,7 +27,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         /**
          * Sets the appearance of the component.
          */
-        appearance: PropTypes.oneOf(['none', 'list', 'panel', 'compact-panel']),
+        appearance: PropTypes.oneOf(['none', 'list', 'panel', 'compact-panel', 'base-panel']),
         /**
          * Signals that the component is checked.
          */
@@ -110,6 +110,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             required,
             type,
             qaOverride,
+            checked,
             ...inputProps
         } = this.props;
 
@@ -118,11 +119,12 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             list: 'list',
             panel: 'panel',
             'compact-panel': 'compact-panel',
+            'base-panel': 'base-panel',
         };
 
         const appearanceType = appearanceTypes[appearance];
 
-        const panelAppearance = appearance === 'panel' || appearance === 'compact-panel';
+        const hasPanelAppearance = ['panel', 'compact-panel', 'base-panel'].includes(appearance);
 
         const showStyledCheckbox = isCheckboxVisible && type === 'checkbox' && appearance === 'compact-panel';
 
@@ -130,13 +132,14 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             <div
                 className={classNames({
                     [`cmds-choice`]: true,
-                    [`cmds-choice--panel`]: panelAppearance,
+                    [`cmds-choice--panel`]: hasPanelAppearance,
                     [`cmds-choice--${appearanceType}`]: appearanceType,
                 })}>
-                {panelAppearance ? (
+                {hasPanelAppearance ? (
                     <React.Fragment>
                         <input
                             {...inputProps}
+                            checked={checked}
                             aria-label={heading ? heading : (label as string)}
                             className={classNames(
                                 {
@@ -161,9 +164,12 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             className={classNames({
                                 'cmds-choice-label': true,
                                 [`qa-choice-label-${id}`]: id && !qaOverride,
+                                'is-checked': checked,
                                 [`qa-${qaOverride}`]: qaOverride,
                             })}
                             htmlFor={id}>
+                                {appearance === 'base-panel' ? <React.Fragment>{label}</React.Fragment>
+                                : <React.Fragment>
                             <h2
                                 className={classNames({
                                     'cmds-g-visuallyhidden': label && !heading && hideLabel,
@@ -182,15 +188,18 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                                     {label}
                                 </p>
                             }
+                            </React.Fragment> }
                         </label>
+                        {appearance !== 'base-panel' ?
                         <span className="cmds-choice-icon">
                             <CheckIcon size="16" />
-                        </span>
+                        </span> : null}
                     </React.Fragment>
                 ) : (
                     <div className="cmds-choice__inner">
                         <input
                             {...inputProps}
+                            checked={checked}
                             className={classNames({
                                 'cmds-choice-input': true,
                                 [`cmds-choice-input--${type}`]: true,

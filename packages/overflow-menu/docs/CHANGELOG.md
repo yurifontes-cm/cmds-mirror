@@ -1,3 +1,6 @@
+#### 6.0.0 (20 Oct 2020)
+* Change: when className is supplied to a `buttonSlot` button this now overrides the classes which give style to the button.
+
 #### 5.0.4 (07 Sep 2020)
 * Add: `js-overflow-menu-trigger` to make it easier to tell when the overflow menu trigger element is active
 * Add: `js-overflow-menu-item` to make it easier to tell when the overflow menu item element is active

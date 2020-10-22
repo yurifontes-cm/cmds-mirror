@@ -153,6 +153,26 @@ const examples = [
         ),
     },
     {
+        name: 'Fully custom trigger',
+        category: 'Trigger',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu
+                    buttonSlot={
+                        <button className="jimmy">
+                            <span style={{display: 'flex'}}><span><SearchIcon /></span> <span style={{marginLeft: '8px'}}>Show me stuff</span></span>
+                        </button>
+                    }
+                    id="yup">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        ),
+    },
+    {
         name: 'Bottom viewport',
         category: 'Viewport',
         component: () => (

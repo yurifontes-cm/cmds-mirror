@@ -1,3 +1,9 @@
+#### 2.6.1 (22 Oct 2020)
+* Fix: Make sure `base-panel` has a clear focus state when you tab to the group.
+
+#### 2.6.0 (21 Oct 2020)
+* Add: `base-panel` appearance, an extensible version of the panel that will allow you to build Choice-like interface with only the panel and its active state and no tick.
+
 #### 2.5.1 (31 Aug 2020)
 * Fix: Correctly apply `hideLabel` to panel appearances.
 * Fix: Move dependencies with CSS into peer dependencies.

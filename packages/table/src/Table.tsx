@@ -41,12 +41,17 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Allows the table's columns to be rigid or fluid. Useful if you want to use `overflow-x`.
+     */
+    isFlexible?: boolean;
 }
 
 class Table extends PureComponent<Props> {
     static defaultProps = {
         hasBorderBottom: false,
         density: 'comfortable',
+        isFlexible: true,
     }
 
     render() {
@@ -57,6 +62,7 @@ class Table extends PureComponent<Props> {
             density,
             hasBorderBottom,
             id,
+            isFlexible,
             isSticky,
             qaOverride,
         } = this.props;
@@ -66,6 +72,7 @@ class Table extends PureComponent<Props> {
                 'cmds-table': true,
                 [`cmds-table--is-sticky`]: appearance === 'data-table' && isSticky,
                 [`cmds-table--density-${density}`]: density,
+                [`cmds-table--is-flexible`]: isFlexible,
                 [`cmds-table--${appearance}`]: appearance,
                 [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,
                 [`cmds-table--has-border-bottom`]: hasBorderBottom,

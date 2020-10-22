@@ -8,7 +8,7 @@
     padding-top: var(--cmds-docs-spacing-12);
     margin-top: var(--cmds-docs-spacing-40);
     margin-bottom: var(--cmds-docs-spacing-20);
-    font-weight: var(--cmds-docs-font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-heavy);
     color: var(--cmds-docs-color-text-heavy);
 }
 

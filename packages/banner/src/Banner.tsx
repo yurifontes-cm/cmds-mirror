@@ -12,7 +12,6 @@ export interface Props {
     heading?: string;
     id: string;
     onClose?: () => void;
-    toggleActive?: () => void;
     type?: 'simple';
     qaOverride?: string;
 }
@@ -70,9 +69,9 @@ class Banner extends PureComponent<Props, {}> {
     };
 
     render() {
-        const {appearance, children, hasIcon, heading, id, onClose, toggleActive, qaOverride, type} = this.props;
+        const {appearance, children, hasIcon, heading, id, onClose, qaOverride, type} = this.props;
 
-        const callBackFn = onClose || toggleActive;
+        const callBackFn = onClose;
 
         const classList = classNames({
             'cmds-banner': true,

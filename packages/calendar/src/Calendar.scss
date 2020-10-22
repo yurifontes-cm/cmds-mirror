@@ -3,6 +3,7 @@
 
 .cmds-calendar {
     background: $cmds-calendar-background;
+    border-radius: rem($cmds-calendar-border-radius);
     outline: 0;
     overflow: hidden;
     pointer-events: none;
@@ -94,6 +95,13 @@
 .cmds-calendar__display-month {
     padding: rem($cmds-calendar-inner-spacing);
     pointer-events: initial;
+}
+
+/**
+ * 1. Somewhat of a hack to handle the non visible months height not affecting the visible months height.
+ */
+.is-month-hidden.cmds-calendar__display-month {
+    max-height: rem(300); // [1]
 }
 
 /**

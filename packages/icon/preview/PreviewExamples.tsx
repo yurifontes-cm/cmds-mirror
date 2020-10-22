@@ -5,6 +5,7 @@ import {
     ArrowRightIcon,
     ArrowDownIcon,
     BackIcon,
+    CalendarIcon,
     CaretIcon,
     CautionIcon,
     CheckIcon,
@@ -21,6 +22,8 @@ import {
     StarIcon,
     StepsIcon,
     TickIcon,
+    UserCheckIcon,
+    UserCrossIcon,
 } from '../src';
 
 import {componentIconExamples} from './ComponentIconExamples';
@@ -732,6 +735,120 @@ const examples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <ExternalLinkIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'User check icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <UserCheckIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <UserCheckIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <UserCheckIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <UserCheckIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <UserCheckIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'User cross icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <UserCrossIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <UserCrossIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <UserCrossIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <UserCrossIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <UserCrossIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'Calendar Icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <CalendarIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <CalendarIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <CalendarIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <CalendarIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <CalendarIcon size="x-large" />
                     </div>
                 </div>
             </div>

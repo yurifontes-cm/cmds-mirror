@@ -4,7 +4,7 @@ interface TypographySection {
     title?: string;
     subTitle?: React.ReactNode;
     exampleCopy?: React.ReactNode;
-    exampleStyles: any;
+    exampleStyles?: any;
     exampleClassName?: string;
 }
 

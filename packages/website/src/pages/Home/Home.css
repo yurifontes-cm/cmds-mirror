@@ -5,7 +5,7 @@
 .cmds-docs-home__title {
     padding-top: 158px;
     font-size: var(--cmds-docs-font-size-heading-app-intro);
-    font-weight: var(--cmds-docs-font-weight-medium);
+    font-weight: var(--cmds-docs-font-weight-heavy);
     max-width: var(--cmds-docs-dimensions-column-max-width);
     line-height: 1.15;
     letter-spacing: -1.35px;
