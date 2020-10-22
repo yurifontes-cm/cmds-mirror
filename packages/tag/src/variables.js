@@ -67,7 +67,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-tag-delete-button-focus-background-color',
-		'value': '$cmds-g-color-stateful-highlight',
+		'value': '$cmds-g-color-blue-100',
 		category: categories.color,
 		displayProperty: 'background',
 	},
