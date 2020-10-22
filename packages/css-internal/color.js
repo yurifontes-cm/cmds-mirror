@@ -438,6 +438,15 @@ export const color = [
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
+        aliasIds: [],
+        id: '$cmds-g-color-stateful-highlight',
+        type: 'color',
+        value: '#f0f4fa',
+        groupName: 'Blues',
+        category: 'legacy',
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
+    },
+    {
         aliasIds: ['$cmds-g-color-stateful-selected'],
         id: '$cmds-g-color-blue-100',
         type: 'color',
