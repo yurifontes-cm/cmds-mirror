@@ -4,3 +4,21 @@
 @import '@cmds/tooltip/dist/component.css';
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/status-badge/dist/component.css';
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 400;
+    src: url(../../../fonts/Graphik-Regular.otf) format('opentype');
+}
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 500;
+    src: url(../../../fonts/Graphik-Medium.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 600;
+    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+}

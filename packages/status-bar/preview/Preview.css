@@ -1,3 +1,22 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/select/dist/component.css';
+
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 400;
+    src: url(../../../fonts/Graphik-Regular.otf) format('opentype');
+}
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 500;
+    src: url(../../../fonts/Graphik-Medium.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 600;
+    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+}
