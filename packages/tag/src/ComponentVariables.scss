@@ -9,7 +9,7 @@ $cmds-tag-border-radius: $cmds-g-border-radius-small;
 $cmds-tag-font-size: $cmds-g-font-size--x-small;
 $cmds-tag-text-color: $cmds-g-color-text-primary;
 $cmds-tag-delete-button-hover-text-color: $cmds-g-color-dark-grey;
-$cmds-tag-delete-button-focus-background-color: $cmds-g-color-blue-100;
+$cmds-tag-delete-button-focus-background-color: $cmds-g-color-stateful-highlight;
 $cmds-tag-add-button-text-color: $cmds-g-color-blue-500;
 
 :root {
@@ -23,7 +23,7 @@ $cmds-tag-add-button-text-color: $cmds-g-color-blue-500;
 --cmds-tag-font-size: $cmds-g-font-size--x-small;
 --cmds-tag-text-color: $cmds-g-color-text-primary;
 --cmds-tag-delete-button-hover-text-color: $cmds-g-color-dark-grey;
---cmds-tag-delete-button-focus-background-color: $cmds-g-color-blue-100;
+--cmds-tag-delete-button-focus-background-color: $cmds-g-color-stateful-highlight;
 --cmds-tag-add-button-text-color: $cmds-g-color-blue-500;
 
 }
