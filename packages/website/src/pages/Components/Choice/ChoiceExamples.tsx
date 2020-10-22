@@ -5,6 +5,8 @@ import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {Choice} from '@cmds/choice';
+import {Spacing} from '@cmds/spacing';
+import {CopyIcon} from '@cmds/icon';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
@@ -61,6 +63,13 @@ const controls = [
                 name: 'Compact panel',
                 id: 'compact-panel',
             },
+            {
+                name: 'Base panel',
+                id: 'base-panel',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isCheckboxVisible === true;
+                },
+            },
         ],
     },
 
@@ -73,7 +82,7 @@ const controls = [
                 name: 'Checkbox visible',
                 id: 'isCheckboxVisible',
                 disableRule: (exampleState: any) => {
-                    return exampleState.appearance !== 'compact-panel';
+                    return exampleState.type === 'radio' || exampleState.appearance !== 'compact-panel';
                 },
             },
             {
@@ -162,45 +171,118 @@ const ChoiceExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={parentStyles}>
-                                <div>
-                                    <Choice
-                                        {...{
-                                            appearance: exampleState.appearance,
-                                            type: exampleState.type,
-                                            isCheckboxVisible: exampleState.isCheckboxVisible,
-                                        }}
-                                        onChange={() => {}}
-                                        name="edibles"
-                                        label="Apples"
-                                        id="example-choice-1"
-                                    />
-                                </div>
-                                <div>
-                                    <Choice
-                                        {...{
-                                            appearance: exampleState.appearance,
-                                            type: exampleState.type,
-                                            isCheckboxVisible: exampleState.isCheckboxVisible,
-                                        }}
-                                        onChange={() => {}}
-                                        name="edibles"
-                                        label="Pears"
-                                        id="example-choice-2"
-                                    />
-                                </div>
-                                <div>
-                                    <Choice
-                                        {...{
-                                            appearance: exampleState.appearance,
-                                            type: exampleState.type,
-                                            isCheckboxVisible: exampleState.isCheckboxVisible,
-                                        }}
-                                        onChange={() => {}}
-                                        name="edibles"
-                                        label="Bananas"
-                                        id="example-choice-3"
-                                    />
-                                </div>
+                                {exampleState.appearance === 'base-panel' ? (
+                                    <React.Fragment>
+                                        <div>
+                                            <Choice
+                                                {...{
+                                                    type: exampleState.type,
+                                                }}
+                                                appearance="base-panel"
+                                                onChange={() => {}}
+                                                name="campaign-creation"
+                                                label={
+                                                    <div style={{alignItems: 'center', display: 'flex', flexDirection: 'column'}}>
+                                                        <Spacing between="small">
+                                                            <CopyIcon size="base" />
+                                                            <h2 className="cmds-typography-subtitle">Reuse a past email</h2>
+                                                            <p className="cmds-font-size--small">
+                                                                Perfect for saving time if this email is similar to a previous one.
+                                                            </p>
+                                                        </Spacing>
+                                                    </div>
+                                                }
+                                                id="example-choice-1"
+                                            />
+                                        </div>
+                                        <div>
+                                            <Choice
+                                                {...{
+                                                    type: exampleState.type,
+                                                }}
+                                                appearance="base-panel"
+                                                onChange={() => {}}
+                                                name="campaign-creation"
+                                                label={
+                                                    <div style={{alignItems: 'center', display: 'flex', flexDirection: 'column'}}>
+                                                        <Spacing between="small">
+                                                            <CopyIcon size="base" />
+                                                            <h2 className="cmds-typography-subtitle">Use a template</h2>
+                                                            <p className="cmds-font-size--small">
+                                                                Browse your saved templates or get started with one of our themes.
+                                                            </p>
+                                                        </Spacing>
+                                                    </div>
+                                                }
+                                                id="example-choice-2"
+                                            />
+                                        </div>
+                                        <div>
+                                            <Choice
+                                                {...{
+                                                    type: exampleState.type,
+                                                }}
+                                                appearance="base-panel"
+                                                onChange={() => {}}
+                                                name="campaign-creation"
+                                                label={
+                                                    <div style={{alignItems: 'center', display: 'flex', flexDirection: 'column'}}>
+                                                        <Spacing between="small">
+                                                            <CopyIcon size="base" />
+                                                            <h2 className="cmds-typography-subtitle">Plain text email</h2>
+                                                            <p className="cmds-font-size--small">
+                                                                Keep things simple and personal with a text-only email.
+                                                            </p>
+                                                        </Spacing>
+                                                    </div>
+                                                }
+                                                id="example-choice-3"
+                                            />
+                                        </div>
+                                    </React.Fragment>
+                                ) : (
+                                    <React.Fragment>
+                                        <div>
+                                            <Choice
+                                                {...{
+                                                    appearance: exampleState.appearance,
+                                                    type: exampleState.type,
+                                                    isCheckboxVisible: exampleState.isCheckboxVisible,
+                                                }}
+                                                onChange={() => {}}
+                                                name="edibles"
+                                                label="Apples"
+                                                id="example-choice-1"
+                                            />
+                                        </div>
+                                        <div>
+                                            <Choice
+                                                {...{
+                                                    appearance: exampleState.appearance,
+                                                    type: exampleState.type,
+                                                    isCheckboxVisible: exampleState.isCheckboxVisible,
+                                                }}
+                                                onChange={() => {}}
+                                                name="edibles"
+                                                label="Pears"
+                                                id="example-choice-2"
+                                            />
+                                        </div>
+                                        <div>
+                                            <Choice
+                                                {...{
+                                                    appearance: exampleState.appearance,
+                                                    type: exampleState.type,
+                                                    isCheckboxVisible: exampleState.isCheckboxVisible,
+                                                }}
+                                                onChange={() => {}}
+                                                name="edibles"
+                                                label="Bananas"
+                                                id="example-choice-3"
+                                            />
+                                        </div>
+                                    </React.Fragment>
+                                )}
                             </div>
                         }
                     />
@@ -224,7 +306,17 @@ const ChoiceExamples = () => {
     onChange={(event) => {
         console.log('checked: ', event.currentTarget.checked);
     }}
-    label="Apples"${
+    label=${exampleState.appearance === 'base-panel' ? `{
+        <div>
+            <Spacing between="small">
+                <CopyIcon size="base" />
+                <h2 className="cmds-typography-subtitle">Plain text email</h2>
+                <p className="cmds-font-size--small">
+                    Keep things simple and personal with a text-only email.
+                </p>
+            </Spacing>
+        </div>
+    }` : `"Apples"`}${
         exampleState.isCheckboxVisible
             ? `
     isCheckboxVisible={true}`
