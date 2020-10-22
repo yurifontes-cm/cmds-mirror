@@ -138,6 +138,30 @@ describe('Component documentation', () => {
 
                     expect(previewPane).toBeTruthy();
                 });
+
+                it('should have example configurations', () => {
+                    const {container} = render(
+                        <Router history={history}>
+                            <LoadingComponent name={componentDoc} routeProps={routeParams} />
+                        </Router>
+                    );
+
+                    const exampleControls = container.querySelector('.qa-example-controls');
+
+                    expect(exampleControls).toBeTruthy();
+
+                    const inputControls = exampleControls.querySelectorAll('input');
+
+                    const selectControls = exampleControls.querySelectorAll('select');
+
+                    const inputControlsNumber = inputControls.length;
+
+                    const selectControlsNumber = selectControls.length;
+
+                    const usedControls = inputControlsNumber || selectControlsNumber;
+
+                    expect(usedControls).toBeGreaterThan(0);
+                });
             });
         });
 });
