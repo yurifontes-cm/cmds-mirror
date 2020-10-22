@@ -111,6 +111,27 @@ const ChoiceExamples = () => {
         isHorizontal: false,
     });
 
+    const [checkedItems, setCheckedItems] = useState([]);
+
+    const [checkedRadio, setCheckedRadio] = useState('');
+
+    const isChecked = (id: string) => {
+        return exampleState.type === 'radio' ? checkedRadio === id : checkedItems.includes(id);
+    };
+
+    const toggleChecked = (id: string) => {
+        if (exampleState.type === 'radio') {
+            setCheckedRadio(id);
+            return undefined;
+        }
+
+        const hasChecked = checkedItems.includes(id);
+
+        return hasChecked
+            ? setCheckedItems(checkedItems.filter((item) => item !== id))
+            : setCheckedItems(checkedItems.concat(id));
+    };
+
     useEffect(() => {
         const queryProps = getPropsFromQueryString();
         const allowedProps = controls.reduce((acc, curr) => {
@@ -179,15 +200,26 @@ const ChoiceExamples = () => {
                                                     type: exampleState.type,
                                                 }}
                                                 appearance="base-panel"
-                                                onChange={() => {}}
+                                                checked={isChecked('1')}
+                                                onChange={() => {
+                                                    toggleChecked('1');
+                                                }}
                                                 name="campaign-creation"
                                                 label={
-                                                    <div style={{alignItems: 'center', display: 'flex', flexDirection: 'column'}}>
+                                                    <div
+                                                        style={{
+                                                            alignItems: 'center',
+                                                            display: 'flex',
+                                                            flexDirection: 'column',
+                                                        }}>
                                                         <Spacing between="small">
                                                             <CopyIcon size="base" />
-                                                            <h2 className="cmds-typography-subtitle">Reuse a past email</h2>
+                                                            <h2 className="cmds-typography-subtitle">
+                                                                Reuse a past email
+                                                            </h2>
                                                             <p className="cmds-font-size--small">
-                                                                Perfect for saving time if this email is similar to a previous one.
+                                                                Perfect for saving time if this email is similar to a
+                                                                previous one.
                                                             </p>
                                                         </Spacing>
                                                     </div>
@@ -200,16 +232,25 @@ const ChoiceExamples = () => {
                                                 {...{
                                                     type: exampleState.type,
                                                 }}
+                                                checked={isChecked('2')}
                                                 appearance="base-panel"
-                                                onChange={() => {}}
+                                                onChange={() => {
+                                                    toggleChecked('2');
+                                                }}
                                                 name="campaign-creation"
                                                 label={
-                                                    <div style={{alignItems: 'center', display: 'flex', flexDirection: 'column'}}>
+                                                    <div
+                                                        style={{
+                                                            alignItems: 'center',
+                                                            display: 'flex',
+                                                            flexDirection: 'column',
+                                                        }}>
                                                         <Spacing between="small">
                                                             <CopyIcon size="base" />
                                                             <h2 className="cmds-typography-subtitle">Use a template</h2>
                                                             <p className="cmds-font-size--small">
-                                                                Browse your saved templates or get started with one of our themes.
+                                                                Browse your saved templates or get started with one of
+                                                                our themes.
                                                             </p>
                                                         </Spacing>
                                                     </div>
@@ -222,14 +263,24 @@ const ChoiceExamples = () => {
                                                 {...{
                                                     type: exampleState.type,
                                                 }}
+                                                checked={isChecked('3')}
                                                 appearance="base-panel"
-                                                onChange={() => {}}
+                                                onChange={() => {
+                                                    toggleChecked('3');
+                                                }}
                                                 name="campaign-creation"
                                                 label={
-                                                    <div style={{alignItems: 'center', display: 'flex', flexDirection: 'column'}}>
+                                                    <div
+                                                        style={{
+                                                            alignItems: 'center',
+                                                            display: 'flex',
+                                                            flexDirection: 'column',
+                                                        }}>
                                                         <Spacing between="small">
                                                             <CopyIcon size="base" />
-                                                            <h2 className="cmds-typography-subtitle">Plain text email</h2>
+                                                            <h2 className="cmds-typography-subtitle">
+                                                                Plain text email
+                                                            </h2>
                                                             <p className="cmds-font-size--small">
                                                                 Keep things simple and personal with a text-only email.
                                                             </p>
@@ -249,7 +300,10 @@ const ChoiceExamples = () => {
                                                     type: exampleState.type,
                                                     isCheckboxVisible: exampleState.isCheckboxVisible,
                                                 }}
-                                                onChange={() => {}}
+                                                checked={isChecked('1')}
+                                                onChange={() => {
+                                                    toggleChecked('1');
+                                                }}
                                                 name="edibles"
                                                 label="Apples"
                                                 id="example-choice-1"
@@ -262,7 +316,10 @@ const ChoiceExamples = () => {
                                                     type: exampleState.type,
                                                     isCheckboxVisible: exampleState.isCheckboxVisible,
                                                 }}
-                                                onChange={() => {}}
+                                                checked={isChecked('2')}
+                                                onChange={() => {
+                                                    toggleChecked('2');
+                                                }}
                                                 name="edibles"
                                                 label="Pears"
                                                 id="example-choice-2"
@@ -275,7 +332,10 @@ const ChoiceExamples = () => {
                                                     type: exampleState.type,
                                                     isCheckboxVisible: exampleState.isCheckboxVisible,
                                                 }}
-                                                onChange={() => {}}
+                                                checked={isChecked('3')}
+                                                onChange={() => {
+                                                    toggleChecked('3');
+                                                }}
                                                 name="edibles"
                                                 label="Bananas"
                                                 id="example-choice-3"
@@ -306,7 +366,9 @@ const ChoiceExamples = () => {
     onChange={(event) => {
         console.log('checked: ', event.currentTarget.checked);
     }}
-    label=${exampleState.appearance === 'base-panel' ? `{
+    label=${
+        exampleState.appearance === 'base-panel'
+            ? `{
         <div>
             <Spacing between="small">
                 <CopyIcon size="base" />
@@ -316,12 +378,14 @@ const ChoiceExamples = () => {
                 </p>
             </Spacing>
         </div>
-    }` : `"Apples"`}${
-        exampleState.isCheckboxVisible
-            ? `
+    }`
+            : `"Apples"`
+    }${
+                    exampleState.isCheckboxVisible
+                        ? `
     isCheckboxVisible={true}`
-            : ``
-    }
+                        : ``
+                }
     type="${exampleState.type}"
     appearance="${exampleState.appearance}"
 />`}
