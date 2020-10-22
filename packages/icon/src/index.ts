@@ -32,3 +32,10 @@ export {ThumbnailIcon} from './ThumbnailIcon';
 export {TickIcon} from './TickIcon';
 export {UserCheckIcon} from './UserCheckIcon';
 export {UserCrossIcon} from './UserCrossIcon';
+
+export {CloseIconDeprecated} from './CloseIconDeprecated';
+export {SearchIconDeprecated} from './SearchIconDeprecated';
+export {AddIconDeprecated} from './AddIconDeprecated';
+export {OverflowIconDeprecated} from './OverflowIconDeprecated';
+export {ListIconDeprecated} from './ListIconDeprecated';
+export {ThumbnailIconDeprecated} from './ThumbnailIconDeprecated';
