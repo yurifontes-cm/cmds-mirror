@@ -2,6 +2,7 @@ export {AddIcon} from './AddIcon';
 export {ArrowDownIcon} from './ArrowDownIcon';
 export {ArrowRightIcon} from './ArrowRightIcon';
 export {BackIcon} from './BackIcon';
+export {CalendarIcon} from './CalendarIcon';
 export {CaretIcon} from './CaretIcon';
 export {CautionIcon} from './CautionIcon';
 export {CheckIcon} from './CheckIcon';
