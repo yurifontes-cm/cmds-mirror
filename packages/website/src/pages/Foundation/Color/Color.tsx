@@ -186,6 +186,13 @@ const Color = () => {
                             size="normal"
                             description="Selected"
                         />
+                        <ColorSwatch
+                            id="stateful-highlight"
+                            backgroundColor="#f0f4fa"
+                            color="rgba(0,0,0,0.8)"
+                            size="normal"
+                            description="Highlight"
+                        />
                     </div>
                 </div>
             </div>
