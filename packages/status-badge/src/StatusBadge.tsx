@@ -57,13 +57,19 @@ class StatusBadge extends PureComponent<Props> {
         } = this.props;
 
         const dataBadgeOutput = (badgeData: StatusBadgeData) => {
-            const isDataValueDefined = !isNil(badgeData.value);
+            const {value, result, status} = badgeData;
+
+            const isDataValueDefined = !isNil(value);
+
+            const badgeStatus = (status: string) => {
+                return CHANGE_TEXT[status] + ' change';
+            }
 
             return (
                 <strong
                     className={classNames({
                         'cmds-status-badge': true,
-                        [`cmds-status-badge--${badgeData.status}`]: badgeData.status,
+                        [`cmds-status-badge--${badgeData.status}`]: status,
                         'cmds-status-badge--empty': !isDataValueDefined,
                     })}
                 >
@@ -72,9 +78,9 @@ class StatusBadge extends PureComponent<Props> {
                             aria-hidden="true"
                             className="cmds-status-badge__inner"
                         >
-                            <span className="cmds-g-visuallyhidden">{CHANGE_TEXT[badgeData.status ? badgeData.status : 'empty']} change</span>
-                            <span aria-hidden="true">{STATUS_SYMBOL[badgeData.result ? badgeData.result : 'neutral']}</span>
-                            <span>{formatValue(Number(badgeData.value))}%</span>
+                            <span className="cmds-g-visuallyhidden">{status && badgeStatus(status)}</span>
+                            <span aria-hidden="true">{STATUS_SYMBOL[result ? result : 'neutral']}</span>
+                            <span>{formatValue(Number(value))}%</span>
                         </span>
                     ) : (
                         <Tooltip
@@ -85,7 +91,7 @@ class StatusBadge extends PureComponent<Props> {
                                     aria-hidden="true"
                                     className="cmds-status-badge__inner"
                                 >
-                                    <span>{STATUS_SYMBOL[badgeData.result ? badgeData.result : 'neutral']}</span>
+                                    <span>{STATUS_SYMBOL[result ? result : 'neutral']}</span>
                                 </span>
                             }
                             tooltipSlot={<div>Not enough data to compare</div>}
