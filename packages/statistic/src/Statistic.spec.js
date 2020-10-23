@@ -60,7 +60,6 @@ describe('Statistic', () => {
                 id="label-desc"
                 isValuePercentage={true}
                 label="Emails sent"
-                labelDescription="The number of emails that were successfully sent"
                 supplementaryText={<React.Fragment>{numberWithCommas(convertToDecimal(489))} emails</React.Fragment>}
                 value={22}
             />
