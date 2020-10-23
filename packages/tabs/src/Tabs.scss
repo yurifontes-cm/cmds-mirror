@@ -80,3 +80,48 @@
     overflow: hidden;
     visibility: hidden;
 }
+
+/**
+ * Lozenge appearance.
+ */
+
+.cmds-tabs.cmds-tabs--appearance-lozenge {
+    color: $cmds-tabs-appearance-lozenge-color;
+    font-size: rem($cmds-g-font-size--base);
+
+    .cmds-tabs__tab-list {
+        border-bottom: none;
+    }
+
+    .cmds-tabs__tab {
+        margin-right: 0;
+    }
+
+    .cmds-tabs__label {
+        border: 1px solid transparent;
+        border-radius: rem($cmds-g-border-radius-small);
+        display: flex;
+    }
+
+    .cmds-tabs__input:hover + .cmds-tabs__label {
+        background-color: $cmds-g-color-bg-light;
+    }
+
+    .cmds-tabs__label:focus-within {
+        border: 1px solid $cmds-g-color-blue-600;
+        outline: none;
+    }
+
+    .cmds-tabs__tab.is-active .cmds-tabs__label {
+        background-color: $cmds-g-color-blue-100;
+    }
+
+    .cmds-tabs__title {
+        font-weight: $cmds-g-font-weight-bold;
+    }
+
+    .cmds-tabs__title + .cmds-tabs__supplementary {
+        margin-left: rem($cmds-g-space-tiny);
+    }
+}
+

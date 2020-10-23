@@ -40,6 +40,22 @@ const examples = [
         ),
     },
     {
+        name: 'Lozenge',
+        component: () => (
+            <Tabs appearance="lozenge" label="UI Services">
+                <Tab id="ryan" supplementaryText="2017" title="Ryan Yu">
+                    Ryan likes basketball
+                </Tab>
+                <Tab id="chris" supplementaryText="2015" title="Chris Wright">
+                    Chris likes avocado
+                </Tab>
+                <Tab id="georgie" supplementaryText="2015" title="Georgie Cooke">
+                    Georgie likes orange
+                </Tab>
+            </Tabs>
+        ),
+    },
+    {
         name: 'No supp text',
         component: () => (
             <Tabs label="UI Services">
