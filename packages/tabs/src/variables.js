@@ -23,6 +23,12 @@ const variables = [
         displayProperty: 'background',
 	},
 	{
+		'id': '$cmds-tabs-appearance-lozenge-color',
+		'value': '$cmds-g-color-text-primary',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-tabs-tab-list-border-color',
 		'value': '$cmds-g-color-grey-400',
 		category: categories.color,
