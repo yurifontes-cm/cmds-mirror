@@ -109,7 +109,7 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
                             tsType.raw
                         ) : (
                             <ReactMarkdown
-                                className="cmds-docs-properties-description"
+                                className="cmds-docs-properties-description cmds-docs-styled-links"
                                 source={description || (tsType && tsType.raw) || ''}
                             />
                         )}
