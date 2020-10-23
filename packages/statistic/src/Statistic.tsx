@@ -16,7 +16,7 @@ interface Props {
     isEmpty: boolean;
     isValuePercentage?: boolean;
     label: string | React.ReactNode;
-    supplementaryText?: string;
+    supplementaryText?: string | React.ReactNode;
     value?: number;
 }
 
@@ -97,15 +97,15 @@ class Statistic extends PureComponent<Props> {
             </span>
         );
 
-        const showValueOutput = (value: number | undefined, isValuePercentage: boolean | undefined) => {
+        const showValueOutput = (val: number | undefined, isValPercentage: boolean | undefined) => {
             const zeroValueOutput = (
                 <span>
                     <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}</span>
-                    <span aria-hidden={true}>{formatValue(0, isValuePercentage)}</span>
+                    <span aria-hidden={true}>{formatValue(0, isValPercentage)}</span>
                 </span>
             );
 
-            return value ? formatValue(value, isValuePercentage) : zeroValueOutput;
+            return val ? formatValue(val, isValPercentage) : zeroValueOutput;
         }
 
         return (
