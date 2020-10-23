@@ -1,3 +1,9 @@
+#### 5.0.0 (-- Oct 2020)
+* Change: Remove `value`, `valuePercentage`, `comparisonPercentage`, and `comparisonValue` as these are now deprecated.
+  Use `comparisonDataA` and `comparisonDataB` arrays with `value` and `percentage` instead.
+* Change: Remove `statusBadgeResult`, `statusBadgeStatus` and `statusBadgeValue` as these are now deprecated.
+  Use `statusBadgeSlot` to add a [Status badge](/#/status-badge) instead.
+
 #### 4.2.0 (8 July 2020)
 * Add: published custom properties with CSS file.
 

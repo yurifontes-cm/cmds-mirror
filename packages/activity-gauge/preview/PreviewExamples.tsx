@@ -1,50 +1,72 @@
 import React from 'react';
 import {ActivityGauge} from '../src';
+import {StatusBadge} from '@cmds/status-badge';
 
-const defaultComponent = () => <ActivityGauge id="a" value={1} valuePercentage={5} comparisonPercentage={40}
-    comparisonValue={160009} heading="Heading text" />;
+const defaultComponent = () => (
+    <ActivityGauge
+        id="default"
+        comparisonDataA={{value: 1, percentage: 5}}
+        comparisonDataB={{value: 160009, percentage: 40}}
+        heading="Heading text"
+    />)
+;
+
 const positiveReduction = () => (
     <ActivityGauge
-        comparisonPercentage={40}
-        comparisonValue={160009}
+        comparisonDataA={{value: 156608, percentage: 50}}
+        comparisonDataB={{value: 160009, percentage: 40}}
         periodOfTime="30 days"
         heading="New subscribers"
-        id="default"
-        statusBadgeResult="reduction"
-        statusBadgeStatus="positive"
-        statusBadgeValue={4.99}
-        value={156608}
-        valuePercentage={50}
+        id="positive-reduction"
+        statusBadgeSlot={
+            <StatusBadge
+                badgeValue={4.99}
+                result="reduction"
+                status="positive"
+            />
+        }
     />
 );
 
 const negativeGrowth = () => (
     <ActivityGauge
-        comparisonPercentage={95}
-        comparisonValue={467}
+        comparisonDataA={{value: 34567890, percentage: 99}}
+        comparisonDataB={{value: 467, percentage: 95}}
         periodOfTime="120 days"
         heading="Emails opened"
         id="negative-growth"
-        statusBadgeResult="growth"
-        statusBadgeStatus="negative"
-        statusBadgeValue={39}
-        value={34567890}
-        valuePercentage={99}
+        statusBadgeSlot={
+            <StatusBadge
+                badgeValue={39}
+                result="growth"
+                status="negative"
+            />
+        }
     />
 );
 
 const smallNumber = () => (
     <ActivityGauge
-        comparisonPercentage={0}
-        comparisonValue={0}
+        comparisonDataA={{value: 140086, percentage: 0.17700655912117125}}
+        comparisonDataB={{value: 0, percentage: 0}}
         periodOfTime="30 days"
         heading="New subscribers"
-        id="default"
-        statusBadgeResult="reduction"
-        statusBadgeStatus="positive"
-        statusBadgeValue={0}
-        value={140086}
-        valuePercentage={0.17700655912117125}
+        id="small-number"
+        statusBadgeSlot={
+            <StatusBadge
+                badgeValue={0}
+                result="reduction"
+                status="positive"
+            />
+        }
+    />
+);
+
+const noData = () => (
+    <ActivityGauge
+        comparisonDataA={{value: 0, percentage: 0}}
+        comparisonDataB={{value: 0, percentage: 0}}
+        heading="New subscribers"
     />
 );
 
@@ -54,34 +76,40 @@ const multipleGauges = () => (
             <ActivityGauge
                 heading="Heading text"
                 id="unique-id"
+                comparisonDataA={{value: 0, percentage: 0}}
+                comparisonDataB={{value: 0, percentage: 0}}
             />
         </div>
         <div className="cmds-grid-4">
             <ActivityGauge
-                comparisonPercentage={40}
-                comparisonValue={160009}
+                comparisonDataA={{value: 156608, percentage: 50}}
+                comparisonDataB={{value: 160009, percentage: 40}}
                 heading="New subscribers"
                 id="new-subscribers"
                 periodOfTime="30 days"
-                statusBadgeResult="reduction"
-                statusBadgeStatus="positive"
-                statusBadgeValue={4.99}
-                value={156608}
-                valuePercentage={50}
+                statusBadgeSlot={
+                    <StatusBadge
+                        badgeValue={4.99}
+                        result="reduction"
+                        status="positive"
+                    />
+                }
             />
         </div>
         <div className="cmds-grid-4">
         <ActivityGauge
-            comparisonPercentage={95}
-            comparisonValue={467}
+            comparisonDataA={{value: 34567890, percentage: 99}}
+            comparisonDataB={{value: 467, percentage: 95}}
             heading="Emails opened"
             id="emails-opened"
             periodOfTime="120 days"
-            statusBadgeResult="growth"
-            statusBadgeStatus="negative"
-            statusBadgeValue={39}
-            value={34567890}
-            valuePercentage={99}
+            statusBadgeSlot={
+                <StatusBadge
+                    badgeValue={39}
+                    result="growth"
+                    status="negative"
+                />
+            }
         />
         </div>
     </div>
@@ -103,6 +131,10 @@ export const examples = [
     {
         name: 'Small number',
         component: smallNumber
+    },
+    {
+        name: 'No data available',
+        component: noData
     },
     {
         name: 'Multiple gauges',
