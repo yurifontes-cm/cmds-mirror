@@ -364,11 +364,11 @@
     box-shadow: none;
 }
 
-.cmds-choice--base-panel .cmds-choice-input[type="checkbox"]:focus + .cmds-choice-label {
+.cmds-choice--base-panel .cmds-choice-input[type='checkbox']:focus + .cmds-choice-label {
     background-color: $cmds-choice-background-highlight-color;
 }
 
-.cmds-choice--base-panel .cmds-choice-input[type="radio"]:focus + .cmds-choice-label:not(.is-checked) {
+.cmds-choice--base-panel .cmds-choice-input[type='radio']:focus + .cmds-choice-label:not(.is-checked) {
     background-color: $cmds-choice-background-highlight-color;
 }
 
@@ -381,7 +381,6 @@
 
 .cmds-choice--base-panel .cmds-choice-input[checked]:focus + .cmds-choice-label {
     border-color: $cmds-choice-panel-label-border-color;
-
 }
 
 /**
