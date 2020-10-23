@@ -15,10 +15,8 @@ describe('StatusBadge', () => {
     it('should show result and status and value', () => {
         const {container} = render(
             <StatusBadge
-                badgeValue={16.4}
+                data={{value: 16.4, result: 'growth', status: 'positive'}}
                 id="positive-growth-value"
-                result="growth"
-                status="positive"
             />);
         expect(container.querySelector('.cmds-status-badge').textContent).toEqual('positive change+16.4%');
     });

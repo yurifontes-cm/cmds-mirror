@@ -19,55 +19,56 @@ const defaultEmpty = () => (
 
 const neutral = () => (
     <BadgeWrapper>
-        <StatusBadge badgeValue={0} id="neutral-value" />
+        <StatusBadge id="neutral-value" data={{value: 0}} />
     </BadgeWrapper>
 );
 
 const posGrowth = () => (
     <BadgeWrapper>
-        <StatusBadge id="positive-growth" result="growth" status="positive" />
+        <StatusBadge id="positive-growth" data={{result: 'growth', status: 'positive'}} />
     </BadgeWrapper>
 );
 
 const posReduction = () => (
     <BadgeWrapper>
         <StatusBadge id="positive-reduction" result="reduction" status="positive" />
+        <StatusBadge id="positive-reduction" data={{result: 'reduction', status: 'positive'}} />
     </BadgeWrapper>
 );
 
 const posGrowthValue = () => (
     <BadgeWrapper>
-        <StatusBadge id="positive-growth-value" result="growth" status="positive" badgeValue={3.999} />
+        <StatusBadge id="positive-growth-value" data={{value: 3.999, result: 'growth', status: 'positive'}} />
     </BadgeWrapper>
 );
 
 const posReductionValue = () => (
     <BadgeWrapper>
-        <StatusBadge id="positive-reduction-value" result="reduction" status="positive" badgeValue={3.5} />
+        <StatusBadge id="positive-growth-value" data={{value: 3.5, result: 'reduction', status: 'positive'}} />
     </BadgeWrapper>
 );
 
 const negGrowth = () => (
     <BadgeWrapper>
-        <StatusBadge id="negative-growth" result="growth" status="negative" />
+        <StatusBadge id="positive-growth-value" data={{result: 'growth', status: 'negative'}} />
     </BadgeWrapper>
 );
 
 const negReduction = () => (
     <BadgeWrapper>
-        <StatusBadge id="negative-reduction" result="reduction" status="negative" />
+        <StatusBadge id="positive-growth-value" data={{result: 'reduction', status: 'negative'}} />
     </BadgeWrapper>
 );
 
 const negGrowthValue = () => (
     <BadgeWrapper>
-        <StatusBadge id="negative-growth-value" result="growth" status="negative" badgeValue={50.3} />
+        <StatusBadge id="positive-growth-value" data={{value: 50.3, result: 'growth', status: 'negative'}} />
     </BadgeWrapper>
 );
 
 const negReductionValue = () => (
     <BadgeWrapper>
-        <StatusBadge id="negative-reduction-value" result="reduction" status="negative" badgeValue={50.3} />
+        <StatusBadge id="positive-growth-value" data={{value: 50.3, result: 'reduction', status: 'negative'}} />
     </BadgeWrapper>
 );
 
