@@ -190,8 +190,8 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             }
                             </React.Fragment> }
                         </label>
-                        {appearance !== 'base-panel' ?
-                        <span className="cmds-choice-icon">
+                        {appearance !== 'base-panel'
+                        ? <span className="cmds-choice-icon">
                             <CheckIcon size="16" />
                         </span> : null}
                     </React.Fragment>
