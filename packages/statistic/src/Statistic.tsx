@@ -2,7 +2,6 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Statistic.scss';
-import {Tooltip} from '@cmds/tooltip';
 
 const I18N = {
     ASSISTIVE_TEXT: {
@@ -15,11 +14,9 @@ interface Props {
     connectRight?: React.ReactNode | React.ReactNode[];
     id: string;
     isEmpty: boolean;
-    isValuePercentage: boolean;
-    label: string;
-    labelDescription?: React.ReactNode;
-    supplementaryLabel?: string;
-    supplementaryValue?: number;
+    isValuePercentage?: boolean;
+    label: string | React.ReactNode;
+    supplementaryText?: string;
     value?: number;
 }
 
@@ -31,7 +28,7 @@ const convertToDecimal = (num: number, decCount: number = 0) => {
     return Number(num.toFixed(decCount));
 };
 
-const formatValue = (value: number, type: boolean) =>
+const formatValue = (value: number, type: boolean | undefined) =>
     (type ? appendPercentageSymbol(convertToDecimal(value, 1)) : numberWithCommas(convertToDecimal(value)));
 
 class Statistic extends PureComponent<Props> {
@@ -49,33 +46,23 @@ class Statistic extends PureComponent<Props> {
          */
         isEmpty: PropTypes.bool,
         /**
-         * Makes a statistic be a percentage, if `false` it will be a whole number.
+         * Signals if the statistic will show a percentage symbol after the `value`.
+         *
+         * Requirements:
+         * - `value` must be defined
          */
         isValuePercentage: PropTypes.bool,
         /**
-         * A label for the type of statistic this is, e.g. **Bounce rate**.
+         * A label describing the statistic.
          */
         label: PropTypes.string.isRequired,
         /**
-         * A description of the label, rendered in a [Tooltip](/#/tooltip) component.
+         * Supplementary text that displays at the bottom of the component.
          */
-        labelDescription: PropTypes.node,
+        supplementaryText: PropTypes.string,
         /**
-         * A shorter, often past tense, version of the `label`, e.g. **bounced**. Only applicable when `isValuePercentage` is `true`.
-         */
-        supplementaryLabel: PropTypes.string,
-        /**
-         * A whole number version of a percentage statistic, used when `isValuePercentage` is `true`.
-         * The value is formatted to have commas as
-         * thousand separators and is rounded up to no decimal places.
-         */
-        supplementaryValue: PropTypes.number,
-        /**
-         * A value for the statistic, e.g. **2.3**, or **345,450**, or **6**.
-         * A percentage value is rounded up to one decimal place. A whole
-         * number value has commas as thousand separators with no decimals and will be rounded up if necessary.
-         * Not providing a `value` makes
-         * the component render in its empty state.
+         * A value for the statistic. A percentage value is rounded up to one decimal place. A whole
+         * number value has commas as thousand separators, no decimals, and will be rounded up.
          */
         value: PropTypes.number,
     };
@@ -92,9 +79,7 @@ class Statistic extends PureComponent<Props> {
             isEmpty,
             isValuePercentage,
             label,
-            labelDescription,
-            supplementaryLabel,
-            supplementaryValue,
+            supplementaryText,
             value,
         } = this.props;
 
@@ -105,50 +90,38 @@ class Statistic extends PureComponent<Props> {
             }
         );
 
+        const showEmptyState = (
+            <span>
+                <span className="cmds-g-visuallyhidden">No results at this time</span>
+                <span aria-hidden={true}>—</span>
+            </span>
+        );
+
+        const showValueOutput = (value: number | undefined, isValuePercentage: boolean | undefined) => {
+            const zeroValueOutput = (
+                <span>
+                    <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}</span>
+                    <span aria-hidden={true}>{formatValue(0, isValuePercentage)}</span>
+                </span>
+            );
+
+            return value ? formatValue(value, isValuePercentage) : zeroValueOutput;
+        }
+
         return (
             <div className={classList}>
-                {labelDescription ? (
-                    <Tooltip id={`${id}-tip`} position="top-center">
-                        <strong className="cmds-statistic__label">
-                            <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}</span>
-                            {label}
-                        </strong>
-                        <div>{labelDescription}</div>
-                    </Tooltip>
-                ) : (
-                    <strong className="cmds-statistic__label">
-                        <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}</span>
-                        {label}
-                    </strong>
-                )}
+                <strong className="cmds-statistic__label">
+                    <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}</span>
+                    {label}
+                </strong>
                 <div className="cmds-statistic__value-wrapper">
                     <span className="cmds-statistic__value">
-                        {isEmpty && (
-                            <span>
-                                <span className="cmds-g-visuallyhidden">No results at this time</span>
-                                <span aria-hidden={true}>—</span>
-                            </span>
-                        )}
-                        {value ? formatValue(value, isValuePercentage) : null}
-                        {!value && !isEmpty && (
-                            <span>
-                                <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}</span>
-                                <span aria-hidden={true}>{formatValue(0, isValuePercentage)}</span>
-                            </span>
-                        )}
+                        {isEmpty ? showEmptyState : showValueOutput(value, isValuePercentage)}
                     </span>
                     {connectRight}
                 </div>
-                {Boolean(supplementaryLabel) && isValuePercentage && (
-                    <p className="cmds-statistic__supplementary-label">
-                        {supplementaryValue ? (
-                            <span>
-                                {numberWithCommas(convertToDecimal(supplementaryValue))} {supplementaryLabel}
-                            </span>
-                        ) : (
-                            <span>0 {supplementaryLabel}</span>
-                        )}
-                    </p>
+                {isValuePercentage && (
+                    <p className="cmds-statistic__supplementary-label">{supplementaryText}</p>
                 )}
             </div>
         );

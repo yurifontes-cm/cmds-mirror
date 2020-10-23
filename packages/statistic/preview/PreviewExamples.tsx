@@ -3,6 +3,14 @@ import React, {Component} from 'react';
 import {Statistic} from '../src';
 
 import {StatusBadge} from '@cmds/status-badge';
+import {Tooltip} from '@cmds/tooltip';
+
+
+const numberWithCommas = (num: number) => Number(num).toLocaleString();
+
+const convertToDecimal = (num: number, decCount: number = 0) => {
+    return Number(num.toFixed(decCount));
+};
 
 const defaultStatistic = () => <Statistic id="type" label="Type of statistic" />;
 
@@ -23,8 +31,7 @@ const suppLabel = () => (
         id="supp-label"
         isValuePercentage={true}
         label="Emails sent"
-        supplementaryLabel="emails"
-        supplementaryValue={489}
+        supplementaryText={<React.Fragment>{numberWithCommas(convertToDecimal(489))} emails</React.Fragment>}
         value={22}
     />
 );
@@ -38,10 +45,16 @@ const labelDesc = () => (
         <Statistic
             id="label-desc"
             isValuePercentage={true}
-            label="Emails sent"
+            label={
+                <Tooltip
+                    id="label-desc"
+                    tooltipTriggerSlot="Emails sent"
+                    tooltipSlot="ok cool"
+                    position="top-center"
+                />
+            }
             labelDescription="ok cool"
-            supplementaryLabel="emails"
-            supplementaryValue={489}
+            supplementaryText={<React.Fragment>{numberWithCommas(convertToDecimal(489))} emails</React.Fragment>}
             value={22}
         />
     </div>

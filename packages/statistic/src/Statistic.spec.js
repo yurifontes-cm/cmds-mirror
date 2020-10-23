@@ -41,8 +41,7 @@ describe('Statistic', () => {
                 id="supp-label"
                 isValuePercentage={true}
                 label="Emails sent"
-                supplementaryLabel="emails"
-                supplementaryValue={489}
+                supplementaryText={<React.Fragment>some emails</React.Fragment>}
                 value={22}
             />
         );
@@ -50,14 +49,19 @@ describe('Statistic', () => {
         expect(container.querySelector('.cmds-statistic__label').textContent).toEqual('Metric for: Emails sent');
     });
     it('should render with label description', () => {
+        const numberWithCommas = (num) => Number(num).toLocaleString();
+
+        const convertToDecimal = (num, decCount) => {
+            return Number(num.toFixed(decCount));
+        };
+
         const {container} = render(
             <Statistic
                 id="label-desc"
                 isValuePercentage={true}
                 label="Emails sent"
                 labelDescription="The number of emails that were successfully sent"
-                supplementaryLabel="emails"
-                supplementaryValue={489}
+                supplementaryText={<React.Fragment>{numberWithCommas(convertToDecimal(489))} emails</React.Fragment>}
                 value={22}
             />
         );
