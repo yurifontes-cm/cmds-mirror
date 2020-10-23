@@ -98,22 +98,10 @@
     }
 
     .cmds-tabs__label {
-        border: 1px solid transparent;
+        border: none;
         border-radius: rem($cmds-g-border-radius-small);
         display: flex;
-    }
-
-    .cmds-tabs__input:hover + .cmds-tabs__label {
-        background-color: $cmds-g-color-bg-light;
-    }
-
-    .cmds-tabs__label:focus-within {
-        border: 1px solid $cmds-g-color-blue-600;
-        outline: none;
-    }
-
-    .cmds-tabs__tab.is-active .cmds-tabs__label {
-        background-color: $cmds-g-color-blue-100;
+        transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease;
     }
 
     .cmds-tabs__title {
@@ -123,5 +111,20 @@
     .cmds-tabs__title + .cmds-tabs__supplementary {
         margin-left: rem($cmds-g-space-tiny);
     }
+
+    .cmds-tabs__tab.is-active .cmds-tabs__label,
+    .cmds-tabs__tab.is-active:hover .cmds-tabs__label {
+        background-color: $cmds-g-color-blue-100;
+    }
+
+    .cmds-tabs__tab:hover .cmds-tabs__label {
+        background-color: $cmds-g-color-bg-light;
+    }
+
+    .cmds-tabs__input:focus + .cmds-tabs__label {
+        background-color: $cmds-g-color-blue-100;
+        box-shadow: $cmds-tabs-tab-label-focus-shadow;
+    }
+
 }
 

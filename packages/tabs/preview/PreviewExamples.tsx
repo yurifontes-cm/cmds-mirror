@@ -42,15 +42,18 @@ const examples = [
     {
         name: 'Lozenge',
         component: () => (
-            <Tabs appearance="lozenge" label="UI Services">
-                <Tab id="ryan" supplementaryText="2017" title="Ryan Yu">
-                    Ryan likes basketball
+            <Tabs appearance="lozenge" label="List">
+                <Tab id="active" supplementaryText="23" title="Active">
+                    Active tab
                 </Tab>
-                <Tab id="chris" supplementaryText="2015" title="Chris Wright">
-                    Chris likes avocado
+                <Tab id="unsubscribed" supplementaryText="4" title="Unsubscribed">
+                    Unsubscribed tab
                 </Tab>
-                <Tab id="georgie" supplementaryText="2015" title="Georgie Cooke">
-                    Georgie likes orange
+                <Tab id="bounced" supplementaryText="1" title="Bounced">
+                    Bounced tab
+                </Tab>
+                <Tab id="deleted" supplementaryText="6" title="Deleted">
+                    Deleted tab
                 </Tab>
             </Tabs>
         ),
