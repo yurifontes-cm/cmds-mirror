@@ -360,8 +360,8 @@
 .cmds-choice--panel.cmds-choice--base-panel .cmds-choice-label {
     background-color: transparent;
     border: 1px solid transparent;
-    transition: background 0.2s linear, border 0.2s linear;
     box-shadow: none;
+    transition: background 0.2s linear, border 0.2s linear;
 }
 
 .cmds-choice--base-panel .cmds-choice-input[type='checkbox']:focus + .cmds-choice-label {
