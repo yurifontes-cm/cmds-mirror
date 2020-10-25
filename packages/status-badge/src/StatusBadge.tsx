@@ -61,8 +61,8 @@ class StatusBadge extends PureComponent<Props> {
 
             const isDataValueDefined = !isNil(value);
 
-            const badgeStatus = (status: string) => {
-                return CHANGE_TEXT[status] + ' change';
+            const showBadgeStatus = (badgeStatus: string) => {
+                return CHANGE_TEXT[badgeStatus] + ' change';
             }
 
             return (
@@ -78,7 +78,7 @@ class StatusBadge extends PureComponent<Props> {
                             aria-hidden="true"
                             className="cmds-status-badge__inner"
                         >
-                            <span className="cmds-g-visuallyhidden">{status && badgeStatus(status)}</span>
+                            <span className="cmds-g-visuallyhidden">{status && showBadgeStatus(status)}</span>
                             <span aria-hidden="true">{STATUS_SYMBOL[result ? result : 'neutral']}</span>
                             <span>{formatValue(Number(value))}%</span>
                         </span>
