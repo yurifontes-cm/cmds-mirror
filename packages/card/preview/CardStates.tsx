@@ -55,6 +55,16 @@ const CardActiveState = () => (
     />
 );
 
+const CardHighlighted = () => (
+    <Card
+        id="highlighted"
+        isHighlighted={true}
+        title="I bless the rains down in Africa"
+        actions={genericCardActions(1)}
+        thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.wikihow.com%2Fimages%2F6%2F64%2FStop-a-Dog-from-Jumping-Step-6-Version-2.jpg&f=1&nofb=1"
+        href="https://cmds.campmon.com/"
+    />
+);
 
 export const cardStatesExamples = [
 {
@@ -66,5 +76,10 @@ export const cardStatesExamples = [
         name: 'Active state',
         category: 'States',
         component: CardActiveState,
+    },
+    {
+        name: 'Highlighted',
+        category: 'States',
+        component: CardHighlighted,
     },
 ];

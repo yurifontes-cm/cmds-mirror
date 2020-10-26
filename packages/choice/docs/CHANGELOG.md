@@ -1,3 +1,6 @@
+#### 2.6.2 (27 Oct 2020)
+* Fix: Update highlight background color to use css-internal token.
+
 #### 2.6.1 (22 Oct 2020)
 * Fix: Make sure `base-panel` has a clear focus state when you tab to the group.
 

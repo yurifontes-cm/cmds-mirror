@@ -1,3 +1,6 @@
+#### 12.1.1 (27 Oct 2020)
+* Fix: Update table row highlight background color to use css-internal token.
+
 #### 12.1.0 (7 Oct 2020)
 * Add: `isFlexible` to table and `minWidth` to Th elements in order to make it easier to wrap the table in `overflow-x: auto`.
 

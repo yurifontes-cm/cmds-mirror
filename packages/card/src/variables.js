@@ -66,7 +66,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-card-highlighted-background-color',
-		'value': '#f0f4fa',
+		'value': '$cmds-g-color-stateful-highlight',
 		category: categories.color,
 		displayProperty: 'background',
 	},

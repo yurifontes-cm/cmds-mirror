@@ -116,7 +116,7 @@ const variables = [
     },
     {
         'id': '$cmds-table-data-td-highlighted-background-color',
-        'value': 'rgba($cmds-g-color-blue-600, 0.05)',
+        'value': '$cmds-g-color-stateful-highlight',
         category: categories.color,
         displayProperty: 'background',
     },

@@ -1,3 +1,6 @@
+#### 5.7.1 (27 Oct 2020)
+* Fix: Update highlight background color to use css-internal token.
+
 #### 5.7.0 (21 Oct 2020)
 * Add: `isHighlighted` prop for highlighting a Card when it is in a transitioning state.
 
