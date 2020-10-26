@@ -188,12 +188,10 @@ const Calendar = React.forwardRef(({
             <div className="cmds-calendar__inner">
                 <div className="cmds-calendar__nav">
                     <button
-                        tabIndex={-1}
                         className="cmds-calendar__nav-button qa-cmds-calendar-nav-previous cmds-calendar__nav-button-previous" onClick={onPreviousClick} type="button">
                         <ArrowRightIcon size="16" />
                     </button>
                     <button
-                        tabIndex={-1}
                         className="cmds-calendar__nav-button qa-cmds-calendar-nav-forward cmds-calendar__nav-button-next" onClick={onNextClick} type="button">
                         <ArrowRightIcon size="16" />
                     </button>
