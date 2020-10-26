@@ -1,3 +1,6 @@
+#### 0.4.2 
+* Fix: Add type="button" to calendar buttons.
+
 #### 0.4.1 
 * Fix: non visible months affecting actual visible months height.
 
