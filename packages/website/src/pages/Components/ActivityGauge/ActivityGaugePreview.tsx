@@ -1,18 +1,24 @@
 import React, {useEffect, useState} from 'react';
 import {ActivityGauge} from '@cmds/activity-gauge';
+import {StatusBadge} from '@cmds/status-badge';
 
 const ActivityGaugePreview = () => (
     <ActivityGauge
-        comparisonPercentage={40}
-        comparisonValue={160009}
         heading="New subscribers"
         id="new-subscribers"
         periodOfTime="30 days"
-        statusBadgeResult="reduction"
-        statusBadgeStatus="positive"
-        statusBadgeValue={4.99}
-        value={156608}
-        valuePercentage={50}
+        comparisonDataA={{value: 156608, percentage: 50}}
+        comparisonDataB={{value: 160009, percentage: 40}}
+        statusBadgeSlot={
+            <StatusBadge
+                id="activity-gauge-example-2"
+                data={{
+                    value: 4.99,
+                    result: 'reduction',
+                    status: 'positive'
+                }}
+            />
+        }
     />
 );
 
