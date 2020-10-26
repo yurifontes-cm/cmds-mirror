@@ -88,8 +88,10 @@ class ActivityGauge extends PureComponent<Props, {}> {
             qaOverride,
         } = this.props;
 
-        const renderTooltipInfo = Boolean(
-            (comparisonDataA.value && comparisonDataB.value && comparisonDataA.percentage && comparisonDataB.percentage) !== 0 && periodOfTime);
+        // We want this to be a whole number greater than 0 and not `undefined`
+        const hasSufficientData = Boolean(periodOfTime && comparisonDataA.value && comparisonDataB.value && comparisonDataA.percentage && comparisonDataB.percentage);
+
+        const renderTooltipInfo = hasSufficientData;
 
         // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for outer ring
         const outerCircleData = calculateCircleData({
@@ -172,7 +174,7 @@ class ActivityGauge extends PureComponent<Props, {}> {
                         xmlns="http://www.w3.org/2000/svg"
                     >
                         {shadowRing}
-                        {ring}
+                        {comparisonDataB.percentage !== undefined && ring}
                     </svg>
                     {Boolean(comparisonDataB.percentage) && comparisonRing}
                     <div className="cmds-activity-gauge__info-wrapper">
