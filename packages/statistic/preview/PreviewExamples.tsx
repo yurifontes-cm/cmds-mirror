@@ -36,7 +36,7 @@ const suppLabel = () => (
     />
 );
 
-const labelDesc = () => (
+const labelReactNode = () => (
     <div
         style={{
             margin: '15rem'
@@ -53,7 +53,6 @@ const labelDesc = () => (
                     position="top-center"
                 />
             }
-            labelDescription="ok cool"
             supplementaryText={<React.Fragment>{numberWithCommas(convertToDecimal(489))} emails</React.Fragment>}
             value={22}
         />
@@ -201,8 +200,8 @@ const examples = [
         component: suppLabel
     },
     {
-        name: 'Label description',
-        component: labelDesc
+        name: 'Label as Tooltip',
+        component: labelReactNode
     },
     {
         name: 'With Status badge positive reduction',

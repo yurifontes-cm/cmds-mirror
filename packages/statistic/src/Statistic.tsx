@@ -15,8 +15,8 @@ interface Props {
     id: string;
     isEmpty: boolean;
     isValuePercentage?: boolean;
-    label: string | React.ReactNode;
-    supplementaryText?: string | React.ReactNode;
+    label: React.ReactNode;
+    supplementaryText?: React.ReactNode;
     value?: number;
 }
 
