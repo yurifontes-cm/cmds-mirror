@@ -49,6 +49,7 @@ export default [
             '@cm-utils/react-click-outside',
             '@cm-utils/react-key-controls',
             '@cm-utils/react-toggle-active',
+            '@cm-utils/dom-focus',
         ],
         plugins: [
             babel({
