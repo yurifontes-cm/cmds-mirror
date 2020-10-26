@@ -3,9 +3,9 @@ import {StatusBadge} from '@cmds/status-badge';
 
 const StatusBadgePreview = () => (
     <div className="cmds-g-layout-grouping">
-        <StatusBadge badgeValue={0.0} id="neutral" />
-        <StatusBadge badgeValue={2} id="negative-growth" result="growth" status="negative" />
-        <StatusBadge badgeValue={8.6} id="positive-reduction-value" result="reduction" status="positive" />
+        <StatusBadge data={{value: 0.0}} id="neutral" />
+        <StatusBadge data={{value: 2, result: 'growth', status: 'negative'}} id="negative-growth" />
+        <StatusBadge data={{value: 8.6, result: 'reduction', status: 'positive'}} id="positive-reduction-value" />
     </div>
 );
 
