@@ -63,9 +63,8 @@ const statusBadgePosReduction = () => (
     <Statistic
         connectRight={
             <StatusBadge
-                badgeValue={8.49}
-                result="reduction"
-                status="positive"
+                id="pos-reduction"
+                data={{value: 8.49, result: 'reduction', status: 'positive'}}
             />
         }
         id="status-badge-positive-reduction"
@@ -79,9 +78,8 @@ const statusBadgePosGrowth = () => (
     <Statistic
         connectRight={
             <StatusBadge
-                badgeValue={2.76}
-                result="growth"
-                status="positive"
+                id="pos-growth"
+                data={{value: 2.76, result: 'growth', status: 'positive'}}
             />
         }
         id="status-badge-positive-growth"
@@ -95,9 +93,8 @@ const statusBadgeNegReduction = () => (
     <Statistic
         connectRight={
             <StatusBadge
-                badgeValue={1}
-                result="reduction"
-                status="negative"
+                id="neg-reduction"
+                data={{value: 1, result: 'reduction', status: 'negative'}}
             />
         }
         id="status-badge-negative-reduction"
@@ -111,9 +108,8 @@ const statusBadgeNegGrowth = () => (
     <Statistic
         connectRight={
             <StatusBadge
-                badgeValue={4}
-                result="growth"
-                status="negative"
+                id="neg-growth"
+                data={{value: 4, result: 'growth', status: 'negative'}}
             />
         }
         id="status-badge-negative-growth"
@@ -127,8 +123,8 @@ const statusBadgeNeutral = () => (
     <Statistic
         connectRight={
             <StatusBadge
-                badgeValue={0}
-                status="neutral"
+                id="neutral"
+                data={{value: 0, status: 'neutral'}}
             />
         }
         id="status-badge-neutral"
@@ -142,7 +138,8 @@ const statusBadgeEmpty = () => (
     <Statistic
         connectRight={
             <StatusBadge
-                status="neutral"
+                id="empty"
+                data={{status: 'neutral'}}
             />
         }
         id="status-badge-empty-value"
@@ -155,8 +152,8 @@ const statusBadgeZero = () => (
     <Statistic
         connectRight={
             <StatusBadge
-                badgeValue={0}
-                status="neutral"
+                id="neutral"
+                data={{value: 0, status: 'neutral'}}
             />
         }
         id="status-badge-neutral"
