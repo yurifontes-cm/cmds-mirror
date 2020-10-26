@@ -161,27 +161,12 @@ const StatusBadgeExamples = () => {
                         componentSlot={
                             <div className="cmds-g-layout-grouping">
                                 <StatusBadge
-                                    badgeValue={
-                                        exampleState.status === 'empty'
-                                            ? undefined
-                                            : badgeValueProps[exampleState.badgeValue]
-                                    }
-                                    status={exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status}
-                                    id="status-badge-example"
-                                    result={exampleState.result}
+                                    data={{
+                                        value: exampleState.status === 'empty' ? undefined : badgeValueProps[exampleState.badgeValue],
+                                        status: exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status,
+                                        result: exampleState.result
+                                    }}
                                 />
-                                {/* <StatusBadge
-                                    badgeValue={2}
-                                    id="negative-growth"
-                                    result="growth"
-                                    status="negative"
-                                />
-                                <StatusBadge
-                                    badgeValue={8.6}
-                                    id="positive-reduction-value"
-                                    result="reduction"
-                                    status="positive"
-                                /> */}
                             </div>
                         }
                     />
@@ -195,22 +180,18 @@ const StatusBadgeExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['badgeValue', 'status']}
+                hiddenProps={['badgeValue', 'status', 'result']}
                 name="StatusBadge"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`${
-                    exampleState.status !== 'empty' && `\n\t{exampleState.badgeValue}`
-                        ? `\n\tbadgeValue={${badgeValueProps[exampleState.badgeValue]}}`
-                        : ''
-                }${
-                    exampleState.status === 'neutral-value'
-                        ? '\n\tstatus="neutral"'
-                        : `\n\tstatus="${exampleState.status}"`
-                }
-            `}
+                alwaysRenderProps={`id="status-badge-example"
+    data={{${exampleState.status !== 'empty' ? `
+        value: ${badgeValueProps[exampleState.badgeValue]},` : ''}
+        status: '${exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status}',
+        result: '${exampleState.result}',
+    }}`}
             />
         </div>
     );
