@@ -51,14 +51,14 @@
   },
   "devDependencies": {
     "@cmds/card-layout": "^0.3.0",
-    "@cmds/icon": "^8.6.0",
+    "@cmds/icon": "^9.0.0",
     "@cmds/overflow-menu": "^5.0.4",
     "@cmds/spinner": "^5.1.0",
     "@cmds/tooltip": "^5.1.1",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/icon": "^8.6.0",
+    "@cmds/icon": "^9.0.0",
     "@cmds/overflow-menu": "^5.0.4",
     "@cmds/spinner": "^5.1.0",
     "react": "^16.13.1"

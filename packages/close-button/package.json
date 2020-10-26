@@ -36,11 +36,11 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^4.0.1",
-    "@cmds/icon": "^8.6.0",
+    "@cmds/icon": "^9.0.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/icon": "^8.6.0",
+    "@cmds/icon": "^9.0.0",
     "react": "^16.13.1"
   }
 }
