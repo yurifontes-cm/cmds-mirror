@@ -1,6 +1,7 @@
 import React, {Component, useState, useEffect} from 'react';
 import {ActivityGauge} from '@cmds/activity-gauge';
 import {Button} from '@cmds/button';
+import {StatusBadge} from '@cmds/status-badge';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
@@ -18,15 +19,15 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: '0%',
-                id: 'empty',
+                name: 'Minimal data',
+                id: 'minimal',
             },
             {
-                name: '50%',
+                name: 'Partially full gauge',
                 id: 'half',
             },
             {
-                name: '99%',
+                name: 'Almost full gauge',
                 id: 'full',
             },
         ],
@@ -39,53 +40,29 @@ const controls = [
 const conditionalProperties: ConditionalProperty[] = [
     {
         prop: 'variants',
-        value: 'empty',
+        value: 'minimal',
         override: {
-            // variants: null,
-            comparisonPercentage: 0,
-            comparisonValue: 160009,
             heading: 'New subscribers',
             id: 'new-subscribers',
             periodOfTime: '30 days',
-            statusBadgeResult: 'reduction',
-            statusBadgeStatus: 'positive',
-            statusBadgeValue: 4.99,
-            value: 156608,
-            valuePercentage: 0,
         },
     },
     {
         prop: 'variants',
         value: 'half',
         override: {
-            // variants: null,
-            comparisonPercentage: 40,
-            comparisonValue: 160009,
             heading: 'New subscribers',
             id: 'new-subscribers',
             periodOfTime: '30 days',
-            statusBadgeResult: 'reduction',
-            statusBadgeStatus: 'positive',
-            statusBadgeValue: 4.99,
-            value: 156608,
-            valuePercentage: 50,
         },
     },
     {
         prop: 'variants',
         value: 'full',
         override: {
-            // variants: null,
-            comparisonPercentage: 95,
-            comparisonValue: 467,
             heading: 'Emails opened',
             id: 'emails-opened',
             periodOfTime: '120 days',
-            statusBadgeResult: 'growth',
-            statusBadgeStatus: 'negative',
-            statusBadgeValue: 39,
-            value: 34567890,
-            valuePercentage: 99,
         },
     },
 ];
@@ -144,46 +121,61 @@ const ActivityGaugeExamples = () => {
     }, [exampleState]);
 
     const gaugeExampleRender: {[key: string]: any} = {
-        empty: (
+        minimal: (
             <ActivityGauge
-                comparisonPercentage={0}
-                comparisonValue={160009}
                 heading="New subscribers"
                 id="new-subscribers"
                 periodOfTime="30 days"
-                statusBadgeResult="reduction"
-                statusBadgeStatus="positive"
-                statusBadgeValue={4.99}
-                value={156608}
-                valuePercentage={0}
+                comparisonDataA={{value: 140086, percentage: 0.17700655912117125}}
+                comparisonDataB={{value: 0, percentage: 0}}
+                statusBadgeSlot={
+                    <StatusBadge
+                        id="activity-gauge-example-1"
+                        data={{
+                            value: 4.99,
+                            result: 'reduction',
+                            status: 'positive'
+                        }}
+                    />
+                }
             />
         ),
         half: (
             <ActivityGauge
-                comparisonPercentage={40}
-                comparisonValue={160009}
                 heading="New subscribers"
                 id="new-subscribers"
                 periodOfTime="30 days"
-                statusBadgeResult="reduction"
-                statusBadgeStatus="positive"
-                statusBadgeValue={4.99}
-                value={156608}
-                valuePercentage={50}
+                comparisonDataA={{value: 156608, percentage: 50}}
+                comparisonDataB={{value: 160009, percentage: 40}}
+                statusBadgeSlot={
+                    <StatusBadge
+                        id="activity-gauge-example-2"
+                        data={{
+                            value: 4.99,
+                            result: 'reduction',
+                            status: 'positive'
+                        }}
+                    />
+                }
             />
         ),
         full: (
             <ActivityGauge
-                comparisonPercentage={95}
-                comparisonValue={467}
                 heading="Emails opened"
                 id="emails-opened"
                 periodOfTime="120 days"
-                statusBadgeResult="growth"
-                statusBadgeStatus="negative"
-                statusBadgeValue={39}
-                value={34567890}
-                valuePercentage={99}
+                comparisonDataA={{value: 34567890, percentage: 99}}
+                comparisonDataB={{value: 467, percentage: 95}}
+                statusBadgeSlot={
+                    <StatusBadge
+                        id="activity-gauge-example-3"
+                        data={{
+                            value: 39,
+                            result: 'growth',
+                            status: 'negative'
+                        }}
+                    />
+                }
             />
         ),
     };
@@ -209,6 +201,13 @@ const ActivityGaugeExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
+                alwaysRenderProps={`${exampleState.variants === 'minimal' ? `
+    comparisonDataA={{value: 140086, percentage: 0.17700655912117125}}
+    comparisonDataB={{value: 0, percentage: 0}}` : ''} ${exampleState.variants === 'half' ? `
+    comparisonDataA={{value: 156608, percentage: 50}}
+    comparisonDataB={{value: 160009, percentage: 40}}` : ''} ${exampleState.variants === 'full' ? `
+    comparisonDataA={{value: 34567890, percentage: 99}}
+    comparisonDataB={{value: 467, percentage: 95}}` : ''}`}
             />
         </div>
     );

@@ -55,6 +55,39 @@ describe('Tabs', () => {
         expect(container.querySelectorAll('.cmds-tabs--appearance-bright').length).toEqual(1);
     });
 
+    it('should render a lozenge appearance', () => {
+        const {container} = render(
+            <Tabs id="appearance-lozenge" label="Subscribers" appearance="lozenge">
+                <Tab
+                    id="active"
+                    title="Active"
+                >
+                    Active subscribers
+                </Tab>
+                <Tab
+                    id="unsubscribed"
+                    title="Unsubscribed"
+                >
+                    Unsubscribed
+                </Tab>
+                <Tab
+                    id="bounced"
+                    title="Bounced"
+                >
+                    Bounced
+                </Tab>
+                <Tab
+                    id="deleted"
+                    title="Deleted"
+                >
+                    Deleted
+                </Tab>
+            </Tabs>
+        );
+
+        expect(container.querySelectorAll('.cmds-tabs--appearance-lozenge').length).toEqual(1);
+    });
+
     it('should hide the radio input', () => {
         const {container} = render(
             <Tabs label="Subscribers">

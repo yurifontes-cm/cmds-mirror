@@ -99,7 +99,7 @@
     user-select: none;
 }
 
-.cmds-docs-component-categories > .cmds-tabs .cmds-tabs__tab.is-active .cmds-tabs__title {
+.cmds-docs-component-categories > .cmds-tabs > .cmds-tabs__tab-list .cmds-tabs__tab.is-active .cmds-tabs__label .cmds-tabs__title {
     box-shadow: none !important;
     font-weight: 500 !important;
     user-select: none;

@@ -25,6 +25,10 @@ const controls = [
                 name: 'Bright',
                 id: 'bright',
             },
+            {
+                name: 'Lozenge',
+                id: 'lozenge',
+            },
         ],
     },
     {
@@ -163,7 +167,7 @@ const TabsExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Tabs 
+                overrideOutput={`<Tabs
     id="example-tabs"
     appearance="${exampleState.appearance}"
     onSelect={(index, tabId) => {

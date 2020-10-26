@@ -8,7 +8,7 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
     label: string;
     onSelect?: (index: number, tabId?: string) => void;
-    appearance: 'bright' | 'dark';
+    appearance: 'bright' | 'dark' | 'lozenge';
     id: string;
     qaOverride?: string;
 }
@@ -26,7 +26,7 @@ class Tabs extends PureComponent<Props, State> {
         /**
          * Adds visual styling to the component.
          */
-        appearance: PropTypes.oneOf(['bright', 'dark']),
+        appearance: PropTypes.oneOf(['bright', 'dark', 'lozenge']),
         /**
          * Conents of the Tabs. Must be the `Tab` component.
          */
