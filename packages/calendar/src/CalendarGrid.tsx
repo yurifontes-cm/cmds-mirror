@@ -119,6 +119,7 @@ const CalendarGrid = ({
                                     })}
                                     >
                                     <button
+                                        type="button"
                                         disabled={true}
                                         tabIndex={-1}
                                         className={classNames(
@@ -148,6 +149,7 @@ const CalendarGrid = ({
                                     })}
                                     >
                                     <button
+                                        type="button"
                                         disabled={isDisabled}
                                         tabIndex={-1}
                                         className={classNames(
