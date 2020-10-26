@@ -1,3 +1,6 @@
+#### 5.0.0 (26 Oct 2020)
+* Change: Deprecate `badgeValue`, `result` and `status` props. Use a `data` array with `value`, `result` and `status` instead.
+
 #### 4.1.0 (8 Jul 2020)
 * Add: Css Custom properties.
 
