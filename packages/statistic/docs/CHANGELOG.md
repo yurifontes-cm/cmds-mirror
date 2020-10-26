@@ -1,4 +1,4 @@
-#### 6.0.0 (-- Oct 2020)
+#### 6.0.0 (26 Oct 2020)
 * Remove: `labelDescription` as this is now deprecated. Use `label` instead.
 * Change: Allow `label` to accept ReactNode. Tooltips previously automatically added via `labelDescription` can now be added here.
 * Remove: `supplementaryLabel` and `supplementaryValue` as these are now deprecated. Use `supplementaryText` for both values instead.
