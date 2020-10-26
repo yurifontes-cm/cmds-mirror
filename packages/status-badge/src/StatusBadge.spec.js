@@ -12,14 +12,38 @@ import {StatusBadge} from './StatusBadge';
 */
 
 describe('StatusBadge', () => {
-    it('should show result and status and value', () => {
+    it('should show positive result, growth status, and 16.4 value', () => {
         const {container} = render(
             <StatusBadge
-                badgeValue={16.4}
+                data={{value: 16.4, result: 'growth', status: 'positive'}}
                 id="positive-growth-value"
-                result="growth"
-                status="positive"
             />);
         expect(container.querySelector('.cmds-status-badge').textContent).toEqual('positive change+16.4%');
+    });
+
+    it('should show negative result, reduction status, and 19.5 value', () => {
+        const {container} = render(
+            <StatusBadge
+                data={{value: 19.5, result: 'reduction', status: 'negative'}}
+                id="negative-reduction-value"
+            />);
+        expect(container.querySelector('.cmds-status-badge').textContent).toEqual('negative change–19.5%');
+    });
+
+    it('should show empty badge', () => {
+        const {container} = render(
+            <StatusBadge
+                id="empty"
+            />);
+        expect(container.querySelector('.cmds-status-badge').textContent).toEqual('—Not enough data to compare');
+    });
+
+    it('should show neutral result, and 0 value', () => {
+        const {container} = render(
+            <StatusBadge
+                data={{value: 0, result: 'neutral'}}
+                id="neutral-zero-value"
+            />);
+        expect(container.querySelector('.cmds-status-badge').textContent).toEqual('—0.0%');
     });
 });
