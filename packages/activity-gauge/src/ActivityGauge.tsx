@@ -217,7 +217,10 @@ class ActivityGauge extends PureComponent<Props, {}> {
                                 <span aria-hidden={true} className="cmds-activity-gauge__info-value">
                                     {percentageValue(comparisonDataA.percentage)}
                                 </span>
-                                <StatusBadge id={`activity-gauge-neutral-${id}`} status="neutral" />
+                                <StatusBadge
+                                    id={`activity-gauge-neutral-${id}`}
+                                    data={{status: 'neutral'}}
+                                />
                             </span>
                         )}
                     </div>

@@ -20,9 +20,11 @@ const positiveReduction = () => (
         id="positive-reduction"
         statusBadgeSlot={
             <StatusBadge
-                badgeValue={4.99}
-                result="reduction"
-                status="positive"
+                data={{
+                    value: 4.99,
+                    result: 'reduction',
+                    status: 'positive'
+                }}
             />
         }
     />
@@ -37,9 +39,11 @@ const negativeGrowth = () => (
         id="negative-growth"
         statusBadgeSlot={
             <StatusBadge
-                badgeValue={39}
-                result="growth"
-                status="negative"
+                data={{
+                    value: 39,
+                    result: 'growth',
+                    status: 'negative'
+                }}
             />
         }
     />
@@ -54,9 +58,11 @@ const smallNumber = () => (
         id="small-number"
         statusBadgeSlot={
             <StatusBadge
-                badgeValue={0}
-                result="reduction"
-                status="positive"
+                data={{
+                    value: 0,
+                    result: 'reduction',
+                    status: 'positive'
+                }}
             />
         }
     />
@@ -89,9 +95,11 @@ const multipleGauges = () => (
                 periodOfTime="30 days"
                 statusBadgeSlot={
                     <StatusBadge
-                        badgeValue={4.99}
-                        result="reduction"
-                        status="positive"
+                        data={{
+                            value: 4.99,
+                            result: 'reduction',
+                            status: 'positive'
+                        }}
                     />
                 }
             />
@@ -105,9 +113,11 @@ const multipleGauges = () => (
             periodOfTime="120 days"
             statusBadgeSlot={
                 <StatusBadge
-                    badgeValue={39}
-                    result="growth"
-                    status="negative"
+                    data={{
+                        value: 39,
+                        result: 'growth',
+                        status: 'negative'
+                    }}
                 />
             }
         />
