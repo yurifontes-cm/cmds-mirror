@@ -1,4 +1,4 @@
-#### 5.0.0 (-- Oct 2020)
+#### 5.0.0 (26 Oct 2020)
 * Change: Remove `value`, `valuePercentage`, `comparisonPercentage`, and `comparisonValue` as these are now deprecated.
   Use `comparisonDataA` and `comparisonDataB` arrays with `value` and `percentage` instead.
 * Change: Remove `statusBadgeResult`, `statusBadgeStatus` and `statusBadgeValue` as these are now deprecated.
