@@ -69,7 +69,7 @@ class StatusBadge extends PureComponent<Props> {
                 <strong
                     className={classNames({
                         'cmds-status-badge': true,
-                        [`cmds-status-badge--${badgeData.status}`]: status,
+                        [`cmds-status-badge--${status}`]: status,
                         'cmds-status-badge--empty': !isDataValueDefined,
                     })}
                 >
