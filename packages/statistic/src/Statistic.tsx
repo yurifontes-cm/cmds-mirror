@@ -60,7 +60,7 @@ class Statistic extends PureComponent<Props> {
          * Supplementary text that displays at the bottom of the component.
          *
          * Requirements:
-         * – `isValuePercentage={true}`
+         * - `isValuePercentage={true}`
          */
         supplementaryText: PropTypes.string,
         /**
