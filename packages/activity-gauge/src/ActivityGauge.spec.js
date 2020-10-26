@@ -39,9 +39,7 @@ describe('ActivityGauge', () => {
                 id="new-subscribers"
                 statusBadgeSlot={
                     <StatusBadge
-                        badgeValue={4.99}
-                        result="reduction"
-                        status="positive"
+                        data={{value: 4.99, result: 'reduction', status: 'positive'}}
                     />
                 }
             />
@@ -61,9 +59,7 @@ describe('ActivityGauge', () => {
                 id="new-subscribers"
                 statusBadgeSlot={
                     <StatusBadge
-                        badgeValue={4.99}
-                        result="reduction"
-                        status="positive"
+                        data={{value: 4.99, result: 'reduction', status: 'positive'}}
                     />
                 }
             />
