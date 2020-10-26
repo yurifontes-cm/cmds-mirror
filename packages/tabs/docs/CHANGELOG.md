@@ -1,4 +1,4 @@
-#### 5.1.0 (23 Oct 2020)
+#### 5.1.0 (26 Oct 2020)
 * Add: New appearance, `lozenge`.
 
 #### 5.0.0 (24 Sep 2020)
