@@ -40,99 +40,68 @@ const numberWithCommas = (num: number) => Number(num).toLocaleString();
 const formatValue = (val: number, isPercentage: boolean = false) =>
     (isPercentage ? appendPercentageSymbol(convertToDecimal(val, 1)) : numberWithCommas(convertToDecimal(val)));
 
-type BadgeResult = 'growth' | 'neutral' | 'reduction';
-
-type BadgeStatus = 'empty' | 'negative' | 'neutral' | 'positive';
+interface ActivityGaugeData {
+    value: number;
+    percentage: number;
+}
 
 export interface Props {
-    comparisonPercentage: number;
-    comparisonValue: number;
+    /**
+     * An array containing `value` and `percentage`, used for displaying the outer circle of the component.
+     */
+    comparisonDataA: ActivityGaugeData;
+    /**
+     * An array containing `value` and `percentage`, used for displaying the inner circle of the component.
+     */
+    comparisonDataB: ActivityGaugeData;
+    /**
+     * Heading text for the component.
+     */
     heading?: string;
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * A set time period to compare against, for example: “30 days”.
+     */
     periodOfTime?: string;
-    statusBadgeResult?: BadgeResult;
-    statusBadgeStatus?: BadgeStatus;
-    statusBadgeValue?: number;
-    value: number;
-    valuePercentage: number;
+    /**
+     * Allows you to add a [Status badge](/#/status-badge) that appears inside of the component under the `value` of `comparisonDataA`.
+     */
+    statusBadgeSlot?: React.ReactNode;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     */
     qaOverride?: string;
 }
 
 class ActivityGauge extends PureComponent<Props, {}> {
-    static propTypes = {
-        /**
-         * A percentage value to compare `valuePercentage` against. Will be rounded up to one decimal place.
-         */
-        comparisonPercentage: PropTypes.number,
-        /**
-         * A whole number of `comparisonPercentage`. Will be rounded up with no decimal places, and commas added for thousand separators.
-         */
-        comparisonValue: PropTypes.number,
-        /**
-         * Heading text for the component.
-         */
-        heading: PropTypes.string.isRequired,
-        /**
-         * A unique identifier for the component.
-         */
-        id: PropTypes.string.isRequired,
-        /**
-         * A set time period to compare against, for example: “30 days”.
-         */
-        periodOfTime: PropTypes.string,
-        /**
-         * What type of result should display on the Status badge.
-         */
-        statusBadgeResult: PropTypes.oneOf(['growth', 'neutral', 'reduction']),
-        /**
-         * What type of change the Status badge result suggests.
-         */
-        statusBadgeStatus: PropTypes.oneOf(['empty', 'negative', 'neutral', 'positive']),
-        /**
-         * A value for the Status badge. Will be rounded up to one decimal place.
-         */
-        statusBadgeValue: PropTypes.number,
-        /**
-         * A whole number version of `valuePercentage`. Will be rounded up with no decimal places, and commas added for thousand separators.
-         */
-        value: PropTypes.number,
-        /**
-         * A percentage value to compare `comparisonPercentage` against. Will be rounded up to one decimal place. If not provided, the
-         * component will render in its empty state.
-         */
-        valuePercentage: PropTypes.number,
-        /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
-         */
-        qaOverride: PropTypes.string,
-    };
-
     render() {
         const {
-            comparisonPercentage,
-            comparisonValue,
+            comparisonDataA,
+            comparisonDataB,
             periodOfTime,
-            statusBadgeResult,
-            statusBadgeStatus,
-            statusBadgeValue,
+            statusBadgeSlot,
             heading,
             id,
-            value,
-            valuePercentage,
             qaOverride,
         } = this.props;
 
-        const renderTooltipInfo = Boolean(valuePercentage && value && comparisonPercentage && comparisonValue && periodOfTime);
+        // We want this to be a whole number greater than 0 and not `undefined`
+        const hasSufficientData = Boolean(periodOfTime && comparisonDataA.value && comparisonDataB.value && comparisonDataA.percentage && comparisonDataB.percentage);
+
+        const renderTooltipInfo = hasSufficientData;
 
         // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for outer ring
         const outerCircleData = calculateCircleData({
-            percentage: valuePercentage,
+            percentage: comparisonDataA.percentage,
             radius: 76,
         });
 
         // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for comparison ring
         const innerCircleData = calculateCircleData({
-            percentage: comparisonPercentage,
+            percentage: comparisonDataB.percentage,
             radius: 68,
         });
 
@@ -145,7 +114,7 @@ class ActivityGauge extends PureComponent<Props, {}> {
         const ringClassList = classNames(
             {
                 'cmds-activity-gauge__ring': true,
-                'cmds-activity-gauge__ring--compared-to': Boolean(comparisonPercentage),
+                'cmds-activity-gauge__ring--compared-to': Boolean(comparisonDataB.percentage),
             }
         );
 
@@ -205,41 +174,53 @@ class ActivityGauge extends PureComponent<Props, {}> {
                         xmlns="http://www.w3.org/2000/svg"
                     >
                         {shadowRing}
-                        {comparisonPercentage !== undefined && ring}
+                        {comparisonDataB.percentage !== undefined && ring}
                     </svg>
-                    {Boolean(comparisonPercentage) && comparisonRing}
+                    {Boolean(comparisonDataB.percentage) && comparisonRing}
                     <div className="cmds-activity-gauge__info-wrapper">
                         {renderTooltipInfo ? (
                             <Tooltip
-                                tooltipTriggerSlot={<div className="cmds-activity-gauge__info">
-                                    <span className="cmds-activity-gauge__info-value">{percentageValue(valuePercentage)}</span>
-                                    <StatusBadge id={`activity-gauge-comparison-${id}`} badgeValue={statusBadgeValue} result={statusBadgeResult} status={statusBadgeStatus} />
-                                </div>} tooltipSlot={<div>
-                                    <div className="cmds-activity-gauge__additional-info-label">{heading}</div>
-                                    <div className="cmds-activity-gauge__additional-info-value">
-                                        <span className="cmds-g-visuallyhidden"> whole number: </span>
-                                        {formatValue(value)}
+                                tooltipTriggerSlot={
+                                    <div className="cmds-activity-gauge__info">
+                                        <span className="cmds-activity-gauge__info-value">{percentageValue(comparisonDataA.percentage)}</span>
+                                        {statusBadgeSlot}
                                     </div>
-                                    <Divider spacing="small" />
-                                    <div className="cmds-activity-gauge__additional-info-condensed">
-                                        <div className="cmds-activity-gauge__additional-info-label">Prior {periodOfTime}</div>
-                                        <div>
-                                            <span className="cmds-g-visuallyhidden">
-                                                {formatValuePercentage(comparisonPercentage)}, in addition, here is the whole number:
-                                            </span>
-                                            <span className="cmds-activity-gauge__additional-info-value">
-                                                {formatValue(comparisonValue)}
-                                            </span>
+                                }
+                                tooltipSlot={
+                                    <div>
+                                        <div className="cmds-activity-gauge__additional-info-label">{heading}</div>
+                                        <div className="cmds-activity-gauge__additional-info-value">
+                                            <span className="cmds-g-visuallyhidden"> whole number: </span>
+                                            {formatValue(comparisonDataA.value)}
+                                        </div>
+                                        <Divider spacing="small" />
+                                        <div className="cmds-activity-gauge__additional-info-condensed">
+                                            <div className="cmds-activity-gauge__additional-info-label">Prior {periodOfTime}</div>
+                                            <div>
+                                                <span className="cmds-g-visuallyhidden">
+                                                    {formatValuePercentage(comparisonDataB.percentage)}, in addition, here is the whole number:
+                                                </span>
+                                                <span className="cmds-activity-gauge__additional-info-value">
+                                                    {formatValue(comparisonDataB.value)}
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>} id={tooltipId} position="right-middle" width={144} />
+                                }
+                                id={tooltipId}
+                                position="right-middle"
+                                width={144}
+                            />
                         ) : (
                             <span className="cmds-activity-gauge__info">
                                 <span className="cmds-g-visuallyhidden">Currently no data available.</span>
                                 <span aria-hidden={true} className="cmds-activity-gauge__info-value">
-                                    {percentageValue(valuePercentage)}
+                                    {percentageValue(comparisonDataA.percentage)}
                                 </span>
-                                <StatusBadge id={`activity-gauge-neutral-${id}`} status="neutral" />
+                                <StatusBadge
+                                    id={`activity-gauge-neutral-${id}`}
+                                    data={{status: 'neutral'}}
+                                />
                             </span>
                         )}
                     </div>
