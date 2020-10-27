@@ -72,7 +72,7 @@ const variables = [
 	},
 	{
 		id: '$cmds-choice-background-highlight-color',
-		value: '#f0f4fa',
+		value: '$cmds-g-color-stateful-highlight',
 		category: categories.color,
 		displayProperty: 'background',
 	},
