@@ -49,7 +49,7 @@
   "devDependencies": {
     "@cm-utils/react-preview-app": "^4.0.1",
     "@cmds/button": "^13.0.0",
-    "@cmds/choice": "^2.6.1",
+    "@cmds/choice": "^2.6.2",
     "@cmds/close-button": "^1.0.1",
     "@cmds/css-internal": "^5.5.0",
     "@cmds/input": "^13.0.0",
