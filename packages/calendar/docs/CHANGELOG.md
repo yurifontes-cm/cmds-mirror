@@ -1,4 +1,4 @@
-#### 0.4.6 (27 Oct 2020)
+#### 0.4.7 (27 Oct 2020)
 * Fix: issue where any key could navigate to the calendar grid from navigation arrows.
 
 #### 0.4.5 (27 Oct 2020)
