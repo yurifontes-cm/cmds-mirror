@@ -1,3 +1,6 @@
+#### 0.4.6 (27 Oct 2020)
+* Fix: issue where any key could navigate to the calendar grid from navigation arrows.
+
 #### 0.4.5 (27 Oct 2020)
 * Fix: Make it so you can keyboard navigate to the first day of the month, by pressing the arrow down, if you are focusing the navigation arrows.
 
