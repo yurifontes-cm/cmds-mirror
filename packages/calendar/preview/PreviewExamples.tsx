@@ -386,7 +386,7 @@ const InlineDialogExample = () => {
                 setCalendarPopupOpen(false);
             }}
             onTriggerClick={(openState) => {
-                setCalendarPopupOpen(true);
+                setCalendarPopupOpen(openState);
             }}
             triggerButtonSlot={
                 <button
