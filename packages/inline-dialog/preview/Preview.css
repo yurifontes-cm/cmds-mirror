@@ -1,6 +1,7 @@
 
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
+@import '@cmds/calendar/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';
