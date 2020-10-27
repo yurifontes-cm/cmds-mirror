@@ -1,3 +1,9 @@
+#### 0.4.4 (27 Oct 2020)
+* Fix: Bug causing keyboard to stop working when `isSiblingMonthsVisible` was set to true.
+
+#### 0.4.3 (27 Oct 2020)
+* Change: re-enable focus on arrow buttons and main Calendar.
+
 #### 0.4.2 
 * Fix: Add type="button" to calendar buttons.
 
