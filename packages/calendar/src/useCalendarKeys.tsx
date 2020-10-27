@@ -128,7 +128,7 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
             event.preventDefault();
         }
 
-        if (currentTarget.isSameNode(target as HTMLElement) && key === 'ArrowDown') {
+        if (currentTarget.isSameNode(target as HTMLElement) && key === 'ArrowDown' || document.activeElement && document.activeElement?.classList.contains('cmds-calendar__nav-button')) {
 
            const {month: visibleMonth, year: visibleYear} = currentlyVisibleCalendar;
 
