@@ -1,3 +1,6 @@
+#### 0.4.5 (27 Oct 2020)
+* Fix: Make it so you can keyboard navigate to the first day of the month, by pressing the arrow down, if you are focusing the navigation arrows.
+
 #### 0.4.4 (27 Oct 2020)
 * Fix: Bug causing keyboard to stop working when `isSiblingMonthsVisible` was set to true.
 
