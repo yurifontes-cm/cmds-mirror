@@ -19,7 +19,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cm-utils/dom-focus": "^0.6.0",
+    "@cm-utils/dom-focus": "^0.6.1",
     "@cm-utils/pluralize": "^1.2.0",
     "@cm-utils/polyfills": "^3.4.3",
     "@cm-utils/react-toggle-active": "^2.2.0",
@@ -30,7 +30,7 @@
     "@cmds/box": "^4.1.1",
     "@cmds/breadcrumbs": "^2.0.1",
     "@cmds/button": "^13.0.0",
-    "@cmds/calendar": "^0.4.1",
+    "@cmds/calendar": "^0.4.3",
     "@cmds/card": "^5.7.0",
     "@cmds/card-layout": "^0.3.0",
     "@cmds/chart-legend": "^3.2.0",
