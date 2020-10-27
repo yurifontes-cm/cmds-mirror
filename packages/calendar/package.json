@@ -46,7 +46,7 @@
     "@cmds/css-internal": "^5.5.0"
   },
   "devDependencies": {
-    "@cmds/inline-dialog": "^0.2.0",
+    "@cmds/inline-dialog": "^0.2.1",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
