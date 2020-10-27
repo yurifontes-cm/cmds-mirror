@@ -113,7 +113,7 @@ const CalendarGrid = ({
                                         key={rowIndex}
                                         className={classNames({
                                         'cmds-calendar__day-button': true,
-                                        'is-keyboard-active': isKeyboardSelected,
+                                        'is-keyboard-active': false,
                                         'is-cell-button': true,
                                         [`qa-cmds-calendar-cell-${year}-${toHumanMonth(month)}-${day}`]: true,
                                     })}
