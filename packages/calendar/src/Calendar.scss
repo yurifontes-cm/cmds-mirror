@@ -28,6 +28,8 @@
 }
 
 .cmds-calendar__nav-button {
+    border: 1px solid transparent;
+    border-radius: rem($cmds-calendar-day-button-border-radius);
     cursor: pointer;
     opacity: 0.6;
     padding: rem($cmds-calendar-navigation-button-padding);
@@ -39,6 +41,10 @@
     &:hover {
         cursor: pointer;
         opacity: 1;
+    }
+    &:focus {
+        border: 1px solid $cmds-calendar-day-button-hover-border-color;
+        outline: 0;
     }
     &:active {
         cursor: pointer;
