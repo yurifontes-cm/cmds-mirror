@@ -222,6 +222,7 @@
 }
 
 .cmds-docs-typography ul {
+    color: #556575;
     margin-top: 12px;
     max-width: var(--cmds-docs-dimensions-column-max-width);
 }

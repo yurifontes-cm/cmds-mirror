@@ -97,7 +97,7 @@ const OverflowMenuDocument = ({routeProps}: any) => {
                         </ul>
                         <h2>Focus behaviour</h2>
                         <ul>
-                            <li>When activated, the first focusable element should be a focused.</li>
+                            <li>When activated, the first focusable element should be focused.</li>
                             <li>
                                 When de-activated by the <kbd>escape</kbd> key, the trigger button should be focused.
                             </li>
