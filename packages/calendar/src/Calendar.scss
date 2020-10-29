@@ -159,8 +159,8 @@
 
     &:focus {
         background: $cmds-calendar-day-button-selected-background-color;
-        border-radius: rem($cmds-calendar-day-button-border-radius);
         border: 1px solid $cmds-calendar-day-button-hover-border-color;
+        border-radius: rem($cmds-calendar-day-button-border-radius);
         color: $cmds-calendar-day-button-color;
         outline: none;
     }
