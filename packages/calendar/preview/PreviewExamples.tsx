@@ -434,6 +434,236 @@ const InlineDialogExample = () => {
 }
 
 
+const InlineDialogDisabledDatesExample = () => {
+
+    const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(false);
+
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+
+    // console.log('current date! ', currentDate);
+
+    return (
+        <InlineDialog
+            onClose={() => {
+                setCalendarPopupOpen(false);
+            }}
+            onTriggerClick={(openState) => {
+                setCalendarPopupOpen(openState);
+            }}
+            triggerButtonSlot={
+                <button
+                    style={{
+                        backgroundColor: 'rgba(66,140,244,.25)',
+                        borderRadius: '.1875rem',
+                        color: '#434d5d',
+                        padding: 'calc(.5rem - 1px)',
+                    }}>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        style={{
+                            display: 'block',
+                            width: '20px',
+                            height: '20px',
+                        }}
+                        viewBox="0 0 24 24">
+                        <defs />
+                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                </button>
+            }
+            offset={{
+                top: '38px',
+            }}
+            contentSlot={
+                <div>
+                <Calendar
+                    disabledDatesBefore={{
+                        day: 3,
+                        month: 2,
+                        year: 2020,
+                    }}
+                    numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />
+                </div>
+            }
+            isDialogControlledOpen={isCalendarPopupOpen}
+            id="dialog-calendar"
+        />
+    )
+}
+
+
+const InlineDialogDisabledDatesTwoMonthExample = () => {
+
+    const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(false);
+
+    const [currentDate, setCurrentDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    })
+
+    // console.log('current date! ', currentDate);
+
+    return (
+        <InlineDialog
+            onClose={() => {
+                setCalendarPopupOpen(false);
+            }}
+            onTriggerClick={(openState) => {
+                setCalendarPopupOpen(openState);
+            }}
+            triggerButtonSlot={
+                <button
+                    style={{
+                        backgroundColor: 'rgba(66,140,244,.25)',
+                        borderRadius: '.1875rem',
+                        color: '#434d5d',
+                        padding: 'calc(.5rem - 1px)',
+                    }}>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        style={{
+                            display: 'block',
+                            width: '20px',
+                            height: '20px',
+                        }}
+                        viewBox="0 0 24 24">
+                        <defs />
+                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                </button>
+            }
+            offset={{
+                top: '38px',
+            }}
+            contentSlot={
+                <div>
+                <Calendar
+                    disabledDatesBefore={{
+                        day: 3,
+                        month: 2,
+                        year: 2020,
+                    }}
+                    numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />
+                </div>
+            }
+            isDialogControlledOpen={isCalendarPopupOpen}
+            id="dialog-calendar"
+        />
+    )
+}
+
+
+const InlineDialogDisabledDatesRangeTwoMonthExample = () => {
+
+    const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(false);
+
+     const [currentDate, setCurrentDate] = useState({
+        day: undefined,
+        month: 1,
+        year: 2020,
+    });
+
+    const [startDate, setStartDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+
+    // console.log('current date! ', currentDate);
+
+    return (
+        <InlineDialog
+            onClose={() => {
+                setCalendarPopupOpen(false);
+            }}
+            onTriggerClick={(openState) => {
+                setCalendarPopupOpen(openState);
+            }}
+            triggerButtonSlot={
+                <button
+                    style={{
+                        backgroundColor: 'rgba(66,140,244,.25)',
+                        borderRadius: '.1875rem',
+                        color: '#434d5d',
+                        padding: 'calc(.5rem - 1px)',
+                    }}>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        style={{
+                            display: 'block',
+                            width: '20px',
+                            height: '20px',
+                        }}
+                        viewBox="0 0 24 24">
+                        <defs />
+                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                </button>
+            }
+            offset={{
+                top: '38px',
+            }}
+            contentSlot={
+                <div>
+                <Calendar
+                disabledDatesBefore={{
+                        day: 3,
+                        month: 2,
+                        year: 2020,
+                    }}
+        onSelectStartDate={(dateObj) => {
+        setStartDate(dateObj);
+    }} onSelectEndDate={(dateObj) => {
+        setEndDate(dateObj);
+    }} type="multi-date" startDate={startDate} endDate={endDate} numberOfMonths="two" date={currentDate} onSelectDate={({day, month, year}) => {
+        // console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+    }} id="yep" />
+                </div>
+            }
+            isDialogControlledOpen={isCalendarPopupOpen}
+            id="dialog-calendar"
+        />
+    )
+}
+
+
 const examples = [
     {
         name: 'Minimal inputs',
@@ -444,6 +674,21 @@ const examples = [
         name: 'Inside inlineDialog',
         category: 'Inline dialog',
         component: InlineDialogExample,
+    },
+    {
+        name: 'Disabled dates',
+        category: 'Inline dialog',
+        component: InlineDialogDisabledDatesExample,
+    },
+    {
+        name: 'Two months shown',
+        category: 'Inline dialog',
+        component: InlineDialogDisabledDatesTwoMonthExample,
+    },
+    {
+        name: 'Multi',
+        category: 'Inline dialog',
+        component: InlineDialogDisabledDatesRangeTwoMonthExample,
     },
     {
         name: 'Standard',

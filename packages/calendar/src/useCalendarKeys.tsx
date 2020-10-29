@@ -9,7 +9,7 @@ import {
 import {DateType, KeyDown} from './Calendar';
 import {KeyDateInformation} from './CalendarGrid';
 
-interface YearMonth {
+export interface YearMonth {
     year: number;
     month: number;
 }
@@ -122,15 +122,16 @@ const useCalendarKeys = ({id, onKeyDown, setCalendarDate, onKeyboardUpdate, curr
      */
     const handleCalendarKeys = (event: React.KeyboardEvent) => {
 
-        const {currentTarget, target, key} = event;
+        const {key} = event;
 
         if (['ArrowDown', 'ArrowUp'].includes(key)) {
             event.preventDefault();
         }
 
-        if ((currentTarget.isSameNode(target as HTMLElement) || document.activeElement && document.activeElement?.classList.contains('cmds-calendar__nav-button')) && key === 'ArrowDown') {
+        const hasHitTabFromNextArrowButton = key === 'Tab' && !event.shiftKey && document.activeElement && document.activeElement?.classList.contains('cmds-calendar__nav-button-next');
 
-           const {month: visibleMonth, year: visibleYear} = currentlyVisibleCalendar;
+        if (keyboardCalendarDate === null && hasHitTabFromNextArrowButton) {
+            const {month: visibleMonth, year: visibleYear} = currentlyVisibleCalendar;
 
            const newKeyboardCalendarDate = {
                day: 1,

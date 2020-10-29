@@ -1,8 +1,10 @@
 import React, {Component, useState, useRef} from 'react';
-import {render, screen, fireEvent} from '@testing-library/react';
+import {render, fireEvent} from '@testing-library/react';
+import { screen } from '@testing-library/dom'
 import '@testing-library/jest-dom/extend-expect';
 import {Calendar} from './index';
 import {act} from 'react-dom/test-utils';
+import userEvent from '@testing-library/user-event';
 
 describe('Calendar', () => {
 
@@ -373,7 +375,8 @@ describe('Calendar', () => {
 
     });
 
-    it('should enter the calendar at the first visible day when you press the down arrow from the main calendar focus', () => {
+    it('should enter the calendar grid when tabbing from next navigation arrow', () => {
+
         const mockHandleKeyboardUpdate = jest.fn();
         const {container} = render(
             <Calendar
@@ -386,10 +389,10 @@ describe('Calendar', () => {
                 onKeyboardUpdate={mockHandleKeyboardUpdate}
             />);
 
-        const calendar = container.querySelector('.cmds-calendar');
+        const navigationNextButton = container.querySelector('.qa-cmds-calendar-nav-forward');
 
-        act(() => calendar.focus());
-        fireEvent.keyDown(calendar, {key: 'ArrowDown', code: 'ArrowDown'});
+        act(() => navigationNextButton.focus());
+        fireEvent.keyDown(navigationNextButton, {key: 'Tab', code: 'Tab'});
 
         // currently focused element
         const {activeElement} = document;
@@ -397,12 +400,45 @@ describe('Calendar', () => {
         // should be focused on a keyboard active button
         expect(activeElement.classList.contains('is-keyboard-active')).toBe(true);
 
-        // focused on the 1st day of the 1st month
         expect(activeElement.classList.contains('qa-cmds-calendar-2020-1-1')).toBe(true);
-  
+
+
     });
 
-    it('should handle the first day being disabled when entering the calendar with keyboard', () => {
+    it(`should navigate to the calendar grid's first date (even if disabled) when tabbing from the next navigation arrow`, () => {
+        const mockHandleKeyboardUpdate = jest.fn();
+        const {container} = render(
+            <Calendar
+                disabledDatesBefore={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                }}
+                date={{
+                    day: 2,
+                    month: 1,
+                    year: 2020,
+                }}
+                id="date"
+                onKeyboardUpdate={mockHandleKeyboardUpdate}
+            />);
+
+        const navigationNextButton = container.querySelector('.qa-cmds-calendar-nav-forward');
+
+        act(() => navigationNextButton.focus());
+        fireEvent.keyDown(navigationNextButton, {key: 'Tab', code: 'Tab'});
+
+        // currently focused element
+        const {activeElement} = document;
+
+        // should be focused on a keyboard active button
+        expect(activeElement.classList.contains('is-keyboard-active')).toBe(true);
+
+        expect(activeElement.classList.contains('qa-cmds-calendar-cell-2020-1-1')).toBe(true);
+
+    });
+
+    it('should navigate to the last keyboard-focused date in the calendar grid when tabbing from the next navigation arrow', () => {
         const mockHandleKeyboardUpdate = jest.fn();
         const {container} = render(
             <Calendar
@@ -411,9 +447,37 @@ describe('Calendar', () => {
                     month: 1,
                     year: 2020,
                 }}
+                id="date"
+                onKeyboardUpdate={mockHandleKeyboardUpdate}
+            />);
 
-                disabledDatesBefore={{
-                    day: 4,
+        const navigationNextButton = container.querySelector('.qa-cmds-calendar-nav-forward');
+
+        act(() => navigationNextButton.focus());
+        fireEvent.keyDown(navigationNextButton, {key: 'Tab', code: 'Tab'});
+
+        fireEvent.keyDown(document.activeElement, {key: 'ArrowRight', code: 'ArrowRight'});
+
+        expect(document.activeElement.classList.contains('is-keyboard-active')).toBe(true);
+
+        expect(document.activeElement.classList.contains('qa-cmds-calendar-2020-1-2')).toBe(true);
+
+        userEvent.tab({shift: true});
+
+        expect(document.activeElement.classList.contains('qa-cmds-calendar-nav-forward')).toBe(true);
+
+        userEvent.tab();
+
+        expect(document.activeElement.classList.contains('qa-cmds-calendar-2020-1-2')).toBe(true);
+
+    });
+
+    it('should reset the keyboard-focused date when navigating using the previous/next month navigation arrows', () => {
+        const mockHandleKeyboardUpdate = jest.fn();
+        const {container} = render(
+            <Calendar
+                date={{
+                    day: 5,
                     month: 1,
                     year: 2020,
                 }}
@@ -421,19 +485,27 @@ describe('Calendar', () => {
                 onKeyboardUpdate={mockHandleKeyboardUpdate}
             />);
 
-        const calendar = container.querySelector('.cmds-calendar');
+        const navigationNextButton = container.querySelector('.qa-cmds-calendar-nav-forward');
 
-        // console.log('calendar: ', calendar);
-        act(() => calendar.focus());
-        
-        fireEvent.keyDown(calendar, {key: 'ArrowDown', code: 'ArrowDown'});
+        act(() => navigationNextButton.focus());
+        fireEvent.keyDown(navigationNextButton, {key: 'Tab', code: 'Tab'});
 
-        // currently focused element
-        const {activeElement} = document;
+        fireEvent.keyDown(document.activeElement, {key: 'ArrowRight', code: 'ArrowRight'});
 
-        // focused on the 1st day of the 1st month
-        expect(activeElement.classList.contains('qa-cmds-calendar-cell-2020-1-1')).toBe(true);
-  
+        expect(document.activeElement.classList.contains('is-keyboard-active')).toBe(true);
+
+        expect(document.activeElement.classList.contains('qa-cmds-calendar-2020-1-2')).toBe(true);
+
+        userEvent.tab({shift: true});
+
+        expect(document.activeElement.classList.contains('qa-cmds-calendar-nav-forward')).toBe(true);
+
+        fireEvent.click(navigationNextButton);
+
+        userEvent.tab();
+
+        expect(document.activeElement.classList.contains('qa-cmds-calendar-2020-2-1')).toBe(true);
+
     });
 
     it('should have its appropriate qa hook', () => {

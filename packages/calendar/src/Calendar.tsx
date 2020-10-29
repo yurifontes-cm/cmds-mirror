@@ -112,6 +112,7 @@ const Calendar = React.forwardRef(({
         const nextCalendarMonth = getNextCalendarMonth(calendarDate);
 
         setCalendarDate(nextCalendarMonth);
+        setKeyboardCalendarDate(null);
         onNavigateMonths();
     }
 
@@ -119,6 +120,7 @@ const Calendar = React.forwardRef(({
         const previousCalendarMonth = getPreviousCalendarMonth(calendarDate);
 
         setCalendarDate(previousCalendarMonth);
+        setKeyboardCalendarDate(null);
         onNavigateMonths();
     }
 
@@ -183,7 +185,7 @@ const Calendar = React.forwardRef(({
             [`qa-${qaOverride}`]: qaOverride,
         })} tabIndex={0} onKeyDown={handleCalendarKeys}>
             <span className="cmds-g-visuallyhidden">
-                Press the down arrow to enter the calendar. The arrow keys control the date. Enter to accept a date.
+                Press the tab key to enter the calendar grid. The arrow keys control the date. Enter/Space to accept a date.
             </span>
             <div className="cmds-calendar__inner">
                 <div className="cmds-calendar__nav">
@@ -226,6 +228,7 @@ const Calendar = React.forwardRef(({
                                         startDate={startDate}
                                         endDate={endDate}
                                         selectedDay={day}
+                                        calendarDate={calendarDate}
                                         selectedMonth={month !== undefined ? toJsMonth(month) : month}
                                         selectedYear={year}
                                         keyboardSelected={convertKeyboardDateToJsDate(keyboardCalendarDate)}

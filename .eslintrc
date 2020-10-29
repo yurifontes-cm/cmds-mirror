@@ -64,7 +64,7 @@
         "array-bracket-spacing": [2, "never"],
         "react-hooks/rules-of-hooks": "error",
         "react-hooks/exhaustive-deps": "warn",
-        "complexity": ["error", 30],
+        "complexity": ["error", 40],
         "no-irregular-whitespace": 2,
         "no-unreachable": 2,
         "block-scoped-var": 2,

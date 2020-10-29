@@ -1,3 +1,6 @@
+#### 0.4.9 (29 Oct 2020)
+* Change: revise behaviour for keyboard on the Calendar grid.
+
 #### 0.4.8 (27 Oct 2020)
 * Fix: focus state for navigation arrows.
 

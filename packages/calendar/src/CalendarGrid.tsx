@@ -4,6 +4,7 @@ import {isDateWithinRange} from '@cm-utils/is-date-within-range';
 import {CalendarGridDayHeadings} from './CalendarGridDayHeadings';
 import {isSelectedDate, isDisabledDate, isKeyboardSelectedDate, toHumanMonth, toJsMonth} from './CalendarUtils';
 import {DateType, CalendarType} from './Calendar';
+import {YearMonth} from './useCalendarKeys';
 
 interface CalendarRow extends DateType {
     // a sibling month is a month that is not the current month
@@ -36,6 +37,7 @@ interface CalendarGridProps {
     // what happens when you hit a key while a button is focused
     onNavigateKeys: (date: KeyDateInformation) => (event: React.KeyboardEvent) => void;
     disabledDatesBy?: (date: DateType) => boolean;
+    calendarDate: YearMonth;
 }
 
 /**
@@ -57,6 +59,7 @@ const CalendarGrid = ({
     onClickDate,
     onNavigateKeys,
     isSiblingMonthsVisible,
+    calendarDate,
 }: CalendarGridProps) => {
 
     return (
@@ -103,12 +106,16 @@ const CalendarGrid = ({
 
                             const isCurrentlySelectedDate = type === 'multi-date' ? false : isSelectedDate(date, {day: selectedDay, month: selectedMonth, year: selectedYear});
 
+                            const {month: calendarDateMonth, year: calendarDateYear} = calendarDate;
+
+                            const isVisibleFirstDate = calendarDateMonth === month && calendarDateYear === year && day === 1;
+
                             const isKeyboardSelected = isKeyboardSelectedDate(date, keyboardSelected);
 
                             const isDisabled = disabledDatesBy(date) || isDisabledDate(date, disabledDatesBefore, disabledDatesAfter);
 
                             return (siblingMonth ? (
-                                <React.Fragment>
+                                <React.Fragment key={`${year}-${toHumanMonth(month)}-${day}`}>
                                     {isSiblingMonthsVisible ? <td
                                         key={rowIndex}
                                         className={classNames({
@@ -151,10 +158,11 @@ const CalendarGrid = ({
                                     <button
                                         type="button"
                                         disabled={isDisabled}
-                                        tabIndex={-1}
+                                        tabIndex={((keyboardSelected === null && isVisibleFirstDate)|| isKeyboardSelected) ? 0 : -1}
                                         className={classNames(
                                             {
                                                 'cmds-calendar__day-button': true,
+                                                'is-first-visible-day': isVisibleFirstDate,
                                                 'is-keyboard-active': isKeyboardSelected && !isDisabled,
                                                 [`js-cmds-calendar-month-${toHumanMonth(month)}`]: true,
                                                 [`js-cmds-calendar-day-${day}`]: true,

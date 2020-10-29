@@ -136,6 +136,14 @@
         cursor: pointer;
     }
 
+    &:focus {
+        background: $cmds-calendar-day-button-selected-background-color;
+        border-radius: rem($cmds-calendar-day-button-border-radius);
+        color: $cmds-calendar-day-button-color;
+        outline: none;
+        pointer-events: initial;
+    }
+
     // required for safari
     &:active {
         color: inherit;
@@ -148,6 +156,14 @@
     border-radius: rem($cmds-calendar-day-button-border-radius);
     color: $cmds-calendar-day-button-color;
     outline: none;
+
+    &:focus {
+        background: $cmds-calendar-day-button-selected-background-color;
+        border-radius: rem($cmds-calendar-day-button-border-radius);
+        border: 1px solid $cmds-calendar-day-button-hover-border-color;
+        color: $cmds-calendar-day-button-color;
+        outline: none;
+    }
 }
 
 .cmds-calendar__day-button.is-keyboard-active {
@@ -155,6 +171,7 @@
     border-radius: rem($cmds-calendar-day-button-border-radius);
     color: $cmds-calendar-day-button-color;
     outline: none;
+
 }
 
 .cmds-calendar__day-button.is-selected-start-date,
