@@ -17,7 +17,7 @@ const PropsControlledInlineDialogWithoutFocusableElements = () => {
             }}
                isDialogControlledOpen={isDialogOpen}
                id="props-controlled"
-               triggerButtonSlot={
+               buttonSlot={
                 <button
                     style={{
                     padding: '2px 8px',
@@ -53,7 +53,7 @@ const PropsControlledInlineDialogWithFocusableElements = () => {
             }}
                isDialogControlledOpen={isDialogOpen}
                id="props-controlled"
-               triggerButtonSlot={
+               buttonSlot={
                 <button
                     style={{
                     padding: '2px 8px',
@@ -110,8 +110,8 @@ const PropsControlledViewportTest = () => {
                 }}
                 isDialogControlledOpen={isDialogOpen}
                 id="props-controlled"
-                onOpenViewportCheck={viewportCheck}
-                triggerButtonSlot={
+                
+                buttonSlot={
                     <button
                         style={{
                         padding: '2px 8px',
@@ -120,6 +120,7 @@ const PropsControlledViewportTest = () => {
                     }}>Toggle dialog</button>
                 }
                 offset={dialogOffset}
+                onOpenViewportCheck={viewportCheck}
                 contentSlot={
                 <div style={{padding: '2rem'}}>
                         Hokay
@@ -147,68 +148,14 @@ const BasicToggleButton = React.forwardRef((props, ref: any) => (
                 }}>Toggle dialog</button>
 ));
 
-const UncontrolledDialog = () => {
-
-    return (
-        <div>
-           <InlineDialog
-               id="uncontrolled"
-               triggerActiveClassName="is-active"
-               triggerClassName="c-test-dialog-button"
-               onTriggerClick={(openState) => {
-                   console.log('open time: ', openState);
-               }}
-               triggerButtonSlot={
-                <BasicToggleButton />
-               }
-               offset={{
-                   top: '38px',
-               }}
-               contentSlot={
-               <div style={{padding: '2rem'}}>
-                  Hokay
-               </div>
-            }
-           />
-        </div>
-    )
-}
-
-
-const UncontrolledDialogAutoCloseOnClick = () => {
-
-    return (
-        <div>
-           <InlineDialog
-               id="uncontrolled"
-               triggerActiveClassName="is-active"
-               triggerClassName="c-test-dialog-button"
-               onTriggerClick={(openState) => {
-                   console.log('open time: ', openState);
-               }}
-               enableCloseOnDialogClick={true}
-               triggerButtonSlot={
-                <BasicToggleButton />
-               }
-               offset={{
-                   top: '38px',
-               }}
-               contentSlot={
-               <div style={{padding: '2rem'}}>
-                  Click anywhere
-               </div>
-            }
-           />
-        </div>
-    )
-}
-
 const refTest = () => {
     const [isDialogOpen, setDialogOpen] = useState(false);
 
     const trigRef = useRef(null);
 
     const dialogRef = useRef(null);
+
+
 
     return (
         <div>
@@ -218,18 +165,17 @@ const refTest = () => {
                 console.log(dialogRef.current.getBoundingClientRect());
             }}>
                 Console log dialog dimensions
-            </button>
+            </button> 
            <InlineDialog
                onTriggerClick={(openState) => {
                 setDialogOpen(openState)
             }}
                onClose={() => {
             }}
-               triggerRef={trigRef}
                ref={dialogRef}
                isDialogControlledOpen={isDialogOpen}
                id="props-controlled"
-               triggerButtonSlot={
+               buttonSlot={
                 <button
                     style={{
                     padding: '2px 8px',
@@ -262,6 +208,39 @@ const CalendarInlineDialogExample = () => {
 
     const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(false);
 
+    const [dialogOffset, setDialogOffset] = useState<any>({
+        top: '50px',
+        bottom: 'auto',
+        right: 'auto',
+        left: 'auto'
+    });
+        
+	const viewportCheck = (viewportData: ViewportData) => {
+        const {isOutOfBoundsTop, isOutOfBoundsBottom} = viewportData;
+
+        if (isOutOfBoundsBottom) {
+
+            setDialogOffset({
+                bottom: '50px',
+                top: 'auto',
+            });
+            // go up
+        }
+
+        if (isOutOfBoundsTop) {
+            setDialogOffset({
+                top: '50px',
+                bottom: 'auto',
+            });
+        }
+        
+
+        console.log('viewportData: ', viewportData);
+
+        
+    }
+
+
     const [currentDate, setCurrentDate] = useState({
         day: 2,
         month: 2,
@@ -271,14 +250,18 @@ const CalendarInlineDialogExample = () => {
     console.log('current date! ', currentDate);
 
     return (
+        <div style={{paddingBottom: '100vh'}}>
+            <div style={{marginTop: '50vh'}}>
+                Offset for viewport test
+            </div>
         <InlineDialog
             onClose={() => {
                 setCalendarPopupOpen(false);
             }}
             onTriggerClick={(openState) => {
-                setCalendarPopupOpen(true);
+                setCalendarPopupOpen(openState);
             }}
-            triggerButtonSlot={
+            buttonSlot={
                 <button
                     style={{
                         backgroundColor: 'rgba(66,140,244,.25)',
@@ -305,9 +288,8 @@ const CalendarInlineDialogExample = () => {
                     </svg>
                 </button>
             }
-            offset={{
-                top: '38px',
-            }}
+            offset={dialogOffset}
+            onOpenViewportCheck={viewportCheck}
             contentSlot={
                 <div>
                 <Calendar
@@ -320,6 +302,7 @@ const CalendarInlineDialogExample = () => {
             isDialogControlledOpen={isCalendarPopupOpen}
             id="dialog-calendar"
         />
+        </div>
     )
 }
 
@@ -345,16 +328,6 @@ const examples = [
         name: 'Default',
         category: 'Viewport detection',
         component: PropsControlledViewportTest,
-    },
-     {
-        name: 'Default',
-        category: 'Uncontrolled',
-        component: UncontrolledDialog,
-    },
-    {
-        name: 'Close on click',
-        category: 'Uncontrolled',
-        component: UncontrolledDialogAutoCloseOnClick,
     },
     {
         name: 'Focus trigger, dimensions dialog test',

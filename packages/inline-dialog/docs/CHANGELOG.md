@@ -1,4 +1,13 @@
-#### 0.2.0 (27 Oc 2020)
+#### 0.3.0 (29 Oct 2020)
+* Change: rename `triggerButtonSlot` to `buttonSlot`
+* Change: Remove `triggerActiveClassName` and `triggerClassName` these are no longer required.
+* Change: make the type for the `buttonSlot` strict to an html button element
+* Fix: the way we work out `availableSpaceBottom` and `availableSpaceTop` to factor in the button element.
+* Add: helper booleans in `ViewportData`: `isOutOfBoundsTop` and `isOutOfBoundsBottom` will factor in a 48px collision buffer to the edge of the screen as well as the availableSpace.
+* Remove: `triggerRef` as this is no longer used or necessary.
+* Remove: `enableCloseOnDialogClick` as we aren't supporting the uncontrolled version anymore.
+
+#### 0.2.0 (27 Oct 2020)
 * Add: external for dom-focus so it can be updated independently.
 
 #### 0.1.1 (14 Jul 2020)
