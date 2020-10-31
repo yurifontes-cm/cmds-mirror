@@ -1,4 +1,4 @@
-FROM node:14.1.0-alpine3.10
+FROM node:14.15.0-alpine3.10
 
 ENV TEAMCITY_VERSION 2017.1.1
 ENV NPM_CONFIG_LOGLEVEL warn
@@ -12,7 +12,7 @@ RUN apk add --update bash \
     && mkdir -p ~/.ssh \
     && ssh-keyscan git.campmon.com >> ~/.ssh/known_hosts \
     && git config --global user.email "noc@campaignmonitor.com"
-                                                     
+
 RUN chmod 0400 /tmp/github_creds.pem \
     && echo "ssh -i "/tmp/github_creds.pem" \"\$@\"" >/tmp/.git_ssh.tmp \
     && chmod +x /tmp/.git_ssh.tmp
