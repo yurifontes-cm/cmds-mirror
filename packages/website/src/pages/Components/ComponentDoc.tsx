@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {IntroPreview} from '../../components/IntroPreview';
 import {PageHeading} from '../../components/PageHeading';
 import {Spacing} from '@cmds/spacing';
+import {ContentErrorBoundary} from '../../components/ContentErrorBoundary';
 
 import {Tabs, Tab} from '@cmds/tabs';
 import {docsByName} from '../../data/docsByName';
@@ -94,7 +95,7 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
         <div>
             <PageHeading title={name} introduction={libraryComponent.shortdesc} status={libraryComponent.status} />
 
-            <IntroPreview>{previewSlot}</IntroPreview>
+            <IntroPreview><ContentErrorBoundary>{previewSlot}</ContentErrorBoundary></IntroPreview>
 
             <Spacing bottom="large" top="large">
                 {guideSlot}

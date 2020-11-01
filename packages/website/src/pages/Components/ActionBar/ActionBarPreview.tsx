@@ -96,7 +96,7 @@ const ActionBarPreview = () => {
                         onTriggerClick={(openState) => {
                             setInlineDialogOpen(openState);
                         }}
-                        triggerButtonSlot={
+                        buttonSlot={
                             <button
                                 className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
                                 onClick={() => {

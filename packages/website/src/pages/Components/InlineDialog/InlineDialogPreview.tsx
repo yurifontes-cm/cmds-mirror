@@ -28,7 +28,7 @@ const InlineDialogPreview = () => {
              isFocusTrapEnabled={false}
                isDialogControlledOpen={isDialogOpen}
                id="dialog-preview"
-               triggerButtonSlot={
+               buttonSlot={
                 <Button
                     id="search-filter"
                     appearance="secondary"

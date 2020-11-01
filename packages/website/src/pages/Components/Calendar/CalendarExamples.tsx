@@ -253,7 +253,7 @@ const CalendarExamples = () => {
                                         onTriggerClick={(openState) => {
                                             setCalendarPopupOpen(true);
                                         }}
-                                        triggerButtonSlot={
+                                        buttonSlot={
                                             <button
                                                 style={{
                                                     backgroundColor: 'rgba(66,140,244,.25)',

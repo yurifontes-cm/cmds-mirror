@@ -105,7 +105,7 @@ const InlineDialogExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
-    const [isDialogOpen, setDialogOpen] = useState(true);
+    const [isDialogOpen, setDialogOpen] = useState(false);
 
     const [dialogOffset, setDialogOffset] = useState<{[key: string]: string}>({
         top: '50px',
@@ -144,9 +144,13 @@ const InlineDialogExamples = () => {
     }, [offset]);
 
     const viewportCheck = (viewportData: ViewportData) => {
-        const {availableSpaceBottom} = viewportData;
+        const {isOutOfBoundsBottom, isOutOfBoundsTop} = viewportData;
 
-        if (availableSpaceBottom && availableSpaceBottom < 0 && offset === 'top-viewport') {
+        if (!isOutOfBoundsBottom && !isOutOfBoundsTop) {
+            return;
+        }
+
+        if (isOutOfBoundsBottom) {
             setDialogOffset({
                 bottom: '50px',
                 top: 'auto',
@@ -154,18 +158,28 @@ const InlineDialogExamples = () => {
 
             return;
         }
-        setDialogOffset({
-            top: '50px',
-            bottom: 'auto',
-        });
+
+        if (isOutOfBoundsTop) {
+
+            setDialogOffset({
+                top: '50px',
+                bottom: 'auto',
+            });
+            return;
+        }
+        
     };
 
     const insertedCodeByOffset: {[key: string]: string} = {
         'top-viewport': `
         \n\tconst viewportCheck = (viewportData: ViewportData) => {
-        const {availableSpaceBottom} = viewportData;
+        const {isOutOfBoundsBottom, isOutOfBoundsTop} = viewportData;
 
-        if (availableSpaceBottom && availableSpaceBottom < 0 && offset === 'top-viewport') {
+        if (!isOutOfBoundsBottom && !isOutOfBoundsTop) {
+            return;
+        }
+
+        if (isOutOfBoundsBottom) {
             setDialogOffset({
                 bottom: '50px',
                 top: 'auto',
@@ -174,10 +188,16 @@ const InlineDialogExamples = () => {
             return;
         }
 
-        setDialogOffset({
-            top: '50px',
-            bottom: 'auto',
-        });
+        if (isOutOfBoundsTop) {
+             setDialogOffset({
+                top: '50px',
+                bottom: 'auto',
+            });
+
+            return;
+        }
+
+       
     }\n`,
         default: '',
     };
@@ -218,7 +238,6 @@ const InlineDialogExamples = () => {
                         componentSlot={
                             <div style={{minHeight: '200px', paddingTop: '2rem'}}>
                                 <InlineDialog
-                                    autofocus={false}
                                     onTriggerClick={(openState) => {
                                         setDialogOpen(openState as any);
                                     }}
@@ -226,10 +245,10 @@ const InlineDialogExamples = () => {
                                         setDialogOpen(false);
                                     }}
                                     onOpenViewportCheck={offset === 'top-viewport' ? viewportCheck : undefined}
-                                    isFocusTrapEnabled={false}
+                                    
                                     isDialogControlledOpen={isDialogOpen}
                                     id="dialog-preview"
-                                    triggerButtonSlot={
+                                    buttonSlot={
                                         <Button id="search-filter" appearance="secondary" onClick={() => {}}>
                                             All types
                                         </Button>
@@ -291,17 +310,19 @@ const InlineDialogExamples = () => {
             onClose={() => {
                 setDialogOpen(false);
             }}
-            onTriggerClick={(openState) => {
-                setDialogOpen(openState);
+            onTriggerClick={(isActive) => {
+                // you do not need to negate this value
+                // as it will toggle between true and false.
+                setDialogOpen(isActive);
             }}
-            triggerButtonSlot={
-                <Button
+            buttonSlot={
+                <button
                     id="search-filter"
-                    appearance="secondary"
+                    className="c-button-base"
                     onClick={() => {console.log('button clicked')}} // your own function
                 >
                     All types
-                </Button>
+                </button>
             }
             contentSlot={
                 <Spacing inside="base">
