@@ -201,11 +201,14 @@ const InlineDialog = forwardRef(({
 
     const isDialogControlled = isDialogControlledOpen !== undefined;
 
+    const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props;
+
     return (
         <div className="cmds-inline-dialog" ref={inlineDialogRef}>
+            {Boolean(buttonSlot) &&
             <React.Fragment>
                 {React.cloneElement(buttonSlot as React.ReactElement, {
-                    ...(buttonSlot as React.ReactElement<HTMLButtonElement>)!.props,
+                    ...(buttonSlotProps || {}),
                     onClick: () => {
                         onTriggerClick(!isDialogOpen);
                         setDialogOpen(!isDialogOpen);
@@ -223,6 +226,7 @@ const InlineDialog = forwardRef(({
                     }),
                 })}
             </React.Fragment>
+            }
             {(isDialogControlled && isDialogControlledOpen) ||
             (isDialogOpen && isDialogControlledOpen === undefined) ? (
                 <div ref={ref}>
