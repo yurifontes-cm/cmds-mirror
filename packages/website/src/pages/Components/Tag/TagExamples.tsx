@@ -4,6 +4,7 @@ import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+import {Link} from 'react-router-dom';
 import {Tag} from '@cmds/tag';
 
 /**
@@ -23,6 +24,10 @@ const controls = [
                 name: 'Dismissible',
                 id: 'dismissible',
             },
+            {
+                name: 'Linkable tag',
+                id: 'hasRouter',
+            },
         ],
     },
 ];
@@ -41,6 +46,7 @@ const TagExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         disabled: false,
         dismissible: false,
+        hasRouter: false,
     });
 
     useEffect(() => {
@@ -100,7 +106,13 @@ const TagExamples = () => {
                                     onDismiss={() => {
                                         console.log('dismissed!');
                                     }}>
-                                    Newsletters
+                                    {exampleState.hasRouter ? (
+                                        <React.Fragment>
+                                            <Link to="/">Newsletters</Link>
+                                        </React.Fragment>
+                                    ) : (
+                                        <React.Fragment>Newsletters</React.Fragment>
+                                    )}
                                 </Tag>
                             </div>
                         }
@@ -137,7 +149,7 @@ const TagExamples = () => {
     }}`
                         : ``
                 }>
-    Newsletter
+    ${exampleState.hasRouter ? `<Link to="/">Newsletters</Link>` : `Newsletters`}
 </Tag>`}
             />
         </div>
