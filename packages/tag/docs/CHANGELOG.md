@@ -1,3 +1,6 @@
+#### 0.0.4 (2 Nov 2020)
+* Fix: states in tags.
+
 #### 0.0.3 (2 Oct 2020)
 * Fix: Colour contrast accessibility issue in tag text.
 
