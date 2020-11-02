@@ -51,19 +51,24 @@
 }
 
 .cmds-tag__label {
+    border-radius: rem($cmds-tag-border-radius);
     color: currentColor;
     height: rem($cmds-tag-height);
     overflow: hidden;
     padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
     text-overflow: ellipsis;
+    transition: background $cmds-g-transition-instant linear;
     white-space: nowrap;
 }
 
-.cmds-tag__label:focus-within {
+.cmds-tag.is-dismissible .cmds-tag__label:focus-within {
     background: $cmds-tag-delete-button-focus-background-color;
-    border-radius: rem($cmds-tag-border-radius);
     color: $cmds-tag-text-color;
     outline: 0;
+}
+
+.cmds-tag.is-hoverable .cmds-tag__label:hover {
+    background: $cmds-tag-button-hover-background-color;
 }
 
 .cmds-tag.is-dismissible .cmds-tag__label {
@@ -83,6 +88,10 @@
     display: flex;
     padding: rem(7) rem(6); // [1]
     transition: background $cmds-g-transition-instant linear;
+
+    &:hover {
+        background: $cmds-tag-button-hover-background-color;
+    }
 
     &:focus {
         background: $cmds-tag-delete-button-focus-background-color;

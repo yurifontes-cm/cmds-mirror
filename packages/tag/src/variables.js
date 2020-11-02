@@ -66,6 +66,12 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
+		id: '$cmds-tag-button-hover-background-color',
+		value: '#dbe2ee',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-tag-delete-button-focus-background-color',
 		'value': '$cmds-g-color-blue-100',
 		category: categories.color,

@@ -35,10 +35,14 @@ interface TagProps {
 }
 
 const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ariaLabel, qaOverride}: TagProps) => {
+
+    const hasChildren = Boolean((children as React.ReactElement).props);
+
     return (
         <div
             className={classNames({
                 'cmds-tag': true,
+                'is-hoverable': hasChildren && !isDisabled,
                 'is-dismissible': isDismissible,
                 [`qa-tag-${id}`]: !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
