@@ -15,7 +15,7 @@ const DisabledTag = () => (<div>
 </div>);
 
 const RouterTag = () => (<div>
-     <Tag id="newsletter" ariaLabel="Newsletter">
+     <Tag id="newsletter" ariaLabel="Newsletter" isDismissible={true} onDismiss={() => {}}>
          <Link to="/newsletter">Newsletter</Link></Tag>
 </div>)
 

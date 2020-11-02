@@ -39,6 +39,7 @@ const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ari
         <div
             className={classNames({
                 'cmds-tag': true,
+                'is-dismissible': isDismissible,
                 [`qa-tag-${id}`]: !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>

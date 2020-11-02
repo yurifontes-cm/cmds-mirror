@@ -32,6 +32,10 @@
 .cmds-tag a {
     color: currentColor; // [1]
     text-decoration: none;
+
+    &:focus {
+        outline: none;
+    }
 }
 
 .cmds-tag button {
@@ -53,6 +57,18 @@
     padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.cmds-tag__label:focus-within {
+    background: $cmds-tag-delete-button-focus-background-color;
+    border-radius: rem($cmds-tag-border-radius);
+    color: $cmds-tag-text-color;
+    outline: 0;
+}
+
+.cmds-tag.is-dismissible .cmds-tag__label {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
 }
 
 /**
