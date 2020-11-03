@@ -1,3 +1,6 @@
+#### 0.1.1 (3 Nov 2020)
+* Fix: hover colour for tag.
+
 #### 0.1.0 (2 Nov 2020)
 * Fix: states in tags.
 
