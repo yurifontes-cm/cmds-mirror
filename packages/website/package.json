@@ -23,7 +23,7 @@
     "@cm-utils/pluralize": "^1.2.0",
     "@cm-utils/polyfills": "^3.4.3",
     "@cm-utils/react-toggle-active": "^2.2.0",
-    "@cmds/action-bar": "^1.0.1",
+    "@cmds/action-bar": "^1.2.0",
     "@cmds/activity-gauge": "^5.0.0",
     "@cmds/banner": "^11.0.0",
     "@cmds/bar-chart": "^4.2.0",
