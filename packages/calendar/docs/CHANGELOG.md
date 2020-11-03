@@ -1,3 +1,6 @@
+#### 0.4.10 (3 Nov 2020)
+* Fix: Focus selected states for multi/single Calendar.
+
 #### 0.4.9 (29 Oct 2020)
 * Change: revise behaviour for keyboard on the Calendar grid.
 
