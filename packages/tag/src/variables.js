@@ -67,7 +67,7 @@ const variables = [
 	},
 	{
 		id: '$cmds-tag-button-hover-background-color',
-		value: '#dbe2ee',
+		value: '#e4e4e5',
 		category: categories.color,
 		displayProperty: 'background',
 	},
