@@ -24,7 +24,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable",
+  "cmds:status": "experimental",
   "category": "structure",
   "cmds:component": "action-bar",
   "cmds:menuname": "ActionBar",
