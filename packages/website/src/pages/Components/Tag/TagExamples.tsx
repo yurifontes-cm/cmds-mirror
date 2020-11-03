@@ -111,7 +111,7 @@ const TagExamples = () => {
                                             <Link to="/">Newsletters</Link>
                                         </React.Fragment>
                                     ) : (
-                                        <React.Fragment>Newsletters</React.Fragment>
+                                       'Newsletters'
                                     )}
                                 </Tag>
                             </div>
@@ -134,7 +134,7 @@ const TagExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 <Tag 
-    ariaLabel="Newsletter" 
+    ariaLabel="Newsletters" 
     id="newsletter"${
         exampleState.disabled
             ? `
