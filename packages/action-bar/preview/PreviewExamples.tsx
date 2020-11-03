@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
+import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
-import {CopyIcon, DeleteIcon, PreviewIcon} from '@cmds/icon';
+import {UserCheckIcon, CopyIcon, DeleteIcon, PreviewIcon} from '@cmds/icon';
 import {Dialog} from '@cmds/dialog';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
@@ -22,28 +23,30 @@ const withInlineDialog = () => {
         <ActionBar
             descriptionSlot={
                 <React.Fragment>
-                    <div>this is description</div>
+                    <div>2 campaigns selected</div>
                     <div>
                         <Button
                             appearance="link"
                             onClick={() => {
                                 console.log('Clicked the action');
                             }}>
-                            Select All
+                            Deselect all
                         </Button>
                     </div>
                 </React.Fragment>
             }
             actionSlot={[
                 <ActionBarButton
-                    icon={<PreviewIcon size="base" />}
-                    text="Preview"
+                    disabled={true}
+                    icon={<UserCheckIcon size="base" />}
+                    text="Move to Active"
                     onClick={() => {
-                        console.log('preview clicked');
+                        console.log('active user clicked');
                     }}
                 />,
                 <ActionBarButton
-                    text="No Icon"
+                    icon={<PreviewIcon size="base" />}
+                    text="Preview"
                     onClick={() => {
                         console.log('preview clicked');
                     }}
@@ -55,9 +58,14 @@ const withInlineDialog = () => {
                     onTriggerClick={(openState) => {
                         setDialogOpen(openState);
                     }}
-                    triggerButtonSlot={
+                    buttonSlot={
                         <button
-                            className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+                            className={classNames({
+                                'cmds-action-bar__button': true,
+                                'cmds-g-layout-grouping': true,
+                                'cmds-g-layout-grouping--tiny': true,
+                                'is-active': isDialogOpen,
+                            })}
                             onClick={() => {
                                 console.log('button clicked');
                             }} // your own function
@@ -103,7 +111,11 @@ const withInlineDialog = () => {
                 />,
                 <React.Fragment>
                     <button
-                        className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+                        className={classNames({
+                            'cmds-action-bar__button': true,
+                            'cmds-g-layout-grouping': true,
+                            'cmds-g-layout-grouping--tiny': true,
+                        })}
                         onClick={() => {
                             setDialogActive(true);
                         }} // your own function
