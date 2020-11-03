@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
-import {UserCheckIcon, CopyIcon, DeleteIcon, PreviewIcon} from '@cmds/icon';
+import {UserCheckIcon, CopyIcon, DeleteIcon, PreviewIcon, TagIcon} from '@cmds/icon';
 import {Dialog} from '@cmds/dialog';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
@@ -59,20 +59,28 @@ const withInlineDialog = () => {
                         setDialogOpen(openState);
                     }}
                     buttonSlot={
-                        <button
-                            className={classNames({
-                                'cmds-action-bar__button': true,
-                                'cmds-g-layout-grouping': true,
-                                'cmds-g-layout-grouping--tiny': true,
-                                'is-active': isDialogOpen,
-                            })}
+                        <ActionBarButton
+                            icon={<TagIcon size="base" />}
+                            text="Tag"
                             onClick={() => {
-                                console.log('button clicked');
-                            }} // your own function
-                        >
-                            <CopyIcon size="base" />
-                            <span>Copy</span>
-                        </button>
+                                console.log('Tag button clicked');
+                            }}
+                        />
+
+                        // <button
+                        //     className={classNames({
+                        //         'cmds-action-bar__button': true,
+                        //         'cmds-g-layout-grouping': true,
+                        //         'cmds-g-layout-grouping--tiny': true,
+                        //         'is-active': isDialogOpen,
+                        //     })}
+                        //     onClick={() => {
+                        //         console.log('button clicked');
+                        //     }} // your own function
+                        // >
+                        //     <CopyIcon size="base" />
+                        //     <span>Copy</span>
+                        // </button>
                     }
                     contentSlot={
                         <Spacing inside="base">

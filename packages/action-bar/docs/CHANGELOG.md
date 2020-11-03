@@ -1,3 +1,7 @@
+#### 1.2.0 (3 Nov 2020)
+
+* Add: `id`, `className` and `onKeyDown` to facilitate `ActionBarButton`’s use as an Inline dialog button slot.
+
 #### 1.1.0 (3 Nov 2020)
 
 * Add: Hover, focus, active and disabled states.
