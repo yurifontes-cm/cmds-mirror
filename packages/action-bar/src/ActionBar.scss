@@ -8,7 +8,10 @@
 .cmds-action-bar {
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-border-primary-light;
+    border-radius: rem($cmds-g-border-radius-small);
     box-shadow: $cmds-actionbar-shadow;
+    color: $cmds-actionbar-text-color;
+    font-size: rem($cmds-actionbar-font-size);
 }
 
 .cmds-action-bar__description {
@@ -16,14 +19,31 @@
 }
 
 .cmds-action-bar__button {
+    color: $cmds-actionbar-text-color;
     margin: 0;
     outline: 0;
     padding: rem($cmds-g-space-small) rem($cmds-g-space-regular);
     transition: background-color $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+}
 
-    &:hover {
-        background-color: $cmds-g-color-grey-50;
-    }
+.cmds-action-bar__button:hover {
+    background-color: $cmds-actionbar-background-color-hover;
+    color: $cmds-actionbar-text-color-hover;
+}
+
+.cmds-action-bar__button:focus {
+    background-color: $cmds-actionbar-background-color-focus;
+    color: $cmds-actionbar-text-color-focus;
+}
+
+.cmds-action-bar__button.is-active {
+    background-color: $cmds-actionbar-background-color-active;
+}
+
+.cmds-action-bar__button:disabled,
+.cmds-action-bar__button.is-disabled {
+    cursor: not-allowed;
+    opacity: $cmds-g-opacity-disabled;
 }
 
 /**
