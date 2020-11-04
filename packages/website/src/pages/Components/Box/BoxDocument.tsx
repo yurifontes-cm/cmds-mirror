@@ -21,6 +21,8 @@ const BoxDocument = ({routeProps}: any) => {
                             associated that can be taken with the corresponding information. The content can be anything
                             you like and can be of any width.
                         </p>
+                        <p>Boxes have spacing properties that allow spacing to be applied on the inside of
+                           the component on all four sides, or on each side individually.</p>
                         <p>
                             Boxes always have a primary action and can be extended with supplemental actions (e.g. pin,
                             share, create a campaign). When there is no direct action that can be taken from a set of

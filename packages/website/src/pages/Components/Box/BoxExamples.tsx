@@ -9,6 +9,41 @@ import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 
+const sizeValues = [
+    {
+        name: 'None',
+        id: 'none',
+    },
+    {
+        name: 'Tiny',
+        id: 'tiny',
+    },
+    {
+        name: 'Small',
+        id: 'small',
+    },
+    {
+        name: 'Base',
+        id: 'base',
+    },
+    {
+        name: 'Medium',
+        id: 'medium',
+    },
+    {
+        name: 'Large',
+        id: 'large',
+    },
+    {
+        name: 'X-large',
+        id: 'x-large',
+    },
+    {
+        name: 'XX-large',
+        id: 'xx-large',
+    },
+];
+
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
@@ -39,6 +74,36 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Inside spacing',
+        id: 'spacing',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Top spacing',
+        id: 'topSpacing',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Right spacing',
+        id: 'rightSpacing',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Bottom spacing',
+        id: 'bottomSpacing',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Left spacing',
+        id: 'leftSpacing',
+        type: 'select',
+        values: sizeValues,
+    },
 ];
 
 /**
@@ -60,8 +125,10 @@ const conditionalProperties: ConditionalProperty[] = [
         prop: 'appearance',
         value: 'dark',
         override: {
-            children: `<Spacing between="base"><h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
-        <p>To complete the sign-up process, click the link in the email we sent you.</p></Spacing>`,
+            children: `<Spacing between="base">
+        <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
+        <p>To complete the sign-up process, click the link in the email we sent you.</p>
+    </Spacing>`,
         },
     },
 ];
@@ -95,6 +162,7 @@ const DarkContent = () => {
 const BoxExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'light',
+        spacing: 'medium',
         isDismissible: false,
     });
 
@@ -150,9 +218,13 @@ const BoxExamples = () => {
                             <Box
                                 {...{
                                     appearance: exampleState.appearance,
+                                    spacing: exampleState.spacing,
+                                    topSpacing: exampleState.topSpacing,
+                                    rightSpacing: exampleState.rightSpacing,
+                                    bottomSpacing: exampleState.bottomSpacing,
+                                    leftSpacing: exampleState.leftSpacing,
                                 }}
-                                onClose={exampleState.isDismissible ? () => {} : undefined}
-                                spacing="medium">
+                                onClose={exampleState.isDismissible ? () => {} : undefined}>
                                 <Spacing between="base">
                                     {exampleState.appearance === 'light' ? <LightContent /> : <DarkContent />}
                                 </Spacing>
