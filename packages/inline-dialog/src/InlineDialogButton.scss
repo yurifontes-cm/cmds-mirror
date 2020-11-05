@@ -5,15 +5,15 @@
     -webkit-appearance: none;
     background-color: $cmds-inline-dialog-button-background-color;
     border: 1px solid $cmds-inline-dialog-button-border-color;
-    color: $cmds-inline-dialog-button-text-color;
-    text-shadow: none;
     border-radius: rem($cmds-inline-dialog-button-border-radius);
+    color: $cmds-inline-dialog-button-text-color;
     display: inline-block;
     font-weight: 700;
     line-height: 1;
     outline: 0;
     padding: rem($cmds-inline-dialog-button-spacing);
     text-decoration: none;
+    text-shadow: none;
     transition: background-color 0.1s cubic-bezier(0.42, 0, 1, 1), box-shadow 0.1s cubic-bezier(0.42, 0, 1, 1);
 
     &:hover {
@@ -28,11 +28,11 @@
 
 .cmds-inline-dialog-button.is-dismissible .cmds-inline-dialog-button__trigger {
     background-color: $cmds-inline-dialog-button-dismissible-selected-color;
-    border-color: $cmds-inline-dialog-button-dismissible-selected-color;
-    border-top-right-radius: 0;
     border-bottom-right-radius: 0;
-    padding-right: rem($cmds-inline-dialog-button-with-dismissible-spacing-right);
+    border-color: $cmds-inline-dialog-button-dismissible-selected-color;
     border-right: 0;
+    border-top-right-radius: 0;
+    padding-right: rem($cmds-inline-dialog-button-with-dismissible-spacing-right);
 
     &:focus {
         background-color: $cmds-inline-dialog-button-dismissible-focus-color;
@@ -47,17 +47,18 @@
 .cmds-inline-dialog-button__dismissible-button {
     -webkit-appearance: none;
     background-color: $cmds-inline-dialog-button-dismissible-selected-color;
-    color: $cmds-inline-dialog-button-dismissible-icon-color;
-    padding: rem($cmds-inline-dialog-button-spacing) rem($cmds-inline-dialog-button-dismissible-button-horizontal-spacing);
     border: 1px solid $cmds-inline-dialog-button-dismissible-selected-color;
-    border-top-right-radius: rem($cmds-inline-dialog-button-border-radius);
     border-bottom-right-radius: rem($cmds-inline-dialog-button-border-radius);
     border-left: 0;
+    border-top-right-radius: rem($cmds-inline-dialog-button-border-radius);
+    color: $cmds-inline-dialog-button-dismissible-icon-color;
+    padding: rem($cmds-inline-dialog-button-spacing)
+        rem($cmds-inline-dialog-button-dismissible-button-horizontal-spacing);
 
     &:focus {
-        outline: 0;
         background-color: $cmds-inline-dialog-button-dismissible-focus-color;
         border-color: $cmds-inline-dialog-button-dismissible-focus-color;
+        outline: 0;
     }
 
     &:hover {
