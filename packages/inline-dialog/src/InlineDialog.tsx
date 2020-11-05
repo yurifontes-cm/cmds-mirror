@@ -83,7 +83,9 @@ const InlineDialog = forwardRef(({
     isDialogControlledOpen,
     buttonSlot,
     contentSlot,
-    offset = {},
+    offset = {
+        top: '47px',
+    },
     onClose = () => {},
     onTriggerClick = () => {},
     onKeyDown = () => {},
@@ -221,6 +223,7 @@ const InlineDialog = forwardRef(({
                     id: `cmds-inline-dialog-trigger-button-${id}`,
                     type: 'button',
                     className: classNames({
+                        'cmds-inline-dialog__trigger': !buttonSlot.props.className,
                         [`${((buttonSlot as React.ReactElement<HTMLButtonElement>))!.props.className}`]: ((buttonSlot as React.ReactElement<HTMLButtonElement>)).props.className,
                         'is-active': isDialogOpen,
                     }),

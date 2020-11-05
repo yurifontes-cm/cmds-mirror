@@ -1,6 +1,9 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {InlineDialog, ViewportData} from '../src/InlineDialog';
 import {Calendar} from '@cmds/calendar';
+import {TagIcon} from '@cmds/icon';
+import {Input} from '@cmds/input';
+import {InlineDialogButton} from '../src/InlineDialogButton';
 
 const PropsControlledInlineDialogWithoutFocusableElements = () => {
 
@@ -110,7 +113,7 @@ const PropsControlledViewportTest = () => {
                 }}
                 isDialogControlledOpen={isDialogOpen}
                 id="props-controlled"
-                
+
                 buttonSlot={
                     <button
                         style={{
@@ -165,7 +168,7 @@ const refTest = () => {
                 console.log(dialogRef.current.getBoundingClientRect());
             }}>
                 Console log dialog dimensions
-            </button> 
+            </button>
            <InlineDialog
                onTriggerClick={(openState) => {
                 setDialogOpen(openState)
@@ -212,9 +215,9 @@ const CalendarInlineDialogExample = () => {
         top: '50px',
         bottom: 'auto',
         right: 'auto',
-        left: 'auto'
+        left: 'auto',
     });
-        
+
 	const viewportCheck = (viewportData: ViewportData) => {
         const {isOutOfBoundsTop, isOutOfBoundsBottom} = viewportData;
 
@@ -233,11 +236,11 @@ const CalendarInlineDialogExample = () => {
                 bottom: 'auto',
             });
         }
-        
+
 
         console.log('viewportData: ', viewportData);
 
-        
+
     }
 
 
@@ -262,13 +265,7 @@ const CalendarInlineDialogExample = () => {
                 setCalendarPopupOpen(openState);
             }}
             buttonSlot={
-                <button
-                    style={{
-                        backgroundColor: 'rgba(66,140,244,.25)',
-                        borderRadius: '.1875rem',
-                        color: '#434d5d',
-                        padding: 'calc(.5rem - 1px)',
-                    }}>
+                <button>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -282,7 +279,6 @@ const CalendarInlineDialogExample = () => {
                             height: '20px',
                         }}
                         viewBox="0 0 24 24">
-                        <defs />
                         <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
                         <path d="M16 2v4M8 2v4M3 10h18" />
                     </svg>
@@ -307,12 +303,165 @@ const CalendarInlineDialogExample = () => {
 }
 
 
+const UnstyledButton = () => {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    return (
+        <div>
+           <InlineDialog
+               onTriggerClick={(isActive) => {
+                setDialogOpen(isActive)
+            }}
+               onClose={() => {
+                setDialogOpen(false);
+            }}
+               isDialogControlledOpen={isDialogOpen}
+               id="props-controlled"
+               buttonSlot={
+                <button>
+                    <span>
+                        <TagIcon size="16" />
+                        Toggle dialog
+                    </span>
+                </button>
+               }
+               contentSlot={
+                <div style={{padding: '2rem'}}>
+                    Hokay
+                </div>
+              }
+           />
+        </div>
+    )
+}
+
+const InlineDialogButtonExample = () => {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    return (
+        <div>
+           <InlineDialog
+               onTriggerClick={(isActive) => {
+                setDialogOpen(isActive)
+            }}
+               onClose={() => {
+                setDialogOpen(false);
+            }}
+               isDialogControlledOpen={isDialogOpen}
+               id="props-controlled"
+               buttonSlot={
+                <InlineDialogButton assistiveText={`Tag selected All types`}iconSlot={<TagIcon size="16" />}>
+                    All types
+                </InlineDialogButton>
+               }
+               contentSlot={
+                <div style={{padding: '2rem'}}>
+                    <Input label="Your name" id="inline-dialog-input" onChange={() => {}} value="wat" />
+                </div>
+              }
+           />
+        </div>
+    )
+}
+
+
+const InlineDialogButtonIconOnlyExample = () => {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    return (
+        <div>
+           <InlineDialog
+               onTriggerClick={(isActive) => {
+                setDialogOpen(isActive)
+            }}
+               onClose={() => {
+                setDialogOpen(false);
+            }}
+               isDialogControlledOpen={isDialogOpen}
+               id="props-controlled"
+               buttonSlot={
+                <InlineDialogButton assistiveText="Add a tag to this campaign" iconSlot={<TagIcon size="16" />} />
+               }
+               contentSlot={
+                <div style={{padding: '2rem'}}>
+                    <Input label="Your name" id="inline-dialog-input" onChange={() => {}} value="wat" />
+                </div>
+              }
+           />
+        </div>
+    )
+}
+
+
+const InlineDialogButtonExampleDismissible = () => {
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    const [isFilterActive, setFilterActive] = useState(true);
+
+    return (
+        <div style={{display: 'grid', gridTemplateColumns: '250px 250px', gridGap: '16px'}}>
+            
+            <button
+                type="button" onClick={() => {
+                setFilterActive(true);
+            }}>
+                Set filter active
+            </button>
+           <InlineDialog
+               onTriggerClick={(isActive) => {
+                setDialogOpen(isActive)
+            }}
+               onClose={() => {
+                setDialogOpen(false);
+            }}
+               isDialogControlledOpen={isDialogOpen}
+               id="props-controlled"
+               buttonSlot={
+                <InlineDialogButton
+                    assistiveText={`Tag selected ${isFilterActive ? 'Partae' : 'Any types'}`}
+                    isDismissible={isFilterActive} onDismiss={() => {
+                    setFilterActive(false);
+                }} iconSlot={<TagIcon size="16" />}>
+                    {isFilterActive ? 'Partae' : 'Any types'}
+                </InlineDialogButton>
+               }
+               contentSlot={
+                <div style={{padding: '2rem'}}>
+                    <Input label="Your name" id="inline-dialog-input" onChange={() => {}} value="wat" />
+                </div>
+              }
+           />
+        </div>
+    )
+}
+
+
 
 const examples = [
     {
         name: 'Default',
         category: 'Props controlled',
         component: PropsControlledInlineDialogWithFocusableElements,
+    },
+    {
+        name: 'Unstyled',
+        category: 'Unstyled button',
+        component: UnstyledButton,
+    },
+    {
+        name: 'Inline dialog button',
+        category: 'Inline dialog button',
+        component: InlineDialogButtonExample,
+    },
+    {
+        name: 'Dismissible',
+        category: 'Inline dialog button',
+        component: InlineDialogButtonExampleDismissible,
+    },
+    {
+        name: 'Icon only',
+        category: 'Inline dialog button',
+        component: InlineDialogButtonIconOnlyExample,
     },
     {
         name: 'w/out focusable elements',
