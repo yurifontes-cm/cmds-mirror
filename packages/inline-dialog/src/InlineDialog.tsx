@@ -223,7 +223,7 @@ const InlineDialog = forwardRef(({
                     id: `cmds-inline-dialog-trigger-button-${id}`,
                     type: 'button',
                     className: classNames({
-                        'cmds-inline-dialog__trigger': !buttonSlot.props.className,
+                        'cmds-inline-dialog__trigger': !buttonSlotProps.className,
                         [`${((buttonSlot as React.ReactElement<HTMLButtonElement>))!.props.className}`]: ((buttonSlot as React.ReactElement<HTMLButtonElement>)).props.className,
                         'is-active': isDialogOpen,
                     }),
