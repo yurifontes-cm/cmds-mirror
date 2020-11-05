@@ -1,3 +1,6 @@
+#### 0.4.0 (5 Nov 2020)
+* Add: `InlineDialogButton` export to make it easier to use a pre-packaged version of the button intended for Icons and Icons with text.
+
 #### 0.3.0 (29 Oct 2020)
 * Change: rename `triggerButtonSlot` to `buttonSlot`
 * Change: Remove `triggerActiveClassName` and `triggerClassName` these are no longer required.
