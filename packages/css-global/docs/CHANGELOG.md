@@ -1,3 +1,6 @@
+#### 13.6.0 (5 Nov 2020)
+* Add: Envelope style elevation utilities.
+
 #### 13.5.0 (9 Oct 2020)
 * Add: Envelope typography styles.
 
