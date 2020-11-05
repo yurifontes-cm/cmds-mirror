@@ -112,6 +112,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <SearchIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <SearchIcon size="base" />
@@ -149,6 +155,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <ResetIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <ResetIcon size="base" />
@@ -183,6 +195,12 @@ const examples = [
                     <div style={sizeStyle}>16</div>
                     <div>
                         <RemoveIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <RemoveIcon size="20" />
                     </div>
                 </div>
                 <div>
@@ -260,6 +278,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <AddIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <AddIcon size="base" />
@@ -294,6 +318,12 @@ const examples = [
                     <div style={sizeStyle}>16</div>
                     <div>
                         <CautionIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <CautionIcon size="20" />
                     </div>
                 </div>
                 <div>
@@ -334,6 +364,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <DownloadIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <DownloadIcon size="base" />
@@ -371,6 +407,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <ArrowDownIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <ArrowDownIcon size="base" />
@@ -405,6 +447,13 @@ const examples = [
                     <div style={sizeStyle}>16</div>
                     <div>
                         <CloseCircleIcon size="small" />
+                    </div>
+                </div>
+
+                <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <CloseCircleIcon size="20" />
                     </div>
                 </div>
                 <div>
@@ -445,6 +494,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <ArrowRightIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <ArrowRightIcon size="base" />
@@ -479,6 +534,12 @@ const examples = [
                     <div style={sizeStyle}>16</div>
                     <div>
                         <CaretIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <CaretIcon size="20" />
                     </div>
                 </div>
                 <div>
@@ -534,6 +595,12 @@ const examples = [
                         </div>
                     </div>
                     <div>
+                        <div style={sizeStyle}>20</div>
+                        <div>
+                            <HorizontalArrowIcon size="20" />
+                        </div>
+                    </div>
+                    <div>
                         <div style={sizeStyle}>24</div>
                         <div>
                             <HorizontalArrowIcon size="base" />
@@ -564,6 +631,12 @@ const examples = [
                         <div style={sizeStyle}>16</div>
                         <div>
                             <HorizontalArrowIcon direction="right" size="small" />
+                        </div>
+                    </div>
+                    <div>
+                        <div style={sizeStyle}>20</div>
+                        <div>
+                            <HorizontalArrowIcon direction="right" size="20" />
                         </div>
                     </div>
                     <div>
@@ -606,6 +679,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <BackIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <BackIcon size="base" />
@@ -641,6 +720,12 @@ const examples = [
                     <div style={sizeStyle}>16</div>
                     <div>
                         <OpenDropdownIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <OpenDropdownIcon size="20" />
                     </div>
                 </div>
                 <div>
@@ -682,6 +767,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <CloseDropdownIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <CloseDropdownIcon size="base" />
@@ -717,6 +808,12 @@ const examples = [
                     <div style={sizeStyle}>16</div>
                     <div>
                         <ExternalLinkIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <ExternalLinkIcon size="20" />
                     </div>
                 </div>
                 <div>
@@ -758,6 +855,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <UserCheckIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <UserCheckIcon size="base" />
@@ -796,6 +899,12 @@ const examples = [
                     </div>
                 </div>
                 <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <UserCrossIcon size="20" />
+                    </div>
+                </div>
+                <div>
                     <div style={sizeStyle}>24</div>
                     <div>
                         <UserCrossIcon size="base" />
@@ -831,6 +940,12 @@ const examples = [
                     <div style={sizeStyle}>16</div>
                     <div>
                         <CalendarIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <CalendarIcon size="20" />
                     </div>
                 </div>
                 <div>

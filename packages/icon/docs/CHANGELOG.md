@@ -1,3 +1,7 @@
+#### 9.1.0 (4 Nov 2020)
+* Add: Icon size `20` to cater for Campaigns.
+* Fix: make SVG properties camelCase to reduce noisy warnings.
+
 #### 9.0.0 (22 Oct 2020)
 * Update: Visual appearance of `AddIcon`.
 * Update: Visual appearance of `CloseIcon`.
