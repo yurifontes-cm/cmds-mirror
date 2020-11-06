@@ -63,7 +63,7 @@ const Typography = () => {
                         subTitle={
                             <div>
                                 <div>42px</div>
-                                <CopyButton>.cmds-typography-title-xl</CopyButton>
+                                <CopyButton>cmds-typography-title-xl</CopyButton>
                             </div>
                         }
                         exampleCopy="Manage subscribers"
@@ -75,7 +75,7 @@ const Typography = () => {
                         subTitle={
                             <div>
                                 <div>36px</div>
-                                <CopyButton>.cmds-typography-title-1</CopyButton>
+                                <CopyButton>cmds-typography-title-1</CopyButton>
                             </div>
                         }
                         exampleCopy="Choose a template"
@@ -87,7 +87,7 @@ const Typography = () => {
                         subTitle={
                             <div>
                                 <div>24px</div>
-                                <CopyButton>.cmds-typography-title-2</CopyButton>
+                                <CopyButton>cmds-typography-title-2</CopyButton>
                             </div>
                         }
                         exampleCopy="Subject"
@@ -99,7 +99,7 @@ const Typography = () => {
                         subTitle={
                             <div>
                                 <div>18px</div>
-                                <CopyButton>.cmds-typography-subtitle</CopyButton>
+                                <CopyButton>cmds-typography-subtitle</CopyButton>
                             </div>
                         }
                         exampleCopy="Reuse a past email"
@@ -111,7 +111,7 @@ const Typography = () => {
                         subTitle={
                             <div>
                                 <div>16px</div>
-                                <CopyButton>.cmds-typography-body</CopyButton>
+                                <CopyButton>cmds-typography-body</CopyButton>
                             </div>
                         }
                         exampleCopy="What’s the subject line for this campaign?"
@@ -123,7 +123,7 @@ const Typography = () => {
                         subTitle={
                             <div>
                                 <div>14px</div>
-                                <CopyButton>.cmds-typography-small</CopyButton>
+                                <CopyButton>cmds-typography-small</CopyButton>
                             </div>
                         }
                         exampleCopy="Subject line"
@@ -135,7 +135,7 @@ const Typography = () => {
                         subTitle={
                             <div>
                                 <div>12px</div>
-                                <CopyButton>.cmds-typography-mini</CopyButton>
+                                <CopyButton>cmds-typography-mini</CopyButton>
                             </div>
                         }
                         exampleCopy="An effective subject line will boost your open rates."
@@ -147,7 +147,7 @@ const Typography = () => {
                         subTitle={
                             <div>
                                 <div>16px</div>
-                                <CopyButton>.cmds-typography-code</CopyButton>
+                                <CopyButton>cmds-typography-code</CopyButton>
                             </div>
                         }
                         exampleCopy="cm._domainkey.ripcurl.com.au"
