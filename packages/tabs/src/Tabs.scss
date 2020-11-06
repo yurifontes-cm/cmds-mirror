@@ -90,7 +90,8 @@
     font-size: rem($cmds-g-font-size--base);
 
     .cmds-tabs__tab-list {
-        border-bottom: none;
+        border-bottom: 1px solid $cmds-g-color-border-primary;
+        padding-bottom: rem($cmds-g-space-base);
     }
 
     .cmds-tabs__tab {
@@ -124,5 +125,9 @@
     .cmds-tabs__input:focus + .cmds-tabs__label {
         background-color: $cmds-g-color-blue-100;
         box-shadow: $cmds-tabs-tab-label-focus-shadow;
+    }
+
+    .cmds-tabs__panel {
+        padding-top: rem($cmds-g-space-base);
     }
 }
