@@ -38,7 +38,7 @@ const LegacyTypography = () => {
 
                     <TypographySection
                         title="Size 42"
-                        subTitle={<CopyButton>.cmds-title--x-large</CopyButton>}
+                        subTitle={<CopyButton>cmds-title--x-large</CopyButton>}
                         exampleCopy="Manage subscribers"
                         exampleClassName="cmds-title--x-large"
                         exampleStyles={{fontFamily: 'Helvetica Neue, Arial'}}
@@ -46,7 +46,7 @@ const LegacyTypography = () => {
 
                     <TypographySection
                         title="Size 36"
-                        subTitle={<CopyButton>.cmds-title--large</CopyButton>}
+                        subTitle={<CopyButton>cmds-title--large</CopyButton>}
                         exampleCopy="Manage subscribers"
                         exampleClassName="cmds-title--large"
                         exampleStyles={{fontFamily: 'Helvetica Neue, Arial'}}
@@ -54,7 +54,7 @@ const LegacyTypography = () => {
 
                     <TypographySection
                         title="Size 24"
-                        subTitle={<CopyButton>.cmds-title</CopyButton>}
+                        subTitle={<CopyButton>cmds-title</CopyButton>}
                         exampleCopy="Manage subscribers"
                         exampleClassName="cmds-title"
                         exampleStyles={{fontFamily: 'Helvetica Neue, Arial'}}
