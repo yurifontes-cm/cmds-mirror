@@ -1,3 +1,6 @@
+#### 5.1.1 (9 Nov 2020)
+* Fix: Adjust bottom border and spacing of `lozenge` appearance.
+
 #### 5.1.0 (26 Oct 2020)
 * Add: New appearance, `lozenge`.
 
