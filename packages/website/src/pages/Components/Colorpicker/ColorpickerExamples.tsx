@@ -31,20 +31,6 @@ const controls = [
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
 const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'label',
-        value: true,
-        override: {
-            label: 'Favorite color',
-        },
-    },
-    {
-        prop: 'label',
-        value: false,
-        override: {
-            label: null,
-        },
-    },
 ];
 
 /**
@@ -145,17 +131,12 @@ const ColorpickerExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 hiddenProps={['isManual']}
-                wrappingCodeSuffix={`);`}
-                wrappingCodePrefix={
-                    exampleState.isManual
+                overrideOutput={`${exampleState.isManual
                         ? `
-const [isPickerActive, setPickerActive] = useState(true);
+const [isPickerActive, setPickerActive] = useState(${isPickerActive});
 
-return (
-`
-                        : undefined
-                }
-                alwaysRenderProps={`${
+return (`: ''}
+<Colorpicker ${
                     exampleState.isManual
                         ? `
     onInputClick={() => {
@@ -171,7 +152,10 @@ return (
     defaultColor="#cc0000"
     onChange={(color) => {
         console.log('chosen color', color);
-    }}}`}
+    }}${exampleState.label ? `
+    label="Favorite color"` : ``}
+/>${exampleState.isManual ? `);` : ``}`}
+                
             />
         </div>
     );
