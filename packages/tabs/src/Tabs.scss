@@ -130,4 +130,8 @@
     .cmds-tabs__panel {
         padding-top: rem($cmds-g-space-base);
     }
+
+    .cmds-tabs__panel.cmds-tabs__panel--top-spacing-none {
+        padding-top: 0;
+    }
 }
