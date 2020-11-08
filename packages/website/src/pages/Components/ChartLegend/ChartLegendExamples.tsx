@@ -29,20 +29,6 @@ const controls = [
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
 const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'isStacked',
-        value: false,
-        override: {
-            isStacked: null,
-        },
-    },
-    {
-        prop: 'isStacked',
-        value: true,
-        override: {
-            isStacked: null,
-        },
-    },
 ];
 
 /**
@@ -151,7 +137,7 @@ const ChartLegendExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`isStacked={${exampleState.isStacked}} data={${JSON.stringify(chartData)}`}
+                overrideOutput={`<ChartLegend isStacked={${exampleState.isStacked}} data={${JSON.stringify(chartData, null, '\t')} />`}
             />
         </div>
     );
