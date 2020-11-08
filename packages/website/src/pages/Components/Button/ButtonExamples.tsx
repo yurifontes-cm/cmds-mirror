@@ -31,13 +31,13 @@ const controls = [
                     return exampleState.isIconOnly === true;
                 },
             },
-            {
-                name: 'Danger',
-                id: 'danger',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isIconOnly === true;
-                },
-            },
+            // {
+            //     name: 'Danger',
+            //     id: 'danger',
+            //     disableRule: (exampleState: any) => {
+            //         return exampleState.isIconOnly === true;
+            //     },
+            // },
             {
                 name: 'Link',
                 id: 'link',
@@ -168,78 +168,6 @@ const controls = [
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
 const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'appearance',
-        value: 'primary',
-        override: {
-            children: 'Send a test campaign',
-        },
-    },
-    {
-        prop: 'appearance',
-        value: 'secondary',
-        override: {
-            children: 'Add new field',
-        },
-    },
-    {
-        prop: 'appearance',
-        value: 'danger',
-        override: {
-            children: 'Delete this campaign',
-        },
-    },
-    {
-        prop: 'appearance',
-        value: 'link',
-        override: {
-            children: 'Send a test campaign',
-        },
-    },
-    {
-        prop: 'appearance',
-        value: 'link-secondary',
-        override: {
-            children: 'Send a test campaign',
-        },
-    },
-    {
-        prop: 'isIconOnly',
-        value: true,
-        override: {
-            appearance: null,
-            size: null,
-            children: `<CloseCircleIcon size="32" />`,
-        },
-    },
-    {
-        prop: 'hasIcon',
-        value: true,
-        override: {
-            children: `<AddIcon size="16" /> Manage tags`,
-        },
-    },
-    {
-        prop: 'isLoading',
-        value: false,
-        override: {
-            isLoading: null,
-        },
-    },
-    {
-        prop: 'disabled',
-        value: false,
-        override: {
-            disabled: null,
-        },
-    },
-    {
-        prop: 'size',
-        value: 'large',
-        override: {
-            size: null,
-        },
-    },
 ];
 
 /**
@@ -354,7 +282,15 @@ const ButtonExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tonClick={() => { console.log('do something')}}`}
+                overrideOutput={`<Button 
+    appearance="${exampleState.appearance}"${exampleState.disabled ? `
+    disabled={${exampleState.disabled}}` : ''}
+    onClick={() => { console.log('do something')}}${exampleState.isLoading ? `
+    isLoading={${exampleState.isLoading}}` : ''}${exampleState.isIconOnly ?  `
+    isIconOnly={${exampleState.isIconOnly}}` : ''}
+    size="${exampleState.size}">
+        ${exampleState.isIconOnly ? `<CloseCircleIcon size="32" />` : ''}${exampleState.hasIcon ? `<AddIcon size="16" />` : ''}${exampleState.hasIcon ? 'Manage tags' : ''}${!exampleState.isIconOnly && !exampleState.hasIcon ? `${buttonText(exampleState.appearance)}` : ''}
+</Button>`}
             />
         </div>
     );
