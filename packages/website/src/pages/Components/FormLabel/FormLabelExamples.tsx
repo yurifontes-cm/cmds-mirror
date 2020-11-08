@@ -106,15 +106,17 @@ const FormLabelExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                alwaysRenderProps={`${exampleState.type === 'single' ? `\n\thtmlFor="input-id"` : ''}`}
                 name="FormLabel"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                customChildProps={`${exampleState.type === 'single' ? `Campaign name` : ''}${
-                    exampleState.type === 'multi' ? `Campaign details` : ''
-                }`}
+                overrideOutput={`<FormLabel${exampleState.type === 'single' ? `
+    htmlFor="input-id"` : ''}>
+    ${exampleState.type === 'single' ? `Campaign name` : ''}${
+                exampleState.type === 'multi' ? `Campaign details` : ''
+            }
+</FormLabel>`}
             />
         </div>
     );
