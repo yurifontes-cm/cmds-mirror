@@ -33,20 +33,6 @@ const controls = [
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
 const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'variants',
-        value: 'default',
-        override: {
-            variants: null,
-        },
-    },
-    {
-        prop: 'variants',
-        value: 'more',
-        override: {
-            variants: null,
-        },
-    },
 ];
 
 const defaultData = [
@@ -209,9 +195,9 @@ const BarChartExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`data={${JSON.stringify(
+                overrideOutput={`<BarChart data={${JSON.stringify(
                     exampleState.variants === 'default' ? defaultData : moreData
-                )}}`}
+                , null, '\t')}} />`}
             />
         </div>
     );

@@ -93,40 +93,6 @@ const appearanceContent: {[key: string]: any} = {
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
 const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'appearance',
-        value: 'info',
-        override: appearanceContent.info,
-    },
-    {
-        prop: 'appearance',
-        value: 'error',
-        override: appearanceContent.error,
-    },
-    {
-        prop: 'appearance',
-        value: 'caution',
-        override: appearanceContent.caution,
-    },
-    {
-        prop: 'appearance',
-        value: 'success',
-        override: appearanceContent.success,
-    },
-    {
-        prop: 'type',
-        value: 'default',
-        override: {
-            type: null,
-        },
-    },
-    {
-        prop: 'hasIcon',
-        value: true,
-        override: {
-            hasIcon: null,
-        },
-    },
 ];
 
 /**
@@ -238,9 +204,14 @@ const BannerExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`${
-                    exampleState.isDismissible ? `\n\tonClose={() => closeMe()} // write your own function` : ''
-                }`}
+                overrideOutput={`<Banner${exampleState.hasIcon === false ? `
+    hasIcon={${exampleState.hasIcon}}` : ''}
+    type="${exampleState.type}"${exampleState.isDismissible ? `
+    onClose={() => closeMe()} //write your own function` : ''}
+    appearance="${exampleState.appearance}" 
+    heading="${bannerContent.heading}">
+    ${bannerContent.children}
+</Banner>`}
             />
         </div>
     );

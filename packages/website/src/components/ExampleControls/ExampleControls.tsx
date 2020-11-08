@@ -218,9 +218,10 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                                 )}
                                 {type === 'select' && (
                                     <React.Fragment>
+                                        
                                         <Select
                                             disabled={isControlDisabled}
-                                            value={exampleState[id]}
+                                            value={exampleState[id] || ''}
                                             hideLabel={true}
                                             label={name}
                                             onChange={onSetPropery(type, id, enableRuleControl)}

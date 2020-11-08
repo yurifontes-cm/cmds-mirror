@@ -37,35 +37,46 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'variants',
-        value: 'minimal',
-        override: {
-            heading: 'New subscribers',
-            id: 'new-subscribers',
-            periodOfTime: '30 days',
-        },
+const conditionalProperties: ConditionalProperty[] = [];
+
+const variants = {
+    minimal: {
+        heading: 'New subscribers',
+        id: 'new-subscribers',
+        periodOfTime: '30 days',
+        comparisonDataA: {value: 140086, percentage: 0.17700655912117125},
+        comparisonDataB: {value: 0, percentage: 0},
+        statusBadgeData: {
+            value: 4.99,
+            result: 'reduction',
+            status: 'positive'
+        }
     },
-    {
-        prop: 'variants',
-        value: 'half',
-        override: {
-            heading: 'New subscribers',
-            id: 'new-subscribers',
-            periodOfTime: '30 days',
-        },
+    half: {
+        heading: 'New subscribers',
+        id: 'new-subscribers',
+        periodOfTime: '30 days',
+        comparisonDataA: {value: 156608, percentage: 50},
+        comparisonDataB: {value: 160009, percentage: 40},
+        statusBadgeData: {
+            value: 4.99,
+            result: 'reduction',
+            status: 'positive'
+        }
     },
-    {
-        prop: 'variants',
-        value: 'full',
-        override: {
-            heading: 'Emails opened',
-            id: 'emails-opened',
-            periodOfTime: '120 days',
-        },
+    full: {
+        heading: 'Emails opened',
+        id: 'emails-opened',
+        periodOfTime: '120 days',
+        comparisonDataA: {value: 34567890, percentage: 99},
+        comparisonDataB: {value: 467, percentage: 95},
+        statusBadgeData: {
+            value: 39,
+            result: 'growth',
+            status: 'negative'
+        }
     },
-];
+}
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -76,6 +87,8 @@ const ActivityGaugeExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         variants: 'full',
     });
+
+    const activityGaugeData = variants[exampleState.variants];
 
     useEffect(() => {
         const queryProps = getPropsFromQueryString();
@@ -120,71 +133,23 @@ const ActivityGaugeExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
-    const gaugeExampleRender: {[key: string]: any} = {
-        minimal: (
-            <ActivityGauge
-                heading="New subscribers"
-                id="new-subscribers"
-                periodOfTime="30 days"
-                comparisonDataA={{value: 140086, percentage: 0.17700655912117125}}
-                comparisonDataB={{value: 0, percentage: 0}}
-                statusBadgeSlot={
-                    <StatusBadge
-                        id="activity-gauge-example-1"
-                        data={{
-                            value: 4.99,
-                            result: 'reduction',
-                            status: 'positive'
-                        }}
-                    />
-                }
-            />
-        ),
-        half: (
-            <ActivityGauge
-                heading="New subscribers"
-                id="new-subscribers"
-                periodOfTime="30 days"
-                comparisonDataA={{value: 156608, percentage: 50}}
-                comparisonDataB={{value: 160009, percentage: 40}}
-                statusBadgeSlot={
-                    <StatusBadge
-                        id="activity-gauge-example-2"
-                        data={{
-                            value: 4.99,
-                            result: 'reduction',
-                            status: 'positive'
-                        }}
-                    />
-                }
-            />
-        ),
-        full: (
-            <ActivityGauge
-                heading="Emails opened"
-                id="emails-opened"
-                periodOfTime="120 days"
-                comparisonDataA={{value: 34567890, percentage: 99}}
-                comparisonDataB={{value: 467, percentage: 95}}
-                statusBadgeSlot={
-                    <StatusBadge
-                        id="activity-gauge-example-3"
-                        data={{
-                            value: 39,
-                            result: 'growth',
-                            status: 'negative'
-                        }}
-                    />
-                }
-            />
-        ),
-    };
-
     return (
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
-                    <ExampleRender componentSlot={gaugeExampleRender[exampleState.variants]} />
+                    <ExampleRender componentSlot={<ActivityGauge
+                heading={activityGaugeData.heading}
+                id={activityGaugeData.id}
+                periodOfTime={activityGaugeData.periodOfTime}
+                comparisonDataA={activityGaugeData.comparisonDataA}
+                comparisonDataB={activityGaugeData.comparisonDataB}
+                statusBadgeSlot={
+                    <StatusBadge
+                        id="activity-gauge-example"
+                        data={activityGaugeData.statusBadgeData}
+                    />
+                }
+            />} />
                     <ExampleControls
                         exampleState={exampleState}
                         controls={controls}
@@ -201,13 +166,18 @@ const ActivityGaugeExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`${exampleState.variants === 'minimal' ? `
-    comparisonDataA={{value: 140086, percentage: 0.17700655912117125}}
-    comparisonDataB={{value: 0, percentage: 0}}` : ''} ${exampleState.variants === 'half' ? `
-    comparisonDataA={{value: 156608, percentage: 50}}
-    comparisonDataB={{value: 160009, percentage: 40}}` : ''} ${exampleState.variants === 'full' ? `
-    comparisonDataA={{value: 34567890, percentage: 99}}
-    comparisonDataB={{value: 467, percentage: 95}}` : ''}`}
+    overrideOutput={`<ActivityGauge
+    heading="${activityGaugeData.heading}" 
+    id="${activityGaugeData.id}" 
+    periodOfTime="${activityGaugeData.periodOfTime}" 
+    comparisonDataA={${JSON.stringify(activityGaugeData.comparisonDataA)}} 
+    comparisonDataB={${JSON.stringify(activityGaugeData.comparisonDataB)}}  
+    statusBadgeSlot={
+        <StatusBadge
+            id="activity-gauge-example"
+            data={${JSON.stringify(activityGaugeData.statusBadgeData)}}
+        />} 
+/>`}
             />
         </div>
     );
