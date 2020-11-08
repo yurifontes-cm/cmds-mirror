@@ -1,3 +1,6 @@
+#### 5.1.2 (9 Nov 2020)
+* Fix: Add more specific CSS so that `lozenge` appearance and `topSpacing="none"` work correctly.
+
 #### 5.1.1 (9 Nov 2020)
 * Fix: Adjust bottom border and spacing of `lozenge` appearance.
 
