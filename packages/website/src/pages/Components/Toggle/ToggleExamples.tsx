@@ -28,20 +28,6 @@ const controls = [
 ];
 
 const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'isDisabled',
-        value: false,
-        override: {
-            isDisabled: null,
-        },
-    },
-    {
-        prop: 'hideLabel',
-        value: false,
-        override: {
-            hideLabel: null,
-        },
-    },
 ];
 
 const mappedOptions: {[key: string]: (state: any) => void} = {};
@@ -131,7 +117,10 @@ const ToggleExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tid="example-toggle"
+                overrideOutput={`<Toggle${exampleState.hideLabel ? `
+    hideLabel={true}` : ''}${exampleState.isDisabled ? `
+    disabled={true}` : ''}
+    id="example-toggle"
     name="email-notifications"
     label="Email notifications for updates"
     onChange={(event) => {
@@ -142,7 +131,7 @@ const ToggleExamples = () => {
         // when using this with a fetch call and event.preventDefault();
         // there is an example of this in the Journeys 'on' switch
     }}
-    `}
+     />`}
             />
         </div>
     );
