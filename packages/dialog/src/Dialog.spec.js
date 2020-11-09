@@ -54,6 +54,50 @@ describe('Dialog', () => {
 
     });
 
+    it('should have scrollable content by default', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    hasDividers={true}
+                    isFullScreenHeight={true}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog--is-overflow-disabled')).toBeFalsy();
+
+    });
+
+    it('should apply correct class for removing scrollable content', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    isContentScrollable={false}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                    headingSlot={
+                        <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                            <div>
+                                <h1 style={{fontSize: '18px'}}>Remove email addresses</h1>
+                            </div>
+                            <div style={{color: '#8e9aad'}}>
+                                Step 1 of 2
+                            </div>
+                        </div>
+                    }
+                    width="666px"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog--is-overflow-disabled')).toBeTruthy();
+
+    });
+
     it('should display headingSlot', () => {
         const {container} = render(
             <div>

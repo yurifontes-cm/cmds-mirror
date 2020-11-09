@@ -7,6 +7,7 @@ import {Input} from '@cmds/input';
 import {Choice} from '@cmds/choice';
 import {Textarea} from '@cmds/textarea';
 import {Codeblock} from '@cmds/codeblock';
+import {Typeahead} from '@cmds/typeahead';
 import {designedExamples} from './DesignedExamples';
 import {fullHeightExamples} from './FullHeightExamples';
 import {focusLockExamples} from './FocusLockExamples';
@@ -392,7 +393,7 @@ const RecipientsCalc = () => {
                     <div style={{height: '1000px'}}>
                         Gonna make a scrollbar
                     </div>
-                    
+
                     <Spacing bottom="small" left="medium" right="medium" top="medium">
                         <div className="c-recipient-calculation-total-wrapper">
                             <Spacing bottom="small" top="small">
@@ -410,6 +411,123 @@ const RecipientsCalc = () => {
                 </div>
             }></Dialog> : null}</div>
     )
+}
+
+const ContentScrollableFalse = () => {
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    return (
+        <React.Fragment>
+            <Spacing below="large">
+                <Banner id="content-scrollable-false-banner">
+                    <p>Configuration:</p>
+                    <ul className="c-list">
+                        <li><code>isContentScrollable={`{false}`}</code></li>
+                        <li><code>hasCloseButton={`{false}`}</code></li>
+                        <li><code>width="666px"</code></li>
+                        <li>contains <code>headingSlot</code>, <code>contentSlot</code>, <code>footerSlot</code></li>
+                    </ul>
+                </Banner>
+            </Spacing>
+            <Button appearance="secondary" id="content-scrollable-false-dialog" onClick={() => setDialogActive(true)}>Open and interact with typeahead</Button>
+            {isDialogActive && (
+                <Dialog
+                    id="content-scrollable-false-dialog"
+                    hasCloseButton={false}
+                    isContentScrollable={false}
+                    ariaLabel="Remove email addresses"
+                    headingSlot={
+                        <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                            <div>
+                                <h1 style={{fontSize: '18px'}}>Remove email addresses</h1>
+                            </div>
+                            <div style={{color: '#8e9aad'}}>
+                                Step 1 of 2
+                            </div>
+                        </div>
+                    }
+                    contentSlot={
+                        <Spacing inside="medium">
+                            <Spacing between="base">
+                                <p>You are about to remove <strong>50 email addresses</strong>.</p>
+                                <p>First of all, are you out of your mind? 😰</p>
+                                <p>These email addresses can now be imported or subscribed to any of your regular lists. We recommend that you do not remove bounced emails.</p>
+                                <Typeahead
+                                    label="Long"
+                                    id="long"
+                                    onChange={(selected) => {
+                                        console.log('you selected', selected);
+                                    }}
+                                    options={[
+                                        {value: '1', label: 'Across The Universe'},
+                                        {value: '2', label: 'The Continuing Story of Bungalow Bill'},
+                                        {value: '3', label: 'Sexy Sadie'},
+                                        {value: '4', label: 'Please Please Me'},
+                                        {value: '5', label: 'I Saw Her Standing There'},
+                                        {value: '6', label: 'Yesterday'},
+                                        {value: '7', label: 'You’ve Got To Hide Your Love Away'},
+                                        {value: '8', label: 'Eleanor Rigby'},
+                                        {value: '9', label: 'While My Guitar Gently Weeps'},
+                                        {value: '10', label: 'I Am The Walrus'},
+                                        {value: '11', label: 'Glass Onion'},
+                                        {value: '12', label: 'Yellow Submarine'},
+                                        {value: '13', label: 'Dig A Pony'},
+                                        {value: '14', label: 'Drive My Car'},
+                                        {value: '15', label: 'Something'},
+                                        {value: '16', label: 'When I’m Sixty-Four'},
+                                        {value: '17', label: 'Lucy In The Sky With Diamonds'},
+                                        {value: '18', label: 'Her Majesty'},
+                                        {value: '19', label: 'Maxwell’s Silver Hammer'},
+                                        {value: '20', label: 'Revolution'},
+                                        {value: '21', label: 'Michelle'},
+                                        {value: '22', label: 'In My Life'},
+                                        {value: '23', label: 'Octopus’ Garden'},
+                                        {value: '24', label: 'Norwegian Wood'},
+                                        {value: '25', label: 'Ob-La-Di, Ob-La-Da'},
+                                        {value: '26', label: 'Penny Lane'},
+                                        {value: '27', label: 'Strawberry Fields Forever'},
+                                        {value: '28', label: 'Let It Be'},
+                                        {value: '29', label: 'The Long And Winding Road'},
+                                        {value: '30', label: 'The Fool On The Hill'},
+                                        {value: '31', label: 'Baby, You’re A Rich Man'},
+                                        {value: '32', label: 'Ticket To Ride'},
+                                        {value: '33', label: 'Fixing A Hole'},
+                                        {value: '34', label: 'Help!'},
+                                        {value: '35', label: 'Paperback Writer'},
+                                        {value: '36', label: 'A Hard Day’s Night'},
+                                        {value: '37', label: 'Twist and Shout'},
+                                        {value: '38', label: 'Do You Want To Know A Secret'},
+                                        {value: '39', label: 'Baby It’s You'},
+                                    ]}
+                                    placeholder="Select your favourite Beatles song"
+                                />
+                                <Choice label="Yes, remove these emails" id="remove" type="checkbox" />
+                            </Spacing>
+                        </Spacing>
+                    }
+                    footerSlot={
+                        <React.Fragment>
+                            <Spacing vertical="base" horizontal="medium">
+                                <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                    <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                                        <Spacing right="small">
+                                            <Button onClick={() => {setDialogActive(false)}}>Next</Button>
+                                        </Spacing>
+                                        <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                                    </div>
+                                    <div>
+                                        <a className="cmds-link--secondary" href="https://cmds.campmon.com/" target="_blank">Learn more</a>
+                                    </div>
+                                </div>
+                            </Spacing>
+                        </React.Fragment>
+                    }
+                    width="666px"
+                    onClose={() => setDialogActive(false)}
+                />
+            )}
+        </React.Fragment>
+    );
 }
 
 const variants = [
@@ -433,11 +551,15 @@ const variants = [
         category: 'Page scrollable',
         component: ScrollBodyContent,
     },
-
     {
         name: 'Default',
-        category: 'Scrollbar',
+        category: 'Scrollbars',
         component: RecipientsCalc,
+    },
+    {
+        name: 'isContentScrollable false',
+        category: 'Scrollbars',
+        component: ContentScrollableFalse,
     },
 ];
 

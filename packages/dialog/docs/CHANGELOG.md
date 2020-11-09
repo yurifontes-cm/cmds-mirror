@@ -1,3 +1,6 @@
+#### 2.2.0 (10 Nov 2020)
+* Add: `isContentScrollable` to allow the ability to stop overflowing items from increasing dialog contents, which usually results in scrolling.
+
 #### 2.1.1 (15 Sep 2020)
 * Remove: the in-built exclusion for inputs while we investigate why it wasn't working as expected.
 
