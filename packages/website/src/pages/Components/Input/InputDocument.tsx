@@ -18,8 +18,8 @@ const InputDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p className="cmds-docs-styled-links">
-                            An input is designed as a single line of editable text. For a multi-line input, use <a href="/#/components/textarea">Textarea</a>
-                            instead.
+                            An input is designed as a single line of editable text.
+                            For a multi-line input, use <a href="/#/components/textarea">Textarea</a> instead.
                         </p>
                         <p className="cmds-docs-styled-links">
                             An Input can have an icon inside of it. This icon can be an icon <a href="/#/components/button">Button</a>. If required, an
