@@ -20,14 +20,23 @@ const controls = [
             {
                 name: 'Javascript (default)',
                 id: 'js',
+                enableRule: (event: any, exampleState: any) => {
+                    return {hasSuffixText: false};
+                },
             },
             {
                 name: 'HTML',
                 id: 'html',
+                enableRule: (event: any, exampleState: any) => {
+                    return {hasSuffixText: false};
+                },
             },
             {
                 name: 'CSS',
                 id: 'css',
+                enableRule: (event: any, exampleState: any) => {
+                    return {hasSuffixText: false};
+                },
             },
             {
                 name: 'None',
@@ -44,8 +53,12 @@ const controls = [
             {
                 name: 'Appended text',
                 id: 'hasSuffixText',
-                disableRule: (exampleState: any) => {
-                    return exampleState.language !== 'none';
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        language: 'none',
+                        isSingleLine: false,
+                        isScrollable: false
+                    };
                 },
             },
             {
@@ -55,15 +68,19 @@ const controls = [
             {
                 name: 'Single line',
                 id: 'isSingleLine',
-                disableRule: (exampleState: any) => {
-                    return exampleState.hasSuffixText === true;
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasSuffixText: false
+                    };
                 },
             },
             {
                 name: 'Horizontal scroll',
                 id: 'isScrollable',
-                disableRule: (exampleState: any) => {
-                    return exampleState.hasSuffixText === true;
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasSuffixText: false
+                    };
                 },
             },
         ],
@@ -73,36 +90,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'isSingleLine',
-        value: true,
-        override: {
-            type: 'single-line',
-        },
-    },
-    {
-        prop: 'hasSuffixText',
-        value: true,
-        override: {
-            suffixText: `.ripcurl.com.au`,
-        },
-    },
-    {
-        prop: 'isScrollable',
-        value: false,
-        override: {
-            isScrollable: null,
-        },
-    },
-    {
-        prop: 'isButtonVisible',
-        value: false,
-        override: {
-            isButtonVisible: null,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -269,6 +257,15 @@ const CodeblockExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 customChildProps={`{Your code here}`}
+                overrideOutput={`<Codeblock
+    language="${exampleState.language}" ${exampleState.isButtonVisible === true ? `
+    isButtonVisible={true}` : ''} ${exampleState.isScrollable === true ? `
+    isScrollable={true}` : ''} ${exampleState.isSingleLine === true ? `
+    type="single-line"` : ''} ${exampleState.hasSuffixText === true ? `
+    suffixText=".ripcurl.com.au"` : ''}
+>
+    {Your code here}
+</Codeblock>`}
             />
         </div>
     );
