@@ -207,19 +207,17 @@ const StatisticExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`id="example-statistic" ${variantProps[exampleState.variants].value !== undefined
-                        ? `\n\tvalue={${variantProps[exampleState.variants].value}}`
-                        : ''
-                } ${variantProps[exampleState.variants].isEmpty ? `\n\tisEmpty={true}` : ''} ${
-                    variantProps[exampleState.variants].isValuePercentage === false
-                        ? `\n\tisValuePercentage={false}`
-                        : ''
-                } ${exampleState.connectRight === 'status-badge' ? `\n\tconnectRight={
+                overrideOutput={`<Statistic>
+    id="example-statistic" ${variantProps[exampleState.variants].value !== undefined ? `
+    value={${variantProps[exampleState.variants].value}}` : ''} ${variantProps[exampleState.variants].isEmpty ? `
+    isEmpty={true}` : ''} ${variantProps[exampleState.variants].isValuePercentage === false ? `
+    isValuePercentage={false}` : ''}${exampleState.connectRight === 'status-badge' ? `
+    connectRight={
         <StatusBadge
             id="example-statistic-status-badge"
             data={{value: 12, status: 'positive', result: 'growth'}}
         />
-    }` : ''} ${exampleState.hasSuppText === true ? `
+    }` : ''}${exampleState.hasSuppText === true ? `
     supplementaryText="489 emails"` : ''} ${exampleState.hasTooltip === true ? `
     label={
         <Tooltip
@@ -231,7 +229,8 @@ const StatisticExamples = () => {
             position="top-center"
         />
     }` : `
-    label="${variantProps[exampleState.variants].label}"`}`}
+    label="${variantProps[exampleState.variants].label}"`}
+/>`}
             />
         </div>
     );
