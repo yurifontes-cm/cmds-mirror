@@ -192,7 +192,7 @@ const SkeletonLoaderExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`<SkeletonLoader>
-${compositionContent[exampleState.composition].children}
+    ${compositionContent[exampleState.composition].children}
 </SkeletonLoader>`}
             />
         </div>
