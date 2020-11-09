@@ -64,7 +64,7 @@ const Browse = () => {
 
     const filteredComponents = browseComponentsData.filter((componentItem) => {
         // exclude card layout for now
-        return componentItem.label !== 'CardLayout';
+        return !['CardLayout', 'Modal'].includes(componentItem.label);
     });
 
     const createContainsString = (arr: Array<any>) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
