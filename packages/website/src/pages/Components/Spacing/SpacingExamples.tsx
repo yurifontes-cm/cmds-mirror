@@ -312,7 +312,16 @@ const SpacingExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                customChildProps={`<Spacing between="${exampleState.between ? exampleState.between : ''}">
+                overrideOutput={`<Spacing${exampleState.inside ? `
+    inside="${exampleState.inside}"` : ''}${exampleState.below ? `
+    below="${exampleState.below}"` : ''}${exampleState.left ? `
+    left="${exampleState.left}"` : ''}${exampleState.vertical ? `
+    vertical="${exampleState.vertical}"` : ''}${exampleState.horizontal ? `
+    horizontal="${exampleState.horizontal}"` : ''}${exampleState.right ? `
+    right="${exampleState.right}"` : ''}${exampleState.top ? `
+    top="${exampleState.top}"` : ''}${exampleState.bottom ? `
+    bottom="${exampleState.bottom}"` : ''}>
+    <Spacing between="${exampleState.between ? exampleState.between : ''}">
         <h2 className="cmds-font-size--x-large">Spacing component</h2>
         <div>
             Spacing is used to wrap content and apply spacing inside or outside of that
@@ -327,7 +336,8 @@ const SpacingExamples = () => {
             In this component preview, if you have visual guides on, the boundaries of the
             Spacing component are indicated with borders and lightly coloured areas.
         </div>
-    </Spacing>`}
+    </Spacing>
+</Spacing>`}
             />
         </div>
     );
