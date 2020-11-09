@@ -40,27 +40,6 @@ const controls = [
 ];
 
 const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'appearance',
-        value: 'light',
-        override: {
-            children: 'Developer',
-        },
-    },
-    {
-        prop: 'appearance',
-        value: 'dark',
-        override: {
-            children: 'New tier',
-        },
-    },
-    {
-        prop: 'isUppercase',
-        value: true,
-        override: {
-            isUppercase: null,
-        },
-    },
 ];
 
 const mappedOptions: {[key: string]: (state: any) => void} = {};
@@ -158,6 +137,11 @@ const LozengeExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
+                overrideOutput={`<Lozenge
+    appearance="${exampleState.appearance}"${exampleState.isUppercase ? `
+    isUppercase={${exampleState.isUppercase}}` : ''}>
+    ${lozengeText(exampleState.appearance)}
+</Lozenge>`}
             />
         </div>
     );
