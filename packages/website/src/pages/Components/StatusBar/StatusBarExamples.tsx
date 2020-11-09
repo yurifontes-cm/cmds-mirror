@@ -102,7 +102,9 @@ const StatusBarExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`${exampleState.level ? `level={${exampleState.level}}` : ''}`}
+                overrideOutput={`<StatusBar 
+    ${exampleState.level ? `level={${exampleState.level}}` : ''} 
+/>`}
             />
         </div>
     );
