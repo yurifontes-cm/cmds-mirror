@@ -186,12 +186,14 @@ const StatusBadgeExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`id="status-badge-example"
+                overrideOutput={`<StatusBadge
+    id="status-badge-example"
     data={{${exampleState.status !== 'empty' ? `
         value: ${badgeValueProps[exampleState.badgeValue]},` : ''}
         status: '${exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status}',
         result: '${exampleState.result}',
-    }}`}
+    }}
+/>`}
             />
         </div>
     );
