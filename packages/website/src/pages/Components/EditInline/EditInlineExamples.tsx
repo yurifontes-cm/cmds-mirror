@@ -116,12 +116,14 @@ const EditInlineExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`
+                overrideOutput={`<EditInline${exampleState.isInvalid ? `
+    isInvalid={${exampleState.isInvalid}}` : ''} 
     editButtonText="Rename"
     id="default"
     label="Name your campaign"
     onChange={() => {console.log('value changed!')}}
-    value="${inputState}"`}
+    value="${inputState}" 
+/>`}
             />
         </div>
     );
