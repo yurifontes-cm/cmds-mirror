@@ -9,7 +9,7 @@ const Navigation = () => {
 
     const componentNavigation = navigationData
         .filter((el) => {
-            return el.name !== 'CardLayout';
+            return !['CardLayout', 'Modal'].includes(el.name);
         })
         .map((x, index) => {
             return {
