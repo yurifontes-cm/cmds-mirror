@@ -73,73 +73,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'isInvalid',
-        value: true,
-        override: {
-            isInvalid: true,
-            errorMessage: `Sorry, you need a better description`,
-        },
-    },
-    {
-        prop: 'isInvalid',
-        value: false,
-        override: {
-            isInvalid: null,
-        },
-    },
-    {
-        prop: 'height',
-        value: 'default',
-        override: {
-            height: null,
-        },
-    },
-    {
-        prop: 'hasPlaceholder',
-        value: true,
-        override: {
-            placeholder: `The Button! It’s easy to use`,
-        },
-    },
-    {
-        prop: 'hasDescription',
-        value: true,
-        override: {
-            description: `This can give us ideas on how to improve`,
-        },
-    },
-    {
-        prop: 'isCounterVisible',
-        value: true,
-        override: {
-            isCounterVisible: true,
-            maxLength: 500,
-        },
-    },
-    {
-        prop: 'isCounterVisible',
-        value: false,
-        override: {
-            isCounterVisible: null,
-        },
-    },
-    {
-        prop: 'hasLabel',
-        value: false,
-        override: {
-            hideLabel: true,
-        },
-    },
-    {
-        prop: 'disabled',
-        value: false,
-        override: {
-            disabled: null,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -241,19 +175,29 @@ const TextareaExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['hasDescription', 'hasLabel', 'hasPlaceholder']}
                 name="Textarea"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`
-    label="Favourite CMDS component and why"
+                overrideOutput={`<Textarea
+    id="favorite-cmds-component"
+    label="Favourite CMDS component and why" ${!exampleState.hasLabel ? `
+    hideLabel={true}` : ''} ${exampleState.height !== 'default' ? `
+    height="${exampleState.height}"` : ''} ${exampleState.disabled ? `
+    disabled={true}` : ''} ${exampleState.required ? `
+    required={true}` : ''} ${exampleState.isCounterVisible ? `
+    maxLength={500}
+    isCounterVisible={true}` : ''} ${exampleState.isInvalid ? `
+    errorMessage="Sorry, you need a better description"
+    isInvalid={true}` : ''} ${exampleState.hasPlaceholder ? `
+    placeholder="The Button! It’s easy to use"` : ''} ${exampleState.hasDescription ? `
+    description="This can give us ideas on how to improve"` : ''}
     value={"${textValue}"}
     onChange={(event) => {
         console.log('event' , event.currentTarget.value);
     }}
-`}
+/>`}
             />
         </div>
     );
