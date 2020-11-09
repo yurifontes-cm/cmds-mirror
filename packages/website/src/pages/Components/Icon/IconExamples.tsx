@@ -287,6 +287,8 @@ const IconExamples = () => {
         ResetIcon,
         RemoveIcon,
         StepsIcon,
+        UserCheckIcon,
+        UserCrossIcon,
     };
 
     const Tag = IconByType[exampleState.icon];
@@ -319,6 +321,7 @@ const IconExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
+                overrideOutput={`<${exampleState.icon} size="${exampleState.size}" />`}
             />
         </div>
     );
