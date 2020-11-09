@@ -30,7 +30,7 @@ const controls = [
                 id: 'hasActions',
             },
             {
-                name: 'Favourite',
+                name: 'Favorite',
                 id: 'isFavoriteEnabled',
             },
             {
@@ -83,72 +83,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'hasSubtitle',
-        value: true,
-        override: {
-            subtitle: `27 Feb 2020`,
-        },
-    },
-    {
-        prop: 'isLoading',
-        value: true,
-        override: {
-            isLoading: true,
-        },
-    },
-    {
-        prop: 'isFavoriteEnabled',
-        value: true,
-        override: {
-            isFavoriteEnabled: true,
-        },
-    },
-    {
-        prop: 'isLoading',
-        value: false,
-        override: {
-            isLoading: null,
-        },
-    },
-    {
-        prop: 'isFavoriteEnabled',
-        value: false,
-        override: {
-            isFavoriteEnabled: null,
-        },
-    },
-    {
-        prop: 'isSelectable',
-        value: false,
-        override: {
-            isSelectable: null,
-        },
-    },
-    {
-        prop: 'thumbnail',
-        value: 'url',
-        override: {
-            thumbnail: null,
-            thumbnailUrl: `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1}`,
-        },
-    },
-    {
-        prop: 'thumbnail',
-        value: 'slot',
-        override: {
-            thumbnail: null,
-        },
-    },
-    {
-        prop: 'thumbnail',
-        value: 'none',
-        override: {
-            thumbnail: null,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -158,7 +93,6 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const CardExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         thumbnail: 'url',
-        // hasThumbnail: true,
         isSelectable: true,
         hasActions: true,
         hasSubtitle: true,
@@ -216,7 +150,7 @@ const CardExamples = () => {
             id: 'duplicate',
             name: 'Duplicate',
             onClick: () => {
-                console.log('you clicked duplicate: ', '1');
+                console.log('you clicked duplicate:', '1');
             },
         },
         {
@@ -320,10 +254,14 @@ const CardExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`
+                overrideOutput={`<Card
     id="example-card-1"
-    label="Juice"
-    href="https://cmds.campmon.com/" ${exampleState.thumbnail === 'slot'
+    label="Juice" ${exampleState.hasSubtitle === true ? `
+    subtitle="27 Feb 2020"` : ''}
+    href="https://cmds.campmon.com/" ${exampleState.isSelectable === true ? `
+    isSelectable={true}` : ''} ${exampleState.isLoading === true ? `
+    isLoading={true}` : ''} ${exampleState.isFavoriteEnabled === true ? `
+    isFavoriteEnabled={true}` : ''} ${exampleState.thumbnail === 'slot'
     ? `
     thumbnailSlot={
         <img
@@ -332,7 +270,8 @@ const CardExamples = () => {
             srcset="lizzo.jpg,
                     lizzo-2x.jpg 2x"
         />
-    }` : ''} ${exampleState.hasCustomActions
+    }` : ''} ${exampleState.thumbnail === 'url' ? `
+    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1"` : ''} ${exampleState.hasCustomActions
     ? `
     customActionSlot={
         <button onClick={() => {console.log('you clicked copy')}}>
@@ -365,7 +304,7 @@ const CardExamples = () => {
         },
     ]}` : ''} ${exampleState.isMenuPositionChanged ? `
     defaultMenuPosition="top-right"` : ''}
-                `}
+/>`}
             />
         </div>
     );
