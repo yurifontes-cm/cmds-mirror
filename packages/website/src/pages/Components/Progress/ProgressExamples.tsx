@@ -155,17 +155,22 @@ const ProgressExamples = () => {
             </div>
             <ExampleCode
                 hiddenProps={['hasDescriptionSlot']}
-                customChildProps={
-                    exampleState.hasDescriptionSlot && `You have completed {completedActions} of {totalActions} actions`
-                }
                 name="Progress"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\tpercent={completedActions / totalActions * 100}
-    stepMax={totalActions}
-    stepNow={currentAction}`}
+                overrideOutput={`
+const completedActions = 3;
+const totalActions = 6;
+
+return (
+<Progress${exampleState.percentSlot ? `
+    percentSlot="3/6"` : ``}
+    percent={50} // display of the bar${exampleState.hasDescriptionSlot ? `
+    ${exampleState.hasDescriptionSlot ? `descriptionSlot="You have completed {completedActions} of {totalActions} actions"` : ``}` : ''}${exampleState.hasActionSlot ? `
+    actionSlot={<Button appearance="link-secondary">Cancel</Button>}` : ``}
+/>);`}
             />
         </div>
     );
