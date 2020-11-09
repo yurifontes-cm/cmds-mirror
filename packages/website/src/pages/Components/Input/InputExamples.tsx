@@ -88,99 +88,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'hasLabel',
-        value: true,
-        override: {
-            hasLabel: null,
-            label: `Full name`,
-        },
-    },
-    {
-        prop: 'hasLabel',
-        value: false,
-        override: {
-            hasLabel: null,
-            label: `Full name`,
-            hideLabel: true,
-        },
-    },
-    {
-        prop: 'isInvalid',
-        value: true,
-        override: {
-            isInvalid: true,
-            errorMessage: `Please fill in this field`,
-        },
-    },
-    {
-        prop: 'isInvalid',
-        value: false,
-        override: {
-            isInvalid: null,
-        },
-    },
-    {
-        prop: 'required',
-        value: false,
-        override: {
-            required: null,
-        },
-    },
-    {
-        prop: 'hasPlaceholder',
-        value: true,
-        override: {
-            hasPlaceholder: null,
-            placeholderText: `Philip J. Fry`,
-        },
-    },
-    {
-        prop: 'hasPlaceholder',
-        value: false,
-        override: {
-            hasPlaceholder: null,
-        },
-    },
-    {
-        prop: 'hasDescription',
-        value: true,
-        override: {
-            hasDescription: null,
-            description: `Supplying all given names is optional`,
-        },
-    },
-    {
-        prop: 'hasDescription',
-        value: false,
-        override: {
-            hasDescription: null,
-        },
-    },
-    {
-        prop: 'isCounterVisible',
-        value: true,
-        override: {
-            isCounterVisible: true,
-            maxLength: 80,
-        },
-    },
-    {
-        prop: 'isCounterVisible',
-        value: false,
-        override: {
-            isCounterVisible: null,
-        },
-    },
-    {
-        prop: 'disabled',
-        value: false,
-        override: {
-            disabled: null,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -307,22 +215,28 @@ const InputExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`
+                overrideOutput={`<Input
     id="full-name"
+    label="Full name" ${!exampleState.hasLabel ? `
+    hideLabel={true}` : ''} ${exampleState.disabled ? `
+    disabled={true}` : ''} ${exampleState.required ? `
+    required={true}` : ''} ${exampleState.isCounterVisible ? `
+    maxLength={80}
+    isCounterVisible={true}` : ''} ${exampleState.isInvalid ? `
+    errorMessage="Please fill in this field"
+    isInvalid={true}` : ''} ${exampleState.hasPlaceholder ? `
+    placeholderText="Philip J. Fry"` : ''} ${exampleState.hasDescription ? `
+    description="Supplying all given names is optional"` : ''}
     onChange={(event) => {
         console.log('event:' , event.currentTarget.value);
     }}
     onBlur={(event) => {
         // can also handle blur events and anything an input can use
         console.log('event:' , event.currentTarget.value);
-    }}
-                ${exampleState.iconSlotLeft ? `
-    iconSlotLeft={<SearchIcon size="16" />}` : ''} ${
-                    exampleState.iconSlotRight ? `
-    iconSlotRight={<CloseIcon size="16" />}` : ''
-                } ${
-                    exampleState.connectRight === 'select'
-                        ? `\n\tconnectRight={
+    }} ${exampleState.iconSlotLeft ? `
+    iconSlotLeft={<SearchIcon size="16" />}` : ''} ${exampleState.iconSlotRight ? `
+    iconSlotRight={<CloseIcon size="16" />}` : ''} ${exampleState.connectRight === 'select'? `
+    connectRight={
         <Select
             defaultValue=""
             label="Suffix"
@@ -340,14 +254,9 @@ const InputExamples = () => {
             <option>Ph.D.</option>
             <option>D.Phil.</option>
         </Select>
-    }`
-                        : ''
-                } ${
-                    exampleState.connectRight === 'button'
-                        ? `\n\tconnectRight={<Button id="example-input-connect-right">Submit</Button>}`
-                        : ''
-                }
-                `}
+    }` : ''} ${exampleState.connectRight === 'button' ? `
+    connectRight={<Button id="example-input-connect-right">Submit</Button>}`: ''}
+/>`}
             />
         </div>
     );
