@@ -97,43 +97,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'hasCloseButton',
-        value: true,
-        override: {
-            hasCloseButton: null,
-        },
-    },
-    {
-        prop: 'hasDividers',
-        value: false,
-        override: {
-            hasDividers: null,
-        },
-    },
-    {
-        prop: 'isDismissibleOutside',
-        value: false,
-        override: {
-            isDismissibleOutside: null,
-        },
-    },
-    {
-        prop: 'footer',
-        value: 'hasActions',
-        override: {
-            footer: null,
-        },
-    },
-    {
-        prop: 'footer',
-        value: 'hasFooterSlot',
-        override: {
-            footer: null,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -194,6 +158,120 @@ const DialogExamples = () => {
     }, [exampleState]);
 
     const [isDialogActive, setDialogActive] = useState(false);
+
+    const dialogFormOverrideOutput = `<form>
+    <Dialog ${exampleState.appearance === 'takeover' ? `
+        appearance="takeover"` : ''} ${exampleState.hasDividers ? `
+        hasDividers={true}` : ''} ${!exampleState.hasCloseButton ? `
+        hasCloseButton={false}` : ''} ${exampleState.isDismissibleOutside ? `
+        isDismissibleOutside={true}` : ''} ${exampleState.isFullScreenHeight ? `
+        isFullScreenHeight={true}` : ''}
+        onClose={() => setDialogActive(false)} // use a hook
+        headingSlot={<h1 className="cmds-font-size--large">Are you sure you want to delete this list?</h1>}
+        contentSlot={
+            ${
+                exampleState.hasDividers
+                    ? `<Spacing inside="medium" between="medium">
+                <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
+                <Choice
+                    label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
+                    id="remove"
+                    name="example-dialog-delete"
+                    type="checkbox"
+                    onChange={() => {console.log('Choice clicked')}}
+                />
+            </Spacing>`
+                    : `<Spacing inside="medium">
+                The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
+            </Spacing>`
+            }
+        }
+        ${exampleState.footer === 'hasActions' ? `actionSlot={[
+            {
+                appearance: 'primary',
+                text: 'Delete list',
+                onClick: () => {
+                    setDialogActive(false);
+                },
+            },
+            {
+                appearance: 'link',
+                text: 'No, cancel',
+                onClick: () => {
+                    setDialogActive(false);
+                },
+            },
+        ]}` : ''}${exampleState.footer === 'hasFooterSlot' ? `footerSlot={
+            <Spacing vertical="base" horizontal="medium">
+                <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                    <div className="cmds-g-layout-grouping">
+                        <Button onClick={() => {setDialogActive(false)}}>Next</Button>
+                        <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                    </div>
+                    <div>
+                        Step 1 of 2
+                    </div>
+                </div>
+            </Spacing>
+        }` : ''}
+    />
+</form>`;
+
+    const dialogOverrideOutput = `<Dialog ${exampleState.appearance === 'takeover' ? `
+    appearance="takeover"` : ''} ${exampleState.hasDividers ? `
+    hasDividers={true}` : ''} ${!exampleState.hasCloseButton ? `
+    hasCloseButton={false}` : ''} ${exampleState.isDismissibleOutside ? `
+    isDismissibleOutside={true}` : ''} ${exampleState.isFullScreenHeight ? `
+    isFullScreenHeight={true}` : ''}
+    onClose={() => setDialogActive(false)} // use a hook
+    headingSlot={<h1 className="cmds-font-size--large">Are you sure you want to delete this list?</h1>}
+    contentSlot={
+        ${
+            exampleState.hasDividers
+                ? `<Spacing inside="medium" between="medium">
+            <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
+            <Choice
+                label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
+                id="remove"
+                name="example-dialog-delete"
+                type="checkbox"
+                onChange={() => {console.log('Choice clicked')}}
+            />
+        </Spacing>`
+                : `<Spacing inside="medium">
+            The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
+        </Spacing>`
+        }
+    }
+    ${exampleState.footer === 'hasActions' ? `actionSlot={[
+        {
+            appearance: 'primary',
+            text: 'Delete list',
+            onClick: () => {
+                setDialogActive(false);
+            },
+        },
+        {
+            appearance: 'link',
+            text: 'No, cancel',
+            onClick: () => {
+                setDialogActive(false);
+            },
+        },
+    ]}` : ''}${exampleState.footer === 'hasFooterSlot' ? `footerSlot={
+        <Spacing vertical="base" horizontal="medium">
+            <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                <div className="cmds-g-layout-grouping">
+                    <Button onClick={() => {setDialogActive(false)}}>Next</Button>
+                    <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                </div>
+                <div>
+                    Step 1 of 2
+                </div>
+            </div>
+        </Spacing>
+    }` : ''}
+/>`;
 
     return (
         <div>
@@ -320,77 +398,9 @@ const DialogExamples = () => {
                 name="Dialog"
                 exampleState={exampleState}
                 controls={controls}
-                wrappingCodePrefix={
-                    exampleState.isFormSubmit
-                        ? `<form>
-  `
-                        : undefined
-                }
-                wrappingCodeSuffix={
-                    exampleState.isFormSubmit
-                        ? `
-</form>`
-                        : undefined
-                }
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`
-    onClose={() => setDialogActive(false)} // use a hook
-    headingSlot={<h1 className="cmds-font-size--large">Are you sure you want to delete this list?</h1>}
-    contentSlot={
-        ${
-            exampleState.hasDividers
-                ? `<Spacing inside="medium" between="medium">
-            <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
-            <Choice
-                label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
-                id="remove"
-                name="example-dialog-delete"
-                type="checkbox"
-                onChange={() => {console.log('Choice clicked')}}
-            />
-        </Spacing>`
-                : `<Spacing inside="medium">
-            The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
-        </Spacing>`
-        }
-    }
-    ${
-        exampleState.footer === 'hasActions'
-            ? `actionSlot={[
-        {
-            appearance: 'primary',
-            text: 'Delete list',
-            onClick: () => {
-                setDialogActive(false);
-            },
-        },
-        {
-            appearance: 'link',
-            text: 'No, cancel',
-            onClick: () => {
-                setDialogActive(false);
-            },
-        },
-    ]}`
-            : ''
-    }${
-                    exampleState.footer === 'hasFooterSlot'
-                        ? `footerSlot={
-        <Spacing vertical="base" horizontal="medium">
-            <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                <div className="cmds-g-layout-grouping">
-                    <Button onClick={() => {setDialogActive(false)}}>Next</Button>
-                    <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
-                </div>
-                <div>
-                    Step 1 of 2
-                </div>
-            </div>
-        </Spacing>
-    }`
-                        : ''
-                }`}
+                overrideOutput={`${exampleState.isFormSubmit ? dialogFormOverrideOutput : dialogOverrideOutput}`}
             />
         </div>
     );
