@@ -165,7 +165,7 @@ const completedActions = 3;
 const totalActions = 6;
 
 return (
-<Progress${exampleState.percentSlot ? `
+<Progress${exampleState.hasPercentSlot ? `
     percentSlot="3/6"` : ``}
     percent={50} // display of the bar${exampleState.hasDescriptionSlot ? `
     ${exampleState.hasDescriptionSlot ? `descriptionSlot="You have completed {completedActions} of {totalActions} actions"` : ``}` : ''}${exampleState.hasActionSlot ? `
