@@ -154,6 +154,16 @@
 }
 
 /**
+ * Dialog with scrollable content turned off (`isContentScrollable={false}`).
+ */
+
+.cmds-dialog.cmds-dialog--is-overflow-disabled {
+    .cmds-dialog__inner-wrapper {
+        overflow-y: initial;
+    }
+}
+
+/**
  * Modal keyframe animations.
  */
 

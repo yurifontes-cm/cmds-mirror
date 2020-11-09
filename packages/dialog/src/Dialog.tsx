@@ -22,6 +22,7 @@ interface DialogProps {
     hasDividers?: boolean;
     headingSlot?: React.ReactNode | React.ReactNode[];
     id: string;
+    isContentScrollable?: boolean;
     isDismissibleOutside?: boolean;
     isFullScreenHeight?: boolean;
     isFocusLockDisabled?: boolean;
@@ -75,6 +76,10 @@ class Dialog extends PureComponent<DialogProps> {
          */
         id: PropTypes.string.isRequired,
         /**
+         * Signals if the scrolling of the Dialog content is on or off. Can be turned off when popup items such as the [Typeahead](/#/components/typeahead) increase the contents of the Dialog.
+         */
+        isContentScrollable: PropTypes.bool,
+        /**
          * Allows the Dialog to be dismissed by clicking the area outside of it.
          */
         isDismissibleOutside: PropTypes.bool,
@@ -113,6 +118,7 @@ class Dialog extends PureComponent<DialogProps> {
         appearance: 'dialog',
         autoFocusLock: true,
         hasCloseButton: true,
+        isContentScrollable: true,
         onClose: () => {},
         onOpen: () => {},
     };
@@ -180,6 +186,7 @@ class Dialog extends PureComponent<DialogProps> {
             hasDividers,
             headingSlot,
             id,
+            isContentScrollable,
             isDismissibleOutside,
             isFullScreenHeight,
             onClose,
@@ -194,6 +201,7 @@ class Dialog extends PureComponent<DialogProps> {
             'cmds-dialog': true,
             'cmds-dialog--has-dividers': hasDividers,
             'cmds-dialog--full-screen-height': isFullScreenHeight,
+            'cmds-dialog--is-overflow-disabled': !isContentScrollable,
             [`cmds-dialog--appearance-${appearance}`]: true,
             [`qa-dialog-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
