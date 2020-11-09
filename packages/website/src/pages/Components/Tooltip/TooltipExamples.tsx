@@ -133,24 +133,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'alwaysVisible',
-        value: true,
-        override: {
-            alwaysVisible: null,
-            isActive: true,
-            cssControlled: false,
-        },
-    },
-    {
-        prop: 'type',
-        value: 'tooltip',
-        override: {
-            type: null,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -306,14 +289,14 @@ const TooltipExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`\n\t${
-                    !exampleState.isTooltipOnly && exampleState.trigger === 'inline'
-                        ? `tooltipTriggerSlot={<strong>${exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'}</strong>}`
-                        : ''
-                }${
-                    !exampleState.isTooltipOnly && exampleState.trigger === 'icon' ? `tooltipTriggerSlot={<InfoIcon size="16" />}` : ''
-                }
-    tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}`}
+    //             alwaysRenderProps={`\n\t${
+    //                 !exampleState.isTooltipOnly && exampleState.trigger === 'inline'
+    //                     ? `tooltipTriggerSlot={<strong>${exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'}</strong>}`
+    //                     : ''
+    //             }${
+    //                 !exampleState.isTooltipOnly && exampleState.trigger === 'icon' ? `tooltipTriggerSlot={<InfoIcon size="16" />}` : ''
+    //             }
+    // tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}`}
                 overrideOutput={`${exampleState.isTooltipOnly
 ? `// Use ReactClickOutside if you would like the tooltip popover to be dismissed when clicked outside
 // import {ReactClickOutside} from '@cm-utils/react-click-outside';
@@ -333,7 +316,8 @@ const tooltipPopoverClickOutside = () => {
                     id="tooltip-click-outside"
                     callback={onClose}
                 >
-                    <TooltipPopover
+                    <TooltipPopover ${exampleState.type === 'infotip' ? `
+                        type="infotip"` : ''}
                         id="example-tooltip-click-outside"
                         arrowPosition="top-center" // top-center is default; note that the value is based on the arrow position
                     >
@@ -343,7 +327,13 @@ const tooltipPopoverClickOutside = () => {
             }
         </div>
     );
-}` : ''}`}
+}` : `<Tooltip ${exampleState.position !== 'bottom-center' ? `
+    position="${exampleState.position}"` : ''} ${exampleState.type === 'infotip' ? `
+    type="infotip"` : ''} ${exampleState.trigger === 'inline' ? `
+    tooltipTriggerSlot={<strong>${exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'}</strong>}` : ''}${exampleState.trigger === 'icon' ? `
+    tooltipTriggerSlot={<InfoIcon size="16" />}` : ''}
+    tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}
+/>`}`}
             />
         </div>
     );
