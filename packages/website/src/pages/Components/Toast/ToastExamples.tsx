@@ -107,6 +107,19 @@ const conditionalProperties: ConditionalProperty[] = [
     },
 ];
 
+const appearanceContent = {
+    caution: {
+         children: `<p>No new subscribers will enter the journey.</p>
+    <p>Existing subscribers will continue to move through the journey steps but no emails will be sent.</p>`,
+    },
+    success: {
+        children: `<p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>`,
+    },
+    error: {
+        children: `<p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>`,
+    }
+}
+
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const ToastExamples = () => {
@@ -298,17 +311,8 @@ const ToastExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                alwaysRenderProps={`
-    id="toast-example" ${
-exampleState.hasHeading ? `
-    heading="${headingText(exampleState.appearance)}"` : ''
-}${exampleState.isDismissible ? `
-    onClose={() => {
-        console.log('close it!');
-    }}` : ''}
-`}
                 overrideOutput={
-                    exampleState.composition === 'multiple' && (
+                    exampleState.composition === 'multiple' ? (
 `<Toaster position="bottom-left"> ${exampleState.appearance === 'caution'
     ? `\n\t<Toast
         appearance="caution"
@@ -354,7 +358,19 @@ exampleState.hasHeading ? `
         <p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>
     </Toast>` : ''}
 </Toaster>`
-                    )
+                    ) : `<Toast
+    appearance="${exampleState.appearance}"
+    id="toast-example" ${
+exampleState.hasHeading ? `
+    heading="${headingText(exampleState.appearance)}"` : ''
+}${exampleState.isDismissible ? `
+    onClose={() => {
+        console.log('close it!');
+    }}` : ''}
+>
+    ${appearanceContent[exampleState.appearance].children}
+</Toast>
+`
                 }
             />
         </div>
