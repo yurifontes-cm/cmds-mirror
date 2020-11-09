@@ -41,37 +41,30 @@ const controls = [
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
 const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'composition',
-        value: 'single-item',
-        override: {
-            children: `<SkeletonLoaderItem />`,
-        },
+];
+
+const compositionContent = {
+    'single-item': {
+        children: `<SkeletonLoaderItem />`,
     },
-    {
-        prop: 'composition',
-        value: 'single-item-50',
-        override: {
-            children: `<SkeletonLoaderItem width="50%" />`,
-        },
-    },
-    {
-        prop: 'composition',
-        value: 'row-multiple',
-        override: {
-            children: `<SkeletonLoaderRow>
+    'single-item-50': {
+        children: `<SkeletonLoaderRow>
         <SkeletonLoaderItem width="25%" />
         <SkeletonLoaderItem width="25%" />
         <SkeletonLoaderItem width="25%" />
         <SkeletonLoaderItem width="25%" />
     </SkeletonLoaderRow>`,
-        },
     },
-    {
-        prop: 'composition',
-        value: 'full-composition',
-        override: {
-            children: `<SkeletonLoaderItem width="50%" />
+    'row-multiple': {
+        children: `<SkeletonLoaderRow>
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+    </SkeletonLoaderRow>`,
+    },
+    'full-composition': {
+        children: `<SkeletonLoaderItem width="50%" />
     <SkeletonLoaderItem width="20%" />
     <SkeletonLoaderRow>
         <SkeletonLoaderItem width="25%" />
@@ -86,8 +79,7 @@ const conditionalProperties: ConditionalProperty[] = [
         <SkeletonLoaderItem width="20%" />
     </SkeletonLoaderRow>`,
         },
-    },
-];
+}
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -199,6 +191,9 @@ const SkeletonLoaderExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
+                overrideOutput={`<SkeletonLoader>
+${compositionContent[exampleState.composition].children}
+</SkeletonLoader>`}
             />
         </div>
     );
