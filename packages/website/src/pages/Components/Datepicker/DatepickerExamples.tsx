@@ -159,9 +159,19 @@ const DatepickerExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                wrappingCodePrefix={``}
-                wrappingCodeSuffix={
-                    exampleState.isRanged
+                overrideOutput={`<Datepicker
+    isClearable={${exampleState.isClearable}}
+    isDateError={${exampleState.isDateError}}
+    onDateChange={(dateObj) => {
+        console.log('dateObj: ', dateObj);
+    }}${exampleState.label ? '' : `
+    hideLabel={${!exampleState.label}}`}
+    onClick={() => { console.log('do something')}}${exampleState.hasDisabledDates ? `
+    disableDates={{
+        past: {year: '2018', month: '11', day: '15'},
+        future: {year: '2018', month: '12', day: '10'},
+    }}`: ''}
+/>${exampleState.isRanged
                         ? `
 <Datepicker
     isDateError={false}
@@ -173,22 +183,9 @@ const DatepickerExamples = () => {
     onDateChange={(dateObj) => {
         console.log('dateObj: ', dateObj);
     }}
-/>`
-                        : ''
-                }
-                alwaysRenderProps={`
-    onDateChange={(dateObj) => {
-        console.log('dateObj: ', dateObj);
-    }}
-    onClick={() => { console.log('do something')}}
-    ${
-        exampleState.hasDisabledDates
-            ? `disableDates={{
-        past: {year: '2018', month: '11', day: '15'},
-        future: {year: '2018', month: '12', day: '10'},
-    }}`
-            : ''
-    }`}
+/>
+`: ''}
+`}
             />
         </div>
     );
