@@ -1,41 +1,53 @@
+#### 9.2.0 (10 Nov 2020)
+
+-   Fix: remove SVG element inside SVG element
+
 #### 9.1.0 (4 Nov 2020)
-* Add: Icon size `20` to cater for Campaigns.
-* Fix: make SVG properties camelCase to reduce noisy warnings.
+
+-   Add: Icon size `20` to cater for Campaigns.
+-   Fix: make SVG properties camelCase to reduce noisy warnings.
 
 #### 9.0.0 (22 Oct 2020)
-* Update: Visual appearance of `AddIcon`.
-* Update: Visual appearance of `CloseIcon`.
-* Update: Visual appearance of `ListIcon`.
-* Update: Visual appearance of `OverflowIcon`.
-* Update: Visual appearance of `SearchIcon`.
-* Update: Visual appearance of `ThumbnailIcon`.
+
+-   Update: Visual appearance of `AddIcon`.
+-   Update: Visual appearance of `CloseIcon`.
+-   Update: Visual appearance of `ListIcon`.
+-   Update: Visual appearance of `OverflowIcon`.
+-   Update: Visual appearance of `SearchIcon`.
+-   Update: Visual appearance of `ThumbnailIcon`.
 
 #### 8.6.0 (22 Oct 2020)
-* Add: New icon, `CalendarIcon`.
+
+-   Add: New icon, `CalendarIcon`.
 
 #### 8.5.0 (19 Oct 2020)
-* Add: New icon, `UserCheckIcon`.
-* Add: New icon, `UserCrossIcon`.
+
+-   Add: New icon, `UserCheckIcon`.
+-   Add: New icon, `UserCrossIcon`.
 
 #### 8.4.1 (24 Sep 2020)
-* Fix: SVG syntax to camelCase.
+
+-   Fix: SVG syntax to camelCase.
 
 #### 8.4.0 (18 Aug 2020)
-* Add: New icon, `ExternalLinkIcon`.
+
+-   Add: New icon, `ExternalLinkIcon`.
 
 #### 8.3.0 (12 Aug 2020)
-* Add: New icon, `BackIcon`. Will eventually replace left direction for `HorizontalArrowIcon`.
-* Add: New icon, `CloseDropdownIcon`.
-* Add: New icon, `OpenDropdownIcon`.
-* Add: New icon, `CopyIcon`.
-* Add: New icon, `DeleteIcon`.
-* Add: New icon, `EditIcon`.
-* Add: New icon, `HideIcon`.
-* Add: New icon, `PreviewIcon`.
-* Add: New icon, `TagIcon`.
+
+-   Add: New icon, `BackIcon`. Will eventually replace left direction for `HorizontalArrowIcon`.
+-   Add: New icon, `CloseDropdownIcon`.
+-   Add: New icon, `OpenDropdownIcon`.
+-   Add: New icon, `CopyIcon`.
+-   Add: New icon, `DeleteIcon`.
+-   Add: New icon, `EditIcon`.
+-   Add: New icon, `HideIcon`.
+-   Add: New icon, `PreviewIcon`.
+-   Add: New icon, `TagIcon`.
 
 #### 8.2.0 (8 Jul 2020)
-* Add: Css Custom properties.
+
+-   Add: Css Custom properties.
 
 #### 8.1.2 (07 Apr 2020)
 
