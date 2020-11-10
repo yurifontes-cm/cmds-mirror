@@ -9,21 +9,34 @@ interface Props extends BaseIconProps {
 class OverflowIcon extends PureComponent<Props, {}> {
     render() {
         return (
-            <Icon viewBox="0 0 24 24" {...this.props}>
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    fill="none"
+            <Icon color="none" viewBox="0 0 24 24" {...this.props}>
+                <circle
+                    cx="12"
+                    cy="12"
+                    r="1"
                     stroke="currentColor"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                >
-                    <circle cx="12" cy="12" r="1" />
-                    <circle cx="12" cy="5" r="1" />
-                    <circle cx="12" cy="19" r="1" />
-                </svg>
+                />
+                <circle
+                    cx="12"
+                    cy="5"
+                    r="1"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+                <circle
+                    cx="12"
+                    cy="19"
+                    r="1"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
             </Icon>
         );
     }

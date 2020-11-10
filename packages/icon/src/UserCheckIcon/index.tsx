@@ -10,10 +10,12 @@ interface Props extends BaseIconProps {
 class UserCheckIcon extends PureComponent<Props, {}> {
     render() {
         return (
-            <Icon viewBox="0 0 24 24" {...this.props}>
-                <svg fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M8.5 11a4 4 0 100-8 4 4 0 000 8zM17 11l2 2 4-4" />
-                </svg>
+            <Icon color="none" viewBox="0 0 24 24" {...this.props}>
+                <path
+                    d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M8.5 11a4 4 0 100-8 4 4 0 000 8zM17 11l2 2 4-4"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                />
             </Icon>
         );
     }
