@@ -37,7 +37,7 @@ class Icon extends PureComponent<IconProps> {
 
         return (
             <svg
-                aria-idden="true"
+                aria-hidden="true"
                 aria-label={label}
                 className={classNames('cmds-icon', {
                     [`cmds-icon--size-${size}`]: true,
