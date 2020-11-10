@@ -63,9 +63,7 @@ const controls = [
                 name: 'Placeholder',
                 id: 'hasPlaceholder',
                 disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.hasCustomPlaceholder === true
-                    );
+                    return exampleState.hasCustomPlaceholder === true;
                 },
             },
             {
@@ -90,76 +88,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-    {
-        prop: 'hasLabel',
-        value: true,
-        override: {
-            hasLabel: null,
-            label: `What beverage would you like to order?`,
-        },
-    },
-    {
-        prop: 'hasLabel',
-        value: false,
-        override: {
-            hasLabel: null,
-            label: `What beverage would you like to order?`,
-            hideLabel: true,
-        },
-    },
-    {
-        prop: 'isInvalid',
-        value: true,
-        override: {
-            isInvalid: true,
-            errorMessage: `Please select an option`,
-        },
-    },
-    {
-        prop: 'isInvalid',
-        value: false,
-        override: {
-            isInvalid: null,
-        },
-    },
-    {
-        prop: 'required',
-        value: false,
-        override: {
-            required: null,
-        },
-    },
-    {
-        prop: 'hasCustomPlaceholder',
-        value: true,
-        override: {
-            hasCustomPlaceholder: null,
-            placeholderText: `Choose a beverage`,
-        },
-    },
-    {
-        prop: 'hasCustomPlaceholder',
-        value: false,
-        override: {
-            hasCustomPlaceholder: null,
-        },
-    },
-    {
-        prop: 'hasPlaceholder',
-        value: true,
-        override: {
-            hasPlaceholder: null,
-        },
-    },
-    {
-        prop: 'disabled',
-        value: false,
-        override: {
-            disabled: null,
-        },
-    },
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -195,6 +124,7 @@ const SelectExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -229,7 +159,9 @@ const SelectExamples = () => {
                                 <Select
                                     id="example-input"
                                     label="What beverage would you like to order?"
-                                    placeholderText={exampleState.hasCustomPlaceholder ? 'Choose a beverage' : undefined}
+                                    placeholderText={
+                                        exampleState.hasCustomPlaceholder ? 'Choose a beverage' : undefined
+                                    }
                                     {...{
                                         connectRight: exampleState.connectRight === 'button' && (
                                             <Button id="select-connect-right">Order</Button>
@@ -279,6 +211,60 @@ const SelectExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
+                overrideOutput={`<Select 
+    id="example-select"${
+        exampleState.hasCustomPlaceholder
+            ? `
+    placeholderText="Choose a beverage"`
+            : ``
+    }${
+                    exampleState.disabled
+                        ? `
+    disabled={true}`
+                        : ``
+                }${
+                    exampleState.isInvalid
+                        ? `
+    isInvalid={true}
+    errorMessage="Please select an option"`
+                        : ``
+                }${
+                    !exampleState.hasLabel
+                        ? `
+    hideLabel={true}`
+                        : ``
+                }${
+                    exampleState.required
+                        ? `
+    required={true}`
+                        : ``
+                }${
+                    !exampleState.hasPlaceholder
+                        ? `
+    hasPlaceholder={false}`
+                        : ``
+                }${
+                    exampleState.connectRight === 'button'
+                        ? `
+    connectRight={<Button id="select-connect-right">Order</Button>}`
+                        : ''
+                }
+    onChange={(event) => {
+        setSelectedValue(event.currentTarget.value)}
+    }>
+    <option>Green tea</option>
+    <option>Filter coffee</option>
+    <option>Full cream milk</option>
+    <option>Chocolate milk</option>
+    <option>Berry fruit juice</option>
+    <option>Vegetable juice</option>
+    <option${exampleState.menu === 'pre-selected' ? ` selected={true}` : ''}>Vegan protein shake</option>
+    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coca Cola</option>
+    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coke No Sugar</option>
+    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Sprite</option>
+    <option>Tap water</option>
+    <option>Sparkling water</option>
+</Select>`}
                 alwaysRenderProps={`\n\tid="example-select"
     onChange={(event) => {setSelectedValue(event.currentTarget.value)}} // use a hook ${
         exampleState.connectRight === 'button'
