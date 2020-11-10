@@ -165,11 +165,21 @@ const controls = [
                 name: 'UserCrossIcon',
                 id: 'UserCrossIcon',
             },
-            // {
-            //     name: 'StepsIcon',
-            //     id: 'StepsIcon',
-            // },
-        ],
+        ]
+            .concat()
+            .sort((a: any, b: any) => {
+                const nameA = a.name.toLowerCase();
+                const nameB = b.name.toLowerCase();
+
+                if (nameA < nameB) {
+                    return -1;
+                }
+                if (nameA > nameB) {
+                    return 1;
+                }
+
+                return 0;
+            }),
     },
     {
         name: 'Size',
