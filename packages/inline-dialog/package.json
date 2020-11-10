@@ -37,7 +37,7 @@
     "@cmds/css-internal": "^5.5.0"
   },
   "devDependencies": {
-    "@cmds/calendar": "^0.4.9",
+    "@cmds/calendar": "^0.4.10",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {

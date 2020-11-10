@@ -1,4 +1,6 @@
-import React, {PureComponent} from 'react';
+
+import React, {PureComponent, useState} from 'react';
+
 import {Banner} from '../src/index';
 
 type State = {
@@ -188,7 +190,126 @@ const simpleType = () => (
     </BannerContainer>
 );
 
+
+const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Info (default)',
+                id: 'info',
+            },
+            {
+                name: 'Error',
+                id: 'error',
+            },
+            {
+                name: 'Caution',
+                id: 'caution',
+            },
+            {
+                name: 'Success',
+                id: 'success',
+            },
+        ],
+    },
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Simple',
+                id: 'simple',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Dismissible',
+                id: 'isDismissible',
+            },
+            {
+                name: 'Has Icon',
+                id: 'hasIcon',
+            },
+        ],
+    },
+];
+
+const appearanceContent: {[key: string]: any} = {
+    info: {
+        heading: 'Your engagement segments are being calculated',
+        children:
+            'It can take up to 48 hours to set up your engagement segments for the first time, but it’s usually less.',
+    },
+    error: {
+        heading: 'Your settings can’t be saved',
+        children: 'Correct the issues below and try again.',
+    },
+    caution: {
+        heading: 'Before you can send to a list of this size, you’ll need approval',
+        children:
+            'You’ll be prompted to start the approval process when a campaign has been created and this list, or a similar number of subscribers, are added as recipients.',
+    },
+    success: {
+        heading: 'Welcome to the Premier plan',
+        children:
+            'Thanks for upgrading! You have access to everything you’ve already been enjoying plus the features that are exclusive to Premier.',
+    },
+};
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        appearance: 'info',
+        type: 'default',
+        hasIcon: true,
+        isDismissible: false,
+    },
+}
+
+const AdvancedExample = ({controlState}) => {
+
+    const bannerContent = appearanceContent[controlState.appearance];
+
+    return (
+        <div>
+            <Banner
+                type={controlState.type}
+                hasIcon={controlState.hasIcon}
+                id="ok"
+                onClose={controlState.isDismissible ? () => {
+                    console.log('close me!');
+                } : undefined}
+                heading={bannerContent.heading}
+                appearance={controlState.appearance}>
+                    {bannerContent.children}
+            </Banner>
+        </div>
+    );
+}
+
+
 export const examples = [
+    {
+        name: 'Banner',
+        component: AdvancedExample,
+        category: 'Interactive',
+        controlSetup,
+        description: <p>Hey hows it going</p>,
+        codeSample: (controlState) => `<Banner type="${controlState.type}" appearance="${controlState.appearance}" />`,
+    },
     {
         name: 'Default',
         component: () => <Banner>Good morning.</Banner>,

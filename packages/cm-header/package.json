@@ -55,15 +55,15 @@
     "react-hotkeys": "^2.0.0"
   },
   "peerDependencies": {
-    "@cmds/icon": "^9.0.0",
+    "@cmds/icon": "^9.2.0",
     "react": "^16.13.1"
   },
   "devDependencies": {
     "@cm-tools/proxyrep": "^1.2.1",
-    "@cm-utils/react-preview-app": "^4.0.1",
-    "@cmds/css-global": "^13.5.0",
+    "@cm-utils/react-preview-app": "^4.0.2-1",
+    "@cmds/css-global": "^13.6.0",
     "@cmds/css-internal": "^5.5.0",
-    "@cmds/icon": "^9.0.0",
+    "@cmds/icon": "^9.2.0",
     "cross-env": "^7.0.2",
     "fetch-mock": "^9.10.3",
     "idb": "^2.1.3",

@@ -50,17 +50,17 @@
     "react-hotkeys": "^2.0.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^4.0.1",
+    "@cm-utils/react-preview-app": "^4.0.2-1",
     "@cmds/button": "^13.0.0",
     "@cmds/css-internal": "^5.5.0",
     "@cmds/divider": "^3.2.0",
-    "@cmds/icon": "^9.0.0",
+    "@cmds/icon": "^9.2.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
     "@cmds/button": "^13.0.0",
     "@cmds/divider": "^3.2.0",
-    "@cmds/icon": "^9.0.0",
+    "@cmds/icon": "^9.2.0",
     "react": "^16.13.1"
   }
 }
