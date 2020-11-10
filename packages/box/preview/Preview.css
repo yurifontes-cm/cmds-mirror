@@ -6,6 +6,8 @@
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/status-badge/dist/component.css';
 @import '@cmds/close-button/dist/component.css';
+@import '@cmds/button/dist/component.css';
+@import '@cmds/spacing/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';
