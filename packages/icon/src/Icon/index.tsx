@@ -39,16 +39,13 @@ class Icon extends PureComponent<IconProps> {
             <svg
                 aria-hidden="true"
                 aria-label={label}
-                className={classNames(
-                    'cmds-icon',
-                    {
-                        [`cmds-icon--size-${size}`]: true,
-                    }
-                )}
+                className={classNames('cmds-icon', {
+                    [`cmds-icon--size-${size}`]: true,
+                })}
                 focusable="false"
                 fill={color}
                 viewBox={viewBox}
-            >
+                xmlns="http://www.w3.org/2000/svg">
                 {children}
             </svg>
         );

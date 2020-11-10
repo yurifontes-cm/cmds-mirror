@@ -10,20 +10,23 @@ interface Props extends BaseIconProps {
 class SearchIcon extends PureComponent<Props, {}> {
     render() {
         return (
-            <Icon viewBox="0 0 24 24" {...this.props}>
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    fill="none"
+            <Icon color="none" viewBox="0 0 24 24" {...this.props}>
+                <circle
+                    cx="11"
+                    cy="11"
+                    r="8"
                     stroke="currentColor"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                >
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="M21 21l-4.35-4.35" />
-                </svg>
+                />
+                <path
+                    d="M21 21l-4.35-4.35"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
             </Icon>
         );
     }
