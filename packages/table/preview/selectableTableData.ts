@@ -105,6 +105,7 @@ export const tableActionsData = [
         onClick: () => {
             console.log('you clicked run a design and spam test');
         },
+        hasDivider: true,
     },
     {
         id: 'delete-campaign',

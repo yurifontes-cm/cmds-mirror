@@ -29,6 +29,10 @@ interface RowActionsData {
      */
     isDestructiveAction?: boolean;
     /**
+     * Adds a divider underneath the item it is applied to.
+     */
+    hasDivider?: boolean;
+    /**
      * An optional icon for the action item.
      */
     iconSlot?: React.ReactNode | React.ReactNode[];
@@ -276,6 +280,7 @@ class Tr extends PureComponent<TrProps> {
                                             href={actionItem.href}
                                             onClick={actionItem.onClick}
                                             id={actionItem.id}
+                                            hasDivider={actionItem.hasDivider}
                                             iconSlot={actionItem.iconSlot}>
                                             {actionItem.name}
                                         </OverflowMenuItem>

@@ -6,6 +6,7 @@
 @import '@cmds/choice/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/overflow-menu/dist/component.css';
+@import '@cmds/divider/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';
