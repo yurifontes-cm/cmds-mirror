@@ -50,7 +50,7 @@
     "react-hotkeys": "^2.0.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^4.0.2-1",
+    "@cm-utils/react-preview-app": "^4.0.2-2",
     "@cmds/button": "^13.0.0",
     "@cmds/css-internal": "^5.5.0",
     "@cmds/divider": "^3.2.0",

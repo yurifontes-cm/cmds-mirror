@@ -47,7 +47,7 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^4.0.2-1",
+    "@cm-utils/react-preview-app": "^4.0.2-2",
     "@cmds/css-internal": "^5.5.0",
     "@cmds/form-hint": "^4.0.0",
     "@cmds/icon": "^9.2.0",

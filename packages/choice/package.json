@@ -48,7 +48,7 @@
     "@cmds/css-internal": "^5.5.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^4.0.2-1",
+    "@cm-utils/react-preview-app": "^4.0.2-2",
     "@cmds/theme-switcher": "^0.1.1",
     "@testing-library/react": "^10.4.4",
     "cross-env": "^7.0.2"
