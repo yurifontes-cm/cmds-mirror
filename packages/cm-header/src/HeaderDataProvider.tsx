@@ -55,7 +55,6 @@ type HeaderDataState = {
     headerData?: CmHeaderProps;
     clientData?: Client[];
     notifications: Notification[];
-    useAccountManagementApiForNotifications: boolean;
     hasErrors?: boolean;
     errorCode?: number;
 };
@@ -96,7 +95,6 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
             isLoadingClients: true,
             isLoadingNavigation: true,
             notifications: [],
-            useAccountManagementApiForNotifications: false,
         };
 
         this.isPrivateMode = false;
