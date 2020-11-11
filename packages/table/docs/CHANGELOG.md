@@ -1,3 +1,6 @@
+#### 12.2.0 (11 Nov 2020)
+* Add: Ability to add divider below items in actions by using `hasDivider` in the `actions` object.
+
 #### 12.1.1 (27 Oct 2020)
 * Fix: Update table row highlight background color to use css-internal token.
 
