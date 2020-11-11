@@ -5,47 +5,14 @@ export const NOTIFICATIONS_EXPIRY_KEY = 'cm-account-notifications__expires-in';
 // one day
 export const DEFAULT_EXPIRY = 24 * 60 * 60 * 1000;
 export const CURRENT_API_VERSION_HEADER = 'application/vnd.cm-api.v2+json';
-export const FEATURE_FOR_NOTIFICATIONS_FROM_ACCOUNT_MANAGEMENT_API = 486;
 
 export const NOTIFICATION_API_URL = '/cm-api/accounts/notifications';
-export const ACCOUNT_MANAGEMENT_NOTIFICATION_API_URL = '/accounts-api/notifications';
 
 const handleErrors = (response: Response): Response => {
     if (!response.ok) {
         throw Error(response.statusText);
     }
     return response;
-};
-
-const getNotificationApiUrl = (useAccountManagementApi: boolean) => {
-    return useAccountManagementApi ? ACCOUNT_MANAGEMENT_NOTIFICATION_API_URL : NOTIFICATION_API_URL;
-};
-
-const getNotificationsFeatureQueryString = () => {
-    return `?id=${FEATURE_FOR_NOTIFICATIONS_FROM_ACCOUNT_MANAGEMENT_API}`;
-};
-
-export const fetchNotificationsFeature = (): Promise<boolean> => {
-    const FEATURES_API_VERSION_HEADER = 'application/vnd.cm-api.v1+json';
-    const url = `/cm-api/accounts/current/features${getNotificationsFeatureQueryString()}`;
-
-    return fetch(url, {
-        headers: {
-            Accept: FEATURES_API_VERSION_HEADER,
-        },
-        method: 'GET',
-        credentials: 'include',
-    })
-        .then(handleErrors)
-        .then((res) => res.json())
-        .catch(() => {
-            return false;
-        })
-        .then((response) => {
-            const notificationsFeature = response.data;
-
-            return notificationsFeature[FEATURE_FOR_NOTIFICATIONS_FROM_ACCOUNT_MANAGEMENT_API] || false;
-        });
 };
 
 export const hasNoNotifications = (): boolean => {
@@ -96,7 +63,7 @@ export const getCmApiTokenFromCookie = (): string => {
     return xsrf;
 };
 
-export const sendNotificationApiRequest = (useAccountManagementApiForNotifications: boolean, data: any, action: NotificationInboxAction) => {
+export const sendNotificationApiRequest = (url: string, data: any, action: NotificationInboxAction) => {
     const tokens = fetch(`/cm-api/getcsrftokens`);
     // map object into FormUrlEncoded format i.e. Action=true&inAppNotificationType=1
     const patchParams = Object.keys(data)
@@ -109,7 +76,7 @@ export const sendNotificationApiRequest = (useAccountManagementApiForNotificatio
         .then(() => {
             const xsrf = getCmApiTokenFromCookie();
 
-            return fetch(encodeURI(getNotificationApiUrl(useAccountManagementApiForNotifications)), {
+            return fetch(encodeURI(url), {
                 headers: {
                     'Content-type': 'application/x-www-form-urlencoded',
                     Accept: CURRENT_API_VERSION_HEADER,
@@ -133,7 +100,7 @@ export const sendNotificationApiRequest = (useAccountManagementApiForNotificatio
             }
 
             // eslint-disable-next-line dot-notation
-            const link = useAccountManagementApiForNotifications ? response['_links'].action.href : response.data['_links'].action.href;
+            const link = response['_links'].action.href;
 
             if (link) {
                 window.location.assign(link);
@@ -141,8 +108,8 @@ export const sendNotificationApiRequest = (useAccountManagementApiForNotificatio
         });
 };
 
-export const fetchNotificationData = (useAccountManagementApi: boolean) =>
-    fetch(getNotificationApiUrl(useAccountManagementApi), {
+export const fetchNotificationData = () =>
+    fetch(NOTIFICATION_API_URL, {
         method: 'GET',
         credentials: 'include',
     })
