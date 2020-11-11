@@ -209,9 +209,6 @@
     "webpack-config-utils": "^2.3.1",
     "webpack-dev-server": "^3.11.0"
   },
-  "resolutions": {
-    "ajv": "6.8.1"
-  },
   "browserslist": [
     "last 2 versions"
   ],
