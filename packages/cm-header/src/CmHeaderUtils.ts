@@ -6,7 +6,7 @@ export const NOTIFICATIONS_EXPIRY_KEY = 'cm-account-notifications__expires-in';
 export const DEFAULT_EXPIRY = 24 * 60 * 60 * 1000;
 export const CURRENT_API_VERSION_HEADER = 'application/vnd.cm-api.v2+json';
 
-export const NOTIFICATION_API_URL = '/cm-api/accounts/notifications';
+export const NOTIFICATION_API_URL = '/accounts-api/notifications';
 
 const handleErrors = (response: Response): Response => {
     if (!response.ok) {
