@@ -101,7 +101,7 @@ const MemberNavigation = () => {
             <ul className="cmds-header__member-navigation">
                 {!billingPlanSelected && accountType === ACCOUNT_TYPES.direct && (
                     <li>
-                        <Pill link={`/account/billing/plan?s=${billingPlanSource}`} text="Upgrade" />
+                        <Pill link={`/account/billing/plan?s=${billingPlanSource}`} text="View Plans" />
                     </li>
                 )}
                 <li>
