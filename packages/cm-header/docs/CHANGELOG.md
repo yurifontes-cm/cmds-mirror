@@ -1,3 +1,6 @@
+### 10.0.0 (13 Nov 2020)
+* Change: Change 'update' to 'View plans' in pricing pill.
+
 ### 9.0.1 (11 Nov 2020)
 * Change: Remove feature flag check (486) for switching in-app notification fetch URLs between CmAPI (Monolith) and CmAPI.AccountManagement. Always use CmAPI.AccountManagement.
 
