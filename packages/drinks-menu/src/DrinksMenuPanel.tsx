@@ -10,15 +10,36 @@ interface ActivePanelProps {
 }
 
 interface PanelProps {
+    /**
+     * Actions to supply to the panel. Will appear at the top right of the panel.
+     */
     actions?: {
         PanelIcon: React.ReactNode;
         controlsPanelKey: string;
     }[];
+    /**
+     * A unique identifier for the panel.
+     */
     panelKey?: string;
+    /**
+     * Indicates the hierarchy of the panel in relation to other panels in the same menu.
+     */
     type: 'primary' | 'secondary';
+    /**
+     * The contents of the panel.
+     */
     children: React.ReactNode;
+    /**
+     * A heading that displays at the top of the panel.
+     */
     heading: string;
+    /**
+     * Specifies the amount of horizontal spacing on the inside of the panel.
+     */
     horizontalSpacing?: 'none' | 'medium';
+    /**
+     * Hook for when a change occurs in the component.
+     */
     onPanelChange?: ({activePanelKey, isDrinksMenuOpen}: ActivePanelProps) => void;
 }
 const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
@@ -116,7 +137,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             /**
                                              * Because there's a back button in secondary panels
                                              * it seems the close button would close all.
-                                             **/
+                                             */
                                             setActivePanelKey('');
                                             setPanelOpen(false);
                                         }}>

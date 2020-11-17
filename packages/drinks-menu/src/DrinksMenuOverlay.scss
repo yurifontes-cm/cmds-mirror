@@ -19,7 +19,7 @@ $cmds-drinks-menu-overlay-layer: 8;
     z-index: $cmds-drinks-menu-overlay-layer;
 }
 
-.is-open .cmds-drinks-menu-overlay {
+.cmds-drinks-menu.is-open .cmds-drinks-menu-overlay {
     opacity: 1;
     pointer-events: auto;
 }

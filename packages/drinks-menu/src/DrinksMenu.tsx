@@ -20,10 +20,16 @@ export const ActiveDrinksPanelContext = React.createContext({
 });
 
 interface DrinksMenuProps {
+    /**
+     * Button that opens the menu.
+     */
     buttonSlot: React.ReactNode;
+    /**
+     * Contents of the menu.
+     */
     children: React.ReactNode;
     /**
-     * Hook to tell when it opens or closes.
+     * Hook to tell when the menu opens or closes.
      */
     onDrinksMenuChange?: (isOpen: boolean) => void;
 }
@@ -136,7 +142,6 @@ const DrinksMenu = ({buttonSlot, children, onDrinksMenuChange = () => {}}: Drink
                         type: 'button',
                         ref: drinksMenuTrigger,
                         onBlur: (event) => {
-                            console.log('blurring');
                             // document.documentElement.focus();
                         },
                         onClick: () => {

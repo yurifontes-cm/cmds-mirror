@@ -33,7 +33,7 @@ $cmds-drinks-menu-panel-layer: 9;
     transform: translateX(0);
 }
 
-.is-open .cmds-drinks-menu-panel--primary {
+.cmds-drinks-menu.is-open .cmds-drinks-menu-panel--primary {
     pointer-events: auto;
     transform: translateX(0);
 }
