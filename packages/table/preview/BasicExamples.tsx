@@ -38,6 +38,23 @@ const defaultTable = () => (
     </Table>
 );
 
+const items = [1, 2, 3, 4];
+
+const keyedTable = () => (
+    <Table>
+        {items.map((item, index) => (
+            <Tr
+                id={index}
+                key={index}
+            >
+                <Td verticalAlign="middle">Keep on Running {item}</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">Just now</Td>
+            </Tr>
+        ))}
+    </Table>
+)
+
 const fixedHeaders = () => (
     <Table>
         <thead>
@@ -1217,6 +1234,10 @@ const basicExamples = [
 {
         name: 'Default',
         component: defaultTable,
+    },
+    {
+        name: 'Keyed',
+        component: keyedTable,
     },
     {
         name: 'Horizontal overflow',

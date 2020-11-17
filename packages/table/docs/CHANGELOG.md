@@ -1,3 +1,7 @@
+
+#### 12.2.1 (10 Nov 2020)
+* Fix: error where it wouldn't allow you to put a key on the `Tr` component.
+
 #### 12.2.0 (11 Nov 2020)
 * Add: Ability to add divider below items in actions by using `hasDivider` in the `actions` object.
 

@@ -151,7 +151,7 @@ interface TrProps {
      */
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
-     * React key to pass onto the table row
+     * Allow a key to be passed.
      */
     key?: React.Key;
 }
@@ -177,14 +177,12 @@ class Tr extends PureComponent<TrProps> {
             customRowActionSlot,
             onFavorite,
             onSelect,
-            key,
             ...props
         } = this.props;
 
         return (
             <tr
                 {...props}
-                key={key}
                 className={classNames({
                     'cmds-tr': true,
                     'is-active': isActive,
@@ -234,7 +232,7 @@ class Tr extends PureComponent<TrProps> {
 
                     if (isRowFavorite) {
                         return (
-                            <td className={classList}>
+                            <td className={classList} key={`tableCell-id-${index}`}>
                                 <div className="cmds-g-layout-vertical-center">
                                     <div className="cmds-tr__favorite-wrapper">
                                         <input
@@ -258,7 +256,7 @@ class Tr extends PureComponent<TrProps> {
                     }
 
                     return (
-                        <td className={classList}>
+                        <td className={classList} key={`tableCell-id-${index}`}>
                             {hasRowHref && !isDisabled ? <a href={href}>{cellContent}</a> : cellContent}
                         </td>
                     );
