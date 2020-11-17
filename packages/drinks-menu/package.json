@@ -19,11 +19,11 @@
         "start": "npm run preview"
     },
     "files": ["dist"],
-    "cmds:status": "stable", 
+    "cmds:status": "experimental",
     "category": "structure",
     "cmds:component": "drinks-menu",
     "cmds:menuname": "DrinksMenu",
-    "cmds:shortdesc": "A short description goes here",
+    "cmds:shortdesc": "A Drinks menu is a panel that overlays the screen on the right hand side, and usually contains information or actions related to the current page. It is opened by a button outside of the panel.",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
