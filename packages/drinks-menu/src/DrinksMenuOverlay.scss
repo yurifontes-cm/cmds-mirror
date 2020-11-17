@@ -1,0 +1,25 @@
+@import '@cmds/css-internal/index.scss';
+
+$cmds-drinks-menu-overlay-background: rgba(0, 0, 0, 0.6);
+$cmds-drinks-menu-overlay-layer: 8;
+
+.cmds-drinks-menu-overlay {
+    -webkit-overflow-scrolling: touch;
+    background: $cmds-drinks-menu-overlay-background;
+    bottom: 0;
+    box-sizing: border-box;
+    left: 0;
+    opacity: 0;
+    overflow-y: auto;
+    right: 0;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    transition: opacity $cmds-g-transition-fast linear;
+    z-index: $cmds-drinks-menu-overlay-layer;
+}
+
+.is-open .cmds-drinks-menu-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
