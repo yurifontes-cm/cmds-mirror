@@ -41,12 +41,8 @@
 }
 
 /** to test sticky **/
-.preview,
-.preview__stage {
+.cmds-preview-site,
+.cmds-preview-stage {
     overflow-x: visible;
     overflow-y: visible;
-}
-
-.preview__stage {
-    background: #ffff;
 }
