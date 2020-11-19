@@ -50,13 +50,13 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
         children,
         panelKey,
         horizontalSpacing = 'medium',
-        onPanelChange = () => {}
+        onPanelChange = () => {},
     }, ref) => {
         const {activePanelKey, isPanelOpen, setPanelOpen, setActivePanelKey} = useContext(ActiveDrinksPanelContext);
 
         const isActive = panelKey === activePanelKey;
 
-        const focusRef = useRef(null);
+        const focusRef = useRef<HTMLDivElement>(null);
 
         useEffect(() => {
             onPanelChange({activePanelKey, isDrinksMenuOpen: isPanelOpen});
@@ -64,11 +64,11 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
 
         useEffect(() => {
             if (!isActive) {
-                focusRef.current.querySelectorAll('a').forEach((anchor: any) => {
+                (focusRef as any).current.querySelectorAll('a').forEach((anchor: any) => {
                     anchor.setAttribute('tabindex', '-1');
                 });
             } else {
-                focusRef.current.querySelectorAll('a').forEach((anchor: any) => {
+                (focusRef as any).current.querySelectorAll('a').forEach((anchor: any) => {
                     anchor.removeAttribute('tabindex');
                 });
             }
@@ -125,7 +125,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
 
                                                         setActivePanelKey(controlsPanelKey);
                                                     }}>
-                                                    <PanelIcon />
+                                                    {React.cloneElement(PanelIcon as React.ReactElement)}
                                                 </button>
                                             );
                                         })}

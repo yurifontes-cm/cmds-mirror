@@ -35,21 +35,21 @@ interface DrinksMenuProps {
 }
 
 const DrinksMenu = ({buttonSlot, children, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
-    const drinksMenuTrigger = useRef(null);
+    const drinksMenuTrigger = useRef<HTMLButtonElement>(null);
     // the primary panel is always active when open, the secondary panels will open on top of them
 
     /**
      * We need to sync the state with a ref so that the escape key handler has access to it.
      */
     const [isAssistantOpen, setAssistantOpen] = useState(false);
-    const assistantOpenRef = useRef(null);
+    const assistantOpenRef = useRef<any>(null);
 
     /**
      * As there could conceivably be more than one active panel
      * we need the ability to track which one is open.
      */
     const [secondaryAssistantPanelKey, setSecondaryAssistantPanelKey] = useState('');
-    const assistantSecondaryPanelActiveKeyRef = useRef(null);
+    const assistantSecondaryPanelActiveKeyRef = useRef<any>(null);
 
     useEffect(() => {
         /**
@@ -138,10 +138,10 @@ const DrinksMenu = ({buttonSlot, children, onDrinksMenuChange = () => {}}: Drink
                     'is-open': isAssistantOpen,
                 })}>
                 <div>
-                    {React.cloneElement(buttonSlot, {
+                    {React.cloneElement(buttonSlot as React.ReactElement, {
                         type: 'button',
                         ref: drinksMenuTrigger,
-                        onBlur: (event) => {
+                        onBlur: () => {
                             // document.documentElement.focus();
                         },
                         onClick: () => {
