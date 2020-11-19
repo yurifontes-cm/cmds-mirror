@@ -103,7 +103,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                     </div>
                                 )}
                                 <h2 className="cmds-typography-subtitle">{heading}</h2>
-                                <div>
+                                <div className="cmds-drinks-menu-panel__controls">
                                     {actions &&
                                         actions.map((action, index) => {
                                             /**
