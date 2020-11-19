@@ -9,6 +9,10 @@ $cmds-drinks-menu-panel-header-height: 80;
 $cmds-drinks-menu-panel-header-border-color: $cmds-g-color-border-primary-light;
 $cmds-drinks-menu-panel-width: 480;
 $cmds-drinks-menu-panel-layer: 9;
+$cmds-drinks-menu-panel-button-color: $cmds-g-color-text-primary;
+$cmds-drinks-menu-panel-button-background-color-hover: $cmds-g-color-bg-light;
+$cmds-drinks-menu-panel-button-color-hover: $cmds-g-color-almost-black;
+$cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
 
 .cmds-drinks-menu-panel {
     background: $cmds-g-color-white;
@@ -101,18 +105,18 @@ $cmds-drinks-menu-panel-layer: 9;
 .cmds-drinks-menu-panel__control-button {
     border: 1px solid transparent;
     border-radius: rem($cmds-g-border-radius-small);
-    color: $cmds-g-color-text-primary;
+    color: $cmds-drinks-menu-panel-button-color;
     padding: rem($cmds-g-space-tiny);
     transition: color $cmds-g-transition-fast linear;
 }
 
 .cmds-drinks-menu-panel__control-button:hover {
-    background-color: $cmds-g-color-bg-light;
-    color: $cmds-g-color-almost-black;
+    background-color: $cmds-drinks-menu-panel-button-background-color-hover;
+    color: $cmds-drinks-menu-panel-button-color-hover;
 }
 
 .cmds-drinks-menu-panel__control-button:focus {
-    background-color: $cmds-g-color-bg-medium;
+    background-color: $cmds-drinks-menu-panel-button-background-color-focus;
     outline: 0;
 }
 

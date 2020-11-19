@@ -1,3 +1,2 @@
-#### 1.0.0
-
-* 🎉 Initial Release
+#### 0.0.1 (19 Nov 2020)
+* 🧪 Experimental release.
