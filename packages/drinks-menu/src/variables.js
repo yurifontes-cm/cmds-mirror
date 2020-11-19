@@ -52,6 +52,30 @@ const variables = [
         category: categories.size,
         displayProperty: 'padding',
     },
+    {
+        'id': '$cmds-drinks-menu-panel-button-color',
+        'value': '$cmds-g-color-text-primary',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-drinks-menu-panel-button-background-color-hover',
+        'value': '$cmds-g-color-bg-light',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-drinks-menu-panel-button-color-hover',
+        'value': '$cmds-g-color-almost-black',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-drinks-menu-panel-button-background-color-focus',
+        'value': '$cmds-g-color-bg-medium',
+        category: categories.color,
+        displayProperty: 'background',
+    },
 ];
 
 module.exports = variables;

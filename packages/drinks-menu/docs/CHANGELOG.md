@@ -1,3 +1,2 @@
-#### 0.0.1
-
-* Beta release. This version will not follow semantic versioning until version 1.0.0.
+#### 0.0.1 (19 Nov 2020)
+* 🧪 Experimental release.
