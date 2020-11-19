@@ -51,7 +51,7 @@
     padding-left: rem($cmds-table-th-left-spacing);
 }
 
-.cmds-table.cmds-table--data-table .cmds-th:first-child {
+.cmds-table.cmds-table--data-table:not(.cmds-table--cellspacing-none) .cmds-th:first-child {
     padding-left: rem($cmds-table-data-th-first-child-left-spacing); // [1]
 }
 

@@ -1,3 +1,5 @@
+#### 12.3.0 (19 Nov 2020)
+* Add: ability for `cellSpacing` to be interoperable with `isSticky`.
 
 #### 12.2.1 (10 Nov 2020)
 * Fix: error where it wouldn't allow you to put a key on the `Tr` component.
