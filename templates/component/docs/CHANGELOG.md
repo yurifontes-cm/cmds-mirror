@@ -1,3 +1,2 @@
-#### 1.0.0
-
-* 🎉 Initial Release
+#### 0.0.1 (DD Month Year)
+* 🧪 Experimental release.

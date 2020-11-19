@@ -1,0 +1,159 @@
+import React, {forwardRef, useContext, useEffect, useRef} from 'react';
+import classNames from 'classnames';
+import {ActiveDrinksPanelContext} from './DrinksMenu';
+import {BackIcon, CloseIcon} from '@cmds/icon';
+import './DrinksMenuPanel.scss';
+
+interface ActivePanelProps {
+    activePanelKey: string;
+    isDrinksMenuOpen: boolean;
+}
+
+interface PanelProps {
+    /**
+     * Actions to supply to the panel. Will appear at the top right of the panel.
+     */
+    actions?: {
+        PanelIcon: React.ReactNode;
+        controlsPanelKey: string;
+    }[];
+    /**
+     * A unique identifier for the panel.
+     */
+    panelKey?: string;
+    /**
+     * Indicates the hierarchy of the panel in relation to other panels in the same menu.
+     */
+    type: 'primary' | 'secondary';
+    /**
+     * The contents of the panel.
+     */
+    children: React.ReactNode;
+    /**
+     * A heading that displays at the top of the panel.
+     */
+    heading: string;
+    /**
+     * Specifies the amount of horizontal spacing on the inside of the panel.
+     */
+    horizontalSpacing?: 'none' | 'medium';
+    /**
+     * Hook for when a change occurs in the component.
+     */
+    onPanelChange?: ({activePanelKey, isDrinksMenuOpen}: ActivePanelProps) => void;
+}
+const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
+    ({
+        actions,
+        type,
+        heading,
+        children,
+        panelKey,
+        horizontalSpacing = 'medium',
+        onPanelChange = () => {},
+    }, ref) => {
+        const {activePanelKey, isPanelOpen, setPanelOpen, setActivePanelKey} = useContext(ActiveDrinksPanelContext);
+
+        const isActive = panelKey === activePanelKey;
+
+        const focusRef = useRef<HTMLDivElement>(null);
+
+        useEffect(() => {
+            onPanelChange({activePanelKey, isDrinksMenuOpen: isPanelOpen});
+        }, [activePanelKey, isPanelOpen]);
+
+        useEffect(() => {
+            if (!isActive) {
+                (focusRef as any).current.querySelectorAll('a').forEach((anchor: any) => {
+                    anchor.setAttribute('tabindex', '-1');
+                });
+            } else {
+                (focusRef as any).current.querySelectorAll('a').forEach((anchor: any) => {
+                    anchor.removeAttribute('tabindex');
+                });
+            }
+        }, [isActive]);
+
+        // the fieldset technique will work but is potentially a bit clunky
+        return (
+            <div ref={ref}>
+                <form>
+                    <fieldset disabled={!((isPanelOpen && type === 'primary') || (isActive && type !== 'primary'))}>
+                        <div
+                            ref={focusRef}
+                            tabIndex={(isPanelOpen && type === 'primary') || (isActive && type !== 'primary') ? 0 : -1}
+                            className={classNames({
+                                'cmds-drinks-menu-panel': true,
+                                'js-drinks-menu-panel-primary': type === 'primary',
+                                [`cmds-drinks-menu-panel--horizontal-spacing-${horizontalSpacing}`]: horizontalSpacing,
+                                [`cmds-drinks-menu-panel--${type}`]: type,
+                                [`is-active`]: isActive,
+                            })}>
+                            <div className="cmds-drinks-menu-panel__header">
+                                {type === 'secondary' && (
+                                    <div className="cmds-drinks-menu-panel__back-button">
+                                        <button
+                                            className="cmds-drinks-menu-panel__control-button"
+                                            onClick={() => {
+                                                setActivePanelKey('');
+                                            }}
+                                            type="button">
+                                            <BackIcon size="base" />
+                                        </button>
+                                    </div>
+                                )}
+                                <h2 className="cmds-typography-subtitle">{heading}</h2>
+                                <div className="cmds-drinks-menu-panel__controls">
+                                    {actions &&
+                                        actions.map((action, index) => {
+                                            /**
+                                             * TODO: we'll probably need to do some layout fuckery here to ensure
+                                             * this works okay with multiple of these buttons.
+                                             * I'm defaulting these to what is used in Campaign creation until we
+                                             * actually pass them in.
+                                             */
+                                            //
+                                            const {controlsPanelKey, PanelIcon} = action;
+
+                                            return (
+                                                <button
+                                                    key={index}
+                                                    type="button"
+                                                    className="cmds-drinks-menu-panel__control-button"
+                                                    onClick={() => {
+                                                        console.log('action clicked');
+
+                                                        setActivePanelKey(controlsPanelKey);
+                                                    }}>
+                                                    {PanelIcon}
+                                                </button>
+                                            );
+                                        })}
+
+                                    <button
+                                        type="button"
+                                        className="cmds-drinks-menu-panel__control-button"
+                                        onClick={() => {
+                                            /**
+                                             * Because there's a back button in secondary panels
+                                             * it seems the close button would close all.
+                                             */
+                                            setActivePanelKey('');
+                                            setPanelOpen(false);
+                                        }}>
+                                        <CloseIcon size="base" />
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="cmds-drinks-menu-panel__contents">
+                                <div className="cmds-drinks-menu-panel__contents-inner">{children}</div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+        );
+    }
+);
+
+export {DrinksMenuPanel};

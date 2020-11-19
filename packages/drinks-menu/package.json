@@ -1,0 +1,43 @@
+{
+    "name": "@cmds/drinks-menu",
+    "version": "0.0.0",
+    "description": "",
+    "main": "dist",
+    "module": "dist/esm/index.js",
+    "typings": "dist/index.d.ts",
+    "scripts": {
+        "define": "tsc",
+        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+        "typescript:watch": "tsc --watch --noEmit",
+        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "test:watch": "yarn run test -- --watch",
+        "prepublish": "cd ../.. && npm run prepub @cmds/drinks-menu",
+        "preview": "cd ../.. && npm run preview @cmds/drinks-menu react",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
+        "revars": "node -r esm ../../scripts/createjsvariables.js",
+        "vars": "node -r esm ../../scripts/createvariables.js",
+        "start": "npm run preview"
+    },
+    "files": ["dist"],
+    "cmds:status": "experimental",
+    "category": "structure",
+    "cmds:component": "drinks-menu",
+    "cmds:menuname": "DrinksMenu",
+    "cmds:shortdesc": "A Drinks menu is a panel that overlays the screen on the right hand side, and usually contains information or actions related to the current page. It is opened by a button outside of the panel.",
+    "webpack:entry": "src/index.ts",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cmds/css-internal": "5.2.16"
+    },
+    "devDependencies": {
+        "cross-env": "^5.2.0"
+    },
+    "peerDependencies": {
+        "react": ">=16.0.0"
+    }
+}
