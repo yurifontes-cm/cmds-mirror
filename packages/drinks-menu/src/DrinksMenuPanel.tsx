@@ -125,7 +125,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
 
                                                         setActivePanelKey(controlsPanelKey);
                                                     }}>
-                                                    {React.cloneElement(PanelIcon as React.ReactElement)}
+                                                    {PanelIcon}
                                                 </button>
                                             );
                                         })}

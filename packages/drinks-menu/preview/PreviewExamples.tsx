@@ -27,14 +27,14 @@ const DrinksMenuExample = () => (
             console.log({openState});
         }}
         buttonSlot={
-            <Button appearance="secondary">crowdin’ my icebox</Button>
+            <Button id="heini" appearance="secondary">crowdin’ my icebox</Button>
         }
     >
         <div className="c-drinks-menu-preview-suggestions">
             <DrinksMenuPanel
                 type="primary"
                 heading="Assistant"
-                actions={[{controlsPanelKey: 'settings', PanelIcon: CogIcon}]}
+                actions={[{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}
             >
                 <div style={{fontSize: '2rem'}}>
                     <div style={{display: 'flex'}}>
@@ -109,8 +109,8 @@ const examples = [
     {
         name: 'Drinks menu',
         category: 'Default',
-        component: DrinksMenuExample
-    }
+        component: DrinksMenuExample,
+    },
 ];
 
 export {examples};
