@@ -34,7 +34,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cm-utils/dom-focus": "^0.6.1",
+        "@cm-utils/dom-focus": "^0.6.2",
         "@cmds/css-internal": "5.2.16"
     },
     "devDependencies": {

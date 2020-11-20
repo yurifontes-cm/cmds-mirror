@@ -59,21 +59,31 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
 
         const focusRef = useRef<HTMLDivElement>(null);
 
+        const isActivePanel = (isPanelOpen && type === 'primary') || (isActive && type !== 'primary');
+
+
         useEffect(() => {
             onPanelChange({activePanelKey, isDrinksMenuOpen: isPanelOpen});
         }, [activePanelKey, isPanelOpen]);
 
         useEffect(() => {
-            if (!isActive) {
+
+            if (!isActivePanel) {
+
                 (focusRef as any).current.querySelectorAll('a').forEach((anchor: any) => {
                     anchor.setAttribute('tabindex', '-1');
                 });
             } else {
+
                 (focusRef as any).current.querySelectorAll('a').forEach((anchor: any) => {
                     anchor.removeAttribute('tabindex');
+
                 });
+
             }
-        }, [isActive]);
+        }, [isActivePanel]);
+
+
 
         // the fieldset technique will work but is potentially a bit clunky
         return (
@@ -82,7 +92,9 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                     <fieldset disabled={!((isPanelOpen && type === 'primary') || (isActive && type !== 'primary'))}>
                         <div
                             onKeyDown={(event) => {
-                                focusTrap(focusRef.current, event);
+                                if (isActivePanel) {
+                                    focusTrap(focusRef.current, event, true);
+                                }
                             }}
                             ref={focusRef}
                             tabIndex={(isPanelOpen && type === 'primary') || (isActive && type !== 'primary') ? 0 : -1}

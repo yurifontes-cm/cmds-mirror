@@ -173,9 +173,10 @@ const DrinksMenuExampleCustomButton = () => (
                     </div>
                     <div style={{display: 'flex'}}>
                         <div style={{marginRight: '4px', width: '50px'}}>☕️</div>
-                        <div>coffee</div>
+                        <div>coffee </div>
                     </div>
                 </div>
+                <p>Hello! <a href="#">HTML4</a></p>
             </DrinksMenuPanel>
         </div>
         <div className="c-drinks-menu-preview-settings">
@@ -185,7 +186,9 @@ const DrinksMenuExampleCustomButton = () => (
                 heading="Assistant settings"
             >
                 <p>Choose what aspects you want help reviewing in all your campaigns.</p>
-                <p>Hello!</p>
+                
+                <button type="button">sup</button>
+                <p>Hello! <a href="#">HTML4</a></p>
             </DrinksMenuPanel>
         </div>
     </DrinksMenu>
