@@ -118,6 +118,7 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
 .cmds-drinks-menu-panel__control-button:focus {
     background-color: $cmds-drinks-menu-panel-button-background-color-focus;
     outline: 0;
+    outline-color: transparent;
 }
 
 .cmds-drinks-menu-panel__control-button svg {
