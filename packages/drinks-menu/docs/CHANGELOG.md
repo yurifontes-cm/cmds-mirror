@@ -1,3 +1,6 @@
+#### 0.0.4 (20 Nov 2020)
+* Add: Explicit transparent `outline-color` for panel button focus state for browser consistency.
+
 #### 0.0.3 (20 Nov 2020)
 * Change: make it so the `DrinksMenuPanel` will focus trap.
 
