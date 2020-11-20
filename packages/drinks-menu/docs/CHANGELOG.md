@@ -1,3 +1,6 @@
+#### 0.0.5 (20 Nov 2020)
+* Add: Focus trap for secondary panels.
+
 #### 0.0.4 (20 Nov 2020)
 * Add: Explicit transparent `outline-color` for panel button focus state for browser consistency.
 
