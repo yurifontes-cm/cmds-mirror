@@ -1,2 +1,5 @@
+#### 0.0.2 (20 Nov 2020)
+* Change: make it so the trigger button is refocused when pressing escape to close the panel, or if the x button is clicked but not if the overlay is clicked.
+
 #### 0.0.1 (19 Nov 2020)
 * 🧪 Experimental release.

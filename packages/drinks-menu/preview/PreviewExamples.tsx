@@ -105,11 +105,104 @@ const DrinksMenuExample = () => (
     </DrinksMenu>
 );
 
+
+
+const DrinksMenuExampleCustomButton = () => (
+    <DrinksMenu
+        onDrinksMenuChange={(openState) => {
+            console.log({openState});
+        }}
+        buttonSlot={
+            <button style={{border: '1px solid #ddd', padding: '1rem'}} type="button">Wat</button>
+        }
+    >
+        <div className="c-drinks-menu-preview-suggestions">
+            <DrinksMenuPanel
+                type="primary"
+                heading="Assistant"
+                actions={[{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}
+            >
+                <div style={{fontSize: '2rem'}}>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🧃</div>
+                        <div>juice</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🧉</div>
+                        <div>maté</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🥃</div>
+                        <div>scotch</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🥛</div>
+                        <div>milk</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🥤</div>
+                        <div>soda</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🍾</div>
+                        <div>champagne</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🍵</div>
+                        <div>matcha latte</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🍶</div>
+                        <div>sake</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🍷</div>
+                        <div>pinot noir</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🍸</div>
+                        <div>vodka martini</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🍹</div>
+                        <div>tropical mocktail</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>🍺</div>
+                        <div>500 calories of yeast</div>
+                    </div>
+                    <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>☕️</div>
+                        <div>coffee</div>
+                    </div>
+                </div>
+            </DrinksMenuPanel>
+        </div>
+        <div className="c-drinks-menu-preview-settings">
+            <DrinksMenuPanel
+                panelKey="settings"
+                type="secondary"
+                heading="Assistant settings"
+            >
+                <p>Choose what aspects you want help reviewing in all your campaigns.</p>
+                <p>Hello!</p>
+            </DrinksMenuPanel>
+        </div>
+    </DrinksMenu>
+);
+
+
+
 const examples = [
     {
         name: 'Drinks menu',
         category: 'Default',
         component: DrinksMenuExample,
+    },
+    {
+        name: 'Custom button',
+        category: 'Trigger',
+        component: DrinksMenuExampleCustomButton,
     },
 ];
 

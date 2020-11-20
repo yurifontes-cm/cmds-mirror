@@ -135,6 +135,7 @@ const DrinksMenu = ({buttonSlot, children, onDrinksMenuChange = () => {}}: Drink
             <div
                 className={classNames({
                     'cmds-drinks-menu': true,
+                    'js-drinks-menu': true,
                     'is-open': isAssistantOpen,
                 })}>
                 <div>

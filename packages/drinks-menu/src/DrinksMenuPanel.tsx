@@ -134,12 +134,17 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                         type="button"
                                         className="cmds-drinks-menu-panel__control-button"
                                         onClick={() => {
-                                            /**
-                                             * Because there's a back button in secondary panels
-                                             * it seems the close button would close all.
-                                             */
                                             setActivePanelKey('');
                                             setPanelOpen(false);
+
+                                            // SELECT the trigger (probably should do this as a ref)
+                                            const triggerButton = document.querySelector('.js-drinks-menu button');
+
+                                            // FOCUS the trigger
+                                            if (triggerButton) {
+                                                (triggerButton as HTMLButtonElement).focus();
+                                            }
+
                                         }}>
                                         <CloseIcon size="base" />
                                     </button>
