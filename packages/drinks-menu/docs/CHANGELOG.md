@@ -1,3 +1,6 @@
+#### 0.0.6 (20 Nov 2020)
+* Fix: Fix tabIndex changes on anchors in primary panel to improve focus trap.
+
 #### 0.0.5 (20 Nov 2020)
 * Add: Focus trap for secondary panels.
 
