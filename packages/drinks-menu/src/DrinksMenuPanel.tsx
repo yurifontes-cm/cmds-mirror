@@ -93,7 +93,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                         <div
                             onKeyDown={(event) => {
                                 if (isActivePanel) {
-                                    focusTrap(focusRef.current, event, true);
+                                    focusTrap(focusRef.current, event);
                                 }
                             }}
                             ref={focusRef}
