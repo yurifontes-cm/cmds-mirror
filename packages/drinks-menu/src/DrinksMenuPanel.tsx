@@ -88,6 +88,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                             tabIndex={(isPanelOpen && type === 'primary') || (isActive && type !== 'primary') ? 0 : -1}
                             className={classNames({
                                 'cmds-drinks-menu-panel': true,
+                                [`js-drinks-menu-panel-${panelKey}`]: panelKey,
                                 'js-drinks-menu-panel-primary': type === 'primary',
                                 [`cmds-drinks-menu-panel--horizontal-spacing-${horizontalSpacing}`]: horizontalSpacing,
                                 [`cmds-drinks-menu-panel--${type}`]: type,
@@ -100,6 +101,9 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             className="cmds-drinks-menu-panel__control-button"
                                             onClick={() => {
                                                 setActivePanelKey('');
+                                                const primaryPanel = document.querySelector('.js-drinks-menu-panel-primary');
+
+                                                (primaryPanel as HTMLElement).focus();
                                             }}
                                             type="button">
                                             <BackIcon size="base" />
@@ -128,6 +132,13 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                         console.log('action clicked');
 
                                                         setActivePanelKey(controlsPanelKey);
+
+                                                        const panel = document.querySelector(`.js-drinks-menu-panel-${controlsPanelKey}`);
+
+                                                        if (panel) {
+                                                            (panel as HTMLElement).focus();
+                                                        }
+
                                                     }}>
                                                     {PanelIcon}
                                                 </button>
