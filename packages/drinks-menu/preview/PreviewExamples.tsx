@@ -125,7 +125,7 @@ const DrinksMenuExampleCustomButton = () => (
                 <div style={{fontSize: '2rem'}}>
                     <div style={{display: 'flex'}}>
                         <div style={{marginRight: '4px', width: '50px'}}>🧃</div>
-                        <div>juice</div>
+                        <div>juice <button type="button">Click</button></div>
                     </div>
                     <div style={{display: 'flex'}}>
                         <div style={{marginRight: '4px', width: '50px'}}>🧉</div>

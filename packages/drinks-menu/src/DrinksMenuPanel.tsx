@@ -2,6 +2,7 @@ import React, {forwardRef, useContext, useEffect, useRef} from 'react';
 import classNames from 'classnames';
 import {ActiveDrinksPanelContext} from './DrinksMenu';
 import {BackIcon, CloseIcon} from '@cmds/icon';
+import {focusTrap} from '@cm-utils/dom-focus';
 import './DrinksMenuPanel.scss';
 
 interface ActivePanelProps {
@@ -80,6 +81,9 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                 <form>
                     <fieldset disabled={!((isPanelOpen && type === 'primary') || (isActive && type !== 'primary'))}>
                         <div
+                            onKeyDown={(event) => {
+                                focusTrap(focusRef.current, event);
+                            }}
                             ref={focusRef}
                             tabIndex={(isPanelOpen && type === 'primary') || (isActive && type !== 'primary') ? 0 : -1}
                             className={classNames({
