@@ -19,7 +19,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cm-utils/dom-focus": "^0.6.1",
+    "@cm-utils/dom-focus": "^0.6.3-1",
     "@cm-utils/pluralize": "^1.2.0",
     "@cm-utils/polyfills": "^3.4.3",
     "@cm-utils/react-toggle-active": "^2.2.0",

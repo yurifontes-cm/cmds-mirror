@@ -88,6 +88,9 @@ const DrinksMenuExample = () => (
                     <div style={{display: 'flex'}}>
                         <div style={{marginRight: '4px', width: '50px'}}>☕️</div>
                         <div>coffee</div>
+                        <div hidden>
+                            <button className="js-no-focus" type="button">dont focus me</button>
+                        </div>
                     </div>
                 </div>
             </DrinksMenuPanel>

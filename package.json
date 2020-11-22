@@ -31,7 +31,7 @@
     "@babel/preset-react": "^7.10.4",
     "@babel/preset-typescript": "^7.10.4",
     "@cm-utils/dom-click-outside": "^2.2.0",
-    "@cm-utils/dom-focus": "^0.6.1",
+    "@cm-utils/dom-focus": "^0.6.3-1",
     "@cm-utils/get-date-differential": "^1.0.0",
     "@cm-utils/get-days-in-month": "^1.0.0",
     "@cm-utils/hex-to-rgb": "^3.2.0",
