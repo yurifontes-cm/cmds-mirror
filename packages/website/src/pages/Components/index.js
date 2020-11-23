@@ -40,6 +40,7 @@ import {DialogDocument} from './Dialog';
 import {IconDocument} from './Icon';
 import {FormLabelDocument} from './FormLabel';
 import {TagDocument} from './Tag';
+import {DrinksMenuDocument} from './DrinksMenu';
 
 export const componentDocumentRegister = {
     ActionBar: ActionBarDocument,
@@ -58,6 +59,7 @@ export const componentDocumentRegister = {
     Datepicker: DatepickerDocument,
     EditInline: EditInlineDocument,
     Divider: DividerDocument,
+    DrinksMenu: DrinksMenuDocument,
     Input: InputDocument,
     InlineDialog: InlineDialogDocument,
     Lozenge: LozengeDocument,

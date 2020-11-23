@@ -43,6 +43,7 @@ interface PanelProps {
      */
     onPanelChange?: ({activePanelKey, isDrinksMenuOpen}: ActivePanelProps) => void;
 }
+
 const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
     ({
         actions,
@@ -52,7 +53,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
         panelKey,
         horizontalSpacing = 'medium',
         onPanelChange = () => {},
-    }, ref) => {
+    }: PanelProps, ref) => {
         const {activePanelKey, isPanelOpen, setPanelOpen, setActivePanelKey, id} = useContext(ActiveDrinksPanelContext);
 
         const isActive = panelKey === activePanelKey;

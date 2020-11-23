@@ -42,6 +42,7 @@ import {Toast} from '@cmds/toast';
 // overlays
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Tooltip} from '@cmds/tooltip';
+import {DrinksMenu} from '@cmds/drinks-menu';
 
 // navigation
 import {CmHeader} from '@cmds/cm-header';
@@ -55,7 +56,7 @@ import {Spacing} from '@cmds/spacing';
 import {Calendar} from '@cmds/calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 
-import {SearchIcon, TickIcon, CopyIcon, CautionIcon, CloseCircleIcon, InfoIcon, PreviewIcon} from '@cmds/icon';
+import {CloseIcon, SearchIcon, TickIcon, CopyIcon, CautionIcon, CloseCircleIcon, InfoIcon, PreviewIcon} from '@cmds/icon';
 import {ComponentThumbnail} from './ComponentThumbnail';
 
 interface ComponentThumbnailMap {
@@ -486,6 +487,45 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     }
                     position="bottom-center"
                 />
+            </div>
+        </ComponentThumbnail>
+    ),
+    DrinksMenu: (href) => (
+        <ComponentThumbnail href={href} scale="0.6">
+            <div style={{marginRight: '-8.65rem', marginTop: '-10.75rem', position: 'relative'}}>
+                <div
+                    className="cmds-drinks-menu-panel is-active js-drinks-menu-panel-primary cmds-drinks-menu-panel--horizontal-spacing-medium cmds-drinks-menu-panel--primary"
+                    style={{
+                        position: 'absolute',
+                        transform: 'none',
+                        zIndex: '2'
+                    }}
+                >
+                    <div className="cmds-drinks-menu-panel__header">
+                        <h2 className="cmds-typography-subtitle">Assistant</h2>
+                        <div className="cmds-drinks-menu-panel__controls">
+                            <button onClick={() => {console.log('clicked DrinksMenu button')}} type="button" className="cmds-drinks-menu-panel__control-button">
+                                <CloseIcon size="base" />
+                            </button>
+                        </div>
+                    </div>
+                    <div className="cmds-drinks-menu-panel__contents">
+                        <div className="cmds-drinks-menu-panel__contents-inner">
+                            <Spacing bottom="small">
+                                <h3 className="cmds-typography-subtitle">1 issue</h3>
+                            </Spacing>
+                            <div className="c-suggestion-item c-suggestion-item--issue">
+                                <div className="c-suggestion-item__inner">
+                                    <div className="c-suggestion-item__indicator"></div>
+                                    <div className="c-suggestion-item__content">
+                                        <div className="c-suggestion-item__label cmds-typography-mini">Design</div>
+                                        <h3 className="c-suggestion-item__title">The countdown timer has expired</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </ComponentThumbnail>
     ),
