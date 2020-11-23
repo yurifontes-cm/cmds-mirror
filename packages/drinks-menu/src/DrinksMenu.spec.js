@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/extend-expect';
 import {act} from 'react-dom/test-utils';
 import {DrinksMenu, DrinksMenuPanel} from './index';
@@ -29,7 +30,29 @@ describe('DrinksMenu', () => {
     });
 
     it('should open the panel if you click the trigger.', () => {
-        expect(true).toBe(true);
+
+        const menuCallback = jest.fn();
+
+        const {container} = render(<DrinksMenu onDrinksMenuChange={menuCallback} buttonSlot={<button>Hi</button>} id="test">
+            <DrinksMenuPanel
+                type="primary"
+                heading="Assistant"
+            >
+                <div>woo</div>
+            </DrinksMenuPanel>
+        </DrinksMenu>);
+
+        const panelContainer = container.querySelector('.qa-drinks-menu-test');
+
+        const panelButton = panelContainer.querySelector('button');
+
+        userEvent.click(panelButton);
+
+        // should this be called with true or false?!?
+        expect(menuCallback).toHaveBeenCalled();
+        
+        expect(container.querySelector('.qa-drinks-menu-test.is-open')).toBeTruthy();
+        
     });
 
     it('should close the panel if you click the close button.', () => {

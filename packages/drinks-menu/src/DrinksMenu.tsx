@@ -153,6 +153,7 @@ const DrinksMenu = ({buttonSlot, children, id, onDrinksMenuChange = () => {}}: D
                 className={classNames({
                     'cmds-drinks-menu': true,
                     'js-drinks-menu': true,
+                    [`qa-drinks-menu-${id}`]: id,
                     [`js-drinks-menu-${id}`]: id,
                     'is-open': isAssistantOpen,
                 })}>

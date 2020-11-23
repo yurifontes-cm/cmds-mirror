@@ -105,7 +105,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                 'js-drinks-menu-panel-primary': type === 'primary',
                                 [`cmds-drinks-menu-panel--horizontal-spacing-${horizontalSpacing}`]: horizontalSpacing,
                                 [`cmds-drinks-menu-panel--${type}`]: type,
-                                [`is-active`]: isActive,
+                                [`is-active`]: isActivePanel,
                             })}>
                             <div className="cmds-drinks-menu-panel__header">
                                 {type === 'secondary' && (
