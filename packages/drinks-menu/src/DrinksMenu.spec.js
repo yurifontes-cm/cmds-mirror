@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import {act} from 'react-dom/test-utils';
-import {DrinksMenu} from './index';
+import {DrinksMenu, DrinksMenuPanel} from './index';
 
 /**
  * 1. Clicking the trigger, opens the main panel.
@@ -14,6 +14,20 @@ import {DrinksMenu} from './index';
  */
 
 describe('DrinksMenu', () => {
+
+    it('should render', () => {
+        const {container} = render(<DrinksMenu buttonSlot={<button>Hi</button>} id="drinks-menu">
+            <DrinksMenuPanel
+                type="primary"
+                heading="Assistant"
+            >
+                <div>woo</div>
+            </DrinksMenuPanel>
+        </DrinksMenu>);
+
+        expect(container).toBeTruthy();
+    });
+
     it('should open the panel if you click the trigger.', () => {
         expect(true).toBe(true);
     });
