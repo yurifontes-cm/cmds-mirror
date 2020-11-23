@@ -89,17 +89,109 @@ describe('DrinksMenu', () => {
     });
 
     it('should render the actions into the panel.', () => {
-        expect(true).toBe(true);
+        const menuCallback = jest.fn();
+
+        const {container} = render(<DrinksMenu onDrinksMenuChange={menuCallback} buttonSlot={<button>Hi</button>} id="test">
+            <DrinksMenuPanel
+                actions={[
+                    {
+                        PanelIcon: <span className="qa-panel-icon">yep</span>,
+                        controlsPanelKey: 'settings',
+                    },
+                ]}
+                type="primary"
+                heading="Assistant"
+            >
+                <div>woo</div>
+            </DrinksMenuPanel>
+        </DrinksMenu>);
+
+        expect(container.querySelector('.qa-panel-icon')).toBeTruthy();
     });
+
+        // secondary panel
 
     it('should open the correct panel when clicking the action.', () => {
-        expect(true).toBe(true);
+       const menuCallback = jest.fn();
+
+        const {container} = render(<DrinksMenu onDrinksMenuChange={menuCallback} buttonSlot={<button>Hi</button>} id="test">
+            <DrinksMenuPanel
+                actions={[
+                    {
+                        PanelIcon: <span className="qa-panel-icon">yep</span>,
+                        controlsPanelKey: 'settings',
+                    },
+                ]}
+                type="primary"
+                heading="Assistant"
+            >
+                <div>woo</div>
+            </DrinksMenuPanel>
+
+            <DrinksMenuPanel
+                type="secondary"
+                panelKey="settings"
+                heading="Settings"
+            >
+                <div>woo</div>
+            </DrinksMenuPanel>
+
+        </DrinksMenu>);
+
+        const settingsButton = container.querySelector('.qa-panel-icon');
+
+        userEvent.click(settingsButton);
+
+        const activeSecondaryPanel = container.querySelector('.js-drinks-menu-test-panel-secondary.is-active');
+
+        expect(activeSecondaryPanel).toBeTruthy();
     });
 
-    // secondary panel
+
 
     it('should close all panels when you click the close button in the secondary panel.', () => {
-        expect(true).toBe(true);
+        const menuCallback = jest.fn();
+
+        const {container} = render(<DrinksMenu onDrinksMenuChange={menuCallback} buttonSlot={<button>Hi</button>} id="test">
+            <DrinksMenuPanel
+                actions={[
+                    {
+                        PanelIcon: <span className="qa-panel-icon">yep</span>,
+                        controlsPanelKey: 'settings',
+                    },
+                ]}
+                type="primary"
+                heading="Assistant"
+            >
+                <div>woo</div>
+            </DrinksMenuPanel>
+
+            <DrinksMenuPanel
+                type="secondary"
+                panelKey="settings"
+                heading="Settings"
+            >
+                <div>woo</div>
+            </DrinksMenuPanel>
+
+        </DrinksMenu>);
+
+        const settingsButton = container.querySelector('.qa-panel-icon');
+
+        userEvent.click(settingsButton);
+
+        const activeSecondaryPanel = container.querySelector('.js-drinks-menu-test-panel-secondary.is-active');
+
+        const secondaryClose = activeSecondaryPanel.querySelector('.qa-drinks-menu-close-button');
+
+        // expect(container.querySelector('.qa-drinks-menu-test.is-open')).toBeTruthy();
+
+        userEvent.click(secondaryClose);
+
+        // expect(container.querySelector('.qa-drinks-menu-test.is-open')).toBeFalsy();
+
+
+
     });
 
     it('should close only the secondary panel if you click the back button', () => {
