@@ -1,0 +1,1 @@
+export {DrinksMenuDocument} from './DrinksMenuDocument';
