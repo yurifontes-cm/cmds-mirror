@@ -12,6 +12,7 @@ import {DrinksMenu, DrinksMenuPanel} from './index';
  * 4. Clicking an icon opens the correct panel.
  * 5. Clicking the close in a secondary closes the panel.
  * 6. Clicking the back button it goes back to the primary panel.
+ * 7. onDrinksMenuChange should emit the correct response when changing the state of the panel
  */
 
 describe('DrinksMenu', () => {

@@ -79,7 +79,7 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
 
 .cmds-drinks-menu-panel__contents {
     height: calc(100vh - 80px);
-    overflow-y: scroll;
+    overflow-y: auto;
     padding-bottom: rem($cmds-g-space-base);
     padding-top: rem($cmds-g-space-base);
 }
