@@ -2,10 +2,41 @@ import React, {Component} from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import {act} from 'react-dom/test-utils';
-import { DrinksMenu } from './index';
+import {DrinksMenu} from './index';
+
+/**
+ * 1. Clicking the trigger, opens the main panel.
+ * 2. Clicking the close closes all panels.
+ * 3. Should render the actions into the panel.
+ * 4. Clicking an icon opens the correct panel.
+ * 5. Clicking the close in a secondary closes the panel.
+ * 6. Clicking the back button it goes back to the primary panel.
+ */
 
 describe('DrinksMenu', () => {
-    it('should work', () => {
+    it('should open the panel if you click the trigger.', () => {
         expect(true).toBe(true);
-    })
+    });
+
+    it('should close the panel if you click the close button.', () => {
+        expect(true).toBe(true);
+    });
+
+    it('should render the actions into the panel.', () => {
+        expect(true).toBe(true);
+    });
+
+    it('should open the correct panel when clicking the action.', () => {
+        expect(true).toBe(true);
+    });
+
+    // secondary panel
+
+    it('should close all panels when you click the close button in the secondary panel.', () => {
+        expect(true).toBe(true);
+    });
+
+    it('should close only the secondary panel if you click the back button', () => {
+        expect(true).toBe(true);
+    });
 });
