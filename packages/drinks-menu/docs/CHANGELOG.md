@@ -1,3 +1,6 @@
+#### 0.0.8 (23 Nov 2020)
+* AdD: ability to call the panel using context.
+
 #### 0.0.6 (20 Nov 2020)
 * Fix: Fix tabIndex changes on anchors in primary panel to improve focus trap.
 
