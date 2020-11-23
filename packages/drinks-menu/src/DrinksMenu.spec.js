@@ -33,6 +33,7 @@ describe('DrinksMenu', () => {
 
         const menuCallback = jest.fn();
 
+        // this drinks menu change call back is not working as it should. It is firing once with false.
         const {container} = render(<DrinksMenu onDrinksMenuChange={menuCallback} buttonSlot={<button>Hi</button>} id="test">
             <DrinksMenuPanel
                 type="primary"
@@ -56,7 +57,35 @@ describe('DrinksMenu', () => {
     });
 
     it('should close the panel if you click the close button.', () => {
-        expect(true).toBe(true);
+        const menuCallback = jest.fn();
+
+        const {container} = render(<DrinksMenu onDrinksMenuChange={menuCallback} buttonSlot={<button>Hi</button>} id="test">
+            <DrinksMenuPanel
+                type="primary"
+                heading="Assistant"
+            >
+                <div>woo</div>
+            </DrinksMenuPanel>
+        </DrinksMenu>);
+
+        const panelContainer = container.querySelector('.qa-drinks-menu-test');
+
+        const panelButton = panelContainer.querySelector('button');
+
+        userEvent.click(panelButton);
+
+        // should this be called with true or false?!?
+        expect(menuCallback).toHaveBeenCalled();
+
+        expect(container.querySelector('.qa-drinks-menu-test.is-open')).toBeTruthy();
+
+        const openPanel = container.querySelector('.qa-drinks-menu-test-panel-primary');
+
+        const closeButton = openPanel.querySelector('.qa-drinks-menu-close-button');
+
+        userEvent.click(closeButton);
+        
+        expect(container.querySelector('.qa-drinks-menu-test.is-open')).toBeFalsy();
     });
 
     it('should render the actions into the panel.', () => {
