@@ -53,7 +53,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
         horizontalSpacing = 'medium',
         onPanelChange = () => {},
     }, ref) => {
-        const {activePanelKey, isPanelOpen, setPanelOpen, setActivePanelKey} = useContext(ActiveDrinksPanelContext);
+        const {activePanelKey, isPanelOpen, setPanelOpen, setActivePanelKey, id} = useContext(ActiveDrinksPanelContext);
 
         const isActive = panelKey === activePanelKey;
 
@@ -101,6 +101,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                             className={classNames({
                                 'cmds-drinks-menu-panel': true,
                                 [`js-drinks-menu-panel-${panelKey}`]: panelKey,
+                                [`js-drinks-menu-${id}-panel-${type}`]: id,
                                 'js-drinks-menu-panel-primary': type === 'primary',
                                 [`cmds-drinks-menu-panel--horizontal-spacing-${horizontalSpacing}`]: horizontalSpacing,
                                 [`cmds-drinks-menu-panel--${type}`]: type,

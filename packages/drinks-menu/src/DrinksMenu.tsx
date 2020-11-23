@@ -17,11 +17,13 @@ type ActiveDrinksPanelContextProps = {
     isPanelOpen: boolean;
     setPanelOpen: (openState: boolean) => void;
     setActivePanelKey: (key: string) => void;
+    id: string;
 }
 
 export const ActiveDrinksPanelContext = React.createContext<ActiveDrinksPanelContextProps>({
     activePanelKey: '',
     isPanelOpen: false,
+    id: '',
     setPanelOpen: (openState: boolean) => {},
     /**
      * If we need to call a panel from a button, this method can set the key.
@@ -42,9 +44,13 @@ interface DrinksMenuProps {
      * Hook to tell when the menu opens or closes.
      */
     onDrinksMenuChange?: (isOpen: boolean) => void;
+    /**
+     * Unique identifier for drinks menu.
+     */
+    id: string;
 }
 
-const DrinksMenu = ({buttonSlot, children, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
+const DrinksMenu = ({buttonSlot, children, id, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
     const drinksMenuTrigger = useRef<HTMLButtonElement>(null);
     // the primary panel is always active when open, the secondary panels will open on top of them
 
@@ -138,6 +144,7 @@ const DrinksMenu = ({buttonSlot, children, onDrinksMenuChange = () => {}}: Drink
                 setPanelOpen: (openState) => {
                     setAssistantOpen(openState);
                 },
+                id,
                 setActivePanelKey: (key) => {
                     setSecondaryAssistantPanelKey(key);
                 },
@@ -146,6 +153,7 @@ const DrinksMenu = ({buttonSlot, children, onDrinksMenuChange = () => {}}: Drink
                 className={classNames({
                     'cmds-drinks-menu': true,
                     'js-drinks-menu': true,
+                    [`js-drinks-menu-${id}`]: id,
                     'is-open': isAssistantOpen,
                 })}>
                 <div>

@@ -23,6 +23,7 @@ const CogIcon = () => {
 
 const DrinksMenuExample = () => (
     <DrinksMenu
+        id="example"
         onDrinksMenuChange={(openState) => {
             console.log({openState});
         }}
@@ -132,6 +133,7 @@ const DrinksMenuExample = () => (
 
 const DrinksMenuExampleCustomButton = () => (
     <DrinksMenu
+        id="custom-button"
         onDrinksMenuChange={(openState) => {
             console.log({openState});
         }}
