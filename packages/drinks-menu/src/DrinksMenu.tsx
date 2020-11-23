@@ -12,10 +12,20 @@ import './DrinksMenu.scss';
  * with context, we can just call the context from within the panels
  */
 
-export const ActiveDrinksPanelContext = React.createContext({
+type ActiveDrinksPanelContextProps = {
+    activePanelKey: string;
+    isPanelOpen: boolean;
+    setPanelOpen: (openState: boolean) => void;
+    setActivePanelKey: (key: string) => void;
+}
+
+export const ActiveDrinksPanelContext = React.createContext<ActiveDrinksPanelContextProps>({
     activePanelKey: '',
     isPanelOpen: false,
     setPanelOpen: (openState: boolean) => {},
+    /**
+     * If we need to call a panel from a button, this method can set the key.
+     */
     setActivePanelKey: (key: string) => {},
 });
 

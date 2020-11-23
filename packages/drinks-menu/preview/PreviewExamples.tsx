@@ -85,13 +85,20 @@ const DrinksMenuExample = () => (
                         <div style={{marginRight: '4px', width: '50px'}}>🍺</div>
                         <div>500 calories of yeast</div>
                     </div>
-                    <div style={{display: 'flex'}}>
+
+                     <div style={{display: 'flex'}}>
                         <div style={{marginRight: '4px', width: '50px'}}>☕️</div>
                         <div>coffee</div>
                         <div hidden>
                             <button className="js-no-focus" type="button">dont focus me</button>
                         </div>
                     </div>
+                    
+                    <div>
+                        <button className="js-focus" type="button">please focus me</button>
+                    </div>
+                   
+                   
                 </div>
             </DrinksMenuPanel>
         </div>
@@ -103,6 +110,19 @@ const DrinksMenuExample = () => (
             >
                 <p>Choose what aspects you want help reviewing in all your campaigns.</p>
                 <p>Hello!</p>
+                 <div style={{display: 'flex'}}>
+                        <div style={{marginRight: '4px', width: '50px'}}>☕️</div>
+                        <div>coffee</div>
+                        <div hidden>
+                            <button className="js-no-focus" type="button">dont focus me</button>
+                        </div>
+                    </div>
+                     <div>
+                        <a href="#wat">anchor anchor</a>
+                    </div>
+                    <div>
+                        <button className="js-focus" type="button">please focus me</button>
+                    </div>
             </DrinksMenuPanel>
         </div>
     </DrinksMenu>
