@@ -67,6 +67,20 @@ const toggle = () => (
     </form>
 );
 
+const toggleSlider = () => (
+    <form>
+        <Toggle
+            appearance="slider"
+            name="toggle-slider"
+            id="toggle-slider"
+            onChange={() => {
+                console.log('woo');
+            }}
+            label="blob"
+        />
+    </form>
+);
+
 const toggleDisabled = () => (
     <React.Fragment>
         <Spacing outsideSize="large">
@@ -119,6 +133,10 @@ const examples = [
     {
         name: 'Toggle',
         component: toggle,
+    },
+    {
+        name: 'Toggle slider appearance',
+        component: toggleSlider,
     },
     {
         name: 'Toggle with delay',

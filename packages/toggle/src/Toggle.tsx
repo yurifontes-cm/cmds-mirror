@@ -5,6 +5,7 @@ import {isNil} from '@cm-utils/is-nil';
 import classNames from 'classnames';
 
 interface Props {
+    appearance?: 'slider';
     checked?: boolean;
     disabled?: boolean;
     id: string;
@@ -23,6 +24,10 @@ const inputStates = {
 
 class Toggle extends PureComponent<Props> {
     static propTypes = {
+        /**
+         * Specifies the appearance of the component.
+         */
+        appearance: PropTypes.oneOf(['slider']),
         /** Signals that the Toggle is on or off. */
         checked: PropTypes.bool,
         /** Signals that the component is disabled. */
@@ -53,7 +58,7 @@ class Toggle extends PureComponent<Props> {
     };
 
     render() {
-        const {onClick, onChange, checked, disabled, id, label, hideLabel, qaOverride, ...props} = this.props;
+        const {appearance, onClick, onChange, checked, disabled, id, label, hideLabel, qaOverride, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
@@ -65,6 +70,7 @@ class Toggle extends PureComponent<Props> {
                     {
                         'cmds-toggle': true,
                         'is-disabled': disabled,
+                        [`cmds-toggle--${appearance}`]: appearance,
                     }
                 )}>
                 <fieldset>
@@ -102,8 +108,28 @@ class Toggle extends PureComponent<Props> {
                                 [`qa-${qaOverride}`]: qaOverride,
 
                             })} htmlFor={id}>
-                                <span className="cmds-toggle__text cmds-toggle__on">{inputStates.On}</span>
-                                <span className="cmds-toggle__text cmds-toggle__off">{inputStates.Off}</span>
+                                <span
+                                    className={classNames(
+                                        {
+                                            'cmds-toggle__text': true,
+                                            'cmds-toggle__on': true,
+                                            'cmds-g-visuallyhidden': appearance === 'slider',
+                                        }
+                                    )}
+                                >
+                                    {inputStates.On}
+                                </span>
+                                <span
+                                    className={classNames(
+                                        {
+                                            'cmds-toggle__text': true,
+                                            'cmds-toggle__off': true,
+                                            'cmds-g-visuallyhidden': appearance === 'slider',
+                                        }
+                                    )}
+                                >
+                                    {inputStates.Off}
+                                </span>
                             </label>
                         </div>
                     </div>
