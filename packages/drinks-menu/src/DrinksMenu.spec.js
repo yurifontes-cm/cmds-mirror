@@ -52,9 +52,9 @@ describe('DrinksMenu', () => {
 
         // should this be called with true or false?!?
         expect(menuCallback).toHaveBeenCalled();
-        
+
         expect(container.querySelector('.qa-drinks-menu-test.is-open')).toBeTruthy();
-        
+
     });
 
     it('should close the panel if you click the close button.', () => {
@@ -85,7 +85,7 @@ describe('DrinksMenu', () => {
         const closeButton = openPanel.querySelector('.qa-drinks-menu-close-button');
 
         userEvent.click(closeButton);
-        
+
         expect(container.querySelector('.qa-drinks-menu-test.is-open')).toBeFalsy();
     });
 
@@ -143,7 +143,7 @@ describe('DrinksMenu', () => {
 
         userEvent.click(settingsButton);
 
-        const activeSecondaryPanel = container.querySelector('.js-drinks-menu-test-panel-secondary.is-active');
+        const activeSecondaryPanel = container.querySelector('.qa-drinks-menu-panel-secondary.is-active');
 
         expect(activeSecondaryPanel).toBeTruthy();
     });
@@ -181,13 +181,13 @@ describe('DrinksMenu', () => {
 
         userEvent.click(settingsButton);
 
-        const activeSecondaryPanel = container.querySelector('.js-drinks-menu-test-panel-secondary.is-active');
+        const activeSecondaryPanel = container.querySelector('.qa-drinks-menu-panel-secondary.is-active');
 
         const secondaryClose = activeSecondaryPanel.querySelector('.qa-drinks-menu-close-button');
 
         userEvent.click(secondaryClose);
 
-        expect(container.querySelector('.js-drinks-menu-test-panel-secondary.is-active')).toBeNull();
+        expect(container.querySelector('.qa-drinks-menu-panel-secondary.is-active')).toBeNull();
 
         // should probably check if the main one is active also.
 
@@ -227,7 +227,7 @@ describe('DrinksMenu', () => {
 
         userEvent.click(settingsButton);
 
-        const activeSecondaryPanel = container.querySelector('.js-drinks-menu-test-panel-secondary.is-active');
+        const activeSecondaryPanel = container.querySelector('.qa-drinks-menu-panel-secondary.is-active');
 
         expect(activeSecondaryPanel).toBeTruthy();
 
@@ -235,6 +235,6 @@ describe('DrinksMenu', () => {
 
         userEvent.click(secondaryBack);
 
-        expect(container.querySelector('.js-drinks-menu-test-panel-secondary.is-active')).toBeNull();
+        expect(container.querySelector('.qa-drinks-menu-panel-secondary.is-active')).toBeNull();
     });
 });

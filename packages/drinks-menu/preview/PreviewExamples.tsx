@@ -94,12 +94,12 @@ const DrinksMenuExample = () => (
                             <button className="js-no-focus" type="button">dont focus me</button>
                         </div>
                     </div>
-                    
+
                     <div>
                         <button className="js-focus" type="button">please focus me</button>
                     </div>
-                   
-                   
+
+
                 </div>
             </DrinksMenuPanel>
         </div>
@@ -211,7 +211,7 @@ const DrinksMenuExampleCustomButton = () => (
                 heading="Assistant settings"
             >
                 <p>Choose what aspects you want help reviewing in all your campaigns.</p>
-                
+
                 <button type="button">sup</button>
                 <p>Hello! <a href="#">HTML4</a></p>
             </DrinksMenuPanel>
