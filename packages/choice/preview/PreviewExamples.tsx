@@ -7,13 +7,9 @@ import {ThemeSwitcher} from '@cmds/theme-switcher';
 
 import '@cm-utils/polyfills';
 
-const StoryOuter = ({children}) => (
-    <div className="story-outer">{children}</div>
-);
+const StoryOuter = ({children}) => <div className="story-outer">{children}</div>;
 
-const CheckboxOuter = ({children}) => (
-    <div className="checkbox-outer">{children}</div>
-);
+const CheckboxOuter = ({children}) => <div className="checkbox-outer">{children}</div>;
 
 interface RenderProps {
     radioKey: string | null;
@@ -335,10 +331,9 @@ const examples = [
                         />
                         <Choice
                             checked={checked === '2'}
-                            disabled={true}
                             onChange={toggleRadio('2')}
                             id="songs-pre-selected_2"
-                            label="Video Killed the Radio Star 📼"
+                            label="(This is enabled) Video Killed the Radio Star 📼"
                             name="songs-pre-selected"
                         />
                         <Choice
@@ -441,173 +436,176 @@ const examples = [
         name: 'Radio',
         category: 'Base panel',
         component: () => {
-
             const [checkedItem, setCheckedItem] = useState('');
 
             return (
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr 1fr',
-                    gridGap: '8px',
-                }}>
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: '1fr 1fr 1fr',
+                        gridGap: '8px',
+                    }}>
                     <div>
-                    <Choice
-                        appearance="base-panel"
-                        type="radio"
-                        disabled={false}
-                        checked={checkedItem === '1'}
-                        label={
-                            <div className="c-design-email-options__label">
-                                <div className="c-design-email-options__icon" />
-                                <h2 className="c-design-email-options__title">Reuse</h2>
-                                <p className="c-design-email-options__description cmds-font-size--small">
-                                    Perfect for saving time if this email is similar to a previous one.
-                                </p>
-                            </div>
-                        }
-                        name="radio-panel"
-                        id={'radio-1'}
-                        onChange={() => {
-                            setCheckedItem('1')
-                        }}
-                    />
+                        <Choice
+                            appearance="base-panel"
+                            type="radio"
+                            disabled={false}
+                            checked={checkedItem === '1'}
+                            label={
+                                <div className="c-design-email-options__label">
+                                    <div className="c-design-email-options__icon" />
+                                    <h2 className="c-design-email-options__title">Reuse</h2>
+                                    <p className="c-design-email-options__description cmds-font-size--small">
+                                        Perfect for saving time if this email is similar to a previous one.
+                                    </p>
+                                </div>
+                            }
+                            name="radio-panel"
+                            id={'radio-1'}
+                            onChange={() => {
+                                setCheckedItem('1');
+                            }}
+                        />
                     </div>
                     <div>
-                    <Choice
-                        appearance="base-panel"
-                        type="radio"
-                        disabled={false}
-                        checked={checkedItem === '2'}
-                        label={
-                            <div className="c-design-email-options__label">
-                                <div className="c-design-email-options__icon" />
-                                <h2 className="c-design-email-options__title">Template</h2>
-                                <p className="c-design-email-options__description cmds-font-size--small">
-                                    Perfect for saving time if this email is similar to a previous one.
-                                </p>
-                            </div>
-                        }
-                        name="radio-panel"
-                        id={'radio-2'}
-                        onChange={() => {
-                            setCheckedItem('2')
-                        }}
-                    />
+                        <Choice
+                            appearance="base-panel"
+                            type="radio"
+                            disabled={false}
+                            checked={checkedItem === '2'}
+                            label={
+                                <div className="c-design-email-options__label">
+                                    <div className="c-design-email-options__icon" />
+                                    <h2 className="c-design-email-options__title">Template</h2>
+                                    <p className="c-design-email-options__description cmds-font-size--small">
+                                        Perfect for saving time if this email is similar to a previous one.
+                                    </p>
+                                </div>
+                            }
+                            name="radio-panel"
+                            id={'radio-2'}
+                            onChange={() => {
+                                setCheckedItem('2');
+                            }}
+                        />
                     </div>
                     <div>
-                    <Choice
-                        appearance="base-panel"
-                        type="radio"
-                        disabled={false}
-                        checked={checkedItem === '3'}
-                        label={
-                            <div className="c-design-email-options__label">
-                                <div className="c-design-email-options__icon" />
-                                <h2 className="c-design-email-options__title">HTML</h2>
-                                <p className="c-design-email-options__description cmds-font-size--small">
-                                    Perfect for saving time if this email is similar to a previous one.
-                                </p>
-                            </div>
-                        }
-                        name="radio-panel"
-                        id={'radio-3'}
-                        onChange={() => {
-                            setCheckedItem('3')
-                        }}
-                    />
+                        <Choice
+                            appearance="base-panel"
+                            type="radio"
+                            disabled={false}
+                            checked={checkedItem === '3'}
+                            label={
+                                <div className="c-design-email-options__label">
+                                    <div className="c-design-email-options__icon" />
+                                    <h2 className="c-design-email-options__title">HTML</h2>
+                                    <p className="c-design-email-options__description cmds-font-size--small">
+                                        Perfect for saving time if this email is similar to a previous one.
+                                    </p>
+                                </div>
+                            }
+                            name="radio-panel"
+                            id={'radio-3'}
+                            onChange={() => {
+                                setCheckedItem('3');
+                            }}
+                        />
                     </div>
                 </div>
-            )
+            );
         },
     },
     {
         name: 'Checkbox',
         category: 'Base panel',
         component: () => {
-
             const [checkedItems, setCheckedItems] = useState([]);
 
             const toggleItem = (id: string) => {
                 if (checkedItems.includes(id)) {
-                    setCheckedItems(checkedItems.filter((item) => {
-                        return item !== id;
-                    }));
+                    setCheckedItems(
+                        checkedItems.filter((item) => {
+                            return item !== id;
+                        })
+                    );
                 } else {
                     setCheckedItems(checkedItems.concat(id));
                 }
-            }
+            };
 
             return (
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr 1fr',
-                    gridGap: '8px'
-                }}>
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: '1fr 1fr 1fr',
+                        gridGap: '8px',
+                    }}>
                     <div>
-                    <Choice
-                        appearance="base-panel"
-                        type="checkbox"
-                        checked={checkedItems.includes('1')}
-                        label={
-                            <div className="c-design-email-options__label">
-                                <div className="c-design-email-options__icon" />
-                                <h2 className="c-design-email-options__title">Templates</h2>
-                                <p className="c-design-email-options__description cmds-font-size--small">
-                                    Perfect for saving time if this email is similar to a previous one.
-                                </p>
-                            </div>
-                        }
-                        name="check-panel"
-                        id={'yep-1'}
-                        onChange={() => {
-                            toggleItem('1');
-                        }}
-                    />
-                </div>
+                        <Choice
+                            appearance="base-panel"
+                            type="checkbox"
+                            checked={checkedItems.includes('1')}
+                            label={
+                                <div className="c-design-email-options__label">
+                                    <div className="c-design-email-options__icon" />
+                                    <h2 className="c-design-email-options__title">Templates</h2>
+                                    <p className="c-design-email-options__description cmds-font-size--small">
+                                        Perfect for saving time if this email is similar to a previous one.
+                                    </p>
+                                </div>
+                            }
+                            name="check-panel"
+                            id={'yep-1'}
+                            onChange={() => {
+                                toggleItem('1');
+                            }}
+                        />
+                    </div>
                     <div>
-                    <Choice
-                        appearance="base-panel"
-                        type="checkbox"
-                        checked={checkedItems.includes('2')}
-                        label={
-                            <div className="c-design-email-options__label">
-                                <div className="c-design-email-options__icon" />
-                                <h2 className="c-design-email-options__title">Import HTML</h2>
-                                <p className="c-design-email-options__description cmds-font-size--small">
-                                    Perfect for saving time if this email is similar to a previous one.
-                                </p>
-                            </div>
-                        }
-                        name="check-panel"
-                        id={'yep-2'}
-                        onChange={() => {
-                            toggleItem('2');
-                        }}
-                    />
-                </div>     
-                <div>
-                    <Choice
-                        appearance="base-panel"
-                        type="checkbox"
-                        checked={checkedItems.includes('3')}
-                        label={
-                            <div className="c-design-email-options__label">
-                                <div className="c-design-email-options__icon" />
-                                <h2 className="c-design-email-options__title">Reuse a past email</h2>
-                                <p className="c-design-email-options__description cmds-font-size--small">
-                                    Perfect for saving time if this email is similar to a previous one.
-                                </p>
-                            </div>
-                        }
-                        name="check-panel"
-                        id={'yep-3'}
-                        onChange={() => {
-                            toggleItem('3');
-                        }}
-                    />
+                        <Choice
+                            appearance="base-panel"
+                            type="checkbox"
+                            checked={checkedItems.includes('2')}
+                            label={
+                                <div className="c-design-email-options__label">
+                                    <div className="c-design-email-options__icon" />
+                                    <h2 className="c-design-email-options__title">Import HTML</h2>
+                                    <p className="c-design-email-options__description cmds-font-size--small">
+                                        Perfect for saving time if this email is similar to a previous one.
+                                    </p>
+                                </div>
+                            }
+                            name="check-panel"
+                            id={'yep-2'}
+                            onChange={() => {
+                                toggleItem('2');
+                            }}
+                        />
+                    </div>
+                    <div>
+                        <Choice
+                            appearance="base-panel"
+                            type="checkbox"
+                            checked={checkedItems.includes('3')}
+                            label={
+                                <div className="c-design-email-options__label">
+                                    <div className="c-design-email-options__icon" />
+                                    <h2 className="c-design-email-options__title">Reuse a past email</h2>
+                                    <p className="c-design-email-options__description cmds-font-size--small">
+                                        Perfect for saving time if this email is similar to a previous one.
+                                    </p>
+                                </div>
+                            }
+                            name="check-panel"
+                            id={'yep-3'}
+                            onChange={() => {
+                                toggleItem('3');
+                            }}
+                        />
+                    </div>
                 </div>
-                </div> );
-        }
+            );
+        },
     },
     {
         name: 'Panel with disabled options',
@@ -874,6 +872,53 @@ const examples = [
         ),
     },
     {
+        name: 'Disabled options',
+        category: 'Checkbox',
+        component: () => (
+            <CheckboxOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div>
+                                <Choice
+                                    type="checkbox"
+                                    disabled={true}
+                                    name="storyCheck"
+                                    label="Ur Life One Night"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="(This is enabled) Can’t Keep Checking My Phone"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    disabled={true}
+                                    name="storyCheck"
+                                    label="Extreme Wealth and Casual Cruelty"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    disabled={true}
+                                    name="storyCheck"
+                                    label="The World Is Crowded"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </CheckboxOuter>
+        ),
+    },
+    {
         name: 'Panel',
         category: 'Checkbox',
         component: () => (
@@ -975,6 +1020,67 @@ const examples = [
                                     <Choice
                                         appearance="compact-panel"
                                         type="checkbox"
+                                        heading="1,000+ "
+                                        name="storyFour"
+                                        label="Quite a lot"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </StoryOuter>
+        ),
+    },
+    {
+        name: 'Compact panel disabled',
+        category: 'Checkbox',
+        component: () => (
+            <StoryOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        disabled={true}
+                                        heading="1 – 10"
+                                        name="storyOne"
+                                        label="That is small"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        name="storyTwo"
+                                        label="(this is enabled) 11 - 100"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        disabled={true}
+                                        name="storyThree"
+                                        label="101 - 1,000"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        disabled={true}
                                         heading="1,000+ "
                                         name="storyFour"
                                         label="Quite a lot"
