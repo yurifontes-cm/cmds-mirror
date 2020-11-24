@@ -99,7 +99,7 @@
     "@cmds/tag": "^0.1.1",
     "@cmds/textarea": "^11.0.1",
     "@cmds/toast": "^9.2.1",
-    "@cmds/toggle": "^6.3.1",
+    "@cmds/toggle": "^6.4.0",
     "@cmds/typeahead": "^11.0.1",
     "@testing-library/dom": "^7.20.0",
     "@testing-library/jest-dom": "^5.11.4",

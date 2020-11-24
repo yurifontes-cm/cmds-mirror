@@ -73,7 +73,7 @@
     "@cmds/tag": "^0.1.1",
     "@cmds/textarea": "^11.0.1",
     "@cmds/toast": "^9.2.1",
-    "@cmds/toggle": "^6.3.1",
+    "@cmds/toggle": "^6.4.0",
     "@cmds/tooltip": "^5.1.1",
     "@cmds/typeahead": "^11.0.1",
     "clipboard": "^2.0.4",

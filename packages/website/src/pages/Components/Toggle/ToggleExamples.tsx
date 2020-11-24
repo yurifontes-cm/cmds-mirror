@@ -11,6 +11,21 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Slider',
+                id: 'slider',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'Attributes',
         type: 'options',
@@ -36,6 +51,7 @@ const ToggleExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         hideLabel: false,
         isDisabled: false,
+        appearance: 'default',
     });
 
     useEffect(() => {
@@ -76,7 +92,7 @@ const ToggleExamples = () => {
     useEffect(() => {
         setQueryFromState({
             state: exampleState,
-            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+            filterKeys: [],
         });
         // any time exampleState changes, change the url
     }, [exampleState]);
@@ -91,6 +107,7 @@ const ToggleExamples = () => {
                                 {...{
                                     hideLabel: exampleState.hideLabel,
                                     disabled: exampleState.isDisabled,
+                                    appearance: exampleState.appearance,
                                     ...exampleState,
                                 }}
                                 id="example-toggle"
@@ -117,7 +134,8 @@ const ToggleExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Toggle${exampleState.hideLabel ? `
+                overrideOutput={`<Toggle ${exampleState.appearance === 'slider' ? `
+    appearance="slider"` : ''}${exampleState.hideLabel ? `
     hideLabel={true}` : ''}${exampleState.isDisabled ? `
     disabled={true}` : ''}
     id="example-toggle"
@@ -131,7 +149,7 @@ const ToggleExamples = () => {
         // when using this with a fetch call and event.preventDefault();
         // there is an example of this in the Journeys 'on' switch
     }}
-     />`}
+/>`}
             />
         </div>
     );
