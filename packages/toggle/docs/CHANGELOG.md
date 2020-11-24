@@ -1,4 +1,4 @@
-#### 6.7.0 (25 Nov 2020)
+#### 6.4.0 (25 Nov 2020)
 * Add: New appearance, `slider`.
 
 #### 6.3.1 (9 Jul 2020)
