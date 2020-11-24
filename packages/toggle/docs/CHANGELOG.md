@@ -1,3 +1,5 @@
+#### 6.4.0 (25 Nov 2020)
+* Add: New appearance, `slider`.
 
 #### 6.3.1 (9 Jul 2020)
 * Fix: Focus variable interpolation issue, className was still extensible when it was marked as removed in version 6.0.0

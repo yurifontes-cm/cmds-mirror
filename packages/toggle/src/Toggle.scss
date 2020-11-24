@@ -47,7 +47,7 @@
     width: rem($cmds-toggle-width);
 
     &::after {
-        background-color: $cmds-g-color-white;
+        background-color: $cmds-toggle-nib-background-color;
         border-radius: 50%;
         content: '';
         height: rem($cmds-toggle-nib-size);
@@ -105,4 +105,34 @@
 
 .cmds-toggle__checkbox:focus + .cmds-toggle__label {
     box-shadow: $cmds-toggle-focus-shadow;
+}
+
+/**
+ * Slider appearance.
+ */
+
+.cmds-toggle.cmds-toggle--slider {
+    .cmds-toggle__label {
+        background-color: $cmds-toggle-appearance-slider-background-color;
+        box-shadow: none;
+        height: rem($cmds-toggle-appearance-slider-height);
+        width: rem($cmds-toggle-appearance-slider-width);
+    }
+
+    .cmds-toggle__label::after {
+        box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
+        height: rem($cmds-toggle-appearance-slider-nib-size);
+        left: 0;
+        top: rem($cmds-toggle-appearance-slider-nib-inset);
+        width: rem($cmds-toggle-appearance-slider-nib-size);
+    }
+
+    .cmds-toggle__checkbox:checked + .cmds-toggle__label {
+        background-color: $cmds-toggle-appearance-slider-checked-background-color;
+    }
+
+    .cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
+        background-color: $cmds-toggle-appearance-slider-checked-nib-background-color;
+        transform: translateX(19px);
+    }
 }
