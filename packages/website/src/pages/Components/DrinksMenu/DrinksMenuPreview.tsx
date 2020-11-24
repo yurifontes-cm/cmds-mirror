@@ -39,37 +39,39 @@ const DrinksMenuPreview = () => (
             top: '0',
             zIndex: '1',
         }}></div>
-        <div
-            className="cmds-drinks-menu-panel is-active js-drinks-menu-panel-primary cmds-drinks-menu-panel--horizontal-spacing-medium cmds-drinks-menu-panel--primary"
-            style={{
-                height: '30rem',
-                position: 'absolute',
-                transform: 'none',
-                zIndex: '2'
-            }}
-        >
-            <div className="cmds-drinks-menu-panel__header">
-                <h2 className="cmds-typography-subtitle">Assistant</h2>
-                <div className="cmds-drinks-menu-panel__controls">
-                    <button onClick={() => {console.log('clicked DrinksMenu button')}} type="button" className="cmds-drinks-menu-panel__control-button">
-                        <CogIcon />
-                    </button>
-                    <button onClick={() => {console.log('clicked DrinksMenu button')}} type="button" className="cmds-drinks-menu-panel__control-button">
-                        <CloseIcon size="base" />
-                    </button>
+        <div className="cmds-drinks-menu-panel is-active cmds-drinks-menu-panel--horizontal-spacing-medium cmds-drinks-menu-panel--primary">
+            <div
+                className="cmds-drinks-menu-panel__inner js-drinks-menu-panel-primary"
+                style={{
+                    height: '30rem',
+                    position: 'absolute',
+                    transform: 'none',
+                    zIndex: '2'
+                }}
+            >
+                <div className="cmds-drinks-menu-panel__header">
+                    <h2 className="cmds-typography-subtitle">Assistant</h2>
+                    <div className="cmds-drinks-menu-panel__controls">
+                        <button onClick={() => {console.log('clicked DrinksMenu button')}} type="button" className="cmds-drinks-menu-panel__control-button">
+                            <CogIcon />
+                        </button>
+                        <button onClick={() => {console.log('clicked DrinksMenu button')}} type="button" className="cmds-drinks-menu-panel__control-button">
+                            <CloseIcon size="base" />
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div className="cmds-drinks-menu-panel__contents">
-                <div className="cmds-drinks-menu-panel__contents-inner">
-                    <Spacing bottom="small">
-                        <h3 className="cmds-typography-subtitle">1 issue</h3>
-                    </Spacing>
-                    <div className="c-suggestion-item c-suggestion-item--issue">
-                        <div className="c-suggestion-item__inner">
-                            <div className="c-suggestion-item__indicator"></div>
-                            <div className="c-suggestion-item__content">
-                                <div className="c-suggestion-item__label cmds-typography-mini">Design</div>
-                                <h3 className="c-suggestion-item__title">The countdown timer has expired</h3>
+                <div className="cmds-drinks-menu-panel__contents">
+                    <div className="cmds-drinks-menu-panel__contents-inner">
+                        <Spacing bottom="small">
+                            <h3 className="cmds-typography-subtitle">1 issue</h3>
+                        </Spacing>
+                        <div className="c-suggestion-item c-suggestion-item--issue">
+                            <div className="c-suggestion-item__inner">
+                                <div className="c-suggestion-item__indicator"></div>
+                                <div className="c-suggestion-item__content">
+                                    <div className="c-suggestion-item__label cmds-typography-mini">Design</div>
+                                    <h3 className="c-suggestion-item__title">The countdown timer has expired</h3>
+                                </div>
                             </div>
                         </div>
                     </div>
