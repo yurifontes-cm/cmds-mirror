@@ -1,3 +1,6 @@
+#### 0.0.11 (24 Nov 2010) 
+* Fix: collapse `form` element font size in firefox to prevent mystery space appearing.
+
 #### 0.0.10 (24 Nov 2020)
 * Change: make the panel's contents `overflow: auto` instead of `overflow: scroll`
 

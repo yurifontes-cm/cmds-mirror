@@ -88,8 +88,12 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
 
         // the fieldset technique will work but is potentially a bit clunky
         return (
-            <div ref={ref}>
-                <form>
+            <div
+                ref={ref}
+                className={classNames({
+                'cmds-drinks-menu-panel': true,
+            })}>
+                <form className="cmds-drinks-menu-panel__form">
                     <fieldset disabled={!((isPanelOpen && type === 'primary') || (isActive && type !== 'primary'))}>
                         <div
                             onKeyDown={(event) => {
@@ -100,7 +104,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                             ref={focusRef}
                             tabIndex={(isPanelOpen && type === 'primary') || (isActive && type !== 'primary') ? 0 : -1}
                             className={classNames({
-                                'cmds-drinks-menu-panel': true,
+                                'cmds-drinks-menu-panel__inner': true,
                                 [`js-drinks-menu-panel-${panelKey}`]: panelKey,
                                 [`js-drinks-menu-${id}-panel-${type}`]: id,
                                 [`qa-drinks-menu-${id}-panel-${type}`]: id,
