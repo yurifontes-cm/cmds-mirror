@@ -92,6 +92,8 @@ const Textarea = forwardRef(({
 
         const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 
+        const showHints = Boolean(description || isInvalid || isCounterVisible);
+
         return (
             <div className="cmds-textarea-wrapper">
                 <label
@@ -122,24 +124,26 @@ const Textarea = forwardRef(({
                     required={required}
                     value={textareaValue}
                 />
-                <div className="cmds-textarea__hints">
-                    <div>
-                        {Boolean(description || isInvalid) && (
-                            <FormHint
-                                block={true}
-                                description={description}
-                                errorMessage={errorMessage}
-                                id={`${id}-hint`}
-                                isInvalid={isInvalid}
-                            />
+                {showHints && (
+                    <div className="cmds-textarea__hints">
+                        <div>
+                            {Boolean(description || isInvalid) && (
+                                <FormHint
+                                    block={true}
+                                    description={description}
+                                    errorMessage={errorMessage}
+                                    id={`${id}-hint`}
+                                    isInvalid={isInvalid}
+                                />
+                            )}
+                        </div>
+                        {isCounterVisible && (
+                            <div className="cmds-textarea__counter">
+                                {value ? (value as string).length : 0} / {maxLength}
+                            </div>
                         )}
                     </div>
-                    {isCounterVisible && (
-                        <div className="cmds-textarea__counter">
-                            {value ? (value as string).length : 0} / {maxLength}
-                        </div>
-                    )}
-                </div>
+                )}
             </div>
         );
 
