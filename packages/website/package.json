@@ -71,7 +71,7 @@
     "@cmds/table": "^12.2.0",
     "@cmds/tabs": "^5.1.2",
     "@cmds/tag": "^0.1.1",
-    "@cmds/textarea": "^11.0.1",
+    "@cmds/textarea": "^11.1.0",
     "@cmds/toast": "^9.2.1",
     "@cmds/toggle": "^6.4.0",
     "@cmds/tooltip": "^5.1.1",
