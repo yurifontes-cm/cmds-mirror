@@ -1,3 +1,6 @@
+#### 11.1.0 (26 Nov 2020)
+* Fix: Add condition to properly hide hints area when there is nothing to show.
+
 #### 11.0.1 (12 Aug 2020)
 * Fix: Change `onChange` type definition to use HTMLTextAreaElement.
 
