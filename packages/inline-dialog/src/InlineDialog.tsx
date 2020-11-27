@@ -78,6 +78,10 @@ interface InlineDialogProps {
      * Not recommended to go against the default, this will turn off focus trap behaviour.
      */
     isFocusTrapEnabled?: boolean;
+    /**
+     * Sets the width of the contentSlot box.
+     */
+    width?: string;
 }
 const InlineDialog = forwardRef(({
     isDialogControlledOpen,
@@ -94,6 +98,7 @@ const InlineDialog = forwardRef(({
     autofocus = true,
     checkViewportOnPropChange,
     isFocusTrapEnabled = true,
+    width: boxWidth = 'auto',
 }: InlineDialogProps, ref: any) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const prevDialogOpen = usePrevious(isDialogOpen);
@@ -261,7 +266,7 @@ const InlineDialog = forwardRef(({
                             }}
                             ref={innerDialogRef}
                             className="cmds-inline-dialog__positioner">
-                            <div className="cmds-inline-dialog__box">
+                            <div className="cmds-inline-dialog__box" style={{width: boxWidth}}>
                                 {contentSlot}
                             </div>
                         </div>

@@ -1,3 +1,6 @@
+#### 0.5.0 (26 Nov 2020)
+* Add: `width` prop to set the width of the box manually, defaults to `auto`.
+
 #### 0.4.0 (5 Nov 2020)
 * Add: `InlineDialogButton` export to make it easier to use a pre-packaged version of the button intended for Icons and Icons with text.
 
