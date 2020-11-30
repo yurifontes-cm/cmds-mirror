@@ -50,6 +50,18 @@ interface Props {
      */
     onChange: (event: React.FormEvent<HTMLTextAreaElement>) => void;
     /**
+     * A function that is called when your mouse releases on the Textarea.
+     */
+    onMouseUp?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
+    /**
+     * A function that is called when your mouse is pressed down on the Textarea.
+     */
+    onMouseDown?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
+    /**
+     * A function that is called when the Textarea loses focus.
+     */
+    onBlur?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
+    /**
      * Allows the usage of React refs.
      */
     ref?: string;
@@ -83,6 +95,9 @@ const Textarea = forwardRef(({
             label,
             maxLength,
             onChange,
+            onMouseDown = () => {},
+            onMouseUp = () => {},
+            onBlur = () => {},
             required = false,
             resize,
             qaOverride,
@@ -118,6 +133,9 @@ const Textarea = forwardRef(({
                         [`cmds-textarea--${height}`]: height,
                     })}
                     id={id}
+                    onMouseDown={onMouseDown}
+                    onMouseUp={onMouseUp}
+                    onBlur={onBlur}
                     maxLength={maxLength}
                     onChange={onChange}
                     ref={ref}

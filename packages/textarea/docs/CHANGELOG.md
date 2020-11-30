@@ -1,3 +1,6 @@
+#### 11.2.0 (30 Nov 2020)
+* Add: Ability to use `onBlur` `onMouseUp` and `onMouseDown` on `Textarea`
+
 #### 11.1.0 (26 Nov 2020)
 * Fix: Add condition to properly hide hints area when there is nothing to show.
 
