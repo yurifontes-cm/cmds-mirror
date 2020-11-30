@@ -1,3 +1,6 @@
+#### 6.5.0 (30 Nov 2020)
+* Add: in `ToggleProps` make `onClick` and `onChange` optional, allow you to optionally use the event when using these callbacks.
+
 #### 6.4.0 (25 Nov 2020)
 * Add: New appearance, `slider`.
 

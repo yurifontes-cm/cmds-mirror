@@ -10,8 +10,8 @@ interface Props {
     disabled?: boolean;
     id: string;
     name: string;
-    onClick: (event: React.FormEvent<HTMLInputElement>) => void;
-    onChange: () => void;
+    onClick?: (event?: React.FormEvent<HTMLInputElement>) => void;
+    onChange?: (event?: React.FormEvent<HTMLInputElement>) => void;
     label: string;
     hideLabel?: boolean;
     qaOverride?: string;
