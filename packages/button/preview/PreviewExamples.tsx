@@ -215,40 +215,258 @@ const refTest = () => {
     );
 };
 
+const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Primary (default)',
+                id: 'primary',
+                default: true,
+                disableRule: (exampleState: any) => {
+                    return exampleState.isIconOnly === true;
+                },
+            },
+            {
+                name: 'Secondary',
+                id: 'secondary',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isIconOnly === true;
+                },
+            },
+            // {
+            //     name: 'Danger',
+            //     id: 'danger',
+            //     disableRule: (exampleState: any) => {
+            //         return exampleState.isIconOnly === true;
+            //     },
+            // },
+            {
+                name: 'Link',
+                id: 'link',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.size === 'small' ||
+                        exampleState.size === 'full' ||
+                        exampleState.isIconOnly === true ||
+                        exampleState.hasIcon === true
+                    );
+                },
+            },
+            {
+                name: 'Link secondary',
+                id: 'link-secondary',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.size === 'small' ||
+                        exampleState.size === 'full' ||
+                        exampleState.isIconOnly === true ||
+                        exampleState.hasIcon === true
+                    );
+                },
+            },
+        ],
+    },
+    {
+        name: 'Size',
+        id: 'size',
+        type: 'union',
+        values: [
+            {
+                name: 'Small',
+                id: 'small',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary' ||
+                        exampleState.isIconOnly === true ||
+                        exampleState.hasIcon === true
+                    );
+                },
+            },
+            {
+                name: 'Large (default)',
+                id: 'large',
+                default: true,
+                disableRule: (exampleState: any) => {
+                    return exampleState.isIconOnly === true;
+                },
+            },
+            {
+                name: 'Full',
+                id: 'full',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary' ||
+                        exampleState.isIconOnly === true ||
+                        exampleState.hasIcon === true
+                    );
+                },
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Disabled',
+                id: 'disabled',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.isIconOnly === true ||
+                        exampleState.isLoading === true ||
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary'
+                    );
+                },
+            },
+            {
+                name: 'Loading',
+                id: 'isLoading',
+                enableRule: (event: any, exampleState: any) => {
+                    return {disabled: true};
+                },
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.isIconOnly === true ||
+                        exampleState.size === 'small' ||
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary'
+                    );
+                },
+            },
+            {
+                name: 'Has Icon with text',
+                id: 'hasIcon',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.isIconOnly === true ||
+                        exampleState.size !== 'large' ||
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary'
+                    );
+                },
+            },
+            {
+                name: 'Icon button',
+                id: 'isIconOnly',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.hasIcon === true ||
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary' ||
+                        exampleState.disabled === true ||
+                        exampleState.isLoading === true
+                    );
+                },
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        appearance: 'primary',
+        size: 'large',
+    },
+    
+}
+
+const interactiveExample = ({controlState}) => {
+
+    const buttonText = (appearance: string) => {
+        let buttonText = '';
+        switch (appearance) {
+            case 'primary':
+                buttonText = 'Send a test campaign';
+                break;
+            case 'secondary':
+                buttonText = 'Add new field';
+                break;
+            case 'danger':
+                buttonText = 'Delete this campaign';
+                break;
+            default:
+                buttonText = 'Send a test campaign';
+        }
+
+        return buttonText;
+    };
+
+    return (<Button
+            {...{
+                appearance: controlState.appearance,
+                size: controlState.size,
+                disabled: controlState.disabled,
+                isLoading: controlState.isLoading,
+                isIconOnly: controlState.isIconOnly,
+            }}
+            id="wat">
+            {controlState.isIconOnly && <CloseCircleIcon size="32" />}
+            {controlState.hasIcon && <AddIcon size="16" />}
+            {controlState.hasIcon && 'Manage tags'}
+            {!controlState.isIconOnly &&
+                !controlState.hasIcon &&
+                buttonText(controlState.appearance)}
+        </Button>);
+}
 
 const examples = [
     {
+        name: 'Interactive',
+        category: 'Interactive',
+        component: interactiveExample,
+        controlSetup,
+        description: <p>Hey hows it going</p>,
+        codeSample: ({controlState}) => `wat`,
+
+    },
+    {
         name: 'Default',
         component: defaultButton,
+        category: 'static',
     },
     {
         name: 'With emoji',
         component: withEmoji,
+        category: 'static',
     },
     {
         name: 'Primary',
         component: primary,
+        category: 'static',
     },
     {
         name: 'Secondary',
         component: secondary,
+        category: 'static',
     },
     {
         name: 'Danger',
         component: danger,
+        category: 'static',
     },
     {
         name: 'None',
         component: none,
+        category: 'static',
     },
     {
         name: 'Disabled',
         component: disabled,
+        category: 'static',
     },
     {
         name: 'Loading',
         category: 'Loading',
         component: isLoading,
+        
     },
     {
         name: 'Loading secondary',
@@ -258,6 +476,7 @@ const examples = [
     {
         name: 'Full size',
         component: fullSize,
+        category: 'static',
     },
     {
         name: 'Full size loading',

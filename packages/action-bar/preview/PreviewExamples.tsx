@@ -9,6 +9,43 @@ import {Spacing} from '@cmds/spacing';
 import {ActionBar} from '../src/ActionBar';
 import {ActionBarButton} from '../src/ActionBarButton';
 
+const controls = [
+    {
+        name: 'Description',
+        id: 'description',
+        type: 'union',
+        values: [
+            {
+                name: 'Description only',
+                id: 'descOnly',
+            },
+            {
+                name: 'With link button',
+                id: 'hasButton',
+            },
+        ],
+    },
+    {
+        name: 'Actions',
+        id: 'actionType',
+        type: 'union',
+        values: [
+            {
+                name: 'Buttons',
+                id: 'button',
+            },
+            {
+                name: 'With inline dialog',
+                id: 'inlineDialog',
+            },
+            {
+                name: 'With dialog (click Delete button)',
+                id: 'dialog',
+            },
+        ],
+    },
+];
+
 const withInlineDialog = () => {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const [dialogOffset, setDialogOffset] = useState({
