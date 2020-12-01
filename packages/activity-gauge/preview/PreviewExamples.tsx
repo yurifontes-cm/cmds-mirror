@@ -67,8 +67,6 @@ const variants = {
     },
 }
 
-// const activityGaugeData = variants[exampleState.variants];
-
 const defaultComponent = () => (
     <ActivityGauge
         id="default"
@@ -224,10 +222,14 @@ export const examples = [
                  variants: 'full',
             }
         },
-        codeSample: (controlState) => { 
+        codeSample: ({controlState}) => { 
 
-            
-            const activityGaugeData = variants[controlState.variants];
+            const variant = controlState.variants;
+
+            const activityGaugeData = variants[variant];
+
+
+         
             return `<ActivityGauge
     heading="${activityGaugeData.heading}" 
     id="${activityGaugeData.id}" 
@@ -239,7 +241,8 @@ export const examples = [
             id="activity-gauge-example"
             data={${JSON.stringify(activityGaugeData.statusBadgeData)}}
         />} 
-/>`},
+/>`
+            },
         component: interactiveActivityGauge,
     },
     {
