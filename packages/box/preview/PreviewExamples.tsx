@@ -194,7 +194,7 @@ export const examples = [
                 isDismissible: false,
             }
         },
-        codeSample: (controlState) => {
+        codeSample: ({controlState}) => {
 
             const exampleState = controlState;
             

@@ -228,8 +228,6 @@ export const examples = [
 
             const activityGaugeData = variants[variant];
 
-
-         
             return `<ActivityGauge
     heading="${activityGaugeData.heading}" 
     id="${activityGaugeData.id}" 
