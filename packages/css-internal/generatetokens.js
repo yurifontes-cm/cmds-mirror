@@ -7,6 +7,7 @@ import {layers} from './layers';
 import {easing, timing, animation} from './motion';
 import {opacity} from './opacity';
 import {base} from './base';
+import {elevation} from './elevation';
 import {form} from './form';
 import {grid} from './grid';
 import {globalTokens} from './globaltokens-build';
@@ -26,6 +27,7 @@ const primitiveVariables = [
     base,
     form,
     grid,
+    elevation,
 ];
 
 const allTokens = [

@@ -150,7 +150,11 @@ const tokenMap = {
 	"$cmds-g-grid-9-col-width": "75%",
 	"$cmds-g-grid-10-col-width": "calc((100% / 12) * 10)",
 	"$cmds-g-grid-11-col-width": "calc((100% / 12) * 11)",
-	"$cmds-g-grid-12-col-width": "100%"
+	"$cmds-g-grid-12-col-width": "100%",
+	"$cmds-g-elevation-0": "inset 0 2px 8px rgba(17, 19, 36, 0.18)",
+	"$cmds-g-elevation-1": "0 2px 8px rgba(17, 19, 36, 0.18)",
+	"$cmds-g-elevation-2": "0 4px 16px rgba(17, 19, 36, 0.18)",
+	"$cmds-g-elevation-3": "0 8px 24px rgba(17, 19, 36, 0.18)"
 };
 
 export {tokenMap};
