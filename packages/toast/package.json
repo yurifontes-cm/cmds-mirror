@@ -53,7 +53,6 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^4.0.2-2",
     "@cmds/close-button": "^1.0.1",
     "cross-env": "^7.0.2"
   },

@@ -52,7 +52,6 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^4.0.2-2",
     "@cmds/icon": "^9.2.0",
     "@cmds/spinner": "^5.1.0",
     "cross-env": "^7.0.2"
