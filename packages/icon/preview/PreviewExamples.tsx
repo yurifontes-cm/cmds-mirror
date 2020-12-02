@@ -24,6 +24,16 @@ import {
     TickIcon,
     UserCheckIcon,
     UserCrossIcon,
+    CloseIcon,
+    CopyIcon,
+    DeleteIcon,
+    EditIcon,
+    HideIcon,
+    PreviewIcon,
+    TagIcon,
+    OverflowIcon,
+    ListIcon,
+    ThumbnailIcon,
 } from '../src';
 
 import {componentIconExamples} from './ComponentIconExamples';
@@ -69,7 +79,240 @@ class IconContainer extends React.PureComponent<Props, State> {
     }
 }
 
+
+
+const controls = [
+    {
+        name: 'Icon',
+        id: 'icon',
+        type: 'select',
+        values: [
+            {
+                name: 'BackIcon',
+                id: 'BackIcon',
+            },
+            {
+                name: 'CalendarIcon',
+                id: 'CalendarIcon',
+            },
+            {
+                name: 'CloseIcon',
+                id: 'CloseIcon',
+            },
+            {
+                name: 'CloseDropdownIcon',
+                id: 'CloseDropdownIcon',
+            },
+            {
+                name: 'OpenDropdownIcon',
+                id: 'OpenDropdownIcon',
+            },
+            {
+                name: 'CopyIcon',
+                id: 'CopyIcon',
+            },
+            {
+                name: 'DeleteIcon',
+                id: 'DeleteIcon',
+            },
+            {
+                name: 'PreviewIcon',
+                id: 'PreviewIcon',
+            },
+            {
+                name: 'EditIcon',
+                id: 'EditIcon',
+            },
+            {
+                name: 'ExternalLinkIcon',
+                id: 'ExternalLinkIcon',
+            },
+            {
+                name: 'HideIcon',
+                id: 'HideIcon',
+            },
+            {
+                name: 'TagIcon',
+                id: 'TagIcon',
+            },
+            {
+                name: 'DownloadIcon',
+                id: 'DownloadIcon',
+            },
+            {
+                name: 'OverflowIcon',
+                id: 'OverflowIcon',
+            },
+            {
+                name: 'SearchIcon',
+                id: 'SearchIcon',
+            },
+            {
+                name: 'StarIcon',
+                id: 'StarIcon',
+            },
+            {
+                name: 'ArrowDownIcon',
+                id: 'ArrowDownIcon',
+            },
+            {
+                name: 'CheckIcon',
+                id: 'CheckIcon',
+            },
+            {
+                name: 'CautionIcon',
+                id: 'CautionIcon',
+            },
+            {
+                name: 'CloseCircleIcon',
+                id: 'CloseCircleIcon',
+            },
+            {
+                name: 'InfoIcon',
+                id: 'InfoIcon',
+            },
+            {
+                name: 'TickIcon',
+                id: 'TickIcon',
+            },
+            {
+                name: 'ListIcon',
+                id: 'ListIcon',
+            },
+            {
+                name: 'ThumbnailIcon',
+                id: 'ThumbnailIcon',
+            },
+            {
+                name: 'AddIcon',
+                id: 'AddIcon',
+            },
+            {
+                name: 'ResetIcon',
+                id: 'ResetIcon',
+            },
+            {
+                name: 'RemoveIcon',
+                id: 'RemoveIcon',
+            },
+            {
+                name: 'UserCheckIcon',
+                id: 'UserCheckIcon',
+            },
+            {
+                name: 'UserCrossIcon',
+                id: 'UserCrossIcon',
+            },
+        ]
+            .concat()
+            .sort((a: any, b: any) => {
+                const nameA = a.name.toLowerCase();
+                const nameB = b.name.toLowerCase();
+
+                if (nameA < nameB) {
+                    return -1;
+                }
+                if (nameA > nameB) {
+                    return 1;
+                }
+
+                return 0;
+            }),
+    },
+    {
+        name: 'Size',
+        id: 'size',
+        type: 'union',
+        values: [
+            {
+                name: 'Tiny',
+                id: 'tiny',
+            },
+            {
+                name: 'Small',
+                id: 'small',
+            },
+            {
+                name: 'Base',
+                id: 'base',
+            },
+            {
+                name: 'Medium',
+                id: 'medium',
+            },
+            {
+                name: 'X-Large',
+                id: 'x-large',
+            },
+        ],
+    },
+];
+
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        size: 'x-large',
+        icon: 'InfoIcon',
+    },
+}
+
+const InteractiveExample = ({controlState: exampleState}) => {
+    const IconByType: {[key: string]: any} = {
+        BackIcon,
+        CloseDropdownIcon,
+        OpenDropdownIcon,
+        CalendarIcon,
+        
+        ExternalLinkIcon,
+        
+        DownloadIcon,
+        
+        SearchIcon,
+        StarIcon,
+        ArrowDownIcon,
+        CheckIcon,
+        CautionIcon,
+        CloseCircleIcon,
+        InfoIcon,
+        TickIcon,
+        CloseIcon,
+        CopyIcon,
+        DeleteIcon,
+        EditIcon,
+        HideIcon,
+        PreviewIcon,
+        TagIcon,
+        OverflowIcon,
+        ListIcon,
+        ThumbnailIcon,
+        AddIcon,
+        ResetIcon,
+        RemoveIcon,
+        StepsIcon,
+        UserCheckIcon,
+        UserCrossIcon,
+    };
+
+    const Tag = IconByType[exampleState.icon];
+
+    const specialProps =
+        exampleState.icon === 'TickIcon'
+            ? {
+                  isActive: true,
+              }
+            : {};
+
+    return (<Tag size={exampleState.size} {...specialProps} />)
+}
+
 const examples = [
+    {
+        name: 'Interactive',
+        category: 'Interactive',
+        component: InteractiveExample,
+        controlSetup,
+    },
     {
         name: 'Tick Icon',
         component: () => <TickIcon isActive={true} size="medium" />,
