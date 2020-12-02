@@ -26,6 +26,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 const examples = [
     {
+        name: 'Interactive',
+        component: InteractiveExample,
+        category: 'Interactive',
+    },
+    {
         name: 'Default',
         component: MyWorkingComponent,
     },

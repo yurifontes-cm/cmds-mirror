@@ -1378,6 +1378,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 const examples = [
     {
+        name: 'Interactive',
+        component: InteractiveExample,
+        category: 'Interactive',
+    },
+    {
         name: 'Agency templates active',
         component: CmHeaderAgencyTemplatesActive,
         category: 'Agency'

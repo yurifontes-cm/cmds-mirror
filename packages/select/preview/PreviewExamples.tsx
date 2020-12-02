@@ -27,6 +27,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 const examples = [
     {
+        name: 'Interactive',
+        component: InteractiveExample,
+        category: 'Interactive',
+    },
+    {
         name: 'Envelope bridge',
         category: 'Themed',
         component: () => {

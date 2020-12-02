@@ -10,6 +10,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 const examples = [
     {
+        name: 'Interactive',
+        component: InteractiveExample,
+        category: 'Interactive',
+    },
+    {
         name: 'Simple example',
         category: 'v3.1.0 and up ✨',
         component: () => (
