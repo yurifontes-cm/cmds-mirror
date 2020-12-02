@@ -70,6 +70,12 @@ const disabledState = () => (
     <Textarea disabled={true} id="textarea-disabled" label="Eat food" value="You cannot click in here"/>
 );
 
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <div>w</div>
+    )
+}
+
 const examples = [
     {
         name: 'Default',

@@ -2,6 +2,12 @@ import React, {Component} from 'react';
 import {SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem} from '../src';
 import './Preview.css';
 
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <div>w</div>
+    )
+}
+
 const examples = [
     {
         name: 'Simple example',

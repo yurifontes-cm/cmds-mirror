@@ -6,6 +6,12 @@ import {Select} from '@cmds/select';
 import {Banner} from '@cmds/banner';
 import {Spacing} from '@cmds/spacing';
 
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <div>w</div>
+    )
+}
+
 const examples = [
     {
         name: 'Default',

@@ -34,6 +34,12 @@ class StateContainer extends React.PureComponent<Props, State> {
     }
 }
 
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <div>w</div>
+    )
+}
+
 const examples = [
     {
         name: 'Default',

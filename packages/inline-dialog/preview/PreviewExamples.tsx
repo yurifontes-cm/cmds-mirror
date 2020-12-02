@@ -436,6 +436,13 @@ const InlineDialogButtonExampleDismissible = () => {
 }
 
 
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <div>w</div>
+    )
+}
+
+
 
 const examples = [
     {

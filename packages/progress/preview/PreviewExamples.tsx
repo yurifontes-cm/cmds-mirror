@@ -77,7 +77,18 @@ class ProgressContainer extends React.PureComponent<Props, State> {
     }
 }
 
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <div>w</div>
+    )
+}
+
 const examples = [
+    {
+        name: 'Interactive',
+        category: 'Interactive',
+        component: InteractiveExample,
+    },
     {
         name: 'Default',
         component: () => (

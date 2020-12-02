@@ -11,6 +11,12 @@ import {basicExamples} from './BasicExamples';
 import {stickyExamples} from './StickyExamples';
 import {selectableExamples} from './SelectableExamples';
 
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <div>w</div>
+    )
+}
+
 const examples = [
     ...basicExamples,
     ...stickyExamples,

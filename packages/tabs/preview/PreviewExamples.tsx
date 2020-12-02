@@ -1,6 +1,12 @@
 import React, {Component} from 'react';
 import {Tabs, Tab} from '../src';
 
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <div>w</div>
+    )
+}
+
 const examples = [
     {
         name: 'Default',

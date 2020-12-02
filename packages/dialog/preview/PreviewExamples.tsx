@@ -563,6 +563,13 @@ const variants = [
     },
 ];
 
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <div>w</div>
+    )
+}
+
+
 const examples = [
     ...designedExamples,
     ...fullHeightExamples,
