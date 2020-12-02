@@ -1,10 +1,82 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Lozenge} from '../src';
+
+
+const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Light',
+                id: 'light',
+                default: true,
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'Attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Uppercase (default)',
+                id: 'isUppercase',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        appearance: 'light',
+        isUppercase: true,
+    },
+}
+
+
+const InteractiveExample = ({controlState: exampleState}) => {
+
+    const lozengeText = (appearance: string) => {
+        let lozengeTxt = '';
+
+        switch (appearance) {
+            case 'dark':
+                lozengeTxt = 'New tier';
+                break;
+            default:
+                lozengeTxt = 'Developer';
+        }
+
+        return lozengeTxt;
+    };
+
+
+    return (<Lozenge
+        {...{
+                isUppercase: exampleState.isUppercase,
+                ...exampleState,
+            }}>
+            {lozengeText(exampleState.appearance)}
+        </Lozenge>);
+}
 
 const examples = [
     {
+        name: 'Interactive',
+        category: 'Interactive',
+        component: InteractiveExample,
+        controlSetup,
+    },
+    {
         name: 'Default',
-        component: () => <Lozenge>Default lozenge appearance</Lozenge>
+        component: () => <Lozenge>Default lozenge appearance</Lozenge>,
     },
     {
         name: 'Lozenge next to text',
@@ -15,7 +87,7 @@ const examples = [
                     <Lozenge>Developer setting</Lozenge>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Lozenge next to heading',
@@ -28,7 +100,7 @@ const examples = [
                     <Lozenge>Developer setting</Lozenge>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Lozenge dark appearance',
@@ -41,13 +113,13 @@ const examples = [
                     <Lozenge appearance="dark">Developer setting</Lozenge>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Lozenge lowercase',
         component: () => (
             <Lozenge isUppercase={false}>I am not uppercase</Lozenge>
-        )
+        ),
     },
     {
         name: 'Lozenges in a row',
@@ -69,8 +141,8 @@ const examples = [
                     <Lozenge>Australia Day</Lozenge>
                 </div>
             </div>
-        )
-    }
+        ),
+    },
 ];
 
 export {examples};
