@@ -308,7 +308,7 @@ export const examples = [
         category: 'Interactive',
         controlSetup,
         description: <p>Hey hows it going</p>,
-        codeSample: (controlState) => `<Banner type="${controlState.type}" appearance="${controlState.appearance}" />`,
+        codeSample: ({controlState}) => `<Banner type="${controlState.type}" appearance="${controlState.appearance}" />`,
     },
     {
         name: 'Default',
