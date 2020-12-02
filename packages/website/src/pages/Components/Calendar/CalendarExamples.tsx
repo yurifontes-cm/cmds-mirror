@@ -83,8 +83,6 @@ const CalendarExamples = () => {
         isWithinPopup: false,
     });
 
-    const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(true);
-
     useEffect(() => {
         const queryProps = getPropsFromQueryString();
         const allowedProps = controls.reduce((acc, curr) => {
@@ -127,6 +125,8 @@ const CalendarExamples = () => {
         });
         // any time exampleState changes, change the url
     }, [exampleState]);
+
+    const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(true);
 
     const [startDate, setStartDate] = useState({
         day: undefined,
