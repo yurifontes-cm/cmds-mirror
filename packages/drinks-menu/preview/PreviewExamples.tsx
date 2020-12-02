@@ -2,6 +2,7 @@ import React from 'react';
 import {Button} from '@cmds/button';
 import {DrinksMenu} from '../src/DrinksMenu';
 import {DrinksMenuPanel} from '../src/DrinksMenuPanel';
+import {Spacing} from '@cmds/spacing';
 
 const CogIcon = () => {
     return (
@@ -221,7 +222,78 @@ const DrinksMenuExampleCustomButton = () => (
 
 
 
+const controls = [
+    {
+        name: 'Number of panels',
+        id: 'panels',
+        type: 'union',
+        values: [
+            {
+                name: '1',
+                id: 'one',
+                default: true,
+            },
+            {
+                name: '2',
+                id: 'two',
+            },
+        ],
+    },
+];
+
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        panels: 'one',
+    }
+}
+
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (<React.Fragment>
+                                <DrinksMenu
+                                    id="drinks-menu-example"
+                                    onDrinksMenuChange={(openState) => {
+                                        console.log('Drinks menu example opened');
+                                    }}
+                                    buttonSlot={
+                                        <Button id="assistant" appearance="secondary">🛎 Open Assistant example</Button>
+                                    }
+                                >
+                                    <DrinksMenuPanel
+                                        type="primary"
+                                        heading="Assistant"
+                                        actions={exampleState.panels === 'two' && [{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}
+                                    >
+                                        <Spacing bottom="small">
+                                            <h3 className="cmds-typography-subtitle">1 issue</h3>
+                                        </Spacing>
+                                        <div className="c-suggestion-item c-suggestion-item--issue">
+                                            <div className="c-suggestion-item__inner">
+                                                <div className="c-suggestion-item__indicator"></div>
+                                                <div className="c-suggestion-item__content">
+                                                    <div className="c-suggestion-item__label cmds-typography-mini">Design</div>
+                                                    <h3 className="c-suggestion-item__title">The countdown timer has expired</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </DrinksMenuPanel>
+                                    {exampleState.panels === 'two' && (
+                                        <DrinksMenuPanel panelKey="settings" type="secondary" heading="Assistant settings">
+                                            <p>Choose what aspects you want help reviewing in all your campaigns.</p>
+                                        </DrinksMenuPanel>
+                                    )}
+                                </DrinksMenu>
+                            </React.Fragment>);
+}
+
 const examples = [
+    {
+        name: 'Interactive',
+        category: 'Interactive',
+        component: InteractiveExample,
+        controlSetup,
+    },
     {
         name: 'Drinks menu',
         category: 'Default',

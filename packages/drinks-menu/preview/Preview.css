@@ -10,3 +10,7 @@
 .cmds-button {
     font-weight: 500;
 }
+
+.preview-app-controls {
+    z-index: 1;
+}
