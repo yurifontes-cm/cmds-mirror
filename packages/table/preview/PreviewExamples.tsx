@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Banner} from '@cmds/banner';
 import {Table, Tr, Th, Td} from '../src';
@@ -11,30 +11,30 @@ import {basicExamples} from './BasicExamples';
 import {stickyExamples} from './StickyExamples';
 import {selectableExamples} from './SelectableExamples';
 
-const tableActionsData = [
-        {
-            id: 'duplicate',
-            name: 'Duplicate',
-            onClick: () => {
-                console.log('you clicked duplicate');
-            },
-        },
-        {
-            id: 'design-spam-test',
-            name: 'Run a design and spam test',
-            onClick: () => {
-                console.log('you clicked run a design and spam test');
-            },
-        },
-        {
-            id: 'delete-campaign',
-            name: 'Delete',
-            onClick: () => {
-                console.log('you clicked delete');
-            },
-            isDestructiveAction: true,
-        },
-    ];
+// const tableActionsData = [
+//         {
+//             id: 'duplicate',
+//             name: 'Duplicate',
+//             onClick: () => {
+//                 console.log('you clicked duplicate');
+//             },
+//         },
+//         {
+//             id: 'design-spam-test',
+//             name: 'Run a design and spam test',
+//             onClick: () => {
+//                 console.log('you clicked run a design and spam test');
+//             },
+//         },
+//         {
+//             id: 'delete-campaign',
+//             name: 'Delete',
+//             onClick: () => {
+//                 console.log('you clicked delete');
+//             },
+//             isDestructiveAction: true,
+//         },
+//     ];
 
     const dataTableData = [
         {
@@ -124,8 +124,100 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
+
+
+    const [selectedTableRows, updateSelectedTableRows] = useState([] as any);
+
+    const onSelectChange = (rowId: string) => {
+        const isSelected = (selectedTableRows as any).includes(rowId);
+
+        if (isSelected) {
+            updateSelectedTableRows(selectedTableRows.filter((id: string) => id !== rowId));
+        } else {
+            updateSelectedTableRows([rowId, ...selectedTableRows]);
+        }
+    };
+
     return (
-        <div>w</div>
+        <div style={{paddingTop: '1.5rem'}}>
+            <Table id="table-preview" appearance="data-table" density={exampleState.density}>
+                <thead>
+                    <tr>
+                        {exampleState.isSelectable && (
+                            <Th width="16px">
+                                <span className="cmds-g-visuallyhidden">Select</span>
+                            </Th>
+                        )}
+                        <Th
+                            textAlign="left"
+                            cellSpacing={
+                                exampleState.isSelectable
+                                    ? 'none'
+                                    : undefined
+                            }>
+                            Campaign
+                        </Th>
+                        <Th width="19%" textAlign="right">
+                            Last edited
+                        </Th>
+                        <Th width="72px">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {dataTableData.map((item, i) => (
+                        <Tr
+                            isMenuVisible={!exampleState.showMenuOnHover}
+                            onSelect={() => onSelectChange(item.id)}
+                            isSelectable={exampleState.isSelectable}
+                            isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
+                            isSelected={
+                                exampleState.isSelectable && selectedTableRows.includes(item.id)
+                                    ? true
+                                    : false
+                            }
+                            customRowActionSlot={
+                                exampleState.hasCustomActions && (
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            width: '246px',
+                                            justifyContent: 'flex-end',
+                                            height: '100%',
+                                            paddingRight: '8px',
+                                        }}>
+                                        <button
+                                            style={{
+                                                background: '#fff',
+                                                border: '1px solid #d2d7df',
+                                                height: '32px',
+                                                borderRadius: '3px',
+                                                padding: '1px 8px',
+                                            }}
+                                            onClick={() => {
+                                                console.log('you clicked it!');
+                                            }}>
+                                            Duplicate
+                                        </button>
+                                    </div>
+                                )
+                            }
+                            isActionsHidden={selectedTableRows.length > 0}
+                            id={item.id}
+                            actions={tableActionsData}
+                            href={item.href}
+                            label={item.campaignName}>
+                            <Td verticalAlign="middle">{item.campaignName}</Td>
+                            <Td verticalAlign="middle" textAlign="right">
+                                {item.lastEdited}
+                            </Td>
+                        </Tr>
+                    ))}
+                </tbody>
+            </Table>
+        </div>
     )
 }
 
