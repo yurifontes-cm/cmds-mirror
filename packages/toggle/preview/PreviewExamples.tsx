@@ -129,12 +129,6 @@ const toggleDelay = () => (
     </form>
 );
 
-const InteractiveExample = ({controlState: exampleState}) => {
-    return (
-        <div>w</div>
-    )
-}
-
 
 const controls = [
     {
@@ -177,6 +171,27 @@ const controlSetup = {
         appearance: 'default',
     }
 }
+
+
+const InteractiveExample = ({controlState: exampleState}) => {
+    return (
+        <Toggle
+            {...{
+                hideLabel: exampleState.hideLabel,
+                disabled: exampleState.isDisabled,
+                appearance: exampleState.appearance,
+                ...exampleState,
+            }}
+            id="example-toggle"
+            name="email-notifications"
+            label="Email notifications for updates"
+            onChange={(event) => {
+                console.log('Toggle clicked', event.currentTarget.checked);
+            }}
+        />
+    )
+}
+
 
 const examples = [
     {

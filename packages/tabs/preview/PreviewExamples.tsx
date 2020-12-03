@@ -50,7 +50,40 @@ const controlSetup = {
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div>w</div>
+        <div style={{width: '100%'}}>
+            <Tabs
+                id="example-tabs"
+                label="UI Services"
+                onSelect={(index, tabId) => {
+                    console.log('you selected number: ', index);
+                    console.log('it has an id of: ', tabId);
+                }}
+                {...{
+                    appearance: exampleState.appearance,
+                }}>
+                <Tab
+                    topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
+                    id="example-ryan"
+                    title="Ryan Yu"
+                    supplementaryText={exampleState.supplementaryText && '2017'}>
+                    Ryan likes basketball
+                </Tab>
+                <Tab
+                    topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
+                    id="example-chris"
+                    title="Chris Wright"
+                    supplementaryText={exampleState.supplementaryText && '2015'}>
+                    Chris likes avocado
+                </Tab>
+                <Tab
+                    topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
+                    id="example-georgie"
+                    title="Georgie Cooke"
+                    supplementaryText={exampleState.supplementaryText && '2015'}>
+                    Georgie likes blue
+                </Tab>
+            </Tabs>
+        </div>
     )
 }
 
