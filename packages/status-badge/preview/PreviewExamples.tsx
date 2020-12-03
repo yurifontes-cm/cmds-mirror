@@ -86,7 +86,16 @@ const tooltipPos = () => (
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div>w</div>
+        <div className="cmds-g-layout-grouping">
+            <StatusBadge 
+                id="yep"
+                data={{
+                    value: exampleState.status === 'empty' ? undefined : badgeValueProps[exampleState.badgeValue],
+                    status: exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status,
+                    result: exampleState.result
+                }}
+            />
+        </div>
     )
 }
 
