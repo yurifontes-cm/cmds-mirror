@@ -263,8 +263,33 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
+
+    const statisticProps = variantProps[exampleState.variants];
+
     return (
-        <div>w</div>
+        <div className="cmds-g-layout-grouping">
+                                <Statistic
+                                    id="example-statistic"
+                                    {...statisticProps}
+                                    connectRight={exampleState.connectRight === 'status-badge' &&
+                                        <StatusBadge
+                                            id="example-statistic-status-badge"
+                                            data={{value: 12, status: 'positive', result: 'growth'}}
+                                        />
+                                    }
+                                    label={exampleState.hasTooltip === true ?
+                                        <Tooltip
+                                            id="example-statistic-tip"
+                                            tooltipTriggerSlot={
+                                                <span style={{borderBottom: '1px dashed'}}>{`${variantProps[exampleState.variants].label}`}</span>
+                                            }
+                                            tooltipSlot="Description for label"
+                                            position="top-center"
+                                        /> : `${variantProps[exampleState.variants].label}`
+                                    }
+                                    supplementaryText={exampleState.hasSuppText === true && "489 emails"}
+                                />
+                            </div>
     )
 }
 

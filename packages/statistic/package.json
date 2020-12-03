@@ -39,7 +39,6 @@
   },
   "devDependencies": {
     "@cmds/css-internal": "^5.5.0",
-    "@cmds/status-badge": "^5.0.0",
     "@cmds/tooltip": "^5.1.1",
     "cross-env": "^7.0.2"
   },
