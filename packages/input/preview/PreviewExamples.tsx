@@ -7,8 +7,52 @@ import {Banner} from '@cmds/banner';
 import {Spacing} from '@cmds/spacing';
 
 const InteractiveExample = ({controlState: exampleState}) => {
+
+    const displayConnectRight: {[key: string]: any} = {
+        select: (
+            <Select
+                defaultValue=""
+                label="Suffix"
+                hideLabel={true}
+                id="name-suffix"
+                placeholderText="Choose name suffix...">
+                <option>esq.</option>
+                <option>B.A.</option>
+                <option>B.A., Hons.</option>
+                <option>M.A.</option>
+                <option>M.Sc.</option>
+                <option>M.Eng</option>
+                <option>M.D.</option>
+                <option>Ph.D.</option>
+                <option>D.Phil.</option>
+            </Select>
+        ),
+        button: <Button id="example-input-connect-right">Submit</Button>,
+    };
+
     return (
-        <div>w</div>
+        <div style={{width: '100%'}}>
+            <Input
+                id="example-input"
+                label="Full name"
+                onChange={() => {}}
+                {...{
+                    connectRight: displayConnectRight[exampleState.connectRight],
+                    required: exampleState.required,
+                    hideLabel: !exampleState.hasLabel,
+                    placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
+                    description:
+                        exampleState.hasDescription && 'Supplying all given names is optional',
+                    errorMessage: exampleState.isInvalid && 'Please fill in this field',
+                    disabled: exampleState.disabled,
+                    isInvalid: exampleState.isInvalid,
+                    isCounterVisible: exampleState.isCounterVisible,
+                    maxLength: exampleState.isCounterVisible && 80,
+                    iconSlotLeft: exampleState.iconSlotLeft && <SearchIcon size="16" />,
+                    iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
+                }}
+            />
+        </div>
     )
 }
 
