@@ -79,8 +79,19 @@ class ProgressContainer extends React.PureComponent<Props, State> {
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div>w</div>
-    )
+        <Progress
+            actionSlot={
+                exampleState.hasActionSlot && <Button id="cancel" appearance="link-secondary">Cancel</Button>
+            }
+            descriptionSlot={exampleState.hasDescriptionSlot && `You have completed 3 of 6 actions`}
+            percentSlot={exampleState.hasPercentSlot && `3/6`}
+            percent={50}
+            {...{
+                color: exampleState.color,
+                appearance: exampleState.appearance,
+            }}
+        />
+)
 }
 
 
