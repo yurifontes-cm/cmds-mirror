@@ -437,12 +437,6 @@ const buttonTypeahead = () => (
     />
 );
 
-const InteractiveExample = ({controlState: exampleState}) => {
-    return (
-        <div>w</div>
-    )
-}
-
 
 const controls = [
     {
@@ -569,6 +563,80 @@ const controlSetup = {
         isInvalid: false,
         isNoOptionsTextVisible: true,
     }
+}
+
+
+const InteractiveExample = ({controlState: exampleState}) => {
+    
+    const customFilter = exampleState.variant === 'custom-filter' ? customFilterLocation : undefined;
+
+    const connectRightType: {[key: string]: any} = {
+        button: `<Button id="click">Click me</Button>`,
+    };
+
+    const connectRightOption: {[key: string]: any} = {
+        button: <Button id="click">Click me</Button>,
+    };
+    const renderedOptionsByVariant: {[key: string]: any} = {
+        group: [
+            {
+                label: 'UI services',
+                options: [
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ],
+            },
+            {
+                label: 'UX2',
+                options: [
+                    {value: 'sam', label: 'Sam'},
+                    {value: 'heini', label: 'Heini'},
+                    {value: 'leo', label: 'Leo'},
+                    {value: 'amogh', label: 'Amogh'},
+                ],
+            },
+        ],
+        'custom-filter': filterDataset,
+        default: [
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ],
+    };
+
+    const renderedOptions = renderedOptionsByVariant[exampleState.variant] || renderedOptionsByVariant.default;
+
+    const componentList = {
+        'custom-menulist': {MenuList: CustomMenuList},
+        'custom-options': {Option: CustomOption},
+    }
+
+    const components = componentList[exampleState.variant] || undefined;
+
+    return (
+        <div style={{width: '100%'}}>
+            <Typeahead
+                id="Default"
+                label="Default typeahead"
+                hideLabel={!exampleState.hasLabel}
+                onChange={(selected) => {
+                    console.log('you selected', selected);
+                }}
+                components={components}
+                isMulti={exampleState.isMulti}
+                prefixText={exampleState.variant === 'prefix' ? `@` : undefined}
+                options={renderedOptions}
+                placeholder="Select your name"
+                connectRight={connectRightOption[exampleState.connectRight]}
+                filterOption={customFilter}
+                isDisabled={exampleState.isDisabled}
+                errorMessage="Please select an option"
+                isInvalid={exampleState.isInvalid}
+                isNoOptionsTextVisible={exampleState.isNoOptionsTextVisible}
+            />
+        </div>
+    )
 }
 
 
