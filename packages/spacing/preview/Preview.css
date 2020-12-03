@@ -5,6 +5,9 @@
 @import '@cmds/tooltip/dist/component.css';
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/status-badge/dist/component.css';
+@import '@cmds/input/dist/component.css';
+@import '@cmds/select/dist/component.css';
+@import '@cmds/button/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';
@@ -22,4 +25,21 @@
     font-family: 'Graphik';
     font-weight: 600;
     src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.cmds-docs-spacing-bg-outer {
+    background-color: aliceblue;
+}
+
+.cmds-docs-spacing-bg-between {
+    background-color: #e1f5d3;
+}
+
+.cmds-docs-spacing-bg-between > [class*='cmds-spacing--children'] > :not(button) {
+    background-color: var(--cmds-docs-color-white);
+}
+
+.cmds-docs-spacing-bg-none [class*='cmds-docs-spacing-bg'] {
+    background-color: initial;
+    border: none;
 }
