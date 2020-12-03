@@ -20,7 +20,7 @@ const MyWorkingComponent = () => {
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div>w</div>
+        <StatusBar {...{level: exampleState.level}} />
     )
 }
 
