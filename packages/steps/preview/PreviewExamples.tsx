@@ -59,8 +59,40 @@ const StepsComponent = () => (
 );
 
 const InteractiveExample = ({controlState: exampleState}) => {
+
+    const statusConfig: {[key: string]: any} = {
+        completed: {
+            step1: 'completed',
+            step2: 'completed',
+            step3: 'completed',
+        },
+        progress: {
+            step1: 'completed',
+            step2: 'active',
+            step3: 'inactive',
+        },
+        inactive: {
+            step1: 'inactive',
+            step2: 'inactive',
+            step3: 'inactive',
+        },
+    };
+
+    const statusSetup = statusConfig[exampleState.composition];
+
     return (
-        <div>w</div>
+        <div style={{width: '100%'}}>
+            <Steps step={1} status={statusSetup.step1} title="Your domain">
+                <div>@ripcurl.com.au</div>
+            </Steps>
+            <Steps step={2} status={statusSetup.step2} title="DNS settings">
+                <p>
+                    You (or someone else) will need access to your domain's DNS host to complete
+                    this.
+                </p>
+            </Steps>
+            <Steps step={3} status={statusSetup.step3} title="Confirmation" />
+        </div>
     )
 }
 
