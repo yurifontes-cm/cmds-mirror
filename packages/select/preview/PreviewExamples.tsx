@@ -7,16 +7,16 @@ import {ThemeSwitcher} from '@cmds/theme-switcher';
 const optionList = [
     {
         value: 'wat',
-        selected: false
+        selected: false,
     },
     {
         value: 'hokay',
-        selected: true
+        selected: true,
     },
     {
         value: 'yeeah',
-        selected: false
-    }
+        selected: false,
+    },
 ];
 
 
@@ -104,12 +104,49 @@ const controlSetup = {
         isInvalid: false,
         hasPlaceholder: true,
         hasCustomPlaceholder: false,
-    }
+    },
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div>w</div>
+        <div style={{width: '100%'}}>
+            <Select
+                id="example-input"
+                label="What beverage would you like to order?"
+                placeholderText={
+                    exampleState.hasCustomPlaceholder ? 'Choose a beverage' : undefined
+                }
+                {...{
+                    connectRight: exampleState.connectRight === 'button' && (
+                        <Button id="select-connect-right">Order</Button>
+                    ),
+                    required: exampleState.required,
+                    hideLabel: !exampleState.hasLabel,
+                    hasPlaceholder: exampleState.hasPlaceholder,
+                    errorMessage: exampleState.isInvalid && 'Please select an option',
+                    disabled: exampleState.disabled,
+                    isInvalid: exampleState.isInvalid,
+                }}>
+                <option>Green tea</option>
+                <option>Filter coffee</option>
+                <option>Full cream milk</option>
+                <option>Chocolate milk</option>
+                <option>Berry fruit juice</option>
+                <option>Vegetable juice</option>
+                <option selected={exampleState.menu === 'pre-selected' && true}>
+                    Vegan protein shake
+                </option>
+                <option disabled={exampleState.menu === 'disabled-options' && true}>
+                    Coca Cola
+                </option>
+                <option disabled={exampleState.menu === 'disabled-options' && true}>
+                    Coke No Sugar
+                </option>
+                <option disabled={exampleState.menu === 'disabled-options' && true}>Sprite</option>
+                <option>Tap water</option>
+                <option>Sparkling water</option>
+            </Select>
+        </div>
     )
 }
 
@@ -134,7 +171,7 @@ const examples = [
                     </Select>
                 </div>
             </ThemeSwitcher>)
-        }
+        },
     },
     {
         name: 'Default',
@@ -147,7 +184,7 @@ const examples = [
                     <option>yeaaay</option>
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Disabled select',
@@ -159,7 +196,7 @@ const examples = [
                     <option>hokay</option>
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Empty default',
@@ -172,7 +209,7 @@ const examples = [
                     })}
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'With default value',
@@ -185,7 +222,7 @@ const examples = [
                     })}
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Empty placeholder',
@@ -198,7 +235,7 @@ const examples = [
                     })}
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Placeholder custom',
@@ -211,7 +248,7 @@ const examples = [
                     })}
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Required',
@@ -224,7 +261,7 @@ const examples = [
                     })}
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Hidden label',
@@ -236,7 +273,7 @@ const examples = [
                     <option>hokay</option>
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'With description',
@@ -249,7 +286,7 @@ const examples = [
                     <option>hokay</option>
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Validation error',
@@ -261,7 +298,7 @@ const examples = [
                     <option>hokay</option>
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Opt group',
@@ -283,7 +320,7 @@ const examples = [
                     </optgroup>
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Default',
@@ -300,7 +337,7 @@ const examples = [
                 <option>hokay</option>
                 <option>yeaaay</option>
             </Select>
-        )
+        ),
     },
     {
         name: 'With description and button',
@@ -320,7 +357,7 @@ const examples = [
                     <option>hokay</option>
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Validation error',
@@ -340,7 +377,7 @@ const examples = [
                     <option>hokay</option>
                 </Select>
             </div>
-        )
+        ),
     },
     {
         name: 'Select and Select',
@@ -406,8 +443,8 @@ const examples = [
                     <option value="3">yeaaay</option>
                 </Select>
             )
-        }
-            
+        },
+
     },
 ];
 
