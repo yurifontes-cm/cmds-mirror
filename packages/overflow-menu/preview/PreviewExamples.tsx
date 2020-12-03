@@ -36,7 +36,47 @@ class StateContainer extends React.PureComponent<Props, State> {
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div>w</div>
+        <OverflowMenu
+            id="example-overflow-menu"
+            {...{
+                isActive: exampleState.isActive,
+                position: exampleState.position,
+            }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
+            {exampleState.isLinkNewWindow ? (
+                <React.Fragment>
+                    <OverflowMenuItem
+                        id="example-item-1"
+                        href="https://campaignmonitor.com/"
+                        isLinkNewWindow={true}>
+                        Campaign Monitor
+                    </OverflowMenuItem>
+                    <OverflowMenuItem
+                        id="example-item-2"
+                        href="https://cmds.campmon.com/"
+                        isLinkNewWindow={true}>
+                        CMDS docs
+                    </OverflowMenuItem>
+                </React.Fragment>
+            ) : (
+                <React.Fragment>
+                    <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
+                        Duplicate
+                    </OverflowMenuItem>
+                    <OverflowMenuItem
+                        id="example-item-2"
+                        hasDivider={exampleState.hasDivider}
+                        onClick={() => console.log('Run a design and spam test')}>
+                        Run a design and spam test
+                    </OverflowMenuItem>
+                    <OverflowMenuItem
+                        id="example-item-3"
+                        isDestructiveAction={true}
+                        onClick={() => console.log('Delete!')}>
+                        Delete
+                    </OverflowMenuItem>
+                </React.Fragment>
+            )}
+        </OverflowMenu>
     )
 }
 
