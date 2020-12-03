@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Tooltip} from '../src/tooltip';
 import {TooltipPopover} from '../src/TooltipPopover';
 import {Button} from '@cmds/button';
@@ -6,6 +6,8 @@ import {InfoIcon} from '@cmds/icon';
 import {popoverExamples} from './PopoverExamples';
 import {tooltipSlotExamples} from './TooltipSlotExamples';
 import {infotipExamples} from './InfotipExamples';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {Spacing} from '@cmds/spacing';
 
 interface RenderProps {
     isActive: boolean;
@@ -26,7 +28,7 @@ class TooltipContainer extends Component<Props, State> {
     constructor(props) {
         super(props);
         this.state = {
-            isActive: true
+            isActive: true,
         };
     }
 
@@ -41,7 +43,7 @@ class TooltipContainer extends Component<Props, State> {
 
         return render({
             isActive,
-            onClick: this.onClick
+            onClick: this.onClick,
         });
     }
 }
@@ -53,7 +55,7 @@ const tooltip = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -72,7 +74,7 @@ const tooltipIcon = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>
@@ -92,7 +94,7 @@ const tooltipInline = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>
@@ -114,7 +116,7 @@ const tooltipAlwaysVisible = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <Tooltip
@@ -137,7 +139,7 @@ const tooltipAlwaysVisibleToggle = () => (
                         color: 'white',
                         margin: '5rem 18rem',
                         padding: '1rem',
-                        width: '350px'
+                        width: '350px',
                     }}
                 >
                     <Tooltip
@@ -161,7 +163,7 @@ const tooltipAlwaysHidden = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <Tooltip
@@ -182,7 +184,7 @@ const tooltipPosBottomCenter = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -204,7 +206,7 @@ const tooltipPosBottomLeft = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -227,7 +229,7 @@ const tooltipPosBottomRight = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -250,7 +252,7 @@ const tooltipPosLeftMiddle = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -273,7 +275,7 @@ const tooltipPosRightMiddle = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -296,7 +298,7 @@ const tooltipPosTopCenter = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -321,7 +323,7 @@ const tooltipPosTopLeft = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -344,7 +346,7 @@ const tooltipPosTopRight = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -367,7 +369,7 @@ const tooltipTextOneString = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -389,7 +391,7 @@ const tooltipTextTwoParagraphs = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -414,7 +416,7 @@ const tooltipWidth50 = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -437,7 +439,7 @@ const tooltipWidth400 = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -470,7 +472,7 @@ const tooltipProtip = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
@@ -496,7 +498,7 @@ const tooltipTriggerTopCenter = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <Tooltip
@@ -524,7 +526,7 @@ const tooltipTriggerBottomLeft = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <Tooltip
@@ -551,7 +553,7 @@ const tooltipTriggerBottomRight = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <Tooltip
@@ -576,7 +578,7 @@ const tooltipTriggerTopLeft = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <Tooltip
@@ -603,7 +605,7 @@ const tooltipTriggerLeftMiddle = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the text below</h2>
@@ -628,7 +630,7 @@ const tooltipOffsetArrow = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '350px'
+            width: '350px',
         }}
     >
         <Tooltip
@@ -651,7 +653,7 @@ const tooltipOffsetArrowLeftMiddle = () => (
             color: 'white',
             margin: '5rem 18rem',
             padding: '1rem',
-            width: '50px'
+            width: '50px',
         }}
     >
         <Tooltip
@@ -669,8 +671,85 @@ const tooltipOffsetArrowLeftMiddle = () => (
 );
 
 const InteractiveExample = ({controlState: exampleState}) => {
+
+    const [isPopoverActive, setPopoverActive] = useState(true);
+
+    const exampleTooltipPopover = () => {
+        const onClose = () => {
+            setPopoverActive(false);
+        }
+
+        return (
+            <div style={{position: 'relative', display: 'flex', justifyContent: 'center'}}>
+                <Button appearance="secondary" onClick={() => setPopoverActive(true)}>Show tooltip</Button>
+                {isPopoverActive &&
+                    <div style={{position: 'absolute', top: 'calc(100% + 16px)'}}>
+                        <ReactClickOutside
+                            id="tooltip-click-outside"
+                            callback={onClose}
+                        >
+                            <TooltipPopover
+                                id="example-tooltip-click-outside"
+                                arrowPosition="top-center"
+                                type={exampleState.type}
+                            >
+                                Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside. Write your own CSS to position the tooltip.
+                            </TooltipPopover>
+                        </ReactClickOutside>
+                    </div>
+                }
+            </div>
+        );
+    }
+
+
     return (
-        <div>w</div>
+        <Spacing below="x-large">
+            <Spacing horizontal="x-large">
+                {exampleState.isTooltipOnly ? exampleTooltipPopover()
+                : (
+                    exampleState.type === 'tooltip' ? (
+                        <React.Fragment>
+                            {exampleState.trigger === 'inline' && `If you want to `}
+                            <Tooltip
+                                id="example-tooltip"
+                                tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>add a tooltip</strong> : <InfoIcon size="16" />}
+                                tooltipSlot={
+                                    <div>
+                                        We’ll analyse your subject based on length and words used. We’ll
+                                        then suggest if you should review it or if it’s good to go.
+                                    </div>
+                                }
+                                {...{
+                                    position: exampleState.position,
+                                    cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                    isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                }}
+                            />
+                            {exampleState.trigger === 'inline' && ` to your page`}
+                        </React.Fragment>
+                    ) : (
+                        <React.Fragment>
+                            <Tooltip
+                                type="infotip"
+                                id="example-tooltip"
+                                tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>Coffee cup list</strong> : <InfoIcon size="16" />}
+                                tooltipSlot={
+                                    <div>
+                                        You can select to exclude this segment in the Exclude step
+                                    </div>
+                                }
+                                {...{
+                                    position: exampleState.position,
+                                    cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                    isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                }}
+                            />
+                        </React.Fragment>
+                    )
+                )}
+            </Spacing>
+        </Spacing>
     )
 }
 
@@ -797,7 +876,7 @@ const controlSetup = {
         position: 'bottom-right',
         trigger: 'inline',
         type: 'tooltip',
-    }
+    },
 }
 
 const examples = [
@@ -809,128 +888,128 @@ const examples = [
     },
     {
         name: 'Tooltip',
-        component: tooltip
+        component: tooltip,
     },
     {
         name: 'Tooltip with icon',
-        component: tooltipIcon
+        component: tooltipIcon,
     },
     {
         name: 'Inline tooltip',
-        component: tooltipInline
+        component: tooltipInline,
     },
     {
         name: 'Tooltip always visible',
         category: 'Always visible',
-        component: tooltipAlwaysVisible
+        component: tooltipAlwaysVisible,
     },
     {
         name: 'With toggle',
         category: 'Always visible',
-        component: tooltipAlwaysVisibleToggle
+        component: tooltipAlwaysVisibleToggle,
     },
     {
         name: 'Tooltip always hidden',
-        component: tooltipAlwaysHidden
+        component: tooltipAlwaysHidden,
     },
     {
         name: 'Bottom center',
         category: 'Position',
-        component: tooltipPosBottomCenter
+        component: tooltipPosBottomCenter,
     },
     {
         name: 'Bottom left',
         category: 'Position',
-        component: tooltipPosBottomLeft
+        component: tooltipPosBottomLeft,
     },
     {
         name: 'Bottom right',
         category: 'Position',
-        component: tooltipPosBottomRight
+        component: tooltipPosBottomRight,
     },
     {
         name: 'Left middle',
         category: 'Position',
-        component: tooltipPosLeftMiddle
+        component: tooltipPosLeftMiddle,
     },
     {
         name: 'Right middle',
         category: 'Position',
-        component: tooltipPosRightMiddle
+        component: tooltipPosRightMiddle,
     },
     {
         name: 'Top center',
         category: 'Position',
-        component: tooltipPosTopCenter
+        component: tooltipPosTopCenter,
     },
     {
         name: 'Top left',
         category: 'Position',
-        component: tooltipPosTopLeft
+        component: tooltipPosTopLeft,
     },
     {
         name: 'Top right',
         category: 'Position',
-        component: tooltipPosTopRight
+        component: tooltipPosTopRight,
     },
     {
         name: 'Tooltip text: One string',
         category: 'Custom tooltip width',
-        component: tooltipTextOneString
+        component: tooltipTextOneString,
     },
     {
         name: 'Tooltip text: Two paragraphs',
-        component: tooltipTextTwoParagraphs
+        component: tooltipTextTwoParagraphs,
     },
     {
         name: 'Tooltip width: 50px',
         category: 'Custom tooltip width',
-        component: tooltipWidth50
+        component: tooltipWidth50,
     },
     {
         name: 'Tooltip width: 400px',
         category: 'Custom tooltip width',
-        component: tooltipWidth400
+        component: tooltipWidth400,
     },
     {
         name: 'Tooltip width: PRO TIP 🤣',
         category: 'Custom tooltip width',
-        component: tooltipProtip
+        component: tooltipProtip,
     },
     {
         name: 'Top center',
         category: 'Offset',
-        component: tooltipTriggerTopCenter
+        component: tooltipTriggerTopCenter,
     },
     {
         name: 'Bottom left',
         category: 'Offset',
-        component: tooltipTriggerBottomLeft
+        component: tooltipTriggerBottomLeft,
     },
     {
         name: 'Bottom right',
         category: 'Offset',
-        component: tooltipTriggerBottomRight
+        component: tooltipTriggerBottomRight,
     },
     {
         name: 'Top left',
         category: 'Offset',
-        component: tooltipTriggerTopLeft
+        component: tooltipTriggerTopLeft,
     },
     {
         name: 'Left middle',
         category: 'Offset',
-        component: tooltipTriggerLeftMiddle
+        component: tooltipTriggerLeftMiddle,
     },
     {
         name: 'Top right',
         category: 'Offset arrow',
-        component: tooltipOffsetArrow
+        component: tooltipOffsetArrow,
     },
     {
         name: 'Left middle',
         category: 'Offset arrow',
-        component: tooltipOffsetArrowLeftMiddle
+        component: tooltipOffsetArrowLeftMiddle,
     },
     ...infotipExamples,
     ...popoverExamples,
