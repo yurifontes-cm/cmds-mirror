@@ -3,7 +3,15 @@ import {Spinner} from '../src';
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div>w</div>
+        <div>
+            {exampleState.size === 'full' ? (
+                <div style={{height: '30rem', width: '100%', position: 'relative'}}>
+                    <Spinner {...{...exampleState}} />
+                </div>
+            ) : (
+                <Spinner {...{...exampleState}} />
+            )}
+        </div>
     )
 }
 
