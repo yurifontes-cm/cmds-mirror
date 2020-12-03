@@ -70,12 +70,6 @@ const disabledState = () => (
     <Textarea disabled={true} id="textarea-disabled" label="Eat food" value="You cannot click in here"/>
 );
 
-const InteractiveExample = ({controlState: exampleState}) => {
-    return (
-        <div>w</div>
-    )
-}
-
 
 const controls = [
     {
@@ -148,6 +142,37 @@ const controlSetup = {
         hasPlaceholder: true,
         hasDescription: true,
     }
+}
+
+const InteractiveExample = ({controlState: exampleState}) => {
+
+    const [textValue, setTextValue] = useState('');
+
+    return (
+        <div style={{width: '100%'}}>
+            <Textarea
+                onChange={(event) => {
+                    setTextValue(event.currentTarget.value);
+                }}
+                value={textValue}
+                id="textarea-example"
+                label="Favourite CMDS component and why"
+                {...{
+                    required: exampleState.required,
+                    hideLabel: !exampleState.hasLabel,
+                    placeholder: exampleState.hasPlaceholder && 'The Button! It’s easy to use',
+                    description:
+                        exampleState.hasDescription && 'This can give us ideas on how to improve',
+                    errorMessage: exampleState.isInvalid && 'Sorry, you need a better description',
+                    disabled: exampleState.disabled,
+                    isInvalid: exampleState.isInvalid,
+                    isCounterVisible: exampleState.isCounterVisible,
+                    maxLength: exampleState.isCounterVisible && 500,
+                    height: exampleState.height,
+                }}
+            />
+        </div>
+    )
 }
 
 const examples = [
