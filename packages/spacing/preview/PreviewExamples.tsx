@@ -3,6 +3,119 @@ import {Spacing} from '../src';
 import {Divider} from '@cmds/divider';
 
 
+const sizeValues = [
+    {
+        name: 'None',
+        id: 'none',
+    },
+    {
+        name: 'Tiny',
+        id: 'tiny',
+    },
+    {
+        name: 'Small',
+        id: 'small',
+    },
+    {
+        name: 'Base',
+        id: 'base',
+    },
+    {
+        name: 'Medium',
+        id: 'medium',
+    },
+    {
+        name: 'Large',
+        id: 'large',
+    },
+    {
+        name: 'X-large',
+        id: 'x-large',
+    },
+    {
+        name: 'XX-large',
+        id: 'xx-large',
+    },
+];
+
+const controls = [
+    {
+        name: 'Inside',
+        id: 'inside',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Below',
+        id: 'below',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Between',
+        id: 'between',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Vertical',
+        id: 'vertical',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Horizontal',
+        id: 'horizontal',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Top',
+        id: 'top',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Right',
+        id: 'right',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Bottom',
+        id: 'bottom',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Left',
+        id: 'left',
+        type: 'select',
+        values: sizeValues,
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Visual guides',
+                id: 'hasGuides',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        inside: 'base',
+        below: 'small',
+        between: 'small',
+        hasGuides: true,
+    }
+}
+
 const BorderElement = ({children}) => <div style={{border: `1px solid forestgreen`, backgroundColor: 'peachpuff'}}>{children}</div>;
 
 
@@ -672,6 +785,7 @@ const examples = [
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         category: 'Default',

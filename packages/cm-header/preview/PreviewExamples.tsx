@@ -1369,6 +1369,206 @@ const CmHeaderAgencyTemplatesActive = () => (
     />
 );
 
+
+const clientSetups: {[key: string]: any} = {
+    none: [],
+    two: [
+        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+        {id: 'a3asfasf', name: 'Prepare to die'},
+    ],
+    eleven: [
+        {id: '6BAAC868B1BB6F1C', name: 'aa'},
+        {id: 'BA82556ED49ADE7D', name: 'awa'},
+        {id: '333A82556ED49ADE7D', name: 'Yep yep yep'},
+        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+        {id: 'D200B4C147B835E7', name: 'wat'},
+        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+        {id: '3asfasf', name: 'You killed my father'},
+        {id: 'a3asfasf', name: 'Prepare to die'},
+        {id: 'aggg3asfasf', name: 'errr'},
+        {id: 'aggg3asfasf', name: 'Great scott!'},
+        {id: 'aggg3asfasggf', name: 'Yet another client'},
+    ],
+};
+
+const renderNotification = (read: boolean, seen: boolean) => [
+    {
+        title: 'Protect your subscribers’ data',
+        message: 'Enable two-step verification to add a second layer of protection to your account.',
+        linkText: 'Set up now',
+        notificationType: 1,
+        link: '',
+        read,
+        seen,
+        timestamp: '2 hours ago',
+        timestampUtc: '2 hours ago blah',
+    },
+];
+
+const notificationSettings: {[key: string]: any[]} = {
+    none: [],
+    unseen: renderNotification(false, false),
+    seen: renderNotification(true, true),
+};
+
+const controls = [
+    {
+        name: 'Account type',
+        id: 'accountType',
+        type: 'select',
+        values: [
+            {
+                name: 'Agency',
+                id: 'Agency',
+            },
+            {
+                name: 'Direct',
+                id: 'Direct',
+            },
+            {
+                name: 'Multi team',
+                id: 'MultiTeam',
+            },
+        ],
+    },
+    {
+        name: 'Clients',
+        id: 'clients',
+        type: 'select',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Two',
+                id: 'two',
+            },
+            {
+                name: 'Eleven',
+                id: 'eleven',
+            },
+        ],
+    },
+    {
+        name: 'Active page',
+        type: 'select',
+        id: 'active',
+        values: [
+            {
+                name: 'Automation',
+                id: 'automation',
+            },
+            {
+                name: 'Get started',
+                id: 'getstarted',
+            },
+            {
+                name: 'Team',
+                id: 'team',
+            },
+            {
+                name: 'Billing',
+                id: 'billing',
+            },
+            {
+                name: 'Overview',
+                id: 'overview',
+            },
+            {
+                name: 'Campaigns',
+                id: 'campaigns',
+            },
+            {
+                name: 'Subscribers',
+                id: 'subscribers',
+            },
+            {
+                name: 'Transactional',
+                id: 'transactional',
+            },
+            {
+                name: 'Insights',
+                id: 'insights',
+            },
+            {
+                name: 'Integrations',
+                id: 'integrations',
+            },
+        ],
+    },
+    {
+        name: 'Agency colors',
+        type: 'select',
+        id: 'backgroundSetting',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Light',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
+    {
+        name: 'Chrome options',
+        type: 'select',
+        id: 'chromeOptions',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Tabs',
+                id: 'tabs',
+            },
+            {
+                name: 'All',
+                id: 'all',
+            },
+        ],
+    },
+    {
+        name: 'Notifications',
+        type: 'select',
+        id: 'notificationOption',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Unseen',
+                id: 'unseen',
+            },
+            {
+                name: 'Read',
+                id: 'read',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        accountType: 'Direct',
+        clients: 'none',
+        active: 'automation',
+        backgroundSetting: 'default',
+        chromeOptions: 'all',
+        notificationOption: 'none',
+    }
+}
+
+
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
         <div>w</div>
@@ -1381,6 +1581,7 @@ const examples = [
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Agency templates active',

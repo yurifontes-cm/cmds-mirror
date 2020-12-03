@@ -7,11 +7,42 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+const controls = [
+    {
+        name: 'Size',
+        id: 'size',
+        type: 'union',
+        values: [
+            {
+                name: 'Small (default)',
+                id: 'small',
+                default: true,
+            },
+            {
+                name: 'Large',
+                id: 'large',
+            },
+            {
+                name: 'Full',
+                id: 'full',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        size: 'small',
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Small',

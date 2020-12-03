@@ -40,11 +40,86 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+
+const controls = [
+    {
+        name: 'Menu position',
+        id: 'position',
+        type: 'union',
+        values: [
+            {
+                name: 'Bottom center',
+                id: 'bottom-center',
+            },
+            {
+                name: 'Bottom left (default)',
+                id: 'bottom-left',
+            },
+            {
+                name: 'Bottom right',
+                id: 'bottom-right',
+            },
+            {
+                name: 'Middle left',
+                id: 'right-middle',
+            },
+            {
+                name: 'Middle right',
+                id: 'left-middle',
+            },
+            {
+                name: 'Top center',
+                id: 'top-center',
+            },
+            {
+                name: 'Top right',
+                id: 'top-right',
+            },
+        ],
+    },
+
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Divider after a menu item',
+                id: 'hasDivider',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isLinkNewWindow === true;
+                },
+            },
+            {
+                name: 'With links opening new window',
+                id: 'isLinkNewWindow',
+                disableRule: (exampleState: any) => {
+                    return exampleState.hasDivider === true;
+                },
+            },
+            {
+                name: 'Custom trigger',
+                id: 'hasCustomTrigger',
+            }
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        position: 'bottom-left',
+        isActive: false,
+        hasCustomTrigger: false,
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Default',

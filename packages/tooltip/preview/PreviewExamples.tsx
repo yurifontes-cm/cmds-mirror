@@ -674,11 +674,138 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+
+const controls = [
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Tooltip (default)',
+                id: 'tooltip',
+            },
+            {
+                name: 'Infotip',
+                id: 'infotip',
+            },
+        ],
+    },
+    {
+        name: 'Tooltip position',
+        id: 'position',
+        type: 'union',
+        values: [
+            {
+                name: 'Bottom center (default)',
+                id: 'bottom-center',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+            {
+                name: 'Bottom left',
+                id: 'bottom-left',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+            {
+                name: 'Bottom right',
+                id: 'bottom-right',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+            {
+                name: 'Left middle',
+                id: 'left-middle',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+            {
+                name: 'Right middle',
+                id: 'right-middle',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+            {
+                name: 'Top center',
+                id: 'top-center',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+            {
+                name: 'Top right',
+                id: 'top-right',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+        ],
+    },
+    {
+        name: 'Tooltip trigger',
+        id: 'trigger',
+        type: 'union',
+        values: [
+            {
+                name: 'Inline text',
+                id: 'inline',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+            {
+                name: 'Icon',
+                id: 'icon',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Always visible',
+                id: 'alwaysVisible',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
+            {
+                name: 'Tooltip only (TooltipPopover)',
+                id: 'isTooltipOnly',
+                enableRule: (event: any, exampleState: any) => {
+                    return {alwaysVisible: true};
+                },
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        position: 'bottom-right',
+        trigger: 'inline',
+        type: 'tooltip',
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Tooltip',

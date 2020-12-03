@@ -218,6 +218,14 @@ const withInlineDialog = () => {
     );
 };
 
+const controlSetup = {
+    controls,
+    defaultState: {
+        description: 'hasButton',
+        actionType: 'button',
+    }
+}
+
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
@@ -226,6 +234,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
 }
 
 const examples = [
+    {
+        name: 'Interactive',
+        category: 'Interactive',
+        component: InteractiveExample,
+        controlSetup,
+    },
     {
         name: 'All',
         category: 'Default',

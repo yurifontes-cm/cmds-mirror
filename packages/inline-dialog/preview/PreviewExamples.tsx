@@ -436,6 +436,48 @@ const InlineDialogButtonExampleDismissible = () => {
 }
 
 
+const controls = [
+    {
+        name: 'Offsets',
+        id: 'offset',
+        type: 'union',
+        values: [
+            {
+                name: 'Top w/viewport detect',
+                id: 'top-viewport',
+            },
+
+            {
+                name: 'Top',
+                id: 'top',
+            },
+
+            {
+                name: 'Bottom',
+                id: 'bottom',
+            },
+
+            {
+                name: 'Left',
+                id: 'left',
+            },
+
+            {
+                name: 'Right',
+                id: 'right',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        offset: 'top-viewport',
+    }
+}
+
+
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
         <div>w</div>
@@ -449,6 +491,7 @@ const examples = [
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Default',

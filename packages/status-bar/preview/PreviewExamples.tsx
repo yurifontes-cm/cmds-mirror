@@ -24,11 +24,41 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+const controls = [
+    {
+        name: 'Level',
+        id: 'level',
+        type: 'union',
+        values: [
+            {
+                name: '1',
+                id: '1',
+            },
+            {
+                name: '2',
+                id: '2',
+            },
+            {
+                name: '3',
+                id: '3',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        level: '1',
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Default',

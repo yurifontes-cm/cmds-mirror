@@ -1,6 +1,53 @@
 import React, {Component} from 'react';
 import {Tabs, Tab} from '../src';
 
+
+const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+            {
+                name: 'Bright',
+                id: 'bright',
+            },
+            {
+                name: 'Lozenge',
+                id: 'lozenge',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Supplementary text',
+                id: 'supplementaryText',
+            },
+            {
+                name: 'No top spacing in Tab',
+                id: 'noTopSpacing',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        appearance: 'dark',
+        supplementaryText: false,
+        noTopSpacing: false,
+    }
+}
+
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
         <div>w</div>
@@ -12,6 +59,7 @@ const examples = [
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Default',

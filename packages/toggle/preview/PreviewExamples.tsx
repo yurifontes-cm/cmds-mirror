@@ -135,11 +135,55 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+
+const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Slider',
+                id: 'slider',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'Attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Hide label',
+                id: 'hideLabel',
+            },
+            {
+                name: 'Disabled',
+                id: 'isDisabled',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        hideLabel: false,
+        isDisabled: false,
+        appearance: 'default',
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Toggle',

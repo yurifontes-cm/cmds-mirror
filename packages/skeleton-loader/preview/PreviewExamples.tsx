@@ -2,6 +2,79 @@ import React, {Component} from 'react';
 import {SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem} from '../src';
 import './Preview.css';
 
+
+const compositionContent = {
+    'single-item': {
+        children: `<SkeletonLoaderItem />`,
+    },
+    'single-item-50': {
+        children: `<SkeletonLoaderRow>
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+    </SkeletonLoaderRow>`,
+    },
+    'row-multiple': {
+        children: `<SkeletonLoaderRow>
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+    </SkeletonLoaderRow>`,
+    },
+    'full-composition': {
+        children: `<SkeletonLoaderItem width="50%" />
+    <SkeletonLoaderItem width="20%" />
+    <SkeletonLoaderRow>
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+    </SkeletonLoaderRow>
+    <SkeletonLoaderRow>
+        <SkeletonLoaderItem width="30%" />
+        <SkeletonLoaderItem width="30%" />
+        <SkeletonLoaderItem width="20%" />
+        <SkeletonLoaderItem width="20%" />
+    </SkeletonLoaderRow>`,
+        },
+}
+
+
+const controls = [
+    {
+        name: 'Composition',
+        id: 'composition',
+        type: 'union',
+        values: [
+            {
+                name: 'Single item',
+                id: 'single-item',
+            },
+            {
+                name: 'Single item 50%',
+                id: 'single-item-50',
+            },
+            {
+                name: 'Multiple items in single row',
+                id: 'row-multiple',
+            },
+            {
+                name: 'Full composition',
+                id: 'full-composition',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        composition: 'full-composition',
+    }
+}
+
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
         <div>w</div>
@@ -13,6 +86,7 @@ const examples = [
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Simple example',

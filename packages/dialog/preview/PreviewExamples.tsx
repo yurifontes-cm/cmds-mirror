@@ -563,6 +563,111 @@ const variants = [
     },
 ];
 
+
+const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Dialog (default)',
+                id: 'dialog',
+                default: true,
+            },
+            {
+                name: 'Takeover',
+                id: 'takeover',
+            },
+        ],
+    },
+    {
+        name: 'Dialog contents',
+        id: 'contents',
+        type: 'options',
+        values: [
+            {
+                name: 'Dividers',
+                id: 'hasDividers',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isContentScrollable: true,
+                    }
+                },
+            },
+            {
+                name: 'Full screen height',
+                id: 'isFullScreenHeight',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isContentScrollable: true,
+                    }
+                },
+            },
+        ],
+    },
+    {
+        name: 'Dialog footer',
+        id: 'footer',
+        type: 'union',
+        values: [
+            {
+                name: 'Action slot',
+                id: 'hasActions',
+            },
+            {
+                name: 'Custom footer slot (will override actionSlot)',
+                id: 'hasFooterSlot',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Dismissible',
+                id: 'hasCloseButton',
+            },
+            {
+                name: 'Dismissible outside',
+                id: 'isDismissibleOutside',
+            },
+            {
+                name: 'As a form (enter submits)',
+                id: 'isFormSubmit',
+            },
+            {
+                name: 'Content scrollable',
+                id: 'isContentScrollable',
+                enableRule: (event: any, exampleState: any) => {
+                    if (exampleState.isContentScrollable) {
+                        return {
+                            hasDividers: false,
+                            isFullScreenHeight: false,
+                        }
+                    }
+                },
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        appearance: 'dialog',
+        hasDividers: true,
+        hasActions: true,
+        hasCloseButton: true,
+        footer: 'hasActions',
+        isFormSubmit: false,
+        isContentScrollable: true,
+    }
+}
+
+
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
         <div>w</div>
@@ -575,6 +680,7 @@ const examples = [
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     ...designedExamples,
     ...fullHeightExamples,

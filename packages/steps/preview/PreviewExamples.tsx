@@ -64,11 +64,41 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+const controls = [
+    {
+        name: 'Composition',
+        id: 'composition',
+        type: 'union',
+        values: [
+            {
+                name: 'Fully completed',
+                id: 'completed',
+            },
+            {
+                name: 'In progress',
+                id: 'progress',
+            },
+            {
+                name: 'All inactive',
+                id: 'inactive',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        composition: 'progress',
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Default',

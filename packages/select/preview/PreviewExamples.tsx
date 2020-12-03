@@ -19,6 +19,94 @@ const optionList = [
     }
 ];
 
+
+const controls = [
+    {
+        name: 'Menu options',
+        id: 'menu',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Pre-selected option',
+                id: 'pre-selected',
+            },
+            {
+                name: 'Has disabled options',
+                id: 'disabled-options',
+            },
+        ],
+    },
+    {
+        name: 'Connect right',
+        id: 'connectRight',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Button',
+                id: 'button',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Required',
+                id: 'required',
+            },
+            {
+                name: 'Label',
+                id: 'hasLabel',
+            },
+            {
+                name: 'Placeholder',
+                id: 'hasPlaceholder',
+                disableRule: (exampleState: any) => {
+                    return exampleState.hasCustomPlaceholder === true;
+                },
+            },
+            {
+                name: 'Custom placeholder',
+                id: 'hasCustomPlaceholder',
+                enableRule: (event: any, exampleState: any) => {
+                    return {hasPlaceholder: true};
+                },
+            },
+            {
+                name: 'Error state',
+                id: 'isInvalid',
+            },
+            {
+                name: 'Disabled',
+                id: 'disabled',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        menu: 'default',
+        connectRight: 'none',
+        hasLabel: true,
+        required: false,
+        isInvalid: false,
+        hasPlaceholder: true,
+        hasCustomPlaceholder: false,
+    }
+}
+
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
         <div>w</div>
@@ -30,6 +118,7 @@ const examples = [
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Envelope bridge',

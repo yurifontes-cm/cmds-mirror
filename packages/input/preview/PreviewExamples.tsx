@@ -12,11 +12,97 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+
+const controls = [
+    {
+        name: 'Connect right',
+        id: 'connectRight',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Select',
+                id: 'select',
+            },
+            {
+                name: 'Button',
+                id: 'button',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Required',
+                id: 'required',
+            },
+            {
+                name: 'Label',
+                id: 'hasLabel',
+            },
+            {
+                name: 'Placeholder',
+                id: 'hasPlaceholder',
+            },
+            {
+                name: 'Description',
+                id: 'hasDescription',
+            },
+            {
+                name: 'Error state',
+                id: 'isInvalid',
+            },
+            {
+                name: 'Disabled',
+                id: 'disabled',
+            },
+            {
+                name: 'Counter',
+                id: 'isCounterVisible',
+            },
+        ],
+    },
+    {
+        name: 'Icon',
+        id: 'icon',
+        type: 'options',
+        values: [
+            {
+                name: 'Left position',
+                id: 'iconSlotLeft',
+            },
+            {
+                name: 'Right position',
+                id: 'iconSlotRight',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        connectRight: 'none',
+        hasLabel: true,
+        required: false,
+        isInvalid: false,
+        hasPlaceholder: true,
+        hasDescription: true,
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Default',

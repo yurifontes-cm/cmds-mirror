@@ -443,11 +443,141 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+
+const controls = [
+    {
+        name: 'Variant',
+        id: 'variant',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Group',
+                id: 'group',
+            },
+            {
+                name: 'With prefix text',
+                id: 'prefix',
+            },
+            {
+                name: 'Custom filter',
+                id: 'custom-filter',
+            },
+            {
+                name: 'Customized MenuList',
+                id: 'custom-menulist',
+            },
+            {
+                name: 'Customized Options',
+                id: 'custom-options',
+            }
+        ],
+    },
+    {
+        name: 'Connect right',
+        id: 'connectRight',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Button',
+                id: 'button',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Multi-select',
+                id: 'isMulti',
+            },
+            {
+                name: 'Label',
+                id: 'hasLabel',
+            },
+
+            {
+                name: 'Show “No options” text',
+                id: 'isNoOptionsTextVisible',
+            },
+            {
+                name: 'Error state',
+                id: 'isInvalid',
+            },
+            {
+                name: 'Disabled',
+                id: 'isDisabled',
+            },
+        ],
+    },
+];
+
+
+const filterDataset: {value: string; label: string}[] = [
+    {
+        value: 'wolf',
+        label: 'Wolf',
+    },
+    {
+        value: 'hawk',
+        label: 'Hawk',
+    },
+    {
+        value: 'whale',
+        label: 'Whale',
+    },
+];
+
+
+const CustomOption = (props) => {
+    return (<components.Option className="cmds-typeahead__choice-option" {...props}>
+        <Choice
+            name="names" onChange={() => {
+            console.log('clicked!');
+        }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
+    </components.Option>);
+};
+
+const CustomMenuList = (props) => {
+    return (
+        <div>
+            <Button
+                id="groupbutton" onClick={() => {
+                console.log('you clicked the button');
+            }}>Click me</Button>
+                <components.MenuList className="wat" {...props} />
+            </div>)
+}
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        variant: 'default',
+        connectRight: 'none',
+        isMulti: false,
+        hasLabel: true,
+        isDisabled: false,
+        isInvalid: false,
+        isNoOptionsTextVisible: true,
+    }
+}
+
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Default typeahead',

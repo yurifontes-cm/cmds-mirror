@@ -76,11 +76,86 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+
+const controls = [
+    {
+        name: 'Height',
+        id: 'height',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Small',
+                id: 'small',
+            },
+            {
+                name: 'Medium',
+                id: 'medium',
+            },
+            {
+                name: 'Large',
+                id: 'large',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Required',
+                id: 'required',
+            },
+            {
+                name: 'Label',
+                id: 'hasLabel',
+            },
+            {
+                name: 'Placeholder',
+                id: 'hasPlaceholder',
+            },
+            {
+                name: 'Description',
+                id: 'hasDescription',
+            },
+            {
+                name: 'Error state',
+                id: 'isInvalid',
+            },
+            {
+                name: 'Disabled',
+                id: 'disabled',
+            },
+            {
+                name: 'Counter',
+                id: 'isCounterVisible',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        height: 'default',
+        hasLabel: true,
+        required: false,
+        isInvalid: false,
+        hasPlaceholder: true,
+        hasDescription: true,
+    }
+}
+
 const examples = [
     {
         name: 'Interactive',
         component: InteractiveExample,
         category: 'Interactive',
+        controlSetup,
     },
     {
         name: 'Default',
