@@ -77,7 +77,40 @@ const controlSetup = {
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <div>w</div>
+        <div style={{width: '100%'}}>
+            <SkeletonLoader>
+                {exampleState.composition === 'single-item' && <SkeletonLoaderItem />}
+                {exampleState.composition === 'single-item-50' && (
+                    <SkeletonLoaderItem width="50%" />
+                )}
+                {exampleState.composition === 'row-multiple' && (
+                    <SkeletonLoaderRow>
+                        <SkeletonLoaderItem width="25%" />
+                        <SkeletonLoaderItem width="25%" />
+                        <SkeletonLoaderItem width="25%" />
+                        <SkeletonLoaderItem width="25%" />
+                    </SkeletonLoaderRow>
+                )}
+                {exampleState.composition === 'full-composition' && (
+                    <React.Fragment>
+                        <SkeletonLoaderItem width="50%" />
+                        <SkeletonLoaderItem width="20%" />
+                        <SkeletonLoaderRow>
+                            <SkeletonLoaderItem width="25%" />
+                            <SkeletonLoaderItem width="25%" />
+                            <SkeletonLoaderItem width="25%" />
+                            <SkeletonLoaderItem width="25%" />
+                        </SkeletonLoaderRow>
+                        <SkeletonLoaderRow>
+                            <SkeletonLoaderItem width="30%" />
+                            <SkeletonLoaderItem width="30%" />
+                            <SkeletonLoaderItem width="20%" />
+                            <SkeletonLoaderItem width="20%" />
+                        </SkeletonLoaderRow>
+                    </React.Fragment>
+                )}
+            </SkeletonLoader>
+        </div>
     )
 }
 
