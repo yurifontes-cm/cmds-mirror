@@ -1,12 +1,12 @@
 import React, {useEffect} from 'react';
-// import {ComponentDoc} from '../ComponentDoc';
-// import {BannerPreview} from './GenericPreview';
-// import {BannerExamples} from './GenericExamples';
-// import {Guideline} from '../../../components/Guideline';
+import {ComponentDoc} from '../ComponentDoc';
+import { {{Name}}Preview} from './{{Name}}Preview';
+import { {{Name}}Examples} from './{{Name}}Examples';
+import {Guideline} from '../../../components/Guideline';
 
-export const Document = ({routeProps}: any) => {
+export const {{Name}}Document = ({routeProps}: any) => {
     useEffect(() => {
-        document.title = 'CMDS Website | Banner';
+        document.title = 'CMDS Website | {{Name}}';
     }, []);
 
     return (
@@ -14,7 +14,7 @@ export const Document = ({routeProps}: any) => {
             <ComponentDoc
                 routeProps={routeProps}
                 name="Banner"
-                previewSlot={<BannerPreview />}
+                previewSlot={<{{Name}}Preview />}
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
@@ -36,7 +36,7 @@ export const Document = ({routeProps}: any) => {
                         </p>
                     </Guideline>
                 }
-                exampleSlot={<BannerExamples />}
+                exampleSlot={<{{Name}}Examples />}
             />
         </div>
     );

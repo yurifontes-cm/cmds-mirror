@@ -1,12 +1,11 @@
 import React, {useState, useEffect} from 'react';
-// import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Banner} from '@cmds/banner';
+import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
+import { {{Name}} } from '@cmds/{{className}}';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
-// import {ExampleControls} from '../../../components/ExampleControls';
-// import {ExampleRender} from '../../../components/ExampleRender';
-// import {ExampleCode} from '../../../components/ExampleCode';
-// import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
-// import {Resizable} from 're-resizable';
+import {ExampleControls} from '../../../components/ExampleControls';
+import {ExampleRender} from '../../../components/ExampleRender';
+import {ExampleCode} from '../../../components/ExampleCode';
+import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
@@ -67,7 +66,7 @@ const controls = [
     },
 ];
 
-export const Examples = () => {
+export const {{Name}}Examples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'info',
         type: 'default',
