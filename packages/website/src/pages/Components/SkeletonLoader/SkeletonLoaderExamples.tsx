@@ -40,8 +40,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 const compositionContent = {
     'single-item': {
@@ -49,10 +48,7 @@ const compositionContent = {
     },
     'single-item-50': {
         children: `<SkeletonLoaderRow>
-        <SkeletonLoaderItem width="25%" />
-        <SkeletonLoaderItem width="25%" />
-        <SkeletonLoaderItem width="25%" />
-        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="50%" />
     </SkeletonLoaderRow>`,
     },
     'row-multiple': {
@@ -78,8 +74,8 @@ const compositionContent = {
         <SkeletonLoaderItem width="20%" />
         <SkeletonLoaderItem width="20%" />
     </SkeletonLoaderRow>`,
-        },
-}
+    },
+};
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
