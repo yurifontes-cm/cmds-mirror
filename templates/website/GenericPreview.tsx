@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {Banner} from '@cmds/banner';
 
-export const {{Name}}Preview = () => (
+export const Preview = () => (
     <React.Fragment>
         <Banner id="wat" appearance="info" heading="Your engagement segments are being calculated">
             <p>

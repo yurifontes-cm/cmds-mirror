@@ -84,21 +84,22 @@ inquirer
                 rules: templateRenameRules,
                 files: [
                     {
+                        input: 'GenericExamples.tsx',
+                        output: `${componentName_PascalCase}Examples.tsx`,
+                    },
+                    {
+                        input: 'GenericPreview.tsx',
+                        output: `${componentName_PascalCase}Preview.tsx`,
+                    },
+                    {
                         input: 'index.ts',
                         output: 'index.ts',
                     },
                     {
                         input: 'GenericDocument.tsx',
-                        output: `${componentName_PascalCase}Document.tsx`
+                        output: `${componentName_PascalCase}Document.tsx`,
                     },
-                    {
-                        input: 'GenericExamples.tsx',
-                        output: `${componentName_PascalCase}Examples.tsx`
-                    },
-                    {
-                        input: 'GenericPreview.tsx',
-                        output: `${componentName_PascalCase}Preview.tsx`
-                    }
+                    
                 ],
                 outputDir: `${DEST_DIR}/website/src/pages/Components/${componentName_PascalCase}`
             }

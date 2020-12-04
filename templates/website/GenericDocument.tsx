@@ -4,7 +4,7 @@ import React, {useEffect} from 'react';
 // import {BannerExamples} from './GenericExamples';
 // import {Guideline} from '../../../components/Guideline';
 
-export const {{Name}}Document = ({routeProps}: any) => {
+export const Document = ({routeProps}: any) => {
     useEffect(() => {
         document.title = 'CMDS Website | Banner';
     }, []);

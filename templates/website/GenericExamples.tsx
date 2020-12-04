@@ -89,7 +89,7 @@ const appearanceContent: {[key: string]: any} = {
     },
 };
 
-export const {{Name}}Examples = () => {
+export const Examples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'info',
         type: 'default',
