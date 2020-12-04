@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import { {{Name}} } from '@cmds/{{className}}';
+import { {{Name}} } from '@cmds/{{KebabName}}';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
