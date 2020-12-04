@@ -1,40 +1,7 @@
 import React, {Component, useState} from 'react';
-import {Spacing} from '@cmds/spacing';
-import {Banner} from '@cmds/banner';
 import {Table, Tr, Th, Td} from '../src';
-import {Choice} from '@cmds/choice';
-import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {selectableTableData, tableActionsData} from './selectableTableData';
-import {densityExamples} from './DensityExamples';
-import {favoriteExamples} from './FavoriteExamples';
-import {basicExamples} from './BasicExamples';
-import {stickyExamples} from './StickyExamples';
-import {selectableExamples} from './SelectableExamples';
-
-// const tableActionsData = [
-//         {
-//             id: 'duplicate',
-//             name: 'Duplicate',
-//             onClick: () => {
-//                 console.log('you clicked duplicate');
-//             },
-//         },
-//         {
-//             id: 'design-spam-test',
-//             name: 'Run a design and spam test',
-//             onClick: () => {
-//                 console.log('you clicked run a design and spam test');
-//             },
-//         },
-//         {
-//             id: 'delete-campaign',
-//             name: 'Delete',
-//             onClick: () => {
-//                 console.log('you clicked delete');
-//             },
-//             isDestructiveAction: true,
-//         },
-//     ];
+import {staticExamples} from './StaticExamples';
 
     const dataTableData = [
         {
@@ -228,11 +195,7 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
-    ...basicExamples,
-    ...stickyExamples,
-    ...selectableExamples,
-    ...favoriteExamples,
-    ...densityExamples,
+    ...staticExamples,
 ];
 
 export {examples};
