@@ -143,10 +143,27 @@ export const Examples = () => {
 
     const bannerContent = appearanceContent[exampleState.appearance];
 
+    const panelLayoutStyle = {
+        display: 'grid', 
+        gridTemplateColumns: '1fr 250px'
+    } 
+
+    const resizeSettings = {
+        top: false,
+        right: true,
+        left: true,
+        bottom: false,
+    }
+
+    const resizeDefaultSize = {
+        width: '100%',
+        height: 'auto',
+    }
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
-                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
+                <div style={panelLayoutStyle}>
                     <ExampleRender
                         isFullWidth={true}
                         componentSlot={
@@ -154,26 +171,14 @@ export const Examples = () => {
                                 bounds="parent"
                                 maxWidth="100%"
                                 minWidth={400}
-                                enable={{
-                                    top: false,
-                                    right: true,
-                                    left: true,
-                                    bottom: false,
-                                }}
+                                enable={resizeSettings}
                                 defaultSize={{
                                     width: '100%',
                                     height: 'auto',
                                 }}>
-                                <Banner
-                                    {...{
-                                        appearance: exampleState.appearance,
-                                        type: exampleState.type,
-                                        ...bannerContent,
-                                        ...exampleState,
-                                    }}
-                                    id="wat"
-                                    onClose={exampleState.isDismissible ? () => {} : undefined}
-                                />
+                                <div>
+                                    your component goes here
+                                </div>
                             </Resizable>
                         }
                     />
