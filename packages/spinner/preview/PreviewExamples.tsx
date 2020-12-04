@@ -52,25 +52,6 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
-    {
-        name: 'Small',
-        category: 'Spinner',
-        component: () => <Spinner />
-    },
-    {
-        name: 'Large',
-        category: 'Spinner',
-        component: () => <Spinner size="large" />
-    },
-    {
-        name: 'Full screen',
-        category: 'Spinner',
-        component: () => (
-            <div style={{border: '1px solid red', height: '500px', position: 'relative', width: '500px'}}>
-                <Spinner size="full" />
-            </div>
-        )
-    }
 ];
 
 export {examples};
