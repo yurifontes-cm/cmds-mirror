@@ -67,28 +67,6 @@ const controls = [
     },
 ];
 
-const appearanceContent: {[key: string]: any} = {
-    info: {
-        heading: 'Your engagement segments are being calculated',
-        children:
-            'It can take up to 48 hours to set up your engagement segments for the first time, but it’s usually less.',
-    },
-    error: {
-        heading: 'Your settings can’t be saved',
-        children: 'Correct the issues below and try again.',
-    },
-    caution: {
-        heading: 'Before you can send to a list of this size, you’ll need approval',
-        children:
-            'You’ll be prompted to start the approval process when a campaign has been created and this list, or a similar number of subscribers, are added as recipients.',
-    },
-    success: {
-        heading: 'Welcome to the Premier plan',
-        children:
-            'Thanks for upgrading! You have access to everything you’ve already been enjoying plus the features that are exclusive to Premier.',
-    },
-};
-
 export const Examples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'info',
@@ -141,8 +119,6 @@ export const Examples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
-    const bannerContent = appearanceContent[exampleState.appearance];
-
     const panelLayoutStyle = {
         display: 'grid', 
         gridTemplateColumns: '1fr 250px'
@@ -172,10 +148,7 @@ export const Examples = () => {
                                 maxWidth="100%"
                                 minWidth={400}
                                 enable={resizeSettings}
-                                defaultSize={{
-                                    width: '100%',
-                                    height: 'auto',
-                                }}>
+                                defaultSize={resizeDefaultSize}>
                                 <div>
                                     your component goes here
                                 </div>
@@ -198,14 +171,7 @@ export const Examples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={{}}
-                overrideOutput={`<Banner${exampleState.hasIcon === false ? `
-    hasIcon={${exampleState.hasIcon}}` : ''}
-    type="${exampleState.type}"${exampleState.isDismissible ? `
-    onClose={() => closeMe()} //write your own function` : ''}
-    appearance="${exampleState.appearance}" 
-    heading="${bannerContent.heading}">
-    ${bannerContent.children}
-</Banner>`}
+                overrideOutput={`your code output goes here`}
             />
         </div>
     );
