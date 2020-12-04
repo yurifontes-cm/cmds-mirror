@@ -136,6 +136,8 @@ export const Examples = () => {
         height: 'auto',
     }
 
+    const mappedOptions = {}
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -170,7 +172,7 @@ export const Examples = () => {
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={[]}
-                mappedOptions={{}}
+                mappedOptions={mappedOptions}
                 overrideOutput={`your code output goes here`}
             />
         </div>
