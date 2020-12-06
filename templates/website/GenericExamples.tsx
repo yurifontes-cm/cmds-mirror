@@ -1,0 +1,179 @@
+import React, {useState, useEffect} from 'react';
+import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
+import { {{Name}} } from '@cmds/{{KebabName}}';
+import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {ExampleControls} from '../../../components/ExampleControls';
+import {ExampleRender} from '../../../components/ExampleRender';
+import {ExampleCode} from '../../../components/ExampleCode';
+import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+
+/**
+ * 1. The rules for controls, code generation also uses these to figure out what to do.
+ */
+const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Info (default)',
+                id: 'info',
+            },
+            {
+                name: 'Error',
+                id: 'error',
+            },
+            {
+                name: 'Caution',
+                id: 'caution',
+            },
+            {
+                name: 'Success',
+                id: 'success',
+            },
+        ],
+    },
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Simple',
+                id: 'simple',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Dismissible',
+                id: 'isDismissible',
+            },
+            {
+                name: 'Has Icon',
+                id: 'hasIcon',
+            },
+        ],
+    },
+];
+
+export const {{Name}}Examples = () => {
+    const [exampleState, setExampleState] = useState<any>({
+        appearance: 'info',
+        type: 'default',
+        hasIcon: true,
+        isDismissible: false,
+    });
+
+    useEffect(() => {
+        const queryProps = getPropsFromQueryString();
+
+        const allowedProps = controls.reduce((acc, curr) => {
+            if (curr.type === 'options') {
+                const propsSet = curr.values.map((value) => {
+                    return value.id;
+                });
+
+                return [...acc, ...propsSet];
+            }
+
+            const allowedProp = curr.id;
+
+            return [...acc, allowedProp];
+        }, []);
+
+        const queryState = allowedProps.reduce((acc, curr) => {
+            const propValue = queryProps[curr];
+
+            if (propValue === undefined) {
+                return {...acc};
+            }
+
+            return {
+                ...acc,
+                [curr]: propValue,
+            };
+        }, {});
+
+        setExampleState({
+            ...exampleState,
+            ...queryState,
+        });
+    }, []);
+
+    useEffect(() => {
+        setQueryFromState({
+            state: exampleState,
+            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+        });
+        // any time exampleState changes, change the url
+    }, [exampleState]);
+
+    const panelLayoutStyle = {
+        display: 'grid', 
+        gridTemplateColumns: '1fr 250px'
+    } 
+
+    const resizeSettings = {
+        top: false,
+        right: true,
+        left: true,
+        bottom: false,
+    }
+
+    const resizeDefaultSize = {
+        width: '100%',
+        height: 'auto',
+    }
+
+    const mappedOptions = {}
+
+    return (
+        <div>
+            <div className="cmds-docs-example-panel">
+                <div style={panelLayoutStyle}>
+                    <ExampleRender
+                        isFullWidth={true}
+                        componentSlot={
+                            <Resizable
+                                bounds="parent"
+                                maxWidth="100%"
+                                minWidth={400}
+                                enable={resizeSettings}
+                                defaultSize={resizeDefaultSize}>
+                                <div>
+                                    your component goes here
+                                </div>
+                            </Resizable>
+                        }
+                    />
+                    <ExampleControls
+                        exampleState={exampleState}
+                        controls={controls}
+                        onChangeExampleState={(newState) => {
+                            setExampleState(newState);
+                        }}
+                    />
+                </div>
+            </div>
+            <ExampleCode
+                hiddenProps={['isDismissible']}
+                name="Banner"
+                exampleState={exampleState}
+                controls={controls}
+                conditionalProperties={[]}
+                mappedOptions={mappedOptions}
+                overrideOutput={`your code output goes here`}
+            />
+        </div>
+    );
+};

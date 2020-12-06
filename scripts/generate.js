@@ -8,6 +8,8 @@ const SRC_DIR = `${COMPONENT_DIR}/src`;
 const DOCS_DIR = `${COMPONENT_DIR}/docs`;
 const DEST_DIR = 'packages';
 
+const WEBSITE_DOC_DIR = `templates/website`;
+
 const convertCase = (str) =>
     str
         .split('-')
@@ -37,6 +39,7 @@ inquirer
 
         const configurations = [
             // components files
+
             {
                 root: SRC_DIR,
                 rules: templateRenameRules,
@@ -77,15 +80,28 @@ inquirer
             },
             // website examples
             {
-                root: DOCS_DIR,
+                root: WEBSITE_DOC_DIR,
                 rules: templateRenameRules,
                 files: [
                     {
-                        input: 'examples.js',
-                        output: `${componentName_PascalCase}Examples.js`
-                    }
+                        input: 'GenericExamples.tsx',
+                        output: `${componentName_PascalCase}Examples.tsx`,
+                    },
+                    {
+                        input: 'GenericPreview.tsx',
+                        output: `${componentName_PascalCase}Preview.tsx`,
+                    },
+                    {
+                        input: 'index.ts',
+                        output: 'index.ts',
+                    },
+                    {
+                        input: 'GenericDocument.tsx',
+                        output: `${componentName_PascalCase}Document.tsx`,
+                    },
+                    
                 ],
-                outputDir: `${DEST_DIR}/website/src/components/Examples`
+                outputDir: `${DEST_DIR}/website/src/pages/Components/${componentName_PascalCase}`
             }
         ];
 
