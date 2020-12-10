@@ -5,7 +5,7 @@ import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 const TablePreview = () => (
     <React.Fragment>
         <div style={{paddingTop: '1.5rem'}}>
-            <Table id="table-preview" appearance="data-table" cellSpacing="none" density="x-compact">
+            <Table id="table-preview" appearance="data-table" density="x-compact">
                 <thead>
                     <tr>
                         <Th textAlign="left">Campaign</Th>
