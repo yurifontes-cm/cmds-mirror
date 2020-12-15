@@ -122,9 +122,6 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             className="cmds-drinks-menu-panel__control-button qa-drinks-menu-back-button"
                                             onClick={() => {
                                                 setActivePanelKey('');
-                                                const primaryPanel = document.querySelector('.js-drinks-menu-panel-primary');
-
-                                                (primaryPanel as HTMLElement).focus();
                                             }}
                                             type="button">
                                             <BackIcon size="base" />
@@ -153,12 +150,6 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                         console.log('action clicked');
 
                                                         setActivePanelKey(controlsPanelKey);
-
-                                                        const panel = document.querySelector(`.js-drinks-menu-panel-${controlsPanelKey}`);
-
-                                                        if (panel) {
-                                                            (panel as HTMLElement).focus();
-                                                        }
 
                                                     }}>
                                                     {PanelIcon}

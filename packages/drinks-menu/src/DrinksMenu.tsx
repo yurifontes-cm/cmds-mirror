@@ -147,6 +147,22 @@ const DrinksMenu = ({buttonSlot, children, id, onDrinksMenuChange = () => {}}: D
                 id,
                 setActivePanelKey: (key) => {
                     setSecondaryAssistantPanelKey(key);
+
+                    // doesn't currently handle if the key is undefined. That will explode.
+
+                    if (key === '') {
+                        const primaryPanel = document.querySelector('.js-drinks-menu-panel-primary');
+
+                        (primaryPanel as HTMLElement).focus();
+                        return;
+                    }
+
+                    const panel = document.querySelector(`.js-drinks-menu-panel-${key}`);
+
+                    if (panel) {
+                        (panel as HTMLElement).focus();
+                    }
+
                 },
             }}>
             <div
