@@ -160,14 +160,12 @@ const InlineDialogExamples = () => {
         }
 
         if (isOutOfBoundsTop) {
-
             setDialogOffset({
                 top: '50px',
                 bottom: 'auto',
             });
             return;
         }
-        
     };
 
     const insertedCodeByOffset: {[key: string]: string} = {
@@ -205,22 +203,22 @@ const InlineDialogExamples = () => {
     const topString: {[key: string]: string} = {
         'top-viewport': `top: '50px',`,
         top: `top: '50px',`,
-        default: `top: 'auto'`,
+        default: `top: 'auto',`,
     };
 
     const bottomString: {[key: string]: string} = {
         bottom: `bottom: '60px'`,
-        default: `bottom: 'auto'`,
+        default: `bottom: 'auto',`,
     };
 
     const rightString: {[key: string]: string} = {
         right: `right: '60px',`,
-        default: `right: 'auto'`,
+        default: `right: 'auto',`,
     };
 
     const leftString: {[key: string]: string} = {
         left: `left: '60px',`,
-        default: `left: 'auto'`,
+        default: `left: 'auto',`,
     };
 
     const useStateDefaultString = `{
@@ -228,7 +226,7 @@ const InlineDialogExamples = () => {
         ${bottomString[offset] || bottomString.default}
         ${rightString[offset] || rightString.default}
         ${leftString[offset] || leftString.default}
-    }}`;
+    }`;
 
     return (
         <div>
@@ -245,7 +243,6 @@ const InlineDialogExamples = () => {
                                         setDialogOpen(false);
                                     }}
                                     onOpenViewportCheck={offset === 'top-viewport' ? viewportCheck : undefined}
-                                    
                                     isDialogControlledOpen={isDialogOpen}
                                     id="dialog-preview"
                                     buttonSlot={
@@ -304,6 +301,10 @@ const InlineDialogExamples = () => {
 
     const [dialogOffset, setDialogOffset] = useState(${useStateDefaultString});${insertedCodeByOffset[offset] ||
                     insertedCodeByOffset.default}
+
+    const onCheckboxChange = () => {
+        // code to toggle checkboxes (not part of inline dialog)
+    }
 
     return (
         <InlineDialog
