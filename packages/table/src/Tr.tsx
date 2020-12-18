@@ -216,7 +216,7 @@ class Tr extends PureComponent<TrProps> {
                     </td>
                 )}
                 {React.Children.toArray(children).map((tableCell: any, index: number) => {
-                    const {hasSubtleLink, textAlign, verticalAlign} = tableCell.props;
+                    const {hasSubtleLink, textAlign, verticalAlign, className} = tableCell.props;
 
                     const cellContent = tableCell.props.children;
                     const hasRowHref = href && index === 0;
@@ -228,6 +228,7 @@ class Tr extends PureComponent<TrProps> {
                         'cmds-td--subtle-link': hasSubtleLink,
                         [`cmds-td--text-align-${textAlign}`]: true,
                         [`cmds-td--vertical-align-${verticalAlign}`]: true,
+                        [`${className}`]: className,
                     });
 
                     if (isRowFavorite) {

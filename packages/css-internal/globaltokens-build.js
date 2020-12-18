@@ -183,7 +183,9 @@ const textTokens = [
 
     createGlobalToken({
         id: '$cmds-g-label-color',
-        value: '$cmds-g-color-text-primary',
+        // should map to $cmds-g-color-text-primary
+        // once we fix the code that reads this
+        value: '#434d5d',
         description: 'Form label color',
         keywords: ['form'],
         category: categories.text,

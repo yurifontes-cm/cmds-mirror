@@ -1,3 +1,6 @@
+#### 12.4.0 (15 Dec 2020)
+* Add: Surface `className` to table cells in `Tr` component.
+
 #### 12.3.1 (10 Dec 2020)
 
 -   Fix: Increase the area of the before pseudo element so that the focused checkbox will be completely hidden under the sticky `th`.

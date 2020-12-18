@@ -33,7 +33,7 @@
   "cmds:status": "stable",
   "cmds:component": "overflow-menu",
   "cmds:menuname": "OverflowMenu",
-  "cmds:shortdesc": "An Overflow menu is a transient menu that appears above other content, and provides the user with available actions. It can be dismissed by interacting outside of the menu.",
+  "cmds:shortdesc": "An Overflow menu is a transient menu that appears above other content, and provides the user with additional actions applied to an item with limited space. It can be dismissed by interacting outside of the menu.",
   "cmds:imports": "OverflowMenu, OverflowMenuItem",
   "cmds:childcomponents": [
     "overflow-menu-item"

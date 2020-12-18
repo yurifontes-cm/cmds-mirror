@@ -21,7 +21,7 @@ const StickyComfortable = () => {
         </thead>
         <tbody>
             <Tr>
-                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td className="hey-what-the-fuck" verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">FUCK Keep on Running</a></Td>
                 <Td verticalAlign="middle" textAlign="left">Just now</Td>
                 <Td>
                     <OverflowMenu id="one">

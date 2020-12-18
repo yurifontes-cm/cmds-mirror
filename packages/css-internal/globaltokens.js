@@ -109,12 +109,12 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Text",
-		"value": "$cmds-g-color-text-primary",
+		"value": "#434d5d",
 		"description": "Form label color",
 		"keywords": [
 			"form"
 		],
-		"actualvalue": "$cmds-g-color-text-primary"
+		"actualvalue": "#434d5d"
 	},
 	{
 		"aliasIds": [],
