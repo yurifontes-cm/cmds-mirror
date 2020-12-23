@@ -225,7 +225,7 @@ const InputExamples = () => {
     isCounterVisible={true}` : ''} ${exampleState.isInvalid ? `
     errorMessage="Please fill in this field"
     isInvalid={true}` : ''} ${exampleState.hasPlaceholder ? `
-    placeholderText="Philip J. Fry"` : ''} ${exampleState.hasDescription ? `
+    placeholder="Philip J. Fry"` : ''} ${exampleState.hasDescription ? `
     description="Supplying all given names is optional"` : ''}
     onChange={(event) => {
         console.log('event:' , event.currentTarget.value);
