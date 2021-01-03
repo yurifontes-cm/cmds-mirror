@@ -50,6 +50,11 @@
     flex: 1 1 auto;
     font-size: rem($cmds-choice-label-font-size);
     padding-left: rem($cmds-g-space-tiny);
+
+    // Disabled
+    .cmds-choice-input:disabled ~ & {
+        opacity: $cmds-g-opacity-disabled;
+    }
 }
 
 .cmds-choice-heading {
