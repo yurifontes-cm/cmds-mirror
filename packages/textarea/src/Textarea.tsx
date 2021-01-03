@@ -50,6 +50,18 @@ interface Props {
      */
     onChange: (event: React.FormEvent<HTMLTextAreaElement>) => void;
     /**
+     * A function that is called when your mouse releases on the Textarea.
+     */
+    onMouseUp?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
+    /**
+     * A function that is called when your mouse is pressed down on the Textarea.
+     */
+    onMouseDown?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
+    /**
+     * A function that is called when the Textarea loses focus.
+     */
+    onBlur?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
+    /**
      * Allows the usage of React refs.
      */
     ref?: string;
@@ -83,6 +95,9 @@ const Textarea = forwardRef(({
             label,
             maxLength,
             onChange,
+            onMouseDown = () => {},
+            onMouseUp = () => {},
+            onBlur = () => {},
             required = false,
             resize,
             qaOverride,
@@ -91,6 +106,8 @@ const Textarea = forwardRef(({
         }: Props & React.HTMLProps<HTMLTextAreaElement>, ref: any) => {
 
         const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
+
+        const showHints = Boolean(description || isInvalid || isCounterVisible);
 
         return (
             <div className="cmds-textarea-wrapper">
@@ -116,30 +133,35 @@ const Textarea = forwardRef(({
                         [`cmds-textarea--${height}`]: height,
                     })}
                     id={id}
+                    onMouseDown={onMouseDown}
+                    onMouseUp={onMouseUp}
+                    onBlur={onBlur}
                     maxLength={maxLength}
                     onChange={onChange}
                     ref={ref}
                     required={required}
                     value={textareaValue}
                 />
-                <div className="cmds-textarea__hints">
-                    <div>
-                        {Boolean(description || isInvalid) && (
-                            <FormHint
-                                block={true}
-                                description={description}
-                                errorMessage={errorMessage}
-                                id={`${id}-hint`}
-                                isInvalid={isInvalid}
-                            />
+                {showHints && (
+                    <div className="cmds-textarea__hints">
+                        <div>
+                            {Boolean(description || isInvalid) && (
+                                <FormHint
+                                    block={true}
+                                    description={description}
+                                    errorMessage={errorMessage}
+                                    id={`${id}-hint`}
+                                    isInvalid={isInvalid}
+                                />
+                            )}
+                        </div>
+                        {isCounterVisible && (
+                            <div className="cmds-textarea__counter">
+                                {value ? (value as string).length : 0} / {maxLength}
+                            </div>
                         )}
                     </div>
-                    {isCounterVisible && (
-                        <div className="cmds-textarea__counter">
-                            {value ? (value as string).length : 0} / {maxLength}
-                        </div>
-                    )}
-                </div>
+                )}
             </div>
         );
 

@@ -1,13 +1,21 @@
 import React from 'react';
 import classNames from 'classnames';
-import Select, {Styles, FocusEventHandler, ActionMeta, MouseEventHandler, KeyboardEventHandler, ValueType, OptionTypeBase, OptionsType, GroupedOptionsType, InputActionMeta} from 'react-select';
+import Select, {
+    Styles,
+    FocusEventHandler,
+    ActionMeta,
+    MouseEventHandler,
+    KeyboardEventHandler,
+    ValueType,
+    OptionTypeBase,
+    OptionsType,
+    GroupedOptionsType,
+    InputActionMeta,
+} from 'react-select';
 import CreatableSelect from 'react-select/creatable';
-import makeAnimated from 'react-select/animated';
 import {SelectComponentsProps} from 'react-select/src/Select';
 import {FormHint} from '@cmds/form-hint';
 import './Typeahead.scss';
-
-const animatedComponents = makeAnimated();
 
 export interface TypeaheadProps extends SelectComponentsProps {
     /**
@@ -37,7 +45,7 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** validation */
     isValidNewOption?: (value: string) => boolean;
     /* Text to display when there are no options. */
-    noOptionsMessage?: (obj: { inputValue: string }) => string | null;
+    noOptionsMessage?: (obj: {inputValue: string}) => string | null;
     /* Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the select. */
@@ -57,9 +65,9 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** An array of options supplied to the Typeahead. */
     options?: GroupedOptionsType<OptionTypeBase> | OptionsType<OptionTypeBase>;
     /** Controlled way of setting what is selected in the Typeahead. */
-    value?:ValueType<OptionTypeBase>;
+    value?: ValueType<OptionTypeBase>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
-    defaultValue?:ValueType<OptionTypeBase>;
+    defaultValue?: ValueType<OptionTypeBase>;
 }
 
 /**
@@ -79,7 +87,6 @@ const Typeahead = ({
     qaOverride,
     ...reactSelectProps
 }: TypeaheadProps) => {
-
     const {isCreateable} = reactSelectProps;
 
     const prefixTextStyles = (prefix?: string) => ({
@@ -125,7 +132,7 @@ const Typeahead = ({
                     'is-invalid': isInvalid,
                 })}
                 classNamePrefix="cmds-typeahead"
-                components={components || animatedComponents as any}
+                components={components}
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
@@ -146,7 +153,7 @@ const Typeahead = ({
                 })}
                 classNamePrefix="cmds-typeahead"
                 createOptionPosition={createOptionPosition}
-                components={components || animatedComponents as any}
+                components={components}
                 formatCreateLabel={formatCreateLabel}
                 isDisabled={isDisabled}
                 instanceId={id}
@@ -178,6 +185,6 @@ const Typeahead = ({
             {Boolean(isInvalid) && <FormHint errorMessage={errorMessage} id={`${id}-hint`} isInvalid={isInvalid} />}
         </div>
     );
-}
+};
 
 export {Typeahead};

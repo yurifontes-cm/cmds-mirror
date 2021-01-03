@@ -1,51 +1,69 @@
+#### 12.0.0 (1 Dec 2020)
+
+-   Remove: `makeAnimated` to allow entire text appear in the label and the ellipsis appears only depending on the width of the select field or from the parent level which has 30 max chars.
+
 #### 11.0.1 (9 Sep 2020)
-* Fix: htmlFor id to match the input.
+
+-   Fix: htmlFor id to match the input.
 
 #### 11.0.0 (18 Aug 2020)
-* Remove: `allowNewText` prop as its functionality is no longer needed.
-* Change: Rename `hideNoOptions` to `isNoOptionsTextVisible` – this means that the value is reversed, i.e. `hideNoOptions={true}` is equal to `isNoOptionsTextVisible={false}`.
+
+-   Remove: `allowNewText` prop as its functionality is no longer needed.
+-   Change: Rename `hideNoOptions` to `isNoOptionsTextVisible` – this means that the value is reversed, i.e. `hideNoOptions={true}` is equal to `isNoOptionsTextVisible={false}`.
 
 #### 10.1.1 (9 Jul 2020)
-* Fix: bad CSS property on focus shadow
+
+-   Fix: bad CSS property on focus shadow
 
 #### 10.1.0 (8 Jul 2020)
-* Add: CSS Custom properties.
+
+-   Add: CSS Custom properties.
 
 #### 10.0.2 (2 Jul 2020)
-* Fix: Make `isValidNewOption` optional.
+
+-   Fix: Make `isValidNewOption` optional.
 
 #### 10.0.1 (26 Jun 2020)
-* Fix: Remove additional form-hint dependency causing an older version of form hint from being installed.
+
+-   Fix: Remove additional form-hint dependency causing an older version of form hint from being installed.
 
 #### 10.0.0 (3 Jun 2020)
-* Change: (there was no real version 9 thanks to some publishing of @next versions) Typescript definition change to better surface and document React-select api
+
+-   Change: (there was no real version 9 thanks to some publishing of @next versions) Typescript definition change to better surface and document React-select api
 
 #### 8.0.0 (18 May 2020)
-* Change: Interface of Typeahead revamped to enable flexibility around our `react-select` wrapper. The philosophy of the change here is to provide styling and some custom configurations while getting out of the way of customisation. This will also make it easier to follow upgrades with react select.
+
+-   Change: Interface of Typeahead revamped to enable flexibility around our `react-select` wrapper. The philosophy of the change here is to provide styling and some custom configurations while getting out of the way of customisation. This will also make it easier to follow upgrades with react select.
 
 Most of the interface can be found at `https://react-select.com/props`
 
 Migration guide:
-- `data` becomes `options`
-- `customFilter` becomes `filterOption`
-- `isMenuOpen` becomes `menuIsOpen`
+
+-   `data` becomes `options`
+-   `customFilter` becomes `filterOption`
+-   `isMenuOpen` becomes `menuIsOpen`
 
 There is now 2 exports available
-- AutoSuggestTypeahead (used by step 1 currently)
-- Typeahead
+
+-   AutoSuggestTypeahead (used by step 1 currently)
+-   Typeahead
 
 #### 7.0.0 (13 May 2020)
-* Change: Update FormHint dependency.
+
+-   Change: Update FormHint dependency.
 
 #### 6.5.1 (23 Apr 2020)
-* Fix: Add `option` type for `defaultValue` to allow option from dataset to be used as a value.
-* Fix: Make `errorMessage` and `isValidNewOption` optional.
+
+-   Fix: Add `option` type for `defaultValue` to allow option from dataset to be used as a value.
+-   Fix: Make `errorMessage` and `isValidNewOption` optional.
 
 #### 6.5.0 (10 Mar 2020)
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
+-   Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 6.4.1 (7 Feb 2020)
-* Fix: [#1004](https://git.campmon.com/CMDS/cmds/issues/1004) Allow to highlight and select the text in the input field ([@yzein](https://git.campmon.com/yzein))
+
+-   Fix: [#1004](https://git.campmon.com/CMDS/cmds/issues/1004) Allow to highlight and select the text in the input field ([@yzein](https://git.campmon.com/yzein))
 
 ## [6.4.0] - 2020-01-31
 

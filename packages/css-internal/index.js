@@ -5,6 +5,7 @@ export {layers} from './layers';
 export {easing, timing, animation} from './motion';
 export {opacity} from './opacity';
 export {border} from './border';
+export {elevation} from './elevation';
 
 // not intended for variable search
 export {base} from './base';

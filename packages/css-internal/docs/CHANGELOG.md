@@ -1,3 +1,6 @@
+#### 5.6.0 (1 Dec 2020)
+* Add: elevation tokens `$cmds-g-elevation-0`, `$cmds-g-elevation-1`, `$cmds-g-elevation-2`, `$cmds-g-elevation-3`.
+
 #### 5.5.0 (22 Oct 2020)
 * Add: `$cmds-g-color-stateful-highlight`.
 

@@ -63,6 +63,10 @@ const controls = [
                 id: 'disabled',
             },
             {
+                name: 'readonly',
+                id: 'readonly',
+            },
+            {
                 name: 'Counter',
                 id: 'isCounterVisible',
             },
@@ -156,6 +160,7 @@ const TextareaExamples = () => {
                                             exampleState.hasDescription && 'This can give us ideas on how to improve',
                                         errorMessage: exampleState.isInvalid && 'Sorry, you need a better description',
                                         disabled: exampleState.disabled,
+                                        readOnly: exampleState.readonly,
                                         isInvalid: exampleState.isInvalid,
                                         isCounterVisible: exampleState.isCounterVisible,
                                         maxLength: exampleState.isCounterVisible && 500,
@@ -182,17 +187,54 @@ const TextareaExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`<Textarea
     id="favorite-cmds-component"
-    label="Favourite CMDS component and why" ${!exampleState.hasLabel ? `
-    hideLabel={true}` : ''} ${exampleState.height !== 'default' ? `
-    height="${exampleState.height}"` : ''} ${exampleState.disabled ? `
-    disabled={true}` : ''} ${exampleState.required ? `
-    required={true}` : ''} ${exampleState.isCounterVisible ? `
+    label="Favourite CMDS component and why" ${
+        !exampleState.hasLabel
+            ? `
+    hideLabel={true}`
+            : ''
+    } ${
+                    exampleState.height !== 'default'
+                        ? `
+    height="${exampleState.height}"`
+                        : ''
+                } ${
+                    exampleState.disabled
+                        ? `
+    disabled={true}`
+                        : ''
+                } ${
+                    exampleState.readonly
+                        ? `
+    readonly={true}`
+                        : ''
+                } ${
+                    exampleState.required
+                        ? `
+    required={true}`
+                        : ''
+                } ${
+                    exampleState.isCounterVisible
+                        ? `
     maxLength={500}
-    isCounterVisible={true}` : ''} ${exampleState.isInvalid ? `
+    isCounterVisible={true}`
+                        : ''
+                } ${
+                    exampleState.isInvalid
+                        ? `
     errorMessage="Sorry, you need a better description"
-    isInvalid={true}` : ''} ${exampleState.hasPlaceholder ? `
-    placeholder="The Button! It’s easy to use"` : ''} ${exampleState.hasDescription ? `
-    description="This can give us ideas on how to improve"` : ''}
+    isInvalid={true}`
+                        : ''
+                } ${
+                    exampleState.hasPlaceholder
+                        ? `
+    placeholder="The Button! It’s easy to use"`
+                        : ''
+                } ${
+                    exampleState.hasDescription
+                        ? `
+    description="This can give us ideas on how to improve"`
+                        : ''
+                }
     value={"${textValue}"}
     onChange={(event) => {
         console.log('event' , event.currentTarget.value);

@@ -91,8 +91,14 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
             <div
                 ref={ref}
                 className={classNames({
-                'cmds-drinks-menu-panel': true,
-            })}>
+                    'cmds-drinks-menu-panel': true,
+                    [`cmds-drinks-menu-panel--horizontal-spacing-${horizontalSpacing}`]: horizontalSpacing,
+                    [`cmds-drinks-menu-panel--${type}`]: type,
+                    [`is-active`]: isActivePanel,
+                    [`qa-drinks-menu-panel-${type}`]: type,
+                    [`qa-drinks-menu-${id}-panel-${type}`]: id,
+                })}
+            >
                 <form className="cmds-drinks-menu-panel__form">
                     <fieldset disabled={!((isPanelOpen && type === 'primary') || (isActive && type !== 'primary'))}>
                         <div
@@ -105,13 +111,9 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                             tabIndex={(isPanelOpen && type === 'primary') || (isActive && type !== 'primary') ? 0 : -1}
                             className={classNames({
                                 'cmds-drinks-menu-panel__inner': true,
-                                [`js-drinks-menu-panel-${panelKey}`]: panelKey,
-                                [`js-drinks-menu-${id}-panel-${type}`]: id,
-                                [`qa-drinks-menu-${id}-panel-${type}`]: id,
                                 'js-drinks-menu-panel-primary': type === 'primary',
-                                [`cmds-drinks-menu-panel--horizontal-spacing-${horizontalSpacing}`]: horizontalSpacing,
-                                [`cmds-drinks-menu-panel--${type}`]: type,
-                                [`is-active`]: isActivePanel,
+                                [`js-drinks-menu-${id}-panel-${type}`]: id,
+                                [`js-drinks-menu-panel-${panelKey}`]: panelKey,
                             })}>
                             <div className="cmds-drinks-menu-panel__header">
                                 {type === 'secondary' && (
@@ -120,9 +122,6 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             className="cmds-drinks-menu-panel__control-button qa-drinks-menu-back-button"
                                             onClick={() => {
                                                 setActivePanelKey('');
-                                                const primaryPanel = document.querySelector('.js-drinks-menu-panel-primary');
-
-                                                (primaryPanel as HTMLElement).focus();
                                             }}
                                             type="button">
                                             <BackIcon size="base" />
@@ -151,12 +150,6 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                         console.log('action clicked');
 
                                                         setActivePanelKey(controlsPanelKey);
-
-                                                        const panel = document.querySelector(`.js-drinks-menu-panel-${controlsPanelKey}`);
-
-                                                        if (panel) {
-                                                            (panel as HTMLElement).focus();
-                                                        }
 
                                                     }}>
                                                     {PanelIcon}

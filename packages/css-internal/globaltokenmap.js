@@ -28,7 +28,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-label-color": {
 		"id": "$cmds-g-label-color",
-		"actualvalue": "$cmds-g-color-text-primary",
+		"actualvalue": "#434d5d",
 		"displayProperty": "background"
 	},
 	"$cmds-g-color-link": {

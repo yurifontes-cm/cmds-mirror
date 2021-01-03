@@ -5,14 +5,14 @@ import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 const TablePreview = () => (
     <React.Fragment>
         <div style={{paddingTop: '1.5rem'}}>
-            <Table id="table-preview" appearance="data-table" cellSpacing="none" density="x-compact">
+            <Table id="table-preview" appearance="data-table" density="x-compact">
                 <thead>
                     <tr>
                         <Th textAlign="left">Campaign</Th>
-                        <Th width="20%" textAlign="left">Sent</Th>
-                        <Th width="10%" textAlign="left">Recipients</Th>
-                        <Th width="11%" textAlign="left">Opened</Th>
-                        <Th width="9%" textAlign="left">Clicked</Th>
+                        <Th width="13%" textAlign="right">Opened</Th>
+                        <Th width="13%" textAlign="right">Clicked</Th>
+                        <Th width="13%" textAlign="right">Recipients</Th>
+                        <Th width="20%" textAlign="right">Sent</Th>
                         <Th width="72px">
                             <span className="cmds-g-visuallyhidden">Other actions</span>
                         </Th>
@@ -23,8 +23,8 @@ const TablePreview = () => (
                         id="1"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: "copy",
+                                name: "Copy",
                                 onClick: () => {
                                     console.log("you clicked duplicate");
                                 }
@@ -48,17 +48,17 @@ const TablePreview = () => (
                         href="https://cmds.campmon.com/"
                     >
                         <Td verticalAlign="middle">Walking All Day</Td>
-                        <Td verticalAlign="middle">Just now</Td>
-                        <Td>14</Td>
-                        <Td>100%</Td>
-                        <Td>50%</Td>
+                        <Td textAlign="right">100%</Td>
+                        <Td textAlign="right">50%</Td>
+                        <Td textAlign="right">14</Td>
+                        <Td verticalAlign="middle" textAlign="right">Just now</Td>
                     </Tr>
                     <Tr
                         id="2"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: "copy",
+                                name: "Copy",
                                 onClick: () => {
                                     console.log("you clicked duplicate");
                                 }
@@ -82,17 +82,17 @@ const TablePreview = () => (
                         href="https://cmds.campmon.com/"
                     >
                         <Td verticalAlign="middle">Angry Me</Td>
-                        <Td verticalAlign="middle">1 hour ago</Td>
-                        <Td>380</Td>
-                        <Td>26.31%</Td>
-                        <Td>0%</Td>
+                        <Td textAlign="right">26.31%</Td>
+                        <Td textAlign="right">0%</Td>
+                        <Td textAlign="right">380</Td>
+                        <Td verticalAlign="middle" textAlign="right">1 hour ago</Td>
                     </Tr>
                     <Tr
                         id="3"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: "copy",
+                                name: "Copy",
                                 onClick: () => {
                                     console.log("you clicked duplicate");
                                 }
@@ -116,17 +116,17 @@ const TablePreview = () => (
                         href="https://cmds.campmon.com/"
                     >
                         <Td verticalAlign="middle">Flashback</Td>
-                        <Td verticalAlign="middle">22 hours ago</Td>
-                        <Td>1,206</Td>
-                        <Td>82.91%</Td>
-                        <Td>80%</Td>
+                        <Td textAlign="right">82.91%</Td>
+                        <Td textAlign="right">80%</Td>
+                        <Td textAlign="right">1,206</Td>
+                        <Td verticalAlign="middle" textAlign="right">22 hours ago</Td>
                     </Tr>
                     <Tr
                         id="4"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: "copy",
+                                name: "Copy",
                                 onClick: () => {
                                     console.log("you clicked duplicate");
                                 }
@@ -150,19 +150,19 @@ const TablePreview = () => (
                         href="https://cmds.campmon.com/"
                     >
                         <Td verticalAlign="middle">In My Room</Td>
-                        <Td verticalAlign="middle">2 days ago</Td>
-                        <Td>38</Td>
-                        <Td>39.47%</Td>
-                        <Td>66.67%</Td>
+                        <Td textAlign="right">39.47%</Td>
+                        <Td textAlign="right">66.67%</Td>
+                        <Td textAlign="right">38</Td>
+                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
                     </Tr>
                     <Tr
                         id="5"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: "copy",
+                                name: "Copy",
                                 onClick: () => {
-                                    console.log("you clicked duplicate");
+                                    console.log("you clicked copy");
                                 }
                             },
                             {
@@ -184,10 +184,10 @@ const TablePreview = () => (
                         href="https://cmds.campmon.com/"
                     >
                         <Td verticalAlign="middle">Bus Stop</Td>
-                        <Td verticalAlign="middle">11 November 2019</Td>
-                        <Td>94</Td>
-                        <Td>96.81%</Td>
-                        <Td>100%</Td>
+                        <Td textAlign="right">96.81%</Td>
+                        <Td textAlign="right">100%</Td>
+                        <Td textAlign="right">94</Td>
+                        <Td verticalAlign="middle" textAlign="right">1 year ago</Td>
                     </Tr>
                 </tbody>
             </Table>

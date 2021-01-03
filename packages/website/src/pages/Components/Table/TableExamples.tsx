@@ -7,6 +7,7 @@ import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+import './TableExamples.scss';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
@@ -39,10 +40,35 @@ const controls = [
             {
                 name: 'Custom actions (on hover)',
                 id: 'hasCustomActions',
+                enableRule: (event: any, exampleState: any) => {
+                    if (exampleState.hasCustomActions === false) {
+                        return {hasClassName: true};
+                    } else {
+                        return {hasClassName: false};
+                    }
+                },
+            },
+        ],
+    },
+    {
+        name: 'Th and Td options',
+        id: 'td-th',
+        type: 'options',
+        values: [
+            {
+                name: 'Left aligned text',
+                id: 'isLeftAligned',
             },
             {
-                name: 'Show menu on hover',
-                id: 'showMenuOnHover',
+                name: 'Use className (custom padding)',
+                id: 'hasClassName',
+                enableRule: (event: any, exampleState: any) => {
+                    if (exampleState.hasClassName === false) {
+                        return {hasCustomActions: true};
+                    } else {
+                        return {hasCustomActions: false};
+                    }
+                },
             },
         ],
     },
@@ -61,10 +87,10 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const TableExamples = () => {
     const tableActionsData = [
         {
-            id: 'duplicate',
-            name: 'Duplicate',
+            id: 'copy',
+            name: 'Copy',
             onClick: () => {
-                console.log('you clicked duplicate');
+                console.log('you clicked copy');
             },
         },
         {
@@ -89,45 +115,64 @@ const TableExamples = () => {
             id: '1',
             href: 'https://cmds.campmon.com/',
             campaignName: 'This Time Tomorrow',
-            lastEdited: 'Just now',
+            sent: 'Just now',
+            recipients: '14',
+            opens: '100%',
+            clicks: '50%'
         },
         {
             id: '2',
             href: 'https://cmds.campmon.com/',
             campaignName: 'Something Sweet',
-            lastEdited: '3 minutes ago',
+            sent: '3 minutes ago',
+            recipients: '380',
+            opens: '26.31%',
+            clicks: '0%'
         },
         {
             id: '3',
             href: 'https://cmds.campmon.com/',
             campaignName: 'Wedding March',
-            lastEdited: '22 hours ago',
+            sent: '22 hours ago',
+            recipients: '1,206',
+            opens: '82.91%',
+            clicks: '80%'
         },
         {
             id: '4',
             href: 'https://cmds.campmon.com/',
             campaignName: 'Fly Away',
-            lastEdited: '2 days ago',
+            sent: '2 days ago',
+            recipients: '38',
+            opens: '39.47%',
+            clicks: '66.67%'
         },
         {
             id: '5',
             href: 'https://cmds.campmon.com/',
             campaignName: 'Threw It Away',
-            lastEdited: '11 November 2019',
+            sent: '1 year ago',
+            recipients: '94',
+            opens: '96.81%',
+            clicks: '100%'
         },
         {
             id: '6',
             href: 'https://cmds.campmon.com/',
             campaignName: 'Why Are You Crying?',
-            lastEdited: '1 November 2019',
+            sent: '2 years ago',
+            recipients: '922',
+            opens: '80%',
+            clicks: '41%'
         },
     ];
 
     const [exampleState, setExampleState] = useState<any>({
         isSelectable: false,
-        showMenuOnHover: false,
         hasCustomActions: false,
-        density: 'comfortable',
+        density: 'x-compact',
+        isLeftAligned: false,
+        hasClassName: false,
     });
 
     const [selectedTableRows, updateSelectedTableRows] = useState([] as any);
@@ -179,7 +224,7 @@ const TableExamples = () => {
     useEffect(() => {
         setQueryFromState({
             state: exampleState,
-            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+            filterKeys: [],
         });
         // any time exampleState changes, change the url
     }, [exampleState]);
@@ -208,8 +253,15 @@ const TableExamples = () => {
                                                 }>
                                                 Campaign
                                             </Th>
-                                            <Th width="19%" textAlign="right">
-                                                Last edited
+                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>Opened</Th>
+                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>Clicked</Th>
+                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>Recipients</Th>
+                                            <Th
+                                                width={exampleState.hasClassName ? '23%' : '19%'}
+                                                textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
+                                                className={exampleState.hasClassName && 'c-campaigns-table-sent'}
+                                            >
+                                                Sent
                                             </Th>
                                             <Th width="72px">
                                                 <span className="cmds-g-visuallyhidden">Other actions</span>
@@ -219,7 +271,6 @@ const TableExamples = () => {
                                     <tbody>
                                         {dataTableData.map((item, i) => (
                                             <Tr
-                                                isMenuVisible={!exampleState.showMenuOnHover}
                                                 onSelect={() => onSelectChange(item.id)}
                                                 isSelectable={exampleState.isSelectable}
                                                 isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
@@ -248,9 +299,9 @@ const TableExamples = () => {
                                                                     padding: '1px 8px',
                                                                 }}
                                                                 onClick={() => {
-                                                                    console.log('you clicked it!');
+                                                                    console.log('you clicked Copy!');
                                                                 }}>
-                                                                Duplicate
+                                                                Copy
                                                             </button>
                                                         </div>
                                                     )
@@ -261,9 +312,11 @@ const TableExamples = () => {
                                                 href={item.href}
                                                 label={item.campaignName}>
                                                 <Td verticalAlign="middle">{item.campaignName}</Td>
-                                                <Td verticalAlign="middle" textAlign="right">
-                                                    {item.lastEdited}
-                                                </Td>
+                                                <Td verticalAlign="middle" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>{item.opens}</Td>
+                                                <Td verticalAlign="middle" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>{item.clicks}</Td>
+                                                <Td verticalAlign="middle" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>{item.recipients}</Td>
+                                                <Td verticalAlign="middle" textAlign={exampleState.isLeftAligned ? 'left' : 'right'} className={exampleState.hasClassName && `c-campaigns-table-sent`}
+                                                >{item.sent}</Td>
                                             </Tr>
                                         ))}
                                     </tbody>
@@ -302,7 +355,10 @@ const TableExamples = () => {
             <Th textAlign="left"${
                 exampleState.isSelectable ? ` cellSpacing="none"` : ''
             }>Campaign</Th>
-            <Th width="19%" textAlign="right">Last edited</Th>
+            <Th width="13%" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Opened</Th>
+            <Th width="13%" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Clicked</Th>
+            <Th width="13%" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Recipients</Th>
+            <Th width="${exampleState.hasClassName ? '23%' : '19%'}" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}"${exampleState.hasClassName ? ` className="c-campaigns-table-sent"` : ''}>Sent</Th>
             <Th width="72px">
                 <span className="cmds-g-visuallyhidden">Other actions</span>
             </Th>
@@ -314,10 +370,10 @@ const TableExamples = () => {
             href="https://cmds.campmon.com/"
             actions={[
                 {
-                    id: 'duplicate',
-                    name: 'Duplicate',
+                    id: 'copy',
+                    name: 'Copy',
                     onClick: () => {
-                        console.log('you clicked duplicate');
+                        console.log('you clicked copy');
                     },
                 },
                 {
@@ -340,18 +396,21 @@ const TableExamples = () => {
                     ? `\n\t\t\tisSelectable={true}
             onSelect={() => {onSelectChange()}} // write your own function`
                     : ''
-            } ${exampleState.showMenuOnHover === true ? `\n\t\t\tisMenuVisible={false}` : ''} ${
+            } ${
                     exampleState.hasCustomActions
                         ? `\n\t\t\tcustomRowActionSlot={
-                <button onClick={() => {console.log('you clicked duplicate')}}>
-                    Duplicate
+                <button onClick={() => {console.log('you clicked copy')}}>
+                    Copy
                 </button>
             }`
                         : ''
                 }
         >
             <Td verticalAlign="middle">This Time Tomorrow</Td>
-            <Td verticalAlign="middle" textAlign="right">Just now</Td>
+            <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">100%</Td>
+            <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">50%</Td>
+            <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">14</Td>
+            <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}"${exampleState.hasClassName ? ` className="c-campaigns-table-sent"` : ''}>Just now</Td>
         </Tr>
     </tbody>
 </Table>`}

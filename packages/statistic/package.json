@@ -38,9 +38,7 @@
     "prop-types": "^15.7.2"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^4.0.2-2",
     "@cmds/css-internal": "^5.5.0",
-    "@cmds/status-badge": "^5.0.0",
     "@cmds/tooltip": "^5.1.1",
     "cross-env": "^7.0.2"
   },

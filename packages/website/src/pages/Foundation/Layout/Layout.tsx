@@ -43,7 +43,10 @@ const Layout = () => {
 
             <Spacing top="medium" bottom="medium">
                 <Spacing below="small">
-                    <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Sidebar layout</h2>} id="sidebar-layout" />
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Sidebar layout</h2>}
+                        id="sidebar-layout"
+                    />
                 </Spacing>
                 <Spacing between="small">
                     <p style={{maxWidth: '736px'}}>
@@ -163,7 +166,10 @@ const Layout = () => {
 
             <Spacing top="large" bottom="medium">
                 <Spacing below="small">
-                    <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Focus task layout</h2>} id="focus-task-layout" />
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Focus task layout</h2>}
+                        id="focus-task-layout"
+                    />
                 </Spacing>
                 <Spacing between="small">
                     <p style={{maxWidth: '736px'}}>
@@ -267,7 +273,10 @@ const Layout = () => {
 
             <Spacing top="large" bottom="large">
                 <Spacing below="small">
-                    <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Tube layout</h2>} id="tube-layout" />
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Tube layout</h2>}
+                        id="tube-layout"
+                    />
                 </Spacing>
                 <Spacing between="small">
                     <p style={{maxWidth: '736px'}}>
@@ -276,7 +285,8 @@ const Layout = () => {
                         be responsive down to a smaller device.
                     </p>
                     <p style={{maxWidth: '736px'}}>
-                        This layout has a maximum width of 744px and is centered horizontally.
+                        This layout is centered horizontally and has two variants, a maximum of 744px, or a maximum of
+                        1400px.
                     </p>
                 </Spacing>
 
@@ -328,7 +338,7 @@ const Layout = () => {
                                             isActive={isCenterLayoutSpacingActive}
                                             height="100%"
                                             width="100%"
-                                            text="744"
+                                            text="744/1400"
                                         />
                                     }
                                 />
@@ -340,7 +350,10 @@ const Layout = () => {
 
             <Spacing top="large" bottom="large">
                 <Spacing below="small">
-                    <HeadingWithLink component={<h2 className="cmds-docs-heading-size-large">Card layout</h2>} id="card-layout" />
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Card layout</h2>}
+                        id="card-layout"
+                    />
                 </Spacing>
                 <Spacing between="small">
                     <p style={{maxWidth: '736px'}}>

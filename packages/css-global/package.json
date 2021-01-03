@@ -1,6 +1,6 @@
 {
   "name": "@cmds/css-global",
-  "version": "13.6.0",
+  "version": "13.7.0",
   "description": "",
   "main": "dist/cmds.css",
   "webpack:entry": "src/index.js",
@@ -36,7 +36,6 @@
     "@cmds/css-internal": "^5.5.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^4.0.2-2",
     "cross-env": "^7.0.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

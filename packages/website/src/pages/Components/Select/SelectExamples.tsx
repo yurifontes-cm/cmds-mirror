@@ -22,6 +22,10 @@ const controls = [
                 id: 'default',
             },
             {
+                name: 'Nothing selected',
+                id: 'nothing-selected',
+            },
+            {
                 name: 'Pre-selected option',
                 id: 'pre-selected',
             },
@@ -149,6 +153,16 @@ const SelectExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const [selectedValue, setSelectedValue] = useState('');
+
+    useEffect(() => {
+        if (exampleState.menu === 'pre-selected') {
+            setSelectedValue('g');
+        } else {
+            setSelectedValue('');
+        }
+    }, [exampleState.menu]);
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -159,6 +173,12 @@ const SelectExamples = () => {
                                 <Select
                                     id="example-input"
                                     label="What beverage would you like to order?"
+                                    value={selectedValue}
+                                    onChange={(event) => {
+                                        const {value} = event.currentTarget;
+
+                                        setSelectedValue(value);
+                                    }}
                                     placeholderText={
                                         exampleState.hasCustomPlaceholder ? 'Choose a beverage' : undefined
                                     }
@@ -173,15 +193,13 @@ const SelectExamples = () => {
                                         disabled: exampleState.disabled,
                                         isInvalid: exampleState.isInvalid,
                                     }}>
-                                    <option>Green tea</option>
-                                    <option>Filter coffee</option>
-                                    <option>Full cream milk</option>
-                                    <option>Chocolate milk</option>
-                                    <option>Berry fruit juice</option>
-                                    <option>Vegetable juice</option>
-                                    <option selected={exampleState.menu === 'pre-selected' && true}>
-                                        Vegan protein shake
-                                    </option>
+                                    <option value="a">Green tea</option>
+                                    <option value="b">Filter coffee</option>
+                                    <option value="c">Full cream milk</option>
+                                    <option value="d">Chocolate milk</option>
+                                    <option value="e">Berry fruit juice</option>
+                                    <option value="f">Vegetable juice</option>
+                                    <option value="g">Vegan protein shake</option>
                                     <option disabled={exampleState.menu === 'disabled-options' && true}>
                                         Coca Cola
                                     </option>
@@ -223,6 +241,13 @@ const SelectExamples = () => {
     disabled={true}`
                         : ``
                 }${
+                    exampleState.menu === 'pre-selected'
+                        ? `
+    value="g"`
+                        : `
+    // selectedValue must default to '' for it to go to the placeholder
+    value={selectedValue}`
+                }${
                     exampleState.isInvalid
                         ? `
     isInvalid={true}
@@ -250,39 +275,21 @@ const SelectExamples = () => {
                         : ''
                 }
     onChange={(event) => {
-        setSelectedValue(event.currentTarget.value)}
+        setSelectedValue(event.currentTarget.value)
     }>
-    <option>Green tea</option>
-    <option>Filter coffee</option>
-    <option>Full cream milk</option>
-    <option>Chocolate milk</option>
-    <option>Berry fruit juice</option>
-    <option>Vegetable juice</option>
-    <option${exampleState.menu === 'pre-selected' ? ` selected={true}` : ''}>Vegan protein shake</option>
-    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coca Cola</option>
-    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coke No Sugar</option>
-    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Sprite</option>
-    <option>Tap water</option>
-    <option>Sparkling water</option>
+    <option value="a">Green tea</option>
+    <option value="b">Filter coffee</option>
+    <option value="c">Full cream milk</option>
+    <option value="d">Chocolate milk</option>
+    <option value="e">Berry fruit juice</option>
+    <option value="f">Vegetable juice</option>
+    <option value="g">Vegan protein shake</option>
+    <option value="h"${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coca Cola</option>
+    <option value="i"${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coke No Sugar</option>
+    <option value="j"${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Sprite</option>
+    <option value="k">Tap water</option>
+    <option value="l">Sparkling water</option>
 </Select>`}
-                alwaysRenderProps={`\n\tid="example-select"
-    onChange={(event) => {setSelectedValue(event.currentTarget.value)}} // use a hook ${
-        exampleState.connectRight === 'button'
-            ? `\n\tconnectRight={<Button id="select-connect-right">Order</Button>}`
-            : ''
-    }`}
-                customChildProps={`<option>Green tea</option>
-    <option>Filter coffee</option>
-    <option>Full cream milk</option>
-    <option>Chocolate milk</option>
-    <option>Berry fruit juice</option>
-    <option>Vegetable juice</option>
-    <option${exampleState.menu === 'pre-selected' ? ` selected={true}` : ''}>Vegan protein shake</option>
-    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coca Cola</option>
-    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coke No Sugar</option>
-    <option${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Sprite</option>
-    <option>Tap water</option>
-    <option>Sparkling water</option>`}
             />
         </div>
     );

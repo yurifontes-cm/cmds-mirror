@@ -1,3 +1,6 @@
+#### 13.7.0 (1 Dec 2020)
+* Add: Handling for Safari button active states in the reset file.
+
 #### 13.6.0 (5 Nov 2020)
 * Add: Envelope style elevation utilities.
 

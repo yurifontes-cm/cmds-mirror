@@ -1,4 +1,8 @@
-#### 0.0.11 (24 Nov 2010) 
+#### 0.0.12 (24 Nov 2020)
+* Fix: Add explicit font size to inner part of panel.
+* Change: Restructure classes to bring modifiers to top level.
+
+#### 0.0.11 (24 Nov 2020)
 * Fix: collapse `form` element font size in firefox to prevent mystery space appearing.
 
 #### 0.0.10 (24 Nov 2020)

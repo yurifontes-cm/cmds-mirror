@@ -390,6 +390,14 @@ textarea {
     margin: 0; // [2]
 }
 
+/**
+ * This is a fix which makes Safari's active state of a button properly inherit.
+ */
+
+button {
+    color: inherit; // [1]
+}
+
 
 /**
  * Show the overflow in IE.
