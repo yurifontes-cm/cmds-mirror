@@ -53,7 +53,7 @@
 }
 
 .is-disabled ~ .cmds-choice-label {
-    opacity: 0.77;
+    opacity: $cmds-g-opacity-disabled;
 }
 
 .cmds-choice-heading {
