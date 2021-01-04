@@ -236,4 +236,10 @@ describe('Icon', () => {
 
         expect(container).toMatchSnapshot();
     });
+
+    it('should render UserIcon', () => {
+        const {container} = render(<UserIcon size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
 });
