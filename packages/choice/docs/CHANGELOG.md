@@ -1,18 +1,27 @@
+#### 2.6.3 (04 Jan 2021)
+
+-   Add: Added the disabled style to radio and checkbox.
+
 #### 2.6.2 (27 Oct 2020)
-* Fix: Update highlight background color to use css-internal token.
+
+-   Fix: Update highlight background color to use css-internal token.
 
 #### 2.6.1 (22 Oct 2020)
-* Fix: Make sure `base-panel` has a clear focus state when you tab to the group.
+
+-   Fix: Make sure `base-panel` has a clear focus state when you tab to the group.
 
 #### 2.6.0 (21 Oct 2020)
-* Add: `base-panel` appearance, an extensible version of the panel that will allow you to build Choice-like interface with only the panel and its active state and no tick.
+
+-   Add: `base-panel` appearance, an extensible version of the panel that will allow you to build Choice-like interface with only the panel and its active state and no tick.
 
 #### 2.5.1 (31 Aug 2020)
-* Fix: Correctly apply `hideLabel` to panel appearances.
-* Fix: Move dependencies with CSS into peer dependencies.
+
+-   Fix: Correctly apply `hideLabel` to panel appearances.
+-   Fix: Move dependencies with CSS into peer dependencies.
 
 #### 2.5.0 (8 Jul 2020)
-- Add: CSS custom properties
+
+-   Add: CSS custom properties
 
 #### 2.4.1 (2 Jun 2020)
 
