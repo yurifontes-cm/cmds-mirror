@@ -34,6 +34,7 @@ import {
     TickIcon,
     UserCheckIcon,
     UserCrossIcon,
+    UserIcon,
 } from './index';
 
 import {render, fireEvent} from '@testing-library/react';
