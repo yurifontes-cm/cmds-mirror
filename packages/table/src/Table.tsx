@@ -26,6 +26,13 @@ interface Props {
      */
     hasBorderBottom?: boolean;
     /**
+     * Signals if the sticky header has a cover to conceal checkboxes from selectable table rows (`Tr` component) when scrolling.
+     *
+     * Requirements:
+     * - `isSticky={true}`
+     */
+    hasStickyHeaderCover?: boolean;
+    /**
      * A unique identifier for the component.
      */
     id: string;
@@ -50,6 +57,7 @@ interface Props {
 class Table extends PureComponent<Props> {
     static defaultProps = {
         hasBorderBottom: false,
+        hasStickyHeaderCover: true,
         density: 'comfortable',
         isFlexible: true,
     }
@@ -61,6 +69,7 @@ class Table extends PureComponent<Props> {
             children,
             density,
             hasBorderBottom,
+            hasStickyHeaderCover,
             id,
             isFlexible,
             isSticky,
@@ -71,6 +80,7 @@ class Table extends PureComponent<Props> {
             {
                 'cmds-table': true,
                 [`cmds-table--is-sticky`]: appearance === 'data-table' && isSticky,
+                [`cmds-table--has-sticky-header-cover`]: hasStickyHeaderCover && isSticky,
                 [`cmds-table--density-${density}`]: density,
                 [`cmds-table--is-flexible`]: isFlexible,
                 [`cmds-table--${appearance}`]: appearance,
