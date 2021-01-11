@@ -94,7 +94,7 @@
     "@cmds/status-badge": "^5.0.0",
     "@cmds/status-bar": "^1.1.0",
     "@cmds/steps": "^1.3.1",
-    "@cmds/table": "^12.4.0",
+    "@cmds/table": "^12.5.0",
     "@cmds/tabs": "^5.1.2",
     "@cmds/tag": "^0.1.1",
     "@cmds/textarea": "^11.1.0",
