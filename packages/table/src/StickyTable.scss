@@ -47,6 +47,12 @@
         }
 
         .cmds-th:first-child .cmds-th__inner::before {
+            content: none;
+        }
+    }
+
+    .cmds-table.cmds-table--has-sticky-header-cover {
+        .cmds-th:first-child .cmds-th__inner::before {
             background-color: $cmds-g-color-white;
             content: '';
             height: 100%;
