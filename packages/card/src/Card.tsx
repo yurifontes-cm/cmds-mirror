@@ -261,7 +261,7 @@ class Card extends PureComponent<CardProps> {
             'is-selected': isSelected,
         });
 
-        const showLinkedTitle = (title: string, titleIcon: any, titleContent: string) => (
+        const showLinkedTitle = (cardTitle: string, cardTitleIcon: any, cardTitleContent: string) => (
             <a className="cmds-card__title-link cmds-g-line-clamp" href={href} title={`${title}`}>
                 {titleIcon && (
                     <div className="cmds-card__title-icon">
@@ -272,7 +272,7 @@ class Card extends PureComponent<CardProps> {
             </a>
         );
 
-        const showTextTitle = (title: string) => (
+        const showTextTitle = (cardTitle: string) => (
             <span className="cmds-g-line-clamp">{title}</span>
         );
 
