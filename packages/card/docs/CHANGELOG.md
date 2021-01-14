@@ -1,3 +1,6 @@
+#### 5.8.1 (14 Jan 2021)
+* Fix: `layout` gallery to be more flexible by changing the card width to a range of 100% to 332px, and removing the `max-width` from the thumbnail.
+
 #### 5.8.0 (14 Jan 2021)
 * Add: `layout` property to allow variants for card size.
 * Add: `thumbnailSize` property to allow variants for thumbnail size.
