@@ -44,7 +44,7 @@ interface CardProps {
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
     title: string;
-    titleContent?: React.ReactNode | React.ReactNode[];
+    titleContent?: React.ReactNode;
     titleIcon?: React.ReactNode | React.ReactNode[];
     qaOverride?: string;
 }
@@ -205,7 +205,7 @@ class Card extends PureComponent<CardProps> {
         /**
          * Title content allows us to pass elements into the title rendering. Allows (`wbr`, `em`, `span`, `strong`).
          */
-        titleContent: PropTypes.string,
+        titleContent: PropTypes.node,
         /**
          * An icon that appears inline before the component’s title.
          */
@@ -268,7 +268,7 @@ class Card extends PureComponent<CardProps> {
             'is-selected': isSelected,
         });
 
-        const showLinkedTitle = (cardTitle: string, cardTitleIcon: any, cardTitleContent: string, cardThumbnailSize: string) => (
+        const showLinkedTitle = (cardTitle: string, cardTitleIcon: any, cardTitleContent: React.ReactNode, cardThumbnailSize: string) => (
             <a
                 className={classNames({
                     'cmds-card__title-link': true,
