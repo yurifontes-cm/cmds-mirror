@@ -264,7 +264,7 @@
 
     .cmds-tooltip__trigger:hover + .cmds-tooltip__inner {
         animation: cmds-slightfade $cmds-g-transition-base forwards;
-        animation-delay: $cmds-g-transition-fast;
+        animation-delay: $cmds-g-transition-instant;
     }
 
     .cmds-tooltip__trigger:focus + .cmds-tooltip__inner {
