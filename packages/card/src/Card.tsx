@@ -40,6 +40,7 @@ interface CardProps {
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     subtitle?: React.ReactNode | React.ReactNode[];
+    thumbnailSize?: 'small' | 'medium' | 'large';
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
     title: string;
@@ -186,6 +187,10 @@ class Card extends PureComponent<CardProps> {
          */
         subtitle: PropTypes.node,
         /**
+         * Specifies the size of the thumbnail image.
+         */
+        thumbnailSize: PropTypes.oneOf(['small', 'medium', 'large']),
+        /**
          * A thumbnail image or substitute message for the component, e.g. as an `img` tag with `srcset` support, a component importing an SVG, or a message in a `p`. Will override `thumbnailUrl`.
          */
         thumbnailSlot: PropTypes.node,
@@ -235,6 +240,7 @@ class Card extends PureComponent<CardProps> {
             onFavorite,
             onSelect,
             subtitle,
+            thumbnailSize = 'small',
             thumbnailSlot,
             thumbnailUrl,
             title,
@@ -250,6 +256,7 @@ class Card extends PureComponent<CardProps> {
         const classList = classNames({
             'cmds-card': true,
             [`cmds-card--layout-${layout}`]: layout,
+            [`cmds-card--thumbnail-size-${thumbnailSize}`]: thumbnailSize,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
@@ -261,8 +268,16 @@ class Card extends PureComponent<CardProps> {
             'is-selected': isSelected,
         });
 
-        const showLinkedTitle = (cardTitle: string, cardTitleIcon: any, cardTitleContent: string) => (
-            <a className="cmds-card__title-link cmds-g-line-clamp" href={href} title={`${title}`}>
+        const showLinkedTitle = (cardTitle: string, cardTitleIcon: any, cardTitleContent: string, cardThumbnailSize: string) => (
+            <a
+                className={classNames({
+                    'cmds-card__title-link': true,
+                    'cmds-g-line-clamp': thumbnailSize !== 'large',
+                    'cmds-g-single-line-clamp': thumbnailSize === 'large',
+                })}
+                href={href}
+                title={`${title}`}
+            >
                 {titleIcon && (
                     <div className="cmds-card__title-icon">
                         <div className="cmds-card__title-icon-inner">{titleIcon}</div>
@@ -272,8 +287,15 @@ class Card extends PureComponent<CardProps> {
             </a>
         );
 
-        const showTextTitle = (cardTitle: string) => (
-            <span className="cmds-g-line-clamp">{title}</span>
+        const showTextTitle = (cardTitle: string, cardThumbnailSize: string) => (
+            <span
+                className={classNames({
+                    'cmds-g-line-clamp': thumbnailSize !== 'large',
+                    'cmds-g-single-line-clamp': thumbnailSize === 'large',
+                })}
+            >
+                {title}
+            </span>
         );
 
         return (
@@ -320,7 +342,7 @@ class Card extends PureComponent<CardProps> {
                         </div>
                     )}
                     <h2 className="cmds-card__title cmds-g-break-word">
-                        {(layout === 'gallery') ? showTextTitle(title) : showLinkedTitle(title, titleIcon, titleContent)}
+                        {(layout === 'gallery') ? showTextTitle(title, thumbnailSize) : showLinkedTitle(title, titleIcon, titleContent, thumbnailSize)}
                     </h2>
                     {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
                     {children && <div className="cmds-card__supporting-text">{children}</div>}

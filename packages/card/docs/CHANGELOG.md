@@ -1,3 +1,7 @@
+#### 5.8.0 (14 Jan 2021)
+* Add: `layout` property to allow variants for card size.
+* Add: `thumbnailSize` property to allow variants for thumbnail size.
+
 #### 5.7.1 (27 Oct 2020)
 * Fix: Update highlight background color to use css-internal token.
 
