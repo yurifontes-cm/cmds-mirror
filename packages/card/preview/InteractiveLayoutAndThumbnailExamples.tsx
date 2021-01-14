@@ -85,7 +85,7 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
             id="first"
             thumbnailSize={exampleState.thumbnailSize}
             layout={exampleState.layout}
-            actions={exampleState.layout == 'default' ? cardActions : undefined}
+            actions={exampleState.layout === 'default' ? cardActions : undefined}
             title="I saw you in black and white, bathed in the city light, got lost in the glare, couldn’t see you there"
             subtitle={exampleState.thumbnailSize !== 'large' && 'Last edited 14 Jan 2021'}
             thumbnailUrl="https://i.pinimg.com/736x/95/c1/fb/95c1fb955e6d9711e43d5961562a68dd--mariana-trench-josh-ramsay.jpg"
@@ -93,7 +93,8 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
             customActionSlot={
                 exampleState.layout === 'gallery' &&
                 <div style={{display: 'grid', gridGap: '0.5rem', gridTemplateColumns: 'max-content max-content'}}>
-                    <button style={{
+                    <button
+                        style={{
                         border: '1px solid #e9ebef',
                         borderRadius: '0.1875rem',
                         color: '#434d5d',
@@ -103,7 +104,8 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
                         padding: '0.5rem 1rem',
                         textDecoration: 'none',
                     }}>Select</button>
-                    <button style={{
+                    <button
+                        style={{
                         border: '1px solid transparent',
                         borderRadius: '0.1875rem',
                         color: '#434d5d',
@@ -124,7 +126,7 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
         <Card
             id="second"
             layout={exampleState.layout}
-            actions={exampleState.layout == 'default' ? cardActions : undefined}
+            actions={exampleState.layout === 'default' ? cardActions : undefined}
             thumbnailSize={exampleState.thumbnailSize}
             title="You’ve changed but it’s not enough, in doubt it’s insidious"
             subtitle={exampleState.thumbnailSize !== 'large' && 'Last edited 14 Jan 2021'}
@@ -133,7 +135,8 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
             customActionSlot={
                 exampleState.layout === 'gallery' &&
                 <div style={{display: 'grid', gridGap: '0.5rem', gridTemplateColumns: 'max-content max-content'}}>
-                    <button style={{
+                    <button
+                        style={{
                         border: '1px solid #e9ebef',
                         borderRadius: '0.1875rem',
                         color: '#434d5d',
@@ -143,7 +146,8 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
                         padding: '0.5rem 1rem',
                         textDecoration: 'none',
                     }}>Select</button>
-                    <button style={{
+                    <button
+                        style={{
                         border: '1px solid transparent',
                         borderRadius: '0.1875rem',
                         color: '#434d5d',
@@ -171,14 +175,14 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
         );
     }
 
-    else {
+
         return (
             <CardLayout>
                 {showFirstCard()}
                 {showSecondCard()}
             </CardLayout>
         );
-    }
+
 }
 
 const interactiveLayoutAndThumbnailExamples = [
