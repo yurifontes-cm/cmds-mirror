@@ -406,12 +406,22 @@
  */
 
 .cmds-card.cmds-card--layout-gallery {
+    width: min(100%, 332px);
+
     .cmds-card__overflow-actions {
         padding-bottom: rem($cmds-g-space-base);
         padding-left: rem($cmds-g-space-base);
         padding-right: rem($cmds-g-space-base);
     }
+
+    .cmds-card__thumbnail img {
+        object-fit: cover;
+        object-position: center top;
+        max-width: none;
+        width: 100%;
+    }
 }
+
 
 /**
  * Card layout: Full width
