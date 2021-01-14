@@ -37,6 +37,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 </p>
             </Steps>
             <Steps step={3} status={statusSetup.step3} title="Confirmation" />
+            <Steps step={4} status="inactive" title="The end" />
+            <Steps step={5} status="inactive" title="Not ready!">
+                this is gonna be, gonna be
+            </Steps>
         </div>
     )
 }

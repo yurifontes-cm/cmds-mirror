@@ -1,3 +1,6 @@
+#### 1.4.0 (14 Jan 2021)
+* Change: Update inactive title color.
+
 #### 1.3.1 (19 Aug 2020)
 * Fix: Move Dependencies with CSS into peer dependencies.
 
