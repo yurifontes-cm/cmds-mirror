@@ -263,8 +263,8 @@
     }
 
     .cmds-tooltip__trigger:hover + .cmds-tooltip__inner {
-        animation: cmds-slightfade $cmds-g-transition-slow forwards;
-        animation-delay: $cmds-g-transition-base;
+        animation: cmds-slightfade $cmds-g-transition-base forwards;
+        animation-delay: $cmds-g-transition-fast;
     }
 
     .cmds-tooltip__trigger:focus + .cmds-tooltip__inner {
