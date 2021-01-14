@@ -93,7 +93,6 @@
     border-top-left-radius: inherit;
     border-top-right-radius: inherit;
     display: flex;
-    height: rem($cmds-card-thumbnail-height);
     justify-content: center;
     max-width: 100%;
     overflow: hidden;
@@ -102,7 +101,6 @@
 .cmds-card__thumbnail-link {
     align-items: flex-start;
     display: flex;
-    height: rem($cmds-card-thumbnail-height);
     justify-content: center;
     text-decoration: none;
     width: 100%;
@@ -421,4 +419,29 @@
 
 .cmds-card.cmds-card--layout-full-width {
     width: 100%;
+}
+
+/**
+ * Thumbnail size
+ */
+
+.cmds-card.cmds-card--thumbnail-size-small {
+    .cmds-card__thumbnail,
+    .cmds-card__thumbnail-link {
+        height: rem($cmds-card-thumbnail-height-small);
+    }
+}
+
+.cmds-card.cmds-card--thumbnail-size-medium {
+    .cmds-card__thumbnail,
+    .cmds-card__thumbnail-link {
+        height: rem($cmds-card-thumbnail-height-medium);
+    }
+}
+
+.cmds-card.cmds-card--thumbnail-size-large {
+    .cmds-card__thumbnail,
+    .cmds-card__thumbnail-link {
+        height: rem($cmds-card-thumbnail-height-large);
+    }
 }
