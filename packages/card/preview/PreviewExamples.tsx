@@ -3,6 +3,7 @@ import {Card} from '../src/index';
 import './Preview.css';
 
 import {staticExamples} from './StaticExamples';
+import {interactiveLayoutExamples} from './interactiveLayoutExamples';
 
 
 const controls = [
@@ -186,6 +187,7 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
     },
+    ...interactiveLayoutExamples,
     ...staticExamples,
 ];
 

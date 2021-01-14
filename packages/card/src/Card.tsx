@@ -36,6 +36,7 @@ interface CardProps {
     isSelectableVisible?: boolean;
     isSelected?: boolean;
     label?: string;
+    layout?: 'default' | 'gallery' | 'full-width';
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     subtitle?: React.ReactNode | React.ReactNode[];
@@ -166,6 +167,10 @@ class Card extends PureComponent<CardProps> {
          */
         label: PropTypes.string,
         /**
+         * Specifies the layout of the component.
+         */
+        layout: PropTypes.oneOf(['default', 'gallery', 'full-width']),
+        /**
          * Function to pass to the component for `isFavoriteEnabled`, which should also be true.
          */
         onFavorite: PropTypes.func,
@@ -226,6 +231,7 @@ class Card extends PureComponent<CardProps> {
             isCustomActionsAlwaysVisible,
             isHighlighted,
             label,
+            layout = 'default',
             onFavorite,
             onSelect,
             subtitle,
@@ -243,6 +249,7 @@ class Card extends PureComponent<CardProps> {
 
         const classList = classNames({
             'cmds-card': true,
+            [`cmds-card--layout-${layout}`]: layout,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
@@ -253,6 +260,21 @@ class Card extends PureComponent<CardProps> {
             'is-selectable--hidden': isSelectableVisible === false,
             'is-selected': isSelected,
         });
+
+        const showLinkedTitle = (cardTitle: string, cardTitleIcon: any, cardTitleContent: string) => (
+            <a className="cmds-card__title-link cmds-g-line-clamp" href={href} title={`${title}`}>
+                {titleIcon && (
+                    <div className="cmds-card__title-icon">
+                        <div className="cmds-card__title-icon-inner">{titleIcon}</div>
+                    </div>
+                )}
+                <span className="cmds-card__title-display">{titleContent || title}</span>
+            </a>
+        );
+
+        const showTextTitle = (cardTitle: string) => (
+            <span className="cmds-g-line-clamp">{title}</span>
+        );
 
         return (
             <div className={classList}>
@@ -298,14 +320,7 @@ class Card extends PureComponent<CardProps> {
                         </div>
                     )}
                     <h2 className="cmds-card__title cmds-g-break-word">
-                        <a className="cmds-card__title-link cmds-g-line-clamp" href={href} title={`${title}`}>
-                            {titleIcon && (
-                                <div className="cmds-card__title-icon">
-                                    <div className="cmds-card__title-icon-inner">{titleIcon}</div>
-                                </div>
-                            )}
-                            <span className="cmds-card__title-display">{titleContent || title}</span>
-                        </a>
+                        {(layout === 'gallery') ? showTextTitle(title) : showLinkedTitle(title, titleIcon, titleContent)}
                     </h2>
                     {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
                     {children && <div className="cmds-card__supporting-text">{children}</div>}

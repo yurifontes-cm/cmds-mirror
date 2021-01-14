@@ -2,26 +2,6 @@
 @import './ComponentVariables.scss';
 
 /**
- * Line clamp utility
- *
- * Method to truncate two lines of text, borrowed from YouTube.
- * Can be pulled into css-global when required.
- *
- * 01/04/20
- * This has been added to css-global and can be removed from here when safe.
- */
-
-.cmds-g-line-clamp {
-    /* autoprefixer: ignore next */
-    -webkit-box-orient: vertical;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: normal;
-}
-
-/**
  * Card
  *
  * 1. Covers the case where only a title is present in the content.
@@ -421,4 +401,24 @@
  */
 .cmds-card.is-custom-actions-always-visible .cmds-card__custom-action-slot {
     display: flex;
+}
+
+/**
+ * Card layout: Gallery
+ */
+
+.cmds-card.cmds-card--layout-gallery {
+    .cmds-card__overflow-actions {
+        padding-bottom: rem($cmds-g-space-base);
+        padding-left: rem($cmds-g-space-base);
+        padding-right: rem($cmds-g-space-base);
+    }
+}
+
+/**
+ * Card layout: Full width
+ */
+
+.cmds-card.cmds-card--layout-full-width {
+    width: 100%;
 }
