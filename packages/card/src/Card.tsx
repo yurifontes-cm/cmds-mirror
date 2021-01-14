@@ -268,7 +268,7 @@ class Card extends PureComponent<CardProps> {
             'is-selected': isSelected,
         });
 
-        const showLinkedTitle = (cardTitle: string, cardTitleIcon: any, cardTitleContent: React.ReactNode, cardThumbnailSize: string) => (
+        const showLinkedTitle = () => (
             <a
                 className={classNames({
                     'cmds-card__title-link': true,
@@ -287,14 +287,19 @@ class Card extends PureComponent<CardProps> {
             </a>
         );
 
-        const showTextTitle = (cardTitle: string, cardThumbnailSize: string) => (
+        const showTextTitle = () => (
             <span
                 className={classNames({
                     'cmds-g-line-clamp': thumbnailSize !== 'large',
                     'cmds-g-single-line-clamp': thumbnailSize === 'large',
                 })}
             >
-                {title}
+                {titleIcon && (
+                    <div className="cmds-card__title-icon">
+                        <div className="cmds-card__title-icon-inner">{titleIcon}</div>
+                    </div>
+                )}
+                <span className="cmds-card__title-display">{titleContent || title}</span>
             </span>
         );
 
@@ -342,7 +347,7 @@ class Card extends PureComponent<CardProps> {
                         </div>
                     )}
                     <h2 className="cmds-card__title cmds-g-break-word">
-                        {(layout === 'gallery') ? showTextTitle(title, thumbnailSize) : showLinkedTitle(title, titleIcon, titleContent, thumbnailSize)}
+                        {(layout === 'gallery') ? showTextTitle() : showLinkedTitle()}
                     </h2>
                     {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
                     {children && <div className="cmds-card__supporting-text">{children}</div>}

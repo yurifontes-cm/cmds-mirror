@@ -1,3 +1,7 @@
+#### 5.8.2 (14 Jan 2021)
+* Fix: Full-width `layout` image scaling.
+* Fix: Allow `titleContent` for `layout="gallery"`.
+
 #### 5.8.1 (14 Jan 2021)
 * Fix: `layout` gallery to be more flexible by changing the card width to a range of 100% to 332px, and removing the `max-width` from the thumbnail.
 

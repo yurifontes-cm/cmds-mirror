@@ -87,6 +87,9 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
             layout={exampleState.layout}
             actions={exampleState.layout === 'default' ? cardActions : undefined}
             title="I saw you in black and white, bathed in the city light, got lost in the glare, couldn’t see you there"
+            titleContent={
+                <span className="cmds-typography-title-1">I saw you in black and white, bathed in the city light, got lost in the glare, couldn’t see you there</span>
+            }
             subtitle={exampleState.thumbnailSize !== 'large' && 'Last edited 14 Jan 2021'}
             thumbnailUrl="https://i.pinimg.com/736x/95/c1/fb/95c1fb955e6d9711e43d5961562a68dd--mariana-trench-josh-ramsay.jpg"
             href="https://cmds.campmon.com/"

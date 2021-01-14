@@ -428,6 +428,13 @@
 
 .cmds-card.cmds-card--layout-full-width {
     width: 100%;
+
+    .cmds-card__thumbnail img {
+        max-width: none;
+        object-fit: cover;
+        object-position: center top;
+        width: 100%;
+    }
 }
 
 /**
