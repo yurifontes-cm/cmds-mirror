@@ -415,13 +415,12 @@
     }
 
     .cmds-card__thumbnail img {
+        max-width: none;
         object-fit: cover;
         object-position: center top;
-        max-width: none;
         width: 100%;
     }
 }
-
 
 /**
  * Card layout: Full width
