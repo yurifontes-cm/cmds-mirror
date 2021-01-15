@@ -78,6 +78,44 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Thumbnail size',
+        id: 'thumbnailSize',
+        type: 'union',
+        values: [
+            {
+                name: 'Small (default)',
+                id: 'small',
+            },
+            {
+                name: 'Medium',
+                id: 'medium',
+            },
+            {
+                name: 'Large',
+                id: 'large',
+            },
+        ],
+    },
+    {
+        name: 'Layout',
+        id: 'layout',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Gallery',
+                id: 'gallery',
+            },
+            {
+                name: 'Full width',
+                id: 'full-width',
+            },
+        ],
+    },
 ];
 
 /**
@@ -100,6 +138,8 @@ const CardExamples = () => {
         isLoading: false,
         hasCustomActions: false,
         isMenuPositionChanged: false,
+        thumbnailSize: 'small',
+        layout: 'default',
     });
 
     useEffect(() => {
@@ -201,9 +241,11 @@ const CardExamples = () => {
                         componentSlot={
                             <div style={{minHeight: '435px'}}>
                                 <Card
+                                    layout={exampleState.layout}
+                                    thumbnailSize={exampleState.thumbnailSize}
                                     id="card-1"
                                     title="Juice"
-                                    defaultMenuPosition={exampleState.isMenuPositionChanged ? "top-right" : undefined}
+                                    defaultMenuPosition={exampleState.isMenuPositionChanged ? 'top-right' : undefined}
                                     subtitle={exampleState.hasSubtitle ? `27 Feb 2020` : undefined}
                                     href="https://cmds.campmon.com/"
                                     label="Juice"
@@ -256,13 +298,40 @@ const CardExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`<Card
     id="example-card-1"
-    label="Juice" ${exampleState.hasSubtitle === true ? `
-    subtitle="27 Feb 2020"` : ''}
-    href="https://cmds.campmon.com/" ${exampleState.isSelectable === true ? `
-    isSelectable={true}` : ''} ${exampleState.isLoading === true ? `
-    isLoading={true}` : ''} ${exampleState.isFavoriteEnabled === true ? `
-    isFavoriteEnabled={true}` : ''} ${exampleState.thumbnail === 'slot'
-    ? `
+    label="Juice" ${
+        exampleState.hasSubtitle === true
+            ? `
+    subtitle="27 Feb 2020"`
+            : ''
+    }
+    href="https://cmds.campmon.com/" ${
+        exampleState.isSelectable === true
+            ? `
+    isSelectable={true}`
+            : ''
+    } ${
+                    exampleState.thumbnailSize !== 'small'
+                        ? `
+    thumbnailSize="${exampleState.thumbnailSize}"`
+                        : ''
+                }  ${
+                    exampleState.layout !== 'default'
+                        ? `
+    layout="${exampleState.layout}"`
+                        : ''
+                } ${
+                    exampleState.isLoading === true
+                        ? `
+    isLoading={true}`
+                        : ''
+                } ${
+                    exampleState.isFavoriteEnabled === true
+                        ? `
+    isFavoriteEnabled={true}`
+                        : ''
+                } ${
+                    exampleState.thumbnail === 'slot'
+                        ? `
     thumbnailSlot={
         <img
             src="lizzo.jpg"
@@ -270,15 +339,25 @@ const CardExamples = () => {
             srcset="lizzo.jpg,
                     lizzo-2x.jpg 2x"
         />
-    }` : ''} ${exampleState.thumbnail === 'url' ? `
-    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1"` : ''} ${exampleState.hasCustomActions
-    ? `
+    }`
+                        : ''
+                } ${
+                    exampleState.thumbnail === 'url'
+                        ? `
+    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1"`
+                        : ''
+                } ${
+                    exampleState.hasCustomActions
+                        ? `
     customActionSlot={
         <button onClick={() => {console.log('you clicked copy')}}>
             Copy
         </button>
-    }` : ''} ${exampleState.hasActions
-    ? `
+    }`
+                        : ''
+                } ${
+                    exampleState.hasActions
+                        ? `
     actions={[
         {
             id: 'duplicate',
@@ -302,8 +381,14 @@ const CardExamples = () => {
             },
             isDestructiveAction: true,
         },
-    ]}` : ''} ${exampleState.isMenuPositionChanged ? `
-    defaultMenuPosition="top-right"` : ''}
+    ]}`
+                        : ''
+                } ${
+                    exampleState.isMenuPositionChanged
+                        ? `
+    defaultMenuPosition="top-right"`
+                        : ''
+                }
 />`}
             />
         </div>
