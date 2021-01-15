@@ -233,6 +233,16 @@ const CardExamples = () => {
         }
     };
 
+    const thumbnails = {
+        small:
+            'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1',
+        medium:
+            'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.5hgZAtTwHVDQXM1cvNs9vgHaHa%26pid%3DApi&f=1',
+        large: 'https://placekitten.com/400/800',
+    };
+
+    const thumbnailUrl = thumbnails[exampleState.thumbnailSize];
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -255,7 +265,7 @@ const CardExamples = () => {
                                     isFavorited={favoritedCards.includes('card-1')}
                                     thumbnailUrl={
                                         exampleState.thumbnail === 'url' || exampleState.thumbnail === 'slot'
-                                            ? `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1`
+                                            ? thumbnailUrl
                                             : undefined
                                     }
                                     actions={exampleState.hasActions ? cardActions : undefined}
