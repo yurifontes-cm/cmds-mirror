@@ -42,6 +42,20 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Variants',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Loading state',
+                id: 'isLoading',
+                disableRule: (exampleState: any) => {
+                    return exampleState.thumbnail === 'none';
+                },
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -49,6 +63,7 @@ const controlSetup = {
     defaultState: {
         layout: 'default',
         thumbnailSize: 'small',
+        isLoading: false,
     },
 }
 
@@ -83,6 +98,7 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
     const showFirstCard = () => (
         <Card
             id="first"
+            isLoading={exampleState.isLoading}
             thumbnailSize={exampleState.thumbnailSize}
             layout={exampleState.layout}
             actions={exampleState.layout === 'default' ? cardActions : undefined}
@@ -128,6 +144,7 @@ const LayoutAndThumbnailExamples = ({controlState: exampleState}) => {
     const showSecondCard = () => (
         <Card
             id="second"
+            isLoading={exampleState.isLoading}
             layout={exampleState.layout}
             actions={exampleState.layout === 'default' ? cardActions : undefined}
             thumbnailSize={exampleState.thumbnailSize}

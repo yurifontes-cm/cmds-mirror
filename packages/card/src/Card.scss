@@ -424,10 +424,27 @@
 
 /**
  * Card layout: Full width
+ *
+ * 1. Restrict the height of the thumbnail wrapper to a reasonable size.
+ * 2. The height of the image usually provides enough space for the loader, 
+ * but because we've made it flexible, we need to make a minimum height.
  */
 
 .cmds-card.cmds-card--layout-full-width {
     width: 100%;
+
+    .cmds-card__thumbnail {
+        height: auto;
+        max-height: rem($cmds-card-thumbnail-height-medium); // [1]
+    }
+
+    .cmds-card__thumbnail.is-loading {
+        min-height: rem($cmds-card-thumbnail-height-small); // [2]
+    }
+
+    .cmds-card__thumbnail .cmds-card__thumbnail-link {
+        height: auto;
+    }
 
     .cmds-card__thumbnail img {
         max-width: none;
@@ -441,21 +458,21 @@
  * Thumbnail size
  */
 
-.cmds-card.cmds-card--thumbnail-size-small {
+.cmds-card.cmds-card--thumbnail-size-small:not(.cmds-card--layout-full-width) {
     .cmds-card__thumbnail,
     .cmds-card__thumbnail-link {
         height: rem($cmds-card-thumbnail-height-small);
     }
 }
 
-.cmds-card.cmds-card--thumbnail-size-medium {
+.cmds-card.cmds-card--thumbnail-size-medium:not(.cmds-card--layout-full-width) {
     .cmds-card__thumbnail,
     .cmds-card__thumbnail-link {
         height: rem($cmds-card-thumbnail-height-medium);
     }
 }
 
-.cmds-card.cmds-card--thumbnail-size-large {
+.cmds-card.cmds-card--thumbnail-size-large:not(.cmds-card--layout-full-width) {
     .cmds-card__thumbnail,
     .cmds-card__thumbnail-link {
         height: rem($cmds-card-thumbnail-height-large);

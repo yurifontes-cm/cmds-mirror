@@ -1,3 +1,6 @@
+#### 5.8.3 (15 Jan 2021)
+* Fix: Full-width `layout` thumbnails to handle narrower aspect-ratios.
+
 #### 5.8.2 (14 Jan 2021)
 * Fix: Full-width `layout` image scaling.
 * Fix: Allow `titleContent` for `layout="gallery"`.
