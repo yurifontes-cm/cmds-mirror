@@ -131,6 +131,11 @@ const InteractiveExample = ({controlState}) => {
 
 
     return (<div>
+        <button
+            type="button"
+            onClick={() => {
+            setSingleDate({day: 3, month: 2, year: 2022});
+        }}>Set a date to Feb 3 2022</button>
         {controlState.isWithinPopup ? (
             <InlineDialog
                 onClose={() => {
