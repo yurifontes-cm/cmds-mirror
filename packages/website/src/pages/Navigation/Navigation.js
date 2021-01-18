@@ -73,6 +73,18 @@ const Navigation = () => {
             />
 
             <SidebarCategory
+                categoryId="ui-patterns"
+                title="UI Patterns"
+                onOpen={() => {
+                    activateCategory('ui-patterns');
+                }}
+                isActive={activeCategory === 'ui-patterns'}
+                categoryItems={[
+                    {to: '/ui-patterns/overview', title: 'Overview'},
+                ]}
+            />
+
+            <SidebarCategory
                 categoryId="writing"
                 title="Writing"
                 onOpen={() => {
