@@ -10,9 +10,14 @@ const Overview = () => {
         <div className="cmds-docs-styled-links">
             <PageHeading
                 title="UI Patterns"
-                introduction="We love them!"
+                introduction={
+                    <p>Each component in CMDS has its own interaction patterns, some of which are detailed in an <strong>Interactions</strong> section of each component’s documentation. These UI patterns serve as rules and guidelines for crafting the overall user experience.</p>
+                }
             />
-            <div className="cmds-docs-typography">
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+
+                </div>
             </div>
         </div>
     );
