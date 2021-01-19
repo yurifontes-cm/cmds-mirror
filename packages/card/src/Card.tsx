@@ -119,7 +119,7 @@ class Card extends PureComponent<CardProps> {
          */
         isActionsHidden: PropTypes.bool,
         /**
-         * Signals if the `customActionSlot` is visible at all times. By default, appears on hover only. Will be visible at all times if set to true.
+         * Signals if the `customActionSlot` is visible at all times. By default, appears on hover only. Will be visible at all times if set to true, or if only `customActionSlot` is supplied without `actions`.
          */
         isCustomActionsAlwaysVisible: PropTypes.bool,
         /**
@@ -188,6 +188,9 @@ class Card extends PureComponent<CardProps> {
         subtitle: PropTypes.node,
         /**
          * Specifies the size of the thumbnail image.
+         *
+         * Requirements:
+         * - `layout="default"` or `layout="gallery"`
          */
         thumbnailSize: PropTypes.oneOf(['small', 'medium', 'large']),
         /**

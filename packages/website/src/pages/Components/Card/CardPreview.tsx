@@ -7,71 +7,69 @@ const CardPreview = () => (
         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large cmds-grid--h-center">
             <div className="cmds-grid__item">
                 <Card
-                    id="spooky"
-                    title="Create your own spooky pumpkins, cakepops, and more!"
-                    subtitle="Last edited 21 Oct 2019"
+                    id="marianas"
+                    title="You’ve changed but it’s not enough, in doubt it’s insidious"
+                    subtitle="Last edited 1 day ago"
                     actions={[
                         {
-                            id: 'duplicate',
-                            name: 'Duplicate',
+                            id: 'copy',
+                            name: 'Copy',
                             onClick: () => {
-                                console.log('you clicked duplicate');
+                                console.log('you clicked copy:', '1');
                             },
                         },
                         {
-                            id: 'design-spam-test',
-                            name: 'Run a design and spam test',
+                            id: 'rename',
+                            name: 'Rename',
                             onClick: () => {
-                                console.log('you clicked run a design and spam test');
+                                console.log('you clicked rename:', '2');
                             },
                         },
                         {
-                            id: 'delete-campaign',
+                            id: 'delete',
                             name: 'Delete',
                             onClick: () => {
-                                console.log('you clicked delete');
+                                console.log('you clicked delete:', '3');
                             },
                             isDestructiveAction: true,
                         },
                     ]}
-                    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.4y2IWRL5ERzediiMHu7OowHaFj%26pid%3DApi&f=1"
-                    href="https://cmds.campmon.com/"
+                    thumbnailUrl="http://bandbent.files.wordpress.com/2013/06/main_01470001.jpg"
+                    href="https://en.wikipedia.org/wiki/Marianas_Trench_(band)"
                 />
             </div>
             <div className="cmds-grid__item">
                 <Card
-                    id="dango"
-                    title="Dango fan club"
-                    subtitle="Last edited 21 Oct 2019"
+                    id="crj"
+                    title="Take me to the feeling, I’ll be your sinner in secret, when the lights go out"
+                    subtitle="Last edited 3 days ago"
                     actions={[
                         {
-                            id: 'eat-dango',
-                            name: 'Eat dango',
+                            id: 'copy',
+                            name: 'Copy',
                             onClick: () => {
-                                console.log('you clicked eat dango');
+                                console.log('you clicked copy:', '1');
                             },
                         },
                         {
-                            id: 'share-dango',
-                            name: 'Share dango',
+                            id: 'rename',
+                            name: 'Rename',
                             onClick: () => {
-                                console.log('you clicked share dango');
+                                console.log('you clicked rename:', '2');
                             },
                         },
                         {
-                            id: 'discard-dango',
-                            name: 'Discard dango',
+                            id: 'delete',
+                            name: 'Delete',
                             onClick: () => {
-                                console.log('you clicked discard dango');
+                                console.log('you clicked delete:', '3');
                             },
                             isDestructiveAction: true,
                         },
                     ]}
-                    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F1.bp.blogspot.com%2F-bJizeS7o7U4%2FTb1QESEQHhI%2FAAAAAAAAAhc%2FYD379eOffds%2Fs1600%2FP1190136.JPG&f=1&nofb=1"
-                    href="https://en.wikipedia.org/wiki/Dango">
-                    Dango is a Japanese dumpling and sweet made from mochiko, related to mochi. It is often served with
-                    green tea.
-                </Card>
+                    thumbnailUrl="https://www.hawtcelebs.com/wp-content/uploads/2018/03/carly-rae-jepsen-for-the-witness-tour-january-2018-2.jpg"
+                    href="https://en.wikipedia.org/wiki/Carly_Rae_Jepsen"
+                />
             </div>
         </div>
     </React.Fragment>
