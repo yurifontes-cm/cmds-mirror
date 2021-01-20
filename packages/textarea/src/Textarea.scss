@@ -1,6 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+/**
+ * [1]: there is a gap underneath the textarea to reserve for the descenders. To remove it, we could use `vertical-align`: https://developer.mozilla.org/en-US/docs/Web/CSS/vertical-align#Parent-relative_values
+ */
+
 .cmds-textarea {
     background-color: $cmds-textarea-background-color;
     border: 0;
@@ -11,6 +15,7 @@
     outline: 0;
     padding: rem($cmds-textarea-padding-vertical) rem($cmds-textarea-padding-horizontal);
     transition: box-shadow $cmds-g-transition-instant ease;
+    vertical-align: top; // [1]
     width: 100%;
 
     &:focus {
