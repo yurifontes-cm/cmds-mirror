@@ -95,6 +95,13 @@ const Calendar = React.forwardRef(({
 
     const [calendarDate, setCalendarDate] = useState(initialCalendarDate);
 
+    useEffect(() => {
+        const nextInitialCalendarDate = getInitialCalendar({month, year});
+
+        setCalendarDate(nextInitialCalendarDate);
+
+    }, [year, month])
+
     const calendars = generateCalendars(calendarDate);
 
     const [_, currentlyVisibleCalendar] = calendars;
