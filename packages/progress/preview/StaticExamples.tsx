@@ -167,4 +167,4 @@ export const staticExamples = [
     },
 ];
 
-export {examples};
+export {staticExamples};
