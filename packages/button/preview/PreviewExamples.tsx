@@ -184,7 +184,7 @@ const interactiveExample = ({controlState}) => {
                 btnText = 'Send a test campaign';
         }
 
-        return buttonText;
+        return btnText;
     };
 
     return (<Button
