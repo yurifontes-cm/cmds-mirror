@@ -17,6 +17,7 @@ interface PanelProps {
     actions?: {
         PanelIcon: React.ReactNode;
         controlsPanelKey: string;
+        ariaLabel?: string;
     }[];
     /**
      * A unique identifier for the panel.
@@ -119,6 +120,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                 {type === 'secondary' && (
                                     <div className="cmds-drinks-menu-panel__back-button">
                                         <button
+                                            aria-label="Go back"
                                             className="cmds-drinks-menu-panel__control-button qa-drinks-menu-back-button"
                                             onClick={() => {
                                                 setActivePanelKey('');
@@ -139,15 +141,15 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                              * actually pass them in.
                                              */
                                             //
-                                            const {controlsPanelKey, PanelIcon} = action;
+                                            const {controlsPanelKey, PanelIcon, ariaLabel = "control button"} = action;
 
                                             return (
                                                 <button
                                                     key={index}
+                                                    aria-label={ariaLabel}
                                                     type="button"
                                                     className="cmds-drinks-menu-panel__control-button"
                                                     onClick={() => {
-                                                        console.log('action clicked');
 
                                                         setActivePanelKey(controlsPanelKey);
 
@@ -159,6 +161,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
 
                                     <button
                                         type="button"
+                                        aria-label="Close panel"
                                         className="cmds-drinks-menu-panel__control-button qa-drinks-menu-close-button"
                                         onClick={() => {
                                             setActivePanelKey('');
