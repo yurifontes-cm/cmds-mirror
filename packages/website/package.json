@@ -34,7 +34,7 @@
     "@cmds/card": "^5.8.3",
     "@cmds/card-layout": "^0.3.0",
     "@cmds/chart-legend": "^3.2.0",
-    "@cmds/choice": "^2.6.2",
+    "@cmds/choice": "^2.7.0",
     "@cmds/close-button": "^1.0.1",
     "@cmds/cm-header": "^9.0.0",
     "@cmds/codeblock": "^1.2.1",
