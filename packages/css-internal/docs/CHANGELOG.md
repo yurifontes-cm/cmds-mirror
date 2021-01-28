@@ -1,3 +1,6 @@
+#### 6.0.0 (28 Jan 2021)
+* Remove: `index.css` from the css-internal package.
+
 #### 5.6.0 (1 Dec 2020)
 * Add: elevation tokens `$cmds-g-elevation-0`, `$cmds-g-elevation-1`, `$cmds-g-elevation-2`, `$cmds-g-elevation-3`.
 
