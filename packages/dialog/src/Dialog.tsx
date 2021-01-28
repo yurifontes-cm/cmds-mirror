@@ -40,7 +40,7 @@ class Dialog extends PureComponent<DialogProps> {
          */
         actionSlot: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
         /**
-         * Supplies a label for the Dialog, which is usually the title.
+         * Supplies an accessible label for the Dialog, which is usually the title.
          */
         ariaLabel: PropTypes.string.isRequired,
         /**

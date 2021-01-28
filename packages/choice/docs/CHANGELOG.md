@@ -1,3 +1,7 @@
+#### 2.7.0 (28 Jan 2021)
+
+* Add: `ariaLabel` property to allow an accessible label to be added to the component when the `label` is not a string.
+
 #### 2.6.3 (04 Jan 2021)
 
 -   Add: Added the disabled style to radio and checkbox.

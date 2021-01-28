@@ -5,6 +5,7 @@ import {CheckIcon} from '@cmds/icon';
 import './Choice.scss';
 
 interface ChoiceProps {
+    ariaLabel?: string;
     appearance: 'none' | 'list' | 'panel' | 'compact-panel' | 'base-panel';
     checked?: boolean;
     disabled?: boolean;
@@ -28,6 +29,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          * Sets the appearance of the component.
          */
         appearance: PropTypes.oneOf(['none', 'list', 'panel', 'compact-panel', 'base-panel']),
+        /**
+         * Supplies an accessible label for the Choice. Should be supplied if `label` is not a string.
+         */
+        ariaLabel: PropTypes.string,
         /**
          * Signals that the component is checked.
          */
@@ -99,6 +104,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
     render() {
         const {
             appearance,
+            ariaLabel,
             disabled,
             heading,
             hideLabel,
@@ -140,7 +146,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                         <input
                             {...inputProps}
                             checked={checked}
-                            aria-label={heading ? heading : (label as string)}
+                            aria-label={ariaLabel || (heading ? heading : (label as string))}
                             className={classNames(
                                 {
                                     'is-disabled': disabled,
@@ -199,6 +205,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                     <div className="cmds-choice__inner">
                         <input
                             {...inputProps}
+                            aria-label={ariaLabel || (label as string)}
                             checked={checked}
                             className={classNames({
                                 'cmds-choice-input': true,

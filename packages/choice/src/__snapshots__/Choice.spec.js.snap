@@ -1,5 +1,43 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Choice panel should render with aria label 1`] = `
+<div>
+  <div
+    class="cmds-choice cmds-choice--panel cmds-choice--base-panel"
+  >
+    <input
+      aria-label="Reuse"
+      class="cmds-g-visuallyhidden qa-input-radio-1 cmds-choice-input"
+      id="radio-1"
+      name="radio-panel"
+      type="radio"
+    />
+    <label
+      class="cmds-choice-label qa-choice-label-radio-1"
+      for="radio-1"
+    >
+      <div
+        class="c-design-email-options__label"
+      >
+        <div
+          class="c-design-email-options__icon"
+        />
+        <h2
+          class="c-design-email-options__title"
+        >
+          Reuse
+        </h2>
+        <p
+          class="c-design-email-options__description cmds-font-size--small"
+        >
+          Perfect for saving time if this email is similar to a previous one.
+        </p>
+      </div>
+    </label>
+  </div>
+</div>
+`;
+
 exports[`Choice should render a group of radio buttons 1`] = `
 <div>
   <form>
@@ -10,6 +48,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
         class="cmds-choice__inner"
       >
         <input
+          aria-label="Island in the Sun 🌴"
           class="cmds-choice-input cmds-choice-input--radio qa-input-songs_1"
           id="songs_1"
           name="songs"
@@ -37,6 +76,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
         class="cmds-choice__inner"
       >
         <input
+          aria-label="Video Killed the Radio Star 📼"
           class="cmds-choice-input cmds-choice-input--radio qa-input-songs_2"
           id="songs_2"
           name="songs"
@@ -64,6 +104,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
         class="cmds-choice__inner"
       >
         <input
+          aria-label="Lightning Crashes 🌩"
           class="cmds-choice-input cmds-choice-input--radio qa-input-songs_3"
           id="songs_3"
           name="songs"
@@ -91,6 +132,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
         class="cmds-choice__inner"
       >
         <input
+          aria-label="The Ballad of John and Yoko 🎶"
           class="cmds-choice-input cmds-choice-input--radio qa-input-songs_4"
           id="songs_4"
           name="songs"
@@ -156,6 +198,7 @@ exports[`ChoiceGroup should render 1`] = `
               class="cmds-choice__inner"
             >
               <input
+                aria-label="food"
                 checked=""
                 class="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
                 id="child1"
@@ -186,6 +229,7 @@ exports[`ChoiceGroup should render 1`] = `
               class="cmds-choice__inner"
             >
               <input
+                aria-label="drinks"
                 checked=""
                 class="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
                 id="child2"
@@ -216,6 +260,7 @@ exports[`ChoiceGroup should render 1`] = `
               class="cmds-choice__inner"
             >
               <input
+                aria-label="dessert"
                 class="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
                 id="child3"
                 name="child3-list"
@@ -245,6 +290,7 @@ exports[`ChoiceGroup should render 1`] = `
               class="cmds-choice__inner"
             >
               <input
+                aria-label="food"
                 checked=""
                 class="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
                 id="child4"
@@ -275,6 +321,7 @@ exports[`ChoiceGroup should render 1`] = `
               class="cmds-choice__inner"
             >
               <input
+                aria-label="drinks"
                 checked=""
                 class="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
                 id="child5"
@@ -305,6 +352,7 @@ exports[`ChoiceGroup should render 1`] = `
               class="cmds-choice__inner"
             >
               <input
+                aria-label="dessert"
                 class="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
                 id="child6"
                 name="child6-list"
