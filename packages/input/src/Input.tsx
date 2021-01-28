@@ -75,7 +75,7 @@ interface Props {
     /**
      * Specifies the input type.
      */
-    type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search';
+    type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search' | 'time';
     /**
      * Specifies the value inside of the Input.
      */
