@@ -98,7 +98,7 @@ class Dialog extends PureComponent<DialogProps> {
          */
         isHtmlBodyScrollable: PropTypes.bool,
         /**
-         * Enables the entire Dialog to be scrollable. May be desired if `isContentScrollable={false}` or if `hasDividers={false}` and if
+         * Enables the entire Dialog to be scrollable. May be desired if `isContentScrollable={false}` or if `hasDividers={false}`, or if
          * dialog has a large amount of content.
          */
         isScrollable: PropTypes.bool,
