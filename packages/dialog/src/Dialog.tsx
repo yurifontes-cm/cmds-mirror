@@ -27,6 +27,7 @@ interface DialogProps {
     isFullScreenHeight?: boolean;
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
+    isScrollable?: boolean;
     onClose: () => void;
     onOpen: () => void;
     width?: string;
@@ -97,6 +98,11 @@ class Dialog extends PureComponent<DialogProps> {
          */
         isHtmlBodyScrollable: PropTypes.bool,
         /**
+         * Enables the entire Dialog to be scrollable. May be desired if `isContentScrollable={false}` or if `hasDividers={false}` and if
+         * dialog has a large amount of content.
+         */
+        isScrollable: PropTypes.bool,
+        /**
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
         onClose: PropTypes.func.isRequired,
@@ -119,6 +125,7 @@ class Dialog extends PureComponent<DialogProps> {
         autoFocusLock: true,
         hasCloseButton: true,
         isContentScrollable: true,
+        isScrollable: false,
         onClose: () => {},
         onOpen: () => {},
     };
@@ -189,6 +196,7 @@ class Dialog extends PureComponent<DialogProps> {
             isContentScrollable,
             isDismissibleOutside,
             isFullScreenHeight,
+            isScrollable,
             onClose,
             onOpen,
             width,
@@ -202,6 +210,7 @@ class Dialog extends PureComponent<DialogProps> {
             'cmds-dialog--has-dividers': hasDividers,
             'cmds-dialog--full-screen-height': isFullScreenHeight,
             'cmds-dialog--is-overflow-disabled': !isContentScrollable,
+            'cmds-dialog--is-scrollable': isScrollable,
             [`cmds-dialog--appearance-${appearance}`]: true,
             [`qa-dialog-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,

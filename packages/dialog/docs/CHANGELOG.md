@@ -1,3 +1,6 @@
+#### 2.3.0 (29 Jan 2021)
+* Add: `isScrollable` to enable the entire Dialog to be scrollable. May be desired if `isContentScrollable={false}` or if `hasDividers={false}`.
+
 #### 2.2.0 (10 Nov 2020)
 * Add: `isContentScrollable` to allow the ability to stop overflowing items from increasing dialog contents, which usually results in scrolling.
 
