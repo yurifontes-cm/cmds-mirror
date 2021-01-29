@@ -25,7 +25,7 @@ export interface OverflowMenuItemProps {
      */
     iconSlot?: React.ReactNode;
     /**
-     * Signals if the menu is disabled.
+     * Signals if the menu item is disabled.
      */
     isDisabled?: boolean;
     /**
