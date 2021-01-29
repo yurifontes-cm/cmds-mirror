@@ -1,3 +1,6 @@
+#### 1.5.0 (29 Jan 2021)
+* Change: Add width of 100% to inside of component to allow it to span the width of the parent element.
+
 #### 1.4.0 (14 Jan 2021)
 * Change: Update inactive title color.
 
