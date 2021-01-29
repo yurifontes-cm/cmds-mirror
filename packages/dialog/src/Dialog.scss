@@ -164,6 +164,28 @@
 }
 
 /**
+ * Scrollable dialog (`isScrollable={true}`).
+ *
+ * Usually turned on if the contents of the dialog need to be accommodated
+ * after allowing overflowing content with `isContentScrollable={false}`).
+ *
+ * 1. Removes the default vertical alignment so that the top of the dialog is accessible when scrolling.
+ * 2. Removes default `overflow: hidden` so that the entire dialog box can scroll.
+ * 3. Removes default `max-height: 100%` so that the height of the dialog grows to the amount of content inside it.
+ */
+
+.cmds-dialog.cmds-dialog--is-scrollable {
+    .cmds-dialog__position {
+        align-items: flex-start; // [1]
+        overflow: scroll; // [2]
+    }
+
+    .cmds-dialog__inner-wrapper {
+        max-height: initial; // [3]
+    }
+}
+
+/**
  * Modal keyframe animations.
  */
 
