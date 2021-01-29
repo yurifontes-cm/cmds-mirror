@@ -1,22 +1,32 @@
+#### 6.1.0 (20 Oct 2020)
+
+-   Add: `isDisabled` to disable individual menu item.
+
 #### 6.0.0 (20 Oct 2020)
-* Change: when className is supplied to a `buttonSlot` button this now overrides the classes which give style to the button.
+
+-   Change: when className is supplied to a `buttonSlot` button this now overrides the classes which give style to the button.
 
 #### 5.0.4 (07 Sep 2020)
-* Add: `js-overflow-menu-trigger` to make it easier to tell when the overflow menu trigger element is active
-* Add: `js-overflow-menu-item` to make it easier to tell when the overflow menu item element is active
+
+-   Add: `js-overflow-menu-trigger` to make it easier to tell when the overflow menu trigger element is active
+-   Add: `js-overflow-menu-item` to make it easier to tell when the overflow menu item element is active
 
 #### 5.0.3 (19 Aug 2020)
-* Fix: Move Dependencies with CSS into peer dependencies.
+
+-   Fix: Move Dependencies with CSS into peer dependencies.
 
 #### 5.0.1 (19 Aug 2020)
-* Fix: Up arrow while the trigger is focused, will now open the menu focused on the last item
-* Fix: Links in the overflow items will now correctly navigate.
+
+-   Fix: Up arrow while the trigger is focused, will now open the menu focused on the last item
+-   Fix: Links in the overflow items will now correctly navigate.
 
 #### 5.0.0 (14 Aug 2020)
-* Change: Update spacing between trigger and menu to be 8px, in all orientations
+
+-   Change: Update spacing between trigger and menu to be 8px, in all orientations
 
 #### 4.5.0 (8 Jul 2020)
-* Add: Css Custom properties.
+
+-   Add: Css Custom properties.
 
 #### 4.4.0 (01 Jul 2020)
 
@@ -24,7 +34,7 @@
 
 #### 4.3.0 (30 Jun 2020)
 
-- Add: `isLinkNewWindow` to allow menu item links to open in a new tab/window.
+-   Add: `isLinkNewWindow` to allow menu item links to open in a new tab/window.
 
 #### 4.2.0 (19 May 2020)
 

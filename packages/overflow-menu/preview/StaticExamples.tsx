@@ -34,7 +34,6 @@ class StateContainer extends React.PureComponent<Props, State> {
     }
 }
 
-
 export const staticExamples = [
     {
         name: 'Default',
@@ -161,7 +160,12 @@ export const staticExamples = [
                 <OverflowMenu
                     buttonSlot={
                         <button className="jimmy">
-                            <span style={{display: 'flex'}}><span><SearchIcon /></span> <span style={{marginLeft: '8px'}}>Show me stuff</span></span>
+                            <span style={{display: 'flex'}}>
+                                <span>
+                                    <SearchIcon />
+                                </span>{' '}
+                                <span style={{marginLeft: '8px'}}>Show me stuff</span>
+                            </span>
                         </button>
                     }
                     id="yup">
@@ -264,7 +268,9 @@ export const staticExamples = [
         component: () => (
             <div style={{padding: '0 15rem'}}>
                 <OverflowMenu id="stuff">
-                    <OverflowMenuItem href="https://campaignmonitor.com/" isLinkNewWindow={true}>help! I am a link to CM</OverflowMenuItem>
+                    <OverflowMenuItem href="https://campaignmonitor.com/" isLinkNewWindow={true}>
+                        help! I am a link to CM
+                    </OverflowMenuItem>
                     <OverflowMenuItem href="https://cmds.campmon.com/">CMDS docs</OverflowMenuItem>
                     <OverflowMenuItem onClick={() => console.log('Ooooo HELLLo')}>
                         button will console log ⚡️
@@ -302,7 +308,9 @@ export const staticExamples = [
         component: () => (
             <div style={{padding: '0 15rem'}}>
                 <OverflowMenu id="campaigns">
-                    <OverflowMenuItem href="https://cmds.campmon.com/" isLinkNewWindow={true}>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem href="https://cmds.campmon.com/" isLinkNewWindow={true}>
+                        Duplicate
+                    </OverflowMenuItem>
                     <OverflowMenuItem href="https://cmds.campmon.com/" isLinkNewWindow={true}>
                         Run a design and spam test
                     </OverflowMenuItem>
@@ -610,5 +618,31 @@ export const staticExamples = [
             </div>
         ),
     },
+    {
+        name: 'Default',
+        category: 'Disabled',
+        component: () => (
+            <div style={{padding: '0 25rem'}}>
+                <OverflowMenu id="icons">
+                    <OverflowMenuItem iconSlot={<StarIcon size="24" />} isDisabled={true}>
+                        Disabled Button
+                    </OverflowMenuItem>
+                    <OverflowMenuItem
+                        iconSlot={<SearchIcon size="24" />}
+                        href="https://campaignmonitor.com"
+                        isDisabled={true}>
+                        Disabled Link
+                    </OverflowMenuItem>
+                    <OverflowMenuItem iconSlot={<SearchIcon size="24" />} href="https://campaignmonitor.com">
+                        Enabled Links
+                    </OverflowMenuItem>
+                    <OverflowMenuItem iconSlot={<SearchIcon size="24" />}>Magnify that shit</OverflowMenuItem>
+                    <OverflowMenuItem iconSlot={<DownloadIcon size="24" />}>Download that shit</OverflowMenuItem>
+                    <OverflowMenuItem isDestructiveAction={true} iconSlot={<CloseIcon size="24" />}>
+                        Cancel and move to drafts
+                    </OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        ),
+    },
 ];
-

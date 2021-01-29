@@ -3,8 +3,6 @@ import React from 'react';
 import {OverflowMenu, OverflowMenuItem} from './';
 
 describe('OverflowMenu', () => {
-
-
     it('should render with the correct qa hook', () => {
         const {container} = render(
             <OverflowMenu id="testymctest">
@@ -26,7 +24,6 @@ describe('OverflowMenu', () => {
 
         expect(container.querySelector('.qa-overflow-menu-testymctest-item-single-item')).toBeTruthy();
     });
-
 
     it('should toggle the menu on/off when clicking trigger and render js classes as expected', () => {
         const {container} = render(
@@ -89,7 +86,12 @@ describe('OverflowMenu', () => {
         const {container} = render(
             <div>
                 <OverflowMenu id="renderbutton">
-                    <OverflowMenuItem onClick={() => {console.log('hello')}}>Do Stuff</OverflowMenuItem>
+                    <OverflowMenuItem
+                        onClick={() => {
+                            console.log('hello');
+                        }}>
+                        Do Stuff
+                    </OverflowMenuItem>
                 </OverflowMenu>
             </div>
         );
@@ -124,5 +126,29 @@ describe('OverflowMenu', () => {
         // Clicking the menu
         fireEvent.click(container.querySelector('[id="outside"]'));
         expect(mockAddEventListener.mock.calls.length).toBe(1);
+    });
+
+    it('should render disabled attribute', () => {
+        const {container} = render(
+            <OverflowMenu id="renderbutton">
+                <OverflowMenuItem isDisabled={true}>Disabled Button</OverflowMenuItem>
+            </OverflowMenu>
+        );
+
+        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        expect(container.querySelector('button.cmds-overflow-menu__item-inner[disabled]')).toBeTruthy();
+    });
+
+    it('should render aria-disabled attribute', () => {
+        const {container} = render(
+            <OverflowMenu id="testymctest">
+                <OverflowMenuItem href="https://campaignmonitor.com" isDisabled={true}>
+                    Disabled Link
+                </OverflowMenuItem>
+            </OverflowMenu>
+        );
+
+        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        expect(container.querySelector('a.cmds-overflow-menu__item-inner').getAttribute('aria-disabled')).toBeTruthy();
     });
 });
