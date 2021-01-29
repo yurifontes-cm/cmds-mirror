@@ -141,7 +141,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                              * actually pass them in.
                                              */
                                             //
-                                            const {controlsPanelKey, PanelIcon, ariaLabel = "control button"} = action;
+                                            const {controlsPanelKey, PanelIcon, ariaLabel = 'control button'} = action;
 
                                             return (
                                                 <button
