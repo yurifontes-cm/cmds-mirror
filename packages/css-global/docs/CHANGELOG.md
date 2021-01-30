@@ -1,3 +1,6 @@
+#### 13.8.0 (30 Jan 2021)
+* Add: output pixel based stylesheet for legacy monolith. Accessible via importing `@cmds/css-global/dist/cmds-pixels.css`
+
 #### 13.7.0 (1 Dec 2020)
 * Add: Handling for Safari button active states in the reset file.
 
