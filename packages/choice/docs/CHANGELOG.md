@@ -1,3 +1,7 @@
+#### 2.8.0 (1 Feb 2021)
+
+* Add: `autoFocus` to inputs created by `Choice`.
+
 #### 2.7.0 (28 Jan 2021)
 
 * Add: `ariaLabel` property to allow an accessible label to be added to the component when the `label` is not a string.

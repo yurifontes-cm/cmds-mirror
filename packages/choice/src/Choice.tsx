@@ -7,6 +7,7 @@ import './Choice.scss';
 interface ChoiceProps {
     ariaLabel?: string;
     appearance: 'none' | 'list' | 'panel' | 'compact-panel' | 'base-panel';
+    autoFocus?: boolean;
     checked?: boolean;
     disabled?: boolean;
     defaultChecked?: boolean;
@@ -33,6 +34,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          * Supplies an accessible label for the Choice. Should be supplied if `label` is not a string.
          */
         ariaLabel: PropTypes.string,
+        /**
+         * Ability to focus the Choice input automatically. Only valid on one element in a form at a time.
+         */
+        autoFocus: PropTypes.bool,
         /**
          * Signals that the component is checked.
          */
@@ -105,6 +110,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         const {
             appearance,
             ariaLabel,
+            autoFocus,
             disabled,
             heading,
             hideLabel,
@@ -147,6 +153,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             {...inputProps}
                             checked={checked}
                             aria-label={ariaLabel || (heading ? heading : (label as string))}
+                            autoFocus={autoFocus}
                             className={classNames(
                                 {
                                     'is-disabled': disabled,
@@ -206,6 +213,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                         <input
                             {...inputProps}
                             aria-label={ariaLabel || (label as string)}
+                            autoFocus={autoFocus}
                             checked={checked}
                             className={classNames({
                                 'cmds-choice-input': true,

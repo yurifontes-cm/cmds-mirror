@@ -206,6 +206,7 @@ export const staticExamples = [
                                     name="songs-pre-selected"
                                 />
                                 <Choice
+                                    autoFocus={true}
                                     checked={checked === '2'}
                                     onChange={toggleRadio('2')}
                                     id="songs-pre-selected_2"
