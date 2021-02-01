@@ -34,6 +34,8 @@ interface DatepickerProps {
     onDateChange: (dateObj: CallbackTypes) => void;
     /** Add optional keyboard functionality */
     onKeyChange?: (event: React.KeyboardEvent) => void;
+    /** Allows tracking of the value of the date input */
+    onInputChange?: (inputValue: string) => void;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -92,6 +94,7 @@ const Datepicker = ({
     isClearable,
     onDateChange,
     onKeyChange = () => {},
+    onInputChange = () => {},
     qaOverride,
 }: DatepickerProps) => {
     const date = {
@@ -272,6 +275,7 @@ const Datepicker = ({
                 setDateValue(`${yearConverted}-${monthConverted}-${dayConverted}`);
             } else {
                 setDateValue('');
+                onInputChange('');
             }
 
             if (isNaN(jsDate as any)) {
@@ -351,6 +355,8 @@ const Datepicker = ({
         }
 
         const jsDate = new Date(year, month, day);
+
+        onInputChange(`${year.toString()}-${displayDate(month + 1)!.toString()}-${displayDate(day)!.toString()}`);
 
         onDateChange({
             id,
@@ -576,6 +582,7 @@ const Datepicker = ({
                         onChangeDate={onChangeDate}
                         onFocus={handleInputFocus}
                         onBlur={handleInputBlur}
+                        onInputChange={onInputChange}
                         validateErrorMessage={errorMessage}
                         id={id}
                         label={label}
