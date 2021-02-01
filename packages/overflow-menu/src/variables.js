@@ -108,7 +108,7 @@ const variables = [
     {
         id: '$cmds-overflow-menu-item-text-shadow',
         value: '0 1px 0 $cmds-g-color-white',
-        category: categories.color,
+        category: categories.shadow,
         displayProperty: 'text-shadow',
     },
 ];
