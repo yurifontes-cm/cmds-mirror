@@ -35,7 +35,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          */
         ariaLabel: PropTypes.string,
         /**
-         * Ability to focus the Choice input automatically. Only valid on one element in a form at a time.
+         * Allows the Choice to become automatically focused. Only one element in a form is permitted to have this set to `true`.
          */
         autoFocus: PropTypes.bool,
         /**
