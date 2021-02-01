@@ -25,6 +25,14 @@ export interface Props {
      */
     href?: string;
     /**
+     * Slot to the left of the text for an Icon. [Icon](/#/components/icon).
+     */
+    iconSlotLeft?: React.ReactNode;
+    /**
+     * Slot to the right of the text for an Icon. [Icon](/#/components/icon).
+     */
+    iconSlotRight?: React.ReactNode;
+    /**
      * Add icon title if `isIconOnly` prop is set to true.
      */
     iconTitle?: string;
@@ -82,6 +90,8 @@ const Button = forwardRef(({
     href,
     form,
     id,
+    iconSlotLeft,
+    iconSlotRight,
     iconTitle,
     isIconOnly = false,
     isLoading = false,
@@ -97,6 +107,7 @@ const Button = forwardRef(({
 
         const classList = classNames({
             'cmds-button': true,
+            'cmds-button--has-icon-slot': iconSlotLeft || iconSlotRight,
             [`cmds-button--${appearance}`]: appearance && !isIconOnly,
             [`cmds-button--${size}`]: size,
             'is-disabled': isLoading || (disabled && href),
@@ -139,17 +150,29 @@ const Button = forwardRef(({
                     className={classNames({
                         'cmds-button__text-wrapper': true,
                     })}>
-                    {childrenArray.map((element, index) => {
-                        if (typeof element === 'string') {
-                            return (
-                                <span className="cmds-button__text" key={index}>
-                                    {element}
-                                </span>
-                            );
+                        {appearance === 'text'
+
+                        ? <React.Fragment>
+                            {iconSlotLeft ? iconSlotLeft : null}
+                            <span className="cmds-button__text">{children}</span>
+                            {iconSlotRight ? iconSlotRight : null}
+                        </React.Fragment>
+                        : <React.Fragment>
+                            {childrenArray.map((element, index) => {
+                                if (typeof element === 'string') {
+                                    return (
+                                        <span className="cmds-button__text" key={index}>
+                                            {element}
+                                        </span>
+                                    );
+                                }
+
+                                return element;
+                            })}
+                        </React.Fragment>
+
                         }
 
-                        return element;
-                    })}
                 </span>
             </span>
         );

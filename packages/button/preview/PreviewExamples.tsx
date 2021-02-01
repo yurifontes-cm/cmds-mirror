@@ -1,6 +1,6 @@
 import React, {useRef, useState} from 'react';
 import {Button} from '../src/Button';
-import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ThumbnailIcon, ListIcon} from '@cmds/icon';
+import {AddIcon, CloseCircleIcon, BackIcon, HorizontalArrowIcon, ThumbnailIcon, ListIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
 const controls = [
@@ -212,10 +212,11 @@ const interactiveExample = ({controlState}) => {
                 disabled: controlState.disabled,
                 isLoading: controlState.isLoading,
                 isIconOnly: controlState.isIconOnly,
+                iconSlotLeft: controlState.appearance === 'text' && controlState.hasIcon ? <BackIcon size="base" /> : undefined,
             }}
         id="wat">
             {controlState.isIconOnly && <CloseCircleIcon size="32" />}
-            {controlState.hasIcon && <AddIcon size="16" />}
+            {controlState.hasIcon && controlState.appearance !== 'text' && <AddIcon size="16" />}
             {controlState.hasIcon && 'Manage tags'}
             {!controlState.isIconOnly &&
                 !controlState.hasIcon &&
