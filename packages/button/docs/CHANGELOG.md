@@ -1,3 +1,6 @@
+#### 13.3.0 (1 Feb 2021)
+* Add: New appearances, `outline` and `text`.
+
 #### 13.2.0 (30 Jan 2021)
 - Add: `autoFocus` support for `Button`.
 
