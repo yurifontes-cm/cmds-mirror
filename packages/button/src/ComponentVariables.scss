@@ -50,6 +50,27 @@ $cmds-button-padding-ends: $cmds-g-spacing-small;
 $cmds-button-padding-sides: $cmds-g-spacing-large;
 $cmds-button-small-padding-ends: $cmds-g-spacing-x-small;
 $cmds-button-small-padding-sides: $cmds-g-spacing-small;
+
+
+
+$cmds-button-envelope-padding-ends: $cmds-g-space-small;
+$cmds-button-envelope-padding-sides: $cmds-g-space-base;
+$cmds-button-small-envelope-padding-ends: $cmds-g-space-tiny;
+$cmds-button-small-envelope-padding-sides: $cmds-g-space-small;
+$cmds-button-envelope-outline-background-color: $cmds-g-color-white;
+$cmds-button-envelope-outline-border-color: $cmds-g-color-border-primary-light;
+$cmds-button-envelope-outline-color: $cmds-g-color-text-primary;
+$cmds-button-envelope-outline-border-color-focus: $cmds-g-color-text-secondary-dark;
+$cmds-button-envelope-outline-border-color-hover: $cmds-g-color-border-primary;
+$cmds-button-envelope-outline-disabled-color: $cmds-g-color-grey;
+$cmds-button-envelope-outline-disabled-border-color: $cmds-g-color-light-grey;
+$cmds-button-envelope-text-color: $cmds-g-color-text-primary;
+$cmds-button-envelope-text-background-color: $cmds-g-color-bg-light;
+$cmds-button-envelope-text-border-color: $cmds-g-color-bg-light;
+$cmds-button-envelope-text-background-color-focus: $cmds-g-color-bg-medium;
+
+
+
 $cmds-button-box-shadow-props: 0 1px 0 0;
 $cmds-button-text-shadow-props: 0 1px 1px;
 $cmds-button-text-shadow-props-active: 0 -1px 1px;

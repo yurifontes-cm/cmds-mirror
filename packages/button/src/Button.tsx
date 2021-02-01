@@ -7,7 +7,7 @@ export interface Props {
     /**
      * Adds base styling to the Button.
      */
-    appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none';
+    appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none' | 'outline' | 'text';
     /**
      * Allows the button to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
