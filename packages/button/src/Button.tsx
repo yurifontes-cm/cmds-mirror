@@ -1,5 +1,4 @@
 import React, {PureComponent, forwardRef} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Button.scss';
 import {Spinner} from '@cmds/spinner';
@@ -8,7 +7,11 @@ export interface Props {
     /**
      * Adds base styling to the Button.
      */
-    appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none';
+    appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none' | 'outline' | 'text';
+    /**
+     * Allows the button to become automatically focused. Only one element in a form is permitted to have this set to `true`.
+     */
+    autoFocus?: boolean;
     /**
      * Contents of the Button.
      */
@@ -73,6 +76,7 @@ export interface Props {
 
 const Button = forwardRef(({
     appearance = 'primary',
+    autoFocus = false,
     children,
     disabled = false,
     href,
@@ -111,6 +115,7 @@ const Button = forwardRef(({
                 ...props,
                 'aria-disabled': disabled && href ? true : undefined,
                 'aria-live': 'polite',
+                autoFocus,
                 className: classList,
                 disabled: isLoading || (disabled && !href),
                 href: href && !disabled ? href : undefined,

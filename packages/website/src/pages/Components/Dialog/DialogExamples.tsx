@@ -244,6 +244,7 @@ const DialogExamples = () => {
                 onClick: () => {
                     setDialogActive(false);
                 },
+                type: 'submit',
             },
             {
                 appearance: 'link',
@@ -256,7 +257,12 @@ const DialogExamples = () => {
             <Spacing vertical="base" horizontal="medium">
                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                     <div className="cmds-g-layout-grouping">
-                        <Button onClick={() => {setDialogActive(false)}}>${exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}</Button>
+                        <Button
+                            onClick={() => {setDialogActive(false)}}${exampleState.isFormSubmit ? `
+                            type="submit"` : ''}
+                        >
+                            ${exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
+                        </Button>
                         <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
                     </div>
                     <div>
@@ -421,6 +427,7 @@ const DialogExamples = () => {
                                                               onClick: () => {
                                                                   setDialogActive(false);
                                                               },
+                                                              type: 'submit',
                                                           },
                                                           {
                                                               appearance: 'link',

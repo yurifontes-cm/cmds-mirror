@@ -26,7 +26,7 @@ const DialogDocument = ({routeProps}: any) => {
                 }
                 interactionSlot={
                     <InteractionPanel>
-                        <h1 className="cmds-docs-heading-size-large">Dialog Interactions</h1>
+                        <h1 className="cmds-docs-heading-size-large">Dialog interactions</h1>
                         <p className="cmds-docs-styled-links">
                             Interactions follow the{' '}
                             <a href="https://www.w3.org/TR/wai-aria-practices-1.1/#dialog_modal">
@@ -38,9 +38,12 @@ const DialogDocument = ({routeProps}: any) => {
                         <ul>
                             <li>Ensure the Dialog has a way for users to dismiss the Dialog with the mouse.</li>
                             <li>
-                                Dialogs can be closed by clicking outside (in the overlay area), if an action must be
-                                taken to proceed, disable this behaviour.
+                                Dialogs can be closed by clicking outside (in the overlay area). This behaviour should
+                                be disabled, and the close button removed, if the dialog is an alert dialog that
+                                requires the user to make a decision.
                             </li>
+                            <li>If the Dialog has a close button, the Dialog should also be dismissible by clicking
+                            the overlay. An exception to this is if the actions inside the Dialog are complex.</li>
                         </ul>
                         <h2>Keyboard behaviour</h2>
                         <ul>

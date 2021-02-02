@@ -14,6 +14,7 @@ interface DateInputProps {
     label: string;
     validateErrorMessage: string;
     closeCal: () => void;
+    onInputChange: (inputValue: string) => void;
     onBlur: (inputVal: string, event?: string | null) => void;
     onChangeDate: ({year, month, day}: ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
     onFocus: () => void;
@@ -34,6 +35,7 @@ export const DateInput = ({
     hideLabel,
     id,
     inputFlag,
+    onInputChange = () => {},
     isError,
     label,
     validateErrorMessage,
@@ -47,6 +49,12 @@ export const DateInput = ({
     const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+
+        const {currentTarget} = e;
+        const {value} = currentTarget;
+
+        onInputChange(value);
+
         const inputValue = e.target.value;
 
         if (inputValue.length !== 10) {

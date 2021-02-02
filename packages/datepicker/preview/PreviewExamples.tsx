@@ -1,8 +1,6 @@
-import React, {Component, useState, Fragment} from 'react';
+import React, {Component, useState, useEffect, Fragment} from 'react';
 import {Datepicker} from '../src/Datepicker';
 import {staticExamples} from './StaticExamples';
-
-
 
 const controls = [
     {
@@ -45,6 +43,11 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
+
+    const [inputChangePicker, setInputChangePicker] = useState(undefined);
+
+
+
     const disabledDateProps = exampleState.hasDisabledDates
         ? {
               past: {year: '2018', month: '11', day: '15'},
@@ -52,7 +55,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
           }
         : {};
 
-    return (<div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
+    useEffect(() => {
+         console.log({inputChangePicker});
+    }, [inputChangePicker]);
+
+
+    return (<div>
+            <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
             <Datepicker
                 isDateError={exampleState.isDateError}
                 date={{year: '2018', month: '11', day: '18'}}
@@ -61,11 +70,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 hideLabel={!exampleState.label}
                 validateErrorMessage="Formatting error"
                 label="Start Date"
+                onDateChange={(dateObj) => {}}
                 isClearable={exampleState.isClearable}
-                id="start-date-example"
-                onDateChange={(dateObj) => {
-                    console.log('dateObj: ', dateObj);
+                onInputChange={(value) => {
+                    setInputChangePicker(value);
                 }}
+                id="start-date-example"
             />
             {exampleState.isRanged ? (
                 <Datepicker
@@ -78,6 +88,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     onDateChange={() => {}}
                 />
             ) : null}
+        </div>
         </div>);
 }
 

@@ -55,6 +55,24 @@ const controls = [
                     );
                 },
             },
+            {
+                name: 'Outline',
+                id: 'outline',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.isIconOnly === true
+                    );
+                },
+            },
+            {
+                name: 'Text',
+                id: 'text',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.isIconOnly === true
+                    );
+                },
+            },
         ],
     },
     {
