@@ -42,7 +42,7 @@ const controls = [
             {
                 name: 'Customized Options',
                 id: 'custom-options',
-            }
+            },
         ],
     },
     {
@@ -93,8 +93,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -130,26 +129,37 @@ const customFilterLocation = (candidate: any, input: any) => {
     return true;
 };
 
-
-    const CustomOption = (props) => {
-        return (<components.Option className="cmds-typeahead__choice-option" {...props}>
+const CustomOption = (props) => {
+    return (
+        <components.Option className="cmds-typeahead__choice-option" {...props}>
             <Choice
-                name="names" onChange={() => {
-                console.log('clicked!');
-            }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
-        </components.Option>);
-    };
+                name="names"
+                onChange={() => {
+                    console.log('clicked!');
+                }}
+                id={props.value}
+                checked={props.isSelected}
+                type="checkbox"
+                label={props.label}
+            />
+        </components.Option>
+    );
+};
 
-    const CustomMenuList = (props) => {
-        return (
-            <div>
-                <Button
-                    id="groupbutton" onClick={() => {
+const CustomMenuList = (props) => {
+    return (
+        <div>
+            <Button
+                id="groupbutton"
+                onClick={() => {
                     console.log('you clicked the button');
-                }}>Click me</Button>
-                    <components.MenuList className="wat" {...props} />
-                </div>)
-    }
+                }}>
+                Click me
+            </Button>
+            <components.MenuList className="wat" {...props} />
+        </div>
+    );
+};
 
 const TypeaheadExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
@@ -243,14 +253,12 @@ const TypeaheadExamples = () => {
 
     const renderedOptions = renderedOptionsByVariant[exampleState.variant] || renderedOptionsByVariant.default;
 
-    const componentList =  {
+    const componentList = {
         'custom-menulist': {MenuList: CustomMenuList},
         'custom-options': {Option: CustomOption},
-    }
+    };
 
     const components = componentList[exampleState.variant] || undefined;
-
-    console.log('components: ', components);
 
     return (
         <div>
@@ -296,15 +304,18 @@ const TypeaheadExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={
-                `${exampleState.variant === 'custom-filter'
+                overrideOutput={`${
+                    exampleState.variant === 'custom-filter'
                         ? `
 const associatedWords: {[key: string]: string} = {
     air: 'hawk',
     water: 'whale',
     land: 'wolf',
 };`
-                        : ''}${exampleState.variant === 'custom-menulist' ? `
+                        : ''
+                }${
+                    exampleState.variant === 'custom-menulist'
+                        ? `
 import {components} from 'react-select';
 
 const CustomMenuList = (props) => {
@@ -316,7 +327,11 @@ const CustomMenuList = (props) => {
             }}>Click me</Button>
                 <components.MenuList className="custom-classname" {...props} />
         </div>);
-}` : ``}${exampleState.variant === 'custom-options' ? `
+}`
+                        : ``
+                }${
+                    exampleState.variant === 'custom-options'
+                        ? `
 import {components} from 'react-select';
 
 const CustomOption = (props) => {
@@ -326,38 +341,76 @@ const CustomOption = (props) => {
             console.log('clicked!');
         }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
     </components.Option>);
-};` : ``}
+};`
+                        : ``
+                }
 
 const MyTypeahead = () => (
-    <Typeahead ${exampleState.isMulti ? `
-        isMulti={true}`  :  ''}${exampleState.variant === 'prefix' ? `
-        prefixText="@"` : ''}${!exampleState.hideLabel ? `
-        hideLabel={true}` : ``}${exampleState.isDisabled ? `
-        isDisabled={true}` : ``}${exampleState.isInvalid ? `
-        isInvalid={true}` : ``}${exampleState.isNoOptionsTextVisible ? `
-        isNoOptionsTextVisible={true}` : ``}${exampleState.connectRight !== 'none' ? `
-        connectRight={${connectRightType[exampleState.connectRight]}}` : ''}${exampleState.variant === 'custom-filter' ? `
+    <Typeahead ${
+        exampleState.isMulti
+            ? `
+        isMulti={true}`
+            : ''
+    }${
+                    exampleState.variant === 'prefix'
+                        ? `
+        prefixText="@"`
+                        : ''
+                }${
+                    !exampleState.hideLabel
+                        ? `
+        hideLabel={true}`
+                        : ``
+                }${
+                    exampleState.isDisabled
+                        ? `
+        isDisabled={true}`
+                        : ``
+                }${
+                    exampleState.isInvalid
+                        ? `
+        isInvalid={true}`
+                        : ``
+                }${
+                    exampleState.isNoOptionsTextVisible
+                        ? `
+        isNoOptionsTextVisible={true}`
+                        : ``
+                }${
+                    exampleState.connectRight !== 'none'
+                        ? `
+        connectRight={${connectRightType[exampleState.connectRight]}}`
+                        : ''
+                }${
+                    exampleState.variant === 'custom-filter'
+                        ? `
         filterOption={(candidate, input) => {
             if (input) {
                 return candidate.value.includes(input) || associatedWords[input] === candidate.value;
             }
 
             return true;
-        }}` : ``}${exampleState.variant === 'custom-menulist' ? `
-        components={{MenuList: CustomMenuList}}` : ``}${exampleState.variant === 'custom-options' ? `
-        components={{Option: CustomOption}}` : ``}
+        }}`
+                        : ``
+                }${
+                    exampleState.variant === 'custom-menulist'
+                        ? `
+        components={{MenuList: CustomMenuList}}`
+                        : ``
+                }${
+                    exampleState.variant === 'custom-options'
+                        ? `
+        components={{Option: CustomOption}}`
+                        : ``
+                }
         placeholder="Select your name"
         errorMessage="Please select an option"
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
         label="Default typeahead"
-        options={${JSON.stringify(
-                        renderedOptions
-                    )}}
-    />);`
-    
-                }
+        options={${JSON.stringify(renderedOptions)}}
+    />);`}
             />
         </div>
     );
