@@ -302,6 +302,32 @@ describe('Choice', () => {
     });
 });
 
+describe('Choice panel', () => {
+    it('should render with aria label', () => {
+        const {container} = render(
+            <Choice
+                appearance="base-panel"
+                ariaLabel="Reuse"
+                type="radio"
+                disabled={false}
+                label={
+                    <div className="c-design-email-options__label">
+                        <div className="c-design-email-options__icon" />
+                        <h2 className="c-design-email-options__title">Reuse</h2>
+                        <p className="c-design-email-options__description cmds-font-size--small">
+                            Perfect for saving time if this email is similar to a previous one.
+                        </p>
+                    </div>
+                }
+                name="radio-panel"
+                id={'radio-1'}
+            />
+        );
+
+        expect(container).toMatchSnapshot();
+    });
+});
+
 describe('ChoiceGroup', () => {
     it('should render', () => {
         const {container} = render(

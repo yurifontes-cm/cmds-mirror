@@ -2,26 +2,6 @@
 @import './ComponentVariables.scss';
 
 /**
- * Line clamp utility
- *
- * Method to truncate two lines of text, borrowed from YouTube.
- * Can be pulled into css-global when required.
- *
- * 01/04/20
- * This has been added to css-global and can be removed from here when safe.
- */
-
-.cmds-g-line-clamp {
-    /* autoprefixer: ignore next */
-    -webkit-box-orient: vertical;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: normal;
-}
-
-/**
  * Card
  *
  * 1. Covers the case where only a title is present in the content.
@@ -113,7 +93,6 @@
     border-top-left-radius: inherit;
     border-top-right-radius: inherit;
     display: flex;
-    height: rem($cmds-card-thumbnail-height);
     justify-content: center;
     max-width: 100%;
     overflow: hidden;
@@ -122,7 +101,6 @@
 .cmds-card__thumbnail-link {
     align-items: flex-start;
     display: flex;
-    height: rem($cmds-card-thumbnail-height);
     justify-content: center;
     text-decoration: none;
     width: 100%;
@@ -421,4 +399,82 @@
  */
 .cmds-card.is-custom-actions-always-visible .cmds-card__custom-action-slot {
     display: flex;
+}
+
+/**
+ * Card layout: Gallery
+ */
+
+.cmds-card.cmds-card--layout-gallery {
+    width: min(100%, 332px);
+
+    .cmds-card__overflow-actions {
+        padding-bottom: rem($cmds-g-space-base);
+        padding-left: rem($cmds-g-space-base);
+        padding-right: rem($cmds-g-space-base);
+    }
+
+    .cmds-card__thumbnail img {
+        max-width: none;
+        object-fit: cover;
+        object-position: center top;
+        width: 100%;
+    }
+}
+
+/**
+ * Card layout: Full width
+ *
+ * 1. Restrict the height of the thumbnail wrapper to a reasonable size.
+ * 2. The height of the image usually provides enough space for the loader, 
+ * but because we've made it flexible, we need to make a minimum height.
+ */
+
+.cmds-card.cmds-card--layout-full-width {
+    width: 100%;
+
+    .cmds-card__thumbnail {
+        height: auto;
+        max-height: rem($cmds-card-thumbnail-height-medium); // [1]
+    }
+
+    .cmds-card__thumbnail.is-loading {
+        min-height: rem($cmds-card-thumbnail-height-small); // [2]
+    }
+
+    .cmds-card__thumbnail .cmds-card__thumbnail-link {
+        height: auto;
+    }
+
+    .cmds-card__thumbnail img {
+        max-width: none;
+        object-fit: cover;
+        object-position: center top;
+        width: 100%;
+    }
+}
+
+/**
+ * Thumbnail size
+ */
+
+.cmds-card.cmds-card--thumbnail-size-small:not(.cmds-card--layout-full-width) {
+    .cmds-card__thumbnail,
+    .cmds-card__thumbnail-link {
+        height: rem($cmds-card-thumbnail-height-small);
+    }
+}
+
+.cmds-card.cmds-card--thumbnail-size-medium:not(.cmds-card--layout-full-width) {
+    .cmds-card__thumbnail,
+    .cmds-card__thumbnail-link {
+        height: rem($cmds-card-thumbnail-height-medium);
+    }
+}
+
+.cmds-card.cmds-card--thumbnail-size-large:not(.cmds-card--layout-full-width) {
+    .cmds-card__thumbnail,
+    .cmds-card__thumbnail-link {
+        height: rem($cmds-card-thumbnail-height-large);
+    }
 }

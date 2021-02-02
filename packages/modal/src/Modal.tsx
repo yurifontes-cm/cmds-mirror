@@ -39,7 +39,7 @@ class Modal extends PureComponent<Props> {
     static propTypes = {
         /** Adds CMDS buttons in the footer, has access to all CMDS button props.  */
         actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
-        /** Adds the aria-label. By default, the title will be added if not provided. */
+        /** Supplies an accessible label for the Modal. If not provided, the `heading` will be used. */
         ariaLabel: PropTypes.string,
         /** Specifies the appearance of the component. */
         appearance: PropTypes.oneOf(['modal', 'takeover', 'structured']),

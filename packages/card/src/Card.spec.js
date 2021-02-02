@@ -452,3 +452,81 @@ describe('Card', () => {
         expect(container.querySelector('.cmds-card.is-highlighted')).toBeTruthy();
     });
 });
+
+describe('Card layout variants', () => {
+    it('should render gallery layout and title should not be linked', () => {
+        const {container} = render(
+            <Card
+                id="first"
+                title="Can I please have a hot dog?"
+                layout="gallery"
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-card.cmds-card--layout-gallery')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__title-link')).toBeFalsy();
+    });
+
+    it('should render full width', () => {
+        const {container} = render(
+            <Card
+                id="first"
+                title="Can I please have a hot dog?"
+                layout="full-width"
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-card.cmds-card--layout-full-width')).toBeTruthy();
+    });
+});
+
+describe('Card thumbnailSize variants', () => {
+    it('should render small thumbnail size', () => {
+        const {container} = render(
+            <Card
+                id="first"
+                title="Can I please have a hot dog?"
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-card.cmds-card--thumbnail-size-small')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__title .cmds-g-line-clamp')).toBeTruthy();
+    });
+
+    it('should render medium thumbnail size', () => {
+        const {container} = render(
+            <Card
+                id="first"
+                thumbnailSize="medium"
+                title="Can I please have a hot dog?"
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-card.cmds-card--thumbnail-size-medium')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__title .cmds-g-line-clamp')).toBeTruthy();
+    });
+
+    it('should render large thumbnail size', () => {
+        const {container} = render(
+            <Card
+                id="first"
+                thumbnailSize="large"
+                title="Can I please have a hot dog?"
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-card.cmds-card--thumbnail-size-large')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__title .cmds-g-single-line-clamp')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__title .cmds-g-line-clamp')).toBeFalsy();
+    });
+});

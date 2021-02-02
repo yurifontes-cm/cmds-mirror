@@ -29,7 +29,7 @@ const TabsDocument = ({routeProps}: any) => {
                 exampleSlot={<TabsExamples />}
                 interactionSlot={
                     <InteractionPanel>
-                        <h1 className="cmds-docs-heading-size-large">Tabs Interactions</h1>
+                        <h1 className="cmds-docs-heading-size-large">Tabs interactions</h1>
                         <p className="cmds-docs-styled-links">
                             Interactions follow the{' '}
                             <a href="https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html">

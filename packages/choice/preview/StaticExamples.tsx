@@ -206,6 +206,7 @@ export const staticExamples = [
                                     name="songs-pre-selected"
                                 />
                                 <Choice
+                                    autoFocus={true}
                                     checked={checked === '2'}
                                     onChange={toggleRadio('2')}
                                     id="songs-pre-selected_2"
@@ -453,6 +454,7 @@ export const staticExamples = [
                     <div>
                     <Choice
                         appearance="base-panel"
+                        ariaLabel="Reuse"
                         type="radio"
                         disabled={false}
                         checked={checkedItem === '1'}
@@ -475,6 +477,7 @@ export const staticExamples = [
                     <div>
                     <Choice
                         appearance="base-panel"
+                        ariaLabel="Template"
                         type="radio"
                         disabled={false}
                         checked={checkedItem === '2'}
@@ -497,6 +500,7 @@ export const staticExamples = [
                     <div>
                     <Choice
                         appearance="base-panel"
+                        ariaLabel="HTML"
                         type="radio"
                         disabled={false}
                         checked={checkedItem === '3'}
@@ -546,6 +550,7 @@ export const staticExamples = [
                     <div>
                     <Choice
                         appearance="base-panel"
+                        ariaLabel="Templates"
                         type="checkbox"
                         checked={checkedItems.includes('1')}
                         label={
@@ -567,6 +572,7 @@ export const staticExamples = [
                     <div>
                     <Choice
                         appearance="base-panel"
+                        ariaLabel="Import HTML"
                         type="checkbox"
                         checked={checkedItems.includes('2')}
                         label={
@@ -584,10 +590,11 @@ export const staticExamples = [
                             toggleItem('2');
                         }}
                     />
-                </div>     
+                </div>
                 <div>
                     <Choice
                         appearance="base-panel"
+                        ariaLabel="Reuse a past email"
                         type="checkbox"
                         checked={checkedItems.includes('3')}
                         label={

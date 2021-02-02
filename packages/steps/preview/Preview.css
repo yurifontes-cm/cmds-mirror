@@ -2,6 +2,9 @@
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/tabs/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
+@import '@cmds/box/dist/component.css';
+@import '@cmds/input/dist/component.css';
+@import '@cmds/form-hint/dist/component.css';
 
 
 @font-face {

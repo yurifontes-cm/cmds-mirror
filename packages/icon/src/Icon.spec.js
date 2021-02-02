@@ -34,6 +34,7 @@ import {
     TickIcon,
     UserCheckIcon,
     UserCrossIcon,
+    UserIcon,
 } from './index';
 
 import {render, fireEvent} from '@testing-library/react';
@@ -233,6 +234,12 @@ describe('Icon', () => {
 
     it('should render UserCrossIcon', () => {
         const {container} = render(<UserCrossIcon size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render UserIcon', () => {
+        const {container} = render(<UserIcon size="16" />);
 
         expect(container).toMatchSnapshot();
     });

@@ -95,8 +95,20 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
-		'id': '$cmds-card-thumbnail-height',
+		'id': '$cmds-card-thumbnail-height-small',
 		'value': '200',
+		category: categories.size,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-card-thumbnail-height-medium',
+		'value': '260',
+		category: categories.size,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-card-thumbnail-height-large',
+		'value': '312',
 		category: categories.size,
 		displayProperty: 'padding',
 	},

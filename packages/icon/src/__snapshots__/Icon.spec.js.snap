@@ -895,3 +895,24 @@ exports[`Icon should render UserCrossIcon 1`] = `
   </svg>
 </div>
 `;
+
+exports[`Icon should render UserIcon 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="none"
+    focusable="false"
+    viewBox="0 0 23 23"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M20 20v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 10a4 4 0 100-8 4 4 0 000 8z"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+    />
+  </svg>
+</div>
+`;

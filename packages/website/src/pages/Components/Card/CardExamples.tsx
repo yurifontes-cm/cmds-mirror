@@ -28,10 +28,9 @@ const controls = [
             {
                 name: 'Actions menu',
                 id: 'hasActions',
-            },
-            {
-                name: 'Favorite',
-                id: 'isFavoriteEnabled',
+                disableRule: (exampleState: any) => {
+                    return exampleState.layout === 'gallery';
+                },
             },
             {
                 name: 'Custom actions',
@@ -78,6 +77,62 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Thumbnail size',
+        id: 'thumbnailSize',
+        type: 'union',
+        values: [
+            {
+                name: 'Small (default)',
+                id: 'small',
+                disableRule: (exampleState: any) => {
+                    return exampleState.layout === 'full-width';
+                },
+            },
+            {
+                name: 'Medium',
+                id: 'medium',
+                disableRule: (exampleState: any) => {
+                    return exampleState.layout === 'full-width';
+                },
+            },
+            {
+                name: 'Large',
+                id: 'large',
+                disableRule: (exampleState: any) => {
+                    return exampleState.layout === 'full-width';
+                },
+            },
+        ],
+    },
+    {
+        name: 'Layout',
+        id: 'layout',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+                enableRule: (event: any, exampleState: any) => {
+                    return {hasActions: true};
+                },
+            },
+            {
+                name: 'Gallery',
+                id: 'gallery',
+                enableRule: (event: any, exampleState: any) => {
+                    return {hasActions: false};
+                },
+            },
+            {
+                name: 'Full width',
+                id: 'full-width',
+                enableRule: (event: any, exampleState: any) => {
+                    return {hasActions: true};
+                },
+            },
+        ],
+    },
 ];
 
 /**
@@ -96,10 +151,11 @@ const CardExamples = () => {
         isSelectable: true,
         hasActions: true,
         hasSubtitle: true,
-        isFavoriteEnabled: false,
         isLoading: false,
         hasCustomActions: false,
         isMenuPositionChanged: false,
+        thumbnailSize: 'small',
+        layout: 'default',
     });
 
     useEffect(() => {
@@ -147,21 +203,21 @@ const CardExamples = () => {
 
     const cardActions = [
         {
-            id: 'duplicate',
-            name: 'Duplicate',
+            id: 'copy',
+            name: 'Copy',
             onClick: () => {
-                console.log('you clicked duplicate:', '1');
+                console.log('you clicked copy:', '1');
             },
         },
         {
-            id: 'design-spam-test',
-            name: 'Run a design and spam test',
+            id: 'rename',
+            name: 'Rename',
             onClick: () => {
-                console.log('you clicked run a design and spam test:', '2');
+                console.log('you clicked rename:', '2');
             },
         },
         {
-            id: 'delete-campaign',
+            id: 'delete',
             name: 'Delete',
             onClick: () => {
                 console.log('you clicked delete:', '3');
@@ -170,8 +226,38 @@ const CardExamples = () => {
         },
     ];
 
+    const cardData = [
+        {
+            id: 'example-card-1',
+            title: 'Mirror, mirror on the wall, don’t say it ’cause I know I’m cute',
+            subtitle: '1 day ago',
+            thumbnailUrl: 'https://images.squarespace-cdn.com/content/v1/593070a42994cad2710a6439/1549373564272-VEUWNHK3ERM8XWVL3QIN/ke17ZwdGBToddI8pDm48kJB_XQ3Dc5SllUdWbukQo69Zw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpx6nEhjlnWL4Jp2yRUKnAHfAtKyAEGaEsOmaOT_zZoS2TtcLgPBsTCXYa-xKfKtauE/f.jpg',
+            href: 'https://en.wikipedia.org/wiki/Lizzo'
+        },
+        {
+            id: 'example-card-2',
+            title: 'Take me to the feeling, I’ll be your sinner in secret, when the lights go out',
+            subtitle: '3 days ago',
+            thumbnailUrl: 'https://www.hawtcelebs.com/wp-content/uploads/2018/03/carly-rae-jepsen-for-the-witness-tour-january-2018-2.jpg',
+            href: 'https://en.wikipedia.org/wiki/Carly_Rae_Jepsen'
+        },
+        {
+            id: 'example-card-3',
+            title: 'Girl we got a good thing, you know where this is heading, just a couple lovebirds',
+            subtitle: '2 months ago',
+            thumbnailUrl: 'https://i.iheart.com/v3/re/new_assets/5c9118c1f65d2316aa129ff4?ops=contain(740,0)',
+            href: 'https://en.wikipedia.org/wiki/Weezer'
+        },
+        {
+            id: 'example-card-4',
+            title: 'You’ve changed but it’s not enough, in doubt it’s insidious',
+            subtitle: '3 months ago',
+            thumbnailUrl: 'http://bandbent.files.wordpress.com/2013/06/main_01470001.jpg',
+            href: 'https://en.wikipedia.org/wiki/Marianas_Trench_(band)'
+        },
+    ];
+
     const [selectedCards, updateSelectedCards] = useState([] as any);
-    const [favoritedCards, updateFavoritedCards] = useState([] as any);
 
     const onSelectChange = (rowId: string) => {
         const isSelected = (selectedCards as any).includes(rowId);
@@ -183,15 +269,85 @@ const CardExamples = () => {
         }
     };
 
-    const onFavoriteChange = (rowId: string) => {
-        const isFavorited = (favoritedCards as any).includes(rowId);
-
-        if (isFavorited) {
-            updateFavoritedCards(favoritedCards.filter((id: string) => id !== rowId));
-        } else {
-            updateFavoritedCards([rowId, ...favoritedCards]);
-        }
+    const gridGap = {
+        default: '3rem',
+        gallery: '1.5rem',
+        'full-width': '1rem',
     };
+
+    const exampleGridGap = gridGap[exampleState.layout];
+
+    const customActions = {
+        default: (
+            <div style={{display: 'flex', justifyContent: 'flex-end', paddingRight: '0.5rem', width: '100%'}}>
+                <button style={{padding: '0.5rem 0.75rem', border: '1px solid #d2d7df', borderRadius: '3px', fontSize: '13px', lineHeight: '1', fontWeight: '700'}}>
+                    Copy
+                </button>
+            </div>
+        ),
+        gallery: (
+            <div style={{display: 'grid', gridGap: '0.5rem', gridTemplateColumns: 'max-content max-content'}}>
+                <button
+                    style={{
+                    border: '1px solid #e9ebef',
+                    borderRadius: '0.1875rem',
+                    color: '#434d5d',
+                    display: 'inline-block',
+                    lineHeight: '1',
+                    outline: '0',
+                    padding: '0.5rem 1rem',
+                    textDecoration: 'none',
+                }}>
+                    Select
+                </button>
+                <button
+                    style={{
+                    border: '1px solid transparent',
+                    borderRadius: '0.1875rem',
+                    color: '#434d5d',
+                    display: 'inline-block',
+                    lineHeight: '1',
+                    outline: '0',
+                    padding: '0.5rem 1rem',
+                    textDecoration: 'none',
+                }}>
+                    Preview
+                </button>
+            </div>
+        ),
+        'full-width': (
+            <div style={{display: 'flex', justifyContent: 'flex-end', paddingRight: '0.5rem', width: '100%'}}>
+                <button style={{padding: '0.5rem 0.75rem', border: '1px solid #d2d7df', borderRadius: '3px', fontSize: '13px', lineHeight: '1', fontWeight: '700'}}>
+                    Copy
+                </button>
+            </div>
+        ),
+    }
+
+    const showCustomActions = customActions[exampleState.layout];
+
+    const showCustomActionsCodeSample = {
+        default: `
+        <button onClick={() => {console.log('you clicked copy')}}>
+            Copy
+        </button>
+    `,
+        gallery: `
+        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+            <button onClick={() => {console.log('you clicked Select')}}>
+                Select
+            </button>
+            <button onClick={() => {console.log('you clicked Preview')}}>
+                Preview
+            </button>
+        </div>
+    `,
+        'full-width': `
+        <button onClick={() => {console.log('you clicked copy')}}>
+            Copy
+        </button>
+    `,
+    }
 
     return (
         <div>
@@ -200,41 +356,34 @@ const CardExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={{minHeight: '435px'}}>
-                                <Card
-                                    id="card-1"
-                                    title="Juice"
-                                    defaultMenuPosition={exampleState.isMenuPositionChanged ? "top-right" : undefined}
-                                    subtitle={exampleState.hasSubtitle ? `27 Feb 2020` : undefined}
-                                    href="https://cmds.campmon.com/"
-                                    label="Juice"
-                                    isLoading={exampleState.isLoading}
-                                    isFavoriteEnabled={exampleState.isFavoriteEnabled}
-                                    onFavorite={() => onFavoriteChange('card-1')}
-                                    isFavorited={favoritedCards.includes('card-1')}
-                                    thumbnailUrl={
-                                        exampleState.thumbnail === 'url' || exampleState.thumbnail === 'slot'
-                                            ? `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1`
-                                            : undefined
-                                    }
-                                    actions={exampleState.hasActions ? cardActions : undefined}
-                                    isSelectable={exampleState.isSelectable}
-                                    onSelect={() => onSelectChange('card-1')}
-                                    isSelected={
-                                        exampleState.isSelectable && selectedCards.includes('card-1') ? true : false
-                                    }
-                                    isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
-                                    customActionSlot={
-                                        exampleState.hasCustomActions ? (
-                                            <div>
-                                                <button style={{padding: '2px 8px', border: '1px solid #ddd'}}>
-                                                    Copy
-                                                </button>
-                                            </div>
-                                        ) : (
-                                            undefined
-                                        )
-                                    }
-                                />
+                                <div style={{display: 'grid', gridTemplateColumns: 'repeat(2, fit-content(332px))', gridGap: exampleGridGap}}>
+                                    {cardData.map((card) => (
+                                        <Card
+                                            layout={exampleState.layout}
+                                            thumbnailSize={exampleState.thumbnailSize}
+                                            id={card.id}
+                                            title={card.title}
+                                            defaultMenuPosition={exampleState.isMenuPositionChanged ? 'top-right' : undefined}
+                                            subtitle={exampleState.hasSubtitle ? `Last edited ${card.subtitle}` : undefined}
+                                            href={card.href}
+                                            label={card.title}
+                                            isLoading={exampleState.isLoading}
+                                            thumbnailUrl={
+                                                exampleState.thumbnail === 'url' || exampleState.thumbnail === 'slot'
+                                                    ? card.thumbnailUrl
+                                                    : undefined
+                                            }
+                                            actions={exampleState.hasActions ? cardActions : undefined}
+                                            isSelectable={exampleState.isSelectable}
+                                            onSelect={() => onSelectChange(card.id)}
+                                            isSelected={
+                                                exampleState.isSelectable && selectedCards.includes(card.id) ? true : false
+                                            }
+                                            isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
+                                            customActionSlot={exampleState.hasCustomActions ? showCustomActions : undefined}
+                                        />
+                                    ))}
+                                </div>
                             </div>
                         }
                     />
@@ -256,54 +405,88 @@ const CardExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`<Card
     id="example-card-1"
-    label="Juice" ${exampleState.hasSubtitle === true ? `
-    subtitle="27 Feb 2020"` : ''}
-    href="https://cmds.campmon.com/" ${exampleState.isSelectable === true ? `
-    isSelectable={true}` : ''} ${exampleState.isLoading === true ? `
-    isLoading={true}` : ''} ${exampleState.isFavoriteEnabled === true ? `
-    isFavoriteEnabled={true}` : ''} ${exampleState.thumbnail === 'slot'
-    ? `
+    label="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute" ${
+        exampleState.hasSubtitle === true
+            ? `
+    subtitle="Last edited 1 day ago"`
+            : ''
+    }
+    href="https://en.wikipedia.org/wiki/Lizzo" ${
+        exampleState.isSelectable === true
+            ? `
+    isSelectable={true}`
+            : ''
+    } ${
+                    exampleState.thumbnailSize !== 'small'
+                        ? `
+    thumbnailSize="${exampleState.thumbnailSize}"`
+                        : ''
+                }  ${
+                    exampleState.layout !== 'default'
+                        ? `
+    layout="${exampleState.layout}"`
+                        : ''
+                } ${
+                    exampleState.isLoading === true
+                        ? `
+    isLoading={true}`
+                        : ''
+                } ${
+                    exampleState.thumbnail === 'slot'
+                        ? `
     thumbnailSlot={
         <img
             src="lizzo.jpg"
-            alt="A Black woman wearing an animal print coat, holding the collar under her chin. She’s in front of a golden yellow backdrop"
+            alt="A studio photograph of a Black woman with purple and pink eye makeup, smiling"
             srcset="lizzo.jpg,
                     lizzo-2x.jpg 2x"
         />
-    }` : ''} ${exampleState.thumbnail === 'url' ? `
-    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1"` : ''} ${exampleState.hasCustomActions
-    ? `
-    customActionSlot={
-        <button onClick={() => {console.log('you clicked copy')}}>
-            Copy
-        </button>
-    }` : ''} ${exampleState.hasActions
-    ? `
+    }`
+                        : ''
+                } ${
+                    exampleState.thumbnail === 'url'
+                        ? `
+    thumbnailUrl="https://images.squarespace-cdn.com/content/v1/593070a42994cad2710a6439/1549373564272-VEUWNHK3ERM8XWVL3QIN/ke17ZwdGBToddI8pDm48kJB_XQ3Dc5SllUdWbukQo69Zw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpx6nEhjlnWL4Jp2yRUKnAHfAtKyAEGaEsOmaOT_zZoS2TtcLgPBsTCXYa-xKfKtauE/f.jpg"`
+                        : ''
+                } ${
+                    exampleState.hasCustomActions
+                        ? `
+    customActionSlot={` + showCustomActionsCodeSample[exampleState.layout] + `}`
+                        : ''
+                } ${
+                    exampleState.hasActions
+                        ? `
     actions={[
         {
-            id: 'duplicate',
-            name: 'Duplicate',
+            id: 'copy',
+            name: 'Copy',
             onClick: () => {
-                console.log('you clicked duplicate: ','1');
+                console.log('you clicked copy:', '1');
             },
         },
         {
-            id: 'design-spam-test',
-            name: 'Run a design and spam test',
+            id: 'rename',
+            name: 'Rename',
             onClick: () => {
-                console.log('you clicked run a design and spam test:', '2');
+                console.log('you clicked rename:', '2');
             },
         },
         {
-            id: 'delete-campaign',
+            id: 'delete',
             name: 'Delete',
             onClick: () => {
                 console.log('you clicked delete:', '3');
             },
             isDestructiveAction: true,
         },
-    ]}` : ''} ${exampleState.isMenuPositionChanged ? `
-    defaultMenuPosition="top-right"` : ''}
+    ]}`
+                        : ''
+                } ${
+                    exampleState.isMenuPositionChanged
+                        ? `
+    defaultMenuPosition="top-right"`
+                        : ''
+                }
 />`}
             />
         </div>

@@ -77,7 +77,7 @@ class ProgressContainer extends React.PureComponent<Props, State> {
     }
 }
 
-export const staticExamples = [
+const staticExamples = [
     {
         name: 'Default',
         component: () => (
@@ -169,3 +169,5 @@ export const staticExamples = [
         ),
     },
 ];
+
+export {staticExamples};

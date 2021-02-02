@@ -55,6 +55,24 @@ const controls = [
                     );
                 },
             },
+            {
+                name: 'Outline',
+                id: 'outline',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.isIconOnly === true
+                    );
+                },
+            },
+            {
+                name: 'Text',
+                id: 'text',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.isIconOnly === true
+                    );
+                },
+            },
         ],
     },
     {
@@ -184,7 +202,7 @@ const interactiveExample = ({controlState}) => {
                 btnText = 'Send a test campaign';
         }
 
-        return buttonText;
+        return btnText;
     };
 
     return (<Button

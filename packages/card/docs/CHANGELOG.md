@@ -1,3 +1,17 @@
+#### 5.8.3 (15 Jan 2021)
+* Fix: Full-width `layout` thumbnails to handle narrower aspect-ratios.
+
+#### 5.8.2 (14 Jan 2021)
+* Fix: Full-width `layout` image scaling.
+* Fix: Allow `titleContent` for `layout="gallery"`.
+
+#### 5.8.1 (14 Jan 2021)
+* Fix: `layout` gallery to be more flexible by changing the card width to a range of 100% to 332px, and removing the `max-width` from the thumbnail.
+
+#### 5.8.0 (14 Jan 2021)
+* Add: `layout` property to allow variants for card size.
+* Add: `thumbnailSize` property to allow variants for thumbnail size.
+
 #### 5.7.1 (27 Oct 2020)
 * Fix: Update highlight background color to use css-internal token.
 

@@ -250,6 +250,69 @@
 }
 
 /**
+ * Outline.
+ */
+
+.cmds-button.cmds-button--outline {
+    background-color: $cmds-button-envelope-outline-background-color;
+    border-color: $cmds-button-envelope-outline-border-color;
+    color: $cmds-button-envelope-outline-color;
+    font-weight: $cmds-g-font-weight-normal;
+    padding: rem($cmds-button-envelope-padding-ends) rem($cmds-button-envelope-padding-sides);
+
+    &:active {
+        transform: none;
+    }
+
+    &:hover {
+        border-color: $cmds-button-envelope-outline-border-color-hover;
+    }
+
+    &:focus {
+        border-color: $cmds-button-envelope-outline-border-color-focus;
+    }
+}
+
+.cmds-button.cmds-button--outline.cmds-button--small {
+    font-size: rem($cmds-g-font-size--base);
+    padding: rem($cmds-button-small-envelope-padding-ends) rem($cmds-button-small-envelope-padding-sides);
+}
+
+.cmds-button.cmds-button--outline:disabled,
+.cmds-button.cmds-button--outline.is-disabled {
+    background-color: $cmds-button-envelope-outline-background-color;
+    border-color: $cmds-button-envelope-outline-disabled-border-color;
+    box-shadow: none;
+    color: $cmds-button-envelope-outline-disabled-color;
+    text-shadow: none;
+}
+
+/**
+ * Text.
+ */
+
+.cmds-button.cmds-button--text {
+    color: $cmds-button-envelope-text-color;
+    font-weight: $cmds-g-font-weight-normal;
+    padding: rem($cmds-button-envelope-padding-ends) rem($cmds-button-envelope-padding-sides);
+
+    &:hover {
+        background-color: $cmds-button-envelope-text-background-color;
+        border-color: $cmds-button-envelope-text-border-color;
+    }
+
+    &:focus,
+    &:active {
+        background-color: $cmds-button-envelope-text-background-color-focus;
+    }
+}
+
+.cmds-button.cmds-button--text.cmds-button--small {
+    font-size: rem($cmds-g-font-size--base);
+    padding: rem($cmds-button-small-envelope-padding-ends) rem($cmds-button-small-envelope-padding-sides);
+}
+
+/**
  * If the icon is rendered wrap the button text node and the icon in this
  * inner `<span>` container so Flexbox can be used to easily vertically align
  * them both. Cannot put this on the base element due to Flexbox not working on

@@ -36,13 +36,15 @@ interface CardProps {
     isSelectableVisible?: boolean;
     isSelected?: boolean;
     label?: string;
+    layout?: 'default' | 'gallery' | 'full-width';
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     subtitle?: React.ReactNode | React.ReactNode[];
+    thumbnailSize?: 'small' | 'medium' | 'large';
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
     title: string;
-    titleContent?: React.ReactNode | React.ReactNode[];
+    titleContent?: React.ReactNode;
     titleIcon?: React.ReactNode | React.ReactNode[];
     qaOverride?: string;
 }
@@ -117,7 +119,7 @@ class Card extends PureComponent<CardProps> {
          */
         isActionsHidden: PropTypes.bool,
         /**
-         * Signals if the `customActionSlot` is visible at all times. By default, appears on hover only. Will be visible at all times if set to true.
+         * Signals if the `customActionSlot` is visible at all times. By default, appears on hover only. Will be visible at all times if set to true, or if only `customActionSlot` is supplied without `actions`.
          */
         isCustomActionsAlwaysVisible: PropTypes.bool,
         /**
@@ -166,6 +168,10 @@ class Card extends PureComponent<CardProps> {
          */
         label: PropTypes.string,
         /**
+         * Specifies the layout of the component.
+         */
+        layout: PropTypes.oneOf(['default', 'gallery', 'full-width']),
+        /**
          * Function to pass to the component for `isFavoriteEnabled`, which should also be true.
          */
         onFavorite: PropTypes.func,
@@ -181,6 +187,13 @@ class Card extends PureComponent<CardProps> {
          */
         subtitle: PropTypes.node,
         /**
+         * Specifies the size of the thumbnail image.
+         *
+         * Requirements:
+         * - `layout="default"` or `layout="gallery"`
+         */
+        thumbnailSize: PropTypes.oneOf(['small', 'medium', 'large']),
+        /**
          * A thumbnail image or substitute message for the component, e.g. as an `img` tag with `srcset` support, a component importing an SVG, or a message in a `p`. Will override `thumbnailUrl`.
          */
         thumbnailSlot: PropTypes.node,
@@ -195,7 +208,7 @@ class Card extends PureComponent<CardProps> {
         /**
          * Title content allows us to pass elements into the title rendering. Allows (`wbr`, `em`, `span`, `strong`).
          */
-        titleContent: PropTypes.string,
+        titleContent: PropTypes.node,
         /**
          * An icon that appears inline before the component’s title.
          */
@@ -226,9 +239,11 @@ class Card extends PureComponent<CardProps> {
             isCustomActionsAlwaysVisible,
             isHighlighted,
             label,
+            layout = 'default',
             onFavorite,
             onSelect,
             subtitle,
+            thumbnailSize = 'small',
             thumbnailSlot,
             thumbnailUrl,
             title,
@@ -243,6 +258,8 @@ class Card extends PureComponent<CardProps> {
 
         const classList = classNames({
             'cmds-card': true,
+            [`cmds-card--layout-${layout}`]: layout,
+            [`cmds-card--thumbnail-size-${thumbnailSize}`]: thumbnailSize,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
@@ -253,6 +270,41 @@ class Card extends PureComponent<CardProps> {
             'is-selectable--hidden': isSelectableVisible === false,
             'is-selected': isSelected,
         });
+
+        const showLinkedTitle = () => (
+            <a
+                className={classNames({
+                    'cmds-card__title-link': true,
+                    'cmds-g-line-clamp': thumbnailSize !== 'large',
+                    'cmds-g-single-line-clamp': thumbnailSize === 'large',
+                })}
+                href={href}
+                title={`${title}`}
+            >
+                {titleIcon && (
+                    <div className="cmds-card__title-icon">
+                        <div className="cmds-card__title-icon-inner">{titleIcon}</div>
+                    </div>
+                )}
+                <span className="cmds-card__title-display">{titleContent || title}</span>
+            </a>
+        );
+
+        const showTextTitle = () => (
+            <span
+                className={classNames({
+                    'cmds-g-line-clamp': thumbnailSize !== 'large',
+                    'cmds-g-single-line-clamp': thumbnailSize === 'large',
+                })}
+            >
+                {titleIcon && (
+                    <div className="cmds-card__title-icon">
+                        <div className="cmds-card__title-icon-inner">{titleIcon}</div>
+                    </div>
+                )}
+                <span className="cmds-card__title-display">{titleContent || title}</span>
+            </span>
+        );
 
         return (
             <div className={classList}>
@@ -298,14 +350,7 @@ class Card extends PureComponent<CardProps> {
                         </div>
                     )}
                     <h2 className="cmds-card__title cmds-g-break-word">
-                        <a className="cmds-card__title-link cmds-g-line-clamp" href={href} title={`${title}`}>
-                            {titleIcon && (
-                                <div className="cmds-card__title-icon">
-                                    <div className="cmds-card__title-icon-inner">{titleIcon}</div>
-                                </div>
-                            )}
-                            <span className="cmds-card__title-display">{titleContent || title}</span>
-                        </a>
+                        {(layout === 'gallery') ? showTextTitle() : showLinkedTitle()}
                     </h2>
                     {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
                     {children && <div className="cmds-card__supporting-text">{children}</div>}

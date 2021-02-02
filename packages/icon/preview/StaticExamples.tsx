@@ -34,6 +34,7 @@ import {
     OverflowIcon,
     ListIcon,
     ThumbnailIcon,
+    UserIcon,
 } from '../src';
 
 import {componentIconExamples} from './ComponentIconExamples';
@@ -979,8 +980,51 @@ export const staticExamples = [
             </div>
         ),
     },
+    {
+        name: 'User icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <UserIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <UserIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <UserIcon size="20" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <UserIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <UserIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <UserIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+
+    },
     ...componentIconExamples,
     ...campaignActionsIconExamples,
 ];
-
-export {examples};

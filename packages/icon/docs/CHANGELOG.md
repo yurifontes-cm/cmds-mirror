@@ -1,3 +1,6 @@
+#### 9.3.0 (01 Jan 2021)
+-   Add: New icon, `UserIcon`;
+
 #### 9.2.0 (10 Nov 2020)
 
 -   Fix: remove SVG element inside SVG element
