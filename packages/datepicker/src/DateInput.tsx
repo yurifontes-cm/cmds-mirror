@@ -164,7 +164,7 @@ export const DateInput = ({
         }
     };
 
-    const onInputKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
         const {key} = event;
 
         // close the calendar with esc
@@ -225,6 +225,7 @@ setInputVal('');
                 value={inputVal}
                 onBlur={handleBlur as any}
                 maxLength={10}
+                onKeyDown={onKeyDown}
                 onChange={handleChange}
                 errorMessage={errorMessage}
                 isInvalid={isError}
