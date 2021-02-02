@@ -34,7 +34,7 @@ const CardDocument = ({routeProps}: any) => {
                 exampleSlot={<CardExamples />}
                 interactionSlot={
                     <InteractionPanel>
-                        <h1 className="cmds-docs-heading-size-large">Card Interactions</h1>
+                        <h1 className="cmds-docs-heading-size-large">Card interactions</h1>
                         <p className="cmds-docs-styled-links">
                             Interactions follow the{' '}
                             <a href="https://www.w3.org/WAI/WCAG21/Understanding/content-on-hover-or-focus.html">
