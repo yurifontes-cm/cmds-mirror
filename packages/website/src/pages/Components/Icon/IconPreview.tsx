@@ -17,7 +17,7 @@ import {
     EditIcon,
     ExternalLinkIcon,
     HideIcon,
-    // HorizontalArrowIcon,
+    HorizontalArrowIcon,
     InfoIcon,
     ListIcon,
     OpenDropdownIcon,
@@ -49,9 +49,13 @@ const IconPreview = () => {
                 <ArrowDownIcon size={SIZE} />
                 <p>ArrowDown</p>
             </div>
-            <div className="cmds-docs-icon-preview__icon">
+            {/* <div className="cmds-docs-icon-preview__icon">
                 <BackIcon size={SIZE} />
                 <p>Back</p>
+            </div> */}
+            <div className="cmds-docs-icon-preview__icon">
+                <HorizontalArrowIcon size={SIZE} />
+                <p>HorizontalArrowIcon</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
                 <CalendarIcon size={SIZE} />

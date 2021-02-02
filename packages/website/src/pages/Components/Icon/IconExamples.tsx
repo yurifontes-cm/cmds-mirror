@@ -15,6 +15,7 @@ import {
     DeleteIcon,
     DownloadIcon,
     EditIcon,
+    HorizontalArrowIcon,
     ExternalLinkIcon,
     HideIcon,
     InfoIcon,
@@ -49,9 +50,13 @@ const controls = [
         id: 'icon',
         type: 'select',
         values: [
+            // {
+            //     name: 'BackIcon',
+            //     id: 'BackIcon',
+            // },
             {
-                name: 'BackIcon',
-                id: 'BackIcon',
+                name: 'HorizontalArrowIcon',
+                id: 'HorizontalArrowIcon',
             },
             {
                 name: 'CalendarIcon',
@@ -269,7 +274,8 @@ const IconExamples = () => {
     }, [exampleState]);
 
     const IconByType: {[key: string]: any} = {
-        BackIcon,
+        // BackIcon,
+        HorizontalArrowIcon,
         CloseDropdownIcon,
         OpenDropdownIcon,
         CalendarIcon,
