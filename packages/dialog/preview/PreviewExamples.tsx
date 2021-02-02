@@ -320,6 +320,7 @@ console.log(exampleState.isContentScrollable, 'exampleState.isContentScrollable'
                                           onClick: () => {
                                               setDialogActive(false);
                                           },
+                                          type: 'submit',
                                       },
                                       {
                                           appearance: 'link',
@@ -339,7 +340,9 @@ console.log(exampleState.isContentScrollable, 'exampleState.isContentScrollable'
                                             <Button
                                                 onClick={() => {
                                                     setDialogActive(false);
-                                                }}>
+                                                }}
+                                                type="submit"
+                                            >
                                                 {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
                                             </Button>
                                             <Button
