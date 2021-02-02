@@ -121,7 +121,7 @@ const OverflowMenuItem = ({
                 role="menuitem"
                 tabIndex={-1}
                 disabled={isDisabled && !href}
-                aria-disabled={isDisabled && href && true}>
+                aria-disabled={isDisabled && href ? true : undefined}>
                 {iconSlot && <span className="cmds-overflow-menu__item-icon">{iconSlot}</span>}
                 <span className="cmds-overflow-menu__item-text">{children}</span>
             </Tag>
