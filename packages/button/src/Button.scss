@@ -258,6 +258,7 @@
     border-color: $cmds-button-envelope-outline-border-color;
     color: $cmds-button-envelope-outline-color;
     font-weight: $cmds-g-font-weight-normal;
+    line-height: 1.5;
     padding: rem($cmds-button-envelope-padding-ends) rem($cmds-button-envelope-padding-sides);
 
     &:active {
@@ -294,6 +295,7 @@
 .cmds-button.cmds-button--text {
     color: $cmds-button-envelope-text-color;
     font-weight: $cmds-g-font-weight-normal;
+    line-height: 1.5;
     padding: rem($cmds-button-envelope-padding-ends) rem($cmds-button-envelope-padding-sides);
 
     &:hover {
@@ -310,6 +312,19 @@
 .cmds-button.cmds-button--text.cmds-button--small {
     font-size: rem($cmds-g-font-size--base);
     padding: rem($cmds-button-small-envelope-padding-ends) rem($cmds-button-small-envelope-padding-sides);
+}
+
+.cmds-button.cmds-button--text:disabled,
+.cmds-button.cmds-button--text.is-disabled {
+    background-color: $cmds-button-envelope-text-disabled-background-color;
+    border-color: $cmds-button-envelope-text-disabled-border-color;
+    box-shadow: none;
+    color: $cmds-button-envelope-text-disabled-color;
+    text-shadow: none;
+}
+
+.cmds-button.cmds-button--text .cmds-button__text-wrapper {
+    align-items: center;
 }
 
 /**

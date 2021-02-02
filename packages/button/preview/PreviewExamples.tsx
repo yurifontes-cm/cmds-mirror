@@ -1,6 +1,6 @@
 import React, {useRef, useState} from 'react';
 import {Button} from '../src/Button';
-import {AddIcon, CloseCircleIcon, BackIcon, HorizontalArrowIcon, ThumbnailIcon, ListIcon} from '@cmds/icon';
+import {AddIcon, CloseCircleIcon, BackIcon, HorizontalArrowIcon, ThumbnailIcon, ListIcon, TagIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
 const controls = [
@@ -60,7 +60,8 @@ const controls = [
                 id: 'outline',
                 disableRule: (exampleState: any) => {
                     return (
-                        exampleState.isIconOnly === true
+                        exampleState.isIconOnly === true ||
+                        exampleState.hasIcon === true
                     );
                 },
             },
@@ -71,6 +72,9 @@ const controls = [
                     return (
                         exampleState.isIconOnly === true
                     );
+                },
+                enableRule: (event: any, exampleState: any) => {
+                    return {size: 'small'};
                 },
             },
         ],
@@ -97,7 +101,10 @@ const controls = [
                 id: 'large',
                 default: true,
                 disableRule: (exampleState: any) => {
-                    return exampleState.isIconOnly === true;
+                    return (
+                        exampleState.isIconOnly === true ||
+                        exampleState.appearance === 'text'
+                    );
                 },
             },
             {
@@ -107,6 +114,7 @@ const controls = [
                     return (
                         exampleState.appearance === 'link' ||
                         exampleState.appearance === 'link-secondary' ||
+                        exampleState.appearance === 'text' ||
                         exampleState.isIconOnly === true ||
                         exampleState.hasIcon === true
                     );
@@ -140,7 +148,7 @@ const controls = [
                 disableRule: (exampleState: any) => {
                     return (
                         exampleState.isIconOnly === true ||
-                        exampleState.size === 'small' ||
+                        exampleState.size === 'small' && !['text', 'outline'].includes(exampleState.appearance) ||
                         exampleState.appearance === 'link' ||
                         exampleState.appearance === 'link-secondary'
                     );
@@ -152,9 +160,10 @@ const controls = [
                 disableRule: (exampleState: any) => {
                     return (
                         exampleState.isIconOnly === true ||
-                        exampleState.size !== 'large' ||
+                        (exampleState.size !== 'large' && exampleState.appearance !== 'text') ||
                         exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
+                        exampleState.appearance === 'link-secondary' ||
+                        exampleState.appearance === 'outline'
                     );
                 },
             },
@@ -212,7 +221,7 @@ const interactiveExample = ({controlState}) => {
                 disabled: controlState.disabled,
                 isLoading: controlState.isLoading,
                 isIconOnly: controlState.isIconOnly,
-                iconSlotLeft: controlState.appearance === 'text' && controlState.hasIcon ? <BackIcon size="base" /> : undefined,
+                iconSlotLeft: controlState.appearance === 'text' && controlState.hasIcon ? <TagIcon size="small" /> : undefined,
             }}
         id="wat">
             {controlState.isIconOnly && <CloseCircleIcon size="32" />}
