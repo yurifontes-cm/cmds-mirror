@@ -1,3 +1,6 @@
+#### 6.1.0 (2 Feb 2021)
+* Add: hide legacy typographic values from documentation.
+
 #### 6.0.0 (28 Jan 2021)
 * Remove: `index.css` from the css-internal package.
 
