@@ -48,3 +48,15 @@
     line-height: 1.5; // [2]
     white-space: nowrap;
 }
+
+/**
+ * Disabled
+ */
+
+.cmds-overflow-menu__item-inner:disabled,
+.cmds-overflow-menu__item-inner[aria-disabled='true'] {
+    color: $cmds-overflow-menu-item-text-color-disabled;
+    cursor: not-allowed;
+    pointer-events: none;
+    text-shadow: $cmds-overflow-menu-item-text-shadow;
+}

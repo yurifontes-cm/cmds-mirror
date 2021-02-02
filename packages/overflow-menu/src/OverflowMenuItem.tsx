@@ -25,6 +25,10 @@ export interface OverflowMenuItemProps {
      */
     iconSlot?: React.ReactNode;
     /**
+     * Signals if the menu item is disabled.
+     */
+    isDisabled?: boolean;
+    /**
      * Signals if the link (`href`) should open in a new tab/window.
      */
     isLinkNewWindow?: boolean;
@@ -58,12 +62,12 @@ const OverflowMenuItem = ({
     hasDivider,
     parentId,
     id,
+    isDisabled,
     isLinkNewWindow,
     isDestructiveAction,
     iconSlot,
 }: OverflowMenuItemProps) => {
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-
         onClick(event);
         onClose();
     };
@@ -82,39 +86,48 @@ const OverflowMenuItem = ({
         'is-destructive': isDestructiveAction,
     });
 
-    const isValidLink = href && href !== '#';
+    const classListTag = classNames({
+        'cmds-overflow-menu__item-inner': true,
+        'js-overflow-menu-item': true,
+        [`qa-${parentId}-item-${id}`]: true,
+        'is-disabled': isDisabled,
+    });
 
-        return (
-            <li className={classList} role="none">
-                    <Tag
-                        className={`cmds-overflow-menu__item-inner js-overflow-menu-item qa-${parentId}-item-${id}`}
-                        href={isValidLink ? href : undefined}
-                        target={(isValidLink && isLinkNewWindow) ? '_blank' : '_self'}
-                        onClick={handleClick}
-                        onKeyDown={(event: React.KeyboardEvent) => {
-                            if (event.key !== 'Enter') {
-                                return
-                            }
-                             if (href) {
-                                (event.currentTarget as HTMLElement).click();
-                                return;
-                            }
-                            if (!href) {
-                                handleEnter(event);
-                            }
-                        }}
-                        onKeyUp={(event: React.KeyboardEvent) => {
-                            // stops spacebar from auto triggering in firefox
-                            event.preventDefault();
-                        }}
-                        role="menuitem"
-                        tabIndex={-1}>
-                        {iconSlot && <span className="cmds-overflow-menu__item-icon">{iconSlot}</span>}
-                        <span className="cmds-overflow-menu__item-text">{children}</span>
-                    </Tag>
-                {hasDivider && <Divider />}
-            </li>
-        );
-}
+    const isValidLink = href && href !== '#' && !isDisabled;
+
+    return (
+        <li className={classList} role="none">
+            <Tag
+                className={classListTag}
+                href={isValidLink ? href : undefined}
+                target={isValidLink && isLinkNewWindow ? '_blank' : '_self'}
+                onClick={handleClick}
+                onKeyDown={(event: React.KeyboardEvent) => {
+                    if (event.key !== 'Enter') {
+                        return;
+                    }
+                    if (href) {
+                        (event.currentTarget as HTMLElement).click();
+                        return;
+                    }
+                    if (!href) {
+                        handleEnter(event);
+                    }
+                }}
+                onKeyUp={(event: React.KeyboardEvent) => {
+                    // stops spacebar from auto triggering in firefox
+                    event.preventDefault();
+                }}
+                role="menuitem"
+                tabIndex={-1}
+                disabled={isDisabled && !href}
+                aria-disabled={isDisabled && href && true}>
+                {iconSlot && <span className="cmds-overflow-menu__item-icon">{iconSlot}</span>}
+                <span className="cmds-overflow-menu__item-text">{children}</span>
+            </Tag>
+            {hasDivider && <Divider />}
+        </li>
+    );
+};
 
 export {OverflowMenuItem};
