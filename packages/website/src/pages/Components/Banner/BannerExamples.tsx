@@ -92,8 +92,7 @@ const appearanceContent: {[key: string]: any} = {
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -204,10 +203,19 @@ const BannerExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Banner${exampleState.hasIcon === false ? `
-    hasIcon={${exampleState.hasIcon}}` : ''}
-    type="${exampleState.type}"${exampleState.isDismissible ? `
-    onClose={() => closeMe()} //write your own function` : ''}
+                overrideOutput={`<Banner
+    id="wat"${
+        exampleState.hasIcon === false
+            ? `
+    hasIcon={${exampleState.hasIcon}}`
+            : ''
+    }
+    type="${exampleState.type}"${
+                    exampleState.isDismissible
+                        ? `
+    onClose={() => closeMe()} //write your own function`
+                        : ''
+                }
     appearance="${exampleState.appearance}" 
     heading="${bannerContent.heading}">
     ${bannerContent.children}
