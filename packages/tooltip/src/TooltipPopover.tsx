@@ -60,9 +60,9 @@ interface Props {
     offsetArrow?: number;
     /**
      * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
-     * pixels.
+     * pixels. `auto` will allow the tooltip popover to grow to the width required for a single line of text.
      */
-    width?: number;
+    width?: number | 'auto';
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -103,11 +103,13 @@ class TooltipPopover extends PureComponent<Props> {
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        const tooltipPopoverStyle = width
+        const tooltipPopoverStyle = (width !== 'auto')
             ? {
-                  width: this.convertPxToRem(width),
+                width: this.convertPxToRem(width as number),
               }
-            : {};
+            : {
+                width: 'auto',
+            };
 
         const tooltipPopoverArrowOffset = gettooltipPopoverArrowOffset({offsetArrow, arrowPosition});
 
