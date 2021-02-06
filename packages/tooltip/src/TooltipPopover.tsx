@@ -97,6 +97,7 @@ class TooltipPopover extends PureComponent<Props> {
 
         const classList = classNames({
             'cmds-tooltip-popover': true,
+            'cmds-tooltip-popover--nowrap': width === 'auto',
             [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
             [`cmds-tooltip-popover--${type}`]: type,
             [`qa-tooltip-popover-${id}`]: id && !qaOverride,

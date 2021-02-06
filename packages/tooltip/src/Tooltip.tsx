@@ -123,7 +123,7 @@ interface Props {
     position: Position;
     /**
      * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
-     * pixels.
+     * pixels. `auto` will allow the tooltip bubble to grow to the width required for a single line of text.
      */
     width?: number | 'auto';
     /**

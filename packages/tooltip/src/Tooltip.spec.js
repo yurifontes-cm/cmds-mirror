@@ -411,6 +411,17 @@ describe('Tooltip Popover', () => {
         expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: 7.50rem`);
     });
 
+    it('should output automatic width', () => {
+        const {container} = render(
+            <TooltipPopover id="test-tooltip" width="auto">
+                <span>Tooltip text</span>
+            </TooltipPopover>
+        );
+
+        expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: auto`);
+        expect(container.querySelector('.cmds-tooltip-popover.cmds-tooltip-popover--nowrap')).toBeTruthy();
+    });
+
     it('should output correct arrow position (top left)', () => {
         const {container} = render(
             <TooltipPopover id="test-tooltip" arrowPosition="top-left">
