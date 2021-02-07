@@ -4,7 +4,7 @@ import {Tabs, Tab} from '@cmds/tabs';
 const TabsPreview = () => (
     <React.Fragment>
         <Tabs id="tabs-preview" appearance="dark" label="Apps">
-            <Tab id="campaigns" title="Journeys">
+            <Tab id="journeys" title="Journeys">
                 Journeys
             </Tab>
             <Tab id="lists" title="Lists">
