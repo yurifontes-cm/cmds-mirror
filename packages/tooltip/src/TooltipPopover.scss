@@ -38,6 +38,14 @@
 }
 
 /**
+ * No-wrap for automatic width.
+ */
+
+.cmds-tooltip-popover.cmds-tooltip-popover--nowrap {
+    white-space: nowrap;
+}
+
+/**
  * Arrow for tooltip.
  */
 

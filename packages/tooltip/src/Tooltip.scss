@@ -76,6 +76,14 @@
 }
 
 /**
+ * No-wrap for automatic width.
+ */
+
+.cmds-tooltip.cmds-tooltip--nowrap .cmds-tooltip__box {
+    white-space: nowrap;
+}
+
+/**
  * An area that covers up the part of the tooltip arrow that should not be visible.
  */
 

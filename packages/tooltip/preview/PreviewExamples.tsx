@@ -26,6 +26,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             callback={onClose}
                         >
                             <TooltipPopover
+                                width={exampleState.width}
                                 id="example-tooltip-click-outside"
                                 arrowPosition="top-center"
                                 type={exampleState.type}
@@ -49,6 +50,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         <React.Fragment>
                             {exampleState.trigger === 'inline' && `If you want to `}
                             <Tooltip
+                                width={exampleState.width}
                                 id="example-tooltip"
                                 tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>add a tooltip</strong> : <InfoIcon size="16" />}
                                 tooltipSlot={
@@ -68,6 +70,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     ) : (
                         <React.Fragment>
                             <Tooltip
+                                width={exampleState.width}
                                 type="infotip"
                                 id="example-tooltip"
                                 tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>Coffee cup list</strong> : <InfoIcon size="16" />}
@@ -185,6 +188,29 @@ const controls = [
         ],
     },
     {
+        name: 'Tooltip width',
+        id: 'width',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (268px)',
+                id: '268',
+            },
+            {
+                name: '150px',
+                id: '150',
+            },
+            {
+                name: '300px',
+                id: '300',
+            },
+            {
+                name: 'Auto',
+                id: 'auto',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -212,6 +238,7 @@ const controlSetup = {
     defaultState: {
         position: 'bottom-right',
         trigger: 'inline',
+        width: 'default',
         type: 'tooltip',
     },
 }
