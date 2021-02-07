@@ -87,6 +87,29 @@ const controls = [
         ],
     },
     {
+        name: 'Tooltip width',
+        id: 'width',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (268px)',
+                id: '268',
+            },
+            {
+                name: '150px',
+                id: '150',
+            },
+            {
+                name: '300px',
+                id: '300',
+            },
+            {
+                name: 'Auto',
+                id: 'auto',
+            },
+        ],
+    },
+    {
         name: 'Tooltip trigger',
         id: 'trigger',
         type: 'union',
@@ -145,6 +168,7 @@ const TooltipExamples = () => {
         position: 'bottom-right',
         trigger: 'inline',
         type: 'tooltip',
+        width: '268',
     });
 
     const [isPopoverActive, setPopoverActive] = useState(true);
@@ -186,7 +210,6 @@ const TooltipExamples = () => {
     useEffect(() => {
         setQueryFromState({
             state: exampleState,
-            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
         });
         // any time exampleState changes, change the url
     }, [exampleState]);
@@ -207,7 +230,9 @@ const TooltipExamples = () => {
                             <TooltipPopover
                                 id="example-tooltip-click-outside"
                                 arrowPosition="top-center"
-                                type={exampleState.type}>
+                                type={exampleState.type}
+                                width={exampleState.width}
+                            >
                                 Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside.
                                 Write your own CSS to position the tooltip.
                             </TooltipPopover>
@@ -233,6 +258,7 @@ const TooltipExamples = () => {
                                             {exampleState.trigger === 'inline' && `If you want to `}
                                             <Tooltip
                                                 id="example-tooltip"
+                                                width={exampleState.width}
                                                 tooltipTriggerSlot={
                                                     exampleState.trigger === 'inline' ? (
                                                         <strong>add a tooltip</strong>
@@ -260,6 +286,7 @@ const TooltipExamples = () => {
                                         <React.Fragment>
                                             <Tooltip
                                                 type="infotip"
+                                                width={exampleState.width}
                                                 id="example-tooltip"
                                                 tooltipTriggerSlot={
                                                     exampleState.trigger === 'inline' ? (
@@ -303,14 +330,6 @@ const TooltipExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                //             alwaysRenderProps={`\n\t${
-                //                 !exampleState.isTooltipOnly && exampleState.trigger === 'inline'
-                //                     ? `tooltipTriggerSlot={<strong>${exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'}</strong>}`
-                //                     : ''
-                //             }${
-                //                 !exampleState.isTooltipOnly && exampleState.trigger === 'icon' ? `tooltipTriggerSlot={<InfoIcon size="16" />}` : ''
-                //             }
-                // tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}`}
                 overrideOutput={`${
                     exampleState.isTooltipOnly
                         ? `// Use ReactClickOutside if you would like the tooltip popover to be dismissed when clicked outside
@@ -336,7 +355,9 @@ const tooltipPopoverClickOutside = () => {
                             ? `
                         type="infotip"`
                             : ''
-                    }
+                    } ${(exampleState.width !== '268' && exampleState.width !== 'auto') ? `
+                        width={${exampleState.width}}` : ''} ${exampleState.width === 'auto' ? `
+                        width="auto"` : ''}
                         id="example-tooltip-click-outside"
                         arrowPosition="top-center" // top-center is default; note that the value is based on the arrow position
                     >
@@ -347,8 +368,8 @@ const tooltipPopoverClickOutside = () => {
         </div>
     );
 }`
-                        : `<Tooltip 
-    id="imalittletooltip" ${
+                        : `<Tooltip
+    id="example-tooltip" ${
         exampleState.position !== 'bottom-center'
             ? `
     position="${exampleState.position}"`
@@ -358,7 +379,9 @@ const tooltipPopoverClickOutside = () => {
                                   ? `
     type="infotip"`
                                   : ''
-                          } ${
+                          } ${(exampleState.width !== '268' && exampleState.width !== 'auto') ? `
+    width={${exampleState.width}}` : ''} ${exampleState.width === 'auto' ? `
+    width="auto"` : ''} ${
                               exampleState.trigger === 'inline'
                                   ? `
     tooltipTriggerSlot={<strong>${exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'}</strong>}`
