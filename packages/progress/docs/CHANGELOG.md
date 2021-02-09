@@ -1,4 +1,4 @@
-#### 4.4.1 (08 Jan 2021)
+#### 5.0.0 (09 Feb 2021)
 
 -   Fix: Remove `children` from Preview.
 -   Fix: Remove `children` from Typescript interface.
