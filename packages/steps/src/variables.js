@@ -54,7 +54,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-steps-title-spacing-below',
-		'value': '$cmds-g-space-medium',
+		'value': '$cmds-g-space-small',
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},
@@ -66,7 +66,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-steps-content-spacing-below',
-		'value': '$cmds-g-space-x-large',
+		'value': '$cmds-g-space-large',
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},

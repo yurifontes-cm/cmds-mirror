@@ -1,3 +1,7 @@
+#### 1.6.0 (9 Feb 2021)
+* Change: Update spacing between title and content and between Steps.
+* Change: Update visual indicator colour and style.
+
 #### 1.5.0 (29 Jan 2021)
 * Change: Add width of 100% to inside of component to allow it to span the width of the parent element.
 
