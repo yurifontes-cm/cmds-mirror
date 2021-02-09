@@ -1,3 +1,6 @@
+#### 7.0.0 (9 Feb 2021)
+- Change: hover colour on all items to `$cmds-g-color-bg-light`.
+
 #### 6.1.0 (20 Oct 2020)
 
 -   Add: `isDisabled` to disable individual menu item.
