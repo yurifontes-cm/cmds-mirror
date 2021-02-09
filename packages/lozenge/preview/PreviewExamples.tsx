@@ -28,6 +28,10 @@ const controls = [
                 name: 'Uppercase (default)',
                 id: 'isUppercase',
             },
+            {
+                name: 'Custom theme',
+                id: 'customTheme',
+            },
         ],
     },
 ];
@@ -37,6 +41,7 @@ const controlSetup = {
     defaultState: {
         appearance: 'light',
         isUppercase: true,
+        custombg: false,
     },
 }
 
@@ -58,9 +63,15 @@ const InteractiveExample = ({controlState: exampleState}) => {
     };
 
 
+   const theme = exampleState.customTheme ? {
+       backgroundColor: 'peachpuff',
+       color: '#444',
+   } : undefined;
+
     return (<Lozenge
         {...{
                 isUppercase: exampleState.isUppercase,
+                theme,
                 ...exampleState,
             }}>
             {lozengeText(exampleState.appearance)}
@@ -74,7 +85,7 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
     },
-    ...staticExamples
+    ...staticExamples,
 ];
 
 export {examples};
