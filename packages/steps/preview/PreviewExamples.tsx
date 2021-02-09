@@ -12,16 +12,22 @@ const InteractiveExample = ({controlState: exampleState}) => {
             step1: 'completed',
             step2: 'completed',
             step3: 'completed',
+            step4: 'completed',
+            step5: 'completed',
         },
         progress: {
             step1: 'completed',
             step2: 'active',
             step3: 'inactive',
+            step4: 'inactive',
+            step5: 'inactive',
         },
         inactive: {
             step1: 'inactive',
             step2: 'inactive',
             step3: 'inactive',
+            step4: 'inactive',
+            step5: 'inactive',
         },
     };
 
@@ -60,8 +66,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 </div>
             </Steps>
             <Steps step={3} status={statusSetup.step3} title="Confirmation" />
-            <Steps step={4} status="inactive" title="The end" />
-            <Steps step={5} status="inactive" title="Not ready!">
+            <Steps step={4} status={statusSetup.step4} title="The end" />
+            <Steps step={5} status={statusSetup.step5} title="Not ready!">
                 this is gonna be, gonna be
             </Steps>
         </div>
