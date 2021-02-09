@@ -1,3 +1,6 @@
+#### 5.2.0 (14 Jan 2021)
+* Change: Update timing of delay and animation for infotip to be faster.
+
 #### 5.1.1 (13 Oct 2020)
 * Fix: Make `infotip` type available to `TooltipPopover`.
 * Fix: Make `offset` and `offsetArrow` available to positions `top-center` and `bottom-center`.

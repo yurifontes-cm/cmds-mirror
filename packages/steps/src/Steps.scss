@@ -23,6 +23,10 @@
     color: $cmds-steps-inactive-color;
 }
 
+.cmds-steps--inactive .cmds-steps__title {
+    color: $cmds-steps-title-inactive-color;
+}
+
 .cmds-steps__step {
     color: $cmds-steps-step-color;
     flex-shrink: 0; // [1]
@@ -30,16 +34,13 @@
 
 .cmds-steps__inner {
     margin-left: rem($cmds-steps-inner-left-spacing);
+    width: 100%;
 }
 
 .cmds-steps__title {
     font-size: rem($cmds-steps-title-font-size);
     font-weight: $cmds-steps-title-font-weight;
     margin-bottom: rem($cmds-steps-title-spacing-below);
-}
-
-.cmds-steps__title.cmds-steps--inactive {
-    color: $cmds-steps-title-inactive-color;
 }
 
 .cmds-steps__content {

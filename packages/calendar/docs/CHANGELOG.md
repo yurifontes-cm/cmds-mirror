@@ -1,3 +1,6 @@
+#### 0.5.0 (18 Jan 2021)
+* Add: Calendar ability to navigate to a new month if provided a new date externally.
+
 #### 0.4.10 (3 Nov 2020)
 * Fix: Focus selected states for multi/single Calendar.
 

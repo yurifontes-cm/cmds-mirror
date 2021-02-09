@@ -1,3 +1,9 @@
+#### 13.3.0 (1 Feb 2021)
+* Add: New appearances, `outline` and `text`.
+
+#### 13.2.0 (30 Jan 2021)
+- Add: `autoFocus` support for `Button`.
+
 #### 13.1.0 (20 Oct 2020)
 - Add: `form` attribute to allow button to be attached to a form it is not within.
 

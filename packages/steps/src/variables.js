@@ -60,7 +60,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-steps-title-inactive-color',
-		'value': '$cmds-g-color-grey-700',
+		'value': '$cmds-g-color-grey',
 		category: categories.color,
 		displayProperty: 'background',
 	},

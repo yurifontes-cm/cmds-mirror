@@ -1,5 +1,5 @@
 import React, {Component, useState} from 'react';
-import {Tooltip} from '../src/tooltip';
+import {Tooltip} from '../src/Tooltip';
 import {TooltipPopover} from '../src/TooltipPopover';
 import {Button} from '@cmds/button';
 import {InfoIcon} from '@cmds/icon';

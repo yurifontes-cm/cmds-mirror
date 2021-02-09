@@ -32,6 +32,7 @@ export {ThumbnailIcon} from './ThumbnailIcon';
 export {TickIcon} from './TickIcon';
 export {UserCheckIcon} from './UserCheckIcon';
 export {UserCrossIcon} from './UserCrossIcon';
+export {UserIcon} from './UserIcon';
 
 export {CloseIconDeprecated} from './CloseIconDeprecated';
 export {SearchIconDeprecated} from './SearchIconDeprecated';

@@ -1,3 +1,6 @@
+#### 12.5.0 (11 Jan 2020)
+* Add: `hasStickyHeaderCover` to allow the ability to remove the cover that conceals checkboxes from selectable table rows.
+
 #### 12.4.0 (15 Dec 2020)
 * Add: Surface `className` to table cells in `Tr` component.
 

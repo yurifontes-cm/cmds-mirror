@@ -1,3 +1,9 @@
+#### 0.0.15 (25 Jan 2021)
+* Fix: Ensure buttons have aria-labels in the `DrinksMenuPanel`.
+
+#### 0.0.14 (25 Jan 2021)
+* Fix: Update dependency to @cm-utils/dom-focus.
+
 #### 0.0.12 (24 Nov 2020)
 * Fix: Add explicit font size to inner part of panel.
 * Change: Restructure classes to bring modifiers to top level.

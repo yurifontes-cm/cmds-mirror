@@ -21,7 +21,7 @@ const StickyComfortable = () => {
         </thead>
         <tbody>
             <Tr>
-                <Td className="hey-what-the-fuck" verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">FUCK Keep on Running</a></Td>
+                <Td className="hey-what-the-fuck" verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
                 <Td verticalAlign="middle" textAlign="left">Just now</Td>
                 <Td>
                     <OverflowMenu id="one">
@@ -616,6 +616,76 @@ const StickyXCompact = () => {
     </Table>);
 }
 
+const StickyHeaderCoverFalse = () => {
+    return (
+        <React.Fragment>
+            <Spacing below="large">
+                <Banner>
+                    <p>Behaviour for this table:</p>
+                    <ul>
+                        <li><code>isSticky={`{true}`}</code></li>
+                        <li><code>hasStickyHeaderCover={`{false}`}</code></li>
+                    </ul>
+                </Banner>
+            </Spacing>
+            <Table density="x-compact" isSticky={true} appearance="data-table" hasStickyHeaderCover={false}>
+                <thead>
+                    <tr>
+                        <Th width="16px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                        <Th width="19%" textAlign="left">Last edited</Th>
+                        <Th width="72">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {selectableTableData.map((item, i) => (
+                        <Tr
+                            onSelect={(event) => {
+
+                                const isUnchecked = !(event as React.FormEvent<HTMLInputElement>).currentTarget.checked;
+
+                                const isMouseEvent = (event as React.MouseEvent).nativeEvent.offsetX;
+
+                                this.onSelectChange(item.id);
+                                if (event && isMouseEvent && isUnchecked) {
+                                    const element = (document.activeElement as HTMLElement);
+
+                                    if (element) {
+                                        element.blur();
+                                    }
+                                }
+                            }}
+                            isSelectableVisible={true}
+                            isSelectable={true}
+                            id={item.id}
+                            actions={tableActionsData}
+                            href={item.href}
+                            label={item.campaignName}
+                        >
+                            <Td verticalAlign="middle">
+                                <div>{item.campaignName}</div>
+                                <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
+                            </Td>
+                            <Td verticalAlign="middle" textAlign="left">
+                                <div>
+                                <div>{item.lastEdited}</div>
+                                {item.extra ?
+                                <div>{item.extra}</div> : null}
+                                {item.additional ?
+                                        <div>{item.additional}</div> : null
+                                }
+                                </div>
+                            </Td>
+                        </Tr>
+                    ))}
+                </tbody>
+            </Table>
+        </React.Fragment>
+    );
+}
+
 const StickyComfortableWithOffset = () => {
     return (
         <React.Fragment>
@@ -1036,6 +1106,11 @@ const stickyExamples = [
     {
         name: 'x-compact, Tr, non selectable data table',
         component: StickyXCompact,
+        category: 'Sticky',
+    },
+    {
+        name: 'hasStickyHeaderCover={false}',
+        component: StickyHeaderCoverFalse,
         category: 'Sticky',
     },
     {

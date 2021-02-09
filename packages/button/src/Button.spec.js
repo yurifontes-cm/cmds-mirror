@@ -78,6 +78,30 @@ describe('Button component', () => {
         expect(container.querySelector('.cmds-button--danger')).toBeTruthy();
     });
 
+    it('should render `cmds-button--outline` class', () => {
+        const {container} = render(
+            <Button appearance="outline"
+                id="button"
+            >
+                Button
+            </Button>
+        );
+
+        expect(container.querySelector('.cmds-button--outline')).toBeTruthy();
+    });
+
+    it('should render `cmds-button--text` class', () => {
+        const {container} = render(
+            <Button appearance="text"
+                id="button"
+            >
+                Button
+            </Button>
+        );
+
+        expect(container.querySelector('.cmds-button--text')).toBeTruthy();
+    });
+
     it('should accept the link appearance', () => {
         const {container} = render(
             <Button appearance="link"
@@ -223,7 +247,7 @@ describe('Button component', () => {
             return (
                 <div>
                 <Button
-                    
+
                     id="yep"
                     ref={focusRef}
                 >This is a test button</Button>
