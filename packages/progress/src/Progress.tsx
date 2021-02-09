@@ -18,7 +18,6 @@ const pulseColor: {[color: string]: {light: string; dark: string}} = {
 interface Props {
     actionSlot?: React.ReactNode | React.ReactNode[];
     appearance: 'line' | 'line-top';
-    children?: React.ReactNode | React.ReactNode[];
     color: 'green' | 'yellow';
     descriptionSlot?: React.ReactNode | React.ReactNode[];
     isPulsing?: boolean;
@@ -110,6 +109,13 @@ class Progress extends PureComponent<Props> {
         const progressStyle = {
             strokeDashoffset: reversePercent(percent),
         };
+
+        // Display a warning message if children is provided
+        if (children) {
+            console.warn(
+                'CMDS Warning: The `children` is deprecated and it will be removed anytime soon. Please use `descriptionSlot` instead.'
+            );
+        }
 
         return (
             <div {...props} className={classList}>
