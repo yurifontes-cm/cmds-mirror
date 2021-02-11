@@ -124,6 +124,13 @@ module.exports = function(env = 'dev') {
                     },
                     to: path.join(process.cwd(), 'dist'),
                 },
+                {
+                    from: {
+                        glob: `${process.cwd()}/src/grid.scss`,
+                        dot: true,
+                    },
+                    to: 'grid.scss',
+                },
             ]),
             new MiniCssExtractPlugin({
                 filename: `cmds.css`,
