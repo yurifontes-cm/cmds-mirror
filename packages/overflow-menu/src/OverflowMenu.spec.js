@@ -36,12 +36,12 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
 
         // Menu opened
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('.cmds-overflow-menu-trigger .cmds-overflow-menu-trigger__inner'));
         expect(container.querySelector('.js-overflow-menu-item')).toBeTruthy();
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeTruthy();
 
         // Menu closed when clicking trigger
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('.cmds-overflow-menu-trigger .cmds-overflow-menu-trigger__inner'));
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
         expect(container.querySelector('.js-overflow-menu-item')).toBeFalsy();
     });
@@ -58,7 +58,7 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
 
         // Menu triggered
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('.cmds-overflow-menu-trigger .cmds-overflow-menu-trigger__inner'));
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeTruthy();
 
         // Clicking the menu
@@ -78,7 +78,7 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
 
         // Menu triggered
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('.cmds-overflow-menu-trigger .cmds-overflow-menu-trigger__inner'));
         expect(container.querySelector('a.cmds-overflow-menu__item-inner')).toBeTruthy();
     });
 
@@ -99,7 +99,7 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
 
         // Menu triggered
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('.cmds-overflow-menu-trigger .cmds-overflow-menu-trigger__inner'));
         expect(container.querySelector('button.cmds-overflow-menu__item-inner')).toBeTruthy();
     });
 
@@ -120,7 +120,7 @@ describe('OverflowMenu', () => {
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeFalsy();
 
         // Menu triggered
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('.cmds-overflow-menu-trigger .cmds-overflow-menu-trigger__inner'));
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeTruthy();
 
         // Clicking the menu
@@ -135,7 +135,7 @@ describe('OverflowMenu', () => {
             </OverflowMenu>
         );
 
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('.cmds-overflow-menu-trigger .cmds-overflow-menu-trigger__inner'));
         expect(container.querySelector('button.cmds-overflow-menu__item-inner[disabled]')).toBeTruthy();
     });
 
@@ -148,7 +148,7 @@ describe('OverflowMenu', () => {
             </OverflowMenu>
         );
 
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('.cmds-overflow-menu-trigger .cmds-overflow-menu-trigger__inner'));
         expect(container.querySelector('a.cmds-overflow-menu__item-inner').getAttribute('aria-disabled')).toBeTruthy();
     });
 });
