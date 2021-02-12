@@ -459,7 +459,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                     [`qa-button-${triggerId}`]: true,
                     'is-active': isActive,
                 },
-                'cmds-overflow-menu__trigger js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only'
+                'cmds-overflow-menu-trigger js-overflow-menu-trigger'
             ),
             id: triggerId,
         };
@@ -475,22 +475,20 @@ class OverflowMenu extends PureComponent<Props, State> {
                                 {
                                     [`qa-button-${triggerId}`]: true,
                                     'is-active': isActive,
-                                    'cmds-overflow-menu__trigger': !buttonSlot.props.className,
+                                    'cmds-overflow-menu-trigger': !buttonSlot.props.className,
                                     [`${buttonSlot.props.className}`]: buttonSlot.props.className,
                                 },
-                                `js-overflow-menu-trigger cmds-button cmds-button--none cmds-button--icon-only`
+                                `js-overflow-menu-trigger`
                             ),
                         })}
                     </React.Fragment>
                 ) : (
                     <button {...buttonProps} type="button">
-                        <span className="cmds-button__inner">
-                            <span className="cmds-button__svg-title">
+                        <span className="cmds-overflow-menu-trigger__inner">
+                            <span className="cmds-g-visuallyhidden">
                                 Additional actions {menuTitle && `for ${menuTitle}`}
                             </span>
-                            <span className="cmds-button__text-wrapper">
-                                <OverflowIcon size="16" />
-                            </span>
+                            <OverflowIcon size="20" />
                         </span>
                     </button>
                 )}
