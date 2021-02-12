@@ -59,7 +59,6 @@
   },
   "peerDependencies": {
     "@cmds/icon": "^9.2.0",
-    "@cmds/overflow-menu": "^6.0.0",
     "@cmds/spinner": "^5.1.0",
     "react": "^16.13.1"
   }
