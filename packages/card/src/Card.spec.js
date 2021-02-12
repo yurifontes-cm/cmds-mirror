@@ -242,7 +242,7 @@ describe('Card', () => {
             />
         );
 
-        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        fireEvent.click(container.querySelector('button'));
 
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeTruthy();
     });
