@@ -3,7 +3,6 @@
    @author: Ryan Yu <ryany@campaignmonitor.com>
    ========================================================================= */
 
-
 /**
  * The grid system is based on the 12 grid.
  *
@@ -25,18 +24,17 @@
 
 @import '@cmds/css-internal/index.scss';
 
-/* =Variables
------------------------------------------------------------------------------ */
+/* =Variables */
+/* stylelint-disable */
 $cmds-grid: (
     columns: 12,
     column-width: 97px, // 7.23881%
     gutter-width: 16px,
     debug: false,
 );
+/* stylelint-enable */
 
-
-/* =Mixins
------------------------------------------------------------------------------ */
+/* =Mixins */
 @mixin cmds-grid-children($nth) {
     .cmds-grid--wrap &:nth-child(#{$nth}n) {
         margin-right: 0;
@@ -100,9 +98,7 @@ $cmds-grid: (
     /* stylelint-enable */
 }
 
-
-/* =Styles
------------------------------------------------------------------------------ */
+/* =Styles */
 .cmds-grid {
     display: flex;
     margin-left: auto;
@@ -111,12 +107,10 @@ $cmds-grid: (
 }
 
 .cmds-grid__item {
-
     &:last-child {
         margin-right: 0;
     }
 }
-
 
 .cmds-grid-12 {
     width: 1340px;
@@ -233,9 +227,7 @@ $cmds-grid: (
     width: calc((100% - (16px * (12 - 1))) / 12);
 }
 
-
-/* =Styles - Modifiers
------------------------------------------------------------------------------ */
+/* =Styles - Modifiers */
 .cmds-grid--fluid {
     max-width: none;
     width: 100%;

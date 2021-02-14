@@ -9,7 +9,7 @@
         "no-extra-semicolons": true,
         "declaration-colon-space-after": "always",
         "number-leading-zero": "always",
-        "scss/dollar-variable-pattern": "^cmds-|^envelope-",
+        "scss/dollar-variable-pattern": "^cmds-|^envelope-|^nth|^a|^i",
         "selector-class-pattern": "cmds-[a-z]+|is-[a-z]|envelope-[a-z]|has-[a-z]",
         "scss/selector-no-union-class-name": true,
 		"order/order": [
