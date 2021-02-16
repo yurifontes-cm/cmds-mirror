@@ -10,9 +10,9 @@ $cmds-overflow-menu-icon-size: 40;
 
 .cmds-overflow-menu-trigger {
     align-items: center;
-    border: 8px solid $cmds-g-color-white;
+    border: 8px solid transparent;
     border-radius: 50%;
-    box-shadow: inset 0 0 0 2px $cmds-g-color-white;
+    box-shadow: inset 0 0 0 2px transparent;
     color: $cmds-g-color-text-secondary-medium;
     display: flex;
     height: rem($cmds-overflow-menu-icon-size);
@@ -20,7 +20,7 @@ $cmds-overflow-menu-icon-size: 40;
     line-height: 1;
     outline: 0;
     transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-out,
-        box-shadow $cmds-g-transition-fast $cmds-g-transition-ease-out,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-out,
         border $cmds-g-transition-instant $cmds-g-transition-ease-out;
     width: rem($cmds-overflow-menu-icon-size);
 }
@@ -62,7 +62,7 @@ $cmds-overflow-menu-icon-size: 40;
 
 .cmds-overflow-menu-trigger:focus {
     background-color: $cmds-g-color-white;
-    border: 1px solid $cmds-g-color-white;
+    border: 1px solid transparent;
     box-shadow: inset 0 0 0 2px $cmds-g-color-blue-400;
 }
 
