@@ -10,27 +10,32 @@ $cmds-overflow-menu-icon-size: 40;
 
 .cmds-overflow-menu-trigger {
     align-items: center;
+    border: 8px solid $cmds-g-color-white;
     border-radius: 50%;
+    box-shadow: inset 0 0 0 2px $cmds-g-color-white;
     color: $cmds-g-color-text-secondary-medium;
     display: flex;
     height: rem($cmds-overflow-menu-icon-size);
     justify-content: center;
     line-height: 1;
     outline: 0;
-    transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease,
-                box-shadow $cmds-g-transition-instant $cmds-g-transition-ease,
-                border $cmds-g-transition-instant $cmds-g-transition-ease;
+    transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-out,
+        box-shadow $cmds-g-transition-fast $cmds-g-transition-ease-out,
+        border $cmds-g-transition-instant $cmds-g-transition-ease-out;
     width: rem($cmds-overflow-menu-icon-size);
 }
 
 .cmds-overflow-menu-trigger.is-active,
 .cmds-overflow-menu-trigger.is-active:active {
-    background-color: transparent;
-    color: $cmds-g-color-link;
+    background-color: $cmds-g-color-bg-light;
+    border-color: $cmds-g-color-bg-light;
+    box-shadow: inset 0 0 0 2px $cmds-g-color-bg-light;
 }
 
 .cmds-overflow-menu-trigger.is-active:hover {
-    background-color: $cmds-g-color-bg-light;
+    background-color: $cmds-g-color-bg-medium;
+    border-color: $cmds-g-color-bg-medium;
+    box-shadow: inset 0 0 0 2px $cmds-g-color-bg-medium;
 }
 
 /**
@@ -51,10 +56,13 @@ $cmds-overflow-menu-icon-size: 40;
 
 .cmds-overflow-menu-trigger:hover {
     background-color: $cmds-g-color-bg-light;
+    border-color: $cmds-g-color-bg-light;
+    box-shadow: inset 0 0 0 2px $cmds-g-color-bg-light;
 }
 
 .cmds-overflow-menu-trigger:focus {
-    border: 5px solid $cmds-g-color-white;
+    background-color: $cmds-g-color-white;
+    border: 1px solid transparent;
     box-shadow: inset 0 0 0 2px $cmds-g-color-blue-400;
 }
 
