@@ -164,14 +164,22 @@ const DatepickerExamples = () => {
     isDateError={${exampleState.isDateError}}
     onDateChange={(dateObj) => {
         console.log('dateObj: ', dateObj);
-    }}${exampleState.label ? '' : `
-    hideLabel={${!exampleState.label}}`}
-    onClick={() => { console.log('do something')}}${exampleState.hasDisabledDates ? `
+    }}${
+        exampleState.label
+            ? ''
+            : `
+    hideLabel={${!exampleState.label}}`
+    }${
+                    exampleState.hasDisabledDates
+                        ? `
     disableDates={{
         past: {year: '2018', month: '11', day: '15'},
         future: {year: '2018', month: '12', day: '10'},
-    }}`: ''}
-/>${exampleState.isRanged
+    }}`
+                        : ''
+                }
+/>${
+                    exampleState.isRanged
                         ? `
 <Datepicker
     isDateError={false}
@@ -184,7 +192,9 @@ const DatepickerExamples = () => {
         console.log('dateObj: ', dateObj);
     }}
 />
-`: ''}
+`
+                        : ''
+                }
 `}
             />
         </div>
