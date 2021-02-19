@@ -209,8 +209,12 @@ const BannerExamples = () => {
             ? `
     hasIcon={${exampleState.hasIcon}}`
             : ''
-    }
-    type="${exampleState.type}"${
+    }${
+                    exampleState.type !== 'default'
+                        ? `
+    type="${exampleState.type}"`
+                        : ''
+                }${
                     exampleState.isDismissible
                         ? `
     onClose={() => closeMe()} //write your own function`
