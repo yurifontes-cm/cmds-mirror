@@ -160,6 +160,10 @@ const DatepickerExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`<Datepicker
+    label="Start date"
+    id="example-datepicker"
+    date={{year: '2018', month: '12', day: '11'}}
+    validateErrorMessage="Formatting error"
     isClearable={${exampleState.isClearable}}
     isDateError={${exampleState.isDateError}}
     onDateChange={(dateObj) => {
