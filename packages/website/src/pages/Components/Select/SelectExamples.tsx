@@ -274,9 +274,10 @@ const SelectExamples = () => {
     connectRight={<Button id="select-connect-right">Order</Button>}`
                         : ''
                 }
+    label="What beverage would you like to order?"
     onChange={(event) => {
-        setSelectedValue(event.currentTarget.value)
-    }>
+        setSelectedValue(event.currentTarget.value);
+    }}>
     <option value="a">Green tea</option>
     <option value="b">Filter coffee</option>
     <option value="c">Full cream milk</option>
