@@ -118,7 +118,7 @@ const TableExamples = () => {
             sent: 'Just now',
             recipients: '14',
             opens: '100%',
-            clicks: '50%'
+            clicks: '50%',
         },
         {
             id: '2',
@@ -127,7 +127,7 @@ const TableExamples = () => {
             sent: '3 minutes ago',
             recipients: '380',
             opens: '26.31%',
-            clicks: '0%'
+            clicks: '0%',
         },
         {
             id: '3',
@@ -136,7 +136,7 @@ const TableExamples = () => {
             sent: '22 hours ago',
             recipients: '1,206',
             opens: '82.91%',
-            clicks: '80%'
+            clicks: '80%',
         },
         {
             id: '4',
@@ -145,7 +145,7 @@ const TableExamples = () => {
             sent: '2 days ago',
             recipients: '38',
             opens: '39.47%',
-            clicks: '66.67%'
+            clicks: '66.67%',
         },
         {
             id: '5',
@@ -154,7 +154,7 @@ const TableExamples = () => {
             sent: '1 year ago',
             recipients: '94',
             opens: '96.81%',
-            clicks: '100%'
+            clicks: '100%',
         },
         {
             id: '6',
@@ -163,7 +163,7 @@ const TableExamples = () => {
             sent: '2 years ago',
             recipients: '922',
             opens: '80%',
-            clicks: '41%'
+            clicks: '41%',
         },
     ];
 
@@ -246,21 +246,22 @@ const TableExamples = () => {
                                             )}
                                             <Th
                                                 textAlign="left"
-                                                cellSpacing={
-                                                    exampleState.isSelectable
-                                                        ? 'none'
-                                                        : undefined
-                                                }>
+                                                cellSpacing={exampleState.isSelectable ? 'none' : undefined}>
                                                 Campaign
                                             </Th>
-                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>Opened</Th>
-                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>Clicked</Th>
-                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>Recipients</Th>
+                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
+                                                Opened
+                                            </Th>
+                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
+                                                Clicked
+                                            </Th>
+                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
+                                                Recipients
+                                            </Th>
                                             <Th
                                                 width={exampleState.hasClassName ? '23%' : '19%'}
                                                 textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
-                                                className={exampleState.hasClassName && 'c-campaigns-table-sent'}
-                                            >
+                                                className={exampleState.hasClassName && 'c-campaigns-table-sent'}>
                                                 Sent
                                             </Th>
                                             <Th width="72px">
@@ -312,11 +313,27 @@ const TableExamples = () => {
                                                 href={item.href}
                                                 label={item.campaignName}>
                                                 <Td verticalAlign="middle">{item.campaignName}</Td>
-                                                <Td verticalAlign="middle" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>{item.opens}</Td>
-                                                <Td verticalAlign="middle" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>{item.clicks}</Td>
-                                                <Td verticalAlign="middle" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>{item.recipients}</Td>
-                                                <Td verticalAlign="middle" textAlign={exampleState.isLeftAligned ? 'left' : 'right'} className={exampleState.hasClassName && `c-campaigns-table-sent`}
-                                                >{item.sent}</Td>
+                                                <Td
+                                                    verticalAlign="middle"
+                                                    textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
+                                                    {item.opens}
+                                                </Td>
+                                                <Td
+                                                    verticalAlign="middle"
+                                                    textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
+                                                    {item.clicks}
+                                                </Td>
+                                                <Td
+                                                    verticalAlign="middle"
+                                                    textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
+                                                    {item.recipients}
+                                                </Td>
+                                                <Td
+                                                    verticalAlign="middle"
+                                                    textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
+                                                    className={exampleState.hasClassName && `c-campaigns-table-sent`}>
+                                                    {item.sent}
+                                                </Td>
                                             </Tr>
                                         ))}
                                     </tbody>
@@ -341,24 +358,25 @@ const TableExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`<Table
+    id="example-table"
     appearance="data-table"
     density="${exampleState.density}"
 >
     <thead>
         <tr>${
-        exampleState.isSelectable
-            ? `\n\t\t\t<Th width="16px">
+            exampleState.isSelectable
+                ? `\n\t\t\t<Th width="16px">
                 <span className="cmds-g-visuallyhidden">Select</span>
             </Th>`
-            : ``
-    }
-            <Th textAlign="left"${
-                exampleState.isSelectable ? ` cellSpacing="none"` : ''
-            }>Campaign</Th>
+                : ``
+        }
+            <Th textAlign="left"${exampleState.isSelectable ? ` cellSpacing="none"` : ''}>Campaign</Th>
             <Th width="13%" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Opened</Th>
             <Th width="13%" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Clicked</Th>
             <Th width="13%" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Recipients</Th>
-            <Th width="${exampleState.hasClassName ? '23%' : '19%'}" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}"${exampleState.hasClassName ? ` className="c-campaigns-table-sent"` : ''}>Sent</Th>
+            <Th width="${exampleState.hasClassName ? '23%' : '19%'}" textAlign="${
+                    exampleState.isLeftAligned ? 'left' : 'right'
+                }"${exampleState.hasClassName ? ` className="c-campaigns-table-sent"` : ''}>Sent</Th>
             <Th width="72px">
                 <span className="cmds-g-visuallyhidden">Other actions</span>
             </Th>
@@ -410,7 +428,9 @@ const TableExamples = () => {
             <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">100%</Td>
             <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">50%</Td>
             <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">14</Td>
-            <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}"${exampleState.hasClassName ? ` className="c-campaigns-table-sent"` : ''}>Just now</Td>
+            <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}"${
+                    exampleState.hasClassName ? ` className="c-campaigns-table-sent"` : ''
+                }>Just now</Td>
         </Tr>
     </tbody>
 </Table>`}
