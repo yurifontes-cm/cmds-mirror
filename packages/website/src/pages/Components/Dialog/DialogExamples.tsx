@@ -56,7 +56,7 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isContentScrollable: true,
-                    }
+                    };
                 },
             },
             {
@@ -65,7 +65,7 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isContentScrollable: true,
-                    }
+                    };
                 },
             },
         ],
@@ -110,7 +110,7 @@ const controls = [
                         return {
                             hasDividers: false,
                             isFullScreenHeight: false,
-                        }
+                        };
                     }
                 },
             },
@@ -185,19 +185,48 @@ const DialogExamples = () => {
     const [isDialogActive, setDialogActive] = useState(false);
 
     const dialogFormOverrideOutput = `<form>
-    <Dialog ${exampleState.appearance === 'takeover' ? `
-        appearance="takeover"` : ''} ${exampleState.hasDividers ? `
-        hasDividers={true}` : ''} ${!exampleState.hasCloseButton ? `
-        hasCloseButton={false}` : ''} ${!exampleState.isContentScrollable ? `
-        isContentScrollable={false}` : ''} ${exampleState.isDismissibleOutside ? `
-        isDismissibleOutside={true}` : ''} ${exampleState.isFullScreenHeight ? `
-        isFullScreenHeight={true}` : ''}
+    <Dialog
+        ariaLabel="Are you sure you want to delete this list?"
+        id="example-dialog" ${
+            exampleState.appearance === 'takeover'
+                ? `
+        appearance="takeover"`
+                : ''
+        } ${
+        exampleState.hasDividers
+            ? `
+        hasDividers={true}`
+            : ''
+    } ${
+        !exampleState.hasCloseButton
+            ? `
+        hasCloseButton={false}`
+            : ''
+    } ${
+        !exampleState.isContentScrollable
+            ? `
+        isContentScrollable={false}`
+            : ''
+    } ${
+        exampleState.isDismissibleOutside
+            ? `
+        isDismissibleOutside={true}`
+            : ''
+    } ${
+        exampleState.isFullScreenHeight
+            ? `
+        isFullScreenHeight={true}`
+            : ''
+    }
         onClose={() => setDialogActive(false)} // use a hook
-        headingSlot={<h1 className="cmds-font-size--large">${exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'}</h1>}
+        headingSlot={<h1 className="cmds-font-size--large">${
+            exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'
+        }</h1>}
         contentSlot={
-            ${exampleState.isContentScrollable ? (
-                exampleState.hasDividers ? (
-                `<Spacing inside="medium" between="medium">
+            ${
+                exampleState.isContentScrollable
+                    ? exampleState.hasDividers
+                        ? `<Spacing inside="medium" between="medium">
                 <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
                 <Choice
                     label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
@@ -207,13 +236,10 @@ const DialogExamples = () => {
                     onChange={() => {console.log('Choice clicked')}}
                 />
             </Spacing>`
-                ) : (
-                `<Spacing inside="medium">
+                        : `<Spacing inside="medium">
                 The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
             </Spacing>`
-                )
-            ) : (
-                `<Spacing inside="medium">
+                    : `<Spacing inside="medium">
                 <Typeahead
                     label="Select the custom fields you want to export"
                     id="custom-fields-export"
@@ -235,9 +261,11 @@ const DialogExamples = () => {
                     placeholder="Select or type to search"
                 />
             </Spacing>`
-            )}
+            }
         }
-        ${exampleState.footer === 'hasActions' ? `actionSlot={[
+        ${
+            exampleState.footer === 'hasActions'
+                ? `actionSlot={[
             {
                 appearance: 'primary',
                 text: '${exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers'}',
@@ -253,13 +281,21 @@ const DialogExamples = () => {
                     setDialogActive(false);
                 },
             },
-        ]}` : ''}${exampleState.footer === 'hasFooterSlot' ? `footerSlot={
+        ]}`
+                : ''
+        }${
+        exampleState.footer === 'hasFooterSlot'
+            ? `footerSlot={
             <Spacing vertical="base" horizontal="medium">
                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                     <div className="cmds-g-layout-grouping">
                         <Button
-                            onClick={() => {setDialogActive(false)}}${exampleState.isFormSubmit ? `
-                            type="submit"` : ''}
+                            onClick={() => {setDialogActive(false)}}${
+                                exampleState.isFormSubmit
+                                    ? `
+                            type="submit"`
+                                    : ''
+                            }
                         >
                             ${exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
                         </Button>
@@ -270,23 +306,54 @@ const DialogExamples = () => {
                     </div>
                 </div>
             </Spacing>
-        }` : ''}
+        }`
+            : ''
+    }
     />
 </form>`;
 
-    const dialogOverrideOutput = `<Dialog ${exampleState.appearance === 'takeover' ? `
-    appearance="takeover"` : ''} ${exampleState.hasDividers ? `
-    hasDividers={true}` : ''} ${!exampleState.hasCloseButton ? `
-    hasCloseButton={false}` : ''} ${!exampleState.isContentScrollable ? `
-    isContentScrollable={false}` : ''} ${exampleState.isDismissibleOutside ? `
-    isDismissibleOutside={true}` : ''} ${exampleState.isFullScreenHeight ? `
-    isFullScreenHeight={true}` : ''}
+    const dialogOverrideOutput = `<Dialog
+    ariaLabel="Are you sure you want to delete this list?"
+    id="example-dialog" ${
+        exampleState.appearance === 'takeover'
+            ? `
+    appearance="takeover"`
+            : ''
+    } ${
+        exampleState.hasDividers
+            ? `
+    hasDividers={true}`
+            : ''
+    } ${
+        !exampleState.hasCloseButton
+            ? `
+    hasCloseButton={false}`
+            : ''
+    } ${
+        !exampleState.isContentScrollable
+            ? `
+    isContentScrollable={false}`
+            : ''
+    } ${
+        exampleState.isDismissibleOutside
+            ? `
+    isDismissibleOutside={true}`
+            : ''
+    } ${
+        exampleState.isFullScreenHeight
+            ? `
+    isFullScreenHeight={true}`
+            : ''
+    }
     onClose={() => setDialogActive(false)} // use a hook
-    headingSlot={<h1 className="cmds-font-size--large">${exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'}</h1>}
+    headingSlot={<h1 className="cmds-font-size--large">${
+        exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'
+    }</h1>}
     contentSlot={
-        ${exampleState.isContentScrollable ? (
-            exampleState.hasDividers ? (
-            `<Spacing inside="medium" between="medium">
+        ${
+            exampleState.isContentScrollable
+                ? exampleState.hasDividers
+                    ? `<Spacing inside="medium" between="medium">
             <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
             <Choice
                 label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
@@ -296,13 +363,10 @@ const DialogExamples = () => {
                 onChange={() => {console.log('Choice clicked')}}
             />
         </Spacing>`
-            ) : (
-            `<Spacing inside="medium">
+                    : `<Spacing inside="medium">
             The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
         </Spacing>`
-            )
-        ) : (
-            `<Spacing inside="medium">
+                : `<Spacing inside="medium">
             <Typeahead
                 label="Select the custom fields you want to export"
                 id="custom-fields-export"
@@ -324,9 +388,11 @@ const DialogExamples = () => {
                 placeholder="Select or type to search"
             />
         </Spacing>`
-        )}
+        }
     }
-    ${exampleState.footer === 'hasActions' ? `actionSlot={[
+    ${
+        exampleState.footer === 'hasActions'
+            ? `actionSlot={[
         {
             appearance: 'primary',
             text: '${exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers'}',
@@ -341,11 +407,17 @@ const DialogExamples = () => {
                 setDialogActive(false);
             },
         },
-    ]}` : ''}${exampleState.footer === 'hasFooterSlot' ? `footerSlot={
+    ]}`
+            : ''
+    }${
+        exampleState.footer === 'hasFooterSlot'
+            ? `footerSlot={
         <Spacing vertical="base" horizontal="medium">
             <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                 <div className="cmds-g-layout-grouping">
-                    <Button onClick={() => {setDialogActive(false)}}>${exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}</Button>
+                    <Button onClick={() => {setDialogActive(false)}}>${
+                        exampleState.isContentScrollable ? 'Next' : 'Export subscribers'
+                    }</Button>
                     <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
                 </div>
                 <div>
@@ -353,17 +425,17 @@ const DialogExamples = () => {
                 </div>
             </div>
         </Spacing>
-    }` : ''}
+    }`
+            : ''
+    }
 />`;
 
-    const showContentScrollableExample = () => (
+    const showContentScrollableExample = () =>
         exampleState.hasDividers ? (
             <Spacing inside="medium" between="medium">
                 <div>
-                    You are about to delete{' '}
-                    <strong>1a COVID-19 New South Wales</strong> and all of its
-                    subscribers. This will not affect the same subscribers in
-                    any other lists, even if they use the same email. This
+                    You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
+                    This will not affect the same subscribers in any other lists, even if they use the same email. This
                     action cannot be undone.
                 </div>
                 <div>Are you sure you want to do this?</div>
@@ -379,11 +451,9 @@ const DialogExamples = () => {
             </Spacing>
         ) : (
             <Spacing inside="medium">
-                The list <strong>1a COVID-19 New South Wales</strong> will be
-                deleted.
+                The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
             </Spacing>
-        )
-    );
+        );
 
     return (
         <div>
@@ -404,7 +474,9 @@ const DialogExamples = () => {
                                             ariaLabel="CMDS example Dialog"
                                             headingSlot={
                                                 <h1 className="cmds-font-size--large">
-                                                    {exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'}
+                                                    {exampleState.isContentScrollable
+                                                        ? 'Are you sure you want to delete this list?'
+                                                        : 'Export list'}
                                                 </h1>
                                             }
                                             contentSlot={
@@ -423,7 +495,9 @@ const DialogExamples = () => {
                                                     ? [
                                                           {
                                                               appearance: 'primary',
-                                                              text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
+                                                              text: exampleState.isContentScrollable
+                                                                  ? 'Delete list'
+                                                                  : 'Export subscribers',
                                                               onClick: () => {
                                                                   setDialogActive(false);
                                                               },
@@ -431,7 +505,9 @@ const DialogExamples = () => {
                                                           },
                                                           {
                                                               appearance: 'link',
-                                                              text: exampleState.isContentScrollable ? 'No, cancel' : 'Cancel',
+                                                              text: exampleState.isContentScrollable
+                                                                  ? 'No, cancel'
+                                                                  : 'Cancel',
                                                               onClick: () => {
                                                                   setDialogActive(false);
                                                               },
@@ -448,7 +524,9 @@ const DialogExamples = () => {
                                                                     onClick={() => {
                                                                         setDialogActive(false);
                                                                     }}>
-                                                                    {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
+                                                                    {exampleState.isContentScrollable
+                                                                        ? 'Next'
+                                                                        : 'Export subscribers'}
                                                                 </Button>
                                                                 <Button
                                                                     appearance="link-secondary"
