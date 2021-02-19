@@ -92,14 +92,18 @@ const DrinksMenuExamples = () => {
                                         console.log('Drinks menu example opened');
                                     }}
                                     buttonSlot={
-                                        <Button id="assistant" appearance="secondary">🛎 Open Assistant example</Button>
-                                    }
-                                >
+                                        <Button id="assistant" appearance="secondary">
+                                            🛎 Open Assistant example
+                                        </Button>
+                                    }>
                                     <DrinksMenuPanel
                                         type="primary"
                                         heading="Assistant"
-                                        actions={exampleState.panels === 'two' && [{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}
-                                    >
+                                        actions={
+                                            exampleState.panels === 'two' && [
+                                                {controlsPanelKey: 'settings', PanelIcon: <CogIcon />},
+                                            ]
+                                        }>
                                         <Spacing bottom="small">
                                             <h3 className="cmds-typography-subtitle">1 issue</h3>
                                         </Spacing>
@@ -107,14 +111,21 @@ const DrinksMenuExamples = () => {
                                             <div className="c-suggestion-item__inner">
                                                 <div className="c-suggestion-item__indicator"></div>
                                                 <div className="c-suggestion-item__content">
-                                                    <div className="c-suggestion-item__label cmds-typography-mini">Design</div>
-                                                    <h3 className="c-suggestion-item__title">The countdown timer has expired</h3>
+                                                    <div className="c-suggestion-item__label cmds-typography-mini">
+                                                        Design
+                                                    </div>
+                                                    <h3 className="c-suggestion-item__title">
+                                                        The countdown timer has expired
+                                                    </h3>
                                                 </div>
                                             </div>
                                         </div>
                                     </DrinksMenuPanel>
                                     {exampleState.panels === 'two' && (
-                                        <DrinksMenuPanel panelKey="settings" type="secondary" heading="Assistant settings">
+                                        <DrinksMenuPanel
+                                            panelKey="settings"
+                                            type="secondary"
+                                            heading="Assistant settings">
                                             <p>Choose what aspects you want help reviewing in all your campaigns.</p>
                                         </DrinksMenuPanel>
                                     )}
@@ -148,21 +159,33 @@ const DrinksMenuExamples = () => {
 >
     <DrinksMenuPanel
         type="primary"
-        heading="Assistant" ${exampleState.panels === 'two' ? `
-        actions={[{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}` : ''}
+        heading="Assistant" ${
+            exampleState.panels === 'two'
+                ? `
+        actions={[{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}`
+                : ''
+        }
     >
         <Spacing bottom="small">
             <h3 className="cmds-typography-subtitle">1 issue</h3>
         </Spacing>
-        <AssistantItem />
-    </DrinksMenuPanel>${exampleState.panels === 'two' ? `
+        <div className="c-suggestion-item">
+            <div className="c-suggestion-item__inner">
+                <h3 className="c-suggestion-item__title">The countdown timer has expired.</h3>
+            </div>
+        </div>
+    </DrinksMenuPanel>${
+        exampleState.panels === 'two'
+            ? `
     <DrinksMenuPanel
         panelKey="settings"
         type="secondary"
         heading="Assistant settings"
     >
         <p>Choose what aspects you want help reviewing in all your campaigns.</p>
-    </DrinksMenuPanel>` : ''}
+    </DrinksMenuPanel>`
+            : ''
+    }
 </DrinksMenu>`}
             />
         </div>
