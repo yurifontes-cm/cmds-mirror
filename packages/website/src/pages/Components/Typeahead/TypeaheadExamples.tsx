@@ -346,12 +346,13 @@ const CustomOption = (props) => {
                 }
 
 const MyTypeahead = () => (
-    <Typeahead ${
-        exampleState.isMulti
-            ? `
+    <Typeahead
+        id="example-typeahead"${
+            exampleState.isMulti
+                ? `
         isMulti={true}`
-            : ''
-    }${
+                : ''
+        }${
                     exampleState.variant === 'prefix'
                         ? `
         prefixText="@"`
