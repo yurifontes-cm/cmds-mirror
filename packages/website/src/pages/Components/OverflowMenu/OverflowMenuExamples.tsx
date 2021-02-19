@@ -71,7 +71,7 @@ const controls = [
             {
                 name: 'Custom trigger',
                 id: 'hasCustomTrigger',
-            }
+            },
         ],
     },
 ];
@@ -147,7 +147,16 @@ const OverflowMenuExamples = () => {
                                 {...{
                                     isActive: exampleState.isActive,
                                     position: exampleState.position,
-                                }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
+                                }}
+                                buttonSlot={
+                                    exampleState.hasCustomTrigger ? (
+                                        <button>
+                                            <SearchIcon />
+                                        </button>
+                                    ) : (
+                                        undefined
+                                    )
+                                }>
                                 {exampleState.isLinkNewWindow ? (
                                     <React.Fragment>
                                         <OverflowMenuItem
@@ -202,8 +211,13 @@ const OverflowMenuExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-    <OverflowMenu ${exampleState.hasCustomTrigger ? `
-        buttonSlot={<button><SearchIcon /></button>}`: ``}
+    <OverflowMenu ${
+        exampleState.hasCustomTrigger
+            ? `
+        buttonSlot={<button><SearchIcon /></button>}`
+            : ``
+    }
+        id="example-overflow"
         position="${exampleState.position}">${
                     exampleState.isLinkNewWindow
                         ? `
@@ -221,7 +235,7 @@ const OverflowMenuExamples = () => {
         >
             CMDS docs
         </OverflowMenuItem>`
-                            : `
+                        : `
         <OverflowMenuItem
             id="example-item-1"
             onClick={() => console.log('Duplicate')}
@@ -229,8 +243,12 @@ const OverflowMenuExamples = () => {
             Duplicate
         </OverflowMenuItem>
         <OverflowMenuItem
-            id="example-item-2" ${exampleState.hasDivider ? `
-            hasDivider={true}` : ''}
+            id="example-item-2" ${
+                exampleState.hasDivider
+                    ? `
+            hasDivider={true}`
+                    : ''
+            }
             onClick={() => console.log('Run a design and spam test')}
         >
             Run a design and spam test
