@@ -406,6 +406,8 @@ const ChoiceExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`<div>
     <Choice
+        name="choice-examples"
+        id="example-choice"
         onChange={(event) => {
             console.log('checked: ', event.currentTarget.checked);
         }}
