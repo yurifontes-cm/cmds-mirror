@@ -358,7 +358,7 @@ const MyTypeahead = () => (
         prefixText="@"`
                         : ''
                 }${
-                    !exampleState.hideLabel
+                    !exampleState.hasLabel
                         ? `
         hideLabel={true}`
                         : ``
