@@ -231,29 +231,31 @@ const CardExamples = () => {
             id: 'example-card-1',
             title: 'Mirror, mirror on the wall, don’t say it ’cause I know I’m cute',
             subtitle: '1 day ago',
-            thumbnailUrl: 'https://images.squarespace-cdn.com/content/v1/593070a42994cad2710a6439/1549373564272-VEUWNHK3ERM8XWVL3QIN/ke17ZwdGBToddI8pDm48kJB_XQ3Dc5SllUdWbukQo69Zw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpx6nEhjlnWL4Jp2yRUKnAHfAtKyAEGaEsOmaOT_zZoS2TtcLgPBsTCXYa-xKfKtauE/f.jpg',
-            href: 'https://en.wikipedia.org/wiki/Lizzo'
+            thumbnailUrl:
+                'https://images.squarespace-cdn.com/content/v1/593070a42994cad2710a6439/1549373564272-VEUWNHK3ERM8XWVL3QIN/ke17ZwdGBToddI8pDm48kJB_XQ3Dc5SllUdWbukQo69Zw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpx6nEhjlnWL4Jp2yRUKnAHfAtKyAEGaEsOmaOT_zZoS2TtcLgPBsTCXYa-xKfKtauE/f.jpg',
+            href: 'https://en.wikipedia.org/wiki/Lizzo',
         },
         {
             id: 'example-card-2',
             title: 'Take me to the feeling, I’ll be your sinner in secret, when the lights go out',
             subtitle: '3 days ago',
-            thumbnailUrl: 'https://www.hawtcelebs.com/wp-content/uploads/2018/03/carly-rae-jepsen-for-the-witness-tour-january-2018-2.jpg',
-            href: 'https://en.wikipedia.org/wiki/Carly_Rae_Jepsen'
+            thumbnailUrl:
+                'https://www.hawtcelebs.com/wp-content/uploads/2018/03/carly-rae-jepsen-for-the-witness-tour-january-2018-2.jpg',
+            href: 'https://en.wikipedia.org/wiki/Carly_Rae_Jepsen',
         },
         {
             id: 'example-card-3',
             title: 'Girl we got a good thing, you know where this is heading, just a couple lovebirds',
             subtitle: '2 months ago',
             thumbnailUrl: 'https://i.iheart.com/v3/re/new_assets/5c9118c1f65d2316aa129ff4?ops=contain(740,0)',
-            href: 'https://en.wikipedia.org/wiki/Weezer'
+            href: 'https://en.wikipedia.org/wiki/Weezer',
         },
         {
             id: 'example-card-4',
             title: 'You’ve changed but it’s not enough, in doubt it’s insidious',
             subtitle: '3 months ago',
             thumbnailUrl: 'http://bandbent.files.wordpress.com/2013/06/main_01470001.jpg',
-            href: 'https://en.wikipedia.org/wiki/Marianas_Trench_(band)'
+            href: 'https://en.wikipedia.org/wiki/Marianas_Trench_(band)',
         },
     ];
 
@@ -280,7 +282,15 @@ const CardExamples = () => {
     const customActions = {
         default: (
             <div style={{display: 'flex', justifyContent: 'flex-end', paddingRight: '0.5rem', width: '100%'}}>
-                <button style={{padding: '0.5rem 0.75rem', border: '1px solid #d2d7df', borderRadius: '3px', fontSize: '13px', lineHeight: '1', fontWeight: '700'}}>
+                <button
+                    style={{
+                        padding: '0.5rem 0.75rem',
+                        border: '1px solid #d2d7df',
+                        borderRadius: '3px',
+                        fontSize: '13px',
+                        lineHeight: '1',
+                        fontWeight: '700',
+                    }}>
                     Copy
                 </button>
             </div>
@@ -289,40 +299,48 @@ const CardExamples = () => {
             <div style={{display: 'grid', gridGap: '0.5rem', gridTemplateColumns: 'max-content max-content'}}>
                 <button
                     style={{
-                    border: '1px solid #e9ebef',
-                    borderRadius: '0.1875rem',
-                    color: '#434d5d',
-                    display: 'inline-block',
-                    lineHeight: '1',
-                    outline: '0',
-                    padding: '0.5rem 1rem',
-                    textDecoration: 'none',
-                }}>
+                        border: '1px solid #e9ebef',
+                        borderRadius: '0.1875rem',
+                        color: '#434d5d',
+                        display: 'inline-block',
+                        lineHeight: '1',
+                        outline: '0',
+                        padding: '0.5rem 1rem',
+                        textDecoration: 'none',
+                    }}>
                     Select
                 </button>
                 <button
                     style={{
-                    border: '1px solid transparent',
-                    borderRadius: '0.1875rem',
-                    color: '#434d5d',
-                    display: 'inline-block',
-                    lineHeight: '1',
-                    outline: '0',
-                    padding: '0.5rem 1rem',
-                    textDecoration: 'none',
-                }}>
+                        border: '1px solid transparent',
+                        borderRadius: '0.1875rem',
+                        color: '#434d5d',
+                        display: 'inline-block',
+                        lineHeight: '1',
+                        outline: '0',
+                        padding: '0.5rem 1rem',
+                        textDecoration: 'none',
+                    }}>
                     Preview
                 </button>
             </div>
         ),
         'full-width': (
             <div style={{display: 'flex', justifyContent: 'flex-end', paddingRight: '0.5rem', width: '100%'}}>
-                <button style={{padding: '0.5rem 0.75rem', border: '1px solid #d2d7df', borderRadius: '3px', fontSize: '13px', lineHeight: '1', fontWeight: '700'}}>
+                <button
+                    style={{
+                        padding: '0.5rem 0.75rem',
+                        border: '1px solid #d2d7df',
+                        borderRadius: '3px',
+                        fontSize: '13px',
+                        lineHeight: '1',
+                        fontWeight: '700',
+                    }}>
                     Copy
                 </button>
             </div>
         ),
-    }
+    };
 
     const showCustomActions = customActions[exampleState.layout];
 
@@ -347,7 +365,7 @@ const CardExamples = () => {
             Copy
         </button>
     `,
-    }
+    };
 
     return (
         <div>
@@ -356,15 +374,24 @@ const CardExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={{minHeight: '435px'}}>
-                                <div style={{display: 'grid', gridTemplateColumns: 'repeat(2, fit-content(332px))', gridGap: exampleGridGap}}>
+                                <div
+                                    style={{
+                                        display: 'grid',
+                                        gridTemplateColumns: 'repeat(2, fit-content(332px))',
+                                        gridGap: exampleGridGap,
+                                    }}>
                                     {cardData.map((card) => (
                                         <Card
                                             layout={exampleState.layout}
                                             thumbnailSize={exampleState.thumbnailSize}
                                             id={card.id}
                                             title={card.title}
-                                            defaultMenuPosition={exampleState.isMenuPositionChanged ? 'top-right' : undefined}
-                                            subtitle={exampleState.hasSubtitle ? `Last edited ${card.subtitle}` : undefined}
+                                            defaultMenuPosition={
+                                                exampleState.isMenuPositionChanged ? 'top-right' : undefined
+                                            }
+                                            subtitle={
+                                                exampleState.hasSubtitle ? `Last edited ${card.subtitle}` : undefined
+                                            }
                                             href={card.href}
                                             label={card.title}
                                             isLoading={exampleState.isLoading}
@@ -377,10 +404,14 @@ const CardExamples = () => {
                                             isSelectable={exampleState.isSelectable}
                                             onSelect={() => onSelectChange(card.id)}
                                             isSelected={
-                                                exampleState.isSelectable && selectedCards.includes(card.id) ? true : false
+                                                exampleState.isSelectable && selectedCards.includes(card.id)
+                                                    ? true
+                                                    : false
                                             }
                                             isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
-                                            customActionSlot={exampleState.hasCustomActions ? showCustomActions : undefined}
+                                            customActionSlot={
+                                                exampleState.hasCustomActions ? showCustomActions : undefined
+                                            }
                                         />
                                     ))}
                                 </div>
@@ -405,6 +436,7 @@ const CardExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`<Card
     id="example-card-1"
+    title="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute",
     label="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute" ${
         exampleState.hasSubtitle === true
             ? `
@@ -451,7 +483,9 @@ const CardExamples = () => {
                 } ${
                     exampleState.hasCustomActions
                         ? `
-    customActionSlot={` + showCustomActionsCodeSample[exampleState.layout] + `}`
+    customActionSlot={` +
+                          showCustomActionsCodeSample[exampleState.layout] +
+                          `}`
                         : ''
                 } ${
                     exampleState.hasActions
