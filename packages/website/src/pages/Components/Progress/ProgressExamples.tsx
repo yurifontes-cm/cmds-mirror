@@ -181,42 +181,48 @@ const ProgressExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-const completedActions = 3;
-const totalActions = 6;${
-                    exampleState.hasCustomTheme
-                        ? `
-const theme = ${JSON.stringify(theme, null, '\t')};`
-                        : ``
-                }
+import {Progress} from '@cmds/progress';
 
-return (
-<Progress${
-                    exampleState.hasCustomTheme
-                        ? `
-    theme={theme}`
-                        : ``
-                }${
+const Example = () => {
+
+    const completedActions = 3;
+    const totalActions = 6;${
+        exampleState.hasCustomTheme
+            ? `
+    const theme = ${JSON.stringify(theme, null, '\t')};`
+            : ``
+    }
+
+    return (
+        <Progress${
+            exampleState.hasCustomTheme
+                ? `
+            theme={theme}`
+                : ``
+        }${
                     exampleState.hasPercentSlot
                         ? `
-    percentSlot="3/6"`
+            percentSlot="3/6"`
                         : ``
                 }
-    percent={50} // display of the bar${
-        exampleState.hasDescriptionSlot
-            ? `
-    ${
-        exampleState.hasDescriptionSlot
-            ? `descriptionSlot="You have completed {completedActions} of {totalActions} actions"`
-            : ``
-    }`
-            : ''
-    }${
+            percent={50} // display of the bar${
+                exampleState.hasDescriptionSlot
+                    ? `
+            ${
+                exampleState.hasDescriptionSlot
+                    ? `descriptionSlot="You have completed {completedActions} of {totalActions} actions"`
+                    : ``
+            }`
+                    : ''
+            }${
                     exampleState.hasActionSlot
                         ? `
-    actionSlot={<Button appearance="link-secondary">Cancel</Button>}`
+            actionSlot={<Button appearance="link-secondary">Cancel</Button>}`
                         : ``
                 }
-/>);`}
+        />
+    );
+}`}
             />
         </div>
     );
