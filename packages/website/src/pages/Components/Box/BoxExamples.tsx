@@ -109,25 +109,25 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 const appearanceContent = {
     dark: {
-        children: `<Spacing between="base">
+        children: `
+    <Spacing between="base">
         <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
         <p>To complete the sign-up process, click the link in the email we sent you.</p>
     </Spacing>`,
-        },
+    },
     light: {
-        children: `<Spacing between="base">
+        children: `
+    <Spacing between="base">
         <h2 className="cmds-heading-sub-title">Send your first email</h2>
         <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
         <Button id="create" onClick={() => {}} appearance="primary">Create campaign</Button>
     </Spacing>`,
     },
-}
+};
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -245,17 +245,49 @@ const BoxExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Box
-    spacing="${exampleState.spacing}" // specific top/left/bottom/right override this ${exampleState.topSpacing !== undefined ? `
-    topSpacing="${exampleState.topSpacing}"` : ``}${exampleState.bottomSpacing !== undefined ? `
-    bottomSpacing="${exampleState.bottomSpacing}"` : ``}${exampleState.leftSpacing !== undefined ? `
-    leftSpacing="${exampleState.leftSpacing}"` : ``}${exampleState.rightSpacing !== undefined ? `
-    rightSpacing="${exampleState.rightSpacing}"` : ``}
-    appearance="${exampleState.appearance}"${exampleState.isDismissible ? `
-    onClose={() => {setActive(!isActive)}} // use a hook` : ''}
->
-    ${boxChildren.children}
-</Box>`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Box} from '@cmds/box';
+import {Spacing} from '@cmds/spacing';
+
+const Example = () => {
+    const [isActive, setActive] = useState(true);
+
+    return (
+        <Box
+            spacing="${exampleState.spacing}" // specific top/left/bottom/right override this ${
+                    exampleState.topSpacing !== undefined
+                        ? `
+            topSpacing="${exampleState.topSpacing}"`
+                        : ``
+                }${
+                    exampleState.bottomSpacing !== undefined
+                        ? `
+            bottomSpacing="${exampleState.bottomSpacing}"`
+                        : ``
+                }${
+                    exampleState.leftSpacing !== undefined
+                        ? `
+            leftSpacing="${exampleState.leftSpacing}"`
+                        : ``
+                }${
+                    exampleState.rightSpacing !== undefined
+                        ? `
+            rightSpacing="${exampleState.rightSpacing}"`
+                        : ``
+                }
+            appearance="${exampleState.appearance}"${
+                    exampleState.isDismissible
+                        ? `
+            onClose={() => {setActive(!isActive)}} // use a hook`
+                        : ''
+                }
+        >
+                ${boxChildren.children}
+
+        </Box>
+    );
+}`}
             />
         </div>
     );
