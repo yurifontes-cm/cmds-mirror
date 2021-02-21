@@ -211,57 +211,64 @@ const OverflowMenuExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-    <OverflowMenu ${
-        exampleState.hasCustomTrigger
-            ? `
-        buttonSlot={<button><SearchIcon /></button>}`
-            : ``
-    }
-        id="example-overflow"
-        position="${exampleState.position}">${
+import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
+
+const Example = () => {
+    return (
+        <OverflowMenu ${
+            exampleState.hasCustomTrigger
+                ? `
+            buttonSlot={<button><SearchIcon /></button>}`
+                : ``
+        }
+            id="example-overflow"
+            position="${exampleState.position}">${
                     exampleState.isLinkNewWindow
                         ? `
-        <OverflowMenuItem
-            id="example-item-1"
-            href="https://campaignmonitor.com/"
-            isLinkNewWindow={true}
-        >
-            Campaign Monitor
-        </OverflowMenuItem>
-        <OverflowMenuItem
-            id="example-item-2"
-            href="https://cmds.campmon.com/"
-            isLinkNewWindow={true}
-        >
-            CMDS docs
-        </OverflowMenuItem>`
+            <OverflowMenuItem
+                id="example-item-1"
+                href="https://campaignmonitor.com/"
+                isLinkNewWindow={true}
+            >
+                Campaign Monitor
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-2"
+                href="https://cmds.campmon.com/"
+                isLinkNewWindow={true}
+            >
+                CMDS docs
+            </OverflowMenuItem>`
                         : `
-        <OverflowMenuItem
-            id="example-item-1"
-            onClick={() => console.log('Duplicate')}
-        >
-            Duplicate
-        </OverflowMenuItem>
-        <OverflowMenuItem
-            id="example-item-2" ${
-                exampleState.hasDivider
-                    ? `
-            hasDivider={true}`
-                    : ''
-            }
-            onClick={() => console.log('Run a design and spam test')}
-        >
-            Run a design and spam test
-        </OverflowMenuItem>
-        <OverflowMenuItem
-            id="example-item-3"
-            isDestructiveAction={true}
-            onClick={() => console.log('Delete!')}
-        >
-            Delete
-        </OverflowMenuItem>`
+            <OverflowMenuItem
+                id="example-item-1"
+                onClick={() => console.log('Duplicate')}
+            >
+                Duplicate
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-2" ${
+                    exampleState.hasDivider
+                        ? `
+                hasDivider={true}`
+                        : ''
                 }
-    </OverflowMenu>`}
+                onClick={() => console.log('Run a design and spam test')}
+            >
+                Run a design and spam test
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-3"
+                isDestructiveAction={true}
+                onClick={() => console.log('Delete!')}
+            >
+                Delete
+            </OverflowMenuItem>`
+                }
+        </OverflowMenu>
+    );
+}
+`}
             />
         </div>
     );
