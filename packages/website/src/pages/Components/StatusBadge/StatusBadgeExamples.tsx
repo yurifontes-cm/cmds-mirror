@@ -161,10 +161,15 @@ const StatusBadgeExamples = () => {
                         componentSlot={
                             <div className="cmds-g-layout-grouping">
                                 <StatusBadge
+                                    id="example"
                                     data={{
-                                        value: exampleState.status === 'empty' ? undefined : badgeValueProps[exampleState.badgeValue],
-                                        status: exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status,
-                                        result: exampleState.result
+                                        value:
+                                            exampleState.status === 'empty'
+                                                ? undefined
+                                                : badgeValueProps[exampleState.badgeValue],
+                                        status:
+                                            exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status,
+                                        result: exampleState.result,
                                     }}
                                 />
                             </div>
@@ -186,14 +191,26 @@ const StatusBadgeExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<StatusBadge
-    id="status-badge-example"
-    data={{${exampleState.status !== 'empty' ? `
-        value: ${badgeValueProps[exampleState.badgeValue]},` : ''}
-        status: '${exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status}',
-        result: '${exampleState.result}',
-    }}
-/>`}
+                overrideOutput={`
+import {StatusBadge} from '@cmds/status-badge';
+
+const Example = () => {
+    return (
+        <StatusBadge
+            id="status-badge-example"
+            data={{${
+                exampleState.status !== 'empty'
+                    ? `
+                value: ${badgeValueProps[exampleState.badgeValue]},`
+                    : ''
+            }
+                status: '${exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status}',
+                result: '${exampleState.result}',
+            }}
+        />
+    );
+}
+`}
             />
         </div>
     );
