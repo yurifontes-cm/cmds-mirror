@@ -27,6 +27,10 @@ export interface DateType {
 type SingleCalendar = {
     /** A date object `{day, month, year}` to select. If no actual date selected, don’t set day. */
     date?: Partial<DateType>,
+    /** Multi date selection start date `{day, month, year}`. */
+    startDate?: Partial<DateType>,
+    /** Multi date selection end date `{day, month, year}`. */
+    endDate?: Partial<DateType>,
     /** Specifies the type of Calendar. */
     type: 'single-date',
     /** A unique identifier for the component. Adds a qa hook. */
@@ -49,12 +53,18 @@ type SingleCalendar = {
     onNavigateMonths?: () => void;
     /** Callback which exposes {day, month, year} when a date is selected */
     onSelectDate: (date: DateType) => void;
+    /** Callback for the start date selection */
+    onSelectStartDate?: (date: Partial<DateType>) => void;
+     /** Callback for the end date selection */
+    onSelectEndDate?: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
     /** Ref to the container of Calendar months. */
     ref?: string;
 };
 type RangedCalendar = {
+    /** A date object `{day, month, year}` to select. If no actual date selected, don’t set day. */
+    date?: Partial<DateType>,
     /** Multi date selection start date `{day, month, year}`. */
     startDate?: Partial<DateType>,
     /** Multi date selection end date `{day, month, year}`. */
@@ -79,6 +89,8 @@ type RangedCalendar = {
     onKeyboardUpdate?: (date?: DateType) => void;
     /** Callback whenever the months are navigated next/previous */
     onNavigateMonths?: () => void;
+    /** Callback which exposes {day, month, year} when a date is selected */
+    onSelectDate?: (date: DateType) => void;
     /** Callback for the start date selection */
     onSelectStartDate?: (date: Partial<DateType>) => void;
      /** Callback for the end date selection */
@@ -136,7 +148,8 @@ export type CalendarType = 'single-date' | 'multi-date';
 //     ref?: string;
 // }
 
-const Calendar = React.forwardRef(({
+
+const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     date = {month: undefined, year: undefined, day: undefined},
     disabledDatesBefore,
     disabledDatesAfter,
@@ -145,7 +158,7 @@ const Calendar = React.forwardRef(({
     id,
     isSiblingMonthsVisible = false,
     numberOfMonths = 'one',
-    onSelectDate,
+    onSelectDate = () => {},
     onKeyboardUpdate = () => {},
     onKeyDown = () => {},
     onNavigateMonths = () => {},
@@ -154,7 +167,7 @@ const Calendar = React.forwardRef(({
     startDate = {month: undefined, year: undefined, day: undefined},
     type = 'single-date',
     qaOverride,
-}: CalendarProps, ref: any) => {
+}: CalendarProps, ref) => {
 
     const {month, day, year} = date;
 

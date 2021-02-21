@@ -52,10 +52,6 @@ export interface Props {
      */
     size?: 'small' | 'large' | 'full';
     /**
-     * Allows the usage of React refs.
-     */
-    ref?: string;
-    /**
      * Specifies the target location of a link within the component, if `href` is provided.
      */
     target?: string;
@@ -74,7 +70,7 @@ export interface Props {
  * The icon button should provide the accessible name through the `ariaLabel` prop.
  */
 
-const Button = forwardRef(({
+const Button = forwardRef<HTMLButtonElement, Props>(({
     appearance = 'primary',
     autoFocus = false,
     children,
@@ -90,7 +86,7 @@ const Button = forwardRef(({
     type = 'button',
     qaOverride,
     ...props
-}: Props, ref: any) => {
+}: Props, ref) => {
 
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';

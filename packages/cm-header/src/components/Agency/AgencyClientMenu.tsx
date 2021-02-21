@@ -85,6 +85,6 @@ class AgencyClientMenuBase extends Component<AgencyClientMenuProps, AgencyClient
     }
 }
 
-const AgencyClientMenu = React.forwardRef((props: any, ref: any) => <AgencyClientMenuBase {...props} innerRef={ref} />)
+const AgencyClientMenu = React.forwardRef<HTMLDivElement, AgencyClientMenuProps>((props, ref) => <AgencyClientMenuBase {...props} innerRef={ref} />)
 
 export {AgencyClientMenu};

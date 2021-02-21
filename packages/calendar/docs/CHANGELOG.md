@@ -1,3 +1,6 @@
+#### 1.0.0 (21 Feb 2021)
+* Change: update `forwardRef` types.
+
 #### 0.5.0 (18 Jan 2021)
 * Add: Calendar ability to navigate to a new month if provided a new date externally.
 

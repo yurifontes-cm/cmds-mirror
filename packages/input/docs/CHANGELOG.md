@@ -1,3 +1,6 @@
+#### 14.0.0 (21 Feb 2021)
+* Change: update `forwardRef` types.
+
 #### 13.1.0 (28 Jan 2021)
 * Add: ability to use html input `time` as a type that will allow the native time picker available to browsers.
 

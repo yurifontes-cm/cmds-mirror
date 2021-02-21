@@ -1,3 +1,6 @@
+### 11.0.0 (21 Feb 2021)
+* Change: update `forwardRef` types.
+
 ### 10.0.0 (13 Nov 2020)
 * Change: Change 'update' to 'View plans' in pricing pill.
 
