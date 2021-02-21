@@ -130,37 +130,44 @@ const ColorpickerExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 hiddenProps={['isManual']}
-                overrideOutput={`${
-                    exampleState.isManual
-                        ? `
-const [isPickerActive, setPickerActive] = useState(${isPickerActive});
+                overrideOutput={`
+import {ColorPicker} from '@cmds/colorpicker';
 
-return (`
-                        : ''
-                }
-<ColorPicker ${
-                    exampleState.isManual
-                        ? `
-    onInputClick={() => {
-        setPickerActive(true);
-    }}
-    onClose={() => {
-        setPickerActive(false);
-    }}
-    isColorpickerControlledOpen={isPickerActive}`
-                        : ``
-                }
-    id="example-colorpicker"
-    defaultColor="#cc0000"
-    onChange={(color) => {
-        console.log('chosen color', color);
-    }}${
-        exampleState.label
+const Example = () => {
+    ${
+        exampleState.isManual
             ? `
-    label="Favorite color"`
-            : ``
+    const [isPickerActive, setPickerActive] = useState(${isPickerActive});
+`
+            : ''
     }
-/>${exampleState.isManual ? `);` : ``}`}
+    return (
+        
+        <ColorPicker ${
+            exampleState.isManual
+                ? `
+            onInputClick={() => {
+                setPickerActive(true);
+            }}
+            onClose={() => {
+                setPickerActive(false);
+            }}
+            isColorpickerControlledOpen={isPickerActive}`
+                : ``
+        }
+            id="example-colorpicker"
+            defaultColor="#cc0000"
+            onChange={(color) => {
+                console.log('chosen color', color);
+            }}${
+                exampleState.label
+                    ? `
+            label="Favorite color"`
+                    : ``
+            }
+        />
+    );
+}`}
             />
         </div>
     );
