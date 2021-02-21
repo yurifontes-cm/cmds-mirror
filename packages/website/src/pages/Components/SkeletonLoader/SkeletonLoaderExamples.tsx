@@ -48,32 +48,32 @@ const compositionContent = {
     },
     'single-item-50': {
         children: `<SkeletonLoaderRow>
-        <SkeletonLoaderItem width="50%" />
-    </SkeletonLoaderRow>`,
+            <SkeletonLoaderItem width="50%" />
+        </SkeletonLoaderRow>`,
     },
     'row-multiple': {
         children: `<SkeletonLoaderRow>
-        <SkeletonLoaderItem width="25%" />
-        <SkeletonLoaderItem width="25%" />
-        <SkeletonLoaderItem width="25%" />
-        <SkeletonLoaderItem width="25%" />
-    </SkeletonLoaderRow>`,
+            <SkeletonLoaderItem width="25%" />
+            <SkeletonLoaderItem width="25%" />
+            <SkeletonLoaderItem width="25%" />
+            <SkeletonLoaderItem width="25%" />
+        </SkeletonLoaderRow>`,
     },
     'full-composition': {
         children: `<SkeletonLoaderItem width="50%" />
-    <SkeletonLoaderItem width="20%" />
-    <SkeletonLoaderRow>
-        <SkeletonLoaderItem width="25%" />
-        <SkeletonLoaderItem width="25%" />
-        <SkeletonLoaderItem width="25%" />
-        <SkeletonLoaderItem width="25%" />
-    </SkeletonLoaderRow>
-    <SkeletonLoaderRow>
-        <SkeletonLoaderItem width="30%" />
-        <SkeletonLoaderItem width="30%" />
         <SkeletonLoaderItem width="20%" />
-        <SkeletonLoaderItem width="20%" />
-    </SkeletonLoaderRow>`,
+        <SkeletonLoaderRow>
+            <SkeletonLoaderItem width="25%" />
+            <SkeletonLoaderItem width="25%" />
+            <SkeletonLoaderItem width="25%" />
+            <SkeletonLoaderItem width="25%" />
+        </SkeletonLoaderRow>
+        <SkeletonLoaderRow>
+            <SkeletonLoaderItem width="30%" />
+            <SkeletonLoaderItem width="30%" />
+            <SkeletonLoaderItem width="20%" />
+            <SkeletonLoaderItem width="20%" />
+        </SkeletonLoaderRow>`,
     },
 };
 
@@ -187,9 +187,17 @@ const SkeletonLoaderExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<SkeletonLoader>
-    ${compositionContent[exampleState.composition].children}
-</SkeletonLoader>`}
+                overrideOutput={`
+import {SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem} from '@cmds/skeleton-loader';
+
+const Example = () => {
+    return (
+        <SkeletonLoader>
+            ${compositionContent[exampleState.composition].children}
+        </SkeletonLoader>
+    );
+}
+`}
             />
         </div>
     );
