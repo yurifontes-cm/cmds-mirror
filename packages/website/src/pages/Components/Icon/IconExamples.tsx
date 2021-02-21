@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {
+import IconSet, {
     Icon,
     AddIcon,
     ArrowDownIcon,
@@ -337,7 +337,15 @@ const IconExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<${exampleState.icon} size="${exampleState.size}" />`}
+                overrideOutput={`
+import {${exampleState.icon}} from '@cmds/icon';
+
+const Example = () => {
+    return (
+        <${exampleState.icon} size="${exampleState.size}" />
+    );
+}
+`}
             />
         </div>
     );
