@@ -203,27 +203,34 @@ const BannerExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Banner
-    id="wat"${
-        exampleState.hasIcon === false
-            ? `
-    hasIcon={${exampleState.hasIcon}}`
-            : ''
-    }${
+                overrideOutput={`
+import {Banner} from '@cmds/banner';
+
+const Example = () => {
+    return (
+        <Banner
+            id="wat"${
+                exampleState.hasIcon === false
+                    ? `
+            hasIcon={${exampleState.hasIcon}}`
+                    : ''
+            }${
                     exampleState.type !== 'default'
                         ? `
-    type="${exampleState.type}"`
+            type="${exampleState.type}"`
                         : ''
                 }${
                     exampleState.isDismissible
                         ? `
-    onClose={() => closeMe()} //write your own function`
+            onClose={() => closeMe()} //write your own function`
                         : ''
                 }
-    appearance="${exampleState.appearance}" 
-    heading="${bannerContent.heading}">
-    ${bannerContent.children}
-</Banner>`}
+            appearance="${exampleState.appearance}" 
+            heading="${bannerContent.heading}">
+            ${bannerContent.children}
+        </Banner>
+    );
+}`}
             />
         </div>
     );
