@@ -111,14 +111,26 @@ const SpinnerExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={{}}
-                overrideOutput={`${
-                    exampleState.size === 'full'
-                        ? `/** Use a CSS class; inline style and background for demonstration only */
-<div style={{height: '30rem', width: '100%', position: 'relative'}}>
-    <Spinner size="full" />
-</div>`
-                        : `<Spinner size="${exampleState.size}" />`
-                }`}
+                overrideOutput={`
+import {Spinner} from '@cmds/spinner';
+
+const Example = () => {
+    ${
+        exampleState.size === 'full'
+            ? `/** Use a CSS class; inline style and background for demonstration only */
+    `
+            : ``
+    }
+    return (
+        ${
+            exampleState.size === 'full'
+                ? `<div style={{height: '30rem', width: '100%', position: 'relative'}}>
+            <Spinner size="full" />
+        </div>`
+                : `<Spinner size="${exampleState.size}" />`
+        }
+    );
+}`}
             />
         </div>
     );
