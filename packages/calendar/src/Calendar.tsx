@@ -128,16 +128,31 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
 
     const {month, day, year} = date;
 
+    const {month: startMonth, year: startYear} = startDate;
+
     const initialCalendarDate = getInitialCalendar({month, year});
 
     const [calendarDate, setCalendarDate] = useState(initialCalendarDate);
 
     useEffect(() => {
-        const nextInitialCalendarDate = getInitialCalendar({month, year});
 
-        setCalendarDate(nextInitialCalendarDate);
+        if (type === 'single-date') {
+            const nextInitialCalendarDate = getInitialCalendar({month, year});
 
-    }, [year, month])
+            setCalendarDate(nextInitialCalendarDate);
+        }
+
+    }, [year, month, type]);
+
+    useEffect(() => {
+
+        if (type === 'multi-date') {
+            const nextInitialCalendarDate = getInitialCalendar({month: startMonth, year: startYear});
+
+            setCalendarDate(nextInitialCalendarDate);
+        }
+
+    }, [startYear, startMonth, type]);
 
     const calendars = generateCalendars(calendarDate);
 

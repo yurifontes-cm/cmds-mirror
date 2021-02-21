@@ -585,7 +585,7 @@ describe('Multi date range Calendar', () => {
 
         const {container, debug} = render(
             <Calendar
-                date={{
+                startDate={{
                     month: 2,
                     year: 2020,
                 }}

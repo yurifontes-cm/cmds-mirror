@@ -1,3 +1,6 @@
+#### 2.0.1 (21 Feb 2021)
+* Fix: `multi-date` calendar now properly changes its visible calendar when `startDate` month or year changes.
+
 #### 2.0.0 (21 Feb 2021)
 * Change: separate types for `multi-date` and `single-date`.
 
