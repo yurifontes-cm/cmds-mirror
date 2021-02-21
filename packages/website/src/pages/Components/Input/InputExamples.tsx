@@ -215,48 +215,103 @@ const InputExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Input
-    id="full-name"
-    label="Full name" ${!exampleState.hasLabel ? `
-    hideLabel={true}` : ''} ${exampleState.disabled ? `
-    disabled={true}` : ''} ${exampleState.required ? `
-    required={true}` : ''} ${exampleState.isCounterVisible ? `
-    maxLength={80}
-    isCounterVisible={true}` : ''} ${exampleState.isInvalid ? `
-    errorMessage="Please fill in this field"
-    isInvalid={true}` : ''} ${exampleState.hasPlaceholder ? `
-    placeholder="Philip J. Fry"` : ''} ${exampleState.hasDescription ? `
-    description="Supplying all given names is optional"` : ''}
-    onChange={(event) => {
-        console.log('event:' , event.currentTarget.value);
-    }}
-    onBlur={(event) => {
-        // can also handle blur events and anything an input can use
-        console.log('event:' , event.currentTarget.value);
-    }} ${exampleState.iconSlotLeft ? `
-    iconSlotLeft={<SearchIcon size="16" />}` : ''} ${exampleState.iconSlotRight ? `
-    iconSlotRight={<CloseIcon size="16" />}` : ''} ${exampleState.connectRight === 'select'? `
-    connectRight={
-        <Select
-            defaultValue=""
-            label="Suffix"
-            hideLabel={true}
-            id="name-suffix"
-            placeholderText="Choose name suffix..."
-        >
-            <option>esq.</option>
-            <option>B.A.</option>
-            <option>B.A., Hons.</option>
-            <option>M.A.</option>
-            <option>M.Sc.</option>
-            <option>M.Eng</option>
-            <option>M.D.</option>
-            <option>Ph.D.</option>
-            <option>D.Phil.</option>
-        </Select>
-    }` : ''} ${exampleState.connectRight === 'button' ? `
-    connectRight={<Button id="example-input-connect-right">Submit</Button>}`: ''}
-/>`}
+                overrideOutput={`
+import {Input} from '@cmds/input';
+import {Button} from '@cmds/button';
+import {CloseIcon, SearchIcon} from '@cmds/icon';
+import {Select} from '@cmds/select';
+
+const Example = () => {
+    return (
+        <Input
+            id="full-name"
+            label="Full name" ${
+                !exampleState.hasLabel
+                    ? `
+            hideLabel={true}`
+                    : ''
+            } ${
+                    exampleState.disabled
+                        ? `
+            disabled={true}`
+                        : ''
+                } ${
+                    exampleState.required
+                        ? `
+            required={true}`
+                        : ''
+                } ${
+                    exampleState.isCounterVisible
+                        ? `
+            maxLength={80}
+            isCounterVisible={true}`
+                        : ''
+                } ${
+                    exampleState.isInvalid
+                        ? `
+            errorMessage="Please fill in this field"
+            isInvalid={true}`
+                        : ''
+                } ${
+                    exampleState.hasPlaceholder
+                        ? `
+            placeholder="Philip J. Fry"`
+                        : ''
+                } ${
+                    exampleState.hasDescription
+                        ? `
+            description="Supplying all given names is optional"`
+                        : ''
+                }
+            onChange={(event) => {
+                console.log('event:' , event.currentTarget.value);
+            }}
+            onBlur={(event) => {
+                // can also handle blur events and anything an input can use
+                console.log('event:' , event.currentTarget.value);
+            }} ${
+                exampleState.iconSlotLeft
+                    ? `
+            iconSlotLeft={<SearchIcon size="16" />}`
+                    : ''
+            } ${
+                    exampleState.iconSlotRight
+                        ? `
+            iconSlotRight={<CloseIcon size="16" />}`
+                        : ''
+                } ${
+                    exampleState.connectRight === 'select'
+                        ? `
+            connectRight={
+                <Select
+                    defaultValue=""
+                    label="Suffix"
+                    hideLabel={true}
+                    id="name-suffix"
+                    placeholderText="Choose name suffix..."
+                >
+                    <option>esq.</option>
+                    <option>B.A.</option>
+                    <option>B.A., Hons.</option>
+                    <option>M.A.</option>
+                    <option>M.Sc.</option>
+                    <option>M.Eng</option>
+                    <option>M.D.</option>
+                    <option>Ph.D.</option>
+                    <option>D.Phil.</option>
+                </Select>
+            }`
+                        : ''
+                } ${
+                    exampleState.connectRight === 'button'
+                        ? `
+            connectRight={<Button id="example-input-connect-right">Submit</Button>}`
+                        : ''
+                }
+        />
+    );
+}
+`}
             />
         </div>
     );
