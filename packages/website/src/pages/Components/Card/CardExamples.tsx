@@ -434,94 +434,101 @@ const CardExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Card
-    id="example-card-1"
-    title="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute",
-    label="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute" ${
-        exampleState.hasSubtitle === true
-            ? `
-    subtitle="Last edited 1 day ago"`
-            : ''
-    }
-    href="https://en.wikipedia.org/wiki/Lizzo" ${
-        exampleState.isSelectable === true
-            ? `
-    isSelectable={true}`
-            : ''
-    } ${
+                overrideOutput={`
+import {Card} from '@cmds/card';
+
+const Example = () => {
+    return (
+        <Card
+            id="example-card-1"
+            title="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute",
+            label="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute" ${
+                exampleState.hasSubtitle === true
+                    ? `
+            subtitle="Last edited 1 day ago"`
+                    : ''
+            }
+            href="https://en.wikipedia.org/wiki/Lizzo" ${
+                exampleState.isSelectable === true
+                    ? `
+            isSelectable={true}`
+                    : ''
+            } ${
                     exampleState.thumbnailSize !== 'small'
                         ? `
-    thumbnailSize="${exampleState.thumbnailSize}"`
+            thumbnailSize="${exampleState.thumbnailSize}"`
                         : ''
                 }  ${
                     exampleState.layout !== 'default'
                         ? `
-    layout="${exampleState.layout}"`
+            layout="${exampleState.layout}"`
                         : ''
                 } ${
                     exampleState.isLoading === true
                         ? `
-    isLoading={true}`
+            isLoading={true}`
                         : ''
                 } ${
                     exampleState.thumbnail === 'slot'
                         ? `
-    thumbnailSlot={
-        <img
-            src="lizzo.jpg"
-            alt="A studio photograph of a Black woman with purple and pink eye makeup, smiling"
-            srcset="lizzo.jpg,
-                    lizzo-2x.jpg 2x"
-        />
-    }`
+            thumbnailSlot={
+                <img
+                    src="lizzo.jpg"
+                    alt="A studio photograph of a Black woman with purple and pink eye makeup, smiling"
+                    srcset="lizzo.jpg,
+                            lizzo-2x.jpg 2x"
+                />
+            }`
                         : ''
                 } ${
                     exampleState.thumbnail === 'url'
                         ? `
-    thumbnailUrl="https://images.squarespace-cdn.com/content/v1/593070a42994cad2710a6439/1549373564272-VEUWNHK3ERM8XWVL3QIN/ke17ZwdGBToddI8pDm48kJB_XQ3Dc5SllUdWbukQo69Zw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpx6nEhjlnWL4Jp2yRUKnAHfAtKyAEGaEsOmaOT_zZoS2TtcLgPBsTCXYa-xKfKtauE/f.jpg"`
+            thumbnailUrl="https://images.squarespace-cdn.com/content/v1/593070a42994cad2710a6439/1549373564272-VEUWNHK3ERM8XWVL3QIN/ke17ZwdGBToddI8pDm48kJB_XQ3Dc5SllUdWbukQo69Zw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpx6nEhjlnWL4Jp2yRUKnAHfAtKyAEGaEsOmaOT_zZoS2TtcLgPBsTCXYa-xKfKtauE/f.jpg"`
                         : ''
                 } ${
                     exampleState.hasCustomActions
                         ? `
-    customActionSlot={` +
+            customActionSlot={` +
                           showCustomActionsCodeSample[exampleState.layout] +
                           `}`
                         : ''
                 } ${
                     exampleState.hasActions
                         ? `
-    actions={[
-        {
-            id: 'copy',
-            name: 'Copy',
-            onClick: () => {
-                console.log('you clicked copy:', '1');
-            },
-        },
-        {
-            id: 'rename',
-            name: 'Rename',
-            onClick: () => {
-                console.log('you clicked rename:', '2');
-            },
-        },
-        {
-            id: 'delete',
-            name: 'Delete',
-            onClick: () => {
-                console.log('you clicked delete:', '3');
-            },
-            isDestructiveAction: true,
-        },
-    ]}`
+            actions={[
+                {
+                    id: 'copy',
+                    name: 'Copy',
+                    onClick: () => {
+                        console.log('you clicked copy:', '1');
+                    },
+                },
+                {
+                    id: 'rename',
+                    name: 'Rename',
+                    onClick: () => {
+                        console.log('you clicked rename:', '2');
+                    },
+                },
+                {
+                    id: 'delete',
+                    name: 'Delete',
+                    onClick: () => {
+                        console.log('you clicked delete:', '3');
+                    },
+                    isDestructiveAction: true,
+                },
+            ]}`
                         : ''
                 } ${
                     exampleState.isMenuPositionChanged
                         ? `
-    defaultMenuPosition="top-right"`
+            defaultMenuPosition="top-right"`
                         : ''
                 }
-/>`}
+        />
+    );
+}`}
             />
         </div>
     );

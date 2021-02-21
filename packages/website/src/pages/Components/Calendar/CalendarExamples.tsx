@@ -182,61 +182,61 @@ const CalendarExamples = () => {
     };
 
     const calendarCodeOutput = `
-    <Calendar
-        id="example"
-        numberOfMonths="${exampleState.numberOfMonths}"${
+        <Calendar
+            id="example"
+            numberOfMonths="${exampleState.numberOfMonths}"${
         exampleState.type === 'single-date'
             ? `
-        date={{
-            day: 2,
-            month: 2,
-            year: 2020,
-        }}
-        type="single-date"
-        onSelectDate={(dateObj) => { console.log(dateObj); }}`
+            date={{
+                day: 2,
+                month: 2,
+                year: 2020,
+            }}
+            type="single-date"
+            onSelectDate={({day, month, year}) => { console.log({day, month, year}); }}`
             : ''
     }${
         exampleState.type === 'multi-date'
             ? `
-        startDate={startDate}
-        endDate={endDate}
-        type="multi-date"
-        onSelectStartDate={(dateObj) => { console.log(dateObj); }}
-        onSelectEndDate={(dateObj) => { console.log(dateObj); }}`
+            startDate={startDate}
+            endDate={endDate}
+            type="multi-date"
+            onSelectStartDate={({day, month, year}) => { console.log({day, month, year}); }}
+            onSelectEndDate={({day, month, year}) => { console.log({day, month, year}); }}`
             : ''
     }${
         exampleState.disabledAfter
             ? `
-        disabledDatesAfter={{
-            day: 3,
-            month: 2,
-            year: 2020,
-        }}`
+            disabledDatesAfter={{
+                day: 3,
+                month: 2,
+                year: 2020,
+            }}`
             : ''
     }${
         exampleState.disabledBefore
             ? `
-        disabledDatesBefore={{
-            day: 3,
-            month: 2,
-            year: 2020,
-        }}`
+            disabledDatesBefore={{
+                day: 3,
+                month: 2,
+                year: 2020,
+            }}`
             : ''
     }${
         exampleState.disabledCustom
             ? `
-        disabledDatesBy={(dateObj) => {
-            const {day, month, year} = dateObj;
+            disabledDatesBy={({day, month, year}) => {
+                const {day, month, year} = dateObj;
 
-            if (day > 5 && day < 10) {
-                return true;
-            }
+                if (day > 5 && day < 10) {
+                    return true;
+                }
 
-            return false;
-        }}`
+                return false;
+            }}`
             : ''
     }
-/>`;
+        />`;
 
     return (
         <div>
@@ -315,22 +315,33 @@ const CalendarExamples = () => {
                 hiddenProps={['disabledCustom']}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={
-                    exampleState.isWithinPopup
-                        ? `
-    <InlineDialog
-        onClose={() => {}}
-        onTriggerClick={(openState) => {}}
-        triggerButtonSlot={
-            <DateButton />
-        }
-        offset={popupOffset}
-        contentSlot={${`${calendarCodeOutput}`}}
-        isDialogControlledOpen={true}
-        id="dialog-calendar"
-    />`
-                        : `${calendarCodeOutput}`
-                }
+                overrideOutput={`
+ import {Calendar} from '@cmds/calendar';
+ import {InlineDialog} from '@cmds/inline-dialog';
+ import {CalendarIcon} from '@cmds/icon';
+ 
+ const Example = () => {
+    return (
+    ${
+        exampleState.isWithinPopup
+            ? `
+        <InlineDialog
+            onClose={() => {}}
+            onTriggerClick={(openState) => {}}
+            triggerButtonSlot={
+                <button>
+                    <CalendarIcon />
+                </button>
+            }
+            offset={popupOffset}
+            contentSlot={${`${calendarCodeOutput}`}}
+            isDialogControlledOpen={true}
+            id="dialog-calendar"
+        />`
+            : `${calendarCodeOutput}`
+    }
+    );
+}`}
             />
         </div>
     );
