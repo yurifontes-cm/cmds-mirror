@@ -24,13 +24,7 @@ export interface DateType {
     day: number;
 }
 
-export interface KeyDown extends DateType {
-    key?: string;
-}
-
-export type CalendarType = 'single-date' | 'multi-date';
-
-interface CalendarProps {
+type SingleCalendar = {
     /** A date object `{day, month, year}` to select. If no actual date selected, don’t set day. */
     date?: Partial<DateType>,
     /** Multi date selection start date `{day, month, year}`. */
@@ -38,7 +32,7 @@ interface CalendarProps {
     /** Multi date selection end date `{day, month, year}`. */
     endDate?: Partial<DateType>,
     /** Specifies the type of Calendar. */
-    type?: CalendarType,
+    type: 'single-date',
     /** A unique identifier for the component. Adds a qa hook. */
     id: string;
     /** A date object `{day, month, year}` of dates to disable before.  */
@@ -65,9 +59,52 @@ interface CalendarProps {
     onSelectEndDate?: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
-    /** Ref to the container of Calendar months. */
-    ref?: string;
+};
+
+type RangedCalendar = {
+    /** A date object `{day, month, year}` to select. If no actual date selected, don’t set day. */
+    date?: Partial<DateType>,
+    /** Multi date selection start date `{day, month, year}`. */
+    startDate?: Partial<DateType>,
+    /** Multi date selection end date `{day, month, year}`. */
+    endDate?: Partial<DateType>,
+    /** Specifies the type of Calendar. */
+    type: 'multi-date',
+    /** A unique identifier for the component. Adds a qa hook. */
+    id: string;
+    /** A date object `{day, month, year}` of dates to disable before.  */
+    disabledDatesBefore?: DateType;
+    /** A date object `{day, month, year}` of dates to disable after. */
+    disabledDatesAfter?: DateType;
+    /** Custom function to disable specific days */
+    disabledDatesBy?: (date: DateType) => boolean;
+    /** Shows the previous months days on the calendar */
+    isSiblingMonthsVisible?: boolean;
+    /** Number of months to display. */
+    numberOfMonths?: 'one' | 'two';
+    /** Callback for any key press on the Calendar buttons */
+    onKeyDown?: (keyData?: KeyDown) => void;
+    /** Callback which exposes {day, month, year} whenever a keyboard update happens */
+    onKeyboardUpdate?: (date?: DateType) => void;
+    /** Callback whenever the months are navigated next/previous */
+    onNavigateMonths?: () => void;
+    /** Callback which exposes {day, month, year} when a date is selected */
+    onSelectDate?: (date: DateType) => void;
+    /** Callback for the start date selection */
+    onSelectStartDate: (date: Partial<DateType>) => void;
+     /** Callback for the end date selection */
+    onSelectEndDate: (date: Partial<DateType>) => void;
+    /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
+    qaOverride?: string;
+};
+
+type CalendarProps = SingleCalendar | RangedCalendar;
+
+export interface KeyDown extends DateType {
+    key?: string;
 }
+
+export type CalendarType = 'single-date' | 'multi-date';
 
 const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     date = {month: undefined, year: undefined, day: undefined},
@@ -78,7 +115,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     id,
     isSiblingMonthsVisible = false,
     numberOfMonths = 'one',
-    onSelectDate,
+    onSelectDate = () => {},
     onKeyboardUpdate = () => {},
     onKeyDown = () => {},
     onNavigateMonths = () => {},

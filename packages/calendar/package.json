@@ -1,6 +1,6 @@
 {
   "name": "@cmds/calendar",
-  "version": "1.0.0",
+  "version": "2.0.0-0",
   "description": "A component primitive to build calendars and date-based and time pickers from, designed for you to build around with no added popup or input",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -9,6 +9,9 @@
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
+    "lint:css": "cd ../.. && yarn run lint:css",
+    "lint:js": "cd ../.. && yarn run lint:js",
+    "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
     "prepublish": "cd ../.. && npm run prepub @cmds/calendar",
