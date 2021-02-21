@@ -337,7 +337,7 @@ const ActionBarExamples = () => {
 import {Button} from '@cmds/button';
 import {InlineDialog} from '@cmds/inline-dialog';
 
-const ExampleActionBar = () => {
+const Example = () => {
                     ${
                         exampleState.actionType === 'inlineDialog'
                             ? `const [isInlineDialogOpen, setInlineDialogOpen] = useState(false);
