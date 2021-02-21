@@ -1,3 +1,6 @@
+#### 14.0.0 (21 Feb 2021)
+* Change: update `forwardRef` types.
+
 #### 13.3.0 (1 Feb 2021)
 * Add: New appearances, `outline` and `text`.
 

@@ -1,3 +1,6 @@
+#### 1.0.0 (21 Feb 2021)
+* Change: update `forwardRef` types.
+
 #### 0.5.0 (26 Nov 2020)
 * Add: `width` prop to set the width of the box manually, defaults to `auto`.
 

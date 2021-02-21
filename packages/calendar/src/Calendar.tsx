@@ -69,7 +69,7 @@ interface CalendarProps {
     ref?: string;
 }
 
-const Calendar = React.forwardRef(({
+const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     date = {month: undefined, year: undefined, day: undefined},
     disabledDatesBefore,
     disabledDatesAfter,
@@ -87,7 +87,7 @@ const Calendar = React.forwardRef(({
     startDate = {month: undefined, year: undefined, day: undefined},
     type = 'single-date',
     qaOverride,
-}: CalendarProps, ref: any) => {
+}: CalendarProps, ref) => {
 
     const {month, day, year} = date;
 

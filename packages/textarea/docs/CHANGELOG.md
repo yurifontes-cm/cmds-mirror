@@ -1,3 +1,6 @@
+#### 12.0.0 (21 Feb 2021)
+* Change: update `forwardRef` types.
+
 #### 11.2.1 (20 Jan 2021)
 
 -   Fix: Remove the gap underneath the `textarea`

@@ -86,7 +86,7 @@ interface Props {
     qaOverride?: string;
 }
 
-const Input = forwardRef(({
+const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
     autoFocus,
     connectRight,
     description,
@@ -105,7 +105,7 @@ const Input = forwardRef(({
     maxLength = 255,
     qaOverride,
     ...props
-}: Props & React.HTMLProps<HTMLInputElement>, ref: any) => {
+}: Props & React.HTMLProps<HTMLInputElement>, ref) => {
 
     const formHint = (
         <FormHint

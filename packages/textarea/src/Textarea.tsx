@@ -62,10 +62,6 @@ interface Props {
      */
     onBlur?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
     /**
-     * Allows the usage of React refs.
-     */
-    ref?: string;
-    /**
      * Sets the component to require user input for successful form submission.
      */
     required?: boolean;
@@ -83,7 +79,7 @@ interface Props {
     value: string;
 }
 
-const Textarea = forwardRef(({
+const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
             description,
             errorMessage,
             height,
@@ -103,7 +99,7 @@ const Textarea = forwardRef(({
             qaOverride,
             value,
             ...props
-        }: Props & React.HTMLProps<HTMLTextAreaElement>, ref: any) => {
+        }: Props, ref) => {
 
         const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 

@@ -6,7 +6,7 @@ interface NotificationButtonProps {
     isActive: boolean;
     onNotificationButtonClick: () => void;
 }
-const NotificationButton = React.forwardRef(({isActive, onNotificationButtonClick}: NotificationButtonProps, ref: any) => {
+const NotificationButton = React.forwardRef<HTMLButtonElement, NotificationButtonProps>(({isActive, onNotificationButtonClick}: NotificationButtonProps, ref: any) => {
 
     return (
         <button ref={ref} aria-live="polite" id="notification-button" onClick={onNotificationButtonClick} className="cmds-button cmds-button--none cmds-button--icon-only qa-button-notification-button cmds-notification-inbox__btn">

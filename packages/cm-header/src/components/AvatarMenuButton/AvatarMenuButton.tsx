@@ -11,7 +11,7 @@ interface AvatarMenuButton {
     isActive: boolean;
 }
 
-const AvatarMenuButton = React.forwardRef(({onClick, isActive}: AvatarMenuButton, ref: any) => {
+const AvatarMenuButton = React.forwardRef<HTMLButtonElement, AvatarMenuButton>(({onClick, isActive}: AvatarMenuButton, ref) => {
 
     const {name, email, accountType} = useContext(HeaderUserDataContext);
 
