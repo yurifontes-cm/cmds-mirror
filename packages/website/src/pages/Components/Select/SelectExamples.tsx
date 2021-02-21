@@ -230,6 +230,7 @@ const SelectExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Select} from '@cmds/select';
 import {Button} from '@cmds/button';
 

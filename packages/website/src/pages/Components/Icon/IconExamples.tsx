@@ -338,6 +338,7 @@ const IconExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {${exampleState.icon}} from '@cmds/icon';
 
 const Example = () => {

@@ -103,6 +103,7 @@ const StatusBarExamples = () => {
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {StatusBar} from '@cmds/status-bar';
 
 const Example = () => {

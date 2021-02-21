@@ -112,6 +112,7 @@ const FormLabelExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {FormLabel} from '@cmds/form-label';
 
 const Example = () => {

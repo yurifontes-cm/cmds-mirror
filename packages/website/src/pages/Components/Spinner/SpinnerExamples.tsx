@@ -112,6 +112,7 @@ const SpinnerExamples = () => {
                 conditionalProperties={[]}
                 mappedOptions={{}}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Spinner} from '@cmds/spinner';
 
 const Example = () => {

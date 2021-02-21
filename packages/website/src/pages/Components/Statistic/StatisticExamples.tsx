@@ -216,6 +216,7 @@ const StatisticExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Statistic} from '@cmds/statistic';
 import {StatusBadge} from '@cmds/status-badge';
 import {Tooltip} from '@cmds/tooltip';

@@ -149,6 +149,7 @@ const LozengeExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Lozenge} from '@cmds/lozenge';
 
 const Example = () => {

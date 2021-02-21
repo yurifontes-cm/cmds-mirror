@@ -181,6 +181,7 @@ const ProgressExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Progress} from '@cmds/progress';
 
 const Example = () => {

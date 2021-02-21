@@ -313,6 +313,7 @@ const SpacingExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 

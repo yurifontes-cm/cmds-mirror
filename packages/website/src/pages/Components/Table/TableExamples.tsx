@@ -358,6 +358,7 @@ const TableExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Table, Th, Td, Tr} from '@cmds/table';
 
 const Example = () => {

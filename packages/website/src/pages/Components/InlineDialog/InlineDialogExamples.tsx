@@ -297,6 +297,7 @@ const InlineDialogExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Choice} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';

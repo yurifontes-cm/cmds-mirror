@@ -192,6 +192,7 @@ const StatusBadgeExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {StatusBadge} from '@cmds/status-badge';
 
 const Example = () => {

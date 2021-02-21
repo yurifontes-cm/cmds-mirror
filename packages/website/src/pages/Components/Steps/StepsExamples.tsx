@@ -147,6 +147,7 @@ const StepsExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Steps} from '@cmds/steps';
 
 const Example = () => {

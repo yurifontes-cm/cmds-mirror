@@ -211,6 +211,7 @@ const OverflowMenuExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 
 const Example = () => {

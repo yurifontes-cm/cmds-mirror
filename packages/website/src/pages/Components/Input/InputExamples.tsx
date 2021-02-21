@@ -216,6 +216,7 @@ const InputExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
 import {CloseIcon, SearchIcon} from '@cmds/icon';

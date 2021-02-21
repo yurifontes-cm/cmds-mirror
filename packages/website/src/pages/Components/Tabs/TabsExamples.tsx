@@ -168,6 +168,7 @@ const TabsExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Tabs, Tab} from '@cmds/tabs';
 
 const Example = () => {
