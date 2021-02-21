@@ -159,47 +159,55 @@ const DatepickerExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Datepicker
-    label="Start date"
-    id="example-datepicker"
-    date={{year: '2018', month: '12', day: '11'}}
-    validateErrorMessage="Formatting error"
-    isClearable={${exampleState.isClearable}}
-    isDateError={${exampleState.isDateError}}
-    onDateChange={(dateObj) => {
-        console.log('dateObj: ', dateObj);
-    }}${
-        exampleState.label
-            ? ''
-            : `
-    hideLabel={${!exampleState.label}}`
-    }${
+                overrideOutput={`
+import {Datepicker} from '@cmds/datepicker';
+
+const Example = () => {
+    return (
+        <React.Fragment>
+            <Datepicker
+                label="Start date"
+                id="example-datepicker"
+                date={{year: '2018', month: '12', day: '11'}}
+                validateErrorMessage="Formatting error"
+                isClearable={${exampleState.isClearable}}
+                isDateError={${exampleState.isDateError}}
+                onDateChange={(dateObj) => {
+                    console.log('dateObj: ', dateObj);
+                }}${
+                    exampleState.label
+                        ? ''
+                        : `
+                hideLabel={${!exampleState.label}}`
+                }${
                     exampleState.hasDisabledDates
                         ? `
-    disableDates={{
-        past: {year: '2018', month: '11', day: '15'},
-        future: {year: '2018', month: '12', day: '10'},
-    }}`
+                disableDates={{
+                    past: {year: '2018', month: '11', day: '15'},
+                    future: {year: '2018', month: '12', day: '10'},
+                }}`
                         : ''
                 }
-/>${
-                    exampleState.isRanged
-                        ? `
-<Datepicker
-    isDateError={false}
-    date={{year: '2018', month: '12', day: '11'}}
-    validateErrorMessage="Formatting error"
-    isClearable={${exampleState.isClearable}}
-    label="End Date"
-    id="end-date-example"
-    onDateChange={(dateObj) => {
-        console.log('dateObj: ', dateObj);
-    }}
-/>
-`
-                        : ''
-                }
-`}
+            />${
+                exampleState.isRanged
+                    ? `
+            <Datepicker
+                isDateError={false}
+                date={{year: '2018', month: '12', day: '11'}}
+                validateErrorMessage="Formatting error"
+                isClearable={${exampleState.isClearable}}
+                label="End Date"
+                id="end-date-example"
+                onDateChange={(dateObj) => {
+                    console.log('dateObj: ', dateObj);
+                }}
+            />
+    `
+                    : ''
+            }
+    </React.Fragment>
+    );  
+}`}
             />
         </div>
     );
