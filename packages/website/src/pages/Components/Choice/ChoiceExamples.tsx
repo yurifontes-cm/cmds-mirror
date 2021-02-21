@@ -406,6 +406,8 @@ const ChoiceExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 import {Choice} from '@cmds/choice';
+import {Spacing} from '@cmds/spacing';
+import {CopyIcon} from '@cmds/icon';
 
 const Example = () => {
     return (

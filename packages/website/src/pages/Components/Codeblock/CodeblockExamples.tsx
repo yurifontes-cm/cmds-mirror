@@ -57,7 +57,7 @@ const controls = [
                     return {
                         language: 'none',
                         isSingleLine: false,
-                        isScrollable: false
+                        isScrollable: false,
                     };
                 },
             },
@@ -70,7 +70,7 @@ const controls = [
                 id: 'isSingleLine',
                 enableRule: (event: any, exampleState: any) => {
                     return {
-                        hasSuffixText: false
+                        hasSuffixText: false,
                     };
                 },
             },
@@ -79,7 +79,7 @@ const controls = [
                 id: 'isScrollable',
                 enableRule: (event: any, exampleState: any) => {
                     return {
-                        hasSuffixText: false
+                        hasSuffixText: false,
                     };
                 },
             },
@@ -257,15 +257,39 @@ const CodeblockExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 customChildProps={`{Your code here}`}
-                overrideOutput={`<Codeblock
-    language="${exampleState.language}" ${exampleState.isButtonVisible === true ? `
-    isButtonVisible={true}` : ''} ${exampleState.isScrollable === true ? `
-    isScrollable={true}` : ''} ${exampleState.isSingleLine === true ? `
-    type="single-line"` : ''} ${exampleState.hasSuffixText === true ? `
-    suffixText=".ripcurl.com.au"` : ''}
->
-    {Your code here}
-</Codeblock>`}
+                overrideOutput={`
+import {Codeblock} from '@cmds/codeblock';
+
+const Example = () => {
+    return (
+        <Codeblock
+            language="${exampleState.language}" ${
+                    exampleState.isButtonVisible === true
+                        ? `
+            isButtonVisible={true}`
+                        : ''
+                } ${
+                    exampleState.isScrollable === true
+                        ? `
+            isScrollable={true}`
+                        : ''
+                } ${
+                    exampleState.isSingleLine === true
+                        ? `
+            type="single-line"`
+                        : ''
+                } ${
+                    exampleState.hasSuffixText === true
+                        ? `
+            suffixText=".ripcurl.com.au"`
+                        : ''
+                }
+        >
+            \`{Your code here}\`
+        </Codeblock>
+    );
+}
+`}
             />
         </div>
     );
