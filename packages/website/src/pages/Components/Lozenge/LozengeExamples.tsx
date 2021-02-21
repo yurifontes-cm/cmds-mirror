@@ -148,20 +148,28 @@ const LozengeExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Lozenge${
-                    exampleState.customTheme
-                        ? `
-    theme={${JSON.stringify(theme, null, '\t')}}
-    `
-                        : ``
-                }appearance="${exampleState.appearance}"${
+                overrideOutput={`
+import {Lozenge} from '@cmds/lozenge';
+
+const Example = () => {
+    return (
+        <Lozenge${
+            exampleState.customTheme
+                ? `
+            theme={${JSON.stringify(theme, null, '\t')}}
+            `
+                : ``
+        }appearance="${exampleState.appearance}"${
                     exampleState.isUppercase
                         ? `
-    isUppercase={${exampleState.isUppercase}}`
+            isUppercase={${exampleState.isUppercase}}`
                         : ''
                 }>
-    ${lozengeText(exampleState.appearance)}
-</Lozenge>`}
+            ${lozengeText(exampleState.appearance)}
+        </Lozenge>
+    );
+}
+`}
             />
         </div>
     );
