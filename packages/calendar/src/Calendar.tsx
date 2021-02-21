@@ -59,9 +59,8 @@ type SingleCalendar = {
     onSelectEndDate?: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
-    /** Ref to the container of Calendar months. */
-    ref?: string;
 };
+
 type RangedCalendar = {
     /** A date object `{day, month, year}` to select. If no actual date selected, don’t set day. */
     date?: Partial<DateType>,
@@ -92,13 +91,11 @@ type RangedCalendar = {
     /** Callback which exposes {day, month, year} when a date is selected */
     onSelectDate?: (date: DateType) => void;
     /** Callback for the start date selection */
-    onSelectStartDate?: (date: Partial<DateType>) => void;
+    onSelectStartDate: (date: Partial<DateType>) => void;
      /** Callback for the end date selection */
-    onSelectEndDate?: (date: Partial<DateType>) => void;
+    onSelectEndDate: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
-    /** Ref to the container of Calendar months. */
-    ref?: string;
 };
 
 type CalendarProps = SingleCalendar | RangedCalendar;
