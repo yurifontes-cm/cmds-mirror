@@ -111,15 +111,25 @@ const FormLabelExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<FormLabel
-    type="${exampleState.type}"${
+                overrideOutput={`
+import {FormLabel} from '@cmds/form-label';
+
+const Example = () => {
+    return (
+        <FormLabel
+            type="${exampleState.type}"${
                     exampleState.type === 'single'
                         ? `
-    htmlFor="input-id"`
+            htmlFor="input-id"`
                         : ''
                 }>
-    ${exampleState.type === 'single' ? `Campaign name` : ''}${exampleState.type === 'multi' ? `Campaign details` : ''}
-</FormLabel>`}
+            ${exampleState.type === 'single' ? `Campaign name` : ''}${
+                    exampleState.type === 'multi' ? `Campaign details` : ''
+                }
+        </FormLabel>
+    );
+}
+`}
             />
         </div>
     );

@@ -116,14 +116,26 @@ const EditInlineExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<EditInline${exampleState.isInvalid ? `
-    isInvalid={${exampleState.isInvalid}}` : ''} 
-    editButtonText="Rename"
-    id="default"
-    label="Name your campaign"
-    onChange={() => {console.log('value changed!')}}
-    value="${inputState}" 
-/>`}
+                overrideOutput={`
+import {EditInline} from '@cmds/edit-inline';
+
+const Example = () => {
+    return (
+        <EditInline${
+            exampleState.isInvalid
+                ? `
+            isInvalid={${exampleState.isInvalid}}`
+                : ''
+        } 
+            editButtonText="Rename"
+            id="default"
+            label="Name your campaign"
+            onChange={() => {console.log('value changed!')}}
+            value="${inputState}" 
+        />
+    );
+}
+`}
             />
         </div>
     );
