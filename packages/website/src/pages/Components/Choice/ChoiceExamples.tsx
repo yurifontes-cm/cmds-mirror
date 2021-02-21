@@ -404,36 +404,44 @@ const ChoiceExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<div>
-    <Choice
-        name="choice-examples"
-        id="example-choice"
-        onChange={(event) => {
-            console.log('checked: ', event.currentTarget.checked);
-        }}
-        label=${
-            exampleState.appearance === 'base-panel'
-                ? `{
-            <div>
-                <Spacing between="small">
-                    <CopyIcon size="base" />
-                    <h2 className="cmds-typography-subtitle">Plain text email</h2>
-                    <p className="cmds-font-size--small">
-                        Keep things simple and personal with a text-only email.
-                    </p>
-                </Spacing>
-            </div>
-        }`
-                : `${bannerLabelCode}`
-        }${
+                overrideOutput={`
+import {Choice} from '@cmds/choice';
+
+const Example = () => {
+    return (
+        <div>
+            <Choice
+                name="choice-examples"
+                id="example-choice"
+                onChange={(event) => {
+                    console.log('checked: ', event.currentTarget.checked);
+                }}
+                label=${
+                    exampleState.appearance === 'base-panel'
+                        ? `{
+                    <div>
+                        <Spacing between="small">
+                            <CopyIcon size="base" />
+                            <h2 className="cmds-typography-subtitle">Plain text email</h2>
+                            <p className="cmds-font-size--small">
+                                Keep things simple and personal with a text-only email.
+                            </p>
+                        </Spacing>
+                    </div>
+                }`
+                        : `${bannerLabelCode}`
+                }${
                     exampleState.isCheckboxVisible
                         ? `
-        isCheckboxVisible={true}`
+                isCheckboxVisible={true}`
                         : ``
                 }
-        type="${exampleState.type}"
-        appearance="${exampleState.appearance}"
-/></div>`}
+                type="${exampleState.type}"
+                appearance="${exampleState.appearance}"
+            />
+        </div>
+    );
+}`}
             />
         </div>
     );

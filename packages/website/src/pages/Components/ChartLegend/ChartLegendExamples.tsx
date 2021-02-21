@@ -136,11 +136,15 @@ const ChartLegendExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<ChartLegend isStacked={${exampleState.isStacked}} data={${JSON.stringify(
-                    chartData,
-                    null,
-                    '\t'
-                )}} />`}
+                overrideOutput={`
+import {ChartLegend} from '@cmds/chart-legend';
+
+const Example = () => {
+    return (
+        <ChartLegend isStacked={${exampleState.isStacked}} data={${JSON.stringify(chartData, null, '\t')}} />
+    );
+}
+`}
             />
         </div>
     );
