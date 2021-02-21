@@ -281,32 +281,40 @@ const ButtonExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Button 
-    id="wat"
-    appearance="${exampleState.appearance}"${
+                overrideOutput={`
+import {Button} from '@cmds/button';
+import {CloseCircleIcon, AddIcon} from '@cmds/icon';
+
+const Example = () => {
+    return (
+        <Button 
+            id="wat"
+            appearance="${exampleState.appearance}"${
                     exampleState.disabled
                         ? `
-    disabled={${exampleState.disabled}}`
+            disabled={${exampleState.disabled}}`
                         : ''
                 }
-    onClick={() => { console.log('do something')}}${
-        exampleState.isLoading
-            ? `
-    isLoading={${exampleState.isLoading}}`
-            : ''
-    }${
+            onClick={() => { console.log('do something')}}${
+                exampleState.isLoading
+                    ? `
+            isLoading={${exampleState.isLoading}}`
+                    : ''
+            }${
                     exampleState.isIconOnly
                         ? `
-    isIconOnly={${exampleState.isIconOnly}}`
+            isIconOnly={${exampleState.isIconOnly}}`
                         : ''
                 }
-    size="${exampleState.size}">
-        ${exampleState.isIconOnly ? `<CloseCircleIcon size="32" />` : ''}${
+            size="${exampleState.size}">
+                ${exampleState.isIconOnly ? `<CloseCircleIcon size="32" />` : ''}${
                     exampleState.hasIcon ? `<AddIcon size="16" />` : ''
                 }${exampleState.hasIcon ? 'Manage tags' : ''}${
                     !exampleState.isIconOnly && !exampleState.hasIcon ? `${buttonText(exampleState.appearance)}` : ''
                 }
-</Button>`}
+        </Button>
+    );
+}`}
             />
         </div>
     );
