@@ -215,56 +215,66 @@ const StatisticExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Statistic
-    id="example-statistic" ${
-        variantProps[exampleState.variants].value !== undefined
-            ? `
-    value={${variantProps[exampleState.variants].value}}`
-            : ''
-    } ${
+                overrideOutput={`
+import {Statistic} from '@cmds/statistic';
+import {StatusBadge} from '@cmds/status-badge';
+import {Tooltip} from '@cmds/tooltip';
+
+const Example = () => {
+    return (
+        <Statistic
+            id="example-statistic" ${
+                variantProps[exampleState.variants].value !== undefined
+                    ? `
+            value={${variantProps[exampleState.variants].value}}`
+                    : ''
+            } ${
                     variantProps[exampleState.variants].isEmpty
                         ? `
-    isEmpty={true}`
+            isEmpty={true}`
                         : ''
                 } ${
                     variantProps[exampleState.variants].isValuePercentage === false
                         ? `
-    isValuePercentage={false}`
+            isValuePercentage={false}`
                         : ''
                 }${
                     exampleState.connectRight === 'status-badge'
                         ? `
-    connectRight={
-        <StatusBadge
-            id="example-statistic-status-badge"
-            data={{value: 12, status: 'positive', result: 'growth'}}
-        />
-    }`
+            connectRight={
+                <StatusBadge
+                    id="example-statistic-status-badge"
+                    data={{value: 12, status: 'positive', result: 'growth'}}
+                />
+            }`
                         : ''
                 }${
                     exampleState.hasSuppText === true
                         ? `
-    supplementaryText="489 emails"`
+            supplementaryText="489 emails"`
                         : ''
                 } ${
                     exampleState.hasTooltip === true
                         ? `
-    label={
-        <Tooltip
-            id="example-statistic-tip"
-            tooltipTriggerSlot={
-                <span className="c-example-statistic-tooltip-trigger">${
-                    variantProps[exampleState.variants].label
-                }</span>
-            }
-            tooltipSlot="Description for label"
-            position="top-center"
-        />
-    }`
+            label={
+                <Tooltip
+                    id="example-statistic-tip"
+                    tooltipTriggerSlot={
+                        <span className="c-example-statistic-tooltip-trigger">${
+                            variantProps[exampleState.variants].label
+                        }</span>
+                    }
+                    tooltipSlot="Description for label"
+                    position="top-center"
+                />
+            }`
                         : `
-    label="${variantProps[exampleState.variants].label}"`
+            label="${variantProps[exampleState.variants].label}"`
                 }
-/>`}
+        />
+    );
+}
+`}
             />
         </div>
     );
