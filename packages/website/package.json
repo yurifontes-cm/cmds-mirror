@@ -30,7 +30,7 @@
     "@cmds/box": "^4.1.1",
     "@cmds/breadcrumbs": "^2.0.1",
     "@cmds/button": "^14.0.0",
-    "@cmds/calendar": "^2.0.0",
+    "@cmds/calendar": "^2.0.1",
     "@cmds/card": "^5.8.3",
     "@cmds/card-layout": "^0.3.0",
     "@cmds/chart-legend": "^3.2.0",
