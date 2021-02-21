@@ -132,9 +132,15 @@ const DividerExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={{}}
-                overrideOutput={`<Divider${
-                    exampleState.spacing !== 'none' ? ` spacing="${exampleState.spacing}"` : ''
-                } />`}
+                overrideOutput={`
+import {Divider} from '@cmds/divider';
+
+const Example = () => {
+    return (
+        <Divider${exampleState.spacing !== 'none' ? ` spacing="${exampleState.spacing}"` : ''} />
+    );
+}
+`}
             />
         </div>
     );
