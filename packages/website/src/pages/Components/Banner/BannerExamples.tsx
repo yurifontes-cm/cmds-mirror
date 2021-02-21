@@ -204,6 +204,7 @@ const BannerExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Banner} from '@cmds/banner';
 
 const Example = () => {

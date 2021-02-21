@@ -258,6 +258,7 @@ const CodeblockExamples = () => {
                 mappedOptions={mappedOptions}
                 customChildProps={`{Your code here}`}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Codeblock} from '@cmds/codeblock';
 
 const Example = () => {

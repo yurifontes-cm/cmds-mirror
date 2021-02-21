@@ -160,6 +160,7 @@ const DatepickerExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Datepicker} from '@cmds/datepicker';
 
 const Example = () => {

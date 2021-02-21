@@ -282,6 +282,7 @@ const ButtonExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Button} from '@cmds/button';
 import {CloseCircleIcon, AddIcon} from '@cmds/icon';
 

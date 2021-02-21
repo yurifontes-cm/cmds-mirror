@@ -316,11 +316,12 @@ const CalendarExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
- import {Calendar} from '@cmds/calendar';
- import {InlineDialog} from '@cmds/inline-dialog';
- import {CalendarIcon} from '@cmds/icon';
+import React, {useState} from 'react';
+import {Calendar} from '@cmds/calendar';
+import {InlineDialog} from '@cmds/inline-dialog';
+import {CalendarIcon} from '@cmds/icon';
  
- const Example = () => {
+const Example = () => {
     return (
     ${
         exampleState.isWithinPopup

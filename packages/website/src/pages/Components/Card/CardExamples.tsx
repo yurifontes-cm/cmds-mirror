@@ -435,6 +435,7 @@ const CardExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Card} from '@cmds/card';
 
 const Example = () => {

@@ -405,6 +405,7 @@ const ChoiceExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Choice} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';
 import {CopyIcon} from '@cmds/icon';

@@ -333,7 +333,9 @@ const ActionBarExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`import {ActionBar, ActionBarButton} from '@cmds/action-bar';
+                overrideOutput={`
+import React, {useState} from 'react';
+import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Button} from '@cmds/button';
 import {InlineDialog} from '@cmds/inline-dialog';
 

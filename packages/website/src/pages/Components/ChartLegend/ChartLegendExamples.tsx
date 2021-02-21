@@ -137,6 +137,7 @@ const ChartLegendExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {ChartLegend} from '@cmds/chart-legend';
 
 const Example = () => {

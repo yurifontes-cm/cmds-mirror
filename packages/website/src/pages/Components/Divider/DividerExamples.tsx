@@ -133,6 +133,7 @@ const DividerExamples = () => {
                 conditionalProperties={[]}
                 mappedOptions={{}}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {Divider} from '@cmds/divider';
 
 const Example = () => {

@@ -168,6 +168,7 @@ const ActivityGaugeExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {ActivityGauge} from '@cmds/activity-gauge';
 import {StatusBadge} from '@cmds/status-badge';
 

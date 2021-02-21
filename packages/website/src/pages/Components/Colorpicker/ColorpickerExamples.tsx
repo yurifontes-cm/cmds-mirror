@@ -131,6 +131,7 @@ const ColorpickerExamples = () => {
                 mappedOptions={mappedOptions}
                 hiddenProps={['isManual']}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {ColorPicker} from '@cmds/colorpicker';
 
 const Example = () => {

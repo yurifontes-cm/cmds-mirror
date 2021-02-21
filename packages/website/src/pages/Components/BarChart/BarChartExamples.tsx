@@ -195,6 +195,7 @@ const BarChartExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
+import React, {useState} from 'react';
 import {BarChart} from '@cmds/bar-chart';
 
 const Example = () => {
