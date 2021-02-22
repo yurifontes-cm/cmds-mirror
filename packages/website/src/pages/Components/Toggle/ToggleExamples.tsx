@@ -42,8 +42,7 @@ const controls = [
     },
 ];
 
-const conditionalProperties: ConditionalProperty[] = [
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
@@ -134,22 +133,44 @@ const ToggleExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Toggle ${exampleState.appearance === 'slider' ? `
-    appearance="slider"` : ''}${exampleState.hideLabel ? `
-    hideLabel={true}` : ''}${exampleState.isDisabled ? `
-    disabled={true}` : ''}
-    id="example-toggle"
-    name="email-notifications"
-    label="Email notifications for updates"
-    onChange={(event) => {
-        console.log('Toggle clicked', event.currentTarget.checked);
-    }}
-    onClick={(event) => {
-        // optionally you can use the onClick if you need to block the toggle
-        // when using this with a fetch call and event.preventDefault();
-        // there is an example of this in the Journeys 'on' switch
-    }}
-/>`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Toggle} from '@cmds/toggle';
+
+const Example = () => {
+    return (
+        <Toggle ${
+            exampleState.appearance === 'slider'
+                ? `
+            appearance="slider"`
+                : ''
+        }${
+                    exampleState.hideLabel
+                        ? `
+            hideLabel={true}`
+                        : ''
+                }${
+                    exampleState.isDisabled
+                        ? `
+            disabled={true}`
+                        : ''
+                }
+            id="example-toggle"
+            name="email-notifications"
+            label="Email notifications for updates"
+            onChange={(event) => {
+                console.log('Toggle clicked', event.currentTarget.checked);
+            }}
+            onClick={(event) => {
+                // optionally you can use the onClick if you need to block the toggle
+                // when using this with a fetch call and event.preventDefault();
+                // there is an example of this in the Journeys 'on' switch
+            }}
+        />
+    );
+}
+
+export {Example};`}
             />
         </div>
     );
