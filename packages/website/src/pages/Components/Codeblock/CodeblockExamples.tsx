@@ -286,7 +286,7 @@ const Example = () => {
                         : ''
                 }
         >
-            \`{Your code here}\`
+            {\`${codeSample[exampleState.language]}\`}
         </Codeblock>
     );
 }
