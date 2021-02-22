@@ -1,9 +1,10 @@
-import React, {PureComponent} from 'react';
+import React, {PureComponent, SVGProps} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Icon.scss';
 
 export type IconSize = '8' | '16' | '20' | '24' | '28' | '32' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large';
+
 export interface BaseIconProps {
     color?: string;
     label?: string;
@@ -15,7 +16,7 @@ interface IconProps extends BaseIconProps {
     children: React.ReactNode;
 }
 
-class Icon extends PureComponent<IconProps> {
+class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
     static propTypes = {
         /** Allows you to override the existing behaviour of currentColor. */
         color: PropTypes.string,
@@ -33,7 +34,7 @@ class Icon extends PureComponent<IconProps> {
     };
 
     render() {
-        const {color, label, size, viewBox, children} = this.props;
+        const {color, label, size, viewBox, children, ...props} = this.props;
 
         return (
             <svg
@@ -45,7 +46,7 @@ class Icon extends PureComponent<IconProps> {
                 focusable="false"
                 fill={color}
                 viewBox={viewBox}
-                xmlns="http://www.w3.org/2000/svg">
+                xmlns="http://www.w3.org/2000/svg" {...props}>
                 {children}
             </svg>
         );
