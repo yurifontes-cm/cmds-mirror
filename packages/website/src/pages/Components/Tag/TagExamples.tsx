@@ -138,8 +138,8 @@ import {Tag} from '@cmds/tag';
 
 const Example = () => {
     return (
-        <Tag 
-            ariaLabel="Newsletters" 
+        <Tag
+            ariaLabel="Newsletters"
             id="newsletter"${
                 exampleState.disabled
                     ? `
@@ -159,7 +159,7 @@ const Example = () => {
     );
 }
 
-export {Tag};
+export {Example};
 `}
             />
         </div>

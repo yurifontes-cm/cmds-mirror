@@ -442,7 +442,7 @@ const Example = () => {
     return (
         <Card
             id="example-card-1"
-            title="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute",
+            title="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute"
             label="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute" ${
                 exampleState.hasSubtitle === true
                     ? `

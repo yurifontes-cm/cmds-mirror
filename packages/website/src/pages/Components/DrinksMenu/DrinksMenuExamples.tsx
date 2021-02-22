@@ -152,6 +152,7 @@ const DrinksMenuExamples = () => {
 import React, {useState} from 'react';
 import {DrinksMenuPanel, DrinksMenu} from '@cmds/drinks-menu';
 import {Spacing} from '@cmds/spacing';
+import {Button} from '@cmds/button';
 
 const Example = () => {
     return (
@@ -169,7 +170,7 @@ const Example = () => {
                 heading="Assistant" ${
                     exampleState.panels === 'two'
                         ? `
-                actions={[{controlsPanelKey: 'settings', PanelIcon: 
+                actions={[{controlsPanelKey: 'settings', PanelIcon:
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <defs />
                     <circle cx="12" cy="12" r="3" />
