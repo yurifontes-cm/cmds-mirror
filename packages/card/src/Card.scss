@@ -260,14 +260,14 @@
 
 .cmds-card.is-selectable {
     position: relative;
+}
 
-    & > .cmds-choice {
-        bottom: 0;
-        display: flex;
-        left: rem(-$cmds-g-space-medium);
-        position: absolute;
-        top: 0;
-    }
+.cmds-card.is-selectable > .cmds-choice {
+    bottom: 0;
+    display: flex;
+    left: rem(-$cmds-g-space-medium);
+    position: absolute;
+    top: 0;
 }
 
 .cmds-card.is-selectable > .cmds-choice--none {
@@ -280,38 +280,36 @@
         opacity: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
-
-    &.is-selected .cmds-choice-input,
-    &:hover .cmds-choice-input,
-    &:focus .cmds-choice-input {
-        opacity: 1; // [1]
-    }
 }
 
-.cmds-card.is-selectable {
-    @supports (-webkit-appearance: none) {
-        // [2]
-        & > .cmds-choice--none .cmds-choice-input,
-        &.is-selected > .cmds-choice--none .cmds-choice-input,
-        &:hover > .cmds-choice--none .cmds-choice-input,
-        &:focus > .cmds-choice--none .cmds-choice-input {
-            opacity: 0; // [3]
-        }
+.cmds-card.is-selectable > .cmds-choice--none.is-selected .cmds-choice-input,
+.cmds-card.is-selectable > .cmds-choice--none:hover .cmds-choice-input,
+.cmds-card.is-selectable > .cmds-choice--none:focus .cmds-choice-input {
+    opacity: 1; // [1]
+}
 
-        & > .cmds-choice--none .cmds-choice-styled {
-            opacity: 0;
-            transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
-        }
+@supports (-webkit-appearance: none) {
+    // [2]
+    .cmds-card.is-selectable > .cmds-choice--none .cmds-choice-input,
+    .cmds-card.is-selectable.is-selected > .cmds-choice--none .cmds-choice-input,
+    .cmds-card.is-selectable:hover > .cmds-choice--none .cmds-choice-input,
+    .cmds-card.is-selectable:focus > .cmds-choice--none .cmds-choice-input {
+        opacity: 0; // [3]
+    }
 
-        & > .cmds-choice--none .cmds-choice-input:focus + .cmds-choice-styled {
-            box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
-            opacity: 1;
-        }
+    .cmds-card.is-selectable > .cmds-choice--none .cmds-choice-styled {
+        opacity: 0;
+        transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
+    }
 
-        &:hover > .cmds-choice--none .cmds-choice-styled,
-        &:focus > .cmds-choice--none .cmds-choice-styled {
-            opacity: 1;
-        }
+    .cmds-card.is-selectable > .cmds-choice--none .cmds-choice-input:focus + .cmds-choice-styled {
+        box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
+        opacity: 1;
+    }
+
+    .cmds-card.is-selectable:hover > .cmds-choice--none .cmds-choice-styled,
+    .cmds-card.is-selectable:focus > .cmds-choice--none .cmds-choice-styled {
+        opacity: 1;
     }
 }
 
@@ -324,12 +322,12 @@
     .cmds-choice-styled {
         opacity: 1;
     }
+}
 
-    @supports (-webkit-appearance: none) {
-        // [3]
-        .cmds-choice-input {
-            opacity: 0;
-        }
+@supports (-webkit-appearance: none) {
+    // [3]
+    .cmds-card.is-selectable.is-selectable--visible > .cmds-choice--none .cmds-choice-input {
+        opacity: 0;
     }
 }
 
