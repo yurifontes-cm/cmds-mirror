@@ -32,10 +32,10 @@
 .cmds-tag a {
     color: currentColor; // [1]
     text-decoration: none;
+}
 
-    &:focus {
-        outline: none;
-    }
+.cmds-tag a:focus {
+    outline: none;
 }
 
 .cmds-tag button {
@@ -88,16 +88,16 @@
     display: flex;
     padding: rem(7) rem(6); // [1]
     transition: background $cmds-g-transition-instant linear;
+}
 
-    &:hover {
-        background: $cmds-tag-button-hover-background-color;
-    }
+.cmds-tag__remove-button:hover {
+    background: $cmds-tag-button-hover-background-color;
+}
 
-    &:focus {
-        background: $cmds-tag-delete-button-focus-background-color;
-        color: $cmds-tag-text-color;
-        outline: 0;
-    }
+.cmds-tag__remove-button:focus {
+    background: $cmds-tag-delete-button-focus-background-color;
+    color: $cmds-tag-text-color;
+    outline: 0;
 }
 
 .cmds-tag__add-button {
@@ -108,12 +108,12 @@
     display: flex;
     line-height: 1;
     padding: rem($cmds-tag-label-padding-vertical) rem($cmds-tag-label-padding-horizontal);
+}
 
-    &:focus {
-        outline: 0;
-    }
+.cmds-tag__add-button:focus {
+    outline: 0;
+}
 
-    &:active {
-        transform: translateY(1px);
-    }
+.cmds-tag__add-button:active {
+    transform: translateY(1px);
 }

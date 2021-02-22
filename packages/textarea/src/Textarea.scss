@@ -17,22 +17,22 @@
     transition: box-shadow $cmds-g-transition-instant ease;
     vertical-align: top; // [1]
     width: 100%;
+}
 
-    &:focus {
-        box-shadow: $cmds-textarea-focus-shadow;
-    }
+.cmds-textarea:focus {
+    box-shadow: $cmds-textarea-focus-shadow;
+}
 
-    &:disabled {
-        opacity: $cmds-g-opacity-disabled;
-    }
+.cmds-textarea:disabled {
+    opacity: $cmds-g-opacity-disabled;
+}
 
-    &.is-invalid {
-        box-shadow: $cmds-textarea-invalid-shadow;
-    }
+.cmds-textarea.is-invalid {
+    box-shadow: $cmds-textarea-invalid-shadow;
+}
 
-    &.is-invalid:focus {
-        box-shadow: $cmds-textarea-invalid-focus-shadow;
-    }
+.cmds-textarea.is-invalid:focus {
+    box-shadow: $cmds-textarea-invalid-focus-shadow;
 }
 
 .cmds-textarea--resize-none {

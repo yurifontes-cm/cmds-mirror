@@ -95,20 +95,20 @@
 .cmds-modal__content {
     color: $cmds-modal-content-text-color;
     padding: 0 rem($cmds-modal-vertical-spacing);
+}
 
-    > p:first-child {
-        margin-top: 0;
-    }
+.cmds-modal__content > p:first-child {
+    margin-top: 0;
+}
 
-    > p:last-child {
-        margin-bottom: 0;
-    }
+.cmds-modal__content > p:last-child {
+    margin-bottom: 0;
+}
 
-    &.is-center {
-        align-items: center;
-        display: flex;
-        justify-content: center;
-    }
+.cmds-modal__content.is-center {
+    align-items: center;
+    display: flex;
+    justify-content: center;
 }
 
 /**
@@ -138,18 +138,18 @@
     padding: 0 rem($cmds-modal-vertical-spacing);
     padding-top: rem($cmds-g-space-medium);
     width: 100%;
+}
 
-    // overwrite button component
-    .cmds-button--link {
-        color: $cmds-g-color-grey-700;
-        font-size: rem($cmds-g-font-size-small);
-        text-decoration: underline;
+// overwrite button component
+.cmds-modal__footer .cmds-button--link {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    text-decoration: underline;
+}
 
-        &:hover,
-        &:focus {
-            text-decoration: none;
-        }
-    }
+.cmds-modal__footer .cmds-button--link:hover,
+.cmds-modal__footer .cmds-button--link:focus {
+    text-decoration: none;
 }
 
 .cmds-modal__footer-text {
@@ -163,63 +163,63 @@
 
 /* =Large modal
 ----------------------------------------------------------------------------- */
-.cmds-modal--size-large {
-    /**
-     * 1. Width maximum needs to be here, due to the existence of ReactClickOutside as a wrapper.
-     * 2. This class needs to control the structure of contents of the large modal, as well as the padding.
-     * 3. Offset for the vertical inner padding for when there is no header present.
-     */
+/**
+ * 1. Width maximum needs to be here, due to the existence of ReactClickOutside as a wrapper.
+ * 2. This class needs to control the structure of contents of the large modal, as well as the padding.
+ * 3. Offset for the vertical inner padding for when there is no header present.
+ */
 
-    .cmds-modal__inner {
-        max-width: rem($cmds-modal-size-large-inner-max-width); // [1]
-        width: calc(100% - 20px) !important; // to override the inline style
+.cmds-modal--size-large .cmds-modal__inner {
+    max-width: rem($cmds-modal-size-large-inner-max-width); // [1]
+    width: calc(100% - 20px) !important; // to override the inline style
+}
+
+.cmds-modal--size-large .cmds-modal__inner-padding {
+    // [2]
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 100px);
+    margin-left: 0;
+    margin-right: 0;
+    padding-bottom: rem($cmds-modal-size-large-inner-vertical-spacing); // [2]
+    padding-top: rem($cmds-modal-size-large-inner-vertical-spacing); // [2]
+    top: rem($cmds-modal-size-large-inner-top-offset);
+}
+
+// For height
+@media screen and (min-height: 1000px) {
+    .cmds-modal--size-large .cmds-modal__inner-padding {
+        max-height: rem($cmds-modal-size-large-mq-large-height-screen-inner-min-max-height);
+        min-height: rem($cmds-modal-size-large-mq-large-height-screen-inner-min-max-height);
+        top: rem($cmds-modal-size-large-mq-large-height-screen-inner-top-offset);
     }
+}
 
-    .cmds-modal__inner-padding {
-        // [2]
-        display: flex;
-        flex-direction: column;
-        height: calc(100vh - 100px);
-        margin-left: 0;
-        margin-right: 0;
-        padding-bottom: rem($cmds-modal-size-large-inner-vertical-spacing); // [2]
-        padding-top: rem($cmds-modal-size-large-inner-vertical-spacing); // [2]
-        top: rem($cmds-modal-size-large-inner-top-offset);
+.cmds-modal--size-large .cmds-modal__header {
+    border-bottom: 1px solid $cmds-modal-size-large-border-color;
+    padding-bottom: rem($cmds-modal-size-large-header-bottom-spacing);
+}
 
-        // For height
-        @media screen and (min-height: 1000px) {
-            max-height: rem($cmds-modal-size-large-mq-large-height-screen-inner-min-max-height);
-            min-height: rem($cmds-modal-size-large-mq-large-height-screen-inner-min-max-height);
-            top: rem($cmds-modal-size-large-mq-large-height-screen-inner-top-offset);
-        }
-    }
+.cmds-modal--size-large .cmds-modal__heading {
+    line-height: 1.5;
+}
 
-    .cmds-modal__header {
-        border-bottom: 1px solid $cmds-modal-size-large-border-color;
-        padding-bottom: rem($cmds-modal-size-large-header-bottom-spacing);
-    }
+.cmds-modal--size-large .cmds-modal__content {
+    border-bottom: 1px solid $cmds-modal-size-large-border-color;
+    flex-grow: 1;
+    padding-bottom: rem($cmds-modal-size-large-content-bottom-spacing);
+}
 
-    .cmds-modal__heading {
-        line-height: 1.5;
-    }
+.cmds-modal--size-large .cmds-modal__content:first-child {
+    padding-top: rem($cmds-modal-size-large-inner-vertical-spacing); // [3]
+}
 
-    .cmds-modal__content {
-        border-bottom: 1px solid $cmds-modal-size-large-border-color;
-        flex-grow: 1;
-        padding-bottom: rem($cmds-modal-size-large-content-bottom-spacing);
-    }
+.cmds-modal--size-large .cmds-modal__header + .cmds-modal__content {
+    padding-top: rem($cmds-modal-size-large-heading-content-top-spacing);
+}
 
-    .cmds-modal__content:first-child {
-        padding-top: rem($cmds-modal-size-large-inner-vertical-spacing); // [3]
-    }
-
-    .cmds-modal__header + .cmds-modal__content {
-        padding-top: rem($cmds-modal-size-large-heading-content-top-spacing);
-    }
-
-    .cmds-modal__footer {
-        padding-top: rem($cmds-modal-size-large-footer);
-    }
+.cmds-modal--size-large .cmds-modal__footer {
+    padding-top: rem($cmds-modal-size-large-footer);
 }
 
 /**

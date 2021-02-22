@@ -8,26 +8,26 @@
     position: relative;
     transition: background-color $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     width: 100%;
+}
 
-    &::before,
-    &::after {
-        background-color: $cmds-status-bar-gap-background-color;
-        content: '';
-        height: 100%;
-        position: absolute;
-        top: 0;
-        transform: translate(-50%);
-        width: rem($cmds-status-bar-gap-width);
-        z-index: $cmds-status-bar-gap-zindex-layer;
-    }
+.cmds-status-bar::before,
+.cmds-status-bar::after {
+    background-color: $cmds-status-bar-gap-background-color;
+    content: '';
+    height: 100%;
+    position: absolute;
+    top: 0;
+    transform: translate(-50%);
+    width: rem($cmds-status-bar-gap-width);
+    z-index: $cmds-status-bar-gap-zindex-layer;
+}
 
-    &::before {
-        left: 33.333%;
-    }
+.cmds-status-bar::before {
+    left: 33.333%;
+}
 
-    &::after {
-        left: 66.666%;
-    }
+.cmds-status-bar::after {
+    left: 66.666%;
 }
 
 .cmds-status-bar--1 {
@@ -48,27 +48,27 @@
     position: absolute;
     top: 0;
     width: 100%;
+}
 
-    &::after {
-        background-color: $cmds-status-bar-step-unfinished-background-color;
-        content: '';
-        height: 100%;
-        position: absolute;
-        right: 0;
-        top: 0;
-        transition: transform $cmds-g-transition-base $cmds-g-transition-ease-in-out;
-        width: 100%;
+.cmds-status-bar__inner::after {
+    background-color: $cmds-status-bar-step-unfinished-background-color;
+    content: '';
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: transform $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    width: 100%;
+}
 
-        .cmds-status-bar--1 & {
-            transform: translateX(33.333%);
-        }
+.cmds-status-bar--1 .cmds-status-bar__inner::after {
+    transform: translateX(33.333%);
+}
 
-        .cmds-status-bar--2 & {
-            transform: translateX(66.666%);
-        }
+.cmds-status-bar--2 .cmds-status-bar__inner::after {
+    transform: translateX(66.666%);
+}
 
-        .cmds-status-bar--3 & {
-            transform: translateX(100%);
-        }
-    }
+.cmds-status-bar--3 .cmds-status-bar__inner::after {
+    transform: translateX(100%);
 }
