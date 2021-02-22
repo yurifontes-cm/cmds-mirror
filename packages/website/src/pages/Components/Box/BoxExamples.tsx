@@ -249,6 +249,7 @@ const BoxExamples = () => {
 import React, {useState} from 'react';
 import {Box} from '@cmds/box';
 import {Spacing} from '@cmds/spacing';
+import {Button} from '@cmds/button';
 
 const Example = () => {
     const [isActive, setActive] = useState(true);

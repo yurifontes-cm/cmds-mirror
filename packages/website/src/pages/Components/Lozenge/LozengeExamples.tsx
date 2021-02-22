@@ -154,13 +154,13 @@ import {Lozenge} from '@cmds/lozenge';
 
 const Example = () => {
     return (
-        <Lozenge${
+        <Lozenge ${
             exampleState.customTheme
                 ? `
             theme={${JSON.stringify(theme, null, '\t')}}
             `
                 : ``
-        }   
+        }
             appearance="${exampleState.appearance}"${
                     exampleState.isUppercase
                         ? `

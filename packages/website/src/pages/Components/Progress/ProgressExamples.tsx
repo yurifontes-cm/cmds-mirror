@@ -183,6 +183,7 @@ const ProgressExamples = () => {
                 overrideOutput={`
 import React, {useState} from 'react';
 import {Progress} from '@cmds/progress';
+import {Button} from '@cmds/button';
 
 const Example = () => {
 
@@ -211,7 +212,7 @@ const Example = () => {
                     ? `
             ${
                 exampleState.hasDescriptionSlot
-                    ? `descriptionSlot="You have completed {completedActions} of {totalActions} actions"`
+                    ? 'descriptionSlot={`You have completed ${completedActions} of ${totalActions} actions`}'
                     : ``
             }`
                     : ''

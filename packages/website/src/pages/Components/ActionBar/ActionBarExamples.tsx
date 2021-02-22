@@ -337,6 +337,7 @@ const ActionBarExamples = () => {
 import React, {useState} from 'react';
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Button} from '@cmds/button';
+import {CopyIcon, DeleteIcon} from '@cmds/icon';
 import {InlineDialog} from '@cmds/inline-dialog';
 
 const Example = () => {
