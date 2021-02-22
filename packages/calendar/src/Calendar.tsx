@@ -33,7 +33,7 @@ type SingleCalendar = {
     /** Multi date selection end date `{day, month, year}`. */
     endDate?: Partial<DateType>,
     /** Specifies the type of Calendar. */
-    type: 'single-date',
+    type: CalendarType,
     /** A unique identifier for the component. Adds a qa hook. */
     id: string;
     /** A date object `{day, month, year}` of dates to disable before.  */
@@ -70,7 +70,7 @@ type RangedCalendar = {
     /** Multi date selection end date `{day, month, year}`. */
     endDate?: Partial<DateType>,
     /** Specifies the type of Calendar. */
-    type: 'multi-date',
+    type: CalendarType,
     /** A unique identifier for the component. Adds a qa hook. */
     id: string;
     /** A date object `{day, month, year}` of dates to disable before.  */
@@ -105,7 +105,7 @@ export interface KeyDown extends DateType {
     key?: string;
 }
 
-export type CalendarType = 'single-date' | 'multi-date';
+export type CalendarType = 'single-date' | 'multi-date' | undefined | null;
 
 const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     date = {month: undefined, year: undefined, day: undefined},
@@ -355,8 +355,13 @@ Calendar.propTypes = {
         ]),
     }),
     /** Specifies the type of Calendar. */
-    type: PropTypes.any,
-    // type: PropTypes.oneOf(['single-date', 'multi-date']),
+    // type: PropTypes.any,
+    type: PropTypes.oneOf([
+        'single-date',
+        'multi-date',
+        undefined,
+        null,
+    ]),
     /** A unique identifier for the component. Adds a qa hook. */
     id: PropTypes.string.isRequired,
     /** A date object `{day, month, year}` of dates to disable before.  */
