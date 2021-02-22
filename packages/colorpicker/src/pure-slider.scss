@@ -4,38 +4,6 @@
     position: absolute;
     user-select: none;
 
-    &.is-vertical {
-        bottom: 0;
-        cursor: ns-resize;
-        left: 50%;
-        top: 0;
-        width: 10px;
-
-        .cmds-colorpicker__track {
-            bottom: 0;
-            left: 50%;
-            margin-left: -4px;
-            position: absolute;
-            top: 0;
-            width: 8px;
-        }
-    }
-
-    &.is-horizontal {
-        cursor: ew-resize;
-        height: 10px;
-        left: 0;
-        right: 0;
-        top: 50%;
-
-        .cmds-colorpicker__track {
-            height: 8px;
-            left: 0;
-            position: absolute;
-            right: 0;
-        }
-    }
-
     .cmds-colorpicker__track {
         background: #888;
         border-radius: 3px;
@@ -57,13 +25,40 @@
     }
 }
 
+.cmds-colorpicker__slider.is-vertical {
+    bottom: 0;
+    cursor: ns-resize;
+    left: 50%;
+    top: 0;
+    width: 10px;
+
+    .cmds-colorpicker__track {
+        bottom: 0;
+        left: 50%;
+        margin-left: -4px;
+        position: absolute;
+        top: 0;
+        width: 8px;
+    }
+}
+
+.cmds-colorpicker__slider.is-horizontal {
+    cursor: ew-resize;
+    height: 10px;
+    left: 0;
+    right: 0;
+    top: 50%;
+
+    .cmds-colorpicker__track {
+        height: 8px;
+        left: 0;
+        position: absolute;
+        right: 0;
+    }
+}
+
 .cmds-colorpicker__hue-slider {
     position: absolute;
-
-    .is-horizontal & {
-        bottom: 30px;
-        width: calc(100% - 40px);
-    }
 
     .cmds-colorpicker__track {
         background: linear-gradient(
@@ -83,23 +78,28 @@
     }
 }
 
+.is-horizontal .cmds-colorpicker__hue-slider {
+    bottom: 30px;
+    width: calc(100% - 40px);
+}
+
 .cmds-colorpicker__opacity-slider {
     bottom: 1.3em;
     left: 1em;
     position: absolute;
     right: 2em;
+}
 
-    .cmds-colorpicker__slider {
-        background: #fff
-            url('data:image/gif;base64,R0lGODdhEAAQAPEAAMvLy8zMzP///wAAACwAAAAAEAAQAEACHYxvosstCAEMrq6Jj812Y59NIDQipdY5XLWqH4sVADs=')
-            repeat;
-        background-size: 8px 8px;
+.cmds-colorpicker__opacity-slider .cmds-colorpicker__slider {
+    background: #fff
+        url('data:image/gif;base64,R0lGODdhEAAQAPEAAMvLy8zMzP///wAAACwAAAAAEAAQAEACHYxvosstCAEMrq6Jj812Y59NIDQipdY5XLWqH4sVADs=')
+        repeat;
+    background-size: 8px 8px;
+    height: 8px;
+
+    .cmds-colorpicker__track {
+        background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #fff 100%);
         height: 8px;
-
-        .cmds-colorpicker__track {
-            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #fff 100%);
-            height: 8px;
-            margin-top: -4px;
-        }
+        margin-top: -4px;
     }
 }

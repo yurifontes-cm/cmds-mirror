@@ -1,6 +1,5 @@
 import React, {useState, Component} from 'react';
-import {ColorPicker} from '../src';s
-
+import {ColorPicker} from '../src';
 
 const controls = [
     {
