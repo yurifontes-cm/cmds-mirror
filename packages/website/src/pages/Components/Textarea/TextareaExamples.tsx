@@ -185,61 +185,72 @@ const TextareaExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Textarea
-    id="favorite-cmds-component"
-    label="Favourite CMDS component and why" ${
-        !exampleState.hasLabel
-            ? `
-    hideLabel={true}`
-            : ''
-    } ${
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Textarea} from '@cmds/textarea';
+
+const Example = () => {
+    return (
+        <Textarea
+            id="favorite-cmds-component"
+            label="Favourite CMDS component and why" ${
+                !exampleState.hasLabel
+                    ? `
+            hideLabel={true}`
+                    : ''
+            } ${
                     exampleState.height !== 'default'
                         ? `
-    height="${exampleState.height}"`
+            height="${exampleState.height}"`
                         : ''
                 } ${
                     exampleState.disabled
                         ? `
-    disabled={true}`
+            disabled={true}`
                         : ''
                 } ${
                     exampleState.readonly
                         ? `
-    readonly={true}`
+            readonly={true}`
                         : ''
                 } ${
                     exampleState.required
                         ? `
-    required={true}`
+            required={true}`
                         : ''
                 } ${
                     exampleState.isCounterVisible
                         ? `
-    maxLength={500}
-    isCounterVisible={true}`
+            maxLength={500}
+            isCounterVisible={true}`
                         : ''
                 } ${
                     exampleState.isInvalid
                         ? `
-    errorMessage="Sorry, you need a better description"
-    isInvalid={true}`
+            errorMessage="Sorry, you need a better description"
+            isInvalid={true}`
                         : ''
                 } ${
                     exampleState.hasPlaceholder
                         ? `
-    placeholder="The Button! It’s easy to use"`
+            placeholder="The Button! It’s easy to use"`
                         : ''
                 } ${
                     exampleState.hasDescription
                         ? `
-    description="This can give us ideas on how to improve"`
+            description="This can give us ideas on how to improve"`
                         : ''
                 }
-    value={"${textValue}"}
-    onChange={(event) => {
-        console.log('event' , event.currentTarget.value);
-    }}
-/>`}
+            value={"${textValue}"}
+            onChange={(event) => {
+                console.log('event' , event.currentTarget.value);
+            }}
+        />
+    );
+}
+
+export {Example};
+`}
             />
         </div>
     );
