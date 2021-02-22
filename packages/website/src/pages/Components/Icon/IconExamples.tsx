@@ -346,6 +346,8 @@ const Example = () => {
         <${exampleState.icon} size="${exampleState.size}" />
     );
 }
+
+export {Example};
 `}
             />
         </div>

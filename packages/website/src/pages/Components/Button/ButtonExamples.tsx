@@ -315,7 +315,9 @@ const Example = () => {
                 }
         </Button>
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

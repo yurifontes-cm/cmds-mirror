@@ -378,7 +378,9 @@ const Example = () => {
             </Spacing>
         </Spacing>
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

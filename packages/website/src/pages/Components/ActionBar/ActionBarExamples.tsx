@@ -517,7 +517,9 @@ return (
                 }
         ]}
     />);
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

@@ -275,6 +275,8 @@ const Example = () => {
         />
     );
 }
+
+export {Example};
 `}
             />
         </div>

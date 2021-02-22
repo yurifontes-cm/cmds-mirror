@@ -131,7 +131,9 @@ const Example = () => {
                 : `<Spinner size="${exampleState.size}" />`
         }
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

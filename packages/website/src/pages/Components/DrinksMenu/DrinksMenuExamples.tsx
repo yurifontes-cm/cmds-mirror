@@ -201,6 +201,8 @@ const Example = () => {
         </DrinksMenu>
     );
 }
+
+export {Example};
 `}
             />
         </div>

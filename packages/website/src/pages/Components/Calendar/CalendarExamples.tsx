@@ -342,7 +342,9 @@ const Example = () => {
             : `${calendarCodeOutput}`
     }
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

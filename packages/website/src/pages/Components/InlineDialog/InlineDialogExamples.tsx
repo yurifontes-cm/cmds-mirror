@@ -363,7 +363,9 @@ const Example = () => {
             id="dialog-examplepreview"
         />
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

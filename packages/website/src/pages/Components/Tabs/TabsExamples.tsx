@@ -231,7 +231,9 @@ const Example = () => {
             </Tab>
         </Tabs>
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

@@ -145,7 +145,8 @@ const Example = () => {
         <ChartLegend isStacked={${exampleState.isStacked}} data={${JSON.stringify(chartData, null, '\t')}} />
     );
 }
-`}
+
+export {Example};`}
             />
         </div>
     );

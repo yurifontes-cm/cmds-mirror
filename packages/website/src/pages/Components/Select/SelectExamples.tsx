@@ -301,7 +301,9 @@ const Example = () => {
             <option value="l">Sparkling water</option>
         </Select>
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

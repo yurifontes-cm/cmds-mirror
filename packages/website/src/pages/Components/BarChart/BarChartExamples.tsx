@@ -202,7 +202,9 @@ const Example = () => {
     return (
         <BarChart data={${JSON.stringify(exampleState.variants === 'default' ? defaultData : moreData, null, '\t')}} />
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

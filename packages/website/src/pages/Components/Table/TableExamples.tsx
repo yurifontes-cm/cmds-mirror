@@ -441,7 +441,9 @@ const Example = () => {
             </tbody>
         </Table>
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

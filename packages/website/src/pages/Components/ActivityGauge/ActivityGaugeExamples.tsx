@@ -186,7 +186,9 @@ const Example = () => {
                     data={${JSON.stringify(activityGaugeData.statusBadgeData)}}
                 />} 
         />);
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

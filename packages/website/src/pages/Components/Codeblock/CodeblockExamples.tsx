@@ -290,6 +290,8 @@ const Example = () => {
         </Codeblock>
     );
 }
+
+export {Example};
 `}
             />
         </div>

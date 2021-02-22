@@ -141,6 +141,8 @@ const Example = () => {
         <Divider${exampleState.spacing !== 'none' ? ` spacing="${exampleState.spacing}"` : ''} />
     );
 }
+
+export {Example};
 `}
             />
         </div>

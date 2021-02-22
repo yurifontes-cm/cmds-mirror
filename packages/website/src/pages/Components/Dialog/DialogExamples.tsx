@@ -584,7 +584,9 @@ const Example = () => {
     return (
         ${exampleState.isFormSubmit ? dialogFormOverrideOutput : dialogOverrideOutput}
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

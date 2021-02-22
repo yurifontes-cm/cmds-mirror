@@ -198,6 +198,8 @@ const Example = () => {
         </SkeletonLoader>
     );
 }
+
+export {Example};
 `}
             />
         </div>

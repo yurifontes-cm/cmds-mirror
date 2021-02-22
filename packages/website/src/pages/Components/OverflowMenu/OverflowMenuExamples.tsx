@@ -269,6 +269,8 @@ const Example = () => {
         </OverflowMenu>
     );
 }
+
+export {Example};
 `}
             />
         </div>

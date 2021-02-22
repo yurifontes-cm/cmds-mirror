@@ -231,7 +231,9 @@ const Example = () => {
             ${bannerContent.children}
         </Banner>
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

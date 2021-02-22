@@ -353,7 +353,7 @@ import React, {useState} from 'react';
 import {HeaderDataProvider, NotificationInboxProvider, CmHeader} from '@cmds/cm-header';
 
 // as most data here is handled by the provider, you only need to provide the active page
-const App = () => (
+const Example = () => (
     <HeaderDataProvider OnHeaderDataError={() => window.location.assign('/error.aspx')} clientId={1234}>
         {({actions, isHeaderReady, headerData, clientData, isLoadingNavigation, hasErrors, notifications}) => (
                 <React.Fragment>
@@ -376,7 +376,9 @@ const App = () => (
             )}
         )}
     </HeaderDataProvider>
-);`}
+);
+
+export {Example};`}
             />
         </div>
     );

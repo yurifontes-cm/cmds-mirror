@@ -287,7 +287,9 @@ const Example = () => {
 
         </Box>
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

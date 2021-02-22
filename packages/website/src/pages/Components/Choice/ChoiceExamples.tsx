@@ -444,7 +444,9 @@ const Example = () => {
             />
         </div>
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

@@ -130,6 +130,8 @@ const Example = () => {
         </FormLabel>
     );
 }
+
+export {Example};
 `}
             />
         </div>

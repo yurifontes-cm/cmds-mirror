@@ -208,7 +208,9 @@ const Example = () => {
             }
     </React.Fragment>
     );  
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

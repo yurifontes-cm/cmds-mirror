@@ -160,7 +160,8 @@ const Example = () => {
             theme={${JSON.stringify(theme, null, '\t')}}
             `
                 : ``
-        }appearance="${exampleState.appearance}"${
+        }   
+            appearance="${exampleState.appearance}"${
                     exampleState.isUppercase
                         ? `
             isUppercase={${exampleState.isUppercase}}`
@@ -170,6 +171,8 @@ const Example = () => {
         </Lozenge>
     );
 }
+
+export {Example};
 `}
             />
         </div>
