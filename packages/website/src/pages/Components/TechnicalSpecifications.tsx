@@ -48,6 +48,7 @@ const PropTable = ({rows}: PropTable) => {
 };
 
 const displayPropTableRows = (componentData: {[key: string]: any}) => {
+    console.log({componentData});
     return Object.keys(componentData).map((key, index) => {
         const {description, defaultValue, required, type, tsType} = componentData[key];
         const declaredType = tsType || type;

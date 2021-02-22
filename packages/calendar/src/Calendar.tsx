@@ -33,7 +33,7 @@ type SingleCalendar = {
     /** Multi date selection end date `{day, month, year}`. */
     endDate?: Partial<DateType>,
     /** Specifies the type of Calendar. */
-    type: CalendarType,
+    type: 'single-date',
     /** A unique identifier for the component. Adds a qa hook. */
     id: string;
     /** A date object `{day, month, year}` of dates to disable before.  */
@@ -70,7 +70,7 @@ type RangedCalendar = {
     /** Multi date selection end date `{day, month, year}`. */
     endDate?: Partial<DateType>,
     /** Specifies the type of Calendar. */
-    type: CalendarType,
+    type: 'multi-date',
     /** A unique identifier for the component. Adds a qa hook. */
     id: string;
     /** A date object `{day, month, year}` of dates to disable before.  */
@@ -105,7 +105,7 @@ export interface KeyDown extends DateType {
     key?: string;
 }
 
-export type CalendarType = 'single-date' | 'multi-date' | undefined | null;
+export type CalendarType = 'single-date' | 'multi-date';
 
 const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     date = {month: undefined, year: undefined, day: undefined},
@@ -356,26 +356,24 @@ Calendar.propTypes = {
     }),
     /** Specifies the type of Calendar. */
     // type: PropTypes.any,
-    type: PropTypes.oneOf([
+    type: PropTypes.oneOfType([PropTypes.oneOf([
         'single-date',
         'multi-date',
-        undefined,
-        null,
-    ]),
+    ]), PropTypes.any]),
     /** A unique identifier for the component. Adds a qa hook. */
     id: PropTypes.string.isRequired,
     /** A date object `{day, month, year}` of dates to disable before.  */
-    // disabledDatesBefore: PropTypes.shape({
-    //     month: PropTypes.number,
-    //     year: PropTypes.number,
-    //     day: PropTypes.number,
-    // }),
+    disabledDatesBefore: PropTypes.oneOfType([PropTypes.shape({
+        month: PropTypes.number,
+        year: PropTypes.number,
+        day: PropTypes.number,
+    }), PropTypes.any]),
     // /** A date object `{day, month, year}` of dates to disable after. */
-    // disabledDatesAfter: PropTypes.shape({
-    //     month: PropTypes.number,
-    //     year: PropTypes.number,
-    //     day: PropTypes.number,
-    // }),
+    disabledDatesAfter: PropTypes.oneOfType([PropTypes.shape({
+        month: PropTypes.number,
+        year: PropTypes.number,
+        day: PropTypes.number,
+    }), PropTypes.any]),
     /** Custom function to disable specific days */
     disabledDatesBy: PropTypes.func,
     /** Shows the previous months days on the calendar */
@@ -391,9 +389,9 @@ Calendar.propTypes = {
     /** Callback which exposes {day, month, year} when a date is selected */
     onSelectDate: PropTypes.func,
     /** Callback for the start date selection */
-    // onSelectStartDate: PropTypes.func,
+    onSelectStartDate: PropTypes.oneOfType([PropTypes.func, PropTypes.any]),
     //  /** Callback for the end date selection */
-    // onSelectEndDate: PropTypes.func,
+    onSelectEndDate: PropTypes.oneOfType([PropTypes.func, PropTypes.any]),
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride: PropTypes.string,
 }
