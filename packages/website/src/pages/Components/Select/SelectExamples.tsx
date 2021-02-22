@@ -235,6 +235,9 @@ import {Select} from '@cmds/select';
 import {Button} from '@cmds/button';
 
 const Example = () => {
+
+    const [selectedValue, setSelectedValue] = useState('');
+    
     return (
         <Select 
             id="example-select"${
