@@ -419,8 +419,10 @@ ${
             tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}
         />`
     }
-    );   
-}`}
+    );
+}
+
+export {Example};`}
             />
         </div>
     );
