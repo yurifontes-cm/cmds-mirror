@@ -5,22 +5,25 @@ import {Box} from '@cmds/box';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 import './DrinksMenuPreview.scss';
-import {CogIcon} from './CogIcon';
+import {CogIcon} from '@cmds/icon';
 
 const DrinksMenuPreview = () => (
-    <div style={{
-        position: 'relative',
-        height: '30rem',
-        marginTop: '1rem',
-        overflow: 'hidden',
-        padding: '2rem',
-    }}>
+    <div
+        style={{
+            position: 'relative',
+            height: '30rem',
+            marginTop: '1rem',
+            overflow: 'hidden',
+            padding: '2rem',
+        }}>
         <Spacing between="medium">
             <Box spacing="medium">
                 <Spacing between="base">
                     <h2 className="cmds-heading-sub-title">Send your first email</h2>
                     <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
-                    <Button id="create" onClick={() => {}} appearance="primary">Create campaign</Button>
+                    <Button id="create" onClick={() => {}} appearance="primary">
+                        Create campaign
+                    </Button>
                 </Spacing>
             </Box>
             <Box spacing="medium">
@@ -30,15 +33,16 @@ const DrinksMenuPreview = () => (
                 </Spacing>
             </Box>
         </Spacing>
-        <div style={{
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            bottom: '0',
-            left: '0',
-            position: 'absolute',
-            right: '0',
-            top: '0',
-            zIndex: '1',
-        }}></div>
+        <div
+            style={{
+                backgroundColor: 'rgba(0, 0, 0, 0.5)',
+                bottom: '0',
+                left: '0',
+                position: 'absolute',
+                right: '0',
+                top: '0',
+                zIndex: '1',
+            }}></div>
         <div className="cmds-drinks-menu-panel is-active cmds-drinks-menu-panel--horizontal-spacing-medium cmds-drinks-menu-panel--primary">
             <div
                 className="cmds-drinks-menu-panel__inner js-drinks-menu-panel-primary"
@@ -46,16 +50,25 @@ const DrinksMenuPreview = () => (
                     height: '30rem',
                     position: 'absolute',
                     transform: 'none',
-                    zIndex: '2'
-                }}
-            >
+                    zIndex: '2',
+                }}>
                 <div className="cmds-drinks-menu-panel__header">
                     <h2 className="cmds-typography-subtitle">Assistant</h2>
                     <div className="cmds-drinks-menu-panel__controls">
-                        <button onClick={() => {console.log('clicked DrinksMenu button')}} type="button" className="cmds-drinks-menu-panel__control-button">
-                            <CogIcon />
+                        <button
+                            onClick={() => {
+                                console.log('clicked DrinksMenu button');
+                            }}
+                            type="button"
+                            className="cmds-drinks-menu-panel__control-button">
+                            <CogIcon size="base" />
                         </button>
-                        <button onClick={() => {console.log('clicked DrinksMenu button')}} type="button" className="cmds-drinks-menu-panel__control-button">
+                        <button
+                            onClick={() => {
+                                console.log('clicked DrinksMenu button');
+                            }}
+                            type="button"
+                            className="cmds-drinks-menu-panel__control-button">
                             <CloseIcon size="base" />
                         </button>
                     </div>
