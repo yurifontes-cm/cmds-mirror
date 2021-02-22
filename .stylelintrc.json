@@ -12,7 +12,7 @@
         "scss/dollar-variable-pattern": "^cmds-|^envelope-|^nth|^a|^i",
         "selector-class-pattern": "cmds-[a-z]+|is-[a-z]|envelope-[a-z]|has-[a-z]",
         "scss/selector-no-union-class-name": true,
-        "max-nesting-depth": [0, { "ignore": ["pseudo-classes"] }],
+        "max-nesting-depth": [1, { "ignore": ["pseudo-classes"] }],
 		"order/order": [
 			"custom-properties",
 			"declarations"
