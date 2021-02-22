@@ -231,8 +231,7 @@ const TooltipExamples = () => {
                                 id="example-tooltip-click-outside"
                                 arrowPosition="top-center"
                                 type={exampleState.type}
-                                width={exampleState.width}
-                            >
+                                width={exampleState.width}>
                                 Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside.
                                 Write your own CSS to position the tooltip.
                             </TooltipPopover>
@@ -330,19 +329,27 @@ const TooltipExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`${
-                    exampleState.isTooltipOnly
-                        ? `// Use ReactClickOutside if you would like the tooltip popover to be dismissed when clicked outside
-// import {ReactClickOutside} from '@cm-utils/react-click-outside';
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Tooltip, TooltipPopover} from '@cmds/tooltip';
+// Use ReactClickOutside if you would like the tooltip popover to be dismissed when clicked outside
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 
-const tooltipPopoverClickOutside = () => {
+const Example = () => {
+${
+    exampleState.isTooltipOnly
+        ? `
+    const tooltipPopoverClickOutside = () => {
     const [isPopoverActive, setPopoverActive] = useState(true);
 
     const onClose = () => {
         setPopoverActive(false);
-    }
-
-    return (
+    }`
+        : ``
+}
+    return (${
+        exampleState.isTooltipOnly
+            ? `
         <div>
             <Button onClick={() => setPopoverActive(true)}>Show tooltip</Button>
             {isPopoverActive &&
@@ -355,9 +362,17 @@ const tooltipPopoverClickOutside = () => {
                             ? `
                         type="infotip"`
                             : ''
-                    } ${(exampleState.width !== '268' && exampleState.width !== 'auto') ? `
-                        width={${exampleState.width}}` : ''} ${exampleState.width === 'auto' ? `
-                        width="auto"` : ''}
+                    } ${
+                  exampleState.width !== '268' && exampleState.width !== 'auto'
+                      ? `
+                        width={${exampleState.width}}`
+                      : ''
+              } ${
+                  exampleState.width === 'auto'
+                      ? `
+                        width="auto"`
+                      : ''
+              }
                         id="example-tooltip-click-outside"
                         arrowPosition="top-center" // top-center is default; note that the value is based on the arrow position
                     >
@@ -365,36 +380,47 @@ const tooltipPopoverClickOutside = () => {
                     </TooltipPopover>
                 </ReactClickOutside>
             }
-        </div>
-    );
-}`
-                        : `<Tooltip
-    id="example-tooltip" ${
-        exampleState.position !== 'bottom-center'
-            ? `
-    position="${exampleState.position}"`
-            : ''
-    } ${
-                              exampleState.type === 'infotip'
-                                  ? `
-    type="infotip"`
-                                  : ''
-                          } ${(exampleState.width !== '268' && exampleState.width !== 'auto') ? `
-    width={${exampleState.width}}` : ''} ${exampleState.width === 'auto' ? `
-    width="auto"` : ''} ${
-                              exampleState.trigger === 'inline'
-                                  ? `
-    tooltipTriggerSlot={<strong>${exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'}</strong>}`
-                                  : ''
-                          }${
-                              exampleState.trigger === 'icon'
-                                  ? `
-    tooltipTriggerSlot={<InfoIcon size="16" />}`
-                                  : ''
-                          }
-    tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}
-/>`
-                }`}
+    </div>`
+            : `
+        <Tooltip
+            id="example-tooltip" ${
+                exampleState.position !== 'bottom-center'
+                    ? `
+            position="${exampleState.position}"`
+                    : ''
+            } ${
+                  exampleState.type === 'infotip'
+                      ? `
+            type="infotip"`
+                      : ''
+              } ${
+                  exampleState.width !== '268' && exampleState.width !== 'auto'
+                      ? `
+            width={${exampleState.width}}`
+                      : ''
+              } ${
+                  exampleState.width === 'auto'
+                      ? `
+            width="auto"`
+                      : ''
+              } ${
+                  exampleState.trigger === 'inline'
+                      ? `
+            tooltipTriggerSlot={<strong>${
+                exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'
+            }</strong>}`
+                      : ''
+              }${
+                  exampleState.trigger === 'icon'
+                      ? `
+            tooltipTriggerSlot={<InfoIcon size="16" />}`
+                      : ''
+              }
+            tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}
+        />`
+    }
+    );   
+}`}
             />
         </div>
     );

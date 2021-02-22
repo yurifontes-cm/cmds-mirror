@@ -304,16 +304,19 @@ const TypeaheadExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`${
-                    exampleState.variant === 'custom-filter'
-                        ? `
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Typeahead} from '@cmds/typeahead';
+${
+    exampleState.variant === 'custom-filter'
+        ? `
 const associatedWords: {[key: string]: string} = {
     air: 'hawk',
     water: 'whale',
     land: 'wolf',
 };`
-                        : ''
-                }${
+        : ''
+}${
                     exampleState.variant === 'custom-menulist'
                         ? `
 import {components} from 'react-select';
@@ -327,7 +330,8 @@ const CustomMenuList = (props) => {
             }}>Click me</Button>
                 <components.MenuList className="custom-classname" {...props} />
         </div>);
-}`
+}
+`
                         : ``
                 }${
                     exampleState.variant === 'custom-options'
@@ -341,77 +345,82 @@ const CustomOption = (props) => {
             console.log('clicked!');
         }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
     </components.Option>);
-};`
+};
+`
                         : ``
                 }
+const Example = () => {
 
-const MyTypeahead = () => (
-    <Typeahead
-        id="example-typeahead"${
-            exampleState.isMulti
-                ? `
-        isMulti={true}`
-                : ''
-        }${
+    return (
+        <Typeahead
+            id="example-typeahead"${
+                exampleState.isMulti
+                    ? `
+            isMulti={true}`
+                    : ''
+            }${
                     exampleState.variant === 'prefix'
                         ? `
-        prefixText="@"`
+            prefixText="@"`
                         : ''
                 }${
                     !exampleState.hasLabel
                         ? `
-        hideLabel={true}`
+            hideLabel={true}`
                         : ``
                 }${
                     exampleState.isDisabled
                         ? `
-        isDisabled={true}`
+            isDisabled={true}`
                         : ``
                 }${
                     exampleState.isInvalid
                         ? `
-        isInvalid={true}`
+            isInvalid={true}`
                         : ``
                 }${
                     exampleState.isNoOptionsTextVisible
                         ? `
-        isNoOptionsTextVisible={true}`
+            isNoOptionsTextVisible={true}`
                         : ``
                 }${
                     exampleState.connectRight !== 'none'
                         ? `
-        connectRight={${connectRightType[exampleState.connectRight]}}`
+            connectRight={${connectRightType[exampleState.connectRight]}}`
                         : ''
                 }${
                     exampleState.variant === 'custom-filter'
                         ? `
-        filterOption={(candidate, input) => {
-            if (input) {
-                return candidate.value.includes(input) || associatedWords[input] === candidate.value;
-            }
+            filterOption={(candidate, input) => {
+                if (input) {
+                    return candidate.value.includes(input) || associatedWords[input] === candidate.value;
+                }
 
-            return true;
-        }}`
+                return true;
+            }}`
                         : ``
                 }${
                     exampleState.variant === 'custom-menulist'
                         ? `
-        components={{MenuList: CustomMenuList}}`
+            components={{MenuList: CustomMenuList}}`
                         : ``
                 }${
                     exampleState.variant === 'custom-options'
                         ? `
-        components={{Option: CustomOption}}`
+            components={{Option: CustomOption}}`
                         : ``
                 }
-        placeholder="Select your name"
-        errorMessage="Please select an option"
-        onChange={(selected) => {
-            console.log('you selected', selected);
-        }}
-        label="Default typeahead"
-        options={${JSON.stringify(renderedOptions)}}
-    />);`}
+            placeholder="Select your name"
+            errorMessage="Please select an option"
+            onChange={(selected) => {
+                console.log('you selected', selected);
+            }}
+            label="Default typeahead"
+            options={${JSON.stringify(renderedOptions)}}
+        />);
+}
+
+export {Example};`}
             />
         </div>
     );
