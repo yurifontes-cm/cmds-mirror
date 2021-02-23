@@ -831,7 +831,7 @@ exports[`Icon should render ThumbnailIcon 1`] = `
 exports[`Icon should render TickIcon 1`] = `
 <div>
   <span
-    class="cmds-icon-wrapper cmds-icon-wrapper--tick"
+    class="cmds-icon-wrapper cmds-icon-wrapper--tick is-active"
   >
     <svg
       aria-hidden="true"
