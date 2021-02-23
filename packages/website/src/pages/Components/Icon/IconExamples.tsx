@@ -49,6 +49,9 @@ const controls = [
         name: 'Icon',
         id: 'icon',
         type: 'select',
+        disableRule: (exampleState: any) => {
+            return exampleState.isCustom === true;
+        },
         values: [
             // {
             //     name: 'BackIcon',
@@ -187,6 +190,17 @@ const controls = [
             }),
     },
     {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom icon',
+                id: 'isCustom',
+            },
+        ],
+    },
+    {
         name: 'Size',
         id: 'size',
         type: 'union',
@@ -229,6 +243,7 @@ const IconExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         size: 'x-large',
         icon: 'InfoIcon',
+        isCustom: false,
     });
 
     useEffect(() => {
@@ -320,7 +335,23 @@ const IconExamples = () => {
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
-                    <ExampleRender componentSlot={<Tag size={exampleState.size} {...specialProps} />} />
+                    <ExampleRender
+                        componentSlot={
+                            exampleState.isCustom ? (
+                                <Icon
+                                    fill="none"
+                                    size={exampleState.size}
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                                </Icon>
+                            ) : (
+                                <Tag size={exampleState.size} {...specialProps} />
+                            )
+                        }
+                    />
                     <ExampleControls
                         exampleState={exampleState}
                         controls={controls}
@@ -339,11 +370,19 @@ const IconExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {${exampleState.icon}} from '@cmds/icon';
+import {Icon, ${exampleState.icon}} from '@cmds/icon';
 
 const Example = () => {
     return (
-        <${exampleState.icon} size="${exampleState.size}" />
+        ${exampleState.isCustom ? `<Icon
+            fill="none"
+            size="${exampleState.size}"
+            stroke="currentColor"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+        >
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+        </Icon>` : `<${exampleState.icon} size="${exampleState.size}" />`}
     );
 }
 
