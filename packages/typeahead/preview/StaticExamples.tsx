@@ -117,6 +117,22 @@ const multiTypeaheadPreloaded = () => (
     />
 );
 
+const multiHideSelectedOptions = () => (
+    <Typeahead
+        label="Multiple"
+        id="multi"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        isMulti={true}
+        options={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
+        hideSelectedOptions={true}
+    />
+);
 
 const disabledTypeahead = () => (
     <Typeahead
@@ -459,6 +475,11 @@ export const staticExamples = [
     {
         name: 'Multi typeahead preloaded',
         component: multiTypeaheadPreloaded,
+        category: 'Multi',
+    },
+    {
+        name: 'Multi with selected options hidden',
+        component: multiHideSelectedOptions,
         category: 'Multi',
     },
     {
