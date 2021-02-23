@@ -73,10 +73,13 @@ const controls = [
                 name: 'Label',
                 id: 'hasLabel',
             },
-
             {
                 name: 'Show “No options” text',
                 id: 'isNoOptionsTextVisible',
+            },
+            {
+                name: 'Hide selected options',
+                id: 'isSelectedOptionsHidden',
             },
             {
                 name: 'Error state',
@@ -170,6 +173,7 @@ const TypeaheadExamples = () => {
         isDisabled: false,
         isInvalid: false,
         isNoOptionsTextVisible: true,
+        isSelectedOptionsHidden: false,
     });
 
     useEffect(() => {
@@ -285,6 +289,7 @@ const TypeaheadExamples = () => {
                                     errorMessage="Please select an option"
                                     isInvalid={exampleState.isInvalid}
                                     isNoOptionsTextVisible={exampleState.isNoOptionsTextVisible}
+                                    hideSelectedOptions={exampleState.isSelectedOptionsHidden}
                                 />
                             </div>
                         }
@@ -384,6 +389,11 @@ const Example = () => {
             isNoOptionsTextVisible={true}`
                         : ``
                 }${
+                    exampleState.isSelectedOptionsHidden
+                        ? `
+            hideSelectedOptions={true}`
+                        : ``
+                }${
                     exampleState.connectRight !== 'none'
                         ? `
             connectRight={${connectRightType[exampleState.connectRight]}}`
@@ -417,7 +427,8 @@ const Example = () => {
             }}
             label="Default typeahead"
             options={${JSON.stringify(renderedOptions)}}
-        />);
+        />
+    );
 }
 
 export {Example};`}
