@@ -67,6 +67,7 @@ const CmHeader = ({
         subscribers: true,
         templates: true,
         transactional: true,
+        cmclogin: true,
         setupguide: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,

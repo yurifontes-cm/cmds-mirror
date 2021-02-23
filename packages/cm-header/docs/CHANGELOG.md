@@ -1,3 +1,6 @@
+### 12.0.0 (23 Feb 2021)
+* Add: `CM Commerce` header item, with the tab button linking to the CM Commerce login portal.
+
 ### 11.0.0 (21 Feb 2021)
 * Change: update `forwardRef` types.
 

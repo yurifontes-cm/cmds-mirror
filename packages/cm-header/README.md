@@ -96,6 +96,7 @@ static propTypes = {
             subscribers: PropTypes.bool,
             setupguide: PropTypes.bool,
             transactional: PropTypes.bool,
+            cmclogin: PropTypes.bool,
             /* chromeOptions is set via a cookie CS.ChromeOptions and passed through the header endpoint */
             chromeOptions: PropTypes.oneOf([
                 'None',
