@@ -22,6 +22,14 @@ export const cssLibData = [
                 name: 'cmds-g-layout-grouping',
                 description: 'Groups elements together with 24px of horizontal spacing between them.',
             },
+            {
+                name: 'cmds-g-layout-grouping cmds-g-layout-grouping--small',
+                description: 'Groups elements together with 16px of horizontal spacing between them.',
+            },
+            {
+                name: 'cmds-g-layout-grouping cmds-g-layout-grouping--tiny',
+                description: 'Groups elements together with 8px of horizontal spacing between them.',
+            },
         ],
     },
     {
@@ -31,6 +39,56 @@ export const cssLibData = [
             {
                 name: 'cmds-g-layout-vertical-center',
                 description: 'Vertically aligns the children of an element.',
+            },
+            {
+                name: 'cmds-g-layout-horizontal-center',
+                description: 'Horizontally aligns the children of an element.',
+            },
+        ],
+    },
+    {
+        id: 'layout-pinned',
+        name: 'Pinned layout',
+        items: [
+            {
+                name: 'cmds-g-layout-pinned',
+                description: 'Pins children of an element to the edges of the element. If there are more than two children it will evenly space the child elements horizontally.',
+            },
+        ],
+    },
+    {
+        id: 'text-content-utilities',
+        name: 'Text content utilities',
+        items: [
+            {
+                name: 'cmds-g-break-word',
+                description: 'Breaks a very long word or string to a new line, at the point at which it would normally overflow.',
+            },
+            {
+                name: 'cmds-g-line-clamp',
+                description: 'Truncates a piece of text to two lines and appends an ellipsis.',
+            },
+            {
+                name: 'cmds-g-single-line-clamp',
+                description: 'Truncates a piece of text to one line and appends an ellipsis.',
+            },
+        ],
+    },
+    {
+        id: 'visibility',
+        name: 'Visibility',
+        items: [
+            {
+                name: 'cmds-g-visuallyhidden',
+                description: 'Hides an element visually, but keeps it screenreader-accessible.',
+            },
+            {
+                name: 'cmds-g-hidden',
+                description: 'Hides an element from both screenreaders and browsers.',
+            },
+            {
+                name: 'cmds-g-invisible',
+                description: 'Hides an element visually and from screenreaders, but maintain layout.',
             },
         ],
     },
@@ -69,11 +127,7 @@ const CSSLibrary = ({routeProps}) => {
                     <Tr>
                         <Td>
                             <CopyButton>
-                                <code>cmds-g-layout-grouping</code>
-                            </CopyButton>
-                            <br />
-                            <CopyButton>
-                                <code>cmds-g-layout-grouping--small</code>
+                                <code>cmds-g-layout-grouping cmds-g-layout-grouping--small</code>
                             </CopyButton>
                         </Td>
                         <Td>Groups elements together with 16px of horizontal spacing between them.</Td>
@@ -81,11 +135,7 @@ const CSSLibrary = ({routeProps}) => {
                     <Tr>
                         <Td>
                             <CopyButton>
-                                <code>cmds-g-layout-grouping</code>
-                            </CopyButton>
-                            <br />
-                            <CopyButton>
-                                <code>cmds-g-layout-grouping--tiny</code>
+                                <code>cmds-g-layout-grouping cmds-g-layout-grouping--tiny</code>
                             </CopyButton>
                         </Td>
                         <Td>Groups elements together with 8px of horizontal spacing between them.</Td>
