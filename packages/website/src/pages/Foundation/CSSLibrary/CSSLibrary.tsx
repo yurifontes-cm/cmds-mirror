@@ -118,7 +118,7 @@ const CSSLibrary = ({routeProps}) => {
                 <tbody>
                     <Tr>
                         <Td>
-                            <CopyButton>
+                            <CopyButton style={{textAlign: 'left'}}>
                                 <code>cmds-g-layout-grouping</code>
                             </CopyButton>
                         </Td>
@@ -126,7 +126,7 @@ const CSSLibrary = ({routeProps}) => {
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton>
+                            <CopyButton style={{textAlign: 'left'}}>
                                 <code>cmds-g-layout-grouping cmds-g-layout-grouping--small</code>
                             </CopyButton>
                         </Td>
@@ -134,7 +134,7 @@ const CSSLibrary = ({routeProps}) => {
                     </Tr>
                     <Tr>
                         <Td>
-                            <CopyButton>
+                            <CopyButton style={{textAlign: 'left'}}>
                                 <code>cmds-g-layout-grouping cmds-g-layout-grouping--tiny</code>
                             </CopyButton>
                         </Td>
