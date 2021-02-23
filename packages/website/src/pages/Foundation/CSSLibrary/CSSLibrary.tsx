@@ -13,6 +13,29 @@ import {useLocation, Link} from 'react-router-dom';
 
 import {HeadingWithLink} from '../../../components/HeadingLink';
 
+export const cssLibData = [
+    {
+        id: 'layout-grouping',
+        name: 'Layout grouping',
+        items: [
+            {
+                name: 'cmds-g-layout-grouping',
+                description: 'Groups elements together with 24px of horizontal spacing between them.',
+            },
+        ],
+    },
+    {
+        id: 'layout-center-alignment',
+        name: 'Layout center alignment',
+        items: [
+            {
+                name: 'cmds-g-layout-vertical-center',
+                description: 'Vertically aligns the children of an element.',
+            },
+        ],
+    },
+];
+
 const CSSLibrary = ({routeProps}) => {
     useEffect(() => {
         document.title = 'CMDS Website | CSS Library';
