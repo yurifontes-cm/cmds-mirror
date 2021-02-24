@@ -1,17 +1,20 @@
 import React from 'react';
-import {Table, Tr, Th, Td} from '@cmds/table';
+import {Table, Tr, Th, Td} from '../../../components/Table';
 import {CopyButton} from '../../../components/CopyButton';
 import {HeadingWithLink} from '../../../components/HeadingLink';
+import {VisualCssExamples} from './VisualCssExamples';
 
 const ClassCategory = ({id, items, name}) => {
+    const VisualExample = VisualCssExamples[id];
+
     return (
         <React.Fragment>
             <div className="cmds-docs-typography">
                 <HeadingWithLink component={<h2>{name}</h2>} id={id} />
             </div>
-            <Table id={`class-category-${id}`}>
+            <Table>
                 <thead>
-                    <Tr id="item-types">
+                    <Tr>
                         <Th width="35%">Class</Th>
                         <Th>Description</Th>
                     </Tr>
@@ -19,9 +22,9 @@ const ClassCategory = ({id, items, name}) => {
                 <tbody>
                     {items.map(({description, name: itemName}) => {
                         return (
-                            <Tr key={itemName} id={`class-name-${itemName}`}>
+                            <Tr key={itemName}>
                                 <Td>
-                                    <CopyButton>
+                                    <CopyButton style={{textAlign: 'left'}}>
                                         <code>{itemName}</code>
                                     </CopyButton>
                                 </Td>
@@ -31,6 +34,12 @@ const ClassCategory = ({id, items, name}) => {
                     })}
                 </tbody>
             </Table>
+
+            {VisualExample ? (
+                <div className="cmds-docs-typography">
+                    <VisualExample />
+                </div>
+            ) : null}
         </React.Fragment>
     );
 };
