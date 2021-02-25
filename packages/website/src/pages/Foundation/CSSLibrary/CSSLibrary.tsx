@@ -52,28 +52,21 @@ const CSSLibrary = ({routeProps}) => {
         }
 
         const valuesMatching = cssLibData.filter((el) => {
-            const {name, id, items} = el;
+            const {name, id, items, keywords} = el;
 
             // join all the names into a big ass string
             const names = items.reduce((acc, curr) => {
                 return `${acc} ${curr.name}`;
             }, '');
 
-            const descriptions = items.reduce((acc, curr) => {
-                return `${acc} ${curr.description}`;
-            }, '');
+            const keywordGroup = createContainsString(keywords);
 
             const normalizedSearchString = normalizeString(searchString);
-
-            console.log({names});
-            console.log({descriptions});
-
-            console.log({name});
 
             return (
                 normalizeString(name).includes(normalizedSearchString) ||
                 normalizeString(names).includes(normalizedSearchString) ||
-                normalizeString(descriptions).includes(normalizedSearchString)
+                normalizeString(keywordGroup).includes(normalizedSearchString)
             );
         });
 
