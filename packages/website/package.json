@@ -19,7 +19,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cm-utils/dom-focus": "^0.6.3-1",
+    "@cm-utils/dom-focus": "^1.0.0",
     "@cm-utils/pluralize": "^1.2.0",
     "@cm-utils/polyfills": "^3.4.3",
     "@cm-utils/react-toggle-active": "^2.2.0",
@@ -100,7 +100,7 @@
     "@babel/preset-env": "^7.10.4",
     "@babel/preset-react": "^7.10.4",
     "@babel/preset-typescript": "^7.10.4",
-    "@babel/types": "7.2.2",
+    "@babel/types": "^7.12.17",
     "@cm-tools/package-audit": "^1.0.0",
     "@testing-library/dom": "^7.20.0",
     "@testing-library/jest-dom": "^5.11.4",

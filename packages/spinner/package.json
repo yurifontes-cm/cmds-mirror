@@ -45,7 +45,7 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^5.5.0"
+    "@cmds/css-internal": "^6.1.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

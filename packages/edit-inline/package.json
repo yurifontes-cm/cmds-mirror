@@ -45,14 +45,14 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/react-click-outside": "^2.3.0",
-    "@cmds/css-internal": "^5.5.0"
+    "@cmds/css-internal": "^6.1.0"
   },
   "peerDependencies": {
-    "@cmds/button": "^13.0.0",
+    "@cmds/button": "^14.0.0",
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cmds/button": "^13.0.0",
+    "@cmds/button": "^14.0.0",
     "cross-env": "^7.0.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

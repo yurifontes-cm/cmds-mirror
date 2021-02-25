@@ -47,17 +47,17 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "@cmds/icon": "^9.2.0",
+    "@cmds/icon": "^10.0.0",
     "@cmds/spinner": "^5.1.0",
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "@cmds/icon": "^9.2.0",
+    "@cmds/icon": "^10.0.0",
     "@cmds/spinner": "^5.1.0",
     "cross-env": "^7.0.2"
   },
   "dependencies": {
-    "@cmds/css-internal": "^5.5.0",
+    "@cmds/css-internal": "^6.1.0",
     "prop-types": "^15.7.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

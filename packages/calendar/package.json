@@ -41,15 +41,15 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cm-utils/dom-focus": "^0.6.1",
+    "@cm-utils/dom-focus": "^1.0.0",
     "@cm-utils/get-date-differential": "^1.0.0",
     "@cm-utils/get-days-in-month": "^1.0.0",
     "@cm-utils/is-date-within-range": "^1.0.0",
     "@cm-utils/min-max": "^1.0.0",
-    "@cmds/css-internal": "^5.5.0"
+    "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {
-    "@cmds/inline-dialog": "^0.4.0",
+    "@cmds/inline-dialog": "^1.0.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
