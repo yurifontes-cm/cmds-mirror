@@ -96,7 +96,7 @@ const CmHeader = ({
             chromeOptions: lowerCaseChromeOptions,
             isAdmin,
             nonadmin: !admin,
-            csclogin: false,
+            cmclogin: false,
         },
         email,
         name,
