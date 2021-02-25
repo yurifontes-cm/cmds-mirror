@@ -1,3 +1,6 @@
+#### 3.3.0 (9 Feb 2020)
+* Add: `theme` property to control background color and text color.
+
 #### 3.2.0 (8 Jul 2020)
 * Add: Css Custom properties.
 

@@ -4,55 +4,53 @@
 .cmds-typeahead {
     color: $cmds-typeahead-text-color;
     width: 100%;
-
-    .cmds-typeahead__control {
-        background-color: $cmds-g-color-white;
-        border: 0;
-        border-radius: rem($cmds-typeahead-border-radius);
-        box-shadow: $cmds-typeahead-box-shadow;
-        font-size: rem($cmds-typeahead-control-font-size);
-        line-height: $cmds-typeahead-control-line-height;
-        min-height: rem($cmds-typeahead-control-min-height);
-        outline: 0;
-        transition: $cmds-typeahead-transition;
-        width: 100%;
-    }
-
-    .cmds-typeahead__control:hover {
-        box-shadow: $cmds-typeahead-control-hover-shadow;
-    }
-
-    .cmds-typeahead__control--is-focused {
-        box-shadow: $cmds-typeahead-control-focus-shadow;
-    }
-
-    .cmds-typeahead__indicator-separator {
-        background-color: $cmds-typeahead-control-separator-color;
-    }
-
-    .cmds-typeahead__value-container {
-        padding-left: rem($cmds-typeahead-value-container-horizontal-spacing);
-        padding-right: rem($cmds-typeahead-value-container-horizontal-spacing);
-    }
-
-    .cmds-typeahead__menu {
-        background-color: $cmds-typeahead-menu-background-color;
-        border-radius: rem($cmds-typeahead-menu-border-radius);
-        box-shadow: $cmds-typeahead-menu-shadow;
-        font-size: rem($cmds-typeahead-menu-font-size);
-        padding: rem($cmds-typeahead-menu-inside-spacing);
-    }
 }
 
-.cmds-typeahead.is-invalid:not(.cmds-typeahead--is-disabled) {
-    .cmds-typeahead__control,
-    .cmds-typeahead__control:hover {
-        box-shadow: $cmds-typeahead-invalid-control-shadow;
-    }
+.cmds-typeahead .cmds-typeahead__control {
+    background-color: $cmds-g-color-white;
+    border: 0;
+    border-radius: rem($cmds-typeahead-border-radius);
+    box-shadow: $cmds-typeahead-box-shadow;
+    font-size: rem($cmds-typeahead-control-font-size);
+    line-height: $cmds-typeahead-control-line-height;
+    min-height: rem($cmds-typeahead-control-min-height);
+    outline: 0;
+    transition: $cmds-typeahead-transition;
+    width: 100%;
+}
 
-    .cmds-typeahead__control--is-focused {
-        box-shadow: $cmds-typeahead-invalid-control-focused-shadow;
-    }
+.cmds-typeahead .cmds-typeahead__control:hover {
+    box-shadow: $cmds-typeahead-control-hover-shadow;
+}
+
+.cmds-typeahead .cmds-typeahead__control--is-focused {
+    box-shadow: $cmds-typeahead-control-focus-shadow;
+}
+
+.cmds-typeahead .cmds-typeahead__indicator-separator {
+    background-color: $cmds-typeahead-control-separator-color;
+}
+
+.cmds-typeahead .cmds-typeahead__value-container {
+    padding-left: rem($cmds-typeahead-value-container-horizontal-spacing);
+    padding-right: rem($cmds-typeahead-value-container-horizontal-spacing);
+}
+
+.cmds-typeahead .cmds-typeahead__menu {
+    background-color: $cmds-typeahead-menu-background-color;
+    border-radius: rem($cmds-typeahead-menu-border-radius);
+    box-shadow: $cmds-typeahead-menu-shadow;
+    font-size: rem($cmds-typeahead-menu-font-size);
+    padding: rem($cmds-typeahead-menu-inside-spacing);
+}
+
+.cmds-typeahead.is-invalid:not(.cmds-typeahead--is-disabled) .cmds-typeahead__control,
+.cmds-typeahead.is-invalid:not(.cmds-typeahead--is-disabled) .cmds-typeahead__control:hover {
+    box-shadow: $cmds-typeahead-invalid-control-shadow;
+}
+
+.cmds-typeahead.is-invalid:not(.cmds-typeahead--is-disabled) .cmds-typeahead__control--is-focused {
+    box-shadow: $cmds-typeahead-invalid-control-focused-shadow;
 }
 
 .cmds-typeahead.cmds-typeahead--is-disabled {

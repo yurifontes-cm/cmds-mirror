@@ -17,7 +17,7 @@ import {
     EditIcon,
     ExternalLinkIcon,
     HideIcon,
-    // HorizontalArrowIcon,
+    HorizontalArrowIcon,
     InfoIcon,
     ListIcon,
     OpenDropdownIcon,
@@ -49,9 +49,13 @@ const IconPreview = () => {
                 <ArrowDownIcon size={SIZE} />
                 <p>ArrowDown</p>
             </div>
-            <div className="cmds-docs-icon-preview__icon">
+            {/* <div className="cmds-docs-icon-preview__icon">
                 <BackIcon size={SIZE} />
                 <p>Back</p>
+            </div> */}
+            <div className="cmds-docs-icon-preview__icon">
+                <HorizontalArrowIcon size={SIZE} />
+                <p>HorizontalArrowIcon</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
                 <CalendarIcon size={SIZE} />
@@ -155,21 +159,21 @@ const IconPreview = () => {
             </div>
             <div className="cmds-docs-icon-preview__icon">
                 <ThumbnailIcon size={SIZE} />
-                <p>ThumbnailIcon</p>
+                <p>Thumbnail</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
                 <TickIcon size={SIZE} isActive={true} />
-                <p>TickIcon</p>
+                <p>Tick</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
                 <UserCheckIcon size={SIZE} />
-                <p>UserCheckIcon</p>
+                <p>UserCheck</p>
             </div>
 
             {/* Row 8 */}
             <div className="cmds-docs-icon-preview__icon">
                 <UserCrossIcon size={SIZE} />
-                <p>UserCrossIcon</p>
+                <p>UserCross</p>
             </div>
         </div>
     );

@@ -154,7 +154,7 @@ const AgencyClientNavigation = () => {
                                     DOWN: downMenu,
                                     UP: upMenu,
                                 }}>
-                                <AgencyClientMenu handleFilter={handleFilter} id="clients" searchFilter={searchFilter} clientId={clientId} clients={clients} ref={menuPanel} />
+                                <AgencyClientMenu handleFilter={handleFilter} id="clients" searchFilter={searchFilter} clientId={clientId!} clients={clients!} ref={menuPanel} />
                             </HotKeys>
                         </ReactClickOutside>
                     )}

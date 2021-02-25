@@ -170,7 +170,7 @@ const InlineDialogExamples = () => {
 
     const insertedCodeByOffset: {[key: string]: string} = {
         'top-viewport': `
-        \n\tconst viewportCheck = (viewportData: ViewportData) => {
+        \n\tconst viewportCheck = (viewportData) => {
         const {isOutOfBoundsBottom, isOutOfBoundsTop} = viewportData;
 
         if (!isOutOfBoundsBottom && !isOutOfBoundsTop) {
@@ -296,7 +296,13 @@ const InlineDialogExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`const InlineDialogWrapper = () => {
+                overrideOutput={`
+import React, {useState} from 'react';
+import {InlineDialog} from '@cmds/inline-dialog';
+import {Choice} from '@cmds/choice';
+import {Spacing} from '@cmds/spacing';
+
+const Example = () => {
     const [isDialogOpen, setDialogOpen] = useState(false);
 
     const [dialogOffset, setDialogOffset] = useState(${useStateDefaultString});${insertedCodeByOffset[offset] ||
@@ -357,7 +363,9 @@ const InlineDialogExamples = () => {
             id="dialog-examplepreview"
         />
     );
-}`}
+}
+
+export {Example};`}
             />
         </div>
     );

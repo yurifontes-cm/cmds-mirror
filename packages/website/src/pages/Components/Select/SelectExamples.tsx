@@ -229,67 +229,84 @@ const SelectExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Select 
-    id="example-select"${
-        exampleState.hasCustomPlaceholder
-            ? `
-    placeholderText="Choose a beverage"`
-            : ``
-    }${
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Select} from '@cmds/select';
+import {Button} from '@cmds/button';
+
+const Example = () => {
+
+    const [selectedValue, setSelectedValue] = useState('');
+    
+    return (
+        <Select 
+            id="example-select"${
+                exampleState.hasCustomPlaceholder
+                    ? `
+            placeholderText="Choose a beverage"`
+                    : ``
+            }${
                     exampleState.disabled
                         ? `
-    disabled={true}`
+            disabled={true}`
                         : ``
                 }${
                     exampleState.menu === 'pre-selected'
                         ? `
-    value="g"`
+            value="g"`
                         : `
-    // selectedValue must default to '' for it to go to the placeholder
-    value={selectedValue}`
+            // selectedValue must default to '' for it to go to the placeholder
+            value={selectedValue}`
                 }${
                     exampleState.isInvalid
                         ? `
-    isInvalid={true}
-    errorMessage="Please select an option"`
+            isInvalid={true}
+            errorMessage="Please select an option"`
                         : ``
                 }${
                     !exampleState.hasLabel
                         ? `
-    hideLabel={true}`
+            hideLabel={true}`
                         : ``
                 }${
                     exampleState.required
                         ? `
-    required={true}`
+            required={true}`
                         : ``
                 }${
                     !exampleState.hasPlaceholder
                         ? `
-    hasPlaceholder={false}`
+            hasPlaceholder={false}`
                         : ``
                 }${
                     exampleState.connectRight === 'button'
                         ? `
-    connectRight={<Button id="select-connect-right">Order</Button>}`
+            connectRight={<Button id="select-connect-right">Order</Button>}`
                         : ''
                 }
-    onChange={(event) => {
-        setSelectedValue(event.currentTarget.value)
-    }>
-    <option value="a">Green tea</option>
-    <option value="b">Filter coffee</option>
-    <option value="c">Full cream milk</option>
-    <option value="d">Chocolate milk</option>
-    <option value="e">Berry fruit juice</option>
-    <option value="f">Vegetable juice</option>
-    <option value="g">Vegan protein shake</option>
-    <option value="h"${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coca Cola</option>
-    <option value="i"${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coke No Sugar</option>
-    <option value="j"${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Sprite</option>
-    <option value="k">Tap water</option>
-    <option value="l">Sparkling water</option>
-</Select>`}
+            label="What beverage would you like to order?"
+            onChange={(event) => {
+                setSelectedValue(event.currentTarget.value);
+            }}>
+            <option value="a">Green tea</option>
+            <option value="b">Filter coffee</option>
+            <option value="c">Full cream milk</option>
+            <option value="d">Chocolate milk</option>
+            <option value="e">Berry fruit juice</option>
+            <option value="f">Vegetable juice</option>
+            <option value="g">Vegan protein shake</option>
+            <option value="h"${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Coca Cola</option>
+            <option value="i"${
+                exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''
+            }>Coke No Sugar</option>
+            <option value="j"${exampleState.menu === 'disabled-options' ? ` disabled={true}` : ''}>Sprite</option>
+            <option value="k">Tap water</option>
+            <option value="l">Sparkling water</option>
+        </Select>
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

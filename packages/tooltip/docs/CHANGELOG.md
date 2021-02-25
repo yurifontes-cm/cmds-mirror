@@ -1,5 +1,8 @@
+#### 5.3.0 (6 Feb 2021)
+* Add: Ability to add `width="auto"` to allow the tooltip bubble to grow to the width required for a single line of text.
+
 #### 5.2.0 (14 Jan 2021)
-* Change: Update timing of delay and animation to be faster.
+* Change: Update timing of delay and animation for infotip to be faster.
 
 #### 5.1.1 (13 Oct 2020)
 * Fix: Make `infotip` type available to `TooltipPopover`.

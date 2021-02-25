@@ -147,13 +147,24 @@ const StepsExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-<Steps step={1} status="${statusSetup.step1}" title="Your domain">
-    <div>@ripcurl.com.au</div>
-</Steps>
-<Steps step={2} status="${statusSetup.step2}" title="DNS settings">
-    <p>You (or someone else) will need access to your domain's DNS host to complete this.</p>
-</Steps>
-<Steps step={3} status="${statusSetup.step3}" title="Confirmation" />
+import React, {useState} from 'react';
+import {Steps} from '@cmds/steps';
+
+const Example = () => {
+    return (
+        <React.Fragment>
+            <Steps step={1} status="${statusSetup.step1}" title="Your domain">
+                <p>@ripcurl.com.au</p>
+            </Steps>
+            <Steps step={2} status="${statusSetup.step2}" title="DNS settings">
+                <p>You (or someone else) will need access to your domain's DNS host to complete this.</p>
+            </Steps>
+            <Steps step={3} status="${statusSetup.step3}" title="Confirmation" />
+        </React.Fragment>
+    );
+}
+
+export {Example};
 `}
             />
         </div>

@@ -102,9 +102,20 @@ const StatusBarExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<StatusBar 
-    ${exampleState.level ? `level={${exampleState.level}}` : ''} 
-/>`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {StatusBar} from '@cmds/status-bar';
+
+const Example = () => {
+    return (
+        <StatusBar 
+            ${exampleState.level ? `level={${exampleState.level}}` : ''} 
+        />
+    );
+}
+
+export {Example};
+`}
             />
         </div>
     );

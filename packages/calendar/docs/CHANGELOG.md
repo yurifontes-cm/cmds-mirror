@@ -1,3 +1,15 @@
+#### 2.0.1 (21 Feb 2021)
+* Fix: `multi-date` calendar now properly changes its visible calendar when `startDate` month or year changes.
+
+#### 2.0.0 (21 Feb 2021)
+* Change: separate types for `multi-date` and `single-date`.
+
+#### 1.0.0 (21 Feb 2021)
+* Change: update `forwardRef` types.
+
+#### 0.5.0 (18 Jan 2021)
+* Add: Calendar ability to navigate to a new month if provided a new date externally.
+
 #### 0.4.10 (3 Nov 2020)
 * Fix: Focus selected states for multi/single Calendar.
 

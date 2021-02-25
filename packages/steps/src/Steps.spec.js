@@ -10,4 +10,17 @@ describe('Steps', () => {
 
         expect(container.querySelector('.cmds-icon')).toBeTruthy();
     });
+
+    it('shows the correct status', () => {
+        const {container} = render(<Steps status="inactive"/>);
+
+        expect(container.querySelector('.cmds-steps.cmds-steps--inactive')).toBeTruthy();
+    });
+
+    it('shows the children of the Step', () => {
+        const {container} = render(<Steps status="active">🌶</Steps>);
+
+        expect(container.querySelector('.cmds-steps.cmds-steps--active')).toBeTruthy();
+        expect(container.querySelector('.cmds-steps.cmds-steps--active').textContent).toContain('🌶');
+    });
 });

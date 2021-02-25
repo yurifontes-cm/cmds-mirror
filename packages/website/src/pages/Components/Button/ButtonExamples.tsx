@@ -167,8 +167,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -282,15 +281,43 @@ const ButtonExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Button 
-    appearance="${exampleState.appearance}"${exampleState.disabled ? `
-    disabled={${exampleState.disabled}}` : ''}
-    onClick={() => { console.log('do something')}}${exampleState.isLoading ? `
-    isLoading={${exampleState.isLoading}}` : ''}${exampleState.isIconOnly ?  `
-    isIconOnly={${exampleState.isIconOnly}}` : ''}
-    size="${exampleState.size}">
-        ${exampleState.isIconOnly ? `<CloseCircleIcon size="32" />` : ''}${exampleState.hasIcon ? `<AddIcon size="16" />` : ''}${exampleState.hasIcon ? 'Manage tags' : ''}${!exampleState.isIconOnly && !exampleState.hasIcon ? `${buttonText(exampleState.appearance)}` : ''}
-</Button>`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Button} from '@cmds/button';
+import {CloseCircleIcon, AddIcon} from '@cmds/icon';
+
+const Example = () => {
+    return (
+        <Button 
+            id="wat"
+            appearance="${exampleState.appearance}"${
+                    exampleState.disabled
+                        ? `
+            disabled={${exampleState.disabled}}`
+                        : ''
+                }
+            onClick={() => { console.log('do something')}}${
+                exampleState.isLoading
+                    ? `
+            isLoading={${exampleState.isLoading}}`
+                    : ''
+            }${
+                    exampleState.isIconOnly
+                        ? `
+            isIconOnly={${exampleState.isIconOnly}}`
+                        : ''
+                }
+            size="${exampleState.size}">
+                ${exampleState.isIconOnly ? `<CloseCircleIcon size="32" />` : ''}${
+                    exampleState.hasIcon ? `<AddIcon size="16" />` : ''
+                }${exampleState.hasIcon ? 'Manage tags' : ''}${
+                    !exampleState.isIconOnly && !exampleState.hasIcon ? `${buttonText(exampleState.appearance)}` : ''
+                }
+        </Button>
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

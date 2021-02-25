@@ -15,10 +15,16 @@ const pulseColor: {[color: string]: {light: string; dark: string}} = {
     },
 };
 
+interface ProgressTheme {
+    trackColor: string;
+    backgroundColor: string;
+    strokeWidth?: string;
+    borderRadius?: string;
+}
+
 interface Props {
     actionSlot?: React.ReactNode | React.ReactNode[];
     appearance: 'line' | 'line-top';
-    children?: React.ReactNode | React.ReactNode[];
     color: 'green' | 'yellow';
     descriptionSlot?: React.ReactNode | React.ReactNode[];
     isPulsing?: boolean;
@@ -26,6 +32,7 @@ interface Props {
     percentSlot?: React.ReactNode | React.ReactNode[];
     stepMax: number;
     stepNow?: number;
+    theme?: ProgressTheme,
 }
 
 /**
@@ -57,6 +64,15 @@ class Progress extends PureComponent<Props> {
         stepMax: PropTypes.number,
         /** Adds the value of the current increment. */
         stepNow: PropTypes.number,
+        /**
+         * Allows setting theme for trackColor, backgroundColor, stroke width, and border-radius.
+         */
+        theme: PropTypes.shape({
+            trackColor: PropTypes.string,
+            backgroundColor: PropTypes.string,
+            strokeWidth: PropTypes.string,
+            borderRadius: PropTypes.string,
+        }),
     };
 
     static defaultProps = {
@@ -78,6 +94,7 @@ class Progress extends PureComponent<Props> {
             percent,
             stepMax,
             stepNow,
+            theme = {},
             ...props
         } = this.props;
 
@@ -107,9 +124,24 @@ class Progress extends PureComponent<Props> {
             line: 'M 0,2 L 100,2',
         };
 
+        const {trackColor, backgroundColor, strokeWidth, borderRadius} = theme as ProgressTheme;
+
+        const customThemeStroke = trackColor ? {
+            stroke: trackColor,
+            strokeWidth,
+        } : {};
+
         const progressStyle = {
             strokeDashoffset: reversePercent(percent),
+            ...customThemeStroke,
         };
+
+        // Display a warning message if children is provided
+        if (children) {
+            console.warn(
+                'CMDS Warning: The `children` is deprecated and it will be removed anytime soon. Please use `descriptionSlot` instead.'
+            );
+        }
 
         return (
             <div {...props} className={classList}>
@@ -136,8 +168,13 @@ class Progress extends PureComponent<Props> {
                             aria-hidden="true"
                             className="cmds-progress__svg"
                             preserveAspectRatio="none"
+                            style={{borderRadius}}
                             viewBox="0 0 100 4">
-                            <path className="cmds-progress__path cmds-progress__bg" d={svgPath.line} />
+                            <path
+                                style={{
+                                stroke: backgroundColor,
+                                strokeWidth,
+                            }} className="cmds-progress__path cmds-progress__bg" d={svgPath.line} />
                             <path
                                 className="cmds-progress__path cmds-progress__fg"
                                 d={svgPath.line}

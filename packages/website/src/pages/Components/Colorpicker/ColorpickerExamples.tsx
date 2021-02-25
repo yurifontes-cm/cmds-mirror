@@ -30,8 +30,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -131,31 +130,47 @@ const ColorpickerExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 hiddenProps={['isManual']}
-                overrideOutput={`${exampleState.isManual
-                        ? `
-const [isPickerActive, setPickerActive] = useState(${isPickerActive});
+                overrideOutput={`
+import React, {useState} from 'react';
+import {ColorPicker} from '@cmds/colorpicker';
 
-return (`: ''}
-<Colorpicker ${
-                    exampleState.isManual
-                        ? `
-    onInputClick={() => {
-        setPickerActive(true);
-    }}
-    onClose={() => {
-        setPickerActive(false);
-    }}
-    isColorpickerControlledOpen={isPickerActive}`
-                        : ``
-                }
-    id="example-colorpicker"
-    defaultColor="#cc0000"
-    onChange={(color) => {
-        console.log('chosen color', color);
-    }}${exampleState.label ? `
-    label="Favorite color"` : ``}
-/>${exampleState.isManual ? `);` : ``}`}
-                
+const Example = () => {
+    ${
+        exampleState.isManual
+            ? `
+    const [isPickerActive, setPickerActive] = useState(${isPickerActive});
+`
+            : ''
+    }
+    return (
+        
+        <ColorPicker ${
+            exampleState.isManual
+                ? `
+            onInputClick={() => {
+                setPickerActive(true);
+            }}
+            onClose={() => {
+                setPickerActive(false);
+            }}
+            isColorpickerControlledOpen={isPickerActive}`
+                : ``
+        }
+            id="example-colorpicker"
+            defaultColor="#cc0000"
+            onChange={(color) => {
+                console.log('chosen color', color);
+            }}${
+                exampleState.label
+                    ? `
+            label="Favorite color"`
+                    : ``
+            }
+        />
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

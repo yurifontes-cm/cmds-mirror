@@ -28,8 +28,7 @@ const controls = [
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
-const conditionalProperties: ConditionalProperty[] = [
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -137,7 +136,17 @@ const ChartLegendExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<ChartLegend isStacked={${exampleState.isStacked}} data={${JSON.stringify(chartData, null, '\t')} />`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {ChartLegend} from '@cmds/chart-legend';
+
+const Example = () => {
+    return (
+        <ChartLegend isStacked={${exampleState.isStacked}} data={${JSON.stringify(chartData, null, '\t')}} />
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

@@ -1,5 +1,14 @@
+#### 10.0.0 (23 Feb 2021)
+* Change: Set `TickIcon` to be `isActive={true}` by default.
+* Change: Make `isActive` for `TickIcon` optional.
+
+#### 9.4.0 (22 Feb 2021)
+
+-  Add: New icon, `CogIcon`.
+
 #### 9.3.0 (01 Jan 2021)
--   Add: New icon, `UserIcon`;
+
+-   Add: New icon, `UserIcon`.
 
 #### 9.2.0 (10 Nov 2020)
 

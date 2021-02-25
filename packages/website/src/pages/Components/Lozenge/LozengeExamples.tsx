@@ -35,12 +35,15 @@ const controls = [
                 name: 'Uppercase (default)',
                 id: 'isUppercase',
             },
+            {
+                name: 'Custom theme',
+                id: 'customTheme',
+            },
         ],
     },
 ];
 
-const conditionalProperties: ConditionalProperty[] = [
-];
+const conditionalProperties: ConditionalProperty[] = [];
 
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
@@ -107,6 +110,13 @@ const LozengeExamples = () => {
         return lozengeText;
     };
 
+    const theme = exampleState.customTheme
+        ? {
+              backgroundColor: 'peachpuff',
+              color: '#444',
+          }
+        : undefined;
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -116,6 +126,7 @@ const LozengeExamples = () => {
                             <Lozenge
                                 {...{
                                     isUppercase: exampleState.isUppercase,
+                                    theme,
                                     ...exampleState,
                                 }}>
                                 {lozengeText(exampleState.appearance)}
@@ -137,11 +148,32 @@ const LozengeExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Lozenge
-    appearance="${exampleState.appearance}"${exampleState.isUppercase ? `
-    isUppercase={${exampleState.isUppercase}}` : ''}>
-    ${lozengeText(exampleState.appearance)}
-</Lozenge>`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Lozenge} from '@cmds/lozenge';
+
+const Example = () => {
+    return (
+        <Lozenge ${
+            exampleState.customTheme
+                ? `
+            theme={${JSON.stringify(theme, null, '\t')}}
+            `
+                : ``
+        }
+            appearance="${exampleState.appearance}"${
+                    exampleState.isUppercase
+                        ? `
+            isUppercase={${exampleState.isUppercase}}`
+                        : ''
+                }>
+            ${lozengeText(exampleState.appearance)}
+        </Lozenge>
+    );
+}
+
+export {Example};
+`}
             />
         </div>
     );

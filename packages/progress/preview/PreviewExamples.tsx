@@ -4,6 +4,16 @@ import {Progress} from '../src';
 import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
+
+    const {hasCustomTheme} = exampleState;
+
+    const theme = hasCustomTheme ? {
+        trackColor: 'peachpuff',
+        backgroundColor: 'black',
+        strokeWidth: '2px',
+        borderRadius: '10px',
+    } : undefined;
+
     return (
         <Progress
             actionSlot={
@@ -12,6 +22,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             descriptionSlot={exampleState.hasDescriptionSlot && `You have completed 3 of 6 actions`}
             percentSlot={exampleState.hasPercentSlot && `3/6`}
             percent={50}
+            theme={theme}
             {...{
                 color: exampleState.color,
                 appearance: exampleState.appearance,
@@ -69,6 +80,10 @@ const controls = [
                 name: 'Has action slot',
                 id: 'hasActionSlot',
             },
+            {
+                name: 'Custom theme',
+                id: 'hasCustomTheme',
+            },
         ],
     },
 ];
@@ -76,12 +91,13 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        hasCustomTheme: false,
         color: 'green',
         appearance: 'line',
         hasDescriptionSlot: true,
         hasPercentSlot: true,
         hasActionSlot: true,
-    }
+    },
 }
 
 const examples = [

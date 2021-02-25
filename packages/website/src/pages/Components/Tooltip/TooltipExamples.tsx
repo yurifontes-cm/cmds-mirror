@@ -87,6 +87,29 @@ const controls = [
         ],
     },
     {
+        name: 'Tooltip width',
+        id: 'width',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (268px)',
+                id: '268',
+            },
+            {
+                name: '150px',
+                id: '150',
+            },
+            {
+                name: '300px',
+                id: '300',
+            },
+            {
+                name: 'Auto',
+                id: 'auto',
+            },
+        ],
+    },
+    {
         name: 'Tooltip trigger',
         id: 'trigger',
         type: 'union',
@@ -145,6 +168,7 @@ const TooltipExamples = () => {
         position: 'bottom-right',
         trigger: 'inline',
         type: 'tooltip',
+        width: '268',
     });
 
     const [isPopoverActive, setPopoverActive] = useState(true);
@@ -186,7 +210,6 @@ const TooltipExamples = () => {
     useEffect(() => {
         setQueryFromState({
             state: exampleState,
-            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
         });
         // any time exampleState changes, change the url
     }, [exampleState]);
@@ -194,30 +217,30 @@ const TooltipExamples = () => {
     const exampleTooltipPopover = () => {
         const onClose = () => {
             setPopoverActive(false);
-        }
+        };
 
         return (
             <div style={{position: 'relative', display: 'flex', justifyContent: 'center'}}>
-                <Button appearance="secondary" onClick={() => setPopoverActive(true)}>Show tooltip</Button>
-                {isPopoverActive &&
+                <Button appearance="secondary" onClick={() => setPopoverActive(true)}>
+                    Show tooltip
+                </Button>
+                {isPopoverActive && (
                     <div style={{position: 'absolute', top: 'calc(100% + 16px)'}}>
-                        <ReactClickOutside
-                            id="tooltip-click-outside"
-                            callback={onClose}
-                        >
+                        <ReactClickOutside id="tooltip-click-outside" callback={onClose}>
                             <TooltipPopover
                                 id="example-tooltip-click-outside"
                                 arrowPosition="top-center"
                                 type={exampleState.type}
-                            >
-                                Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside. Write your own CSS to position the tooltip.
+                                width={exampleState.width}>
+                                Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside.
+                                Write your own CSS to position the tooltip.
                             </TooltipPopover>
                         </ReactClickOutside>
                     </div>
-                }
+                )}
             </div>
         );
-    }
+    };
 
     return (
         <div>
@@ -227,47 +250,64 @@ const TooltipExamples = () => {
                         componentSlot={
                             <Spacing below="x-large">
                                 <Spacing horizontal="x-large">
-                                    {exampleState.isTooltipOnly ? exampleTooltipPopover()
-                                    : (
-                                        exampleState.type === 'tooltip' ? (
-                                            <React.Fragment>
-                                                {exampleState.trigger === 'inline' && `If you want to `}
-                                                <Tooltip
-                                                    id="example-tooltip"
-                                                    tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>add a tooltip</strong> : <InfoIcon size="16" />}
-                                                    tooltipSlot={
-                                                        <div>
-                                                            We’ll analyse your subject based on length and words used. We’ll
-                                                            then suggest if you should review it or if it’s good to go.
-                                                        </div>
-                                                    }
-                                                    {...{
-                                                        position: exampleState.position,
-                                                        cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
-                                                        isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
-                                                    }}
-                                                />
-                                                {exampleState.trigger === 'inline' && ` to your page`}
-                                            </React.Fragment>
-                                        ) : (
-                                            <React.Fragment>
-                                                <Tooltip
-                                                    type="infotip"
-                                                    id="example-tooltip"
-                                                    tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>Coffee cup list</strong> : <InfoIcon size="16" />}
-                                                    tooltipSlot={
-                                                        <div>
-                                                            You can select to exclude this segment in the Exclude step
-                                                        </div>
-                                                    }
-                                                    {...{
-                                                        position: exampleState.position,
-                                                        cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
-                                                        isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
-                                                    }}
-                                                />
-                                            </React.Fragment>
-                                        )
+                                    {exampleState.isTooltipOnly ? (
+                                        exampleTooltipPopover()
+                                    ) : exampleState.type === 'tooltip' ? (
+                                        <React.Fragment>
+                                            {exampleState.trigger === 'inline' && `If you want to `}
+                                            <Tooltip
+                                                id="example-tooltip"
+                                                width={exampleState.width}
+                                                tooltipTriggerSlot={
+                                                    exampleState.trigger === 'inline' ? (
+                                                        <strong>add a tooltip</strong>
+                                                    ) : (
+                                                        <InfoIcon size="16" />
+                                                    )
+                                                }
+                                                tooltipSlot={
+                                                    <div>
+                                                        We’ll analyse your subject based on length and words used. We’ll
+                                                        then suggest if you should review it or if it’s good to go.
+                                                    </div>
+                                                }
+                                                {...{
+                                                    position: exampleState.position,
+                                                    cssControlled:
+                                                        !exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                    isActive:
+                                                        exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                }}
+                                            />
+                                            {exampleState.trigger === 'inline' && ` to your page`}
+                                        </React.Fragment>
+                                    ) : (
+                                        <React.Fragment>
+                                            <Tooltip
+                                                type="infotip"
+                                                width={exampleState.width}
+                                                id="example-tooltip"
+                                                tooltipTriggerSlot={
+                                                    exampleState.trigger === 'inline' ? (
+                                                        <strong>Coffee cup list</strong>
+                                                    ) : (
+                                                        <InfoIcon size="16" />
+                                                    )
+                                                }
+                                                tooltipSlot={
+                                                    <div>
+                                                        You can select to exclude this segment in the Exclude step
+                                                    </div>
+                                                }
+                                                {...{
+                                                    position: exampleState.position,
+                                                    cssControlled:
+                                                        !exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                    isActive:
+                                                        exampleState.alwaysVisible || exampleState.trigger === 'none',
+                                                }}
+                                            />
+                                        </React.Fragment>
                                     )}
                                 </Spacing>
                             </Spacing>
@@ -289,26 +329,27 @@ const TooltipExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-    //             alwaysRenderProps={`\n\t${
-    //                 !exampleState.isTooltipOnly && exampleState.trigger === 'inline'
-    //                     ? `tooltipTriggerSlot={<strong>${exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'}</strong>}`
-    //                     : ''
-    //             }${
-    //                 !exampleState.isTooltipOnly && exampleState.trigger === 'icon' ? `tooltipTriggerSlot={<InfoIcon size="16" />}` : ''
-    //             }
-    // tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}`}
-                overrideOutput={`${exampleState.isTooltipOnly
-? `// Use ReactClickOutside if you would like the tooltip popover to be dismissed when clicked outside
-// import {ReactClickOutside} from '@cm-utils/react-click-outside';
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Tooltip, TooltipPopover} from '@cmds/tooltip';
+// Use ReactClickOutside if you would like the tooltip popover to be dismissed when clicked outside
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 
-const tooltipPopoverClickOutside = () => {
+const Example = () => {
+${
+    exampleState.isTooltipOnly
+        ? `
+    const tooltipPopoverClickOutside = () => {
     const [isPopoverActive, setPopoverActive] = useState(true);
 
     const onClose = () => {
         setPopoverActive(false);
-    }
-
-    return (
+    }`
+        : ``
+}
+    return (${
+        exampleState.isTooltipOnly
+            ? `
         <div>
             <Button onClick={() => setPopoverActive(true)}>Show tooltip</Button>
             {isPopoverActive &&
@@ -316,8 +357,22 @@ const tooltipPopoverClickOutside = () => {
                     id="tooltip-click-outside"
                     callback={onClose}
                 >
-                    <TooltipPopover ${exampleState.type === 'infotip' ? `
-                        type="infotip"` : ''}
+                    <TooltipPopover ${
+                        exampleState.type === 'infotip'
+                            ? `
+                        type="infotip"`
+                            : ''
+                    } ${
+                  exampleState.width !== '268' && exampleState.width !== 'auto'
+                      ? `
+                        width={${exampleState.width}}`
+                      : ''
+              } ${
+                  exampleState.width === 'auto'
+                      ? `
+                        width="auto"`
+                      : ''
+              }
                         id="example-tooltip-click-outside"
                         arrowPosition="top-center" // top-center is default; note that the value is based on the arrow position
                     >
@@ -325,15 +380,49 @@ const tooltipPopoverClickOutside = () => {
                     </TooltipPopover>
                 </ReactClickOutside>
             }
-        </div>
+    </div>`
+            : `
+        <Tooltip
+            id="example-tooltip" ${
+                exampleState.position !== 'bottom-center'
+                    ? `
+            position="${exampleState.position}"`
+                    : ''
+            } ${
+                  exampleState.type === 'infotip'
+                      ? `
+            type="infotip"`
+                      : ''
+              } ${
+                  exampleState.width !== '268' && exampleState.width !== 'auto'
+                      ? `
+            width={${exampleState.width}}`
+                      : ''
+              } ${
+                  exampleState.width === 'auto'
+                      ? `
+            width="auto"`
+                      : ''
+              } ${
+                  exampleState.trigger === 'inline'
+                      ? `
+            tooltipTriggerSlot={<strong>${
+                exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'
+            }</strong>}`
+                      : ''
+              }${
+                  exampleState.trigger === 'icon'
+                      ? `
+            tooltipTriggerSlot={<InfoIcon size="16" />}`
+                      : ''
+              }
+            tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}
+        />`
+    }
     );
-}` : `<Tooltip ${exampleState.position !== 'bottom-center' ? `
-    position="${exampleState.position}"` : ''} ${exampleState.type === 'infotip' ? `
-    type="infotip"` : ''} ${exampleState.trigger === 'inline' ? `
-    tooltipTriggerSlot={<strong>${exampleState.type === 'infotip' ? 'Coffee cup list' : 'add a tooltip'}</strong>}` : ''}${exampleState.trigger === 'icon' ? `
-    tooltipTriggerSlot={<InfoIcon size="16" />}` : ''}
-    tooltipSlot={<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>}
-/>`}`}
+}
+
+export {Example};`}
             />
         </div>
     );

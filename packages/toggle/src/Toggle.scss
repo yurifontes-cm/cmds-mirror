@@ -45,18 +45,18 @@
     position: relative;
     transition: background-color $cmds-g-transition-base $cmds-g-transition-ease;
     width: rem($cmds-toggle-width);
+}
 
-    &::after {
-        background-color: $cmds-toggle-nib-background-color;
-        border-radius: 50%;
-        content: '';
-        height: rem($cmds-toggle-nib-size);
-        left: rem($cmds-toggle-nib-inset);
-        position: absolute;
-        top: rem($cmds-toggle-nib-inset);
-        transition: transform $cmds-g-transition-fast;
-        width: rem($cmds-toggle-nib-size);
-    }
+.cmds-toggle__label::after {
+    background-color: $cmds-toggle-nib-background-color;
+    border-radius: 50%;
+    content: '';
+    height: rem($cmds-toggle-nib-size);
+    left: rem($cmds-toggle-nib-inset);
+    position: absolute;
+    top: rem($cmds-toggle-nib-inset);
+    transition: transform $cmds-g-transition-fast;
+    width: rem($cmds-toggle-nib-size);
 }
 
 .cmds-toggle__checkbox:checked + .cmds-toggle__label {
@@ -111,28 +111,26 @@
  * Slider appearance.
  */
 
-.cmds-toggle.cmds-toggle--slider {
-    .cmds-toggle__label {
-        background-color: $cmds-toggle-appearance-slider-background-color;
-        box-shadow: none;
-        height: rem($cmds-toggle-appearance-slider-height);
-        width: rem($cmds-toggle-appearance-slider-width);
-    }
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__label {
+    background-color: $cmds-toggle-appearance-slider-background-color;
+    box-shadow: none;
+    height: rem($cmds-toggle-appearance-slider-height);
+    width: rem($cmds-toggle-appearance-slider-width);
+}
 
-    .cmds-toggle__label::after {
-        box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
-        height: rem($cmds-toggle-appearance-slider-nib-size);
-        left: 0;
-        top: rem($cmds-toggle-appearance-slider-nib-inset);
-        width: rem($cmds-toggle-appearance-slider-nib-size);
-    }
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__label::after {
+    box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
+    height: rem($cmds-toggle-appearance-slider-nib-size);
+    left: 0;
+    top: rem($cmds-toggle-appearance-slider-nib-inset);
+    width: rem($cmds-toggle-appearance-slider-nib-size);
+}
 
-    .cmds-toggle__checkbox:checked + .cmds-toggle__label {
-        background-color: $cmds-toggle-appearance-slider-checked-background-color;
-    }
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked + .cmds-toggle__label {
+    background-color: $cmds-toggle-appearance-slider-checked-background-color;
+}
 
-    .cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
-        background-color: $cmds-toggle-appearance-slider-checked-nib-background-color;
-        transform: translateX(19px);
-    }
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
+    background-color: $cmds-toggle-appearance-slider-checked-nib-background-color;
+    transform: translateX(19px);
 }

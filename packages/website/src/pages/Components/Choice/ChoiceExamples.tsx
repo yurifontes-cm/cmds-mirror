@@ -7,7 +7,8 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {Choice} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';
 import {CopyIcon} from '@cmds/icon';
-
+import {Banner} from '@cmds/banner';
+import classNames from 'classnames';
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
@@ -88,6 +89,13 @@ const controls = [
             {
                 name: 'Horizontal',
                 id: 'isHorizontal',
+            },
+            {
+                name: 'Banner (select Pears)',
+                id: 'hasBanner',
+                disableRule: (exampleState: any) => {
+                    return exampleState.appearance !== 'none';
+                },
             },
         ],
     },
@@ -184,6 +192,25 @@ const ChoiceExamples = () => {
     const parentStyles = exampleState.isHorizontal
         ? horizontalParentStyles
         : {display: 'grid', gridGap: '8px', width: '350px'};
+
+    const bannerLabelCode = exampleState.hasBanner
+        ? `{
+            <div>
+                <p>Pears</p>
+                {isChecked('2') ? (
+                    <div role="alert">
+                        <Spacing vertical="tiny">
+                            <Banner
+                                id="wat"
+                                type="simple"
+                                appearance="info"
+                                heading="Pear salad"></Banner>
+                        </Spacing>
+                    </div>
+                ) : null}
+            </div>
+        }`
+        : `"Apples"`;
 
     return (
         <div>
@@ -321,7 +348,22 @@ const ChoiceExamples = () => {
                                                     toggleChecked('2');
                                                 }}
                                                 name="edibles"
-                                                label="Pears"
+                                                label={
+                                                    <div>
+                                                        <p>Pears</p>
+                                                        {isChecked('2') && exampleState.hasBanner ? (
+                                                            <div role="alert">
+                                                                <Spacing vertical="tiny">
+                                                                    <Banner
+                                                                        id="wat"
+                                                                        type="simple"
+                                                                        appearance="info"
+                                                                        heading="Pear salad"></Banner>
+                                                                </Spacing>
+                                                            </div>
+                                                        ) : null}
+                                                    </div>
+                                                }
                                                 id="example-choice-2"
                                             />
                                         </div>
@@ -362,33 +404,49 @@ const ChoiceExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Choice
-    onChange={(event) => {
-        console.log('checked: ', event.currentTarget.checked);
-    }}
-    label=${
-        exampleState.appearance === 'base-panel'
-            ? `{
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Choice} from '@cmds/choice';
+import {Spacing} from '@cmds/spacing';
+import {CopyIcon} from '@cmds/icon';
+
+const Example = () => {
+    return (
         <div>
-            <Spacing between="small">
-                <CopyIcon size="base" />
-                <h2 className="cmds-typography-subtitle">Plain text email</h2>
-                <p className="cmds-font-size--small">
-                    Keep things simple and personal with a text-only email.
-                </p>
-            </Spacing>
-        </div>
-    }`
-            : `"Apples"`
-    }${
+            <Choice
+                name="choice-examples"
+                id="example-choice"
+                onChange={(event) => {
+                    console.log('checked: ', event.currentTarget.checked);
+                }}
+                label=${
+                    exampleState.appearance === 'base-panel'
+                        ? `{
+                    <div>
+                        <Spacing between="small">
+                            <CopyIcon size="base" />
+                            <h2 className="cmds-typography-subtitle">Plain text email</h2>
+                            <p className="cmds-font-size--small">
+                                Keep things simple and personal with a text-only email.
+                            </p>
+                        </Spacing>
+                    </div>
+                }`
+                        : `${bannerLabelCode}`
+                }${
                     exampleState.isCheckboxVisible
                         ? `
-    isCheckboxVisible={true}`
+                isCheckboxVisible={true}`
                         : ``
                 }
-    type="${exampleState.type}"
-    appearance="${exampleState.appearance}"
-/>`}
+                type="${exampleState.type}"
+                appearance="${exampleState.appearance}"
+            />
+        </div>
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

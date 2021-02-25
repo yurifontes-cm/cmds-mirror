@@ -39,17 +39,17 @@
     position: absolute;
     right: 12px;
     top: calc(50% + 7px);
+}
 
-    .cmds-datepicker.has-no-label & {
-        top: 50%;
-        transform: translateY(-50%);
-    }
+.cmds-datepicker.has-no-label .cmds-datepicker__clear {
+    top: 50%;
+    transform: translateY(-50%);
+}
 
-    // Required until changing to Envlope icons
-    svg {
-        height: rem($cmds-datepicker-icon-clear-size);
-        width: rem($cmds-datepicker-icon-clear-size);
-    }
+// Required until changing to Envelope icons
+.cmds-datepicker__clear svg {
+    height: rem($cmds-datepicker-icon-clear-size);
+    width: rem($cmds-datepicker-icon-clear-size);
 }
 
 /**
@@ -102,31 +102,31 @@
     height: rem($cmds-datepicker-day-button-size);
     outline: none;
     width: rem($cmds-datepicker-day-button-size);
+}
 
-    &:hover {
-        border: 1px solid $cmds-datepicker-day-button-hover-border-color;
-        border-radius: rem($cmds-datepicker-day-button-border-radius);
-    }
+.cmds-datepicker__day--btn:hover {
+    border: 1px solid $cmds-datepicker-day-button-hover-border-color;
+    border-radius: rem($cmds-datepicker-day-button-border-radius);
+}
 
-    &.is-current {
-        background: $cmds-datepicker-day-button-current-background-color;
-        border-radius: rem($cmds-datepicker-day-button-border-radius);
-        color: $cmds-datepicker-day-button-color;
-        outline: none;
+.cmds-datepicker__day--btn.is-current {
+    background: $cmds-datepicker-day-button-current-background-color;
+    border-radius: rem($cmds-datepicker-day-button-border-radius);
+    color: $cmds-datepicker-day-button-color;
+    outline: none;
+}
 
-        .envelope-theme & {
-            background: $cmds-datepicker-theme-envelope-day-button-background-color;
-        }
-    }
+.envelope-theme .cmds-datepicker__day--btn.is-current {
+    background: $cmds-datepicker-theme-envelope-day-button-background-color;
+}
 
-    &.is-selected {
-        background: $cmds-datepicker-day-button-selected-background-color;
-        border-radius: rem($cmds-datepicker-day-button-border-radius);
-        color: $cmds-datepicker-day-button-color;
-        outline: none;
+.cmds-datepicker__day--btn.is-selected {
+    background: $cmds-datepicker-day-button-selected-background-color;
+    border-radius: rem($cmds-datepicker-day-button-border-radius);
+    color: $cmds-datepicker-day-button-color;
+    outline: none;
+}
 
-        .envelope-theme & {
-            background: $cmds-datepicker-theme-envelope-day-button-background-color;
-        }
-    }
+.envelope-theme .cmds-datepicker__day--btn.is-selected {
+    background: $cmds-datepicker-theme-envelope-day-button-background-color;
 }

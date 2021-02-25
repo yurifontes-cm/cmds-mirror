@@ -7,7 +7,7 @@ interface NotificationPopupProps {
     actionOnNotification: any;
 }
 
-const NotificationPopup = React.forwardRef(({notifications, actionOnNotification}: NotificationPopupProps, ref: any) => {
+const NotificationPopup = React.forwardRef<HTMLDivElement, NotificationPopupProps>(({notifications, actionOnNotification}: NotificationPopupProps, ref) => {
     return (
         <div className="cmds-notification-inbox__message-box" aria-hidden="true" ref={ref}>
             <ul className="cmds-notification-inbox__list">

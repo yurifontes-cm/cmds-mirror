@@ -29,6 +29,20 @@ describe('Tooltip Slot', () => {
         expect(container.querySelector('.cmds-tooltip__box')).toHaveStyle(`width: 7.50rem`);
     });
 
+    it('should output automatic width', () => {
+        const {container} = render(
+            <Tooltip
+                id="test-1-tip"
+                width="auto"
+                tooltipTriggerSlot={<p>Target</p>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelector('.cmds-tooltip__box')).toHaveStyle(`width: auto`);
+        expect(container.querySelector('.cmds-tooltip.cmds-tooltip--nowrap')).toBeTruthy();
+    });
+
     it('should always be visible if isActive is true', () => {
         const {container} = render(
             <Tooltip
@@ -395,6 +409,17 @@ describe('Tooltip Popover', () => {
         );
 
         expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: 7.50rem`);
+    });
+
+    it('should output automatic width', () => {
+        const {container} = render(
+            <TooltipPopover id="test-tooltip" width="auto">
+                <span>Tooltip text</span>
+            </TooltipPopover>
+        );
+
+        expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: auto`);
+        expect(container.querySelector('.cmds-tooltip-popover.cmds-tooltip-popover--nowrap')).toBeTruthy();
     });
 
     it('should output correct arrow position (top left)', () => {

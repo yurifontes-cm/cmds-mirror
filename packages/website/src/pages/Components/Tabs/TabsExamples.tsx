@@ -167,39 +167,73 @@ const TabsExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Tabs
-    id="example-tabs"
-    appearance="${exampleState.appearance}"
-    onSelect={(index, tabId) => {
-        console.log('you selected number: ', index);
-        console.log('it has an id of: ', tabId);
-    }}
-    label="UI Services">
-    <Tab
-        id="example-tabs-ryan"
-        title="Ryan Yu"${exampleState.supplementaryText ? `\n\t\tsupplementaryText="2017"` : ''} ${
-                    exampleState.noTopSpacing ? `\n\t\ttopSpacing="none"` : ''
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Tabs, Tab} from '@cmds/tabs';
+
+const Example = () => {
+    return (
+        <Tabs
+            id="example-tabs"
+            appearance="${exampleState.appearance}"
+            onSelect={(index, tabId) => {
+                console.log('you selected number: ', index);
+                console.log('it has an id of: ', tabId);
+            }}
+            label="UI Services">
+            <Tab
+                id="example-tabs-ryan"
+                title="Ryan Yu"${
+                    exampleState.supplementaryText
+                        ? `
+                supplementaryText="2017"`
+                        : ''
+                } ${
+                    exampleState.noTopSpacing
+                        ? `
+                topSpacing="none"`
+                        : ''
                 }
-    >
-        Ryan likes basketball
-    </Tab>
-    <Tab
-        id="example-tabs-chris"
-        title="Chris Wright"${exampleState.supplementaryText ? `\n\t\tsupplementaryText="2015"` : ''} ${
-                    exampleState.noTopSpacing ? `\n\t\ttopSpacing="none"` : ''
+            >
+                Ryan likes basketball
+            </Tab>
+            <Tab
+                id="example-tabs-chris"
+                title="Chris Wright"${
+                    exampleState.supplementaryText
+                        ? `
+                supplementaryText="2015"`
+                        : ''
+                } ${
+                    exampleState.noTopSpacing
+                        ? `
+                topSpacing="none"`
+                        : ''
                 }
-    >
-        Chris likes avocado
-    </Tab>
-    <Tab
-        id="example-tabs-georgie"
-        title="Georgie Cooke"${exampleState.supplementaryText ? `\n\t\tsupplementaryText="2015"` : ''} ${
-                    exampleState.noTopSpacing ? `\n\t\ttopSpacing="none"` : ''
+            >
+                Chris likes avocado
+            </Tab>
+            <Tab
+                id="example-tabs-georgie"
+                title="Georgie Cooke"${
+                    exampleState.supplementaryText
+                        ? `
+                supplementaryText="2015"`
+                        : ''
+                } ${
+                    exampleState.noTopSpacing
+                        ? `
+                topSpacing="none"`
+                        : ''
                 }
-    >
-        Georgie likes blue
-    </Tab>
-</Tabs>`}
+            >
+                Georgie likes blue
+            </Tab>
+        </Tabs>
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

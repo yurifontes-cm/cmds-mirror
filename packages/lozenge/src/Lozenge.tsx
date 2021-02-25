@@ -6,6 +6,10 @@ import './Lozenge.scss';
 interface Props {
     appearance?: 'light' | 'dark';
     children: React.ReactNode | React.ReactNode[];
+    theme?: {
+        color: string;
+        backgroundColor: string;
+    }
     isUppercase?: boolean;
 }
 
@@ -15,6 +19,13 @@ class Lozenge extends PureComponent<Props> {
          * Applies styling to the component.
          */
         appearance: PropTypes.oneOf(['light', 'dark']),
+        /**
+         * Allows you to set the theme for background and text color.
+         */
+        theme: PropTypes.shape({
+            color: PropTypes.string,
+            backgroundColor: PropTypes.string,
+        }),
         /**
          * Contents of the Lozenge.
          */
@@ -31,7 +42,7 @@ class Lozenge extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, children, isUppercase} = this.props;
+        const {appearance, children, theme = {}, isUppercase} = this.props;
 
         const classList = classNames(
             {
@@ -41,7 +52,8 @@ class Lozenge extends PureComponent<Props> {
             },
         );
 
-        return <span className={classList}>{children}</span>;
+        return (<span
+            style={{...theme}} className={classList}>{children}</span>);
     }
 }
 

@@ -2,10 +2,10 @@ import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {DrinksMenu, DrinksMenuPanel} from '@cmds/drinks-menu';
 import {Button} from '@cmds/button';
-import {CogIcon} from './CogIcon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
+import {CogIcon} from '@cmds/icon';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {Spacing} from '@cmds/spacing';
 import './DrinksMenuPreview.scss';
@@ -92,14 +92,18 @@ const DrinksMenuExamples = () => {
                                         console.log('Drinks menu example opened');
                                     }}
                                     buttonSlot={
-                                        <Button id="assistant" appearance="secondary">🛎 Open Assistant example</Button>
-                                    }
-                                >
+                                        <Button id="assistant" appearance="secondary">
+                                            🛎 Open Assistant example
+                                        </Button>
+                                    }>
                                     <DrinksMenuPanel
                                         type="primary"
                                         heading="Assistant"
-                                        actions={exampleState.panels === 'two' && [{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}
-                                    >
+                                        actions={
+                                            exampleState.panels === 'two' && [
+                                                {controlsPanelKey: 'settings', PanelIcon: <CogIcon size="base" />},
+                                            ]
+                                        }>
                                         <Spacing bottom="small">
                                             <h3 className="cmds-typography-subtitle">1 issue</h3>
                                         </Spacing>
@@ -107,14 +111,21 @@ const DrinksMenuExamples = () => {
                                             <div className="c-suggestion-item__inner">
                                                 <div className="c-suggestion-item__indicator"></div>
                                                 <div className="c-suggestion-item__content">
-                                                    <div className="c-suggestion-item__label cmds-typography-mini">Design</div>
-                                                    <h3 className="c-suggestion-item__title">The countdown timer has expired</h3>
+                                                    <div className="c-suggestion-item__label cmds-typography-mini">
+                                                        Design
+                                                    </div>
+                                                    <h3 className="c-suggestion-item__title">
+                                                        The countdown timer has expired
+                                                    </h3>
                                                 </div>
                                             </div>
                                         </div>
                                     </DrinksMenuPanel>
                                     {exampleState.panels === 'two' && (
-                                        <DrinksMenuPanel panelKey="settings" type="secondary" heading="Assistant settings">
+                                        <DrinksMenuPanel
+                                            panelKey="settings"
+                                            type="secondary"
+                                            heading="Assistant settings">
                                             <p>Choose what aspects you want help reviewing in all your campaigns.</p>
                                         </DrinksMenuPanel>
                                     )}
@@ -137,33 +148,59 @@ const DrinksMenuExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={{}}
-                overrideOutput={`<DrinksMenu
-    id="drinks-menu-example"
-    onDrinksMenuChange={(openState) => {
-        console.log('Drinks menu example opened');
-    }}
-    buttonSlot={
-        <Button id="assistant" appearance="secondary">🛎 Open Assistant example</Button>
-    }
->
-    <DrinksMenuPanel
-        type="primary"
-        heading="Assistant" ${exampleState.panels === 'two' ? `
-        actions={[{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}` : ''}
-    >
-        <Spacing bottom="small">
-            <h3 className="cmds-typography-subtitle">1 issue</h3>
-        </Spacing>
-        <AssistantItem />
-    </DrinksMenuPanel>${exampleState.panels === 'two' ? `
-    <DrinksMenuPanel
-        panelKey="settings"
-        type="secondary"
-        heading="Assistant settings"
-    >
-        <p>Choose what aspects you want help reviewing in all your campaigns.</p>
-    </DrinksMenuPanel>` : ''}
-</DrinksMenu>`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {DrinksMenuPanel, DrinksMenu} from '@cmds/drinks-menu';
+import {Spacing} from '@cmds/spacing';
+import {Button} from '@cmds/button';
+import {CogIcon} from '@cmds/icon';
+
+const Example = () => {
+    return (
+        <DrinksMenu
+            id="drinks-menu-example"
+            onDrinksMenuChange={(openState) => {
+                console.log('Drinks menu example opened');
+            }}
+            buttonSlot={
+                <Button id="assistant" appearance="secondary">🛎 Open Assistant example</Button>
+            }
+        >
+            <DrinksMenuPanel
+                type="primary"
+                heading="Assistant" ${
+                    exampleState.panels === 'two'
+                        ? `
+                actions={[{controlsPanelKey: 'settings', PanelIcon: <CogIcon size="base" />}]}`
+                        : ''
+                }
+            >
+                <Spacing bottom="small">
+                    <h3 className="cmds-typography-subtitle">1 issue</h3>
+                </Spacing>
+                <div className="c-suggestion-item">
+                    <div className="c-suggestion-item__inner">
+                        <h3 className="c-suggestion-item__title">The countdown timer has expired.</h3>
+                    </div>
+                </div>
+            </DrinksMenuPanel>${
+                exampleState.panels === 'two'
+                    ? `
+            <DrinksMenuPanel
+                panelKey="settings"
+                type="secondary"
+                heading="Assistant settings"
+            >
+                <p>Choose what aspects you want help reviewing in all your campaigns.</p>
+            </DrinksMenuPanel>`
+                    : ''
+            }
+        </DrinksMenu>
+    );
+}
+
+export {Example};
+`}
             />
         </div>
     );

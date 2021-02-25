@@ -1,24 +1,38 @@
+#### 12.0.0 (21 Feb 2021)
+* Change: update `forwardRef` types.
+
+#### 11.2.1 (20 Jan 2021)
+
+-   Fix: Remove the gap underneath the `textarea`
+
 #### 11.2.0 (30 Nov 2020)
-* Add: Ability to use `onBlur` `onMouseUp` and `onMouseDown` on `Textarea`
+
+-   Add: Ability to use `onBlur` `onMouseUp` and `onMouseDown` on `Textarea`
 
 #### 11.1.0 (26 Nov 2020)
-* Fix: Add condition to properly hide hints area when there is nothing to show.
+
+-   Fix: Add condition to properly hide hints area when there is nothing to show.
 
 #### 11.0.1 (12 Aug 2020)
-* Fix: Change `onChange` type definition to use HTMLTextAreaElement.
+
+-   Fix: Change `onChange` type definition to use HTMLTextAreaElement.
 
 #### 11.0.0 (3 Aug 2020)
-* Change: Replace use of children text by making `value` prop available. `onChange` will be passed to the component.
-* Remove: `isFocused` prop. Use `autoFocus` instead.
+
+-   Change: Replace use of children text by making `value` prop available. `onChange` will be passed to the component.
+-   Remove: `isFocused` prop. Use `autoFocus` instead.
 
 #### 10.0.0 (13 Jul 2020)
-* Change: `forwardRef` implementation wasn't working as intended, altered to correctly forward the ref to the textarea. This is a precautionary major version bump, as this also converts the `Textarea` component from class to function based.
+
+-   Change: `forwardRef` implementation wasn't working as intended, altered to correctly forward the ref to the textarea. This is a precautionary major version bump, as this also converts the `Textarea` component from class to function based.
 
 #### 9.1.0 (8 Jul 2020)
-* Add: Css Custom properties.
+
+-   Add: Css Custom properties.
 
 #### 9.0.1 (26 Jun 2020)
-- Remove: @cmds/form-hint dependency
+
+-   Remove: @cmds/form-hint dependency
 
 #### 9.0.0 (25 Jun 2020)
 

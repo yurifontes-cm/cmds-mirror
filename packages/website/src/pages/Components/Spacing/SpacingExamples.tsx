@@ -312,32 +312,75 @@ const SpacingExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<Spacing${exampleState.inside ? `
-    inside="${exampleState.inside}"` : ''}${exampleState.below ? `
-    below="${exampleState.below}"` : ''}${exampleState.left ? `
-    left="${exampleState.left}"` : ''}${exampleState.vertical ? `
-    vertical="${exampleState.vertical}"` : ''}${exampleState.horizontal ? `
-    horizontal="${exampleState.horizontal}"` : ''}${exampleState.right ? `
-    right="${exampleState.right}"` : ''}${exampleState.top ? `
-    top="${exampleState.top}"` : ''}${exampleState.bottom ? `
-    bottom="${exampleState.bottom}"` : ''}>
-    <Spacing between="${exampleState.between ? exampleState.between : ''}">
-        <h2 className="cmds-font-size--x-large">Spacing component</h2>
-        <div>
-            Spacing is used to wrap content and apply spacing inside or outside of that
-            content. It can also be used to apply outside spacing to its children. All size
-            properties come with the same set of values.
-        </div>
-        <div>
-            Multiple Spacing properties can be used on a single <code>&lt;Spacing&gt;</code>
-            component. The component can also be nested as many times as required.
-        </div>
-        <div>
-            In this component preview, if you have visual guides on, the boundaries of the
-            Spacing component are indicated with borders and lightly coloured areas.
-        </div>
-    </Spacing>
-</Spacing>`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {Spacing} from '@cmds/spacing';
+import {Button} from '@cmds/button';
+
+const Example = () => {
+    return (
+        <Spacing${
+            exampleState.inside
+                ? `
+            inside="${exampleState.inside}"`
+                : ''
+        }${
+                    exampleState.below
+                        ? `
+            below="${exampleState.below}"`
+                        : ''
+                }${
+                    exampleState.left
+                        ? `
+            left="${exampleState.left}"`
+                        : ''
+                }${
+                    exampleState.vertical
+                        ? `
+            vertical="${exampleState.vertical}"`
+                        : ''
+                }${
+                    exampleState.horizontal
+                        ? `
+            horizontal="${exampleState.horizontal}"`
+                        : ''
+                }${
+                    exampleState.right
+                        ? `
+            right="${exampleState.right}"`
+                        : ''
+                }${
+                    exampleState.top
+                        ? `
+            top="${exampleState.top}"`
+                        : ''
+                }${
+                    exampleState.bottom
+                        ? `
+            bottom="${exampleState.bottom}"`
+                        : ''
+                }>
+            <Spacing between="${exampleState.between ? exampleState.between : ''}">
+                <h2 className="cmds-font-size--x-large">Spacing component</h2>
+                <div>
+                    Spacing is used to wrap content and apply spacing inside or outside of that
+                    content. It can also be used to apply outside spacing to its children. All size
+                    properties come with the same set of values.
+                </div>
+                <div>
+                    Multiple Spacing properties can be used on a single <code>&lt;Spacing&gt;</code>
+                    component. The component can also be nested as many times as required.
+                </div>
+                <div>
+                    In this component preview, if you have visual guides on, the boundaries of the
+                    Spacing component are indicated with borders and lightly coloured areas.
+                </div>
+            </Spacing>
+        </Spacing>
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

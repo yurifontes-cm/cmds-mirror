@@ -20,20 +20,13 @@
 
 .cmds-overflow-menu__item-inner:hover,
 .cmds-overflow-menu__item-inner:focus {
-    background-color: $cmds-g-color-blue-500;
-    color: $cmds-g-color-white;
+    background-color: $cmds-g-color-bg-light;
     cursor: pointer;
     outline: none;
 }
 
 .cmds-overflow-menu__item.is-destructive .cmds-overflow-menu__item-inner {
     color: $cmds-g-color-red;
-}
-
-.cmds-overflow-menu__item.is-destructive .cmds-overflow-menu__item-inner:hover,
-.cmds-overflow-menu__item.is-destructive .cmds-overflow-menu__item-inner:focus {
-    background-color: $cmds-g-color-red;
-    color: $cmds-g-color-white;
 }
 
 .cmds-overflow-menu__item-icon {
@@ -47,4 +40,16 @@
 .cmds-overflow-menu__item-text {
     line-height: 1.5; // [2]
     white-space: nowrap;
+}
+
+/**
+ * Disabled
+ */
+
+.cmds-overflow-menu__item-inner:disabled,
+.cmds-overflow-menu__item-inner[aria-disabled='true'] {
+    color: $cmds-overflow-menu-item-text-color-disabled;
+    cursor: not-allowed;
+    pointer-events: none;
+    text-shadow: $cmds-overflow-menu-item-text-shadow;
 }

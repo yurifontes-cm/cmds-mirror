@@ -27,7 +27,7 @@ const InlineDialogDocument = ({routeProps}: any) => {
                 }
                 interactionSlot={
                     <InteractionPanel>
-                        <h1 className="cmds-docs-heading-size-large">InlineDialog Interactions</h1>
+                        <h1 className="cmds-docs-heading-size-large">InlineDialog interactions</h1>
                         <p className="cmds-docs-styled-links">
                             Interactions follow the{' '}
                             <a href="https://www.w3.org/TR/wai-aria-practices-1.1/#dialog_modal">

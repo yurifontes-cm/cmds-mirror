@@ -3,7 +3,9 @@ import {Dialog} from '../src';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
+import {Steps} from '@cmds/steps';
 import {Typeahead} from '@cmds/typeahead';
+import {Tabs, Tab} from '@cmds/tabs';
 import {staticExamples} from './StaticExamples';
 
 const controls = [
@@ -89,6 +91,20 @@ const controls = [
                             hasDividers: false,
                             isFullScreenHeight: false,
                         }
+                    } else {
+                        return {
+                            isScrollable: false,
+                        }
+                    }
+                },
+            },
+            {
+                name: 'Whole dialog scrollable',
+                id: 'isScrollable',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasDividers: false,
+                        isContentScrollable: false,
                     }
                 },
             },
@@ -106,6 +122,7 @@ const controlSetup = {
         footer: 'hasActions',
         isFormSubmit: false,
         isContentScrollable: true,
+        isScrollable: false,
     }
 }
 
@@ -180,92 +197,182 @@ const InteractiveExample = ({controlState: exampleState}) => {
         )
     );
 
+    const showContentNotScrollableExample = (isDialogScrollable: boolean) => (
+        isDialogScrollable ? (
+            <Spacing inside="medium">
+                <Spacing between="base" bottom="base">
+                    <div><strong>👋 Hello.</strong></div>
+                    <div>A Dialog is a secondary window with information that catches the
+                        attention of the user and temporarily covers the content of the page,
+                        but is still within the context of the task.</div>
+                    <div>The Dialog can be built with different sizes and anatomy to best fit the
+                        amount of content you have. It should never completely cover the screen
+                        it belongs to.</div>
+                    <div>
+                        The Dialog must be triggered by user interaction, but should never be
+                        triggered from another dialog – a dialog should never appear inside of
+                        another dialog.</div>
+                    <div>A Dialog is a secondary window with information that catches the
+                        attention of the user and temporarily covers the content of the page,
+                        but is still within the context of the task.</div>
+                    <div>The Dialog can be built with different sizes and anatomy to best fit the
+                        amount of content you have. It should never completely cover the screen
+                        it belongs to.</div>
+                    <div>
+                        The Dialog must be triggered by user interaction, but should never be
+                        triggered from another dialog – a dialog should never appear inside of
+                        another dialog.</div>
+                </Spacing>
+                <Steps step={1} status="completed" title="Your domain">
+                    <div>@ripcurl.com.au</div>
+                </Steps>
+                <Steps step={2} status="active" title="DNS settings">
+                    <Spacing below="large">
+                        <p>You (or someone else) will need access to your domain's DNS host to complete this.</p>
+                    </Spacing>
+                    <Tabs label="Label for tab group">
+                        <Tab id="tab-id-1" title="Instructions">
+                            <p>Sed posuere consectetur est at lobortis.</p>
+                        </Tab>
+                        <Tab id="tab-id-2" title="Share instructions">
+                            <p>
+                                Donec ullamcorper nulla non metus auctor fringilla. Integer posuere erat a ante venenatis
+                                dapibus posuere velit aliquet.
+                            </p>
+                        </Tab>
+                        <Tab id="tab-id-3" title="Use existing details">
+                            <p>Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</p>
+                            <p>Vestibulum id ligula porta felis euismod semper.</p>
+                        </Tab>
+                    </Tabs>
+                </Steps>
+                <Steps step={3} status="inactive" title="Confirmation" />
+                <Steps step={4} status="inactive" title="I am a title">
+                    <p>
+                        Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
+                        Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus, porta ac
+                        consectetur ac, vestibulum at eros. Nullam quis risus eget urna mollis ornare vel eu leo. Integer
+                        posuere erat a ante venenatis dapibus posuere velit aliquet.
+                    </p>
+                </Steps>
+                <Spacing between="base" bottom="base">
+                    <div><strong>👋 Hello.</strong></div>
+                    <div>A Dialog is a secondary window with information that catches the
+                        attention of the user and temporarily covers the content of the page,
+                        but is still within the context of the task.</div>
+                    <div>The Dialog can be built with different sizes and anatomy to best fit the
+                        amount of content you have. It should never completely cover the screen
+                        it belongs to.</div>
+                    <div>
+                        The Dialog must be triggered by user interaction, but should never be
+                        triggered from another dialog – a dialog should never appear inside of
+                        another dialog.</div>
+                    <div>A Dialog is a secondary window with information that catches the
+                        attention of the user and temporarily covers the content of the page,
+                        but is still within the context of the task.</div>
+                    <div>The Dialog can be built with different sizes and anatomy to best fit the
+                        amount of content you have. It should never completely cover the screen
+                        it belongs to.</div>
+                    <div>
+                        The Dialog must be triggered by user interaction, but should never be
+                        triggered from another dialog – a dialog should never appear inside of
+                        another dialog.</div>
+                </Spacing>
+            </Spacing>
+        ) : (
+            <Spacing inside="medium">
+                <DialogTypeaheadExample />
+            </Spacing>
+        )
+    );
+
+
+console.log(exampleState.isScrollable, 'exampleState.isScrollable the fck')
+console.log(exampleState.isContentScrollable, 'exampleState.isContentScrollable')
     return (
         <div>
-                                <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
-                                    Open dialog example
-                                </Button>
-                                {isDialogActive && (
-                                    <DialogForm
-                                        onClose={() => setDialogActive(false)}
-                                        isForm={exampleState.isFormSubmit}>
-                                        <Dialog
-                                            id="example-dialog"
-                                            ariaLabel="CMDS example Dialog"
-                                            headingSlot={
-                                                <h1 className="cmds-font-size--large">
-                                                    {exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'}
-                                                </h1>
-                                            }
-                                            contentSlot={
-                                                exampleState.isContentScrollable ? (
-                                                    showContentScrollableExample()
-                                                ) : (
-                                                    <Spacing inside="medium">
-                                                        <DialogTypeaheadExample />
-                                                    </Spacing>
-                                                )
-                                            }
-                                            width="666px"
-                                            onClose={() => setDialogActive(false)}
-                                            actionSlot={
-                                                exampleState.footer === 'hasActions'
-                                                    ? [
-                                                          {
-                                                              appearance: 'primary',
-                                                              text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
-                                                              onClick: () => {
-                                                                  setDialogActive(false);
-                                                              },
-                                                          },
-                                                          {
-                                                              appearance: 'link',
-                                                              text: exampleState.isContentScrollable ? 'No, cancel' : 'Cancel',
-                                                              onClick: () => {
-                                                                  setDialogActive(false);
-                                                              },
-                                                          },
-                                                      ]
-                                                    : undefined
-                                            }
-                                            footerSlot={
-                                                exampleState.footer === 'hasFooterSlot' ? (
-                                                    <Spacing vertical="base" horizontal="medium">
-                                                        <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                                                            <div className="cmds-g-layout-grouping">
-                                                                <Button
-                                                                    onClick={() => {
-                                                                        setDialogActive(false);
-                                                                    }}>
-                                                                    {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
-                                                                </Button>
-                                                                <Button
-                                                                    appearance="link-secondary"
-                                                                    onClick={() => {
-                                                                        setDialogActive(false);
-                                                                    }}>
-                                                                    Cancel
-                                                                </Button>
-                                                            </div>
-                                                            <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
-                                                        </div>
-                                                    </Spacing>
-                                                ) : (
-                                                    undefined
-                                                )
-                                            }
-                                            {...{
-                                                appearance: exampleState.appearance,
-                                                hasCloseButton: exampleState.hasCloseButton,
-                                                hasDividers: exampleState.hasDividers,
-                                                isContentScrollable: exampleState.isContentScrollable,
-                                                isDismissibleOutside: exampleState.isDismissibleOutside,
-                                                isFullScreenHeight: exampleState.isFullScreenHeight,
-                                            }}
-                                        />
-                                    </DialogForm>
-                                )}
-                            </div>
+            <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
+                Open dialog example
+            </Button>
+            {isDialogActive && (
+                <DialogForm
+                    onClose={() => setDialogActive(false)}
+                    isForm={exampleState.isFormSubmit}>
+                    <Dialog
+                        id="example-dialog"
+                        ariaLabel="CMDS example Dialog"
+                        headingSlot={
+                            <h1 className="cmds-font-size--large">
+                                {exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'}
+                            </h1>
+                        }
+                        contentSlot={
+                            exampleState.isContentScrollable ? showContentScrollableExample() : showContentNotScrollableExample(exampleState.isScrollable)
+                        }
+                        width="666px"
+                        onClose={() => setDialogActive(false)}
+                        actionSlot={
+                            exampleState.footer === 'hasActions'
+                                ? [
+                                      {
+                                          appearance: 'primary',
+                                          text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
+                                          onClick: () => {
+                                              setDialogActive(false);
+                                          },
+                                          type: 'submit',
+                                      },
+                                      {
+                                          appearance: 'link',
+                                          text: exampleState.isContentScrollable ? 'No, cancel' : 'Cancel',
+                                          onClick: () => {
+                                              setDialogActive(false);
+                                          },
+                                      },
+                                  ]
+                                : undefined
+                        }
+                        footerSlot={
+                            exampleState.footer === 'hasFooterSlot' ? (
+                                <Spacing vertical="base" horizontal="medium">
+                                    <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                        <div className="cmds-g-layout-grouping">
+                                            <Button
+                                                onClick={() => {
+                                                    setDialogActive(false);
+                                                }}
+                                                type="submit"
+                                            >
+                                                {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
+                                            </Button>
+                                            <Button
+                                                appearance="link-secondary"
+                                                onClick={() => {
+                                                    setDialogActive(false);
+                                                }}>
+                                                Cancel
+                                            </Button>
+                                        </div>
+                                        <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
+                                    </div>
+                                </Spacing>
+                            ) : (
+                                undefined
+                            )
+                        }
+                        {...{
+                            appearance: exampleState.appearance,
+                            hasCloseButton: exampleState.hasCloseButton,
+                            hasDividers: exampleState.hasDividers,
+                            isContentScrollable: exampleState.isContentScrollable,
+                            isDismissibleOutside: exampleState.isDismissibleOutside,
+                            isFullScreenHeight: exampleState.isFullScreenHeight,
+                            isScrollable: exampleState.isScrollable,
+                        }}
+                    />
+                </DialogForm>
+            )}
+        </div>
     )
 }
 

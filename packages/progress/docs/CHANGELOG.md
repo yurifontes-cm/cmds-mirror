@@ -1,4 +1,14 @@
+#### 5.1.0 (9 Feb 2021)
+- Add: `theme` setup for Progress to customize track `color`, `background-color`, `stroke-width`, and `border-radius`.
+
+#### 5.0.0 (9 Feb 2021)
+
+-   Fix: Remove `children` from Preview.
+-   Fix: Remove `children` from Typescript interface.
+-   Add: Add CMDS warning message if `children` is used.
+
 #### 4.4.0 (25 Sep 2020)
+
 -   Add: New `isPulsing` value to props.
 
 #### 4.3.1 (20 Aug 2020)

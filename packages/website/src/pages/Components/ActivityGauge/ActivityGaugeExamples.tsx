@@ -49,8 +49,8 @@ const variants = {
         statusBadgeData: {
             value: 4.99,
             result: 'reduction',
-            status: 'positive'
-        }
+            status: 'positive',
+        },
     },
     half: {
         heading: 'New subscribers',
@@ -61,8 +61,8 @@ const variants = {
         statusBadgeData: {
             value: 4.99,
             result: 'reduction',
-            status: 'positive'
-        }
+            status: 'positive',
+        },
     },
     full: {
         heading: 'Emails opened',
@@ -73,10 +73,10 @@ const variants = {
         statusBadgeData: {
             value: 39,
             result: 'growth',
-            status: 'negative'
-        }
+            status: 'negative',
+        },
     },
-}
+};
 
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
@@ -137,19 +137,20 @@ const ActivityGaugeExamples = () => {
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
-                    <ExampleRender componentSlot={<ActivityGauge
-                heading={activityGaugeData.heading}
-                id={activityGaugeData.id}
-                periodOfTime={activityGaugeData.periodOfTime}
-                comparisonDataA={activityGaugeData.comparisonDataA}
-                comparisonDataB={activityGaugeData.comparisonDataB}
-                statusBadgeSlot={
-                    <StatusBadge
-                        id="activity-gauge-example"
-                        data={activityGaugeData.statusBadgeData}
+                    <ExampleRender
+                        componentSlot={
+                            <ActivityGauge
+                                heading={activityGaugeData.heading}
+                                id={activityGaugeData.id}
+                                periodOfTime={activityGaugeData.periodOfTime}
+                                comparisonDataA={activityGaugeData.comparisonDataA}
+                                comparisonDataB={activityGaugeData.comparisonDataB}
+                                statusBadgeSlot={
+                                    <StatusBadge id="activity-gauge-example" data={activityGaugeData.statusBadgeData} />
+                                }
+                            />
+                        }
                     />
-                }
-            />} />
                     <ExampleControls
                         exampleState={exampleState}
                         controls={controls}
@@ -166,18 +167,28 @@ const ActivityGaugeExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-    overrideOutput={`<ActivityGauge
-    heading="${activityGaugeData.heading}" 
-    id="${activityGaugeData.id}" 
-    periodOfTime="${activityGaugeData.periodOfTime}" 
-    comparisonDataA={${JSON.stringify(activityGaugeData.comparisonDataA)}} 
-    comparisonDataB={${JSON.stringify(activityGaugeData.comparisonDataB)}}  
-    statusBadgeSlot={
-        <StatusBadge
-            id="activity-gauge-example"
-            data={${JSON.stringify(activityGaugeData.statusBadgeData)}}
-        />} 
-/>`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {ActivityGauge} from '@cmds/activity-gauge';
+import {StatusBadge} from '@cmds/status-badge';
+
+const Example = () => {
+    return (
+        <ActivityGauge
+            heading="${activityGaugeData.heading}" 
+            id="${activityGaugeData.id}" 
+            periodOfTime="${activityGaugeData.periodOfTime}" 
+            comparisonDataA={${JSON.stringify(activityGaugeData.comparisonDataA)}} 
+            comparisonDataB={${JSON.stringify(activityGaugeData.comparisonDataB)}}  
+            statusBadgeSlot={
+                <StatusBadge
+                    id="activity-gauge-example"
+                    data={${JSON.stringify(activityGaugeData.statusBadgeData)}}
+                />} 
+        />);
+}
+
+export {Example};`}
             />
         </div>
     );

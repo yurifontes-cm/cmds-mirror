@@ -141,7 +141,7 @@ const PropsControlledViewportTest = () => {
     )
 }
 
-const BasicToggleButton = React.forwardRef((props, ref: any) => (
+const BasicToggleButton = React.forwardRef<HTMLButtonElement>((props, ref) => (
     <button
         ref={ref}
         {...props}

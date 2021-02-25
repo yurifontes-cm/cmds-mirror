@@ -1,0 +1,423 @@
+/* ============================================================================
+   GRID (CORE - WIP)
+   @author: Ryan Yu <ryany@campaignmonitor.com>
+   ========================================================================= */
+
+/**
+ * The grid system is based on the 12 grid.
+ *
+ * Classes:
+ * - `.cmds-grid`: used for the grid container.
+ * - `.cmds-grid-#`: used for the grid items. It ranges from 1 to 12.
+ *
+ * Modifiers:
+ * - `.cmds-grid--wrap`: wrap the grid items. It is good for like the card grid.
+ * - `.cmds-grid--split`: allowing the grid items pushing to right.
+ *
+ * Debug:
+ * To see the grid guideline, set `$cmds-grid: {debug: true}`.
+ *
+ * Todo:
+ * - Implement fluid grid.
+ * - Implement CSS Grid as base grid and flexbox as fallback.
+ */
+
+@import '@cmds/css-internal/index.scss';
+
+/* =Variables */
+/* stylelint-disable */
+$cmds-grid: (
+    columns: 12,
+    column-width: 97px, // 7.23881%
+    gutter-width: 16px,
+    debug: false,
+);
+/* stylelint-enable */
+
+/* =Mixins */
+@mixin cmds-grid-children($nth) {
+    .cmds-grid--wrap &:nth-child(#{$nth}n) {
+        margin-right: 0;
+    }
+
+    .cmds-grid--wrap &:nth-child(-n + #{$nth}) {
+        margin-top: 0;
+    }
+}
+
+@mixin cmds-grid-fluid-children($i) {
+    $a: (12 / #{$i});
+
+    width: calc((100% - (#{map-get($cmds-grid, gutter-width)} * (#{$a} - 1))) / #{$a});
+}
+
+@mixin cmds-grid-columns {
+    $i: map-get($cmds-grid, columns);
+
+    /* stylelint-disable */
+    @while $i > 0 {
+        .cmds-grid-#{$i} {
+            width: map-get($cmds-grid, column-width) * $i + (map-get($cmds-grid, gutter-width) * ($i - 1));
+
+            /**
+             * Cannot do
+             * $r: (12 / $i);
+             * @include cmds-grid-children($r);
+             * so manually need to specify nth num.
+             */
+            @if $i == 1 {
+                @include cmds-grid-children(6);
+            } @else if $i == 2 {
+                @include cmds-grid-children(6);
+            } @else if $i == 3 {
+                @include cmds-grid-children(4);
+            } @else if $i == 4 {
+                @include cmds-grid-children(3);
+            } @else if $i == 5 {
+                @include cmds-grid-children(2);
+            } @else if $i == 6 {
+                @include cmds-grid-children(2);
+            } @else if $i == 12 {
+                .cmds-grid--wrap & {
+                    margin-right: 0;
+
+                    &:first-child {
+                        margin-top: 0;
+                    }
+                }
+            }
+
+            // For fluid grid
+            .cmds-grid--fluid.cmds-grid--wrap > & {
+                @include cmds-grid-fluid-children($i);
+            }
+        }
+
+        $i: $i - 1;
+    }
+    /* stylelint-enable */
+}
+
+/* =Styles */
+.cmds-grid {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 84rem;
+}
+
+.cmds-grid__item {
+    &:last-child {
+        margin-right: 0;
+    }
+}
+
+.cmds-grid-12 {
+    width: 1340px;
+}
+.cmds-grid--wrap .cmds-grid-12 {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-12:first-child {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-12 {
+    width: calc((100% - (16px * (1 - 1))) / 1);
+}
+.cmds-grid-11 {
+    width: 1227px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-11 {
+    width: calc((100% - (16px * (1.09091 - 1))) / 1.09091);
+}
+.cmds-grid-10 {
+    width: 1114px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-10 {
+    width: calc((100% - (16px * (1.2 - 1))) / 1.2);
+}
+.cmds-grid-9 {
+    width: 1001px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-9 {
+    width: calc((100% - (16px * (1.33333 - 1))) / 1.33333);
+}
+.cmds-grid-8 {
+    width: 888px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-8 {
+    width: calc((100% - (16px * (1.5 - 1))) / 1.5);
+}
+.cmds-grid-7 {
+    width: 775px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-7 {
+    width: calc((100% - (16px * (1.71429 - 1))) / 1.71429);
+}
+.cmds-grid-6 {
+    width: 662px;
+}
+.cmds-grid--wrap .cmds-grid-6:nth-child(2n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-6:nth-child(-n + 2) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-6 {
+    width: calc((100% - (16px * (2 - 1))) / 2);
+}
+.cmds-grid-5 {
+    width: 549px;
+}
+.cmds-grid--wrap .cmds-grid-5:nth-child(2n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-5:nth-child(-n + 2) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-5 {
+    width: calc((100% - (16px * (2.4 - 1))) / 2.4);
+}
+.cmds-grid-4 {
+    width: 436px;
+}
+.cmds-grid--wrap .cmds-grid-4:nth-child(3n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-4:nth-child(-n + 3) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-4 {
+    width: calc((100% - (16px * (3 - 1))) / 3);
+}
+.cmds-grid-3 {
+    width: 323px;
+}
+.cmds-grid--wrap .cmds-grid-3:nth-child(4n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-3:nth-child(-n + 4) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-3 {
+    width: calc((100% - (16px * (4 - 1))) / 4);
+}
+.cmds-grid-2 {
+    width: 210px;
+}
+.cmds-grid--wrap .cmds-grid-2:nth-child(6n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-2:nth-child(-n + 6) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-2 {
+    width: calc((100% - (16px * (6 - 1))) / 6);
+}
+.cmds-grid-1 {
+    width: 97px;
+}
+.cmds-grid--wrap .cmds-grid-1:nth-child(6n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-1:nth-child(-n + 6) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-1 {
+    width: calc((100% - (16px * (12 - 1))) / 12);
+}
+
+/* =Styles - Modifiers */
+.cmds-grid--fluid {
+    max-width: none;
+    width: 100%;
+}
+
+.cmds-grid--wrap {
+    flex-wrap: wrap;
+}
+
+.cmds-grid--v-center {
+    align-items: center;
+}
+
+.cmds-grid--h-center {
+    justify-content: center;
+}
+
+.cmds-grid--h-space-between {
+    justify-content: space-between;
+}
+
+// Add it in the grid item, NOT grid container
+.cmds-grid--split {
+    margin-left: auto;
+}
+
+/**
+    Grid gutters vertical:
+    gutter-v-x-small,
+    gutter-v-small,
+    gutter-v,
+    gutter-v-large,
+    gutter-v-2x-large,
+    gutter-v-3x-large,
+    gutter-v-4x-large,
+    gutter-v-5x-large
+*/
+
+.cmds-grid--gutter-v-x-small {
+    margin-top: rem(-$cmds-g-spacing-x-small);
+}
+
+.cmds-grid--gutter-v-x-small > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-grid--gutter-v-small {
+    margin-top: rem(-$cmds-g-spacing-small);
+}
+
+.cmds-grid--gutter-v-small > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-small);
+}
+
+.cmds-grid--gutter-v {
+    margin-top: rem(-$cmds-g-spacing);
+}
+
+.cmds-grid--gutter-v > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing);
+}
+
+.cmds-grid--gutter-v-large {
+    margin-top: rem(-$cmds-g-spacing-large);
+}
+
+.cmds-grid--gutter-v-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-large);
+}
+
+.cmds-grid--gutter-v-x-large {
+    margin-top: rem(-$cmds-g-spacing-x-large);
+}
+
+.cmds-grid--gutter-v-x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-x-large);
+}
+
+.cmds-grid--gutter-v-2x-large {
+    margin-top: rem(-$cmds-g-spacing-2x-large);
+}
+
+.cmds-grid--gutter-v-2x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-2x-large);
+}
+
+.cmds-grid--gutter-v-3x-large {
+    margin-top: rem(-$cmds-g-spacing-3x-large);
+}
+
+.cmds-grid--gutter-v-3x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-3x-large);
+}
+
+.cmds-grid--gutter-v-4x-large {
+    margin-top: rem(-$cmds-g-spacing-4x-large);
+}
+
+.cmds-grid--gutter-v-4x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-4x-large);
+}
+
+.cmds-grid--gutter-v-5x-large {
+    margin-top: rem(-$cmds-g-spacing-5x-large);
+}
+
+.cmds-grid--gutter-v-5x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-5x-large);
+}
+
+/**
+    Grid gutters horizontal:
+    gutter-h-x-small,
+    gutter-h-small,
+    gutter-h,
+    gutter-h-large,
+    gutter-h-2x-large,
+    gutter-h-3x-large,
+    gutter-h-4x-large,
+    gutter-h-5x-large
+*/
+
+.cmds-grid--gutter-h-x-small {
+    margin-left: rem(-$cmds-g-spacing-x-small);
+}
+
+.cmds-grid--gutter-h-x-small > .cmds-grid__item {
+    padding-left: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-grid--gutter-h-small {
+    margin-left: rem(-$cmds-g-spacing-small);
+}
+
+.cmds-grid--gutter-h-small > .cmds-grid__item {
+    padding-left: rem($cmds-g-spacing-small);
+}
+
+.cmds-grid--gutter-h {
+    margin-left: rem(-$cmds-g-spacing);
+}
+
+.cmds-grid--gutter-h > .cmds-grid__item {
+    padding-left: rem($cmds-g-spacing);
+}
+
+.cmds-grid--gutter-h-large {
+    margin-left: rem(-$cmds-g-spacing-large);
+}
+
+.cmds-grid--gutter-h-large > .cmds-grid__item {
+    padding-left: rem($cmds-g-spacing-large);
+}
+
+.cmds-grid--gutter-h-x-large {
+    margin-left: rem(-$cmds-g-spacing-x-large);
+}
+
+.cmds-grid--gutter-h-x-large > .cmds-grid__item {
+    padding-left: rem($cmds-g-spacing-x-large);
+}
+
+.cmds-grid--gutter-h-2x-large {
+    margin-left: rem(-$cmds-g-spacing-2x-large);
+}
+
+.cmds-grid--gutter-h-2x-large > .cmds-grid__item {
+    padding-left: rem($cmds-g-spacing-2x-large);
+}
+
+.cmds-grid--gutter-h-3x-large {
+    margin-left: rem(-$cmds-g-spacing-3x-large);
+}
+
+.cmds-grid--gutter-h-3x-large > .cmds-grid__item {
+    padding-left: rem($cmds-g-spacing-3x-large);
+}
+
+.cmds-grid--gutter-h-4x-large {
+    margin-left: rem(-$cmds-g-spacing-4x-large);
+}
+
+.cmds-grid--gutter-h-4x-large > .cmds-grid__item {
+    padding-left: rem($cmds-g-spacing-4x-large);
+}
+
+.cmds-grid--gutter-h-5x-large {
+    margin-left: rem(-$cmds-g-spacing-5x-large);
+}
+
+.cmds-grid--gutter-h-5x-large > .cmds-grid__item {
+    padding-left: rem($cmds-g-spacing-5x-large);
+}

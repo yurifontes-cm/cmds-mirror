@@ -83,7 +83,7 @@ interface InlineDialogProps {
      */
     width?: string;
 }
-const InlineDialog = forwardRef(({
+const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     isDialogControlledOpen,
     buttonSlot,
     contentSlot,
@@ -99,7 +99,7 @@ const InlineDialog = forwardRef(({
     checkViewportOnPropChange,
     isFocusTrapEnabled = true,
     width: boxWidth = 'auto',
-}: InlineDialogProps, ref: any) => {
+}: InlineDialogProps, ref) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const prevDialogOpen = usePrevious(isDialogOpen);
     const inlineDialogRef = useRef<HTMLDivElement>(null!);

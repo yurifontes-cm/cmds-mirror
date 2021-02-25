@@ -1,6 +1,8 @@
 import React, {Component} from 'react';
 import {Tabs, Tab} from '@cmds/tabs';
+import {Box} from '@cmds/box';
 import {Spacing} from '@cmds/spacing';
+import {Input} from '@cmds/input';
 import {Steps} from '../src/Steps';
 
 const InteractiveExample = ({controlState: exampleState}) => {
@@ -10,16 +12,22 @@ const InteractiveExample = ({controlState: exampleState}) => {
             step1: 'completed',
             step2: 'completed',
             step3: 'completed',
+            step4: 'completed',
+            step5: 'completed',
         },
         progress: {
             step1: 'completed',
             step2: 'active',
             step3: 'inactive',
+            step4: 'inactive',
+            step5: 'inactive',
         },
         inactive: {
             step1: 'inactive',
             step2: 'inactive',
             step3: 'inactive',
+            step4: 'inactive',
+            step5: 'inactive',
         },
     };
 
@@ -31,14 +39,35 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <div>@ripcurl.com.au</div>
             </Steps>
             <Steps step={2} status={statusSetup.step2} title="DNS settings">
-                <p>
+                <Spacing bottom="base">
                     You (or someone else) will need access to your domain's DNS host to complete
                     this.
-                </p>
+                </Spacing>
+                <div>
+                    <Box spacing="medium">
+                        <Spacing bottom="base">
+                            <h2 className="cmds-typography-subtitle">
+                                <em>No menu no taco 🌮</em> is ready to send to 82,675 recipients
+                            </h2>
+                        </Spacing>
+                        <Input
+                            id="send-notify"
+                            label="Notify this email address"
+                            placeholder="fry@planetexpress.co"
+                            description="Will be sent when the campaign finishes sending. Use commas for multiple email addresses."
+                            onChange={(event) => {
+                                console.log('event:', event.currentTarget.value);
+                            }}
+                            onBlur={(event) => {
+                                console.log('event:', event.currentTarget.value);
+                            }}
+                        />
+                    </Box>
+                </div>
             </Steps>
             <Steps step={3} status={statusSetup.step3} title="Confirmation" />
-            <Steps step={4} status="inactive" title="The end" />
-            <Steps step={5} status="inactive" title="Not ready!">
+            <Steps step={4} status={statusSetup.step4} title="The end" />
+            <Steps step={5} status={statusSetup.step5} title="Not ready!">
                 this is gonna be, gonna be
             </Steps>
         </div>

@@ -1,3 +1,9 @@
+#### 14.0.0 (21 Feb 2021)
+* Change: update `forwardRef` types.
+
+#### 13.1.0 (28 Jan 2021)
+* Add: ability to use html input `time` as a type that will allow the native time picker available to browsers.
+
 #### 13.0.0 (3 Aug 2020)
 * Remove: `icon` and `iconPosition` props. These are now deprecated. Use `iconSlotLeft` and `iconSlotRight` instead.
 * Remove: `isFocused` prop. Use `autoFocus` instead.

@@ -30,7 +30,7 @@ const TableDocument = ({routeProps}: any) => {
                 exampleSlot={<TableExamples />}
                 interactionSlot={
                     <InteractionPanel>
-                        <h1 className="cmds-docs-heading-size-large">Table Interactions</h1>
+                        <h1 className="cmds-docs-heading-size-large">Table interactions</h1>
                         <p className="cmds-docs-styled-links">
                             Interactions follow the{' '}
                             <a href="https://www.w3.org/WAI/WCAG21/Understanding/content-on-hover-or-focus.html">

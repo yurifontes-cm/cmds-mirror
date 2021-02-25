@@ -111,12 +111,28 @@ const FormLabelExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`<FormLabel${exampleState.type === 'single' ? `
-    htmlFor="input-id"` : ''}>
-    ${exampleState.type === 'single' ? `Campaign name` : ''}${
-                exampleState.type === 'multi' ? `Campaign details` : ''
-            }
-</FormLabel>`}
+                overrideOutput={`
+import React, {useState} from 'react';
+import {FormLabel} from '@cmds/form-label';
+
+const Example = () => {
+    return (
+        <FormLabel
+            type="${exampleState.type}"${
+                    exampleState.type === 'single'
+                        ? `
+            htmlFor="input-id"`
+                        : ''
+                }>
+            ${exampleState.type === 'single' ? `Campaign name` : ''}${
+                    exampleState.type === 'multi' ? `Campaign details` : ''
+                }
+        </FormLabel>
+    );
+}
+
+export {Example};
+`}
             />
         </div>
     );

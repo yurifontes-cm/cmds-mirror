@@ -90,14 +90,14 @@ const conditionalProperties: ConditionalProperty[] = [
         value: 'hasButton',
         override: {
             description: null,
-        }
+        },
     },
     {
         prop: 'description',
         value: 'descOnly',
         override: {
             description: null,
-        }
+        },
     },
 ];
 
@@ -177,7 +177,7 @@ const ActionBarExamples = () => {
             onClick={() => {
                 console.log('Delete button clicked');
             }}
-        />
+        />,
     ];
 
     const actionSlotInlineDialog = [
@@ -247,8 +247,7 @@ const ActionBarExamples = () => {
                 className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
                 onClick={() => {
                     setDialogActive(true);
-                }}
-            >
+                }}>
                 <DeleteIcon size="base" />
                 <span>Delete</span>
             </button>
@@ -256,16 +255,12 @@ const ActionBarExamples = () => {
                 <Dialog
                     appearance="dialog"
                     onClose={() => setDialogActive(false)}
-                    headingSlot={
-                        <h1 className="cmds-font-size--large">
-                            Delete ‘dancing with a ghost (copy 6)’?
-                        </h1>
-                    }
+                    headingSlot={<h1 className="cmds-font-size--large">Delete ‘dancing with a ghost (copy 6)’?</h1>}
                     contentSlot={
                         <Spacing inside="medium" between="medium">
                             <div>
-                                You can restore this campaign from the <strong>Deleted</strong> view
-                                for 30 days after deletion.
+                                You can restore this campaign from the <strong>Deleted</strong> view for 30 days after
+                                deletion.
                             </div>
                         </Spacing>
                     }
@@ -315,9 +310,9 @@ const ActionBarExamples = () => {
                                         </React.Fragment>
                                     }
                                     actionSlot={
-                                        exampleState.actionType === 'button' && actionSlotButtons ||
-                                        exampleState.actionType === 'inlineDialog' && actionSlotInlineDialog ||
-                                        exampleState.actionType === 'dialog' && actionSlotDialog
+                                        (exampleState.actionType === 'button' && actionSlotButtons) ||
+                                        (exampleState.actionType === 'inlineDialog' && actionSlotInlineDialog) ||
+                                        (exampleState.actionType === 'dialog' && actionSlotDialog)
                                     }
                                 />
                             </div>
@@ -338,8 +333,17 @@ const ActionBarExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={
-                    `${exampleState.actionType === 'inlineDialog' ? `const [isInlineDialogOpen, setInlineDialogOpen] = useState(false);
+                overrideOutput={`
+import React, {useState} from 'react';
+import {ActionBar, ActionBarButton} from '@cmds/action-bar';
+import {Button} from '@cmds/button';
+import {CopyIcon, DeleteIcon} from '@cmds/icon';
+import {InlineDialog} from '@cmds/inline-dialog';
+
+const Example = () => {
+                    ${
+                        exampleState.actionType === 'inlineDialog'
+                            ? `const [isInlineDialogOpen, setInlineDialogOpen] = useState(false);
 const [inlineDialogOffset, setInlineDialogOffset] = useState({
     top: '60px',
     bottom: 'auto',
@@ -347,12 +351,25 @@ const [inlineDialogOffset, setInlineDialogOffset] = useState({
     left: 'auto',
 });
 
-` : ''}${exampleState.actionType === 'dialog' ? `const [dialogActive, setDialogActive] = useState(false);
+`
+                            : ''
+                    }${
+                    exampleState.actionType === 'dialog'
+                        ? `const [dialogActive, setDialogActive] = useState(false);
 
-` : ''}return (
+`
+                        : ''
+                }
+return (
     <ActionBar
-        descriptionSlot={${exampleState.description === 'descOnly' ? `
-            <div>1 campaign selected</div>` : ''} ${exampleState.description === 'hasButton' ? `
+        descriptionSlot={${
+            exampleState.description === 'descOnly'
+                ? `
+            <div>1 campaign selected</div>`
+                : ''
+        } ${
+                    exampleState.description === 'hasButton'
+                        ? `
             <React.Fragment>
                 <div>1 campaign selected</div>
                 <div>
@@ -364,9 +381,13 @@ const [inlineDialogOffset, setInlineDialogOffset] = useState({
                         Select All
                     </Button>
                 </div>
-            </React.Fragment>` : ''}
+            </React.Fragment>`
+                        : ''
+                }
         }
-        actionSlot={[${exampleState.actionType === 'button' ? `
+        actionSlot={[${
+            exampleState.actionType === 'button'
+                ? `
             <ActionBarButton
                 icon={<CopyIcon size="base" />}
                 text="Copy"
@@ -380,7 +401,11 @@ const [inlineDialogOffset, setInlineDialogOffset] = useState({
                 onClick={() => {
                     console.log('Delete button clicked');
                 }}
-            />` : ''} ${exampleState.actionType === 'inlineDialog' ? `
+            />`
+                : ''
+        } ${
+                    exampleState.actionType === 'inlineDialog'
+                        ? `
             <ActionBarButton
                 icon={<CopyIcon size="base" />}
                 text="Copy"
@@ -438,7 +463,11 @@ const [inlineDialogOffset, setInlineDialogOffset] = useState({
                 offset={inlineDialogOffset}
                 isDialogControlledOpen={isInlineDialogOpen}
                 id="action-bar-inline-dialog-preview"
-            />` : ''} ${exampleState.actionType === 'dialog' ? `
+            />`
+                        : ''
+                } ${
+                    exampleState.actionType === 'dialog'
+                        ? `
             <React.Fragment>
                 <button
                     className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
@@ -484,10 +513,14 @@ const [inlineDialogOffset, setInlineDialogOffset] = useState({
                         ]}
                     />
                 )}
-            </React.Fragment>` : ''}
+            </React.Fragment>`
+                        : ''
+                }
         ]}
-    />
-}`}
+    />);
+}
+
+export {Example};`}
             />
         </div>
     );

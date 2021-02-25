@@ -59,6 +59,10 @@ const controls = [
                 name: 'Has action slot',
                 id: 'hasActionSlot',
             },
+            {
+                name: 'Custom theme',
+                id: 'hasCustomTheme',
+            },
         ],
     },
 ];
@@ -124,6 +128,17 @@ const ProgressExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const {hasCustomTheme} = exampleState;
+
+    const theme = hasCustomTheme
+        ? {
+              trackColor: 'peachpuff',
+              backgroundColor: 'black',
+              strokeWidth: '2px',
+              borderRadius: '10px',
+          }
+        : undefined;
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -132,7 +147,11 @@ const ProgressExamples = () => {
                         componentSlot={
                             <Progress
                                 actionSlot={
-                                    exampleState.hasActionSlot && <Button appearance="link-secondary">Cancel</Button>
+                                    exampleState.hasActionSlot && (
+                                        <Button id="link-cancel" appearance="link-secondary">
+                                            Cancel
+                                        </Button>
+                                    )
                                 }
                                 descriptionSlot={exampleState.hasDescriptionSlot && `You have completed 3 of 6 actions`}
                                 percentSlot={exampleState.hasPercentSlot && `3/6`}
@@ -140,6 +159,7 @@ const ProgressExamples = () => {
                                 {...{
                                     color: exampleState.color,
                                     appearance: exampleState.appearance,
+                                    theme,
                                 }}
                             />
                         }
@@ -161,16 +181,52 @@ const ProgressExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-const completedActions = 3;
-const totalActions = 6;
+import React, {useState} from 'react';
+import {Progress} from '@cmds/progress';
+import {Button} from '@cmds/button';
 
-return (
-<Progress${exampleState.hasPercentSlot ? `
-    percentSlot="3/6"` : ``}
-    percent={50} // display of the bar${exampleState.hasDescriptionSlot ? `
-    ${exampleState.hasDescriptionSlot ? `descriptionSlot="You have completed {completedActions} of {totalActions} actions"` : ``}` : ''}${exampleState.hasActionSlot ? `
-    actionSlot={<Button appearance="link-secondary">Cancel</Button>}` : ``}
-/>);`}
+const Example = () => {
+
+    const completedActions = 3;
+    const totalActions = 6;${
+        exampleState.hasCustomTheme
+            ? `
+    const theme = ${JSON.stringify(theme, null, '\t')};`
+            : ``
+    }
+
+    return (
+        <Progress${
+            exampleState.hasCustomTheme
+                ? `
+            theme={theme}`
+                : ``
+        }${
+                    exampleState.hasPercentSlot
+                        ? `
+            percentSlot="3/6"`
+                        : ``
+                }
+            percent={50} // display of the bar${
+                exampleState.hasDescriptionSlot
+                    ? `
+            ${
+                exampleState.hasDescriptionSlot
+                    ? 'descriptionSlot={`You have completed ${completedActions} of ${totalActions} actions`}'
+                    : ``
+            }`
+                    : ''
+            }${
+                    exampleState.hasActionSlot
+                        ? `
+            actionSlot={<Button appearance="link-secondary">Cancel</Button>}`
+                        : ``
+                }
+        />
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

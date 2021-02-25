@@ -135,6 +135,7 @@ export const fontSize = [
             {
                 aliasIds: [],
                 id: '$cmds-g-font-size-4x-large',
+                hidden: true,
                 value: '40px',
                 type: 'font',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '2.5rem'],
@@ -177,12 +178,14 @@ export const fontWeight = [
                 aliasIds: [],
                 id: '$cmds-g-font-weight-light',
                 value: '300',
+                hidden: true,
                 type: 'font',
                 keywords: ['font', 'fonts', 'font weight', 'legacy'],
             },
             {
                 aliasIds: [],
                 id: '$cmds-g-font-weight-normal',
+                hidden: true,
                 value: '400',
                 type: 'font',
                 keywords: ['font', 'fonts', 'font weight', 'legacy'],
@@ -197,6 +200,7 @@ export const fontWeight = [
             {
                 aliasIds: [],
                 id: '$cmds-g-font-weight-semi-bold',
+                hidden: true,
                 value: '500',
                 type: 'font',
                 keywords: ['font', 'fonts', 'font weight', 'legacy'],
@@ -211,6 +215,7 @@ export const fontWeight = [
            {
                aliasIds: [],
                id: '$cmds-g-font-weight-bold',
+               hidden: true,
                value: '700',
                type: 'font',
                keywords: ['font', 'fonts', 'font weight', 'legacy'],

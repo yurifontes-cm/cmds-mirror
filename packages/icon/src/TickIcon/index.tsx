@@ -13,12 +13,11 @@ interface Props extends BaseIconProps {
 /* eslint-disable max-len */
 class TickIcon extends PureComponent<Props> {
     static propTypes = {
-        /** Adds a base styling to the progress bar */
-        isActive: PropTypes.bool.isRequired,
+        isActive: PropTypes.bool,
     };
 
     static defaultProps = {
-        isActive: false,
+        isActive: true,
     };
 
     render() {

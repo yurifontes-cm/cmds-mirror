@@ -1,5 +1,4 @@
 import React, {PureComponent, forwardRef} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Button.scss';
 import {Spinner} from '@cmds/spinner';
@@ -8,7 +7,11 @@ export interface Props {
     /**
      * Adds base styling to the Button.
      */
-    appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none';
+    appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none' | 'outline' | 'text';
+    /**
+     * Allows the button to become automatically focused. Only one element in a form is permitted to have this set to `true`.
+     */
+    autoFocus?: boolean;
     /**
      * Contents of the Button.
      */
@@ -49,10 +52,6 @@ export interface Props {
      */
     size?: 'small' | 'large' | 'full';
     /**
-     * Allows the usage of React refs.
-     */
-    ref?: string;
-    /**
      * Specifies the target location of a link within the component, if `href` is provided.
      */
     target?: string;
@@ -71,8 +70,9 @@ export interface Props {
  * The icon button should provide the accessible name through the `ariaLabel` prop.
  */
 
-const Button = forwardRef(({
+const Button = forwardRef<HTMLButtonElement, Props>(({
     appearance = 'primary',
+    autoFocus = false,
     children,
     disabled = false,
     href,
@@ -86,7 +86,7 @@ const Button = forwardRef(({
     type = 'button',
     qaOverride,
     ...props
-}: Props, ref: any) => {
+}: Props, ref) => {
 
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';
@@ -111,6 +111,7 @@ const Button = forwardRef(({
                 ...props,
                 'aria-disabled': disabled && href ? true : undefined,
                 'aria-live': 'polite',
+                autoFocus,
                 className: classList,
                 disabled: isLoading || (disabled && !href),
                 href: href && !disabled ? href : undefined,

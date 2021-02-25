@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import classNames from 'classnames';
+import PropTypes from 'prop-types';
 import {CalendarGrid} from './CalendarGrid';
 import {useCalendarKeys} from './useCalendarKeys';
 import {getDateDifferential} from '@cm-utils/get-date-differential';
@@ -24,13 +25,7 @@ export interface DateType {
     day: number;
 }
 
-export interface KeyDown extends DateType {
-    key?: string;
-}
-
-export type CalendarType = 'single-date' | 'multi-date';
-
-interface CalendarProps {
+type SingleCalendar = {
     /** A date object `{day, month, year}` to select. If no actual date selected, don’t set day. */
     date?: Partial<DateType>,
     /** Multi date selection start date `{day, month, year}`. */
@@ -38,7 +33,7 @@ interface CalendarProps {
     /** Multi date selection end date `{day, month, year}`. */
     endDate?: Partial<DateType>,
     /** Specifies the type of Calendar. */
-    type?: CalendarType,
+    type: 'single-date',
     /** A unique identifier for the component. Adds a qa hook. */
     id: string;
     /** A date object `{day, month, year}` of dates to disable before.  */
@@ -65,11 +60,54 @@ interface CalendarProps {
     onSelectEndDate?: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
-    /** Ref to the container of Calendar months. */
-    ref?: string;
+};
+
+type RangedCalendar = {
+    /** A date object `{day, month, year}` to select. If no actual date selected, don’t set day. */
+    date?: Partial<DateType>,
+    /** Multi date selection start date `{day, month, year}`. */
+    startDate?: Partial<DateType>,
+    /** Multi date selection end date `{day, month, year}`. */
+    endDate?: Partial<DateType>,
+    /** Specifies the type of Calendar. */
+    type: 'multi-date',
+    /** A unique identifier for the component. Adds a qa hook. */
+    id: string;
+    /** A date object `{day, month, year}` of dates to disable before.  */
+    disabledDatesBefore?: DateType;
+    /** A date object `{day, month, year}` of dates to disable after. */
+    disabledDatesAfter?: DateType;
+    /** Custom function to disable specific days */
+    disabledDatesBy?: (date: DateType) => boolean;
+    /** Shows the previous months days on the calendar */
+    isSiblingMonthsVisible?: boolean;
+    /** Number of months to display. */
+    numberOfMonths?: 'one' | 'two';
+    /** Callback for any key press on the Calendar buttons */
+    onKeyDown?: (keyData?: KeyDown) => void;
+    /** Callback which exposes {day, month, year} whenever a keyboard update happens */
+    onKeyboardUpdate?: (date?: DateType) => void;
+    /** Callback whenever the months are navigated next/previous */
+    onNavigateMonths?: () => void;
+    /** Callback which exposes {day, month, year} when a date is selected */
+    onSelectDate?: (date: DateType) => void;
+    /** Callback for the start date selection */
+    onSelectStartDate: (date: Partial<DateType>) => void;
+     /** Callback for the end date selection */
+    onSelectEndDate: (date: Partial<DateType>) => void;
+    /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
+    qaOverride?: string;
+};
+
+type CalendarProps = SingleCalendar | RangedCalendar;
+
+export interface KeyDown extends DateType {
+    key?: string;
 }
 
-const Calendar = React.forwardRef(({
+export type CalendarType = 'single-date' | 'multi-date';
+
+const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     date = {month: undefined, year: undefined, day: undefined},
     disabledDatesBefore,
     disabledDatesAfter,
@@ -78,7 +116,7 @@ const Calendar = React.forwardRef(({
     id,
     isSiblingMonthsVisible = false,
     numberOfMonths = 'one',
-    onSelectDate,
+    onSelectDate = () => {},
     onKeyboardUpdate = () => {},
     onKeyDown = () => {},
     onNavigateMonths = () => {},
@@ -87,13 +125,35 @@ const Calendar = React.forwardRef(({
     startDate = {month: undefined, year: undefined, day: undefined},
     type = 'single-date',
     qaOverride,
-}: CalendarProps, ref: any) => {
+}: CalendarProps, ref) => {
 
     const {month, day, year} = date;
+
+    const {month: startMonth, year: startYear} = startDate;
 
     const initialCalendarDate = getInitialCalendar({month, year});
 
     const [calendarDate, setCalendarDate] = useState(initialCalendarDate);
+
+    useEffect(() => {
+
+        if (type === 'single-date') {
+            const nextInitialCalendarDate = getInitialCalendar({month, year});
+
+            setCalendarDate(nextInitialCalendarDate);
+        }
+
+    }, [year, month, type]);
+
+    useEffect(() => {
+
+        if (type === 'multi-date') {
+            const nextInitialCalendarDate = getInitialCalendar({month: startMonth, year: startYear});
+
+            setCalendarDate(nextInitialCalendarDate);
+        }
+
+    }, [startYear, startMonth, type]);
 
     const calendars = generateCalendars(calendarDate);
 
@@ -247,5 +307,93 @@ const Calendar = React.forwardRef(({
         </div>
     )
 });
+
+Calendar.propTypes = {
+    /** A date object `{day, month, year}` to select. If no actual date selected, don’t set day. */
+    date: PropTypes.shape({
+        month: PropTypes.oneOfType([
+            PropTypes.number,
+            PropTypes.any,
+        ]),
+        year: PropTypes.oneOfType([
+            PropTypes.number,
+            PropTypes.any,
+        ]),
+        day: PropTypes.oneOfType([
+            PropTypes.number,
+            PropTypes.any,
+        ]),
+    }),
+    /** Multi date selection start date `{day, month, year}`. */
+    startDate: PropTypes.shape({
+        month: PropTypes.oneOfType([
+            PropTypes.number,
+            PropTypes.any,
+        ]),
+        year: PropTypes.oneOfType([
+            PropTypes.number,
+            PropTypes.any,
+        ]),
+        day: PropTypes.oneOfType([
+            PropTypes.number,
+            PropTypes.any,
+        ]),
+    }),
+    // /** Multi date selection end date `{day, month, year}`. */
+    endDate: PropTypes.shape({
+        month: PropTypes.oneOfType([
+            PropTypes.number,
+            PropTypes.any,
+        ]),
+        year: PropTypes.oneOfType([
+            PropTypes.number,
+            PropTypes.any,
+        ]),
+        day: PropTypes.oneOfType([
+            PropTypes.number,
+            PropTypes.any,
+        ]),
+    }),
+    /** Specifies the type of Calendar. */
+    // type: PropTypes.any,
+    type: PropTypes.oneOfType([PropTypes.oneOf([
+        'single-date',
+        'multi-date',
+    ]), PropTypes.any]),
+    /** A unique identifier for the component. Adds a qa hook. */
+    id: PropTypes.string.isRequired,
+    /** A date object `{day, month, year}` of dates to disable before.  */
+    disabledDatesBefore: PropTypes.oneOfType([PropTypes.shape({
+        month: PropTypes.number,
+        year: PropTypes.number,
+        day: PropTypes.number,
+    }), PropTypes.any]),
+    // /** A date object `{day, month, year}` of dates to disable after. */
+    disabledDatesAfter: PropTypes.oneOfType([PropTypes.shape({
+        month: PropTypes.number,
+        year: PropTypes.number,
+        day: PropTypes.number,
+    }), PropTypes.any]),
+    /** Custom function to disable specific days */
+    disabledDatesBy: PropTypes.func,
+    /** Shows the previous months days on the calendar */
+    isSiblingMonthsVisible: PropTypes.bool,
+    /** Number of months to display. */
+    numberOfMonths: PropTypes.oneOf(['one', 'two']),
+    /** Callback for any key press on the Calendar buttons */
+    onKeyDown: PropTypes.func,
+    /** Callback which exposes {day, month, year} whenever a keyboard update happens */
+    onKeyboardUpdate: PropTypes.func,
+    /** Callback whenever the months are navigated next/previous */
+    onNavigateMonths: PropTypes.func,
+    /** Callback which exposes {day, month, year} when a date is selected */
+    onSelectDate: PropTypes.func,
+    /** Callback for the start date selection */
+    onSelectStartDate: PropTypes.oneOfType([PropTypes.func, PropTypes.any]),
+    //  /** Callback for the end date selection */
+    onSelectEndDate: PropTypes.oneOfType([PropTypes.func, PropTypes.any]),
+    /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
+    qaOverride: PropTypes.string,
+}
 
 export {Calendar}

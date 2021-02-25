@@ -77,16 +77,14 @@ class ProgressContainer extends React.PureComponent<Props, State> {
     }
 }
 
-export const staticExamples = [
+const staticExamples = [
     {
         name: 'Default',
         component: () => (
             <ProgressContainer>
                 {({percent, stepMax, stepNow, text, updateProgress}) => (
                     <ProgressInner>
-                        <Progress percent={percent} stepMax={stepMax} stepNow={stepNow}>
-                            {text}
-                        </Progress>
+                        <Progress descriptionSlot={text} percent={percent} stepMax={stepMax} stepNow={stepNow} />
                         <ProgressButton>
                             <button onClick={() => updateProgress(false)}>-5</button>
                             <button onClick={() => updateProgress(true)}>+5</button>
@@ -153,9 +151,14 @@ export const staticExamples = [
             <ProgressContainer>
                 {({percent, stepMax, stepNow, text, updateProgress}) => (
                     <ProgressInner>
-                        <Progress percent={percent} stepMax={stepMax} stepNow={stepNow} color="green" isPulsing={true}>
-                            {text}
-                        </Progress>
+                        <Progress
+                            descriptionSlot={text}
+                            percent={percent}
+                            stepMax={stepMax}
+                            stepNow={stepNow}
+                            color="green"
+                            isPulsing={true}
+                        />
                         <ProgressButton>
                             <button onClick={() => updateProgress(false)}>-5</button>
                             <button onClick={() => updateProgress(true)}>+5</button>
@@ -167,4 +170,4 @@ export const staticExamples = [
     },
 ];
 
-export {examples};
+export {staticExamples};

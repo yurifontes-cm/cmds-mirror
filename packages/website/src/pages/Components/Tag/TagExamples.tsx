@@ -111,7 +111,7 @@ const TagExamples = () => {
                                             <Link to="/">Newsletters</Link>
                                         </React.Fragment>
                                     ) : (
-                                       'Newsletters'
+                                        'Newsletters'
                                     )}
                                 </Tag>
                             </div>
@@ -133,24 +133,34 @@ const TagExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-<Tag 
-    ariaLabel="Newsletters" 
-    id="newsletter"${
-        exampleState.disabled
-            ? `
-    isDisabled={true}`
-            : ``
-    }${
+import React, {useState} from 'react';
+import {Tag} from '@cmds/tag';
+
+const Example = () => {
+    return (
+        <Tag
+            ariaLabel="Newsletters"
+            id="newsletter"${
+                exampleState.disabled
+                    ? `
+            isDisabled={true}`
+                    : ``
+            }${
                     exampleState.dismissible
                         ? `
-    isDismissible={true}
-    onDismiss={() => {
-        console.log('dismissed!');
-    }}`
+            isDismissible={true}
+            onDismiss={() => {
+                console.log('dismissed!');
+            }}`
                         : ``
                 }>
-    ${exampleState.hasRouter ? `<Link to="/">Newsletters</Link>` : `Newsletters`}
-</Tag>`}
+            ${exampleState.hasRouter ? `<Link to="/">Newsletters</Link>` : `Newsletters`}
+        </Tag>
+    );
+}
+
+export {Example};
+`}
             />
         </div>
     );

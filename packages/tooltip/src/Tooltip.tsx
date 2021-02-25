@@ -1,5 +1,4 @@
 import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Tooltip.scss';
 
@@ -124,9 +123,9 @@ interface Props {
     position: Position;
     /**
      * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
-     * pixels.
+     * pixels. `auto` will allow the tooltip bubble to grow to the width required for a single line of text.
      */
-    width?: number;
+    width?: number | 'auto';
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -175,6 +174,7 @@ class Tooltip extends PureComponent<Props> {
 
         const classList = classNames({
             'cmds-tooltip': true,
+            'cmds-tooltip--nowrap': width === 'auto',
             [`cmds-tooltip--${type}`]: type,
             [`cmds-tooltip--${position}`]: position,
             'cmds-tooltip--block': !isInline,
@@ -182,11 +182,13 @@ class Tooltip extends PureComponent<Props> {
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        const tooltipStyle = width
+        const tooltipStyle = (width !== 'auto')
             ? {
-                  width: this.convertPxToRem(width),
+                width: this.convertPxToRem(width as number),
               }
-            : {};
+            : {
+                width: 'auto',
+            };
 
         const Tag = isInline ? 'span' : 'div';
 

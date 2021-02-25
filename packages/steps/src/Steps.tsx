@@ -48,7 +48,7 @@ class Steps extends PureComponent<StepsProps, {}> {
 
         const stepsClassList = classNames({
             'cmds-steps': true,
-            'cmds-steps--inactive': status === 'inactive' && true,
+            [`cmds-steps--${status}`]: status,
         });
 
         return (

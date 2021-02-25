@@ -4,27 +4,37 @@
 .cmds-steps {
     display: flex;
     position: relative;
-
-    &::before {
-        border: rem(1) dashed $cmds-steps-border-color;
-        content: '';
-        height: calc(100% - #{$cmds-steps-step-height}px);
-        left: rem(13);
-        position: absolute;
-        top: rem($cmds-steps-step-height);
-    }
-
-    &:last-child::before {
-        content: none;
-    }
 }
 
-.cmds-steps--inactive {
+.cmds-steps::before {
+    border-left: 1px solid $cmds-steps-border-color;
+    content: '';
+    height: calc(100% - #{$cmds-steps-step-height}px);
+    left: rem(13);
+    position: absolute;
+    top: rem($cmds-steps-step-height);
+}
+
+.cmds-steps:last-child::before {
+    content: none;
+}
+
+.cmds-steps.cmds-steps--completed::before {
+    border-color: $cmds-steps-step-color;
+}
+
+.cmds-steps.cmds-steps--active::before,
+.cmds-steps.cmds-steps--inactive::before {
+    border-left-style: dashed;
+}
+
+.cmds-steps.cmds-steps--inactive {
     color: $cmds-steps-inactive-color;
 }
 
-.cmds-steps--inactive .cmds-steps__title {
+.cmds-steps.cmds-steps--inactive .cmds-steps__title {
     color: $cmds-steps-title-inactive-color;
+    margin-bottom: rem($cmds-steps-content-spacing-below);
 }
 
 .cmds-steps__step {
@@ -34,6 +44,7 @@
 
 .cmds-steps__inner {
     margin-left: rem($cmds-steps-inner-left-spacing);
+    width: 100%;
 }
 
 .cmds-steps__title {
