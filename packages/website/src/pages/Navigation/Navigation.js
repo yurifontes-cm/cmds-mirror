@@ -82,6 +82,7 @@ const Navigation = () => {
                 categoryItems={[
                     {to: '/ui-patterns/overview', title: 'Overview'},
                     {to: '/ui-patterns/forms', title: 'Forms'},
+                    {to: '/ui-patterns/dialogs', title: 'Dialogs'},
                     {to: '/ui-patterns/loading', title: 'Loading'},
                     {to: '/ui-patterns/notifications', title: 'Notifications'},
                     {to: '/ui-patterns/search', title: 'Search'},
