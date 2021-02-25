@@ -23,6 +23,7 @@ type HeaderUserData = {
         subscribers: boolean;
         setupguide: boolean;
         transactional: boolean;
+        csclogin: boolean;
         chromeOptions: ChromeOptions;
         templates: boolean;
         admin: boolean;

@@ -66,7 +66,7 @@ export const AgencyNoAdmin = () => (
                 setupGuide: false,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
+                cmclogin: false,
                 chromeOptions: null,
             },
             siteName: 'Emails',
@@ -98,7 +98,7 @@ export const AgencyNoAdminTwoClient = () => (
                 setupGuide: false,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
+                cmclogin: false,
                 chromeOptions: null,
             },
             clients: [
@@ -134,7 +134,7 @@ export const AgencyAdminOneClient = () => (
                 setupGuide: false,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
+                cmclogin: false,
                 chromeOptions: null,
             },
             clients: [
