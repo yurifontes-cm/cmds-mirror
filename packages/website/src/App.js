@@ -80,7 +80,7 @@ import {
 
 import {Color, Typography, LegacyTypography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
 
-import {Overview, Dialogs} from './pages/UIPatterns';
+import {Dialogs} from './pages/UIPatterns';
 
 import {
     VoiceAndTone,
@@ -141,7 +141,6 @@ function Transitions() {
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
 
                     {/* UI Patterns */}
-                    <Route exact={true} path="/ui-patterns/overview" render={() => <Overview/>} />
                     <Route exact={true} path="/ui-patterns/dialogs" render={() => <Dialogs/>} />
 
                     {/* Writing */}
