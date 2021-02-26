@@ -66,6 +66,61 @@ export const cssLibData = [
         ],
     },
     {
+        id: 'typography',
+        name: 'Typography',
+        keywords: ['typography', 'fonts', 'type'],
+        items: [
+            {
+                name: 'cmds-title',
+                description: 'Applies a title styling of 24px with 500 font weight.',
+            },
+            {
+                name: 'cmds-title--large',
+                description: 'Applies a title styling of 36px with 500 font weight.',
+            },
+            {
+                name: 'cmds-title--x-large',
+                description: 'Applies a title styling of 42px with 500 font weight.',
+            },
+            {
+                name: 'cmds-font-size--3x-large',
+                description: 'Applies a font size of 42px.',
+            },
+            {
+                name: 'cmds-font-size--2x-large',
+                description: 'Applies a font size of 36px.',
+            },
+            {
+                name: 'cmds-font-size--x-large',
+                description: 'Applies a font size of 24px.',
+            },
+            {
+                name: 'cmds-font-size--large',
+                description: 'Applies a font size of 18px.',
+            },
+            {
+                name: 'cmds-font-size--base',
+                description: 'Applies a font size of 16px.',
+            },
+            {
+                name: 'cmds-font-size--small',
+                description: 'Applies a font size of 14px.',
+            },
+            {
+                name: 'cmds-font-size--x-small',
+                description: 'Applies a font size of 12px.',
+            },
+            {
+                name: 'cmds-font-weight--normal',
+                description: 'Applies a font weight of 400.',
+            },
+            {
+                name: 'cmds-font-weight--medium',
+                description: 'Applies a font weight of 500.',
+            },
+        ],
+    },
+    {
         id: 'visibility',
         name: 'Visibility',
         keywords: ['accessible', 'hide', 'screenreader', 'checkbox', 'radio'],

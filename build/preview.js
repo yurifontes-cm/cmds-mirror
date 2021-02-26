@@ -239,8 +239,6 @@ module.exports = function(env = 'dev') {
                 loader: 'file-loader',
                 options: {
                     name: '[name].[ext]',
-                    // outputPath: '/',
-                    // publicPath: '/',
                 },
                 test: /\.(otf|ttf|eot|woff|woff2)$/,
                 }, cssRule, javascriptRule,],
