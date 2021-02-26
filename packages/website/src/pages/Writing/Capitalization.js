@@ -44,6 +44,10 @@ const Capitalization = () => {
                 <UsagePanel type="correct">Open the email builder.</UsagePanel>
                 <UsagePanel type="incorrect">Open the Email Builder.</UsagePanel>
             </div>
+            <div className="cmds-docs-usage-panel-wrapper">
+                <UsagePanel type="correct">Account ID</UsagePanel>
+                <UsagePanel type="incorrect">Account Id</UsagePanel>
+            </div>
             <div className="cmds-docs-typography">
                 <h2>Positions and departments</h2>
                 <p>
