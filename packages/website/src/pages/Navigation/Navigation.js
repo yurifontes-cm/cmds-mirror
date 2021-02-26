@@ -73,6 +73,23 @@ const Navigation = () => {
             />
 
             <SidebarCategory
+                categoryId="ui-patterns"
+                title="UI Patterns"
+                onOpen={() => {
+                    activateCategory('ui-patterns');
+                }}
+                isActive={activeCategory === 'ui-patterns'}
+                categoryItems={[
+                    // {to: '/ui-patterns/forms', title: 'Forms'},
+                    {to: '/ui-patterns/dialogs', title: 'Dialogs'},
+                    // {to: '/ui-patterns/loading', title: 'Loading'},
+                    // {to: '/ui-patterns/notifications', title: 'Notifications'},
+                    // {to: '/ui-patterns/search', title: 'Search'},
+                    // {to: '/ui-patterns/scrolling', title: 'Scrolling'},
+                ]}
+            />
+
+            <SidebarCategory
                 categoryId="writing"
                 title="Writing"
                 onOpen={() => {
