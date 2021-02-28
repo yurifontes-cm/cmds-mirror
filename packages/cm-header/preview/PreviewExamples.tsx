@@ -129,10 +129,6 @@ const controls = [
                 name: 'Integrations',
                 id: 'integrations',
             },
-            {
-                name: 'CM Commerce',
-                id: 'cmclogin',
-            },
         ],
     },
     {

@@ -41,7 +41,7 @@ export const createSiteNavigationLinks = (clientId: string) => [
     {
         id: 'cmclogin',
         link: `/cmcommerce/login/${clientId}`,
-        name: "CM Commerce"
+        name: 'CM Commerce'
     },
 ];
 
