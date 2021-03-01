@@ -1,3 +1,6 @@
+### 11.0.1 (2 Mar 2021)
+* Fix: Browser support criteria to better match our current supported browsers.
+
 ### 11.0.0 (21 Feb 2021)
 * Change: update `forwardRef` types.
 

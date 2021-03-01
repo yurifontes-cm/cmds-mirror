@@ -3,7 +3,7 @@ import './BrowserUnsupportedBanner.scss';
 
 const BrowserUnsupportedBanner = () => {
 
-    const isSupportedBrowser = window.CSS && window.CSS.supports('display: grid');
+    const isSupportedBrowser = window.CSS && window.CSS.supports('display: flow-root');
 
     return isSupportedBrowser ? <React.Fragment /> : (
         <div className="cmds-browser-unsupported-banner">
