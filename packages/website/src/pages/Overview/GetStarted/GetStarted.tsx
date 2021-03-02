@@ -40,8 +40,24 @@ const GetStarted = () => {
                                 <li>
                                     <Link to="/overview/create-monolith-app">Create a monolith app</Link>
                                 </li>,
+                            ]}
+                        />
+                    </Spacing>
+
+                    <Spacing between="base">
+                        <h2 className="cmds-docs-heading-size-large">Building your front-end</h2>
+
+                        <p>For building Front-End at Campaign Monitor.</p>
+
+                        <ContentList
+                            items={[
                                 <li>
                                     <Link to="/overview/hooks-in-practice">Hooks in practice</Link>
+                                </li>,
+                                <li>
+                                    <a href="https://cssguide.campmon.com/#/specificity/reusable-component">
+                                        CSS Reusable components
+                                    </a>
                                 </li>,
                             ]}
                         />

@@ -80,6 +80,8 @@ import {
 
 import {Color, Typography, LegacyTypography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
 
+import {Dialogs} from './pages/UIPatterns';
+
 import {
     VoiceAndTone,
     AcronymsInitialisms,
@@ -137,6 +139,9 @@ function Transitions() {
                     <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
                     <Route exact={true} path="/foundation/css-library" render={(routeProps) => <CSSLibrary />} />
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
+
+                    {/* UI Patterns */}
+                    <Route exact={true} path="/ui-patterns/dialogs" render={() => <Dialogs/>} />
 
                     {/* Writing */}
                     <Route exact={true} path="/writing/voice-and-tone" render={() => <VoiceAndTone />} />

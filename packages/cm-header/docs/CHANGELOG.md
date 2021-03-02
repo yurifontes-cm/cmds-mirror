@@ -1,5 +1,8 @@
-### 12.0.0 (23 Feb 2021)
+### 12.0.0 (3 Mar 2021)
 * Add: `CM Commerce` header item, with the tab button linking to the CM Commerce login portal.
+
+### 11.0.1 (2 Mar 2021)
+* Fix: Browser support criteria to better match our current supported browsers.
 
 ### 11.0.0 (21 Feb 2021)
 * Change: update `forwardRef` types.

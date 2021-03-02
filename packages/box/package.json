@@ -44,7 +44,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.5.0",
+    "@cmds/css-internal": "^6.1.0",
     "cross-env": "^7.0.2",
     "prop-types": "^15.7.2"
   },

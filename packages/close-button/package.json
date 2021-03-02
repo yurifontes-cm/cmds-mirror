@@ -32,14 +32,14 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.5.0"
+    "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {
-    "@cmds/icon": "^9.2.0",
+    "@cmds/icon": "^10.0.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/icon": "^9.2.0",
+    "@cmds/icon": "^10.0.0",
     "react": "^16.13.1"
   }
 }

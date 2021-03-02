@@ -22,8 +22,8 @@ const TypeaheadDocument = ({routeProps}: any) => {
                             input. This can be used to filter and browse content on a page.
                         </p>
 
-                        <p>
-                            This component is a basic wrapper around React select providing styling and saving
+                        <p className="cmds-docs-styled-links">
+                            This component is a basic wrapper around <a href="https://react-select.com/">React select</a>, providing styling and saving
                             configuration where applicable.
                         </p>
 
