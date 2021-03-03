@@ -177,6 +177,7 @@ describe('CMHeader', () => {
                         overview: true,
                         subscribers: true,
                         transactional: true,
+                        cmclogin: true,
                     },
                     siteName: 'Campaign Monitor',
             };
@@ -190,7 +191,7 @@ describe('CMHeader', () => {
 
                 expect(container.querySelector('.qa-nav-main-link-Automation')).toBeTruthy();
                 expect(container.querySelector('.qa-nav-main-link-Transactional')).toBeTruthy();
-
+                expect(container.querySelector('.qa-nav-main-link-CM')).toBeTruthy();
                 expect(container.querySelector('.qa-nav-main-link-Lists')).toBeTruthy();
 
                 expect(container.querySelector('.qa-nav-main-link-Insights')).toBeTruthy();
@@ -223,6 +224,7 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -281,6 +283,7 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -309,6 +312,7 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -338,6 +342,7 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -398,6 +403,7 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -436,6 +442,7 @@ describe('CMHeader', () => {
                     setupguide: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -460,6 +467,7 @@ describe('CMHeader', () => {
                     setupguide: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -498,6 +506,7 @@ describe('CMHeader', () => {
                     setupguide: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -528,6 +537,7 @@ describe('CMHeader', () => {
                     setupguide: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -596,6 +606,7 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
+                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -1188,6 +1199,7 @@ describe('CMHeader', () => {
                 overview: true,
                 subscribers: true,
                 transactional: true,
+                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         });
@@ -1229,6 +1241,7 @@ describe('CMHeader', () => {
                 overview: true,
                 subscribers: true,
                 transactional: true,
+                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         });
