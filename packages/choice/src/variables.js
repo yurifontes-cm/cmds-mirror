@@ -71,12 +71,6 @@ const variables = [
         displayProperty: 'padding',
 	},
 	{
-		id: '$cmds-choice-background-highlight-color',
-		value: '$cmds-g-color-stateful-highlight',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
 		'id': '$cmds-choice-styled-border-color',
 		'value': '$cmds-g-color-medium-grey',
 		category: categories.color,
@@ -151,13 +145,13 @@ const variables = [
 	},
 	{
 		'id': '$cmds-choice-panel-label-focus-border-color',
-		'value': '$cmds-g-color-blue-400',
+		'value': '$cmds-g-color-border-primary',
 		category: categories.color,
         displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-choice-panel-label-focus-shadow',
-		'value': '0 2px 0 rgba($cmds-g-color-grey-400, 0.3), 0 0 2px rgba($cmds-g-color-blue-500, 0.5)',
+		'value': '0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
 		category: categories.shadow,
         displayProperty: 'box-shadow',
 	},
