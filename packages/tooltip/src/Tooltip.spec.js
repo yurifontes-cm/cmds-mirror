@@ -7,10 +7,7 @@ import {TooltipPopover} from './TooltipPopover';
 describe('Tooltip Slot', () => {
     it('should have the correct qa hook', () => {
         const {container} = render(
-            <Tooltip id="test-1-tip"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<span>Tooltip text</span>}
-            />
+            <Tooltip id="test-1-tip" tooltipTriggerSlot={<p>Target</p>} tooltipSlot={<span>Tooltip text</span>} />
         );
 
         expect(container.querySelectorAll('.qa-tooltip-test-1-tip').length).toEqual(1);
@@ -251,7 +248,7 @@ describe('Tooltip Slot', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--left-middle').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`top: calc(50% + 5px)`)
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`top: calc(50% + 5px)`);
     });
 
     it('should output correct offset (right middle)', () => {
@@ -552,7 +549,8 @@ describe('Tooltip Popover', () => {
 describe('Tooltip Infotip', () => {
     it('should output correct appearance', () => {
         const {container} = render(
-            <Tooltip id="test-1-tip"
+            <Tooltip
+                id="test-1-tip"
                 type="infotip"
                 tooltipTriggerSlot={<p>Target</p>}
                 tooltipSlot={<span>Tooltip text</span>}
@@ -566,12 +564,50 @@ describe('Tooltip Infotip', () => {
 describe('TooltipPopover Infotip', () => {
     it('should output correct appearance', () => {
         const {container} = render(
-            <TooltipPopover id="test-1-tip"
-                type="infotip">
+            <TooltipPopover id="test-1-tip" type="infotip">
                 Tooltip text
             </TooltipPopover>
         );
 
         expect(container.querySelectorAll('.cmds-tooltip-popover--infotip').length).toEqual(1);
+    });
+});
+
+describe('Tooltip text alignment', () => {
+    it('should render the text alignment center in tooltip', () => {
+        const {container} = render(
+            <Tooltip
+                id="default-tip"
+                textAlign="center"
+                tooltipTriggerSlot={<strong>The Maine</strong>}
+                tooltipSlot={
+                    <span>
+                        Hey I’m just a little tooltip! 👋 Nullam quis risus eget urna mollis ornare vel eu leo. Etiam
+                        porta sem malesuada magna mollis euismod.
+                    </span>
+                }
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--text-align-center').length).toEqual(1);
+    });
+
+    it('should render the text alignment left in infotip', () => {
+        const {container} = render(
+            <Tooltip
+                id="default-tip"
+                textAlign="left"
+                type="infotip"
+                tooltipTriggerSlot={<strong>The Maine</strong>}
+                tooltipSlot={
+                    <span>
+                        Hey I’m just a little tooltip! 👋 Nullam quis risus eget urna mollis ornare vel eu leo. Etiam
+                        porta sem malesuada magna mollis euismod.
+                    </span>
+                }
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--text-align-left').length).toEqual(1);
     });
 });

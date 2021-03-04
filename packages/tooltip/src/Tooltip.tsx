@@ -54,12 +54,12 @@ const generateTooltipVisibilityStyle = ({isCssControlled, isActive, offset, posi
             return {
                 display: 'block',
                 opacity: 1,
-            }
+            };
         }
         if (!isActive && !isCssControlled) {
             return {
                 display: 'none',
-            }
+            };
         }
         return {};
     };
@@ -131,6 +131,10 @@ interface Props {
      */
     qaOverride?: string;
     /**
+     * Align the text in the tooltip.
+     */
+    textAlign?: 'center' | 'left';
+    /**
      * Main content for the tooltip. Must be used with `tooltipTriggerSlot`.
      */
     tooltipSlot: React.ReactNode | React.ReactNode[];
@@ -170,6 +174,7 @@ class Tooltip extends PureComponent<Props> {
             qaOverride,
             tooltipSlot,
             tooltipTriggerSlot,
+            textAlign,
         } = this.props;
 
         const classList = classNames({
@@ -178,17 +183,19 @@ class Tooltip extends PureComponent<Props> {
             [`cmds-tooltip--${type}`]: type,
             [`cmds-tooltip--${position}`]: position,
             'cmds-tooltip--block': !isInline,
+            [`cmds-tooltip--text-align-${textAlign}`]: textAlign,
             [`qa-tooltip-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        const tooltipStyle = (width !== 'auto')
-            ? {
-                width: this.convertPxToRem(width as number),
-              }
-            : {
-                width: 'auto',
-            };
+        const tooltipStyle =
+            width !== 'auto'
+                ? {
+                      width: this.convertPxToRem(width as number),
+                  }
+                : {
+                      width: 'auto',
+                  };
 
         const Tag = isInline ? 'span' : 'div';
 
@@ -211,29 +218,25 @@ class Tooltip extends PureComponent<Props> {
                     {trigger}
                 </Tag>
             );
-        }
+        };
 
         const displayTooltipBubble = (content: React.ReactNode) => {
             return (
                 <Tag className="cmds-tooltip__inner" style={toolTipStyle}>
                     <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipStyle}>
-                        <span
-                            aria-hidden={true}
-                            className="cmds-tooltip__arrow"
-                            style={tooltipArrowOffset}
-                        />
+                        <span aria-hidden={true} className="cmds-tooltip__arrow" style={tooltipArrowOffset} />
                         {content}
                     </Tag>
                 </Tag>
             );
-        }
+        };
 
         const displayTooltipSlot = (
             <div className={classList}>
                 {displayTooltipTrigger(tooltipTriggerSlot)}
                 {displayTooltipBubble(tooltipSlot)}
             </div>
-        )
+        );
 
         return displayTooltipSlot;
     }

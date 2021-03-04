@@ -7,8 +7,7 @@ const defaultInfotip = () => (
             backgroundColor: 'peachpuff',
             margin: '5rem 18rem',
             padding: '1rem',
-        }}
-    >
+        }}>
         <div style={{marginBottom: '10rem'}}>
             <p>Hover or focus the emoji below</p>
             <Tooltip
@@ -48,9 +47,8 @@ const positions = () => (
                 color: 'white',
                 margin: '5rem 18rem',
                 padding: '1rem',
-                width: '50px'
-            }}
-        >
+                width: '50px',
+            }}>
             <Tooltip
                 type="infotip"
                 isActive={true}
@@ -68,9 +66,8 @@ const positions = () => (
                 color: 'white',
                 margin: '5rem 18rem',
                 padding: '1rem',
-                width: '50px'
-            }}
-        >
+                width: '50px',
+            }}>
             <Tooltip
                 type="infotip"
                 isActive={true}
@@ -88,9 +85,8 @@ const positions = () => (
                 color: 'white',
                 margin: '5rem 18rem',
                 padding: '1rem',
-                width: '50px'
-            }}
-        >
+                width: '50px',
+            }}>
             <Tooltip
                 type="infotip"
                 isActive={true}
@@ -107,9 +103,8 @@ const positions = () => (
                 backgroundColor: 'peachpuff',
                 margin: '5rem',
                 padding: '1rem',
-                width: '200px'
-            }}
-        >
+                width: '200px',
+            }}>
             <Tooltip
                 type="infotip"
                 isActive={true}
@@ -127,9 +122,8 @@ const positions = () => (
                 backgroundColor: 'peachpuff',
                 margin: '5rem',
                 padding: '1rem',
-                width: '200px'
-            }}
-        >
+                width: '200px',
+            }}>
             <Tooltip
                 type="infotip"
                 isActive={true}
@@ -147,9 +141,8 @@ const positions = () => (
                 backgroundColor: 'peachpuff',
                 margin: '5rem',
                 padding: '1rem',
-                width: '200px'
-            }}
-        >
+                width: '200px',
+            }}>
             <Tooltip
                 type="infotip"
                 isActive={true}
@@ -166,9 +159,8 @@ const positions = () => (
                 backgroundColor: 'peachpuff',
                 margin: '5rem',
                 padding: '1rem',
-                width: '200px'
-            }}
-        >
+                width: '200px',
+            }}>
             <Tooltip
                 type="infotip"
                 isActive={true}
@@ -186,9 +178,8 @@ const positions = () => (
                 margin: '5rem',
                 padding: '1rem',
                 marginTop: '15rem',
-                width: '200px'
-            }}
-        >
+                width: '200px',
+            }}>
             <Tooltip
                 type="infotip"
                 isActive={true}
@@ -203,16 +194,46 @@ const positions = () => (
     </div>
 );
 
+const textAlign = () => (
+    <div
+        style={{
+            backgroundColor: 'teal',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '350px',
+        }}>
+        <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
+        <Tooltip
+            id="default-tip"
+            textAlign="left"
+            type="infotip"
+            tooltipTriggerSlot={<strong>The Maine</strong>}
+            tooltipSlot={
+                <span>
+                    Hey I’m just a little tooltip! 👋 Nullam quis risus eget urna mollis ornare vel eu leo. Etiam porta
+                    sem malesuada magna mollis euismod.
+                </span>
+            }
+        />
+    </div>
+);
+
 const infotipExamples = [
     {
         name: 'Default',
         category: 'Infotip type',
-        component: defaultInfotip
+        component: defaultInfotip,
     },
     {
         name: 'Infotip positions',
         category: 'Infotip type',
-        component: positions
+        component: positions,
+    },
+    {
+        name: 'Tooltip with text align center',
+        category: 'Infotip type',
+        component: textAlign,
     },
 ];
 
