@@ -279,22 +279,6 @@
     width: 100%;
 }
 
-.cmds-choice--panel .cmds-choice-input.is-checkbox-visible + .cmds-choice-styled-wrapper {
-    align-items: center;
-    display: flex;
-    height: 100%;
-    left: rem(15);
-    opacity: 1;
-    pointer-events: none;
-    position: absolute;
-    transition: opacity $cmds-g-transition-base $cmds-g-transition-ease;
-}
-
-.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked + .cmds-choice-styled-wrapper {
-    opacity: 0;
-    transition: opacity $cmds-g-transition-fast $cmds-g-transition-ease;
-}
-
 .cmds-choice--panel .cmds-choice-label {
     background-color: $cmds-choice-panel-label-background-color;
     border: 1px solid $cmds-choice-panel-label-border-color;
@@ -320,40 +304,34 @@
     box-shadow: 0 0 0 6px $cmds-g-color-bg-light; // move to vars
 }
 
-.cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label,
-.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:focus ~ .cmds-choice-label {
+.cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label {
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-choice-panel-label-focus-border-color;
     box-shadow: $cmds-choice-panel-label-focus-shadow;
 }
 
-.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label,
-.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label {
+.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label {
     border-color: $cmds-choice-panel-label-checked-border-color;
     box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400; // move to vars
 }
 
-.cmds-choice--panel .cmds-choice-input:checked:focus + .cmds-choice-label,
-.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked:focus ~ .cmds-choice-label {
+.cmds-choice--panel .cmds-choice-input:checked:focus + .cmds-choice-label {
     background-color: $cmds-g-color-white; // move to vars
     box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400,
                 0 0 0 2px $cmds-g-color-white,
                 0 0 0 4px $cmds-g-color-blue-400;
 }
 
-.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label:hover,
-.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label:hover {
+.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label:hover {
     box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400,
                 0 0 0 6px $cmds-g-color-bg-light;
 }
 
-.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-heading,
-.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label > .cmds-choice-heading {
+.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-heading {
     color: $cmds-choice-panel-label-checked-heading-color;
 }
 
-.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-description,
-.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label > .cmds-choice-description {
+.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-description {
     color: $cmds-choice-panel-label-checked-description-color;
 }
 
@@ -368,9 +346,9 @@
  * appearance: compact-panel
  */
 
-.cmds-choice--compact-panel .cmds-choice-label {
-    padding: rem(12) rem(32) rem(12) rem(42);
-}
+// .cmds-choice--compact-panel .cmds-choice-label {
+//     padding: rem(12) rem(32) rem(12) rem(42);
+// }
 
 .cmds-choice--compact-panel .cmds-choice-heading {
     font-size: rem($cmds-choice-compact-panel-font-size);

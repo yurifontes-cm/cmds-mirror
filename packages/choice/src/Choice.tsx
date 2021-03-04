@@ -14,7 +14,6 @@ interface ChoiceProps {
     heading?: string;
     hideLabel?: boolean;
     id: string;
-    isCheckboxVisible?: boolean;
     isIndeterminate?: boolean;
     label: React.ReactNode;
     required?: boolean;
@@ -63,10 +62,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          */
         id: PropTypes.string.isRequired,
         /**
-         * Visually displays the checkbox for `compact-panel` appearance.
-         */
-        isCheckboxVisible: PropTypes.bool,
-        /**
          * Signals that the component is in an indeterminate state and will apply the appropriate visual styling.
          */
         isIndeterminate: PropTypes.bool,
@@ -101,7 +96,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         appearance: 'none',
         disabled: false,
         hideLabel: false,
-        isCheckboxVisible: false,
         isIndeterminate: false,
         type: 'radio',
     };
@@ -115,7 +109,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             heading,
             hideLabel,
             id,
-            isCheckboxVisible,
             isIndeterminate,
             label,
             name,
@@ -138,8 +131,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
 
         const hasPanelAppearance = ['panel', 'compact-panel', 'base-panel'].includes(appearance);
 
-        const showStyledCheckbox = isCheckboxVisible && type === 'checkbox' && appearance === 'compact-panel';
-
         return (
             <div
                 className={classNames({
@@ -157,7 +148,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             className={classNames(
                                 {
                                     'is-disabled': disabled,
-                                    'is-checkbox-visible': showStyledCheckbox,
                                     'cmds-g-visuallyhidden': true,
                                     [`qa-input-${id}`]: id && !qaOverride,
                                 },
@@ -168,11 +158,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             name={name}
                             type={type}
                         />
-                        {showStyledCheckbox && (
-                            <div className="cmds-choice-styled-wrapper">
-                                <div className="cmds-choice-styled cmds-choice-styled--checkbox" />
-                            </div>
-                        )}
                         <label
                             className={classNames({
                                 'cmds-choice-label': true,

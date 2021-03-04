@@ -22,7 +22,7 @@ const controls = [
                 name: 'Radio',
                 id: 'radio',
                 disableRule: (exampleState: any) => {
-                    return exampleState.appearance === 'list' || exampleState.isCheckboxVisible === true;
+                    return exampleState.appearance === 'list';
                 },
             },
             {
@@ -39,15 +39,12 @@ const controls = [
             {
                 name: 'None',
                 id: 'none',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isCheckboxVisible === true;
-                },
             },
             {
                 name: 'List',
                 id: 'list',
                 disableRule: (exampleState: any) => {
-                    return exampleState.type === 'radio' || exampleState.isCheckboxVisible === true;
+                    return exampleState.type === 'radio';
                 },
                 enableRule: (event: any, exampleState: any) => {
                     return {type: 'checkbox'};
@@ -56,9 +53,6 @@ const controls = [
             {
                 name: 'Panel',
                 id: 'panel',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isCheckboxVisible === true;
-                },
             },
             {
                 name: 'Compact panel',
@@ -67,9 +61,6 @@ const controls = [
             {
                 name: 'Base panel',
                 id: 'base-panel',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isCheckboxVisible === true;
-                },
             },
         ],
     },
@@ -79,13 +70,6 @@ const controls = [
         id: 'attributes',
         type: 'options',
         values: [
-            {
-                name: 'Checkbox visible',
-                id: 'isCheckboxVisible',
-                disableRule: (exampleState: any) => {
-                    return exampleState.type === 'radio' || exampleState.appearance !== 'compact-panel';
-                },
-            },
             {
                 name: 'Horizontal',
                 id: 'isHorizontal',
@@ -115,7 +99,6 @@ const ChoiceExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'none',
         type: 'checkbox',
-        isCheckboxVisible: false,
         isHorizontal: false,
     });
 
@@ -325,7 +308,6 @@ const ChoiceExamples = () => {
                                                 {...{
                                                     appearance: exampleState.appearance,
                                                     type: exampleState.type,
-                                                    isCheckboxVisible: exampleState.isCheckboxVisible,
                                                 }}
                                                 checked={isChecked('1')}
                                                 onChange={() => {
@@ -341,7 +323,6 @@ const ChoiceExamples = () => {
                                                 {...{
                                                     appearance: exampleState.appearance,
                                                     type: exampleState.type,
-                                                    isCheckboxVisible: exampleState.isCheckboxVisible,
                                                 }}
                                                 checked={isChecked('2')}
                                                 onChange={() => {
@@ -372,7 +353,6 @@ const ChoiceExamples = () => {
                                                 {...{
                                                     appearance: exampleState.appearance,
                                                     type: exampleState.type,
-                                                    isCheckboxVisible: exampleState.isCheckboxVisible,
                                                 }}
                                                 checked={isChecked('3')}
                                                 onChange={() => {
@@ -433,11 +413,6 @@ const Example = () => {
                     </div>
                 }`
                         : `${bannerLabelCode}`
-                }${
-                    exampleState.isCheckboxVisible
-                        ? `
-                isCheckboxVisible={true}`
-                        : ``
                 }
                 type="${exampleState.type}"
                 appearance="${exampleState.appearance}"
