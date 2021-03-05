@@ -54,7 +54,13 @@ const variables = [
 	},
 	{
 		'id': '$cmds-choice-icon-color',
-		'value': '$cmds-g-color-blue-400',
+		'value': '$cmds-g-color-border-primary',
+		category: categories.color,
+        displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-choice-icon-color-selected',
+		'value': '$cmds-g-color-blue-600',
 		category: categories.color,
         displayProperty: 'background',
 	},
@@ -95,6 +101,12 @@ const variables = [
         displayProperty: 'padding',
 	},
 	{
+		'id': '$cmds-choice-panel-label-color',
+		'value': '$cmds-g-color-text-secondary-dark',
+		category: categories.color,
+        displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-choice-panel-label-background-color',
 		'value': '$cmds-g-color-white',
 		category: categories.color,
@@ -107,20 +119,31 @@ const variables = [
         displayProperty: 'background',
 	},
 	{
+		'id': '$cmds-choice-panel-label-border-color-hover',
+		'value': '$cmds-g-color-border-primary-light',
+		category: categories.color,
+        displayProperty: 'background',
+	},
+	{
+		'id': '$cmds-choice-panel-label-box-shadow-hover',
+		'value': '0 0 0 6px $cmds-g-color-bg-light',
+		category: categories.shadow,
+        displayProperty: 'box-shadow',
+	},
+	{
 		'id': '$cmds-choice-panel-label-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
         displayProperty: 'border-radius',
 	},
 	{
-		id: '$cmds-choice-styled-hover-box-shadow',
+		id: '$cmds-choice-styled-box-shadow-hover',
 		value: 'rgba(240, 240, 240, 0.5) 0 0 0 rem(6)',
 		category: categories.shadow,
 		displayProperty: 'box-shadow',
-
 	},
 	{
-		id: '$cmds-choice-styled-focus-box-shadow',
+		id: '$cmds-choice-styled-box-shadow-focus',
 		value: '$cmds-g-color-white 0 0 0 rem(2), $cmds-choice-styled-checked-background-color 0 0 0 rem(4)',
 		category: categories.shadow,
 		displayProperty: 'box-shadow',
@@ -132,13 +155,25 @@ const variables = [
         displayProperty: 'background',
 	},
 	{
-		'id': '$cmds-choice-panel-label-focus-border-color',
-		'value': '$cmds-g-color-border-primary',
-		category: categories.color,
-        displayProperty: 'background',
+		id: '$cmds-choice-panel-label-checked-box-shadow',
+		value: 'inset 0 0 0 1px $cmds-choice-panel-label-checked-border-color',
+		category: categories.shadow,
+		displayProperty: 'box-shadow',
 	},
 	{
-		'id': '$cmds-choice-panel-label-focus-shadow',
+		id: '$cmds-choice-panel-label-checked-box-shadow-focus',
+		value: 'inset 0 0 0 1px $cmds-g-color-blue-400, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
+		category: categories.shadow,
+		displayProperty: 'box-shadow',
+	},
+	{
+		id: '$cmds-choice-panel-label-checked-box-shadow-hover',
+		value: 'inset 0 0 0 1px $cmds-g-color-blue-600, 0 0 0 6px $cmds-g-color-bg-light',
+		category: categories.shadow,
+		displayProperty: 'box-shadow',
+	},
+	{
+		'id': '$cmds-choice-panel-label-box-shadow-focus',
 		'value': '0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
 		category: categories.shadow,
         displayProperty: 'box-shadow',
