@@ -80,7 +80,7 @@
     position: absolute;
     right: rem($cmds-g-space-base);
     top: rem($cmds-g-space-base);
-    transition: all $cmds-g-transition-base $cmds-g-transition-ease;
+    transition: all $cmds-g-transition-instant $cmds-g-transition-ease;
     visibility: hidden;
 }
 
@@ -303,7 +303,6 @@
 
 .cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label {
     background-color: $cmds-g-color-white;
-    border: 1px solid $cmds-choice-panel-label-focus-border-color;
     box-shadow: $cmds-choice-panel-label-focus-shadow;
 }
 
@@ -335,16 +334,32 @@
  * appearance: compact-panel
  */
 
+.cmds-choice--compact-panel .cmds-choice-label {
+    padding-left: rem(56);
+}
+
 .cmds-choice--compact-panel .cmds-choice-heading {
     font-size: rem($cmds-choice-compact-panel-font-size);
     font-weight: $cmds-choice-compact-panel-font-weight;
+    padding-right: 0;
 }
 
 .cmds-choice--compact-panel .cmds-choice-icon {
-    left: rem(15);
+    color: $cmds-choice-panel-label-border-color;
+    left: rem($cmds-g-space-base);
     right: auto;
+    opacity: 1;
     top: 50%;
     transform: translateY(-50%);
+    visibility: visible;
+}
+
+.cmds-choice--compact-panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
+    color: $cmds-choice-panel-label-border-color;
+}
+
+.cmds-choice--compact-panel .cmds-choice-input:checked ~ .cmds-choice-icon {
+    color: $cmds-choice-icon-color;
 }
 
 /**

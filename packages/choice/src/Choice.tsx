@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 // import {CheckIcon} from '@cmds/icon';
 import './Choice.scss';
-import {CheckIcon} from './Icons/CheckIcon';
+import {CheckIcon, CheckboxIcon, CheckboxSelectedIcon, RadioIcon, RadioSelectedIcon} from './Icons';
 
 interface ChoiceProps {
     ariaLabel?: string;
@@ -132,6 +132,19 @@ class Choice extends PureComponent<ChoiceProps, {}> {
 
         const hasPanelAppearance = ['panel', 'compact-panel', 'base-panel'].includes(appearance);
 
+        const showPanelIcon = (appearance: string, type: string, checked: boolean | undefined) => {
+            const showRadioIcon = checked ? <RadioSelectedIcon /> : <RadioIcon />;
+            const showCheckboxIcon = checked ? <CheckboxSelectedIcon /> : <CheckboxIcon />;
+
+            const showCompactPanelIcon = (type === 'radio') ? showRadioIcon : showCheckboxIcon;
+
+            return (
+                <span className="cmds-choice-icon">
+                    {appearance === 'compact-panel' ? showCompactPanelIcon : <CheckIcon />}
+                </span>
+            );
+        }
+
         return (
             <div
                 className={classNames({
@@ -189,10 +202,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             }
                             </React.Fragment> }
                         </label>
-                        {appearance !== 'base-panel'
-                        ? <span className="cmds-choice-icon">
-                            <CheckIcon />
-                        </span> : null}
+                        {appearance !== 'base-panel' && showPanelIcon(appearance, type, checked)}
                     </React.Fragment>
                 ) : (
                     <div className="cmds-choice__inner">
