@@ -1,3 +1,8 @@
+#### 3.0.0 (8 Mar 2021)
+* Change: Update visual appearance, hover states, and focus states of `panel`, `compact-panel` and `base-panel` appearances.
+* Change: Update iconography for `panel` and `compact-panel` appearances.
+* Change: Remove `isCheckboxVisible` functionality; both radio and checkbox types in the `compact-panel` appearance have visible iconography.
+
 #### 2.8.0 (1 Feb 2021)
 
 * Add: `autoFocus` to inputs created by `Choice`.

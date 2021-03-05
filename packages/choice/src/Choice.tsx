@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-// import {CheckIcon} from '@cmds/icon';
 import './Choice.scss';
 import {CheckIcon, CheckboxIcon, CheckboxSelectedIcon, RadioIcon, RadioSelectedIcon} from './Icons';
 
@@ -132,7 +131,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
 
         const hasPanelAppearance = ['panel', 'compact-panel', 'base-panel'].includes(appearance);
 
-        const showPanelIcon = (appearance: string, type: string, checked: boolean | undefined) => {
+        const showPanelIcon = (panelAppearance: string, panelType: string, panelChecked: boolean | undefined) => {
             const showRadioIcon = checked ? <RadioSelectedIcon /> : <RadioIcon />;
             const showCheckboxIcon = checked ? <CheckboxSelectedIcon /> : <CheckboxIcon />;
 

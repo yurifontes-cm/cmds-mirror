@@ -278,7 +278,7 @@
     display: block;
     padding: rem($cmds-g-space-base);
     transition: border $cmds-g-transition-instant $cmds-g-transition-ease,
-                box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     width: 100%;
 }
 
@@ -342,8 +342,8 @@
 .cmds-choice--compact-panel .cmds-choice-icon {
     color: $cmds-choice-icon-color;
     left: rem($cmds-g-space-base);
-    right: auto;
     opacity: 1;
+    right: auto;
     top: 50%;
     transform: translateY(-50%);
     visibility: visible;
