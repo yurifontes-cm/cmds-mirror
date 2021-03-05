@@ -1,8 +1,9 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {CheckIcon} from '@cmds/icon';
+// import {CheckIcon} from '@cmds/icon';
 import './Choice.scss';
+import {CheckIcon} from './Icons/CheckIcon';
 
 interface ChoiceProps {
     ariaLabel?: string;
@@ -190,7 +191,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                         </label>
                         {appearance !== 'base-panel'
                         ? <span className="cmds-choice-icon">
-                            <CheckIcon size="16" />
+                            <CheckIcon />
                         </span> : null}
                     </React.Fragment>
                 ) : (

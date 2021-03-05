@@ -232,6 +232,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                 }}
                                                 name="edibles"
                                                 label="Apples"
+                                                heading="Apples are a delicious sources of vitamins yes dudey dooooo wonderful"
                                                 id="example-choice-1"
                                             />
                                         </div>
@@ -246,7 +247,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                     toggleChecked('2');
                                                 }}
                                                 name="edibles"
-                                                label="Pears"
+                                                label="Pears are a delicious sources of vitamins"
+                                                heading="Apples are a delicious sources of yay vitamins yes dudey dooooo wonderful"
                                                 id="example-choice-2"
                                             />
                                         </div>
@@ -263,6 +265,37 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                 name="edibles"
                                                 label="Bananas"
                                                 id="example-choice-3"
+                                            />
+                                        </div>
+                                        <div>
+                                            <Choice
+                                                {...{
+                                                    appearance: exampleState.appearance,
+                                                    type: exampleState.type,
+                                                }}
+                                                checked={isChecked('4')}
+                                                onChange={() => {
+                                                    toggleChecked('4');
+                                                }}
+                                                name="edibles"
+                                                heading="Avocados"
+                                                label="Are green and stuff"
+                                                id="example-choice-4"
+                                                disabled={true}
+                                            />
+                                        </div>
+                                        <div>
+                                            <Choice
+                                                {...{
+                                                    appearance: exampleState.appearance,
+                                                    type: exampleState.type,
+                                                }}
+                                                name="edibles"
+                                                heading="Avocados"
+                                                label="Are totally green and stuff"
+                                                id="example-choice-5"
+                                                disabled={true}
+                                                defaultChecked={true}
                                             />
                                         </div>
                                     </React.Fragment>

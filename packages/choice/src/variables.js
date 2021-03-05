@@ -30,7 +30,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-choice-heading-color',
-		'value': '$cmds-g-color-grey-800',
+		'value': '$cmds-g-color-text-primary',
 		category: categories.color,
         displayProperty: 'background',
 	},
@@ -45,12 +45,6 @@ const variables = [
 		'value': '$cmds-g-font-weight-bold',
 		category: categories.type,
         displayProperty: 'font-weight',
-	},
-	{
-		'id': '$cmds-choice-description-color',
-		'value': '$cmds-g-color-grey-500',
-		category: categories.color,
-        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-choice-description-font-size',
@@ -119,12 +113,6 @@ const variables = [
         displayProperty: 'border-radius',
 	},
 	{
-		'id': '$cmds-choice-panel-label-shadow',
-		'value': '0 2px 0 rgba($cmds-g-color-grey-400, 0.3)',
-		category: categories.shadow,
-        displayProperty: 'box-shadow',
-	},
-	{
 		id: '$cmds-choice-styled-hover-box-shadow',
 		value: 'rgba(240, 240, 240, 0.5) 0 0 0 rem(6)',
 		category: categories.shadow,
@@ -139,7 +127,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-choice-panel-label-checked-border-color',
-		'value': '$cmds-g-color-blue-400',
+		'value': '$cmds-g-color-blue-600',
 		category: categories.color,
         displayProperty: 'background',
 	},
@@ -154,18 +142,6 @@ const variables = [
 		'value': '0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
 		category: categories.shadow,
         displayProperty: 'box-shadow',
-	},
-	{
-		'id': '$cmds-choice-panel-label-checked-heading-color',
-		'value': '$cmds-g-color-grey-900',
-		category: categories.color,
-        displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-choice-panel-label-checked-description-color',
-		'value': '$cmds-g-color-grey-700',
-		category: categories.color,
-        displayProperty: 'background',
 	},
 	{
 		'id': '$cmds-choice-compact-panel-font-size',

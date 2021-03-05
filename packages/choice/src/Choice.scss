@@ -50,14 +50,10 @@
     flex: 1 1 auto;
     font-size: rem($cmds-choice-label-font-size);
     padding-left: rem($cmds-g-space-tiny);
-
-    // Disabled
-    .cmds-choice-input:disabled ~ & {
-        opacity: $cmds-g-opacity-disabled;
-    }
 }
 
-.is-disabled ~ .cmds-choice-label {
+.cmds-choice-input:disabled ~ .cmds-choice-label,
+.cmds-choice-input.is-disabled ~ .cmds-choice-label {
     opacity: $cmds-g-opacity-disabled;
 }
 
@@ -69,7 +65,6 @@
 }
 
 .cmds-choice-description {
-    color: $cmds-choice-description-color;
     font-size: rem($cmds-choice-description-font-size);
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
@@ -79,18 +74,14 @@
 }
 
 .cmds-choice-icon {
+    color: $cmds-choice-icon-color;
     opacity: 0;
     pointer-events: none;
     position: absolute;
-    right: rem(14);
-    top: rem(14);
+    right: rem($cmds-g-space-base);
+    top: rem($cmds-g-space-base);
     transition: all $cmds-g-transition-base $cmds-g-transition-ease;
     visibility: hidden;
-}
-
-.cmds-choice-icon > svg {
-    display: block;
-    fill: $cmds-choice-icon-color;
 }
 
 /**
@@ -283,20 +274,26 @@
     background-color: $cmds-choice-panel-label-background-color;
     border: 1px solid $cmds-choice-panel-label-border-color;
     border-radius: rem($cmds-choice-panel-label-border-radius);
-    box-shadow: $cmds-choice-panel-label-shadow;
+    color: $cmds-g-color-text-secondary-dark; // move to vars
     display: block;
     padding: rem($cmds-g-space-base);
     transition: border $cmds-g-transition-instant $cmds-g-transition-ease,
                 box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     width: 100%;
+}
 
-    &::after {
-        content: '';
-    }
+.cmds-choice--panel .cmds-choice-heading {
+    padding-right: rem($cmds-g-space-base);
 }
 
 .cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label {
-    opacity: $cmds-g-opacity-disabled;
+    opacity: 1;
+}
+
+.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label,
+.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label .cmds-choice-heading,
+.cmds-choice--panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
+    color: $cmds-g-color-text-inactive;
 }
 
 .cmds-choice--panel .cmds-choice-input:not(.is-disabled) + .cmds-choice-label:hover {
@@ -312,7 +309,7 @@
 
 .cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label {
     border-color: $cmds-choice-panel-label-checked-border-color;
-    box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400; // move to vars
+    box-shadow: inset 0 0 0 1px $cmds-choice-panel-label-checked-border-color; // move to vars
 }
 
 .cmds-choice--panel .cmds-choice-input:checked:focus + .cmds-choice-label {
@@ -323,16 +320,8 @@
 }
 
 .cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label:hover {
-    box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400,
+    box-shadow: inset 0 0 0 1px $cmds-g-color-blue-600,
                 0 0 0 6px $cmds-g-color-bg-light;
-}
-
-.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-heading {
-    color: $cmds-choice-panel-label-checked-heading-color;
-}
-
-.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-description {
-    color: $cmds-choice-panel-label-checked-description-color;
 }
 
 .cmds-choice--panel .cmds-choice-input:checked ~ .cmds-choice-icon {
@@ -345,10 +334,6 @@
  * type: radio and checkbox
  * appearance: compact-panel
  */
-
-// .cmds-choice--compact-panel .cmds-choice-label {
-//     padding: rem(12) rem(32) rem(12) rem(42);
-// }
 
 .cmds-choice--compact-panel .cmds-choice-heading {
     font-size: rem($cmds-choice-compact-panel-font-size);
