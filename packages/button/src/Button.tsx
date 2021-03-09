@@ -115,7 +115,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
                 className: classList,
                 disabled: isLoading || (disabled && !href),
                 href: href && !disabled ? href : undefined,
-                form: !href && form,
+                form: !href && form ? form : undefined,
                 id,
                 ref,
                 role: href ? 'button' : null,
