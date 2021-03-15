@@ -1,9 +1,9 @@
 import React, {useEffect, useState} from 'react';
-// import { BrowserSupport } from '@cmds/browser-support'; // fix this
+import { BrowserSupport } from '@cmds/browser-support';
 
 export const BrowserSupportPreview = () => (
     <React.Fragment>
-        Your component goes here
+        <BrowserSupport featureTests={[false]} />
     </React.Fragment>
 );
 

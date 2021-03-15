@@ -7,6 +7,8 @@ import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {Resizable} from 're-resizable';
+import {BrowserSupport} from '@cmds/browser-support';
+
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
@@ -92,8 +94,6 @@ export const BrowserSupportExamples = () => {
 
     const mappedOptions = {}
 
-    const {hasSupport} = exampleState;
-
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -108,7 +108,7 @@ export const BrowserSupportExamples = () => {
                                 enable={resizeSettings}
                                 defaultSize={resizeDefaultSize}>
                                 <div>
-                                    your component goes here
+                                    <BrowserSupport featureTests={[exampleState.hasSupport]} />
                                 </div>
                             </Resizable>
                         }
@@ -129,7 +129,17 @@ export const BrowserSupportExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
-                overrideOutput={`your code output goes here`}
+                overrideOutput={`
+import {BrowserSupport} from '@cmds/browser-support';
+
+const BrowserSupportBanner = () => {
+
+    return (
+        <BrowserSupport />
+    );
+}
+
+`}
             />
         </div>
     );
