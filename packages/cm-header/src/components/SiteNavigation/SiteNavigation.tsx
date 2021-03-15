@@ -53,7 +53,7 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                                 })}
                                 href={link}
                                 title={name}
-                                {...(shouldOpenInNewTab(permissions!, id) ? {target: '_blank'} : {})}
+                                {...(shouldOpenInNewTab(permissions!, id) && {target: '_blank'})}
                             >
                                 <span>{name}</span>
                                 {shouldShowIndicator(permissions!, id, activePage) && <Indicator />}
