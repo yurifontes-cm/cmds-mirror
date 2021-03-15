@@ -1,0 +1,2 @@
+
+export { BrowserSupportDocument } from './BrowserSupportDocument';
