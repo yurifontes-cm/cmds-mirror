@@ -188,7 +188,7 @@ const TooltipExamples = () => {
         trigger: 'inline',
         type: 'tooltip',
         width: '268',
-        textAlign: 'center',
+        textAlign: 'undefined',
     });
 
     const [isPopoverActive, setPopoverActive] = useState(true);
