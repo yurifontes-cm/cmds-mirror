@@ -218,7 +218,11 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Center (default)',
+                name: 'Undefined (default)',
+                id: 'undefined',
+            },
+            {
+                name: 'Center',
                 id: 'center',
             },
             {
