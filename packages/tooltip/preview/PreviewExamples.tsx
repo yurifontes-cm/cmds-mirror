@@ -60,6 +60,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     </div>
                                 }
                                 {...{
+                                    textAlign: exampleState.textAlign,
                                     position: exampleState.position,
                                     cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
                                     isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
@@ -80,6 +81,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     </div>
                                 }
                                 {...{
+                                    textAlign: exampleState.textAlign,
                                     position: exampleState.position,
                                     cssControlled: !exampleState.alwaysVisible || exampleState.trigger === 'none',
                                     isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
@@ -211,6 +213,21 @@ const controls = [
         ],
     },
     {
+        name: 'Text align',
+        id: 'textAlign',
+        type: 'union',
+        values: [
+            {
+                name: 'Center (default)',
+                id: 'center',
+            },
+            {
+                name: 'Left',
+                id: 'left',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -240,6 +257,7 @@ const controlSetup = {
         trigger: 'inline',
         width: 'default',
         type: 'tooltip',
+        textAlign: 'center',
     },
 }
 
