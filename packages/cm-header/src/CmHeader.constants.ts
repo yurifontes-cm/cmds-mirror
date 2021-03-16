@@ -17,7 +17,7 @@ export const NAVIGATION_PAGE = {
     transactional: 'transactional',
     insights: 'insights',
     integrations: 'integrations',
-    cmclogin: 'cmclogin',
+    commerce: 'commerce',
 };
 
 export const AGENCY_ADMIN_PAGES = ['getstarted', 'billing', 'customize', 'account', 'admin', 'gettingstarted'];

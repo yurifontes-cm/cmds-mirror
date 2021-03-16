@@ -1,3 +1,7 @@
+### 12..0.1 (15 Mar 2021)
+* Change: `CM Commerce` to `Commerce`
+* Fix: `Commerce` header item link opens is new tab based on config
+
 ### 12.0.0 (3 Mar 2021)
 * Add: `CM Commerce` header item, with the tab button linking to the CM Commerce login portal.
 

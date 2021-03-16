@@ -684,7 +684,6 @@ export const componentThumbnails: ComponentThumbnailMap = {
                             overview: true,
                             subscribers: true,
                             transactional: true,
-                            cmclogin: true,
                             notificationCenter: true,
                             setupguide: false,
                             admin: true,

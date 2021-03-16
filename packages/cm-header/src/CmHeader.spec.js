@@ -177,7 +177,7 @@ describe('CMHeader', () => {
                         overview: true,
                         subscribers: true,
                         transactional: true,
-                        cmclogin: true,
+                        commerce: true,
                     },
                     siteName: 'Campaign Monitor',
             };
@@ -191,7 +191,7 @@ describe('CMHeader', () => {
 
                 expect(container.querySelector('.qa-nav-main-link-Automation')).toBeTruthy();
                 expect(container.querySelector('.qa-nav-main-link-Transactional')).toBeTruthy();
-                expect(container.querySelector('.qa-nav-main-link-CM')).toBeTruthy();
+                expect(container.querySelector('.qa-nav-main-link-Commerce')).toBeTruthy();
                 expect(container.querySelector('.qa-nav-main-link-Lists')).toBeTruthy();
 
                 expect(container.querySelector('.qa-nav-main-link-Insights')).toBeTruthy();
@@ -224,7 +224,6 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -283,7 +282,6 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -312,7 +310,6 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -342,7 +339,6 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -403,7 +399,6 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -442,7 +437,6 @@ describe('CMHeader', () => {
                     setupguide: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -467,7 +461,6 @@ describe('CMHeader', () => {
                     setupguide: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -483,6 +476,71 @@ describe('CMHeader', () => {
 
 
         });
+
+        describe('Commerce tab', () => {
+            it('should open in new tab if isCommerceInNewTab is true', () => {
+                const DirectHeaderTest = CmHeaderWithData({
+                    accountType: 'Direct',
+                    backgroundColor: 'ffffff',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: false,
+                    clientName: 'chrisw',
+                    clientId: '7A9C2FC7378FE3A5',
+                    email: 'chrisw@campaignmonitor.com',
+                    logoUrl: '',
+                    name: 'Chris',
+                    permissions: {
+                        automation: false,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true,
+                        commerce: true,
+                        isCommerceInNewTab: true,
+                    },
+                    siteName: 'Campaign Monitor',
+                });
+    
+                const {container} = render(<DirectHeaderTest />);
+                const commerceTab = container.querySelector('.qa-nav-main-link-Commerce');
+    
+                expect(commerceTab).toBeTruthy();
+                expect(commerceTab.target).toBe('_blank');
+            });
+
+            it('should open in same page if isCommerceInNewTab is false', () => {
+                const DirectHeaderTest = CmHeaderWithData({
+                    accountType: 'Direct',
+                    backgroundColor: 'ffffff',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: false,
+                    clientName: 'chrisw',
+                    clientId: '7A9C2FC7378FE3A5',
+                    email: 'chrisw@campaignmonitor.com',
+                    logoUrl: '',
+                    name: 'Chris',
+                    permissions: {
+                        automation: false,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true,
+                        commerce: true,
+                    },
+                    siteName: 'Campaign Monitor',
+                });
+    
+                const {container} = render(<DirectHeaderTest />);
+                const commerceTab = container.querySelector('.qa-nav-main-link-Commerce');
+    
+                expect(commerceTab).toBeTruthy();
+                expect(commerceTab.target).toBeFalsy();
+            })
+        })
     });
 
     describe('Active page', () => {
@@ -506,7 +564,6 @@ describe('CMHeader', () => {
                     setupguide: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -537,7 +594,6 @@ describe('CMHeader', () => {
                     setupguide: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -606,7 +662,6 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
-                    cmclogin: true,
                 },
                 siteName: 'Campaign Monitor',
             });
@@ -1199,7 +1254,6 @@ describe('CMHeader', () => {
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         });
@@ -1241,7 +1295,6 @@ describe('CMHeader', () => {
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         });

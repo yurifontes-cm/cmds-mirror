@@ -66,7 +66,6 @@ export const AgencyNoAdmin = () => (
                 setupGuide: false,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 chromeOptions: null,
             },
             siteName: 'Emails',
@@ -98,7 +97,6 @@ export const AgencyNoAdminTwoClient = () => (
                 setupGuide: false,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 chromeOptions: null,
             },
             clients: [
@@ -134,7 +132,6 @@ export const AgencyAdminOneClient = () => (
                 setupGuide: false,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 chromeOptions: null,
             },
             clients: [
@@ -165,7 +162,6 @@ export const CmHeaderDirectBillingNotSelected = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
                 setupguide: false,
                 chromeOptions: 'All',
             },
@@ -194,7 +190,6 @@ const CmHeaderDirectBillingNotSelectedPurpleTheme = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -222,7 +217,6 @@ const CmHeaderDirectAutomationActive = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -251,7 +245,6 @@ const CmHeaderDirectTeamActive = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -281,7 +274,6 @@ const CmHeaderDirectSubscribersActive = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -310,7 +302,6 @@ const CmHeaderDirectTeamActivePurple = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -337,7 +328,6 @@ const CmHeaderDirectBillingSelected = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -365,7 +355,6 @@ const CmHeaderDirectInsightsSelected = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
                 templates: true,
                 admin: true,
             },
@@ -394,7 +383,6 @@ const CmHeaderDirectBillingSelectedPurple = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -422,7 +410,6 @@ const CmHeaderAgencyBillingNotSelected = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [
@@ -460,7 +447,6 @@ const CmHeaderAgencyBillingSelected = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [
@@ -495,7 +481,6 @@ const CmHeaderDirectPermissions = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -525,7 +510,6 @@ const CmHeaderDirectSetupGuide = () => (
                 subscribers: true,
                 transactional: true,
                 setupguide: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -555,7 +539,6 @@ const CmHeaderDirectSetupGuideOverviewActive = () => (
                 subscribers: true,
                 transactional: true,
                 setupguide: true,
-                cmclogin: true,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -583,7 +566,7 @@ const CmHeaderDirectNoPermisisons = () => (
                 overview: false,
                 subscribers: false,
                 transactional: false,
-                cmclogin: false,
+                commerce: false,
             },
             siteName: 'Campaign Monitor',
         }}
@@ -611,7 +594,6 @@ const CmHeaderAgencyNoLogo = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [
@@ -647,7 +629,6 @@ const CmHeaderAgencyAdmin = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [
@@ -683,7 +664,6 @@ const CmHeaderAgencyAdminWhite = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [
@@ -720,7 +700,6 @@ const CmHeaderAgencyAdminGettingStarted = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [
@@ -754,7 +733,6 @@ const CmHeaderAgencyAdminBilling = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [
@@ -787,7 +765,6 @@ const CmHeaderAgencyNoClients = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
@@ -816,7 +793,6 @@ const CmHeaderManyClients = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [
@@ -863,7 +839,6 @@ const CmHeaderAgencyBackgroundColor = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
@@ -892,7 +867,6 @@ const CmHeaderAgencyBackgroundColorLight = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
@@ -921,7 +895,6 @@ const CmHeaderAgencyBackgroundColorLightWithClients = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '900647BE60FD78D9', name: 'Bob'}],
@@ -950,7 +923,6 @@ const CmHeaderAgencyBackgroundColorDark = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
             },
             siteName: 'Chris Wright design',
             clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
@@ -979,7 +951,6 @@ const CmHeaderAgencyChromeOptionsNone = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 chromeOptions: 'none',
             },
             siteName: 'Chris Wright design',
@@ -1009,7 +980,6 @@ const CmHeaderAgencyChromeOptionsTabs = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 chromeOptions: 'tabs',
             },
             siteName: 'Chris Wright design',
@@ -1040,7 +1010,6 @@ const CmHeaderAgencyNoAdminChromeOptionsTabs = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 chromeOptions: 'tabs',
             },
             siteName: 'Chris Wright design',
@@ -1070,7 +1039,6 @@ const CmHeaderAgencyChromeOptionsAll = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 chromeOptions: 'All',
             },
             siteName: 'Chris Wright design',
@@ -1100,7 +1068,6 @@ const CmHeaderAgencyNoNotifications = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 notificationCenter: true,
                 chromeOptions: null,
             },
@@ -1137,7 +1104,6 @@ const CmHeaderAgencyUnseenNotifications = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 notificationCenter: true,
             },
             siteName: 'Chris Wright design',
@@ -1184,7 +1150,6 @@ const CmHeaderAgencyReadNotifications = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 notificationCenter: true,
             },
             siteName: 'Chris Wright design',
@@ -1230,7 +1195,6 @@ const CmHeaderDirectNoNotifications = () => (
                 integrations: false,
                 overview: true,
                 subscribers: true,
-                cmclogin: true,
                 transactional: true,
                 notificationCenter: true,
             },
@@ -1260,7 +1224,6 @@ const CmHeaderDirectUnseenNotifications = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
                 notificationCenter: true,
             },
             siteName: 'Campaign Monitor',
@@ -1300,7 +1263,6 @@ const CmHeaderDirectReadNotifications = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: true,
                 notificationCenter: true,
             },
             siteName: 'Campaign Monitor',
@@ -1340,7 +1302,6 @@ const CmHeaderAgencyBackgroundColorLightWithNotificationCenter = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 notificationCenter: true,
             },
             siteName: 'Chris Wright design',
@@ -1370,7 +1331,6 @@ const CmHeaderAgencyBackgroundColorDarkWithNotificationCenter = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 notificationCenter: true,
             },
             siteName: 'Chris Wright design',
@@ -1402,11 +1362,39 @@ const CmHeaderAgencyTemplatesActive = () => (
                 overview: true,
                 subscribers: true,
                 transactional: true,
-                cmclogin: false,
                 notificationCenter: true,
             },
             siteName: 'Chris Wright design',
             clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
+
+const CmHeaderDirectCommerceActive = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: false,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: false,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                commerce: true,
+                isCommerceInNewTab: true,
+            },
+            siteName: 'Campaign Monitor',
         }}
     />
 );
@@ -1622,5 +1610,10 @@ export const staticExamples = [
         name: 'Agency bg dark with notification center',
         component: CmHeaderAgencyBackgroundColorDarkWithNotificationCenter,
         category: 'Agency Colors',
+    },
+    {
+        name: 'Direct Commerce Tab Active',
+        component: CmHeaderDirectCommerceActive,
+        category: 'Direct',
     },
 ];

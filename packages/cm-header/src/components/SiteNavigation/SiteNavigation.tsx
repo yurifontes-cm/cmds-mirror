@@ -6,10 +6,14 @@ import classNames from 'classnames';
 import {createSiteNavigationLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
+import {NAVIGATION_PAGE} from '../../CmHeader.constants';
 import './SiteNavigation.scss';
 
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
     Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');
+
+const shouldOpenInNewTab = (permissions: Permissions, id: string): boolean =>
+    id === NAVIGATION_PAGE.commerce && permissions?.isCommerceInNewTab;
 
 interface SiteNavigationProps {
     hasErrors?: boolean;
@@ -49,6 +53,7 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                                 })}
                                 href={link}
                                 title={name}
+                                {...(shouldOpenInNewTab(permissions!, id) && {target: '_blank'})}
                             >
                                 <span>{name}</span>
                                 {shouldShowIndicator(permissions!, id, activePage) && <Indicator />}
