@@ -31,6 +31,7 @@ export interface CmHeaderProps {
     permissions: Permissions;
     siteName: string;
     hasErrors?: boolean;
+    features?: {[featureId: string]: boolean};
 }
 
 const lowerCasePermissions = (permissions: Permissions) => {
@@ -105,6 +106,7 @@ const CmHeader = ({
         clients,
         logoUrl,
         billingPlanSource,
+        features,
     }
 
     const headerProps = {

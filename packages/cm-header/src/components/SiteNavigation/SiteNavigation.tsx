@@ -8,6 +8,7 @@ import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
 import './SiteNavigation.scss';
+import { FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH } from '../../HeaderDataProvider';
 
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
     Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');
@@ -27,7 +28,8 @@ type NavigationLink = {
 
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
-    const {permissions, isDirectAccount, clientId} = useContext(HeaderUserDataContext);
+    const {permissions, isDirectAccount, clientId, features} = useContext(HeaderUserDataContext);
+    const useLegacyOverviewPageInNav = !(features || {})[FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH];
 
     return (
         <nav aria-label="Main navigation">
@@ -37,7 +39,7 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                         <DirectLogo />
                     </li>
                 )}
-                {createSiteNavigationLinks(clientId!)
+                {createSiteNavigationLinks(clientId!, useLegacyOverviewPageInNav)
                     .filter(({id}) => {
                         return Boolean(permissions![id]);
                     })

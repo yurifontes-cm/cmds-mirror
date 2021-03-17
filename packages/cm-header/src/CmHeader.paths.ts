@@ -2,10 +2,10 @@
  * Links for Site Navigation
  */
 
-export const createSiteNavigationLinks = (clientId: string) => [
+export const createSiteNavigationLinks = (clientId: string, useLegacyOverviewPageInNav = true) => [
     {
         id: 'overview',
-        link: '/',
+        link: useLegacyOverviewPageInNav ? '/' : `/overview/${clientId}`,
         name: 'Overview',
     },
     {
