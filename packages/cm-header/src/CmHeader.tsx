@@ -76,6 +76,7 @@ const CmHeader = ({
     },
     siteName = 'Site',
     hasErrors,
+    features,
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
 

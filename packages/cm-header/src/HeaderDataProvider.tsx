@@ -8,6 +8,7 @@ import {
     NotificationMessageBody,
     NotificationInboxActions,
 } from './CmHeader.types';
+import {FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH} from './CmHeader.constants';
 import {
     handleErrors,
     hasNoNotifications,
@@ -66,7 +67,6 @@ const STORAGE: Storage = Object.freeze({
     VERSION: 1,
 });
 
-export const FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH = 525;
 const FEATURES_API_VERSION_HEADER = 'application/vnd.cm-api.v1+json';
 
 const getFeaturesQueryString = (featureIds: number[]) => {
@@ -270,7 +270,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
                         },
                     };
                 });
-                
+
                 return response;
             })
             .then((response) => {

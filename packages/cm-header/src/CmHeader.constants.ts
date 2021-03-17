@@ -21,3 +21,5 @@ export const NAVIGATION_PAGE = {
 };
 
 export const AGENCY_ADMIN_PAGES = ['getstarted', 'billing', 'customize', 'account', 'admin', 'gettingstarted'];
+
+export const FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH = 525;

@@ -6,9 +6,9 @@ import classNames from 'classnames';
 import {createSiteNavigationLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
-import {NAVIGATION_PAGE} from '../../CmHeader.constants';
+import {NAVIGATION_PAGE, FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH} from '../../CmHeader.constants';
+
 import './SiteNavigation.scss';
-import { FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH } from '../../HeaderDataProvider';
 
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
     Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');
