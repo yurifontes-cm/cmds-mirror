@@ -85,6 +85,7 @@ const fetchFeaturesPromise = (): Promise<{[featureId: string]: boolean}> => {
     })
         .then(handleErrors)
         .then((res) => res.json())
+        .then((res) => res.data)
         .catch(() => {
             return {};
         });
