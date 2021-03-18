@@ -23,6 +23,7 @@ type NavigationLink = {
     name: string;
     link: string;
     id: string;
+    qaOverride?: string;
 };
 
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
@@ -41,14 +42,14 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                     .filter(({id}) => {
                         return Boolean(permissions![id]);
                     })
-                    .map(({name, link, id}: NavigationLink) => (
+                    .map(({name, link, id, qaOverride}: NavigationLink) => (
                         <li key={`site-navigation-${id}`}>
                             <a
                                 className={classNames({
                                     'cmds-header__site-navigation-link': true,
                                     'cmds-header__site-navigation-link--direct': isDirectAccount,
                                     'cmds-header__site-navigation-link--agency': !isDirectAccount,
-                                    [`qa-nav-main-link-${name}`]: true,
+                                    [`qa-nav-main-link-${qaOverride ?? name}`]: true,
                                     'is-active': activePage === id,
                                 })}
                                 href={link}

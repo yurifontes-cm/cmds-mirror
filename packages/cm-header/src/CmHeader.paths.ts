@@ -27,6 +27,7 @@ export const createSiteNavigationLinks = (clientId: string) => [
         id: 'subscribers',
         link: `/subscribers/manage/${clientId}`,
         name: 'Lists & subscribers',
+        qaOverride: 'lists-and-subscriber',
     },
     {
         id: 'insights',

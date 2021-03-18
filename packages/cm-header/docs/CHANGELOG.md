@@ -1,3 +1,6 @@
+### 13.0.0 (17 Mar 2021)
+* Change: QA hook for Lists & subscribers navigation tab is now `qa-nav-main-link-lists-and-subscriber` (matching existing)
+
 ### 12..0.1 (15 Mar 2021)
 * Change: `CM Commerce` to `Commerce`
 * Fix: `Commerce` header item link opens is new tab based on config
