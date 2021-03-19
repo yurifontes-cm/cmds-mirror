@@ -25,7 +25,6 @@ type RenderProps = {
 
 class NotificationInboxProvider extends Component<NotificationInboxProps, NotificationInboxState> {
     static propTypes = {
-        /** Feature flag whether to get account notifications */
         hasNotificationCenterAccess: PropTypes.bool,
     };
 

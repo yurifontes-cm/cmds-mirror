@@ -8,6 +8,7 @@ import {
     NotificationMessageBody,
     NotificationInboxActions,
 } from './CmHeader.types';
+import {FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH} from './CmHeader.constants';
 import {
     handleErrors,
     hasNoNotifications,
@@ -65,6 +66,30 @@ const STORAGE: Storage = Object.freeze({
     KEY_PATH: 'clientId',
     VERSION: 1,
 });
+
+const FEATURES_API_VERSION_HEADER = 'application/vnd.cm-api.v1+json';
+
+const getFeaturesQueryString = (featureIds: number[]) => {
+    return featureIds.reduce((prev, curr) => `${prev}id=${curr}`, '?');
+};
+
+const fetchFeaturesPromise = (): Promise<{[featureId: string]: boolean}> => {
+    const featuresUrl = `/cm-api/accounts/current/features${getFeaturesQueryString([FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH])}`;
+
+    return fetch(featuresUrl, {
+        headers: {
+            Accept: FEATURES_API_VERSION_HEADER,
+        },
+        method: 'GET',
+        credentials: 'include',
+    })
+        .then(handleErrors)
+        .then((res) => res.json())
+        .then((res) => res.data)
+        .catch(() => {
+            return {};
+        });
+}
 
 class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     dbPromise: any;
@@ -212,10 +237,12 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     fetchHeader = (clientId: string) => {
         const {baseUrl, onNavigationLoaded} = this.props;
 
-        fetch(`${baseUrl}/${clientId}`, {
+        const fetchHeaderPromise = fetch(`${baseUrl}/${clientId}`, {
             credentials: 'include',
-        })
-            .then((response) => {
+        });
+
+        Promise.all([fetchHeaderPromise, fetchFeaturesPromise()])
+            .then(([response, features]) => {
                 const {status} = response;
 
                 // if we're in a microservice and don't have access
@@ -229,24 +256,37 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
                         };
                     });
                 }
+
                 if (status !== 404 && !response.ok) {
                     throw Error(response.statusText);
                 }
 
+                this.setState((lastState: any) => {
+                    const lastHeaderData = lastState?.headerData;
+
+                    return {
+                        headerData: {
+                            ...lastHeaderData,
+                            features,
+                        },
+                    };
+                });
+
                 return response;
             })
-            .then((response: Response) => {
+            .then((response) => {
                 return response.json();
             })
             .then((res: any) => {
-                const {data} = res;
+                const {data: responseData} = res;
 
-                const {billingPlanSelected} = data;
+                const {billingPlanSelected} = responseData;
 
-                this.setState(() => {
+                this.setState((lastState) => {
                     return {
                         headerData: {
-                            ...data,
+                            ...lastState.headerData,
+                            ...responseData,
                             // this is here because the json payload returns the reverse
                             billingPlanSelected: !billingPlanSelected,
                         },
@@ -254,8 +294,8 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
                     };
                 });
 
-                onNavigationLoaded({data});
-                return data;
+                onNavigationLoaded({responseData});
+                return responseData;
             })
             .then((data: any) => {
                 const {accountType, permissions} = data;
