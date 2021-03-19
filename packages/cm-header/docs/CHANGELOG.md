@@ -1,4 +1,4 @@
-### 13.0.1 (17 Mar 2021)
+### 13.0.2 (17 Mar 2021)
 * Change: Overview tab of the client navigation is switched between `/` and `/overview/{clientId}` depending on feature flag check (525)
 
 ### 13.0.0 (17 Mar 2021)
