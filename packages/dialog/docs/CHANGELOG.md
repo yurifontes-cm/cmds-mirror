@@ -1,3 +1,6 @@
+#### 3.0.0 (22 Mar 2021)
+* Change: `Dialog` overlay now using a darker Envelope colour at opacity 25%.
+
 #### 2.3.0 (29 Jan 2021)
 * Add: `isScrollable` to enable the entire Dialog to be scrollable. May be desired if `isContentScrollable={false}` or if `hasDividers={false}`, or if dialog has a large amount of content.
 

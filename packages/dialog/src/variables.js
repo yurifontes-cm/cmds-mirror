@@ -24,7 +24,7 @@ const variables = [
     },
     {
         'id': '$cmds-dialog-overlay-background-color',
-        'value': 'rgba($cmds-g-color-white, 0.6)',
+        'value': 'rgba($cmds-g-color-almost-black, 0.25)',
         category: categories.color,
         displayProperty: 'background',
     },
