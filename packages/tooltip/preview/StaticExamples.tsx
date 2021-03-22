@@ -713,7 +713,7 @@ export const staticExamples = [
         component: tooltipInline,
     },
     {
-        name: 'Tooltip with text align center',
+        name: 'Tooltip with text align left',
         component: tooltipTextAlign,
     },
     {

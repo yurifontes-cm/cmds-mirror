@@ -6,7 +6,8 @@ import classNames from 'classnames';
 import {createSiteNavigationLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
-import {NAVIGATION_PAGE} from '../../CmHeader.constants';
+import {NAVIGATION_PAGE, FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH} from '../../CmHeader.constants';
+
 import './SiteNavigation.scss';
 
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
@@ -23,11 +24,13 @@ type NavigationLink = {
     name: string;
     link: string;
     id: string;
+    qaOverride?: string;
 };
 
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
-    const {permissions, isDirectAccount, clientId} = useContext(HeaderUserDataContext);
+    const {permissions, isDirectAccount, clientId, features} = useContext(HeaderUserDataContext);
+    const useLegacyOverviewPageInNav = !(features || {})[FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH];
 
     return (
         <nav aria-label="Main navigation">
@@ -37,18 +40,18 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                         <DirectLogo />
                     </li>
                 )}
-                {createSiteNavigationLinks(clientId!)
+                {createSiteNavigationLinks(clientId!, useLegacyOverviewPageInNav)
                     .filter(({id}) => {
                         return Boolean(permissions![id]);
                     })
-                    .map(({name, link, id}: NavigationLink) => (
+                    .map(({name, link, id, qaOverride}: NavigationLink) => (
                         <li key={`site-navigation-${id}`}>
                             <a
                                 className={classNames({
                                     'cmds-header__site-navigation-link': true,
                                     'cmds-header__site-navigation-link--direct': isDirectAccount,
                                     'cmds-header__site-navigation-link--agency': !isDirectAccount,
-                                    [`qa-nav-main-link-${name}`]: true,
+                                    [`qa-nav-main-link-${qaOverride ?? name}`]: true,
                                     'is-active': activePage === id,
                                 })}
                                 href={link}

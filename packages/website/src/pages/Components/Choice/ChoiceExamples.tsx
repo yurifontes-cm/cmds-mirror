@@ -78,7 +78,7 @@ const controls = [
                 },
             },
             {
-                name: 'Banner (select Pears)',
+                name: 'Banner (select HTML/CSS Crew)',
                 id: 'hasBanner',
                 disableRule: (exampleState: any) => {
                     return exampleState.appearance !== 'none';
@@ -181,22 +181,22 @@ const ChoiceExamples = () => {
 
     const bannerLabelCode = exampleState.hasBanner
         ? `{
-            <div>
-                <p>Pears</p>
-                {isChecked('2') ? (
-                    <div role="alert">
-                        <Spacing vertical="tiny">
-                            <Banner
-                                id="wat"
-                                type="simple"
-                                appearance="info"
-                                heading="Pear salad"></Banner>
-                        </Spacing>
+                    <div>
+                        <p>UI Services</p>
+                        {isChecked('2') ? (
+                            <div role="alert">
+                                <Spacing vertical="tiny">
+                                    <Banner
+                                        id="choice-banner"
+                                        type="simple"
+                                        appearance="info"
+                                        heading="We will review your PR within 24 hours"></Banner>
+                                </Spacing>
+                            </div>
+                        ) : null}
                     </div>
-                ) : null}
-            </div>
-        }`
-        : `"Apples"`;
+                }`
+        : `${exampleState.appearance === 'panel' ? `"Established 2017"` : `"UI Services"`}`;
 
     const showListAppearanceExample = () => (
         <React.Fragment>
@@ -207,8 +207,8 @@ const ChoiceExamples = () => {
                 onChange={() => {
                     toggleChecked('1');
                 }}
-                name="edibles"
-                label="Apples"
+                name="campaign-monitor"
+                label="UI Services"
                 id="example-choice-1"
             />
             <Choice
@@ -218,18 +218,18 @@ const ChoiceExamples = () => {
                 onChange={() => {
                     toggleChecked('2');
                 }}
-                name="edibles"
+                name="campaign-monitor"
                 label={
                     <div>
-                        <p>Pears</p>
+                        <p>HTML/CSS Crew</p>
                         {isChecked('2') && exampleState.hasBanner ? (
                             <div role="alert">
                                 <Spacing vertical="tiny">
                                     <Banner
-                                        id="wat"
+                                        id="choice-banner"
                                         type="simple"
                                         appearance="info"
-                                        heading="Pear salad"></Banner>
+                                        heading="We will review your PR within 24 hours"></Banner>
                                 </Spacing>
                             </div>
                         ) : null}
@@ -244,8 +244,8 @@ const ChoiceExamples = () => {
                 onChange={() => {
                     toggleChecked('3');
                 }}
-                name="edibles"
-                label="Bananas"
+                name="campaign-monitor"
+                label="Team Content"
                 id="example-choice-3"
             />
         </React.Fragment>
@@ -363,9 +363,10 @@ const ChoiceExamples = () => {
                         onChange={() => {
                             toggleChecked('1');
                         }}
-                        name="edibles"
-                        label="Apples"
+                        name="campaign-monitor"
+                        label={exampleState.appearance === 'panel' ? `Established 2017` : `UI Services`}
                         id="example-choice-1"
+                        heading={exampleState.appearance === 'panel' ? `UI Services` : null}
                     />
                 </div>
                 <div>
@@ -378,24 +379,25 @@ const ChoiceExamples = () => {
                         onChange={() => {
                             toggleChecked('2');
                         }}
-                        name="edibles"
+                        name="campaign-monitor"
                         label={
                             <div>
-                                <p>Pears</p>
+                                <p>{exampleState.appearance === 'panel' ? `We’re not scary, we promise` : `HTML/CSS Crew`}</p>
                                 {isChecked('2') && exampleState.hasBanner ? (
                                     <div role="alert">
                                         <Spacing vertical="tiny">
                                             <Banner
-                                                id="wat"
+                                                id="choice-banner"
                                                 type="simple"
                                                 appearance="info"
-                                                heading="Pear salad"></Banner>
+                                                heading="We will review your PR within 24 hours"></Banner>
                                         </Spacing>
                                     </div>
                                 ) : null}
                             </div>
                         }
                         id="example-choice-2"
+                        heading={exampleState.appearance === 'panel' ? `HTML/CSS crew` : ''}
                     />
                 </div>
                 <div>
@@ -408,9 +410,10 @@ const ChoiceExamples = () => {
                         onChange={() => {
                             toggleChecked('3');
                         }}
-                        name="edibles"
-                        label="Bananas"
+                        name="campaign-monitor"
+                        label={exampleState.appearance === 'panel' ? `Affectionately known as Mega UX` : `Team Content`}
                         id="example-choice-3"
+                        heading={exampleState.appearance === 'panel' ? `Team Content` : null}
                     />
                 </div>
             </React.Fragment>
@@ -475,7 +478,10 @@ const Example = () => {
                         : `${bannerLabelCode}`
                 }
                 type="${exampleState.type}"
-                appearance="${exampleState.appearance}"
+                appearance="${exampleState.appearance}" ${
+                    exampleState.appearance === 'panel' ? `
+                heading="UI Services"` : ``
+                }
             />
         </div>
     );
