@@ -110,6 +110,25 @@ const controls = [
         ],
     },
     {
+        name: 'Text align',
+        id: 'textAlign',
+        type: 'union',
+        values: [
+            {
+                name: 'Undefined (default)',
+                id: 'undefined',
+            },
+            {
+                name: 'Center',
+                id: 'center',
+            },
+            {
+                name: 'Left',
+                id: 'left',
+            },
+        ],
+    },
+    {
         name: 'Tooltip trigger',
         id: 'trigger',
         type: 'union',
@@ -169,6 +188,7 @@ const TooltipExamples = () => {
         trigger: 'inline',
         type: 'tooltip',
         width: '268',
+        textAlign: 'undefined',
     });
 
     const [isPopoverActive, setPopoverActive] = useState(true);
@@ -272,6 +292,7 @@ const TooltipExamples = () => {
                                                     </div>
                                                 }
                                                 {...{
+                                                    textAlign: exampleState.textAlign,
                                                     position: exampleState.position,
                                                     cssControlled:
                                                         !exampleState.alwaysVisible || exampleState.trigger === 'none',
@@ -300,6 +321,7 @@ const TooltipExamples = () => {
                                                     </div>
                                                 }
                                                 {...{
+                                                    textAlign: exampleState.textAlign,
                                                     position: exampleState.position,
                                                     cssControlled:
                                                         !exampleState.alwaysVisible || exampleState.trigger === 'none',
@@ -402,6 +424,11 @@ ${
                   exampleState.width === 'auto'
                       ? `
             width="auto"`
+                      : ''
+              } ${
+                  exampleState.textAlign !== undefined
+                      ? `
+            textAlign={${exampleState.textAlign}}`
                       : ''
               } ${
                   exampleState.trigger === 'inline'

@@ -44,6 +44,7 @@ import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Tooltip} from '@cmds/tooltip';
 import {DrinksMenu} from '@cmds/drinks-menu';
 
+
 // navigation
 import {CmHeader} from '@cmds/cm-header';
 
@@ -488,6 +489,11 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     position="bottom-center"
                 />
             </div>
+        </ComponentThumbnail>
+    ),
+    BrowserSupport: (href) => (
+        <ComponentThumbnail href={href} scale="0.6">
+            
         </ComponentThumbnail>
     ),
     DrinksMenu: (href) => (

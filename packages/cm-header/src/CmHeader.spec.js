@@ -192,7 +192,7 @@ describe('CMHeader', () => {
                 expect(container.querySelector('.qa-nav-main-link-Automation')).toBeTruthy();
                 expect(container.querySelector('.qa-nav-main-link-Transactional')).toBeTruthy();
                 expect(container.querySelector('.qa-nav-main-link-Commerce')).toBeTruthy();
-                expect(container.querySelector('.qa-nav-main-link-Lists')).toBeTruthy();
+                expect(container.querySelector('.qa-nav-main-link-lists-and-subscriber')).toBeTruthy();
 
                 expect(container.querySelector('.qa-nav-main-link-Insights')).toBeTruthy();
 
