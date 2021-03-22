@@ -13,13 +13,10 @@ const popover = () => (
                 margin: '7rem 8rem',
                 padding: '1rem',
                 width: '350px',
-                position: 'relative'
-            }}
-        >
+                position: 'relative',
+            }}>
             <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip default position</h2>
-            <TooltipPopover id="default-tip">
-                Today is the 9th of July
-            </TooltipPopover>
+            <TooltipPopover id="default-tip">Today is the 9th of July</TooltipPopover>
         </div>
         <div
             style={{
@@ -28,15 +25,21 @@ const popover = () => (
                 margin: '5rem 8rem',
                 padding: '1rem',
                 width: '350px',
-                position: 'relative'
-            }}
-        >
-            <h2 style={{color: 'white', backgroundColor: 'salmon', height: '105px', display: 'block' , marginBottom: '1rem'}}>Tooltip arrow position left-middle</h2>
-            <TooltipPopover
-                id="position-left-middle"
-                arrowPosition="left-middle"
-            >
-                Today is the 9th of July and we can certainly do some really cool things today and I hope you can join me.
+                position: 'relative',
+            }}>
+            <h2
+                style={{
+                    color: 'white',
+                    backgroundColor: 'salmon',
+                    height: '105px',
+                    display: 'block',
+                    marginBottom: '1rem',
+                }}>
+                Tooltip arrow position left-middle
+            </h2>
+            <TooltipPopover id="position-left-middle" arrowPosition="left-middle">
+                Today is the 9th of July and we can certainly do some really cool things today and I hope you can join
+                me.
             </TooltipPopover>
         </div>
         <div
@@ -46,14 +49,10 @@ const popover = () => (
                 margin: '10rem 8rem',
                 padding: '1rem',
                 width: '350px',
-                position: 'relative'
-            }}
-        >
+                position: 'relative',
+            }}>
             <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position bottom-left</h2>
-            <TooltipPopover
-                id="position-bottom-left"
-                arrowPosition="bottom-left"
-            >
+            <TooltipPopover id="position-bottom-left" arrowPosition="bottom-left">
                 Today is the 9th of July
             </TooltipPopover>
         </div>
@@ -65,7 +64,7 @@ const popoverInfotip = () => {
 
     const onClose = () => {
         setActive(false);
-    }
+    };
 
     return (
         <div>
@@ -76,9 +75,8 @@ const popoverInfotip = () => {
                     margin: '7rem 8rem',
                     padding: '1rem',
                     width: '350px',
-                    position: 'relative'
-                }}
-            >
+                    position: 'relative',
+                }}>
                 <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip default position</h2>
                 <TooltipPopover type="infotip" id="info-tip">
                     Today is the 9th of July
@@ -97,20 +95,17 @@ const popoverInfotip = () => {
             <div>
                 <h2>ReactClickOutside applied in implementation</h2>
                 <Button onClick={() => setActive(true)}>show tooltip</Button>
-                {isActive &&
-                    <ReactClickOutside
-                        id="tooltip-click-outside"
-                        callback={onClose}
-                    >
+                {isActive && (
+                    <ReactClickOutside id="tooltip-click-outside" callback={onClose}>
                         <TooltipPopover type="infotip" id="info-tip-3">
                             click outside the tooltip to dismiss
                         </TooltipPopover>
                     </ReactClickOutside>
-                }
+                )}
             </div>
         </div>
     );
-}
+};
 
 const popoverOffsetArrow = () => (
     <div>
@@ -121,9 +116,8 @@ const popoverOffsetArrow = () => (
                 margin: '7rem 8rem',
                 padding: '1rem',
                 width: '350px',
-                position: 'relative'
-            }}
-        >
+                position: 'relative',
+            }}>
             <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip default position, offsetArrow 70</h2>
             <TooltipPopover id="default-tip" offsetArrow={70}>
                 Today is the 9th of July
@@ -136,15 +130,10 @@ const popoverOffsetArrow = () => (
                 margin: '5rem 8rem',
                 padding: '1rem',
                 width: '350px',
-                position: 'relative'
-            }}
-        >
+                position: 'relative',
+            }}>
             <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position left-middle, offsetArrow -8</h2>
-            <TooltipPopover
-                id="position-left-middle"
-                arrowPosition="left-middle"
-                offsetArrow={-8}
-            >
+            <TooltipPopover id="position-left-middle" arrowPosition="left-middle" offsetArrow={-8}>
                 Today is the 9th of July
             </TooltipPopover>
         </div>
@@ -155,15 +144,24 @@ const popoverOffsetArrow = () => (
                 margin: '10rem 8rem',
                 padding: '1rem',
                 width: '350px',
-                position: 'relative'
-            }}
-        >
+                position: 'relative',
+            }}>
             <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position bottom-left, offsetArrow 50</h2>
-            <TooltipPopover
-                id="position-bottom-left"
-                arrowPosition="bottom-left"
-                offsetArrow={50}
-            >
+            <TooltipPopover id="position-bottom-left" arrowPosition="bottom-left" offsetArrow={50}>
+                Today is the 9th of July
+            </TooltipPopover>
+        </div>
+        <div
+            style={{
+                backgroundColor: 'teal',
+                color: 'white',
+                margin: '10rem 8rem',
+                padding: '1rem',
+                width: '350px',
+                position: 'relative',
+            }}>
+            <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position right-middle, offsetArrow 50</h2>
+            <TooltipPopover id="position-right-middle" arrowPosition="right-middle" offsetArrow={8}>
                 Today is the 9th of July
             </TooltipPopover>
         </div>
@@ -178,9 +176,7 @@ const popoverHover = () => (
                 <strong>🍉 trigger text</strong>
             </button>
             <div className="c-tooltip-popover">
-                <TooltipPopover id="default-tip-2">
-                    good morning my dude
-                </TooltipPopover>
+                <TooltipPopover id="default-tip-2">good morning my dude</TooltipPopover>
             </div>
         </div>
         <div className="c-tooltip-popover-wrapper">
@@ -201,51 +197,46 @@ const popoverClickOutside = () => {
 
     const onClose = () => {
         setActive(false);
-    }
+    };
 
     return (
         <div>
             <h2>ReactClickOutside applied in implementation</h2>
             <Button onClick={() => setActive(true)}>show tooltip</Button>
-            {isActive &&
-                <ReactClickOutside
-                    id="tooltip-click-outside"
-                    callback={onClose}
-                >
-                    <TooltipPopover id="default-tip-2">
-                        click outside the tooltip to dismiss
-                    </TooltipPopover>
+            {isActive && (
+                <ReactClickOutside id="tooltip-click-outside" callback={onClose}>
+                    <TooltipPopover id="default-tip-2">click outside the tooltip to dismiss</TooltipPopover>
                 </ReactClickOutside>
-            }
+            )}
         </div>
     );
-}
+};
 
 const popoverExamples = [
     {
         name: 'Default',
         category: 'Popover',
-        component: popover
+        component: popover,
     },
     {
         name: 'Infotip type',
         category: 'Popover',
-        component: popoverInfotip
+        component: popoverInfotip,
     },
     {
         name: 'Default with arrow offsets',
         category: 'Popover',
-        component: popoverOffsetArrow
+        component: popoverOffsetArrow,
     },
     {
         name: 'Hover implementation',
         category: 'Popover',
-        component: popoverHover
+        component: popoverHover,
     },
     {
         name: 'ReactClickOutside implementation',
         category: 'Popover',
-        component: popoverClickOutside
+        component: popoverClickOutside,
     },
 ];
 
