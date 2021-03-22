@@ -1,3 +1,7 @@
+#### 5.4.1 (22 March 2021)
+
+-   Fix: the styling issue for the arrowPosition, `right-middle` for TooltipPopover.
+
 #### 5.4.0 (10 March 2021)
 
 -   Add: `textAlign` prop to align the text inside the tooltip. At the moment, if `textAlign` is not provided, `tooltip` will be aligned to left but `infotip` will be aligned to center.

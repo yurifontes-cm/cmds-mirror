@@ -161,7 +161,7 @@ const popoverOffsetArrow = () => (
                 position: 'relative',
             }}>
             <h2 style={{color: 'white', marginBottom: '1rem'}}>Tooltip arrow position right-middle, offsetArrow 50</h2>
-            <TooltipPopover id="position-right-middle" arrowPosition="right-middle">
+            <TooltipPopover id="position-right-middle" arrowPosition="right-middle" offsetArrow={8}>
                 Today is the 9th of July
             </TooltipPopover>
         </div>
