@@ -138,7 +138,7 @@ const withInlineDialog = () => {
                             hasDividers={true}
                             onClose={() => setDialogActive(false)} // use a hook
                             headingSlot={
-                                <h1 className="cmds-font-size--large">Are you sure you want to delete this list?</h1>
+                                <h1 className="cmds-font-size--large">Delete list?</h1>
                             }
                             contentSlot={
                                 <Spacing inside="medium" between="medium">

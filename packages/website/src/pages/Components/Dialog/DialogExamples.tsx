@@ -186,7 +186,7 @@ const DialogExamples = () => {
 
     const dialogFormOverrideOutput = `<form>
                     <Dialog
-                        ariaLabel="Are you sure you want to delete this list?"
+                        ariaLabel="Delete list?"
                         id="example-dialog" ${
                             exampleState.appearance === 'takeover'
                                 ? `
@@ -220,7 +220,7 @@ const DialogExamples = () => {
             }
                         onClose={() => setDialogActive(false)} // use a hook
                         headingSlot={<h1 className="cmds-font-size--large">${
-                            exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'
+                            exampleState.isContentScrollable ? 'Delete list?' : 'Export list'
                         }</h1>}
                         contentSlot={
                             ${

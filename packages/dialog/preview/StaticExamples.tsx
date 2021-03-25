@@ -431,6 +431,7 @@ const ContentScrollableFalse = () => {
                 <Dialog
                     id="content-scrollable-false-dialog"
                     hasCloseButton={false}
+                    hasDividers={true}
                     isContentScrollable={false}
                     ariaLabel="Remove email addresses"
                     headingSlot={

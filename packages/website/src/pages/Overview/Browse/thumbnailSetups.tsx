@@ -95,7 +95,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     style={{margin: '0 auto', width: 'min(100%, 666px)', position: 'static'}}>
                     <div className="cmds-dialog__inner">
                         <div className="cmds-dialog__header">
-                            <h3 className="cmds-font-size--large">Are you sure you want to delete this list?</h3>
+                            <h3 className="cmds-font-size--large">Delete list?</h3>
                         </div>
                         <div className="cmds-dialog__content">
                             <Spacing inside="medium" between="medium">
@@ -493,7 +493,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
     ),
     BrowserSupport: (href) => (
         <ComponentThumbnail href={href} scale="0.6">
-            
+
         </ComponentThumbnail>
     ),
     DrinksMenu: (href) => (

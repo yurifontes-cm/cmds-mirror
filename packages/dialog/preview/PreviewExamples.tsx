@@ -303,7 +303,7 @@ console.log(exampleState.isContentScrollable, 'exampleState.isContentScrollable'
                         ariaLabel="CMDS example Dialog"
                         headingSlot={
                             <h1 className="cmds-font-size--large">
-                                {exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'}
+                                {exampleState.isContentScrollable ? 'Delete list?' : 'Export list'}
                             </h1>
                         }
                         contentSlot={
