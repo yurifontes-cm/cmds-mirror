@@ -470,7 +470,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             id: triggerId,
         };
 
-        const overflowMenuStyle = minWidth ? {minWidth: minWidth} : {};
+        const overflowMenuStyle = minWidth ? {minWidth} : {};
 
         return (
             <div className={classList} id={prependedId}>
