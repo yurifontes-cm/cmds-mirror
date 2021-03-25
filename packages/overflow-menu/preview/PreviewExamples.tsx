@@ -10,6 +10,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             {...{
                 isActive: exampleState.isActive,
                 position: exampleState.position,
+                minWidth: exampleState.minWidth
             }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
             {exampleState.isLinkNewWindow ? (
                 <React.Fragment>
@@ -34,8 +35,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <OverflowMenuItem
                         id="example-item-2"
                         hasDivider={exampleState.hasDivider}
-                        onClick={() => console.log('Run a design and spam test')}>
-                        Run a design and spam test
+                        onClick={() => console.log('Rename')}>
+                        Rename
                     </OverflowMenuItem>
                     <OverflowMenuItem
                         id="example-item-3"
@@ -86,6 +87,29 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Menu minimum width',
+        id: 'minWidth',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (255px)',
+                id: '255px',
+            },
+            {
+                name: '20rem',
+                id: '20rem',
+            },
+            {
+                name: '30vw',
+                id: '30vw',
+            },
+            {
+                name: 'Auto',
+                id: 'auto',
+            },
+        ],
+    },
 
     {
         name: 'Attributes',
@@ -120,6 +144,7 @@ const controlSetup = {
         position: 'bottom-left',
         isActive: false,
         hasCustomTrigger: false,
+        minWidth: '255px'
     }
 }
 
