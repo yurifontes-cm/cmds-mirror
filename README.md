@@ -160,7 +160,7 @@ np
 
 
 #### Troubleshooting
-Since we switched to yarn we've had the unforunate side effect of `np` not correctly pushing tags to git, so instead of individual tags, it pushes a global version which sometimes you'll encounter a `version already exists`
+Since we switched to yarn we've had the unfortunate side effect of `np` not correctly pushing tags to git, so instead of individual tags, it pushes a global version which sometimes you'll encounter a `version already exists`
 We've added a script to handle this scenario
 ```
 yarn run tagreset [versionnumber]
