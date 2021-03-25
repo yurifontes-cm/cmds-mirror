@@ -80,7 +80,10 @@ const controls = [
                 name: 'Label',
                 id: 'hasLabel',
             },
-
+            {
+                name: 'Description',
+                id: 'hasDescription',
+            },
             {
                 name: 'Show “No options” text',
                 id: 'isNoOptionsTextVisible',
@@ -145,6 +148,7 @@ const controlSetup = {
         connectRight: 'none',
         isMulti: false,
         hasLabel: true,
+        hasDescription: false,
         isDisabled: false,
         isInvalid: false,
         isNoOptionsTextVisible: true,
@@ -154,7 +158,7 @@ const controlSetup = {
 
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    
+
     const customFilter = exampleState.variant === 'custom-filter' ? customFilterLocation : undefined;
 
     const connectRightType: {[key: string]: any} = {
@@ -209,6 +213,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             <Typeahead
                 id="Default"
                 label="Default typeahead"
+                description={exampleState.hasDescription ? `We like to type ahead` : undefined}
                 hideLabel={!exampleState.hasLabel}
                 onChange={(selected) => {
                     console.log('you selected', selected);

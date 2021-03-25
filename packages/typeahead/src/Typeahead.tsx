@@ -22,12 +22,16 @@ export interface TypeaheadProps extends SelectComponentsProps {
      * Allows you to add a component or element that appears to the right of the Typeahead.
      */
     connectRight?: React.ReactNode | React.ReactNode[];
-    /** A unique identifier for the component. Adds a qa hook and attaches the label to the input. */
-    id: string;
+    /**
+     * Allows you to add descriptive text below the Typeahead.
+     */
+    description?: React.ReactNode;
     /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
     /** Visually hides the label. */
     hideLabel?: boolean;
+    /** A unique identifier for the component. Adds a qa hook and attaches the label to the input. */
+    id: string;
     /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
     /** Signals that the component is disabled. */
@@ -73,6 +77,7 @@ export interface TypeaheadProps extends SelectComponentsProps {
  */
 const Typeahead = ({
     connectRight,
+    description,
     errorMessage,
     id,
     hideLabel,
@@ -177,7 +182,14 @@ const Typeahead = ({
                 {isCreateable ? renderCreatableSelect() : renderSelect()}
                 {connectRight}
             </div>
-            {Boolean(isInvalid) && <FormHint errorMessage={errorMessage} id={`${id}-hint`} isInvalid={isInvalid} />}
+            {Boolean(description || isInvalid) &&
+                <FormHint
+                    errorMessage={errorMessage}
+                    id={`${id}-hint`}
+                    isInvalid={isInvalid}
+                    description={description}
+                />
+            }
         </div>
     );
 };
