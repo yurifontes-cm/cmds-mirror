@@ -78,6 +78,10 @@ const controls = [
                 id: 'isNoOptionsTextVisible',
             },
             {
+                name: 'Custom no options message',
+                id: 'hasCustomNoOptionsMessage',
+            },
+            {
                 name: 'Hide selected options',
                 id: 'isSelectedOptionsHidden',
             },
@@ -174,6 +178,7 @@ const TypeaheadExamples = () => {
         isInvalid: false,
         isNoOptionsTextVisible: true,
         isSelectedOptionsHidden: false,
+        hasCustomNoOptionsMessage: false,
     });
 
     useEffect(() => {
@@ -262,6 +267,9 @@ const TypeaheadExamples = () => {
         'custom-options': {Option: CustomOption},
     };
 
+    const noOptionsMessageText = exampleState.hasCustomNoOptionsMessage ? 'No available options' : 'No options';
+    const noOptionsMessage = exampleState.isNoOptionsTextVisible ? () => noOptionsMessageText : () => null;
+
     const components = componentList[exampleState.variant] || undefined;
 
     return (
@@ -288,7 +296,7 @@ const TypeaheadExamples = () => {
                                     isDisabled={exampleState.isDisabled}
                                     errorMessage="Please select an option"
                                     isInvalid={exampleState.isInvalid}
-                                    isNoOptionsTextVisible={exampleState.isNoOptionsTextVisible}
+                                    noOptionsMessage={noOptionsMessage}
                                     hideSelectedOptions={exampleState.isSelectedOptionsHidden}
                                 />
                             </div>
@@ -359,6 +367,10 @@ const Example = () => {
     return (
         <Typeahead
             id="example-typeahead"${
+                exampleState.isNoOptionsTextVisible ? `
+            noOptionsMessage={() => '${noOptionsMessageText}'}` : `
+            noOptionsMessage={() => null}`
+            }${
                 exampleState.isMulti
                     ? `
             isMulti={true}`
@@ -382,11 +394,6 @@ const Example = () => {
                     exampleState.isInvalid
                         ? `
             isInvalid={true}`
-                        : ``
-                }${
-                    exampleState.isNoOptionsTextVisible
-                        ? `
-            isNoOptionsTextVisible={true}`
                         : ``
                 }${
                     exampleState.isSelectedOptionsHidden
