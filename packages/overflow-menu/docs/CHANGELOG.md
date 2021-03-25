@@ -1,3 +1,6 @@
+#### 7.1.0 (25 Mar 2021)
+* Add: `width` property that accepts a string. Can accept pixels, rem, viewport units, and `auto`.
+
 #### 7.0.0 (9 Feb 2021)
 - Change: hover colour on all items to `$cmds-g-color-bg-light`.
 
