@@ -34,8 +34,6 @@ export interface TypeaheadProps extends SelectComponentsProps {
     isDisabled?: boolean;
     /** Signals that the component is in an invalid state. */
     isInvalid?: boolean;
-    /** Signals if the “No options” text in the dropdown is visible. */
-    isNoOptionsTextVisible?: boolean;
     /** Set text to the input field. */
     inputValue?: string;
     /** Add prefix text inside the input field. */
@@ -81,8 +79,7 @@ const Typeahead = ({
     label,
     isDisabled,
     isInvalid,
-    isNoOptionsTextVisible = true,
-    inputValue,
+    noOptionsMessage = ({inputValue: string}) => 'No options',
     prefixText,
     qaOverride,
     ...reactSelectProps
@@ -105,8 +102,6 @@ const Typeahead = ({
         placeholder: (styles: Styles) => ({...styles, ...prefixTextStyles(prefixText)}),
         singleValue: (styles: Styles) => ({...styles, ...prefixTextStyles(prefixText)}),
     };
-
-    const noOptionsMessage = (inputObj: any) => (isNoOptionsTextVisible === false ? null : 'No options');
 
     const selectStyles = Boolean(prefixText) && colourStyles;
 

@@ -49,7 +49,7 @@ const controls = [
             {
                 name: 'Customized Options',
                 id: 'custom-options',
-            }
+            },
         ],
     },
     {
@@ -84,6 +84,10 @@ const controls = [
             {
                 name: 'Show “No options” text',
                 id: 'isNoOptionsTextVisible',
+            },
+            {
+                name: 'Custom no options message',
+                id: 'hasCustomNoOptionsMessage',
             },
             {
                 name: 'Error state',
@@ -144,6 +148,7 @@ const controlSetup = {
         isDisabled: false,
         isInvalid: false,
         isNoOptionsTextVisible: true,
+        hasCustomNoOptionsMessage: false,
     }
 }
 
@@ -196,6 +201,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const components = componentList[exampleState.variant] || undefined;
 
+    const noOptionsMessageText = exampleState.hasCustomNoOptionsMessage ? 'No available options' : 'No options';
+    const noOptionsMessage = exampleState.isNoOptionsTextVisible ? () => noOptionsMessageText : () => null;
+
     return (
         <div style={{width: '100%'}}>
             <Typeahead
@@ -215,7 +223,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 isDisabled={exampleState.isDisabled}
                 errorMessage="Please select an option"
                 isInvalid={exampleState.isInvalid}
-                isNoOptionsTextVisible={exampleState.isNoOptionsTextVisible}
+                noOptionsMessage={noOptionsMessage}
             />
         </div>
     )

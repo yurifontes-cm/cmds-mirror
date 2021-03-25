@@ -1,3 +1,9 @@
+#### 13.0.0 (25 Mar 2021)
+- Remove: `isNoOptionsTextVisible` boolean. You now no longer need this property as this is managed entirely by `noOptionsMessage`. If you need to turn this off now you would use:
+`noOptionsMessage={() => null}`
+- Fix: `noOptionsMessage` so that you can actually pass in the function which returns a string or null.
+- Change: `noOptionsMessage` so it no longer depends upon `isNoOptionsTextVisible={false}`.
+
 #### 12.0.0 (1 Dec 2020)
 
 -   Remove: `makeAnimated` to allow entire text appear in the label and the ellipsis appears only depending on the width of the select field or from the parent level which has 30 max chars.
