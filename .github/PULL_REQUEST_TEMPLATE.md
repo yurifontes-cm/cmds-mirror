@@ -5,3 +5,5 @@
 - [ ] Written tests to cover the expected behaviour of the component and/or you've created permutations in the preview app
 - [ ] You've tested the component cross browser and it works in our required browsers
 - [ ] Included a screenshot of the new component or changes
+- [ ] PR includes Fixes: #issuenumber
+- [ ] Changelog updated
