@@ -451,7 +451,7 @@ const tooltipWidth50 = () => (
         <Tooltip
             id="small-tip"
             isInline={false}
-            width={50}
+            width="50px"
             tooltipTriggerSlot={
                 <p>
                     <strong>Hover over me</strong>
@@ -475,7 +475,7 @@ const tooltipWidth400 = () => (
         <Tooltip
             id="large-tip"
             isInline={false}
-            width={400}
+            width="400px"
             tooltipTriggerSlot={
                 <p>
                     <strong>Hover over me</strong>
@@ -513,7 +513,7 @@ const tooltipProtip = () => (
             id="massive-tip"
             isInline={false}
             position="bottom-left"
-            width={1000}
+            width="1000px"
             tooltipTriggerSlot={
                 <p>
                     <strong>Hover over me</strong>
@@ -535,7 +535,7 @@ const tooltipTriggerTopCenter = () => (
         }}>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="frown-tip"
             isInline={true}
             offset={10}
@@ -561,7 +561,7 @@ const tooltipTriggerBottomLeft = () => (
         }}>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="frown-tip"
             isInline={true}
             offset={-9}
@@ -587,7 +587,7 @@ const tooltipTriggerBottomRight = () => (
         }}>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="star-tip"
             isInline={true}
             offset={-12}
@@ -613,7 +613,7 @@ const tooltipTriggerTopLeft = () => (
         }}>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="star-tip"
             isInline={false}
             offset={-12}
@@ -640,7 +640,7 @@ const tooltipTriggerLeftMiddle = () => (
         <h2 style={{color: 'white'}}>Hover over the text below</h2>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="hi-tip"
             offset={20}
             position="right-middle"
@@ -692,7 +692,7 @@ const tooltipOffsetArrowLeftMiddle = () => (
             isInline={false}
             offsetArrow={-10}
             position="right-middle"
-            width={120}
+            width="120px"
             tooltipTriggerSlot={<strong style={{fontSize: '1.5rem'}}>💁🏽‍♂️</strong>}
             tooltipSlot={<span>betelgeuse, sun sun sun</span>}
         />

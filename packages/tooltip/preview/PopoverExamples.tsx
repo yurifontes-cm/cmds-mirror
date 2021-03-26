@@ -184,7 +184,7 @@ const popoverHover = () => (
                 <strong>🍉 tooltip with width</strong>
             </button>
             <div className="c-tooltip-popover">
-                <TooltipPopover width={120} id="default-tip-2">
+                <TooltipPopover width="120px" id="default-tip-2">
                     tooltip with width 120px
                 </TooltipPopover>
             </div>
