@@ -17,13 +17,13 @@ describe('Tooltip Slot', () => {
         const {container} = render(
             <Tooltip
                 id="test-1-tip"
-                width={120}
+                width="120px"
                 tooltipTriggerSlot={<p>Target</p>}
                 tooltipSlot={<span>Tooltip text</span>}
             />
         );
 
-        expect(container.querySelector('.cmds-tooltip__box')).toHaveStyle(`width: 7.50rem`);
+        expect(container.querySelector('.cmds-tooltip__box')).toHaveStyle(`width: 120px`);
     });
 
     it('should output automatic width', () => {
@@ -400,12 +400,12 @@ describe('Tooltip Popover', () => {
 
     it('should output correct custom width', () => {
         const {container} = render(
-            <TooltipPopover id="test-tooltip" width={120}>
+            <TooltipPopover id="test-tooltip" width="120px">
                 <span>Tooltip text</span>
             </TooltipPopover>
         );
 
-        expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: 7.50rem`);
+        expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: 120px`);
     });
 
     it('should output automatic width', () => {
