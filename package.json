@@ -84,7 +84,7 @@
     "@cmds/menu": "^2.0.3",
     "@cmds/meter": "^0.3.6",
     "@cmds/modal": "^16.2.1",
-    "@cmds/overflow-menu": "6.1.0",
+    "@cmds/overflow-menu": "^7.1.0",
     "@cmds/progress": "^5.1.0",
     "@cmds/radio": "^4.0.1",
     "@cmds/radio-panel": "^5.0.2",
