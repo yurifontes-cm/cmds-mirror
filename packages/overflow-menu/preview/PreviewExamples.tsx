@@ -10,7 +10,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             {...{
                 isActive: exampleState.isActive,
                 position: exampleState.position,
-                minWidth: exampleState.minWidth
+                minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
             }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
             {exampleState.isLinkNewWindow ? (
                 <React.Fragment>
@@ -94,7 +94,7 @@ const controls = [
         values: [
             {
                 name: 'Default (255px)',
-                id: '255px',
+                id: 'default',
             },
             {
                 name: '20rem',
@@ -144,7 +144,7 @@ const controlSetup = {
         position: 'bottom-left',
         isActive: false,
         hasCustomTrigger: false,
-        minWidth: '255px'
+        minWidth: 'default'
     }
 }
 
