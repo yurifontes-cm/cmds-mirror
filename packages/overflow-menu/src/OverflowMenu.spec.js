@@ -1,4 +1,5 @@
 import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {OverflowMenu, OverflowMenuItem} from './';
 
@@ -23,6 +24,26 @@ describe('OverflowMenu', () => {
         );
 
         expect(container.querySelector('.qa-overflow-menu-testymctest-item-single-item')).toBeTruthy();
+    });
+
+    it('should output correct custom minWidth', () => {
+        const {container} = render(
+            <OverflowMenu isActive={true} id="width" minWidth="20vw">
+                <OverflowMenuItem id="single-item">Do Stuff</OverflowMenuItem>
+            </OverflowMenu>
+        );
+
+        expect(container.querySelector('.cmds-overflow-menu__box')).toHaveStyle(`min-width: 20vw`);
+    });
+
+    it('should output automatic minWidth', () => {
+        const {container} = render(
+            <OverflowMenu isActive={true} id="width" minWidth="auto">
+                <OverflowMenuItem id="single-item">Do Stuff</OverflowMenuItem>
+            </OverflowMenu>
+        );
+
+        expect(container.querySelector('.cmds-overflow-menu__box')).toHaveStyle(`min-width: auto`);
     });
 
     it('should toggle the menu on/off when clicking trigger and render js classes as expected', () => {

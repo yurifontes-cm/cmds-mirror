@@ -105,6 +105,7 @@ interface Props {
     qaOverride?: string;
     buttonSlot?: React.ReactElement<HTMLButtonElement>;
     isDisabled?: Boolean;
+    minWidth?: string;
 }
 
 type State = {
@@ -140,6 +141,10 @@ class OverflowMenu extends PureComponent<Props, State> {
          * Description of the menu for accessibility `aria-label` (e.g., Georgie’s campaign, Chris’s list, Ryan’s subscribers). The SR (screenreader) will output "Additional actions for Georgie’s campaign".
          */
         menuTitle: PropTypes.string,
+        /**
+         * Sets the minimum width of the OverflowMenu, which is `255px` by default.
+         */
+        minWidth: PropTypes.string,
         /**
          * Applies a horizontal offset (in pixels) for the open menu. Will apply relative to the menu trigger.
          */
@@ -401,6 +406,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             id,
             isActive: propActive,
             menuTitle,
+            minWidth,
             offsetHorizontal,
             offsetVertical,
             position,
@@ -463,6 +469,8 @@ class OverflowMenu extends PureComponent<Props, State> {
             ),
             id: triggerId,
         };
+
+        const overflowMenuStyle = minWidth ? {minWidth} : {};
 
         return (
             <div className={classList} id={prependedId}>
@@ -544,7 +552,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                                     ...overflowMenuOffsetStyle,
                                     ...getMenuCollisionStyles(collisions),
                                 }}>
-                                <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu">
+                                <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
                                     {React.Children.toArray(children).map((overflowItem: any, index: number) => {
                                         return React.cloneElement(overflowItem, {
                                             onClose: this.closeMenu,
