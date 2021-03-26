@@ -76,4 +76,57 @@ describe('Typeahead', () => {
 
         expect(container.querySelectorAll('.qa-wat').length).toEqual(1);
     });
+
+    it('should render an error message if it is invalid', () => {
+        const {container: invalidWrapper} = render(
+            <Typeahead
+                id="error"
+                options={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+                errorMessage="Oh no!"
+                isInvalid={true}
+            />
+        );
+
+        const {container: validWrapper} = render(
+            <Typeahead
+                id="error"
+                options={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+                errorMessage="Oh no!"
+                isInvalid={false}
+            />
+        );
+
+        expect(validWrapper.querySelector('.cmds-form-hint')).toBeFalsy();
+
+        expect(invalidWrapper.querySelector('.cmds-form-hint')).toBeTruthy();
+        expect(invalidWrapper.querySelector('.cmds-form-hint').textContent).toContain('Oh no!');
+    });
+
+    it('should render a description', () => {
+        const {container} = render(
+            <Typeahead
+                id="description"
+                options={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+                description="We like to type ahead"
+            />
+        );
+
+        expect(container.querySelector('.cmds-form-hint').textContent).toContain('We like to type ahead');
+    });
+
 });

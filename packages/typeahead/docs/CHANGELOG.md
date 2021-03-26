@@ -1,3 +1,6 @@
+#### 13.1.0 (26 Mar 2021)
+* Add: `description` property for a description that will appear below the Typeahead.
+
 #### 13.0.0 (25 Mar 2021)
 - Remove: `isNoOptionsTextVisible` boolean. You now no longer need this property as this is managed entirely by `noOptionsMessage`. If you need to turn this off now you would use:
 `noOptionsMessage={() => null}`
