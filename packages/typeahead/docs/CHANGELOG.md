@@ -1,3 +1,6 @@
+#### 13.2.0 (26 Mar 2021)
+* Add: `styles` property to allow custom styles from [React-select](https://react-select.com/styles) API. This customisation requires `typeaheadStyles` to be passed, e.g. `control: (typeaheadStyles) => ({...typeaheadStyles})`.
+
 #### 13.1.0 (26 Mar 2021)
 * Add: `description` property for a description that will appear below the Typeahead.
 

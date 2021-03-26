@@ -66,6 +66,8 @@ export interface TypeaheadProps extends SelectComponentsProps {
     qaOverride?: string;
     /** An array of options supplied to the Typeahead. */
     options?: GroupedOptionsType<OptionTypeBase> | OptionsType<OptionTypeBase>;
+    /** An array of custom styles supplied to the Typeahead. */
+    styles?: object;
     /** Controlled way of setting what is selected in the Typeahead. */
     value?: ValueType<OptionTypeBase>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
@@ -85,30 +87,34 @@ const Typeahead = ({
     isDisabled,
     isInvalid,
     noOptionsMessage = ({inputValue: string}) => 'No options',
-    prefixText,
+    prefixText = '',
     qaOverride,
+    styles,
     ...reactSelectProps
 }: TypeaheadProps) => {
     const {isCreateable} = reactSelectProps;
 
-    const prefixTextStyles = (prefix?: string) => ({
-        alignItems: 'center',
-        display: 'flex',
+    const prefixTextStyles = (prefix?: string) => {
+        return prefix === '' ? {} : {
+            alignItems: 'center',
+            display: 'flex',
 
-        ':before': {
-            content: `"${prefix}"`,
-            display: 'block',
-            marginRight: 8,
-        },
-    });
-
-    const colourStyles = {
-        input: (styles: Styles) => ({...styles, ...prefixTextStyles(prefixText)}),
-        placeholder: (styles: Styles) => ({...styles, ...prefixTextStyles(prefixText)}),
-        singleValue: (styles: Styles) => ({...styles, ...prefixTextStyles(prefixText)}),
+            ':before': {
+                content: `"${prefix}"`,
+                display: 'block',
+                marginRight: 8,
+            },
+        }
     };
 
-    const selectStyles = Boolean(prefixText) && colourStyles;
+    const presetStyles = {
+        input: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        placeholder: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        singleValue: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        ...styles,
+    };
+
+    const selectStyles = presetStyles;
 
     const {
         createOptionPosition = 'first',

@@ -93,6 +93,10 @@ const controls = [
                 id: 'hasCustomNoOptionsMessage',
             },
             {
+                name: 'Custom text cursor',
+                id: 'hasCustomCursor',
+            },
+            {
                 name: 'Error state',
                 id: 'isInvalid',
             },
@@ -153,6 +157,7 @@ const controlSetup = {
         isInvalid: false,
         isNoOptionsTextVisible: true,
         hasCustomNoOptionsMessage: false,
+        hasCustomCursor: false,
     }
 }
 
@@ -229,6 +234,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 errorMessage="Please select an option"
                 isInvalid={exampleState.isInvalid}
                 noOptionsMessage={noOptionsMessage}
+                styles={exampleState.hasCustomCursor ?
+                    {
+                        control: (typeaheadStyles) => ({
+                            ...typeaheadStyles,
+                            cursor: 'text',
+                        }),
+                    }
+                : undefined}
             />
         </div>
     )
