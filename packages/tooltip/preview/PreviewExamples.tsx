@@ -227,7 +227,7 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Undefined (default – left)',
+                name: 'Undefined (default)',
                 id: 'undefined',
             },
             {
