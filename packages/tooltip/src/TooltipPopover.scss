@@ -27,6 +27,14 @@
     opacity: 0;
     padding-bottom: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
     padding-top: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
+    text-align: left;
+}
+
+.cmds-tooltip-popover.cmds-tooltip-popover--text-align-left {
+    text-align: left;
+}
+
+.cmds-tooltip-popover.cmds-tooltip-popover--text-align-center {
     text-align: center;
 }
 

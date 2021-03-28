@@ -111,7 +111,7 @@ const positions = () => (
                 isCssControlled={false}
                 id="sun-tip"
                 isInline={false}
-                width={140}
+                width="140px"
                 position="right-middle"
                 tooltipTriggerSlot={<strong>I put my sneakers on</strong>}
                 tooltipSlot={<span>one more time, just one more time</span>}
@@ -130,7 +130,7 @@ const positions = () => (
                 isCssControlled={false}
                 id="sun-tip"
                 isInline={false}
-                width={140}
+                width="140px"
                 position="left-middle"
                 tooltipTriggerSlot={<strong>I put my sneakers on</strong>}
                 tooltipSlot={<span>one more time, just one more time</span>}

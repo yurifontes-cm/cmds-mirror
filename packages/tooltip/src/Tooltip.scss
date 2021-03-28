@@ -267,7 +267,7 @@
     color: $cmds-tooltip-type-infotip-text-color;
     padding-bottom: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
     padding-top: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
-    text-align: center;
+    text-align: left;
 }
 
 .cmds-tooltip.cmds-tooltip--infotip.cmds-tooltip--text-align-left .cmds-tooltip__box {

@@ -122,10 +122,9 @@ interface Props {
      */
     position: Position;
     /**
-     * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
-     * pixels. `auto` will allow the tooltip bubble to grow to the width required for a single line of text.
+     * Sets the width of the tooltip. The default size is 268 pixels. `auto` will allow the tooltip bubble to grow to the width required for a single line of text.
      */
-    width?: number | 'auto';
+    width?: string;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -188,18 +187,11 @@ class Tooltip extends PureComponent<Props> {
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        const tooltipStyle =
-            width !== 'auto'
-                ? {
-                      width: this.convertPxToRem(width as number),
-                  }
-                : {
-                      width: 'auto',
-                  };
+        const tooltipWidth = {width};
 
         const Tag = isInline ? 'span' : 'div';
 
-        const toolTipStyle = generateTooltipVisibilityStyle({
+        const tooltipVisibilityStyle = generateTooltipVisibilityStyle({
             isCssControlled,
             isActive,
             offset,
@@ -222,8 +214,8 @@ class Tooltip extends PureComponent<Props> {
 
         const displayTooltipBubble = (content: React.ReactNode) => {
             return (
-                <Tag className="cmds-tooltip__inner" style={toolTipStyle}>
-                    <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipStyle}>
+                <Tag className="cmds-tooltip__inner" style={tooltipVisibilityStyle}>
+                    <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipWidth}>
                         <span aria-hidden={true} className="cmds-tooltip__arrow" style={tooltipArrowOffset} />
                         {content}
                     </Tag>

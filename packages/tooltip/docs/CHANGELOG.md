@@ -1,8 +1,13 @@
-#### 5.4.1 (22 March 2021)
+#### 6.0.0 (26 Mar 2021)
+* Add: `textAlign` prop to TooltipPopover child component.
+* Change: Default text alignment of `type="infotip"` to be left aligned, to match default `type="tooltip"`. The `textAlign` prop remains optional.
+* Change: `width` property to be a string type, for both Tooltip and TooltipPopover. Can accept pixels, rem, viewport units, and `auto`.
+
+#### 5.4.1 (22 Mar 2021)
 
 -   Fix: the styling issue for the arrowPosition, `right-middle` for TooltipPopover.
 
-#### 5.4.0 (10 March 2021)
+#### 5.4.0 (10 Mar 2021)
 
 -   Add: `textAlign` prop to align the text inside the tooltip. At the moment, if `textAlign` is not provided, `tooltip` will be aligned to left but `infotip` will be aligned to center.
 

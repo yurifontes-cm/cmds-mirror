@@ -26,10 +26,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             callback={onClose}
                         >
                             <TooltipPopover
-                                width={exampleState.width}
+                                width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                 id="example-tooltip-click-outside"
                                 arrowPosition="top-center"
                                 type={exampleState.type}
+                                textAlign={exampleState.textAlign}
                             >
                                 Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside. Write your own CSS to position the tooltip.
                             </TooltipPopover>
@@ -50,7 +51,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         <React.Fragment>
                             {exampleState.trigger === 'inline' && `If you want to `}
                             <Tooltip
-                                width={exampleState.width}
+                                width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                 id="example-tooltip"
                                 tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>add a tooltip</strong> : <InfoIcon size="16" />}
                                 tooltipSlot={
@@ -71,7 +72,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     ) : (
                         <React.Fragment>
                             <Tooltip
-                                width={exampleState.width}
+                                width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                 type="infotip"
                                 id="example-tooltip"
                                 tooltipTriggerSlot={exampleState.trigger === 'inline' ? <strong>Coffee cup list</strong> : <InfoIcon size="16" />}
@@ -196,15 +197,23 @@ const controls = [
         values: [
             {
                 name: 'Default (268px)',
-                id: '268',
+                id: 'default',
             },
             {
                 name: '150px',
-                id: '150',
+                id: '150px',
             },
             {
                 name: '300px',
-                id: '300',
+                id: '300px',
+            },
+            {
+                name: '40vw',
+                id: '40vw',
+            },
+            {
+                name: '20rem',
+                id: '20rem',
             },
             {
                 name: 'Auto',
