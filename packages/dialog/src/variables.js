@@ -54,7 +54,7 @@ const variables = [
     },
     {
         'id': '$cmds-dialog-inner-wrapper-border-radius',
-        'value': '4',
+        'value': '8',
         category: categories.border,
         displayProperty: 'border-radius',
     },

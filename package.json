@@ -69,7 +69,7 @@
     "@cmds/css-global": "^13.6.0",
     "@cmds/css-internal": "^6.1.0",
     "@cmds/datepicker": "^2.6.0",
-    "@cmds/dialog": "^3.0.0",
+    "@cmds/dialog": "^3.1.0",
     "@cmds/divider": "^3.2.0",
     "@cmds/drinks-menu": "^0.0.15",
     "@cmds/drop-menu": "^1.0.3",
