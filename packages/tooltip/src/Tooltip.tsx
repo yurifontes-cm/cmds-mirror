@@ -110,6 +110,10 @@ interface Props {
      */
     isInline: boolean;
     /**
+     * Signals if the `tooltipTrigger` contains a button or other focusable element, and ensures that the tooltip appears only when that element is focused.
+     */
+    isTriggerFocusableElement: boolean;
+    /**
      * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply along the x or y axis depending on `position`. `top-right` and `bottom-right` will calculate the offset from the right hand side.
      */
     offset?: number;
@@ -153,6 +157,7 @@ class Tooltip extends PureComponent<Props> {
         isInline: true,
         position: 'bottom-center',
         type: 'tooltip',
+        isTriggerFocusableElement: false,
     };
 
     convertPxToRem = (pxVal: number): string => {
@@ -165,6 +170,7 @@ class Tooltip extends PureComponent<Props> {
             id,
             isActive,
             isInline,
+            isTriggerFocusableElement,
             offset,
             offsetArrow,
             position,
@@ -206,7 +212,7 @@ class Tooltip extends PureComponent<Props> {
                 <Tag
                     aria-describedby={id}
                     className="cmds-tooltip__trigger"
-                    tabIndex={isCssControlled && !isActive ? 0 : undefined}>
+                    tabIndex={isCssControlled && !isActive && !isTriggerFocusableElement ? 0 : undefined}>
                     {trigger}
                 </Tag>
             );

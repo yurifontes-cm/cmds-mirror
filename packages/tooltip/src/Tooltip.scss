@@ -16,7 +16,7 @@
     z-index: $cmds-tooltip-inner-zindex-layer;
 }
 
-.cmds-tooltip__trigger:focus + .cmds-tooltip__inner {
+.cmds-tooltip__trigger:focus-within + .cmds-tooltip__inner {
     display: block;
 }
 
@@ -290,6 +290,6 @@
     animation-delay: $cmds-g-transition-instant;
 }
 
-.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__trigger:focus + .cmds-tooltip__inner {
+.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__trigger:focus-within + .cmds-tooltip__inner {
     opacity: 1;
 }
