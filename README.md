@@ -21,68 +21,8 @@ Symlinks the packages so that you don’t have to yarn install for every single 
 Read [Working in CMDS](https://git.campmon.com/CMDS/cmds/blob/master/workingincmds.md)
 
 ## Getting your workspace ready
+Read [Getting your workspace ready in Preview App](https://git.campmon.com/CMDS/cmds/blob/master/gettingworkspaceready.md)
 
-To get started we'll use the `Button` component as our testing ground.
-First go to the package:
-```
-cd /packages/button
-```
-
-Fire up the preview app
-```
-yarn start
-```
-![Preview app](https://git.campmon.com/raw/CMDS/cmds/master/documentation/preview-app-example.png?token=AAAAbRQlLpoVK3ML1fnvb9i3_n8h5cBEks5d-rENwA%3D%3D)
-This app exists so that you can document and verify different permutations of a component, and share those same documented permutations to your tests.
-
-To create previews we go into 
-```/packages/button/previews/PreviewExamples.tsx```
-
-We might make a preview for a loading secondary button
-
-```tsx
-export const isLoadingSecondary = () => (
-    <Button id="secondaryLoading" appearance="secondary" isLoading={true}>
-        Hello Button
-    </Button>
-);
-```
-We'd then add it to the examples array.
-
-```tsx
-const examples = [
- {
-        name: 'Loading secondary', // name in the menu
-        category: 'Loading', // menu category
-        component: isLoadingSecondary // component
-  },
-];
-```
-Now our preview might need access to some CSS that we don't necessarily want to publish with the component, so editing `Preview.css` will allow us to do anything we need for our visual setup. Such as some other component CSS files:
-```scss
-@import '@cmds/css-global/dist/cmds.css';
-@import '@cmds/icon/dist/component.css';
-@import '@cmds/spinner/dist/component.css';
-```
-
-### Reusing our preview setup in our testing spec file
-Remember how we exported `isLoadingSecondary` in our preview file? We can now import that into our `Button.spec.js` file.
-
-```tsx
-import {isLoadingSecondary} from '../preview/PreviewExamples';
-```
-and then use it in our assertions
-```tsx
-describe('Button component', () => {
-    it('should render Spinner and be disabled if `isLoading`', () => {
-        const wrapper = mount(<isLoadingSecondary />);
-
-        expect(wrapper.find('.cmds-spinner').length).toEqual(1);
-        expect(wrapper.find('.is-disabled').length).toEqual(1);
-        expect(wrapper.find('button[disabled]').length).toEqual(1);
-    });
-});
-```
 #### Running tests as you change code
 Jest will run tests against only code that you change.
 ```
