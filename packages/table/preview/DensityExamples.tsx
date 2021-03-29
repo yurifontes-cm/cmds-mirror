@@ -10,7 +10,7 @@ import {selectableTableData, tableActionsData} from './selectableTableData';
 
 const DensityTable = ({density = 'comfortable'}) => {
     return (
-        <Table density={density}>
+        <Table density={density} appearance="none">
         <thead>
             <tr>
                 <Th>Table heading</Th>
@@ -226,7 +226,7 @@ const densityXCompactFavorite = () => {
 
 const densityComfortableTable = () => {
     return (
-        <Table density="comfortable">
+        <Table density="comfortable" appearance="none">
         <thead>
             <tr>
                 <Th>Table heading</Th>

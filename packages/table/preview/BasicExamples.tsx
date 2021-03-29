@@ -10,7 +10,7 @@ import {selectableTableData, tableActionsData} from './selectableTableData';
 
 
 const defaultTable = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th>Table heading</Th>
@@ -41,7 +41,7 @@ const defaultTable = () => (
 const items = [1, 2, 3, 4];
 
 const keyedTable = () => (
-    <Table>
+    <Table appearance="none">
         {items.map((item, index) => (
             <Tr
                 id={index}
@@ -56,7 +56,7 @@ const keyedTable = () => (
 )
 
 const fixedHeaders = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th width="30%">Table heading, 30%</Th>
@@ -85,7 +85,7 @@ const fixedHeaders = () => (
 );
 
 const leftAlignedHeaders = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th textAlign="left">Table heading</Th>
@@ -114,7 +114,7 @@ const leftAlignedHeaders = () => (
 );
 
 const textCentred = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th textAlign="center">Table heading</Th>
@@ -143,7 +143,7 @@ const textCentred = () => (
 );
 
 const symmetricalAppearance = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th textAlign="left">Table heading</Th>
@@ -172,7 +172,7 @@ const symmetricalAppearance = () => (
 );
 
 const largeAmountText = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th>Table heading</Th>
@@ -218,7 +218,7 @@ const largeAmountText = () => (
 );
 
 const verticalAlignmentMiddle = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th>Table heading</Th>
@@ -266,7 +266,7 @@ const verticalAlignmentMiddle = () => (
 );
 
 const tableRow = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th textAlign="left">Campaign</Th>
@@ -369,7 +369,7 @@ const tableRow = () => (
 );
 
 const tableRowLeft = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th textAlign="left">Song title</Th>
@@ -489,7 +489,7 @@ const tableRowLeft = () => (
 
 
 const checkboxTable = () => (
-    <Table>
+    <Table appearance="none">
         <thead>
             <tr>
                 <Th width="2%" textAlign="left"><span className="cmds-g-visuallyhidden">Checkbox</span></Th>
@@ -578,7 +578,7 @@ const checkboxTable = () => (
 );
 
 const cellSpacingNone = () => (
-    <Table cellSpacing="none">
+    <Table cellSpacing="none" appearance="none">
         <thead>
             <tr>
                 <Th>Table heading</Th>
@@ -710,7 +710,7 @@ const CellSpacingNoneSticky = () => {
 }
 
 const hasBorderBottom = () => (
-    <Table hasBorderBottom={true}>
+    <Table hasBorderBottom={true} appearance="none">
         <thead>
             <tr>
                 <Th>Table heading</Th>
@@ -1511,7 +1511,7 @@ const DataTableNoSpacingSticky = () => {
 
 const horizontalOverflowTable = () => (
     <div style={{overflowX: 'auto', maxWidth: '800px'}}>
-        <Table id="horizontal" isFlexible={false}>
+        <Table id="horizontal" isFlexible={false} appearance="none">
             <thead>
                 <tr>
                     <Th minWidth="1000px">Table heading</Th>
