@@ -86,6 +86,10 @@ const controls = [
                 id: 'isSelectedOptionsHidden',
             },
             {
+                name: 'Custom text cursor',
+                id: 'hasCustomCursor',
+            },
+            {
                 name: 'Error state',
                 id: 'isInvalid',
             },
@@ -179,6 +183,7 @@ const TypeaheadExamples = () => {
         isNoOptionsTextVisible: true,
         isSelectedOptionsHidden: false,
         hasCustomNoOptionsMessage: false,
+        hasCustomCursor: false,
     });
 
     useEffect(() => {
@@ -298,6 +303,14 @@ const TypeaheadExamples = () => {
                                     isInvalid={exampleState.isInvalid}
                                     noOptionsMessage={noOptionsMessage}
                                     hideSelectedOptions={exampleState.isSelectedOptionsHidden}
+                                    styles={exampleState.hasCustomCursor ?
+                                        {
+                                            control: (typeaheadStyles) => ({
+                                                ...typeaheadStyles,
+                                                cursor: 'text',
+                                            }),
+                                        }
+                                    : undefined}
                                 />
                             </div>
                         }
@@ -433,7 +446,13 @@ const Example = () => {
                 console.log('you selected', selected);
             }}
             label="Default typeahead"
-            options={${JSON.stringify(renderedOptions)}}
+            options={${JSON.stringify(renderedOptions)}} ${exampleState.hasCustomCursor ? `
+            styles={{
+                control: (typeaheadStyles) => ({
+                    ...typeaheadStyles,
+                    cursor: 'text',
+                }),
+            }}` : ''}
         />
     );
 }

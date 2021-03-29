@@ -93,15 +93,23 @@ const controls = [
         values: [
             {
                 name: 'Default (268px)',
-                id: '268',
+                id: 'default',
             },
             {
                 name: '150px',
-                id: '150',
+                id: '150px',
             },
             {
                 name: '300px',
-                id: '300',
+                id: '300px',
+            },
+            {
+                name: '40vw',
+                id: '40vw',
+            },
+            {
+                name: '20rem',
+                id: '20rem',
             },
             {
                 name: 'Auto',
@@ -187,7 +195,7 @@ const TooltipExamples = () => {
         position: 'bottom-right',
         trigger: 'inline',
         type: 'tooltip',
-        width: '268',
+        width: 'default',
         textAlign: 'undefined',
     });
 
@@ -251,7 +259,7 @@ const TooltipExamples = () => {
                                 id="example-tooltip-click-outside"
                                 arrowPosition="top-center"
                                 type={exampleState.type}
-                                width={exampleState.width}>
+                                width={exampleState.width !== 'default' ? exampleState.width : undefined}>
                                 Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside.
                                 Write your own CSS to position the tooltip.
                             </TooltipPopover>
@@ -277,7 +285,8 @@ const TooltipExamples = () => {
                                             {exampleState.trigger === 'inline' && `If you want to `}
                                             <Tooltip
                                                 id="example-tooltip"
-                                                width={exampleState.width}
+                                                width={exampleState.width !== 'default' ? exampleState.width : undefined}
+                                                textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                                 tooltipTriggerSlot={
                                                     exampleState.trigger === 'inline' ? (
                                                         <strong>add a tooltip</strong>
@@ -292,7 +301,6 @@ const TooltipExamples = () => {
                                                     </div>
                                                 }
                                                 {...{
-                                                    textAlign: exampleState.textAlign,
                                                     position: exampleState.position,
                                                     cssControlled:
                                                         !exampleState.alwaysVisible || exampleState.trigger === 'none',
@@ -306,7 +314,8 @@ const TooltipExamples = () => {
                                         <React.Fragment>
                                             <Tooltip
                                                 type="infotip"
-                                                width={exampleState.width}
+                                                width={exampleState.width !== 'default' ? exampleState.width : undefined}
+                                                textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                                 id="example-tooltip"
                                                 tooltipTriggerSlot={
                                                     exampleState.trigger === 'inline' ? (
@@ -321,7 +330,6 @@ const TooltipExamples = () => {
                                                     </div>
                                                 }
                                                 {...{
-                                                    textAlign: exampleState.textAlign,
                                                     position: exampleState.position,
                                                     cssControlled:
                                                         !exampleState.alwaysVisible || exampleState.trigger === 'none',
@@ -385,16 +393,16 @@ ${
                         type="infotip"`
                             : ''
                     } ${
-                  exampleState.width !== '268' && exampleState.width !== 'auto'
+                      exampleState.width !== 'default'
                       ? `
-                        width={${exampleState.width}}`
+                        width="${exampleState.width}"`
                       : ''
-              } ${
-                  exampleState.width === 'auto'
-                      ? `
-                        width="auto"`
-                      : ''
-              }
+                  } ${
+                      exampleState.textAlign !== 'undefined'
+                          ? `
+                        textAlign="${exampleState.textAlign}"`
+                          : ''
+                  }
                         id="example-tooltip-click-outside"
                         arrowPosition="top-center" // top-center is default; note that the value is based on the arrow position
                     >
@@ -416,19 +424,14 @@ ${
             type="infotip"`
                       : ''
               } ${
-                  exampleState.width !== '268' && exampleState.width !== 'auto'
+                  exampleState.width !== 'default'
                       ? `
-            width={${exampleState.width}}`
+            width="${exampleState.width}"`
                       : ''
               } ${
-                  exampleState.width === 'auto'
+                  exampleState.textAlign !== 'undefined'
                       ? `
-            width="auto"`
-                      : ''
-              } ${
-                  exampleState.textAlign !== undefined
-                      ? `
-            textAlign={${exampleState.textAlign}}`
+            textAlign="${exampleState.textAlign}"`
                       : ''
               } ${
                   exampleState.trigger === 'inline'
