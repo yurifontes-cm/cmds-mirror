@@ -1,4 +1,7 @@
-#### 12.5.0 (11 Jan 2020)
+#### 13.0.0 (29 Mar 2021)
+* Change: Default Table appearance to be `data-table`. Use `appearance="none"` for any tables that previously had no appearance declared.
+
+#### 12.5.0 (11 Jan 2021)
 * Add: `hasStickyHeaderCover` to allow the ability to remove the cover that conceals checkboxes from selectable table rows.
 
 #### 12.4.0 (15 Dec 2020)

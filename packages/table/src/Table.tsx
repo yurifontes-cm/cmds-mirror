@@ -8,7 +8,7 @@ interface Props {
     /**
      * Adds styling to the component.
      */
-    appearance?: 'data-table';
+    appearance?: 'data-table' | 'none';
     /**
      * Set cell spacing. The Table cells have spacing by default; `none` will turn it off.
      */
@@ -40,7 +40,6 @@ interface Props {
      * Sets the Table's `th` elements to be position sticky.
      *
      * Requirements:
-     * - `appearance="data-table"`
      * - table rows in `tbody` must use `Tr` component
      */
     isSticky?: boolean;
@@ -56,6 +55,7 @@ interface Props {
 
 class Table extends PureComponent<Props> {
     static defaultProps = {
+        appearance: 'data-table',
         hasBorderBottom: false,
         hasStickyHeaderCover: true,
         density: 'comfortable',
