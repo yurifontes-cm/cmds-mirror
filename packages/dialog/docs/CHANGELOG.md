@@ -1,3 +1,6 @@
+#### 3.2.0 (29 Mar 2021)
+* Change: border-radius from `4px` to `8px`.
+
 #### 3.1.0 (26 Mar 2021)
 * Add: Elevation level 2 to `Dialog` visual appearance.
 
