@@ -27,8 +27,8 @@
     align-items: stretch;
     animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     background-color: $cmds-dialog-inner-wrapper-background-color;
-    border: rem(1) solid $cmds-dialog-inner-wrapper-border-color;
     border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
+    box-shadow: $cmds-g-elevation-2;
     display: flex;
     flex-direction: column;
     justify-content: space-between;

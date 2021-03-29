@@ -53,12 +53,6 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-dialog-inner-wrapper-border-color',
-        'value': '$cmds-g-color-border-primary',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         'id': '$cmds-dialog-inner-wrapper-border-radius',
         'value': '4',
         category: categories.border,

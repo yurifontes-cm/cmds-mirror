@@ -1,3 +1,6 @@
+#### 3.1.0 (26 Mar 2021)
+* Add: Elevation level 2 to `Dialog` visual appearance.
+
 #### 3.0.0 (22 Mar 2021)
 * Change: `Dialog` overlay now using a darker Envelope colour at opacity 25%.
 
