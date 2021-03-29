@@ -129,4 +129,38 @@ describe('Typeahead', () => {
         expect(container.querySelector('.cmds-form-hint').textContent).toContain('We like to type ahead');
     });
 
+    it('should not render custom cursor', () => {
+        const {container} = render(
+            <Typeahead
+                options={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+            />
+        );
+
+        expect(container.querySelector('.cmds-typeahead__control')).not.toHaveStyle('cursor: text');
+        expect(container.querySelector('.cmds-typeahead__control')).toHaveStyle('cursor: default');
+    });
+
+    it('should render custom cursor', () => {
+        const {container} = render(
+            <Typeahead
+                options={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                styles={{
+                    control: (typeaheadStyles) => ({
+                        ...typeaheadStyles,
+                        cursor: 'text',
+                    }),
+                }}
+            />
+        );
+
+        expect(container.querySelector('.cmds-typeahead__control')).toHaveStyle('cursor: text');
+    });
 });
