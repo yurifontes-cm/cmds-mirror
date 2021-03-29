@@ -1,3 +1,6 @@
+#### 6.1.0 (29 Mar 2021)
+* Add: `isTriggerFocusableElement`. Should be used if the `tooltipTrigger` contains a button or other focusable element, and will allow the tooltip to appear only when that element is focused.
+
 #### 6.0.0 (26 Mar 2021)
 * Add: `textAlign` prop to TooltipPopover child component.
 * Change: Default text alignment of `type="infotip"` to be left aligned, to match default `type="tooltip"`. The `textAlign` prop remains optional.

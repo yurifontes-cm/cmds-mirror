@@ -68,6 +68,33 @@ describe('Tooltip Slot', () => {
         expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('display: none');
     });
 
+    it('should have tabIndex 0 by default if not active', () => {
+        const {container} = render(
+            <Tooltip
+                id="test-tooltip"
+                tooltipTriggerSlot={<button>Target</button>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelector('.cmds-tooltip__trigger').getAttribute('tabIndex')).toEqual('0');
+        expect(container.querySelector('.cmds-tooltip__trigger').getAttribute('tabIndex')).not.toEqual(null);
+    });
+
+    it('should not have tabIndex when isTriggerFocusableElement is true', () => {
+        const {container} = render(
+            <Tooltip
+                id="test-tooltip"
+                tooltipTriggerSlot={<button>Target</button>}
+                tooltipSlot={<span>Tooltip text</span>}
+                isTriggerFocusableElement={true}
+            />
+        );
+
+        expect(container.querySelector('.cmds-tooltip__trigger').getAttribute('tabIndex')).toEqual(null);
+        expect(container.querySelector('.cmds-tooltip__trigger').getAttribute('tabIndex')).not.toEqual('0');
+    });
+
     it('should output correct position (top left)', () => {
         const {container} = render(
             <Tooltip
