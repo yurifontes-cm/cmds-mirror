@@ -1,5 +1,5 @@
 # CMDS - Component library
-Last updated: 12 Dec 2019
+Last updated: 30 Mar 2021
 
 ## Prerequisite
  * Install [node/npm](https://nodejs.org/en/)
@@ -21,7 +21,19 @@ Symlinks the packages so that you don’t have to yarn install for every single 
 Read [Working in CMDS](https://git.campmon.com/CMDS/cmds/blob/master/workingincmds.md)
 
 ## Getting your workspace ready
-Read [Getting your workspace ready in Preview App](https://git.campmon.com/CMDS/cmds/blob/master/gettingworkspaceready.md)
+
+To get started we'll use the `Button` component as our testing ground.
+First go to the package:
+```
+cd /packages/button
+```
+
+Fire up the preview app
+```
+yarn start
+```
+
+For more details on working with the interactive preview app read: [Getting your workspace ready in Preview App](https://git.campmon.com/CMDS/cmds/blob/master/gettingworkspaceready.md)
 
 #### Running tests as you change code
 Jest will run tests against only code that you change.
