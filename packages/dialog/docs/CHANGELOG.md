@@ -1,3 +1,6 @@
+#### 3.3.0 (30 Mar 2021)
+* Add: `maxHeight` to Dialog to give users the ability to override the `maxHeight` provided by our dialog configurations. This will only have a meaningful effect on the `isFullScreenHeight`.
+
 #### 3.2.0 (29 Mar 2021)
 * Change: border-radius from `4px` to `8px`.
 

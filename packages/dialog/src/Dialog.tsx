@@ -28,6 +28,7 @@ interface DialogProps {
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
     isScrollable?: boolean;
+    maxHeight?: string;
     onClose: () => void;
     onOpen: () => void;
     width?: string;
@@ -103,6 +104,10 @@ class Dialog extends PureComponent<DialogProps> {
          */
         isScrollable: PropTypes.bool,
         /**
+         * Allows the max-height of the Dialog to be overridden.
+         */
+        maxHeight: PropTypes.string,
+        /**
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
         onClose: PropTypes.func.isRequired,
@@ -132,7 +137,6 @@ class Dialog extends PureComponent<DialogProps> {
 
     componentDidMount() {
         const {
-            isDismissibleOutside,
             isHtmlBodyScrollable,
             onOpen,
         } = this.props;
@@ -197,6 +201,7 @@ class Dialog extends PureComponent<DialogProps> {
             isDismissibleOutside,
             isFullScreenHeight,
             isScrollable,
+            maxHeight,
             onClose,
             onOpen,
             width,
@@ -256,7 +261,7 @@ class Dialog extends PureComponent<DialogProps> {
                                 callback={isDismissibleOutside ? onClose : () => {
                                 }}
                             >
-                                <div className="cmds-dialog__inner">
+                                <div className="cmds-dialog__inner" style={{maxHeight}}>
                                     {headingSlot && (
                                         <header className="cmds-dialog__header">
                                             {headingSlot}

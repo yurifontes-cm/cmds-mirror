@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import {act} from 'react-dom/test-utils';
-import { Dialog } from './index';
+import {Dialog} from './index';
 
 describe('Dialog', () => {
     it('should have a correct qa hook based on id', () => {
@@ -33,6 +33,24 @@ describe('Dialog', () => {
         );
 
         expect(container.querySelector('.cmds-dialog--appearance-takeover')).toBeTruthy();
+
+    });
+
+    it('should apply maxHeight to the dialog', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    maxHeight="50vh"
+                    id="test"
+                    hasDividers={true}
+                    isFullScreenHeight={true}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog__inner')).toHaveStyle(`max-height: 50vh`);
 
     });
 
