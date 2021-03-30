@@ -39,8 +39,46 @@ const DatesAndTimes = () => {
                     <code>&amp;ndash;</code> &mdash; see <a href="/#/writing/punctuation">punctuation</a> for proper
                     formatting with En dashes.
                 </p>
-            </div>
-            <div className="cmds-docs-typography">
+                <HeadingWithLink component={<h2>Date formats</h2>} id="date-formats" />
+                <div className="cmds-docs-table">
+                    <Table>
+                        <thead>
+                            <Tr>
+                                <Th>Long</Th>
+                                <Th>Mid</Th>
+                                <Th>Short</Th>
+                            </Tr>
+                        </thead>
+                        <tbody>
+                            <Tr>
+                                <Td>
+                                    <p>In current year:</p>
+                                    <ul>
+                                        <li>Monday, 1 January</li>
+                                        <li>1 January</li>
+                                    </ul>
+                                    <p>Over a year ago:</p>
+                                    <ul>
+                                        <li>Monday, 1 January 2020</li>
+                                        <li>1 January 2020</li>
+                                    </ul>
+                                </Td>
+                                <Td>
+                                    <ul>
+                                        <li>Mon, 1 Jan 2021</li>
+                                        <li>1 Jan 2021</li>
+                                    </ul>
+                                </Td>
+                                <Td>
+                                    <ul>
+                                        <li>Mon, 1 Jan</li>
+                                        <li>1 Jan</li>
+                                    </ul>
+                                </Td>
+                            </Tr>
+                        </tbody>
+                    </Table>
+                </div>
                 <HeadingWithLink component={<h2>Relative dates</h2>} id="relative-dates" />
                 <p>
                     You can also use relative, approximate times, with this table as a guide:
@@ -120,7 +158,7 @@ const DatesAndTimes = () => {
                             </Tr>
                             <Tr>
                                 <Td>Everything else beyond</Td>
-                                <Td>Regular date format (long/mid/short)</Td>
+                                <Td>Regular date format (see long/mid/short table above)</Td>
                                 <Td>
                                     <ul>
                                         <li>Monday, 23 September 2018</li>

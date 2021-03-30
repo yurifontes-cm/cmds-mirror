@@ -250,6 +250,10 @@
     margin-top: 0;
 }
 
+.cmds-docs-table p:first-child {
+    margin-top: 0;
+}
+
 @keyframes cmds-docs-slightfade {
     0% {
         opacity: 0;

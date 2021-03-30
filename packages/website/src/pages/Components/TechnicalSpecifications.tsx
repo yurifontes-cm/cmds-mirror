@@ -234,7 +234,7 @@ ${dependencyString}`;
                 )}
 
                 {Boolean(changelog) && (
-                    <div className="cmds-docs-changelog">
+                    <div className="cmds-docs-changelog cmds-docs-styled-links">
                         <Spacing bottom="small" top="large">
                             <HeadingWithLink
                                 id="changelog"
