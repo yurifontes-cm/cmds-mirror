@@ -274,12 +274,9 @@ const ChoiceExamples = () => {
                                 }}>
                                 <Spacing between="small">
                                     <CopyIcon size="base" />
-                                    <h2 className="cmds-typography-subtitle">
-                                        Reuse a past email
-                                    </h2>
+                                    <h2 className="cmds-typography-subtitle">Reuse a past email</h2>
                                     <p className="cmds-font-size--small">
-                                        Perfect for saving time if this email is similar to a
-                                        previous one.
+                                        Perfect for saving time if this email is similar to a previous one.
                                     </p>
                                 </Spacing>
                             </div>
@@ -309,8 +306,7 @@ const ChoiceExamples = () => {
                                     <CopyIcon size="base" />
                                     <h2 className="cmds-typography-subtitle">Use a template</h2>
                                     <p className="cmds-font-size--small">
-                                        Browse your saved templates or get started with one of
-                                        our themes.
+                                        Browse your saved templates or get started with one of our themes.
                                     </p>
                                 </Spacing>
                             </div>
@@ -338,9 +334,7 @@ const ChoiceExamples = () => {
                                 }}>
                                 <Spacing between="small">
                                     <CopyIcon size="base" />
-                                    <h2 className="cmds-typography-subtitle">
-                                        Plain text email
-                                    </h2>
+                                    <h2 className="cmds-typography-subtitle">Plain text email</h2>
                                     <p className="cmds-font-size--small">
                                         Keep things simple and personal with a text-only email.
                                     </p>
@@ -382,7 +376,11 @@ const ChoiceExamples = () => {
                         name="campaign-monitor"
                         label={
                             <div>
-                                <p>{exampleState.appearance === 'panel' ? `We’re not scary, we promise` : `HTML/CSS Crew`}</p>
+                                <p>
+                                    {exampleState.appearance === 'panel'
+                                        ? `We’re not scary, we promise`
+                                        : `HTML/CSS Crew`}
+                                </p>
                                 {isChecked('2') && exampleState.hasBanner ? (
                                     <div role="alert">
                                         <Spacing vertical="tiny">
@@ -427,7 +425,9 @@ const ChoiceExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={parentStyles}>
-                                {exampleState.appearance === 'list' ? showListAppearanceExample() : showNonListAppearanceExample()}
+                                {exampleState.appearance === 'list'
+                                    ? showListAppearanceExample()
+                                    : showNonListAppearanceExample()}
                             </div>
                         }
                     />
@@ -454,13 +454,32 @@ import {Spacing} from '@cmds/spacing';
 import {CopyIcon} from '@cmds/icon';
 
 const Example = () => {
+    ${
+        exampleState.type === 'checkbox'
+            ? `
+    const [checkedItems, setCheckedItems] = useState([]);
+    
+    const onToggleCheckbox = (id: string) => {
+
+        const newCheckedItems = checkedItems.includes(id) ? 
+            checkedItems.concat(id) : checkedItems.filter((checkedItem) => checkedItem !== id);
+
+        setCheckedItems(newCheckedItems);
+    }`
+            : `
+    const [checkedRadio, setCheckedRadio] = useState('');`
+    }
+
     return (
         <div>
             <Choice
+                checked={${
+                    exampleState.type === 'checkbox' ? `checkedItems.includes('my-id')` : `checkedRadio === 'my-id'`
+                }}
                 name="choice-examples"
                 id="example-choice"
                 onChange={(event) => {
-                    console.log('checked: ', event.currentTarget.checked);
+                    ${exampleState.type === 'checkbox' ? `onToggleCheckbox('my-id');` : `setCheckedRadio('my-id');`}  
                 }}
                 label=${
                     exampleState.appearance === 'base-panel'
@@ -479,8 +498,10 @@ const Example = () => {
                 }
                 type="${exampleState.type}"
                 appearance="${exampleState.appearance}" ${
-                    exampleState.appearance === 'panel' ? `
-                heading="UI Services"` : ``
+                    exampleState.appearance === 'panel'
+                        ? `
+                heading="UI Services"`
+                        : ``
                 }
             />
         </div>
