@@ -17,48 +17,135 @@ This app exists so that you can document and verify different permutations of a 
 To create previews we go into 
 ```/packages/button/previews/PreviewExamples.tsx```
 
-We might make a preview for a loading secondary button
+First we want to import our code directly into the preview file
 
 ```tsx
-export const isLoadingSecondary = () => (
-    <Button id="secondaryLoading" appearance="secondary" isLoading={true}>
-        Hello Button
-    </Button>
-);
+import React, {useRef, useState, useEffect} from 'react';
+import {Button} from '../src/Button';
 ```
-We'd then add it to the examples array.
+
+1. Lets setup our controls - we have options of checkboxes, select boxes and radio buttons.
+
+```tsx
+const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        // union is a radio group
+        type: 'union',
+        values: [
+            {
+                name: 'Primary (default)',
+                id: 'primary',
+                default: true,
+                disableRule: (exampleState: any) => {
+                    return exampleState.isIconOnly === true;
+                },
+            },
+            {
+                name: 'Secondary',
+                id: 'secondary',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isIconOnly === true;
+                },
+            },
+        ],
+    },
+    {
+        name: 'Size',
+        id: 'size',
+        // union is a radio group
+        type: 'union',
+        values: [
+            {
+                name: 'Small',
+                id: 'small',
+            },
+            {
+                name: 'Large (default)',
+                id: 'large',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        // options is a set of checkboxes
+        type: 'options',
+        values: [
+            {
+                name: 'Disabled',
+                id: 'disabled',
+                // we can choose to disable this rule under certain conditions
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.isIconOnly === true
+                    );
+                },
+            },
+        ],
+    },
+];
+```
+
+2. We also want a default state to be reflected in the controls.
+
+```tsx
+    const defaultState = {
+            appearance: 'primary',
+            size: 'large',
+    };
+```
+
+3. Lets set up where the controls will inject state into the example.
+
+```tsx
+
+const interactiveExample = ({controlState}) => {
+
+    return (<Button {...{
+                appearance: controlState.appearance,
+                size: controlState.size,
+                disabled: controlState.disabled,
+                isLoading: controlState.isLoading,
+                isIconOnly: controlState.isIconOnly,
+            }}
+        id="wat">
+            Create a new campaign
+        </Button>);
+}
+```
+
+4. Then we can put it all together as an example:
 
 ```tsx
 const examples = [
- {
-        name: 'Loading secondary', // name in the menu
-        category: 'Loading', // menu category
-        component: isLoadingSecondary // component
-  },
+    {
+        name: 'Interactive',
+        category: 'Interactive',
+        component: interactiveExample,
+        controlSetup: {
+            // refers to 1.
+            controls, 
+            // refers to 2.
+            defaultState
+        },
+        description: <p>You can add a description here for the component</p>,
+        codeSample: ({controlState}) => `You can add code here such as <Button id="wat" appearance={`${controlState.appearance`}}>Create new campaign</Button>`,
+
+    }
 ];
+
+export {examples};
 ```
-Now our preview might need access to some CSS that we don't necessarily want to publish with the component, so editing `Preview.css` will allow us to do anything we need for our visual setup. Such as some other component CSS files:
+
+5. Now our preview might need access to some CSS that we don't necessarily want to publish with the component, so editing `Preview.css` will allow us to do anything we need for our visual setup. Such as some other component CSS files:
 ```scss
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
 ```
+Preview.css allows you to override any CSS provided by the preview app, in case you need to change the z-index of the sidebar for example.
 
-### Reusing our preview setup in our testing spec file
-Remember how we exported `isLoadingSecondary` in our preview file? We can now import that into our `Button.spec.js` file.
-
-```tsx
-import {isLoadingSecondary} from '../preview/PreviewExamples';
-```
-and then use it in our assertions
-```tsx
-describe('Button component', () => {
-    it('should render Spinner and be disabled if `isLoading`', () => {
-        const wrapper = mount(<isLoadingSecondary />);
-
-        expect(wrapper.find('.cmds-spinner').length).toEqual(1);
-        expect(wrapper.find('.is-disabled').length).toEqual(1);
-        expect(wrapper.find('button[disabled]').length).toEqual(1);
-    });
-});
-```
+### Wrapping up
+Nice work! you should have a working interactive example by now. Any questions, ask in the #ui-cm channel.
