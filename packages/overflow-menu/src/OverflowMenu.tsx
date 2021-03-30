@@ -554,10 +554,11 @@ class OverflowMenu extends PureComponent<Props, State> {
                                 }}>
                                 <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
                                     {React.Children.toArray(children).map((overflowItem: any, index: number) => {
-                                        return React.cloneElement(overflowItem, {
+                                        return (
+                                            <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">{React.cloneElement(overflowItem, {
                                             onClose: this.closeMenu,
                                             parentId: prependId(id),
-                                        });
+                                        })}</li>);
                                     })}
                                 </ul>
                             </div>

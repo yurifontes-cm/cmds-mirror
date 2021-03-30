@@ -1,6 +1,7 @@
 import React, {Component, useState} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '../src';
 import {CloseIcon, DownloadIcon, StarIcon, SearchIcon} from '@cmds/icon';
+import {Tooltip, TooltipPopover} from '@cmds/tooltip';
 
 type State = {
     isActive: boolean;
@@ -34,6 +35,26 @@ class StateContainer extends React.PureComponent<Props, State> {
     }
 }
 
+const CustomOverflowMenuItem = (overflowItemProps) => {
+    const {children, ...restProps} = overflowItemProps;
+
+    return (
+        <div className="c-custom-overflowmenu-item">
+            <div className="c-custom-overflowmenu-item__tooltip">
+                <TooltipPopover
+                    type="infotip"
+                    textAlign="left"
+                    id="example-tooltip-click-outside"
+                    arrowPosition="left-middle">
+                    Click outside the tooltip to dismiss
+                </TooltipPopover>
+            </div>
+            <OverflowMenuItem {...restProps}>{children}</OverflowMenuItem>
+        </div>
+        )
+
+}
+
 export const staticExamples = [
     {
         name: 'Default',
@@ -42,7 +63,7 @@ export const staticExamples = [
                 <div style={{display: 'flex', padding: '10rem'}}>
                     <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
                         <OverflowMenu id="menu-1" position="bottom-left">
-                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                            <CustomOverflowMenuItem>Duplicate</CustomOverflowMenuItem>
                             <OverflowMenuItem>Delete</OverflowMenuItem>
                             <OverflowMenuItem>Move</OverflowMenuItem>
                             <OverflowMenuItem>Something else</OverflowMenuItem>

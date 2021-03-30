@@ -41,10 +41,6 @@ export interface OverflowMenuItemProps {
      */
     id: string;
     /**
-     * Signals if the action is a destructive action and should be highlighted.
-     */
-    isDestructiveAction?: boolean;
-    /**
      * A function that calls when the component is clicked.
      */
     onClick?: (event: React.MouseEvent<HTMLElement>) => void;
@@ -64,7 +60,6 @@ const OverflowMenuItem = ({
     id,
     isDisabled,
     isLinkNewWindow,
-    isDestructiveAction,
     iconSlot,
 }: OverflowMenuItemProps) => {
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -81,10 +76,7 @@ const OverflowMenuItem = ({
 
     const Tag = !href ? 'button' : 'a';
 
-    const classList = classNames({
-        'cmds-overflow-menu__item': true,
-        'is-destructive': isDestructiveAction,
-    });
+
 
     const classListTag = classNames({
         'cmds-overflow-menu__item-inner': true,
@@ -96,7 +88,7 @@ const OverflowMenuItem = ({
     const isValidLink = href && href !== '#' && !isDisabled;
 
     return (
-        <li className={classList} role="none">
+        <React.Fragment>
             <Tag
                 className={classListTag}
                 href={isValidLink ? href : undefined}
@@ -126,7 +118,7 @@ const OverflowMenuItem = ({
                 <span className="cmds-overflow-menu__item-text">{children}</span>
             </Tag>
             {hasDivider && <Divider />}
-        </li>
+        </React.Fragment>
     );
 };
 
