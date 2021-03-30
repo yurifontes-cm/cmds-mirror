@@ -363,6 +363,7 @@ const TooltipExamples = () => {
                                                     position: exampleState.position,
                                                     cssControlled: !exampleState.alwaysVisible,
                                                     isActive: exampleState.alwaysVisible,
+                                                    type: exampleState.type,
                                                 }}
                                             />
                                             {exampleState.trigger === 'inline' && ` to your page`}
