@@ -79,7 +79,7 @@ interface Props {
     value: string;
 }
 
-const Textarea = forwardRef<HTMLTextAreaElement, Props & HTMLTextAreaElement>(({
+const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
             description,
             errorMessage,
             height,
@@ -99,7 +99,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & HTMLTextAreaElement>(({
             qaOverride,
             value,
             ...props
-        }: Props, ref) => {
+        }: Props & React.HTMLProps<HTMLTextAreaElement>, ref) => {
 
         const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 
