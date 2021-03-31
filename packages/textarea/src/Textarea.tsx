@@ -79,7 +79,7 @@ interface Props {
     value: string;
 }
 
-const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
+const Textarea = forwardRef<HTMLTextAreaElement, Props & HTMLTextAreaElement>(({
             description,
             errorMessage,
             height,
