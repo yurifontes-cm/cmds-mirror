@@ -139,6 +139,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                                     [`qa-${qaOverride}`]: qaOverride,
                                     'is-invalid': isInvalid,
                                 })}
+                                required={required}
                                 disabled={disabled}
                                 id={id}
                             >
