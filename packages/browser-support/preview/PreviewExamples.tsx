@@ -9,9 +9,13 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Supported',
+                name: 'Supported (simulated)',
                 id: 'hasSupport',
             },
+            {
+                id: 'hasCustomTests',
+                name: 'Custom feature tests'
+            }
         ],
     },
 ];
@@ -20,16 +24,21 @@ const controlSetup = {
     controls,
     defaultState: {
         hasSupport: false,
+        hasCustomTests: false,
     },
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
-    const {hasSupport} = exampleState;
+    const {hasSupport, hasCustomTests} = exampleState;
+
+    const tests = hasCustomTests ? [CSS.supports('aspect-ratio: 1'), CSS.supports('display: grid')] : [hasSupport]
 
     return (
         <div>
-            <BrowserSupport featureTests={[hasSupport]} />
+            <BrowserSupport featureTests={tests} />
+
+            The banner won't show if your browser supports.
         </div>
     );
 }

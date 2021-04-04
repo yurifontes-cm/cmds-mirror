@@ -1,3 +1,6 @@
+#### 2.0.0 (4 Apr 2021)
+* Change: `featureTests` prop now accepts the feature test as-is, such as `CSS.Supports('aspect-ratio: 1')`.
+
 #### 1.0.0 (15 Mar 2021)
 * Initial release.
 
