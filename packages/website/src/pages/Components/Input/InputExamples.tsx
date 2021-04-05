@@ -223,8 +223,12 @@ import {CloseIcon, SearchIcon} from '@cmds/icon';
 import {Select} from '@cmds/select';
 
 const Example = () => {
+
+    const [inputValue, setInputValue] = useState('');
+
     return (
         <Input
+            value={inputValue}
             id="full-name"
             label="Full name" ${
                 !exampleState.hasLabel
@@ -265,7 +269,11 @@ const Example = () => {
                         : ''
                 }
             onChange={(event) => {
-                console.log('event:' , event.currentTarget.value);
+                const {currentTarget} = event;
+
+                const {value} = currentTarget;
+    
+                setInputValue(value);
             }}
             onBlur={(event) => {
                 // can also handle blur events and anything an input can use
