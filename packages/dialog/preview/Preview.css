@@ -12,6 +12,7 @@
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/close-button/dist/component.css';
 @import '@cmds/overflow-menu/dist/component.css';
+@import '@cmds/tooltip/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';
