@@ -346,6 +346,7 @@ const associatedWords: {[key: string]: string} = {
                     exampleState.variant === 'custom-menulist'
                         ? `
 import {components} from 'react-select';
+// a full list of custom components can be found here: https://react-select.com/components
 
 const CustomMenuList = (props) => {
     return (
@@ -363,6 +364,7 @@ const CustomMenuList = (props) => {
                     exampleState.variant === 'custom-options'
                         ? `
 import {components} from 'react-select';
+// a full list of custom components can be found here: https://react-select.com/components
 
 const CustomOption = (props) => {
     return (<components.Option className="cmds-typeahead__choice-option" {...props}>
