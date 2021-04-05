@@ -32,7 +32,7 @@ const controls = [
 
 export const BrowserSupportExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        hasNoSupport: false,
+        hasNoSupport: true,
     });
 
     useEffect(() => {
@@ -98,7 +98,7 @@ export const BrowserSupportExamples = () => {
 
     const mappedOptions = {};
 
-    const aspectRatioTest = exampleState.hasCustomTests ? !CSS.supports('aspect-ratio: 1/1') : false;
+    const aspectRatioTest = exampleState.hasCustomTests ? CSS.supports('aspect-ratio: 1') : true;
 
     return (
         <div>
@@ -114,7 +114,7 @@ export const BrowserSupportExamples = () => {
                                 enable={resizeSettings}
                                 defaultSize={resizeDefaultSize}>
                                 <div>
-                                    <BrowserSupport featureTests={[exampleState.hasNoSupport, aspectRatioTest]} />
+                                    <BrowserSupport featureTests={[!exampleState.hasNoSupport, aspectRatioTest]} />
                                 </div>
                             </Resizable>
                         }
@@ -141,7 +141,7 @@ import {BrowserSupport} from '@cmds/browser-support';
 const BrowserSupportBanner = () => {
 
     return (
-        <BrowserSupport ${exampleState.hasCustomTests ? `featureTests={[!CSS.supports('aspect-ratio: 1/1')]}` : ``} />
+        <BrowserSupport ${exampleState.hasCustomTests ? `featureTests={[CSS.supports('aspect-ratio: 1')]}` : ``} />
     );
 }
 
