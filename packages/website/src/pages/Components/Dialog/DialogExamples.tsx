@@ -218,6 +218,7 @@ const DialogExamples = () => {
                         isFullScreenHeight={true}`
                     : ''
             }
+                        width="666px"
                         onClose={() => setDialogActive(false)} // use a hook
                         headingSlot={<h1 className="cmds-font-size--large">${
                             exampleState.isContentScrollable ? 'Delete list?' : 'Export list'
@@ -345,6 +346,7 @@ const DialogExamples = () => {
                     isFullScreenHeight={true}`
                     : ''
             }
+                    width="666px"
                     onClose={() => setDialogActive(false)} // use a hook
                     headingSlot={<h1 className="cmds-font-size--large">${
                         exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'
