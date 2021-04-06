@@ -13,11 +13,11 @@ const BrowserSupport = ({featureTests = []}: BrowserSupportProps) => {
         'ResizeObserver' in window &&
         'IntersectionObserver' in window;
 
-    const hasFeatures = featureTests.some((test) => {
-        return test;
+    const hasNoSupport = featureTests.some((test) => {
+        return !test;
     });
 
-    const shouldShowBanner = !baseFeatureTests || !hasFeatures;
+    const shouldShowBanner = !baseFeatureTests || hasNoSupport;
 
     return shouldShowBanner ? (
         <div

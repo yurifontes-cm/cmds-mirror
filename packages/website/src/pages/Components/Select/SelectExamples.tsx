@@ -236,7 +236,10 @@ import {Button} from '@cmds/button';
 
 const Example = () => {
 
-    const [selectedValue, setSelectedValue] = useState('');
+    const [selectedValue, setSelectedValue] = useState(${
+                    exampleState.menu === 'pre-selected'
+                        ? `'g'`
+                        : `''`});
     
     return (
         <Select 
@@ -250,14 +253,9 @@ const Example = () => {
                         ? `
             disabled={true}`
                         : ``
-                }${
-                    exampleState.menu === 'pre-selected'
-                        ? `
-            value="g"`
-                        : `
+                }
             // selectedValue must default to '' for it to go to the placeholder
-            value={selectedValue}`
-                }${
+            value={selectedValue}${
                     exampleState.isInvalid
                         ? `
             isInvalid={true}

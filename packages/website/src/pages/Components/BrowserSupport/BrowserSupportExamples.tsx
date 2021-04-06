@@ -14,13 +14,17 @@ import {BrowserSupport} from '@cmds/browser-support';
  */
 const controls = [
     {
-        name: 'Attributes',
+        name: 'Variants',
         id: 'attributes',
         type: 'options',
         values: [
             {
-                name: 'Browser supported',
-                id: 'hasSupport',
+                name: 'Browser not supported',
+                id: 'hasNoSupport',
+            },
+            {
+                name: 'Custom feature tests',
+                id: 'hasCustomTests',
             },
         ],
     },
@@ -28,7 +32,7 @@ const controls = [
 
 export const BrowserSupportExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        hasSupport: false,
+        hasNoSupport: true,
     });
 
     useEffect(() => {
@@ -76,23 +80,25 @@ export const BrowserSupportExamples = () => {
     }, [exampleState]);
 
     const panelLayoutStyle = {
-        display: 'grid', 
-        gridTemplateColumns: '1fr 250px'
-    } 
+        display: 'grid',
+        gridTemplateColumns: '1fr 250px',
+    };
 
     const resizeSettings = {
         top: false,
         right: true,
         left: true,
         bottom: false,
-    }
+    };
 
     const resizeDefaultSize = {
         width: '100%',
         height: 'auto',
-    }
+    };
 
-    const mappedOptions = {}
+    const mappedOptions = {};
+
+    const aspectRatioTest = exampleState.hasCustomTests ? CSS.supports('aspect-ratio: 1') : true;
 
     return (
         <div>
@@ -108,7 +114,7 @@ export const BrowserSupportExamples = () => {
                                 enable={resizeSettings}
                                 defaultSize={resizeDefaultSize}>
                                 <div>
-                                    <BrowserSupport featureTests={[exampleState.hasSupport]} />
+                                    <BrowserSupport featureTests={[!exampleState.hasNoSupport, aspectRatioTest]} />
                                 </div>
                             </Resizable>
                         }
@@ -135,7 +141,7 @@ import {BrowserSupport} from '@cmds/browser-support';
 const BrowserSupportBanner = () => {
 
     return (
-        <BrowserSupport />
+        <BrowserSupport ${exampleState.hasCustomTests ? `featureTests={[CSS.supports('aspect-ratio: 1')]}` : ``} />
     );
 }
 

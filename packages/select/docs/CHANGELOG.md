@@ -1,3 +1,6 @@
+#### 12.1.3 (1 Apr 2020)
+* Fix: missing required attribute on Select box.
+
 #### 12.1.2 (18 Sep 2020)
 * Fix: selector not matching svg.
 
