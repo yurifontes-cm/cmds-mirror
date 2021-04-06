@@ -11,8 +11,8 @@ $cmds-dialog-inner-wrapper-border-radius: 8;
 $cmds-dialog-inner-wrapper-zindex-layer: $cmds-g-layer-9;
 $cmds-dialog-content-text-color: $cmds-g-color-text-primary;
 $cmds-dialog-action-between-spacing: $cmds-g-space-base;
-$cmds-dialog-close-button-top-position: 8;
-$cmds-dialog-close-button-right-position: 12;
+$cmds-dialog-close-button-top-position: 10;
+$cmds-dialog-close-button-right-position: 10;
 
 :root {
 
@@ -27,7 +27,7 @@ $cmds-dialog-close-button-right-position: 12;
 --cmds-dialog-inner-wrapper-zindex-layer: $cmds-g-layer-9;
 --cmds-dialog-content-text-color: $cmds-g-color-text-primary;
 --cmds-dialog-action-between-spacing: $cmds-g-space-base;
---cmds-dialog-close-button-top-position: 8;
---cmds-dialog-close-button-right-position: 12;
+--cmds-dialog-close-button-top-position: 10;
+--cmds-dialog-close-button-right-position: 10;
 
 }

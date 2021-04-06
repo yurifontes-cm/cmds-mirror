@@ -1,3 +1,6 @@
+#### 3.4.0 (6 Apr 2021)
+* Change: Update positioning of close button.
+
 #### 3.3.0 (30 Mar 2021)
 * Add: `maxHeight` to Dialog to give users the ability to override the `maxHeight` provided by our dialog configurations. This will only have a meaningful effect on the `isFullScreenHeight`.
 

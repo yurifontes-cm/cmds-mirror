@@ -78,13 +78,13 @@ const variables = [
     },
     {
         'id': '$cmds-dialog-close-button-top-position',
-        'value': '8',
+        'value': '10',
         category: categories.spacing,
         displayProperty: 'padding',
     },
     {
         'id': '$cmds-dialog-close-button-right-position',
-        'value': '12',
+        'value': '10',
         category: categories.spacing,
         displayProperty: 'padding',
     },

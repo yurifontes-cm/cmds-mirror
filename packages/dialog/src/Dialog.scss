@@ -56,7 +56,7 @@
     padding-bottom: rem($cmds-dialog-vertical-spacing);
 }
 
-.cmds-dialog__close {
+.cmds-dialog__close.cmds-close-button {
     right: rem($cmds-dialog-close-button-right-position);
     top: rem($cmds-dialog-close-button-top-position);
 }
