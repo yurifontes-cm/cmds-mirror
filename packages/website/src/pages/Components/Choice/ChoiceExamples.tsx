@@ -516,7 +516,7 @@ const Example = () => {
                         exampleState.type === 'checkbox' ? `checkedItems.includes('1')` : `checkedRadio === '1'`
                     }}
                     name="choice-examples"
-                    id="example-choice"
+                    id="example-choice1"
                     onChange={(event) => {
                         ${exampleState.type === 'checkbox' ? `onToggleCheckbox('1');` : `setCheckedRadio('1');`}  
                     }}
@@ -550,7 +550,7 @@ const Example = () => {
                         exampleState.type === 'checkbox' ? `checkedItems.includes('2')` : `checkedRadio === '2'`
                     }}
                     name="choice-examples"
-                    id="example-choice"
+                    id="example-choice2"
                     onChange={(event) => {
                         ${exampleState.type === 'checkbox' ? `onToggleCheckbox('2');` : `setCheckedRadio('2');`}  
                     }}
@@ -584,7 +584,7 @@ const Example = () => {
                         exampleState.type === 'checkbox' ? `checkedItems.includes('3')` : `checkedRadio === '3'`
                     }}
                     name="choice-examples"
-                    id="example-choice"
+                    id="example-choice3"
                     onChange={(event) => {
                         ${exampleState.type === 'checkbox' ? `onToggleCheckbox('3');` : `setCheckedRadio('3');`}  
                     }}
