@@ -190,6 +190,9 @@ import React, {useState} from 'react';
 import {Textarea} from '@cmds/textarea';
 
 const Example = () => {
+
+    const [textValue, setTextValue] = useState('');
+
     return (
         <Textarea
             id="favorite-cmds-component"
@@ -241,9 +244,9 @@ const Example = () => {
             description="This can give us ideas on how to improve"`
                         : ''
                 }
-            value={"${textValue}"}
+            value={textValue}
             onChange={(event) => {
-                console.log('event' , event.currentTarget.value);
+                setTextValue(event.currentTarget.value);
             }}
         />
     );
