@@ -399,7 +399,6 @@ const Example = () => {
 ${
     exampleState.isTooltipOnly
         ? `
-    const tooltipPopoverClickOutside = () => {
     const [isPopoverActive, setPopoverActive] = useState(true);
 
     const onClose = () => {
