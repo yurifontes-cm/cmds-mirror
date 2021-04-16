@@ -1,3 +1,7 @@
+#### 8.2.0 (16 Apr 2021)
+* Add: `isControlledOpen` a way to manually control the open/close of the input's edit mode.
+* Add: `onCommitChange` hook to fire when an escape key or enter key is pressed.
+
 #### 8.1.0 (8 Jul 2020)
 * Add: Css Custom properties.
 

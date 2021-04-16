@@ -20,6 +20,8 @@ type SimulatedChangeEvent = {
 }
 
 interface EditInlineProps {
+    isControlledOpen?: boolean;
+    onCommitChange?: (key: string) => void;
     label: string;
     isInvalid: boolean;
     id: string;
@@ -59,6 +61,14 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
          *  onChange event listener for the input
          */
         onChange: PropTypes.func,
+        /**
+         * Provides manual control of edit mode.
+         */
+        isControlledOpen: PropTypes.bool,
+        /**
+         * Provides a hook to the escape key and enter key being pressed.
+         */
+        onCommitChange: PropTypes.func,
         /**
          * Hook to emit the state change. Produces an object with the following type {editable: boolean, cancelled: boolean}
          */
@@ -102,12 +112,15 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
 
     keyControls = (event: React.KeyboardEvent<HTMLElement>) => {
         const {key} = event;
+        const {onCommitChange = () => {}} = this.props;
 
         switch (key) {
             case 'Enter': {
+                onCommitChange(key);
                 return this.onCommitEditable();
             }
             case 'Escape': {
+                onCommitChange(key);
                 return this.onCancelEditable();
             }
             default: {
@@ -182,15 +195,18 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
             type,
             children,
             onEditableChange,
+            isControlledOpen,
             ...props
         } = this.props;
 
         const {isActive} = this.state;
 
+        const activeState = isControlledOpen === undefined ? isActive : isControlledOpen;
+
         return (
             <div
                 className="cmds-edit-inline">
-                {isActive ? (
+                {activeState ? (
                     <ReactClickOutside callback={this.onCommitEditable} id={`click-outside-${id}`}>
                         <div className="cmds-edit-inline__inner">
                             <div className="cmds-edit-inline__pseudo-fieldset" onKeyDown={this.keyControls}>
