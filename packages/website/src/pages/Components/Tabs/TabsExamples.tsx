@@ -172,11 +172,18 @@ import React, {useState} from 'react';
 import {Tabs, Tab} from '@cmds/tabs';
 
 const Example = () => {
+
+    const [selectedTab, setSelectedTab] = useState('');
+
     return (
         <Tabs
+            activeTab={selectedTab}
             id="example-tabs"
             appearance="${exampleState.appearance}"
             onSelect={(index, tabId) => {
+
+                setSelectedTab(index);
+                
                 console.log('you selected number: ', index);
                 console.log('it has an id of: ', tabId);
             }}
