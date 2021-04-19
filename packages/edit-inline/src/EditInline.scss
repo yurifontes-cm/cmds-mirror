@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 .cmds-edit-inline {
-    display: inline-block;
+    display: grid;
     width: 100%;
 }
 
@@ -10,18 +10,15 @@
     display: grid;
     grid-gap: rem(8);
     grid-template-columns: 1fr min-content;
-    margin-bottom: rem(1);
-    margin-right: rem($cmds-g-spacing-x-small);
     position: relative;
     width: 100%;
 }
 
 .cmds-edit-inline__value {
     border-bottom: 1px dotted transparent;
-    display: inline-block;
-    // margin-right: rem($cmds-edit-inline-spacing);
     min-height: rem($cmds-edit-inline-value-min-height);
     vertical-align: top;
+    max-width: 100%;
 }
 
 /*
@@ -30,9 +27,7 @@
 */
 
 .cmds-edit-inline__content {
-    display: grid;
-    grid-gap: rem(12);
-    grid-template-columns: max-content min-content;
+    display: flex;
 }
 
 .cmds-edit-inline__inner {
@@ -52,6 +47,7 @@
     display: inline-block;
     font-size: rem($cmds-edit-inline-button-font-size);
     margin-top: rem(4);
+    margin-left: rem(8);
 }
 
 .cmds-edit-inline__input-and-underline {
@@ -99,15 +95,39 @@
     }
 }
 
-.cmds-cancel-inline {
-    color: $cmds-edit-inline-cancel-inline-text-color;
-    display: inline-block;
-    font-size: rem($cmds-edit-inline-cancel-inline-font-size);
-    margin-left: rem($cmds-edit-inline-spacing);
+.cmds-edit-inline__actions {
+    color: #8e9aad;
+    font-size: 0.8125rem;
 }
 
-.cmds-cancel-inline .cmds-button--link {
-    color: $cmds-edit-inline-cancel-inline-text-color;
-    margin-left: rem($cmds-edit-inline-button-link-spacing);
+.cmds-edit-inline__save-button {
+    background-color: #fff;
+    box-shadow: inset 0 1px 0 0 #fff;
+    border: 1px solid #d2d7df;
+    border-radius: 3px;
+    color: #434d5d;
+    font-size: .8125rem;
+    font-weight: 700;
+    padding: .5rem .75rem;
+    text-shadow: none;
+    line-height: 1;
+}
+
+.cmds-edit-inline__save-button:focus {
+    background-color: #e9ebef;
+    box-shadow: none;
+}
+
+.cmds-edit-inline__cancel-action {
+    display: grid;
+    grid-gap: rem(4);
+    grid-template-columns: min-content min-content;
+}
+
+.cmds-edit-inline__cancel-button {
+    color: #8e9aad;
+    font-weight: 400;
+    padding: 0;
+    line-height: 1;
     text-decoration: underline;
 }

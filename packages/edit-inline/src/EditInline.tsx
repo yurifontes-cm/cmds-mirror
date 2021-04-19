@@ -19,10 +19,14 @@ interface EditInlineProps {
 }
 
 /**
+ * TODO: interactions docs
+ * Clicking outside executes the 'cancel' behaviour of the component.
+ */
+
+/**
  * TODOs:
  * fix styling of save or cancel buttons
  * reduce the bounce
- * configuration for no 'save or cancel' buttons
  *
  */
 
@@ -107,13 +111,6 @@ const EditInline = ({
         }
     }
 
-
-    /**
-     * How do things change between the default and live version?
-     * - all onCommit and onCancel do is change isEditable
-     * - onSave is triggered on every single change
-     */
-
     return (
         <div className="cmds-edit-inline">
             {!isEditable ? <div
@@ -121,7 +118,7 @@ const EditInline = ({
                 onClick={() => {
                         setIsEditable(true);
                     }}>
-                        <h1 aria-live="assertive" className="cmds-edit-inline__value">
+                        <h1 aria-live="assertive" className="cmds-edit-inline__value cmds-g-single-line-clamp">
                             {savedValue}
                         </h1>
                         <button
@@ -165,25 +162,29 @@ const EditInline = ({
                                     </fieldset>
                                 </div>
                                 {type === 'confirm'
-                                ? <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-                                    <button className="cmds-edit-inline__save-button" type="button" onKeyDown={onKeys} onClick={onCommit}>Save</button>
-                                    <span>or</span>
-                                    <button
-                                        className="cmds-edit-inline__cancel-button" type="button" onKeyDown={(event) => {
+                                ? <div className="cmds-edit-inline__actions cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                                    <div>
+                                        <button className="cmds-edit-inline__save-button" type="button" onKeyDown={onKeys} onClick={onCommit}>Save</button>
+                                    </div>
+                                    <div className="cmds-edit-inline__cancel-action">
+                                        <div>or {` `}</div>
+                                        <button
+                                            className="cmds-edit-inline__cancel-button" type="button" onKeyDown={(event) => {
 
-                                        const {key} = event;
+                                            const {key} = event;
 
-                                        switch (key) {
-                                            case 'Escape': {
-                                                onCancel();
-                                                break;
+                                            switch (key) {
+                                                case 'Escape': {
+                                                    onCancel();
+                                                    break;
+                                                }
+                                                default: {
+                                                    return;
+                                                }
                                             }
-                                            default: {
-                                                return;
-                                            }
-                                        }
 
-                                    }} onClick={onCancel}>cancel</button>
+                                        }} onClick={onCancel}>cancel</button>
+                                    </div>
                                 </div> : null }
                         </div>
                     </div>

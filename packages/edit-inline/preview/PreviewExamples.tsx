@@ -10,6 +10,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const [inputState, setInputState] = useState('My first campaign');
 
     return (
+        <div style={{}}>
         <EditInline
             buttonText="Rename"
             id="default"
@@ -21,6 +22,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             value={inputState}
             isInvalid={exampleState.isInvalid}
         />
+        </div>
     )
 }
 
