@@ -25,7 +25,7 @@ interface EditInlineProps {
 
 /**
  * TODOs:
- * fix styling of save or cancel buttons
+ * save/cancel need all the focus/hover hullabaloo
  * reduce the bounce
  *
  */
@@ -140,7 +140,7 @@ const EditInline = ({
                             <div
                                 className="cmds-edit-inline__editable-field">
                                 <div className="cmds-edit-inline__input-and-underline">
-                                    <fieldset>
+                                    <fieldset className="cmds-edit-inline__fieldset">
                                         <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{ariaLabel}</legend>
 
                                         <input
