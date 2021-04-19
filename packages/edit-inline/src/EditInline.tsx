@@ -1,6 +1,8 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import classNames from 'classnames';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {usePrevious} from '@cm-utils/use-previous';
+import FocusLock from 'react-focus-lock';
 
 import './EditInline.scss';
 
@@ -9,6 +11,7 @@ interface EditInlineProps {
     buttonText?: string;
     onSave: (value: string) => void;
     id: string;
+    isFocusLockDisabled?: boolean;
     isInvalid?: boolean;
     value: string;
 }
@@ -17,12 +20,15 @@ const EditInline = ({
     ariaLabel,
     buttonText = 'Rename',
     isInvalid,
+    isFocusLockDisabled,
     id,
     onSave = () => {},
     value,
 }: EditInlineProps) => {
 
     const [savedValue, setSavedValue] = useState('');
+
+    const editButtonRef = useRef(null);
 
     const [temporarySavedValue, setTemporarySavedValue] = useState('');
 
@@ -34,6 +40,8 @@ const EditInline = ({
 
     const [isEditable, setIsEditable] = useState(false);
 
+    const previousEditable = usePrevious(isEditable);
+
     const onCommit = () => {
         // when you hit the save button, set the saved value, and leave isEditable
         setSavedValue(temporarySavedValue);
@@ -44,6 +52,26 @@ const EditInline = ({
     const onCancel = () => {
         setTemporarySavedValue(savedValue);
         setIsEditable(false);
+    }
+
+
+
+    const onKeys = (event: React.KeyboardEvent) => {
+        const {key} = event;
+
+        switch(key) {
+            case 'Enter': {
+                onCommit();
+                break;
+            }
+            case 'Escape': {
+                onCancel();
+                break;
+            }
+            default: {
+                break;
+            }
+        }
     }
 
     return (
@@ -62,6 +90,7 @@ const EditInline = ({
                                 'cmds-edit-inline__edit-button': true,
                                 [`qa-edit-inline-button-${id}`]: true,
                             })}
+                            ref={editButtonRef}
                             onClick={() => {}}
                             type="button">
                             {buttonText}
@@ -69,6 +98,7 @@ const EditInline = ({
                     </div>
                     : <ReactClickOutside
                         callback={onCancel} id={`click-outside-${id}`}>
+                        <FocusLock disabled={isFocusLockDisabled} autoFocus={true}>
                         <div className="cmds-edit-inline__inner">
                             <div
                                 className="cmds-edit-inline__pseudo-fieldset" style={{display: 'grid', gridGap: '8px', gridTemplateColumns: '1fr min-content'}}>
@@ -77,23 +107,7 @@ const EditInline = ({
                                         <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{ariaLabel}</legend>
 
                                         <input
-                                            onKeyDown={(event) => {
-                                                const {key} = event;
-
-                                                switch(key) {
-                                                    case 'Enter': {
-                                                        onCommit();
-                                                        break;
-                                                    }
-                                                    case 'Escape': {
-                                                        onCancel();
-                                                        break;
-                                                    }
-                                                    default: {
-                                                        break;
-                                                    }
-                                                }
-                                            }}
+                                            onKeyDown={onKeys}
                                             autoComplete="off"
                                             autoCorrect="off"
                                             autoFocus={true}
@@ -113,12 +127,32 @@ const EditInline = ({
                                     </fieldset>
                                 </div>
                                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-                                    <button className="cmds-edit-inline__save-button" type="button" onClick={onCommit}>Save</button>
+                                    <button className="cmds-edit-inline__save-button" type="button" onKeyDown={onKeys} onClick={onCommit}>Save</button>
                                     <span>or</span>
-                                    <button className="cmds-edit-inline__cancel-button" type="button" onClick={onCancel}>cancel</button>
+                                    <button
+                                        className="cmds-edit-inline__cancel-button" type="button" onKeyDown={(event) => {
+
+                                        const {key} = event;
+
+                                        switch (key) {
+                                            case 'Enter': {
+                                                onCancel();
+                                                break;
+                                            }
+                                            case 'Escape': {
+                                                onCancel();
+                                                break;
+                                            }
+                                            default: {
+                                                return;
+                                            }
+                                        }
+
+                                    }} onClick={onCancel}>cancel</button>
                                 </div>
                         </div>
                     </div>
+                    </FocusLock>
                 </ReactClickOutside>}
         </div>
     )

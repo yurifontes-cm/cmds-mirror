@@ -9,13 +9,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <EditInline
-            editButtonText="Rename"
+            buttonText="Rename"
             id="default"
-            label="Name your campaign"
-            onChange={(event) => {
-                const {currentTarget} = event;
-
-                setInputState(currentTarget.value);
+            ariaLabel="Name your campaign"
+            onSave={(text: string) => {
+                setInputState(text);
             }}
             value={inputState}
             isInvalid={exampleState.isInvalid}
