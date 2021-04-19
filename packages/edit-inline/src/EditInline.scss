@@ -38,6 +38,7 @@
     cursor: pointer;
 }
 
+.cmds-edit-inline__content:focus-within .cmds-edit-inline__value,
 .cmds-edit-inline__content:hover .cmds-edit-inline__value {
     border-bottom: 1px dotted $cmds-edit-inline-border-color;
 }
@@ -48,6 +49,16 @@
     font-size: rem($cmds-edit-inline-button-font-size);
     margin-top: rem(4);
     margin-left: rem(8);
+    transition: color 0.2s linear;
+}
+
+.cmds-edit-inline__button:hover {
+    color: #717a8a;
+}
+.cmds-edit-inline__button:focus {
+    color: #717a8a;
+    outline: 0;
+
 }
 
 .cmds-edit-inline__input-and-underline {
@@ -121,6 +132,7 @@
 .cmds-edit-inline__save-button:focus {
     background-color: #e9ebef;
     box-shadow: none;
+    outline: 0;
 }
 
 .cmds-edit-inline__cancel-action {
@@ -135,4 +147,13 @@
     padding: 0;
     line-height: 1;
     text-decoration: underline;
+}
+
+.cmds-edit-inline__cancel-button:hover {
+    text-decoration: none;
+}
+
+.cmds-edit-inline__cancel-button:focus {
+    outline: 0;
+    text-decoration: none;
 }
