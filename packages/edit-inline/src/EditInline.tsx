@@ -6,7 +6,8 @@ import './EditInline.scss';
 
 interface EditInlineProps {
     ariaLabel: string;
-    buttonText: string;
+    buttonText?: string;
+    onSave: (value: string) => void;
     id: string;
     isInvalid?: boolean;
     value: string;
@@ -17,6 +18,7 @@ const EditInline = ({
     buttonText = 'Rename',
     isInvalid,
     id,
+    onSave = () => {},
     value,
 }: EditInlineProps) => {
 
@@ -25,6 +27,7 @@ const EditInline = ({
     const [temporarySavedValue, setTemporarySavedValue] = useState('');
 
     useEffect(() => {
+        // when we get a new value from outside, set them in here.
         setSavedValue(value);
         setTemporarySavedValue(value);
     }, [value]);
@@ -32,8 +35,10 @@ const EditInline = ({
     const [isEditable, setIsEditable] = useState(false);
 
     const onCommit = () => {
+        // when you hit the save button, set the saved value, and leave isEditable
         setSavedValue(temporarySavedValue);
         setIsEditable(false);
+        onSave(temporarySavedValue);
     }
 
     const onCancel = () => {
@@ -44,7 +49,7 @@ const EditInline = ({
     return (
         <div className="cmds-edit-inline">
             {!isEditable ? <div
-                className="cmds-edit-inline__content"
+                className="cmds-edit-inline__content" style={{display: 'grid', gridGap: '8px', gridTemplateColumns: 'max-content min-content'}}
                 onClick={() => {
                         setIsEditable(true);
                     }}>
@@ -66,34 +71,51 @@ const EditInline = ({
                         callback={onCancel} id={`click-outside-${id}`}>
                         <div className="cmds-edit-inline__inner">
                             <div
-                                className="cmds-edit-inline__pseudo-fieldset" onKeyDown={() => {
-                                // todo: add escape and enter later
-                            }}>
-                                <fieldset>
-                                    <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{ariaLabel}</legend>
-
-                                    <input
-                                        autoComplete="off"
-                                        autoCorrect="off"
-                                        autoFocus={true}
-                                        className={classNames({
-                                            'cmds-edit-inline__input': true,
-                                            [`qa-input-editable-${id}`]: true,
-                                            'is-invalid': isInvalid,
-                                        })}
-                                        id={id}
-                                        onChange={(event) => {
-                                            setTemporarySavedValue(event.currentTarget.value);
-                                        }}
-                                        type="text"
-                                        value={temporarySavedValue}
-                                    />
-                                    <span aria-hidden="true" className="cmds-edit-inline__underline" />
-                                </fieldset>
+                                className="cmds-edit-inline__pseudo-fieldset" style={{display: 'grid', gridGap: '8px', gridTemplateColumns: '1fr min-content'}}>
                                 <div>
-                                    <button type="button" onClick={onCommit}>Save</button>
+                                    <fieldset>
+                                        <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{ariaLabel}</legend>
+
+                                        <input
+                                            onKeyDown={(event) => {
+                                                const {key} = event;
+
+                                                switch(key) {
+                                                    case 'Enter': {
+                                                        onCommit();
+                                                        break;
+                                                    }
+                                                    case 'Escape': {
+                                                        onCancel();
+                                                        break;
+                                                    }
+                                                    default: {
+                                                        break;
+                                                    }
+                                                }
+                                            }}
+                                            autoComplete="off"
+                                            autoCorrect="off"
+                                            autoFocus={true}
+                                            className={classNames({
+                                                'cmds-edit-inline__input': true,
+                                                [`qa-input-editable-${id}`]: true,
+                                                'is-invalid': isInvalid,
+                                            })}
+                                            id={id}
+                                            onChange={(event) => {
+                                                setTemporarySavedValue(event.currentTarget.value);
+                                            }}
+                                            type="text"
+                                            value={temporarySavedValue}
+                                        />
+                                        <span aria-hidden="true" className="cmds-edit-inline__underline" />
+                                    </fieldset>
+                                </div>
+                                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                                    <button className="cmds-edit-inline__save-button" type="button" onClick={onCommit}>Save</button>
                                     <span>or</span>
-                                    <button type="button" onClick={onCancel}>cancel</button>
+                                    <button className="cmds-edit-inline__cancel-button" type="button" onClick={onCancel}>cancel</button>
                                 </div>
                         </div>
                     </div>
