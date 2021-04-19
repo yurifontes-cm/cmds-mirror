@@ -21,11 +21,6 @@
     max-width: 100%;
 }
 
-/*
- 1. Added to correct the alignment of 'rename'.
- Baseline alignment is still not perfect since they are different font sizes
-*/
-
 .cmds-edit-inline__content {
     display: flex;
 }
@@ -55,13 +50,14 @@
 .cmds-edit-inline__button:hover {
     color: #717a8a;
 }
+
 .cmds-edit-inline__button:focus {
     color: #717a8a;
     outline: 0;
-
 }
 
 .cmds-edit-inline__input-and-underline {
+    min-height: rem(31);
     position: relative;
 }
 
