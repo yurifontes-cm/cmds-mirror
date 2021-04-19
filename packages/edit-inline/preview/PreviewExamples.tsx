@@ -5,7 +5,7 @@ import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
-    const {isBasic} = exampleState;
+    const {type} = exampleState;
 
     const [inputState, setInputState] = useState('My first campaign');
 
@@ -17,7 +17,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             onSave={(text: string) => {
                 setInputState(text);
             }}
-            type={isBasic ? 'basic' : 'confirm'}
+            type={type}
             value={inputState}
             isInvalid={exampleState.isInvalid}
         />
@@ -25,6 +25,21 @@ const InteractiveExample = ({controlState: exampleState}) => {
 }
 
 const controls = [
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                id: 'basic',
+                name:' Basic',
+            },
+            {
+                id: 'confirm',
+                name: 'Confirm',
+            }
+        ]
+    },
     {
         name: 'Variants',
         id: 'variants',
@@ -34,10 +49,6 @@ const controls = [
                 name: 'Invalid state',
                 id: 'isInvalid',
             },
-            {
-                name: 'Basic type',
-                id: 'isBasic',
-            }
         ],
     },
 ];
@@ -46,7 +57,7 @@ const controlSetup = {
     controls,
     defaultState: {
         isInvalid: false,
-        isBasic: false,
+        type: 'confirm',
     },
 }
 
