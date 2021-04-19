@@ -10,11 +10,21 @@ interface EditInlineProps {
     ariaLabel: string;
     buttonText?: string;
     onSave: (value: string) => void;
+    onTempChange?: (value: string) => void;
     id: string;
     isFocusLockDisabled?: boolean;
     isInvalid?: boolean;
+    type?: 'confirm' | 'basic';
     value: string;
 }
+
+/**
+ * TODOs:
+ * fix styling of save or cancel buttons
+ * reduce the bounce
+ * configuration for no 'save or cancel' buttons
+ *
+ */
 
 const EditInline = ({
     ariaLabel,
@@ -23,6 +33,8 @@ const EditInline = ({
     isFocusLockDisabled,
     id,
     onSave = () => {},
+    onTempChange = () => {},
+    type = 'confirm',
     value,
 }: EditInlineProps) => {
 
@@ -31,6 +43,11 @@ const EditInline = ({
     const editButtonRef = useRef(null);
 
     const [temporarySavedValue, setTemporarySavedValue] = useState('');
+
+    useEffect(() => {
+        // added for validation purposes.
+        onTempChange(temporarySavedValue);
+    }, [temporarySavedValue, onTempChange]);
 
     useEffect(() => {
         // when we get a new value from outside, set them in here.
@@ -42,19 +59,35 @@ const EditInline = ({
 
     const previousEditable = usePrevious(isEditable);
 
-    const onCommit = () => {
+    const onBasicCommit = () => {
+        setIsEditable(false);
+    }
+
+    const onBasicCancel = () => {
+        setIsEditable(false);
+    }
+
+    const onConfirmCommit = () => {
         // when you hit the save button, set the saved value, and leave isEditable
         setSavedValue(temporarySavedValue);
         setIsEditable(false);
         onSave(temporarySavedValue);
     }
 
-    const onCancel = () => {
+    const onConfirmCancel = () => {
         setTemporarySavedValue(savedValue);
         setIsEditable(false);
     }
 
+    const onCommit = type === 'confirm' ? onConfirmCommit : onBasicCommit;
 
+    const onCancel = type === 'confirm' ? onConfirmCancel : onBasicCancel;
+
+    const onValueChange = (event: React.FormEvent<HTMLInputElement>) => {
+        const changeFunc = type === 'confirm' ? setTemporarySavedValue : onSave;
+
+        changeFunc(event.currentTarget.value);
+    }
 
     const onKeys = (event: React.KeyboardEvent) => {
         const {key} = event;
@@ -73,6 +106,13 @@ const EditInline = ({
             }
         }
     }
+
+
+    /**
+     * How do things change between the default and live version?
+     * - all onCommit and onCancel do is change isEditable
+     * - onSave is triggered on every single change
+     */
 
     return (
         <div className="cmds-edit-inline">
@@ -117,16 +157,15 @@ const EditInline = ({
                                                 'is-invalid': isInvalid,
                                             })}
                                             id={id}
-                                            onChange={(event) => {
-                                                setTemporarySavedValue(event.currentTarget.value);
-                                            }}
+                                            onChange={onValueChange}
                                             type="text"
-                                            value={temporarySavedValue}
+                                            value={type === 'confirm' ? temporarySavedValue : savedValue}
                                         />
                                         <span aria-hidden="true" className="cmds-edit-inline__underline" />
                                     </fieldset>
                                 </div>
-                                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                                {type === 'confirm'
+                                ? <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                                     <button className="cmds-edit-inline__save-button" type="button" onKeyDown={onKeys} onClick={onCommit}>Save</button>
                                     <span>or</span>
                                     <button
@@ -145,7 +184,7 @@ const EditInline = ({
                                         }
 
                                     }} onClick={onCancel}>cancel</button>
-                                </div>
+                                </div> : null }
                         </div>
                     </div>
                     </FocusLock>

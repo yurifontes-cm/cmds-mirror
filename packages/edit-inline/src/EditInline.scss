@@ -19,7 +19,7 @@
 .cmds-edit-inline__value {
     border-bottom: 1px dotted transparent;
     display: inline-block;
-    margin-right: rem($cmds-edit-inline-spacing);
+    // margin-right: rem($cmds-edit-inline-spacing);
     min-height: rem($cmds-edit-inline-value-min-height);
     vertical-align: top;
 }
@@ -31,7 +31,7 @@
 
 .cmds-edit-inline__content {
     display: grid;
-    grid-gap: rem(8);
+    grid-gap: rem(12);
     grid-template-columns: max-content min-content;
 }
 
