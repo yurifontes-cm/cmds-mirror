@@ -135,10 +135,6 @@ const EditInline = ({
                                         const {key} = event;
 
                                         switch (key) {
-                                            case 'Enter': {
-                                                onCancel();
-                                                break;
-                                            }
                                             case 'Escape': {
                                                 onCancel();
                                                 break;
