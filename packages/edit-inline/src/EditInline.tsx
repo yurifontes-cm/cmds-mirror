@@ -77,7 +77,7 @@ const EditInline = ({
     return (
         <div className="cmds-edit-inline">
             {!isEditable ? <div
-                className="cmds-edit-inline__content" style={{display: 'grid', gridGap: '8px', gridTemplateColumns: 'max-content min-content'}}
+                className="cmds-edit-inline__content"
                 onClick={() => {
                         setIsEditable(true);
                     }}>
@@ -101,8 +101,8 @@ const EditInline = ({
                         <FocusLock disabled={isFocusLockDisabled} autoFocus={true}>
                         <div className="cmds-edit-inline__inner">
                             <div
-                                className="cmds-edit-inline__pseudo-fieldset" style={{display: 'grid', gridGap: '8px', gridTemplateColumns: '1fr min-content'}}>
-                                <div>
+                                className="cmds-edit-inline__editable-field">
+                                <div className="cmds-edit-inline__input-and-underline">
                                     <fieldset>
                                         <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{ariaLabel}</legend>
 

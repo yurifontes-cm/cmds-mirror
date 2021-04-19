@@ -6,8 +6,10 @@
     width: 100%;
 }
 
-.cmds-edit-inline__pseudo-fieldset {
-    display: inline-block;
+.cmds-edit-inline__editable-field {
+    display: grid;
+    grid-gap: rem(8);
+    grid-template-columns: 1fr min-content;
     margin-bottom: rem(1);
     margin-right: rem($cmds-g-spacing-x-small);
     position: relative;
@@ -28,7 +30,9 @@
 */
 
 .cmds-edit-inline__content {
-    display: flex; // [1]
+    display: grid;
+    grid-gap: rem(8);
+    grid-template-columns: max-content min-content;
 }
 
 .cmds-edit-inline__inner {
@@ -48,6 +52,10 @@
     display: inline-block;
     font-size: rem($cmds-edit-inline-button-font-size);
     margin-top: rem(4);
+}
+
+.cmds-edit-inline__input-and-underline {
+    position: relative;
 }
 
 .cmds-edit-inline__underline {
