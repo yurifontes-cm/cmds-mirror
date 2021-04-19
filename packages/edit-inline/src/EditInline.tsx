@@ -1,7 +1,6 @@
 import React, {useState, useEffect, useRef} from 'react';
 import classNames from 'classnames';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {usePrevious} from '@cm-utils/use-previous';
 import FocusLock from 'react-focus-lock';
 
 import './EditInline.scss';
@@ -14,21 +13,10 @@ interface EditInlineProps {
     id: string;
     isFocusLockDisabled?: boolean;
     isInvalid?: boolean;
+    required?: boolean;
     type?: 'confirm' | 'basic';
     value: string;
 }
-
-/**
- * TODO: interactions docs
- * Clicking outside executes the 'cancel' behaviour of the component.
- */
-
-/**
- * TODOs:
- * save/cancel need all the focus/hover hullabaloo
- * reduce the bounce
- *
- */
 
 const EditInline = ({
     ariaLabel,
@@ -38,6 +26,7 @@ const EditInline = ({
     id,
     onSave = () => {},
     onTempChange = () => {},
+    required,
     type = 'confirm',
     value,
 }: EditInlineProps) => {
@@ -60,8 +49,6 @@ const EditInline = ({
     }, [value]);
 
     const [isEditable, setIsEditable] = useState(false);
-
-    const previousEditable = usePrevious(isEditable);
 
     const onBasicCommit = () => {
         setIsEditable(false);
@@ -154,6 +141,7 @@ const EditInline = ({
                                                 'is-invalid': isInvalid,
                                             })}
                                             id={id}
+                                            required={required}
                                             onChange={onValueChange}
                                             type="text"
                                             value={type === 'confirm' ? temporarySavedValue : savedValue}
@@ -164,7 +152,7 @@ const EditInline = ({
                                 {type === 'confirm'
                                 ? <div className="cmds-edit-inline__actions cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                                     <div>
-                                        <button className="cmds-edit-inline__save-button" type="button" onKeyDown={onKeys} onClick={onCommit}>Save</button>
+                                        <button className="cmds-edit-inline__save-button qa-edit-inline-save-button" type="button" onKeyDown={onKeys} onClick={onCommit}>Save</button>
                                     </div>
                                     <div className="cmds-edit-inline__cancel-action">
                                         <div>or {` `}</div>
