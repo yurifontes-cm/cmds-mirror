@@ -87,7 +87,7 @@ const EditInline = ({
                         <button
                             aria-label={ariaLabel}
                             className={classNames({
-                                'cmds-edit-inline__edit-button': true,
+                                'cmds-edit-inline__button': true,
                                 [`qa-edit-inline-button-${id}`]: true,
                             })}
                             ref={editButtonRef}
