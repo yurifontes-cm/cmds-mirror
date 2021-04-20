@@ -1,6 +1,6 @@
 {
   "name": "@cmds/edit-inline",
-  "version": "9.0.0-3",
+  "version": "9.0.0-4",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
