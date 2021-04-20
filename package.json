@@ -73,7 +73,7 @@
     "@cmds/divider": "^3.2.0",
     "@cmds/drinks-menu": "^0.0.15",
     "@cmds/drop-menu": "^1.0.3",
-    "@cmds/edit-inline": "^9.0.0-4",
+    "@cmds/edit-inline": "^9.0.0",
     "@cmds/form-hint": "^4.0.0",
     "@cmds/icon": "^10.0.0",
     "@cmds/inline-dialog": "^1.0.0",
