@@ -64,11 +64,12 @@
 
 .cmds-edit-inline__input-and-underline {
     font-family: 'Helvetica Neue', sans-serif;
+    height: rem(27);
     position: relative;
 }
 
 .cmds-edit-inline__underline {
-    bottom: rem(4);
+    bottom: 0;
     display: block;
     height: $cmds-edit-inline-underline-weight;
     left: 0;
