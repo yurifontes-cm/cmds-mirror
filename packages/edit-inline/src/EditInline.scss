@@ -4,6 +4,7 @@
 .cmds-edit-inline {
     display: grid;
     position: relative;
+    min-height: rem(27);
     width: 100%;
 }
 
@@ -17,8 +18,9 @@
 
 .cmds-edit-inline__value {
     border-bottom: 1px dotted transparent;
-    vertical-align: top;
+    font-family: 'Helvetica Neue', sans-serif;
     max-width: 100%;
+    vertical-align: top;
 }
 
 .cmds-edit-inline__content {
@@ -61,7 +63,7 @@
 }
 
 .cmds-edit-inline__input-and-underline {
-    min-height: rem(31);
+    font-family: 'Helvetica Neue', sans-serif;
     position: relative;
 }
 
