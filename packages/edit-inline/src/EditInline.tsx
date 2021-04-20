@@ -99,7 +99,11 @@ const EditInline = ({
     }
 
     return (
-        <div className="cmds-edit-inline">
+        <div
+            className={classNames({
+            'cmds-edit-inline': true,
+            'is-invalid': isInvalid,
+        })}>
             {!isEditable ? <div
                 className="cmds-edit-inline__content"
                 onClick={() => {
@@ -127,27 +131,29 @@ const EditInline = ({
                             <div
                                 className="cmds-edit-inline__editable-field">
                                 <div className="cmds-edit-inline__input-and-underline">
-                                    <fieldset className="cmds-edit-inline__fieldset">
-                                        <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{ariaLabel}</legend>
+                                    <div className="cmds-edit-inline__underline">
+                                        <fieldset className="cmds-edit-inline__fieldset">
+                                            <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{ariaLabel}</legend>
 
-                                        <input
-                                            onKeyDown={onKeys}
-                                            autoComplete="off"
-                                            autoCorrect="off"
-                                            autoFocus={true}
-                                            className={classNames({
-                                                'cmds-edit-inline__input': true,
-                                                [`qa-input-editable-${id}`]: true,
-                                                'is-invalid': isInvalid,
-                                            })}
-                                            id={id}
-                                            required={required}
-                                            onChange={onValueChange}
-                                            type="text"
-                                            value={type === 'confirm' ? temporarySavedValue : savedValue}
-                                        />
-                                        <span aria-hidden="true" className="cmds-edit-inline__underline" />
-                                    </fieldset>
+                                            <input
+                                                onKeyDown={onKeys}
+                                                autoComplete="off"
+                                                autoCorrect="off"
+                                                autoFocus={true}
+                                                className={classNames({
+                                                    'cmds-edit-inline__input': true,
+                                                    [`qa-input-editable-${id}`]: true,
+                                                    'is-invalid': isInvalid,
+                                                })}
+                                                id={id}
+                                                required={required}
+                                                onChange={onValueChange}
+                                                type="text"
+                                                value={type === 'confirm' ? temporarySavedValue : savedValue}
+                                            />
+                                            {/* <span aria-hidden="true" className="cmds-edit-inline__underline" /> */}
+                                        </fieldset>
+                                    </div>
                                 </div>
                                 {type === 'confirm'
                                 ? <div className="cmds-edit-inline__actions cmds-g-layout-grouping cmds-g-layout-grouping--tiny">

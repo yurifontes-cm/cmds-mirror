@@ -3,8 +3,8 @@
 
 .cmds-edit-inline {
     display: grid;
-    position: relative;
     min-height: rem(27);
+    position: relative;
     width: 100%;
 }
 
@@ -48,8 +48,8 @@
     color: $cmds-edit-inline-button-text-color;
     display: inline-block;
     font-size: rem($cmds-edit-inline-button-font-size);
-    margin-top: rem(4);
     margin-left: rem(8);
+    margin-top: rem(4);
     transition: color 0.2s linear;
 }
 
@@ -68,21 +68,48 @@
     position: relative;
 }
 
-.cmds-edit-inline__underline {
+.cmds-edit-inline__underline::before {
+    border-bottom: $cmds-edit-inline-underline-weight solid $cmds-edit-inline-border-color;
     bottom: 0;
-    display: block;
-    height: $cmds-edit-inline-underline-weight;
+    content: '';
+    height: 1px;
     left: 0;
-    right: 0;
     position: absolute;
+    width: 100%;
+    z-index: 1;
+}
+
+.cmds-edit-inline__underline::after {
+    bottom: 0;
+    content: '';
+    display: block;
+    height: 1px;
+    left: 0;
+    position: absolute;
+    right: 0;
     transform: scale(0);
     transform-origin: left;
+    width: 100%;
+    z-index: 2;
+}
+
+.cmds-edit-inline__input-and-underline:focus-within .cmds-edit-inline__underline::after {
+    border-bottom: 1px solid $cmds-edit-inline-underline-background-color;
+    box-shadow: $cmds-edit-inline-underline-shadow;
+    transform: scale(1);
+    width: 100%;
+}
+
+.cmds-edit-inline.is-invalid .cmds-edit-inline__input-and-underline:focus-within .cmds-edit-inline__underline::after {
+    border-bottom: 1px solid $cmds-edit-inline-underline-invalid-background-color;
+    box-shadow: $cmds-edit-inline-underline-invalid-shadow;
+    transform: scale(1);
+    width: 100%;
 }
 
 .cmds-edit-inline__input {
     background-color: transparent;
     border: 0;
-    border-bottom: $cmds-edit-inline-underline-weight solid $cmds-edit-inline-border-color;
     box-shadow: $cmds-edit-inline-input-shadow;
     color: currentColor;
     font-size: inherit;
@@ -97,19 +124,6 @@
     &:focus {
         box-shadow: 0;
     }
-
-    &:focus + .cmds-edit-inline__underline {
-        background-color: $cmds-edit-inline-underline-background-color;
-        box-shadow: $cmds-edit-inline-underline-shadow;
-        transform: scale(1);
-    }
-
-    &.is-invalid + .cmds-edit-inline__underline,
-    &.is-invalid:focus + .cmds-edit-inline__underline {
-        background-color: $cmds-edit-inline-underline-invalid-background-color;
-        box-shadow: $cmds-edit-inline-underline-invalid-shadow;
-        transform: scale(1);
-    }
 }
 
 .cmds-edit-inline__fieldset {
@@ -123,15 +137,15 @@
 
 .cmds-edit-inline__save-button {
     background-color: $cmds-g-color-white;
-    box-shadow: inset 0 1px 0 0 $cmds-g-color-white;
     border: 1px solid $cmds-g-color-border-primary;
     border-radius: rem($cmds-g-border-radius-small);
+    box-shadow: inset 0 1px 0 0 $cmds-g-color-white;
     color: $cmds-g-color-text-primary;
     font-size: rem(13);
     font-weight: 700;
+    line-height: 1;
     padding: rem($cmds-g-space-tiny) rem(12);
     text-shadow: none;
-    line-height: 1;
 }
 
 .cmds-edit-inline__save-button:focus {
@@ -149,8 +163,8 @@
 .cmds-edit-inline__cancel-button {
     color: $cmds-g-color-text-secondary-medium;
     font-weight: 400;
-    padding: 0;
     line-height: 1;
+    padding: 0;
     text-decoration: underline;
 }
 
