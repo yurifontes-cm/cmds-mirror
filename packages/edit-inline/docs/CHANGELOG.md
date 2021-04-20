@@ -1,3 +1,11 @@
+#### 9.0.0 (19 Apr 2021)
+* Change: General overhaul of component
+* Remove: `children`, `isControlledOpen`, `onCommitChange`, `onEditableChange`, `editButtonText`, `onChange` props
+* Change: `ariaLabel` replaces `label`
+* Change: `onSave` replaces `onChange`
+* Add: `type` this enables two types of `EditInline` one with confirm save behaviour with a temporary value that triggers `onSave` when the save button has been pressed, one that triggers `onSave` on every key stroke.
+* Add: `onTempChange` to track unsaved changes on the input, added for the purpose of inline validation.
+
 #### 8.2.0 (16 Apr 2021)
 * Add: `isControlledOpen` a way to manually control the open/close of the input's edit mode.
 * Add: `onCommitChange` hook to fire when an escape key or enter key is pressed.

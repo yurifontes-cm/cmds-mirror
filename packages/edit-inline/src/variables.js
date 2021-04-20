@@ -23,8 +23,14 @@ const variables = [
 		displayProperty: 'padding',
 	},
 	{
-		'id': '$cmds-edit-inline-value-min-height',
+		'id': '$cmds-edit-inline-height',
 		'value': '27',
+		category: categories.size,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-edit-inline-input-min-height',
+		'value': '31',
 		category: categories.size,
 		displayProperty: 'padding',
 	},
@@ -41,8 +47,20 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
+		id: '$cmds-edit-inline-actions-font-size',
+		value: '13',
+		category: categories.type,
+		displayProperty: 'font-size',
+	},
+	{
 		'id': '$cmds-edit-inline-button-font-size',
 		'value': '$cmds-g-font-size-2x-small',
+		category: categories.type,
+		displayProperty: 'font-size',
+	},
+	{
+		id: '$cmds-edit-inline-actions-font-size',
+		value: '13',
 		category: categories.type,
 		displayProperty: 'font-size',
 	},

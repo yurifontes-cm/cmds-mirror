@@ -5,25 +5,43 @@ import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
+    const {type} = exampleState;
+
     const [inputState, setInputState] = useState('My first campaign');
 
     return (
+        <div style={{}}>
         <EditInline
-            editButtonText="Rename"
+            buttonText="Rename"
             id="default"
-            label="Name your campaign"
-            onChange={(event) => {
-                const {currentTarget} = event;
-
-                setInputState(currentTarget.value);
+            ariaLabel="Name your campaign"
+            onSave={(text: string) => {
+                setInputState(text);
             }}
+            type={type}
             value={inputState}
             isInvalid={exampleState.isInvalid}
         />
+        </div>
     )
 }
 
 const controls = [
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                id: 'basic',
+                name:' Basic',
+            },
+            {
+                id: 'confirm',
+                name: 'Confirm',
+            }
+        ]
+    },
     {
         name: 'Variants',
         id: 'variants',
@@ -41,6 +59,7 @@ const controlSetup = {
     controls,
     defaultState: {
         isInvalid: false,
+        type: 'confirm',
     },
 }
 

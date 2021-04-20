@@ -11,6 +11,21 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
+        name: 'Types',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Confirm',
+                id: 'confirm',
+            },
+            {
+                name: 'Basic',
+                id: 'basic',
+            },
+        ],
+    },
+    {
         name: 'Variants',
         id: 'variants',
         type: 'options',
@@ -36,6 +51,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const EditInlineExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         isInvalid: false,
+        type: 'confirm',
     });
 
     const [inputState, setInputState] = useState('My first campaign');
@@ -89,13 +105,13 @@ const EditInlineExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <EditInline
-                                editButtonText="Rename"
+                                buttonText="Rename"
                                 id="default"
-                                label="Name your campaign"
-                                onChange={(event) => {
-                                    const {currentTarget} = event;
-                                    setInputState(currentTarget.value);
+                                ariaLabel="Name your campaign"
+                                onSave={(textValue) => {
+                                    setInputState(textValue);
                                 }}
+                                type={exampleState.type}
                                 value={inputState}
                                 isInvalid={exampleState.isInvalid}
                             />
@@ -121,6 +137,9 @@ import React, {useState} from 'react';
 import {EditInline} from '@cmds/edit-inline';
 
 const Example = () => {
+
+    const [textValue, setTextValue] = useState('');
+
     return (
         <EditInline${
             exampleState.isInvalid
@@ -128,11 +147,14 @@ const Example = () => {
             isInvalid={${exampleState.isInvalid}}`
                 : ''
         } 
-            editButtonText="Rename"
+            buttonText="Rename"
             id="default"
+            type="${exampleState.type}"
             label="Name your campaign"
-            onChange={() => {console.log('value changed!')}}
-            value="${inputState}" 
+            onSave={(text) => {
+                setTextValue(text);
+            }}
+            value={textValue} 
         />
     );
 }

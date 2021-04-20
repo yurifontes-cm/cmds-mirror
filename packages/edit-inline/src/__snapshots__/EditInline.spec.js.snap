@@ -10,9 +10,12 @@ exports[`EditInline should render 1`] = `
     >
       <h1
         aria-live="assertive"
-        class="cmds-edit-inline__value"
-      />
+        class="cmds-edit-inline__value cmds-g-single-line-clamp"
+      >
+        bob
+      </h1>
       <button
+        aria-label="Name your campaign"
         class="cmds-edit-inline__button qa-edit-inline-button-default"
         type="button"
       >
