@@ -24,7 +24,7 @@ interface EditInlineProps {
 
 const EditInline = ({
     ariaLabel,
-    buttonText = 'Rename',
+    buttonText,
     isInvalid,
     isFocusLockDisabled,
     id,
@@ -118,7 +118,8 @@ const EditInline = ({
                         <h1 aria-live="assertive" className="cmds-edit-inline__value cmds-g-single-line-clamp">
                             {savedValue}
                         </h1>
-                        <button
+                        {buttonText
+                        ? <button
                             aria-label={ariaLabel}
                             className={classNames({
                                 'cmds-edit-inline__button': true,
@@ -128,7 +129,7 @@ const EditInline = ({
                             onClick={() => {}}
                             type="button">
                             {buttonText}
-                        </button>
+                        </button> : null}
                     </div>
                     : <ReactClickOutside
                         callback={onCancel} id={`click-outside-${id}`}>

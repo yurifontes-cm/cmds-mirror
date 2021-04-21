@@ -1,3 +1,6 @@
+#### 10.0.0 (21 Apr 2021)
+* Change: if `buttonText` is not supplied, the button to open the `EditInline` component won't appear. You can still click on the text to open the editable mode.
+
 #### 9.1.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
