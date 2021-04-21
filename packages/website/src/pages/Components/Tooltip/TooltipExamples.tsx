@@ -162,6 +162,13 @@ const controls = [
                     return exampleState.isTooltipOnly === true;
                 },
             },
+            {
+                name: 'Link',
+                id: 'link',
+                disableRule: (exampleState: any) => {
+                    return exampleState.isTooltipOnly === true;
+                },
+            },
         ],
     },
     {
@@ -296,6 +303,12 @@ const TooltipExamples = () => {
                 </button>
             `,
         },
+        'link': {
+            trigger: <a href="https://cssguide.campmon.com/#/">CSS Guide</a>,
+            code: `
+                <a href="https://cssguide.campmon.com/#/">CSS Guide</a>
+            `,
+        },
         'tooltipSlot': {
             contents: <div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>,
             code: `<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>`
@@ -329,6 +342,12 @@ const TooltipExamples = () => {
                 </button>
             `
         },
+        'link': {
+            trigger: <a href="https://cmds.campmon.com/#/">UI Services list</a>,
+            code: `
+                <a href="https://cmds.campmon.com/#/">UI Services list</a>
+            `,
+        },
         'tooltipSlot': {
             contents: <div>You can select to exclude this segment in the Exclude step</div>,
             code: `<div>You can select to exclude this segment in the Exclude step</div>`
@@ -358,7 +377,7 @@ const TooltipExamples = () => {
                                                 textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                                 tooltipTriggerSlot={getExampleData(exampleState.type)[exampleState.trigger].trigger}
                                                 tooltipSlot={getExampleData(exampleState.type).tooltipSlot.contents}
-                                                isTriggerFocusableElement={exampleState.trigger === 'button'}
+                                                isTriggerFocusableElement={exampleState.trigger === 'button' || exampleState.trigger === 'link'}
                                                 {...{
                                                     position: exampleState.position,
                                                     cssControlled: !exampleState.alwaysVisible,
@@ -470,7 +489,7 @@ ${
             tooltipTriggerSlot={${infotipData[exampleState.trigger].code}}
             tooltipSlot={${infotipData.tooltipSlot.code}}`
             } ${
-                exampleState.trigger === 'button'
+                exampleState.trigger === 'button' || exampleState.trigger === 'link'
                     ? `
             isTriggerFocusableElement={true}`
                     : ''
