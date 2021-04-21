@@ -48,9 +48,14 @@ interface DrinksMenuProps {
      * Unique identifier for drinks menu.
      */
     id: string;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
+
 }
 
-const DrinksMenu = ({buttonSlot, children, id, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
+const DrinksMenu = ({buttonSlot, version = 'current', children, id, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
     const drinksMenuTrigger = useRef<HTMLButtonElement>(null);
     // the primary panel is always active when open, the secondary panels will open on top of them
 
@@ -168,6 +173,7 @@ const DrinksMenu = ({buttonSlot, children, id, onDrinksMenuChange = () => {}}: D
             <div
                 className={classNames({
                     'cmds-drinks-menu': true,
+                    [`cmds-drinks-menu--version-${version}`]: true,
                     'js-drinks-menu': true,
                     [`qa-drinks-menu-${id}`]: id,
                     [`js-drinks-menu-${id}`]: id,

@@ -1,3 +1,6 @@
+#### 3.4.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 3.3.0 (9 Feb 2020)
 * Add: `theme` property to control background color and text color.
 

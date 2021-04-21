@@ -33,6 +33,7 @@ interface DialogProps {
     onOpen: () => void;
     width?: string;
     qaOverride?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Dialog extends PureComponent<DialogProps> {
@@ -123,6 +124,10 @@ class Dialog extends PureComponent<DialogProps> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
@@ -133,6 +138,7 @@ class Dialog extends PureComponent<DialogProps> {
         isScrollable: false,
         onClose: () => {},
         onOpen: () => {},
+        version: 'current',
     };
 
     componentDidMount() {
@@ -207,11 +213,13 @@ class Dialog extends PureComponent<DialogProps> {
             width,
             isFocusLockDisabled,
             qaOverride,
+            version,
             ...props
         } = this.props;
 
         const dialogClassList = classNames({
             'cmds-dialog': true,
+            [`cmds-dialog--version-${version}`]: true,
             'cmds-dialog--has-dividers': hasDividers,
             'cmds-dialog--full-screen-height': isFullScreenHeight,
             'cmds-dialog--is-overflow-disabled': !isContentScrollable,

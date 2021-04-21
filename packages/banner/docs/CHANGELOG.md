@@ -1,3 +1,6 @@
+#### 11.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 11.0.0 (19 Oct 2020)
 * Change: Remove `toggleActive` as it has now been replaced with `onClose.`
 

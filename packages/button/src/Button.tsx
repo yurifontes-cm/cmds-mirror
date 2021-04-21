@@ -61,6 +61,10 @@ export interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+     /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 /**
@@ -85,6 +89,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
     target,
     type = 'button',
     qaOverride,
+    version = 'current',
     ...props
 }: Props, ref) => {
 
@@ -93,6 +98,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
 
         const classList = classNames({
             'cmds-button': true,
+            [`cmds-button--version-${version}`]: true,
             [`cmds-button--${appearance}`]: appearance && !isIconOnly,
             [`cmds-button--${size}`]: size,
             'is-disabled': isLoading || (disabled && href),

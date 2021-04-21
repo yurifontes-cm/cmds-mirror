@@ -1,3 +1,6 @@
+#### 4.3.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 4.2.0 (8 Jul 2020)
 * Add: CSS Custom properties
 

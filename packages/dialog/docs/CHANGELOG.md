@@ -1,3 +1,6 @@
+#### 3.5.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 3.4.0 (6 Apr 2021)
 * Change: Update positioning of close button.
 

@@ -51,6 +51,10 @@ interface Props {
      * Allows the table's columns to be rigid or fluid. Useful if you want to use `overflow-x`.
      */
     isFlexible?: boolean;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Table extends PureComponent<Props> {
@@ -60,6 +64,7 @@ class Table extends PureComponent<Props> {
         hasStickyHeaderCover: true,
         density: 'comfortable',
         isFlexible: true,
+        version: 'current',
     }
 
     render() {
@@ -74,11 +79,13 @@ class Table extends PureComponent<Props> {
             isFlexible,
             isSticky,
             qaOverride,
+            version,
         } = this.props;
 
         const classList = classNames(
             {
                 'cmds-table': true,
+                [`cmds-table--version-${version}`]: true,
                 [`cmds-table--is-sticky`]: appearance === 'data-table' && isSticky,
                 [`cmds-table--has-sticky-header-cover`]: hasStickyHeaderCover && isSticky,
                 [`cmds-table--density-${density}`]: density,

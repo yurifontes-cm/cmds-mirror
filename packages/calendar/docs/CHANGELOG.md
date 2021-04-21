@@ -1,3 +1,6 @@
+#### 2.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 2.0.1 (21 Feb 2021)
 * Fix: `multi-date` calendar now properly changes its visible calendar when `startDate` month or year changes.
 

@@ -72,6 +72,10 @@ export interface TypeaheadProps extends SelectComponentsProps {
     value?: ValueType<OptionTypeBase>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
     defaultValue?: ValueType<OptionTypeBase>;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 /**
@@ -90,6 +94,7 @@ const Typeahead = ({
     prefixText = '',
     qaOverride,
     styles,
+    version = 'current',
     ...reactSelectProps
 }: TypeaheadProps) => {
     const {isCreateable} = reactSelectProps;
@@ -173,6 +178,7 @@ const Typeahead = ({
         <div
             className={classNames({
                 'cmds-typeahead': true,
+                [`cmds-typeahead--version-${version}`]: true,
                 [`qa-typeahead-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>

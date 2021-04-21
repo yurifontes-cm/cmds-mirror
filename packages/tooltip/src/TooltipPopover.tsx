@@ -74,11 +74,16 @@ interface Props {
      * Specifies the type of TooltipPopover.
      */
     type?: 'tooltip' | 'infotip';
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class TooltipPopover extends PureComponent<Props> {
     static defaultProps = {
         arrowPosition: 'top-center',
+        version: 'current',
     };
 
     convertPxToRem = (pxVal: number): string => {
@@ -95,12 +100,14 @@ class TooltipPopover extends PureComponent<Props> {
             qaOverride,
             textAlign,
             type,
+            version,
         } = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
 
         const classList = classNames({
             'cmds-tooltip-popover': true,
+            [`cmds-tooltip-popover--version-${version}`]: true,
             'cmds-tooltip-popover--nowrap': width === 'auto',
             [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
             [`cmds-tooltip-popover--text-align-${textAlign}`]: textAlign,

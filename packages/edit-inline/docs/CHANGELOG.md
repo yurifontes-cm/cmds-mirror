@@ -1,3 +1,6 @@
+#### 9.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 9.0.0 (19 Apr 2021)
 * Change: General overhaul of component
 * Remove: `children`, `isControlledOpen`, `onCommitChange`, `onEditableChange`, `editButtonText`, `onChange` props

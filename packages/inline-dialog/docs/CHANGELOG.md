@@ -1,3 +1,6 @@
+#### 1.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 1.0.0 (21 Feb 2021)
 * Change: update `forwardRef` types.
 

@@ -16,6 +16,10 @@ interface EditInlineProps {
     required?: boolean;
     type?: 'confirm' | 'basic';
     value: string;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 const EditInline = ({
@@ -29,6 +33,7 @@ const EditInline = ({
     required,
     type = 'confirm',
     value,
+    version = 'current',
 }: EditInlineProps) => {
 
     const [savedValue, setSavedValue] = useState('');
@@ -102,6 +107,7 @@ const EditInline = ({
         <div
             className={classNames({
             'cmds-edit-inline': true,
+            [`cmds-edit-inline--version-${version}`]: true,
             'is-invalid': isInvalid,
         })}>
             {!isEditable ? <div

@@ -1,3 +1,6 @@
+#### 5.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 5.0.0 (26 Oct 2020)
 * Change: Remove `value`, `valuePercentage`, `comparisonPercentage`, and `comparisonValue` as these are now deprecated.
   Use `comparisonDataA` and `comparisonDataB` arrays with `value` and `percentage` instead.
@@ -8,7 +11,7 @@
 * Add: published custom properties with CSS file.
 
 #### 4.1.0 (10 Mar 2020)
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+* Add: `qaOverride` prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 4.0.0 (28 Oct 2019)
 * Change: Remove className prop

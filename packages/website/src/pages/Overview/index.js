@@ -6,3 +6,4 @@ export {SetupFrontend} from './GetStarted/SetupFrontend';
 export {LocalProxy} from './GetStarted/LocalProxy';
 export {CreateMonolithApp} from './GetStarted/CreateMonolithApp';
 export {HooksInPractice} from './GetStarted/HooksInPractice';
+export {Versioning} from './Versioning/Versioning';

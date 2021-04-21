@@ -1,3 +1,6 @@
+#### 13.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 13.0.0 (29 Mar 2021)
 * Change: Default Table appearance to be `data-table`. Use `appearance="none"` for any tables that previously had no appearance declared.
 

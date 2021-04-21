@@ -4,7 +4,7 @@ exports[`ChartLegend should render 1`] = `
 <div>
   <ul
     aria-hidden="true"
-    class="cmds-chart-legend"
+    class="cmds-chart-legend cmds-chart-legend--version-current"
   >
     <li
       class="cmds-chart-legend__item cmds-chart-legend__item--shade-100"
@@ -39,7 +39,7 @@ exports[`ChartLegend should render stacked 1`] = `
 <div>
   <ul
     aria-hidden="true"
-    class="cmds-chart-legend cmds-chart-legend--stacked"
+    class="cmds-chart-legend cmds-chart-legend--version-current cmds-chart-legend--stacked"
   >
     <li
       class="cmds-chart-legend__item cmds-chart-legend__item--shade-100"

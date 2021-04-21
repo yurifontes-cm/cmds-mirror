@@ -3,7 +3,7 @@
 exports[`Choice panel should render with aria label 1`] = `
 <div>
   <div
-    class="cmds-choice cmds-choice--panel cmds-choice--base-panel"
+    class="cmds-choice cmds-choice--version-current cmds-choice--panel cmds-choice--base-panel"
   >
     <input
       aria-label="Reuse"
@@ -42,7 +42,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
 <div>
   <form>
     <div
-      class="cmds-choice cmds-choice--none"
+      class="cmds-choice cmds-choice--version-current cmds-choice--none"
     >
       <div
         class="cmds-choice__inner"
@@ -70,7 +70,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
       </div>
     </div>
     <div
-      class="cmds-choice cmds-choice--none"
+      class="cmds-choice cmds-choice--version-current cmds-choice--none"
     >
       <div
         class="cmds-choice__inner"
@@ -98,7 +98,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
       </div>
     </div>
     <div
-      class="cmds-choice cmds-choice--none"
+      class="cmds-choice cmds-choice--version-current cmds-choice--none"
     >
       <div
         class="cmds-choice__inner"
@@ -126,7 +126,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
       </div>
     </div>
     <div
-      class="cmds-choice cmds-choice--none"
+      class="cmds-choice cmds-choice--version-current cmds-choice--none"
     >
       <div
         class="cmds-choice__inner"
@@ -192,7 +192,7 @@ exports[`ChoiceGroup should render 1`] = `
       >
         <li>
           <div
-            class="cmds-choice cmds-choice--none"
+            class="cmds-choice cmds-choice--version-current cmds-choice--none"
           >
             <div
               class="cmds-choice__inner"
@@ -223,7 +223,7 @@ exports[`ChoiceGroup should render 1`] = `
         </li>
         <li>
           <div
-            class="cmds-choice cmds-choice--none"
+            class="cmds-choice cmds-choice--version-current cmds-choice--none"
           >
             <div
               class="cmds-choice__inner"
@@ -254,7 +254,7 @@ exports[`ChoiceGroup should render 1`] = `
         </li>
         <li>
           <div
-            class="cmds-choice cmds-choice--none"
+            class="cmds-choice cmds-choice--version-current cmds-choice--none"
           >
             <div
               class="cmds-choice__inner"
@@ -284,7 +284,7 @@ exports[`ChoiceGroup should render 1`] = `
         </li>
         <li>
           <div
-            class="cmds-choice cmds-choice--none"
+            class="cmds-choice cmds-choice--version-current cmds-choice--none"
           >
             <div
               class="cmds-choice__inner"
@@ -315,7 +315,7 @@ exports[`ChoiceGroup should render 1`] = `
         </li>
         <li>
           <div
-            class="cmds-choice cmds-choice--none"
+            class="cmds-choice cmds-choice--version-current cmds-choice--none"
           >
             <div
               class="cmds-choice__inner"
@@ -346,7 +346,7 @@ exports[`ChoiceGroup should render 1`] = `
         </li>
         <li>
           <div
-            class="cmds-choice cmds-choice--none"
+            class="cmds-choice cmds-choice--version-current cmds-choice--none"
           >
             <div
               class="cmds-choice__inner"

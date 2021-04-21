@@ -1,3 +1,6 @@
+#### 5.2.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 5.1.0 (9 Feb 2021)
 - Add: `theme` setup for Progress to customize track `color`, `background-color`, `stroke-width`, and `border-radius`.
 

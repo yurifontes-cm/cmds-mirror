@@ -76,6 +76,7 @@ import {
     LocalProxy,
     CreateMonolithApp,
     HooksInPractice,
+    Versioning,
 } from './pages/Overview';
 
 import {Color, Typography, LegacyTypography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
@@ -124,6 +125,7 @@ function Transitions() {
                     <Route exact={true} path="/overview/status" render={() => <ComponentStatus />} />
                     <Route exact={true} path="/overview/browse" render={() => <Browse />} />
                     <Route exact={true} path="/overview/adding-to-the-library" render={() => <AddingToTheLibrary />} />
+                    <Route exact={true} path="/overview/versioning" render={() => <Versioning />} />
 
                     <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
                     <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} />

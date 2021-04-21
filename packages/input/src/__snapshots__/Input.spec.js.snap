@@ -19,7 +19,7 @@ exports[`Input should render correctly 1`] = `
           class=""
         >
           <input
-            class="cmds-input qa-input-yep"
+            class="cmds-input cmds-input--version-current qa-input-yep"
             id="yep"
             maxlength="255"
             type="text"

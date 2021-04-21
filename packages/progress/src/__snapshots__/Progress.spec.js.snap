@@ -3,7 +3,7 @@
 exports[`Progress should render correctly 1`] = `
 <div>
   <div
-    class="cmds-progress cmds-progress--line cmds-progress--green"
+    class="cmds-progress cmds-progress--version-current cmds-progress--line cmds-progress--green"
   >
     <div
       aria-valuemax="100"
