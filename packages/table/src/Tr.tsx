@@ -270,7 +270,6 @@ class Tr extends PureComponent<TrProps> {
                                     {actions.map((actionItem, index) => (
                                         <OverflowMenuItem
                                             key={`${id}-menu-item-${index}`}
-                                            isDestructiveAction={actionItem.isDestructiveAction}
                                             href={actionItem.href}
                                             onClick={actionItem.onClick}
                                             id={actionItem.id}
