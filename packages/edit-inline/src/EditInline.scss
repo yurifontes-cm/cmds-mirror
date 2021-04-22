@@ -176,3 +176,24 @@
     outline: 0;
     text-decoration: none;
 }
+
+
+.cmds-edit-inline__inner {
+    position: relative !important;
+}
+.cmds-edit-inline__content {
+    align-items: center;
+}
+
+.cmds-edit-inline__input {
+    margin-top: 0 !important;
+    box-shadow: none !important;
+    padding-bottom: 6px !important;
+}
+
+.cmds-edit-inline__actions {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    // transform: translateX(100%);
+}
