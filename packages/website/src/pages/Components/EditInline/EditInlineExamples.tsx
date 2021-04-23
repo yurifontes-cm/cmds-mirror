@@ -31,6 +31,10 @@ const controls = [
         type: 'options',
         values: [
             {
+                name: 'Has button text',
+                id: 'hasButtonText',
+            },
+            {
                 name: 'Invalid state',
                 id: 'isInvalid',
             },
@@ -52,6 +56,7 @@ const EditInlineExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         isInvalid: false,
         type: 'confirm',
+        hasButtonText: true,
     });
 
     const [inputState, setInputState] = useState('My first campaign');
@@ -105,7 +110,7 @@ const EditInlineExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <EditInline
-                                buttonText="Rename"
+                                buttonText={exampleState.hasButtonText ? `Rename` : undefined}
                                 id="default"
                                 ariaLabel="Name your campaign"
                                 onSave={(textValue) => {
@@ -147,8 +152,8 @@ const Example = () => {
             isInvalid={${exampleState.isInvalid}}`
                 : ''
         } 
-            buttonText="Rename"
-            id="default"
+            id="default"${exampleState.hasButtonText ? `
+            buttonText="Rename"` : ``}
             type="${exampleState.type}"
             label="Name your campaign"
             onSave={(text) => {
