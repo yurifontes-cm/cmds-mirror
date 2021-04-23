@@ -29,12 +29,6 @@ const variables = [
 		displayProperty: 'padding',
 	},
 	{
-		'id': '$cmds-edit-inline-input-min-height',
-		'value': '31',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
-	{
 		'id': '$cmds-edit-inline-border-color',
 		'value': '$cmds-g-color-border-primary',
 		category: categories.color,
@@ -63,12 +57,6 @@ const variables = [
 		value: '13',
 		category: categories.type,
 		displayProperty: 'font-size',
-	},
-	{
-		'id': '$cmds-edit-inline-input-shadow',
-		'value': '0 1px 0 rgba($cmds-g-color-grey-700, 0.3)',
-		category: categories.shadow,
-		displayProperty: 'box-shadow',
 	},
 	{
 		'id': '$cmds-edit-inline-underline-background-color',

@@ -107,6 +107,7 @@ const EditInline = ({
         <div
             className={classNames({
             'cmds-edit-inline': true,
+            [`cmds-edit-inline--${type}`]: type,
             [`cmds-edit-inline--version-${version}`]: true,
             'is-invalid': isInvalid,
         })}>
