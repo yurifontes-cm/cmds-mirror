@@ -9,11 +9,13 @@ interface Props extends BaseIconProps {
 /* eslint-disable max-len */
 class CloseDropdownIcon extends PureComponent<Props, {}> {
     render() {
+        const {color = 'currentColor'} = this.props;
+
         return (
-            <Icon color="none" viewBox="0 0 24 24" {...this.props}>
+            <Icon fill="none" viewBox="0 0 24 24" {...this.props}>
                 <path
                     d="M18 15l-6-6-6 6"
-                    stroke="currentColor"
+                    stroke={color}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"

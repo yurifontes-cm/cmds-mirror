@@ -9,11 +9,13 @@ interface Props extends BaseIconProps {
 /* eslint-disable max-len */
 class ThumbnailIcon extends PureComponent<Props, {}> {
     render() {
+        const {color = 'currentColor'} = this.props;
+
         return (
-            <Icon color="none" viewBox="0 0 24 24" {...this.props}>
+            <Icon fill="none" viewBox="0 0 24 24" {...this.props}>
                 <path
                     d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"
-                    stroke="currentColor"
+                    stroke={color}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"

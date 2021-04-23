@@ -9,10 +9,12 @@ interface Props extends BaseIconProps {
 /* eslint-disable max-len */
 class AddIcon extends PureComponent<Props, {}> {
     render() {
+        const {color = 'currentColor'} = this.props;
+
         return (
-            <Icon color="none" viewBox="0 0 24 24" {...this.props}>
+            <Icon viewBox="0 0 24 24" {...this.props}>
                 <path
-                    stroke="currentColor"
+                    stroke={color}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"

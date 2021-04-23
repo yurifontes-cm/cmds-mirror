@@ -1,3 +1,21 @@
+/**
+ * Hello pilgrim.
+ *
+ * In our endeavours to banish PureComponent from the Icons,
+ * we must leave these tests behind until the moment we conquer
+ * the icon conversion.
+ *
+ * After defeating the PureComponent, we must update these
+ * tests accordingly. Notably, the use of snapshots does not
+ * satisfy our dexterity levels.
+ *
+ * Modern English version:
+ * We need to improve these tests after converting the Icons
+ * from being PureComponents. In particular, the use of `color`
+ * was broken and not fixed until 23/04/2021, so these tests
+ * didn’t even work effectively because they all passed. 😳
+ */
+
 import React from 'react';
 import {
     AddIcon,
