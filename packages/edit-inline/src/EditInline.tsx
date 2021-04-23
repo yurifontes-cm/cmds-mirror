@@ -121,19 +121,19 @@ const EditInline = ({
                         </h1>
                         {buttonText
                         ? <button
-                            aria-label={ariaLabel}
-                            className={classNames({
+                                aria-label={ariaLabel}
+                                className={classNames({
                                 'cmds-edit-inline__button': true,
                                 [`qa-edit-inline-button-${id}`]: true,
                             })}
-                            ref={editButtonRef}
-                            onClick={() => {}}
-                            type="button">
+                                ref={editButtonRef}
+                                onClick={() => {}}
+                                type="button">
                             {buttonText}
                         </button> : null}
                     </div>
                     : <ReactClickOutside
-                        callback={onCancel} id={`click-outside-${id}`}>
+                            callback={onCancel} id={`click-outside-${id}`}>
                         <FocusLock disabled={isFocusLockDisabled} autoFocus={true}>
                         <div className="cmds-edit-inline__inner">
                             <div
