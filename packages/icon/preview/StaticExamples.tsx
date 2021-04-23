@@ -680,37 +680,37 @@ export const staticExamples = [
                 <div>
                     <div style={sizeStyle}>8</div>
                     <div>
-                        <BackIcon color="red" size="tiny" />
+                        <BackIcon size="tiny" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>16</div>
                     <div>
-                        <BackIcon color="red" size="small" />
+                        <BackIcon size="small" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>20</div>
                     <div>
-                        <BackIcon color="red" size="20" />
+                        <BackIcon size="20" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>24</div>
                     <div>
-                        <BackIcon color="red" size="base" />
+                        <BackIcon size="base" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>32</div>
                     <div>
-                        <BackIcon color="red" size="medium" />
+                        <BackIcon size="medium" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>64</div>
                     <div>
-                        <BackIcon color="red" size="x-large" />
+                        <BackIcon size="x-large" />
                     </div>
                 </div>
             </div>
@@ -812,37 +812,37 @@ export const staticExamples = [
                 <div>
                     <div style={sizeStyle}>8</div>
                     <div>
-                        <ExternalLinkIcon color="red" size="tiny" />
+                        <ExternalLinkIcon size="tiny" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>16</div>
                     <div>
-                        <ExternalLinkIcon color="red" size="small" />
+                        <ExternalLinkIcon size="small" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>20</div>
                     <div>
-                        <ExternalLinkIcon color="red" size="20" />
+                        <ExternalLinkIcon size="20" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>24</div>
                     <div>
-                        <ExternalLinkIcon color="red" size="base" />
+                        <ExternalLinkIcon size="base" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>32</div>
                     <div>
-                        <ExternalLinkIcon color="red" size="medium" />
+                        <ExternalLinkIcon size="medium" />
                     </div>
                 </div>
                 <div>
                     <div style={sizeStyle}>64</div>
                     <div>
-                        <ExternalLinkIcon color="red" size="x-large" />
+                        <ExternalLinkIcon size="x-large" />
                     </div>
                 </div>
             </div>
