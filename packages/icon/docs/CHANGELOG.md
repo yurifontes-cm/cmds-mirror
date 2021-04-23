@@ -1,4 +1,4 @@
-#### 10.1.0 (23 Apr 2021)
+#### 10.0.1 (23 Apr 2021)
 * Fix: Update `BackIcon`, `CalendarIcon`, `CloseDropdownIcon`, `CopyIcon`, `DeleteIcon`, `EditIcon`, `ExternalLinkIcon`, `HideIcon`, `OpenDropdownIcon`, `PreviewIcon`, `SearchIcon`, `TagIcon`, `ThumbnailIcon`, `UserCheckIcon` and `UserCrossIcon` to allow `color` prop without filling internal SVG.
 * Fix: Update `AddIcon`, `CloseIcon`, `CogIcon`, `ListIcon`, `OverflowIcon`, and `TickIcon` to allow `color` prop.
 
