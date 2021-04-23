@@ -8,8 +8,10 @@ interface Props extends BaseIconProps {
 /* eslint-disable max-len */
 class CopyIcon extends PureComponent<Props, {}> {
     render() {
+        const {color = 'currentColor'} = this.props;
+
         return (
-            <Icon color="none" viewBox="0 0 24 24" {...this.props}>
+            <Icon fill="none" viewBox="0 0 24 24" {...this.props}>
                 <rect
                     x="9"
                     y="9"
@@ -17,14 +19,14 @@ class CopyIcon extends PureComponent<Props, {}> {
                     height="13"
                     rx="2"
                     ry="2"
-                    stroke="currentColor"
+                    stroke={color}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                 />
                 <path
                     d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"
-                    stroke="currentColor"
+                    stroke={color}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
