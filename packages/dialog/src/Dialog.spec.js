@@ -20,6 +20,22 @@ describe('Dialog', () => {
 
     });
 
+    it('should show infotip for close button', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    appearance="takeover"
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog__close-popover')).toBeTruthy();
+
+    });
+
     it('should apply correct class for takeover appearance', () => {
         const {container} = render(
             <div>

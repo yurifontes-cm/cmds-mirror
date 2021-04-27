@@ -1,3 +1,7 @@
+#### 3.6.0 (27 Apr 2021)
+* Add: Infotip for close button.
+* Fix: Remove box shadow on takeover appearance.
+
 #### 3.5.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 

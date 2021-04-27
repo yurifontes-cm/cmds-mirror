@@ -62,6 +62,22 @@
 }
 
 /**
+ * Dialog close button infotip.
+ */
+
+.cmds-dialog__close-popover {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 64px;
+}
+
+.cmds-dialog__close:hover + .cmds-dialog__close-popover,
+.cmds-dialog__close:focus + .cmds-dialog__close-popover {
+    display: block;
+}
+
+/**
  * CMDS Button override.
  */
 
@@ -87,6 +103,7 @@
 .cmds-dialog.cmds-dialog--appearance-takeover .cmds-dialog__inner-wrapper {
     animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     border: 0;
+    box-shadow: none;
 }
 
 /**
