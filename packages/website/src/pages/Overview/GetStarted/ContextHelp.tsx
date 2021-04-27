@@ -59,96 +59,14 @@ export {UserContext};`}</CodeSample>
                 you create the object for the value on each render you will be forcing the context consumers to
                 re-render each time the provider re-renders.
             </p>
-            <CodeSample>{`import {UserContext} from './UserContext';
+            <CodeSample>{`const UserDataProvider = ({children}) => {
+    // Set up state an logic for the provider
+    return <UserDataContext.Provider value={stateObject}>{children}</UserDataContext.Provider>);
+};
 
-class UserProvider extends Component<UserProps, UserState> {
-    constructor(props: UserDataProps) {
-        super(props);
-
-        this.state = {
-            // Set your inital state here
-        };
-    }
-
-    componentDidMount() {
-        const {clientId} = this.props;
-
-        this.setState(() => ({
-            clientId,
-        }));
-
-        const clientDetailsPromise = fetchClient(clientId)
-            .then((json) => {
-                const {data: client} = json;
-
-                this.setState(() => ({
-                    client,
-                }));
-            });
-
-        const memberPermissionsPromise = fetchMembers(clientId)
-            .then(
-                (json) => {
-                    const {data: member} = json;
-
-                    this.setState(() => ({
-                        member,
-                    }));
-                }
-            );
-
-        const featureAvailabilityPromise = fetchFeatures(featureList)
-            .then(
-                (response) => {
-                    const {data} = response;
-
-                    this.setState(() => ({
-                        features: data,
-                    }));
-                }
-            );
-
-        Promise.all([clientDetailsPromise, memberPermissionsPromise, featureAvailabilityPromise])
-            .then(() => {
-                this.setState((state) => {
-                    // make any group updates
-
-                    return {
-                        // any other state updates here
-                        isUserDataLoaded: true,
-                    };
-                });
-            });
-    }
-
-    render() {
-        const {children} = this.props;
-
-        return (
-            <UserContext.Provider value={this.state}>
-                {children}
-            </UserContext.Provider>
-        );
-    }
-}
-
-export {UserProvider};`}</CodeSample>
-            <p>
-                You then surround your tree with the provider, like you would other providers. If you need to update the
-                context from a child node, you can add functions to the state object that can be called by the child
-                nodes.
-            </p>
-            <p>
-                You can call this context using{' '}
-                <Highlight>const userDataContext = useContext(UserDataContext);</Highlight> in your functional
-                component.
-            </p>
-            <p>
-                This is using non-hooks react to create the provider, so it is up to you (and maybe discuss with the
-                crew beforehand) if you want to go down that route.
-            </p>
-            <h3>A hooks context</h3>
-            <p>There are two ways of doing a hooks based context:</p>
+export {UserDataProvider}`}</CodeSample>
+            <p></p>
+            <p>There are two ways of doing a hooks based context provider:</p>
             <ul>
                 <li>
                     Use useMemo around an object to prevent uncessary re-renders. This can be done with both useState
@@ -156,7 +74,7 @@ export {UserProvider};`}</CodeSample>
                 </li>
                 <li>
                     Use useReducer and have two contexts, one that has the reducer state as the value, and the other
-                    that has the dispatcher.
+                    that has the dispatcher. (see interactive example at the end)
                 </li>
             </ul>
             <p>
@@ -167,6 +85,24 @@ export {UserProvider};`}</CodeSample>
                 The benefits of the second is that by splitting up the state and the actions, you could update state
                 without needing to re-render the consumer that is updating that state. Also useMemo isn't always
                 relaliable, potentially causing unnecessary renders (not a large issue though).
+            </p>
+
+            <p>
+                Once you finish and export your provider, you then surround your node tree with the provider. If you
+                need to update the context from a child node, you can add functions to the state object or use the
+                dispatch context to be given to the child nodes to trigger changes.
+            </p>
+
+            <CodeSample>{`return(
+    <UserDataProvider>
+        <AppOrOtherComponent />
+        <SomeOtherComponent />
+    </UserDataProvider>
+);`}</CodeSample>
+            <p>
+                You can call this context using{' '}
+                <Highlight>const userDataContext = useContext(UserDataContext);</Highlight> in your functional
+                component.
             </p>
             <p>
                 Interactive example of useReducer and useContext for notifications here:{' '}
