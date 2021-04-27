@@ -6,6 +6,7 @@ import FocusLock from 'react-focus-lock';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {CloseButton} from '@cmds/close-button';
 import {Button} from '@cmds/button';
+import {TooltipPopover} from '@cmds/tooltip';
 
 interface ActionObject {
     [key: string]: any;
@@ -300,12 +301,24 @@ class Dialog extends PureComponent<DialogProps> {
                                         </footer>
                                     )}
                                     {hasCloseButton && (
-                                        <CloseButton
-                                            className="cmds-dialog__close"
-                                            onClick={onClose}
-                                            size="large"
-                                            spacing="even"
-                                        />
+                                        <div>
+                                            <CloseButton
+                                                className="cmds-dialog__close"
+                                                onClick={onClose}
+                                                size="large"
+                                                spacing="even"
+                                            />
+                                            <div className="cmds-dialog__close-popover">
+                                                <TooltipPopover
+                                                    id={`dialog-close-${id}`}
+                                                    arrowPosition="top-right"
+                                                    type="infotip"
+                                                    width="auto"
+                                                >
+                                                    Close
+                                                </TooltipPopover>
+                                            </div>
+                                        </div>
                                     )}
                                 </div>
                             </ReactClickOutside>
