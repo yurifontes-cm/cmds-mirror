@@ -8,6 +8,8 @@ import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {CloseIcon, DownloadIcon, StarIcon, SearchIcon} from '@cmds/icon';
+import {TooltipPopover} from '@cmds/tooltip';
+import './OverflowMenuPreview.scss';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
@@ -79,19 +81,33 @@ const controls = [
             {
                 name: 'Divider after a menu item',
                 id: 'hasDivider',
+            },
+            {
+                name: 'Disabled item',
+                id: 'hasDisabledItem',
+                disableRule: (exampleState: any) => {
+                    return exampleState.hasTooltipPopover === true;
+                },
+            },
+            {
+                name: 'Disabled item has tooltip',
+                id: 'hasTooltipPopover',
+                enableRule: (event: any, exampleState: any) => {
+                    return exampleState.hasTooltipPopover === true ? {
+                        hasDisabledItem: false,
+                    } : {
+                        hasDisabledItem: true
+                    }
+                },
                 disableRule: (exampleState: any) => {
                     return exampleState.isLinkNewWindow === true;
                 },
             },
             {
-                name: 'Disabled item',
-                id: 'hasDisabledItem',
-            },
-            {
                 name: 'With links opening new window',
                 id: 'isLinkNewWindow',
                 disableRule: (exampleState: any) => {
-                    return exampleState.hasDivider === true;
+                    return exampleState.hasTooltipPopover === true;
                 },
             },
             {
@@ -119,6 +135,7 @@ const OverflowMenuExamples = () => {
         hasCustomTrigger: false,
         minWidth: 'default',
         hasDisabledItem: false,
+        hasTooltipPopover: false,
     });
 
     useEffect(() => {
@@ -174,6 +191,11 @@ const OverflowMenuExamples = () => {
                         ? `
                 isDisabled={true}`
                         : ''
+                }${
+                    exampleState.hasDivider
+                        ? `
+                hasDivider={true}`
+                        : ''
                 }
             >
                 Campaign Monitor
@@ -184,6 +206,12 @@ const OverflowMenuExamples = () => {
                 isLinkNewWindow={true}
             >
                 CMDS docs
+            </OverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-3"
+                href="https://cssguide.campmon.com/"
+                isLinkNewWindow={true}>
+                CSS Guide
             </OverflowMenuItem>`,
         isButtons: `
             <OverflowMenuItem
@@ -214,6 +242,79 @@ const OverflowMenuExamples = () => {
             >
                 Delete
             </OverflowMenuItem>`,
+        isCustom: `
+            <OverflowMenuItem
+                id="example-item-1"
+                onClick={() => console.log('Duplicate')}
+            >
+                Duplicate
+            </OverflowMenuItem>
+            <CustomOverflowMenuItem
+                id="example-item-2"
+                isDisabled={true} ${
+                    exampleState.hasDivider
+                        ? `
+                hasDivider={true}`
+                        : ''}
+            >
+                Rename
+            </CustomOverflowMenuItem>
+            <OverflowMenuItem
+                id="example-item-3"
+                onClick={() => console.log('Delete')}
+            >
+                Delete
+            </OverflowMenuItem>`,
+    }
+
+    const codeSampleTooltip = `const CustomOverflowMenuItem = (overflowItemProps) => {
+    const {children, ...itemProps} = overflowItemProps;
+
+    return (
+        <div className="c-custom-overflowmenu-item">
+            <div className="c-custom-overflowmenu-item__tooltip">
+                <TooltipPopover
+                    type="infotip"
+                    textAlign="left"
+                    id="example-tooltip-click-outside"
+                    arrowPosition="left-middle"
+                    width="auto"
+                >
+                    This option is not currently available
+                </TooltipPopover>
+            </div>
+            <OverflowMenuItem {...itemProps}>{children}</OverflowMenuItem>
+        </div>
+    );
+}`;
+
+    const showDisabledItem = (itemText: string) => {
+        const menuItem = (
+            <OverflowMenuItem
+                id="example-item-2"
+                hasDivider={exampleState.hasDivider}
+                isDisabled={exampleState.hasDisabledItem ? true : undefined}
+                onClick={() => console.log('Rename')}>
+                {itemText}
+            </OverflowMenuItem>
+        );
+
+        return exampleState.hasTooltipPopover ? (
+            <div className="c-custom-overflowmenu-item">
+                <div className="c-custom-overflowmenu-item__tooltip">
+                    <TooltipPopover
+                        type="infotip"
+                        textAlign="left"
+                        id="example-tooltip-click-outside"
+                        arrowPosition="left-middle"
+                        width="auto"
+                    >
+                        This option is not currently available
+                    </TooltipPopover>
+                </div>
+                {menuItem}
+            </div>
+        ) : menuItem;
     }
 
     return (
@@ -244,7 +345,8 @@ const OverflowMenuExamples = () => {
                                             id="example-item-1"
                                             href="https://campaignmonitor.com/"
                                             isLinkNewWindow={true}
-                                            isDisabled={exampleState.hasDisabledItem ? true : undefined}>
+                                            isDisabled={exampleState.hasDisabledItem ? true : undefined}
+                                            hasDivider={exampleState.hasDivider}>
                                             Campaign Monitor
                                         </OverflowMenuItem>
                                         <OverflowMenuItem
@@ -252,6 +354,12 @@ const OverflowMenuExamples = () => {
                                             href="https://cmds.campmon.com/"
                                             isLinkNewWindow={true}>
                                             CMDS docs
+                                        </OverflowMenuItem>
+                                        <OverflowMenuItem
+                                            id="example-item-3"
+                                            href="https://cssguide.campmon.com/"
+                                            isLinkNewWindow={true}>
+                                            CSS Guide
                                         </OverflowMenuItem>
                                     </React.Fragment>
                                 ) : (
@@ -261,13 +369,7 @@ const OverflowMenuExamples = () => {
                                             onClick={() => console.log('Duplicate')}>
                                             Duplicate
                                         </OverflowMenuItem>
-                                        <OverflowMenuItem
-                                            id="example-item-2"
-                                            hasDivider={exampleState.hasDivider}
-                                            isDisabled={exampleState.hasDisabledItem ? true : undefined}
-                                            onClick={() => console.log('Rename')}>
-                                            Rename
-                                        </OverflowMenuItem>
+                                        {showDisabledItem('Rename')}
                                         <OverflowMenuItem
                                             id="example-item-3"
                                             onClick={() => console.log('Delete')}>
@@ -296,7 +398,9 @@ const OverflowMenuExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
+import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu'; ${exampleState.hasTooltipPopover ? `
+
+${codeSampleTooltip}` : ``}
 
 const Example = () => {
     return (
@@ -305,14 +409,26 @@ const Example = () => {
                 ? `
             buttonSlot={<button><SearchIcon /></button>}`
                 : ``
-        } ${exampleState.minWidth !== 'default' ? `
-            minWidth="${exampleState.minWidth}"` : ''}
+        } ${
+            exampleState.minWidth !== 'default'
+                ? `
+            minWidth="${exampleState.minWidth}"`
+                : ''}
             id="example-overflow"
-            position="${exampleState.position}">${
-                    exampleState.isLinkNewWindow
-                        ? `${codeSample.isLinkNewWindow}`
-                        : `${codeSample.isButtons}`
-                }
+            position="${exampleState.position}"
+        > ${
+            exampleState.isLinkNewWindow
+                ? `${codeSample.isLinkNewWindow}`
+                : ``
+        } ${
+            exampleState.hasTooltipPopover && !exampleState.isLinkNewWindow
+                ? `${codeSample.isCustom}`
+                : ``
+        } ${
+            !exampleState.hasTooltipPopover && !exampleState.isLinkNewWindow
+                ? `${codeSample.isButtons}`
+                : ``
+        }
         </OverflowMenu>
     );
 }
