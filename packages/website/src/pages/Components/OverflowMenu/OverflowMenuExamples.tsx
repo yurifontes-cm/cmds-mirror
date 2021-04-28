@@ -256,6 +256,7 @@ const OverflowMenuExamples = () => {
                         ? `
                 hasDivider={true}`
                         : ''}
+                onClick={() => console.log('Rename')}
             >
                 Rename
             </CustomOverflowMenuItem>
@@ -399,6 +400,7 @@ const OverflowMenuExamples = () => {
                 overrideOutput={`
 import React, {useState} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu'; ${exampleState.hasTooltipPopover ? `
+import {TooltipPopover} from '@cmds/tooltip';
 
 ${codeSampleTooltip}` : ``}
 
