@@ -44,6 +44,10 @@ const controls = [
                 name: 'No top spacing in Tab',
                 id: 'noTopSpacing',
             },
+            {
+                name: 'Extend Tab to its own component',
+                id: 'hasExtendedTab',
+            },
         ],
     },
 ];
@@ -63,6 +67,7 @@ const TabsExamples = () => {
         appearance: 'dark',
         supplementaryText: false,
         noTopSpacing: false,
+        hasExtendedTab: false,
     });
 
     useEffect(() => {
@@ -107,7 +112,29 @@ const TabsExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
-    //
+    const TemplatesTab = ({id, title, topSpacing, supplementaryText, children}) => {
+        return (
+            <Tab
+                key={id}
+                id={id}
+                title={title}
+                topSpacing={topSpacing}
+                supplementaryText={supplementaryText}
+            >
+                {children}
+            </Tab>
+        );
+    }
+
+    const codeSampleTemplatesTab = `
+            <TemplatesTab ${exampleState.noTopSpacing ? `
+                topSpacing="none"` : ''}
+                id="example-templates"
+                title="Inflatable tube person" ${exampleState.supplementaryText ? `
+                supplementaryText="2021"` : ''}
+            >
+                <span>🕺🏻</span>
+            </TemplatesTab>`;
 
     return (
         <div>
@@ -147,6 +174,15 @@ const TabsExamples = () => {
                                         supplementaryText={exampleState.supplementaryText && '2015'}>
                                         Georgie likes blue
                                     </Tab>
+                                    {exampleState.hasExtendedTab && (
+                                        <TemplatesTab
+                                            topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
+                                            id="example-templates"
+                                            title="Inflatable tube person"
+                                            supplementaryText={exampleState.supplementaryText && '2021'}>
+                                            <span style={{fontSize: '200px'}}>🕺🏻</span>
+                                        </TemplatesTab>
+                                    )}
                                 </Tabs>
                             </div>
                         }
@@ -169,7 +205,22 @@ const TabsExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {Tabs, Tab} from '@cmds/tabs';
+import {Tabs, Tab} from '@cmds/tabs'; ${exampleState.hasExtendedTab
+    ? `
+
+const TemplatesTab = ({id, title, topSpacing, supplementaryText, children}) => {
+    return (
+        <Tab
+            key={id}
+            id={id}
+            title={title}
+            topSpacing={topSpacing}
+            supplementaryText={supplementaryText}
+        >
+            {children}
+        </Tab>
+    );
+}` : ''}
 
 const Example = () => {
 
@@ -183,7 +234,7 @@ const Example = () => {
             onSelect={(index, tabId) => {
 
                 setSelectedTab(index);
-                
+
                 console.log('you selected number: ', index);
                 console.log('it has an id of: ', tabId);
             }}
@@ -235,7 +286,8 @@ const Example = () => {
                 }
             >
                 Georgie likes blue
-            </Tab>
+            </Tab> ${exampleState.hasExtendedTab
+                ? codeSampleTemplatesTab : ''}
         </Tabs>
     );
 }
