@@ -49,26 +49,35 @@ const Dialogs = () => {
                 <div
                     style={{
                         background: '#fff',
+                        borderRadius: '8px',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
-                        height: '420px',
-                        padding: '1rem 1.5rem',
+                        padding: '1.5rem 2rem',
                         position: 'relative',
                         width: 'min(75%, 620px)',
                     }}>
                     <div>
                         <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
-                            Dialog heading
+                            Cancel ‘My campaign 202058’?
                         </p>
-                        <p style={{marginTop: '16px'}}>Dialog content</p>
+                        <div style={{marginBottom: '32px', marginTop: '32px'}}>
+                            <p>Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone.</p>
+                        </div>
                     </div>
                     <div style={{display: 'flex', justifyContent: 'space-between'}}>
-                        <div style={{display: 'flex', flexDirection: 'row'}}>
-                            <div style={{marginRight: '24px'}}>Primary action</div>
-                            <div>Secondary action</div>
+                        <div style={{alignItems: 'center', display: 'flex', flexDirection: 'row'}}>
+                            <div style={{
+                                backgroundColor: 'rgb(232, 232, 232)',
+                                borderRadius: '3px',
+                                lineHeight: '1.5',
+                                marginRight: '24px',
+                                padding: '0.5rem 1rem',
+                            }}>
+                                Yes, cancel
+                            </div>
+                            <div>No, remain scheduled</div>
                         </div>
-                        <div>Learn more</div>
                     </div>
                 </div>
             </div>
@@ -155,38 +164,57 @@ const Dialogs = () => {
                 <div
                     style={{
                         background: '#fff',
+                        borderRadius: '8px',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
-                        height: '420px',
                         position: 'relative',
                         width: 'min(75%, 620px)',
                     }}>
                     <div
                         style={{
-                            borderBottom: '1px solid #ddd',
+                            borderBottom: '1px solid #e9ebef',
                             display: 'flex',
                             justifyContent: 'space-between',
-                            padding: '1rem 1rem 1rem 1.5rem',
+                            padding: '1.5rem 2rem',
                         }}>
                         <div>
                             <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
-                                Dialog heading
+                                Edit campaign name
                             </p>
                         </div>
                         <div style={{alignItems: 'center', display: 'flex'}}>
                             <CloseIcon size="base" />
                         </div>
                     </div>
+                    <div style={{padding: '2rem'}}>
+                        <div style={{fontSize: '16px'}}>Name your campaign</div>
+                        <div style={{
+                            border: '1px solid #d2d7df',
+                            borderRadius: '3px',
+                            height: '3rem',
+                            marginTop: '0.5rem',
+                            width: '100%'
+                        }}></div>
+                    </div>
                     <div
                         style={{
-                            borderTop: '1px solid #ddd',
+                            alignItems: 'center',
+                            borderTop: '1px solid #e9ebef',
                             display: 'flex',
                             flexDirection: 'row',
-                            padding: '1rem 1.5rem',
+                            padding: '1.5rem 2rem',
                         }}>
-                        <div style={{marginRight: '24px'}}>Primary action</div>
-                        <div>Secondary action</div>
+                        <div style={{
+                            backgroundColor: 'rgb(232, 232, 232)',
+                            borderRadius: '3px',
+                            lineHeight: '1.5',
+                            marginRight: '24px',
+                            padding: '0.5rem 1rem',
+                        }}>
+                            Save
+                        </div>
+                        <div>Cancel</div>
                     </div>
                 </div>
             </div>
