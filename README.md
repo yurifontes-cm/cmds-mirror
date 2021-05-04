@@ -10,7 +10,7 @@ In the root of the repo
 ```
 $ yarn install
 ```
-This installs all packages used by the repo. This will take some time on your first run, but be cached on subsequent runs. 
+This installs all packages used by the repo. This will take some time on your first run, but be cached on subsequent runs.
 ```
 $ lerna bootstrap
 ```
@@ -123,7 +123,7 @@ This will clean up and allow you to publish, there are no nasty side effects to 
 Once published, ensure the changelog is up to date
 ![Changelog](https://git.campmon.com/CMDS/cmds/blob/master/documentation/changelog.png)
 
-## Adding to the website
+## Adding a component to the website
 Once your module is published, the next step is to ensure that the website is up to date.
 
 ![Website](https://git.campmon.com/CMDS/cmds/blob/master/documentation/website.png)
@@ -142,7 +142,7 @@ We then either add or modify the examples file related to the component.
 - Making button as an example: Its guidelines are written in `ButtonDocument.tsx`
 - The preview at the top of the page is in `ButtonPreview.tsx`
 - The examples are in `ButtonExamples.tsx`
-- Learn the main concepts of how the examples are put together within `ButtonExamples`. 
+- Learn the main concepts of how the examples are put together within `ButtonExamples`.
 
 ### Other useful information for display
 We try to keep meta data related to components local to the components, when it comes to displaying examples we leave this up to the website setup. Most of this data is found in the `package.json` in the components.
@@ -160,6 +160,32 @@ Announce the updated version in the #ui-cm channel. As a general rule to reduce 
 
 ![Announce](https://git.campmon.com/CMDS/cmds/blob/master/documentation/announce.png)
 
+## Adding a new page to the website
 
+### Create the page
 
+Create a new `*.js` file in a folder inside `packages/website/src/pages`, in this case we’re using the example `packages/website/src/pages/UIPatterns`.
 
+Make sure it’s properly exported (you may have to update an `index.js` file in the same folder).
+
+### Add a route
+
+File to update: `packages/website/src/App.js`
+
+Add your `import` at the top of the file and then add a new route:
+
+```
+<Route exact={true} path="/ui-patterns/tables" render={() => <Tables/>} />
+```
+
+### Sidebar navigation
+
+File to update: `packages/website/src/pages/Navigation/Navigation.js`
+
+Add your new page to the `categoryItems` in the relevant category, for example:
+
+```
+categoryItems={[
+    {to: '/ui-patterns/tables', title: 'Tables'},
+]}
+```
