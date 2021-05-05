@@ -72,7 +72,7 @@
     "@cmds/datepicker": "^2.6.0",
     "@cmds/dialog": "^3.6.1",
     "@cmds/divider": "^3.2.0",
-    "@cmds/drinks-menu": "^0.1.0",
+    "@cmds/drinks-menu": "^0.2.0",
     "@cmds/drop-menu": "^1.0.3",
     "@cmds/edit-inline": "^10.0.1",
     "@cmds/form-hint": "^4.0.0",
