@@ -160,10 +160,15 @@ class Dialog extends PureComponent<DialogProps> {
     }
 
     componentWillUnmount() {
+
+        const {
+            isHtmlBodyScrollable,
+        } = this.props;
+
         // handle the null without `!`
         const body = document.querySelector('body');
 
-        if (body) {
+        if (body && !isHtmlBodyScrollable) {
             body.style.overflow = 'visible';
         }
 

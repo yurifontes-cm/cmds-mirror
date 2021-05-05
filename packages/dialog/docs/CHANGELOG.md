@@ -1,3 +1,6 @@
+#### 3.6.1 (4 May 2021)
+* Fix: when `isHtmlBodyScrollable` is true, we no longer change the style of the body.
+
 #### 3.6.0 (27 Apr 2021)
 * Add: Infotip for close button.
 * Fix: Remove box shadow on takeover appearance.
