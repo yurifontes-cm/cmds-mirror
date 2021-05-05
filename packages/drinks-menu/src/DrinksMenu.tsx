@@ -48,6 +48,7 @@ interface DrinksMenuProps {
      * Unique identifier for drinks menu.
      */
     id: string;
+    isOpenOnLoad?: boolean;
     /**
      * Provides a way to manage visual breaking changes.
      */
@@ -55,7 +56,7 @@ interface DrinksMenuProps {
 
 }
 
-const DrinksMenu = ({buttonSlot, version = 'current', children, id, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
+const DrinksMenu = ({buttonSlot, version = 'current', children, id, isOpenOnLoad, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
     const drinksMenuTrigger = useRef<HTMLButtonElement>(null);
     // the primary panel is always active when open, the secondary panels will open on top of them
 
@@ -140,6 +141,18 @@ const DrinksMenu = ({buttonSlot, version = 'current', children, id, onDrinksMenu
      * We might need some kind of status to display the status of the Assistant on the button
      * that is used in the button slot, e.g. “1 issue” or “6” (in a circle for suggestions).
      */
+
+    useEffect(() => {
+        if (isOpenOnLoad) {
+            setAssistantOpen(true);
+            setSecondaryAssistantPanelKey('primary');
+
+            // focus the primary panel
+            const primaryPanel = document.querySelector('.js-drinks-menu-panel-primary');
+
+            (primaryPanel as HTMLElement).focus();
+        }
+    }, [isOpenOnLoad]);
 
     return (
         <ActiveDrinksPanelContext.Provider

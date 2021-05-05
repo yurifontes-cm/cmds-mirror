@@ -34,7 +34,7 @@ describe('DrinksMenu', () => {
         const menuCallback = jest.fn();
 
         // this drinks menu change call back is not working as it should. It is firing once with false.
-        const {container} = render(<DrinksMenu onDrinksMenuChange={menuCallback} buttonSlot={<button>Hi</button>} id="test1">
+        const {container} = render(<DrinksMenu isOpenOnLoad={true} onDrinksMenuChange={menuCallback} buttonSlot={<button>Hi</button>} id="test1">
             <DrinksMenuPanel
                 type="primary"
                 heading="Assistant"
@@ -45,9 +45,7 @@ describe('DrinksMenu', () => {
 
         expect(menuCallback).toHaveBeenCalled();
 
-        expect(container.querySelector('.qa-drinks-menu-test1')).toBeTruthy();
-
-        console.log(prettyDOM(container));
+        expect(container.querySelector('.qa-drinks-menu-test1.is-open')).toBeTruthy();
 
     });
 
