@@ -51,9 +51,9 @@ class StatePanel extends Component<Props, State> {
     };
 
     handleCheckboxChange = (event: React.FormEvent<HTMLInputElement>) => {
-        const target = event.target;
+        const {target} = event;
         const value = target.checked;
-        const name = target.name;
+        const {name} = target;
 
         this.setState({
             checkbox: {
@@ -105,6 +105,7 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
                             key={el}
                             onChange={(evt) => {
                                 const {currentTarget} = evt;
+
                                 return this.setState({codename: currentTarget.id});
                             }}
                             type="radio"
@@ -129,7 +130,7 @@ class ChoiceGroupContainer extends Component {
     onChange = (activeCheckboxes) => {
         let counter = 0;
 
-        for (let key in activeCheckboxes) {
+        for (const key in activeCheckboxes) {
             activeCheckboxes[key] && counter++;
         }
 
@@ -187,7 +188,107 @@ class IndeterminateContainer extends Component {
     }
 }
 
+const ChoiceInGrid = () => {
+
+    const [checkedItems, setCheckedItems] = useState(['1']);
+
+    const onToggleCheckbox = (id: string) => {
+
+    }
+
+    return (
+        <div
+            style={{
+            // is fine if we use grid
+            display: 'grid',
+            gridGap: '0.5rem 1rem',
+            gridTemplateColumns: '1fr 1fr',
+            // display: 'flex',
+            // flexWrap: 'wrap',
+
+        }}>
+            {/* <div style={{flexGrow: 1, width: '200px'}}> */}
+            <Choice
+                checked={checkedItems.includes('1')}
+                name="choice-examples"
+                id="example-choice1"
+                onChange={(event) => {
+                        onToggleCheckbox('1');
+                    }}
+                label="Send one or more emails to welcome new subscribers when they sign up"
+                type="checkbox"
+                appearance="panel"
+                heading="Subscriber joins the list"
+                />
+                {/* </div>
+                <div style={{flexGrow: 1, width: '200px'}}> */}
+                <Choice
+                    checked={checkedItems.includes('2')}
+                    name="choice-examples"
+                    id="example-choice2"
+                    onChange={(event) => {
+                        onToggleCheckbox('2');
+                    }}
+                    label="Trigger this journey when a subscriber is added to the segment for the first time"
+                    type="checkbox"
+                    appearance="panel"
+                    heading="Subscriber enters a segment"
+                />
+                {/* </div>
+                <div style={{flexGrow: 1, width: '200px'}}> */}
+
+                <Choice
+                    checked={checkedItems.includes('3')}
+                    name="choice-examples"
+                    id="example-choice3"
+                    onChange={(event) => {
+                        onToggleCheckbox('3');
+                    }}
+                    label="Trigger this journey when a subscriber no longer meets the rules of this segment"
+                    type="checkbox"
+                    appearance="panel"
+                    heading="Subscriber exits a segment"
+                />
+                {/* </div> */}
+
+                <Choice
+                    checked={checkedItems.includes('4')}
+                    name="choice-examples"
+                    id="example-choice4"
+                    onChange={(event) => {
+                        onToggleCheckbox('4');
+                    }}
+                    label="Trigger this journey based on a subscriber's date field"
+                    type="checkbox"
+                    appearance="panel"
+                    heading="A date"
+                />
+               {/* <div style={{flexGrow: 1, width: '200px'}}> */}
+
+                <Choice
+                    checked={checkedItems.includes('5')}
+                    name="choice-examples"
+                    id="example-choice5"
+                    onChange={(event) => {
+                        onToggleCheckbox('5');
+                    }}
+                    label="Trigger this journey based on the anniversary of a subscriber's date field"
+                    type="checkbox"
+                    appearance="panel"
+                    heading="An anniversary of a date"
+                />
+                {/* </div> */}
+        </div>
+    )
+}
+
 export const staticExamples = [
+
+    {
+        name: 'Choice in grid',
+        category: 'Layout',
+        component: ChoiceInGrid,
+    },
 
     {
         name: 'Envelope bridge Radio',
@@ -446,7 +547,8 @@ export const staticExamples = [
             const [checkedItem, setCheckedItem] = useState('');
 
             return (
-                <div style={{
+                <div
+                    style={{
                     display: 'grid',
                     gridTemplateColumns: '1fr 1fr 1fr',
                     gridGap: '8px',
@@ -542,10 +644,11 @@ export const staticExamples = [
             }
 
             return (
-                <div style={{
+                <div
+                    style={{
                     display: 'grid',
                     gridTemplateColumns: '1fr 1fr 1fr',
-                    gridGap: '8px'
+                    gridGap: '8px',
                 }}>
                     <div>
                     <Choice
@@ -614,7 +717,7 @@ export const staticExamples = [
                     />
                 </div>
                 </div> );
-        }
+        },
     },
     {
         name: 'Panel with disabled options',

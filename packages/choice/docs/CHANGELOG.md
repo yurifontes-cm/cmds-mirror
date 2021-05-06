@@ -1,3 +1,6 @@
+#### 2.9.1 (5 May 2021)
+* Fix: Issue where Choice panels don't work well in a flex grid.
+
 #### 2.9.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
