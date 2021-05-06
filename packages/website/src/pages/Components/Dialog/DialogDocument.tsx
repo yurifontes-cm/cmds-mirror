@@ -4,6 +4,7 @@ import {DialogPreview} from './DialogPreview';
 import {DialogExamples} from './DialogExamples';
 import {Guideline} from '../../../components/Guideline';
 import {InteractionPanel} from '../InteractionPanel';
+import {Link} from 'react-router-dom';
 
 const DialogDocument = ({routeProps}: any) => {
     useEffect(() => {
@@ -21,6 +22,10 @@ const DialogDocument = ({routeProps}: any) => {
                         <p>
                             The Dialog is designed to be a fully flexible modal implementation giving you control over
                             anything that is used within the content area, and the size of the Dialog itself.
+                        </p>
+                        <p>
+                            View the <Link to="/ui-patterns/dialogs">dialog composition patterns</Link> available in our
+                            UI patterns section.
                         </p>
                     </Guideline>
                 }
@@ -42,8 +47,10 @@ const DialogDocument = ({routeProps}: any) => {
                                 be disabled, and the close button removed, if the dialog is an alert dialog that
                                 requires the user to make a decision.
                             </li>
-                            <li>If the Dialog has a close button, the Dialog should also be dismissible by clicking
-                            the overlay. An exception to this is if the actions inside the Dialog are complex.</li>
+                            <li>
+                                If the Dialog has a close button, the Dialog should also be dismissible by clicking the
+                                overlay. An exception to this is if the actions inside the Dialog are complex.
+                            </li>
                         </ul>
                         <h2>Keyboard behaviour</h2>
                         <ul>
