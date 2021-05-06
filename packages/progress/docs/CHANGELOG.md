@@ -1,3 +1,6 @@
+#### 5.3.0 (6 May 2021)
+* Add: `ariaLabel` prop to provide an accessible name to the progress bar.
+
 #### 5.2.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 

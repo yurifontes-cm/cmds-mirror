@@ -24,9 +24,11 @@ interface ProgressTheme {
 
 interface Props {
     actionSlot?: React.ReactNode | React.ReactNode[];
+    ariaLabel?: string;
     appearance: 'line' | 'line-top';
     color: 'green' | 'yellow';
     descriptionSlot?: React.ReactNode | React.ReactNode[];
+    id?: string;
     isPulsing?: boolean;
     percent: number;
     percentSlot?: React.ReactNode | React.ReactNode[];
@@ -34,6 +36,7 @@ interface Props {
     stepNow?: number;
     theme?: ProgressTheme,
     version?: 'legacy' | 'current' | 'next';
+    qaOverride?: string;
 }
 
 /**
@@ -45,22 +48,28 @@ interface Props {
  */
 class Progress extends PureComponent<Props> {
     static propTypes = {
-        /** Adds actions on the right side underneath the progress bar */
+        /** Adds actions on the right side underneath the progress bar. */
         actionSlot: PropTypes.node,
         /** Adds styling to the component. */
         appearance: PropTypes.oneOf(['line', 'line-top']),
+        /** Adds an accessible name to the progress bar. */
+        ariaLabel: PropTypes.string,
         /** (Deprecated - use descriptionSlot) Content that displays above the component. */
         children: PropTypes.node,
         /** Specifies the color of the progress bar. */
         color: PropTypes.oneOf(['green', 'yellow']),
         /** Content that displays above the component. */
         descriptionSlot: PropTypes.node,
-        /** Add a pulsing animation to the bar */
+        /** A unique identifier used for testing. */
+        id: PropTypes.string,
+        /** Add a pulsing animation to the bar. */
         isPulsing: PropTypes.bool,
         /** Specifies the percentage of the progress bar, out of 100%. */
         percent: PropTypes.number.isRequired,
         /** Content that displays percent related text on the left side underneath the progress bar */
         percentSlot: PropTypes.node,
+        /** Custom qa hook */
+        qaOverride: PropTypes.string,
         /** Adds the maximum number of increments in the component. */
         stepMax: PropTypes.number,
         /** Adds the value of the current increment. */
@@ -90,13 +99,16 @@ class Progress extends PureComponent<Props> {
     render() {
         const {
             actionSlot,
+            ariaLabel,
             appearance,
             children,
             color,
             descriptionSlot,
+            id,
             isPulsing,
             percentSlot,
             percent,
+            qaOverride,
             stepMax,
             stepNow,
             theme = {},
@@ -159,10 +171,15 @@ class Progress extends PureComponent<Props> {
                     </div>
                 )}
                 <div
+                    aria-label={ariaLabel}
                     aria-valuemax={stepMax}
                     aria-valuemin={0}
                     aria-valuenow={stepNow || percent}
-                    className="cmds-progress__bar"
+                    className={classNames({
+                        'cmds-progress__bar': true,
+                        [`qa-progress-bar-${id}`]: !qaOverride,
+                        [`qa-${qaOverride}`]: qaOverride,
+                    })}
                     role="progressbar">
                     {showPulsingBar ? (
                         <PulsingBar
