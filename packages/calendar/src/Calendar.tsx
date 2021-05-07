@@ -138,31 +138,11 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
 
     const {month, day, year} = date;
 
-    const {month: startMonth, year: startYear} = startDate;
+    const {month: startMonth, year: startYear, day: startDay} = startDate;
 
     const initialCalendarDate = getInitialCalendar({month, year});
 
     const [calendarDate, setCalendarDate] = useState(initialCalendarDate);
-
-    useEffect(() => {
-
-        if (type === 'single-date') {
-            const nextInitialCalendarDate = getInitialCalendar({month, year});
-
-            setCalendarDate(nextInitialCalendarDate);
-        }
-
-    }, [year, month, type]);
-
-    useEffect(() => {
-
-        if (type === 'multi-date') {
-            const nextInitialCalendarDate = getInitialCalendar({month: startMonth, year: startYear});
-
-            setCalendarDate(nextInitialCalendarDate);
-        }
-
-    }, [startYear, startMonth, type]);
 
     const calendars = generateCalendars(calendarDate);
 
@@ -176,6 +156,44 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
         setCalendarDate,
         currentlyVisibleCalendar,
     });
+
+    useEffect(() => {
+
+        if (type === 'single-date') {
+
+            const nextInitialCalendarDate = getInitialCalendar({month, year});
+
+            setCalendarDate(nextInitialCalendarDate);
+
+            if (day !== undefined) {
+                setKeyboardCalendarDate({
+                    year: year!,
+                    month: month!,
+                    day: day!,
+                });
+            }
+
+        }
+
+    }, [year, month, type, day, setKeyboardCalendarDate]);
+
+    useEffect(() => {
+
+        if (type === 'multi-date') {
+            const nextInitialCalendarDate = getInitialCalendar({month: startMonth, year: startYear});
+
+            setCalendarDate(nextInitialCalendarDate);
+
+            if (startDay !== undefined) {
+                setKeyboardCalendarDate({
+                    year: startYear!,
+                    month: startMonth!,
+                    day: startDay!,
+                });
+            }
+        }
+
+    }, [startYear, startMonth, startDay, type, setKeyboardCalendarDate]);
 
     const onNextClick = () => {
         const nextCalendarMonth = getNextCalendarMonth(calendarDate);
