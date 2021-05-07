@@ -11,6 +11,7 @@ import {Select} from '@cmds/select';
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Button} from '@cmds/button';
 import {CopyIcon, DeleteIcon, ListIcon, SearchIcon, TagIcon, ThumbnailIcon} from '@cmds/icon';
+import {Tooltip, TooltipPopover} from '@cmds/tooltip';
 
 import './Tables.scss';
 
@@ -148,31 +149,6 @@ const Tables = () => {
                                         isSelectable={true}
                                         isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
                                         isSelected={selectedTableRows.includes(item.id) ? true : false}
-                                        customRowActionSlot={
-                                            <div
-                                                style={{
-                                                    display: 'flex',
-                                                    alignItems: 'center',
-                                                    width: '246px',
-                                                    justifyContent: 'flex-end',
-                                                    height: '100%',
-                                                    paddingRight: '8px',
-                                                }}>
-                                                <button
-                                                    style={{
-                                                        background: '#fff',
-                                                        border: '1px solid #d2d7df',
-                                                        height: '32px',
-                                                        borderRadius: '3px',
-                                                        padding: '1px 8px',
-                                                    }}
-                                                    onClick={() => {
-                                                        console.log('you clicked Copy!');
-                                                    }}>
-                                                    Copy
-                                                </button>
-                                            </div>
-                                        }
                                         isActionsHidden={selectedTableRows.length > 0}
                                         id={item.id}
                                         actions={tableActionsData}
@@ -224,6 +200,48 @@ const Tables = () => {
                     pointerEvents: 'none',
                     position: 'relative',
                 }}>
+                    <div style={{
+                        left: '35px',
+                        position: 'absolute',
+                        top: '-16px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-action-bar-text-popover"
+                            width="auto"
+                            arrowPosition="bottom-center"
+                        >
+                            Selection information
+                        </TooltipPopover>
+                    </div>
+                    <div style={{
+                        left: '273px',
+                        position: 'absolute',
+                        top: '-16px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-action-bar-action-popover"
+                            width="auto"
+                            arrowPosition="bottom-center"
+                        >
+                            Action
+                        </TooltipPopover>
+                    </div>
+                    <div style={{
+                        right: '100px',
+                        position: 'absolute',
+                        top: '-16px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-action-bar-bulk-actions-popover"
+                            width="auto"
+                            arrowPosition="bottom-center"
+                        >
+                            Bulk actions
+                        </TooltipPopover>
+                    </div>
                     <div style={{marginBottom: '36px'}}>
                         <ActionBar
                             descriptionSlot={
@@ -338,29 +356,39 @@ const Tables = () => {
             <Spacing top="medium" bottom="medium">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
-                    padding: '24px',
+                    padding: '32px 24px',
                     pointerEvents: 'none',
                     position: 'relative',
                 }}>
                     <div style={{
-                        backgroundColor: 'rgba(245, 251, 255, 0.5)',
-                        boxShadow: '0 0 0 3px var(--cmds-docs-color-border-link-sidebar-active)',
-                        height: '46px',
-                        left: '29px',
+                        left: '140px',
                         position: 'absolute',
-                        top: '55px',
-                        width: '25rem',
-                    }} />
+                        top: '11px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-rows-resting-name-popover"
+                            width="auto"
+                            arrowPosition="bottom-center"
+                        >
+                            Name
+                        </TooltipPopover>
+                    </div>
                     <div style={{
-                        backgroundColor: 'rgba(245, 251, 255, 0.5)',
-                        boxShadow: '0 0 0 3px var(--cmds-docs-color-border-link-sidebar-active)',
-                        height: '46px',
                         position: 'absolute',
-                        right: '34px',
-                        top: '55px',
-                        width: '46px',
+                        right: '14px',
+                        top: '11px',
                         zIndex: '1',
-                    }} />
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-rows-resting-menu-popover"
+                            width="auto"
+                            arrowPosition="bottom-center"
+                        >
+                            Actions
+                        </TooltipPopover>
+                    </div>
                     <Table id="table-docs-rows-resting" density="x-compact">
                         <thead>
                             <tr>
@@ -469,8 +497,68 @@ const Tables = () => {
                 <div className="cmds-docs-table-patterns-rows" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '24px 24px 24px 56px',
-                    pointerEvents: 'none'
+                    pointerEvents: 'none',
+                    position: 'relative',
                 }}>
+                    <div style={{
+                        left: '-100px',
+                        position: 'absolute',
+                        top: '44px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-rows-hover-checkbox-popover"
+                            width="6.5rem"
+                            arrowPosition="right-middle"
+                            textAlign="center"
+                        >
+                            Selection checkbox
+                        </TooltipPopover>
+                    </div>
+                    <div style={{
+                        right: '93px',
+                        position: 'absolute',
+                        top: '3px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-rows-hover-primary-action-popover"
+                            width="auto"
+                            arrowPosition="bottom-right"
+                        >
+                            Primary action
+                        </TooltipPopover>
+                    </div>
+                    <div style={{
+                        right: '-55px',
+                        position: 'absolute',
+                        top: '-22px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-rows-hover-menu-popover"
+                            width="8rem"
+                            arrowPosition="bottom-left"
+                            textAlign="center"
+                        >
+                            Actions menu outlined
+                        </TooltipPopover>
+                    </div>
+                    <div style={{
+                        right: '28px',
+                        position: 'absolute',
+                        bottom: '-45px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-rows-hover-reserved-space-popover"
+                            width="10rem"
+                            arrowPosition="top-center"
+                            textAlign="center"
+                        >
+                            Space reserved for action on hover
+                        </TooltipPopover>
+                    </div>
                     <Table id="table-docs-rows-hover" density="x-compact">
                         <thead>
                             <tr>
