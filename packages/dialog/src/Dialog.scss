@@ -81,7 +81,8 @@
  * CMDS Button override.
  */
 
-.cmds-dialog__footer .cmds-button--link {
+.cmds-dialog__footer .cmds-button--link,
+.cmds-dialog__footer .cmds-button--link-secondary {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-small);
     text-decoration: underline;

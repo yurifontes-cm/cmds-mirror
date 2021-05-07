@@ -1,3 +1,6 @@
+#### 3.6.2 (7 May 2021)
+* Fix: Override for `<Button>` `link` appearance, is now also applied for `link-secondary` in the footer.
+
 #### 3.6.1 (4 May 2021)
 * Fix: when `isHtmlBodyScrollable` is true, we no longer change the style of the body.
 
