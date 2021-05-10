@@ -1,3 +1,6 @@
+#### 8.2.1 (10 May 2021)
+* Fix: Remove unneeded text shadow and update variable names.
+
 #### 8.2.0 (10 May 2021)
 * Add: Restore `isDestructiveAction` to `OverflowMenuItem`.
 

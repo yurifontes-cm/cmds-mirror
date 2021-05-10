@@ -47,11 +47,11 @@
 }
 
 .cmds-overflow-menu__item-inner.is-destructive:hover {
-    background-color: $cmds-overflow-menu-hover-background-color;
+    background-color: $cmds-overflow-menu-item-destructive-hover-background-color;
 }
 
 .cmds-overflow-menu__item-inner.is-destructive:focus {
-    background-color: $cmds-overflow-menu-focus-background-color;
+    background-color: $cmds-overflow-menu-item-destructive-focus-background-color;
 }
 
 /**
@@ -63,5 +63,4 @@
     color: $cmds-overflow-menu-item-text-color-disabled;
     cursor: not-allowed;
     pointer-events: none;
-    text-shadow: $cmds-overflow-menu-item-text-shadow;
 }
