@@ -314,7 +314,7 @@ const DialogExamples = () => {
                 </form>`;
 
     const dialogOverrideOutput = `<Dialog
-                    ariaLabel="Are you sure you want to delete this list?"
+                    ariaLabel="${exampleState.isContentScrollable ? `Are you sure you want to delete this list?` : `Export list`}"
                     id="example-dialog" ${
                         exampleState.appearance === 'takeover'
                             ? `
