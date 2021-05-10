@@ -81,6 +81,13 @@ const controls = [
             {
                 name: 'Divider after a menu item',
                 id: 'hasDivider',
+                enableRule: (event: any, exampleState: any) => {
+                    return exampleState.hasDivider === false ? {
+                        hasDestructiveAction: true,
+                    } : {
+                        hasDestructiveAction: false
+                    }
+                },
             },
             {
                 name: 'Disabled item',
@@ -117,6 +124,13 @@ const controls = [
             {
                 name: 'Has destructive action',
                 id: 'hasDestructiveAction',
+                enableRule: (event: any, exampleState: any) => {
+                    return exampleState.hasDestructiveAction === false ? {
+                        hasDivider: true,
+                    } : {
+                        hasDivider: false
+                    }
+                },
             },
         ],
     },
@@ -140,6 +154,8 @@ const OverflowMenuExamples = () => {
         minWidth: 'default',
         hasDisabledItem: false,
         hasTooltipPopover: false,
+        hasDivider: true,
+        hasDestructiveAction: true,
     });
 
     useEffect(() => {
@@ -219,15 +235,16 @@ const OverflowMenuExamples = () => {
             }
                 id="example-item-3"
                 href="https://cssguide.campmon.com/"
-                isLinkNewWindow={true}>
+                isLinkNewWindow={true}
+            >
                 CSS Guide
             </OverflowMenuItem>`,
         isButtons: `
             <OverflowMenuItem
                 id="example-item-1"
-                onClick={() => console.log('Duplicate')}
+                onClick={() => console.log('Copy')}
             >
-                Duplicate
+                Copy
             </OverflowMenuItem>
             <OverflowMenuItem
                 id="example-item-2" ${
@@ -244,24 +261,23 @@ const OverflowMenuExamples = () => {
                 onClick={() => console.log('Rename')}
             >
                 Rename
-            </OverflowMenuItem>
-            <OverflowMenuItem ${
+            </OverflowMenuItem> ${
                 exampleState.hasDestructiveAction
                         ? `
-                isDestructiveAction={true}`
-                        : ''
-            }
+            <OverflowMenuItem
+                isDestructiveAction={true}
                 id="example-item-3"
                 onClick={() => console.log('Delete')}
             >
                 Delete
-            </OverflowMenuItem>`,
+            </OverflowMenuItem>`
+                        : ''}`,
         isCustom: `
             <OverflowMenuItem
                 id="example-item-1"
-                onClick={() => console.log('Duplicate')}
+                onClick={() => console.log('Copy')}
             >
-                Duplicate
+                Copy
             </OverflowMenuItem>
             <CustomOverflowMenuItem
                 id="example-item-2"
@@ -273,18 +289,16 @@ const OverflowMenuExamples = () => {
                 onClick={() => console.log('Rename')}
             >
                 Rename
-            </CustomOverflowMenuItem>
-            <OverflowMenuItem ${
+            </CustomOverflowMenuItem> ${
                 exampleState.hasDestructiveAction
                         ? `
-                isDestructiveAction={true}`
-                        : ''
-            }
+            <OverflowMenuItem
+                isDestructiveAction={true}
                 id="example-item-3"
                 onClick={() => console.log('Delete')}
             >
                 Delete
-            </OverflowMenuItem>`,
+            </OverflowMenuItem>` : ''}`,
     }
 
     const codeSampleTooltip = `const CustomOverflowMenuItem = (overflowItemProps) => {
@@ -387,16 +401,18 @@ const OverflowMenuExamples = () => {
                                     <React.Fragment>
                                         <OverflowMenuItem
                                             id="example-item-1"
-                                            onClick={() => console.log('Duplicate')}>
-                                            Duplicate
+                                            onClick={() => console.log('Copy')}>
+                                            Copy
                                         </OverflowMenuItem>
                                         {showDisabledItem('Rename')}
-                                        <OverflowMenuItem
-                                            isDestructiveAction={exampleState.hasDestructiveAction}
-                                            id="example-item-3"
-                                            onClick={() => console.log('Delete')}>
-                                            Delete
-                                        </OverflowMenuItem>
+                                        {exampleState.hasDestructiveAction &&
+                                            <OverflowMenuItem
+                                                isDestructiveAction={true}
+                                                id="example-item-3"
+                                                onClick={() => console.log('Delete')}>
+                                                Delete
+                                            </OverflowMenuItem>
+                                        }
                                     </React.Fragment>
                                 )}
                             </OverflowMenu>

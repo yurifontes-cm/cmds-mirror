@@ -27,11 +27,11 @@ const OverflowMenuPreview = () => (
                 {({isActive}: any) => {
                     return (
                         <OverflowMenu id="campaigns" isActive={true}>
-                            <OverflowMenuItem id="1" onClick={() => console.log('Duplicate')}>
-                                Duplicate
+                            <OverflowMenuItem id="1" onClick={() => console.log('Copy')}>
+                                Copy
                             </OverflowMenuItem>
-                            <OverflowMenuItem id="2" onClick={() => console.log('Run a design and spam test')}>
-                                Run a design and spam test
+                            <OverflowMenuItem hasDivider={true} id="2" onClick={() => console.log('Rename')}>
+                                Rename
                             </OverflowMenuItem>
                             <OverflowMenuItem id="3" isDestructiveAction={true} onClick={() => console.log('Delete!')}>
                                 Delete
