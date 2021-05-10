@@ -1,3 +1,6 @@
+#### 8.2.0 (10 May 2021)
+* Add: Restore `isDestructiveAction` to `OverflowMenuItem`.
+
 #### 8.1.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 

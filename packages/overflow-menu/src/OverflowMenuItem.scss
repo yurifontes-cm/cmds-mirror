@@ -39,6 +39,22 @@
 }
 
 /**
+ * Destructive action
+ */
+
+.cmds-overflow-menu__item-inner.is-destructive {
+    color: $cmds-g-color-red;
+}
+
+.cmds-overflow-menu__item-inner.is-destructive:hover {
+    background-color: $cmds-overflow-menu-hover-background-color;
+}
+
+.cmds-overflow-menu__item-inner.is-destructive:focus {
+    background-color: $cmds-overflow-menu-focus-background-color;
+}
+
+/**
  * Disabled
  */
 
