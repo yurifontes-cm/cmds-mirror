@@ -23,7 +23,7 @@ const DialogDocument = ({routeProps}: any) => {
                             The Dialog is designed to be a fully flexible modal implementation giving you control over
                             anything that is used within the content area, and the size of the Dialog itself.
                         </p>
-                        <p>
+                        <p className="cmds-docs-styled-links">
                             View the <Link to="/ui-patterns/dialogs">dialog composition patterns</Link> available in our
                             UI patterns section.
                         </p>

@@ -114,6 +114,10 @@ const controls = [
                 name: 'Custom trigger',
                 id: 'hasCustomTrigger',
             },
+            {
+                name: 'Has destructive action',
+                id: 'hasDestructiveAction',
+            },
         ],
     },
 ];
@@ -207,7 +211,12 @@ const OverflowMenuExamples = () => {
             >
                 CMDS docs
             </OverflowMenuItem>
-            <OverflowMenuItem
+            <OverflowMenuItem ${
+                exampleState.hasDestructiveAction
+                        ? `
+                isDestructiveAction={true}`
+                        : ''
+            }
                 id="example-item-3"
                 href="https://cssguide.campmon.com/"
                 isLinkNewWindow={true}>
@@ -236,7 +245,12 @@ const OverflowMenuExamples = () => {
             >
                 Rename
             </OverflowMenuItem>
-            <OverflowMenuItem
+            <OverflowMenuItem ${
+                exampleState.hasDestructiveAction
+                        ? `
+                isDestructiveAction={true}`
+                        : ''
+            }
                 id="example-item-3"
                 onClick={() => console.log('Delete')}
             >
@@ -260,7 +274,12 @@ const OverflowMenuExamples = () => {
             >
                 Rename
             </CustomOverflowMenuItem>
-            <OverflowMenuItem
+            <OverflowMenuItem ${
+                exampleState.hasDestructiveAction
+                        ? `
+                isDestructiveAction={true}`
+                        : ''
+            }
                 id="example-item-3"
                 onClick={() => console.log('Delete')}
             >
@@ -357,6 +376,7 @@ const OverflowMenuExamples = () => {
                                             CMDS docs
                                         </OverflowMenuItem>
                                         <OverflowMenuItem
+                                            isDestructiveAction={exampleState.hasDestructiveAction}
                                             id="example-item-3"
                                             href="https://cssguide.campmon.com/"
                                             isLinkNewWindow={true}>
@@ -372,6 +392,7 @@ const OverflowMenuExamples = () => {
                                         </OverflowMenuItem>
                                         {showDisabledItem('Rename')}
                                         <OverflowMenuItem
+                                            isDestructiveAction={exampleState.hasDestructiveAction}
                                             id="example-item-3"
                                             onClick={() => console.log('Delete')}>
                                             Delete
