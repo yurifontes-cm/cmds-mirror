@@ -179,42 +179,6 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
-		'id': '$cmds-button-danger-foreground-color',
-		'value': '$cmds-g-color-white',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-button-danger-background-color',
-		'value': '$cmds-g-color-red-700',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-button-danger-background-color-hover',
-		'value': '$cmds-g-color-red-400',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-button-danger-gradient-top-color',
-		'value': '$cmds-g-color-red-500',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-button-danger-gradient-top-color-hover',
-		'value': '$cmds-button-danger-gradient-top-color',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-button-danger-gradient-bottom-color',
-		'value': '$cmds-button-danger-background-color',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
 		'id': '$cmds-button-link-foreground-color',
 		'value': '$cmds-g-color-blue-600',
 		category: categories.color,
@@ -223,37 +187,6 @@ const variables = [
 	{
 		'id': '$cmds-button-link-focus-color',
 		'value': '$cmds-g-color-grey-900',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-button-danger-gradient-bottom-color-hover',
-		'value': '$cmds-button-danger-background-color-hover',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-button-danger-border-color',
-		'value': '$cmds-button-danger-background-color',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-button-danger-border-bottom-color',
-		'value': '$cmds-g-color-red-900',
-		category: categories.color,
-		displayProperty: 'background',
-
-	},
-	{
-		'id': '$cmds-button-danger-box-shadow-color',
-		'value': '$cmds-button-danger-background-color-hover',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-button-danger-text-shadow-color',
-		'value': '$cmds-g-color-red-800',
 		category: categories.color,
 		displayProperty: 'background',
 	},

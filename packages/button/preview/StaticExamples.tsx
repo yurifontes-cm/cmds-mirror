@@ -68,7 +68,6 @@ const none = () => (
     </Button>
 );
 const secondary = () => <Button id="secondary" appearance="secondary">Hello Button1</Button>;
-const danger = () => <Button id="danger" appearance="danger">Hello Button</Button>;
 const disabled = () => <Button id="disabled" disabled={true}>Hello Button</Button>;
 const isLoading = () => (
     <Button id="isLoading" appearance="primary" isLoading={true}>
@@ -234,11 +233,6 @@ export const staticExamples = [
     {
         name: 'Secondary',
         component: secondary,
-        category: 'static',
-    },
-    {
-        name: 'Danger',
-        component: danger,
         category: 'static',
     },
     {
