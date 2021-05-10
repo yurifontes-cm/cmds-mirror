@@ -3,6 +3,8 @@
 $cmds-overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
 $cmds-overflow-menu-border-radius: $cmds-g-border-radius-small;
 $cmds-overflow-menu-active-background-color: rgba($cmds-g-color-blue-600, 0.25);
+$cmds-overflow-menu-hover-background-color: #f6f6f6;
+$cmds-overflow-menu-focus-background-color: #fae6e6;
 $cmds-overflow-menu-trigger-color: $cmds-g-color-text-primary;
 $cmds-overflow-menu-trigger-hover-focus-border-color: $cmds-g-color-grey-300;
 $cmds-overflow-menu-inner-zindex-layer: $cmds-g-layer-context-menu;
@@ -21,6 +23,8 @@ $cmds-overflow-menu-item-text-shadow: 0 1px 0 $cmds-g-color-white;
 :root {
     --cmds-overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
     --cmds-overflow-menu-border-radius: $cmds-g-border-radius-small;
+    --cmds-overflow-menu-hover-background-color: #f6f6f6;
+    --cmds-overflow-menu-focus-background-color: #fae6e6;
     --cmds-overflow-menu-active-background-color: rgba($cmds-g-color-blue-600, 0.25);
     --cmds-overflow-menu-trigger-color: $cmds-g-color-text-primary;
     --cmds-overflow-menu-trigger-hover-focus-border-color: $cmds-g-color-grey-300;

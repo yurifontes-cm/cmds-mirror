@@ -29,6 +29,10 @@ export interface OverflowMenuItemProps {
      */
     isDisabled?: boolean;
     /**
+     * Signals if the action is a destructive action and should be highlighted.
+     */
+    isDestructiveAction?: boolean;
+    /**
      * Signals if the link (`href`) should open in a new tab/window.
      */
     isLinkNewWindow?: boolean;
@@ -60,6 +64,7 @@ const OverflowMenuItem = ({
     id,
     isDisabled,
     isLinkNewWindow,
+    isDestructiveAction,
     iconSlot,
 }: OverflowMenuItemProps) => {
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -76,13 +81,12 @@ const OverflowMenuItem = ({
 
     const Tag = !href ? 'button' : 'a';
 
-
-
     const classListTag = classNames({
         'cmds-overflow-menu__item-inner': true,
         'js-overflow-menu-item': true,
         [`qa-${parentId}-item-${id}`]: true,
         'is-disabled': isDisabled,
+        'is-destructive': isDestructiveAction,
     });
 
     const isValidLink = href && href !== '#' && !isDisabled;
