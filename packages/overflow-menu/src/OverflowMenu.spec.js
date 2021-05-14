@@ -1,4 +1,5 @@
 import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {OverflowMenu, OverflowMenuItem} from './';
 
@@ -23,6 +24,26 @@ describe('OverflowMenu', () => {
         );
 
         expect(container.querySelector('.qa-overflow-menu-testymctest-item-single-item')).toBeTruthy();
+    });
+
+    it('should output correct custom minWidth', () => {
+        const {container} = render(
+            <OverflowMenu isActive={true} id="width" minWidth="20vw">
+                <OverflowMenuItem id="single-item">Do Stuff</OverflowMenuItem>
+            </OverflowMenu>
+        );
+
+        expect(container.querySelector('.cmds-overflow-menu__box')).toHaveStyle(`min-width: 20vw`);
+    });
+
+    it('should output automatic minWidth', () => {
+        const {container} = render(
+            <OverflowMenu isActive={true} id="width" minWidth="auto">
+                <OverflowMenuItem id="single-item">Do Stuff</OverflowMenuItem>
+            </OverflowMenu>
+        );
+
+        expect(container.querySelector('.cmds-overflow-menu__box')).toHaveStyle(`min-width: auto`);
     });
 
     it('should toggle the menu on/off when clicking trigger and render js classes as expected', () => {
@@ -150,5 +171,19 @@ describe('OverflowMenu', () => {
 
         fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
         expect(container.querySelector('a.cmds-overflow-menu__item-inner').getAttribute('aria-disabled')).toBeTruthy();
+    });
+
+    it('should show a destructive appearance for the overflow menu item', () => {
+        const {container} = render(
+            <OverflowMenu id="testymctest">
+                <OverflowMenuItem href="https://campaignmonitor.com" isDestructiveAction={true}>
+                    Delete
+                </OverflowMenuItem>
+            </OverflowMenu>
+        );
+
+        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        expect(container.querySelector('a.cmds-overflow-menu__item-inner')).toBeTruthy();
+        expect(container.querySelector('.is-destructive')).toBeTruthy();
     });
 });

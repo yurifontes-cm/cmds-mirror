@@ -3,6 +3,7 @@ import {PageHeading} from '../../components/PageHeading';
 import {CalloutPanel} from '../../components/CalloutPanel';
 import {ContentList} from '../../components/ContentList';
 import {HeadingWithLink} from '../../components/HeadingLink';
+import {Table, Tr, Th, Td} from '../../components/Table';
 
 const DatesAndTimes = () => {
     useEffect(() => {
@@ -38,19 +39,137 @@ const DatesAndTimes = () => {
                     <code>&amp;ndash;</code> &mdash; see <a href="/#/writing/punctuation">punctuation</a> for proper
                     formatting with En dashes.
                 </p>
+                <HeadingWithLink component={<h2>Date formats</h2>} id="date-formats" />
+                <div className="cmds-docs-table">
+                    <Table>
+                        <thead>
+                            <Tr>
+                                <Th>Long</Th>
+                                <Th>Mid</Th>
+                                <Th>Short</Th>
+                            </Tr>
+                        </thead>
+                        <tbody>
+                            <Tr>
+                                <Td>
+                                    <p>In current year:</p>
+                                    <ul>
+                                        <li>Monday, 1 January</li>
+                                        <li>1 January</li>
+                                    </ul>
+                                    <p>Over a year ago:</p>
+                                    <ul>
+                                        <li>Monday, 1 January 2020</li>
+                                        <li>1 January 2020</li>
+                                    </ul>
+                                </Td>
+                                <Td>
+                                    <ul>
+                                        <li>Mon, 1 Jan 2021</li>
+                                        <li>1 Jan 2021</li>
+                                    </ul>
+                                </Td>
+                                <Td>
+                                    <ul>
+                                        <li>Mon, 1 Jan</li>
+                                        <li>1 Jan</li>
+                                    </ul>
+                                </Td>
+                            </Tr>
+                        </tbody>
+                    </Table>
+                </div>
+                <HeadingWithLink component={<h2>Relative dates</h2>} id="relative-dates" />
                 <p>
-                    You can also use relative, approximate times. Round down to the largest and most recent date or time
-                    unit.
+                    You can also use relative, approximate times, with this table as a guide:
                 </p>
-                <ul>
-                    <li>In 7 minutes</li>
-                    <li>3 days ago</li>
-                    <li>About a week ago</li>
-                    <li>About two weeks ago</li>
-                    <li>Last month</li>
-                </ul>
-            </div>
-            <div className="cmds-docs-typography">
+                <div className="cmds-docs-table">
+                    <Table>
+                        <thead>
+                            <Tr>
+                                <Th>Condition</Th>
+                                <Th>Date format</Th>
+                                <Th>Example</Th>
+                            </Tr>
+                        </thead>
+                        <tbody>
+                            <Tr>
+                                <Td>Within a minute</Td>
+                                <Td>
+                                    <ul>
+                                        <li>Just now</li>
+                                        <li>Soon</li>
+                                    </ul>
+                                </Td>
+                                <Td>
+                                    <ul>
+                                        <li>Just now</li>
+                                        <li>Soon</li>
+                                    </ul>
+                                </Td>
+                            </Tr>
+                            <Tr>
+                                <Td>1 – 59 minutes</Td>
+                                <Td>
+                                    <ul>
+                                        <li>In <kbd>x</kbd> minutes</li>
+                                        <li><kbd>x</kbd> minutes ago</li>
+                                    </ul>
+                                </Td>
+                                <Td>
+                                    <ul>
+                                        <li>In 3 minutes</li>
+                                        <li>3 minutes ago</li>
+                                    </ul>
+                                </Td>
+                            </Tr>
+                            <Tr>
+                                <Td>
+                                    1 hour – 12 hours<br />
+                                    12 – 24 hours, same calendar day
+                                </Td>
+                                <Td>
+                                    <ul>
+                                        <li>In <kbd>x</kbd> hours</li>
+                                        <li><kbd>x</kbd> hours ago</li>
+                                    </ul>
+                                </Td>
+                                <Td>
+                                    <ul>
+                                        <li>In 3 hours</li>
+                                        <li>3 hours ago</li>
+                                    </ul>
+                                </Td>
+                            </Tr>
+                            <Tr>
+                                <Td>Within 1 calendar day (before or after)</Td>
+                                <Td>
+                                    <ul>
+                                        <li>Yesterday</li>
+                                        <li>Tomorrow</li>
+                                    </ul>
+                                </Td>
+                                <Td>
+                                    <ul>
+                                        <li>Yesterday</li>
+                                        <li>Tomorrow</li>
+                                    </ul>
+                                </Td>
+                            </Tr>
+                            <Tr>
+                                <Td>Everything else beyond</Td>
+                                <Td>Regular date format (see long/mid/short table above)</Td>
+                                <Td>
+                                    <ul>
+                                        <li>Monday, 23 September 2018</li>
+                                        <li>23 September, 2018</li>
+                                        <li>23 Sep 2018</li>
+                                    </ul>
+                                </Td>
+                            </Tr>
+                        </tbody>
+                    </Table>
+                </div>
                 <HeadingWithLink component={<h2>Time zones</h2>} id="time-zones" />
                 <p>
                     For time zones, use UTC. Make sure to respect daylight saving shifts. Formatting may change

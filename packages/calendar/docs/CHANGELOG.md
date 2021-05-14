@@ -1,3 +1,9 @@
+#### 2.1.1 (7 May 2021)
+* Fix: bug where setting the date outside of the calendar wouldn't update the keyboard selected date to the newly selected date.
+
+#### 2.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 2.0.1 (21 Feb 2021)
 * Fix: `multi-date` calendar now properly changes its visible calendar when `startDate` month or year changes.
 

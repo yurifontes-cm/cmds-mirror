@@ -78,8 +78,16 @@ const controls = [
                 id: 'isNoOptionsTextVisible',
             },
             {
+                name: 'Custom no options message',
+                id: 'hasCustomNoOptionsMessage',
+            },
+            {
                 name: 'Hide selected options',
                 id: 'isSelectedOptionsHidden',
+            },
+            {
+                name: 'Custom text cursor',
+                id: 'hasCustomCursor',
             },
             {
                 name: 'Error state',
@@ -174,6 +182,8 @@ const TypeaheadExamples = () => {
         isInvalid: false,
         isNoOptionsTextVisible: true,
         isSelectedOptionsHidden: false,
+        hasCustomNoOptionsMessage: false,
+        hasCustomCursor: false,
     });
 
     useEffect(() => {
@@ -262,7 +272,14 @@ const TypeaheadExamples = () => {
         'custom-options': {Option: CustomOption},
     };
 
+    const noOptionsMessageText = exampleState.hasCustomNoOptionsMessage ? 'No available options' : 'No options';
+    const noOptionsMessage = exampleState.isNoOptionsTextVisible ? () => noOptionsMessageText : () => null;
+
     const components = componentList[exampleState.variant] || undefined;
+
+    const [typeaheadInputValue, setTypeaheadInputValue] = useState('');
+
+    const [typeaheadSelectedValue, setTypeaheadSelectedValue] = useState(undefined);
 
     return (
         <div>
@@ -276,8 +293,13 @@ const TypeaheadExamples = () => {
                                     label="Default typeahead"
                                     hideLabel={!exampleState.hasLabel}
                                     onChange={(selected) => {
-                                        console.log('you selected', selected);
+                                        setTypeaheadSelectedValue(selected);
                                     }}
+                                    value={typeaheadSelectedValue}
+                                    onInputChange={(inputValue) => {
+                                        setTypeaheadInputValue(inputValue);
+                                    }}
+                                    inputValue={typeaheadInputValue}
                                     components={components}
                                     isMulti={exampleState.isMulti}
                                     prefixText={exampleState.variant === 'prefix' ? `@` : undefined}
@@ -288,8 +310,16 @@ const TypeaheadExamples = () => {
                                     isDisabled={exampleState.isDisabled}
                                     errorMessage="Please select an option"
                                     isInvalid={exampleState.isInvalid}
-                                    isNoOptionsTextVisible={exampleState.isNoOptionsTextVisible}
+                                    noOptionsMessage={noOptionsMessage}
                                     hideSelectedOptions={exampleState.isSelectedOptionsHidden}
+                                    styles={exampleState.hasCustomCursor ?
+                                        {
+                                            control: (typeaheadStyles) => ({
+                                                ...typeaheadStyles,
+                                                cursor: 'text',
+                                            }),
+                                        }
+                                    : undefined}
                                 />
                             </div>
                         }
@@ -325,6 +355,7 @@ const associatedWords: {[key: string]: string} = {
                     exampleState.variant === 'custom-menulist'
                         ? `
 import {components} from 'react-select';
+// a full list of custom components can be found here: https://react-select.com/components
 
 const CustomMenuList = (props) => {
     return (
@@ -342,6 +373,7 @@ const CustomMenuList = (props) => {
                     exampleState.variant === 'custom-options'
                         ? `
 import {components} from 'react-select';
+// a full list of custom components can be found here: https://react-select.com/components
 
 const CustomOption = (props) => {
     return (<components.Option className="cmds-typeahead__choice-option" {...props}>
@@ -356,9 +388,25 @@ const CustomOption = (props) => {
                 }
 const Example = () => {
 
+    const [typeaheadInputValue, setTypeaheadInputValue] = useState('');
+
+    const [typeaheadSelectedValue, setTypeaheadSelectedValue] = useState(undefined);
+
     return (
         <Typeahead
+            onInputChange={(inputValue) => {
+                setTypeaheadInputValue(inputValue);
+            }}
+            inputValue={typeaheadInputValue}
+            onChange={(selected) => {
+                setTypeaheadSelectedValue(selected);
+            }}
+            value={typeaheadSelectedValue}
             id="example-typeahead"${
+                exampleState.isNoOptionsTextVisible ? `
+            noOptionsMessage={() => '${noOptionsMessageText}'}` : `
+            noOptionsMessage={() => null}`
+            }${
                 exampleState.isMulti
                     ? `
             isMulti={true}`
@@ -382,11 +430,6 @@ const Example = () => {
                     exampleState.isInvalid
                         ? `
             isInvalid={true}`
-                        : ``
-                }${
-                    exampleState.isNoOptionsTextVisible
-                        ? `
-            isNoOptionsTextVisible={true}`
                         : ``
                 }${
                     exampleState.isSelectedOptionsHidden
@@ -422,11 +465,14 @@ const Example = () => {
                 }
             placeholder="Select your name"
             errorMessage="Please select an option"
-            onChange={(selected) => {
-                console.log('you selected', selected);
-            }}
             label="Default typeahead"
-            options={${JSON.stringify(renderedOptions)}}
+            options={${JSON.stringify(renderedOptions)}} ${exampleState.hasCustomCursor ? `
+            styles={{
+                control: (typeaheadStyles) => ({
+                    ...typeaheadStyles,
+                    cursor: 'text',
+                }),
+            }}` : ''}
         />
     );
 }

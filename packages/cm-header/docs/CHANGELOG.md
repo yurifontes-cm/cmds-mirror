@@ -1,3 +1,13 @@
+### 13.0.2 (17 Mar 2021)
+* Change: Overview tab of the client navigation is switched between `/` and `/overview/{clientId}` depending on feature flag check (525)
+
+### 13.0.0 (17 Mar 2021)
+* Change: QA hook for Lists & subscribers navigation tab is now `qa-nav-main-link-lists-and-subscriber` (matching existing)
+
+### 12..0.1 (15 Mar 2021)
+* Change: `CM Commerce` to `Commerce`
+* Fix: `Commerce` header item link opens is new tab based on config
+
 ### 12.0.0 (3 Mar 2021)
 * Add: `CM Commerce` header item, with the tab button linking to the CM Commerce login portal.
 

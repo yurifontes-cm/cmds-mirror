@@ -77,9 +77,13 @@ interface Props {
      * Contents of the Textarea.
      */
     value: string;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
-const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
+const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
             description,
             errorMessage,
             height,
@@ -98,8 +102,9 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
             resize,
             qaOverride,
             value,
+            version = 'current',
             ...props
-        }: Props, ref) => {
+        }: Props & React.HTMLProps<HTMLTextAreaElement>, ref) => {
 
         const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 
@@ -122,6 +127,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
                     autoFocus={autoFocus}
                     className={classNames({
                         'cmds-textarea': true,
+                        [`cmds-textarea--version-${version}`]: true,
                         [`cmds-textarea--resize-${resize}`]: resize,
                         'is-invalid': isInvalid,
                         [`qa-textarea-${id}`]: id && !qaOverride,

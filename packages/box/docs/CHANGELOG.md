@@ -1,3 +1,6 @@
+#### 4.2.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 4.1.2 (19 Oct 2020)
 * Fix: Remove unused `toggleActive` from types.
 

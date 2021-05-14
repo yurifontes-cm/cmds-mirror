@@ -9,20 +9,22 @@ interface Props extends BaseIconProps {
 /* eslint-disable max-len */
 class SearchIcon extends PureComponent<Props, {}> {
     render() {
+        const {color = 'currentColor'} = this.props;
+
         return (
-            <Icon color="none" viewBox="0 0 24 24" {...this.props}>
+            <Icon fill="none" viewBox="0 0 24 24" {...this.props}>
                 <circle
                     cx="11"
                     cy="11"
                     r="8"
-                    stroke="currentColor"
+                    stroke={color}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                 />
                 <path
                     d="M21 21l-4.35-4.35"
-                    stroke="currentColor"
+                    stroke={color}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"

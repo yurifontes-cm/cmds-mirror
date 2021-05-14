@@ -59,10 +59,13 @@ interface Props {
      */
     offsetArrow?: number;
     /**
-     * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
-     * pixels. `auto` will allow the tooltip popover to grow to the width required for a single line of text.
+     * Sets the width of the tooltip. The default size is 268 pixels. `auto` will allow the tooltip popover to grow to the width required for a single line of text.
      */
-    width?: number | 'auto';
+    width?: string;
+    /**
+     * Align the text in the tooltip.
+     */
+    textAlign?: 'center' | 'left';
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -71,11 +74,16 @@ interface Props {
      * Specifies the type of TooltipPopover.
      */
     type?: 'tooltip' | 'infotip';
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class TooltipPopover extends PureComponent<Props> {
     static defaultProps = {
         arrowPosition: 'top-center',
+        version: 'current',
     };
 
     convertPxToRem = (pxVal: number): string => {
@@ -90,27 +98,25 @@ class TooltipPopover extends PureComponent<Props> {
             offsetArrow,
             width,
             qaOverride,
+            textAlign,
             type,
+            version,
         } = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
 
         const classList = classNames({
             'cmds-tooltip-popover': true,
+            [`cmds-tooltip-popover--version-${version}`]: true,
             'cmds-tooltip-popover--nowrap': width === 'auto',
             [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
+            [`cmds-tooltip-popover--text-align-${textAlign}`]: textAlign,
             [`cmds-tooltip-popover--${type}`]: type,
             [`qa-tooltip-popover-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        const tooltipPopoverStyle = (width !== 'auto')
-            ? {
-                width: this.convertPxToRem(width as number),
-              }
-            : {
-                width: 'auto',
-            };
+        const tooltipPopoverStyle = {width};
 
         const tooltipPopoverArrowOffset = gettooltipPopoverArrowOffset({offsetArrow, arrowPosition});
 

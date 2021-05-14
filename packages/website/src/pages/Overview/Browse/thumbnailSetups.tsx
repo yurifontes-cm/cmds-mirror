@@ -44,6 +44,7 @@ import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Tooltip} from '@cmds/tooltip';
 import {DrinksMenu} from '@cmds/drinks-menu';
 
+
 // navigation
 import {CmHeader} from '@cmds/cm-header';
 
@@ -94,7 +95,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     style={{margin: '0 auto', width: 'min(100%, 666px)', position: 'static'}}>
                     <div className="cmds-dialog__inner">
                         <div className="cmds-dialog__header">
-                            <h3 className="cmds-font-size--large">Are you sure you want to delete this list?</h3>
+                            <h3 className="cmds-font-size--large">Delete list?</h3>
                         </div>
                         <div className="cmds-dialog__content">
                             <Spacing inside="medium" between="medium">
@@ -490,6 +491,11 @@ export const componentThumbnails: ComponentThumbnailMap = {
             </div>
         </ComponentThumbnail>
     ),
+    BrowserSupport: (href) => (
+        <ComponentThumbnail href={href} scale="0.6">
+
+        </ComponentThumbnail>
+    ),
     DrinksMenu: (href) => (
         <ComponentThumbnail href={href} scale="0.6">
             <div style={{marginRight: '-8.65rem', marginTop: '-10.75rem', position: 'relative'}}>
@@ -684,7 +690,6 @@ export const componentThumbnails: ComponentThumbnailMap = {
                             overview: true,
                             subscribers: true,
                             transactional: true,
-                            cmclogin: true,
                             notificationCenter: true,
                             setupguide: false,
                             admin: true,

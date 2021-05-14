@@ -27,8 +27,8 @@
     align-items: stretch;
     animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     background-color: $cmds-dialog-inner-wrapper-background-color;
-    border: rem(1) solid $cmds-dialog-inner-wrapper-border-color;
     border-radius: rem($cmds-dialog-inner-wrapper-border-radius);
+    box-shadow: $cmds-g-elevation-2;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -56,16 +56,33 @@
     padding-bottom: rem($cmds-dialog-vertical-spacing);
 }
 
-.cmds-dialog__close {
+.cmds-dialog__close.cmds-close-button {
     right: rem($cmds-dialog-close-button-right-position);
     top: rem($cmds-dialog-close-button-top-position);
+}
+
+/**
+ * Dialog close button infotip.
+ */
+
+.cmds-dialog__close-popover {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 64px;
+}
+
+.cmds-dialog__close:hover + .cmds-dialog__close-popover,
+.cmds-dialog__close:focus + .cmds-dialog__close-popover {
+    display: block;
 }
 
 /**
  * CMDS Button override.
  */
 
-.cmds-dialog__footer .cmds-button--link {
+.cmds-dialog__footer .cmds-button--link,
+.cmds-dialog__footer .cmds-button--link-secondary {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-small);
     text-decoration: underline;
@@ -87,6 +104,7 @@
 .cmds-dialog.cmds-dialog--appearance-takeover .cmds-dialog__inner-wrapper {
     animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     border: 0;
+    box-shadow: none;
 }
 
 /**

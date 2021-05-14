@@ -7,10 +7,7 @@ import {TooltipPopover} from './TooltipPopover';
 describe('Tooltip Slot', () => {
     it('should have the correct qa hook', () => {
         const {container} = render(
-            <Tooltip id="test-1-tip"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<span>Tooltip text</span>}
-            />
+            <Tooltip id="test-1-tip" tooltipTriggerSlot={<p>Target</p>} tooltipSlot={<span>Tooltip text</span>} />
         );
 
         expect(container.querySelectorAll('.qa-tooltip-test-1-tip').length).toEqual(1);
@@ -20,13 +17,13 @@ describe('Tooltip Slot', () => {
         const {container} = render(
             <Tooltip
                 id="test-1-tip"
-                width={120}
+                width="120px"
                 tooltipTriggerSlot={<p>Target</p>}
                 tooltipSlot={<span>Tooltip text</span>}
             />
         );
 
-        expect(container.querySelector('.cmds-tooltip__box')).toHaveStyle(`width: 7.50rem`);
+        expect(container.querySelector('.cmds-tooltip__box')).toHaveStyle(`width: 120px`);
     });
 
     it('should output automatic width', () => {
@@ -69,6 +66,33 @@ describe('Tooltip Slot', () => {
 
         fireEvent.mouseOver(container.querySelector('.cmds-tooltip__trigger'));
         expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('display: none');
+    });
+
+    it('should have tabIndex 0 by default if not active', () => {
+        const {container} = render(
+            <Tooltip
+                id="test-tooltip"
+                tooltipTriggerSlot={<button>Target</button>}
+                tooltipSlot={<span>Tooltip text</span>}
+            />
+        );
+
+        expect(container.querySelector('.cmds-tooltip__trigger').getAttribute('tabIndex')).toEqual('0');
+        expect(container.querySelector('.cmds-tooltip__trigger').getAttribute('tabIndex')).not.toEqual(null);
+    });
+
+    it('should not have tabIndex when isTriggerFocusableElement is true', () => {
+        const {container} = render(
+            <Tooltip
+                id="test-tooltip"
+                tooltipTriggerSlot={<button>Target</button>}
+                tooltipSlot={<span>Tooltip text</span>}
+                isTriggerFocusableElement={true}
+            />
+        );
+
+        expect(container.querySelector('.cmds-tooltip__trigger').getAttribute('tabIndex')).toEqual(null);
+        expect(container.querySelector('.cmds-tooltip__trigger').getAttribute('tabIndex')).not.toEqual('0');
     });
 
     it('should output correct position (top left)', () => {
@@ -251,7 +275,7 @@ describe('Tooltip Slot', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--left-middle').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`top: calc(50% + 5px)`)
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`top: calc(50% + 5px)`);
     });
 
     it('should output correct offset (right middle)', () => {
@@ -403,12 +427,12 @@ describe('Tooltip Popover', () => {
 
     it('should output correct custom width', () => {
         const {container} = render(
-            <TooltipPopover id="test-tooltip" width={120}>
+            <TooltipPopover id="test-tooltip" width="120px">
                 <span>Tooltip text</span>
             </TooltipPopover>
         );
 
-        expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: 7.50rem`);
+        expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: 120px`);
     });
 
     it('should output automatic width', () => {
@@ -552,7 +576,8 @@ describe('Tooltip Popover', () => {
 describe('Tooltip Infotip', () => {
     it('should output correct appearance', () => {
         const {container} = render(
-            <Tooltip id="test-1-tip"
+            <Tooltip
+                id="test-1-tip"
                 type="infotip"
                 tooltipTriggerSlot={<p>Target</p>}
                 tooltipSlot={<span>Tooltip text</span>}
@@ -566,12 +591,50 @@ describe('Tooltip Infotip', () => {
 describe('TooltipPopover Infotip', () => {
     it('should output correct appearance', () => {
         const {container} = render(
-            <TooltipPopover id="test-1-tip"
-                type="infotip">
+            <TooltipPopover id="test-1-tip" type="infotip">
                 Tooltip text
             </TooltipPopover>
         );
 
         expect(container.querySelectorAll('.cmds-tooltip-popover--infotip').length).toEqual(1);
+    });
+});
+
+describe('Tooltip text alignment', () => {
+    it('should render the text alignment center in tooltip', () => {
+        const {container} = render(
+            <Tooltip
+                id="default-tip"
+                textAlign="center"
+                tooltipTriggerSlot={<strong>The Maine</strong>}
+                tooltipSlot={
+                    <span>
+                        Hey I’m just a little tooltip! 👋 Nullam quis risus eget urna mollis ornare vel eu leo. Etiam
+                        porta sem malesuada magna mollis euismod.
+                    </span>
+                }
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--text-align-center').length).toEqual(1);
+    });
+
+    it('should render the text alignment left in infotip', () => {
+        const {container} = render(
+            <Tooltip
+                id="default-tip"
+                textAlign="left"
+                type="infotip"
+                tooltipTriggerSlot={<strong>The Maine</strong>}
+                tooltipSlot={
+                    <span>
+                        Hey I’m just a little tooltip! 👋 Nullam quis risus eget urna mollis ornare vel eu leo. Etiam
+                        porta sem malesuada magna mollis euismod.
+                    </span>
+                }
+            />
+        );
+
+        expect(container.querySelectorAll('.cmds-tooltip--text-align-left').length).toEqual(1);
     });
 });

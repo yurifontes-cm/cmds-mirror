@@ -1,3 +1,18 @@
+#### 13.3.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
+#### 13.2.0 (26 Mar 2021)
+* Add: `styles` property to allow custom styles from [React-select](https://react-select.com/styles) API. This customisation requires `typeaheadStyles` to be passed, e.g. `control: (typeaheadStyles) => ({...typeaheadStyles})`.
+
+#### 13.1.0 (26 Mar 2021)
+* Add: `description` property for a description that will appear below the Typeahead.
+
+#### 13.0.0 (25 Mar 2021)
+- Remove: `isNoOptionsTextVisible` boolean. You now no longer need this property as this is managed entirely by `noOptionsMessage`. If you need to turn this off now you would use:
+`noOptionsMessage={() => null}`
+- Fix: `noOptionsMessage` so that you can actually pass in the function which returns a string or null.
+- Change: `noOptionsMessage` so it no longer depends upon `isNoOptionsTextVisible={false}`.
+
 #### 12.0.0 (1 Dec 2020)
 
 -   Remove: `makeAnimated` to allow entire text appear in the label and the ellipsis appears only depending on the width of the select field or from the parent level which has 30 max chars.

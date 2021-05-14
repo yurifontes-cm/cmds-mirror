@@ -21,6 +21,7 @@ interface ChoiceProps {
     name: string;
     type: 'radio' | 'checkbox';
     qaOverride?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Choice extends PureComponent<ChoiceProps, {}> {
@@ -90,6 +91,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
@@ -98,6 +103,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         hideLabel: false,
         isIndeterminate: false,
         type: 'radio',
+        version: 'current',
     };
 
     render() {
@@ -116,6 +122,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             type,
             qaOverride,
             checked,
+            version,
             ...inputProps
         } = this.props;
 
@@ -148,6 +155,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             <div
                 className={classNames({
                     [`cmds-choice`]: true,
+                    [`cmds-choice--version-${version}`]: true,
                     [`cmds-choice--panel`]: hasPanelAppearance,
                     [`cmds-choice--${appearanceType}`]: appearanceType,
                 })}>

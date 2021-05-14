@@ -24,7 +24,7 @@ const variables = [
     },
     {
         'id': '$cmds-dialog-overlay-background-color',
-        'value': 'rgba($cmds-g-color-white, 0.6)',
+        'value': 'rgba($cmds-g-color-almost-black, 0.25)',
         category: categories.color,
         displayProperty: 'background',
     },
@@ -53,14 +53,8 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-dialog-inner-wrapper-border-color',
-        'value': '$cmds-g-color-border-primary',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         'id': '$cmds-dialog-inner-wrapper-border-radius',
-        'value': '4',
+        'value': '8',
         category: categories.border,
         displayProperty: 'border-radius',
     },
@@ -84,13 +78,13 @@ const variables = [
     },
     {
         'id': '$cmds-dialog-close-button-top-position',
-        'value': '8',
+        'value': '10',
         category: categories.spacing,
         displayProperty: 'padding',
     },
     {
         'id': '$cmds-dialog-close-button-right-position',
-        'value': '12',
+        'value': '10',
         category: categories.spacing,
         displayProperty: 'padding',
     },

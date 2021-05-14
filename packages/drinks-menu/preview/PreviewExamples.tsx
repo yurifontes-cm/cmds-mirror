@@ -48,7 +48,7 @@ const controlSetup = {
     controls,
     defaultState: {
         panels: 'one',
-    }
+    },
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
@@ -96,7 +96,7 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
     },
-    ...staticExamples
+    ...staticExamples,
 ];
 
 export {examples};

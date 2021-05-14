@@ -3,7 +3,7 @@
 exports[`Lozenge should render 1`] = `
 <div>
   <span
-    class="cmds-lozenge cmds-lozenge--light cmds-lozenge--uppercase"
+    class="cmds-lozenge cmds-lozenge--version-current cmds-lozenge--light cmds-lozenge--uppercase"
   >
     Developer
   </span>

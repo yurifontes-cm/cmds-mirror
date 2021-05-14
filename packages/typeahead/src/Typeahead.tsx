@@ -22,20 +22,22 @@ export interface TypeaheadProps extends SelectComponentsProps {
      * Allows you to add a component or element that appears to the right of the Typeahead.
      */
     connectRight?: React.ReactNode | React.ReactNode[];
-    /** A unique identifier for the component. Adds a qa hook and attaches the label to the input. */
-    id: string;
+    /**
+     * Allows you to add descriptive text below the Typeahead.
+     */
+    description?: React.ReactNode;
     /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
     /** Visually hides the label. */
     hideLabel?: boolean;
+    /** A unique identifier for the component. Adds a qa hook and attaches the label to the input. */
+    id: string;
     /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
     /** Signals that the component is disabled. */
     isDisabled?: boolean;
     /** Signals that the component is in an invalid state. */
     isInvalid?: boolean;
-    /** Signals if the “No options” text in the dropdown is visible. */
-    isNoOptionsTextVisible?: boolean;
     /** Set text to the input field. */
     inputValue?: string;
     /** Add prefix text inside the input field. */
@@ -64,10 +66,16 @@ export interface TypeaheadProps extends SelectComponentsProps {
     qaOverride?: string;
     /** An array of options supplied to the Typeahead. */
     options?: GroupedOptionsType<OptionTypeBase> | OptionsType<OptionTypeBase>;
+    /** An array of custom styles supplied to the Typeahead. */
+    styles?: object;
     /** Controlled way of setting what is selected in the Typeahead. */
     value?: ValueType<OptionTypeBase>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
     defaultValue?: ValueType<OptionTypeBase>;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 /**
@@ -75,40 +83,43 @@ export interface TypeaheadProps extends SelectComponentsProps {
  */
 const Typeahead = ({
     connectRight,
+    description,
     errorMessage,
     id,
     hideLabel,
     label,
     isDisabled,
     isInvalid,
-    isNoOptionsTextVisible = true,
-    inputValue,
-    prefixText,
+    noOptionsMessage = ({inputValue: string}) => 'No options',
+    prefixText = '',
     qaOverride,
+    styles,
+    version = 'current',
     ...reactSelectProps
 }: TypeaheadProps) => {
     const {isCreateable} = reactSelectProps;
 
-    const prefixTextStyles = (prefix?: string) => ({
-        alignItems: 'center',
-        display: 'flex',
+    const prefixTextStyles = (prefix?: string) => {
+        return prefix === '' ? {} : {
+            alignItems: 'center',
+            display: 'flex',
 
-        ':before': {
-            content: `"${prefix}"`,
-            display: 'block',
-            marginRight: 8,
-        },
-    });
-
-    const colourStyles = {
-        input: (styles: Styles) => ({...styles, ...prefixTextStyles(prefixText)}),
-        placeholder: (styles: Styles) => ({...styles, ...prefixTextStyles(prefixText)}),
-        singleValue: (styles: Styles) => ({...styles, ...prefixTextStyles(prefixText)}),
+            ':before': {
+                content: `"${prefix}"`,
+                display: 'block',
+                marginRight: 8,
+            },
+        }
     };
 
-    const noOptionsMessage = (inputObj: any) => (isNoOptionsTextVisible === false ? null : 'No options');
+    const presetStyles = {
+        input: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        placeholder: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        singleValue: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        ...styles,
+    };
 
-    const selectStyles = Boolean(prefixText) && colourStyles;
+    const selectStyles = presetStyles;
 
     const {
         createOptionPosition = 'first',
@@ -167,6 +178,7 @@ const Typeahead = ({
         <div
             className={classNames({
                 'cmds-typeahead': true,
+                [`cmds-typeahead--version-${version}`]: true,
                 [`qa-typeahead-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
@@ -182,7 +194,14 @@ const Typeahead = ({
                 {isCreateable ? renderCreatableSelect() : renderSelect()}
                 {connectRight}
             </div>
-            {Boolean(isInvalid) && <FormHint errorMessage={errorMessage} id={`${id}-hint`} isInvalid={isInvalid} />}
+            {Boolean(description || isInvalid) &&
+                <FormHint
+                    errorMessage={errorMessage}
+                    id={`${id}-hint`}
+                    isInvalid={isInvalid}
+                    description={description}
+                />
+            }
         </div>
     );
 };

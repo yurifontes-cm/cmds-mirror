@@ -44,7 +44,8 @@ export type Permissions = {
     subscribers: boolean;
     setupguide: boolean;
     transactional: boolean;
-    cmclogin: boolean,
+    commerce: boolean,
+    isCommerceInNewTab: boolean;
     chromeOptions: ChromeOptions;
     templates: boolean;
     admin: boolean;

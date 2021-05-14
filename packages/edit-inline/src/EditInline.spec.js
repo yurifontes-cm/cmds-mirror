@@ -1,25 +1,92 @@
 import {render, fireEvent} from '@testing-library/react';
-import React, {Component} from 'react';
+import {prettyDOM} from '@testing-library/dom';
+import userEvent from '@testing-library/user-event'
+import React, {useEffect, useState} from 'react';
 import {EditInline} from './EditInline';
 
 describe('EditInline', () => {
     it('should render', () => {
-        const {container} = render(<EditInline editButtonText="Rename"
+        const {container} = render(<EditInline
+            ariaLabel="Name your campaign"
+            buttonText="Rename"
             id="default"
-            isEditable={false}
-            textValue={'bob'} />);
+            value={'bob'} />);
 
         expect(container).toMatchSnapshot();
     });
 
     it('should have the correct qa hook', () => {
-        const {container} = render(<EditInline editButtonText="Rename"
+        const {container} = render(<EditInline
+            ariaLabel="Name your campaign"
+            buttonText="Rename"
             id="default"
-            isEditable={false}
-            textValue={'bob'} />);
+            value={'bob'} />);
 
             expect(container.querySelector('.qa-edit-inline-button-default')).toBeTruthy();
-    })
+    });
+
+    it('should have temporary update behaviour if type is confirm', () => {
+
+        const confirmFn = jest.fn();
+
+        const {container} = render(<EditInline
+            ariaLabel="Name your campaign"
+            buttonText="Rename"
+            id="confirm"
+            onSave={(textValue) => {
+                confirmFn(textValue);
+            }}
+            value={'bob'} />);
+
+        const editButton = container.querySelector('.qa-edit-inline-button-confirm');
+
+        userEvent.click(editButton);
+
+        const input = container.querySelector('.qa-input-editable-confirm');
+
+        expect(input).toBeDefined();
+
+        userEvent.type(input, 'wat');
+
+        expect(confirmFn).not.toHaveBeenCalled();
+
+        userEvent.click(container.querySelector('.qa-edit-inline-save-button'));
+
+        expect(confirmFn).toHaveBeenCalled();
+    });
+
+    it('should have instant update behaviour if type is basic', () => {
+
+        const basicTestFn = jest.fn();
+
+        const TestComponent = () => {
+
+            const [textValue, setTextValue] = useState('bob');
+
+            return (<EditInline
+                ariaLabel="Name your campaign"
+                buttonText="Rename"
+                id="basic"
+                type="basic"
+                onSave={(value) => {
+                setTextValue(value);
+                basicTestFn(value);
+            }}
+                value={textValue} />)
+        }
+
+        const {container} = render(<TestComponent />);
+
+        const editButton = container.querySelector('.qa-edit-inline-button-basic');
+
+        userEvent.click(editButton);
+
+        expect(container.querySelector('.qa-input-editable-basic')).toBeDefined();
+
+        userEvent.type(container.querySelector('.qa-input-editable-basic'), 'Hello, World!');
+
+        expect(basicTestFn).toHaveBeenCalled();
+    });
 
 
 });

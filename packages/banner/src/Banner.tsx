@@ -14,6 +14,7 @@ export interface Props {
     onClose?: () => void;
     type?: 'simple';
     qaOverride?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 interface AppearanceDictionary {
@@ -54,22 +55,27 @@ class Banner extends PureComponent<Props, {}> {
          */
         onClose: PropTypes.func,
         /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
         /**
          * Specifies the type of Banner.
          */
         type: PropTypes.oneOf(['simple']),
+        /**
+         * Provides us with the ability to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
         appearance: 'info',
         hasIcon: true,
+        version: 'current',
     };
 
     render() {
-        const {appearance, children, hasIcon, heading, id, onClose, qaOverride, type} = this.props;
+        const {appearance, children, hasIcon, heading, id, onClose, qaOverride, type, version} = this.props;
 
         const callBackFn = onClose;
 
@@ -79,6 +85,7 @@ class Banner extends PureComponent<Props, {}> {
             [`cmds-banner--${type}`]: type,
             [`qa-banner--${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
+            [`cmds-banner--version-${version}`]: true,
         });
 
         const iconAppearanceTypes: AppearanceDictionary = {

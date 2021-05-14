@@ -1,3 +1,6 @@
+#### 1.3.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 1.2.1 (9 Jul 2020)
 * Fix: Make some Custom property namespaces more unique to codeblock
 

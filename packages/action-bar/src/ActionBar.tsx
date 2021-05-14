@@ -1,20 +1,26 @@
 import React from 'react';
+import classNames from 'classnames';
 import './ActionBar.scss';
 
 interface ActionBarProps {
-    /** Adds description and actionable elements on the left side. */
-    descriptionSlot: React.ReactNode | React.ReactNode[];
     /** Adds actions in a group on the right side. The component will handle the spacing for multiple children elements. */
     actionSlot: React.ReactNode[];
+    /** Adds description and actionable elements on the left side. */
+    descriptionSlot: React.ReactNode | React.ReactNode[];
+    version?: 'legacy' | 'current' | 'next';
 }
 
 /**
  * Creates ActionBar component which accepts the description and descriptionSlot on the left and actionSlot on the right side.
  */
 
-const ActionBar = ({descriptionSlot, actionSlot}: ActionBarProps) => {
+const ActionBar = ({descriptionSlot, actionSlot, version = 'current'}: ActionBarProps) => {
     return (
-        <div className="cmds-action-bar">
+        <div
+            className={classNames({
+            'cmds-action-bar': true,
+            [`cmds-action-bar--version-${version}`]: true,
+        })}>
             <div className="cmds-g-layout-pinned">
                 <div className="cmds-action-bar__description cmds-g-layout-grouping">{descriptionSlot}</div>
                 {actionSlot && <div className="cmds-g-layout-grouping">{actionSlot.map((button) => button)}</div>}

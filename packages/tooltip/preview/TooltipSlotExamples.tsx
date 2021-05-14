@@ -57,7 +57,7 @@ const tooltipSlot = () => (
                 id="tooltip-slot-right-middle"
                 isInline={true}
                 isActive={true}
-                width={500}
+                width="500px"
                 tooltipSlot={
                     <div>
                         <p><strong>width 500px</strong></p>

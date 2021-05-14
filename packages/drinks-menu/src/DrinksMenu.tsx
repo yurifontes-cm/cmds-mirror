@@ -48,9 +48,15 @@ interface DrinksMenuProps {
      * Unique identifier for drinks menu.
      */
     id: string;
+    isOpenOnLoad?: boolean;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
+
 }
 
-const DrinksMenu = ({buttonSlot, children, id, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
+const DrinksMenu = ({buttonSlot, version = 'current', children, id, isOpenOnLoad, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
     const drinksMenuTrigger = useRef<HTMLButtonElement>(null);
     // the primary panel is always active when open, the secondary panels will open on top of them
 
@@ -136,6 +142,18 @@ const DrinksMenu = ({buttonSlot, children, id, onDrinksMenuChange = () => {}}: D
      * that is used in the button slot, e.g. “1 issue” or “6” (in a circle for suggestions).
      */
 
+    useEffect(() => {
+        if (isOpenOnLoad) {
+            setAssistantOpen(true);
+            setSecondaryAssistantPanelKey('primary');
+
+            // focus the primary panel
+            const primaryPanel = document.querySelector('.js-drinks-menu-panel-primary');
+
+            (primaryPanel as HTMLElement).focus();
+        }
+    }, [isOpenOnLoad]);
+
     return (
         <ActiveDrinksPanelContext.Provider
             value={{
@@ -168,6 +186,7 @@ const DrinksMenu = ({buttonSlot, children, id, onDrinksMenuChange = () => {}}: D
             <div
                 className={classNames({
                     'cmds-drinks-menu': true,
+                    [`cmds-drinks-menu--version-${version}`]: true,
                     'js-drinks-menu': true,
                     [`qa-drinks-menu-${id}`]: id,
                     [`js-drinks-menu-${id}`]: id,

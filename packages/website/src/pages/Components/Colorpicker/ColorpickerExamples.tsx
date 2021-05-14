@@ -135,6 +135,8 @@ import React, {useState} from 'react';
 import {ColorPicker} from '@cmds/colorpicker';
 
 const Example = () => {
+
+    const [color, setColor] = useState('#cc0000');
     ${
         exampleState.isManual
             ? `
@@ -157,9 +159,9 @@ const Example = () => {
                 : ``
         }
             id="example-colorpicker"
-            defaultColor="#cc0000"
+            defaultColor={color}
             onChange={(color) => {
-                console.log('chosen color', color);
+                setColor(color);
             }}${
                 exampleState.label
                     ? `

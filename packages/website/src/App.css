@@ -246,6 +246,14 @@
     top: -4px;
 }
 
+.cmds-docs-table ul {
+    margin-top: 0;
+}
+
+.cmds-docs-table p:first-child {
+    margin-top: 0;
+}
+
 @keyframes cmds-docs-slightfade {
     0% {
         opacity: 0;

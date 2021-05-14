@@ -193,7 +193,9 @@ const CalendarExamples = () => {
                 year: 2020,
             }}
             type="single-date"
-            onSelectDate={({day, month, year}) => { console.log({day, month, year}); }}`
+            onSelectDate={({day, month, year}) => {
+                setSingleDate({day, month, year});
+            }`
             : ''
     }${
         exampleState.type === 'multi-date'
@@ -201,8 +203,12 @@ const CalendarExamples = () => {
             startDate={startDate}
             endDate={endDate}
             type="multi-date"
-            onSelectStartDate={({day, month, year}) => { console.log({day, month, year}); }}
-            onSelectEndDate={({day, month, year}) => { console.log({day, month, year}); }}`
+            onSelectStartDate={({day, month, year}) => { 
+                setStartDate({day, month, year});
+            }
+            onSelectEndDate={({day, month, year}) => { 
+                setEndDate({day, month, year});
+            }`
             : ''
     }${
         exampleState.disabledAfter
@@ -322,6 +328,24 @@ import {InlineDialog} from '@cmds/inline-dialog';
 import {CalendarIcon} from '@cmds/icon';
  
 const Example = () => {
+    ${exampleState.type === 'single-date' ? `
+    const [singleDate, setSingleDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    });` : ``}
+    ${exampleState.type === 'multi-date' ? `const [startDate, setStartDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+    ` : ``}
     return (
     ${
         exampleState.isWithinPopup

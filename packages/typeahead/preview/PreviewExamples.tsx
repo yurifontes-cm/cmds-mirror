@@ -49,7 +49,7 @@ const controls = [
             {
                 name: 'Customized Options',
                 id: 'custom-options',
-            }
+            },
         ],
     },
     {
@@ -80,10 +80,21 @@ const controls = [
                 name: 'Label',
                 id: 'hasLabel',
             },
-
+            {
+                name: 'Description',
+                id: 'hasDescription',
+            },
             {
                 name: 'Show “No options” text',
                 id: 'isNoOptionsTextVisible',
+            },
+            {
+                name: 'Custom no options message',
+                id: 'hasCustomNoOptionsMessage',
+            },
+            {
+                name: 'Custom text cursor',
+                id: 'hasCustomCursor',
             },
             {
                 name: 'Error state',
@@ -141,15 +152,18 @@ const controlSetup = {
         connectRight: 'none',
         isMulti: false,
         hasLabel: true,
+        hasDescription: false,
         isDisabled: false,
         isInvalid: false,
         isNoOptionsTextVisible: true,
+        hasCustomNoOptionsMessage: false,
+        hasCustomCursor: false,
     }
 }
 
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    
+
     const customFilter = exampleState.variant === 'custom-filter' ? customFilterLocation : undefined;
 
     const connectRightType: {[key: string]: any} = {
@@ -196,11 +210,15 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const components = componentList[exampleState.variant] || undefined;
 
+    const noOptionsMessageText = exampleState.hasCustomNoOptionsMessage ? 'No available options' : 'No options';
+    const noOptionsMessage = exampleState.isNoOptionsTextVisible ? () => noOptionsMessageText : () => null;
+
     return (
         <div style={{width: '100%'}}>
             <Typeahead
                 id="Default"
                 label="Default typeahead"
+                description={exampleState.hasDescription ? `We like to type ahead` : undefined}
                 hideLabel={!exampleState.hasLabel}
                 onChange={(selected) => {
                     console.log('you selected', selected);
@@ -215,7 +233,15 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 isDisabled={exampleState.isDisabled}
                 errorMessage="Please select an option"
                 isInvalid={exampleState.isInvalid}
-                isNoOptionsTextVisible={exampleState.isNoOptionsTextVisible}
+                noOptionsMessage={noOptionsMessage}
+                styles={exampleState.hasCustomCursor ?
+                    {
+                        control: (typeaheadStyles) => ({
+                            ...typeaheadStyles,
+                            cursor: 'text',
+                        }),
+                    }
+                : undefined}
             />
         </div>
     )

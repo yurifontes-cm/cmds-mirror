@@ -1,3 +1,6 @@
+#### 1.3.0 (20 Apr 2021)
+* Add: `version` to manage visual breaking changes.
+
 #### 1.2.0 (3 Nov 2020)
 
 * Add: `id`, `className` and `onKeyDown` to facilitate `ActionBarButton`’s use as an Inline dialog button slot.

@@ -2,10 +2,10 @@
  * Links for Site Navigation
  */
 
-export const createSiteNavigationLinks = (clientId: string) => [
+export const createSiteNavigationLinks = (clientId: string, useLegacyOverviewPageInNav = true) => [
     {
         id: 'overview',
-        link: '/',
+        link: useLegacyOverviewPageInNav ? '/' : `/overview/${clientId}`,
         name: 'Overview',
     },
     {
@@ -27,6 +27,7 @@ export const createSiteNavigationLinks = (clientId: string) => [
         id: 'subscribers',
         link: `/subscribers/manage/${clientId}`,
         name: 'Lists & subscribers',
+        qaOverride: 'lists-and-subscriber',
     },
     {
         id: 'insights',
@@ -39,9 +40,9 @@ export const createSiteNavigationLinks = (clientId: string) => [
         name: 'Integrations',
     },
     {
-        id: 'cmclogin',
+        id: 'commerce',
         link: `/cmcommerce/login/${clientId}`,
-        name: 'CM Commerce',
+        name: 'Commerce',
     },
 ];
 

@@ -118,6 +118,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
     render() {
 
         const {
+            noOptionsMessage = (inputObj: {inputValue: string}) => null,
             ...reactSelectProps
         } = this.props;
 
@@ -129,6 +130,7 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
                     isCreateable={true}
                     value={{value: value as string, label: value as string}}
                     inputValue={inputValue}
+                    noOptionsMessage={noOptionsMessage}
                     onBlur={this.creatableHandleBlur as any}
                     onFocus={this.creatableHandleFocus as any}
                     onInputChange={this.creatableHandleInputChange as any}

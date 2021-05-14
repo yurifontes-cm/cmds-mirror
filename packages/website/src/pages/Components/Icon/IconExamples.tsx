@@ -227,6 +227,29 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Color',
+        id: 'color',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (currentColor)',
+                id: 'currentColor',
+            },
+            {
+                name: '#016a19 (green)',
+                id: '#016a19',
+            },
+            {
+                name: '#717a8a (grey)',
+                id: '#717a8a',
+            },
+            {
+                name: '#fb911b (orange)',
+                id: '#fb911b',
+            },
+        ],
+    },
 ];
 
 /**
@@ -244,6 +267,7 @@ const IconExamples = () => {
         size: 'x-large',
         icon: 'InfoIcon',
         isCustom: false,
+        color: 'currentColor',
     });
 
     useEffect(() => {
@@ -331,6 +355,13 @@ const IconExamples = () => {
               }
             : {};
 
+    const showIconOutput = () => (
+        `<${exampleState.icon} ${exampleState.color !== 'currentColor' ? `
+            color="${exampleState.color}"
+            ` : ''}size="${exampleState.size}" ${exampleState.color !== 'currentColor' ? `
+        `:''}/>`
+    );
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -341,14 +372,18 @@ const IconExamples = () => {
                                 <Icon
                                     fill="none"
                                     size={exampleState.size}
-                                    stroke="currentColor"
+                                    stroke={exampleState.color}
                                     strokeWidth="2"
                                     viewBox="0 0 24 24"
                                 >
                                     <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
                                 </Icon>
                             ) : (
-                                <Tag size={exampleState.size} {...specialProps} />
+                                <Tag
+                                    color={exampleState.color}
+                                    size={exampleState.size}
+                                    {...specialProps}
+                                />
                             )
                         }
                     />
@@ -377,12 +412,12 @@ const Example = () => {
         ${exampleState.isCustom ? `<Icon
             fill="none"
             size="${exampleState.size}"
-            stroke="currentColor"
+            stroke="${exampleState.color}"
             strokeWidth="2"
             viewBox="0 0 24 24"
         >
             <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
-        </Icon>` : `<${exampleState.icon} size="${exampleState.size}" />`}
+        </Icon>` : showIconOutput()}
     );
 }
 

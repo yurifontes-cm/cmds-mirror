@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {render, screen, fireEvent} from '@testing-library/react';
+import {render, screen, fireEvent, prettyDOM} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/extend-expect';
 import {act} from 'react-dom/test-utils';
@@ -28,6 +28,25 @@ describe('DrinksMenu', () => {
         </DrinksMenu>);
 
         expect(container).toBeTruthy();
+    });
+
+    it('should open on load when the property isOpenOnLoad is passed', () => {
+        const menuCallback = jest.fn();
+
+        // this drinks menu change call back is not working as it should. It is firing once with false.
+        const {container} = render(<DrinksMenu isOpenOnLoad={true} onDrinksMenuChange={menuCallback} buttonSlot={<button>Hi</button>} id="test1">
+            <DrinksMenuPanel
+                type="primary"
+                heading="Assistant"
+            >
+                <div>woo</div>
+            </DrinksMenuPanel>
+        </DrinksMenu>);
+
+        expect(menuCallback).toHaveBeenCalled();
+
+        expect(container.querySelector('.qa-drinks-menu-test1.is-open')).toBeTruthy();
+
     });
 
     it('should open the panel if you click the trigger.', () => {

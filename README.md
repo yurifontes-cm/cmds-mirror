@@ -1,5 +1,5 @@
 # CMDS - Component library
-Last updated: 12 Dec 2019
+Last updated: 4 May 2021 💫
 
 ## Prerequisite
  * Install [node/npm](https://nodejs.org/en/)
@@ -10,7 +10,7 @@ In the root of the repo
 ```
 $ yarn install
 ```
-This installs all packages used by the repo. This will take some time on your first run, but be cached on subsequent runs. 
+This installs all packages used by the repo. This will take some time on your first run, but be cached on subsequent runs.
 ```
 $ lerna bootstrap
 ```
@@ -32,57 +32,9 @@ Fire up the preview app
 ```
 yarn start
 ```
-![Preview app](https://git.campmon.com/raw/CMDS/cmds/master/documentation/preview-app-example.png?token=AAAAbRQlLpoVK3ML1fnvb9i3_n8h5cBEks5d-rENwA%3D%3D)
-This app exists so that you can document and verify different permutations of a component, and share those same documented permutations to your tests.
 
-To create previews we go into 
-```/packages/button/previews/PreviewExamples.tsx```
+For more details on working with the interactive preview app read: [Getting your workspace ready in Preview App](https://git.campmon.com/CMDS/cmds/blob/master/gettingworkspaceready.md)
 
-We might make a preview for a loading secondary button
-
-```tsx
-export const isLoadingSecondary = () => (
-    <Button id="secondaryLoading" appearance="secondary" isLoading={true}>
-        Hello Button
-    </Button>
-);
-```
-We'd then add it to the examples array.
-
-```tsx
-const examples = [
- {
-        name: 'Loading secondary', // name in the menu
-        category: 'Loading', // menu category
-        component: isLoadingSecondary // component
-  },
-];
-```
-Now our preview might need access to some CSS that we don't necessarily want to publish with the component, so editing `Preview.css` will allow us to do anything we need for our visual setup. Such as some other component CSS files:
-```scss
-@import '@cmds/css-global/dist/cmds.css';
-@import '@cmds/icon/dist/component.css';
-@import '@cmds/spinner/dist/component.css';
-```
-
-### Reusing our preview setup in our testing spec file
-Remember how we exported `isLoadingSecondary` in our preview file? We can now import that into our `Button.spec.js` file.
-
-```tsx
-import {isLoadingSecondary} from '../preview/PreviewExamples';
-```
-and then use it in our assertions
-```tsx
-describe('Button component', () => {
-    it('should render Spinner and be disabled if `isLoading`', () => {
-        const wrapper = mount(<isLoadingSecondary />);
-
-        expect(wrapper.find('.cmds-spinner').length).toEqual(1);
-        expect(wrapper.find('.is-disabled').length).toEqual(1);
-        expect(wrapper.find('button[disabled]').length).toEqual(1);
-    });
-});
-```
 #### Running tests as you change code
 Jest will run tests against only code that you change.
 ```
@@ -160,7 +112,7 @@ np
 
 
 #### Troubleshooting
-Since we switched to yarn we've had the unforunate side effect of `np` not correctly pushing tags to git, so instead of individual tags, it pushes a global version which sometimes you'll encounter a `version already exists`
+Since we switched to yarn we've had the unfortunate side effect of `np` not correctly pushing tags to git, so instead of individual tags, it pushes a global version which sometimes you'll encounter a `version already exists`
 We've added a script to handle this scenario
 ```
 yarn run tagreset [versionnumber]
@@ -171,7 +123,7 @@ This will clean up and allow you to publish, there are no nasty side effects to 
 Once published, ensure the changelog is up to date
 ![Changelog](https://git.campmon.com/CMDS/cmds/blob/master/documentation/changelog.png)
 
-## Adding to the website
+## Adding a component to the website
 Once your module is published, the next step is to ensure that the website is up to date.
 
 ![Website](https://git.campmon.com/CMDS/cmds/blob/master/documentation/website.png)
@@ -190,7 +142,7 @@ We then either add or modify the examples file related to the component.
 - Making button as an example: Its guidelines are written in `ButtonDocument.tsx`
 - The preview at the top of the page is in `ButtonPreview.tsx`
 - The examples are in `ButtonExamples.tsx`
-- Learn the main concepts of how the examples are put together within `ButtonExamples`. 
+- Learn the main concepts of how the examples are put together within `ButtonExamples`.
 
 ### Other useful information for display
 We try to keep meta data related to components local to the components, when it comes to displaying examples we leave this up to the website setup. Most of this data is found in the `package.json` in the components.
@@ -208,6 +160,32 @@ Announce the updated version in the #ui-cm channel. As a general rule to reduce 
 
 ![Announce](https://git.campmon.com/CMDS/cmds/blob/master/documentation/announce.png)
 
+## Adding a new page to the website
 
+### Create the page
 
+Create a new `*.js` file in a folder inside `packages/website/src/pages`, in this case we’re using the example `packages/website/src/pages/UIPatterns`.
 
+Make sure it’s properly exported (you may have to update an `index.js` file in the same folder).
+
+### Add a route
+
+File to update: `packages/website/src/App.js`
+
+Add your `import` at the top of the file and then add a new route:
+
+```
+<Route exact={true} path="/ui-patterns/tables" render={() => <Tables/>} />
+```
+
+### Sidebar navigation
+
+File to update: `packages/website/src/pages/Navigation/Navigation.js`
+
+Add your new page to the `categoryItems` in the relevant category, for example:
+
+```
+categoryItems={[
+    {to: '/ui-patterns/tables', title: 'Tables'},
+]}
+```

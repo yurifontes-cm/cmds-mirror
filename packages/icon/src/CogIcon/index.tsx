@@ -6,12 +6,11 @@ interface Props extends BaseIconProps {
     size: IconSize;
 }
 
-const CogIcon = ({...props}: Props) => {
+const CogIcon = ({color, ...props}: Props) => {
     return (
         <Icon
-            color="none"
             fill="none"
-            stroke="currentColor"
+            stroke={color}
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"

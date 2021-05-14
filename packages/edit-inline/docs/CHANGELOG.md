@@ -1,3 +1,24 @@
+#### 10.0.1 (23 Apr 2021)
+* Fix: Make it so `EditInline` is less sensitive to layouts it lives in when it opens, making it so it doesn't shift vertically when it opens.
+
+#### 10.0.0 (21 Apr 2021)
+* Change: if `buttonText` is not supplied, the button to open the `EditInline` component won't appear. You can still click on the text to open the editable mode.
+
+#### 9.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
+#### 9.0.0 (19 Apr 2021)
+* Change: General overhaul of component
+* Remove: `children`, `isControlledOpen`, `onCommitChange`, `onEditableChange`, `editButtonText`, `onChange` props
+* Change: `ariaLabel` replaces `label`
+* Change: `onSave` replaces `onChange`
+* Add: `type` this enables two types of `EditInline` one with confirm save behaviour with a temporary value that triggers `onSave` when the save button has been pressed, one that triggers `onSave` on every key stroke.
+* Add: `onTempChange` to track unsaved changes on the input, added for the purpose of inline validation.
+
+#### 8.2.0 (16 Apr 2021)
+* Add: `isControlledOpen` a way to manually control the open/close of the input's edit mode.
+* Add: `onCommitChange` hook to fire when an escape key or enter key is pressed.
+
 #### 8.1.0 (8 Jul 2020)
 * Add: Css Custom properties.
 

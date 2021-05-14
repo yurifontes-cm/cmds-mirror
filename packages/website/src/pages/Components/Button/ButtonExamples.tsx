@@ -31,13 +31,6 @@ const controls = [
                     return exampleState.isIconOnly === true;
                 },
             },
-            // {
-            //     name: 'Danger',
-            //     id: 'danger',
-            //     disableRule: (exampleState: any) => {
-            //         return exampleState.isIconOnly === true;
-            //     },
-            // },
             {
                 name: 'Link',
                 id: 'link',
@@ -230,9 +223,6 @@ const ButtonExamples = () => {
                 break;
             case 'secondary':
                 buttonText = 'Add new field';
-                break;
-            case 'danger':
-                buttonText = 'Delete this campaign';
                 break;
             default:
                 buttonText = 'Send a test campaign';

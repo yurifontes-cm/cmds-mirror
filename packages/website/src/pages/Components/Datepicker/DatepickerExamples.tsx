@@ -108,6 +108,12 @@ const DatepickerExamples = () => {
           }
         : {};
 
+    const [singleDate, setSingleDate] = useState({year: '2018', month: '11', day: '18'});
+
+    const [startDate, setStartDate] = useState({year: '2018', month: '11', day: '18'});
+
+    const [endDate, setEndDate] = useState({year: '2018', month: '12', day: '11'});
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -117,7 +123,7 @@ const DatepickerExamples = () => {
                             <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
                                 <Datepicker
                                     isDateError={exampleState.isDateError}
-                                    date={{year: '2018', month: '11', day: '18'}}
+                                    date={singleDate}
                                     disableDates={disabledDateProps}
                                     isDateBlank={true}
                                     hideLabel={!exampleState.label}
@@ -125,19 +131,24 @@ const DatepickerExamples = () => {
                                     label="Start Date"
                                     isClearable={exampleState.isClearable}
                                     id="start-date-example"
-                                    onDateChange={(dateObj) => {
-                                        console.log('dateObj: ', dateObj);
+                                    onDateChange={({year, month, day}) => {
+                                        console.log('dateObj: ', {day, month, year});
+                                        setSingleDate({year, month, day});
+                                        
                                     }}
                                 />
                                 {exampleState.isRanged ? (
                                     <Datepicker
                                         isDateError={false}
-                                        date={{year: '2018', month: '12', day: '11'}}
+                                        date={endDate}
                                         validateErrorMessage="Formatting error"
                                         isClearable={exampleState.isClearable}
                                         label="End Date"
                                         id="end-date-example"
-                                        onDateChange={() => {}}
+                                        onDateChange={({day, month, year}) => {
+                                            console.log('dateObj: ', {day, month, year});
+                                            setEndDate({day, month, year});
+                                        }}
                                     />
                                 ) : null}
                             </div>
@@ -164,17 +175,24 @@ import React, {useState} from 'react';
 import {Datepicker} from '@cmds/datepicker';
 
 const Example = () => {
+    ${exampleState.isRanged ? `
+    const [startDate, setStartDate] = useState({year: '2018', month: '11', day: '18'});
+
+    const [endDate, setEndDate] = useState({year: '2018', month: '12', day: '11'});
+    ` : `
+    const [singleDate, setSingleDate] = useState({year: '2018', month: '11', day: '18'});
+    `}
     return (
         <React.Fragment>
             <Datepicker
                 label="Start date"
                 id="example-datepicker"
-                date={{year: '2018', month: '12', day: '11'}}
+                date={${exampleState.isRanged ? `startDate` : `singleDate`}}
                 validateErrorMessage="Formatting error"
                 isClearable={${exampleState.isClearable}}
                 isDateError={${exampleState.isDateError}}
-                onDateChange={(dateObj) => {
-                    console.log('dateObj: ', dateObj);
+                onDateChange={({day, month ,year}) => {
+                    ${exampleState.isRanged ? `setStartDate({day, month, year})` : `setSingleDate({day, month, year})`};
                 }}${
                     exampleState.label
                         ? ''
@@ -194,12 +212,13 @@ const Example = () => {
                     ? `
             <Datepicker
                 isDateError={false}
-                date={{year: '2018', month: '12', day: '11'}}
+                date={endDate}
                 validateErrorMessage="Formatting error"
                 isClearable={${exampleState.isClearable}}
                 label="End Date"
                 id="end-date-example"
-                onDateChange={(dateObj) => {
+                onDateChange={({day, month, year}) => {
+                    setEndDate({day, month, year});
                     console.log('dateObj: ', dateObj);
                 }}
             />

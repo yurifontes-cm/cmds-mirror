@@ -1,5 +1,5 @@
 import React, {Component, useState, useRef} from 'react';
-import {render, fireEvent} from '@testing-library/react';
+import {render, fireEvent, prettyDOM} from '@testing-library/react';
 import { screen } from '@testing-library/dom'
 import '@testing-library/jest-dom/extend-expect';
 import {Calendar} from './index';
@@ -274,23 +274,23 @@ describe('Calendar', () => {
                     id="date"
                 />);
         
-        const firstDayButton = container.querySelector('.qa-cmds-calendar-2020-2-1');
+        const selectedButton = container.querySelector('.qa-cmds-calendar-2020-2-2');
 
-        fireEvent.focus(firstDayButton);
+        fireEvent.focus(selectedButton);
     
-        fireEvent.keyDown(firstDayButton, {key: 'ArrowRight', code: 'ArrowRight'});
+        fireEvent.keyDown(selectedButton, {key: 'ArrowRight', code: 'ArrowRight'});
 
         const keyboardActive = container.querySelector('.is-keyboard-active');
 
         expect(keyboardActive).toBeTruthy();
 
-        expect(keyboardActive.textContent).toBe('2');
+        expect(keyboardActive.textContent).toBe('3');
 
         fireEvent.keyDown(keyboardActive, {key: 'Enter', code: 'Enter'});
 
         expect(onKeydownMock).toHaveBeenCalledWith({
             key: 'Enter',
-            day: 2,
+            day: 3,
             month: 2,
             year: 2020,
         });
@@ -394,18 +394,12 @@ describe('Calendar', () => {
         act(() => navigationNextButton.focus());
         fireEvent.keyDown(navigationNextButton, {key: 'Tab', code: 'Tab'});
 
-        // currently focused element
-        const {activeElement} = document;
-
-        // should be focused on a keyboard active button
-        expect(activeElement.classList.contains('is-keyboard-active')).toBe(true);
-
-        expect(activeElement.classList.contains('qa-cmds-calendar-2020-1-1')).toBe(true);
+        expect(container.querySelector('.is-keyboard-active').textContent).toContain('2');
 
 
     });
 
-    it(`should navigate to the calendar grid's first date (even if disabled) when tabbing from the next navigation arrow`, () => {
+    it(`should navigate to the calendar grid's currently selected date (even if disabled) when tabbing from the next navigation arrow`, () => {
         const mockHandleKeyboardUpdate = jest.fn();
         const {container} = render(
             <Calendar
@@ -426,7 +420,7 @@ describe('Calendar', () => {
         const navigationNextButton = container.querySelector('.qa-cmds-calendar-nav-forward');
 
         act(() => navigationNextButton.focus());
-        fireEvent.keyDown(navigationNextButton, {key: 'Tab', code: 'Tab'});
+        userEvent.tab();
 
         // currently focused element
         const {activeElement} = document;
@@ -434,7 +428,7 @@ describe('Calendar', () => {
         // should be focused on a keyboard active button
         expect(activeElement.classList.contains('is-keyboard-active')).toBe(true);
 
-        expect(activeElement.classList.contains('qa-cmds-calendar-cell-2020-1-1')).toBe(true);
+        expect(activeElement.textContent).toContain('2');
 
     });
 
@@ -454,13 +448,13 @@ describe('Calendar', () => {
         const navigationNextButton = container.querySelector('.qa-cmds-calendar-nav-forward');
 
         act(() => navigationNextButton.focus());
-        fireEvent.keyDown(navigationNextButton, {key: 'Tab', code: 'Tab'});
+        userEvent.tab();
 
         fireEvent.keyDown(document.activeElement, {key: 'ArrowRight', code: 'ArrowRight'});
 
         expect(document.activeElement.classList.contains('is-keyboard-active')).toBe(true);
 
-        expect(document.activeElement.classList.contains('qa-cmds-calendar-2020-1-2')).toBe(true);
+        expect(document.activeElement.textContent).toContain(6);
 
         userEvent.tab({shift: true});
 
@@ -468,7 +462,7 @@ describe('Calendar', () => {
 
         userEvent.tab();
 
-        expect(document.activeElement.classList.contains('qa-cmds-calendar-2020-1-2')).toBe(true);
+        expect(document.activeElement.textContent).toContain(6);
 
     });
 
@@ -488,13 +482,13 @@ describe('Calendar', () => {
         const navigationNextButton = container.querySelector('.qa-cmds-calendar-nav-forward');
 
         act(() => navigationNextButton.focus());
-        fireEvent.keyDown(navigationNextButton, {key: 'Tab', code: 'Tab'});
+        userEvent.tab();
 
         fireEvent.keyDown(document.activeElement, {key: 'ArrowRight', code: 'ArrowRight'});
 
         expect(document.activeElement.classList.contains('is-keyboard-active')).toBe(true);
 
-        expect(document.activeElement.classList.contains('qa-cmds-calendar-2020-1-2')).toBe(true);
+        expect(document.activeElement.classList.contains('qa-cmds-calendar-2020-1-6')).toBe(true);
 
         userEvent.tab({shift: true});
 

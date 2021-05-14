@@ -16,6 +16,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <Progress
+            ariaLabel="Example progress"
             actionSlot={
                 exampleState.hasActionSlot && <Button id="cancel" appearance="link-secondary">Cancel</Button>
             }

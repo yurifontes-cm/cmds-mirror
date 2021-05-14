@@ -11,7 +11,7 @@ const AddressingUsers = () => {
     return (
         <div className="cmds-docs-styled-links">
             <PageHeading
-                title="Addressing Users"
+                title="Addressing users"
                 introduction="Keep things conversational, as if addressing the user directly (second person)."
             />
             <div className="cmds-docs-typography">

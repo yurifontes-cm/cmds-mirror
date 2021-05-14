@@ -61,6 +61,29 @@ describe('Table', () => {
         expect(container.querySelector('.cmds-table--cellspacing-none')).toBeTruthy();
     });
 
+    it('should render data table by default', () => {
+        const {container} = render(
+            <Table id="no-padding" cellSpacing="none">
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr id="2">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(container.querySelector('.cmds-table--data-table')).toBeTruthy();
+    });
+
     it('should render table with border bottom', () => {
         const {container} = render(
             <Table id="border-bottom" hasBorderBottom={true}>

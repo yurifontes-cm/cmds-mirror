@@ -1,7 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 
 .cmds-icon-tick__path {
-    stroke: currentColor;
     stroke-width: 3;
     transition: stroke-dashoffset $cmds-g-transition-base $cmds-g-transition-ease-in-out;
 }

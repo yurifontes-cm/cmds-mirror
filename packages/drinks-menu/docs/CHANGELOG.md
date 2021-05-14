@@ -1,3 +1,9 @@
+#### 0.2.0 (5 May 2021)
+* Add: `isOpenOnLoad` to allow you to trigger the DrinksMenu upon it mounting in the dom.
+
+#### 0.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 0.0.15 (25 Jan 2021)
 * Fix: Ensure buttons have aria-labels in the `DrinksMenuPanel`.
 

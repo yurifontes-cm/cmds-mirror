@@ -10,16 +10,19 @@ const InteractiveExample = ({controlState: exampleState}) => {
             {...{
                 isActive: exampleState.isActive,
                 position: exampleState.position,
+                minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
             }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
             {exampleState.isLinkNewWindow ? (
                 <React.Fragment>
                     <OverflowMenuItem
                         id="example-item-1"
                         href="https://campaignmonitor.com/"
-                        isLinkNewWindow={true}>
+                        isLinkNewWindow={true}
+                        isDisabled={exampleState.hasDisabledAction}>
                         Campaign Monitor
                     </OverflowMenuItem>
                     <OverflowMenuItem
+                        hasDestructiveAction={exampleState.hasDestructiveAction}
                         id="example-item-2"
                         href="https://cmds.campmon.com/"
                         isLinkNewWindow={true}>
@@ -34,10 +37,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <OverflowMenuItem
                         id="example-item-2"
                         hasDivider={exampleState.hasDivider}
-                        onClick={() => console.log('Run a design and spam test')}>
-                        Run a design and spam test
+                        onClick={() => console.log('Rename')}
+                        isDisabled={exampleState.hasDisabledAction}>
+                        Rename
                     </OverflowMenuItem>
                     <OverflowMenuItem
+                        hasDestructiveAction={exampleState.hasDestructiveAction}
                         id="example-item-3"
                         isDestructiveAction={true}
                         onClick={() => console.log('Delete!')}>
@@ -86,6 +91,29 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Menu minimum width',
+        id: 'minWidth',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (255px)',
+                id: 'default',
+            },
+            {
+                name: '20rem',
+                id: '20rem',
+            },
+            {
+                name: '30vw',
+                id: '30vw',
+            },
+            {
+                name: 'Auto',
+                id: 'auto',
+            },
+        ],
+    },
 
     {
         name: 'Attributes',
@@ -109,6 +137,14 @@ const controls = [
             {
                 name: 'Custom trigger',
                 id: 'hasCustomTrigger',
+            },
+            {
+                name: 'Disabled action',
+                id: 'hasDisabledAction',
+            },
+            {
+                name: 'Destructive action',
+                id: 'hasDestructiveAction',
             }
         ],
     },
@@ -120,6 +156,7 @@ const controlSetup = {
         position: 'bottom-left',
         isActive: false,
         hasCustomTrigger: false,
+        minWidth: 'default'
     }
 }
 

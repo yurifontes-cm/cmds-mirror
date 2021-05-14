@@ -25,10 +25,6 @@
     outline: none;
 }
 
-.cmds-overflow-menu__item.is-destructive .cmds-overflow-menu__item-inner {
-    color: $cmds-g-color-red;
-}
-
 .cmds-overflow-menu__item-icon {
     position: absolute;
 }
@@ -43,6 +39,22 @@
 }
 
 /**
+ * Destructive action
+ */
+
+.cmds-overflow-menu__item-inner.is-destructive {
+    color: $cmds-g-color-red;
+}
+
+.cmds-overflow-menu__item-inner.is-destructive:hover {
+    background-color: $cmds-overflow-menu-item-destructive-hover-background-color;
+}
+
+.cmds-overflow-menu__item-inner.is-destructive:focus {
+    background-color: $cmds-overflow-menu-item-destructive-focus-background-color;
+}
+
+/**
  * Disabled
  */
 
@@ -51,5 +63,4 @@
     color: $cmds-overflow-menu-item-text-color-disabled;
     cursor: not-allowed;
     pointer-events: none;
-    text-shadow: $cmds-overflow-menu-item-text-shadow;
 }

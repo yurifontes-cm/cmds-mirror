@@ -29,6 +29,10 @@ export interface OverflowMenuItemProps {
      */
     isDisabled?: boolean;
     /**
+     * Signals if the action is a destructive action and should be highlighted.
+     */
+    isDestructiveAction?: boolean;
+    /**
      * Signals if the link (`href`) should open in a new tab/window.
      */
     isLinkNewWindow?: boolean;
@@ -40,10 +44,6 @@ export interface OverflowMenuItemProps {
      * A unique identifier for the component. Adds a qa hook.
      */
     id: string;
-    /**
-     * Signals if the action is a destructive action and should be highlighted.
-     */
-    isDestructiveAction?: boolean;
     /**
      * A function that calls when the component is clicked.
      */
@@ -81,22 +81,18 @@ const OverflowMenuItem = ({
 
     const Tag = !href ? 'button' : 'a';
 
-    const classList = classNames({
-        'cmds-overflow-menu__item': true,
-        'is-destructive': isDestructiveAction,
-    });
-
     const classListTag = classNames({
         'cmds-overflow-menu__item-inner': true,
         'js-overflow-menu-item': true,
         [`qa-${parentId}-item-${id}`]: true,
         'is-disabled': isDisabled,
+        'is-destructive': isDestructiveAction,
     });
 
     const isValidLink = href && href !== '#' && !isDisabled;
 
     return (
-        <li className={classList} role="none">
+        <React.Fragment>
             <Tag
                 className={classListTag}
                 href={isValidLink ? href : undefined}
@@ -126,7 +122,7 @@ const OverflowMenuItem = ({
                 <span className="cmds-overflow-menu__item-text">{children}</span>
             </Tag>
             {hasDivider && <Divider />}
-        </li>
+        </React.Fragment>
     );
 };
 

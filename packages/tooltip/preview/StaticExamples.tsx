@@ -56,8 +56,7 @@ const tooltip = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="default-tip"
@@ -75,8 +74,7 @@ const tooltipIcon = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>
             <Tooltip
                 id="inline-tip"
@@ -95,8 +93,7 @@ const tooltipInline = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>
             Hover over{' '}
             <Tooltip
@@ -109,6 +106,30 @@ const tooltipInline = () => (
     </div>
 );
 
+const tooltipTextAlign = () => (
+    <div
+        style={{
+            backgroundColor: 'teal',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '350px',
+        }}>
+        <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
+        <Tooltip
+            id="default-tip"
+            textAlign="center"
+            tooltipTriggerSlot={<strong>The Maine</strong>}
+            tooltipSlot={
+                <span>
+                    Hey I’m just a little tooltip! 👋 Nullam quis risus eget urna mollis ornare vel eu leo. Etiam porta
+                    sem malesuada magna mollis euismod.
+                </span>
+            }
+        />
+    </div>
+);
+
 const tooltipAlwaysVisible = () => (
     <div
         style={{
@@ -117,8 +138,7 @@ const tooltipAlwaysVisible = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <Tooltip
             id="visible-tip"
             isActive={true}
@@ -140,12 +160,12 @@ const tooltipAlwaysVisibleToggle = () => (
                         margin: '5rem 18rem',
                         padding: '1rem',
                         width: '350px',
-                    }}
-                >
+                    }}>
                     <Tooltip
                         isCssControlled={false}
                         id="visible-tip-toggle"
-                        isActive={isActive} isInline={true}
+                        isActive={isActive}
+                        isInline={true}
                         tooltipTriggerSlot={<p>The Maine</p>}
                         tooltipSlot={<span>Lovely Little Lonely</span>}
                     />
@@ -164,8 +184,7 @@ const tooltipAlwaysHidden = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <Tooltip
             isCssControlled={false}
             id="hidden-tip"
@@ -185,15 +204,16 @@ const tooltipPosBottomCenter = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="bottom-center-tip"
             isInline={false}
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={<span>Good morning hello! 😸</span>}
         />
     </div>
@@ -207,16 +227,17 @@ const tooltipPosBottomLeft = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="bottom-left-tip"
             isInline={false}
             position="bottom-left"
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={<span>Woah, can you see me? 😅</span>}
         />
     </div>
@@ -230,16 +251,17 @@ const tooltipPosBottomRight = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="bottom-right-tip"
             isInline={false}
             position="bottom-right"
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={<span>IS SOMEONE GETTING THE BEST THE BEST THE BEST 🤘</span>}
         />
     </div>
@@ -253,16 +275,17 @@ const tooltipPosLeftMiddle = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="left-middle-tip"
             isInline={false}
             position="left-middle"
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={<span>Do you remember? 💭</span>}
         />
     </div>
@@ -276,16 +299,17 @@ const tooltipPosRightMiddle = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="right-middle-tip"
             isInline={false}
             position="right-middle"
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={<span>Happy new year 🎉</span>}
         />
     </div>
@@ -299,8 +323,7 @@ const tooltipPosTopCenter = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="top-center-tip"
@@ -324,16 +347,17 @@ const tooltipPosTopLeft = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="top-left-tip"
             isInline={false}
             position="top-left"
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={<span>wake me up before you go-go 🌞</span>}
         />
     </div>
@@ -347,16 +371,17 @@ const tooltipPosTopRight = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="top-right-tip"
             isInline={false}
             position="top-right"
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={<span>here comes the sun dudududu ⛅️</span>}
         />
     </div>
@@ -370,15 +395,16 @@ const tooltipTextOneString = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="one-line-tip"
             isInline={false}
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={<span>Good morning hello! 😸</span>}
         />
     </div>
@@ -392,19 +418,22 @@ const tooltipTextTwoParagraphs = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="multi-line-tip"
             isInline={false}
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
-            tooltipSlot={<div>
-                <p>Good morning hello! 😸</p>
-                <p>Good evening goodbye! 😽</p>
-            </div>}
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
+            tooltipSlot={
+                <div>
+                    <p>Good morning hello! 😸</p>
+                    <p>Good evening goodbye! 😽</p>
+                </div>
+            }
         />
     </div>
 );
@@ -417,16 +446,17 @@ const tooltipWidth50 = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="small-tip"
             isInline={false}
-            width={50}
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            width="50px"
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={<span>Hi. 😸</span>}
         />
     </div>
@@ -440,24 +470,28 @@ const tooltipWidth400 = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="large-tip"
             isInline={false}
-            width={400}
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
+            width="400px"
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
+            }
             tooltipSlot={
                 <div>
                     <p>Coraline discovered the door a little while after they moved into the house.</p>
                     <p>
-                        It was a very old house -- it had an attic under the roof and a cellar under the ground and an overgrown garden with
-                        huge old trees in it.
+                        It was a very old house -- it had an attic under the roof and a cellar under the ground and an
+                        overgrown garden with huge old trees in it.
                     </p>
-                    <p>Coraline’s family didn’t own all of the house, it was too big for that. Instead they owned part of it.</p>
+                    <p>
+                        Coraline’s family didn’t own all of the house, it was too big for that. Instead they owned part
+                        of it.
+                    </p>
                     <p>There were other people who lived in the old house.</p>
                 </div>
             }
@@ -473,20 +507,19 @@ const tooltipProtip = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
         <Tooltip
             id="massive-tip"
             isInline={false}
             position="bottom-left"
-            width={1000}
-            tooltipTriggerSlot={<p>
-                <strong>Hover over me</strong>
-            </p>}
-            tooltipSlot={
-                <p style={{fontSize: '10rem', textAlign: 'center'}}>PRO TIP</p>
+            width="1000px"
+            tooltipTriggerSlot={
+                <p>
+                    <strong>Hover over me</strong>
+                </p>
             }
+            tooltipSlot={<p style={{fontSize: '10rem', textAlign: 'center'}}>PRO TIP</p>}
         />
     </div>
 );
@@ -499,25 +532,23 @@ const tooltipTriggerTopCenter = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="frown-tip"
             isInline={true}
             offset={10}
             position="top-center"
-            tooltipTriggerSlot={<p>
-                <strong>☹️</strong>
-            </p>}
-            tooltipSlot={
-                <span>that is some tiny tooltip trigger text</span>
+            tooltipTriggerSlot={
+                <p>
+                    <strong>☹️</strong>
+                </p>
             }
+            tooltipSlot={<span>that is some tiny tooltip trigger text</span>}
         />
     </div>
 );
-
 
 const tooltipTriggerBottomLeft = () => (
     <div
@@ -527,21 +558,20 @@ const tooltipTriggerBottomLeft = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="frown-tip"
             isInline={true}
             offset={-9}
             position="bottom-left"
-            tooltipTriggerSlot={<p>
-                <strong>☹️</strong>
-            </p>}
-            tooltipSlot={
-                <span>that is some tiny tooltip trigger text</span>
+            tooltipTriggerSlot={
+                <p>
+                    <strong>☹️</strong>
+                </p>
             }
+            tooltipSlot={<span>that is some tiny tooltip trigger text</span>}
         />
     </div>
 );
@@ -554,18 +584,19 @@ const tooltipTriggerBottomRight = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="star-tip"
             isInline={true}
             offset={-12}
             position="bottom-right"
-            tooltipTriggerSlot={<p style={{fontSize: '10px'}}>
-                <strong>🤩</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p style={{fontSize: '10px'}}>
+                    <strong>🤩</strong>
+                </p>
+            }
             tooltipSlot={<span>that is some tiny tooltip trigger text</span>}
         />
     </div>
@@ -579,11 +610,10 @@ const tooltipTriggerTopLeft = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="star-tip"
             isInline={false}
             offset={-12}
@@ -606,18 +636,19 @@ const tooltipTriggerLeftMiddle = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <h2 style={{color: 'white'}}>Hover over the text below</h2>
         <Tooltip
             isActive={true}
-            width={150}
+            width="150px"
             id="hi-tip"
             offset={20}
             position="right-middle"
-            tooltipTriggerSlot={<p style={{fontSize: '120px'}}>
-                <strong>🤩</strong>
-            </p>}
+            tooltipTriggerSlot={
+                <p style={{fontSize: '120px'}}>
+                    <strong>🤩</strong>
+                </p>
+            }
             tooltipSlot={<span>ohai DERRRR</span>}
         />
     </div>
@@ -631,8 +662,7 @@ const tooltipOffsetArrow = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px',
-        }}
-    >
+        }}>
         <Tooltip
             isActive={true}
             isCssControlled={false}
@@ -654,8 +684,7 @@ const tooltipOffsetArrowLeftMiddle = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '50px',
-        }}
-    >
+        }}>
         <Tooltip
             isActive={true}
             isCssControlled={false}
@@ -663,7 +692,7 @@ const tooltipOffsetArrowLeftMiddle = () => (
             isInline={false}
             offsetArrow={-10}
             position="right-middle"
-            width={120}
+            width="120px"
             tooltipTriggerSlot={<strong style={{fontSize: '1.5rem'}}>💁🏽‍♂️</strong>}
             tooltipSlot={<span>betelgeuse, sun sun sun</span>}
         />
@@ -682,6 +711,10 @@ export const staticExamples = [
     {
         name: 'Inline tooltip',
         component: tooltipInline,
+    },
+    {
+        name: 'Tooltip with text align left',
+        component: tooltipTextAlign,
     },
     {
         name: 'Tooltip always visible',
@@ -800,4 +833,3 @@ export const staticExamples = [
     ...popoverExamples,
     ...tooltipSlotExamples,
 ];
-

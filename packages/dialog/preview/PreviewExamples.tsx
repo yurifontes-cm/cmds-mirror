@@ -83,6 +83,10 @@ const controls = [
                 id: 'isFormSubmit',
             },
             {
+                name: 'Custom max height',
+                id: 'hasCustomMaxHeight',
+            },
+            {
                 name: 'Content scrollable',
                 id: 'isContentScrollable',
                 enableRule: (event: any, exampleState: any) => {
@@ -286,9 +290,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
         )
     );
 
-
-console.log(exampleState.isScrollable, 'exampleState.isScrollable the fck')
-console.log(exampleState.isContentScrollable, 'exampleState.isContentScrollable')
     return (
         <div>
             <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
@@ -299,11 +300,12 @@ console.log(exampleState.isContentScrollable, 'exampleState.isContentScrollable'
                     onClose={() => setDialogActive(false)}
                     isForm={exampleState.isFormSubmit}>
                     <Dialog
+                        maxHeight={exampleState.hasCustomMaxHeight ? 'min(80vh, 300px)' : undefined}
                         id="example-dialog"
                         ariaLabel="CMDS example Dialog"
                         headingSlot={
                             <h1 className="cmds-font-size--large">
-                                {exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'}
+                                {exampleState.isContentScrollable ? 'Delete list?' : 'Export list'}
                             </h1>
                         }
                         contentSlot={

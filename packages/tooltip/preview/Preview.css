@@ -52,3 +52,7 @@
 .c-tooltip-popover-trigger:focus + .c-tooltip-popover {
     display: block;
 }
+
+.c-preview-button:focus {
+    background-color: peachpuff;
+}

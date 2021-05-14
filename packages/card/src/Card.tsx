@@ -47,6 +47,7 @@ interface CardProps {
     titleContent?: React.ReactNode;
     titleIcon?: React.ReactNode | React.ReactNode[];
     qaOverride?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Card extends PureComponent<CardProps> {
@@ -217,6 +218,10 @@ class Card extends PureComponent<CardProps> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     render() {
@@ -250,6 +255,7 @@ class Card extends PureComponent<CardProps> {
             titleContent,
             titleIcon,
             qaOverride,
+            version = 'current',
         } = this.props;
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
@@ -258,6 +264,7 @@ class Card extends PureComponent<CardProps> {
 
         const classList = classNames({
             'cmds-card': true,
+            [`cmds-card--version-${version}`]: true,
             [`cmds-card--layout-${layout}`]: layout,
             [`cmds-card--thumbnail-size-${thumbnailSize}`]: thumbnailSize,
             [`qa-card-${id}`]: id && !qaOverride,

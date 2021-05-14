@@ -16,7 +16,7 @@
     z-index: $cmds-tooltip-inner-zindex-layer;
 }
 
-.cmds-tooltip__trigger:focus + .cmds-tooltip__inner {
+.cmds-tooltip__trigger:focus-within + .cmds-tooltip__inner {
     display: block;
 }
 
@@ -38,6 +38,14 @@
     text-align: left;
     text-transform: none;
     width: rem($cmds-tooltip-width);
+
+    .cmds-tooltip--text-align-left & {
+        text-align: left;
+    }
+
+    .cmds-tooltip--text-align-center & {
+        text-align: center;
+    }
 }
 
 /**
@@ -259,6 +267,14 @@
     color: $cmds-tooltip-type-infotip-text-color;
     padding-bottom: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
     padding-top: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
+    text-align: left;
+}
+
+.cmds-tooltip.cmds-tooltip--infotip.cmds-tooltip--text-align-left .cmds-tooltip__box {
+    text-align: left;
+}
+
+.cmds-tooltip.cmds-tooltip--infotip.cmds-tooltip--text-align-center .cmds-tooltip__box {
     text-align: center;
 }
 
@@ -274,6 +290,6 @@
     animation-delay: $cmds-g-transition-instant;
 }
 
-.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__trigger:focus + .cmds-tooltip__inner {
+.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__trigger:focus-within + .cmds-tooltip__inner {
     opacity: 1;
 }

@@ -3,6 +3,26 @@ import {Calendar} from '../src/Calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 
 // default
+
+const KeyboardDisabledCheck = () => {
+    const [currentDate, setCurrentDate] = useState({
+        day: undefined,
+        month: 2,
+        year: 2020,
+    })
+
+    console.log('current date! ', currentDate);
+    return (<Calendar
+        date={{day: currentDate.day, month: currentDate.month, year: currentDate.year}}
+        disabledDatesBefore={{day: 2, month: 3, year: 2020}}
+        onSelectDate={({day, month, year}) => {
+        console.log('setting current date to: ', {day, month, year});
+        setCurrentDate({day, month, year});
+
+    }} id="yep" />);
+
+}
+
 const DefaultCalendar = () => {
     const [currentDate, setCurrentDate] = useState({
         day: 2,
@@ -642,12 +662,12 @@ const InlineDialogDisabledDatesRangeTwoMonthExample = () => {
             contentSlot={
                 <div>
                 <Calendar
-                disabledDatesBefore={{
+                    disabledDatesBefore={{
                         day: 3,
                         month: 2,
                         year: 2020,
                     }}
-        onSelectStartDate={(dateObj) => {
+                    onSelectStartDate={(dateObj) => {
         setStartDate(dateObj);
     }} onSelectEndDate={(dateObj) => {
         setEndDate(dateObj);
@@ -723,6 +743,11 @@ export const staticExamples = [
         category: 'Disabled dates',
         name: 'Complex disabling single',
         component: ComplexDisablingSingle,
+    },
+    {
+        category: 'Disabled dates',
+        name: 'Test case',
+        component: KeyboardDisabledCheck,
     },
     {
         name: 'Show sibling months',

@@ -1,3 +1,6 @@
+#### 6.6.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 6.5.0 (30 Nov 2020)
 * Add: in `ToggleProps` make `onClick` and `onChange` optional, allow you to optionally use the event when using these callbacks.
 

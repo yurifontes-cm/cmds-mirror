@@ -6,6 +6,7 @@ import FocusLock from 'react-focus-lock';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {CloseButton} from '@cmds/close-button';
 import {Button} from '@cmds/button';
+import {TooltipPopover} from '@cmds/tooltip';
 
 interface ActionObject {
     [key: string]: any;
@@ -28,10 +29,12 @@ interface DialogProps {
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
     isScrollable?: boolean;
+    maxHeight?: string;
     onClose: () => void;
     onOpen: () => void;
     width?: string;
     qaOverride?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Dialog extends PureComponent<DialogProps> {
@@ -103,6 +106,10 @@ class Dialog extends PureComponent<DialogProps> {
          */
         isScrollable: PropTypes.bool,
         /**
+         * Allows the max-height of the Dialog to be overridden.
+         */
+        maxHeight: PropTypes.string,
+        /**
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
         onClose: PropTypes.func.isRequired,
@@ -118,6 +125,10 @@ class Dialog extends PureComponent<DialogProps> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
@@ -128,11 +139,11 @@ class Dialog extends PureComponent<DialogProps> {
         isScrollable: false,
         onClose: () => {},
         onOpen: () => {},
+        version: 'current',
     };
 
     componentDidMount() {
         const {
-            isDismissibleOutside,
             isHtmlBodyScrollable,
             onOpen,
         } = this.props;
@@ -149,10 +160,15 @@ class Dialog extends PureComponent<DialogProps> {
     }
 
     componentWillUnmount() {
+
+        const {
+            isHtmlBodyScrollable,
+        } = this.props;
+
         // handle the null without `!`
         const body = document.querySelector('body');
 
-        if (body) {
+        if (body && !isHtmlBodyScrollable) {
             body.style.overflow = 'visible';
         }
 
@@ -197,16 +213,19 @@ class Dialog extends PureComponent<DialogProps> {
             isDismissibleOutside,
             isFullScreenHeight,
             isScrollable,
+            maxHeight,
             onClose,
             onOpen,
             width,
             isFocusLockDisabled,
             qaOverride,
+            version,
             ...props
         } = this.props;
 
         const dialogClassList = classNames({
             'cmds-dialog': true,
+            [`cmds-dialog--version-${version}`]: true,
             'cmds-dialog--has-dividers': hasDividers,
             'cmds-dialog--full-screen-height': isFullScreenHeight,
             'cmds-dialog--is-overflow-disabled': !isContentScrollable,
@@ -256,7 +275,7 @@ class Dialog extends PureComponent<DialogProps> {
                                 callback={isDismissibleOutside ? onClose : () => {
                                 }}
                             >
-                                <div className="cmds-dialog__inner">
+                                <div className="cmds-dialog__inner" style={{maxHeight}}>
                                     {headingSlot && (
                                         <header className="cmds-dialog__header">
                                             {headingSlot}
@@ -287,12 +306,24 @@ class Dialog extends PureComponent<DialogProps> {
                                         </footer>
                                     )}
                                     {hasCloseButton && (
-                                        <CloseButton
-                                            className="cmds-dialog__close"
-                                            onClick={onClose}
-                                            size="large"
-                                            spacing="even"
-                                        />
+                                        <div>
+                                            <CloseButton
+                                                className="cmds-dialog__close"
+                                                onClick={onClose}
+                                                size="large"
+                                                spacing="even"
+                                            />
+                                            <div className="cmds-dialog__close-popover">
+                                                <TooltipPopover
+                                                    id={`dialog-close-${id}`}
+                                                    arrowPosition="top-right"
+                                                    type="infotip"
+                                                    width="auto"
+                                                >
+                                                    Close
+                                                </TooltipPopover>
+                                            </div>
+                                        </div>
                                     )}
                                 </div>
                             </ReactClickOutside>

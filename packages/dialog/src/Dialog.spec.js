@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import {act} from 'react-dom/test-utils';
-import { Dialog } from './index';
+import {Dialog} from './index';
 
 describe('Dialog', () => {
     it('should have a correct qa hook based on id', () => {
@@ -20,6 +20,22 @@ describe('Dialog', () => {
 
     });
 
+    it('should show infotip for close button', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    id="test"
+                    appearance="takeover"
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog__close-popover')).toBeTruthy();
+
+    });
+
     it('should apply correct class for takeover appearance', () => {
         const {container} = render(
             <div>
@@ -33,6 +49,24 @@ describe('Dialog', () => {
         );
 
         expect(container.querySelector('.cmds-dialog--appearance-takeover')).toBeTruthy();
+
+    });
+
+    it('should apply maxHeight to the dialog', () => {
+        const {container} = render(
+            <div>
+                <Dialog
+                    maxHeight="50vh"
+                    id="test"
+                    hasDividers={true}
+                    isFullScreenHeight={true}
+                    contentSlot={<div>Hi</div>}
+                    ariaLabel="Dialog title"
+                />
+            </div>
+        );
+
+        expect(container.querySelector('.cmds-dialog__inner')).toHaveStyle(`max-height: 50vh`);
 
     });
 

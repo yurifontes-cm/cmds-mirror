@@ -1,14 +1,18 @@
-#### 3.0.0 (8 Mar 2021)
+#### 3.0.0 (14 May 2021)
 * Change: Update visual appearance, hover states, and focus states of `panel`, `compact-panel` and `base-panel` appearances.
 * Change: Update iconography for `panel` and `compact-panel` appearances.
 * Change: Remove `isCheckboxVisible` functionality; both radio and checkbox types in the `compact-panel` appearance have visible iconography.
 
-#### 2.8.0 (1 Feb 2021)
+#### 2.9.1 (5 May 2021)
+* Fix: Issue where Choice panels don't work well in a flex grid.
 
+#### 2.9.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
+#### 2.8.0 (1 Feb 2021)
 * Add: `autoFocus` to inputs created by `Choice`.
 
 #### 2.7.0 (28 Jan 2021)
-
 * Add: `ariaLabel` property to allow an accessible label to be added to the component when the `label` is not a string.
 
 #### 2.6.3 (04 Jan 2021)

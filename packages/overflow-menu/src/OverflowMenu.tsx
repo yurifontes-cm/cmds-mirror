@@ -105,6 +105,8 @@ interface Props {
     qaOverride?: string;
     buttonSlot?: React.ReactElement<HTMLButtonElement>;
     isDisabled?: Boolean;
+    minWidth?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 type State = {
@@ -141,6 +143,10 @@ class OverflowMenu extends PureComponent<Props, State> {
          */
         menuTitle: PropTypes.string,
         /**
+         * Sets the minimum width of the OverflowMenu, which is `255px` by default.
+         */
+        minWidth: PropTypes.string,
+        /**
          * Applies a horizontal offset (in pixels) for the open menu. Will apply relative to the menu trigger.
          */
         offsetHorizontal: PropTypes.number,
@@ -165,6 +171,10 @@ class OverflowMenu extends PureComponent<Props, State> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     constructor(props: Props) {
@@ -401,10 +411,12 @@ class OverflowMenu extends PureComponent<Props, State> {
             id,
             isActive: propActive,
             menuTitle,
+            minWidth,
             offsetHorizontal,
             offsetVertical,
             position,
             qaOverride,
+            version = 'current',
         } = this.props;
         const {collisions} = this.state;
         const isActive = propActive || this.state.isActive;
@@ -414,6 +426,7 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         const classList = classNames({
             'cmds-overflow-menu': true,
+            [`cmds-overflow-menu--version-${version}`]: true,
             [`cmds-overflow-menu--${position}`]: position,
             [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
@@ -463,6 +476,8 @@ class OverflowMenu extends PureComponent<Props, State> {
             ),
             id: triggerId,
         };
+
+        const overflowMenuStyle = minWidth ? {minWidth} : {};
 
         return (
             <div className={classList} id={prependedId}>
@@ -544,12 +559,13 @@ class OverflowMenu extends PureComponent<Props, State> {
                                     ...overflowMenuOffsetStyle,
                                     ...getMenuCollisionStyles(collisions),
                                 }}>
-                                <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu">
+                                <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
                                     {React.Children.toArray(children).map((overflowItem: any, index: number) => {
-                                        return React.cloneElement(overflowItem, {
+                                        return (
+                                            <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">{React.cloneElement(overflowItem, {
                                             onClose: this.closeMenu,
                                             parentId: prependId(id),
-                                        });
+                                        })}</li>);
                                     })}
                                 </ul>
                             </div>

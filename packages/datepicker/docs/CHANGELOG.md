@@ -1,3 +1,6 @@
+## 2.8.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 ## 2.7.0 (1 Feb 2020)
 - Add: onInputChange to be able to track changes on the date input for better validation 
 

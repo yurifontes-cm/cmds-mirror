@@ -1,3 +1,9 @@
+#### 12.2.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
+#### 12.1.3 (1 Apr 2021)
+* Fix: missing required attribute on Select box.
+
 #### 12.1.2 (18 Sep 2020)
 * Fix: selector not matching svg.
 

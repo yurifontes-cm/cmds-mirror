@@ -31,6 +31,7 @@ export interface CmHeaderProps {
     permissions: Permissions;
     siteName: string;
     hasErrors?: boolean;
+    features?: {[featureId: string]: boolean};
 }
 
 const lowerCasePermissions = (permissions: Permissions) => {
@@ -67,17 +68,19 @@ const CmHeader = ({
         subscribers: true,
         templates: true,
         transactional: true,
-        cmclogin: false,
+        commerce: false,
+        isCommerceInNewTab: false,
         setupguide: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
     },
     siteName = 'Site',
     hasErrors,
+    features,
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
 
-    const {chromeOptions, admin} = permissions;
+    const {chromeOptions, admin, isCommerceInNewTab} = permissions;
 
     const isAdmin = admin;
 
@@ -96,6 +99,7 @@ const CmHeader = ({
             chromeOptions: lowerCaseChromeOptions,
             isAdmin,
             nonadmin: !admin,
+            isCommerceInNewTab,
         },
         email,
         name,
@@ -103,6 +107,7 @@ const CmHeader = ({
         clients,
         logoUrl,
         billingPlanSource,
+        features,
     }
 
     const headerProps = {

@@ -54,12 +54,12 @@ const generateTooltipVisibilityStyle = ({isCssControlled, isActive, offset, posi
             return {
                 display: 'block',
                 opacity: 1,
-            }
+            };
         }
         if (!isActive && !isCssControlled) {
             return {
                 display: 'none',
-            }
+            };
         }
         return {};
     };
@@ -110,6 +110,10 @@ interface Props {
      */
     isInline: boolean;
     /**
+     * Signals if the `tooltipTrigger` contains a button or other focusable element, and ensures that the tooltip appears only when that element is focused.
+     */
+    isTriggerFocusableElement: boolean;
+    /**
      * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply along the x or y axis depending on `position`. `top-right` and `bottom-right` will calculate the offset from the right hand side.
      */
     offset?: number;
@@ -122,14 +126,17 @@ interface Props {
      */
     position: Position;
     /**
-     * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
-     * pixels. `auto` will allow the tooltip bubble to grow to the width required for a single line of text.
+     * Sets the width of the tooltip. The default size is 268 pixels. `auto` will allow the tooltip bubble to grow to the width required for a single line of text.
      */
-    width?: number | 'auto';
+    width?: string;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Align the text in the tooltip.
+     */
+    textAlign?: 'center' | 'left';
     /**
      * Main content for the tooltip. Must be used with `tooltipTriggerSlot`.
      */
@@ -142,6 +149,10 @@ interface Props {
      * Specifies the type of Tooltip.
      */
     type: 'tooltip' | 'infotip';
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Tooltip extends PureComponent<Props> {
@@ -150,6 +161,8 @@ class Tooltip extends PureComponent<Props> {
         isInline: true,
         position: 'bottom-center',
         type: 'tooltip',
+        isTriggerFocusableElement: false,
+        version: 'current',
     };
 
     convertPxToRem = (pxVal: number): string => {
@@ -162,6 +175,7 @@ class Tooltip extends PureComponent<Props> {
             id,
             isActive,
             isInline,
+            isTriggerFocusableElement,
             offset,
             offsetArrow,
             position,
@@ -170,29 +184,27 @@ class Tooltip extends PureComponent<Props> {
             qaOverride,
             tooltipSlot,
             tooltipTriggerSlot,
+            textAlign,
+            version,
         } = this.props;
 
         const classList = classNames({
             'cmds-tooltip': true,
+            [`cmds-tooltip--version-${version}`]: true,
             'cmds-tooltip--nowrap': width === 'auto',
             [`cmds-tooltip--${type}`]: type,
             [`cmds-tooltip--${position}`]: position,
             'cmds-tooltip--block': !isInline,
+            [`cmds-tooltip--text-align-${textAlign}`]: textAlign,
             [`qa-tooltip-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        const tooltipStyle = (width !== 'auto')
-            ? {
-                width: this.convertPxToRem(width as number),
-              }
-            : {
-                width: 'auto',
-            };
+        const tooltipWidth = {width};
 
         const Tag = isInline ? 'span' : 'div';
 
-        const toolTipStyle = generateTooltipVisibilityStyle({
+        const tooltipVisibilityStyle = generateTooltipVisibilityStyle({
             isCssControlled,
             isActive,
             offset,
@@ -207,33 +219,29 @@ class Tooltip extends PureComponent<Props> {
                 <Tag
                     aria-describedby={id}
                     className="cmds-tooltip__trigger"
-                    tabIndex={isCssControlled && !isActive ? 0 : undefined}>
+                    tabIndex={isCssControlled && !isActive && !isTriggerFocusableElement ? 0 : undefined}>
                     {trigger}
                 </Tag>
             );
-        }
+        };
 
         const displayTooltipBubble = (content: React.ReactNode) => {
             return (
-                <Tag className="cmds-tooltip__inner" style={toolTipStyle}>
-                    <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipStyle}>
-                        <span
-                            aria-hidden={true}
-                            className="cmds-tooltip__arrow"
-                            style={tooltipArrowOffset}
-                        />
+                <Tag className="cmds-tooltip__inner" style={tooltipVisibilityStyle}>
+                    <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipWidth}>
+                        <span aria-hidden={true} className="cmds-tooltip__arrow" style={tooltipArrowOffset} />
                         {content}
                     </Tag>
                 </Tag>
             );
-        }
+        };
 
         const displayTooltipSlot = (
             <div className={classList}>
                 {displayTooltipTrigger(tooltipTriggerSlot)}
                 {displayTooltipBubble(tooltipSlot)}
             </div>
-        )
+        );
 
         return displayTooltipSlot;
     }

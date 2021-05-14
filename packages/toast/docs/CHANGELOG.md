@@ -1,3 +1,6 @@
+#### 9.3.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 9.2.1 (19 Aug 2020)
 * Fix: Move Dependencies with CSS into peer dependencies.
 

@@ -44,7 +44,7 @@ const controls = [
                 name: 'List',
                 id: 'list',
                 disableRule: (exampleState: any) => {
-                    return exampleState.type === 'radio';
+                    return exampleState.type === 'radio' || exampleState.isHorizontal === true;
                 },
                 enableRule: (event: any, exampleState: any) => {
                     return {type: 'checkbox'};
@@ -73,9 +73,12 @@ const controls = [
             {
                 name: 'Horizontal',
                 id: 'isHorizontal',
+                disableRule: (exampleState: any) => {
+                    return exampleState.appearance === 'list';
+                },
             },
             {
-                name: 'Banner (select Pears)',
+                name: 'Banner (select HTML/CSS Crew)',
                 id: 'hasBanner',
                 disableRule: (exampleState: any) => {
                     return exampleState.appearance !== 'none';
@@ -176,24 +179,282 @@ const ChoiceExamples = () => {
         ? horizontalParentStyles
         : {display: 'grid', gridGap: '8px', width: '350px'};
 
-    const bannerLabelCode = exampleState.hasBanner
+    const bannerLabelCode1 = exampleState.hasBanner
         ? `{
-            <div>
-                <p>Pears</p>
-                {isChecked('2') ? (
-                    <div role="alert">
-                        <Spacing vertical="tiny">
-                            <Banner
-                                id="wat"
-                                type="simple"
-                                appearance="info"
-                                heading="Pear salad"></Banner>
-                        </Spacing>
+                    <div>
+                        <p>UI Services</p>
+                        {isChecked('2') ? (
+                            <div role="alert">
+                                <Spacing vertical="tiny">
+                                    <Banner
+                                        id="choice-banner"
+                                        type="simple"
+                                        appearance="info"
+                                        heading="We will review your PR within 24 hours"></Banner>
+                                </Spacing>
+                            </div>
+                        ) : null}
                     </div>
-                ) : null}
-            </div>
-        }`
-        : `"Apples"`;
+                }`
+        : `${exampleState.appearance === 'panel' ? `"Established 2017"` : `"UI Services"`}`;
+
+        const bannerLabelCode2 = exampleState.hasBanner
+        ? `{
+                    <div>
+                        <p>HTML/CSS Crew</p>
+                        {isChecked('2') ? (
+                            <div role="alert">
+                                <Spacing vertical="tiny">
+                                    <Banner
+                                        id="choice-banner"
+                                        type="simple"
+                                        appearance="info"
+                                        heading="We will review your PR within 24 hours"></Banner>
+                                </Spacing>
+                            </div>
+                        ) : null}
+                    </div>
+                }`
+        : `${exampleState.appearance === 'panel' ? `"We’re not scary, we promise"` : `"HTML/CSS Crew"`}`;
+
+        const bannerLabelCode3 = exampleState.hasBanner
+        ? `{
+                    <div>
+                        <p>Team Content</p>
+                        {isChecked('2') ? (
+                            <div role="alert">
+                                <Spacing vertical="tiny">
+                                    <Banner
+                                        id="choice-banner"
+                                        type="simple"
+                                        appearance="info"
+                                        heading="We will review your PR within 24 hours"></Banner>
+                                </Spacing>
+                            </div>
+                        ) : null}
+                    </div>
+                }`
+        : `${exampleState.appearance === 'panel' ? `"Affectionately known as Mega UX"` : `"Team Content"`}`;
+
+    const showListAppearanceExample = () => (
+        <React.Fragment>
+            <Choice
+                appearance="list"
+                type="checkbox"
+                checked={isChecked('1')}
+                onChange={() => {
+                    toggleChecked('1');
+                }}
+                name="campaign-monitor"
+                label="UI Services"
+                id="example-choice-1"
+            />
+            <Choice
+                appearance="list"
+                type="checkbox"
+                checked={isChecked('2')}
+                onChange={() => {
+                    toggleChecked('2');
+                }}
+                name="campaign-monitor"
+                label={
+                    <div>
+                        <p>HTML/CSS Crew</p>
+                        {isChecked('2') && exampleState.hasBanner ? (
+                            <div role="alert">
+                                <Spacing vertical="tiny">
+                                    <Banner
+                                        id="choice-banner"
+                                        type="simple"
+                                        appearance="info"
+                                        heading="We will review your PR within 24 hours"></Banner>
+                                </Spacing>
+                            </div>
+                        ) : null}
+                    </div>
+                }
+                id="example-choice-2"
+            />
+            <Choice
+                appearance="list"
+                type="checkbox"
+                checked={isChecked('3')}
+                onChange={() => {
+                    toggleChecked('3');
+                }}
+                name="campaign-monitor"
+                label="Team Content"
+                id="example-choice-3"
+            />
+        </React.Fragment>
+    );
+
+    const showNonListAppearanceExample = () => {
+        return exampleState.appearance === 'base-panel' ? (
+            <React.Fragment>
+                <div>
+                    <Choice
+                        {...{
+                            type: exampleState.type,
+                        }}
+                        appearance="base-panel"
+                        checked={isChecked('1')}
+                        onChange={() => {
+                            toggleChecked('1');
+                        }}
+                        name="campaign-creation"
+                        label={
+                            <div
+                                style={{
+                                    alignItems: 'center',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                }}>
+                                <Spacing between="small">
+                                    <CopyIcon size="base" />
+                                    <h2 className="cmds-typography-subtitle">Reuse a past email</h2>
+                                    <p className="cmds-font-size--small">
+                                        Perfect for saving time if this email is similar to a previous one.
+                                    </p>
+                                </Spacing>
+                            </div>
+                        }
+                        id="example-choice-1"
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            type: exampleState.type,
+                        }}
+                        checked={isChecked('2')}
+                        appearance="base-panel"
+                        onChange={() => {
+                            toggleChecked('2');
+                        }}
+                        name="campaign-creation"
+                        label={
+                            <div
+                                style={{
+                                    alignItems: 'center',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                }}>
+                                <Spacing between="small">
+                                    <CopyIcon size="base" />
+                                    <h2 className="cmds-typography-subtitle">Use a template</h2>
+                                    <p className="cmds-font-size--small">
+                                        Browse your saved templates or get started with one of our themes.
+                                    </p>
+                                </Spacing>
+                            </div>
+                        }
+                        id="example-choice-2"
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            type: exampleState.type,
+                        }}
+                        checked={isChecked('3')}
+                        appearance="base-panel"
+                        onChange={() => {
+                            toggleChecked('3');
+                        }}
+                        name="campaign-creation"
+                        label={
+                            <div
+                                style={{
+                                    alignItems: 'center',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                }}>
+                                <Spacing between="small">
+                                    <CopyIcon size="base" />
+                                    <h2 className="cmds-typography-subtitle">Plain text email</h2>
+                                    <p className="cmds-font-size--small">
+                                        Keep things simple and personal with a text-only email.
+                                    </p>
+                                </Spacing>
+                            </div>
+                        }
+                        id="example-choice-3"
+                    />
+                </div>
+            </React.Fragment>
+        ) : (
+            <React.Fragment>
+                <div>
+                    <Choice
+                        {...{
+                            appearance: exampleState.appearance,
+                            type: exampleState.type,
+                        }}
+                        checked={isChecked('1')}
+                        onChange={() => {
+                            toggleChecked('1');
+                        }}
+                        name="campaign-monitor"
+                        label={exampleState.appearance === 'panel' ? `Established 2017` : `UI Services`}
+                        id="example-choice-1"
+                        heading={exampleState.appearance === 'panel' ? `UI Services` : null}
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            appearance: exampleState.appearance,
+                            type: exampleState.type,
+                        }}
+                        checked={isChecked('2')}
+                        onChange={() => {
+                            toggleChecked('2');
+                        }}
+                        name="campaign-monitor"
+                        label={
+                            <div>
+                                <p>
+                                    {exampleState.appearance === 'panel'
+                                        ? `We’re not scary, we promise`
+                                        : `HTML/CSS Crew`}
+                                </p>
+                                {isChecked('2') && exampleState.hasBanner ? (
+                                    <div role="alert">
+                                        <Spacing vertical="tiny">
+                                            <Banner
+                                                id="choice-banner"
+                                                type="simple"
+                                                appearance="info"
+                                                heading="We will review your PR within 24 hours"></Banner>
+                                        </Spacing>
+                                    </div>
+                                ) : null}
+                            </div>
+                        }
+                        id="example-choice-2"
+                        heading={exampleState.appearance === 'panel' ? `HTML/CSS crew` : ''}
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            appearance: exampleState.appearance,
+                            type: exampleState.type,
+                        }}
+                        checked={isChecked('3')}
+                        onChange={() => {
+                            toggleChecked('3');
+                        }}
+                        name="campaign-monitor"
+                        label={exampleState.appearance === 'panel' ? `Affectionately known as Mega UX` : `Team Content`}
+                        id="example-choice-3"
+                        heading={exampleState.appearance === 'panel' ? `Team Content` : null}
+                    />
+                </div>
+            </React.Fragment>
+        );
+    };
 
     return (
         <div>
@@ -202,169 +463,9 @@ const ChoiceExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={parentStyles}>
-                                {exampleState.appearance === 'base-panel' ? (
-                                    <React.Fragment>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    type: exampleState.type,
-                                                }}
-                                                appearance="base-panel"
-                                                checked={isChecked('1')}
-                                                onChange={() => {
-                                                    toggleChecked('1');
-                                                }}
-                                                name="campaign-creation"
-                                                label={
-                                                    <div
-                                                        style={{
-                                                            alignItems: 'center',
-                                                            display: 'flex',
-                                                            flexDirection: 'column',
-                                                        }}>
-                                                        <Spacing between="small">
-                                                            <CopyIcon size="base" />
-                                                            <h2 className="cmds-typography-subtitle">
-                                                                Reuse a past email
-                                                            </h2>
-                                                            <p className="cmds-font-size--small">
-                                                                Perfect for saving time if this email is similar to a
-                                                                previous one.
-                                                            </p>
-                                                        </Spacing>
-                                                    </div>
-                                                }
-                                                id="example-choice-1"
-                                            />
-                                        </div>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    type: exampleState.type,
-                                                }}
-                                                checked={isChecked('2')}
-                                                appearance="base-panel"
-                                                onChange={() => {
-                                                    toggleChecked('2');
-                                                }}
-                                                name="campaign-creation"
-                                                label={
-                                                    <div
-                                                        style={{
-                                                            alignItems: 'center',
-                                                            display: 'flex',
-                                                            flexDirection: 'column',
-                                                        }}>
-                                                        <Spacing between="small">
-                                                            <CopyIcon size="base" />
-                                                            <h2 className="cmds-typography-subtitle">Use a template</h2>
-                                                            <p className="cmds-font-size--small">
-                                                                Browse your saved templates or get started with one of
-                                                                our themes.
-                                                            </p>
-                                                        </Spacing>
-                                                    </div>
-                                                }
-                                                id="example-choice-2"
-                                            />
-                                        </div>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    type: exampleState.type,
-                                                }}
-                                                checked={isChecked('3')}
-                                                appearance="base-panel"
-                                                onChange={() => {
-                                                    toggleChecked('3');
-                                                }}
-                                                name="campaign-creation"
-                                                label={
-                                                    <div
-                                                        style={{
-                                                            alignItems: 'center',
-                                                            display: 'flex',
-                                                            flexDirection: 'column',
-                                                        }}>
-                                                        <Spacing between="small">
-                                                            <CopyIcon size="base" />
-                                                            <h2 className="cmds-typography-subtitle">
-                                                                Plain text email
-                                                            </h2>
-                                                            <p className="cmds-font-size--small">
-                                                                Keep things simple and personal with a text-only email.
-                                                            </p>
-                                                        </Spacing>
-                                                    </div>
-                                                }
-                                                id="example-choice-3"
-                                            />
-                                        </div>
-                                    </React.Fragment>
-                                ) : (
-                                    <React.Fragment>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    appearance: exampleState.appearance,
-                                                    type: exampleState.type,
-                                                }}
-                                                checked={isChecked('1')}
-                                                onChange={() => {
-                                                    toggleChecked('1');
-                                                }}
-                                                name="edibles"
-                                                label="Apples"
-                                                id="example-choice-1"
-                                            />
-                                        </div>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    appearance: exampleState.appearance,
-                                                    type: exampleState.type,
-                                                }}
-                                                checked={isChecked('2')}
-                                                onChange={() => {
-                                                    toggleChecked('2');
-                                                }}
-                                                name="edibles"
-                                                label={
-                                                    <div>
-                                                        <p>Pears</p>
-                                                        {isChecked('2') && exampleState.hasBanner ? (
-                                                            <div role="alert">
-                                                                <Spacing vertical="tiny">
-                                                                    <Banner
-                                                                        id="wat"
-                                                                        type="simple"
-                                                                        appearance="info"
-                                                                        heading="Pear salad"></Banner>
-                                                                </Spacing>
-                                                            </div>
-                                                        ) : null}
-                                                    </div>
-                                                }
-                                                id="example-choice-2"
-                                            />
-                                        </div>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    appearance: exampleState.appearance,
-                                                    type: exampleState.type,
-                                                }}
-                                                checked={isChecked('3')}
-                                                onChange={() => {
-                                                    toggleChecked('3');
-                                                }}
-                                                name="edibles"
-                                                label="Bananas"
-                                                id="example-choice-3"
-                                            />
-                                        </div>
-                                    </React.Fragment>
-                                )}
+                                {exampleState.appearance === 'list'
+                                    ? showListAppearanceExample()
+                                    : showNonListAppearanceExample()}
                             </div>
                         }
                     />
@@ -391,33 +492,127 @@ import {Spacing} from '@cmds/spacing';
 import {CopyIcon} from '@cmds/icon';
 
 const Example = () => {
+    ${
+        exampleState.type === 'checkbox'
+            ? `
+    const [checkedItems, setCheckedItems] = useState([]);
+
+    const onToggleCheckbox = (id: string) => {
+
+        const newCheckedItems = checkedItems.includes(id) ?
+            checkedItems.concat(id) : checkedItems.filter((checkedItem) => checkedItem !== id);
+
+        setCheckedItems(newCheckedItems);
+    }`
+            : `
+    const [checkedRadio, setCheckedRadio] = useState('');`
+    }
+
     return (
-        <div>
-            <Choice
-                name="choice-examples"
-                id="example-choice"
-                onChange={(event) => {
-                    console.log('checked: ', event.currentTarget.checked);
-                }}
-                label=${
-                    exampleState.appearance === 'base-panel'
-                        ? `{
-                    <div>
-                        <Spacing between="small">
-                            <CopyIcon size="base" />
-                            <h2 className="cmds-typography-subtitle">Plain text email</h2>
-                            <p className="cmds-font-size--small">
-                                Keep things simple and personal with a text-only email.
-                            </p>
-                        </Spacing>
-                    </div>
-                }`
-                        : `${bannerLabelCode}`
-                }
-                type="${exampleState.type}"
-                appearance="${exampleState.appearance}"
-            />
-        </div>
+        <React.Fragment>
+            <div>
+                <Choice
+                    checked={${
+                        exampleState.type === 'checkbox' ? `checkedItems.includes('1')` : `checkedRadio === '1'`
+                    }}
+                    name="choice-examples"
+                    id="example-choice1"
+                    onChange={(event) => {
+                        ${exampleState.type === 'checkbox' ? `onToggleCheckbox('1');` : `setCheckedRadio('1');`}
+                    }}
+                    label=${
+                        exampleState.appearance === 'base-panel'
+                            ? `{
+                        <div>
+                            <Spacing between="small">
+                                <CopyIcon size="base" />
+                                <h2 className="cmds-typography-subtitle">Reuse a past email</h2>
+                                <p className="cmds-font-size--small">
+                                    Perfect for saving time if this email is similar to a previous one.
+                                </p>
+                            </Spacing>
+                        </div>
+                    }`
+                            : `${bannerLabelCode1}`
+                    }
+                    type="${exampleState.type}"
+                    appearance="${exampleState.appearance}" ${
+                        exampleState.appearance === 'panel'
+                            ? `
+                    heading="UI Services"`
+                            : ``
+                    }
+                />
+            </div>
+            <div>
+                <Choice
+                    checked={${
+                        exampleState.type === 'checkbox' ? `checkedItems.includes('2')` : `checkedRadio === '2'`
+                    }}
+                    name="choice-examples"
+                    id="example-choice2"
+                    onChange={(event) => {
+                        ${exampleState.type === 'checkbox' ? `onToggleCheckbox('2');` : `setCheckedRadio('2');`}
+                    }}
+                    label=${
+                        exampleState.appearance === 'base-panel'
+                            ? `{
+                        <div>
+                            <Spacing between="small">
+                                <CopyIcon size="base" />
+                                <h2 className="cmds-typography-subtitle">Plain text email</h2>
+                                <p className="cmds-font-size--small">
+                                    Keep things simple and personal with a text-only email.
+                                </p>
+                            </Spacing>
+                        </div>
+                    }`
+                            : `${bannerLabelCode2}`
+                    }
+                    type="${exampleState.type}"
+                    appearance="${exampleState.appearance}" ${
+                        exampleState.appearance === 'panel'
+                            ? `
+                    heading="HTML/CSS Crew"`
+                            : ``
+                    }
+                />
+            </div>
+            <div>
+                <Choice
+                    checked={${
+                        exampleState.type === 'checkbox' ? `checkedItems.includes('3')` : `checkedRadio === '3'`
+                    }}
+                    name="choice-examples"
+                    id="example-choice3"
+                    onChange={(event) => {
+                        ${exampleState.type === 'checkbox' ? `onToggleCheckbox('3');` : `setCheckedRadio('3');`}
+                    }}
+                    label=${
+                        exampleState.appearance === 'base-panel'
+                            ? `{
+                        <div>
+                            <Spacing between="small">
+                                <CopyIcon size="base" />
+                                <h2 className="cmds-typography-subtitle">Use a template</h2>
+                                <p className="cmds-font-size--small">
+                                    Browse your saved templates or get started with one of our themes.
+                                </p>
+                            </Spacing>
+                        </div>
+                    }`
+                            : `${bannerLabelCode3}`
+                    }
+                    type="${exampleState.type}"
+                    appearance="${exampleState.appearance}" ${
+                        exampleState.appearance === 'panel'
+                            ? `
+                    heading="Team Content"`
+                            : ``
+                    }
+                />
+            </div>
+        </React.Fragment>
     );
 }
 

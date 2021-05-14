@@ -7,7 +7,7 @@ export interface Props {
     /**
      * Adds base styling to the Button.
      */
-    appearance?: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none' | 'outline' | 'text';
+    appearance?: 'primary' | 'secondary' | 'link' | 'link-secondary' | 'link-destructive' | 'none' | 'outline' | 'text';
     /**
      * Allows the button to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
@@ -61,6 +61,10 @@ export interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+     /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 /**
@@ -85,6 +89,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
     target,
     type = 'button',
     qaOverride,
+    version = 'current',
     ...props
 }: Props, ref) => {
 
@@ -93,6 +98,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
 
         const classList = classNames({
             'cmds-button': true,
+            [`cmds-button--version-${version}`]: true,
             [`cmds-button--${appearance}`]: appearance && !isIconOnly,
             [`cmds-button--${size}`]: size,
             'is-disabled': isLoading || (disabled && href),
@@ -115,7 +121,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
                 className: classList,
                 disabled: isLoading || (disabled && !href),
                 href: href && !disabled ? href : undefined,
-                form: !href && form,
+                form: !href && form ? form : undefined,
                 id,
                 ref,
                 role: href ? 'button' : null,

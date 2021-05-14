@@ -236,7 +236,7 @@ const TableExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={{paddingTop: '1.5rem'}}>
-                                <Table id="table-preview" appearance="data-table" density={exampleState.density}>
+                                <Table id="table-preview" density={exampleState.density}>
                                     <thead>
                                         <tr>
                                             {exampleState.isSelectable && (
@@ -365,7 +365,6 @@ const Example = () => {
     return (
         <Table
             id="example-table"
-            appearance="data-table"
             density="${exampleState.density}"
         >
             <thead>

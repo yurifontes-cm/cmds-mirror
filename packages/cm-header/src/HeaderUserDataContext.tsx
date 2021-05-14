@@ -1,4 +1,4 @@
-import React, {useState, Context} from 'react';
+import React from 'react';
 import {ACCOUNT_TYPES} from './CmHeader.constants';
 import {AccountType, Client, ChromeOptions} from './CmHeader.types';
 
@@ -23,13 +23,15 @@ type HeaderUserData = {
         subscribers: boolean;
         setupguide: boolean;
         transactional: boolean;
-        cmclogin: boolean;
+        commerce: boolean;
+        isCommerceInNewTab: boolean;
         chromeOptions: ChromeOptions;
         templates: boolean;
         admin: boolean;
         [key: string]: string | boolean | ChromeOptions;
     };
     siteName: string;
+    features?: {[featureId: string]: boolean};
 }
 
 type additionalHeaderData = {

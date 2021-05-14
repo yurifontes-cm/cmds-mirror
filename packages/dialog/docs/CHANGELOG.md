@@ -1,3 +1,31 @@
+#### 3.6.2 (7 May 2021)
+* Fix: Override for `<Button>` `link` appearance, is now also applied for `link-secondary` in the footer.
+
+#### 3.6.1 (4 May 2021)
+* Fix: when `isHtmlBodyScrollable` is true, we no longer change the style of the body.
+
+#### 3.6.0 (27 Apr 2021)
+* Add: Infotip for close button.
+* Fix: Remove box shadow on takeover appearance.
+
+#### 3.5.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
+#### 3.4.0 (6 Apr 2021)
+* Change: Update positioning of close button.
+
+#### 3.3.0 (30 Mar 2021)
+* Add: `maxHeight` to Dialog to give users the ability to override the `maxHeight` provided by our dialog configurations. This will only have a meaningful effect on the `isFullScreenHeight`.
+
+#### 3.2.0 (29 Mar 2021)
+* Change: border-radius from `4px` to `8px`.
+
+#### 3.1.0 (26 Mar 2021)
+* Add: Elevation level 2 to `Dialog` visual appearance.
+
+#### 3.0.0 (22 Mar 2021)
+* Change: `Dialog` overlay now using a darker Envelope colour at opacity 25%.
+
 #### 2.3.0 (29 Jan 2021)
 * Add: `isScrollable` to enable the entire Dialog to be scrollable. May be desired if `isContentScrollable={false}` or if `hasDividers={false}`, or if dialog has a large amount of content.
 

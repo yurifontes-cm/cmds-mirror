@@ -1,3 +1,9 @@
+#### 5.3.0 (6 May 2021)
+* Add: `ariaLabel` prop to provide an accessible name to the progress bar.
+
+#### 5.2.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 5.1.0 (9 Feb 2021)
 - Add: `theme` setup for Progress to customize track `color`, `background-color`, `stroke-width`, and `border-radius`.
 

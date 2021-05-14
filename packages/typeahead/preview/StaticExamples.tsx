@@ -430,7 +430,6 @@ const WtfGroup = (props) => {
     </div>)
 }
 
-
 const buttonTypeahead = () => (
     <Typeahead
         label="Default"
@@ -439,6 +438,50 @@ const buttonTypeahead = () => (
         isMulti
         // menuIsOpen={false}
         components={{Option: ButtonOption, MenuList: WtfGroup}}
+        hideSelectedOptions={false}
+        backspaceRemovesValue={false}
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        options={[
+            {value: 'ryan', label: 'Ryan'},
+                {value: 'chris', label: 'Chris'},
+                {value: 'georgie', label: 'Georgie'},
+        ]}
+        placeholder="Select your name"
+    />
+);
+
+
+const ValueContainer = ({children, ...props}) => {
+
+    const [values, input] = children;
+
+    const valuesArray = React.Children.toArray(values);
+
+    const limitedValues = valuesArray.slice(0, 2);
+
+    const hasMore = values.length > 2;
+
+    return (
+            <components.ValueContainer {...props}>
+              {limitedValues}
+              {input}
+              {hasMore ? <React.Fragment>+ More!</React.Fragment> : null}
+            </components.ValueContainer>
+          );
+
+}
+
+const CustomMulti = () => (
+    <Typeahead
+        label="Default"
+        id="default"
+        closeMenuOnSelect={false}
+        isMulti
+        // menuIsOpen={false}
+        // components={{MultiValueContainer}}
+        components={{ValueContainer}}
         hideSelectedOptions={false}
         backspaceRemovesValue={false}
         onChange={(selected) => {
@@ -470,6 +513,11 @@ export const staticExamples = [
     {
         name: 'Multi typeahead',
         component: multiTypeahead,
+        category: 'Multi',
+    },
+    {
+        name: 'CustomMulti',
+        component: CustomMulti,
         category: 'Multi',
     },
     {
