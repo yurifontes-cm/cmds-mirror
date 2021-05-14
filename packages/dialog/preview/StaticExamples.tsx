@@ -428,6 +428,7 @@ const ContentScrollableFalse = () => {
             </Spacing>
             <Button appearance="secondary" id="content-scrollable-false-dialog" onClick={() => setDialogActive(true)}>Open and interact with typeahead</Button>
             {isDialogActive && (
+                <div style={{fontSize: '12px'}}>
                 <Dialog
                     id="content-scrollable-false-dialog"
                     hasCloseButton={false}
@@ -492,7 +493,7 @@ const ContentScrollableFalse = () => {
                         </Spacing>
                     }
                     footerSlot={
-                        <Spacing vertical="base" horizontal="medium">
+                        <Spacing bottom="base" horizontal="medium">
                             <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                                 <Spacing right="small">
                                     <Button onClick={() => {setDialogActive(false)}}>Export subscribers</Button>
@@ -504,6 +505,7 @@ const ContentScrollableFalse = () => {
                     width="666px"
                     onClose={() => setDialogActive(false)}
                 />
+                </div>
             )}
         </React.Fragment>
     );

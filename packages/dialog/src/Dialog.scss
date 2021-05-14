@@ -5,6 +5,7 @@
     background-color: $cmds-dialog-overlay-background-color;
     bottom: 0;
     box-sizing: border-box;
+    font-size: rem($cmds-g-font-size--base);
     left: 0;
     -webkit-overflow-scrolling: touch;
     overflow-y: auto;
@@ -79,7 +80,14 @@
 
 /**
  * CMDS Button override.
+ *
+ * 1. Fix for potential undesired font size inheritance, which can occur if the dialog is inside a table
+ *    or other UI that has its font-size set.
  */
+
+.cmds-dialog .cmds-button {
+    font-size: initial; // [1]
+}
 
 .cmds-dialog__footer .cmds-button--link,
 .cmds-dialog__footer .cmds-button--link-secondary {
