@@ -2,6 +2,91 @@
 @import './ComponentVariables.scss';
 
 /**
+ * 14/05/2021 – Choice version next
+ */
+
+.cmds-choice.cmds-choice--version-next .cmds-choice-description {
+    color: inherit;
+}
+
+.cmds-choice.cmds-choice--version-next .cmds-choice-icon {
+    color: $cmds-choice-icon-color-selected;
+    right: rem($cmds-g-space-base);
+    top: rem($cmds-g-space-base);
+    transition: all $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+.cmds-choice.cmds-choice--version-next .cmds-choice-icon > svg {
+    fill: none;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-label {
+    color: $cmds-choice-panel-label-color;
+    padding: rem($cmds-g-space-base);
+    transition: border $cmds-g-transition-instant $cmds-g-transition-ease,
+                box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-heading {
+    padding-right: rem($cmds-g-space-base);
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label {
+    opacity: 1;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label,
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label .cmds-choice-heading,
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
+    color: $cmds-g-color-text-inactive;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input:not(.is-disabled) + .cmds-choice-label:hover {
+    border-color: $cmds-choice-panel-label-border-color-hover;
+    box-shadow: $cmds-choice-panel-label-box-shadow-hover;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label {
+    box-shadow: $cmds-choice-panel-label-box-shadow-focus;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label {
+    border-color: $cmds-choice-panel-label-checked-border-color;
+    box-shadow: $cmds-choice-panel-label-checked-box-shadow;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input:checked:focus + .cmds-choice-label {
+    box-shadow: $cmds-choice-panel-label-checked-box-shadow-focus;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label:hover {
+    box-shadow: $cmds-choice-panel-label-checked-box-shadow-hover;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-label {
+    padding-left: rem(56);
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-heading {
+    padding-right: 0;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-icon {
+    color: $cmds-choice-icon-color;
+    left: rem($cmds-g-space-base);
+    opacity: 1;
+    visibility: visible;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
+    color: $cmds-choice-icon-color;
+}
+
+.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-input:checked ~ .cmds-choice-icon {
+    color: $cmds-choice-icon-color-selected;
+}
+
+/**
  * Choice
  *
  * 1. Allows any whitespace in the list appearance to form part of the label target.
@@ -65,6 +150,7 @@
 }
 
 .cmds-choice-description {
+    color: $cmds-g-color-grey-500;
     font-size: rem($cmds-choice-description-font-size);
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
@@ -74,14 +160,18 @@
 }
 
 .cmds-choice-icon {
-    color: $cmds-choice-icon-color-selected;
     opacity: 0;
     pointer-events: none;
     position: absolute;
-    right: rem($cmds-g-space-base);
-    top: rem($cmds-g-space-base);
-    transition: all $cmds-g-transition-instant $cmds-g-transition-ease;
+    right: rem(14);
+    top: rem(14);
+    transition: all $cmds-g-transition-base $cmds-g-transition-ease;
     visibility: hidden;
+}
+
+.cmds-choice-icon > svg {
+    display: block;
+    fill: $cmds-choice-icon-color;
 }
 
 /**
@@ -271,16 +361,35 @@
     width: 100%;
 }
 
+.cmds-choice--panel .cmds-choice-input.is-checkbox-visible + .cmds-choice-styled-wrapper {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    left: rem(15);
+    opacity: 1;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity $cmds-g-transition-base $cmds-g-transition-ease;
+}
+
+.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked + .cmds-choice-styled-wrapper {
+    opacity: 0;
+    transition: opacity $cmds-g-transition-fast $cmds-g-transition-ease;
+}
+
 .cmds-choice--panel .cmds-choice-label {
     background-color: $cmds-choice-panel-label-background-color;
     border: 1px solid $cmds-choice-panel-label-border-color;
     border-radius: rem($cmds-choice-panel-label-border-radius);
-    color: $cmds-choice-panel-label-color;
+    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3);
     display: block;
-    padding: rem($cmds-g-space-base);
-    transition: border $cmds-g-transition-instant $cmds-g-transition-ease,
-        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+    padding: rem(23) rem(32);
+    transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
     width: 100%;
+
+    &:after {
+        content: '';
+    }
 }
 
 .cmds-choice--panel .cmds-choice-heading {
@@ -288,35 +397,28 @@
 }
 
 .cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label {
-    opacity: 1;
+    opacity: $cmds-g-opacity-disabled;
 }
 
-.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label,
-.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label .cmds-choice-heading,
-.cmds-choice--panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
-    color: $cmds-g-color-text-inactive;
-}
-
-.cmds-choice--panel .cmds-choice-input:not(.is-disabled) + .cmds-choice-label:hover {
-    border-color: $cmds-choice-panel-label-border-color-hover;
-    box-shadow: $cmds-choice-panel-label-box-shadow-hover;
-}
-
-.cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label {
-    box-shadow: $cmds-choice-panel-label-box-shadow-focus;
-}
-
-.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label {
+.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label,
+.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label {
     border-color: $cmds-choice-panel-label-checked-border-color;
-    box-shadow: $cmds-choice-panel-label-checked-box-shadow;
 }
 
-.cmds-choice--panel .cmds-choice-input:checked:focus + .cmds-choice-label {
-    box-shadow: $cmds-choice-panel-label-checked-box-shadow-focus;
+.cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label,
+.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:focus ~ .cmds-choice-label {
+    border: 1px solid $cmds-g-color-blue-400;
+    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3), 0 0 2px rgba($cmds-g-color-blue-500, 0.5);;
 }
 
-.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label:hover {
-    box-shadow: $cmds-choice-panel-label-checked-box-shadow-hover;
+.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-heading,
+.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label > .cmds-choice-heading {
+    color: $cmds-g-color-grey-900;
+}
+
+.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-description,
+.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label > .cmds-choice-description {
+    color: $cmds-g-color-grey-700;
 }
 
 .cmds-choice--panel .cmds-choice-input:checked ~ .cmds-choice-icon {
@@ -331,7 +433,7 @@
  */
 
 .cmds-choice--compact-panel .cmds-choice-label {
-    padding-left: rem(56);
+    padding: rem(12) rem(32) rem(12) rem(42);
 }
 
 .cmds-choice--compact-panel .cmds-choice-heading {
@@ -341,21 +443,41 @@
 }
 
 .cmds-choice--compact-panel .cmds-choice-icon {
-    color: $cmds-choice-icon-color;
-    left: rem($cmds-g-space-base);
-    opacity: 1;
+    left: rem(15);
     right: auto;
     top: 50%;
     transform: translateY(-50%);
-    visibility: visible;
 }
 
-.cmds-choice--compact-panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
-    color: $cmds-choice-icon-color;
+/**
+ * Base panel
+ */
+
+.cmds-choice--panel.cmds-choice--base-panel .cmds-choice-label {
+    background-color: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+    transition: background 0.2s linear, border 0.2s linear;
 }
 
-.cmds-choice--compact-panel .cmds-choice-input:checked ~ .cmds-choice-icon {
-    color: $cmds-choice-icon-color-selected;
+.cmds-choice--base-panel .cmds-choice-input[type='checkbox']:focus + .cmds-choice-label {
+    background-color: $cmds-g-color-stateful-highlight;
+}
+
+.cmds-choice--base-panel .cmds-choice-input[type='radio']:focus + .cmds-choice-label:not(.is-checked) {
+    background-color: $cmds-g-color-stateful-highlight;
+}
+
+.cmds-choice--base-panel .cmds-choice-input:focus + .cmds-choice-label {
+    box-shadow: none;
+}
+
+.cmds-choice--base-panel .cmds-choice-input:focus + .cmds-choice-label:not(.is-checked) {
+    border-color: transparent;
+}
+
+.cmds-choice--base-panel .cmds-choice-input[checked]:focus + .cmds-choice-label {
+    border-color: $cmds-choice-panel-label-border-color;
 }
 
 /**

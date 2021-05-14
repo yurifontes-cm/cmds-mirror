@@ -7,6 +7,21 @@ import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
+        name: 'Version',
+        id: 'version',
+        type: 'union',
+        values: [
+            {
+                name: 'Current',
+                id: 'current',
+            },
+            {
+                name: 'Next',
+                id: 'next',
+            },
+        ],
+    },
+    {
         name: 'Type',
         id: 'type',
         type: 'union',
@@ -77,6 +92,7 @@ const controlSetup = {
         appearance: 'none',
         type: 'checkbox',
         isHorizontal: false,
+        version: 'current',
     }
 }
 
@@ -119,6 +135,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const showListAppearanceExample = () => (
         <React.Fragment>
             <Choice
+                version={exampleState.version}
                 type="checkbox"
                 appearance="list"
                 checked={isChecked('1')}
@@ -130,6 +147,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="example-choice-1"
             />
             <Choice
+                version={exampleState.version}
                 type="checkbox"
                 appearance="list"
                 checked={isChecked('2')}
@@ -141,6 +159,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="example-choice-2"
             />
             <Choice
+                version={exampleState.version}
                 type="checkbox"
                 appearance="list"
                 checked={isChecked('3')}
@@ -152,6 +171,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="example-choice-3"
             />
             <Choice
+                version={exampleState.version}
                 type="checkbox"
                 appearance="list"
                 checked={isChecked('4')}
@@ -164,6 +184,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 disabled={true}
             />
             <Choice
+                version={exampleState.version}
                 type="checkbox"
                 appearance="list"
                 name="edibles"
@@ -182,6 +203,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <Choice
                         {...{
                             type: exampleState.type,
+                            version: exampleState.version,
                         }}
                         appearance="base-panel"
                         checked={isChecked('1')}
@@ -215,6 +237,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <Choice
                         {...{
                             type: exampleState.type,
+                            version: exampleState.version,
                         }}
                         checked={isChecked('2')}
                         appearance="base-panel"
@@ -246,6 +269,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <Choice
                         {...{
                             type: exampleState.type,
+                            version: exampleState.version,
                         }}
                         checked={isChecked('3')}
                         appearance="base-panel"
@@ -282,6 +306,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         {...{
                             appearance: exampleState.appearance,
                             type: exampleState.type,
+                            version: exampleState.version,
                         }}
                         checked={isChecked('1')}
                         onChange={() => {
@@ -298,6 +323,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         {...{
                             appearance: exampleState.appearance,
                             type: exampleState.type,
+                            version: exampleState.version,
                         }}
                         checked={isChecked('2')}
                         onChange={() => {
@@ -314,6 +340,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         {...{
                             appearance: exampleState.appearance,
                             type: exampleState.type,
+                            version: exampleState.version,
                         }}
                         checked={isChecked('3')}
                         onChange={() => {
@@ -329,6 +356,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         {...{
                             appearance: exampleState.appearance,
                             type: exampleState.type,
+                            version: exampleState.version,
                         }}
                         checked={isChecked('4')}
                         onChange={() => {
@@ -346,6 +374,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         {...{
                             appearance: exampleState.appearance,
                             type: exampleState.type,
+                            version: exampleState.version,
                         }}
                         name="edibles"
                         heading="Avocados"
