@@ -431,28 +431,17 @@ const ContentScrollableFalse = () => {
                 <Dialog
                     id="content-scrollable-false-dialog"
                     hasCloseButton={false}
-                    hasDividers={true}
                     isContentScrollable={false}
                     ariaLabel="Remove email addresses"
                     headingSlot={
-                        <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                            <div>
-                                <h1 style={{fontSize: '18px'}}>Remove email addresses</h1>
-                            </div>
-                            <div style={{color: '#8e9aad'}}>
-                                Step 1 of 2
-                            </div>
-                        </div>
+                        <h1 className="cmds-typography-subtitle">Export list</h1>
                     }
                     contentSlot={
                         <Spacing inside="medium">
                             <Spacing between="base">
-                                <p>You are about to remove <strong>50 email addresses</strong>.</p>
-                                <p>First of all, are you out of your mind? 😰</p>
-                                <p>These email addresses can now be imported or subscribed to any of your regular lists. We recommend that you do not remove bounced emails.</p>
                                 <Typeahead
-                                    label="Long"
-                                    id="long"
+                                    label="Select the custom fields you want to export"
+                                    id="custom-fields"
                                     onChange={(selected) => {
                                         console.log('you selected', selected);
                                     }}
@@ -497,28 +486,20 @@ const ContentScrollableFalse = () => {
                                         {value: '38', label: 'Do You Want To Know A Secret'},
                                         {value: '39', label: 'Baby It’s You'},
                                     ]}
-                                    placeholder="Select your favourite Beatles song"
+                                    placeholder="Select or type to search"
                                 />
-                                <Choice label="Yes, remove these emails" id="remove" type="checkbox" />
                             </Spacing>
                         </Spacing>
                     }
                     footerSlot={
-                        <React.Fragment>
-                            <Spacing vertical="base" horizontal="medium">
-                                <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                                    <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-                                        <Spacing right="small">
-                                            <Button onClick={() => {setDialogActive(false)}}>Next</Button>
-                                        </Spacing>
-                                        <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
-                                    </div>
-                                    <div>
-                                        <a className="cmds-link--secondary" href="https://cmds.campmon.com/" target="_blank">Learn more</a>
-                                    </div>
-                                </div>
-                            </Spacing>
-                        </React.Fragment>
+                        <Spacing vertical="base" horizontal="medium">
+                            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                                <Spacing right="small">
+                                    <Button onClick={() => {setDialogActive(false)}}>Export subscribers</Button>
+                                </Spacing>
+                                <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                            </div>
+                        </Spacing>
                     }
                     width="666px"
                     onClose={() => setDialogActive(false)}

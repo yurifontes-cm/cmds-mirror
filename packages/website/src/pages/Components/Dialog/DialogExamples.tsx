@@ -97,6 +97,11 @@ const controls = [
             {
                 name: 'Dismissible outside',
                 id: 'isDismissibleOutside',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasCloseButton: true,
+                    }
+                },
             },
             {
                 name: 'As a form (enter submits)',
@@ -276,7 +281,7 @@ const DialogExamples = () => {
                                 type: 'submit',
                             },
                             {
-                                appearance: 'link',
+                                appearance: 'link-secondary',
                                 text: '${exampleState.isContentScrollable ? 'No, cancel' : 'Cancel'}',
                                 onClick: () => {
                                     setDialogActive(false);
@@ -314,7 +319,7 @@ const DialogExamples = () => {
                 </form>`;
 
     const dialogOverrideOutput = `<Dialog
-                    ariaLabel="${exampleState.isContentScrollable ? `Are you sure you want to delete this list?` : `Export list`}"
+                    ariaLabel="${exampleState.isContentScrollable ? `Delete this list?` : `Export list`}"
                     id="example-dialog" ${
                         exampleState.appearance === 'takeover'
                             ? `
@@ -349,7 +354,7 @@ const DialogExamples = () => {
                     width="666px"
                     onClose={() => setDialogActive(false)} // use a hook
                     headingSlot={<h1 className="cmds-typography-subtitle">${
-                        exampleState.isContentScrollable ? 'Are you sure you want to delete this list?' : 'Export list'
+                        exampleState.isContentScrollable ? 'Delete this list?' : 'Export list'
                     }</h1>}
                     contentSlot={
                         ${
@@ -403,7 +408,7 @@ const DialogExamples = () => {
                             },
                         },
                         {
-                            appearance: 'link',
+                            appearance: 'link-secondary',
                             text: '${exampleState.isContentScrollable ? 'No, cancel' : 'Cancel'}',
                             onClick: () => {
                                 setDialogActive(false);
@@ -440,7 +445,6 @@ const DialogExamples = () => {
                     This will not affect the same subscribers in any other lists, even if they use the same email. This
                     action cannot be undone.
                 </div>
-                <div>Are you sure you want to do this?</div>
                 <Choice
                     label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
                     id="remove"
@@ -477,7 +481,7 @@ const DialogExamples = () => {
                                             headingSlot={
                                                 <h1 className="cmds-typography-subtitle">
                                                     {exampleState.isContentScrollable
-                                                        ? 'Are you sure you want to delete this list?'
+                                                        ? 'Delete this list?'
                                                         : 'Export list'}
                                                 </h1>
                                             }
@@ -506,7 +510,7 @@ const DialogExamples = () => {
                                                               type: 'submit',
                                                           },
                                                           {
-                                                              appearance: 'link',
+                                                              appearance: 'link-secondary',
                                                               text: exampleState.isContentScrollable
                                                                   ? 'No, cancel'
                                                                   : 'Cancel',
