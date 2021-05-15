@@ -37,7 +37,9 @@
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label,
 .cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label .cmds-choice-heading,
+.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label .cmds-choice-description,
 .cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
+    border-color: $cmds-g-color-border-primary;
     color: $cmds-g-color-text-inactive;
 }
 
@@ -47,6 +49,7 @@
 }
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label {
+    background-color: transparent;
     box-shadow: $cmds-choice-panel-label-box-shadow-focus;
 }
 
@@ -56,6 +59,7 @@
 }
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-input:checked:focus + .cmds-choice-label {
+    border: 1px solid $cmds-g-color-border-primary;
     box-shadow: $cmds-choice-panel-label-checked-box-shadow-focus;
 }
 
@@ -75,6 +79,7 @@
     color: $cmds-choice-icon-color;
     left: rem($cmds-g-space-base);
     opacity: 1;
+    top: 50%;
     visibility: visible;
 }
 
@@ -387,13 +392,9 @@
     transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
     width: 100%;
 
-    &:after {
+    &::after {
         content: '';
     }
-}
-
-.cmds-choice--panel .cmds-choice-heading {
-    padding-right: rem($cmds-g-space-base);
 }
 
 .cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label {
@@ -408,7 +409,7 @@
 .cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label,
 .cmds-choice--panel .cmds-choice-input.is-checkbox-visible:focus ~ .cmds-choice-label {
     border: 1px solid $cmds-g-color-blue-400;
-    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3), 0 0 2px rgba($cmds-g-color-blue-500, 0.5);;
+    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3), 0 0 2px rgba($cmds-g-color-blue-500, 0.5);
 }
 
 .cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-heading,
@@ -439,7 +440,6 @@
 .cmds-choice--compact-panel .cmds-choice-heading {
     font-size: rem($cmds-choice-compact-panel-font-size);
     font-weight: $cmds-choice-compact-panel-font-weight;
-    padding-right: 0;
 }
 
 .cmds-choice--compact-panel .cmds-choice-icon {
