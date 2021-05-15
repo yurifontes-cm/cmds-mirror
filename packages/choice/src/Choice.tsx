@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import {CheckIcon as CMDSCheckIcon} from '@cmds/icon';
 import './Choice.scss';
 import {CheckIcon, CheckboxIcon, CheckboxSelectedIcon, RadioIcon, RadioSelectedIcon} from './Icons';
 
@@ -138,15 +139,19 @@ class Choice extends PureComponent<ChoiceProps, {}> {
 
         const hasPanelAppearance = ['panel', 'compact-panel', 'base-panel'].includes(appearance);
 
-        const showPanelIcon = (panelAppearance: string, panelType: string, panelChecked: boolean | undefined) => {
+        const showPanelIcon = (choiceVersion: string | undefined, panelAppearance: string, panelType: string, panelChecked: boolean | undefined) => {
+            const currentVersionIcon = <CMDSCheckIcon size="16" />;
+
             const showRadioIcon = checked ? <RadioSelectedIcon /> : <RadioIcon />;
             const showCheckboxIcon = checked ? <CheckboxSelectedIcon /> : <CheckboxIcon />;
 
             const showCompactPanelIcon = (type === 'radio') ? showRadioIcon : showCheckboxIcon;
 
+            const nextVersionIcon = (appearance === 'compact-panel') ? showCompactPanelIcon : <CheckIcon />;
+
             return (
                 <span className="cmds-choice-icon">
-                    {appearance === 'compact-panel' ? showCompactPanelIcon : <CheckIcon />}
+                    {choiceVersion === 'next' ? nextVersionIcon : currentVersionIcon}
                 </span>
             );
         }
@@ -209,7 +214,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             }
                             </React.Fragment> }
                         </label>
-                        {appearance !== 'base-panel' && showPanelIcon(appearance, type, checked)}
+                        {appearance !== 'base-panel' && showPanelIcon(version, appearance, type, checked)}
                     </React.Fragment>
                 ) : (
                     <div className="cmds-choice__inner">
