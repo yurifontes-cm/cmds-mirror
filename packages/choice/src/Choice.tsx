@@ -15,6 +15,7 @@ interface ChoiceProps {
     heading?: string;
     hideLabel?: boolean;
     id: string;
+    isCheckboxVisible?: boolean;
     isIndeterminate?: boolean;
     label: React.ReactNode;
     required?: boolean;
@@ -64,6 +65,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          */
         id: PropTypes.string.isRequired,
         /**
+         * Visually displays the checkbox for `compact-panel` appearance.
+         */
+        isCheckboxVisible: PropTypes.bool,
+        /**
          * Signals that the component is in an indeterminate state and will apply the appropriate visual styling.
          */
         isIndeterminate: PropTypes.bool,
@@ -102,6 +107,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         appearance: 'none',
         disabled: false,
         hideLabel: false,
+        isCheckboxVisible: false,
         isIndeterminate: false,
         type: 'radio',
         version: 'current',
@@ -116,6 +122,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             heading,
             hideLabel,
             id,
+            isCheckboxVisible,
             isIndeterminate,
             label,
             name,
@@ -139,6 +146,8 @@ class Choice extends PureComponent<ChoiceProps, {}> {
 
         const hasPanelAppearance = ['panel', 'compact-panel', 'base-panel'].includes(appearance);
 
+        const showStyledCheckbox = version === 'current' && isCheckboxVisible && type === 'checkbox' && appearance === 'compact-panel';
+
         const showPanelIcon = (choiceVersion: string | undefined, panelAppearance: string, panelType: string, panelChecked: boolean | undefined) => {
             const currentVersionIcon = <CMDSCheckIcon size="16" />;
 
@@ -153,6 +162,13 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                 <span className="cmds-choice-icon">
                     {choiceVersion === 'next' ? nextVersionIcon : currentVersionIcon}
                 </span>
+            );
+        }
+
+        // Display a warning message if isCheckboxVisible is used
+        if (isCheckboxVisible) {
+            console.warn(
+                'CMDS warning: The property `isCheckboxVisible` is flagged for deprecation and will be removed soon. Please upgrade the @cmds/choice package, which will no longer need this boolean.'
             );
         }
 
@@ -174,6 +190,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             className={classNames(
                                 {
                                     'is-disabled': disabled,
+                                    'is-checkbox-visible': showStyledCheckbox,
                                     'cmds-g-visuallyhidden': true,
                                     [`qa-input-${id}`]: id && !qaOverride,
                                 },
@@ -184,6 +201,11 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             name={name}
                             type={type}
                         />
+                        {showStyledCheckbox && (
+                            <div className="cmds-choice-styled-wrapper">
+                                <div className="cmds-choice-styled cmds-choice-styled--checkbox" />
+                            </div>
+                        )}
                         <label
                             className={classNames({
                                 'cmds-choice-label': true,
