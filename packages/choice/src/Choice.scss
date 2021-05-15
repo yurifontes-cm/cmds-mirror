@@ -35,6 +35,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 }
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-label {
+    box-shadow: none;
     color: $cmds-choice-next-panel-label-color;
     padding: rem($cmds-g-space-base);
     transition: border $cmds-g-transition-instant $cmds-g-transition-ease,
