@@ -7,7 +7,7 @@ import './Tr.scss';
 import './RowSelectable.scss';
 import './RowFavourite.scss';
 
-interface RowActionsData {
+export interface RowActionsData {
     /**
      * A `href` value for the location the component links to.
      */

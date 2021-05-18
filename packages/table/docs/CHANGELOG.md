@@ -1,3 +1,6 @@
+#### 13.1.1 (17 May 2021)
+* Add: Export interface `RowActionsData` in `Tr` component.
+
 #### 13.1.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
