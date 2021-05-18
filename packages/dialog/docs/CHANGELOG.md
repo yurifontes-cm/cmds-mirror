@@ -1,4 +1,4 @@
-#### 3.6.3 (14 May 2021)
+#### 4.0.0 (18 May 2021)
 * Fix: Set font size for component to avoid font size inheritance.
 
 #### 3.6.2 (7 May 2021)
