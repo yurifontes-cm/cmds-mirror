@@ -79,7 +79,14 @@
 
 /**
  * CMDS Button override.
+ *
+ * 1. Fix for potential undesired font size inheritance, which can occur if the dialog is inside a table
+ *    or other UI that has its font-size set.
  */
+
+.cmds-dialog .cmds-button {
+    font-size: initial; // [1]
+}
 
 .cmds-dialog__footer .cmds-button--link,
 .cmds-dialog__footer .cmds-button--link-secondary {
