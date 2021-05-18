@@ -1,4 +1,4 @@
-#### 3.6.1 (18 May 2021)
+#### 3.6.3 (18 May 2021)
 * Fix: Set font size for buttons to avoid font size inheritance.
 
 #### 3.6.2 (7 May 2021)
