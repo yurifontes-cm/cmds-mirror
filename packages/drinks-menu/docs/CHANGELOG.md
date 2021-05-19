@@ -1,42 +1,60 @@
+#### 0.3.0 (5 May 2021)
+
+-   Add: `closeButtonTooltipText` to enable the tooltip for the close button and add the text to the tooltip.
+
 #### 0.2.0 (5 May 2021)
-* Add: `isOpenOnLoad` to allow you to trigger the DrinksMenu upon it mounting in the dom.
+
+-   Add: `isOpenOnLoad` to allow you to trigger the DrinksMenu upon it mounting in the dom.
 
 #### 0.1.0 (20 Apr 2021)
-* Add: `version` prop to manage visual breaking changes.
+
+-   Add: `version` prop to manage visual breaking changes.
 
 #### 0.0.15 (25 Jan 2021)
-* Fix: Ensure buttons have aria-labels in the `DrinksMenuPanel`.
+
+-   Fix: Ensure buttons have aria-labels in the `DrinksMenuPanel`.
 
 #### 0.0.14 (25 Jan 2021)
-* Fix: Update dependency to @cm-utils/dom-focus.
+
+-   Fix: Update dependency to @cm-utils/dom-focus.
 
 #### 0.0.12 (24 Nov 2020)
-* Fix: Add explicit font size to inner part of panel.
-* Change: Restructure classes to bring modifiers to top level.
+
+-   Fix: Add explicit font size to inner part of panel.
+-   Change: Restructure classes to bring modifiers to top level.
 
 #### 0.0.11 (24 Nov 2020)
-* Fix: collapse `form` element font size in firefox to prevent mystery space appearing.
+
+-   Fix: collapse `form` element font size in firefox to prevent mystery space appearing.
 
 #### 0.0.10 (24 Nov 2020)
-* Change: make the panel's contents `overflow: auto` instead of `overflow: scroll`
+
+-   Change: make the panel's contents `overflow: auto` instead of `overflow: scroll`
 
 #### 0.0.8 (23 Nov 2020)
-* Add: ability to call the panel using context.
+
+-   Add: ability to call the panel using context.
 
 #### 0.0.6 (20 Nov 2020)
-* Fix: Fix tabIndex changes on anchors in primary panel to improve focus trap.
+
+-   Fix: Fix tabIndex changes on anchors in primary panel to improve focus trap.
 
 #### 0.0.5 (20 Nov 2020)
-* Add: Focus trap for secondary panels.
+
+-   Add: Focus trap for secondary panels.
 
 #### 0.0.4 (20 Nov 2020)
-* Add: Explicit transparent `outline-color` for panel button focus state for browser consistency.
+
+-   Add: Explicit transparent `outline-color` for panel button focus state for browser consistency.
 
 #### 0.0.3 (20 Nov 2020)
-* Change: make it so the `DrinksMenuPanel` will focus trap.
+
+-   Change: make it so the `DrinksMenuPanel` will focus trap.
 
 #### 0.0.2 (20 Nov 2020)
-* Change: make it so the trigger button is refocused when pressing escape to close the panel, or if the x button is clicked but not if the overlay is clicked.
+
+-   Change: make it so the trigger button is refocused when pressing escape to close the panel, or if the x button is clicked but not if the overlay is clicked.
 
 #### 0.0.1 (19 Nov 2020)
-* 🧪 Experimental release.
+
+-   🧪 Experimental release.
