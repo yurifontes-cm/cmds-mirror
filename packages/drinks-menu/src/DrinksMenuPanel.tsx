@@ -1,7 +1,8 @@
 import React, {forwardRef, useContext, useEffect, useRef} from 'react';
 import classNames from 'classnames';
 import {ActiveDrinksPanelContext} from './DrinksMenu';
-import {BackIcon, CloseIcon} from '@cmds/icon';
+import {DrinksMenuCloseButton} from './DrinksMenuCloseButton';
+import {BackIcon} from '@cmds/icon';
 import {focusTrap} from '@cm-utils/dom-focus';
 import './DrinksMenuPanel.scss';
 
@@ -19,6 +20,10 @@ interface PanelProps {
         controlsPanelKey: string;
         ariaLabel?: string;
     }[];
+    /**
+     * Enables the tooltip for the close button and shows the text in the tooltip.
+     */
+    closeButtonTooltipText?: string;
     /**
      * A unique identifier for the panel.
      */
@@ -46,15 +51,19 @@ interface PanelProps {
 }
 
 const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
-    ({
-        actions,
-        type,
-        heading,
-        children,
-        panelKey,
-        horizontalSpacing = 'medium',
-        onPanelChange = () => {},
-    }: PanelProps, ref) => {
+    (
+        {
+            actions,
+            closeButtonTooltipText,
+            type,
+            heading,
+            children,
+            panelKey,
+            horizontalSpacing = 'medium',
+            onPanelChange = () => {},
+        }: PanelProps,
+        ref
+    ) => {
         const {activePanelKey, isPanelOpen, setPanelOpen, setActivePanelKey, id} = useContext(ActiveDrinksPanelContext);
 
         const isActive = panelKey === activePanelKey;
@@ -63,29 +72,21 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
 
         const isActivePanel = (isPanelOpen && type === 'primary') || (isActive && type !== 'primary');
 
-
         useEffect(() => {
             onPanelChange({activePanelKey, isDrinksMenuOpen: isPanelOpen});
         }, [activePanelKey, isPanelOpen]);
 
         useEffect(() => {
-
             if (!isActivePanel) {
-
                 (focusRef as any).current.querySelectorAll('a').forEach((anchor: any) => {
                     anchor.setAttribute('tabindex', '-1');
                 });
             } else {
-
                 (focusRef as any).current.querySelectorAll('a').forEach((anchor: any) => {
                     anchor.removeAttribute('tabindex');
-
                 });
-
             }
         }, [isActivePanel]);
-
-
 
         // the fieldset technique will work but is potentially a bit clunky
         return (
@@ -98,8 +99,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                     [`is-active`]: isActivePanel,
                     [`qa-drinks-menu-panel-${type}`]: type,
                     [`qa-drinks-menu-${id}-panel-${type}`]: id,
-                })}
-            >
+                })}>
                 <form className="cmds-drinks-menu-panel__form">
                     <fieldset disabled={!((isPanelOpen && type === 'primary') || (isActive && type !== 'primary'))}>
                         <div
@@ -150,34 +150,18 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                     type="button"
                                                     className="cmds-drinks-menu-panel__control-button"
                                                     onClick={() => {
-
                                                         setActivePanelKey(controlsPanelKey);
-
                                                     }}>
                                                     {PanelIcon}
                                                 </button>
                                             );
                                         })}
 
-                                    <button
-                                        type="button"
-                                        aria-label="Close panel"
-                                        className="cmds-drinks-menu-panel__control-button qa-drinks-menu-close-button"
-                                        onClick={() => {
-                                            setActivePanelKey('');
-                                            setPanelOpen(false);
-
-                                            // SELECT the trigger (probably should do this as a ref)
-                                            const triggerButton = document.querySelector('.js-drinks-menu button');
-
-                                            // FOCUS the trigger
-                                            if (triggerButton) {
-                                                (triggerButton as HTMLButtonElement).focus();
-                                            }
-
-                                        }}>
-                                        <CloseIcon size="base" />
-                                    </button>
+                                    <DrinksMenuCloseButton
+                                        closeButtonTooltipText={closeButtonTooltipText}
+                                        setActivePanelKey={setActivePanelKey}
+                                        setPanelOpen={setPanelOpen}
+                                    />
                                 </div>
                             </div>
                             <div className="cmds-drinks-menu-panel__contents">
