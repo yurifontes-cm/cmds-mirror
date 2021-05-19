@@ -1,5 +1,5 @@
 #### 13.1.2 (19 May 2021)
-*   Fix: Restore isDestructiveAction styles on OverflowMenu
+* Fix: Restore isDestructiveAction styles on OverflowMenu
 
 #### 13.1.1 (17 May 2021)
 * Add: Export interface `RowActionsData` in `Tr` component.
