@@ -34,7 +34,6 @@ const DrinksMenuExample = () => (
         }>
         <div className="c-drinks-menu-preview-suggestions">
             <DrinksMenuPanel
-                isCloseButtonTooltip={true}
                 type="primary"
                 heading="Assistant"
                 actions={[{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}>

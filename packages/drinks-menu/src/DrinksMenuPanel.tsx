@@ -1,9 +1,9 @@
 import React, {forwardRef, useContext, useEffect, useRef} from 'react';
 import classNames from 'classnames';
 import {ActiveDrinksPanelContext} from './DrinksMenu';
-import {DrinksMenuCloseButton} from './DrinksMenuCloseButton';
-import {BackIcon} from '@cmds/icon';
+import {BackIcon, CloseIcon} from '@cmds/icon';
 import {focusTrap} from '@cm-utils/dom-focus';
+import {Tooltip} from '@cmds/tooltip';
 import './DrinksMenuPanel.scss';
 
 interface ActivePanelProps {
@@ -161,10 +161,33 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             );
                                         })}
 
-                                    <DrinksMenuCloseButton
-                                        isCloseButtonTooltip={isCloseButtonTooltip}
-                                        setActivePanelKey={setActivePanelKey}
-                                        setPanelOpen={setPanelOpen}
+                                    <Tooltip
+                                        id="drinks-menu-close-button-tooltip"
+                                        type="infotip"
+                                        width="auto"
+                                        tooltipTriggerSlot={
+                                            <button
+                                                type="button"
+                                                aria-label="Close panel"
+                                                className="cmds-drinks-menu-panel__control-button qa-drinks-menu-close-button"
+                                                onClick={() => {
+                                                    setActivePanelKey('');
+                                                    setPanelOpen(false);
+
+                                                    // SELECT the trigger (probably should do this as a ref)
+                                                    const triggerButton = document.querySelector(
+                                                        '.js-drinks-menu button'
+                                                    );
+
+                                                    // FOCUS the trigger
+                                                    if (triggerButton) {
+                                                        (triggerButton as HTMLButtonElement).focus();
+                                                    }
+                                                }}>
+                                                <CloseIcon size="base" />
+                                            </button>
+                                        }
+                                        tooltipSlot="Close"
                                     />
                                 </div>
                             </div>
