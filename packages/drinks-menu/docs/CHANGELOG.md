@@ -1,6 +1,6 @@
-#### 0.3.0 (5 May 2021)
+#### 0.3.0 (20 May 2021)
 
--   Add: `closeButtonTooltipText` to enable the tooltip for the close button and add the text to the tooltip.
+-   Add: `isCloseButtonTooltip` to enable the tooltip for the close button.
 
 #### 0.2.0 (5 May 2021)
 

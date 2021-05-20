@@ -15,15 +15,19 @@ interface PanelProps {
     /**
      * Actions to supply to the panel. Will appear at the top right of the panel.
      */
-    actions?: {
+    actions?: Array<{
         PanelIcon: React.ReactNode;
         controlsPanelKey: string;
         ariaLabel?: string;
-    }[];
+    }>;
+    /**
+     * A unique .
+     */
+    closeButtonTooltipId?: string;
     /**
      * Enables the tooltip for the close button and shows the text in the tooltip.
      */
-    closeButtonTooltipText?: string;
+    isCloseButtonTooltip?: boolean;
     /**
      * A unique identifier for the panel.
      */
@@ -54,7 +58,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
     (
         {
             actions,
-            closeButtonTooltipText,
+            isCloseButtonTooltip,
             type,
             heading,
             children,
@@ -158,7 +162,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                         })}
 
                                     <DrinksMenuCloseButton
-                                        closeButtonTooltipText={closeButtonTooltipText}
+                                        isCloseButtonTooltip={isCloseButtonTooltip}
                                         setActivePanelKey={setActivePanelKey}
                                         setPanelOpen={setPanelOpen}
                                     />

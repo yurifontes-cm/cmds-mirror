@@ -3,14 +3,12 @@ import {CloseIcon} from '@cmds/icon';
 import {Tooltip} from '@cmds/tooltip';
 
 interface CloseButtonProps {
-    closeButtonTooltipText?: string;
+    isCloseButtonTooltip?: boolean;
     setActivePanelKey: (key: string) => void;
     setPanelOpen: (state: boolean) => void;
 }
 
-const DrinksMenuCloseButton = ({closeButtonTooltipText = '', setActivePanelKey, setPanelOpen}: CloseButtonProps) => {
-    const isCloseButtonTooltip = closeButtonTooltipText !== '';
-
+const DrinksMenuCloseButton = ({isCloseButtonTooltip, setActivePanelKey, setPanelOpen}: CloseButtonProps) => {
     const CloseButton = () => {
         return (
             <button
@@ -41,7 +39,7 @@ const DrinksMenuCloseButton = ({closeButtonTooltipText = '', setActivePanelKey, 
                 type="infotip"
                 width="auto"
                 tooltipTriggerSlot={<CloseButton />}
-                tooltipSlot={closeButtonTooltipText}
+                tooltipSlot="Close"
             />
         );
     }
