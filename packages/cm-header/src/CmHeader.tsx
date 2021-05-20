@@ -123,7 +123,6 @@ const CmHeader = ({
                     <div className="cmds-site-header">
                         {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
                             <div>
-                                <BrowserUnsupportedBanner />
                                 <SkipLinks />
 
                                 {accountType === ACCOUNT_TYPES.direct ? (
