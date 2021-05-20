@@ -273,6 +273,7 @@ class Tr extends PureComponent<TrProps> {
                                             href={actionItem.href}
                                             onClick={actionItem.onClick}
                                             id={actionItem.id}
+                                            isDestructiveAction={actionItem.isDestructiveAction}
                                             hasDivider={actionItem.hasDivider}
                                             iconSlot={actionItem.iconSlot}>
                                             {actionItem.name}
