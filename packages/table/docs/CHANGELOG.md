@@ -1,6 +1,10 @@
-#### 13.1.2 (17 May 2021)
+#### 13.1.3 (19 May 2021)
 
 -   Fix: Fix the publishing issue.
+
+#### 13.1.2 (19 May 2021)
+
+-   Fix: Restore isDestructiveAction styles on OverflowMenu
 
 #### 13.1.1 (17 May 2021)
 
