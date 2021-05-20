@@ -1,3 +1,6 @@
+### 14.0.1 (20 May 2021)
+* Add: QA hook `qa-logged-in-member-name` at AvatarMenuButton
+
 ### 14.0.0 (20 May 2021)
 * Remove: Browser unsupported banner as it's now a standalone package.
 
