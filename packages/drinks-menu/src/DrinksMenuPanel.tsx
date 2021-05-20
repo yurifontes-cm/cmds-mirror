@@ -21,14 +21,6 @@ interface PanelProps {
         ariaLabel?: string;
     }>;
     /**
-     * A unique .
-     */
-    closeButtonTooltipId?: string;
-    /**
-     * Enables the tooltip for the close button and shows the text in the tooltip.
-     */
-    isCloseButtonTooltip?: boolean;
-    /**
      * A unique identifier for the panel.
      */
     panelKey?: string;
@@ -58,7 +50,6 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
     (
         {
             actions,
-            isCloseButtonTooltip,
             type,
             heading,
             children,
