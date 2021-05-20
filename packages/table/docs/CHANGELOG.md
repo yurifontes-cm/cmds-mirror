@@ -1,17 +1,26 @@
+#### 13.1.2 (17 May 2021)
+
+-   Fix: Fix the publishing issue.
+
 #### 13.1.1 (17 May 2021)
-* Add: Export interface `RowActionsData` in `Tr` component.
+
+-   Add: Export interface `RowActionsData` in `Tr` component.
 
 #### 13.1.0 (20 Apr 2021)
-* Add: `version` prop to manage visual breaking changes.
+
+-   Add: `version` prop to manage visual breaking changes.
 
 #### 13.0.0 (29 Mar 2021)
-* Change: Default Table appearance to be `data-table`. Use `appearance="none"` for any tables that previously had no appearance declared.
+
+-   Change: Default Table appearance to be `data-table`. Use `appearance="none"` for any tables that previously had no appearance declared.
 
 #### 12.5.0 (11 Jan 2021)
-* Add: `hasStickyHeaderCover` to allow the ability to remove the cover that conceals checkboxes from selectable table rows.
+
+-   Add: `hasStickyHeaderCover` to allow the ability to remove the cover that conceals checkboxes from selectable table rows.
 
 #### 12.4.0 (15 Dec 2020)
-* Add: Surface `className` to table cells in `Tr` component.
+
+-   Add: Surface `className` to table cells in `Tr` component.
 
 #### 12.3.1 (10 Dec 2020)
 
