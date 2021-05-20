@@ -1,6 +1,6 @@
 #### 0.3.0 (20 May 2021)
 
--   Add: `isCloseButtonTooltip` to enable the tooltip for the close button.
+-   Add: tooltip for the close button.
 
 #### 0.2.0 (5 May 2021)
 
