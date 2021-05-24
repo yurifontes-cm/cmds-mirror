@@ -859,6 +859,18 @@ const headingSuppText = () => (
     </div>
 );
 
+const lineClamp = () => (
+    <div className="cmds-g-line-clamp" style={{hyphens: 'auto', backgroundColor: 'peachpuff', width: '250px'}}>
+        Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
+    </div>
+);
+
+const singleLineClamp = () => (
+    <div className="cmds-g-single-line-clamp" style={{hyphens: 'auto', backgroundColor: 'peachpuff', width: '250px'}}>
+        Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
+    </div>
+);
+
 const link = () => (
     <div>
         <a href="https://www.campaignmonitor.com">This is a link</a>
@@ -1262,8 +1274,12 @@ const examples = [
         component: headingSuppText
     },
     {
-        name: 'Link',
-        component: link
+        name: 'Line clamp: 2 lines',
+        component: lineClamp
+    },
+    {
+        name: 'Line clamp: Single line',
+        component: singleLineClamp
     },
     {
         name: 'Link secondary',
