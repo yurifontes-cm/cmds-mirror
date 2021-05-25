@@ -306,6 +306,15 @@
 }
 
 /**
+ * 25/05/2021
+ * New method of applying spacing between icon and text. Corresponds to usage of `iconSlotLeft` and `iconSlotRight`.
+ */
+
+.cmds-button.cmds-button--has-icon .cmds-button__inner > * + * {
+    margin-left: rem(12);
+}
+
+/**
  * Icon.
  *
  * 1. Removes vertical whitespace around the icon in an icon button.
@@ -374,6 +383,7 @@
     transform: translate(-50%, -50%); // [1]
 }
 
-.cmds-button.is-loading .cmds-button__text-wrapper {
+.cmds-button.is-loading .cmds-button__text-wrapper,
+.cmds-button.is-loading .cmds-button__icon-slot {
     opacity: 0;
 }

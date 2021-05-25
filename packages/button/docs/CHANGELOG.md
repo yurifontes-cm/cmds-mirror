@@ -1,3 +1,6 @@
+#### 15.1.0 (25 May 2021)
+* Add: `iconSlotLeft` and `iconSlotRight` to add icons alongside the button text.
+
 #### 15.0.0 (10 May 2021)
 * Remove: `danger` appearance.
 
