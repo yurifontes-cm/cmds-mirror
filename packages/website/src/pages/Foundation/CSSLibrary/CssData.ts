@@ -57,10 +57,14 @@ export const cssLibData = [
             },
             {
                 name: 'cmds-g-line-clamp',
-                description: 'Truncates a piece of text to two lines and appends an ellipsis.',
+                description: 'Clamps text to a maximum of two lines and appends an ellipsis.',
             },
             {
                 name: 'cmds-g-single-line-clamp',
+                description: 'Clamps text to a maximum of one line and appends an ellipsis.',
+            },
+            {
+                name: 'cmds-g-truncate',
                 description: 'Truncates a piece of text to one line and appends an ellipsis.',
             },
         ],
