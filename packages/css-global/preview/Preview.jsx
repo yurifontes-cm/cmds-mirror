@@ -860,13 +860,19 @@ const headingSuppText = () => (
 );
 
 const lineClamp = () => (
-    <div className="cmds-g-line-clamp" style={{hyphens: 'auto', backgroundColor: 'peachpuff', width: '250px'}}>
+    <div className="cmds-g-line-clamp" style={{backgroundColor: 'peachpuff', width: '250px'}}>
         Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
     </div>
 );
 
 const singleLineClamp = () => (
-    <div className="cmds-g-single-line-clamp" style={{hyphens: 'auto', backgroundColor: 'peachpuff', width: '250px'}}>
+    <div className="cmds-g-single-line-clamp" style={{backgroundColor: 'peachpuff', width: '250px'}}>
+        Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
+    </div>
+);
+
+const truncate = () => (
+    <div className="cmds-g-truncate" style={{backgroundColor: 'peachpuff', width: '250px'}}>
         Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
     </div>
 );
@@ -1280,6 +1286,10 @@ const examples = [
     {
         name: 'Line clamp: Single line',
         component: singleLineClamp
+    },
+    {
+        name: 'Truncate',
+        component: truncate
     },
     {
         name: 'Link secondary',
