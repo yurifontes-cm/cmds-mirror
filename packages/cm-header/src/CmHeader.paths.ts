@@ -60,7 +60,7 @@ interface MemberNavigationLink {
     qaHook: string;
 }
 
-export const memberNavigationLinks: MemberNavigationLink[] = [
+export const memberNavigationLinks = (clientId: string) => [
     {
         link: '/settings/',
         id: 'account',
@@ -78,12 +78,20 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         qaHook: 'manage-account',
     },
     {
-        link: '/account/billing/',
+        link: `/account/billing/`,
         name: 'Billing',
         permissions: ['admin'],
         id: 'billing',
         qaHook: 'Billing',
         exclusions: [],
+    },
+    {
+        link: `/billing/${clientId}`,
+        name: 'Billing',
+        permissions: ['billing'],
+        id: 'client-billing',
+        qaHook: 'Billing',
+        exclusions: ['admin'],
     },
     {
         accountType: 'Direct',
