@@ -93,7 +93,7 @@ const ToggleExamples = () => {
             state: exampleState,
             filterKeys: [],
         });
-        // any time exampleState changes, change the url
+
     }, [exampleState]);
 
     return (
@@ -138,6 +138,9 @@ import React, {useState} from 'react';
 import {Toggle} from '@cmds/toggle';
 
 const Example = () => {
+
+    const [isChecked, setChecked] = useState(false);
+
     return (
         <Toggle ${
             exampleState.appearance === 'slider'
@@ -158,8 +161,9 @@ const Example = () => {
             id="example-toggle"
             name="email-notifications"
             label="Email notifications for updates"
+            checked={isChecked}
             onChange={(event) => {
-                console.log('Toggle clicked', event.currentTarget.checked);
+                setChecked(!isChecked);
             }}
             onClick={(event) => {
                 // optionally you can use the onClick if you need to block the toggle

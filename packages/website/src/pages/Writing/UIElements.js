@@ -12,7 +12,7 @@ const UIElements = () => {
 
     return (
         <div className="cmds-docs-styled-links">
-            <PageHeading title="UI Elements" introduction="Specific UI elements have specific guidelines." />
+            <PageHeading title="UI elements" introduction="Specific UI elements have specific guidelines." />
             <div className="cmds-docs-typography">
                 <h2>Be direct, be specific, and use an imperative voice</h2>
                 <p>

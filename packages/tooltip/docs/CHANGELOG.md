@@ -1,3 +1,6 @@
+#### 6.2.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 6.1.0 (29 Mar 2021)
 * Add: `isTriggerFocusableElement`. Should be used if the `tooltipTrigger` contains a button or other focusable element, and will allow the tooltip to appear only when that element is focused.
 

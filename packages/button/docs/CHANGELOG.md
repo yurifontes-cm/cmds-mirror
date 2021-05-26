@@ -1,3 +1,9 @@
+#### 15.0.0 (10 May 2021)
+* Remove: `danger` appearance.
+
+#### 14.1.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 14.0.1 (10 Mar 2021)
 * Fix: Condition for `form` property that was causing a console error.
 

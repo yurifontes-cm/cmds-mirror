@@ -16,6 +16,7 @@ interface CodeblockProps {
     isButtonVisible?: boolean;
     isScrollable?: boolean;
     type?: 'multi-line' | 'single-line';
+    version?: 'legacy' | 'current' | 'next';
 }
 
 interface CodeblockState {
@@ -67,6 +68,10 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     }
 
     constructor(props: any) {
@@ -112,6 +117,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             isButtonVisible,
             isScrollable,
             type,
+            version,
         } = this.props;
 
         const {isSelected} = this.state;
@@ -126,6 +132,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             <div
                 className={classNames({
                     'cmds-codeblock': true,
+                    [`cmds-codeblock--version-${version}`]: true,
                     'cmds-codeblock--is-button-visible': isButtonVisible,
                     'cmds-codeblock--is-scrollable': isScrollable || type === 'single-line',
                     [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,

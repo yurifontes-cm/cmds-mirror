@@ -1,3 +1,19 @@
+#### 3.6.3 (18 May 2021)
+* Fix: Set font size for buttons to avoid font size inheritance.
+
+#### 3.6.2 (7 May 2021)
+* Fix: Override for `<Button>` `link` appearance, is now also applied for `link-secondary` in the footer.
+
+#### 3.6.1 (4 May 2021)
+* Fix: when `isHtmlBodyScrollable` is true, we no longer change the style of the body.
+
+#### 3.6.0 (27 Apr 2021)
+* Add: Infotip for close button.
+* Fix: Remove box shadow on takeover appearance.
+
+#### 3.5.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 3.4.0 (6 Apr 2021)
 * Change: Update positioning of close button.
 

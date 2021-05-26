@@ -1,247 +1,198 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React, {useState, useEffect, useRef} from 'react';
 import classNames from 'classnames';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import FocusLock from 'react-focus-lock';
 
 import './EditInline.scss';
 
-type EditableChange = {
-    editable: boolean;
-    cancelled: boolean;
-};
-
-type SimulatedChangeEvent = {
-    target: {
-        value: string;
-    };
-    currentTarget: {
-        value: string;
-    }
-}
-
 interface EditInlineProps {
-    label: string;
-    isInvalid: boolean;
+    ariaLabel: string;
+    buttonText?: string;
+    onSave: (value: string) => void;
+    onTempChange?: (value: string) => void;
     id: string;
-    onChange: (event: React.FormEvent<HTMLInputElement> | SimulatedChangeEvent) => void;
-    onEditableChange: (arg: EditableChange) => void;
-    children?: React.ReactNode | React.ReactNode[];
-    type: 'text' | 'number';
-    editButtonText: string;
+    isFocusLockDisabled?: boolean;
+    isInvalid?: boolean;
     required?: boolean;
+    type?: 'confirm' | 'basic';
     value: string;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
-type EditInlineState = {
-    isActive: boolean;
-    savedValue: string;
-};
+const EditInline = ({
+    ariaLabel,
+    buttonText,
+    isInvalid,
+    isFocusLockDisabled,
+    id,
+    onSave = () => {},
+    onTempChange = () => {},
+    required,
+    type = 'confirm',
+    value,
+    version = 'current',
+}: EditInlineProps) => {
 
-class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
-    static propTypes = {
-        /**
-         * Custom text for the edit button.
-         */
-        editButtonText: PropTypes.string.isRequired,
-        /**
-         *  Provides a label for the component.
-         */
-        label: PropTypes.string.isRequired,
-        /**
-         *  Signals if the component is in an invalid state.
-         */
-        isInvalid: PropTypes.bool,
-        /**
-         *  A unique identifier for the component.
-         */
-        id: PropTypes.string.isRequired,
-        /**
-         *  onChange event listener for the input
-         */
-        onChange: PropTypes.func,
-        /**
-         * Hook to emit the state change. Produces an object with the following type {editable: boolean, cancelled: boolean}
-         */
-        onEditableChange: PropTypes.func,
-        /**
-         * Accepts a child component which has the following events available:
-         * - onOpenEditable,
-         * - onCancelEditable,
-         * - onCommitEditable
-         */
-        children: PropTypes.node,
-        /**
-         * Sets the component to require user input for successful form submission.
-         */
-        required: PropTypes.bool,
-        /**
-         * Specifies the type of the input in editable mode.
-         */
-        type: PropTypes.string,
-        /**
-         * Specifies the value inside of the input.
-         */
-        value: PropTypes.string,
-    };
+    const [savedValue, setSavedValue] = useState('');
 
-    static defaultProps = {
-        isInvalid: false,
-        onChange: () => {},
-        onEditableChange: () => {},
-        type: 'text',
-    };
+    const editButtonRef = useRef(null);
 
-    constructor(props: EditInlineProps) {
-        super(props);
+    const [temporarySavedValue, setTemporarySavedValue] = useState('');
 
-        this.state = {
-            isActive: false,
-            savedValue: '',
-        };
+    useEffect(() => {
+        // added for validation purposes.
+        onTempChange(temporarySavedValue);
+    }, [temporarySavedValue, onTempChange]);
+
+    useEffect(() => {
+        // when we get a new value from outside, set them in here.
+        setSavedValue(value);
+        setTemporarySavedValue(value);
+    }, [value]);
+
+    const [isEditable, setIsEditable] = useState(false);
+
+    const onBasicCommit = () => {
+        setIsEditable(false);
     }
 
-    keyControls = (event: React.KeyboardEvent<HTMLElement>) => {
+    const onBasicCancel = () => {
+        setIsEditable(false);
+    }
+
+    const onConfirmCommit = () => {
+        // when you hit the save button, set the saved value, and leave isEditable
+        setSavedValue(temporarySavedValue);
+        setIsEditable(false);
+        onSave(temporarySavedValue);
+    }
+
+    const onConfirmCancel = () => {
+        setTemporarySavedValue(savedValue);
+        setIsEditable(false);
+    }
+
+    const onCommit = type === 'confirm' ? onConfirmCommit : onBasicCommit;
+
+    const onCancel = type === 'confirm' ? onConfirmCancel : onBasicCancel;
+
+    const onValueChange = (event: React.FormEvent<HTMLInputElement>) => {
+        const changeFunc = type === 'confirm' ? setTemporarySavedValue : onSave;
+
+        changeFunc(event.currentTarget.value);
+    }
+
+    const onKeys = (event: React.KeyboardEvent) => {
         const {key} = event;
 
-        switch (key) {
+        switch(key) {
             case 'Enter': {
-                return this.onCommitEditable();
+                onCommit();
+                break;
             }
             case 'Escape': {
-                return this.onCancelEditable();
+                onCancel();
+                break;
             }
             default: {
-                return null;
+                break;
             }
         }
-    };
+    }
 
-    onOpenEditable = () => {
-        const {onEditableChange, value} = this.props;
-
-        onEditableChange({editable: true, cancelled: false});
-
-        this.setState((currentState) => {
-            return {
-                ...currentState,
-                isActive: true,
-                savedValue: value,
-            };
-        });
-    };
-
-    onCommitEditable = () => {
-        const {onEditableChange, value} = this.props;
-
-        onEditableChange({editable: false, cancelled: false});
-
-        this.setState((currentState) => {
-            return {
-                ...currentState,
-                isActive: false,
-                savedValue: value,
-            };
-        });
-    };
-
-    onCancelEditable = () => {
-        const {onEditableChange, onChange} = this.props;
-
-        onEditableChange({editable: false, cancelled: true});
-
-        this.setState((currentState) => {
-            const {savedValue} = currentState;
-
-            const resetValue = {
-                value: savedValue,
-            }
-
-            const simulatedChangeEvent = {
-                target: resetValue,
-                currentTarget: resetValue,
-            };
-
-            onChange(simulatedChangeEvent);
-
-            return {
-                ...currentState,
-                isActive: false,
-            };
-        });
-    };
-
-    render() {
-        const {
-            required,
-            value,
-            label,
-            id,
-            isInvalid,
-            editButtonText,
-            onChange,
-            type,
-            children,
-            onEditableChange,
-            ...props
-        } = this.props;
-
-        const {isActive} = this.state;
-
-        return (
-            <div
-                className="cmds-edit-inline">
-                {isActive ? (
-                    <ReactClickOutside callback={this.onCommitEditable} id={`click-outside-${id}`}>
-                        <div className="cmds-edit-inline__inner">
-                            <div className="cmds-edit-inline__pseudo-fieldset" onKeyDown={this.keyControls}>
-                                <fieldset>
-                                    <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{label}</legend>
-
-                                    <input
-                                        {...props}
-                                        autoFocus={true}
-                                        className={classNames({
-                                            'cmds-edit-inline__input': true,
-                                            [`qa-input-editable-${id}`]: true,
-                                            'is-invalid': isInvalid,
-                                        })}
-                                        id={id}
-                                        onChange={onChange}
-                                        type={type}
-                                        value={value}
-                                    />
-                                    <span aria-hidden="true" className="cmds-edit-inline__underline" />
-                                </fieldset>
-                            </div>
-                            {React.Children.toArray(children).map((child: any, index: number) => {
-                                return React.cloneElement(child, {
-                                    onOpenEditable: this.onOpenEditable,
-                                    onCommitEditable: this.onCommitEditable,
-                                    onCancelEditable: this.onCancelEditable,
-                                });
-                            })}
-                        </div>
-                    </ReactClickOutside>
-                ) : (
-                    <div className="cmds-edit-inline__content" onClick={this.onOpenEditable}>
-                        <h1 aria-live="assertive" className="cmds-edit-inline__value">
-                            {value}
+    return (
+        <div
+            className={classNames({
+            'cmds-edit-inline': true,
+            [`cmds-edit-inline--${type}`]: type,
+            [`cmds-edit-inline--version-${version}`]: true,
+            'is-invalid': isInvalid,
+        })}>
+            {!isEditable ? <div
+                className="cmds-edit-inline__content"
+                onClick={() => {
+                        setIsEditable(true);
+                    }}>
+                        <h1 aria-live="assertive" className="cmds-edit-inline__value cmds-g-single-line-clamp">
+                            {savedValue}
                         </h1>
-                        <button
-                            aria-label={label}
-                            className={classNames({
+                        {buttonText
+                        ? <button
+                                aria-label={ariaLabel}
+                                className={classNames({
                                 'cmds-edit-inline__button': true,
                                 [`qa-edit-inline-button-${id}`]: true,
                             })}
-                            onClick={this.onOpenEditable}
-                            type="button">
-                            {editButtonText}
-                        </button>
+                                ref={editButtonRef}
+                                onClick={() => {}}
+                                type="button">
+                            {buttonText}
+                        </button> : null}
                     </div>
-                )}
-            </div>
-        );
-    }
+                    : <ReactClickOutside
+                            callback={onCancel} id={`click-outside-${id}`}>
+                        <FocusLock disabled={isFocusLockDisabled} autoFocus={true}>
+                        <div className="cmds-edit-inline__inner">
+                            <div
+                                className="cmds-edit-inline__editable-field">
+                                <div className="cmds-edit-inline__input-and-underline">
+                                    <div className="cmds-edit-inline__underline">
+                                        <fieldset className="cmds-edit-inline__fieldset">
+                                            <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{ariaLabel}</legend>
+
+                                            <input
+                                                onKeyDown={onKeys}
+                                                autoComplete="off"
+                                                autoCorrect="off"
+                                                autoFocus={true}
+                                                className={classNames({
+                                                    'cmds-edit-inline__input': true,
+                                                    [`qa-input-editable-${id}`]: true,
+                                                    'is-invalid': isInvalid,
+                                                })}
+                                                id={id}
+                                                required={required}
+                                                onChange={onValueChange}
+                                                type="text"
+                                                value={type === 'confirm' ? temporarySavedValue : savedValue}
+                                            />
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                {type === 'confirm'
+                                ? <div className="cmds-edit-inline__actions cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                                    <div>
+                                        <button className="cmds-edit-inline__save-button qa-edit-inline-save-button" type="button" onKeyDown={onKeys} onClick={onCommit}>Save</button>
+                                    </div>
+                                    <div className="cmds-edit-inline__cancel-action">
+                                        <div>or {` `}</div>
+                                        <button
+                                            className="cmds-edit-inline__cancel-button" type="button" onKeyDown={(event) => {
+
+                                            const {key} = event;
+
+                                            switch (key) {
+                                                case 'Escape': {
+                                                    onCancel();
+                                                    break;
+                                                }
+                                                default: {
+                                                    return;
+                                                }
+                                            }
+
+                                        }} onClick={onCancel}>cancel</button>
+                                    </div>
+                                </div> : null }
+                        </div>
+                    </div>
+                    </FocusLock>
+                </ReactClickOutside>}
+        </div>
+    )
 }
 
 export {EditInline};

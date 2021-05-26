@@ -277,6 +277,10 @@ const TypeaheadExamples = () => {
 
     const components = componentList[exampleState.variant] || undefined;
 
+    const [typeaheadInputValue, setTypeaheadInputValue] = useState('');
+
+    const [typeaheadSelectedValue, setTypeaheadSelectedValue] = useState(undefined);
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -289,8 +293,13 @@ const TypeaheadExamples = () => {
                                     label="Default typeahead"
                                     hideLabel={!exampleState.hasLabel}
                                     onChange={(selected) => {
-                                        console.log('you selected', selected);
+                                        setTypeaheadSelectedValue(selected);
                                     }}
+                                    value={typeaheadSelectedValue}
+                                    onInputChange={(inputValue) => {
+                                        setTypeaheadInputValue(inputValue);
+                                    }}
+                                    inputValue={typeaheadInputValue}
                                     components={components}
                                     isMulti={exampleState.isMulti}
                                     prefixText={exampleState.variant === 'prefix' ? `@` : undefined}
@@ -379,8 +388,20 @@ const CustomOption = (props) => {
                 }
 const Example = () => {
 
+    const [typeaheadInputValue, setTypeaheadInputValue] = useState('');
+
+    const [typeaheadSelectedValue, setTypeaheadSelectedValue] = useState(undefined);
+
     return (
         <Typeahead
+            onInputChange={(inputValue) => {
+                setTypeaheadInputValue(inputValue);
+            }}
+            inputValue={typeaheadInputValue}
+            onChange={(selected) => {
+                setTypeaheadSelectedValue(selected);
+            }}
+            value={typeaheadSelectedValue}
             id="example-typeahead"${
                 exampleState.isNoOptionsTextVisible ? `
             noOptionsMessage={() => '${noOptionsMessageText}'}` : `
@@ -444,9 +465,6 @@ const Example = () => {
                 }
             placeholder="Select your name"
             errorMessage="Please select an option"
-            onChange={(selected) => {
-                console.log('you selected', selected);
-            }}
             label="Default typeahead"
             options={${JSON.stringify(renderedOptions)}} ${exampleState.hasCustomCursor ? `
             styles={{

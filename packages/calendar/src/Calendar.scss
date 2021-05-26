@@ -116,6 +116,7 @@
 
 .cmds-calendar__day-button[disabled] {
     cursor: auto;
+    opacity: $cmds-g-opacity-disabled;
     pointer-events: none;
 }
 

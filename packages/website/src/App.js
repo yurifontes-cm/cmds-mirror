@@ -76,11 +76,12 @@ import {
     LocalProxy,
     CreateMonolithApp,
     HooksInPractice,
+    Versioning,
 } from './pages/Overview';
 
 import {Color, Typography, LegacyTypography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
 
-import {Dialogs} from './pages/UIPatterns';
+import {Dialogs, Tables} from './pages/UIPatterns';
 
 import {
     VoiceAndTone,
@@ -124,6 +125,7 @@ function Transitions() {
                     <Route exact={true} path="/overview/status" render={() => <ComponentStatus />} />
                     <Route exact={true} path="/overview/browse" render={() => <Browse />} />
                     <Route exact={true} path="/overview/adding-to-the-library" render={() => <AddingToTheLibrary />} />
+                    <Route exact={true} path="/overview/versioning" render={() => <Versioning />} />
 
                     <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
                     <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} />
@@ -142,6 +144,7 @@ function Transitions() {
 
                     {/* UI Patterns */}
                     <Route exact={true} path="/ui-patterns/dialogs" render={() => <Dialogs/>} />
+                    <Route exact={true} path="/ui-patterns/tables" render={() => <Tables/>} />
 
                     {/* Writing */}
                     <Route exact={true} path="/writing/voice-and-tone" render={() => <VoiceAndTone />} />

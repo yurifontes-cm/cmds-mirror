@@ -21,6 +21,7 @@ interface Props {
     value?: string;
     children: React.ReactNode | React.ReactNode[];
     qaOverride?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
@@ -85,6 +86,10 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
          * Specifies the value of the Select.
          */
         value: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
@@ -92,6 +97,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
         hasPlaceholder: true,
         hideLabel: false,
         placeholderText: 'Select...',
+        version: 'current',
     };
 
     render() {
@@ -109,6 +115,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             disabled,
             required,
             qaOverride,
+            version,
             ...props
         } = this.props;
 
@@ -117,7 +124,11 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
         }
 
         return (
-            <div className="cmds-select">
+            <div
+                className={classNames({
+                'cmds-select': true,
+                [`cmds-select--version-${version}`]: true,
+            })}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,

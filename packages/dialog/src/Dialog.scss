@@ -62,10 +62,34 @@
 }
 
 /**
- * CMDS Button override.
+ * Dialog close button infotip.
  */
 
-.cmds-dialog__footer .cmds-button--link {
+.cmds-dialog__close-popover {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 64px;
+}
+
+.cmds-dialog__close:hover + .cmds-dialog__close-popover,
+.cmds-dialog__close:focus + .cmds-dialog__close-popover {
+    display: block;
+}
+
+/**
+ * CMDS Button override.
+ *
+ * 1. Fix for potential undesired font size inheritance, which can occur if the dialog is inside a table
+ *    or other UI that has its font-size set.
+ */
+
+.cmds-dialog .cmds-button {
+    font-size: initial; // [1]
+}
+
+.cmds-dialog__footer .cmds-button--link,
+.cmds-dialog__footer .cmds-button--link-secondary {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-small);
     text-decoration: underline;
@@ -87,6 +111,7 @@
 .cmds-dialog.cmds-dialog--appearance-takeover .cmds-dialog__inner-wrapper {
     animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     border: 0;
+    box-shadow: none;
 }
 
 /**

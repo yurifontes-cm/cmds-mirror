@@ -18,6 +18,7 @@ interface Props {
     leftSpacing?: Sizes;
     rightSpacing?: Sizes;
     qaOverride?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Box extends PureComponent<Props, {}> {
@@ -104,10 +105,15 @@ class Box extends PureComponent<Props, {}> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
         appearance: 'light',
+        version: 'current',
     };
 
     render() {
@@ -121,6 +127,7 @@ class Box extends PureComponent<Props, {}> {
             leftSpacing,
             rightSpacing,
             qaOverride,
+            version,
         } = this.props;
 
         const appearanceTypes = {
@@ -133,6 +140,7 @@ class Box extends PureComponent<Props, {}> {
         const classList = classNames(
             {
                 'cmds-box': true,
+                [`cmds-box--version-${version}`]: true,
                 [`qa-${qaOverride}`]: qaOverride,
                 [`cmds-box--${appearanceType}`]: appearanceType,
                 [`cmds-box--spacing-${spacing}`]: spacing,

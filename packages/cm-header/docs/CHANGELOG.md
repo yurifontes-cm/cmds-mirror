@@ -1,3 +1,9 @@
+### 14.0.1 (20 May 2021)
+* Add: QA hook `qa-logged-in-member-name` at AvatarMenuButton
+
+### 14.0.0 (20 May 2021)
+* Remove: Browser unsupported banner as it's now a standalone package.
+
 ### 13.0.2 (17 Mar 2021)
 * Change: Overview tab of the client navigation is switched between `/` and `/overview/{clientId}` depending on feature flag check (525)
 

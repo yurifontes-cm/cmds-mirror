@@ -208,6 +208,29 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Color',
+        id: 'color',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (currentColor)',
+                id: 'currentColor',
+            },
+            {
+                name: 'peachpuff',
+                id: 'peachpuff',
+            },
+            {
+                name: '#000',
+                id: '#000',
+            },
+            {
+                name: '#f0f',
+                id: '#f0f',
+            },
+        ],
+    },
 ];
 
 
@@ -216,6 +239,7 @@ const controlSetup = {
     defaultState: {
         size: 'x-large',
         icon: 'InfoIcon',
+        color: 'currentColor',
     },
 }
 
@@ -263,7 +287,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
               }
             : {};
 
-    return (<Tag size={exampleState.size} {...specialProps} />)
+    return (
+        <Tag
+            size={exampleState.size}
+            color={exampleState.color}
+            {...specialProps}
+        />
+    );
 }
 
 const examples = [

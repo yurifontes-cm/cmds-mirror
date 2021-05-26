@@ -1,3 +1,6 @@
+#### 5.9.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 5.8.3 (15 Jan 2021)
 * Fix: Full-width `layout` thumbnails to handle narrower aspect-ratios.
 

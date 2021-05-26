@@ -8,8 +8,10 @@ interface Props extends BaseIconProps {
 /* eslint-disable max-len */
 class PreviewIcon extends PureComponent<Props, {}> {
     render() {
+        const {color = 'currentColor'} = this.props;
+
         return (
-            <Icon color="none" viewBox="0 0 24 24" {...this.props}>
+            <Icon fill="none" viewBox="0 0 24 24" {...this.props}>
                 <rect
                     x="2"
                     y="3"
@@ -17,14 +19,14 @@ class PreviewIcon extends PureComponent<Props, {}> {
                     height="14"
                     rx="2"
                     ry="2"
-                    stroke="currentColor"
+                    stroke={color}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                 />
                 <path
                     d="M8 21h8M12 17v4"
-                    stroke="currentColor"
+                    stroke={color}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"

@@ -11,6 +11,7 @@ interface Props {
     id: string;
     qaOverride?: string;
     onClose?: () => void;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 /**
@@ -46,17 +47,23 @@ class Toast extends PureComponent<Props> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
         appearance: 'caution',
+        version: 'current',
     };
 
     render() {
-        const {appearance, children, heading, id, onClose, qaOverride} = this.props;
+        const {appearance, children, heading, id, onClose, qaOverride, version} = this.props;
 
         const toastClassList = classNames({
             'cmds-toast': true,
+            [`cmds-toast--version-${version}`]: true,
             [`cmds-toast--${appearance}`]: true,
             [`qa-toast-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,

@@ -27,7 +27,7 @@ const AvatarMenuButton = React.forwardRef<HTMLButtonElement, AvatarMenuButton>((
         })}
         onClick={onClick}
     >
-        <strong className="cmds-header__avatar-name">{name}</strong>
+        <strong className="cmds-header__avatar-name qa-logged-in-member-name">{name}</strong>
         <Avatar name={name!} email={email!} />
         <ScreenReaderText text="Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate." />
         <CaretIcon className="cmds-header__avatar-arrow" />

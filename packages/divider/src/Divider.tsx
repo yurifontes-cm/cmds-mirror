@@ -5,6 +5,7 @@ import './Divider.scss';
 
 interface Props {
     spacing: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
+    version?: 'legacy' | 'current' | 'next';
 }
 
 interface SpacingDictionary {
@@ -31,10 +32,11 @@ class Divider extends PureComponent<Props> {
 
     static defaultProps = {
         spacing: 'none',
+        version: 'current',
     };
 
     render() {
-        const {spacing} = this.props;
+        const {spacing, version} = this.props;
 
         const spacingTypes: SpacingDictionary = {
             tiny: 'tiny',
@@ -51,6 +53,7 @@ class Divider extends PureComponent<Props> {
 
         const classList = classNames({
             'cmds-divider': true,
+            [`cmds-divider--version-${version}`]: true,
             [`cmds-divider--spacing-${spacingType}`]: spacingType,
         });
 

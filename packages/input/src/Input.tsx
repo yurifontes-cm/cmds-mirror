@@ -84,6 +84,11 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
+
 }
 
 const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
@@ -104,6 +109,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     label,
     maxLength = 255,
     qaOverride,
+    version = 'current',
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref) => {
 
@@ -149,6 +155,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 autoFocus={autoFocus}
                                 className={classNames({
                                     'cmds-input': true,
+                                    [`cmds-input--version-${version}`]: true,
                                     [`qa-input-${id}`]: id && !qaOverride,
                                     [`qa-${qaOverride}`]: qaOverride,
                                     'is-invalid': isInvalid,

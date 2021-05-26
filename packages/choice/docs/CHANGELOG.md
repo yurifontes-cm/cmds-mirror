@@ -1,9 +1,13 @@
-#### 2.8.0 (1 Feb 2021)
+#### 2.9.1 (5 May 2021)
+* Fix: Issue where Choice panels don't work well in a flex grid.
 
+#### 2.9.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
+#### 2.8.0 (1 Feb 2021)
 * Add: `autoFocus` to inputs created by `Choice`.
 
 #### 2.7.0 (28 Jan 2021)
-
 * Add: `ariaLabel` property to allow an accessible label to be added to the component when the `label` is not a string.
 
 #### 2.6.3 (04 Jan 2021)

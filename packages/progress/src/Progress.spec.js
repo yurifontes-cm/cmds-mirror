@@ -1,4 +1,4 @@
-import {render, fireEvent} from '@testing-library/react';
+import {render, screen, sfireEvent, getByLabelText} from '@testing-library/react';
 import React from 'react';
 import {Button} from '@cmds/button';
 import {Progress} from './Progress';
@@ -8,6 +8,22 @@ describe('Progress', () => {
         const {container} = render(<Progress />);
 
         expect(container).toMatchSnapshot();
+    });
+
+    it('should render with an ariaLabel', () => {
+        const {container} = render(<Progress ariaLabel="This is progress" id="test" />);
+
+        expect(container.querySelector('.qa-progress-bar-test')).toBeDefined();
+
+        expect(screen.getByLabelText('This is progress')).toBeDefined();
+    });
+
+    it('should render with a qaOverride', () => {
+        const {container} = render(<Progress ariaLabel="This is progress" id="test" qaOverride="my-progress-bar" />);
+
+        expect(container.querySelector('.qa-my-progress-bar')).toBeTruthy();
+
+       
     });
 
     it('should set the color of the progress bar', () => {

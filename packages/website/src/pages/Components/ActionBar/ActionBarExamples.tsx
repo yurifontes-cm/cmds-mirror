@@ -303,7 +303,7 @@ const ActionBarExamples = () => {
                                                         onClick={() => {
                                                             console.log('Clicked the action');
                                                         }}>
-                                                        Select All
+                                                        Select all
                                                     </Button>
                                                 </div>
                                             )}
@@ -378,7 +378,7 @@ return (
                         onClick={() => {
                             console.log('Clicked the action');
                         }}>
-                        Select All
+                        Select all
                     </Button>
                 </div>
             </React.Fragment>`

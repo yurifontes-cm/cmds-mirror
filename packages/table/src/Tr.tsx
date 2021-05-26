@@ -7,7 +7,7 @@ import './Tr.scss';
 import './RowSelectable.scss';
 import './RowFavourite.scss';
 
-interface RowActionsData {
+export interface RowActionsData {
     /**
      * A `href` value for the location the component links to.
      */
@@ -142,6 +142,10 @@ interface TrProps {
      * Allow a key to be passed.
      */
     key?: React.Key;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Tr extends PureComponent<TrProps> {
@@ -165,6 +169,7 @@ class Tr extends PureComponent<TrProps> {
             customRowActionSlot,
             onFavorite,
             onSelect,
+            version,
             ...props
         } = this.props;
 
@@ -173,6 +178,7 @@ class Tr extends PureComponent<TrProps> {
                 {...props}
                 className={classNames({
                     'cmds-tr': true,
+                    [`cmds-tr--version-${version}`]: true,
                     'is-active': isActive,
                     'is-highlighted': isHighlighted,
                     'is-menu-visible': isMenuVisible,
@@ -197,6 +203,7 @@ class Tr extends PureComponent<TrProps> {
                                         name="selectable-table"
                                         label={label}
                                         onChange={onSelect}
+                                        version={version}
                                     />
                                 </div>
                             </div>
@@ -259,14 +266,14 @@ class Tr extends PureComponent<TrProps> {
                         }
                         {!isActionsHidden && !isDisabled ? (
                             <div className="cmds-td__overflow-actions-menu">
-                                <OverflowMenu id={`tr-${id}`} position="bottom-left">
+                                <OverflowMenu version={version} id={`tr-${id}`} position="bottom-left">
                                     {actions.map((actionItem, index) => (
                                         <OverflowMenuItem
                                             key={`${id}-menu-item-${index}`}
-                                            isDestructiveAction={actionItem.isDestructiveAction}
                                             href={actionItem.href}
                                             onClick={actionItem.onClick}
                                             id={actionItem.id}
+                                            isDestructiveAction={actionItem.isDestructiveAction}
                                             hasDivider={actionItem.hasDivider}
                                             iconSlot={actionItem.iconSlot}>
                                             {actionItem.name}

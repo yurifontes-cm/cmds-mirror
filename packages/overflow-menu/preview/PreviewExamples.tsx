@@ -17,10 +17,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <OverflowMenuItem
                         id="example-item-1"
                         href="https://campaignmonitor.com/"
-                        isLinkNewWindow={true}>
+                        isLinkNewWindow={true}
+                        isDisabled={exampleState.hasDisabledAction}>
                         Campaign Monitor
                     </OverflowMenuItem>
                     <OverflowMenuItem
+                        hasDestructiveAction={exampleState.hasDestructiveAction}
                         id="example-item-2"
                         href="https://cmds.campmon.com/"
                         isLinkNewWindow={true}>
@@ -35,10 +37,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <OverflowMenuItem
                         id="example-item-2"
                         hasDivider={exampleState.hasDivider}
-                        onClick={() => console.log('Rename')}>
+                        onClick={() => console.log('Rename')}
+                        isDisabled={exampleState.hasDisabledAction}>
                         Rename
                     </OverflowMenuItem>
                     <OverflowMenuItem
+                        hasDestructiveAction={exampleState.hasDestructiveAction}
                         id="example-item-3"
                         isDestructiveAction={true}
                         onClick={() => console.log('Delete!')}>
@@ -133,6 +137,14 @@ const controls = [
             {
                 name: 'Custom trigger',
                 id: 'hasCustomTrigger',
+            },
+            {
+                name: 'Disabled action',
+                id: 'hasDisabledAction',
+            },
+            {
+                name: 'Destructive action',
+                id: 'hasDestructiveAction',
             }
         ],
     },

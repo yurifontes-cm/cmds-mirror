@@ -60,6 +60,10 @@ type SingleCalendar = {
     onSelectEndDate?: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 };
 
 type RangedCalendar = {
@@ -97,6 +101,10 @@ type RangedCalendar = {
     onSelectEndDate: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 };
 
 type CalendarProps = SingleCalendar | RangedCalendar;
@@ -125,35 +133,16 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     startDate = {month: undefined, year: undefined, day: undefined},
     type = 'single-date',
     qaOverride,
+    version = 'current',
 }: CalendarProps, ref) => {
 
     const {month, day, year} = date;
 
-    const {month: startMonth, year: startYear} = startDate;
+    const {month: startMonth, year: startYear, day: startDay} = startDate;
 
     const initialCalendarDate = getInitialCalendar({month, year});
 
     const [calendarDate, setCalendarDate] = useState(initialCalendarDate);
-
-    useEffect(() => {
-
-        if (type === 'single-date') {
-            const nextInitialCalendarDate = getInitialCalendar({month, year});
-
-            setCalendarDate(nextInitialCalendarDate);
-        }
-
-    }, [year, month, type]);
-
-    useEffect(() => {
-
-        if (type === 'multi-date') {
-            const nextInitialCalendarDate = getInitialCalendar({month: startMonth, year: startYear});
-
-            setCalendarDate(nextInitialCalendarDate);
-        }
-
-    }, [startYear, startMonth, type]);
 
     const calendars = generateCalendars(calendarDate);
 
@@ -167,6 +156,44 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
         setCalendarDate,
         currentlyVisibleCalendar,
     });
+
+    useEffect(() => {
+
+        if (type === 'single-date') {
+
+            const nextInitialCalendarDate = getInitialCalendar({month, year});
+
+            setCalendarDate(nextInitialCalendarDate);
+
+            if (day !== undefined) {
+                setKeyboardCalendarDate({
+                    year: year!,
+                    month: month!,
+                    day: day!,
+                });
+            }
+
+        }
+
+    }, [year, month, type, day, setKeyboardCalendarDate]);
+
+    useEffect(() => {
+
+        if (type === 'multi-date') {
+            const nextInitialCalendarDate = getInitialCalendar({month: startMonth, year: startYear});
+
+            setCalendarDate(nextInitialCalendarDate);
+
+            if (startDay !== undefined) {
+                setKeyboardCalendarDate({
+                    year: startYear!,
+                    month: startMonth!,
+                    day: startDay!,
+                });
+            }
+        }
+
+    }, [startYear, startMonth, startDay, type, setKeyboardCalendarDate]);
 
     const onNextClick = () => {
         const nextCalendarMonth = getNextCalendarMonth(calendarDate);
@@ -240,6 +267,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
         <div
             className={classNames({
             'cmds-calendar': true,
+            [`cmds-calendar--version-${version}`]: true,
             [`cmds-calendar--months-${numberOfMonths}`]: true,
             [`qa-calendar-${id}`]: !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,

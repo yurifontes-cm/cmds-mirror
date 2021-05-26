@@ -96,40 +96,6 @@
 }
 
 /**
- * Danger.
- */
-
-.cmds-button--danger {
-    background-color: $cmds-button-danger-background-color;
-    background-image: linear-gradient(
-        to bottom,
-        $cmds-button-danger-gradient-top-color,
-        $cmds-button-danger-gradient-bottom-color
-    );
-    border-color: $cmds-button-danger-border-color;
-    // stylelint-disable-next-line declaration-block-properties-order
-    border-bottom-color: $cmds-button-danger-border-bottom-color;
-    // stylelint-disable-next-line max-line-length
-    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-danger-box-shadow-color;
-    color: $cmds-button-danger-foreground-color;
-    text-shadow: $cmds-button-text-shadow-props $cmds-button-danger-text-shadow-color;
-
-    &:hover,
-    &:focus {
-        background-color: $cmds-button-danger-background-color-hover;
-        background-image: linear-gradient(
-            to bottom,
-            $cmds-button-danger-gradient-top-color-hover,
-            rgba($cmds-button-danger-gradient-bottom-color-hover, 0)
-        );
-    }
-
-    &:active {
-        text-shadow: $cmds-button-text-shadow-props-active $cmds-button-danger-text-shadow-color;
-    }
-}
-
-/**
  * Small button.
  */
 

@@ -15,6 +15,7 @@ interface Props {
     label: string;
     hideLabel?: boolean;
     qaOverride?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 const inputStates = {
@@ -50,15 +51,20 @@ class Toggle extends PureComponent<Props> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
         onClick: () => {},
         onChange: () => {},
+        version: 'current',
     };
 
     render() {
-        const {appearance, onClick, onChange, checked, disabled, id, label, hideLabel, qaOverride, ...props} = this.props;
+        const {appearance, onClick, onChange, checked, disabled, id, label, hideLabel, qaOverride, version, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
@@ -69,6 +75,7 @@ class Toggle extends PureComponent<Props> {
                 className={classNames(
                     {
                         'cmds-toggle': true,
+                        [`cmds-toggle--version-${version}`]: true,
                         'is-disabled': disabled,
                         [`cmds-toggle--${appearance}`]: appearance,
                     }

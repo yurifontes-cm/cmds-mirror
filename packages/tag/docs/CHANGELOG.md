@@ -1,3 +1,6 @@
+#### 0.2.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 0.1.1 (3 Nov 2020)
 * Fix: hover colour for tag.
 

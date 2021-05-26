@@ -11,6 +11,7 @@ interface Props {
     appearance: 'bright' | 'dark' | 'lozenge';
     id: string;
     qaOverride?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 type State = {
@@ -47,6 +48,10 @@ class Tabs extends PureComponent<Props, State> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     constructor(props: Props) {
@@ -68,7 +73,7 @@ class Tabs extends PureComponent<Props, State> {
     };
 
     render() {
-        const {activeTab, children, id, label, appearance = '', qaOverride} = this.props;
+        const {activeTab, children, id, label, appearance = '', qaOverride, version = 'current'} = this.props;
         const {currentIndex} = this.state;
 
         const currentTab = activeTab === undefined ? currentIndex : activeTab;
@@ -77,6 +82,7 @@ class Tabs extends PureComponent<Props, State> {
             <div
                 className={classNames(
                     {
+                        [`cmds-tabs--version-${version}`]: true,
                         [`cmds-tabs--appearance-${appearance}`]: appearance,
                         [`qa-tabs-${id}`]: id && !qaOverride,
                         [`qa-${qaOverride}`]: qaOverride,

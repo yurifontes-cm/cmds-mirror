@@ -91,14 +91,56 @@ const DoubleEdit = () => (
 );
 
 interface InlineChild {
-    onCommitEditable?: () => {};
+    onSave: () => void;
+    onCancel: () => void;
 }
 
-const EditInlineChild = ({onCommitEditable}: InlineChild) => (
+const EditInlineChild = ({onCancel, onSave}: InlineChild) => (
     <div>
-        <button onClick={onCommitEditable}>Save</button>
+        <button onClick={onSave}>Save</button>
+        <button onClick={onCancel}>Cancel</button>
     </div>
 );
+
+const ExampleWithChildren = () => {
+
+    const [tempTextValue, setTempTextValue] = useState('what');
+
+    const [savedTextValue, setSavedTextValue] = useState('what');
+    const [isEditable, setEditable] = useState(false);
+
+    return (
+        <div>
+                <EditInline
+                    isControlledOpen={isEditable}
+                    label="editable text"
+                    editButtonText="Rename"
+                    id="default"
+                    onEditableChange={(changeObj) => {
+
+                        console.log('changeObj: ', changeObj);
+                        const {editable} = changeObj;
+
+                        if (editable === true) {
+                            setEditable(editable);
+                        }
+
+                    }}
+                    onChange={(event) => {
+                        setTempTextValue(event.currentTarget.value);
+                    }}
+                    value={isEditable ? tempTextValue : savedTextValue}>
+                    <EditInlineChild
+                        onSave={() => {
+                        setSavedTextValue(tempTextValue);
+                        setEditable(false);
+                    }} onCancel={() => {
+                        setEditable(false);
+                    }} />
+                </EditInline>
+            </div>
+    )
+}
 
 
 export const staticExamples = [
@@ -142,19 +184,7 @@ export const staticExamples = [
     {
         name: 'With children',
         component: () => (
-            <div>
-                <EditInline
-                    label="editable text"
-                    editButtonText="Rename"
-                    id="default"
-                    onEditableChange={(changeObj) => {
-                        console.log('change: ', changeObj);
-                    }}
-                    onChange={() => {}}
-                    value={'Click the button'}>
-                    <EditInlineChild />
-                </EditInline>
-            </div>
+            <ExampleWithChildren />
         ),
     },
 ];

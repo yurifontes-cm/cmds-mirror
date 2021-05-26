@@ -172,4 +172,18 @@ describe('OverflowMenu', () => {
         fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
         expect(container.querySelector('a.cmds-overflow-menu__item-inner').getAttribute('aria-disabled')).toBeTruthy();
     });
+
+    it('should show a destructive appearance for the overflow menu item', () => {
+        const {container} = render(
+            <OverflowMenu id="testymctest">
+                <OverflowMenuItem href="https://campaignmonitor.com" isDestructiveAction={true}>
+                    Delete
+                </OverflowMenuItem>
+            </OverflowMenu>
+        );
+
+        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+        expect(container.querySelector('a.cmds-overflow-menu__item-inner')).toBeTruthy();
+        expect(container.querySelector('.is-destructive')).toBeTruthy();
+    });
 });

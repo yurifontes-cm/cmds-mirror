@@ -1,6 +1,6 @@
 {
   "name": "@cmds/edit-inline",
-  "version": "8.1.0",
+  "version": "10.0.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -45,7 +45,9 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/react-click-outside": "^2.3.0",
-    "@cmds/css-internal": "^6.1.0"
+    "@cm-utils/use-previous": "^1.0.1",
+    "@cmds/css-internal": "^6.1.0",
+    "react-focus-lock": "^2.5.0"
   },
   "peerDependencies": {
     "@cmds/button": "^14.0.0",

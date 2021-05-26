@@ -149,6 +149,10 @@ interface Props {
      * Specifies the type of Tooltip.
      */
     type: 'tooltip' | 'infotip';
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
+    version?: 'legacy' | 'current' | 'next';
 }
 
 class Tooltip extends PureComponent<Props> {
@@ -158,6 +162,7 @@ class Tooltip extends PureComponent<Props> {
         position: 'bottom-center',
         type: 'tooltip',
         isTriggerFocusableElement: false,
+        version: 'current',
     };
 
     convertPxToRem = (pxVal: number): string => {
@@ -180,10 +185,12 @@ class Tooltip extends PureComponent<Props> {
             tooltipSlot,
             tooltipTriggerSlot,
             textAlign,
+            version,
         } = this.props;
 
         const classList = classNames({
             'cmds-tooltip': true,
+            [`cmds-tooltip--version-${version}`]: true,
             'cmds-tooltip--nowrap': width === 'auto',
             [`cmds-tooltip--${type}`]: type,
             [`cmds-tooltip--${position}`]: position,

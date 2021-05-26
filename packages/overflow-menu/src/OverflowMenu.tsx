@@ -106,6 +106,7 @@ interface Props {
     buttonSlot?: React.ReactElement<HTMLButtonElement>;
     isDisabled?: Boolean;
     minWidth?: string;
+    version?: 'legacy' | 'current' | 'next';
 }
 
 type State = {
@@ -170,6 +171,10 @@ class OverflowMenu extends PureComponent<Props, State> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
+        /**
+         * Provides a way to manage visual breaking changes.
+         */
+        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     constructor(props: Props) {
@@ -411,6 +416,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             offsetVertical,
             position,
             qaOverride,
+            version = 'current',
         } = this.props;
         const {collisions} = this.state;
         const isActive = propActive || this.state.isActive;
@@ -420,6 +426,7 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         const classList = classNames({
             'cmds-overflow-menu': true,
+            [`cmds-overflow-menu--version-${version}`]: true,
             [`cmds-overflow-menu--${position}`]: position,
             [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,

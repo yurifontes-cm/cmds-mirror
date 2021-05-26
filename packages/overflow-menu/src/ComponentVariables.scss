@@ -16,7 +16,8 @@ $cmds-overflow-menu-box-min-width: 255;
 $cmds-overflow-menu-box-vertical-spacing: $cmds-g-space-tiny;
 $cmds-overflow-menu-item-vertical-padding: 12;
 $cmds-overflow-menu-item-text-color-disabled: $cmds-g-color-grey-300;
-$cmds-overflow-menu-item-text-shadow: 0 1px 0 $cmds-g-color-white;
+$cmds-overflow-menu-item-destructive-hover-background-color: #f6f6f6;
+$cmds-overflow-menu-item-destructive-focus-background-color: #fae6e6;
 
 :root {
     --cmds-overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
@@ -35,5 +36,6 @@ $cmds-overflow-menu-item-text-shadow: 0 1px 0 $cmds-g-color-white;
     --cmds-overflow-menu-box-vertical-spacing: $cmds-g-space-tiny;
     --cmds-overflow-menu-item-vertical-padding: 12;
     --cmds-overflow-menu-item-text-color-disabled: $cmds-g-color-grey-300;
-    --cmds-overflow-menu-item-text-shadow: 0 1px 0 $cmds-g-color-white;
+    --cmds-overflow-menu-item-destructive-hover-background-color: #f6f6f6;
+    --cmds-overflow-menu-item-destructive-focus-background-color: #fae6e6;
 }

@@ -1,3 +1,6 @@
+#### 5.2.0 (20 Apr 2021)
+* Add: `version` prop to manage visual breaking changes.
+
 #### 5.1.2 (9 Nov 2020)
 * Fix: Add more specific CSS so that `lozenge` appearance and `topSpacing="none"` work correctly.
 

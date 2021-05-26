@@ -103,13 +103,19 @@ const variables = [
         id: '$cmds-overflow-menu-item-text-color-disabled',
         value: '$cmds-g-color-grey-300',
         category: categories.color,
-        displayProperty: 'color',
+        displayProperty: 'background',
     },
     {
-        id: '$cmds-overflow-menu-item-text-shadow',
-        value: '0 1px 0 $cmds-g-color-white',
-        category: categories.shadow,
-        displayProperty: 'text-shadow',
+        id: '$cmds-overflow-menu-item-destructive-hover-background-color',
+        value: '#f6f6f6',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        id: '$cmds-overflow-menu-item-destructive-focus-background-color',
+        value: '#fae6e6',
+        category: categories.color,
+        displayProperty: 'background',
     },
 ];
 

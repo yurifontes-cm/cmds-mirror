@@ -8,10 +8,7 @@ import {ActiveLayerContextProvider} from './ActiveLayerContext';
 import {HeaderUserDataProvider} from './HeaderUserDataContext';
 import {ActivePageContextProvider} from './ActivePageContext';
 import {NotificationsContextProvider} from './components/Notifications/NotificationsContext';
-import {BrowserUnsupportedBanner} from './components/BrowserUnsupportedBanner';
 import {SkipLinks} from './components/SkipLinks/SkipLinks';
-
-import 'es7-object-polyfill';
 
 export interface CmHeaderProps {
     accountType: AccountType;
@@ -123,7 +120,6 @@ const CmHeader = ({
                     <div className="cmds-site-header">
                         {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
                             <div>
-                                <BrowserUnsupportedBanner />
                                 <SkipLinks />
 
                                 {accountType === ACCOUNT_TYPES.direct ? (

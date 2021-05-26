@@ -20,13 +20,13 @@ const OverflowMenuDocument = ({routeProps}: any) => {
                     <Guideline title="Guidelines">
                         <p>
                             An Overflow menu contains additional actions available to the user, and are usually
-                            infrequent or dangerous actions such as “duplicate” or “delete”. An Overflow menu shouldn’t
+                            infrequent or dangerous actions such as Copy or Delete. An Overflow menu shouldn’t
                             be used for navigation.
                         </p>
-
                         <p>
-                            When an Overflow menu item contains an icon, all other items in the same menu must also have
-                            an icon.
+                            The Delete action should always be displayed as a destructive action and have a divider above
+                            it, unless it is the only item in the menu. Other items may be placed between the divider and
+                            the Delete action.
                         </p>
                     </Guideline>
                 }
