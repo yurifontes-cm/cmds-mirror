@@ -88,7 +88,7 @@ export const memberNavigationLinks = (clientId: string) => [
     {
         link: `/billing?clientID=${clientId}`,
         name: 'Billing',
-        permissions: ['billing'],
+        permissions: ['clientBilling'],
         id: 'client-billing',
         qaHook: 'Billing',
         exclusions: ['admin'],
