@@ -1,10 +1,6 @@
 {
   "name": "@cmds/cm-header",
-<<<<<<< HEAD
-  "version": "13.0.3-test-billing-link",
-=======
   "version": "14.0.1",
->>>>>>> master
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "module": "dist/esm/index.js",
