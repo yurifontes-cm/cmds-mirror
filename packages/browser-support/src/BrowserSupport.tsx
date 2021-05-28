@@ -7,11 +7,12 @@ interface BrowserSupportProps {
 const BrowserSupport = ({featureTests = []}: BrowserSupportProps) => {
 
     // base set of feature tests that will work for the browser support we need
-    // as of 15 Mar 2021.
+    // as of 28 May 2021.
     const baseFeatureTests = window.CSS &&
         window.CSS.supports('(display: flow-root) and (display: grid)') &&
         'ResizeObserver' in window &&
-        'IntersectionObserver' in window;
+        'IntersectionObserver' in window &&
+        'AbortController' in window
 
     const hasNoSupport = featureTests.some((test) => {
         return !test;
@@ -35,7 +36,7 @@ const BrowserSupport = ({featureTests = []}: BrowserSupportProps) => {
             }}>
             <div>
                 <p>
-                    We no longer support this browser. For a faster &amp; more secure experience, upgrade to one of our{' '}
+                    We no longer support this browser version. For a faster &amp; more secure experience, upgrade to one of our{' '}
                     <a style={{color: 'white'}} href="https://help.createsend.com/system-requirements">
                         supported browsers
                     </a>
