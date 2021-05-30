@@ -1,3 +1,6 @@
+### 14.0.3 (28 May 2021)
+* Add: new member link to billing page for pay-as-you-go clients
+
 ### 14.0.1 (20 May 2021)
 * Add: QA hook `qa-logged-in-member-name` at AvatarMenuButton
 
