@@ -1,3 +1,6 @@
+#### 2.9.2 (31 May 2021)
+* Fix: Disabled choice shows the default cursor.
+
 #### 2.9.1 (5 May 2021)
 * Fix: Issue where Choice panels don't work well in a flex grid.
 
