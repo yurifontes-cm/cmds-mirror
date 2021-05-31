@@ -53,11 +53,13 @@
 
     // Disabled
     .cmds-choice-input:disabled ~ & {
+        cursor: default;
         opacity: $cmds-g-opacity-disabled;
     }
 }
 
 .is-disabled ~ .cmds-choice-label {
+    cursor: default;
     opacity: $cmds-g-opacity-disabled;
 }
 
@@ -171,6 +173,7 @@
     }
 
     .cmds-choice-input:disabled ~ .cmds-choice-styled {
+        cursor: default;
         opacity: $cmds-g-opacity-disabled;
     }
 }
@@ -312,6 +315,7 @@
 }
 
 .cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label {
+    cursor: default;
     opacity: $cmds-g-opacity-disabled;
 }
 
