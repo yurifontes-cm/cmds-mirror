@@ -86,7 +86,7 @@ export const memberNavigationLinks = (clientId: string) => [
         exclusions: [],
     },
     {
-        link: `/billing?clientID=${clientId}`,
+        link: `/billing/?clientID=${clientId}`,
         name: 'Billing',
         permissions: ['clientbilling'],
         id: 'client-billing',
