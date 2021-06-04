@@ -154,6 +154,48 @@ export const staticExamples = [
         ),
     },
     {
+        name: 'Focus trigger/Do not focus trigger',
+        category: 'Trigger',
+        component: () => (
+            <div style={{display: 'grid', gridGap: '1rem', gridTemplateColumns:'auto auto', justifyContent: 'center', justifyItems: 'center'}}>
+                <p style={{gridColumn: '1 / span 2'}}>Should focus trigger after menu item select</p>
+                <div>
+                    <OverflowMenu id="default-trigger">
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Move</OverflowMenuItem>
+                        <OverflowMenuItem>Click me</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                </div>
+                <div>
+                    <OverflowMenu id="custom-trigger" buttonSlot={<button>Hi</button>}>
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Move</OverflowMenuItem>
+                        <OverflowMenuItem>Click me</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                </div>
+                <p style={{gridColumn: '1 / span 2'}}>Should NOT focus trigger after menu item select</p>
+                <div>
+                    <OverflowMenu id="default-trigger" shouldFocusTriggerOnMenuItemSelect={false}>
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Move</OverflowMenuItem>
+                        <OverflowMenuItem>Click me</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                </div>
+                <div>
+                    <OverflowMenu id="custom-trigger" shouldFocusTriggerOnMenuItemSelect={false} buttonSlot={<button>Hi</button>}>
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Move</OverflowMenuItem>
+                        <OverflowMenuItem>Click me</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                </div>
+            </div>
+        ),
+    },
+    {
         name: 'Trigger with icon',
         category: 'Trigger',
         component: () => (
