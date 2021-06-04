@@ -104,10 +104,10 @@ interface Props {
     position: Position;
     qaOverride?: string;
     buttonSlot?: React.ReactElement<HTMLButtonElement>;
-    isDisabled?: Boolean;
+    isDisabled?: boolean;
     minWidth?: string;
     version?: 'legacy' | 'current' | 'next';
-    shouldFocusTriggerOnMenuItemSelect?: Boolean;
+    shouldFocusTriggerOnMenuItemSelect?: boolean;
 }
 
 type State = {
