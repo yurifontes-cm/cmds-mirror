@@ -10,7 +10,7 @@ interface StepsProps {
     /** The Step number. */
     step: number;
     /** A title for the Step. */
-    title: string;
+    title: string | React.ReactNode | React.ReactNode[];
     /** Contents of the Step. */
     children?: React.ReactNode | string;
 }
@@ -32,11 +32,7 @@ const stepIcon = (status: string, step: number) => {
 
 class Steps extends PureComponent<StepsProps, {}> {
     static propTypes = {
-        status: PropTypes.oneOf([
-            'completed',
-            'active',
-            'inactive',
-        ]),
+        status: PropTypes.oneOf(['completed', 'active', 'inactive']),
     };
 
     static defaultProps = {
@@ -55,16 +51,12 @@ class Steps extends PureComponent<StepsProps, {}> {
             <section className={stepsClassList}>
                 <div className="cmds-steps__step">{stepIcon(status, step)}</div>
                 <div className="cmds-steps__inner">
-                    {title && (
-                        <h1 className="cmds-steps__title">{title}</h1>
-                    )}
-                    {status === 'inactive' || (
-                        <div className="cmds-steps__content">{children}</div>
-                    )}
+                    {title && <h1 className="cmds-steps__title">{title}</h1>}
+                    {status === 'inactive' || <div className="cmds-steps__content">{children}</div>}
                 </div>
             </section>
         );
     }
-};
+}
 
 export {Steps};
