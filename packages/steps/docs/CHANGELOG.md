@@ -1,3 +1,6 @@
+#### 1.7.0 (8 Jun 2021)
+* Change: Update type checking for title allowing ReactNode.
+
 #### 1.6.0 (9 Feb 2021)
 * Change: Update spacing between title and content and between Steps.
 * Change: Update visual indicator colour and style.
