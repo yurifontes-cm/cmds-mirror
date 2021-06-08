@@ -10,7 +10,7 @@ interface StepsProps {
     /** The Step number. */
     step: number;
     /** A title for the Step. */
-    title: string | React.ReactNode | React.ReactNode[];
+    title: string | React.ReactNode;
     /** Contents of the Step. */
     children?: React.ReactNode | string;
 }
