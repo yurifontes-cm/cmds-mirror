@@ -1,3 +1,6 @@
+#### 11.1.1 (16 Jun 2021)
+* Fix: issue where incorrect props were passed to the icon causing noisy warnings.
+
 #### 11.1.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
