@@ -253,7 +253,7 @@ describe('Choice', () => {
     it('should accept the checked attribute', () => {
         const {container} = render(
             <form>
-                <Choice checked={true} id="songs_1" label="Island in the Sun 🌴" name="songs" type="radio" />
+                <Choice onChange={() => {}} checked={true} id="songs_1" label="Island in the Sun 🌴" name="songs" type="radio" />
             </form>
         );
 
