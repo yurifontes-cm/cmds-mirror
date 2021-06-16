@@ -1,3 +1,6 @@
+#### 1.3.1 (16 Jun 2021)
+* Fix: key warning when using ActionBar
+
 #### 1.3.0 (20 Apr 2021)
 * Add: `version` to manage visual breaking changes.
 
