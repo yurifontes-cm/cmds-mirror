@@ -1,5 +1,6 @@
 #### 1.8.0 (22 Jun 2021)
 * Add: Add `ForwardRef`.
+* Update: Change to Class to Function component.
 
 #### 1.7.0 (8 Jun 2021)
 * Change: Update type checking for title allowing ReactNode.
