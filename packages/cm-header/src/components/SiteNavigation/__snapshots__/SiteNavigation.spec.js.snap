@@ -81,7 +81,7 @@ exports[`Navigation should render direct correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-lists-and-subscriber"
-          href="/subscribers/manage/123"
+          href="/audience/123"
           title="Lists & subscribers"
         >
           <span>
@@ -175,7 +175,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-lists-and-subscriber"
-          href="/subscribers/manage/123"
+          href="/audience/123"
           title="Lists & subscribers"
         >
           <span>
