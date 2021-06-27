@@ -5,6 +5,26 @@ import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
+        name: 'Version',
+        id: 'version',
+        type: 'union',
+        values: [
+            {
+                name: 'Current',
+                id: 'current',
+                default: true,
+            },
+            {
+                name: 'Next',
+                id: 'next',
+            },
+            {
+                name: 'Legacy',
+                id: 'legacy',
+            },
+        ],
+    },
+    {
         name: 'Appearance',
         id: 'appearance',
         type: 'union',
@@ -197,6 +217,7 @@ const interactiveExample = ({controlState}) => {
 
     return (<Button
         {...{
+                version: controlState.version,
                 appearance: controlState.appearance,
                 size: controlState.size,
                 disabled: controlState.disabled,
