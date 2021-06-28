@@ -25,7 +25,7 @@ export const createSiteNavigationLinks = (clientId: string, useLegacyOverviewPag
     },
     {
         id: 'subscribers',
-        link: `/subscribers/manage/${clientId}`,
+        link: `/audience/${clientId}`,
         name: 'Lists & subscribers',
         qaOverride: 'lists-and-subscriber',
     },

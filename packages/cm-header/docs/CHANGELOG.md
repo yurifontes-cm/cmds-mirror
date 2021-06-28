@@ -1,3 +1,6 @@
+### 14.0.4 (25 Jun 2021)
+* Change: lists & subscribers link now uses the modern `/audience/{clientId}` url
+
 ### 14.0.3 (1 Jun 2021)
 * Fix: client billing link needs a '/' at the end to work in deploy environment
 
