@@ -144,13 +144,7 @@ const variables = [
     },
     {
         'id': '$cmds-toggle-appearance-slider-checked-background-color',
-        'value': '$cmds-g-color-blue-200',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-toggle-appearance-slider-checked-nib-background-color',
-        'value': '$cmds-g-color-blue-700',
+        'value': '$cmds-g-legacy-color-green-700',
         category: categories.color,
         displayProperty: 'background',
     },

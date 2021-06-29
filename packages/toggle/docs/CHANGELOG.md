@@ -1,3 +1,7 @@
+#### 6.6.1 (29 Jun 2021)
+* Update: `slider` appearance track color.
+* Update: CSS class name that was not following BEM convention.
+
 #### 6.6.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
