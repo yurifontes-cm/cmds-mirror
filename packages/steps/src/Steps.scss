@@ -56,3 +56,11 @@
 .cmds-steps__content {
     margin-bottom: rem($cmds-steps-content-spacing-below);
 }
+
+.cmds-steps.cmds-steps--spacing-none .cmds-steps__content {
+    margin-bottom: initial;
+}
+
+.cmds-steps.cmds-steps--spacing-none .cmds-steps__title {
+    margin-bottom: initial;
+}

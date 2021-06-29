@@ -1,3 +1,6 @@
+#### 1.9.0 (29 Jun 2021)
+* Add: ability to turn off spacing with `spacing="none`
+
 #### 1.8.0 (22 Jun 2021)
 * Add: Add `ForwardRef`.
 * Update: Change to Class to Function component.

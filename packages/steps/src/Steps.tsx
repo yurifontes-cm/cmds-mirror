@@ -13,6 +13,8 @@ interface StepsProps {
     title: string | React.ReactNode;
     /** Contents of the Step. */
     children?: React.ReactNode | string;
+    /** Allow overriding the default spacing */
+    spacing?: 'default' | 'none';
 }
 
 enum Statuses {
@@ -31,10 +33,11 @@ const stepIcon = (status: string, step: number) => {
 };
 
 const Steps = forwardRef<HTMLDivElement, StepsProps>(
-    ({step, status = 'inactive', title, children}: StepsProps, ref) => {
+    ({step, spacing = 'default', status = 'inactive', title, children}: StepsProps, ref) => {
         const stepsClassList = classNames({
             'cmds-steps': true,
             [`cmds-steps--${status}`]: status,
+            [`cmds-steps--spacing-${spacing}`]: spacing,
         });
 
         return (
