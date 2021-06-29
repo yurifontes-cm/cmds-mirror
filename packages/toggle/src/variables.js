@@ -113,6 +113,12 @@ const variables = [
         displayProperty: 'background',
     },
     {
+        'id': '$cmds-toggle-appearance-slider-hover-background-color',
+        'value': '$cmds-g-color-grey-600',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
         'id': '$cmds-toggle-appearance-slider-height',
         'value': '16',
         category: categories.size,
@@ -147,6 +153,18 @@ const variables = [
         'value': '$cmds-g-legacy-color-green-700',
         category: categories.color,
         displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-toggle-appearance-slider-checked-hover-background-color',
+        'value': '$cmds-g-legacy-color-green-600',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-toggle-appearance-slider-focus-shadow',
+        'value': '0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
+        category: categories.shadow,
+        displayProperty: 'box-shadow',
     },
 ];
 

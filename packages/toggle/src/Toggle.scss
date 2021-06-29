@@ -109,12 +109,17 @@
 /**
  * Slider appearance.
  * 1. Definitely won’t give Phil the heebies
+ * 2. Reset the box shadow when it’s focused without using a keyboard. Using `:where()` to deliberately reduce the
+ *    specificity of this rule to 050 (instead of 060) to match the `:focus` and `:focus-visible` rules around it.
+ *    This means that this rule won’t blow the focus state away completely.
  */
 
 .cmds-toggle.cmds-toggle--slider .cmds-toggle__label {
     background-color: $cmds-toggle-appearance-slider-background-color;
     box-shadow: none;
     height: rem($cmds-toggle-appearance-slider-height);
+    transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-out 0s;
     width: rem($cmds-toggle-appearance-slider-width);
 }
 
@@ -132,4 +137,27 @@
 
 .cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
     transform: translateX(19px);
+}
+
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:hover + .cmds-toggle__label {
+    background-color: $cmds-toggle-appearance-slider-hover-background-color;
+}
+
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked:hover + .cmds-toggle__label {
+    background-color: $cmds-toggle-appearance-slider-checked-hover-background-color;
+}
+
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:focus + .cmds-toggle__label {
+    box-shadow: $cmds-toggle-appearance-slider-focus-shadow;
+    outline: 0;
+}
+
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:focus:not(:focus-visible) + :where(.cmds-toggle__label) {
+    // [2]
+    box-shadow: none;
+}
+
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:focus-visible + .cmds-toggle__label {
+    box-shadow: $cmds-toggle-appearance-slider-focus-shadow;
+    outline: 0;
 }
