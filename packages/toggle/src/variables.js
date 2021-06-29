@@ -162,7 +162,7 @@ const variables = [
     },
     {
         'id': '$cmds-toggle-appearance-slider-focus-shadow',
-        'value': '0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
+        'value': 'inset 0 0 0 2px $cmds-g-color-blue-400',
         category: categories.shadow,
         displayProperty: 'box-shadow',
     },
