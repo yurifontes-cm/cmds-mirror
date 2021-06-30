@@ -1,3 +1,6 @@
+#### 6.6.2 (29 Jun 2021)
+* Update: Add hover and focus states for `slider` appearance.
+
 #### 6.6.1 (29 Jun 2021)
 * Update: `slider` appearance track color.
 * Update: CSS class name that was not following BEM convention.
