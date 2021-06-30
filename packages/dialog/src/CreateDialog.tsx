@@ -25,8 +25,8 @@ const CreateDialog = ({panels, onClose}: CreateDialogProps) => {
     return (
         <div
             className={classNames({
-                'c-create-dialog': true,
-                [`c-create-dialog--items-${panels.length}`]: true,
+                'cmds-create-dialog': true,
+                [`cmds-create-dialog--items-${panels.length}`]: true,
             })}>
 
                 <Dialog
@@ -45,7 +45,7 @@ const CreateDialog = ({panels, onClose}: CreateDialogProps) => {
                             }}>
                             <Spacing inside="medium" bottom="large">
                                 <legend className="cmds-g-visuallyhidden">What do you want to create?</legend>
-                                <div className="c-create-dialog__content">
+                                <div className="cmds-create-dialog__content">
                                     {panels.map((item) => {
                                         return (
                                             <div key={item.id} className="c-dialog-card">

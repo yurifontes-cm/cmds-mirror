@@ -5,28 +5,28 @@ $small-screen-dialog-breakpoint: 370px;
 $medium-screen-dialog-breakpoint: 550px;
 $large-screen-dialog-breakpoint: 1010px;
 
-.c-create-dialog .cmds-dialog {
+.cmds-create-dialog .cmds-dialog {
     background: white;
 }
 
-.c-create-dialog .cmds-dialog__position {
+.cmds-create-dialog .cmds-dialog__position {
     align-items: flex-start;
     height: auto;
     padding: 0;
 }
 
 @media (min-width: $medium-screen-dialog-breakpoint) {
-    .c-create-dialog .cmds-dialog {
+    .cmds-create-dialog .cmds-dialog {
         background: rgba(42, 41, 65, 0.25);
     }
-    .c-create-dialog .cmds-dialog__position {
+    .cmds-create-dialog .cmds-dialog__position {
         align-items: center;
         overflow: initial;
         padding: 3rem;
     }
 }
 
-.c-create-dialog .cmds-dialog__inner-wrapper {
+.cmds-create-dialog .cmds-dialog__inner-wrapper {
     border-radius: none;
     box-shadow: none;
     max-height: initial;
@@ -34,31 +34,31 @@ $large-screen-dialog-breakpoint: 1010px;
     width: 100%;
 }
 
-.c-create-dialog.c-create-dialog--items-2 .cmds-dialog__inner-wrapper {
+.cmds-create-dialog.cmds-create-dialog--items-2 .cmds-dialog__inner-wrapper {
     width: min(100%, 624px) !important;
 }
 
-.c-create-dialog.c-create-dialog--items-3 .cmds-dialog__inner-wrapper,
-.c-create-dialog.c-create-dialog--items-5 .cmds-dialog__inner-wrapper {
+.cmds-create-dialog.cmds-create-dialog--items-3 .cmds-dialog__inner-wrapper,
+.cmds-create-dialog.cmds-create-dialog--items-5 .cmds-dialog__inner-wrapper {
     width: min(100%, 912px) !important;
 }
 
-.c-create-dialog.c-create-dialog--items-4 .cmds-dialog__inner-wrapper {
+.cmds-create-dialog.cmds-create-dialog--items-4 .cmds-dialog__inner-wrapper {
     width: min(100%, 1200px) !important;
 }
 
-.c-create-dialog__content {
+.cmds-create-dialog__content {
     display: grid;
     grid-gap: 1rem;
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .c-create-dialog:not(.c-create-dialog--items-5) .c-create-dialog__content {
+    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .cmds-create-dialog__content {
         align-items: stretch;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
 
-    .c-create-dialog:not(.c-create-dialog--items-5) .cmds-dialog__position {
+    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .cmds-dialog__position {
         height: 100vh;
     }
 }
@@ -113,7 +113,7 @@ $large-screen-dialog-breakpoint: 1010px;
     .c-dialog-card {
         box-shadow: none;
     }
-    .c-create-dialog:not(.c-create-dialog--items-5) .c-dialog-card__button {
+    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .c-dialog-card__button {
         --cmds-create-dialog-card-size: rem(192);
         display: flex;
         flex-direction: column;
@@ -139,7 +139,7 @@ $large-screen-dialog-breakpoint: 1010px;
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .c-create-dialog:not(.c-create-dialog--items-5) .c-dialog-card .c-illustration--base {
+    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .c-dialog-card .c-illustration--base {
         height: 12rem;
         width: 12rem;
     }
@@ -161,11 +161,11 @@ $large-screen-dialog-breakpoint: 1010px;
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .c-create-dialog:not(.c-create-dialog--items-5) .c-dialog-card__content {
+    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .c-dialog-card__content {
         text-align: center;
     }
 
-    .c-create-dialog:not(.c-create-dialog--items-5) .c-dialog-card__description {
+    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .c-dialog-card__description {
         max-width: var(--cmds-create-dialog-card-size);
     }
 }
