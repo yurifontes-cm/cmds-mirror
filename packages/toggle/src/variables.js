@@ -144,7 +144,7 @@ const variables = [
     },
     {
         'id': '$cmds-toggle-appearance-slider-nib-shadow',
-        'value': '0px 2px 8px rgba(17, 19, 36, 0.18)',
+        'value': '0px 2px 8px rgba(17, 19, 36, 0.18), inset 0 0 0 0 transparent',
         category: categories.shadow,
         displayProperty: 'box-shadow',
     },
@@ -162,7 +162,7 @@ const variables = [
     },
     {
         'id': '$cmds-toggle-appearance-slider-focus-shadow',
-        'value': 'inset 0 0 0 2px $cmds-g-color-blue-400',
+        'value': '0 0 0 0 transparent, inset 0 0 0 2px $cmds-g-color-blue-400',
         category: categories.shadow,
         displayProperty: 'box-shadow',
     },

@@ -115,8 +115,6 @@
     background-color: $cmds-toggle-appearance-slider-background-color;
     box-shadow: none;
     height: rem($cmds-toggle-appearance-slider-height);
-    transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in,
-        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-out 0s;
     width: rem($cmds-toggle-appearance-slider-width);
 }
 
@@ -125,6 +123,7 @@
     height: rem($cmds-toggle-appearance-slider-nib-size);
     left: 0;
     top: rem($cmds-toggle-appearance-slider-nib-inset);
+    transition: transform $cmds-g-transition-fast, box-shadow $cmds-g-transition-instant;
     width: rem($cmds-toggle-appearance-slider-nib-size);
 }
 
