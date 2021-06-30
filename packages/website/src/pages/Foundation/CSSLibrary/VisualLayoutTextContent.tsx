@@ -8,7 +8,7 @@ import {LayoutCardItem} from '../Layout/LayoutCardItem';
 const VisualLayoutTextContent = () => {
     return (
         <React.Fragment>
-            <div className="cmds-docs-css-library-example-grid cmds-docs-css-library-example-grid--3-col">
+            <div className="cmds-docs-css-library-example-grid cmds-docs-css-library-example-grid--2-col">
                 <div className="cmds-docs-css-library-example-wrapper">
                     <h3>Break word</h3>
                     <div className="cmds-docs-css-library-example">
@@ -24,8 +24,7 @@ const VisualLayoutTextContent = () => {
                     <div className="cmds-docs-css-library-example">
                         <Spacing inside="base">
                             <div className="cmds-g-line-clamp">
-                                CSS classes for layout, typography, visibility and positioning to help maintain
-                                consistency and save time.
+                                Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
                             </div>
                         </Spacing>
                     </div>
@@ -35,8 +34,17 @@ const VisualLayoutTextContent = () => {
                     <div className="cmds-docs-css-library-example">
                         <Spacing inside="base">
                             <div className="cmds-g-single-line-clamp">
-                                CSS classes for layout, typography, visibility and positioning to help maintain
-                                consistency and save time.
+                                The Dialog is designed to be a fully flexible modal implementation giving you control over anything that is used within the content area, and the size of the Dialog itself.
+                            </div>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-docs-css-library-example-wrapper">
+                    <h3>Truncate</h3>
+                    <div className="cmds-docs-css-library-example">
+                        <Spacing inside="base">
+                            <div className="cmds-g-truncate">
+                                The Dialog is designed to be a fully flexible modal implementation giving you control over anything that is used within the content area, and the size of the Dialog itself.
                             </div>
                         </Spacing>
                     </div>

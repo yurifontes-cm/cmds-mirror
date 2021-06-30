@@ -1,6 +1,6 @@
 {
   "name": "@cmds/table",
-  "version": "13.1.0",
+  "version": "13.1.4",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -56,8 +56,8 @@
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
-    "@cmds/icon": "^10.0.0",
-    "@cmds/overflow-menu": "^8.1.0",
+    "@cmds/icon": "^10.0.2",
+    "@cmds/overflow-menu": "^8.2.1",
     "cross-env": "^7.0.2"
   }
 }

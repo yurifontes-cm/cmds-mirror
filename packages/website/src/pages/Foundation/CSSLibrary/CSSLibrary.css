@@ -10,8 +10,9 @@
     grid-gap: var(--cmds-docs-spacing-32);
 }
 
-.cmds-docs-css-library-example-grid.cmds-docs-css-library-example-grid--3-col {
-    grid-template-columns: 1fr 1fr 1fr;
+.cmds-docs-css-library-example-grid.cmds-docs-css-library-example-grid--2-col {
+    grid-row-gap: 0;
+    grid-template-columns: 1fr minmax(0, 1fr);
 }
 
 .cmds-docs-css-library-example-wrapper {

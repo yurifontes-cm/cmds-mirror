@@ -1,7 +1,7 @@
-
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/button/dist/component.css';
+@import '@cmds/tooltip/dist/component.css';
 
 /**
  * Override CMDS for nicer font weight, is all.

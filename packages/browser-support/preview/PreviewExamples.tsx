@@ -14,8 +14,8 @@ const controls = [
             },
             {
                 id: 'hasCustomTests',
-                name: 'Custom feature tests'
-            }
+                name: 'Custom feature tests',
+            },
         ],
     },
 ];
@@ -38,7 +38,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         <div>
             <BrowserSupport featureTests={tests} />
 
-            The banner won't show if your browser supports.
+            The banner won't show if your browser supports. We're simulating this with a boolean here.
         </div>
     );
 }
@@ -51,7 +51,7 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
         codeSample: ({controlState}) => `<MyComponents type="${controlState.type}" appearance="${controlState.appearance}" />`,
-    }
+    },
 ];
 
 export {examples};

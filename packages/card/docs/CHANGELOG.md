@@ -1,3 +1,6 @@
+#### 5.9.1 (16 Jun 2021)
+* Fix: Update dependency to Icon to reduce noise.
+
 #### 5.9.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 

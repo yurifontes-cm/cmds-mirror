@@ -104,9 +104,10 @@ interface Props {
     position: Position;
     qaOverride?: string;
     buttonSlot?: React.ReactElement<HTMLButtonElement>;
-    isDisabled?: Boolean;
+    isDisabled?: boolean;
     minWidth?: string;
     version?: 'legacy' | 'current' | 'next';
+    shouldFocusTriggerOnMenuItemSelect?: boolean;
 }
 
 type State = {
@@ -175,6 +176,10 @@ class OverflowMenu extends PureComponent<Props, State> {
          * Provides a way to manage visual breaking changes.
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
+        /**
+         * Signals if we should focus on the trigger after clicking menu item. By default true based on W3C guidelines
+         */
+        shouldFocusTriggerOnMenuItemSelect: PropTypes.bool,
     };
 
     constructor(props: Props) {
@@ -254,7 +259,12 @@ class OverflowMenu extends PureComponent<Props, State> {
         });
     };
 
-    closeMenu = (): void => {
+    closeMenu = (shouldFocusTriggerOnMenuItemSelect: Boolean) => (): void => {
+        if (!shouldFocusTriggerOnMenuItemSelect) {
+            this.closeWithoutFocus();
+            return;
+        }
+
         this.setState(
             () => {
                 return {
@@ -417,6 +427,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             position,
             qaOverride,
             version = 'current',
+            shouldFocusTriggerOnMenuItemSelect = true,
         } = this.props;
         const {collisions} = this.state;
         const isActive = propActive || this.state.isActive;
@@ -434,7 +445,7 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         const handlers = !propActive
             ? {
-                  CLOSE: this.closeMenu,
+                  CLOSE: this.closeMenu(true),
                   DOWN: this.downMenu,
                   UP: this.upMenu,
                   FIRST: this.toFirstItem,
@@ -511,7 +522,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                 )}
                 {isActive && (
                     <GlobalHotKeys
-                        handlers={{CLOSE: this.closeMenu, CLOSE_NO_FOCUS: this.closeWithoutFocus}}
+                        handlers={{CLOSE: this.closeMenu(true), CLOSE_NO_FOCUS: this.closeWithoutFocus}}
                         keyMap={{CLOSE: ['esc', 'Escape'], CLOSE_NO_FOCUS: ['Tab', 'Shift+Tab']}}>
                         <HotKeys
                             handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}}
@@ -563,7 +574,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                                     {React.Children.toArray(children).map((overflowItem: any, index: number) => {
                                         return (
                                             <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">{React.cloneElement(overflowItem, {
-                                            onClose: this.closeMenu,
+                                            onClose: this.closeMenu(shouldFocusTriggerOnMenuItemSelect),
                                             parentId: prependId(id),
                                         })}</li>);
                                     })}

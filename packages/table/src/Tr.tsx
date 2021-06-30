@@ -7,7 +7,7 @@ import './Tr.scss';
 import './RowSelectable.scss';
 import './RowFavourite.scss';
 
-interface RowActionsData {
+export interface RowActionsData {
     /**
      * A `href` value for the location the component links to.
      */
@@ -273,6 +273,7 @@ class Tr extends PureComponent<TrProps> {
                                             href={actionItem.href}
                                             onClick={actionItem.onClick}
                                             id={actionItem.id}
+                                            isDestructiveAction={actionItem.isDestructiveAction}
                                             hasDivider={actionItem.hasDivider}
                                             iconSlot={actionItem.iconSlot}>
                                             {actionItem.name}

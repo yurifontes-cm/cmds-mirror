@@ -638,8 +638,8 @@ describe('CMHeader', () => {
     });
 
     describe('Menus', () => {
-        const memberAgencyLinks = memberNavigationLinks.filter((item) => item.accountType !== 'Direct');
-        const memberDirectLinks = memberNavigationLinks.filter((item) => item.accountType !== 'Agency');
+        const memberAgencyLinks = memberNavigationLinks('1234').filter((item) => item.accountType !== 'Direct');
+        const memberDirectLinks = memberNavigationLinks('1234').filter((item) => item.accountType !== 'Agency');
 
         it('the member menu should have the correct link configuration for direct header', () => {
             const DirectHeaderTest = CmHeaderWithData({

@@ -22,3 +22,10 @@
     text-overflow: ellipsis;
     white-space: normal;
 }
+
+.cmds-g-truncate {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -40,9 +40,7 @@ describe('Progress', () => {
 
     it('should accept and render children', () => {
         const {container} = render(
-            <Progress>
-                <p className="qa-test-progress">Is this progress?</p>
-            </Progress>
+            <Progress descriptionSlot={<p className="qa-test-progress">Is this progress?</p>} />
         );
 
         expect(container.querySelector('.qa-test-progress')).toBeTruthy();

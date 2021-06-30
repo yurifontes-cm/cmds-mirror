@@ -1,8 +1,11 @@
-#### 2.10.0 (17 May 2021)
+#### 2.10.0 (30 Jun 2021)
 * Add: New `next` version:
     * Change: Update visual appearance, hover states, and focus states of `panel`, `compact-panel` and `base-panel` appearances.
     * Change: Update iconography for `panel` and `compact-panel` appearances.
 * Add: Flag `isCheckboxVisible` functionality for deprecation; both radio and checkbox types in the `compact-panel` appearance have visible iconography.
+
+#### 2.9.2 (31 May 2021)
+* Fix: Disabled choice shows the default cursor.
 
 #### 2.9.1 (5 May 2021)
 * Fix: Issue where Choice panels don't work well in a flex grid.

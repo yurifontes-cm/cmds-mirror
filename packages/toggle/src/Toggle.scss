@@ -19,8 +19,7 @@
  * Text-only label for the toggle.
  */
 
-// okay this is somewhat confusing that theres label and __label
-.cmds-toggle-label {
+.cmds-toggle__legend {
     color: $cmds-g-color-dark-grey;
 }
 
@@ -109,6 +108,7 @@
 
 /**
  * Slider appearance.
+ * 1. Definitely won’t give Phil the heebies
  */
 
 .cmds-toggle.cmds-toggle--slider .cmds-toggle__label {
@@ -127,10 +127,9 @@
 }
 
 .cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked + .cmds-toggle__label {
-    background-color: $cmds-toggle-appearance-slider-checked-background-color;
+    background-color: $cmds-toggle-appearance-slider-checked-background-color; // [1]
 }
 
 .cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
-    background-color: $cmds-toggle-appearance-slider-checked-nib-background-color;
     transform: translateX(19px);
 }
