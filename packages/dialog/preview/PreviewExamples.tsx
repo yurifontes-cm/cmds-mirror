@@ -7,6 +7,7 @@ import {Steps} from '@cmds/steps';
 import {Typeahead} from '@cmds/typeahead';
 import {Tabs, Tab} from '@cmds/tabs';
 import {staticExamples} from './StaticExamples';
+import {createDialogExamples} from './CreateDialogExamples';
 
 const controls = [
     {
@@ -387,6 +388,7 @@ const examples = [
         controlSetup,
     },
     ...staticExamples,
+    ...createDialogExamples,
 ]
 
 export {examples};

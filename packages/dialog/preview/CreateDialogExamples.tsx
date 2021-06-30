@@ -1,0 +1,135 @@
+import React, {useState} from 'react';
+import {CreateDialog} from '../src';
+import {CreateDialogPanel} from '../src/CreateDialog';
+import {Button} from '@cmds/button';
+import {NewSubscriberListIllustration, NewCampaignIllustration, NewJourneyIllustration} from './Illustration';
+
+const controls = [
+    {
+        name: 'Panels',
+        id: 'panels',
+        type: 'union',
+        values: [
+            {
+                name: 'Three',
+                id: 'three-panels',
+                default: true,
+            },
+            {
+                name: 'Four',
+                id: 'four-panels',
+            },
+            {
+                name: 'Five',
+                id: 'five-panels',
+            },
+        ],
+    },
+];
+
+/**
+ * Number of panels
+ * Tooltips
+ * Disabled
+ */
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        panels: 'Three',
+    },
+}
+
+const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
+
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    const {panels} = exampleState;
+
+    const panelsToNumber = {
+        'three-panels': 3,
+        'four-panels': 4,
+        'five-panels': 5,
+    }
+
+    const numberOfPanels = panelsToNumber[panels];
+
+    const createDialogItems: CreateDialogPanel[] = [
+            {
+                id: 'create-campaign',
+                title: 'Campaign',
+                description: 'Design your email and choose to send immediately or schedule to send later.',
+                icon: <NewCampaignIllustration customerType={'Direct' as any} />,
+                onClick: () => {
+                    setDialogActive(false);
+                },
+            },
+            {
+                id: 'create-list',
+                title: 'List of subscribers',
+                description: 'Grow your audience by uploading a file or adding new subscribers manually.',
+                icon: <NewSubscriberListIllustration customerType={'Direct' as any} />,
+                onClick: () => {
+                    setDialogActive(false);
+                },
+                tooltipText: 'well, this is fuckin exciting',
+            },
+            {
+                id: 'create-automation',
+                title: 'Automated journey',
+                description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
+                icon: <NewJourneyIllustration customerType={'Direct' as any} />,
+                onClick: () => {
+                    setDialogActive(false);
+                },
+                // disabled: true,
+            },
+            {
+                id: 'extra-automation',
+                title: 'Extra journey',
+                description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
+                icon: <NewJourneyIllustration customerType={'Direct' as any} />,
+                onClick: () => {
+                    setDialogActive(false);
+                },
+            },
+            {
+                id: 'extra-automation2',
+                title: 'Extra journey2',
+                description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
+                icon: <NewJourneyIllustration customerType={'Direct' as any} />,
+                onClick: () => {
+                    setDialogActive(false);
+                },
+            },
+        ];
+
+    const panelItems = createDialogItems.filter((panel, index) => {
+        return index < numberOfPanels;
+    })
+
+
+
+    return (
+        <div>
+            <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
+                Open dialog example
+            </Button>
+            {isDialogActive ? <CreateDialog
+                panels={panelItems} onClose={() => {
+                setDialogActive(false);
+            }} /> : <React.Fragment />}
+        </div>
+    )
+}
+
+const examples = [
+    {
+        name: 'CreateDialog',
+        component: InteractiveCreateDialogExample,
+        category: 'Interactive',
+        controlSetup,
+    },
+]
+
+export {examples as createDialogExamples};

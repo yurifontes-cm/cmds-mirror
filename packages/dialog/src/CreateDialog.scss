@@ -1,3 +1,6 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
 $small-screen-dialog-breakpoint: 370px;
 $medium-screen-dialog-breakpoint: 550px;
 $large-screen-dialog-breakpoint: 1010px;

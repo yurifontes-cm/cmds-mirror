@@ -5,7 +5,7 @@ import classNames from 'classnames';
 import './CreateDialog.scss';
 import {TooltipPopover} from '@cmds/tooltip';
 
-interface CreateDialogItem {
+export interface CreateDialogPanel {
     id: string;
     title: string;
     description: string;
@@ -16,7 +16,7 @@ interface CreateDialogItem {
 }
 
 interface CreateDialogProps {
-    panels: CreateDialogItem[];
+    panels: CreateDialogPanel[];
     onClose: () => void;
 }
 
