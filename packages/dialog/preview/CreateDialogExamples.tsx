@@ -93,7 +93,7 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
                 onClick: () => {
                     setDialogActive(false);
                 },
-                tooltipText: hasTooltip ? 'well, this is fuckin exciting' : undefined,
+                tooltipText: hasTooltip ? 'well, this is exciting' : undefined,
                 disabled: hasDisabled ? true : undefined,
             },
             {

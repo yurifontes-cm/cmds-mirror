@@ -34,16 +34,16 @@ $large-screen-dialog-breakpoint: 1010px;
     width: 100%;
 }
 
-.cmds-create-dialog.cmds-create-dialog--items-2 .cmds-dialog__inner-wrapper {
+.cmds-create-dialog.cmds-create-dialog--panels-2 .cmds-dialog__inner-wrapper {
     width: min(100%, 624px) !important;
 }
 
-.cmds-create-dialog.cmds-create-dialog--items-3 .cmds-dialog__inner-wrapper,
-.cmds-create-dialog.cmds-create-dialog--items-5 .cmds-dialog__inner-wrapper {
+.cmds-create-dialog.cmds-create-dialog--panels-3 .cmds-dialog__inner-wrapper,
+.cmds-create-dialog.cmds-create-dialog--panels-5 .cmds-dialog__inner-wrapper {
     width: min(100%, 912px) !important;
 }
 
-.cmds-create-dialog.cmds-create-dialog--items-4 .cmds-dialog__inner-wrapper {
+.cmds-create-dialog.cmds-create-dialog--panels-4 .cmds-dialog__inner-wrapper {
     width: min(100%, 1200px) !important;
 }
 
@@ -53,12 +53,12 @@ $large-screen-dialog-breakpoint: 1010px;
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .cmds-create-dialog__content {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__content {
         align-items: stretch;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
 
-    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .cmds-dialog__position {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-dialog__position {
         height: 100vh;
     }
 }
@@ -113,7 +113,7 @@ $large-screen-dialog-breakpoint: 1010px;
     .c-create-dialog__panel {
         box-shadow: none;
     }
-    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .c-create-dialog__panel-button {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .c-create-dialog__panel-button {
         --cmds-create-dialog-card-size: rem(192);
         display: flex;
         flex-direction: column;
@@ -139,7 +139,7 @@ $large-screen-dialog-breakpoint: 1010px;
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .c-create-dialog__panel .c-illustration--base {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .c-create-dialog__panel .c-illustration--base {
         height: 12rem;
         width: 12rem;
     }
@@ -161,11 +161,11 @@ $large-screen-dialog-breakpoint: 1010px;
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .c-create-dialog__panel-content {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .c-create-dialog__panel-content {
         text-align: center;
     }
 
-    .cmds-create-dialog:not(.cmds-create-dialog--items-5) .c-create-dialog__panel-description {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .c-create-dialog__panel-description {
         max-width: var(--cmds-create-dialog-card-size);
     }
 }

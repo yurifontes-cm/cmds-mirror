@@ -18,24 +18,25 @@ export interface CreateDialogPanel {
 interface CreateDialogProps {
     panels: CreateDialogPanel[];
     onClose: () => void;
+    title?: string;
 }
 
-const CreateDialog = ({panels, onClose}: CreateDialogProps) => {
+const CreateDialog = ({panels, onClose, title = 'What do you want to create?'}: CreateDialogProps) => {
 
     return (
         <div
             className={classNames({
                 'cmds-create-dialog': true,
-                [`cmds-create-dialog--items-${panels.length}`]: true,
+                [`cmds-create-dialog--panels-${panels.length}`]: true,
             })}>
 
                 <Dialog
-                    ariaLabel="What do you want to create?"
+                    ariaLabel={title}
                     id="create-dialog"
                     onClose={onClose}
                     headingSlot={
                         <div style={{paddingBottom: '1.5rem'}}>
-                            <h1 className="cmds-typography-subtitle">What do you want to create?</h1>
+                            <h1 className="cmds-typography-subtitle">{title}</h1>
                         </div>
                     }
                     contentSlot={
