@@ -1,6 +1,6 @@
 import React, {useRef, useState} from 'react';
 import {Button} from '../src/Button';
-import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ThumbnailIcon, ListIcon} from '@cmds/icon';
+import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
 const controls = [
@@ -128,6 +128,48 @@ const controls = [
         ],
     },
     {
+        name: 'Icon',
+        id: 'icon',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Left of text',
+                id: 'left',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.hasIcon === true
+                    );
+                },
+            },
+            {
+                name: 'Right of text',
+                id: 'right',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.hasIcon === true
+                    );
+                },
+            },
+            {
+                name: 'Icon only',
+                id: 'iconOnly',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.hasIcon === true ||
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary' ||
+                        exampleState.disabled === true ||
+                        exampleState.isLoading === true
+                    );
+                },
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -160,27 +202,15 @@ const controls = [
                 },
             },
             {
-                name: 'Has Icon with text',
+                name: 'Has Icon with text (old method)',
                 id: 'hasIcon',
                 disableRule: (exampleState: any) => {
                     return (
                         exampleState.isIconOnly === true ||
                         exampleState.size !== 'large' ||
                         exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
-            },
-            {
-                name: 'Icon button',
-                id: 'isIconOnly',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.hasIcon === true ||
-                        exampleState.appearance === 'link' ||
                         exampleState.appearance === 'link-secondary' ||
-                        exampleState.disabled === true ||
-                        exampleState.isLoading === true
+                        exampleState.icon !== 'none'
                     );
                 },
             },
@@ -193,6 +223,7 @@ const controlSetup = {
     defaultState: {
         appearance: 'primary',
         size: 'large',
+        icon: 'none',
     },
 }
 
@@ -222,13 +253,17 @@ const interactiveExample = ({controlState}) => {
                 size: controlState.size,
                 disabled: controlState.disabled,
                 isLoading: controlState.isLoading,
-                isIconOnly: controlState.isIconOnly,
+                isIconOnly: controlState.isIconOnly || controlState.icon === 'iconOnly',
             }}
-        id="wat">
-            {controlState.isIconOnly && <CloseCircleIcon size="32" />}
+        id="wat"
+        iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}
+        iconSlotRight={controlState.icon === 'right' && <ExternalLinkIcon size="16" />}
+        >
+            {(controlState.isIconOnly || controlState.icon === 'iconOnly') && <CloseCircleIcon size="32" />}
             {controlState.hasIcon && <AddIcon size="16" />}
             {controlState.hasIcon && 'Manage tags'}
             {!controlState.isIconOnly &&
+                controlState.icon !== 'iconOnly' &&
                 !controlState.hasIcon &&
                 buttonText(controlState.appearance)}
         </Button>);
@@ -240,7 +275,7 @@ const examples = [
         category: 'Interactive',
         component: interactiveExample,
         controlSetup,
-        description: <p>Hey hows it going</p>,
+        description: <p>The main button that is used as Call to Actions (CTAs) or form submit buttons.</p>,
         codeSample: ({controlState}) => `wat`,
 
     },
