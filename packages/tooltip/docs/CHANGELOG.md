@@ -1,3 +1,6 @@
+#### 6.3.0 (22 Jun 2021)
+* Add: export `Position` type to aid developers with position type information.
+ 
 #### 6.2.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 

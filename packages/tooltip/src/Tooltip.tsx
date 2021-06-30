@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import classNames from 'classnames';
 import './Tooltip.scss';
 
-type Position =
+export type Position =
     | 'bottom-center'
     | 'bottom-left'
     | 'bottom-right'

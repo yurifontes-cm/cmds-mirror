@@ -102,7 +102,7 @@ class Banner extends PureComponent<Props, {}> {
                 <div className="cmds-banner__inner">
                     {appearance && hasIcon && (
                         <div className="cmds-banner__icon">
-                            <AppearanceIcon isActive={true} size="28" />
+                            <AppearanceIcon size="28" />
                         </div>
                     )}
                     <div className="cmds-banner__content cmds-g-break-word">

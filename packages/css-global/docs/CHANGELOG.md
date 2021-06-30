@@ -1,3 +1,10 @@
+#### 15.1.0 (25 May 2021)
+* Change: Revert `cmds-g-single-line-clamp` to use modern multi line clamp version.
+* Add: `cmds-g-truncate` to truncate a single line of text with ellipsis method.
+
+#### 15.0.0 (24 May 2021)
+* Change: Single line clamp utility to use older ellipsis method rather than modern multi line clamp version.
+
 #### 14.0.0 (9 Feb 2021)
 * Remove: grid from core `Css-global` package.
 * Add: separated `grid.scss` to the root.

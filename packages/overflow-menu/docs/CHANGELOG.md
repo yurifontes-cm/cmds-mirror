@@ -1,3 +1,6 @@
+#### 8.3.0 (4 June 2021)
+* Add: `shouldFocusTriggerOnMenuItemSelect` property to `OverflowMenu`. Default value is true. This allows the focus on the trigger to be turned off after selecting an `OverflowMenuItem`.
+
 #### 8.2.1 (10 May 2021)
 * Fix: Remove unneeded text shadow and update variable names.
 

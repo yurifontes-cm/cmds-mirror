@@ -387,3 +387,76 @@
 .cmds-button.is-loading .cmds-button__icon-slot {
     opacity: 0;
 }
+
+/**
+ * New button states under the 'next' flag
+ */
+
+.cmds-button--version-next.cmds-button {
+    box-shadow: none;
+    transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+.cmds-button--version-next.cmds-button:focus {
+    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    outline: 0;
+}
+
+.cmds-button--version-next.cmds-button.cmds-button--secondary:hover {
+    background-color: $cmds-g-color-grey-100;
+}
+
+.cmds-button--version-next.cmds-button.cmds-button--secondary:focus {
+    background-color: $cmds-g-color-white;
+}
+
+.cmds-button--version-next.cmds-button.cmds-button--primary:disabled {
+    background-color: $cmds-g-color-white;
+    border-color: $cmds-g-color-border-primary;
+    color: $cmds-g-color-text-inactive;
+}
+
+.cmds-button--version-next.cmds-button.cmds-button--secondary:disabled {
+    background-color: $cmds-g-color-white;
+    border-color: $cmds-g-color-border-primary;
+    color: $cmds-g-color-text-inactive;
+}
+
+/**
+ * New link states under the 'next' flag
+ */
+
+.cmds-button--version-next.cmds-button.cmds-button--link:hover {
+    color: $cmds-g-color-blue-800;
+}
+
+.cmds-button--version-next.cmds-button.cmds-button--link:focus {
+    box-shadow: none;
+    outline: 2px solid $cmds-g-color-blue-400;
+    outline-offset: 2px;
+}
+.cmds-button--version-next.cmds-button.cmds-button--link-secondary {
+    color: $cmds-g-color-link-secondary;
+}
+
+.cmds-button--version-next.cmds-button.cmds-button--link-secondary:hover {
+    color: $cmds-g-color-text-primary;
+}
+
+.cmds-button--version-next.cmds-button.cmds-button--link-secondary:focus {
+    box-shadow: none;
+    outline: 2px solid $cmds-g-color-border-primary;
+    outline-offset: 2px;
+}
+
+.cmds-button--version-next.cmds-button.cmds-button--link:hover .cmds-button__text,
+.cmds-button--version-next.cmds-button.cmds-button--link-secondary:hover .cmds-button__text,
+.cmds-button--version-next.cmds-button.cmds-button--link:focus .cmds-button__text,
+.cmds-button--version-next.cmds-button.cmds-button--link-secondary:focus .cmds-button__text {
+    text-decoration: underline;
+}
+
+.cmds-button--version-next.cmds-button--link:disabled,
+.cmds-button--version-next.cmds-button--link-secondary:disabled {
+    opacity: 0.5; // $cmds-g-opacity-disabled is 0.6
+}

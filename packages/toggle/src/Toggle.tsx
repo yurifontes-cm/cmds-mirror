@@ -87,7 +87,7 @@ class Toggle extends PureComponent<Props> {
                                 {
                                     'cmds-g-visuallyhidden': hideLabel,
                                 },
-                                'qa-toggle-legend cmds-toggle-label'
+                                'qa-toggle-legend cmds-toggle__legend'
                             )}>
                             {label}
                         </legend>

@@ -1,3 +1,12 @@
+### 14.0.4 (25 Jun 2021)
+* Change: lists & subscribers link now uses the modern `/audience/{clientId}` url
+
+### 14.0.3 (1 Jun 2021)
+* Fix: client billing link needs a '/' at the end to work in deploy environment
+
+### 14.0.2 (28 May 2021)
+* Add: new member link to billing page for pay-as-you-go clients
+
 ### 14.0.1 (20 May 2021)
 * Add: QA hook `qa-logged-in-member-name` at AvatarMenuButton
 

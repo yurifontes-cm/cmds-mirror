@@ -7,13 +7,13 @@ import {ActivePageContext} from '../../ActivePageContext';
 
 const MemberMenu = () => {
     const {activePage} = useContext(ActivePageContext);
-    const {accountType, permissions} = useContext(HeaderUserDataContext);
+    const {accountType, permissions, clientId} = useContext(HeaderUserDataContext);
 
     return (
     <div style={{position: 'relative'}}>
         <DropDownMenu id="menu-button-target-2" offsetTop={accountType !== 'Direct' ? -14 : undefined} position="right">
             <ul>
-                {memberNavigationLinks
+                {memberNavigationLinks(clientId!)
                     .filter(({accountType: itemAccountType, permissions: linkPermissions, exclusions}) => {
                         const isSameLinkType = !itemAccountType || itemAccountType === accountType;
 

@@ -145,7 +145,7 @@ const controls = [
             {
                 name: 'Destructive action',
                 id: 'hasDestructiveAction',
-            }
+            },
         ],
     },
 ];

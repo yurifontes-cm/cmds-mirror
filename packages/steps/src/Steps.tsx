@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React, {forwardRef} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {TickIcon, StepsIcon} from '@cmds/icon';
@@ -10,7 +10,7 @@ interface StepsProps {
     /** The Step number. */
     step: number;
     /** A title for the Step. */
-    title: string;
+    title: string | React.ReactNode;
     /** Contents of the Step. */
     children?: React.ReactNode | string;
 }
@@ -30,41 +30,23 @@ const stepIcon = (status: string, step: number) => {
     return <StepsIcon step={step} />;
 };
 
-class Steps extends PureComponent<StepsProps, {}> {
-    static propTypes = {
-        status: PropTypes.oneOf([
-            'completed',
-            'active',
-            'inactive',
-        ]),
-    };
-
-    static defaultProps = {
-        status: 'inactive',
-    };
-
-    render() {
-        const {step, status, title, children} = this.props;
-
+const Steps = forwardRef<HTMLDivElement, StepsProps>(
+    ({step, status = 'inactive', title, children}: StepsProps, ref) => {
         const stepsClassList = classNames({
             'cmds-steps': true,
             [`cmds-steps--${status}`]: status,
         });
 
         return (
-            <section className={stepsClassList}>
+            <section ref={ref} className={stepsClassList}>
                 <div className="cmds-steps__step">{stepIcon(status, step)}</div>
                 <div className="cmds-steps__inner">
-                    {title && (
-                        <h1 className="cmds-steps__title">{title}</h1>
-                    )}
-                    {status === 'inactive' || (
-                        <div className="cmds-steps__content">{children}</div>
-                    )}
+                    {title && <h1 className="cmds-steps__title">{title}</h1>}
+                    {status === 'inactive' || <div className="cmds-steps__content">{children}</div>}
                 </div>
             </section>
         );
     }
-};
+);
 
 export {Steps};

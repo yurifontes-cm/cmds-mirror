@@ -6,7 +6,6 @@ import {Input} from '@cmds/input';
 import {Steps} from '../src/Steps';
 
 const InteractiveExample = ({controlState: exampleState}) => {
-
     const statusConfig: {[key: string]: any} = {
         completed: {
             step1: 'completed',
@@ -35,13 +34,24 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <div style={{width: '100%'}}>
-            <Steps step={1} status={statusSetup.step1} title="Your domain">
+            <Steps
+                step={1}
+                status={statusSetup.step1}
+                title={
+                    <div style={{display: 'flex'}}>
+                        <div>Your domain</div>
+                        <button
+                            style={{marginLeft: '16px', fontWeight: 'normal', textDecoration: 'underline'}}
+                            onClick={() => console.log('Change clicked')}>
+                            Change
+                        </button>
+                    </div>
+                }>
                 <div>@ripcurl.com.au</div>
             </Steps>
             <Steps step={2} status={statusSetup.step2} title="DNS settings">
                 <Spacing bottom="base">
-                    You (or someone else) will need access to your domain's DNS host to complete
-                    this.
+                    You (or someone else) will need access to your domain's DNS host to complete this.
                 </Spacing>
                 <div>
                     <Box spacing="medium">
@@ -71,8 +81,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 this is gonna be, gonna be
             </Steps>
         </div>
-    )
-}
+    );
+};
 
 const controls = [
     {
@@ -100,8 +110,8 @@ const controlSetup = {
     controls,
     defaultState: {
         composition: 'progress',
-    }
-}
+    },
+};
 
 const examples = [
     {
