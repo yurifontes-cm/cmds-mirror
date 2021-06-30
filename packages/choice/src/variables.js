@@ -131,14 +131,14 @@ const variables = [
         displayProperty: 'box-shadow',
 	},
 	{
-		id: '$cmds-choice-styled-hover-box-shadow',
+		id: '$cmds-choice-styled-box-shadow-hover',
 		value: 'rgba(240, 240, 240, 0.5) 0 0 0 rem(6)',
 		category: categories.shadow,
 		displayProperty: 'box-shadow',
 
 	},
 	{
-		id: '$cmds-choice-styled-focus-box-shadow',
+		id: '$cmds-choice-styled-box-shadow-focus',
 		value: '$cmds-g-color-white 0 0 0 rem(2), $cmds-choice-styled-checked-background-color 0 0 0 rem(4)',
 		category: categories.shadow,
 		displayProperty: 'box-shadow',
