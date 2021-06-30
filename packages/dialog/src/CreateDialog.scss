@@ -48,12 +48,16 @@ $large-screen-dialog-breakpoint: 1010px;
 }
 
 .cmds-create-dialog__content {
+    border-top: 1px solid $cmds-g-color-border-primary-light;
+}
+
+.cmds-create-dialog__content-inner {
     display: grid;
     grid-gap: 1rem;
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__content {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__content-inner {
         align-items: stretch;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
@@ -64,13 +68,13 @@ $large-screen-dialog-breakpoint: 1010px;
 }
 
 
-.c-create-dialog__panel {
+.cmds-create-dialog__panel {
     border-radius: rem($cmds-g-border-radius-small);
     box-shadow: 0 0 0 2px $cmds-g-color-border-primary-light;
     position: relative;
 }
 
-.c-create-dialog__panel-button {
+.cmds-create-dialog__panel-button {
     --cmds-create-dialog-card-size: rem(96);
     align-items: center;
     display: grid;
@@ -82,38 +86,38 @@ $large-screen-dialog-breakpoint: 1010px;
     width: 100%;
 }
 
-.c-create-dialog__panel:hover {
+.cmds-create-dialog__panel:hover {
     box-shadow: 0 0 0 2px $cmds-g-color-border-primary-light;
 }
 
-.c-create-dialog__panel-button:focus {
+.cmds-create-dialog__panel-button:focus {
     outline: 0;
 }
 
-.c-create-dialog__panel:focus-within {
+.cmds-create-dialog__panel:focus-within {
     border-radius: rem($cmds-g-border-radius-small);
     box-shadow: 0 0 0 2px #a2c6fa;
     outline: 0;
 }
-.c-create-dialog__panel:focus-within:hover {
+.cmds-create-dialog__panel:focus-within:hover {
     box-shadow: 0 0 0 2px #a2c6fa;
 }
 
-.c-create-dialog__panel:hover .c-create-dialog__panel-infotip {
+.cmds-create-dialog__panel:hover .cmds-create-dialog__panel-infotip {
     display: block;
 }
 
 @media (min-width: $small-screen-dialog-breakpoint) {
-    .c-create-dialog__panel-button {
+    .cmds-create-dialog__panel-button {
         grid-template-columns: min-content 1fr;
     }
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .c-create-dialog__panel {
+    .cmds-create-dialog__panel {
         box-shadow: none;
     }
-    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .c-create-dialog__panel-button {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel-button {
         --cmds-create-dialog-card-size: rem(192);
         display: flex;
         flex-direction: column;
@@ -125,12 +129,12 @@ $large-screen-dialog-breakpoint: 1010px;
 
 // this is overriding the c-illustration base
 
-.c-create-dialog__panel .c-illustration--base {
+.cmds-create-dialog__panel .c-illustration--base {
     height: 6rem;
     width: 6rem;
 }
 
-.c-create-dialog__panel-infotip {
+.cmds-create-dialog__panel-infotip {
     display: none;
     left: 50%;
     position: absolute;
@@ -139,45 +143,45 @@ $large-screen-dialog-breakpoint: 1010px;
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .c-create-dialog__panel .c-illustration--base {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel .c-illustration--base {
         height: 12rem;
         width: 12rem;
     }
 }
 
-.c-create-dialog__panel-title {
+.cmds-create-dialog__panel-title {
     font-family: Graphik, Helvetica Neue, sans-serif;
     font-size: rem($cmds-g-font-size--large);
     font-weight: $cmds-g-font-weight--medium;
     width: 100%;
 }
 
-.c-create-dialog__panel-description {
+.cmds-create-dialog__panel-description {
     color: $cmds-g-color-text-supplementary;
 }
 
-.c-create-dialog__panel-content {
+.cmds-create-dialog__panel-content {
     text-align: left;
 }
 
 @media (min-width: $large-screen-dialog-breakpoint) {
-    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .c-create-dialog__panel-content {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel-content {
         text-align: center;
     }
 
-    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .c-create-dialog__panel-description {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel-description {
         max-width: var(--cmds-create-dialog-card-size);
     }
 }
 
-.c-create-dialog__panel-icon {
+.cmds-create-dialog__panel-icon {
     display: none;
     height: var(--cmds-create-dialog-card-size);
     width: var(--cmds-create-dialog-card-size);
 }
 
 @media (min-width: $small-screen-dialog-breakpoint) {
-    .c-create-dialog__panel-icon {
+    .cmds-create-dialog__panel-icon {
         display: block;
     }
 }

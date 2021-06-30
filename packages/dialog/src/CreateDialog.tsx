@@ -41,24 +41,25 @@ const CreateDialog = ({panels, onClose, title = 'What do you want to create?'}: 
                     }
                     contentSlot={
                         <div
+                            className="cmds-create-dialog__content"
                             style={{
                                 borderTop: '1px solid #e9ebef',
                             }}>
                             <Spacing inside="medium" bottom="large">
                                 <legend className="cmds-g-visuallyhidden">What do you want to create?</legend>
-                                <div className="cmds-create-dialog__content">
+                                <div className="cmds-create-dialog__content-inner">
                                     {panels.map((panel) => {
                                         return (
-                                            <div key={panel.id} className="c-create-dialog__panel">
-                                                <button disabled={panel.disabled} id={panel.id} className="c-create-dialog__panel-button" type="button" onClick={panel.onClick}>
-                                                    <div className="c-create-dialog__panel-icon">{panel.icon}</div>
-                                                    <div className="c-create-dialog__panel-content">
-                                                        <h2 className="c-create-dialog__panel-title">{panel.title}</h2>
-                                                        <p className="c-create-dialog__panel-description cmds-font-size--small">{panel.description}</p>
+                                            <div key={panel.id} className="cmds-create-dialog__panel">
+                                                <button disabled={panel.disabled} id={panel.id} className="cmds-create-dialog__panel-button" type="button" onClick={panel.onClick}>
+                                                    <div className="cmds-create-dialog__panel-icon">{panel.icon}</div>
+                                                    <div className="cmds-create-dialog__panel-content">
+                                                        <h2 className="cmds-create-dialog__panel-title">{panel.title}</h2>
+                                                        <p className="cmds-create-dialog__panel-description cmds-font-size--small">{panel.description}</p>
                                                     </div>
                                                 </button>
                                                 {panel.tooltipText ? (
-                                                    <div className="c-create-dialog__panel-infotip">
+                                                    <div className="cmds-create-dialog__panel-infotip">
                                                         <TooltipPopover
                                                             id={`create-dialog-panel-tooltip-${panel.id}`}
                                                             type="infotip"
