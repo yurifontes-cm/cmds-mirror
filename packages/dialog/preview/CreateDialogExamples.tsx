@@ -25,6 +25,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Tooltip first item',
+                id: 'hasTooltip',
+            },
+            {
+                name: 'Disabled first item',
+                id: 'hasDisabled',
+            },
+        ],
+    },
 ];
 
 /**
@@ -37,6 +52,8 @@ const controlSetup = {
     controls,
     defaultState: {
         panels: 'Three',
+        hasTooltip: false,
+        hasDisabled: false,
     },
 }
 
@@ -65,6 +82,8 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
 
     const numberOfPanels = panelsToNumber[panels];
 
+    const {hasTooltip, hasDisabled} = exampleState;
+
     const createDialogItems: CreateDialogPanel[] = [
             {
                 id: 'create-campaign',
@@ -74,6 +93,8 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
                 onClick: () => {
                     setDialogActive(false);
                 },
+                tooltipText: hasTooltip ? 'well, this is fuckin exciting' : undefined,
+                disabled: hasDisabled ? true : undefined,
             },
             {
                 id: 'create-list',
@@ -83,7 +104,6 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
                 onClick: () => {
                     setDialogActive(false);
                 },
-                tooltipText: 'well, this is fuckin exciting',
             },
             {
                 id: 'create-automation',
