@@ -25,6 +25,14 @@ export interface Props {
      */
     href?: string;
     /**
+     * Allows you to add an icon to the left of the text in the button.
+     */
+    iconSlotLeft?: React.ReactNode | React.ReactNode[];
+    /**
+     * Allows you to add an icon to the right of the text in the button.
+     */
+    iconSlotRight?: React.ReactNode | React.ReactNode[];
+    /**
      * Add icon title if `isIconOnly` prop is set to true.
      */
     iconTitle?: string;
@@ -81,6 +89,8 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
     disabled = false,
     href,
     form,
+    iconSlotLeft,
+    iconSlotRight,
     id,
     iconTitle,
     isIconOnly = false,
@@ -104,6 +114,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
             'is-disabled': isLoading || (disabled && href),
             'is-loading': isLoading,
             'cmds-button--none': isIconOnly,
+            'cmds-button--has-icon': iconSlotLeft || iconSlotRight,
             'cmds-button--icon-only': isIconOnly,
             [`qa-button-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
@@ -137,10 +148,8 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
                         <Spinner />
                     </span>
                 )}
-                <span
-                    className={classNames({
-                        'cmds-button__text-wrapper': true,
-                    })}>
+                {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
+                <span className="cmds-button__text-wrapper">
                     {childrenArray.map((element, index) => {
                         if (typeof element === 'string') {
                             return (
@@ -153,6 +162,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
                         return element;
                     })}
                 </span>
+                {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
             </span>
         );
 });
