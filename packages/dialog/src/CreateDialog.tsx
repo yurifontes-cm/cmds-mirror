@@ -32,7 +32,7 @@ const CreateDialog = ({panels, onClose, title = 'What do you want to create?'}: 
 
                 <Dialog
                     ariaLabel={title}
-                    id="create-dialog"
+                    id="create"
                     onClose={onClose}
                     isDismissibleOutside={true}
                     headingSlot={
