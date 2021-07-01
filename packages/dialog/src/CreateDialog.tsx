@@ -50,6 +50,7 @@ const CreateDialog = ({panels, onClose, title = 'What do you want to create?'}: 
                                                 key={panel.id} className={classNames({
                                                 'cmds-create-dialog__panel': true,
                                                 'is-disabled': panel.isDisabled,
+                                                [`qa-cmds-create-dialog-panel-${panel.id}`]: true,
                                             })}>
                                                 <button
                                                     className={classNames({
