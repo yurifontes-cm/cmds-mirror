@@ -99,7 +99,7 @@ $cmds-create-dialog-panel-min-size: 200;
 }
 
 .cmds-create-dialog__panel.is-disabled {
-    opacity: cmds-g-opacity-disabled;
+    opacity: $cmds-g-opacity-disabled;
 }
 
 .cmds-create-dialog__panel:hover {
