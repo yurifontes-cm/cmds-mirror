@@ -87,7 +87,7 @@ $cmds-create-dialog-panel-min-size: 200;
 }
 
 .cmds-create-dialog__panel-button {
-    --cmds-create-dialog-card-size: rem(96);
+    --cmds-create-dialog-card-size: rem($cmds-create-dialog-illustration-size-small);
     align-items: center;
     display: grid;
     grid-gap: rem($cmds-g-space-tiny);
@@ -134,7 +134,7 @@ $cmds-create-dialog-panel-min-size: 200;
         box-shadow: none;
     }
     .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel-button {
-        --cmds-create-dialog-card-size: rem(192);
+        --cmds-create-dialog-card-size: rem($cmds-create-dialog-illustration-size-large);
         display: flex;
         flex-direction: column;
         flex-grow: 1;
