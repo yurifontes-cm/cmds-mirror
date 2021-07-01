@@ -27,14 +27,12 @@ const AlertDialog = ({title, description, id = 'alert', primaryButtonSlot, secon
                 <p>{description}</p>
             </Spacing>
         }
-            footerSlot={[
-            <Spacing horizontal="large" bottom="large">
+            footerSlot={<Spacing horizontal="large" bottom="large">
                 <div className="cmds-g-layout-grouping">
                     {primaryButtonSlot}
                     {secondaryButtonSlot}
                 </div>
-            </Spacing>,
-        ]}
+            </Spacing>}
     />
     )
 }
