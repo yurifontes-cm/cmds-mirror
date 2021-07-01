@@ -2,8 +2,6 @@ import React, {useState} from 'react';
 import {AlertDialog} from '../src/AlertDialog';
 import {Button} from '@cmds/button';
 
-// one button
-// two buttons
 const controls = [
     {
         name: 'Attributes',
