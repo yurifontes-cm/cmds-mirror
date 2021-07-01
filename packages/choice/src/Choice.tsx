@@ -1,8 +1,9 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {CheckIcon} from '@cmds/icon';
+import {CheckIcon as CMDSCheckIcon} from '@cmds/icon';
 import './Choice.scss';
+import {CheckIcon, CheckboxIcon, CheckboxSelectedIcon, RadioIcon, RadioSelectedIcon} from './Icons';
 
 interface ChoiceProps {
     ariaLabel?: string;
@@ -145,7 +146,31 @@ class Choice extends PureComponent<ChoiceProps, {}> {
 
         const hasPanelAppearance = ['panel', 'compact-panel', 'base-panel'].includes(appearance);
 
-        const showStyledCheckbox = isCheckboxVisible && type === 'checkbox' && appearance === 'compact-panel';
+        const showStyledCheckbox = version === 'current' && isCheckboxVisible && type === 'checkbox' && appearance === 'compact-panel';
+
+        const showPanelIcon = (choiceVersion: string | undefined, panelAppearance: string, panelType: string, panelChecked: boolean | undefined) => {
+            const currentVersionIcon = <CMDSCheckIcon size="16" />;
+
+            const showRadioIcon = checked ? <RadioSelectedIcon /> : <RadioIcon />;
+            const showCheckboxIcon = checked ? <CheckboxSelectedIcon /> : <CheckboxIcon />;
+
+            const showCompactPanelIcon = (type === 'radio') ? showRadioIcon : showCheckboxIcon;
+
+            const nextVersionIcon = (appearance === 'compact-panel') ? showCompactPanelIcon : <CheckIcon />;
+
+            return (
+                <span className="cmds-choice-icon">
+                    {choiceVersion === 'next' ? nextVersionIcon : currentVersionIcon}
+                </span>
+            );
+        }
+
+        // Display a warning message if isCheckboxVisible is used
+        if (isCheckboxVisible) {
+            console.warn(
+                'CMDS warning: The property `isCheckboxVisible` is flagged for deprecation and will be removed soon. Please upgrade the @cmds/choice package, which will no longer need this boolean.'
+            );
+        }
 
         return (
             <div
@@ -211,10 +236,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             }
                             </React.Fragment> }
                         </label>
-                        {appearance !== 'base-panel'
-                        ? <span className="cmds-choice-icon">
-                            <CheckIcon size="16" />
-                        </span> : null}
+                        {appearance !== 'base-panel' && showPanelIcon(version, appearance, type, checked)}
                     </React.Fragment>
                 ) : (
                     <div className="cmds-choice__inner">
