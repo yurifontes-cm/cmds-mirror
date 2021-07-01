@@ -11,6 +11,10 @@ const controls = [
         type: 'union',
         values: [
             {
+                name: 'Two',
+                id: 'two-panels',
+            },
+            {
                 name: 'Three',
                 id: 'three-panels',
                 default: true,
@@ -51,7 +55,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
-        panels: 'Three',
+        panels: 'three-panels',
         hasTooltip: false,
         hasDisabled: false,
     },
@@ -75,6 +79,7 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
     const {panels} = exampleState;
 
     const panelsToNumber = {
+        'two-panels': 2,
         'three-panels': 3,
         'four-panels': 4,
         'five-panels': 5,
@@ -149,7 +154,7 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
             {isDialogActive ? <CreateDialog
                 panels={panelItems} onClose={() => {
                 setDialogActive(false);
-            }} /> : <React.Fragment />}
+            }} /> : null}
         </div>
     )
 }
