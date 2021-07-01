@@ -12,9 +12,13 @@ $cmds-create-dialog-illustration-size-large: 192;
 
 $cmds-create-dialog-panel-min-size: 200;
 
+$cmds-create-dialog-width-two-panels: 624;
+$cmds-create-dialog-width-three-panels: 912;
+$cmds-create-dialog-width-four-panels: 1200;
+
 
 .cmds-create-dialog .cmds-dialog {
-    background: white;
+    background: $cmds-g-color-white;
 }
 
 .cmds-create-dialog .cmds-dialog__position {
@@ -42,17 +46,19 @@ $cmds-create-dialog-panel-min-size: 200;
     width: 100%;
 }
 
+
+/** Necessary to overwrite the inline style CMDS puts on the inner wrapper. We shouldn't need this once we do base dialog */
 .cmds-create-dialog.cmds-create-dialog--panels-2 .cmds-dialog__inner-wrapper {
-    width: min(100%, 624px) !important;
+    width: min(100%, rem($cmds-create-dialog-width-two-panels)) !important;
 }
 
 .cmds-create-dialog.cmds-create-dialog--panels-3 .cmds-dialog__inner-wrapper,
 .cmds-create-dialog.cmds-create-dialog--panels-5 .cmds-dialog__inner-wrapper {
-    width: min(100%, 912px) !important;
+    width: min(100%, rem($cmds-create-dialog-width-three-panels)) !important;
 }
 
 .cmds-create-dialog.cmds-create-dialog--panels-4 .cmds-dialog__inner-wrapper {
-    width: min(100%, 1200px) !important;
+    width: min(100%, rem($cmds-create-dialog-width-four-panels)) !important;
 }
 
 .cmds-create-dialog__content {
@@ -143,24 +149,12 @@ $cmds-create-dialog-panel-min-size: 200;
     }
 }
 
-.cmds-create-dialog__panel .c-illustration--base {
-    height: rem($cmds-create-dialog-illustration-size-small);
-    width: rem($cmds-create-dialog-illustration-size-small);
-}
-
 .cmds-create-dialog__panel-infotip {
     display: none;
     left: 50%;
     position: absolute;
     top: rem(-20);
     transform: translateX(-50%);
-}
-
-@media (min-width: $cmds-create-dialog-large-screen-breakpoint) {
-    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel .c-illustration--base {
-        height: rem($cmds-create-dialog-illustration-size-large);
-        width: rem($cmds-create-dialog-illustration-size-large);
-    }
 }
 
 .cmds-create-dialog__panel-title {
@@ -197,5 +191,21 @@ $cmds-create-dialog-panel-min-size: 200;
 @media (min-width: $cmds-create-dialog-small-screen-breakpoint) {
     .cmds-create-dialog__panel-icon {
         display: block;
+    }
+}
+
+/**
+ * Defensively targeting SVG so we're not too coupled to the Illustrations in the monolith.
+ */
+
+.cmds-create-dialog .cmds-create-dialog__panel svg {
+    height: rem($cmds-create-dialog-illustration-size-small) !important;
+    width: rem($cmds-create-dialog-illustration-size-small) !important;
+}
+
+@media (min-width: $cmds-create-dialog-large-screen-breakpoint) {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel svg {
+        height: rem($cmds-create-dialog-illustration-size-large) !important;
+        width: rem($cmds-create-dialog-illustration-size-large) !important;
     }
 }
