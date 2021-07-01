@@ -1,22 +1,18 @@
 import React, {useState} from 'react';
 import {AlertDialog} from '../src/AlertDialog';
-import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
-import {Choice} from '@cmds/choice';
-import {Steps} from '@cmds/steps';
-import {Typeahead} from '@cmds/typeahead';
-import {Tabs, Tab} from '@cmds/tabs';
 
+// one button
+// two buttons
 const controls = [
     {
-        name: 'Appearance',
-        id: 'appearance',
-        type: 'union',
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
         values: [
             {
-                name: 'Dialog (default)',
-                id: 'dialog',
-                default: true,
+                name: 'Secondary button',
+                id: 'hasSecondary',
             },
         ],
     },
@@ -25,10 +21,13 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        hasSecondary: true,
     },
 }
 
 const AlertInteractiveExample = ({controlState: exampleState}) => {
+
+    const {hasSecondary} = exampleState;
 
     const [isDialogActive, setDialogActive] = useState(false);
 
@@ -38,15 +37,16 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-        <AlertDialog
-            title="Cancel ‘My campaign 202058’?"
-            descriptionSlot={<p>Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone.</p>}
-            primaryButtonSlot={<Button
-                id="yes-cancel" onClick={() => {
-                setDialogActive(false);
-            }}>Yes, cancel</Button>}
-            secondaryButtonSlot={<Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button>}
-         />)}
+                <AlertDialog
+                    title="Cancel ‘My campaign 202058’?"
+                    description={<p>Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone.</p>}
+                    primaryButtonSlot={
+                        <Button
+                            id="yes-cancel" onClick={() => {
+                                setDialogActive(false);
+                            }}>Yes, cancel</Button>}
+                    secondaryButtonSlot={hasSecondary ? <Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button> : undefined}
+                />)}
 
         </div>
     )
