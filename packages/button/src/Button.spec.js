@@ -265,3 +265,20 @@ describe('Button component', () => {
         expect(document.activeElement).toEqual(document.querySelector('.qa-button-yep'));
     });
 });
+
+describe('Button icon slot', () => {
+    it('should render icons', () => {
+        const {container} = render(
+            <Button
+                href="#"
+                id="button"
+                iconSlotLeft={<AddIcon />}
+            >
+                Button link
+            </Button>
+        );
+
+        expect(container.querySelector('.cmds-button--has-icon')).toBeTruthy();
+        expect(container.querySelector('.cmds-button__icon-slot')).toBeTruthy();
+    });
+});

@@ -496,10 +496,10 @@ const Example = () => {
         exampleState.type === 'checkbox'
             ? `
     const [checkedItems, setCheckedItems] = useState([]);
-    
+
     const onToggleCheckbox = (id: string) => {
 
-        const newCheckedItems = checkedItems.includes(id) ? 
+        const newCheckedItems = checkedItems.includes(id) ?
             checkedItems.concat(id) : checkedItems.filter((checkedItem) => checkedItem !== id);
 
         setCheckedItems(newCheckedItems);
@@ -518,7 +518,7 @@ const Example = () => {
                     name="choice-examples"
                     id="example-choice1"
                     onChange={(event) => {
-                        ${exampleState.type === 'checkbox' ? `onToggleCheckbox('1');` : `setCheckedRadio('1');`}  
+                        ${exampleState.type === 'checkbox' ? `onToggleCheckbox('1');` : `setCheckedRadio('1');`}
                     }}
                     label=${
                         exampleState.appearance === 'base-panel'
@@ -552,7 +552,7 @@ const Example = () => {
                     name="choice-examples"
                     id="example-choice2"
                     onChange={(event) => {
-                        ${exampleState.type === 'checkbox' ? `onToggleCheckbox('2');` : `setCheckedRadio('2');`}  
+                        ${exampleState.type === 'checkbox' ? `onToggleCheckbox('2');` : `setCheckedRadio('2');`}
                     }}
                     label=${
                         exampleState.appearance === 'base-panel'
@@ -586,7 +586,7 @@ const Example = () => {
                     name="choice-examples"
                     id="example-choice3"
                     onChange={(event) => {
-                        ${exampleState.type === 'checkbox' ? `onToggleCheckbox('3');` : `setCheckedRadio('3');`}  
+                        ${exampleState.type === 'checkbox' ? `onToggleCheckbox('3');` : `setCheckedRadio('3');`}
                     }}
                     label=${
                         exampleState.appearance === 'base-panel'

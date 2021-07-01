@@ -7,6 +7,21 @@ import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
+        name: 'Version',
+        id: 'version',
+        type: 'union',
+        values: [
+            {
+                name: 'Current',
+                id: 'current',
+            },
+            {
+                name: 'Next',
+                id: 'next',
+            },
+        ],
+    },
+    {
         name: 'Type',
         id: 'type',
         type: 'union',
@@ -15,7 +30,7 @@ const controls = [
                 name: 'Radio',
                 id: 'radio',
                 disableRule: (exampleState: any) => {
-                    return exampleState.appearance === 'list' || exampleState.isCheckboxVisible === true;
+                    return exampleState.appearance === 'list';
                 },
             },
             {
@@ -32,15 +47,12 @@ const controls = [
             {
                 name: 'None',
                 id: 'none',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isCheckboxVisible === true;
-                },
             },
             {
                 name: 'List',
                 id: 'list',
                 disableRule: (exampleState: any) => {
-                    return exampleState.type === 'radio' || exampleState.isCheckboxVisible === true;
+                    return exampleState.type === 'radio';
                 },
                 enableRule: (event: any, exampleState: any) => {
                     return {type: 'checkbox'};
@@ -49,9 +61,6 @@ const controls = [
             {
                 name: 'Panel',
                 id: 'panel',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isCheckboxVisible === true;
-                },
             },
             {
                 name: 'Compact panel',
@@ -60,9 +69,6 @@ const controls = [
             {
                 name: 'Base panel',
                 id: 'base-panel',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isCheckboxVisible === true;
-                },
             },
         ],
     },
@@ -72,13 +78,6 @@ const controls = [
         id: 'attributes',
         type: 'options',
         values: [
-            {
-                name: 'Checkbox visible',
-                id: 'isCheckboxVisible',
-                disableRule: (exampleState: any) => {
-                    return exampleState.type === 'radio' || exampleState.appearance !== 'compact-panel';
-                },
-            },
             {
                 name: 'Horizontal',
                 id: 'isHorizontal',
@@ -92,8 +91,8 @@ const controlSetup = {
     defaultState: {
         appearance: 'none',
         type: 'checkbox',
-        isCheckboxVisible: false,
         isHorizontal: false,
+        version: 'current',
     }
 }
 
@@ -133,161 +132,267 @@ const InteractiveExample = ({controlState: exampleState}) => {
         ? horizontalParentStyles
         : {display: 'grid', gridGap: '8px', width: '350px'};
 
+    const showListAppearanceExample = () => (
+        <React.Fragment>
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
+                checked={isChecked('1')}
+                onChange={() => {
+                    toggleChecked('1');
+                }}
+                name="edibles"
+                label="Apples"
+                id="example-choice-1"
+            />
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
+                checked={isChecked('2')}
+                onChange={() => {
+                    toggleChecked('2');
+                }}
+                name="edibles"
+                label="Pears"
+                id="example-choice-2"
+            />
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
+                checked={isChecked('3')}
+                onChange={() => {
+                    toggleChecked('3');
+                }}
+                name="edibles"
+                label="Bananas"
+                id="example-choice-3"
+            />
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
+                checked={isChecked('4')}
+                onChange={() => {
+                    toggleChecked('4');
+                }}
+                name="edibles"
+                label="Oranges"
+                id="example-choice-4"
+                disabled={true}
+            />
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
+                name="edibles"
+                label="Avocados"
+                id="example-choice-5"
+                disabled={true}
+                checked={true}
+            />
+        </React.Fragment>
+    );
+
+    const showNonListAppearanceExamples = () => {
+        return exampleState.appearance === 'base-panel' ? (
+            <React.Fragment>
+                <div>
+                    <Choice
+                        {...{
+                            type: exampleState.type,
+                            version: exampleState.version,
+                        }}
+                        appearance="base-panel"
+                        checked={isChecked('1')}
+                        onChange={() => {
+                            toggleChecked('1');
+                        }}
+                        name="campaign-creation"
+                        label={
+                            <div
+                                style={{
+                                    alignItems: 'center',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                }}>
+                                <Spacing between="small">
+                                    <CopyIcon size="base" />
+                                    <h2 className="cmds-typography-subtitle">
+                                        Reuse a past email
+                                    </h2>
+                                    <p className="cmds-font-size--small">
+                                        Perfect for saving time if this email is similar to a
+                                        previous one.
+                                    </p>
+                                </Spacing>
+                            </div>
+                        }
+                        id="example-choice-1"
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            type: exampleState.type,
+                            version: exampleState.version,
+                        }}
+                        checked={isChecked('2')}
+                        appearance="base-panel"
+                        onChange={() => {
+                            toggleChecked('2');
+                        }}
+                        name="campaign-creation"
+                        label={
+                            <div
+                                style={{
+                                    alignItems: 'center',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                }}>
+                                <Spacing between="small">
+                                    <CopyIcon size="base" />
+                                    <h2 className="cmds-typography-subtitle">Use a template</h2>
+                                    <p className="cmds-font-size--small">
+                                        Browse your saved templates or get started with one of
+                                        our themes.
+                                    </p>
+                                </Spacing>
+                            </div>
+                        }
+                        id="example-choice-2"
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            type: exampleState.type,
+                            version: exampleState.version,
+                        }}
+                        checked={isChecked('3')}
+                        appearance="base-panel"
+                        onChange={() => {
+                            toggleChecked('3');
+                        }}
+                        name="campaign-creation"
+                        label={
+                            <div
+                                style={{
+                                    alignItems: 'center',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                }}>
+                                <Spacing between="small">
+                                    <CopyIcon size="base" />
+                                    <h2 className="cmds-typography-subtitle">
+                                        Plain text email
+                                    </h2>
+                                    <p className="cmds-font-size--small">
+                                        Keep things simple and personal with a text-only email.
+                                    </p>
+                                </Spacing>
+                            </div>
+                        }
+                        id="example-choice-3"
+                    />
+                </div>
+            </React.Fragment>
+        ) : (
+            <React.Fragment>
+                <div>
+                    <Choice
+                        {...{
+                            appearance: exampleState.appearance,
+                            type: exampleState.type,
+                            version: exampleState.version,
+                        }}
+                        checked={isChecked('1')}
+                        onChange={() => {
+                            toggleChecked('1');
+                        }}
+                        name="edibles"
+                        label="Apples"
+                        heading={exampleState.appearance !== 'compact-panel' ? `Apples are a delicious sources of vitamins yes dudey dooooo wonderful` : ''}
+                        id="example-choice-1"
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            appearance: exampleState.appearance,
+                            type: exampleState.type,
+                            version: exampleState.version,
+                        }}
+                        checked={isChecked('2')}
+                        onChange={() => {
+                            toggleChecked('2');
+                        }}
+                        name="edibles"
+                        label="Pears are a delicious sources of vitamins"
+                        heading={exampleState.appearance !== 'compact-panel' ? `Apples are a delicious sources of yay vitamins yes dudey dooooo wonderful` : ''}
+                        id="example-choice-2"
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            appearance: exampleState.appearance,
+                            type: exampleState.type,
+                            version: exampleState.version,
+                        }}
+                        checked={isChecked('3')}
+                        onChange={() => {
+                            toggleChecked('3');
+                        }}
+                        name="edibles"
+                        label="Bananas"
+                        id="example-choice-3"
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            appearance: exampleState.appearance,
+                            type: exampleState.type,
+                            version: exampleState.version,
+                        }}
+                        checked={isChecked('4')}
+                        onChange={() => {
+                            toggleChecked('4');
+                        }}
+                        name="edibles"
+                        heading="Avocados"
+                        label="Are green and stuff"
+                        id="example-choice-4"
+                        disabled={true}
+                    />
+                </div>
+                <div>
+                    <Choice
+                        {...{
+                            appearance: exampleState.appearance,
+                            type: exampleState.type,
+                            version: exampleState.version,
+                        }}
+                        name="edibles"
+                        heading="Avocados"
+                        label="Are totally green and stuff"
+                        id="example-choice-5"
+                        disabled={true}
+                        defaultChecked={true}
+                        checked={exampleState.type === 'checkbox' ? true : undefined}
+                    />
+                </div>
+            </React.Fragment>
+        );
+    }
 
     return (
         <div style={parentStyles}>
-                                {exampleState.appearance === 'base-panel' ? (
-                                    <React.Fragment>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    type: exampleState.type,
-                                                }}
-                                                appearance="base-panel"
-                                                checked={isChecked('1')}
-                                                onChange={() => {
-                                                    toggleChecked('1');
-                                                }}
-                                                name="campaign-creation"
-                                                label={
-                                                    <div
-                                                        style={{
-                                                            alignItems: 'center',
-                                                            display: 'flex',
-                                                            flexDirection: 'column',
-                                                        }}>
-                                                        <Spacing between="small">
-                                                            <CopyIcon size="base" />
-                                                            <h2 className="cmds-typography-subtitle">
-                                                                Reuse a past email
-                                                            </h2>
-                                                            <p className="cmds-font-size--small">
-                                                                Perfect for saving time if this email is similar to a
-                                                                previous one.
-                                                            </p>
-                                                        </Spacing>
-                                                    </div>
-                                                }
-                                                id="example-choice-1"
-                                            />
-                                        </div>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    type: exampleState.type,
-                                                }}
-                                                checked={isChecked('2')}
-                                                appearance="base-panel"
-                                                onChange={() => {
-                                                    toggleChecked('2');
-                                                }}
-                                                name="campaign-creation"
-                                                label={
-                                                    <div
-                                                        style={{
-                                                            alignItems: 'center',
-                                                            display: 'flex',
-                                                            flexDirection: 'column',
-                                                        }}>
-                                                        <Spacing between="small">
-                                                            <CopyIcon size="base" />
-                                                            <h2 className="cmds-typography-subtitle">Use a template</h2>
-                                                            <p className="cmds-font-size--small">
-                                                                Browse your saved templates or get started with one of
-                                                                our themes.
-                                                            </p>
-                                                        </Spacing>
-                                                    </div>
-                                                }
-                                                id="example-choice-2"
-                                            />
-                                        </div>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    type: exampleState.type,
-                                                }}
-                                                checked={isChecked('3')}
-                                                appearance="base-panel"
-                                                onChange={() => {
-                                                    toggleChecked('3');
-                                                }}
-                                                name="campaign-creation"
-                                                label={
-                                                    <div
-                                                        style={{
-                                                            alignItems: 'center',
-                                                            display: 'flex',
-                                                            flexDirection: 'column',
-                                                        }}>
-                                                        <Spacing between="small">
-                                                            <CopyIcon size="base" />
-                                                            <h2 className="cmds-typography-subtitle">
-                                                                Plain text email
-                                                            </h2>
-                                                            <p className="cmds-font-size--small">
-                                                                Keep things simple and personal with a text-only email.
-                                                            </p>
-                                                        </Spacing>
-                                                    </div>
-                                                }
-                                                id="example-choice-3"
-                                            />
-                                        </div>
-                                    </React.Fragment>
-                                ) : (
-                                    <React.Fragment>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    appearance: exampleState.appearance,
-                                                    type: exampleState.type,
-                                                    isCheckboxVisible: exampleState.isCheckboxVisible,
-                                                }}
-                                                checked={isChecked('1')}
-                                                onChange={() => {
-                                                    toggleChecked('1');
-                                                }}
-                                                name="edibles"
-                                                label="Apples"
-                                                id="example-choice-1"
-                                            />
-                                        </div>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    appearance: exampleState.appearance,
-                                                    type: exampleState.type,
-                                                    isCheckboxVisible: exampleState.isCheckboxVisible,
-                                                }}
-                                                checked={isChecked('2')}
-                                                onChange={() => {
-                                                    toggleChecked('2');
-                                                }}
-                                                name="edibles"
-                                                label="Pears"
-                                                id="example-choice-2"
-                                            />
-                                        </div>
-                                        <div>
-                                            <Choice
-                                                {...{
-                                                    appearance: exampleState.appearance,
-                                                    type: exampleState.type,
-                                                    isCheckboxVisible: exampleState.isCheckboxVisible,
-                                                }}
-                                                checked={isChecked('3')}
-                                                onChange={() => {
-                                                    toggleChecked('3');
-                                                }}
-                                                name="edibles"
-                                                label="Bananas"
-                                                id="example-choice-3"
-                                            />
-                                        </div>
-                                    </React.Fragment>
-                                )}
-                            </div>
+            {exampleState.appearance === 'list' ? showListAppearanceExample() : showNonListAppearanceExamples()}
+        </div>
     );
 }
 

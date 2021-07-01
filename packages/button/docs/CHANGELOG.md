@@ -1,3 +1,6 @@
+#### 15.2.0 (30 Jun 2021)
+* Add: `iconSlotLeft` and `iconSlotRight` to add icons alongside the button text.
+
 #### 15.1.0 (27 Jun 2021)
 * Add: New button primary, secondary and link focus styles under the `next` version flag.
 
