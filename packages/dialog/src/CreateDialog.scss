@@ -102,7 +102,7 @@ $cmds-create-dialog-panel-min-size: 200;
     opacity: $cmds-g-opacity-disabled;
 }
 
-.cmds-create-dialog__panel:hover {
+.cmds-create-dialog__panel:not(.is-disabled):hover {
     box-shadow: 0 0 0 2px $cmds-g-color-border-primary-light;
 }
 
@@ -115,7 +115,7 @@ $cmds-create-dialog-panel-min-size: 200;
     box-shadow: 0 0 0 2px $cmds-g-color-blue-300;
     outline: 0;
 }
-.cmds-create-dialog__panel:focus-within:hover {
+.cmds-create-dialog__panel:not(.is-disabled):focus-within:hover {
     box-shadow: 0 0 0 2px $cmds-g-color-blue-300;
 }
 
