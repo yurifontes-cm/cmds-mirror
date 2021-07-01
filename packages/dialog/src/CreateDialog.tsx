@@ -34,23 +34,23 @@ const CreateDialog = ({panels, onClose, title = 'What do you want to create?'}: 
                     ariaLabel={title}
                     id="create-dialog"
                     onClose={onClose}
+                    isDismissibleOutside={true}
                     headingSlot={
-                        <div style={{paddingBottom: '1.5rem'}}>
                             <h1 className="cmds-typography-subtitle">{title}</h1>
-                        </div>
                     }
                     contentSlot={
                         <div
-                            className="cmds-create-dialog__content"
-                            style={{
-                                borderTop: '1px solid #e9ebef',
-                            }}>
+                            className="cmds-create-dialog__content">
                             <Spacing inside="medium" bottom="large">
-                                <legend className="cmds-g-visuallyhidden">What do you want to create?</legend>
+                                <legend className="cmds-g-visuallyhidden">{title}</legend>
                                 <div className="cmds-create-dialog__content-inner">
                                     {panels.map((panel) => {
                                         return (
-                                            <div key={panel.id} className="cmds-create-dialog__panel">
+                                            <div
+                                                key={panel.id} className={classNames({
+                                                'cmds-create-dialog__panel': true,
+                                                'is-disabled': panel.disabled,
+                                            })}>
                                                 <button disabled={panel.disabled} id={panel.id} className="cmds-create-dialog__panel-button" type="button" onClick={panel.onClick}>
                                                     <div className="cmds-create-dialog__panel-icon">{panel.icon}</div>
                                                     <div className="cmds-create-dialog__panel-content">

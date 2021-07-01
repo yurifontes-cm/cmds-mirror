@@ -1,9 +1,17 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-$small-screen-dialog-breakpoint: 370px;
-$medium-screen-dialog-breakpoint: 550px;
-$large-screen-dialog-breakpoint: 1010px;
+// breakpoints
+$cmds-create-dialog-small-screen-breakpoint: 370px;
+$cmds-create-dialog-medium-screen-breakpoint: 550px;
+$cmds-create-dialog-large-screen-breakpoint: 1010px;
+
+// this is overriding the c-illustration base
+$cmds-create-dialog-illustration-size-small: 96;
+$cmds-create-dialog-illustration-size-large: 192;
+
+$cmds-create-dialog-panel-min-size: 200;
+
 
 .cmds-create-dialog .cmds-dialog {
     background: white;
@@ -15,14 +23,14 @@ $large-screen-dialog-breakpoint: 1010px;
     padding: 0;
 }
 
-@media (min-width: $medium-screen-dialog-breakpoint) {
+@media (min-width: $cmds-create-dialog-medium-screen-breakpoint) {
     .cmds-create-dialog .cmds-dialog {
-        background: rgba(42, 41, 65, 0.25);
+        background: $cmds-dialog-overlay-background-color;
     }
     .cmds-create-dialog .cmds-dialog__position {
         align-items: center;
         overflow: initial;
-        padding: 3rem;
+        padding: rem($cmds-g-space-large);
     }
 }
 
@@ -53,20 +61,24 @@ $large-screen-dialog-breakpoint: 1010px;
 
 .cmds-create-dialog__content-inner {
     display: grid;
-    grid-gap: 1rem;
+    grid-gap: rem($cmds-g-space-small);
 }
 
-@media (min-width: $large-screen-dialog-breakpoint) {
+.cmds-create-dialog .cmds-dialog__header {
+    padding-bottom: rem($cmds-g-space-regular);
+}
+
+
+@media (min-width: $cmds-create-dialog-large-screen-breakpoint) {
     .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__content-inner {
         align-items: stretch;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(rem($cmds-create-dialog-panel-min-size), 1fr));
     }
 
     .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-dialog__position {
         height: 100vh;
     }
 }
-
 
 .cmds-create-dialog__panel {
     border-radius: rem($cmds-g-border-radius-small);
@@ -78,12 +90,16 @@ $large-screen-dialog-breakpoint: 1010px;
     --cmds-create-dialog-card-size: rem(96);
     align-items: center;
     display: grid;
-    grid-gap: 0.5rem;
+    grid-gap: rem($cmds-g-space-tiny);
     grid-template-columns: 1fr;
     justify-content: flex-start;
     padding: rem($cmds-g-space-base);
     text-align: center;
     width: 100%;
+}
+
+.cmds-create-dialog__panel.is-disabled {
+    opacity: cmds-g-opacity-disabled;
 }
 
 .cmds-create-dialog__panel:hover {
@@ -96,24 +112,24 @@ $large-screen-dialog-breakpoint: 1010px;
 
 .cmds-create-dialog__panel:focus-within {
     border-radius: rem($cmds-g-border-radius-small);
-    box-shadow: 0 0 0 2px #a2c6fa;
+    box-shadow: 0 0 0 2px $cmds-g-color-blue-300;
     outline: 0;
 }
 .cmds-create-dialog__panel:focus-within:hover {
-    box-shadow: 0 0 0 2px #a2c6fa;
+    box-shadow: 0 0 0 2px $cmds-g-color-blue-300;
 }
 
 .cmds-create-dialog__panel:hover .cmds-create-dialog__panel-infotip {
     display: block;
 }
 
-@media (min-width: $small-screen-dialog-breakpoint) {
+@media (min-width: $cmds-create-dialog-small-screen-breakpoint) {
     .cmds-create-dialog__panel-button {
         grid-template-columns: min-content 1fr;
     }
 }
 
-@media (min-width: $large-screen-dialog-breakpoint) {
+@media (min-width: $cmds-create-dialog-large-screen-breakpoint) {
     .cmds-create-dialog__panel {
         box-shadow: none;
     }
@@ -127,11 +143,9 @@ $large-screen-dialog-breakpoint: 1010px;
     }
 }
 
-// this is overriding the c-illustration base
-
 .cmds-create-dialog__panel .c-illustration--base {
-    height: 6rem;
-    width: 6rem;
+    height: rem($cmds-create-dialog-illustration-size-small);
+    width: rem($cmds-create-dialog-illustration-size-small);
 }
 
 .cmds-create-dialog__panel-infotip {
@@ -142,10 +156,10 @@ $large-screen-dialog-breakpoint: 1010px;
     transform: translateX(-50%);
 }
 
-@media (min-width: $large-screen-dialog-breakpoint) {
+@media (min-width: $cmds-create-dialog-large-screen-breakpoint) {
     .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel .c-illustration--base {
-        height: 12rem;
-        width: 12rem;
+        height: rem($cmds-create-dialog-illustration-size-large);
+        width: rem($cmds-create-dialog-illustration-size-large);
     }
 }
 
@@ -164,7 +178,7 @@ $large-screen-dialog-breakpoint: 1010px;
     text-align: left;
 }
 
-@media (min-width: $large-screen-dialog-breakpoint) {
+@media (min-width: $cmds-create-dialog-large-screen-breakpoint) {
     .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel-content {
         text-align: center;
     }
@@ -180,7 +194,7 @@ $large-screen-dialog-breakpoint: 1010px;
     width: var(--cmds-create-dialog-card-size);
 }
 
-@media (min-width: $small-screen-dialog-breakpoint) {
+@media (min-width: $cmds-create-dialog-small-screen-breakpoint) {
     .cmds-create-dialog__panel-icon {
         display: block;
     }
