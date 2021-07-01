@@ -123,6 +123,7 @@
     height: rem($cmds-toggle-appearance-slider-nib-size);
     left: 0;
     top: rem($cmds-toggle-appearance-slider-nib-inset);
+    transition: transform $cmds-g-transition-fast, box-shadow $cmds-g-transition-instant;
     width: rem($cmds-toggle-appearance-slider-nib-size);
 }
 
@@ -132,4 +133,17 @@
 
 .cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
     transform: translateX(19px);
+}
+
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:hover + .cmds-toggle__label {
+    background-color: $cmds-toggle-appearance-slider-hover-background-color;
+}
+
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked:hover + .cmds-toggle__label {
+    background-color: $cmds-toggle-appearance-slider-checked-hover-background-color;
+}
+
+.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:focus + .cmds-toggle__label::after {
+    box-shadow: $cmds-toggle-appearance-slider-focus-shadow;
+    outline: 0;
 }
