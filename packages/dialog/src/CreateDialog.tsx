@@ -1,9 +1,9 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {Dialog} from '@cmds/dialog';
 import {Spacing} from '@cmds/spacing';
 import classNames from 'classnames';
-import './CreateDialog.scss';
 import {TooltipPopover} from '@cmds/tooltip';
+import './CreateDialog.scss';
 
 export interface CreateDialogPanel {
     id: string;
@@ -11,7 +11,7 @@ export interface CreateDialogPanel {
     description: string;
     icon: React.ReactNode;
     onClick: () => void;
-    disabled?: boolean;
+    isDisabled?: boolean;
     tooltipText?: string;
 }
 
@@ -49,9 +49,13 @@ const CreateDialog = ({panels, onClose, title = 'What do you want to create?'}: 
                                             <div
                                                 key={panel.id} className={classNames({
                                                 'cmds-create-dialog__panel': true,
-                                                'is-disabled': panel.disabled,
+                                                'is-disabled': panel.isDisabled,
                                             })}>
-                                                <button disabled={panel.disabled} id={panel.id} className="cmds-create-dialog__panel-button" type="button" onClick={panel.onClick}>
+                                                <button
+                                                    className={classNames({
+                                                    'cmds-create-dialog__panel-button': true,
+                                                    [`qa-cmds-create-dialog-panel-button-${panel.id}`]: true,
+                                                })} disabled={panel.isDisabled} id={panel.id} type="button" onClick={panel.onClick}>
                                                     <div className="cmds-create-dialog__panel-icon">{panel.icon}</div>
                                                     <div className="cmds-create-dialog__panel-content">
                                                         <h2 className="cmds-create-dialog__panel-title">{panel.title}</h2>
