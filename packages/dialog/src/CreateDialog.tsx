@@ -19,9 +19,10 @@ interface CreateDialogProps {
     panels: CreateDialogPanel[];
     onClose: () => void;
     title?: string;
+    id?: string;
 }
 
-const CreateDialog = ({panels, onClose, title = 'What do you want to create?'}: CreateDialogProps) => {
+const CreateDialog = ({panels, id = 'create', onClose, title = 'What do you want to create?'}: CreateDialogProps) => {
 
     return (
         <div
@@ -32,7 +33,7 @@ const CreateDialog = ({panels, onClose, title = 'What do you want to create?'}: 
 
                 <Dialog
                     ariaLabel={title}
-                    id="create"
+                    id={id}
                     onClose={onClose}
                     isDismissibleOutside={true}
                     headingSlot={
