@@ -1,5 +1,6 @@
 const path = require('path');
 
 module.exports = [
-    { name: 'Dialog', file: path.join(__dirname, '../src/Dialog.tsx') },
+    { id: 'dialog', name: 'Dialog', file: path.join(__dirname, '../src/Dialog.tsx') },
+    { id: 'alert-dialog', name: 'AlertDialog', child: true, file: path.join(__dirname, '../src/AlertDialog.tsx') },
 ];

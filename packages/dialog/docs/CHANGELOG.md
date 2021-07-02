@@ -1,3 +1,6 @@
+#### 3.7.0 (1 Jul 2021)
+* Add: `AlertDialog` to make it easier to implement the alert dialog pattern.
+
 #### 3.6.3 (18 May 2021)
 * Fix: Set font size for buttons to avoid font size inheritance.
 

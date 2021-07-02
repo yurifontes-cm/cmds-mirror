@@ -7,6 +7,7 @@ import {Steps} from '@cmds/steps';
 import {Typeahead} from '@cmds/typeahead';
 import {Tabs, Tab} from '@cmds/tabs';
 import {staticExamples} from './StaticExamples';
+import {alertDialogExamples} from './AlertDialogExamples';
 
 const controls = [
     {
@@ -95,11 +96,11 @@ const controls = [
                             hasDividers: false,
                             isFullScreenHeight: false,
                         }
-                    } else {
+                    }
                         return {
                             isScrollable: false,
                         }
-                    }
+
                 },
             },
             {
@@ -127,7 +128,7 @@ const controlSetup = {
         isFormSubmit: false,
         isContentScrollable: true,
         isScrollable: false,
-    }
+    },
 }
 
 const DialogTypeaheadExample = () => (
@@ -386,6 +387,7 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
+    ...alertDialogExamples,
     ...staticExamples,
 ]
 
