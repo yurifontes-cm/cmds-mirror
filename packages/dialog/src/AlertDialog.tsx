@@ -16,7 +16,7 @@ const AlertDialog = ({title, message, id = 'alert', primaryButtonSlot, secondary
             ariaLabel={title}
             id={id}
             hasCloseButton={false}
-            width="640px"
+            width="652px"
             headingSlot={
             <Spacing horizontal="small" top="small">
                 <h1 className="cmds-typography-subtitle">{title}</h1>
