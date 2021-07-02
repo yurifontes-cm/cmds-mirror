@@ -34,7 +34,6 @@
 
 .cmds-steps.cmds-steps--inactive .cmds-steps__title {
     color: $cmds-steps-title-inactive-color;
-    margin-bottom: rem($cmds-steps-content-spacing-below);
 }
 
 .cmds-steps__step {
@@ -53,14 +52,50 @@
     margin-bottom: rem($cmds-steps-title-spacing-below);
 }
 
-.cmds-steps__content {
-    margin-bottom: rem($cmds-steps-content-spacing-below);
-}
-
-.cmds-steps.cmds-steps--spacing-none .cmds-steps__content {
+.cmds-steps.cmds-steps--inactive.cmds-steps--spacing-none .cmds-steps__title,
+.cmds-steps.cmds-steps--completed.cmds-steps--spacing-none .cmds-steps__content,
+.cmds-steps.cmds-steps--active.cmds-steps--spacing-none .cmds-steps__content {
     margin-bottom: initial;
 }
 
-.cmds-steps.cmds-steps--spacing-none .cmds-steps__title {
-    margin-bottom: initial;
+.cmds-steps.cmds-steps--inactive.cmds-steps--spacing-tiny .cmds-steps__title,
+.cmds-steps.cmds-steps--completed.cmds-steps--spacing-tiny .cmds-steps__content,
+.cmds-steps.cmds-steps--active.cmds-steps--spacing-tiny .cmds-steps__content {
+    margin-bottom: rem($cmds-g-space-tiny);
+}
+
+.cmds-steps.cmds-steps--inactive.cmds-steps--spacing-small .cmds-steps__title,
+.cmds-steps.cmds-steps--completed.cmds-steps--spacing-small .cmds-steps__content,
+.cmds-steps.cmds-steps--active.cmds-steps--spacing-small .cmds-steps__content {
+    margin-bottom: rem($cmds-g-space-small);
+}
+
+.cmds-steps.cmds-steps--inactive.cmds-steps--spacing-base .cmds-steps__title,
+.cmds-steps.cmds-steps--completed.cmds-steps--spacing-base .cmds-steps__content,
+.cmds-steps.cmds-steps--active.cmds-steps--spacing-base .cmds-steps__content {
+    margin-bottom: rem($cmds-g-space-base);
+}
+
+.cmds-steps.cmds-steps--inactive.cmds-steps--spacing-medium .cmds-steps__title,
+.cmds-steps.cmds-steps--completed.cmds-steps--spacing-medium .cmds-steps__content,
+.cmds-steps.cmds-steps--active.cmds-steps--spacing-medium .cmds-steps__content {
+    margin-bottom: rem($cmds-g-space-medium);
+}
+
+.cmds-steps.cmds-steps--inactive.cmds-steps--spacing-large .cmds-steps__title,
+.cmds-steps.cmds-steps--completed.cmds-steps--spacing-large .cmds-steps__content,
+.cmds-steps.cmds-steps--active.cmds-steps--spacing-large .cmds-steps__content {
+    margin-bottom: rem($cmds-g-space-large);
+}
+
+.cmds-steps.cmds-steps--inactive.cmds-steps--spacing-x-large .cmds-steps__title,
+.cmds-steps.cmds-steps--completed.cmds-steps--spacing-x-large .cmds-steps__content,
+.cmds-steps.cmds-steps--active.cmds-steps--spacing-x-large .cmds-steps__content {
+    margin-bottom: rem($cmds-g-space-x-large);
+}
+
+.cmds-steps.cmds-steps--inactive.cmds-steps--spacing-xx-large .cmds-steps__title,
+.cmds-steps.cmds-steps--completed.cmds-steps--spacing-xx-large .cmds-steps__content,
+.cmds-steps.cmds-steps--active.cmds-steps--spacing-xx-large .cmds-steps__content {
+    margin-bottom: rem($cmds-g-space-xx-large);
 }

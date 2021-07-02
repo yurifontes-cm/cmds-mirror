@@ -64,12 +64,6 @@ const variables = [
 		category: categories.color,
 		displayProperty: 'background',
 	},
-	{
-		'id': '$cmds-steps-content-spacing-below',
-		'value': '$cmds-g-space-large',
-		category: categories.spacing,
-		displayProperty: 'padding',
-	},
 ];
 
 module.exports = variables;

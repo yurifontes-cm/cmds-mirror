@@ -115,12 +115,36 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Default',
-                id: 'default',
-            },
-            {
                 name: 'None',
                 id: 'none',
+            },
+            {
+                name: 'Tiny' ,
+                id: 'tiny',
+            },
+            {
+                name: 'Small' ,
+                id: 'small',
+            },
+            {
+                name: 'Base' ,
+                id: 'base',
+            },
+            {
+                name: 'Medium' ,
+                id: 'medium',
+            },
+            {
+                name: 'Large (default)' ,
+                id: 'large',
+            },
+            {
+                name: 'X-Large' ,
+                id: 'x-large',
+            },
+            {
+                name: 'XX-Large' ,
+                id: 'xx-large',
             },
         ],
     }
@@ -130,7 +154,7 @@ const controlSetup = {
     controls,
     defaultState: {
         composition: 'progress',
-        spacing: 'default',
+        spacing: 'large',
     },
 };
 
