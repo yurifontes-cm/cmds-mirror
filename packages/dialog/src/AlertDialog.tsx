@@ -6,25 +6,25 @@ interface AlertDialogProps {
     primaryButtonSlot: React.ReactNode;
     secondaryButtonSlot?: React.ReactNode;
     title: string;
-    description: React.ReactNode;
+    message: React.ReactNode;
     id?: string;
 }
 
-const AlertDialog = ({title, description, id = 'alert', primaryButtonSlot, secondaryButtonSlot}: AlertDialogProps) => {
+const AlertDialog = ({title, message, id = 'alert', primaryButtonSlot, secondaryButtonSlot}: AlertDialogProps) => {
     return (
         <Dialog
             ariaLabel={title}
             id={id}
             hasCloseButton={false}
-            width="666px"
+            width="640px"
             headingSlot={
             <Spacing horizontal="small" top="small">
-                <h1 className="cmds-typography-title-2">{title}</h1>
+                <h1 className="cmds-typography-subtitle">{title}</h1>
             </Spacing>
         }
             contentSlot={
             <Spacing horizontal="large" vertical="medium">
-                <p>{description}</p>
+                <div>{message}</div>
             </Spacing>
         }
             footerSlot={<Spacing horizontal="large" bottom="large">

@@ -37,7 +37,7 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
             {isDialogActive && (
                 <AlertDialog
                     title="Cancel ‘My campaign 202058’?"
-                    description="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
+                    message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
                     primaryButtonSlot={
                         <Button
                             id="yes-cancel" onClick={() => {
