@@ -1,10 +1,9 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button} from '@cmds/button';
-import {Dialog} from '@cmds/dialog';
+import {Dialog, AlertDialog} from '@cmds/dialog';
 import {Spacing} from '@cmds/spacing';
 import {Choice} from '@cmds/choice';
-import {Typeahead} from '@cmds/typeahead';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -30,9 +29,25 @@ const DialogForm = ({children, isForm, onClose}) => {
  */
 const controls = [
     {
+        name: 'Category',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Dialog',
+                id: 'dialog',
+            },
+            {
+                name: 'AlertDialog',
+                id: 'alertdialog',
+            },
+        ],
+    },
+    {
         name: 'Appearance',
         id: 'appearance',
         type: 'union',
+        viewCategories: ['dialog'],
         values: [
             {
                 name: 'Dialog (default)',
@@ -46,6 +61,7 @@ const controls = [
         ],
     },
     {
+        viewCategories: ['dialog'],
         name: 'Dialog contents',
         id: 'contents',
         type: 'options',
@@ -71,6 +87,7 @@ const controls = [
         ],
     },
     {
+        viewCategories: ['dialog'],
         name: 'Dialog footer',
         id: 'footer',
         type: 'union',
@@ -86,6 +103,19 @@ const controls = [
         ],
     },
     {
+        viewCategories: ['alertdialog'],
+        name: 'Options',
+        type: 'options',
+        id: 'alert-options',
+        values: [
+            {
+                name: 'With secondary button',
+                id: 'hasSecondaryButton',
+            },
+        ],
+    },
+    {
+        viewCategories: ['dialog'],
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -133,6 +163,7 @@ const conditionalProperties: ConditionalProperty[] = [];
  */
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
+// eslint-disable-next-line complexity
 const DialogExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'dialog',
@@ -142,6 +173,8 @@ const DialogExamples = () => {
         footer: 'hasActions',
         isFormSubmit: false,
         isContentScrollable: true,
+        viewCategory: 'dialog',
+        hasSecondaryButton: true,
     });
 
     useEffect(() => {
@@ -438,7 +471,7 @@ const DialogExamples = () => {
                 />`;
 
     const showContentScrollableExample = () =>
-        exampleState.hasDividers ? (
+        (exampleState.hasDividers ? (
             <Spacing inside="medium" between="medium">
                 <div>
                     You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
@@ -459,7 +492,69 @@ const DialogExamples = () => {
             <Spacing inside="medium">
                 The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
             </Spacing>
-        );
+        ));
+
+    const dialogExampleCode = `
+import React, {useState} from 'react';
+import {Dialog} from '@cmds/dialog';
+import {Choice} from '@cmds/choice';
+import {Spacing} from '@cmds/spacing';
+import {Button} from '@cmds/button';
+
+const Example = () => {
+
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    return (
+        <React.Fragment>
+            <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
+                Open dialog example
+            </Button>
+            {isDialogActive && (
+                ${exampleState.isFormSubmit ? dialogFormOverrideOutput : dialogOverrideOutput}
+            )}
+        </React.Fragment>
+    );
+}
+
+export {Example};`;
+
+const alertDialogExampleCode = `
+import React, {useState} from 'react';
+import {AlertDialog} from '@cmds/dialog';
+import {Button} from '@cmds/button';
+
+const Example = () => {
+
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    return (
+        <React.Fragment>
+            <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
+                Open dialog example
+            </Button>
+            {isDialogActive && (
+                <AlertDialog
+                    title="Cancel ‘My campaign 202058’?"
+                    message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
+                    primaryButtonSlot={
+                        <Button id="yes-cancel" onClick={() => {setDialogActive(false);}}>Yes, cancel</Button>
+                    }${exampleState.hasSecondaryButton ? `
+                    secondaryButtonSlot={
+                        <Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button>
+                    }` : ''}
+                />
+            )}
+        </React.Fragment>
+    );
+}
+
+export {Example};`;
+
+    const viewCategoryCode = {
+        dialog: dialogExampleCode,
+        alertdialog: alertDialogExampleCode,
+    }
 
     return (
         <div>
@@ -468,13 +563,15 @@ const DialogExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div>
-                                <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
+                                <Button id="open-dialog" onClick={() => setDialogActive(true)}>
                                     Open dialog example
                                 </Button>
                                 {isDialogActive && (
-                                    <DialogForm
-                                        onClose={() => setDialogActive(false)}
-                                        isForm={exampleState.isFormSubmit}>
+                                    <React.Fragment>
+                                        {exampleState.viewCategory === 'dialog'
+                                    ? <DialogForm
+                                            onClose={() => setDialogActive(false)}
+                                            isForm={exampleState.isFormSubmit}>
                                         <Dialog
                                             id="example-dialog"
                                             ariaLabel="CMDS example Dialog"
@@ -527,6 +624,7 @@ const DialogExamples = () => {
                                                         <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                                             <div className="cmds-g-layout-grouping">
                                                                 <Button
+                                                                    id="next-export"
                                                                     onClick={() => {
                                                                         setDialogActive(false);
                                                                     }}>
@@ -535,6 +633,7 @@ const DialogExamples = () => {
                                                                         : 'Export subscribers'}
                                                                 </Button>
                                                                 <Button
+                                                                    id="cancel"
                                                                     appearance="link-secondary"
                                                                     onClick={() => {
                                                                         setDialogActive(false);
@@ -559,6 +658,18 @@ const DialogExamples = () => {
                                             }}
                                         />
                                     </DialogForm>
+                    : null }
+                    {exampleState.viewCategory === 'alertdialog' ? <AlertDialog
+                        title="Cancel ‘My campaign 202058’?"
+                        message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
+                        primaryButtonSlot={
+                        <Button
+                            id="yes-cancel" onClick={() => {
+                                setDialogActive(false);
+                            }}>Yes, cancel</Button>}
+                        secondaryButtonSlot={exampleState.hasSecondaryButton ? <Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button> : undefined}
+                /> : null}
+                                    </React.Fragment>
                                 )}
                             </div>
                         }
@@ -578,30 +689,7 @@ const DialogExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`
-import React, {useState} from 'react';
-import {Dialog} from '@cmds/dialog';
-import {Choice} from '@cmds/choice';
-import {Spacing} from '@cmds/spacing';
-import {Button} from '@cmds/button';
-
-const Example = () => {
-
-    const [isDialogActive, setDialogActive] = useState(false);
-
-    return (
-        <React.Fragment>
-            <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
-                Open dialog example
-            </Button>
-            {isDialogActive && (
-                ${exampleState.isFormSubmit ? dialogFormOverrideOutput : dialogOverrideOutput}
-            )}
-        </React.Fragment>
-    );
-}
-
-export {Example};`}
+                overrideOutput={viewCategoryCode[exampleState.viewCategory]}
             />
         </div>
     );
