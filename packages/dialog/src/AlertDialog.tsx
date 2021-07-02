@@ -12,29 +12,30 @@ interface AlertDialogProps {
 
 const AlertDialog = ({title, message, id = 'alert', primaryButtonSlot, secondaryButtonSlot}: AlertDialogProps) => {
     return (
-        <Dialog
-            ariaLabel={title}
-            id={id}
-            hasCloseButton={false}
-            width="652px"
-            headingSlot={
-            <Spacing horizontal="small" top="small">
-                <h1 className="cmds-typography-subtitle">{title}</h1>
-            </Spacing>
-        }
-            contentSlot={
-            <Spacing horizontal="large" vertical="medium">
-                <div>{message}</div>
-            </Spacing>
-        }
-            footerSlot={<Spacing horizontal="large" bottom="large">
-                <div className="cmds-g-layout-grouping">
-                    {primaryButtonSlot}
-                    {secondaryButtonSlot}
-                </div>
-            </Spacing>}
-    />
-    )
+        <div className="cmds-alert-dialog">
+            <Dialog
+                ariaLabel={title}
+                id={id}
+                hasCloseButton={false}
+                width="652px"
+                headingSlot={
+                <Spacing top="small">
+                    <h1 className="cmds-typography-subtitle">{title}</h1>
+                </Spacing>
+            }
+                contentSlot={
+                <Spacing horizontal="medium" vertical="medium" top="base">
+                    <div>{message}</div>
+                </Spacing>
+            }
+                footerSlot={<Spacing horizontal="medium" bottom="medium">
+                    <div className="cmds-g-layout-grouping">
+                        {primaryButtonSlot}
+                        {secondaryButtonSlot}
+                    </div>
+                </Spacing>}
+        />
+        </div>)
 }
 
 export {AlertDialog};
