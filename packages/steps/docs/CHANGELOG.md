@@ -1,3 +1,6 @@
+#### 1.9.0 (2 Jul 2021)
+* Add: `spacing` property to turn spacing off or supply custom spacing. The default spacing remains the same (value is `large`).
+
 #### 1.8.0 (22 Jun 2021)
 * Add: Add `ForwardRef`.
 * Update: Change to Class to Function component.

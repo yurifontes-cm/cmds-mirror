@@ -23,4 +23,22 @@ describe('Steps', () => {
         expect(container.querySelector('.cmds-steps.cmds-steps--active')).toBeTruthy();
         expect(container.querySelector('.cmds-steps.cmds-steps--active').textContent).toContain('🌶');
     });
+
+    it('does not show children when inactive', () => {
+        const {container} = render(<Steps status="inactive">🌶</Steps>);
+
+        expect(container.querySelector('.cmds-steps__content')).toBeFalsy();
+    });
+
+    it('applies large spacing by default', () => {
+        const {container} = render(<Steps status="active">🌶</Steps>);
+
+        expect(container.querySelector('.cmds-steps.cmds-steps--spacing-large')).toBeTruthy();
+    });
+
+    it('applies correct spacing', () => {
+        const {container} = render(<Steps status="active" spacing="none">🌶</Steps>);
+
+        expect(container.querySelector('.cmds-steps.cmds-steps--spacing-none')).toBeTruthy();
+    });
 });
