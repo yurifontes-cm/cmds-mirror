@@ -38,7 +38,8 @@
   "webpack:entry": "src/index.ts",
   "cmds:imports": "Dialog, AlertDialog",
   "cmds:childcomponents": [
-    "alert-dialog"
+    "alert-dialog",
+    "create-dialog"
   ],
   "publishConfig": {
     "access": "public",
