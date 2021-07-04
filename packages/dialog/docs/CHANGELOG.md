@@ -1,5 +1,8 @@
-#### 3.7.0 (1 Jul 2021)
+#### 3.8.0 (5 Jul 2021)
 * Add: `CreateDialog` export. This is a wrapper for the `Dialog` which will enable developers to more consistently implement creation dialogs.
+
+#### 3.7.0 (1 Jul 2021)
+* Add: `AlertDialog` to make it easier to implement the alert dialog pattern.
 
 #### 3.6.3 (18 May 2021)
 * Fix: Set font size for buttons to avoid font size inheritance.

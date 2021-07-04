@@ -32,9 +32,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const statusSetup = statusConfig[exampleState.composition];
 
+    const {spacing} = exampleState;
+
+    console.log({exampleState});
+
     return (
         <div style={{width: '100%'}}>
             <Steps
+                spacing={spacing}
                 step={1}
                 status={statusSetup.step1}
                 title={
@@ -49,7 +54,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 }>
                 <div>@ripcurl.com.au</div>
             </Steps>
-            <Steps step={2} status={statusSetup.step2} title="DNS settings">
+            <Steps spacing={spacing} step={2} status={statusSetup.step2} title="DNS settings">
                 <Spacing bottom="base">
                     You (or someone else) will need access to your domain's DNS host to complete this.
                 </Spacing>
@@ -75,9 +80,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     </Box>
                 </div>
             </Steps>
-            <Steps step={3} status={statusSetup.step3} title="Confirmation" />
-            <Steps step={4} status={statusSetup.step4} title="The end" />
-            <Steps step={5} status={statusSetup.step5} title="Not ready!">
+            <Steps spacing={spacing} step={3} status={statusSetup.step3} title="Confirmation" />
+            <Steps spacing={spacing} step={4} status={statusSetup.step4} title="The end" />
+            <Steps spacing={spacing} step={5} status={statusSetup.step5} title="Not ready!">
                 this is gonna be, gonna be
             </Steps>
         </div>
@@ -104,12 +109,52 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Spacing',
+        id: 'spacing',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Tiny' ,
+                id: 'tiny',
+            },
+            {
+                name: 'Small' ,
+                id: 'small',
+            },
+            {
+                name: 'Base' ,
+                id: 'base',
+            },
+            {
+                name: 'Medium' ,
+                id: 'medium',
+            },
+            {
+                name: 'Large (default)' ,
+                id: 'large',
+            },
+            {
+                name: 'X-Large' ,
+                id: 'x-large',
+            },
+            {
+                name: 'XX-Large' ,
+                id: 'xx-large',
+            },
+        ],
+    }
 ];
 
 const controlSetup = {
     controls,
     defaultState: {
         composition: 'progress',
+        spacing: 'large',
     },
 };
 

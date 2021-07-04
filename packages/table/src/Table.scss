@@ -23,6 +23,16 @@
     padding-left: 0;
 }
 
+/**
+ * 13/11/2019
+ * Eventually the `tr` can be replaced with `.cmds-tr` when that child component comes into regular use.
+ *
+ * 02/07/2021
+ * I copied the comment above because it seemed to be in the wrong place and this part of the code uses `tr`.
+ * I am not yet sure if this can be changed to `.cmds-tr` but we probably don’t even need to make that
+ * assumption since we probably want to target a `tr` element regardless of class name?
+ */
+
 .cmds-table tr:not(.is-disabled) > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner) {
     color: inherit;
     text-decoration: none;

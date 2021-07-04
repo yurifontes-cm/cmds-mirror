@@ -54,6 +54,7 @@ export interface ExampleControl {
      * Ability to set state extra state in response to a change. Has access to current state and the triggering event.
      */
     enableRule?: (event: React.FormEvent<HTMLInputElement | HTMLSelectElement>, state: any) => void;
+    viewCategories?: string[],
 }
 
 interface ExampleControls {
@@ -132,7 +133,15 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
             }}>
             <h3 style={{fontWeight: 500, paddingBottom: '16px'}}>Configuration</h3>
             <div className="cmds-docs-example-controls__inner">
-                {controls.map((control: any, controlIndex: number) => {
+                {controls.filter((control) => {
+                    if (exampleState.viewCategory === undefined || control.viewCategories === undefined) {
+                        return control;
+                    }
+
+                    const hasViewCategories = control.viewCategories.includes(exampleState.viewCategory);
+
+                    return hasViewCategories;
+                }).map((control: any, controlIndex: number) => {
                     const {
                         type,
                         name,
@@ -218,7 +227,7 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                                 )}
                                 {type === 'select' && (
                                     <React.Fragment>
-                                        
+
                                         <Select
                                             disabled={isControlDisabled}
                                             value={exampleState[id] || ''}
@@ -229,6 +238,7 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                                             {values.map((value: any, vIndex: number) => {
                                                 const {disableRule} = value;
                                                 const isDisabled = disableRule && disableRule(exampleState);
+
                                                 return (
                                                     <option disabled={isDisabled} key={value.id} value={value.id}>
                                                         {value.name}

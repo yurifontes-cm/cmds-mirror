@@ -89,6 +89,84 @@ export const selectableTableData = [
         campaignName: 'Our Days Are Numbered',
         lastEdited: 'Last year',
     },
+    {
+        id: '15',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Something Sweet',
+        lastEdited: '2 years ago',
+    },
+    {
+        id: '16',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Wedding March',
+        lastEdited: '2 years ago',
+    },
+    {
+        id: '17',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Fly Away',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '18',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Threw It Away',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '19',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Why Are You Crying?',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '20',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Will you be my, beginning, my middle, my end',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '21',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Seven wonders',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '22',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Dreams',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '23',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Rhiannon',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '24',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'dynamic_content_af_hella 🐟 summer elaine 😎 and drunk dory 🥴 _weezer_fan_club',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '25',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'they will see us waving from such great heights',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '26',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Details about item #109187711',
+        lastEdited: '3 years ago',
+    },
+    {
+        id: '27',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'thank you for ghosting me 👻',
+        lastEdited: '3 years ago',
+    },
 ];
 
 export const tableActionsData = [

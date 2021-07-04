@@ -1,15 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-/**
- * Table appearance: data-table
- *
- * 13/11/2019
- * Eventually the `tr` can be replaced with `.cmds-tr` when that child component comes into regular use.
- *
- * 1. Minimum height needed so that row height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
- */
-
 .cmds-tr > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner),
 .cmds-tr:not(.is-selected) > .cmds-td a:not(.cmds-overflow-menu__item-inner) {
     color: inherit;
@@ -70,7 +61,8 @@
 
 /**
  * 1. Custom action slot needs to be positioned right because of variable widths
- * This is a rough calculation of the width of the cell and the overflow menu button
+ *    This is a rough calculation of the width of the cell and the overflow menu button
+ * 2. Minimum height needed so that row height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
  */
 
 .cmds-tr .cmds-td__custom-action-slot {
@@ -82,7 +74,7 @@
 }
 
 .cmds-tr .cmds-td__actions-hidden {
-    min-height: rem($cmds-g-space-medium); // [1]
+    min-height: rem($cmds-g-space-medium); // [2]
 }
 
 /**

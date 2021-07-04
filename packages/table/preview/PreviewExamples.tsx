@@ -3,47 +3,22 @@ import {Table, Tr, Th, Td} from '../src';
 import {selectableTableData, tableActionsData} from './selectableTableData';
 import {staticExamples} from './StaticExamples';
 
-    const dataTableData = [
-        {
-            id: '1',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'This Time Tomorrow',
-            lastEdited: 'Just now',
-        },
-        {
-            id: '2',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'Something Sweet',
-            lastEdited: '3 minutes ago',
-        },
-        {
-            id: '3',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'Wedding March',
-            lastEdited: '22 hours ago',
-        },
-        {
-            id: '4',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'Fly Away',
-            lastEdited: '2 days ago',
-        },
-        {
-            id: '5',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'Threw It Away',
-            lastEdited: '11 November 2019',
-        },
-        {
-            id: '6',
-            href: 'https://cmds.campmon.com/',
-            campaignName: 'Why Are You Crying?',
-            lastEdited: '1 November 2019',
-        },
-    ];
-
-
 const controls = [
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Data table (default)',
+                id: 'data-table',
+            },
+            {
+                name: 'None',
+                id: 'none',
+            },
+        ],
+    },
     {
         name: 'Density',
         id: 'density',
@@ -60,10 +35,37 @@ const controls = [
         ],
     },
     {
+        name: 'Table cell spacing',
+        id: 'cellSpacing',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'cellspacing-default',
+            },
+            {
+                name: 'None',
+                id: 'cellspacing-none',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
         values: [
+            {
+                name: 'Sticky header',
+                id: 'isSticky',
+            },
+            {
+                name: 'Sticky offset (content above table)',
+                id: 'hasStickyOffset',
+            },
+            {
+                name: 'Sticky header covers checkboxes',
+                id: 'hasStickyHeaderCover',
+            },
             {
                 name: 'Selectable rows',
                 id: 'isSelectable',
@@ -83,9 +85,14 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        cellSpacing: 'cellspacing-default',
+        isSticky: false,
+        hasStickyOffset: false,
+        hasStickyHeaderCover: true,
         isSelectable: false,
         showMenuOnHover: false,
         hasCustomActions: false,
+        appearance: 'data-table',
         density: 'comfortable',
     }
 }
@@ -107,15 +114,41 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <div style={{paddingTop: '1.5rem'}}>
-            <Table id="table-preview" appearance="data-table" density={exampleState.density}>
+            {exampleState.hasStickyOffset &&
+                <div
+                    style={{
+                        alignItems: 'center',
+                        backgroundColor: 'rgb(240, 240, 240)',
+                        display: 'flex',
+                        height: '60px',
+                        padding: '0 2rem',
+                        position: 'sticky',
+                        top: '0',
+                        verticalAlign: 'middle',
+                        width: '100%',
+                        zIndex: '6',
+                    }}
+                >
+                    <h2><span role="img">🍯</span> Some nice bit of text outside of the table that should actually be visible all the time</h2>
+                </div>
+            }
+            <Table
+                id="table-preview"
+                isSticky={exampleState.isSticky}
+                appearance={exampleState.appearance}
+                density={exampleState.density}
+                cellSpacing={exampleState.cellSpacing === 'cellspacing-default' ? 'default' : 'none'}
+                hasStickyHeaderCover={exampleState.hasStickyHeaderCover}
+            >
                 <thead>
                     <tr>
                         {exampleState.isSelectable && (
-                            <Th width="16px">
+                            <Th width="16px" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
                                 <span className="cmds-g-visuallyhidden">Select</span>
                             </Th>
                         )}
                         <Th
+                            stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                             textAlign="left"
                             cellSpacing={
                                 exampleState.isSelectable
@@ -124,16 +157,19 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             }>
                             Campaign
                         </Th>
-                        <Th width="19%" textAlign="right">
+                        <Th width="19%" textAlign="left" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
+                            Something fun
+                        </Th>
+                        <Th width="19%" textAlign="right" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
                             Last edited
                         </Th>
-                        <Th width="72px">
+                        <Th width="72px" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
                             <span className="cmds-g-visuallyhidden">Other actions</span>
                         </Th>
                     </tr>
                 </thead>
                 <tbody>
-                    {dataTableData.map((item, i) => (
+                    {selectableTableData.map((item, i) => (
                         <Tr
                             isMenuVisible={!exampleState.showMenuOnHover}
                             onSelect={() => onSelectChange(item.id)}
@@ -164,9 +200,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                 padding: '1px 8px',
                                             }}
                                             onClick={() => {
-                                                console.log('you clicked it!');
+                                                console.log('you clicked Copy!');
                                             }}>
-                                            Duplicate
+                                            Copy
                                         </button>
                                     </div>
                                 )
@@ -176,7 +212,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             actions={tableActionsData}
                             href={item.href}
                             label={item.campaignName}>
-                            <Td verticalAlign="middle">{item.campaignName}</Td>
+                            <Td verticalAlign="middle">
+                                <div>{item.campaignName}</div>
+                                <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
+                            </Td>
+                            <Td verticalAlign="middle">
+                                <div>Fun extra cell</div>
+                            </Td>
                             <Td verticalAlign="middle" textAlign="right">
                                 {item.lastEdited}
                             </Td>

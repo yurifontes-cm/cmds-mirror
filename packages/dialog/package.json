@@ -1,6 +1,6 @@
 {
   "name": "@cmds/dialog",
-  "version": "3.6.3",
+  "version": "3.7.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -36,6 +36,10 @@
   "cmds:menuname": "Dialog",
   "cmds:shortdesc": "A secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.",
   "webpack:entry": "src/index.ts",
+  "cmds:imports": "Dialog, AlertDialog",
+  "cmds:childcomponents": [
+    "alert-dialog"
+  ],
   "publishConfig": {
     "access": "public",
     "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
