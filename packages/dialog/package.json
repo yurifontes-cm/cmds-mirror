@@ -36,7 +36,7 @@
   "cmds:menuname": "Dialog",
   "cmds:shortdesc": "A secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.",
   "webpack:entry": "src/index.ts",
-  "cmds:imports": "Dialog, AlertDialog",
+  "cmds:imports": "Dialog, AlertDialog, CreateDialog",
   "cmds:childcomponents": [
     "alert-dialog",
     "create-dialog"
