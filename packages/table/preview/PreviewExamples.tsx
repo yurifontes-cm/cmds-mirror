@@ -78,6 +78,10 @@ const controls = [
                 name: 'Show menu on hover',
                 id: 'showMenuOnHover',
             },
+            {
+                name: 'Favorite',
+                id: 'isFavoriteEnabled',
+            },
         ],
     },
 ];
@@ -92,6 +96,7 @@ const controlSetup = {
         isSelectable: false,
         showMenuOnHover: false,
         hasCustomActions: false,
+        isFavoriteEnabled: false,
         appearance: 'data-table',
         density: 'comfortable',
     }
@@ -99,8 +104,8 @@ const controlSetup = {
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
-
     const [selectedTableRows, updateSelectedTableRows] = useState([] as any);
+    const [favoritedRows, updateFavoritedRows] = useState([] as any);
 
     const onSelectChange = (rowId: string) => {
         const isSelected = (selectedTableRows as any).includes(rowId);
@@ -111,6 +116,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
             updateSelectedTableRows([rowId, ...selectedTableRows]);
         }
     };
+
+    const onFavoriteChange = (rowId: string) => {
+        const isFavorited = (favoritedRows as any).includes(rowId);
+
+        if (isFavorited) {
+            updateFavoritedRows(favoritedRows.filter((id: string) => id !== rowId));
+        } else {
+            updateFavoritedRows([rowId, ...favoritedRows]);
+        }
+    }
 
     return (
         <div style={{paddingTop: '1.5rem'}}>
@@ -177,6 +192,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
                             isSelected={
                                 exampleState.isSelectable && selectedTableRows.includes(item.id)
+                                    ? true
+                                    : false
+                            }
+                            onFavorite={() => onFavoriteChange(item.id)}
+                            isFavoriteEnabled={exampleState.isFavoriteEnabled}
+                            isFavorited={
+                                exampleState.isFavoriteEnabled && favoritedRows.includes(item.id)
                                     ? true
                                     : false
                             }
