@@ -5,7 +5,7 @@ import {act} from 'react-dom/test-utils';
 import {AlertDialog} from './AlertDialog';
 import {Button} from '@cmds/button';
 
-describe('Dialog', () => {
+describe('AlertDialog', () => {
     it('should have a correct qa hook when id is default', () => {
         const {container} = render(
             <div>

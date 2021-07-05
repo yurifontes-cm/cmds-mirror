@@ -1,7 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button} from '@cmds/button';
-import {Dialog, AlertDialog, CreateDialog} from '@cmds/dialog';
+import {Dialog, AlertDialog, CreateDialog, ChoiceDialog} from '@cmds/dialog';
+import {Input} from '@cmds/input';
 import {Spacing} from '@cmds/spacing';
 import {Choice} from '@cmds/choice';
 import {ExampleControls} from '../../../components/ExampleControls';
@@ -46,6 +47,10 @@ const controls = [
             {
                 name: 'CreateDialog',
                 id: 'createdialog',
+            },
+            {
+                name: 'ChoiceDialog',
+                id: 'choicedialog',
             },
         ],
     },
@@ -150,7 +155,7 @@ const controls = [
         ],
     },
     {
-        viewCategories: ['alertdialog'],
+        viewCategories: ['alertdialog', 'choicedialog'],
         name: 'Options',
         type: 'options',
         id: 'alert-options',
@@ -505,7 +510,7 @@ const DialogExamples = () => {
                     isFullScreenHeight={true}`
             : ''
     }
-                    width="666px"
+                    width="652px"
                     onClose={() => setDialogActive(false)} // use a hook
                     headingSlot={<h1 className="cmds-typography-subtitle">${
                         exampleState.isContentScrollable ? 'Delete this list?' : 'Export list'
@@ -724,11 +729,52 @@ const Example = () => {
 
 export {Example};`;
 
+const choiceDialogExampleCode = `
+import React, {useState} from 'react';
+import {ChoiceDialog} from '@cmds/dialog';
+import {Button} from '@cmds/button';
+import {Input} from '@cmds/input';
+
+const Example = () => {
+
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    return (
+        <React.Fragment>
+            <Button id="choice-dialog" onClick={() => setDialogActive(true)}>
+                Open dialog example
+            </Button>
+            {isDialogActive && (
+                <ChoiceDialog
+                    onClose={() => {
+                        setDialogActive(false);
+                    }}
+                    title="Edit campaign name"
+                    primaryButtonSlot={
+                        <Button
+                            id="save" onClick={() => {
+                                setDialogActive(false);
+                            }}>Save</Button>}${exampleState.hasSecondaryButton ? `
+                    secondaryButtonSlot={
+                        <Button appearance="link-secondary" id="cancel" onClick={() => {
+                                setDialogActive(false);
+                            }}>Cancel</Button>
+                    }` : ''}
+                >
+                    <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
+                </ChoiceDialog>
+            )}
+        </React.Fragment>
+    );
+}
+
+export {Example};`;
 
     const viewCategoryCode = {
         dialog: dialogExampleCode,
         alertdialog: alertDialogExampleCode,
         createdialog: createDialogExampleCode,
+        choicedialog: choiceDialogExampleCode,
     }
 
     return (
@@ -834,6 +880,20 @@ export {Example};`;
                                         />
                                     </DialogForm>
                     : null }
+                    {exampleState.viewCategory === 'choicedialog' ? <ChoiceDialog
+                        onClose={() => {
+                        setDialogActive(false);
+                    }}
+                        title="Edit campaign name"
+                        primaryButtonSlot={
+                        <Button
+                            id="save" onClick={() => {
+                                setDialogActive(false);
+                            }}>Save</Button>}
+                        secondaryButtonSlot={exampleState.hasSecondaryButton ? <Button appearance="link-secondary" id="cancel">Cancel</Button> : undefined}
+                >
+                    <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
+                </ChoiceDialog> : null}
                     {exampleState.viewCategory === 'alertdialog' ? <AlertDialog
                         title="Cancel ‘My campaign 202058’?"
                         message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."

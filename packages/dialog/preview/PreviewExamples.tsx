@@ -9,6 +9,7 @@ import {Tabs, Tab} from '@cmds/tabs';
 import {staticExamples} from './StaticExamples';
 import {createDialogExamples} from './CreateDialogExamples';
 import {alertDialogExamples} from './AlertDialogExamples';
+import {choiceDialogExamples} from './ChoiceDialogExamples';
 
 const controls = [
     {
@@ -389,6 +390,7 @@ const examples = [
         controlSetup,
     },
     ...alertDialogExamples,
+    ...choiceDialogExamples,
     ...createDialogExamples,
     ...staticExamples,
 

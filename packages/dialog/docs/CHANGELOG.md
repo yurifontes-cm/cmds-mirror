@@ -1,3 +1,6 @@
+#### 3.9.0 (5 Jul 2021)
+* Add: `ChoiceDialog` to make it easier to implement the choice dialog pattern.
+
 #### 3.8.0 (5 Jul 2021)
 * Add: `CreateDialog` export. This is a wrapper for the `Dialog` which will enable developers to more consistently implement creation dialogs.
 

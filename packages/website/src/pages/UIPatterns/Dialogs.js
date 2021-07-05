@@ -3,6 +3,7 @@ import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
 import {CloseIcon} from '@cmds/icon';
 import {Spacing} from '@cmds/spacing';
+import {Link} from 'react-router-dom';
 
 const Dialogs = () => {
     useEffect(() => {
@@ -62,18 +63,22 @@ const Dialogs = () => {
                             Cancel ‘My campaign 202058’?
                         </p>
                         <div style={{marginBottom: '32px', marginTop: '32px'}}>
-                            <p>Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone.</p>
+                            <p>
+                                Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note
+                                that this process cannot be undone.
+                            </p>
                         </div>
                     </div>
                     <div style={{display: 'flex', justifyContent: 'space-between'}}>
                         <div style={{alignItems: 'center', display: 'flex', flexDirection: 'row'}}>
-                            <div style={{
-                                backgroundColor: 'rgb(232, 232, 232)',
-                                borderRadius: '3px',
-                                lineHeight: '1.5',
-                                marginRight: '24px',
-                                padding: '0.5rem 1rem',
-                            }}>
+                            <div
+                                style={{
+                                    backgroundColor: 'rgb(232, 232, 232)',
+                                    borderRadius: '3px',
+                                    lineHeight: '1.5',
+                                    marginRight: '24px',
+                                    padding: '0.5rem 1rem',
+                                }}>
                                 Yes, cancel
                             </div>
                             <div>No, remain scheduled</div>
@@ -83,7 +88,13 @@ const Dialogs = () => {
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
-                    <p>Examples of alert dialogs:</p>
+                    <p>
+                        Examples of{' '}
+                        <Link to="/components/dialog?appearance=dialog&viewCategory=alertdialog&hasSecondaryButton=true">
+                            alert dialogs
+                        </Link>
+                        :
+                    </p>
                     <Spacing bottom="medium">
                         <ul>
                             <li>a user deletes a campaign</li>
@@ -91,44 +102,9 @@ const Dialogs = () => {
                             <li>a user leaves the campaign creation checklist without saving</li>
                         </ul>
                     </Spacing>
-                    {/* <HeadingWithLink
-                        component={<h2 className="cmds-docs-heading-size-large">Simple dialog</h2>}
-                        id="simple-dialog"
-                    />
-                    <p>Simple dialogs display items that are immediately actionable when selected. They do not have buttons.</p>
-                    <p>Simple dialogs can be dismissed by clicking the overlay.</p> */}
                 </div>
             </div>
-            {/* <Spacing bottom="medium">
-                <div
-                    style={{
-                        alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
-                        display: 'flex',
-                        justifyContent: 'center',
-                        minHeight: '550px',
-                    }}>
-                    <div
-                        style={{
-                            background: '#fff',
-                            height: '420px',
-                            padding: '1rem 1rem 1rem 1.5rem',
-                            position: 'relative',
-                            width: 'min(75%, 620px)',
-                        }}>
-                        <div style={{display: 'flex', justifyContent: 'space-between'}}>
-                            <div>
-                                <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
-                                    Dialog heading
-                                </p>
-                            </div>
-                            <div>
-                                <CloseIcon size="base" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </Spacing> */}
+
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <HeadingWithLink
@@ -189,13 +165,14 @@ const Dialogs = () => {
                     </div>
                     <div style={{padding: '2rem'}}>
                         <div style={{fontSize: '16px'}}>Name your campaign</div>
-                        <div style={{
-                            border: '1px solid #d2d7df',
-                            borderRadius: '3px',
-                            height: '3rem',
-                            marginTop: '0.5rem',
-                            width: '100%'
-                        }}></div>
+                        <div
+                            style={{
+                                border: '1px solid #d2d7df',
+                                borderRadius: '3px',
+                                height: '3rem',
+                                marginTop: '0.5rem',
+                                width: '100%',
+                            }}></div>
                     </div>
                     <div
                         style={{
@@ -205,13 +182,14 @@ const Dialogs = () => {
                             flexDirection: 'row',
                             padding: '1.5rem 2rem',
                         }}>
-                        <div style={{
-                            backgroundColor: 'rgb(232, 232, 232)',
-                            borderRadius: '3px',
-                            lineHeight: '1.5',
-                            marginRight: '24px',
-                            padding: '0.5rem 1rem',
-                        }}>
+                        <div
+                            style={{
+                                backgroundColor: 'rgb(232, 232, 232)',
+                                borderRadius: '3px',
+                                lineHeight: '1.5',
+                                marginRight: '24px',
+                                padding: '0.5rem 1rem',
+                            }}>
                             Save
                         </div>
                         <div>Cancel</div>
@@ -220,7 +198,13 @@ const Dialogs = () => {
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
-                    <p>Examples of choice dialogs:</p>
+                    <p>
+                        Examples of{' '}
+                        <Link to="/components/dialog?appearance=dialog&viewCategory=choicedialog&hasSecondaryButton=true">
+                            choice dialogs
+                        </Link>
+                        :
+                    </p>
                     <ul>
                         <li>a user renames a campaign</li>
                         <li>a user prepares to send a campaign</li>
