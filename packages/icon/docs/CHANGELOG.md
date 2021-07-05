@@ -1,3 +1,6 @@
+#### 11.0.0 (5 Jul 2021)
+* Update: Visual appearance of `InfoIcon`.
+
 #### 10.0.2 (16 Jun 2021)
 * Fix: `StarIcon` passing props to Icon that weren't SVG safe.
 
