@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button} from '@cmds/button';
-import {Dialog, AlertDialog} from '@cmds/dialog';
+import {Dialog, AlertDialog, CreateDialog} from '@cmds/dialog';
 import {Spacing} from '@cmds/spacing';
 import {Choice} from '@cmds/choice';
 import {ExampleControls} from '../../../components/ExampleControls';
@@ -9,6 +9,8 @@ import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {DialogTypeaheadExample} from './DialogTypeaheadExample';
+import {CreateDialogPanel} from '@cmds/dialog/dist/CreateDialog';
+import {NewCampaignIllustration, NewSubscriberListIllustration, NewJourneyIllustration} from './Illustration';
 
 const DialogForm = ({children, isForm, onClose}) => {
     return isForm ? (
@@ -29,7 +31,7 @@ const DialogForm = ({children, isForm, onClose}) => {
  */
 const controls = [
     {
-        name: 'Category',
+        name: 'Component',
         id: 'viewCategory',
         type: 'union',
         values: [
@@ -40,6 +42,51 @@ const controls = [
             {
                 name: 'AlertDialog',
                 id: 'alertdialog',
+            },
+            {
+                name: 'CreateDialog',
+                id: 'createdialog',
+            },
+        ],
+    },
+    {
+        viewCategories: ['createdialog'],
+        name: 'Panels',
+        id: 'panels',
+        type: 'union',
+        values: [
+            {
+                name: 'Two',
+                id: 'two-panels',
+            },
+            {
+                name: 'Three',
+                id: 'three-panels',
+                default: true,
+            },
+            {
+                name: 'Four',
+                id: 'four-panels',
+            },
+            {
+                name: 'Five',
+                id: 'five-panels',
+            },
+        ],
+    },
+    {
+        viewCategories: ['createdialog'],
+        name: 'Attributes',
+        id: 'create-attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Tooltip first item',
+                id: 'hasTooltip',
+            },
+            {
+                name: 'Disabled first item',
+                id: 'hasDisabled',
             },
         ],
     },
@@ -153,6 +200,9 @@ const controls = [
     },
 ];
 
+
+
+
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
  */
@@ -175,6 +225,9 @@ const DialogExamples = () => {
         isContentScrollable: true,
         viewCategory: 'dialog',
         hasSecondaryButton: true,
+        panels: 'three-panels',
+        hasTooltip: false,
+        hasDisabled: false,
     });
 
     useEffect(() => {
@@ -221,6 +274,74 @@ const DialogExamples = () => {
     }, [exampleState]);
 
     const [isDialogActive, setDialogActive] = useState(false);
+
+
+
+
+    const createDialogItems: CreateDialogPanel[] = [
+                {
+                    id: 'create-campaign',
+                    title: 'Campaign',
+                    description: 'Design your email and choose to send immediately or schedule to send later.',
+                    icon: <NewCampaignIllustration customerType={'Direct' as any} />,
+                    onClick: () => {
+                        setDialogActive(false);
+                    },
+                    tooltipText: exampleState.hasTooltip ? 'well, this is exciting' : undefined,
+                    isDisabled: exampleState.hasDisabled ? true : undefined,
+                },
+                {
+                    id: 'create-list',
+                    title: 'List of subscribers',
+                    description: 'Grow your audience by uploading a file or adding new subscribers manually.',
+                    icon: <NewSubscriberListIllustration customerType={'Direct' as any} />,
+                    onClick: () => {
+                        setDialogActive(false);
+                    },
+                },
+                {
+                    id: 'create-automation',
+                    title: 'Automated journey',
+                    description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
+                    icon: <NewJourneyIllustration customerType={'Direct' as any} />,
+                    onClick: () => {
+                        setDialogActive(false);
+                    },
+                },
+                {
+                    id: 'extra-automation',
+                    title: 'Extra journey',
+                    description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
+                    icon: <NewJourneyIllustration customerType={'Direct' as any} />,
+                    onClick: () => {
+                        setDialogActive(false);
+                    },
+                },
+                {
+                    id: 'extra-automation2',
+                    title: 'Extra journey2',
+                    description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
+                    icon: <NewJourneyIllustration customerType={'Direct' as any} />,
+                    onClick: () => {
+                        setDialogActive(false);
+                    },
+                },
+            ];
+
+    const panelsToNumber = {
+        'two-panels': 2,
+        'three-panels': 3,
+        'four-panels': 4,
+        'five-panels': 5,
+    }
+
+    const numberOfPanels = panelsToNumber[exampleState.panels];
+
+    const panelItems = createDialogItems.filter((panel, index) => {
+        return index < numberOfPanels;
+    })
+
+
 
     const dialogFormOverrideOutput = `<form>
                     <Dialog
@@ -551,9 +672,63 @@ const Example = () => {
 
 export {Example};`;
 
+const createDialogExampleCode = `
+import React, {useState} from 'react';
+import {CreateDialog} from '@cmds/dialog';
+// type definition
+import {CreateDialogPanel} from '@cmds/dialog/dist/CreateDialog';
+// import illustrations to be used
+import {NewSubscriberListIllustration, NewCampaignIllustration, NewJourneyIllustration} from './Illustration';
+
+const Example = () => {
+
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    const panelItems = [
+        {
+            id: 'create-campaign',
+            title: 'Campaign',
+            description: 'Design your email and choose to send immediately or schedule to send later.',
+            icon: <NewCampaignIllustration customerType="Direct" />,
+            onClick: () => {
+                setDialogActive(false);
+            },${exampleState.hasTooltip ? `
+            tooltipText: 'well, this is exciting',` : ''}${exampleState.hasDisabled ? `
+            isDisabled: false,` : ''}
+        },
+        {
+            id: 'create-list',
+            title: 'List of subscribers',
+            description: 'Grow your audience by uploading a file or adding new subscribers manually.',
+            icon: <NewSubscriberListIllustration customerType="Direct" />,
+            onClick: () => {
+                setDialogActive(false);
+            },
+        },
+    ]
+
+    return (
+        <React.Fragment>
+            <Button id="create-dialog" onClick={() => setDialogActive(true)}>
+                Open dialog example
+            </Button>
+            {isDialogActive && (
+                <CreateDialog
+                    onClose={() => {
+                    setDialogActive(false);
+                }} panels={panelItems} />
+            )}
+        </React.Fragment>
+    );
+}
+
+export {Example};`;
+
+
     const viewCategoryCode = {
         dialog: dialogExampleCode,
         alertdialog: alertDialogExampleCode,
+        createdialog: createDialogExampleCode,
     }
 
     return (
@@ -669,6 +844,10 @@ export {Example};`;
                             }}>Yes, cancel</Button>}
                         secondaryButtonSlot={exampleState.hasSecondaryButton ? <Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button> : undefined}
                 /> : null}
+                {exampleState.viewCategory === 'createdialog' ? <CreateDialog
+                    onClose={() => {
+                    setDialogActive(false);
+                }} panels={panelItems} /> : null}
                                     </React.Fragment>
                                 )}
                             </div>
