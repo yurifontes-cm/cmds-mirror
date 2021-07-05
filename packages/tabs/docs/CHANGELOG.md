@@ -1,3 +1,6 @@
+#### 5.3.0 (2 Jul 2021)
+* Add: New appearance, `lozenge-unbordered`. The same as `lozenge` but with the border removed.
+
 #### 5.2.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 

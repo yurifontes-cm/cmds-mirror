@@ -8,7 +8,7 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
     label: string;
     onSelect?: (index: number, tabId?: string) => void;
-    appearance: 'bright' | 'dark' | 'lozenge';
+    appearance: 'bright' | 'dark' | 'lozenge' | 'lozenge-unbordered';
     id: string;
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
@@ -84,6 +84,7 @@ class Tabs extends PureComponent<Props, State> {
                     {
                         [`cmds-tabs--version-${version}`]: true,
                         [`cmds-tabs--appearance-${appearance}`]: appearance,
+                        'cmds-tabs--appearance-lozenge': appearance === 'lozenge' || appearance === 'lozenge-unbordered',
                         [`qa-tabs-${id}`]: id && !qaOverride,
                         [`qa-${qaOverride}`]: qaOverride,
                     },
