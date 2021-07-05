@@ -7,6 +7,7 @@ import {Steps} from '@cmds/steps';
 import {Typeahead} from '@cmds/typeahead';
 import {Tabs, Tab} from '@cmds/tabs';
 import {staticExamples} from './StaticExamples';
+import {createDialogExamples} from './CreateDialogExamples';
 import {alertDialogExamples} from './AlertDialogExamples';
 import {choiceDialogExamples} from './ChoiceDialogExamples';
 
@@ -390,7 +391,9 @@ const examples = [
     },
     ...alertDialogExamples,
     ...choiceDialogExamples,
+    ...createDialogExamples,
     ...staticExamples,
+
 ]
 
 export {examples};
