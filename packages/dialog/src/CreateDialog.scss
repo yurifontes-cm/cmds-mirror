@@ -104,7 +104,7 @@ $cmds-create-dialog-width-four-panels: 1200;
     width: 100%;
 }
 
-.cmds-create-dialog__panel.is-disabled {
+.cmds-create-dialog__panel.is-disabled .cmds-create-dialog__panel-button  {
     opacity: $cmds-g-opacity-disabled;
 }
 
