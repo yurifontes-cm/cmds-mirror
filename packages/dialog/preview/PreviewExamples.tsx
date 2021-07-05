@@ -8,6 +8,7 @@ import {Typeahead} from '@cmds/typeahead';
 import {Tabs, Tab} from '@cmds/tabs';
 import {staticExamples} from './StaticExamples';
 import {alertDialogExamples} from './AlertDialogExamples';
+import {choiceDialogExamples} from './ChoiceDialogExamples';
 
 const controls = [
     {
@@ -388,6 +389,7 @@ const examples = [
         controlSetup,
     },
     ...alertDialogExamples,
+    ...choiceDialogExamples,
     ...staticExamples,
 ]
 
