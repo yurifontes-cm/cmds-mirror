@@ -50,6 +50,21 @@ const controls = [
         ],
     },
     {
+        name: 'Table row',
+        id: 'tableRow',
+        type: 'union',
+        values: [
+            {
+                name: 'Tr component',
+                id: 'component',
+            },
+            {
+                name: 'tr element',
+                id: 'html',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -99,21 +114,22 @@ const controlSetup = {
         isFavoriteEnabled: false,
         appearance: 'data-table',
         density: 'comfortable',
+        tableRow: 'component',
     }
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
-    const [selectedTableRows, updateSelectedTableRows] = useState([] as any);
+    const [selectedRows, updateSelectedRows] = useState([] as any);
     const [favoritedRows, updateFavoritedRows] = useState([] as any);
 
     const onSelectChange = (rowId: string) => {
-        const isSelected = (selectedTableRows as any).includes(rowId);
+        const isSelected = (selectedRows as any).includes(rowId);
 
         if (isSelected) {
-            updateSelectedTableRows(selectedTableRows.filter((id: string) => id !== rowId));
+            updateSelectedRows(selectedRows.filter((id: string) => id !== rowId));
         } else {
-            updateSelectedTableRows([rowId, ...selectedTableRows]);
+            updateSelectedRows([rowId, ...selectedRows]);
         }
     };
 
@@ -158,7 +174,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <thead>
                     <tr>
                         {exampleState.isSelectable && (
-                            <Th width="16px" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
+                            <Th width={exampleState.isFavoriteEnabled ? '0' : '16px'} stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
                                 <span className="cmds-g-visuallyhidden">Select</span>
                             </Th>
                         )}
@@ -184,68 +200,85 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {selectableTableData.map((item, i) => (
-                        <Tr
-                            isMenuVisible={!exampleState.showMenuOnHover}
-                            onSelect={() => onSelectChange(item.id)}
-                            isSelectable={exampleState.isSelectable}
-                            isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
-                            isSelected={
-                                exampleState.isSelectable && selectedTableRows.includes(item.id)
-                                    ? true
-                                    : false
-                            }
-                            onFavorite={() => onFavoriteChange(item.id)}
-                            isFavoriteEnabled={exampleState.isFavoriteEnabled}
-                            isFavorited={
-                                exampleState.isFavoriteEnabled && favoritedRows.includes(item.id)
-                                    ? true
-                                    : false
-                            }
-                            customRowActionSlot={
-                                exampleState.hasCustomActions && (
-                                    <div
-                                        style={{
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            width: '246px',
-                                            justifyContent: 'flex-end',
-                                            height: '100%',
-                                            paddingRight: '8px',
-                                        }}>
-                                        <button
+                    {exampleState.tableRow === 'component' ? (
+                        selectableTableData.map((item, i) => (
+                            <Tr
+                                isMenuVisible={!exampleState.showMenuOnHover}
+                                onSelect={() => onSelectChange(item.id)}
+                                isSelectable={exampleState.isSelectable}
+                                isSelectableVisible={selectedRows.length >= 1 ? true : undefined}
+                                isSelected={
+                                    exampleState.isSelectable && selectedRows.includes(item.id)
+                                        ? true
+                                        : false
+                                }
+                                onFavorite={() => onFavoriteChange(item.id)}
+                                isFavoriteEnabled={exampleState.isFavoriteEnabled}
+                                isFavorited={
+                                    exampleState.isFavoriteEnabled && favoritedRows.includes(item.id)
+                                        ? true
+                                        : false
+                                }
+                                customRowActionSlot={
+                                    exampleState.hasCustomActions && (
+                                        <div
                                             style={{
-                                                background: '#fff',
-                                                border: '1px solid #d2d7df',
-                                                height: '32px',
-                                                borderRadius: '3px',
-                                                padding: '1px 8px',
-                                            }}
-                                            onClick={() => {
-                                                console.log('you clicked Copy!');
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                width: '246px',
+                                                justifyContent: 'flex-end',
+                                                height: '100%',
+                                                paddingRight: '8px',
                                             }}>
-                                            Copy
-                                        </button>
-                                    </div>
-                                )
-                            }
-                            isActionsHidden={selectedTableRows.length > 0}
-                            id={item.id}
-                            actions={tableActionsData}
-                            href={item.href}
-                            label={item.campaignName}>
-                            <Td verticalAlign="middle">
-                                <div>{item.campaignName}</div>
-                                <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
-                            </Td>
-                            <Td verticalAlign="middle">
-                                <div>Fun extra cell</div>
-                            </Td>
-                            <Td verticalAlign="middle" textAlign="right">
-                                {item.lastEdited}
-                            </Td>
-                        </Tr>
-                    ))}
+                                            <button
+                                                style={{
+                                                    background: '#fff',
+                                                    border: '1px solid #d2d7df',
+                                                    height: '32px',
+                                                    borderRadius: '3px',
+                                                    padding: '1px 8px',
+                                                }}
+                                                onClick={() => {
+                                                    console.log('you clicked Copy!');
+                                                }}>
+                                                Copy
+                                            </button>
+                                        </div>
+                                    )
+                                }
+                                isActionsHidden={selectedRows.length > 0}
+                                id={item.id}
+                                actions={tableActionsData}
+                                href={item.href}
+                                label={item.campaignName}>
+                                <Td verticalAlign="middle">
+                                    <div>{item.campaignName}</div>
+                                    <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
+                                </Td>
+                                <Td verticalAlign="middle">
+                                    <div>Fun extra cell</div>
+                                </Td>
+                                <Td verticalAlign="middle" textAlign="right">
+                                    {item.lastEdited}
+                                </Td>
+                            </Tr>
+                        ))
+                    ) : (
+                        selectableTableData.map((item, i) => (
+                            <tr>
+                                <Td verticalAlign="middle">
+                                    <div>{item.campaignName}</div>
+                                    <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
+                                </Td>
+                                <Td verticalAlign="middle">
+                                    <div>Fun extra cell</div>
+                                </Td>
+                                <Td verticalAlign="middle" textAlign="right">
+                                    {item.lastEdited}
+                                </Td>
+                            </tr>
+                        ))
+                    )}
                 </tbody>
             </Table>
         </div>
