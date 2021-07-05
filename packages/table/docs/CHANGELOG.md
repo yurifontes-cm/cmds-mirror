@@ -1,3 +1,8 @@
+#### 13.2.0 (5 Jul 2021)
+* Add: Functionality for sticky header to all table appearances.
+* Add: Functionality for `Th` cellspacing="none` to all table appearances.
+* Fix: Export for `RowActionsData` types.
+
 #### 13.1.4 (19 May 2021)
 
 -   Fix: Fix the publishing issue.

@@ -31,10 +31,8 @@
         width: 100%;
     }
 
-    .cmds-table.cmds-table--is-sticky:not(.cmds-table--cellspacing-none) {
-        .cmds-th:first-child {
-            padding-left: rem($cmds-table-data-th-td-left-spacing);
-        }
+    .cmds-table.cmds-table--is-sticky:not(.cmds-table--cellspacing-none) .cmds-th:first-child {
+        padding-left: rem($cmds-table-data-th-td-left-spacing);
     }
 
     .cmds-table.cmds-table--is-sticky {

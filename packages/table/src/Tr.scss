@@ -24,9 +24,9 @@
 
 /*
  * Show the overflow menu if:
- * 1. focused within the tr
- * 2. hovered on the tr
- * 3. isMenuVisible is set to true
+ * • focused within the tr
+ * • hovered on the tr
+ * • isMenuVisible is set to true
  */
 .cmds-tr:focus-within .cmds-td__overflow-actions-menu,
 .cmds-tr:hover .cmds-td__overflow-actions-menu,
@@ -44,7 +44,7 @@
     border-color: transparent;
 }
 
-.cmds-tr:not(.cmds-tr--is-selectable) .cmds-td:first-child {
+.cmds-tr .cmds-td:first-child {
     padding-left: rem($cmds-table-data-th-td-left-spacing);
 }
 

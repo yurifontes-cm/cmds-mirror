@@ -86,7 +86,7 @@ class Table extends PureComponent<Props> {
             {
                 'cmds-table': true,
                 [`cmds-table--version-${version}`]: true,
-                [`cmds-table--is-sticky`]: appearance === 'data-table' && isSticky,
+                [`cmds-table--is-sticky`]: isSticky,
                 [`cmds-table--has-sticky-header-cover`]: hasStickyHeaderCover && isSticky,
                 [`cmds-table--density-${density}`]: density,
                 [`cmds-table--is-flexible`]: isFlexible,
