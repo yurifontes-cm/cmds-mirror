@@ -1,6 +1,6 @@
 {
   "name": "@cmds/dialog",
-  "version": "3.7.0",
+  "version": "3.8.0-1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -38,7 +38,8 @@
   "webpack:entry": "src/index.ts",
   "cmds:imports": "Dialog, AlertDialog",
   "cmds:childcomponents": [
-    "alert-dialog"
+    "alert-dialog",
+    "create-dialog"
   ],
   "publishConfig": {
     "access": "public",
