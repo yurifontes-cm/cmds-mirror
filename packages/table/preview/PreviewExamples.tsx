@@ -194,9 +194,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         <Th width="19%" textAlign="right" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
                             Last edited
                         </Th>
-                        <Th width="72px" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
-                            <span className="cmds-g-visuallyhidden">Other actions</span>
-                        </Th>
+                        {exampleState.tableRow === 'component' &&
+                            <Th width="72px" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
+                                <span className="cmds-g-visuallyhidden">Other actions</span>
+                            </Th>
+                        }
                     </tr>
                 </thead>
                 <tbody>
