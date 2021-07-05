@@ -1,3 +1,6 @@
+#### 3.9.0 (5 Jul 2021)
+* Add: `ChoiceDialog` to make it easier to implement the choice dialog pattern.
+
 #### 3.7.0 (1 Jul 2021)
 * Add: `AlertDialog` to make it easier to implement the alert dialog pattern.
 
