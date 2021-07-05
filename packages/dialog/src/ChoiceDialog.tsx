@@ -14,7 +14,7 @@ interface ChoiceDialogProps {
     width?: string;
 }
 
-const ChoiceDialog = ({title, onClose, id = 'choice', children, isDismissibleOutside = true, isFocusLockDisabled = false, width = '652px', primaryButtonSlot, secondaryButtonSlot}: ChoiceDialogProps) => {
+const ChoiceDialog = ({title, onClose, id = 'choice', children, isDismissibleOutside = false, isFocusLockDisabled = false, width = '652px', primaryButtonSlot, secondaryButtonSlot}: ChoiceDialogProps) => {
     return (
         <div className="cmds-choice-dialog">
             <Dialog
