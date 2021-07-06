@@ -4,9 +4,9 @@ import classNames from 'classnames';
 import './Dialog.scss';
 import FocusLock from 'react-focus-lock';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {CloseButton} from '@cmds/close-button';
 import {Button} from '@cmds/button';
 import {TooltipPopover} from '@cmds/tooltip';
+import {CloseIcon} from '@cmds/icon';
 
 interface ActionObject {
     [key: string]: any;
@@ -306,13 +306,14 @@ class Dialog extends PureComponent<DialogProps> {
                                         </footer>
                                     )}
                                     {hasCloseButton && (
-                                        <div>
-                                            <CloseButton
-                                                className="cmds-dialog__close"
-                                                onClick={onClose}
-                                                size="large"
-                                                spacing="even"
-                                            />
+                                        <div className="cmds-dialog-header__actions">
+                                            <button
+                                                className={classNames({
+                                                'cmds-dialog__close-button': true,
+                                                [`qa-dialog-${id}-close-button`]: true,
+                                            })} type="button" onClick={onClose}>
+                                                <CloseIcon size="base" />
+                                            </button>
                                             <div className="cmds-dialog__close-popover">
                                                 <TooltipPopover
                                                     id={`dialog-close-${id}`}

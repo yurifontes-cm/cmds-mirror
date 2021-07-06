@@ -1,5 +1,5 @@
 import React from 'react';
-import {Dialog} from '@cmds/dialog';
+import {Dialog} from './Dialog';
 import {Spacing} from '@cmds/spacing';
 import classNames from 'classnames';
 import {TooltipPopover} from '@cmds/tooltip';
@@ -34,6 +34,7 @@ const CreateDialog = ({panels, id = 'create', onClose, title = 'What do you want
                 <Dialog
                     ariaLabel={title}
                     id={id}
+                    hasCloseButton={true}
                     onClose={onClose}
                     isDismissibleOutside={true}
                     headingSlot={

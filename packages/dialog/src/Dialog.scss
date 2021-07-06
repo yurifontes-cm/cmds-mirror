@@ -69,11 +69,11 @@
     display: none;
     position: absolute;
     right: 20px;
-    top: 64px;
+    top: 58px;
 }
 
-.cmds-dialog__close:hover + .cmds-dialog__close-popover,
-.cmds-dialog__close:focus + .cmds-dialog__close-popover {
+.cmds-dialog__close-button:hover + .cmds-dialog__close-popover,
+.cmds-dialog__close-button:focus + .cmds-dialog__close-popover {
     display: block;
 }
 
@@ -208,6 +208,35 @@
     .cmds-dialog__inner-wrapper {
         max-height: initial; // [3]
     }
+}
+
+$cmds-dialog-header-action-offset: 16;
+
+.cmds-dialog-header__actions {
+    align-items: center;
+    display: flex;
+    padding-right: rem($cmds-g-space-small);
+    position: absolute;
+    right: 0;
+    top: rem($cmds-dialog-header-action-offset);
+}
+
+.cmds-dialog-header__actions button {
+    color: $cmds-g-color-text-primary;
+    padding: rem($cmds-g-space-tiny);
+    transition: background $cmds-g-transition-instant linear;
+}
+
+.cmds-dialog-header__actions button:hover,
+.cmds-dialog-header__actions button:focus {
+    background: $cmds-g-color-bg-light;
+    border-color: $cmds-g-color-bg-light;
+    border-radius: $cmds-g-border-radius-small;
+    outline: 0;
+}
+
+.cmds-dialog__close-icon {
+    display: block;
 }
 
 /**

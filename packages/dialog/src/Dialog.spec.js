@@ -272,7 +272,7 @@ describe('Dialog', () => {
             />
         );
 
-        fireEvent.click(container.querySelector('.cmds-dialog__close'));
+        fireEvent.click(container.querySelector('.qa-dialog-test-close-button'));
 
         expect(testFn).toHaveBeenCalled();
 

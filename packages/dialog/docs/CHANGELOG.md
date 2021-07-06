@@ -1,3 +1,6 @@
+#### 3.10.0 (6 Jul 2021)
+* Add: Close button hover and focus state made consistent with `DrinksMenu`
+
 #### 3.9.2 (6 Jul 2021)
 * Fix: visual fixes to better align with design.
 

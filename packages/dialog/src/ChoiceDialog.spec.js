@@ -37,7 +37,7 @@ describe('ChoiceDialog', () => {
             </div>
         );
 
-        fireEvent.click(container.querySelector('.cmds-dialog__close'));
+        fireEvent.click(container.querySelector('.qa-dialog-choice-close-button'));
 
         expect(closeFn).toHaveBeenCalled();
 
