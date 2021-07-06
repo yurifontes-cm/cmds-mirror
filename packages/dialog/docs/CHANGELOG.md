@@ -1,3 +1,6 @@
+#### 3.10.1 (6 Jul 2021)
+* Fix: z-index issue with tooltip in `CreateDialog`
+
 #### 3.10.0 (6 Jul 2021)
 * Add: Close button hover and focus state made consistent with `DrinksMenu`
 

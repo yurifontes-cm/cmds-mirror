@@ -163,6 +163,7 @@ $cmds-create-dialog-width-four-panels: 1200;
     position: absolute;
     top: rem(-20);
     transform: translateX(-50%);
+    z-index: 1;
 }
 
 .cmds-create-dialog__panel-title {
