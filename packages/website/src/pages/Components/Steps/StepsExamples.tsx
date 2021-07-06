@@ -31,6 +31,45 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Spacing',
+        id: 'spacing',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Tiny' ,
+                id: 'tiny',
+            },
+            {
+                name: 'Small' ,
+                id: 'small',
+            },
+            {
+                name: 'Base' ,
+                id: 'base',
+            },
+            {
+                name: 'Medium' ,
+                id: 'medium',
+            },
+            {
+                name: 'Large (default)' ,
+                id: 'large',
+            },
+            {
+                name: 'X-Large' ,
+                id: 'x-large',
+            },
+            {
+                name: 'XX-Large' ,
+                id: 'xx-large',
+            },
+        ],
+    }
 ];
 
 /**
@@ -46,6 +85,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const StepsExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         composition: 'progress',
+        spacing: 'large',
     });
 
     useEffect(() => {
@@ -118,16 +158,16 @@ const StepsExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div style={{width: '100%'}}>
-                                <Steps step={1} status={statusSetup.step1} title="Your domain">
+                                <Steps spacing={exampleState.spacing} step={1} status={statusSetup.step1} title="Your domain">
                                     <div>@ripcurl.com.au</div>
                                 </Steps>
-                                <Steps step={2} status={statusSetup.step2} title="DNS settings">
+                                <Steps spacing={exampleState.spacing} step={2} status={statusSetup.step2} title="DNS settings">
                                     <p>
                                         You (or someone else) will need access to your domain's DNS host to complete
                                         this.
                                     </p>
                                 </Steps>
-                                <Steps step={3} status={statusSetup.step3} title="Confirmation" />
+                                <Steps spacing={exampleState.spacing} step={3} status={statusSetup.step3} title="Confirmation" />
                             </div>
                         }
                     />
@@ -153,13 +193,13 @@ import {Steps} from '@cmds/steps';
 const Example = () => {
     return (
         <React.Fragment>
-            <Steps step={1} status="${statusSetup.step1}" title="Your domain">
+            <Steps ${exampleState.spacing !== 'large' ? `spacing="${exampleState.spacing}" ` : ''}step={1} status="${statusSetup.step1}" title="Your domain">
                 <p>@ripcurl.com.au</p>
             </Steps>
-            <Steps step={2} status="${statusSetup.step2}" title="DNS settings">
+            <Steps ${exampleState.spacing !== 'large' ? `spacing="${exampleState.spacing}" ` : ''}step={2} status="${statusSetup.step2}" title="DNS settings">
                 <p>You (or someone else) will need access to your domain's DNS host to complete this.</p>
             </Steps>
-            <Steps step={3} status="${statusSetup.step3}" title="Confirmation" />
+            <Steps ${exampleState.spacing !== 'large' ? `spacing="${exampleState.spacing}" ` : ''}step={3} status="${statusSetup.step3}" title="Confirmation" />
         </React.Fragment>
     );
 }
