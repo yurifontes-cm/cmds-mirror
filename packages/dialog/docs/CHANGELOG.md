@@ -1,3 +1,6 @@
+#### 3.9.2 (6 Jul 2021)
+* Fix: visual fixes to better align with design.
+
 #### 3.9.0 (5 Jul 2021)
 * Add: `ChoiceDialog` to make it easier to implement the choice dialog pattern.
 
