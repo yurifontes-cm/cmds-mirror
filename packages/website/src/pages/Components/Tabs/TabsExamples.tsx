@@ -29,6 +29,10 @@ const controls = [
                 name: 'Lozenge',
                 id: 'lozenge',
             },
+            {
+                name: 'Lozenge unbordered',
+                id: 'lozenge-unbordered',
+            },
         ],
     },
     {
