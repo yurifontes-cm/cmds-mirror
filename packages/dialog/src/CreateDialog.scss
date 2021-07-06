@@ -169,11 +169,13 @@ $cmds-create-dialog-width-four-panels: 1200;
     font-family: Graphik, Helvetica Neue, sans-serif;
     font-size: rem($cmds-g-font-size--large);
     font-weight: $cmds-g-font-weight--medium;
+    margin-bottom: rem($cmds-g-space-tiny);
     width: 100%;
 }
 
 .cmds-create-dialog__panel-description {
     color: $cmds-g-color-text-supplementary;
+    line-height: $cmds-g-line-height;
 }
 
 .cmds-create-dialog__panel-content {
