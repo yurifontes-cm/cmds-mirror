@@ -96,9 +96,15 @@ $cmds-create-dialog-width-four-panels: 1200;
     grid-gap: rem($cmds-g-space-tiny);
     grid-template-columns: 1fr;
     justify-content: flex-start;
-    padding: rem($cmds-g-space-base);
+    padding: rem($cmds-g-space-tiny);
     text-align: center;
     width: 100%;
+}
+
+@media (min-width: $cmds-create-dialog-large-screen-breakpoint) {
+    .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel-button {
+        padding: rem($cmds-g-space-base);
+    }
 }
 
 .cmds-create-dialog__panel.is-disabled .cmds-create-dialog__panel-button {
@@ -107,6 +113,14 @@ $cmds-create-dialog-width-four-panels: 1200;
 
 .cmds-create-dialog__panel:not(.is-disabled):hover {
     box-shadow: 0 0 0 2px $cmds-g-color-border-primary-light;
+}
+
+.cmds-create-dialog__panel {
+    box-shadow: 0 0 0 2px $cmds-g-color-border-primary-light;
+}
+
+.cmds-create-dialog__panel:not(.is-disabled):hover {
+    box-shadow: 0 0 0 2px $cmds-g-color-blue-300;
 }
 
 .cmds-create-dialog__panel-button:focus {
@@ -133,9 +147,6 @@ $cmds-create-dialog-width-four-panels: 1200;
 }
 
 @media (min-width: $cmds-create-dialog-large-screen-breakpoint) {
-    .cmds-create-dialog__panel {
-        box-shadow: none;
-    }
     .cmds-create-dialog:not(.cmds-create-dialog--panels-5) .cmds-create-dialog__panel-button {
         --cmds-create-dialog-card-size: rem($cmds-create-dialog-illustration-size-large);
         display: flex;

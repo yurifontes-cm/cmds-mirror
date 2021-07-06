@@ -42,7 +42,7 @@ const CreateDialog = ({panels, id = 'create', onClose, title = 'What do you want
                     contentSlot={
                         <div
                             className="cmds-create-dialog__content">
-                            <Spacing inside="medium" bottom="large">
+                            <Spacing inside="medium">
                                 <legend className="cmds-g-visuallyhidden">{title}</legend>
                                 <div className="cmds-create-dialog__content-inner">
                                     {panels.map((panel) => {
