@@ -154,16 +154,19 @@
  * Link.
  * 1. Explicit use of `--version-current` flag since legacy version has no style at all,
  *    and writing CSS `--version-legacy` to override is not possible.
- * 2. Remove box shadow on focused state so that we don’t get a transition effect from the base class.
+ * 2. Explicit reset of `border-radius` due to Firefox inheriting `border-radius` on the focus outline.
+ * 3. Remove box shadow on focused state so that we don’t get a transition effect from the base class.
  */
 
 .cmds-button.cmds-button--link {
+    border-radius: 0; // [2]
     color: $cmds-button-link-foreground-color;
     font-weight: $cmds-g-font-weight-normal;
     padding: 0;
 }
 
 .cmds-button.cmds-button--link-secondary {
+    border-radius: 0; // [2]
     color: $cmds-g-color-link-secondary;
     font-weight: $cmds-button-link-secondary-font-weight;
     padding: 0;
@@ -183,13 +186,13 @@
 }
 
 .cmds-button.cmds-button--link:focus {
-    box-shadow: none; // [2]
+    box-shadow: none; // [3]
     outline: 2px solid $cmds-g-color-blue-400;
     outline-offset: 2px;
 }
 
 .cmds-button.cmds-button--link-secondary:focus {
-    box-shadow: none; // [2]
+    box-shadow: none; // [3]
     outline: 2px solid $cmds-g-color-border-primary;
     outline-offset: 2px;
 }

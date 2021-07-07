@@ -1,4 +1,4 @@
-#### 16.0.0 (7 Jul 2021)
+#### 16.0.1 (7 Jul 2021)
 * Change: Move `next` styles to `current` version flag, and move existing styles to `legacy` version flag.
 
 #### 15.2.0 (30 Jun 2021)
