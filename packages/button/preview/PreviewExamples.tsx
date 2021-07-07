@@ -221,6 +221,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        version: 'current',
         appearance: 'primary',
         size: 'large',
         icon: 'none',

@@ -6,7 +6,9 @@
  *
  * 1. Set to be the exact height of the text so we can get a more accurate
  *    top and bottom padding.
- * 2. Remove `outline` as we provide a strong custom `:focus`.
+ * 2. Explicit use of `--version-current` flag so box shadow is properly transitioned,
+ *    because legacy version has no focus state, and primary and secondary buttons have
+ *    their own box-shadow which overrides the transition.
  */
 
 .cmds-button {
@@ -15,16 +17,25 @@
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
     line-height: 1; // [1]
-    outline: 0; // [2]
+    outline: 0;
     padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
     text-decoration: none;
     // stylelint-disable-next-line max-line-length
     transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
-        box-shadow $cmds-button-transition $cmds-g-transition-ease-in;
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+}
 
-    &:active {
-        transform: $cmds-button-transform-pressed;
-    }
+.cmds-button:active {
+    transform: $cmds-button-transform-pressed;
+}
+
+.cmds-button--version-current.cmds-button {
+    box-shadow: none; // [2]
+}
+
+.cmds-button--version-current.cmds-button:focus {
+    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    outline: 0;
 }
 
 .cmds-button .cmds-spinner__indicator {
@@ -49,28 +60,28 @@
     color: $cmds-button-primary-foreground-color;
     // stylelint-disable-next-line max-line-length
     text-shadow: $cmds-button-text-shadow-props $cmds-button-primary-text-shadow-color;
+}
 
-    &:hover,
-    &:focus {
-        background-color: $cmds-button-primary-background-color-hover;
-        background-image: linear-gradient(
-            to bottom,
-            $cmds-button-primary-gradient-top-color-hover,
-            rgba($cmds-button-primary-gradient-top-color-hover, 0)
-        );
-        color: $cmds-button-primary-foreground-color; // [3]
-    }
+.cmds-button--primary:hover,
+.cmds-button--primary:focus {
+    background-color: $cmds-button-primary-background-color-hover;
+    background-image: linear-gradient(
+        to bottom,
+        $cmds-button-primary-gradient-top-color-hover,
+        rgba($cmds-button-primary-gradient-top-color-hover, 0)
+    );
+    color: $cmds-button-primary-foreground-color; // [3]
+}
 
-    &:active {
-        // stylelint-disable-next-line max-line-length
-        box-shadow: inset 0 1px 0 rgba($cmds-button-primary-box-shadow-color-active, 0.08),
-            inset -2px 0 0 rgba($cmds-button-primary-box-shadow-color-active, 0.03);
-        text-shadow: $cmds-button-text-shadow-props-active $cmds-button-primary-text-shadow-color;
-    }
+.cmds-button--primary:active {
+    // stylelint-disable-next-line max-line-length
+    box-shadow: inset 0 1px 0 rgba($cmds-button-primary-box-shadow-color-active, 0.08),
+        inset -2px 0 0 rgba($cmds-button-primary-box-shadow-color-active, 0.03);
+    text-shadow: $cmds-button-text-shadow-props-active $cmds-button-primary-text-shadow-color;
 }
 
 /**
- * Secondary, this modifier does not have any hover/focus state changes.
+ * Secondary.
  */
 
 .cmds-button--secondary {
@@ -80,19 +91,18 @@
     box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color;
     color: $cmds-button-secondary-foreground-color;
     text-shadow: none;
+}
 
-    &:hover {
-        background-color: $cmds-button-secondary-background-hover-color;
-    }
+.cmds-button--secondary:hover {
+    background-color: $cmds-g-color-grey-100;
+}
 
-    &:focus {
-        background-color: $cmds-button-secondary-background-focus-color;
-        box-shadow: none;
-    }
+.cmds-button--secondary:focus {
+    background-color: $cmds-g-color-white;
+}
 
-    &:active {
-        text-shadow: none;
-    }
+.cmds-button--secondary:active {
+    text-shadow: none;
 }
 
 /**
@@ -119,66 +129,78 @@
 
 /**
  * Disabled state.
- *
- * 1. Needed for when a button is a link as a link doesn't have a `disabled`
- *    attribute.
+ * 1. Needed for when a button is a link as a link doesn't have a `disabled` attribute.
+ * 2. Overrides `--version-legacy`. Can be removed once legacy styles are deprecated.
  */
 
 .cmds-button:disabled,
 .cmds-button.is-disabled {
-    background-color: $cmds-button-disabled-background-color;
-    background-image: none;
-    border-color: currentColor;
-    /* stylelint-disable max-line-length */
-    box-shadow: $cmds-button-box-shadow-props $cmds-button-disabled-box-shadow-color,
-        inset 0 3px 0 0 rgba($cmds-button-disabled-box-shadow-color-inset, 0.3);
-    /* stylelint-enable max-line-length */
-    color: $cmds-button-disabled-foreground-color;
-    cursor: not-allowed;
+    background-image: none; // [2]
+    box-shadow: none;
     pointer-events: none; // [1]
-    text-shadow: 0 1px 0 $cmds-button-disabled-text-shadow-color;
+    text-shadow: 0 1px 0 $cmds-g-color-white; // [2]
+}
+
+.cmds-button.cmds-button--primary:disabled,
+.cmds-button.cmds-button--primary.is-disabled,
+.cmds-button.cmds-button--secondary:disabled,
+.cmds-button.cmds-button--secondary.is-disabled {
+    background-color: $cmds-g-color-white;
+    border-color: $cmds-g-color-border-primary;
+    color: $cmds-g-color-text-inactive;
 }
 
 /**
  * Link.
+ * 1. Explicit use of `--version-current` flag since legacy version has no style at all,
+ *    and writing CSS `--version-legacy` to override is not possible.
+ * 2. Remove box shadow on focused state so that we don’t get a transition effect from the base class.
  */
 
 .cmds-button.cmds-button--link {
     color: $cmds-button-link-foreground-color;
     font-weight: $cmds-g-font-weight-normal;
     padding: 0;
-
-    .cmds-button__text {
-        text-decoration: underline;
-    }
-
-    &:active {
-        transform: translateY(0);
-    }
-
-    &:focus .cmds-button__text,
-    &:hover .cmds-button__text {
-        text-decoration: none;
-    }
 }
 
 .cmds-button.cmds-button--link-secondary {
-    color: $cmds-button-link-secondary-color;
+    color: $cmds-g-color-link-secondary;
     font-weight: $cmds-button-link-secondary-font-weight;
     padding: 0;
+}
 
-    .cmds-button__text {
-        text-decoration: underline;
-    }
+.cmds-button.cmds-button--link:active,
+.cmds-button.cmds-button--link-secondary:active {
+    transform: translateY(0);
+}
 
-    &:active {
-        transform: translateY(0);
-    }
+.cmds-button--version-current.cmds-button.cmds-button--link:hover {
+    color: $cmds-g-color-blue-800; // [1]
+}
 
-    &:focus .cmds-button__text,
-    &:hover .cmds-button__text {
-        text-decoration: none;
-    }
+.cmds-button--version-current.cmds-button.cmds-button--link-secondary:hover {
+    color: $cmds-g-color-text-primary; // [1]
+}
+
+.cmds-button.cmds-button--link:focus {
+    box-shadow: none; // [2]
+    outline: 2px solid $cmds-g-color-blue-400;
+    outline-offset: 2px;
+}
+
+.cmds-button.cmds-button--link-secondary:focus {
+    box-shadow: none; // [2]
+    outline: 2px solid $cmds-g-color-border-primary;
+    outline-offset: 2px;
+}
+
+.cmds-button.cmds-button--link .cmds-button__text,
+.cmds-button.cmds-button--link:focus .cmds-button__text,
+.cmds-button.cmds-button--link:hover .cmds-button__text,
+.cmds-button.cmds-button--link-secondary .cmds-button__text,
+.cmds-button.cmds-button--link-secondary:focus .cmds-button__text,
+.cmds-button.cmds-button--link-secondary:hover .cmds-button__text {
+    text-decoration: underline;
 }
 
 .cmds-button.cmds-button--link-destructive {
@@ -209,10 +231,7 @@
 // Disabled.
 .cmds-button--link:disabled,
 .cmds-button--link-secondary:disabled {
-    background-color: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    text-decoration: none;
+    opacity: 0.5; // $cmds-g-opacity-disabled is 0.6
 }
 
 /**
@@ -389,74 +408,62 @@
 }
 
 /**
- * New button states under the 'next' flag
+ * Old button states under the 'legacy' flag
  */
 
-.cmds-button--version-next.cmds-button {
+.cmds-button--version-legacy.cmds-button {
+    transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
+        box-shadow $cmds-button-transition $cmds-g-transition-ease-in;
+}
+
+.cmds-button--version-legacy.cmds-button.cmds-button--secondary:hover {
+    background-color: $cmds-button-secondary-background-hover-color;
+}
+
+.cmds-button--version-legacy.cmds-button.cmds-button--secondary:focus {
+    background-color: $cmds-button-secondary-background-focus-color;
     box-shadow: none;
-    transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
-.cmds-button--version-next.cmds-button:focus {
-    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
-    outline: 0;
-}
-
-.cmds-button--version-next.cmds-button.cmds-button--secondary:hover {
-    background-color: $cmds-g-color-grey-100;
-}
-
-.cmds-button--version-next.cmds-button.cmds-button--secondary:focus {
-    background-color: $cmds-g-color-white;
-}
-
-.cmds-button--version-next.cmds-button.cmds-button--primary:disabled {
-    background-color: $cmds-g-color-white;
-    border-color: $cmds-g-color-border-primary;
-    color: $cmds-g-color-text-inactive;
-}
-
-.cmds-button--version-next.cmds-button.cmds-button--secondary:disabled {
-    background-color: $cmds-g-color-white;
-    border-color: $cmds-g-color-border-primary;
-    color: $cmds-g-color-text-inactive;
+.cmds-button--version-legacy.cmds-button:disabled,
+.cmds-button--version-legacy.cmds-button.is-disabled {
+    background-color: $cmds-button-disabled-background-color;
+    background-image: none;
+    border-color: currentColor;
+    /* stylelint-disable max-line-length */
+    box-shadow: $cmds-button-box-shadow-props $cmds-button-disabled-box-shadow-color,
+        inset 0 3px 0 0 rgba($cmds-button-disabled-box-shadow-color-inset, 0.3);
+    /* stylelint-enable max-line-length */
+    color: $cmds-button-disabled-foreground-color;
+    cursor: not-allowed;
+    text-shadow: 0 1px 0 $cmds-button-disabled-text-shadow-color;
 }
 
 /**
- * New link states under the 'next' flag
+ * Old link states under the 'legacy' flag
  */
 
-.cmds-button--version-next.cmds-button.cmds-button--link:hover {
-    color: $cmds-g-color-blue-800;
+.cmds-button--version-legacy.cmds-button.cmds-button--link-secondary {
+    color: $cmds-button-link-secondary-color;
 }
 
-.cmds-button--version-next.cmds-button.cmds-button--link:focus {
+.cmds-button--version-legacy.cmds-button.cmds-button--link:focus,
+.cmds-button--version-legacy.cmds-button.cmds-button--link-secondary:focus {
+    outline: none;
+}
+
+.cmds-button--version-legacy.cmds-button.cmds-button--link:hover .cmds-button__text,
+.cmds-button--version-legacy.cmds-button.cmds-button--link-secondary:hover .cmds-button__text,
+.cmds-button--version-legacy.cmds-button.cmds-button--link:focus .cmds-button__text,
+.cmds-button--version-legacy.cmds-button.cmds-button--link-secondary:focus .cmds-button__text {
+    text-decoration: none;
+}
+
+.cmds-button--version-legacy.cmds-button--link:disabled,
+.cmds-button--version-legacy.cmds-button--link-secondary:disabled {
+    background-color: transparent;
+    border-color: transparent;
     box-shadow: none;
-    outline: 2px solid $cmds-g-color-blue-400;
-    outline-offset: 2px;
-}
-.cmds-button--version-next.cmds-button.cmds-button--link-secondary {
-    color: $cmds-g-color-link-secondary;
-}
-
-.cmds-button--version-next.cmds-button.cmds-button--link-secondary:hover {
-    color: $cmds-g-color-text-primary;
-}
-
-.cmds-button--version-next.cmds-button.cmds-button--link-secondary:focus {
-    box-shadow: none;
-    outline: 2px solid $cmds-g-color-border-primary;
-    outline-offset: 2px;
-}
-
-.cmds-button--version-next.cmds-button.cmds-button--link:hover .cmds-button__text,
-.cmds-button--version-next.cmds-button.cmds-button--link-secondary:hover .cmds-button__text,
-.cmds-button--version-next.cmds-button.cmds-button--link:focus .cmds-button__text,
-.cmds-button--version-next.cmds-button.cmds-button--link-secondary:focus .cmds-button__text {
-    text-decoration: underline;
-}
-
-.cmds-button--version-next.cmds-button--link:disabled,
-.cmds-button--version-next.cmds-button--link-secondary:disabled {
-    opacity: 0.5; // $cmds-g-opacity-disabled is 0.6
+    opacity: 1;
+    text-decoration: none;
 }
