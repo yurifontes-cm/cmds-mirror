@@ -73,7 +73,8 @@
 }
 
 .cmds-dialog__close-button:hover + .cmds-dialog__close-popover,
-.cmds-dialog__close-button:focus + .cmds-dialog__close-popover {
+.cmds-dialog__close-button:focus + .cmds-dialog__close-popover,
+.cmds-dialog__close-button svg {
     display: block;
 }
 

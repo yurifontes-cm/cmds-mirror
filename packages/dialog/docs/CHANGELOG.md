@@ -1,3 +1,8 @@
+#### 3.10.2 (7 Jul 2021)
+* Fix: Make close button icon in `CreateDialog` `display: block` to avoid whitespace issue.
+* Update: Hover state of panels in `CreateDialog` to differentiate it from focus state.
+* Update: Spacing between panels in `CreateDialog`.
+
 #### 3.10.1 (6 Jul 2021)
 * Fix: z-index issue with tooltip in `CreateDialog`
 
