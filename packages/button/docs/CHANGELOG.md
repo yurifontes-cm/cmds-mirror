@@ -1,3 +1,7 @@
+#### 16.0.2 (8 Jul 2021)
+* Fix: Adjust CSS specificity to ensure correct focus styles.
+* Remove: Legacy version for focus styles as the current version is an improvement.
+
 #### 16.0.1 (7 Jul 2021)
 * Change: Move `next` styles to `current` version flag, and move existing styles to `legacy` version flag.
 
