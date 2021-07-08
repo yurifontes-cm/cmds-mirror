@@ -1,6 +1,9 @@
 @import '@cmds/css-internal/index.scss';
 
 $cmds-button-border-radius: $cmds-g-border-radius-small;
+$cmds-button-box-shadow-focus: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+$cmds-button-link-outline-color-focus: $cmds-g-color-blue-400;
+$cmds-button-link-secondary-outline-color-focus: $cmds-g-color-border-primary;
 $cmds-button-small-font-size: $cmds-g-font-size-x-small;
 $cmds-button-none-color: $cmds-g-color-grey-700;
 $cmds-button-none-hover-color: $cmds-g-color-grey-900;
@@ -66,6 +69,9 @@ $cmds-button-transition: 0.1s;
 :root {
 
 --cmds-button-border-radius: $cmds-g-border-radius-small;
+--cmds-button-box-shadow-focus: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+--cmds-button-link-outline-color-focus: $cmds-g-color-blue-400;
+--cmds-button-link-secondary-outline-color-focus: $cmds-g-color-border-primary;
 --cmds-button-small-font-size: $cmds-g-font-size-x-small;
 --cmds-button-none-color: $cmds-g-color-grey-700;
 --cmds-button-none-hover-color: $cmds-g-color-grey-900;

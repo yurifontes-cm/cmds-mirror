@@ -28,7 +28,7 @@
 }
 
 .cmds-button:focus {
-    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    box-shadow: $cmds-button-box-shadow-focus;
     outline: 0;
 }
 
@@ -68,7 +68,7 @@
 
 .cmds-button.cmds-button--primary:focus {
     box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color,
-        0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+        $cmds-button-box-shadow-focus;
 }
 
 .cmds-button.cmds-button--primary:active {
@@ -98,7 +98,7 @@
 .cmds-button.cmds-button--secondary:focus {
     background-color: $cmds-g-color-white;
     box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color,
-        0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+        $cmds-button-box-shadow-focus;
 }
 
 .cmds-button.cmds-button--secondary:active {
@@ -135,9 +135,7 @@
 .cmds-button:disabled,
 .cmds-button.is-disabled {
     background-image: none;
-    box-shadow: none;
     pointer-events: none; // [1]
-    text-shadow: none;
 }
 
 .cmds-button.cmds-button--primary:disabled,
@@ -146,13 +144,16 @@
 .cmds-button.cmds-button--secondary.is-disabled {
     background-color: $cmds-g-color-white;
     border-color: $cmds-g-color-border-primary;
+    box-shadow: none;
     color: $cmds-g-color-text-inactive;
+    text-shadow: none;
 }
 
 /**
  * Link.
  * 1. Explicit reset of `border-radius` due to Firefox inheriting `border-radius` on the focus outline.
  * 2. Remove box shadow on focused state so that we don’t get a transition effect from the base class.
+ * 3. We need `!important` to override old components that are importing Button CSS and have exactly the same selector.
  */
 
 .cmds-button.cmds-button--link {
@@ -184,13 +185,13 @@
 
 .cmds-button.cmds-button--link:focus {
     box-shadow: none; // [2]
-    outline: 2px solid $cmds-g-color-blue-400;
+    outline: 2px solid $cmds-button-link-outline-color-focus;
     outline-offset: 2px;
 }
 
 .cmds-button.cmds-button--link-secondary:focus {
-    box-shadow: none; // [3]
-    outline: 2px solid $cmds-g-color-border-primary;
+    box-shadow: none; // [2]
+    outline: 2px solid $cmds-button-link-secondary-outline-color-focus;
     outline-offset: 2px;
 }
 
@@ -200,7 +201,7 @@
 .cmds-button.cmds-button--link-secondary .cmds-button__text,
 .cmds-button.cmds-button--link-secondary:focus .cmds-button__text,
 .cmds-button.cmds-button--link-secondary:hover .cmds-button__text {
-    text-decoration: underline;
+    text-decoration: underline !important; // [4]
 }
 
 .cmds-button.cmds-button--link-destructive {
