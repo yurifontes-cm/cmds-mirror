@@ -1,3 +1,6 @@
+#### 16.0.4 (9 Jul 2021)
+* Fix: Update disabled state of `appearance="primary"` to have a grey background.
+
 #### 16.0.3 (8 Jul 2021)
 * Fix: Further adjustments for CSS specificity to ensure correct focus styles.
 * Remove: Unused CSS variables.
