@@ -287,7 +287,6 @@
 
 .cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__trigger:hover + .cmds-tooltip__inner {
     animation: cmds-slightfade $cmds-g-transition-base forwards;
-    animation-delay: $cmds-g-transition-instant;
 }
 
 .cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__trigger:focus-within + .cmds-tooltip__inner {

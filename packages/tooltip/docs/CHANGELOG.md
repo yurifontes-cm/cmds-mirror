@@ -1,3 +1,6 @@
+#### 6.3.1 (9 Jul 2021)
+* Remove: Animation delay on `infotip` appearance.
+
 #### 6.3.0 (22 Jun 2021)
 * Add: export `Position` type to aid developers with position type information.
  

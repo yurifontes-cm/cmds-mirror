@@ -19,7 +19,6 @@
 
 .cmds-tooltip-popover.cmds-tooltip-popover--infotip {
     animation: cmds-slightfade $cmds-g-transition-slow forwards;
-    animation-delay: $cmds-g-transition-base;
     background-color: $cmds-tooltip-type-infotip-background-color;
     border: none;
     box-shadow: none;
