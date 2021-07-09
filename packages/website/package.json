@@ -76,7 +76,7 @@
     "@cmds/textarea": "^12.1.0",
     "@cmds/toast": "^9.3.0",
     "@cmds/toggle": "^6.6.2",
-    "@cmds/tooltip": "^6.3.0",
+    "@cmds/tooltip": "^6.3.1",
     "@cmds/typeahead": "^13.2.0",
     "clipboard": "^2.0.4",
     "core-js": "^3.6.5",
