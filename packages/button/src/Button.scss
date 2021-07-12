@@ -138,13 +138,20 @@
 }
 
 .cmds-button.cmds-button--primary:disabled,
-.cmds-button.cmds-button--primary.is-disabled,
+.cmds-button.cmds-button--primary.is-disabled {
+    background-color: $cmds-button-primary-disabled-background-color;
+    border-color: $cmds-button-primary-disabled-border-color;
+    box-shadow: none;
+    color: $cmds-button-primary-disabled-color;
+    text-shadow: none;
+}
+
 .cmds-button.cmds-button--secondary:disabled,
 .cmds-button.cmds-button--secondary.is-disabled {
-    background-color: $cmds-button-disabled-background-color;
-    border-color: $cmds-button-disabled-border-color;
+    background-color: $cmds-button-secondary-disabled-background-color;
+    border-color: $cmds-button-secondary-disabled-border-color;
     box-shadow: none;
-    color: $cmds-button-disabled-color;
+    color: $cmds-button-secondary-disabled-color;
     text-shadow: none;
 }
 
