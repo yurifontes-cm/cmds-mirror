@@ -1,3 +1,6 @@
+#### 1.1.1 (20 Jul 2021)
+* Fix: Remove `min-width` CSS when `width` property is specified.
+
 #### 1.1.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 

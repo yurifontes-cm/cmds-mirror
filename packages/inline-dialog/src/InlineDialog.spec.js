@@ -56,6 +56,59 @@ const PropsControlledInlineDialogWithFocusableElements = ({
     )
 }
 
+const SimpleInlineDialog = ({
+    onTriggerClick = () => {},
+    onClose = () => {},
+    onKeyDown = () => {},
+}) => {
+
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    return (
+        <div>
+           <InlineDialog
+               width="100px"
+               onTriggerClick={(openState) => {
+                setDialogOpen(openState);
+                onTriggerClick(openState);
+            }}
+               onClose={() => {
+                setDialogOpen(false);
+                onClose();
+            }}
+               onKeyDown={(event) => {
+                onKeyDown(event);
+            }}
+               isDialogControlledOpen={isDialogOpen}
+               id="props-controlled"
+               buttonSlot={
+                <button
+                    className="qa-trigger-button"
+                    style={{
+                    padding: '2px 8px',
+                    border: '1px solid #ddd',
+                    background: isDialogOpen ? '#ddd' : '#fff',
+                }}>Toggle dialog</button>
+               }
+               offset={{
+                   top: '38px',
+               }}
+               contentSlot={
+               <div className="qa-content" style={{padding: '2rem'}}>
+                  Hokay
+
+                  <input type="text" className="qa-dialog-input" />
+
+                  <input type="text" className="qa-dialog-input-two" />
+
+                  <button type="button" className="qa-close-button">Close me</button>
+               </div>
+            }
+           />
+        </div>
+    )
+}
+
 
 describe('InlineDialog', () => {
 
@@ -64,6 +117,26 @@ describe('InlineDialog', () => {
         const {container} = render(<PropsControlledInlineDialogWithFocusableElements />);
 
         expect(container).toBeTruthy();
+    });
+
+    it('should generate inline styles correctly when width is specified' , () => {
+
+        const {container} = render(<SimpleInlineDialog />);
+        fireEvent.click(container.querySelector('.qa-trigger-button'));
+
+        expect(container.querySelector('.cmds-inline-dialog__box')).not.toHaveStyle('min-width: 255px');
+        expect(container.querySelector('.cmds-inline-dialog__box')).toHaveStyle('width: 100px');
+
+    });
+
+    it('should generate inline styles correctly when width is NOT specified' , () => {
+
+        const {container} = render(<PropsControlledInlineDialogWithFocusableElements />);
+        fireEvent.click(container.querySelector('.qa-trigger-button'));
+
+        expect(container.querySelector('.cmds-inline-dialog__box')).toHaveStyle('min-width: 255px');
+        expect(container.querySelector('.cmds-inline-dialog__box')).toHaveStyle('width: auto');
+
     });
 
     it('should open the dialog when the trigger is clicked' , () => {

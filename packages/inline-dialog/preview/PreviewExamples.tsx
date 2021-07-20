@@ -39,12 +39,36 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Width',
+        id: 'width',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (auto)',
+                id: 'auto',
+            },
+            {
+                name: '500px',
+                id: '500px',
+            },
+            {
+                name: '12rem',
+                id: '12rem',
+            },
+            {
+                name: 'max(150px, 100%)',
+                id: 'max(150px, 100%)',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
     controls,
     defaultState: {
         offset: 'top-viewport',
+        width: 'auto',
     },
 }
 
@@ -118,50 +142,51 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <div style={{minHeight: '200px', paddingTop: '2rem'}}>
-                                <InlineDialog
-                                    onTriggerClick={(openState) => {
-                                        setDialogOpen(openState as any);
-                                    }}
-                                    onClose={() => {
-                                        setDialogOpen(false);
-                                    }}
-                                    onOpenViewportCheck={offset === 'top-viewport' ? viewportCheck : undefined}
-                                    
-                                    isDialogControlledOpen={isDialogOpen}
-                                    id="dialog-preview"
-                                    buttonSlot={
-                                        <Button id="search-filter" appearance="secondary" onClick={() => {}}>
-                                            All types
-                                        </Button>
-                                    }
-                                    offset={dialogOffset}
-                                    contentSlot={
-                                        <Spacing inside="base">
-                                            <Choice
-                                                id="lists-inline-dialog"
-                                                name="recipient-type"
-                                                onChange={() => {}}
-                                                type="checkbox"
-                                                label="Lists"
-                                            />
-                                            <Choice
-                                                id="segments"
-                                                name="lists-inline-dialog"
-                                                onChange={() => {}}
-                                                type="checkbox"
-                                                label="Segments"
-                                            />
-                                            <Choice
-                                                id="engagement-segments"
-                                                name="lists-inline-dialog"
-                                                onChange={() => {}}
-                                                type="checkbox"
-                                                label="Engagement segments"
-                                            />
-                                        </Spacing>
-                                    }
-                                />
-                            </div>
+            <InlineDialog
+                width={exampleState.width}
+                onTriggerClick={(openState) => {
+                    setDialogOpen(openState as any);
+                }}
+                onClose={() => {
+                    setDialogOpen(false);
+                }}
+                onOpenViewportCheck={offset === 'top-viewport' ? viewportCheck : undefined}
+
+                isDialogControlledOpen={isDialogOpen}
+                id="dialog-preview"
+                buttonSlot={
+                    <Button id="search-filter" appearance="secondary" onClick={() => {}}>
+                        All types
+                    </Button>
+                }
+                offset={dialogOffset}
+                contentSlot={
+                    <Spacing inside="base">
+                        <Choice
+                            id="lists-inline-dialog"
+                            name="recipient-type"
+                            onChange={() => {}}
+                            type="checkbox"
+                            label="Lists"
+                        />
+                        <Choice
+                            id="segments"
+                            name="lists-inline-dialog"
+                            onChange={() => {}}
+                            type="checkbox"
+                            label="Segments"
+                        />
+                        <Choice
+                            id="engagement-segments"
+                            name="lists-inline-dialog"
+                            onChange={() => {}}
+                            type="checkbox"
+                            label="Engagement segments"
+                        />
+                    </Spacing>
+                }
+            />
+        </div>
     )
 }
 

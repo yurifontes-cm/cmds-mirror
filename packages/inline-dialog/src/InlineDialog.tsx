@@ -215,6 +215,18 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
     const buttonSlotProps = buttonSlot && (buttonSlot as React.ReactElement).props;
 
+    const inlineDialogBoxStyles = (value: string) => {
+        if (value === 'auto') {
+            return {
+                minWidth: '255px',
+                width: value,
+            };
+        }
+        return {
+            width: value,
+        };
+    };
+
     return (
         <div
             className={classNames({
@@ -275,7 +287,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
                             }}
                             ref={innerDialogRef}
                             className="cmds-inline-dialog__positioner">
-                            <div className="cmds-inline-dialog__box" style={{width: boxWidth}}>
+                            <div className="cmds-inline-dialog__box" style={inlineDialogBoxStyles(boxWidth)}>
                                 {contentSlot}
                             </div>
                         </div>

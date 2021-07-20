@@ -53,12 +53,6 @@ const variables = [
 		displayProperty: 'font-size',
 	},
 	{
-		'id': '$cmds-inline-dialog-box-min-width',
-		'value': '255',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
-	{
 		id: '$cmds-inline-dialog-button-border-radius',
 		value: '$cmds-g-border-radius-small',
 		category: categories.border,
