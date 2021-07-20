@@ -15,7 +15,6 @@ import {
     DownloadIcon,
     DeleteIcon,
     EditIcon,
-    ExternalLinkIcon,
     HideIcon,
     HorizontalArrowIcon,
     InfoIcon,
@@ -102,10 +101,6 @@ const IconPreview = () => {
             <div className="cmds-docs-icon-preview__icon">
                 <EditIcon size={SIZE} />
                 <p>Edit</p>
-            </div>
-            <div className="cmds-docs-icon-preview__icon">
-                <ExternalLinkIcon size={SIZE} />
-                <p>ExternalLink</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
                 <HideIcon size={SIZE} />

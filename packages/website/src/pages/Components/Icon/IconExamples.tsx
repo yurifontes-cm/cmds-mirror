@@ -16,7 +16,6 @@ import IconSet, {
     DownloadIcon,
     EditIcon,
     HorizontalArrowIcon,
-    ExternalLinkIcon,
     HideIcon,
     InfoIcon,
     ListIcon,
@@ -92,10 +91,6 @@ const controls = [
             {
                 name: 'EditIcon',
                 id: 'EditIcon',
-            },
-            {
-                name: 'ExternalLinkIcon',
-                id: 'ExternalLinkIcon',
             },
             {
                 name: 'HideIcon',
@@ -322,7 +317,6 @@ const IconExamples = () => {
         CopyIcon,
         DeleteIcon,
         EditIcon,
-        ExternalLinkIcon,
         HideIcon,
         PreviewIcon,
         TagIcon,
