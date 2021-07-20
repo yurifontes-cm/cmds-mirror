@@ -46,6 +46,29 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Width',
+        id: 'width',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (auto)',
+                id: 'auto',
+            },
+            {
+                name: '500px',
+                id: '500px',
+            },
+            {
+                name: '12rem',
+                id: '12rem',
+            },
+            {
+                name: 'max(150px, 100%)',
+                id: 'max(150px, 100%)',
+            },
+        ],
+    },
 ];
 
 /**
@@ -61,6 +84,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const InlineDialogExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         offset: 'top-viewport',
+        width: 'auto',
     });
 
     useEffect(() => {
@@ -236,6 +260,7 @@ const InlineDialogExamples = () => {
                         componentSlot={
                             <div style={{minHeight: '200px', paddingTop: '2rem'}}>
                                 <InlineDialog
+                                    width={exampleState.width}
                                     onTriggerClick={(openState) => {
                                         setDialogOpen(openState as any);
                                     }}
@@ -313,7 +338,8 @@ const Example = () => {
     }
 
     return (
-        <InlineDialog
+        <InlineDialog ${exampleState.width !== 'auto' ? `
+            width="${exampleState.width}"` : ''}
             onClose={() => {
                 setDialogOpen(false);
             }}
