@@ -15,28 +15,36 @@ const AlertDialog = () => {
                 <Banner id="alert-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
-                        <li><code>width="666px"</code></li>
-                        <li>contains <code>headingSlot</code>, <code>contentSlot</code>, <code>actionSlot</code></li>
+                        <li>
+                            <code>width="666px"</code>
+                        </li>
+                        <li>
+                            contains <code>headingSlot</code>, <code>contentSlot</code>, <code>actionSlot</code>
+                        </li>
                     </ul>
                     <p>Behaviours:</p>
                     <ul className="c-list">
-                        <li>Spacing of 64px is applied to all four sides of the dialog so that the edges do not meet the sides of the viewport.</li>
+                        <li>
+                            Spacing of 16px is applied to all four sides of the dialog so that the edges do not meet the
+                            sides of the viewport.
+                        </li>
                         <li>If the viewport width is smaller than the specified width, it will scale down to fit.</li>
-                        <li>If the viewport height is smaller than the contents of the dialog, the entire dialog contents become scrollable.</li>
+                        <li>
+                            If the viewport height is smaller than the contents of the dialog, the entire dialog
+                            contents become scrollable.
+                        </li>
                     </ul>
                 </Banner>
             </Spacing>
-            <Button id="alert-dialog" onClick={() => setDialogActive(true)}>☢️ Open alert dialog</Button>
+            <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
+                ☢️ Open alert dialog
+            </Button>
             {isDialogActive && (
                 <Dialog
                     id="alert"
                     ariaLabel="Delete segment"
                     headingSlot={<h1 className="cmds-font-size--large">Delete segment</h1>}
-                    contentSlot={
-                        <Spacing inside="medium">
-                            Are you sure you want to do this?
-                        </Spacing>
-                    }
+                    contentSlot={<Spacing inside="medium">Are you sure you want to do this?</Spacing>}
                     actionSlot={[
                         {
                             appearance: 'primary',
@@ -59,7 +67,7 @@ const AlertDialog = () => {
             )}
         </React.Fragment>
     );
-}
+};
 
 const SimpleDialog = () => {
     const [isDialogActive, setDialogActive] = useState(false);
@@ -70,18 +78,30 @@ const SimpleDialog = () => {
                 <Banner id="simple-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
-                        <li><code>width="666px"</code></li>
-                        <li>contains <code>headingSlot</code> and <code>contentSlot</code></li>
+                        <li>
+                            <code>width="666px"</code>
+                        </li>
+                        <li>
+                            contains <code>headingSlot</code> and <code>contentSlot</code>
+                        </li>
                     </ul>
                     <p>Behaviours:</p>
                     <ul className="c-list">
-                        <li>Spacing of 64px is applied to all four sides of the dialog so that the edges do not meet the sides of the viewport.</li>
+                        <li>
+                            Spacing of 16px is applied to all four sides of the dialog so that the edges do not meet the
+                            sides of the viewport.
+                        </li>
                         <li>If the viewport width is smaller than the specified width, it will scale down to fit.</li>
-                        <li>If the viewport height is smaller than the contents of the dialog, the entire dialog contents become scrollable.</li>
+                        <li>
+                            If the viewport height is smaller than the contents of the dialog, the entire dialog
+                            contents become scrollable.
+                        </li>
                     </ul>
                 </Banner>
             </Spacing>
-            <Button id="simple-dialog" onClick={() => setDialogActive(true)}>🌼 Open simple dialog</Button>
+            <Button id="simple-dialog" onClick={() => setDialogActive(true)}>
+                🌼 Open simple dialog
+            </Button>
             {isDialogActive && (
                 <Dialog
                     id="simple"
@@ -89,16 +109,19 @@ const SimpleDialog = () => {
                     headingSlot={<h1 className="cmds-font-size--large">I heard you like dialogs.</h1>}
                     contentSlot={
                         <Spacing inside="medium" between="base">
-                            <div>A Dialog is a secondary window with information that catches the
-                                attention of the user and temporarily covers the content of the page,
-                                but is still within the context of the task.</div>
-                            <div>The Dialog can be built with different sizes and anatomy to best fit the
-                                amount of content you have. It should never completely cover the screen
-                                it belongs to.</div>
                             <div>
-                                The Dialog must be triggered by user interaction, but should never be
-                                triggered from another dialog – a dialog should never appear inside of
-                                another dialog.</div>
+                                A Dialog is a secondary window with information that catches the attention of the user
+                                and temporarily covers the content of the page, but is still within the context of the
+                                task.
+                            </div>
+                            <div>
+                                The Dialog can be built with different sizes and anatomy to best fit the amount of
+                                content you have. It should never completely cover the screen it belongs to.
+                            </div>
+                            <div>
+                                The Dialog must be triggered by user interaction, but should never be triggered from
+                                another dialog – a dialog should never appear inside of another dialog.
+                            </div>
                         </Spacing>
                     }
                     width="666px"
@@ -107,7 +130,7 @@ const SimpleDialog = () => {
             )}
         </React.Fragment>
     );
-}
+};
 
 const ConfirmationDialog = () => {
     const [isDialogActive, setDialogActive] = useState(false);
@@ -118,19 +141,33 @@ const ConfirmationDialog = () => {
                 <Banner id="confirmation-dialog-banner">
                     <p>Configuration:</p>
                     <ul className="c-list">
-                        <li><code>width="1200px"</code></li>
-                        <li><code>hasDividers={`{true}`}</code></li>
-                        <li>contains <code>headingSlot</code>, <code>contentSlot</code> and <code>actionSlot</code></li>
+                        <li>
+                            <code>width="1200px"</code>
+                        </li>
+                        <li>
+                            <code>hasDividers={`{true}`}</code>
+                        </li>
+                        <li>
+                            contains <code>headingSlot</code>, <code>contentSlot</code> and <code>actionSlot</code>
+                        </li>
                     </ul>
                     <p>Behaviours:</p>
                     <ul className="c-list">
-                        <li>Spacing of 64px is applied to all four sides of the dialog so that the edges do not meet the sides of the viewport.</li>
+                        <li>
+                            Spacing of 16px is applied to all four sides of the dialog so that the edges do not meet the
+                            sides of the viewport.
+                        </li>
                         <li>If the viewport width is smaller than the specified width, it will scale down to fit.</li>
-                        <li>If the viewport height is smaller than the contents of the dialog, the contents of <code>contentSlot</code> becomes scrollable.</li>
+                        <li>
+                            If the viewport height is smaller than the contents of the dialog, the contents of{' '}
+                            <code>contentSlot</code> becomes scrollable.
+                        </li>
                     </ul>
                 </Banner>
             </Spacing>
-            <Button id="confirmation-dialog" onClick={() => setDialogActive(true)}>🧽 Open confirmation dialog</Button>
+            <Button id="confirmation-dialog" onClick={() => setDialogActive(true)}>
+                🧽 Open confirmation dialog
+            </Button>
             {isDialogActive && (
                 <Dialog
                     id="confirmation"
@@ -144,7 +181,10 @@ const ConfirmationDialog = () => {
                             </Steps>
                             <Steps step={2} status="active" title="DNS settings">
                                 <Spacing below="large">
-                                    <p>You (or someone else) will need access to your domain's DNS host to complete this.</p>
+                                    <p>
+                                        You (or someone else) will need access to your domain's DNS host to complete
+                                        this.
+                                    </p>
                                 </Spacing>
                                 <Tabs label="Label for tab group">
                                     <Tab id="tab-id-1" title="Instructions">
@@ -152,8 +192,8 @@ const ConfirmationDialog = () => {
                                     </Tab>
                                     <Tab id="tab-id-2" title="Share instructions">
                                         <p>
-                                            Donec ullamcorper nulla non metus auctor fringilla. Integer posuere erat a ante venenatis
-                                            dapibus posuere velit aliquet.
+                                            Donec ullamcorper nulla non metus auctor fringilla. Integer posuere erat a
+                                            ante venenatis dapibus posuere velit aliquet.
                                         </p>
                                     </Tab>
                                     <Tab id="tab-id-3" title="Use existing details">
@@ -165,10 +205,11 @@ const ConfirmationDialog = () => {
                             <Steps step={3} status="inactive" title="Confirmation" />
                             <Steps step={4} status="inactive" title="I am a title">
                                 <p>
-                                    Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
-                                    Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus, porta ac
-                                    consectetur ac, vestibulum at eros. Nullam quis risus eget urna mollis ornare vel eu leo. Integer
-                                    posuere erat a ante venenatis dapibus posuere velit aliquet.
+                                    Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac,
+                                    vestibulum at eros. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor
+                                    auctor. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Nullam quis
+                                    risus eget urna mollis ornare vel eu leo. Integer posuere erat a ante venenatis
+                                    dapibus posuere velit aliquet.
                                 </p>
                             </Steps>
                         </Spacing>
@@ -195,24 +236,24 @@ const ConfirmationDialog = () => {
             )}
         </React.Fragment>
     );
-}
+};
 
 const designedExamples = [
     {
         name: 'Alert',
         category: 'Design Dialog types',
-        component: AlertDialog
+        component: AlertDialog,
     },
     {
         name: 'Simple',
         category: 'Design Dialog types',
-        component: SimpleDialog
+        component: SimpleDialog,
     },
     {
         name: 'Confirmation',
         category: 'Design Dialog types',
-        component: ConfirmationDialog
-    }
+        component: ConfirmationDialog,
+    },
 ];
 
 export {designedExamples};
