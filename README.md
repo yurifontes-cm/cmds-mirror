@@ -97,7 +97,7 @@ Some pointers on merge and review.
 ### Publishing
 Prerequisite
  * Install [np](https://github.com/sindresorhus/np) version 3.0.4 - We use this version due to later versions not working with nexus/our network.
-* Go to secret server, look in Eng and look up NPM Publish
+* Go to secret server, look in Eng and look up NPM Publish. Or just go directly with [this link](https://campmon.com/SecretServer/app/#/secret/4493/general)
 
 ```code ~/.npmrc```
 
