@@ -1,3 +1,6 @@
+#### 3.10.3 (26 Jul 2021)
+* Update: Minimum spacing around dialogs is changed from $cmds-g-space-large to $cmds-g-space-small
+
 #### 3.10.2 (7 Jul 2021)
 * Fix: Make close button icon in `CreateDialog` `display: block` to avoid whitespace issue.
 * Update: Hover state of panels in `CreateDialog` to differentiate it from focus state.
