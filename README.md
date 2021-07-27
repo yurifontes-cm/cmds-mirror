@@ -97,7 +97,23 @@ Some pointers on merge and review.
 ### Publishing
 Prerequisite
  * Install [np](https://github.com/sindresorhus/np) version 3.0.4 - We use this version due to later versions not working with nexus/our network.
-* Have setup with the correct permissions in `npmconfig` - look on secret server.
+* Go to secret server, look in Eng and look up NPM Publish
+
+```code ~/.npmrc```
+
+Paste the following in the file:
+```
+init.author.name=<Your full name>
+init.author.email=<your email prefix>@campaignmonitor.campaignmonitor
+email=chrisw@campaignmonitor.com
+always-auth=true
+_auth=<AUTH KEY GOES HERE>
+package-lock=false
+registry=http://nexus.dev.engr.cm/nexus/content/groups/npm-all
+```
+- Replace anything with my name or email prefix to yours
+- Ensure you've installed np@3.0.4 globally
+
 
 ### Performing the publish
 We can assume you've already had the discussion around the nature of the change, we follow semantic versioning which can be broken down to Breaking (API Change/Deletion), Minor (non-required addition, feature add on), Fix (something was expected to work this way in this version but didn't, so we're fixing it).
