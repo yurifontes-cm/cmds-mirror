@@ -105,7 +105,7 @@ Paste the following in the file:
 ```
 init.author.name=<Your full name>
 init.author.email=<your email prefix>@campaignmonitor.campaignmonitor
-email=chrisw@campaignmonitor.com
+email=<your email prefix>@campaignmonitor.com
 always-auth=true
 _auth=<AUTH KEY GOES HERE>
 package-lock=false
