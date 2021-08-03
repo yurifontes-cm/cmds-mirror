@@ -1,4 +1,4 @@
-### 14.0.5 (30 Jul 2021)
+### 14.0.7 (30 Jul 2021)
 * Change: overview link no longer checks for FF 525 and permanently uses the modern `/overview/{clientId}` url
 
 ### 14.0.4 (25 Jun 2021)
