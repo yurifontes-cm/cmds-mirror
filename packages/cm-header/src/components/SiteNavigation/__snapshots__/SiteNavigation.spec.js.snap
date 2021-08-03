@@ -37,7 +37,7 @@ exports[`Navigation should render direct correctly 1`] = `
       <li>
         <a
           class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Overview is-active"
-          href="/"
+          href="/overview/123"
           title="Overview"
         >
           <span>

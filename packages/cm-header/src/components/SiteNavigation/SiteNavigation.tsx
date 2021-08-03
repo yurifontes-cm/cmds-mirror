@@ -6,7 +6,7 @@ import classNames from 'classnames';
 import {createSiteNavigationLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
-import {NAVIGATION_PAGE, FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH} from '../../CmHeader.constants';
+import {NAVIGATION_PAGE} from '../../CmHeader.constants';
 
 import './SiteNavigation.scss';
 
@@ -29,8 +29,7 @@ type NavigationLink = {
 
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
-    const {permissions, isDirectAccount, clientId, features} = useContext(HeaderUserDataContext);
-    const useLegacyOverviewPageInNav = !(features || {})[FEATURE_FOR_CLIENT_OVERVIEW_UX_REFRESH];
+    const {permissions, isDirectAccount, clientId} = useContext(HeaderUserDataContext);
 
     return (
         <nav aria-label="Main navigation">
@@ -40,7 +39,7 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                         <DirectLogo />
                     </li>
                 )}
-                {createSiteNavigationLinks(clientId!, useLegacyOverviewPageInNav)
+                {createSiteNavigationLinks(clientId!)
                     .filter(({id}) => {
                         return Boolean(permissions![id]);
                     })

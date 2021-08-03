@@ -2,10 +2,10 @@
  * Links for Site Navigation
  */
 
-export const createSiteNavigationLinks = (clientId: string, useLegacyOverviewPageInNav = true) => [
+export const createSiteNavigationLinks = (clientId: string) => [
     {
         id: 'overview',
-        link: useLegacyOverviewPageInNav ? '/' : `/overview/${clientId}`,
+        link: `/overview/${clientId}`,
         name: 'Overview',
     },
     {
@@ -60,7 +60,7 @@ interface MemberNavigationLink {
     qaHook: string;
 }
 
-export const memberNavigationLinks = (clientId: string) => [
+export const memberNavigationLinks = (clientId: string): MemberNavigationLink[] => [
     {
         link: '/settings/',
         id: 'account',

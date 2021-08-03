@@ -31,7 +31,6 @@ type HeaderUserData = {
         [key: string]: string | boolean | ChromeOptions;
     };
     siteName: string;
-    features?: {[featureId: string]: boolean};
 }
 
 type additionalHeaderData = {
