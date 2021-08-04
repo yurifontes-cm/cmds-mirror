@@ -3,7 +3,19 @@ import {Spacing} from '../src';
 
 const BorderElement = ({children}) => <div style={{border: `1px solid forestgreen`, backgroundColor: 'peachpuff'}}>{children}</div>;
 
-
+/**
+ * How this works in theory, we allow an interface to the CSS variable for sizes
+ * if you wrap it in a class you can control the variable at whatever media query you need
+ * 
+ * The downside is this potentially means a developer could override the current size
+ * we'd probably have to say this is an advanced use case, and would need to regulate through review
+ * unless we come up with a system we can build on top of this.
+ * 
+ * What is the advantage of variables over classes? Predictability of behaviour.
+ * I can't predict how this component will work if you put random display properties,
+ * position, etc on the spacing component, if all you have the ability to change is the value
+ * of the spacing - that changes how you can break it to something more predictable.
+ */
 const exampleWithMediaQuery = () => {
     return (
         <div className="c-preview-mq">
