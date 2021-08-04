@@ -4,6 +4,18 @@ import {Spacing} from '../src';
 const BorderElement = ({children}) => <div style={{border: `1px solid forestgreen`, backgroundColor: 'peachpuff'}}>{children}</div>;
 
 
+const exampleWithMediaQuery = () => {
+    return (
+        <div className="c-preview-mq">
+            <BorderElement>
+                <Spacing inside="large">
+                    What is this large spacing?{' '}
+                </Spacing>
+            </BorderElement>
+        </div>
+    )
+}
+
 const toggleNoneSpacing = () => {
     const [isActive, setActive] = useState(true);
 
@@ -660,6 +672,11 @@ const nestedOutsideSpacingLargeInnerSpacingBase = () => (
 );
 
 export const staticExamples = [
+    {
+        category: 'MediaQuery',
+        name: 'Default',
+        component: exampleWithMediaQuery,
+    },
     {
         category: 'Default',
         name: 'Default',

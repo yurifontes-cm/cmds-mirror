@@ -43,3 +43,9 @@
     background-color: initial;
     border: none;
 }
+
+
+.c-preview-mq {
+    background: red;
+    padding: 1rem;
+}
