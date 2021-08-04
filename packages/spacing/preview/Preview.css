@@ -1,4 +1,5 @@
 
+@import '@cmds/css-internal/index.scss';
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
@@ -47,5 +48,11 @@
 
 .c-preview-mq {
     background: red;
-    padding: 1rem;
+    
+}
+
+@media (max-width: 800px) {
+    .c-preview-mq {
+        --cmds-spacing-interface-large: rem($cmds-g-space-small);
+    }
 }
