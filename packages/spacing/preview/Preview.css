@@ -45,12 +45,9 @@
     border: none;
 }
 
-
-.c-preview-mq {
-    background: red;
-    
-}
-
+/*
+    Override spacing large up until 800px
+*/
 @media (max-width: 800px) {
     .c-preview-mq {
         --cmds-spacing-interface-large: rem($cmds-g-space-small);

@@ -1,3 +1,6 @@
+#### 3.1.0 (6 August 2020)
+* Add: custom property interfaces to size values. Following the pattern `--cmds-interface-spacing-<size>` this is intended for use in media queries where we need to override a size at a specific screen size.
+
 #### 3.0.0 (20 January 2020)
 * Change: Replace all spacing values with shorter names with implied size. `between`, `top`, `bottom`, `left`, `right`, `inside`, `vertical`, `horizontal`.
 
