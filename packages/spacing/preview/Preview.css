@@ -1,4 +1,5 @@
 
+@import '@cmds/css-internal/index.scss';
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
@@ -42,4 +43,13 @@
 .cmds-docs-spacing-bg-none [class*='cmds-docs-spacing-bg'] {
     background-color: initial;
     border: none;
+}
+
+/*
+    Override spacing large up until 800px
+*/
+@media (max-width: 800px) {
+    .c-preview-mq {
+        --cmds-spacing-interface-large: rem($cmds-g-space-small);
+    }
 }
