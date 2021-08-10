@@ -33,6 +33,11 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
 
     return (
         <nav aria-label="Main navigation">
+            <div className="cmds-header__device-navigation">
+            {isDirectAccount && !hasErrors && (
+                <DirectLogo />
+            )}
+            </div>
             <ul className="cmds-header__site-navigation" id="main-nav">
                 {isDirectAccount && !hasErrors && (
                     <li>
