@@ -1,8 +1,28 @@
 @import '../tokens.scss';
 
-.cmds-header__site-navigation {
-    display: flex;
+// site menu below 1024px
+
+.cmds-header__site-navigation-panel-inner {
+    min-height: 50px;
 }
+.cmds-header__site-navigation {
+    display: none;
+}
+
+.cmds-header__site-navigation-secondary {
+    display: none;
+}
+
+
+@media (min-width: 1024px) {
+    .cmds-header__site-navigation {
+        display: flex;
+    }
+    .cmds-header__site-navigation-secondary {
+        display: flex;
+    }
+}
+
 
 .cmds-header__site-navigation > li,
 .cmds-header__site-navigation-link {
@@ -77,11 +97,6 @@
 .cmds-header__inner-agency-offset {
     margin-left: -21px;
     margin-right: 0;
-}
-
-// media query to handle this
-.cmds-header__site-navigation-secondary {
-    display: flex;
 }
 
 .cmds-header__site-navigation-secondary > li,

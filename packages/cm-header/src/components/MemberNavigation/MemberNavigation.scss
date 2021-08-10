@@ -4,10 +4,19 @@
     display: flex;
 }
 
-.cmds-header__member-navigation > li,
-.cmds-header__member-link {
-    align-items: center;
+.cmds-header__member-navigation > li {
     display: flex;
+}
+
+.cmds-header__member-link { 
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .cmds-header__member-link {
+        align-items: center;
+        display: flex;
+    }
 }
 
 .cmds-header__member-link {

@@ -5,14 +5,19 @@
     display: flex;
     text-decoration: none;
     height: 49.008px;
-    margin-right: -16px;
     outline: 0;
+}
+
+@media (min-width: 1024px) {
+    .cmds-header__avatar-menu {
+        margin-right: -16px;
+    }
 }
 
 .cmds-header__avatar-name {
     letter-spacing: 0.439px;
     align-self: center;
-    display: block;
+    display: none;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -25,6 +30,11 @@
     transition: color 0.11s;
 }
 
+@media (min-width: 1024px) {
+    .cmds-header__avatar-name {
+        display: block;
+    }
+}
 .cmds-icon.cmds-header__avatar-arrow {
     fill: #d8dee3;
     height: 4px;
