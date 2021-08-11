@@ -13,9 +13,18 @@
     left: 0;
     right: 0;
     width: 100%;
-    top: 54px;
+    top: 51px;
 }
 
 .cmds-collapsed-menu__link {
     color: #fff;
+    display: block;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    width: 100%;
+}
+
+.cmds-collapsed-menu__link:hover {
+    background: #fff;
+    color: #7856ff;
 }

@@ -3,11 +3,18 @@
     align-items: center;
     display: flex;
     flex-flow: row wrap;
-    margin-left: -16px;
+
     justify-content: space-between;
 
 }
 
-.cmds-header__agency-panel-inner > * {
-    padding-left: 16px;
+@media (min-width: 1024px) {
+    .cmds-header__agency-panel-inner > * {
+        padding-left: 16px;
+    }
+
+    .cmds-header__agency-panel-inner {
+        margin-left: -16px;
+    }
 }
+

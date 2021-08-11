@@ -96,16 +96,26 @@
     display: flex;
     flex-flow: row wrap;
     justify-content: space-between;
-    margin-left: -16px;
+
 }
 
-.cmds-header__site-navigation-panel-inner > * {
-    padding-left: 15px;
-}
 
-.cmds-header__inner-agency-offset {
-    margin-left: -21px;
-    margin-right: 0;
+
+@media (min-width: 1024px) {
+
+    .cmds-header__site-navigation-panel-inner {
+        margin-left: -16px;
+    }
+    .cmds-header__inner-agency-offset {
+        margin-left: -21px;
+        margin-right: 0;
+    }
+
+    .cmds-header__site-navigation-panel-inner > * {
+        padding-left: 15px;
+    }
+    
+    
 }
 
 .cmds-header__site-navigation-secondary > li,
