@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {HamburgerIcon} from '../HamburgerIcon';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import classNames from 'classnames';
 import './CollapsedMenu.scss';
 
@@ -14,12 +15,22 @@ const CollapsedMenu = ({links}: CollapsedMenuProps) => {
 
     return (
         <div className="cmds-collapsed-menu">
+
             <button
+                id="cmds-collapsed-menu-trigger"
                 style={{color: '#fff'}}
                 type="button" onClick={() => {
                 setMenuActive(!isMenuActive);
             }}><HamburgerIcon /></button>
-            {isMenuActive ? (<div className="cmds-collapsed-menu__content">
+            {isMenuActive ? (
+            <ReactClickOutside
+                callback={() => {
+                    setMenuActive(false);
+                }}
+                id="collapsed-navigation-panel"
+                excludeIds={['cmds-collapsed-menu-trigger']}
+        >
+            <div className="cmds-collapsed-menu__content">
                 <ul>
                    {links.map(({name, link, id, qaOverride}: any) => (
                         <li key={`collapsed-site-navigation-${id}`}>
@@ -37,7 +48,7 @@ const CollapsedMenu = ({links}: CollapsedMenuProps) => {
                         </li>
                     ))}
                 </ul>
-            </div>) : null}
+            </div></ReactClickOutside>) : null}
         </div>
     );
 }
