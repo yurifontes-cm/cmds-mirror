@@ -1,0 +1,21 @@
+@import '@cmds/css-internal/index.scss';
+@import '../tokens.scss';
+
+.cmds-collapsed-menu {
+    color: #fff;
+    margin: 0; // placeholder
+}
+
+.cmds-collapsed-menu__content {
+    background: rgba(17, 19, 36, 0.97);
+    color: #fff;
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    top: 54px;
+}
+
+.cmds-collapsed-menu__link {
+    color: #fff;
+}

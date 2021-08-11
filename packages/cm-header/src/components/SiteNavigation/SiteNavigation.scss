@@ -13,6 +13,11 @@
     display: none;
 }
 
+.cmds-header__device-navigation {
+    align-items: center;
+    display: flex;
+}
+
 
 @media (min-width: 1024px) {
     .cmds-header__site-navigation {

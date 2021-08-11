@@ -7,6 +7,7 @@ import {createSiteNavigationLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
+import {CollapsedMenu} from '../CollapsedMenu';
 
 import './SiteNavigation.scss';
 
@@ -31,12 +32,18 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
     const {permissions, isDirectAccount, clientId} = useContext(HeaderUserDataContext);
 
+    const siteLinksWithPermissions = createSiteNavigationLinks(clientId!)
+    .filter(({id}) => {
+        return Boolean(permissions![id]);
+    });
+
     return (
         <nav aria-label="Main navigation">
             <div className="cmds-header__device-navigation">
             {isDirectAccount && !hasErrors && (
                 <DirectLogo />
             )}
+                <CollapsedMenu links={siteLinksWithPermissions} />
             </div>
             <ul className="cmds-header__site-navigation" id="main-nav">
                 {isDirectAccount && !hasErrors && (
@@ -44,10 +51,7 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                         <DirectLogo />
                     </li>
                 )}
-                {createSiteNavigationLinks(clientId!)
-                    .filter(({id}) => {
-                        return Boolean(permissions![id]);
-                    })
+                {siteLinksWithPermissions
                     .map(({name, link, id, qaOverride}: NavigationLink) => (
                         <li key={`site-navigation-${id}`}>
                             <a
