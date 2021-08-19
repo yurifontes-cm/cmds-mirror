@@ -1,3 +1,6 @@
+### 5.3.1 (19 Aug 2021)
+* Add: Add `qa-hook` to the tabs tab element.
+
 #### 5.3.0 (2 Jul 2021)
 * Add: New appearance, `lozenge-unbordered`. The same as `lozenge` but with the border removed.
 
