@@ -116,7 +116,7 @@ class Tabs extends PureComponent<Props, State> {
                                     type="radio"
                                 />
                                 <label className="cmds-tabs__label" htmlFor={`input-${tabId}`}>
-                                    <div id={`tab-name-${tabId}`} className="cmds-tabs__title" title={title}>
+                                    <div id={`tab-name-${tabId}`} className={`cmds-tabs__title qa-tab-${tabId}`} title={title}>
                                         {title}
                                     </div>
                                     {supplementaryText && (
