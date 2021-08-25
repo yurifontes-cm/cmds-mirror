@@ -6,7 +6,12 @@ import {MemberMenu} from './MemberMenu';
 import {ACCOUNT_TYPES} from '../../CmHeader.constants';
 import {Pill} from '../Pill/Pill';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
-import {focusFirstLetterElement, focusNextElementInList, focusPreviousElementInList, focusFirstElement} from '../../CmHeaderUtils';
+import {
+    focusFirstLetterElement,
+    focusNextElementInList,
+    focusPreviousElementInList,
+    focusFirstElement,
+} from '../../CmHeaderUtils';
 import {usePrevious} from '@cm-utils/use-previous';
 import {ActiveLayerContext} from '../../ActiveLayerContext';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
@@ -20,64 +25,53 @@ const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.agency]: 'agency-account-menu',
 };
 
-
-
 const MemberNavigation = () => {
+    const {notifications, notificationsActions} = useContext(NotificationsContext);
+    const {setHeaderLayer} = useContext(ActiveLayerContext);
+    const {permissions, billingPlanSelected, billingPlanSource, accountType} = useContext(HeaderUserDataContext);
 
-        const {notifications, notificationsActions} = useContext(NotificationsContext);
-        const {setHeaderLayer} = useContext(ActiveLayerContext);
-        const {
-            permissions,
-            billingPlanSelected,
-            billingPlanSource,
-            accountType,
-        } = useContext(HeaderUserDataContext);
+    const menuPanel = useRef(null);
+    const trigger = useRef(null);
 
-        const menuPanel = useRef(null);
-        const trigger = useRef(null);
+    const [isActive, setActive] = useState(false);
 
-        const [isActive, setActive] = useState(false);
+    const prevActive = usePrevious(isActive);
 
-        const prevActive = usePrevious(isActive);
+    useEffect(() => {
+        setHeaderLayer(isActive);
+        // if it's going to false, set focus to the trigger
+        if (isActive === false && prevActive === true) {
+            const target = trigger!.current!;
 
-        useEffect(() => {
-
-            setHeaderLayer(isActive);
-            // if it's going to false, set focus to the trigger
-            if (isActive === false && prevActive === true) {
-
-                const target = trigger!.current!;
-
-                (target as HTMLElement).focus();
-
-            }
-        }, [isActive]);
-
-        const toggleActive = (event: any) => {
-            setActive(!isActive);
+            (target as HTMLElement).focus();
         }
+    }, [isActive]);
 
-        const seekItem = (event: KeyboardEvent) => {
+    const toggleActive = (event: any) => {
+        setActive(!isActive);
+    };
+
+    const seekItem = (event: KeyboardEvent) => {
         event!.preventDefault();
         const menu = menuPanel.current!;
         const {key} = event;
 
         focusFirstLetterElement(menu, key);
-    }
+    };
 
     const downMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
         const menu = menuPanel.current!;
 
         focusNextElementInList(menu);
-    }
+    };
 
     /**
      * Necessary to stop the menu losing focus if space is pressed while the menu is focused
      */
     const preventScroll = (event?: KeyboardEvent) => {
         event!.preventDefault();
-    }
+    };
 
     const enterMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
@@ -87,14 +81,14 @@ const MemberNavigation = () => {
         const menu = menuPanel.current!;
 
         focusFirstElement(menu!);
-    }
+    };
 
     const upMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
         const menu = menuPanel.current;
 
         focusPreviousElementInList(menu!);
-    }
+    };
 
     return (
         <nav aria-label="My Account navigation">
@@ -105,13 +99,15 @@ const MemberNavigation = () => {
                     </li>
                 )}
                 <li>
-                    <a
-                        className="cmds-header__member-link qa-drop-down-menu-list-link-help"
-                        href="/help-doc/campus-home"
-                        rel="noopener"
-                        target="_blank">
-                        Help
-                    </a>
+                    {(permissions as Permissions).hasHeaderHelpLink && (
+                        <a
+                            className="cmds-header__member-link qa-drop-down-menu-list-link-help"
+                            href="/help-doc/campus-home"
+                            rel="noopener"
+                            target="_blank">
+                            Help
+                        </a>
+                    )}
                 </li>
                 {(permissions as Permissions).notificationcenter && (
                     <li>
@@ -121,11 +117,7 @@ const MemberNavigation = () => {
                 <li>
                     <div className="cmds-header__drop-down-menu-container" id={MEMBER_MENU_ID[accountType!]}>
                         <HotKeys keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space']}} handlers={{OPEN: enterMenu}}>
-                            <AvatarMenuButton
-                                isActive={isActive}
-                                ref={trigger}
-                                onClick={toggleActive}
-                            />
+                            <AvatarMenuButton isActive={isActive} ref={trigger} onClick={toggleActive} />
                         </HotKeys>
 
                         {isActive && (
@@ -133,20 +125,50 @@ const MemberNavigation = () => {
                                 id="member-navigation"
                                 callback={toggleActive}
                                 excludeIds={[MEMBER_MENU_ID[accountType!]]}>
-                                    <HotKeys
-                                        handlers={{
+                                <HotKeys
+                                    handlers={
+                                        {
                                             CLOSE: toggleActive,
                                             UP: upMenu,
                                             DOWN: downMenu,
                                             SEEK: seekItem,
                                             SPACE: preventScroll,
-                                        } as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
+                                        } as {[key: string]: (event?: KeyboardEvent) => void}
+                                    }
+                                    keyMap={{
                                         CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
                                         SPACE: ['Space'],
                                         DOWN: ['ArrowDown'],
                                         UP: ['ArrowUp'],
-                                        SEEK: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
-                                        }}>
+                                        SEEK: [
+                                            'a',
+                                            'b',
+                                            'c',
+                                            'd',
+                                            'e',
+                                            'f',
+                                            'g',
+                                            'h',
+                                            'i',
+                                            'j',
+                                            'k',
+                                            'l',
+                                            'm',
+                                            'n',
+                                            'o',
+                                            'p',
+                                            'q',
+                                            'r',
+                                            's',
+                                            't',
+                                            'u',
+                                            'v',
+                                            'w',
+                                            'x',
+                                            'y',
+                                            'z',
+                                        ],
+                                    }}>
                                     <div ref={menuPanel}>
                                         <MemberMenu />
                                     </div>
@@ -158,6 +180,6 @@ const MemberNavigation = () => {
             </ul>
         </nav>
     );
-}
+};
 
 export {MemberNavigation};

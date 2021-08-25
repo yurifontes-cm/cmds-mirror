@@ -1,3 +1,6 @@
+### 14.1.0 (25 Aug 2021)
+* Change: added hasHeaderHelpLink permission to the permissions to show and hide the help link
+
 ### 14.0.7 (30 Jul 2021)
 * Change: overview link no longer checks for FF 525 and permanently uses the modern `/overview/{clientId}` url
 

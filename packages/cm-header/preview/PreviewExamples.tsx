@@ -188,6 +188,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Permissions',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Has Help Link',
+                id: 'hasHeaderHelpLink',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -199,13 +210,11 @@ const controlSetup = {
         backgroundSetting: 'default',
         chromeOptions: 'all',
         notificationOption: 'none',
-    }
-}
-
+        hasHeaderHelpLink: true,
+    },
+};
 
 const InteractiveExample = ({controlState: exampleState}) => {
-
-
     const backgroundSettings: {[key: string]: string} = {
         default: '4967de',
         light: 'ffffff',
@@ -232,7 +241,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
 
-
     return (
         <div style={{maxWidth: '770px', overflowX: 'scroll'}}>
             <div style={{width: '1600px', height: '30rem'}}>
@@ -253,6 +261,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             admin: true,
                             templates: true,
                             chromeOptions: exampleState.chromeOptions,
+                            hasHeaderHelpLink: exampleState.hasHeaderHelpLink,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -277,8 +286,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 />
             </div>
         </div>
-    )
-}
+    );
+};
 
 const examples = [
     {

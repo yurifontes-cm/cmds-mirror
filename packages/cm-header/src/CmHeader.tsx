@@ -69,13 +69,14 @@ const CmHeader = ({
         setupguide: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
+        hasHeaderHelpLink: true,
     },
     siteName = 'Site',
     hasErrors,
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
 
-    const {chromeOptions, admin, isCommerceInNewTab} = permissions;
+    const {chromeOptions, admin, isCommerceInNewTab, hasHeaderHelpLink} = permissions;
 
     const isAdmin = admin;
 
@@ -95,6 +96,7 @@ const CmHeader = ({
             isAdmin,
             nonadmin: !admin,
             isCommerceInNewTab,
+            hasHeaderHelpLink: hasHeaderHelpLink ?? true,
         },
         email,
         name,
@@ -102,7 +104,7 @@ const CmHeader = ({
         clients,
         logoUrl,
         billingPlanSource,
-    }
+    };
 
     const headerProps = {
         backgroundColor: backgroundHexColor,
@@ -114,19 +116,19 @@ const CmHeader = ({
             <ActivePageContextProvider activePage={active}>
                 <ActiveLayerContextProvider>
                     <NotificationsContextProvider notifications={notifications} notificationsActions={actions}>
-                    <div className="cmds-site-header">
-                        {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
-                            <div>
-                                <SkipLinks />
+                        <div className="cmds-site-header">
+                            {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
+                                <div>
+                                    <SkipLinks />
 
-                                {accountType === ACCOUNT_TYPES.direct ? (
-                                    <DirectHeader {...headerProps} />
-                                ) : (
-                                    <AgencyHeader {...headerProps} />
-                                )}
-                            </div>
-                        )}
-                    </div>
+                                    {accountType === ACCOUNT_TYPES.direct ? (
+                                        <DirectHeader {...headerProps} />
+                                    ) : (
+                                        <AgencyHeader {...headerProps} />
+                                    )}
+                                </div>
+                            )}
+                        </div>
                     </NotificationsContextProvider>
                 </ActiveLayerContextProvider>
             </ActivePageContextProvider>
