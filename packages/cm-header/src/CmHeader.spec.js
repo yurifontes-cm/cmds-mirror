@@ -1324,4 +1324,96 @@ describe('CMHeader', () => {
             expect(screen.getByAltText(/Avatar of Chris/i)).toBeTruthy();
         });
     });
+
+    describe('Help Link', () => {
+        it('should have the help link if permission not provided', () => {
+                const data = {
+                    accountType: 'Direct',
+                    backgroundColor: 'ffffff',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: false,
+                    clientName: 'chrisw',
+                    clientId: '7A9C2FC7378FE3A5',
+                    email: 'chrisw@campaignmonitor.com',
+                    logoUrl: '',
+                    name: 'Chris',
+                    permissions: {
+                        automation: true,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true,
+                        commerce: true,
+                    },
+                    siteName: 'Campaign Monitor',
+            };
+
+                const {container} = render(<div><CmHeader {...data} /></div>);
+
+                expect(container.querySelector('.qa-drop-down-menu-list-link-help')).toBeTruthy();
+        });
+
+        it('should have the help link if permission is provided and true', () => {
+            const data = {
+                accountType: 'Direct',
+                backgroundColor: 'ffffff',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: false,
+                clientName: 'chrisw',
+                clientId: '7A9C2FC7378FE3A5',
+                email: 'chrisw@campaignmonitor.com',
+                logoUrl: '',
+                name: 'Chris',
+                permissions: {
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true,
+                    commerce: true,
+                    hasHeaderHelpLink: true,
+                },
+                siteName: 'Campaign Monitor',
+            };
+
+            const {container} = render(<div><CmHeader {...data} /></div>);
+
+            expect(container.querySelector('.qa-drop-down-menu-list-link-help')).toBeTruthy();
+        });
+
+    
+        it('should not have the help link if permission is provided and false', () => {
+            const data = {
+                accountType: 'Direct',
+                backgroundColor: 'ffffff',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: false,
+                clientName: 'chrisw',
+                clientId: '7A9C2FC7378FE3A5',
+                email: 'chrisw@campaignmonitor.com',
+                logoUrl: '',
+                name: 'Chris',
+                permissions: {
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true,
+                    commerce: true,
+                    hasHeaderHelpLink: false,
+                },
+                siteName: 'Campaign Monitor',
+        };
+
+            const {container} = render(<div><CmHeader {...data} /></div>);
+
+            expect(container.querySelector('.qa-drop-down-menu-list-link-help')).toBeFalsy();
+        });
+    });
 });
