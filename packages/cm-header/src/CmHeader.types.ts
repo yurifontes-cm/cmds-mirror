@@ -44,7 +44,7 @@ export type Permissions = {
     subscribers: boolean;
     setupguide: boolean;
     transactional: boolean;
-    commerce: boolean,
+    commerce: boolean;
     isCommerceInNewTab: boolean;
     chromeOptions: ChromeOptions;
     templates: boolean;
