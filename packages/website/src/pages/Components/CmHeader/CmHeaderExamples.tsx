@@ -362,7 +362,7 @@ const CmHeaderExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {HeaderDataProvider, NotificationInboxProvider, CmHeader} from '@cmds/cm-header';
 
 // as most data here is handled by the provider, you only need to provide the active page
