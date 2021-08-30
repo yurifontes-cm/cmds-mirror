@@ -182,7 +182,7 @@ module.exports = function(env = 'dev') {
                     test: /\.(otf|ttf|eot|woff|woff2)$/,
                 },
                 {
-                    test: /\.scss$/,
+                    test: /\.(scss|css)$/,
                     use: [
                         MiniCssExtractPlugin.loader,
                         {
@@ -227,10 +227,10 @@ module.exports = function(env = 'dev') {
                         },
                     ],
                 },
-                {
-                    test: /\.css$/,
-                    use: ['style-loader', 'css-loader'],
-                },
+                // {
+                //     test: /\.css$/,
+                //     use: ['style-loader', 'css-loader'],
+                // },
             ],
         },
     };
