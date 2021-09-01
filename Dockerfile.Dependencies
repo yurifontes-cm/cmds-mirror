@@ -25,10 +25,11 @@ RUN yarn install
 RUN mkdir docs
 
 RUN yarn outdated --json | $(yarn bin)/format-yarn-outdated > docs/cmds.md
+RUN yarn outdated --json --flat | $(yarn bin)/format-yarn-outdated --format json docs/cmds.json
 
 RUN export GIT_SSH=/tmp/.git_ssh.tmp && git clone git@git.campmon.com:CMDS/Dependencies.git dependencies
 
-RUN cp -r ./docs/cmds.md ./dependencies/
+RUN cp -r ./docs/** ./dependencies/
 
 # Git commit
 WORKDIR ./dependencies
