@@ -15,6 +15,7 @@ export interface Props {
     type?: 'simple';
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
+    theme?: 'light' | 'dark';
 }
 
 interface AppearanceDictionary {
@@ -75,13 +76,14 @@ class Banner extends PureComponent<Props, {}> {
     };
 
     render() {
-        const {appearance, children, hasIcon, heading, id, onClose, qaOverride, type, version} = this.props;
+        const {appearance, children, hasIcon, heading, id, onClose, qaOverride, theme, type, version} = this.props;
 
         const callBackFn = onClose;
 
         const classList = classNames({
             'cmds-banner': true,
             [`cmds-banner--${appearance}`]: appearance,
+            [`cmds-banner--theme-${theme}`]: theme,
             [`cmds-banner--${type}`]: type,
             [`qa-banner--${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,

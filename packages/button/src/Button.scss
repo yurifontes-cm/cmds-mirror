@@ -56,6 +56,14 @@
     text-shadow: $cmds-button-text-shadow-props $cmds-button-primary-text-shadow-color;
 }
 
+.cmds-button.cmds-button--primary.cmds-button--theme-dark {
+    background: #fff;
+    border-color: #fff;
+    box-shadow: none;
+    color: #1c1c30;
+    text-shadow: none;
+}
+
 .cmds-button.cmds-button--primary:hover {
     background-color: $cmds-button-primary-background-color-hover;
     background-image: linear-gradient(
@@ -87,6 +95,14 @@
     // stylelint-disable-next-line max-line-length
     box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color;
     color: $cmds-button-secondary-foreground-color;
+    text-shadow: none;
+}
+
+.cmds-button.cmds-button--secondary.cmds-button--theme-dark {
+    background: #1c1c30;
+    border-color: #1c1c30;
+    box-shadow: none;
+    color: #8e9aad;
     text-shadow: none;
 }
 

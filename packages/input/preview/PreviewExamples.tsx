@@ -51,6 +51,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     maxLength: exampleState.isCounterVisible && 80,
                     iconSlotLeft: exampleState.iconSlotLeft && <SearchIcon size="16" />,
                     iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
+                    theme: exampleState.theme,
                 }}
             />
         </div>
@@ -125,6 +126,21 @@ const controls = [
             {
                 name: 'Right position',
                 id: 'iconSlotRight',
+            },
+        ],
+    },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
             },
         ],
     },

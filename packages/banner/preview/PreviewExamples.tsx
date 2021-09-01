@@ -58,6 +58,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const appearanceContent: {[key: string]: any} = {
@@ -89,6 +104,7 @@ const controlSetup = {
         type: 'default',
         hasIcon: true,
         isDismissible: false,
+        theme: 'light',
     },
 }
 
@@ -99,6 +115,7 @@ const AdvancedExample = ({controlState}) => {
     return (
         <div>
             <Banner
+                theme={controlState.theme}
                 type={controlState.type}
                 hasIcon={controlState.hasIcon}
                 id="ok"

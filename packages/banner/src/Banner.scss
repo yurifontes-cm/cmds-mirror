@@ -24,6 +24,24 @@
     }
 }
 
+.cmds-banner.cmds-banner--theme-dark {
+    background-color: #1c1c30;
+    border-color: #1c1c30;
+    color: $cmds-g-color-white;
+}
+
+.cmds-banner.cmds-banner--theme-dark .cmds-banner__heading {
+    color: $cmds-g-color-white;
+}
+
+.cmds-banner.cmds-banner--info::before {
+    background-color: #3760ca;
+}
+
+.cmds-banner.cmds-banner--info.cmds-banner--theme-dark .cmds-banner__icon {
+    color: #3760ca;
+}
+
 .cmds-banner--success {
     border-color: $cmds-banner-border-color;
 

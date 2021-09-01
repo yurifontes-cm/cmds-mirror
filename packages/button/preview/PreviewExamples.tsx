@@ -216,6 +216,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -225,6 +240,7 @@ const controlSetup = {
         appearance: 'primary',
         size: 'large',
         icon: 'none',
+        theme: 'light',
     },
 }
 
@@ -255,6 +271,7 @@ const interactiveExample = ({controlState}) => {
                 disabled: controlState.disabled,
                 isLoading: controlState.isLoading,
                 isIconOnly: controlState.isIconOnly || controlState.icon === 'iconOnly',
+                theme: controlState.theme,
             }}
         id="wat"
         iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}

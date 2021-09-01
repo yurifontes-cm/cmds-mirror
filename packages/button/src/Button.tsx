@@ -73,6 +73,7 @@ export interface Props {
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
+    theme?: 'light' | 'dark';
 }
 
 /**
@@ -100,6 +101,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
     type = 'button',
     qaOverride,
     version = 'current',
+    theme = 'light',
     ...props
 }: Props, ref) => {
 
@@ -109,6 +111,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
         const classList = classNames({
             'cmds-button': true,
             [`cmds-button--version-${version}`]: true,
+            [`cmds-button--theme-${theme}`]: theme,
             [`cmds-button--${appearance}`]: appearance && !isIconOnly,
             [`cmds-button--${size}`]: size,
             'is-disabled': isLoading || (disabled && href),

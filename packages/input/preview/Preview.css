@@ -28,3 +28,12 @@
     font-weight: 600;
     src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
 }
+
+html {
+    background-color: #121121;
+}
+
+.cmds-label,
+.cmds-form-hint {
+    color: #8e9aad;
+}

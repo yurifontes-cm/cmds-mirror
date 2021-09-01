@@ -88,7 +88,7 @@ interface Props {
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
-
+    theme?: 'light' | 'dark';
 }
 
 const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
@@ -110,6 +110,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     maxLength = 255,
     qaOverride,
     version = 'current',
+    theme = 'light',
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref) => {
 
@@ -128,7 +129,12 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     }
 
     return (
-            <div>
+            <div
+                className={classNames({
+                    'cmds-input-wrapper': true,
+                    [`cmds-input-wrapper--theme-${theme}`]: theme,
+                })}
+            >
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
