@@ -1,0 +1,40 @@
+FROM node:14.16.0-alpine3.10
+
+ENV TEAMCITY_VERSION 2017.1.1
+ENV NPM_CONFIG_LOGLEVEL warn
+
+COPY github_creds.pem /tmp/
+RUN apk add --update bash \
+    && apk add openssh \
+    && apk add git \
+    && rm -rf /var/cache/apk/* \
+    && mkdir -p ~/.ssh \
+    && ssh-keyscan git.campmon.com >> ~/.ssh/known_hosts \
+    && git config --global user.email "noc@campaignmonitor.com"
+
+RUN chmod 0400 /tmp/github_creds.pem \
+    && echo "ssh -i "/tmp/github_creds.pem" \"\$@\"" >/tmp/.git_ssh.tmp \
+    && chmod +x /tmp/.git_ssh.tmp
+
+WORKDIR /build
+
+COPY . .
+
+RUN yarn install 
+
+RUN mkdir docs
+
+RUN yarn outdated --json | $(yarn bin)/format-yarn-outdated > docs/cmds.md
+
+RUN export GIT_SSH=/tmp/.git_ssh.tmp && git clone git@git.campmon.com:CMDS/Dependencies.git dependencies
+
+RUN cp -r ./docs/cmds.md ./dependencies/
+
+# Git commit
+WORKDIR ./dependencies
+RUN git add *
+RUN if [ -z "$(git status --porcelain)" ]; \
+    then echo 'No changes to dependencies. No commit made'; \
+    else git commit -m "Auto log dependencies for CMDS"; fi;
+
+RUN export GIT_SSH=/tmp/.git_ssh.tmp && git push origin master || true;
