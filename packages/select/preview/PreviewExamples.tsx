@@ -76,6 +76,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -88,6 +103,7 @@ const controlSetup = {
         isInvalid: false,
         hasPlaceholder: true,
         hasCustomPlaceholder: false,
+        theme: 'light',
     },
 }
 
@@ -110,6 +126,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     errorMessage: exampleState.isInvalid && 'Please select an option',
                     disabled: exampleState.disabled,
                     isInvalid: exampleState.isInvalid,
+                    theme: exampleState.theme,
                 }}>
                 <option>Green tea</option>
                 <option>Filter coffee</option>

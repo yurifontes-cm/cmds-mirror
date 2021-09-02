@@ -21,6 +21,7 @@ interface Props {
     value?: string;
     children: React.ReactNode | React.ReactNode[];
     qaOverride?: string;
+    theme?: 'light' | 'dark';
     version?: 'legacy' | 'current' | 'next';
 }
 
@@ -83,6 +84,10 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
          */
         required: PropTypes.string,
         /**
+         * Sets the theme for the component.
+         */
+        theme: PropTypes.oneOf(['light', 'dark']),
+        /**
          * Specifies the value of the Select.
          */
         value: PropTypes.string,
@@ -98,6 +103,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
         hideLabel: false,
         placeholderText: 'Select...',
         version: 'current',
+        theme: 'light',
     };
 
     render() {
@@ -115,6 +121,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             disabled,
             required,
             qaOverride,
+            theme,
             version,
             ...props
         } = this.props;
@@ -128,6 +135,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                 className={classNames({
                 'cmds-select': true,
                 [`cmds-select--version-${version}`]: true,
+                [`cmds-select--theme-${theme}`]: theme,
             })}>
                 <label
                     className={classNames({
