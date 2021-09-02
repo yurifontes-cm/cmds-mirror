@@ -18,11 +18,29 @@
     width: 100%;
 }
 
+.cmds-overflow-menu.cmds-overflow-menu--theme-dark .cmds-overflow-menu__item-inner {
+    color: #9b9bc0;
+}
+
+/**
+ * This is some dirty CSS
+ * In actuality the Divider should be updated but this is super specific so it may not be an issue
+ * 🙃
+ */
+.cmds-overflow-menu.cmds-overflow-menu--theme-dark .cmds-overflow-menu__item-inner + .cmds-divider {
+    border-bottom-color: #43435c;
+}
+
 .cmds-overflow-menu__item-inner:hover,
 .cmds-overflow-menu__item-inner:focus {
     background-color: $cmds-g-color-bg-light;
     cursor: pointer;
     outline: none;
+}
+
+.cmds-overflow-menu.cmds-overflow-menu--theme-dark .cmds-overflow-menu__item-inner:hover,
+.cmds-overflow-menu.cmds-overflow-menu--theme-dark .cmds-overflow-menu__item-inner:focus {
+    background-color: #43435c;
 }
 
 .cmds-overflow-menu__item-icon {
@@ -46,6 +64,10 @@
     color: $cmds-g-color-red;
 }
 
+.cmds-overflow-menu.cmds-overflow-menu--theme-dark .cmds-overflow-menu__item-inner.is-destructive {
+    color: #e85858;
+}
+
 .cmds-overflow-menu__item-inner.is-destructive:hover {
     background-color: $cmds-overflow-menu-item-destructive-hover-background-color;
 }
@@ -63,4 +85,9 @@
     color: $cmds-overflow-menu-item-text-color-disabled;
     cursor: not-allowed;
     pointer-events: none;
+}
+
+.cmds-overflow-menu.cmds-overflow-menu--theme-dark .cmds-overflow-menu__item-inner:disabled,
+.cmds-overflow-menu.cmds-overflow-menu--theme-dark .cmds-overflow-menu__item-inner[aria-disabled='true'] {
+    color: #676785;
 }

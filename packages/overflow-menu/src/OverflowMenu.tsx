@@ -108,6 +108,7 @@ interface Props {
     minWidth?: string;
     version?: 'legacy' | 'current' | 'next';
     shouldFocusTriggerOnMenuItemSelect?: boolean;
+    theme?: 'light' | 'dark';
 }
 
 type State = {
@@ -428,6 +429,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             qaOverride,
             version = 'current',
             shouldFocusTriggerOnMenuItemSelect = true,
+            theme,
         } = this.props;
         const {collisions} = this.state;
         const isActive = propActive || this.state.isActive;
@@ -437,6 +439,7 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         const classList = classNames({
             'cmds-overflow-menu': true,
+            [`cmds-overflow-menu--theme-${theme}`]: theme,
             [`cmds-overflow-menu--version-${version}`]: true,
             [`cmds-overflow-menu--${position}`]: position,
             [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,

@@ -11,6 +11,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 isActive: exampleState.isActive,
                 position: exampleState.position,
                 minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
+                theme: exampleState.theme,
             }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
             {exampleState.isLinkNewWindow ? (
                 <React.Fragment>
@@ -145,6 +146,21 @@ const controls = [
             {
                 name: 'Destructive action',
                 id: 'hasDestructiveAction',
+            },
+        ],
+    },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
             },
         ],
     },
