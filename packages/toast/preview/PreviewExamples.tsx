@@ -53,6 +53,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const headingText = (appearance: string) => {
@@ -96,6 +111,7 @@ const controlSetup = {
         hasHeading: false,
         composition: 'single',
         isDismissible: false,
+        theme: 'light',
     },
 }
 
@@ -110,6 +126,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         } : undefined,
                         appearance: exampleState.appearance,
                         heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                        theme: exampleState.theme,
                     }}
                     id="toast-example">
                     {exampleState.appearance === 'caution' && (
@@ -144,6 +161,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             <Toast
                                 appearance="caution"
                                 id="toast-example-caution-1"
+                                theme={exampleState.theme}
                             >
                                 Copying ‘21 places to visit in 2021’
                             </Toast>
@@ -152,6 +170,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 id="toast-example-caution-2"
                                 {...{
                                     heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                                    theme: exampleState.theme,
                                 }}
                             >
                                 <p>No new subscribers will enter the journey.</p>
@@ -167,6 +186,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             <Toast
                                 appearance="success"
                                 id="toast-example-success-1"
+                                theme={exampleState.theme}
                             >
                                 <p>
                                     Successfully deleted 3 campaigns and moved to <a href="#">Deleted</a>
@@ -204,6 +224,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 id="toast-example-error-2"
                                 {...{
                                     heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                                    theme: exampleState.theme,
                                 }}
                             >
                                 <p>

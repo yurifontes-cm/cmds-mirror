@@ -16,6 +16,10 @@
     width: 100%;
 }
 
+.cmds-toast.cmds-toast--theme-dark {
+
+}
+
 .cmds-toast__inner::before {
     border-bottom-left-radius: rem($cmds-toast-status-line-border-radius);
     border-top-left-radius: rem($cmds-toast-status-line-border-radius);

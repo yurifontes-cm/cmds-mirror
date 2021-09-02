@@ -77,6 +77,7 @@ class Banner extends PureComponent<Props, {}> {
         appearance: 'info',
         hasIcon: true,
         version: 'current',
+        theme: 'light',
     };
 
     render() {

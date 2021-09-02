@@ -11,6 +11,7 @@ interface Props {
     id: string;
     qaOverride?: string;
     onClose?: () => void;
+    theme: 'light' | 'dark';
     version?: 'legacy' | 'current' | 'next';
 }
 
@@ -48,6 +49,10 @@ class Toast extends PureComponent<Props> {
          */
         qaOverride: PropTypes.string,
         /**
+         * Sets the theme for the component.
+         */
+        theme: PropTypes.oneOf(['light', 'dark']),
+        /**
          * Provides a way to manage visual breaking changes.
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
@@ -56,13 +61,15 @@ class Toast extends PureComponent<Props> {
     static defaultProps = {
         appearance: 'caution',
         version: 'current',
+        theme: 'light',
     };
 
     render() {
-        const {appearance, children, heading, id, onClose, qaOverride, version} = this.props;
+        const {appearance, children, heading, id, onClose, qaOverride, theme, version} = this.props;
 
         const toastClassList = classNames({
             'cmds-toast': true,
+            [`cmds-toast--theme-${theme}`]: theme,
             [`cmds-toast--version-${version}`]: true,
             [`cmds-toast--${appearance}`]: true,
             [`qa-toast-${id}`]: id && !qaOverride,
