@@ -1,7 +1,8 @@
-import React, {PureComponent, forwardRef} from 'react';
+import React, {useContext, PureComponent, forwardRef} from 'react';
 import classNames from 'classnames';
 import './Button.scss';
 import {Spinner} from '@cmds/spinner';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 
 export interface Props {
     /**
@@ -104,9 +105,9 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
     type = 'button',
     qaOverride,
     version = 'current',
-    theme = 'light',
     ...props
 }: Props, ref) => {
+        const {theme} = useContext(DarkModeContext);
 
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';

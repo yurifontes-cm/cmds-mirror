@@ -58,6 +58,7 @@
   },
   "dependencies": {
     "@cmds/css-internal": "^6.1.0",
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "prop-types": "^15.7.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
