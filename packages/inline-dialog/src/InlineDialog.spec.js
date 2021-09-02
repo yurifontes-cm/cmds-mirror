@@ -111,8 +111,6 @@ const SimpleInlineDialog = ({
 
 
 describe('InlineDialog', () => {
-
-
     it('should work', () => {
         const {container} = render(<PropsControlledInlineDialogWithFocusableElements />);
 
@@ -245,48 +243,46 @@ describe('InlineDialog', () => {
 
             const dialogRef = useRef(null);
 
-    return (
-        <div>
-           <InlineDialog
-               onTriggerClick={(openState) => {
-                setDialogOpen(openState);
-            }}
-               onClose={() => {
-            }}
-           
-            ref={dialogRef}
-               isDialogControlledOpen={isDialogOpen}
-               id="props-controlled"
-               buttonSlot={
-                <button
-                    className="qa-trigger-button"
-                    style={{
-                    padding: '2px 8px',
-                    border: '1px solid #ddd',
-                    background: isDialogOpen ? '#ddd' : '#fff',
-                }}>Toggle dialog</button>
-               }
-               offset={{
-                   top: '38px',
-               }}
-               contentSlot={
-               <div className="qa-content" style={{padding: '2rem'}}>
-                  Hokay
-
-                  <input type="text" className="qa-dialog-input" />
-
-                  <input type="text" className="qa-dialog-input-two" />
-
-                  <button type="button" className="qa-dimensions-button" onClick={() => {
-                   
-                     const dimensions = dialogRef.current.getBoundingClientRect();
-                     mockDimension(dimensions);
-                  }}>Get dimensions</button>
-               </div>
-            }
-           />
-        </div>
-    )
+            return (
+                <div>
+                    <InlineDialog
+                        id="props-controlled"
+                        onTriggerClick={(openState) => {
+                            setDialogOpen(openState);
+                        }}
+                        onClose={() => {}}
+                        ref={dialogRef}
+                        isDialogControlledOpen={isDialogOpen}
+                        buttonSlot={
+                            <button
+                                className="qa-trigger-button"
+                                style={{
+                                    padding: '2px 8px',
+                                    border: '1px solid #ddd',
+                                    background: isDialogOpen ? '#ddd' : '#fff',
+                                }}>
+                                Toggle dialog
+                            </button>
+                        }
+                        offset={{
+                            top: '38px',
+                        }}
+                        contentSlot={
+                            <div className="qa-content" style={{padding: '2rem'}}>
+                                Hokay
+                                <input type="text" className="qa-dialog-input" />
+                                <input type="text" className="qa-dialog-input-two" />
+                                <button type="button" className="qa-dimensions-button" onClick={() => {
+                                    const dimensions = dialogRef.current.getBoundingClientRect();
+                                    mockDimension(dimensions);
+                                }}>
+                                    Get dimensions
+                                </button>
+                            </div>
+                        }
+                    />
+                </div>
+            )
         }
 
         const {container} = render(<PropsControlledInlineDialogRef />);
@@ -300,8 +296,9 @@ describe('InlineDialog', () => {
         fireEvent.click(focusButton);
 
         expect(mockDimension).toHaveBeenCalled();
-
         expect(mockDimension).toHaveBeenCalledWith({
+            x: 0,
+            y: 0,
             bottom: 0,
             height: 0,
             left: 0,
@@ -309,9 +306,5 @@ describe('InlineDialog', () => {
             top: 0,
             width: 0,
         });
-
-
     })
-
-
 });
