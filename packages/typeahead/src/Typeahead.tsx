@@ -73,6 +73,10 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** Uncontrolled way of setting what is selected in the Typeahead. */
     defaultValue?: ValueType<OptionTypeBase>;
     /**
+     * Sets the theme for the component.
+     */
+    theme?: 'light' | 'dark';
+    /**
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
@@ -94,6 +98,7 @@ const Typeahead = ({
     prefixText = '',
     qaOverride,
     styles,
+    theme,
     version = 'current',
     ...reactSelectProps
 }: TypeaheadProps) => {
@@ -179,6 +184,7 @@ const Typeahead = ({
             className={classNames({
                 'cmds-typeahead': true,
                 [`cmds-typeahead--version-${version}`]: true,
+                [`cmds-typeahead--theme-${theme}`]: theme,
                 [`qa-typeahead-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
