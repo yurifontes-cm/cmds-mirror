@@ -32,6 +32,7 @@ import IconSet, {
     TickIcon,
     UserCheckIcon,
     UserCrossIcon,
+    FilterIcon,
 } from '@cmds/icon';
 
 import {Button} from '@cmds/button';
@@ -167,6 +168,10 @@ const controls = [
             {
                 name: 'UserCrossIcon',
                 id: 'UserCrossIcon',
+            },
+            {
+                name: 'FilterIcon',
+                id: 'FilterIcon',
             },
         ]
             .concat()
@@ -338,6 +343,7 @@ const IconExamples = () => {
         StepsIcon,
         UserCheckIcon,
         UserCrossIcon,
+        FilterIcon,
     };
 
     const Tag = IconByType[exampleState.icon];
