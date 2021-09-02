@@ -30,3 +30,8 @@
 html {
     background-color: #141432;
 }
+
+.cmds-label.cmds-label--theme-dark,
+.cmds-form-hint.cmds-form-hint--theme-dark {
+    color: #fff;
+}

@@ -68,7 +68,7 @@
     color: #fff;
 }
 
-.cmds-select.cmds-select--theme-dark:focus {
+.cmds-select.cmds-select--theme-dark .cmds-select__control:focus {
     box-shadow: 0 0 0 1px #d4e2fa,
                 0 0 0 4px #74b0f3;
 }

@@ -39,16 +39,22 @@
 }
 
 .cmds-input-wrapper.cmds-input-wrapper--theme-dark .cmds-input {
-    background-color: #1c1c30;
-    box-shadow: inset 0 0 0 1px #1c1c30;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px #bfbfd2;
     color: #fff;
 }
 
-.cmds-input-wrapper.cmds-input-wrapper--theme-dark .cmds-input__connect-right .cmds-select__control {
-    background-color: #1c1c30;
-    box-shadow: inset 0 0 0 1px #1c1c30;
-    color: #fff;
+.cmds-input-wrapper.cmds-input-wrapper--theme-dark .cmds-input:focus {
+    box-shadow: 0 0 0 1px #d4e2fa,
+                0 0 0 4px #74b0f3;
 }
+
+// may be covered by Select update
+// .cmds-input-wrapper.cmds-input-wrapper--theme-dark .cmds-input__connect-right .cmds-select__control {
+//     background-color: #1c1c30;
+//     box-shadow: inset 0 0 0 1px #1c1c30;
+//     color: #fff;
+// }
 
 /**
  * Support for adding icon.

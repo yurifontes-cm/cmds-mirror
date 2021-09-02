@@ -30,10 +30,15 @@
 }
 
 html {
-    background-color: #121121;
+    background-color: #141432;
 }
 
 .cmds-label,
 .cmds-form-hint {
     color: #8e9aad;
+}
+
+.cmds-label.cmds-label--theme-dark,
+.cmds-form-hint.cmds-form-hint--theme-dark {
+    color: #fff;
 }

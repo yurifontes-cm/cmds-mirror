@@ -142,6 +142,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
                         'cmds-label': true,
+                        [`cmds-label--theme-${theme}`]: theme,
                     })}
                     htmlFor={id}>
                     {label}

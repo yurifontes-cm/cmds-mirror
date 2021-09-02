@@ -3,7 +3,7 @@
 exports[`FormHint should render correctly 1`] = `
 <div>
   <div
-    class="cmds-form-hint qa-form-hint-yep"
+    class="cmds-form-hint cmds-form-hint--theme-light qa-form-hint-yep"
     id="yep-hint"
   >
     this would be under an input

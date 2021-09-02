@@ -11,8 +11,16 @@
     }
 }
 
+.cmds-form-hint.cmds-form-hint--theme-dark {
+    color: #9b9bc0;
+}
+
 .cmds-form-hint.is-invalid {
     color: $cmds-form-hint-invalid-text-color;
+}
+
+.cmds-form-hint.cmds-form-hint--theme-dark.is-invalid {
+    color: #e85858;
 }
 
 .cmds-form-hint--no-block {

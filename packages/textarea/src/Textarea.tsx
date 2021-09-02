@@ -121,6 +121,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
                         'cmds-label': true,
+                        [`cmds-label--theme-${theme}`]: theme,
                     })}
                     htmlFor={id}>
                     {label}
