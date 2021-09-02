@@ -15,6 +15,7 @@ interface Props {
     errorMessage?: React.ReactNode;
     id: string;
     isInvalid?: boolean;
+    theme?: 'light' | 'dark';
 }
 
 class FormHint extends PureComponent<Props> {
@@ -31,19 +32,25 @@ class FormHint extends PureComponent<Props> {
         id: PropTypes.string.isRequired,
         /** Flags whether or not to show desription or error text */
         isInvalid: PropTypes.bool,
+        /**
+         * Sets the theme for the component.
+         */
+        theme: PropTypes.oneOf(['light', 'dark']),
     };
 
     static defaultProps = {
         block: true,
+        theme: 'light',
     };
 
     render() {
-        const {block, id, isInvalid, errorMessage, description} = this.props;
+        const {block, id, isInvalid, errorMessage, description, theme} = this.props;
 
         return (
             <div
                 className={classNames({
                     'cmds-form-hint': true,
+                    [`cmds-form-hint--theme-${theme}`]: theme,
                     'cmds-form-hint--no-block': !block,
                     'is-invalid': isInvalid,
                     [`qa-form-hint-${id}`]: true,

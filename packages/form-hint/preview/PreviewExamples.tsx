@@ -61,7 +61,44 @@ const examples = [
                 <div style={{padding: '1rem', backgroundColor: '#666'}} />
             </div>
         )
-    }
+    },
+    {
+        name: 'Dark mode default',
+        category: 'Dark mode',
+        component: () => (
+            <div>
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+                <FormHint id="wat" description="this would be under an input" theme="dark" />
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+            </div>
+        )
+    },
+    {
+        name: 'With regular link',
+        category: 'Dark mode',
+        component: () => (
+            <div>
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+                <FormHint theme="dark" id="wat" description={
+                    <React.Fragment>
+                        Control the preview text that appears in most inboxes. <a href="#">Learn more</a>
+                    </React.Fragment>
+                } />
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+            </div>
+        )
+    },
+    {
+        name: 'Invalid with error',
+        category: 'Dark mode',
+        component: () => (
+            <div>
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+                <FormHint theme="dark" id="huh" errorMessage="noooo" isInvalid={true} />
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+            </div>
+        )
+    },
 ];
 
 export {examples};
