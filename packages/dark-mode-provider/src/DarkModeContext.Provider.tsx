@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {DarkModeContext} from './darkModeContext';
+import {DarkModeContext} from './DarkModeContext';
 import {Theme} from './Theme';
 
 interface DarkModeProps {
@@ -17,28 +17,29 @@ const getFeaturesQueryString = (featureIds: number[]) => {
     return featureIds.reduce((prev, curr) => `${prev}id=${curr}`, '?');
 };
 
-const isFeatureFlagEnabled = async (): Promise<boolean> => {
+const fetchFeatureFlagStatus = (): Promise<boolean> => {
     const featuresUrl = `/cm-api/accounts/current/features${getFeaturesQueryString([FEATURE_FOR_DARK_MODE])}`;
 
-    try {
-        const response = await fetch(featuresUrl, {
-            headers: {
-                Accept: FEATURES_API_VERSION_HEADER,
-            },
-            method: 'GET',
-            credentials: 'include',
-        });
+    return fetch(featuresUrl, {
+        headers: {
+            Accept: FEATURES_API_VERSION_HEADER,
+        },
+        method: 'GET',
+        credentials: 'include',
+    })
+        .then((response) => {
+            if (!response.ok) {
+                return false;
+            }
 
-        if (!response.ok) {
-            return false;
-        }
+            return response.json();
+        })
+        .then((json) => {
+            const {data}: {data: {[key: number]: boolean}} = json;
 
-        const {data}: {data: {[key: number]: boolean}} = await response.json();
-
-        return data[FEATURE_FOR_DARK_MODE];
-    } catch {
-        return false;
-    }
+            return data[FEATURE_FOR_DARK_MODE];
+        })
+        .catch(() => false);
 };
 
 const DarkModeProvider = ({children}: DarkModeProps) => {
@@ -47,17 +48,13 @@ const DarkModeProvider = ({children}: DarkModeProps) => {
     });
 
     useEffect(() => {
-        const loadFeatureFlagState = async () => {
-            const isFFEnabled = await isFeatureFlagEnabled();
-
+        fetchFeatureFlagStatus().then((isFFEnabled) => {
             setDarkModeContext(() => {
                 return {
                     theme: isFFEnabled ? Theme.DARK : Theme.LIGHT,
                 };
             });
-        };
-
-        loadFeatureFlagState();
+        });
     }, []);
 
     return <DarkModeContext.Provider value={darkModeContext}>{children}</DarkModeContext.Provider>;
