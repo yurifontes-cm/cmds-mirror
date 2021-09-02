@@ -57,10 +57,10 @@
 }
 
 .cmds-button.cmds-button--primary.cmds-button--theme-dark {
-    background: #fff;
-    border-color: #fff;
+    background: #71daab;
+    border-color: #71daab;
     box-shadow: none;
-    color: #1c1c30;
+    color: #1d1e42;
     text-shadow: none;
 }
 
@@ -72,6 +72,12 @@
         rgba($cmds-button-primary-gradient-top-color-hover, 0)
     );
     color: $cmds-button-primary-foreground-color; // [3]
+}
+
+.cmds-button.cmds-button--primary.cmds-button--theme-dark:hover {
+    background: #40b17f; // test
+    border-color: #40b17f; // test
+    color: #1d1e42;
 }
 
 .cmds-button.cmds-button--primary:focus {
@@ -99,11 +105,15 @@
 }
 
 .cmds-button.cmds-button--secondary.cmds-button--theme-dark {
-    background: #1c1c30;
-    border-color: #1c1c30;
+    background: transparent;
+    border-color: #bfbfd2;
     box-shadow: none;
-    color: #8e9aad;
+    color: #fff;
     text-shadow: none;
+}
+
+.cmds-button.cmds-button--secondary.cmds-button--theme-dark:hover {
+    background: #26264f; // test
 }
 
 .cmds-button.cmds-button--secondary:hover {
@@ -162,6 +172,13 @@
     text-shadow: none;
 }
 
+.cmds-button.cmds-button--theme-dark.cmds-button--primary:disabled,
+.cmds-button.cmds-button--theme-dark.cmds-button--primary.is-disabled {
+    background: #676785;
+    border-color: #676785;
+    color: #43435c;
+}
+
 .cmds-button.cmds-button--secondary:disabled,
 .cmds-button.cmds-button--secondary.is-disabled {
     background-color: $cmds-button-secondary-disabled-background-color;
@@ -169,6 +186,13 @@
     box-shadow: none;
     color: $cmds-button-secondary-disabled-color;
     text-shadow: none;
+}
+
+.cmds-button.cmds-button--theme-dark.cmds-button--secondary:disabled,
+.cmds-button.cmds-button--theme-dark.cmds-button--secondary.is-disabled {
+    border-color: #676785;
+    background: transparent;
+    color: #676785;
 }
 
 /**
@@ -185,11 +209,19 @@
     padding: 0;
 }
 
+.cmds-button.cmds-button--theme-dark.cmds-button--link {
+    color: #4ac8fe;
+}
+
 .cmds-button.cmds-button--link-secondary {
     border-radius: 0; // [1]
     color: $cmds-g-color-link-secondary;
     font-weight: $cmds-button-link-secondary-font-weight;
     padding: 0;
+}
+
+.cmds-button.cmds-button--theme-dark.cmds-button--link-secondary {
+    color: #fff;
 }
 
 .cmds-button.cmds-button--link:active,
@@ -201,8 +233,16 @@
     color: $cmds-g-color-blue-800;
 }
 
+.cmds-button.cmds-button--theme-dark.cmds-button--link:hover {
+    color: #2c9ccc;
+}
+
 .cmds-button.cmds-button--link-secondary:hover {
     color: $cmds-g-color-text-primary;
+}
+
+.cmds-button.cmds-button--theme-dark.cmds-button--link-secondary:hover {
+    color: #9b9bc0;
 }
 
 .cmds-button.cmds-button--link:focus {
