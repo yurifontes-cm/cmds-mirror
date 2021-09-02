@@ -155,6 +155,7 @@ const controlSetup = {
         isInvalid: false,
         hasPlaceholder: true,
         hasDescription: true,
+        theme: 'light',
     }
 }
 

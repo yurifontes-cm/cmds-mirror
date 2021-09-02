@@ -138,6 +138,10 @@ interface Props {
      */
     textAlign?: 'center' | 'left';
     /**
+     * Sets the theme for the component.
+     */
+    theme?: 'light' | 'dark';
+    /**
      * Main content for the tooltip. Must be used with `tooltipTriggerSlot`.
      */
     tooltipSlot: React.ReactNode | React.ReactNode[];
@@ -161,6 +165,7 @@ class Tooltip extends PureComponent<Props> {
         isInline: true,
         position: 'bottom-center',
         type: 'tooltip',
+        theme: 'light',
         isTriggerFocusableElement: false,
         version: 'current',
     };
@@ -182,6 +187,7 @@ class Tooltip extends PureComponent<Props> {
             type,
             width,
             qaOverride,
+            theme,
             tooltipSlot,
             tooltipTriggerSlot,
             textAlign,
@@ -190,6 +196,7 @@ class Tooltip extends PureComponent<Props> {
 
         const classList = classNames({
             'cmds-tooltip': true,
+            [`cmds-tooltip--theme-${theme}`]: theme,
             [`cmds-tooltip--version-${version}`]: true,
             'cmds-tooltip--nowrap': width === 'auto',
             [`cmds-tooltip--${type}`]: type,

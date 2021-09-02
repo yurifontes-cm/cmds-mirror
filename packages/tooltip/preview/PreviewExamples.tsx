@@ -70,6 +70,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         <React.Fragment>
                             {exampleState.trigger === 'inline' && `If you want to `}
                             <Tooltip
+                                theme={exampleState.theme}
                                 isTriggerFocusableElement={exampleState.trigger === 'button'}
                                 width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                 id="example-tooltip"
@@ -92,6 +93,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     ) : (
                         <React.Fragment>
                             <Tooltip
+                                theme={exampleState.theme}
                                 isTriggerFocusableElement={exampleState.trigger === 'button'}
                                 width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                 type="infotip"
@@ -289,6 +291,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -299,6 +316,7 @@ const controlSetup = {
         width: 'default',
         type: 'tooltip',
         textAlign: 'center',
+        theme: 'dark',
     },
 }
 

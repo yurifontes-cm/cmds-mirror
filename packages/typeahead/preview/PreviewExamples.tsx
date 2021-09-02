@@ -173,6 +173,7 @@ const controlSetup = {
         isNoOptionsTextVisible: true,
         hasCustomNoOptionsMessage: false,
         hasCustomCursor: false,
+        theme: 'light',
     }
 }
 
@@ -257,6 +258,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         }),
                     }
                 : undefined}
+                theme={exampleState.theme}
             />
         </div>
     )
