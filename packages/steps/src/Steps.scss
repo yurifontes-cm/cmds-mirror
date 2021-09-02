@@ -6,6 +6,19 @@
     position: relative;
 }
 
+.cmds-steps.cmds-steps--theme-dark.cmds-steps--inactive,
+.cmds-steps.cmds-steps--theme-dark.cmds-steps--inactive .cmds-steps__title {
+    color: #9b9bc0;
+}
+
+.cmds-steps.cmds-steps--theme-dark.cmds-steps--completed::before {
+    border-left-color: #7cc3a3;
+}
+
+.cmds-steps.cmds-steps--theme-dark .cmds-steps__step {
+    color: #7cc3a3;
+}
+
 .cmds-steps::before {
     border-left: 1px solid $cmds-steps-border-color;
     content: '';

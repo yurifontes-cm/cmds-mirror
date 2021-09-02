@@ -39,6 +39,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     return (
         <div style={{width: '100%'}}>
             <Steps
+                theme={exampleState.theme}
                 spacing={spacing}
                 step={1}
                 status={statusSetup.step1}
@@ -54,7 +55,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 }>
                 <div>@ripcurl.com.au</div>
             </Steps>
-            <Steps spacing={spacing} step={2} status={statusSetup.step2} title="DNS settings">
+            <Steps theme={exampleState.theme} spacing={spacing} step={2} status={statusSetup.step2} title="DNS settings">
                 <Spacing bottom="base">
                     You (or someone else) will need access to your domain's DNS host to complete this.
                 </Spacing>
@@ -80,9 +81,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     </Box>
                 </div>
             </Steps>
-            <Steps spacing={spacing} step={3} status={statusSetup.step3} title="Confirmation" />
-            <Steps spacing={spacing} step={4} status={statusSetup.step4} title="The end" />
-            <Steps spacing={spacing} step={5} status={statusSetup.step5} title="Not ready!">
+            <Steps theme={exampleState.theme} spacing={spacing} step={3} status={statusSetup.step3} title="Confirmation" />
+            <Steps theme={exampleState.theme} spacing={spacing} step={4} status={statusSetup.step4} title="The end" />
+            <Steps theme={exampleState.theme} spacing={spacing} step={5} status={statusSetup.step5} title="Not ready!">
                 this is gonna be, gonna be
             </Steps>
         </div>
@@ -147,7 +148,22 @@ const controls = [
                 id: 'xx-large',
             },
         ],
-    }
+    },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -155,6 +171,7 @@ const controlSetup = {
     defaultState: {
         composition: 'progress',
         spacing: 'large',
+        theme: 'light',
     },
 };
 
