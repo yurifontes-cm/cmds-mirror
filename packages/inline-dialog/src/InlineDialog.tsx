@@ -86,6 +86,10 @@ interface InlineDialogProps {
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
+    /**
+     * Sets the theme for the component.
+     */
+     theme?: 'light' | 'dark';
 }
 const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     isDialogControlledOpen,
@@ -104,6 +108,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     isFocusTrapEnabled = true,
     width: boxWidth = 'auto',
     version = 'current',
+    theme = 'light',
 }: InlineDialogProps, ref) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const prevDialogOpen = usePrevious(isDialogOpen);
@@ -287,7 +292,11 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
                             }}
                             ref={innerDialogRef}
                             className="cmds-inline-dialog__positioner">
-                            <div className="cmds-inline-dialog__box" style={inlineDialogBoxStyles(boxWidth)}>
+                            <div className={classNames({
+                                'cmds-inline-dialog__box': true,
+                                [`cmds-inline-dialog--theme-${theme}`]: theme,
+                            })} 
+                            style={inlineDialogBoxStyles(boxWidth)}>
                                 {contentSlot}
                             </div>
                         </div>

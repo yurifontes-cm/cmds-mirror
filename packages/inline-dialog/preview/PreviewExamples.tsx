@@ -62,6 +62,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -69,6 +84,7 @@ const controlSetup = {
     defaultState: {
         offset: 'top-viewport',
         width: 'auto',
+        theme: 'light',
     },
 }
 
@@ -160,6 +176,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     </Button>
                 }
                 offset={dialogOffset}
+                theme={exampleState.theme}
                 contentSlot={
                     <Spacing inside="base">
                         <Choice

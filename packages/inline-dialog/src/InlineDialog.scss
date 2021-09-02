@@ -21,3 +21,9 @@
     color: $cmds-inline-dialog-box-text-color;
     font-size: rem($cmds-g-font-size);
 }
+
+.cmds-inline-dialog__box.cmds-inline-dialog--theme-dark {
+    background-color: #1d1e42;
+    border-color: #43435c;
+    color: #9b9bc0;
+}
