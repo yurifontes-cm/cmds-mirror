@@ -762,41 +762,46 @@ describe('Multi date range Calendar', () => {
 
     it('should make ref accessible for getting dialog dimensions', () => {
 
-        const mockFn = jest.fn();
+        const mockDimension = jest.fn();
 
         const RefTest = () => {
-    const [currentDate, setCurrentDate] = useState({
-        day: 2,
-        month: 2,
-        year: 2020,
-    })
+            const [currentDate, setCurrentDate] = useState({
+                day: 2,
+                month: 2,
+                year: 2020,
+            })
 
-    const calendarRef = useRef(null);
+            const calendarRef = useRef(null);
 
-    return (<div><button className="qa-reftest" onClick={() => {
-        mockFn(calendarRef.current.getBoundingClientRect());
-    }}>Get dimensions</button><Calendar ref={calendarRef} numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
-        console.log('setting current date to: ', {day, month, year});
-        setCurrentDate({day, month, year});
-    }} id="yep" /></div>);
-    
-}
+            return (
+                <div>
+                    <button className="qa-reftest" onClick={() => {
+                        const dimensions = calendarRef.current.getBoundingClientRect();
+                        mockDimension(dimensions);
+                    }}>
+                        Get dimensions
+                    </button>
+                    <Calendar id="yep" ref={calendarRef} numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
+                        console.log('setting current date to: ', {day, month, year});
+                        setCurrentDate({day, month, year});
+                    }} />
+                </div>
+            );
+        }
 
-    const {container} = render(<RefTest />);
+        const {container} = render(<RefTest />);
 
-    fireEvent.click(container.querySelector('.qa-reftest'))
-    expect(mockFn).toHaveBeenCalled();
-    expect(mockFn).toHaveBeenCalledWith({
-        bottom: 0,
-        top: 0,
-        left: 0,
-        right: 0,
-        width: 0,
-        height: 0,
+        fireEvent.click(container.querySelector('.qa-reftest'))
+        expect(mockDimension).toHaveBeenCalled();
+        expect(mockDimension).toHaveBeenCalledWith({
+            x: 0,
+            y: 0,
+            bottom: 0,
+            height: 0,
+            left: 0,
+            right: 0,
+            top: 0,
+            width: 0,
+        });
     });
-
-
-    });
-
-
 });
