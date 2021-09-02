@@ -33,6 +33,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -41,6 +56,7 @@ const controlSetup = {
         hideLabel: false,
         isDisabled: false,
         appearance: 'default',
+        theme: 'light',
     },
 }
 
@@ -52,6 +68,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 hideLabel: exampleState.hideLabel,
                 disabled: exampleState.isDisabled,
                 appearance: exampleState.appearance,
+                theme: exampleState.theme,
                 ...exampleState,
             }}
             id="example-toggle"

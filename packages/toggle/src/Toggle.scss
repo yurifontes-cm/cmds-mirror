@@ -1,6 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+.cmds-toggle.cmds-toggle--theme-dark {
+
+}
+
 .cmds-toggle.is-disabled .cmds-toggle__box {
     opacity: $cmds-g-opacity-disabled;
 }

@@ -15,6 +15,7 @@ interface Props {
     label: string;
     hideLabel?: boolean;
     qaOverride?: string;
+    type: 'tooltip' | 'infotip';
     version?: 'legacy' | 'current' | 'next';
 }
 
@@ -52,6 +53,10 @@ class Toggle extends PureComponent<Props> {
          */
         qaOverride: PropTypes.string,
         /**
+         * Sets the theme for the component.
+         */
+        theme: PropTypes.oneOf(['light', 'dark']),
+        /**
          * Provides a way to manage visual breaking changes.
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
@@ -61,10 +66,11 @@ class Toggle extends PureComponent<Props> {
         onClick: () => {},
         onChange: () => {},
         version: 'current',
+        theme: 'light',
     };
 
     render() {
-        const {appearance, onClick, onChange, checked, disabled, id, label, hideLabel, qaOverride, version, ...props} = this.props;
+        const {appearance, onClick, onChange, checked, disabled, id, label, hideLabel, qaOverride, theme, version, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
@@ -75,6 +81,7 @@ class Toggle extends PureComponent<Props> {
                 className={classNames(
                     {
                         'cmds-toggle': true,
+                        [`cmds-toggle--theme-${theme}`]: theme,
                         [`cmds-toggle--version-${version}`]: true,
                         'is-disabled': disabled,
                         [`cmds-toggle--${appearance}`]: appearance,
