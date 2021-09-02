@@ -1,4 +1,5 @@
 import React from 'react';
+import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import './FormLabel.scss';
 
@@ -7,11 +8,13 @@ type FormLabelProps =
           children: React.ReactNode | React.ReactNode[];
           htmlFor: string;
           type: 'single';
+          theme?: 'light' | 'dark';
       }
     | {
           children: React.ReactNode | React.ReactNode[];
           htmlFor?: string;
           type: 'multi';
+          theme?: 'light' | 'dark';
       };
 
 enum LabelTypes {
@@ -19,13 +22,18 @@ enum LabelTypes {
     Multi = 'multi',
 }
 
-export const FormLabel = ({children, htmlFor, type, ...props}: FormLabelProps) => {
+export const FormLabel = ({children, htmlFor, type, theme, ...props}: FormLabelProps) => {
     const Tag = type === LabelTypes.Single ? 'label' : 'legend';
+
+    const classList = classNames({
+        'cmds-label': true,
+        [`cmds-label--theme-${theme}`]: theme,
+    });
 
     return React.createElement(
         Tag,
         {
-            className: 'cmds-label',
+            className: classList,
             htmlFor,
             ...props,
         },
@@ -46,4 +54,8 @@ FormLabel.propTypes = {
      * Either single for `label`, or multi for `legend`.
      */
     type: PropTypes.oneOf(['single', 'multi']),
+    /**
+     * Sets the theme for the component.
+     */
+    theme: PropTypes.oneOf(['light', 'dark']),
 };
