@@ -1,0 +1,53 @@
+import React, {useState, useRef, useLayoutEffect} from 'react';
+import {Button} from '@cmds/button';
+import {CloseIcon} from '@cmds/icon';
+import classNames from 'classnames';
+import './CollapsedMenu.scss';
+
+interface CollapsedMenuProps {
+    links: any[];
+    onClose: () => void;
+}
+const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
+    const collapsedMenu = useRef<HTMLDivElement>(null);
+
+    useLayoutEffect(() => {
+        function handleClassList() {
+            setTimeout(() => {
+                if (collapsedMenu.current !== null) {
+                    collapsedMenu.current.classList.add('is-menu-active');
+                }
+            }, 100);
+        }
+
+        handleClassList();
+    }, []);
+
+    return (
+        <div ref={collapsedMenu} className="cmds-collapsed-menu__content">
+            <ul>
+                {links.map(({name, link, id, qaOverride}: any) => (
+                    <li key={`collapsed-site-navigation-${id}`}>
+                        <a
+                            className={classNames({
+                                'cmds-collapsed-menu__link': true,
+                                [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
+                                'is-active': false,
+                            })}
+                            href={link}
+                            title={name}>
+                            <span>{name}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            <div className="cmds-collapsed-menu__close-button">
+                <Button id="close-nav" isIconOnly={true} onClick={onClose}>
+                    <CloseIcon size="base" />
+                </Button>
+            </div>
+        </div>
+    );
+};
+
+export {CollapsedMenuList};

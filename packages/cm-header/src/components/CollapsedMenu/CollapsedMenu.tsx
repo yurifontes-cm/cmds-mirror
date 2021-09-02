@@ -1,9 +1,7 @@
-import React, {useState, useRef, useLayoutEffect} from 'react';
-import {Button} from '@cmds/button';
-import {CloseIcon} from '@cmds/icon';
+import React, {useState} from 'react';
 import {HamburgerIcon} from '../HamburgerIcon';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import classNames from 'classnames';
+import {CollapsedMenuList} from './CollapsedMenuList';
 import './CollapsedMenu.scss';
 
 interface CollapsedMenuProps {
@@ -11,21 +9,6 @@ interface CollapsedMenuProps {
 }
 const CollapsedMenu = ({links}: CollapsedMenuProps) => {
     const [isMenuActive, setMenuActive] = useState(false);
-    const collapsedMenu = useRef<HTMLDivElement>(null);
-
-    useLayoutEffect(() => {
-        function handleClassList() {
-            setTimeout(() => {
-                if (collapsedMenu.current !== null) {
-                    collapsedMenu.current.classList.add('is-menu-active');
-                }
-            }, 100);
-        }
-
-        if (isMenuActive) {
-            handleClassList();
-        }
-    }, [isMenuActive]);
 
     return (
         <div className="cmds-collapsed-menu">
@@ -45,29 +28,7 @@ const CollapsedMenu = ({links}: CollapsedMenuProps) => {
                     }}
                     id="collapsed-navigation-panel"
                     excludeIds={['cmds-collapsed-menu-trigger']}>
-                    <div ref={collapsedMenu} className="cmds-collapsed-menu__content">
-                        <ul>
-                            {links.map(({name, link, id, qaOverride}: any) => (
-                                <li key={`collapsed-site-navigation-${id}`}>
-                                    <a
-                                        className={classNames({
-                                            'cmds-collapsed-menu__link': true,
-                                            [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
-                                            'is-active': false,
-                                        })}
-                                        href={link}
-                                        title={name}>
-                                        <span>{name}</span>
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                        <div className="cmds-collapsed-menu__close-button">
-                            <Button id="close-nav" isIconOnly={true} onClick={() => setMenuActive(false)}>
-                                <CloseIcon size="base" />
-                            </Button>
-                        </div>
-                    </div>
+                    <CollapsedMenuList links={links} onClose={() => setMenuActive(false)} />
                 </ReactClickOutside>
             ) : null}
         </div>

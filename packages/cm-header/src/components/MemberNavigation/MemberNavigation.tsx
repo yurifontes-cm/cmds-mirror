@@ -18,11 +18,9 @@ import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import {Permissions} from '../../CmHeader.types';
 import {NotificationsContext} from '../Notifications/NotificationsContext';
 import {memberNavigationLinks} from '../../CmHeader.paths';
+import {CollapsedMenuList} from '../CollapsedMenu/CollapsedMenuList';
 
 import './MemberNavigation.scss';
-import {Button} from '@cmds/button';
-import {CloseIcon} from '@cmds/icon';
-import classNames from 'classnames';
 
 const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.direct]: 'menu-button',
@@ -220,33 +218,7 @@ const MemberNavigation = () => {
                                         id="member-navigation"
                                         callback={toggleActive}
                                         excludeIds={[MEMBER_MENU_ID[accountType!]]}>
-                                        <div ref={collapsedMenu} className="cmds-takeover-member-menu__content">
-                                            <ul>
-                                                {links.map(({name, link, id, qaOverride}: any) => (
-                                                    <li key={`collapsed-site-navigation-${id}`}>
-                                                        <a
-                                                            className={classNames({
-                                                                'cmds-takeover-member-menu__link': true,
-                                                                [`qa-collapsed-nav-main-link-${qaOverride ??
-                                                                    name}`]: true,
-                                                                'is-active': false,
-                                                            })}
-                                                            href={link}
-                                                            title={name}>
-                                                            <span>{name}</span>
-                                                        </a>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                            <div className="cmds-takeover-member-menu__close-button">
-                                                <Button
-                                                    id="close-nav"
-                                                    isIconOnly={true}
-                                                    onClick={() => setActive(false)}>
-                                                    <CloseIcon size="base" />
-                                                </Button>
-                                            </div>
-                                        </div>
+                                        <CollapsedMenuList links={links} onClose={() => setActive(false)} />
                                     </ReactClickOutside>
                                 </div>
                             </React.Fragment>
