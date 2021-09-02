@@ -74,6 +74,10 @@ interface Props {
      */
     qaOverride?: string;
     /**
+     * Sets the theme for the component.
+     */
+    theme?: 'light' | 'dark';
+    /**
      * Contents of the Textarea.
      */
     value: string;
@@ -101,6 +105,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
             required = false,
             resize,
             qaOverride,
+            theme = 'light',
             value,
             version = 'current',
             ...props
@@ -127,6 +132,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                     autoFocus={autoFocus}
                     className={classNames({
                         'cmds-textarea': true,
+                        [`cmds-textarea--theme-${theme}`]: theme,
                         [`cmds-textarea--version-${version}`]: true,
                         [`cmds-textarea--resize-${resize}`]: resize,
                         'is-invalid': isInvalid,

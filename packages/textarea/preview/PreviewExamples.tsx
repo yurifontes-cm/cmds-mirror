@@ -61,6 +61,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -72,6 +87,7 @@ const controlSetup = {
         isInvalid: false,
         hasPlaceholder: true,
         hasDescription: true,
+        theme: 'light',
     }
 }
 
@@ -100,6 +116,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     isCounterVisible: exampleState.isCounterVisible,
                     maxLength: exampleState.isCounterVisible && 500,
                     height: exampleState.height,
+                    theme: exampleState.theme,
                 }}
             />
         </div>

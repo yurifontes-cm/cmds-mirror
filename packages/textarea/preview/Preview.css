@@ -26,3 +26,7 @@
     font-weight: 600;
     src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
 }
+
+html {
+    background-color: #141432;
+}

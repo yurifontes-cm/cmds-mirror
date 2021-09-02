@@ -19,8 +19,19 @@
     width: 100%;
 }
 
+.cmds-textarea.cmds-textarea--theme-dark {
+    background-color: transparent;
+    box-shadow: 0 0 0 1px #bfbfd2;
+    color: #fff;
+}
+
 .cmds-textarea:focus {
     box-shadow: $cmds-textarea-focus-shadow;
+}
+
+.cmds-textarea.cmds-textarea--theme-dark:focus {
+    box-shadow: 0 0 0 1px #d4e2fa,
+                0 0 0 4px #74b0f3;
 }
 
 .cmds-textarea:disabled {
