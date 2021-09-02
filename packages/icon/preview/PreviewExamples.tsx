@@ -36,6 +36,7 @@ import {
     ListIcon,
     ThumbnailIcon,
     CogIcon,
+    FilterIcon,
 } from '../src';
 
 
@@ -165,6 +166,10 @@ const controls = [
                 name :'CogIcon',
                 id: 'CogIcon',
             },
+            {
+                name :'FilterIcon',
+                id: 'FilterIcon',
+            },
         ]
             .concat()
             .sort((a: any, b: any) => {
@@ -276,6 +281,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         UserCheckIcon,
         UserCrossIcon,
         CogIcon,
+        FilterIcon,
     };
 
     const Tag = IconByType[exampleState.icon];

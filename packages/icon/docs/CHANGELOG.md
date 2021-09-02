@@ -1,3 +1,6 @@
+#### 11.1.0 (2 Sep 2021)
+-  Add: New icon, `FilterIcon`.
+
 #### 11.0.0 (5 Jul 2021)
 * Update: Visual appearance of `InfoIcon`.
 

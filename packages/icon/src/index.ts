@@ -34,6 +34,7 @@ export {UserCheckIcon} from './UserCheckIcon';
 export {UserCrossIcon} from './UserCrossIcon';
 export {UserIcon} from './UserIcon';
 export {CogIcon} from './CogIcon';
+export {FilterIcon} from './FilterIcon';
 
 export {CloseIconDeprecated} from './CloseIconDeprecated';
 export {SearchIconDeprecated} from './SearchIconDeprecated';

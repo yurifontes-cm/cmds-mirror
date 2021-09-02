@@ -222,32 +222,32 @@ const stepsIcon = () => (
 
 const componentIconExamples = [
     {
-        name: 'Close icon',
+        name: 'Close Icon',
         category: 'Component icons',
         component: closeIcon,
     },
     {
-        name: 'Overflow icon',
+        name: 'Overflow Icon',
         category: 'Component icons',
         component: overflowIcon,
     },
     {
-        name: 'Star icon',
+        name: 'Star Icon',
         category: 'Component icons',
         component: starIcon,
     },
     {
-        name: 'Star icon filled',
+        name: 'Star Icon Filled',
         category: 'Component icons',
         component: starIconFilled,
     },
     {
-        name: 'Star icon interactive',
+        name: 'Star Icon Interactive',
         category: 'Component icons',
         component: starIconInteractive,
     },
     {
-        name: 'Steps icon',
+        name: 'Steps Icon',
         category: 'Component icons',
         component: stepsIcon,
     },
