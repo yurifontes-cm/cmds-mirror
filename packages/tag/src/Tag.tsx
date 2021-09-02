@@ -33,12 +33,16 @@ interface TagProps {
      */
     qaOverride?: string;
     /**
+     * Sets the theme for the component.
+     */
+    theme?: 'light' | 'dark';
+    /**
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
 }
 
-const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ariaLabel, qaOverride, version = 'current'}: TagProps) => {
+const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ariaLabel, qaOverride, theme = 'light', version = 'current'}: TagProps) => {
 
     const hasChildren = Boolean((children as React.ReactElement).props);
 
@@ -46,6 +50,7 @@ const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ari
         <div
             className={classNames({
                 'cmds-tag': true,
+                [`cmds-tag--theme-${theme}`]: theme,
                 [`cmds-tag--version-${version}`]: true,
                 'is-hoverable': hasChildren && !isDisabled,
                 'is-dismissible': isDismissible,

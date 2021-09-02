@@ -25,6 +25,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 
@@ -34,6 +49,7 @@ const controlSetup = {
         disabled: false,
         dismissible: false,
         hasRouter: false,
+        theme: 'light',
     },
 }
 
@@ -45,6 +61,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="newsletter"
                 isDisabled={exampleState.disabled}
                 isDismissible={exampleState.dismissible}
+                theme={exampleState.theme}
                 onDismiss={() => {
                     console.log('dismissed!');
                 }}>

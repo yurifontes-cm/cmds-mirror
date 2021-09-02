@@ -22,6 +22,10 @@
     line-height: 1;
 }
 
+.cmds-tag.cmds-tag--theme-dark .cmds-tag__inner {
+
+}
+
 .cmds-tag:hover .cmds-tag__remove-button:not([disabled]) {
     color: $cmds-tag-delete-button-hover-text-color;
 }
