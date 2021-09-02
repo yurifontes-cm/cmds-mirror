@@ -25,13 +25,21 @@
 }
 
 .cmds-banner.cmds-banner--theme-dark {
-    background-color: #1c1c30;
-    border-color: #1c1c30;
+    background-color: #1d1e42;
+    border-color: #43435c;
     color: $cmds-g-color-white;
 }
 
 .cmds-banner.cmds-banner--theme-dark .cmds-banner__heading {
     color: $cmds-g-color-white;
+}
+
+.cmds-banner.cmds-banner--success::before {
+    background-color: #71daab;
+}
+
+.cmds-banner.cmds-banner--success.cmds-banner--theme-dark .cmds-banner__icon {
+    color: #71daab;
 }
 
 .cmds-banner.cmds-banner--info::before {
@@ -40,6 +48,14 @@
 
 .cmds-banner.cmds-banner--info.cmds-banner--theme-dark .cmds-banner__icon {
     color: #3760ca;
+}
+
+.cmds-banner.cmds-banner--error::before {
+    background-color: #e85858;
+}
+
+.cmds-banner.cmds-banner--error.cmds-banner--theme-dark .cmds-banner__icon {
+    color: #e85858;
 }
 
 .cmds-banner--success {
