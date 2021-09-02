@@ -16,6 +16,10 @@ $cmds-label-spacing-below: $cmds-g-form-label-spacing-below;
     margin-bottom: rem($cmds-label-spacing-below);
 }
 
+.cmds-label--theme-dark {
+    color: $cmds-g-color-white;
+}
+
 .cmds-label--hidden {
     border: 0;
     clip: rect(0 0 0 0);

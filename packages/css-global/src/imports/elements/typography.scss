@@ -15,6 +15,10 @@ html {
     line-height: $cmds-g-line-height;
 }
 
+.l-dark-mode {
+    color: $cmds-g-color-white;
+}
+
 /* Envelope typography
    ========================================================================= */
 .cmds-typography-title-xl {
@@ -170,6 +174,15 @@ h6 {
     line-height: $cmds-g-line-height;
 }
 
+.l-dark-mode h1,
+.l-dark-mode h2,
+.l-dark-mode h3,
+.l-dark-mode h4,
+.l-dark-mode h5,
+.l-dark-mode h6 {
+    color: $cmds-g-color-white;
+}
+
 .cmds-heading-headline:not(div):not(span) {
     font-size: rem($cmds-g-font-size-x-large);
     font-weight: $cmds-g-font-weight-bold;
@@ -195,4 +208,8 @@ h6 {
 .cmds-heading-supplementary:not(div):not(span) {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-small);
+}
+
+.l-dark-mode .cmds-heading-supplementary:not(div):not(span) {
+    color: #9b9bc0;
 }
