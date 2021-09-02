@@ -1,0 +1,43 @@
+{
+    "name": "@cmds/dark-mode-provider",
+    "version": "0.0.0",
+    "description": "",
+    "main": "dist",
+    "module": "dist/esm/index.js",
+    "typings": "dist/index.d.ts",
+    "scripts": {
+        "define": "tsc",
+        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+        "typescript:watch": "tsc --watch --noEmit",
+        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "test:watch": "yarn run test -- --watch",
+        "prepublish": "cd ../.. && npm run prepub @cmds/dark-mode-provider",
+        "preview": "cd ../.. && npm run preview @cmds/dark-mode-provider react",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
+        "revars": "node -r esm ../../scripts/createjsvariables.js",
+        "vars": "node -r esm ../../scripts/createvariables.js",
+        "start": "npm run preview"
+    },
+    "files": ["dist"],
+    "cmds:status": "experimental", 
+    "category": "structure",
+    "cmds:component": "dark-mode-provider",
+    "cmds:menuname": "DarkModeProvider",
+    "cmds:shortdesc": "A short description goes here",
+    "webpack:entry": "src/index.ts",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cmds/css-internal": "5.2.16"
+    },
+    "devDependencies": {
+        "cross-env": "^5.2.0"
+    },
+    "peerDependencies": {
+        "react": ">=16.0.0"
+    }
+}
