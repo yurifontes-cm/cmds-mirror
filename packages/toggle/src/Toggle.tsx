@@ -15,7 +15,7 @@ interface Props {
     label: string;
     hideLabel?: boolean;
     qaOverride?: string;
-    type: 'tooltip' | 'infotip';
+    theme: 'light' | 'dark';
     version?: 'legacy' | 'current' | 'next';
 }
 
