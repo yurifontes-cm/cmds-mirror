@@ -35,6 +35,7 @@ import {
     ListIcon,
     ThumbnailIcon,
     UserIcon,
+    FilterIcon,
 } from '../src';
 
 import {componentIconExamples} from './ComponentIconExamples';
@@ -106,7 +107,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Search icon',
+        name: 'Search Icon',
         category: 'General',
         component: () => (
             <div style={iconContainerStyle}>
@@ -150,7 +151,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Reset icon',
+        name: 'Reset Icon',
         component: () => (
             <div style={iconContainerStyle}>
                 <div>
@@ -445,7 +446,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Close circle icon',
+        name: 'Close circle Icon',
         component: () => (
             <div style={iconContainerStyle}>
                 <div>
@@ -489,7 +490,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Arrow right icon',
+        name: 'Arrow right Icon',
         component: () => (
             <div style={iconContainerStyle}>
                 <div>
@@ -532,7 +533,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Caret icon',
+        name: 'Caret Icon',
         component: () => (
             <div style={iconContainerStyle}>
                 <div>
@@ -588,7 +589,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Horizontal Arrow icon',
+        name: 'Horizontal Arrow Icon',
         component: () => (
             <div>
                 <h3>direction left (default)</h3>
@@ -673,7 +674,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Back icon',
+        name: 'Back Icon',
         category: 'General',
         component: () => (
             <div style={iconContainerStyle}>
@@ -717,7 +718,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Open dropdown icon',
+        name: 'Open Dropdown Icon',
         category: 'General',
         component: () => (
             <div style={iconContainerStyle}>
@@ -761,7 +762,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Close dropdown icon',
+        name: 'Close Dropdown Icon',
         category: 'General',
         component: () => (
             <div style={iconContainerStyle}>
@@ -805,7 +806,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'External link icon',
+        name: 'External Link Icon',
         category: 'General',
         component: () => (
             <div style={iconContainerStyle}>
@@ -849,7 +850,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'User check icon',
+        name: 'User Check Icon',
         category: 'General',
         component: () => (
             <div style={iconContainerStyle}>
@@ -893,7 +894,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'User cross icon',
+        name: 'User Cross Icon',
         category: 'General',
         component: () => (
             <div style={iconContainerStyle}>
@@ -981,7 +982,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'User icon',
+        name: 'User Icon',
         category: 'General',
         component: () => (
             <div style={iconContainerStyle}>
@@ -1019,6 +1020,51 @@ export const staticExamples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <UserIcon size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+
+    },
+    {
+        name: 'Filter Icon',
+        category: 'General',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <FilterIcon size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <FilterIcon size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>20</div>
+                    <div>
+                        <FilterIcon size="20" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <FilterIcon size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <FilterIcon size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <FilterIcon size="x-large" />
                     </div>
                 </div>
             </div>

@@ -12,7 +12,6 @@ import {
 } from '../src';
 
 const sizeStyle = {marginBottom: '8px', textAlign: 'center'};
-const colorStyle = {color: 'red'};
 const iconContainerStyle = {display: 'flex', justifyContent: 'space-between', maxWidth: '300px'};
 
 const copyIcon = () => (
@@ -297,42 +296,42 @@ const editIcon = () => (
 
 const campaignActionsIconExamples = [
     {
-        name: 'Copy icon',
+        name: 'Copy Icon',
         category: 'Campaign actions',
         component: copyIcon,
     },
     {
-        name: 'Delete icon',
+        name: 'Delete Icon',
         category: 'Campaign actions',
         component: deleteIcon,
     },
     {
-        name: 'Preview icon',
+        name: 'Preview Icon',
         category: 'Campaign actions',
         component: previewIcon,
     },
     {
-        name: 'Thumbnail icon',
+        name: 'Thumbnail Icon',
         category: 'Campaign view',
         component: thumbnailIcon,
     },
     {
-        name: 'List icon',
+        name: 'List Icon',
         category: 'Campaign view',
         component: listIcon,
     },
     {
-        name: 'Hide icon',
+        name: 'Hide Icon',
         category: 'Campaign actions',
         component: hideIcon,
     },
     {
-        name: 'Tag icon',
+        name: 'Tag Icon',
         category: 'Campaign actions',
         component: tagIcon,
     },
     {
-        name: 'Edit icon',
+        name: 'Edit Icon',
         category: 'Campaign actions',
         component: editIcon,
     },
