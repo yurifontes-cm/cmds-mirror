@@ -18,8 +18,10 @@
         "vars": "node -r esm ../../scripts/createvariables.js",
         "start": "npm run preview"
     },
-    "files": ["dist"],
-    "cmds:status": "experimental", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "experimental",
     "category": "structure",
     "cmds:component": "dark-mode-provider",
     "cmds:menuname": "DarkModeProvider",
