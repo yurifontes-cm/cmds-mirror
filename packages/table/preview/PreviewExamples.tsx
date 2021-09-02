@@ -101,6 +101,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -117,6 +132,7 @@ const controlSetup = {
         appearance: 'data-table',
         density: 'comfortable',
         tableRow: 'component',
+        theme: 'light',
     }
 }
 
@@ -207,6 +223,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             }
             <Table
                 id="table-preview"
+                theme={exampleState.theme}
                 isSticky={exampleState.isSticky}
                 appearance={exampleState.appearance}
                 density={exampleState.density}

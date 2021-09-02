@@ -44,6 +44,21 @@
     border-color: transparent;
 }
 
+.cmds-table.cmds-table--theme-dark .cmds-tr .cmds-overflow-menu__trigger {
+    color: #fff; // overflow menu icon color
+}
+
+.cmds-table.cmds-table--theme-dark .cmds-tr:hover .cmds-overflow-menu__trigger {
+    border-color: #43435c;
+}
+
+.cmds-table.cmds-table--theme-dark .cmds-tr:hover .cmds-overflow-menu__trigger.is-active,
+.cmds-table.cmds-table--theme-dark .cmds-tr .cmds-overflow-menu__trigger.is-active,
+.cmds-table.cmds-table--theme-dark .cmds-tr .cmds-overflow-menu__trigger.is-active:hover {
+    border-color: #43435c;
+    color: #fff; // overflow menu icon color
+}
+
 .cmds-tr .cmds-td:first-child {
     padding-left: rem($cmds-table-data-th-td-left-spacing);
 }
@@ -96,6 +111,10 @@
 .cmds-tr.is-selected .cmds-td {
     background-color: $cmds-table-data-selected-td-background-color;
     transition: background-color 0ms linear; // [1]
+}
+
+.cmds-table.cmds-table--theme-dark .cmds-tr.is-selected .cmds-td {
+    background-color: #43435c;
 }
 
 /**

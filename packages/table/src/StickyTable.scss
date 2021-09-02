@@ -61,6 +61,15 @@
         }
     }
 
+    .cmds-table.cmds-table--theme-dark.cmds-table--is-sticky .cmds-th,
+    .cmds-table.cmds-table--theme-dark.cmds-table--has-sticky-header-cover .cmds-th:first-child .cmds-th__inner::before {
+        background-color: #141432;
+    }
+
+    .cmds-table.cmds-table--theme-dark.cmds-table--is-sticky .cmds-th__border-bottom {
+        border-bottom-color: #43435c;
+    }
+
     // sticky + density x-compact
     .cmds-table.cmds-table--density-x-compact.cmds-table--is-sticky .cmds-th {
         height: rem($cmds-th-sticky-base-compact-height);

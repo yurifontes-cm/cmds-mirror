@@ -52,6 +52,10 @@ interface Props {
      */
     isFlexible?: boolean;
     /**
+     * Sets the theme for the component.
+     */
+    theme?: 'light' | 'dark';
+    /**
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
@@ -64,6 +68,7 @@ class Table extends PureComponent<Props> {
         hasStickyHeaderCover: true,
         density: 'comfortable',
         isFlexible: true,
+        theme: 'light',
         version: 'current',
     }
 
@@ -79,12 +84,14 @@ class Table extends PureComponent<Props> {
             isFlexible,
             isSticky,
             qaOverride,
+            theme,
             version,
         } = this.props;
 
         const classList = classNames(
             {
                 'cmds-table': true,
+                [`cmds-table--theme-${theme}`]: theme,
                 [`cmds-table--version-${version}`]: true,
                 [`cmds-table--is-sticky`]: isSticky,
                 [`cmds-table--has-sticky-header-cover`]: hasStickyHeaderCover && isSticky,

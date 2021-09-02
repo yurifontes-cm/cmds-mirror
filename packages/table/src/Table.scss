@@ -43,6 +43,10 @@
     text-decoration: underline;
 }
 
+.cmds-table.cmds-table--theme-dark tr:not(.is-disabled):hover > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner):hover {
+    color: #4ac8fe;
+}
+
 /**
  * Table: Th.
  *
@@ -55,6 +59,10 @@
     font-size: rem($cmds-table-th-font-size);
     font-weight: $cmds-table-th-font-weight;
     vertical-align: $cmds-table-th-vertical-align;
+}
+
+.cmds-table.cmds-table--theme-dark .cmds-th {
+    color: #9b9bc0;
 }
 
 .cmds-th:not(:first-child) {
@@ -128,6 +136,11 @@
     height: rem($cmds-td-height-x-compact);
     padding-bottom: rem($cmds-table-density-x-compact-td-vertical-spacing);
     padding-top: rem($cmds-table-density-x-compact-td-vertical-spacing);
+}
+
+.cmds-table.cmds-table--theme-dark .cmds-td {
+    border-bottom-color: #43435c;
+    color: #fff;
 }
 
 /**
