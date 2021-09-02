@@ -199,13 +199,10 @@ const controlSetup = {
         backgroundSetting: 'default',
         chromeOptions: 'all',
         notificationOption: 'none',
-    }
-}
-
+    },
+};
 
 const InteractiveExample = ({controlState: exampleState}) => {
-
-
     const backgroundSettings: {[key: string]: string} = {
         default: '4967de',
         light: 'ffffff',
@@ -231,7 +228,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const notification = notificationSettings[exampleState.notificationOption];
 
     const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
-
 
     return (
         <div style={{maxWidth: '770px', overflowX: 'scroll'}}>
@@ -277,13 +273,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 />
             </div>
         </div>
-    )
-}
-
+    );
+};
 
 const InteractiveExampleResponsive = ({controlState: exampleState}) => {
-
-
     const backgroundSettings: {[key: string]: string} = {
         default: '4967de',
         light: 'ffffff',
@@ -310,10 +303,9 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
 
     const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
 
-
     return (
         <div style={{position: 'fixed', top: '0', left: '0'}}>
-            <div style={{width: '100vw', height: '30rem'}}>
+            <div style={{width: '100vw'}}>
                 <CmHeader
                     {...{
                         permissions: {
@@ -355,9 +347,8 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                 />
             </div>
         </div>
-    )
-}
-
+    );
+};
 
 const examples = [
     {
