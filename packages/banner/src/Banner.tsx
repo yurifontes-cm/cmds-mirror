@@ -67,6 +67,10 @@ class Banner extends PureComponent<Props, {}> {
          * Provides us with the ability to manage visual breaking changes.
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
+        /**
+         * Sets the theme for the component.
+         */
+        theme: PropTypes.oneOf(['light', 'dark']),
     };
 
     static defaultProps = {

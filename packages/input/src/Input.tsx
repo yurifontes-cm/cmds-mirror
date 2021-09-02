@@ -73,6 +73,10 @@ interface Props {
      */
     required?: boolean;
     /**
+     * Sets the theme for the component.
+     */
+    theme?: 'light' | 'dark';
+    /**
      * Specifies the input type.
      */
     type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search' | 'time';
@@ -88,7 +92,6 @@ interface Props {
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
-    theme?: 'light' | 'dark';
 }
 
 const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({

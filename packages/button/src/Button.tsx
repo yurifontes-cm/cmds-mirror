@@ -63,6 +63,10 @@ export interface Props {
      * Specifies the target location of a link within the component, if `href` is provided.
      */
     target?: string;
+    /**
+     * Sets the theme for the component.
+     */
+    theme?: 'light' | 'dark';
     /** Specifies the button type in HTML. */
     type?: string;
     /**
@@ -73,7 +77,6 @@ export interface Props {
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
-    theme?: 'light' | 'dark';
 }
 
 /**
