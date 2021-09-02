@@ -11,6 +11,7 @@ interface Props {
     appearance: 'bright' | 'dark' | 'lozenge' | 'lozenge-unbordered';
     id: string;
     qaOverride?: string;
+    theme?: 'light' | 'dark';
     version?: 'legacy' | 'current' | 'next';
 }
 
@@ -49,6 +50,10 @@ class Tabs extends PureComponent<Props, State> {
          */
         qaOverride: PropTypes.string,
         /**
+         * Sets the theme for the component.
+         */
+        theme: PropTypes.oneOf(['light', 'dark']),
+        /**
          * Provides a way to manage visual breaking changes.
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
@@ -73,7 +78,7 @@ class Tabs extends PureComponent<Props, State> {
     };
 
     render() {
-        const {activeTab, children, id, label, appearance = '', qaOverride, version = 'current'} = this.props;
+        const {activeTab, children, id, label, appearance = '', qaOverride, theme = 'light', version = 'current'} = this.props;
         const {currentIndex} = this.state;
 
         const currentTab = activeTab === undefined ? currentIndex : activeTab;
@@ -83,6 +88,7 @@ class Tabs extends PureComponent<Props, State> {
                 className={classNames(
                     {
                         [`cmds-tabs--version-${version}`]: true,
+                        [`cmds-tabs--theme-${theme}`]: theme,
                         [`cmds-tabs--appearance-${appearance}`]: appearance,
                         'cmds-tabs--appearance-lozenge': appearance === 'lozenge' || appearance === 'lozenge-unbordered',
                         [`qa-tabs-${id}`]: id && !qaOverride,

@@ -41,6 +41,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'theme-dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -49,6 +64,7 @@ const controlSetup = {
         appearance: 'dark',
         supplementaryText: false,
         noTopSpacing: false,
+        theme: 'light',
     },
 }
 
@@ -64,6 +80,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 }}
                 {...{
                     appearance: exampleState.appearance,
+                    theme: exampleState.theme === 'theme-dark' ? 'dark' : exampleState.theme,
                 }}>
                 <Tab
                     topSpacing={exampleState.noTopSpacing ? 'none' : undefined}

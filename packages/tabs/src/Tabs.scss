@@ -18,6 +18,10 @@
     color: $cmds-tabs-appearance-dark-color;
 }
 
+.cmds-tabs.cmds-tabs--theme-dark {
+    color: #fff;
+}
+
 .cmds-tabs__tab-list {
     align-items: flex-end;
     border-bottom: 1px solid $cmds-tabs-tab-list-border-color;
