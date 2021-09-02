@@ -112,12 +112,12 @@
     text-shadow: none;
 }
 
-.cmds-button.cmds-button--secondary.cmds-button--theme-dark:hover {
-    background: #26264f; // test
-}
-
 .cmds-button.cmds-button--secondary:hover {
     background-color: $cmds-button-secondary-background-hover-color;
+}
+
+.cmds-button.cmds-button--secondary.cmds-button--theme-dark:hover {
+    background: #43435c;
 }
 
 .cmds-button.cmds-button--secondary:focus {
