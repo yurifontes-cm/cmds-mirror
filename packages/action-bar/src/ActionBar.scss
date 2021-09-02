@@ -14,6 +14,12 @@
     font-size: rem($cmds-actionbar-font-size);
 }
 
+.cmds-action-bar.cmds-action--theme-dark {
+    background-color: #141432;
+    border-color: #141432;
+    color: #fff;
+}
+
 .cmds-action-bar__description {
     padding: rem($cmds-g-space-small) rem($cmds-g-space-regular);
 }
@@ -26,9 +32,18 @@
     transition: background-color $cmds-g-transition-base $cmds-g-transition-ease-in-out;
 }
 
+.cmds-action--theme-dark .cmds-action-bar__button {
+    color: #fff;
+}
+
 .cmds-action-bar__button:hover {
     background-color: $cmds-actionbar-background-color-hover;
     color: $cmds-actionbar-text-color-hover;
+}
+
+.cmds-action--theme-dark .cmds-action-bar__button:hover {
+    background-color: #9b9bc0;
+    color: #fff;
 }
 
 .cmds-action-bar__button:focus {
@@ -36,8 +51,17 @@
     color: $cmds-actionbar-text-color-focus;
 }
 
+.cmds-action--theme-dark .cmds-action-bar__button:focus {
+    background-color: #9b9bc0;
+    color: #fff;
+}
+
 .cmds-action-bar__button.is-active {
     background-color: $cmds-actionbar-background-color-active;
+}
+
+.cmds-action--theme-dark .cmds-action-bar__button.is-active {
+    background-color: #9b9bc0;
 }
 
 .cmds-action-bar__button:disabled,

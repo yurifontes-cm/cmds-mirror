@@ -45,6 +45,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -52,6 +67,7 @@ const controlSetup = {
     defaultState: {
         description: 'hasButton',
         actionType: 'button',
+        theme: 'light',
     }
 }
 
@@ -218,6 +234,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     exampleState.actionType === 'inlineDialog' && actionSlotInlineDialog ||
                     exampleState.actionType === 'dialog' && actionSlotDialog
                 }
+                theme={exampleState.theme}
             />
         </div>
     )

@@ -8,18 +8,20 @@ interface ActionBarProps {
     /** Adds description and actionable elements on the left side. */
     descriptionSlot: React.ReactNode | React.ReactNode[];
     version?: 'legacy' | 'current' | 'next';
+    theme?: 'light' | 'dark';
 }
 
 /**
  * Creates ActionBar component which accepts the description and descriptionSlot on the left and actionSlot on the right side.
  */
 
-const ActionBar = ({descriptionSlot, actionSlot, version = 'current'}: ActionBarProps) => {
+const ActionBar = ({descriptionSlot, actionSlot, version = 'current', theme = 'light'}: ActionBarProps) => {
     return (
         <div
             className={classNames({
             'cmds-action-bar': true,
             [`cmds-action-bar--version-${version}`]: true,
+            [`cmds-action--theme-${theme}`]: theme,
         })}>
             <div className="cmds-g-layout-pinned">
                 <div className="cmds-action-bar__description cmds-g-layout-grouping">{descriptionSlot}</div>
