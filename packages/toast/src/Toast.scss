@@ -17,7 +17,9 @@
 }
 
 .cmds-toast.cmds-toast--theme-dark {
-
+    background: #1d1e42;
+    border-color: #43435c;
+    box-shadow: none;
 }
 
 .cmds-toast__inner::before {
@@ -39,8 +41,16 @@
     background-color: $cmds-toast-status-success-background-color;
 }
 
+.cmds-toast.cmds-toast--theme-dark.cmds-toast--success .cmds-toast__inner::before {
+    background-color: #71daab;
+}
+
 .cmds-toast--error .cmds-toast__inner::before {
     background-color: $cmds-toast-status-error-background-color;
+}
+
+.cmds-toast.cmds-toast--theme-dark.cmds-toast--error .cmds-toast__inner::before {
+    background-color: #e85858;
 }
 
 .cmds-toast__inner {
@@ -53,6 +63,10 @@
 
 .cmds-toast__inner > p {
     font-size: rem($cmds-toast-paragraph-font-size);
+}
+
+.cmds-toast.cmds-toast--theme-dark .cmds-toast__inner > p {
+    color: #fff;
 }
 
 .cmds-toast__inner > p:not(:last-child) {

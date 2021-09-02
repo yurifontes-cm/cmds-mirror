@@ -166,6 +166,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 Copying ‘21 places to visit in 2021’
                             </Toast>
                             <Toast
+                                theme={exampleState.theme}
                                 appearance="caution"
                                 id="toast-example-caution-2"
                                 {...{
@@ -197,6 +198,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 id="toast-example-success-2"
                                 {...{
                                     heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                                    theme: exampleState.theme,
                                 }}
                             >
                                 <p>
@@ -213,6 +215,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 id="toast-example-error-1"
                                 {...{
                                     heading: exampleState.hasHeading && headingText(exampleState.appearance),
+                                    theme: exampleState.theme
                                 }}
                             >
                                 <p>
