@@ -30,6 +30,10 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
     transition: all $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
+.cmds-choice--theme-dark.cmds-choice.cmds-choice--version-next .cmds-choice-icon  {
+    color: #74b0f3;
+}
+
 .cmds-choice.cmds-choice--version-next .cmds-choice-icon > svg {
     fill: none;
 }
@@ -42,8 +46,16 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
+.cmds-choice--theme-dark.cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-label {
+    color: #9b9bc0;
+}
+
 .cmds-choice.cmds-choice--version-next .cmds-choice--heading {
     color: $cmds-choice-next-heading-color;
+}
+
+.cmds-choice--theme-dark.cmds-choice.cmds-choice--version-next .cmds-choice--heading {
+    color: #fff;
 }
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--panel .cmds-choice-heading {
@@ -175,6 +187,10 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
     padding-left: rem($cmds-g-space-tiny);
 }
 
+.cmds-choice--theme-dark .cmds-choice-label {
+    color: #fff;
+}
+
 .cmds-choice-input:disabled ~ .cmds-choice-label,
 .cmds-choice-input.is-disabled ~ .cmds-choice-label {
     cursor: default;
@@ -186,6 +202,10 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
     font-size: rem($cmds-choice-heading-font-size);
     font-weight: $cmds-choice-heading-font-weight;
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
+}
+
+.cmds-choice--theme-dark.cmds-choice-heading {
+    color: #fff;
 }
 
 .cmds-choice-description {
@@ -432,6 +452,10 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
     }
 }
 
+.cmds-choice--theme-dark.cmds-choice--panel .cmds-choice-label {
+    background-color: #1d1e42;
+}
+
 .cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label {
     cursor: default;
     opacity: $cmds-g-opacity-disabled;
@@ -451,6 +475,11 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 .cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-heading,
 .cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label > .cmds-choice-heading {
     color: $cmds-choice-panel-label-checked-heading-color;
+}
+
+.cmds-choice--theme-dark.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-heading,
+.cmds-choice--theme-dark.cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label > .cmds-choice-heading {
+    color: #fff;
 }
 
 .cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-description,
@@ -500,8 +529,16 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
     background-color: $cmds-choice-background-highlight-color;
 }
 
+.cmds-choice--theme-dark.cmds-choice--base-panel .cmds-choice-input[type='checkbox']:focus + .cmds-choice-label {
+    background-color: #26264f;
+}
+
 .cmds-choice--base-panel .cmds-choice-input[type='radio']:focus + .cmds-choice-label:not(.is-checked) {
     background-color: $cmds-choice-background-highlight-color;
+}
+
+.cmds-choice--theme-dark.cmds-choice--base-panel .cmds-choice-input[type='radio']:focus + .cmds-choice-label:not(.is-checked) {
+    background-color: #26264f;
 }
 
 .cmds-choice--base-panel .cmds-choice-input:focus + .cmds-choice-label {

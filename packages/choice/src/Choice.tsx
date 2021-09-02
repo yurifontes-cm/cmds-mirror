@@ -24,6 +24,7 @@ interface ChoiceProps {
     type: 'radio' | 'checkbox';
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
+    theme?: 'light' | 'dark';
 }
 
 class Choice extends PureComponent<ChoiceProps, {}> {
@@ -101,6 +102,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          * Provides a way to manage visual breaking changes.
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
+        /**
+         * Sets the theme for the component.
+         */ 
+        theme: PropTypes.oneOf(['light', 'dark']), 
     };
 
     static defaultProps = {
@@ -111,6 +116,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         isIndeterminate: false,
         type: 'radio',
         version: 'current',
+        theme: 'light',
     };
 
     render() {
@@ -131,6 +137,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             qaOverride,
             checked,
             version,
+            theme,
             ...inputProps
         } = this.props;
 
@@ -179,6 +186,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                     [`cmds-choice--version-${version}`]: true,
                     [`cmds-choice--panel`]: hasPanelAppearance,
                     [`cmds-choice--${appearanceType}`]: appearanceType,
+                    [`cmds-choice--theme-${theme}`]: theme,
                 })}>
                 {hasPanelAppearance ? (
                     <React.Fragment>

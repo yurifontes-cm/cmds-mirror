@@ -84,6 +84,22 @@ const controls = [
             },
         ],
     },
+
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -93,6 +109,7 @@ const controlSetup = {
         type: 'checkbox',
         isHorizontal: false,
         version: 'current',
+        theme: 'light',
     }
 }
 
@@ -145,6 +162,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 name="edibles"
                 label="Apples"
                 id="example-choice-1"
+                theme={exampleState.theme}
             />
             <Choice
                 version={exampleState.version}
@@ -157,6 +175,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 name="edibles"
                 label="Pears"
                 id="example-choice-2"
+                theme={exampleState.theme}
             />
             <Choice
                 version={exampleState.version}
@@ -169,6 +188,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 name="edibles"
                 label="Bananas"
                 id="example-choice-3"
+                theme={exampleState.theme}
             />
             <Choice
                 version={exampleState.version}
@@ -182,6 +202,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 label="Oranges"
                 id="example-choice-4"
                 disabled={true}
+                theme={exampleState.theme}
             />
             <Choice
                 version={exampleState.version}
@@ -192,6 +213,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="example-choice-5"
                 disabled={true}
                 checked={true}
+                theme={exampleState.theme}
             />
         </React.Fragment>
     );
@@ -231,6 +253,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             </div>
                         }
                         id="example-choice-1"
+                        theme={exampleState.theme}
                     />
                 </div>
                 <div>
@@ -263,6 +286,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             </div>
                         }
                         id="example-choice-2"
+                        theme={exampleState.theme}
                     />
                 </div>
                 <div>
@@ -296,6 +320,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             </div>
                         }
                         id="example-choice-3"
+                        theme={exampleState.theme}
                     />
                 </div>
             </React.Fragment>
@@ -316,6 +341,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         label="Apples"
                         heading={exampleState.appearance !== 'compact-panel' ? `Apples are a delicious sources of vitamins yes dudey dooooo wonderful` : ''}
                         id="example-choice-1"
+                        theme={exampleState.theme}
                     />
                 </div>
                 <div>
@@ -333,6 +359,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         label="Pears are a delicious sources of vitamins"
                         heading={exampleState.appearance !== 'compact-panel' ? `Apples are a delicious sources of yay vitamins yes dudey dooooo wonderful` : ''}
                         id="example-choice-2"
+                        theme={exampleState.theme}
                     />
                 </div>
                 <div>
@@ -349,6 +376,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         name="edibles"
                         label="Bananas"
                         id="example-choice-3"
+                        theme={exampleState.theme}
                     />
                 </div>
                 <div>
@@ -367,6 +395,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         label="Are green and stuff"
                         id="example-choice-4"
                         disabled={true}
+                        theme={exampleState.theme}
                     />
                 </div>
                 <div>
@@ -383,6 +412,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         disabled={true}
                         defaultChecked={true}
                         checked={exampleState.type === 'checkbox' ? true : undefined}
+                        theme={exampleState.theme}
                     />
                 </div>
             </React.Fragment>
