@@ -141,6 +141,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
                         'cmds-label': true,
+                        [`cmds-label--theme-${theme}`]: theme,
                     })}
                     htmlFor={id}
                 >

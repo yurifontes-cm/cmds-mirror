@@ -192,6 +192,7 @@ const Typeahead = ({
                 className={classNames({
                     'cmds-g-visuallyhidden': hideLabel,
                     'cmds-label': true,
+                    [`cmds-label--theme-${theme}`]: theme,
                 })}
                 htmlFor={`react-select-${id}-input`}>
                 {label}
