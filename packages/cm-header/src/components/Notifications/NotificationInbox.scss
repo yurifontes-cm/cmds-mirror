@@ -4,7 +4,7 @@
  *  NotificationInbox
  */
 .cmds-notification-inbox {
-    display: none;
+    display: block;
     height: 18px;
     margin-left: 0;
     margin-right: 12px;
@@ -12,12 +12,6 @@
     padding-right: 12px;
     top: 0;
     position: relative;
-}
-
-@media (min-width: 1024px) {
-    .cmds-notification-inbox {
-        display: block;
-    }
 }
 
 .cmds-notification-inbox__svg {
