@@ -48,10 +48,10 @@ const DarkModeProvider = ({children}: DarkModeProps) => {
     });
 
     useEffect(() => {
-        fetchFeatureFlagStatus().then((isFFEnabled) => {
+        fetchFeatureFlagStatus().then((isFeatureEnabled: boolean) => {
             setDarkModeContext(() => {
                 return {
-                    theme: isFFEnabled ? Theme.DARK : Theme.LIGHT,
+                    theme: isFeatureEnabled ? Theme.DARK : Theme.LIGHT,
                 };
             });
         });
