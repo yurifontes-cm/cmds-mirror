@@ -1,20 +1,19 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import './FormLabel.scss';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 
 type FormLabelProps =
     | {
           children: React.ReactNode | React.ReactNode[];
           htmlFor: string;
           type: 'single';
-          theme?: 'light' | 'dark';
       }
     | {
           children: React.ReactNode | React.ReactNode[];
           htmlFor?: string;
           type: 'multi';
-          theme?: 'light' | 'dark';
       };
 
 enum LabelTypes {
@@ -22,7 +21,9 @@ enum LabelTypes {
     Multi = 'multi',
 }
 
-export const FormLabel = ({children, htmlFor, type, theme, ...props}: FormLabelProps) => {
+export const FormLabel = ({children, htmlFor, type, ...props}: FormLabelProps) => {
+    const {theme} = useContext(DarkModeContext);
+
     const Tag = type === LabelTypes.Single ? 'label' : 'legend';
 
     const classList = classNames({
