@@ -37,7 +37,7 @@ const fetchFeatureFlagStatus = (): Promise<boolean> => {
         .then((json) => {
             const {data}: {data: {[key: number]: boolean}} = json;
 
-            return data[FEATURE_FOR_DARK_MODE];
+            return data[FEATURE_FOR_DARK_MODE] || false;
         })
         .catch(() => false);
 };
