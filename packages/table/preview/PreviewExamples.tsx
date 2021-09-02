@@ -272,6 +272,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {exampleState.tableRow === 'component' ? (
                         selectableTableData.map((item, i) => (
                             <Tr
+                                theme={exampleState.theme}
                                 isMenuVisible={!exampleState.showMenuOnHover}
                                 onSelect={() => onSelectChange(item.id)}
                                 isSelectable={exampleState.isSelectable}

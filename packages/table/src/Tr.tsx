@@ -146,6 +146,10 @@ interface TrProps {
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
+    /**
+     * Sets the theme for the component.
+     */
+    theme?: 'light' | 'dark';
 }
 
 class Tr extends PureComponent<TrProps> {
@@ -169,6 +173,7 @@ class Tr extends PureComponent<TrProps> {
             customRowActionSlot,
             onFavorite,
             onSelect,
+            theme,
             version,
             ...props
         } = this.props;
@@ -266,7 +271,7 @@ class Tr extends PureComponent<TrProps> {
                         }
                         {!isActionsHidden && !isDisabled ? (
                             <div className="cmds-td__overflow-actions-menu">
-                                <OverflowMenu version={version} id={`tr-${id}`} position="bottom-left">
+                                <OverflowMenu version={version} id={`tr-${id}`} position="bottom-left" theme={theme}>
                                     {actions.map((actionItem, index) => (
                                         <OverflowMenuItem
                                             key={`${id}-menu-item-${index}`}
