@@ -11,15 +11,15 @@ interface CollapsedMenuProps {
 }
 const CollapsedMenu = ({links}: CollapsedMenuProps) => {
     const [isMenuActive, setMenuActive] = useState(false);
-    const collapsedMenu = useRef<HTMLLinkElement>(null);
+    const collapsedMenu = useRef<HTMLDivElement>(null);
 
     useLayoutEffect(() => {
         function handleClassList() {
-            if (collapsedMenu.current !== null) {
-                setTimeout(() => {
+            setTimeout(() => {
+                if (collapsedMenu.current !== null) {
                     collapsedMenu.current.classList.add('is-menu-active');
-                }, 100);
-            }
+                }
+            }, 100);
         }
 
         if (isMenuActive) {
