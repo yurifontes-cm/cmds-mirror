@@ -1,3 +1,4 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
 .cmds-header__member-navigation {
@@ -9,7 +10,15 @@
     display: flex;
 }
 
-.cmds-header__member-link { 
+.cmds-header__member-link {
+    display: none;
+}
+
+.c-small-screen-member-menu-wrapper {
+    display: block;
+}
+
+.c-large-screen-member-menu-wrapper {
     display: none;
 }
 
@@ -18,10 +27,18 @@
         align-items: center;
         display: flex;
     }
+
+    .c-small-screen-member-menu-wrapper {
+        display: none;
+    }
+
+    .c-large-screen-member-menu-wrapper {
+        display: block;
+    }
 }
 
 .cmds-header__member-link {
-    color: hsla(0,0%,100%,.8);
+    color: hsla(0, 0%, 100%, 0.8);
     font-size: 12px;
     height: 49px;
     letter-spacing: 0.41px;
@@ -33,7 +50,8 @@
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
     transition: color 0.11s;
 
-    &:hover, &:focus {
+    &:hover,
+    &:focus {
         color: #fff;
     }
 }
@@ -43,11 +61,89 @@
 }
 
 .t-light-header .cmds-header__member-link {
-    color: rgba(51,60,78,.5);
-    letter-spacing: .32px;
+    color: rgba(51, 60, 78, 0.5);
+    letter-spacing: 0.32px;
     font-weight: 600;
     text-shadow: none;
-    &:hover, &:focus {
+    &:hover,
+    &:focus {
         color: #333c4e;
     }
+}
+
+/**
+* Styles for small screens
+*/
+
+.cmds-takeover-member-menu__content {
+    background: rgba(17, 19, 36, 1);
+    color: #fff;
+    height: 100vh;
+    left: 0;
+    opacity: 0;
+    padding: 40px;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transition: opacity 0.3s ease;
+    width: 100%;
+    z-index: 1;
+}
+
+.cmds-takeover-member-menu__content.is-menu-active {
+    opacity: 1;
+}
+
+.cmds-takeover-member-menu__link {
+    color: #fff;
+    display: block;
+    font-size: 1rem;
+    opacity: 0;
+    padding: 1rem 1rem;
+    text-decoration: none;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+    width: 100%;
+    will-change: transform;
+}
+
+.is-menu-active .cmds-takeover-member-menu__link {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.cmds-takeover-member-menu__content li {
+    &:nth-child(1) .cmds-takeover-member-menu__link {
+        transition-delay: 0.1s;
+    }
+
+    &:nth-child(2) .cmds-takeover-member-menu__link {
+        transition-delay: 0.2s;
+    }
+
+    &:nth-child(3) .cmds-takeover-member-menu__link {
+        transition-delay: 0.3s;
+    }
+
+    &:nth-child(4) .cmds-takeover-member-menu__link {
+        transition-delay: 0.4s;
+    }
+
+    &:nth-child(5) .cmds-takeover-member-menu__link {
+        transition-delay: 0.5s;
+    }
+
+    &:nth-child(6) .cmds-takeover-member-menu__link {
+        transition-delay: 0.6s;
+    }
+
+    &:nth-child(7) .cmds-takeover-member-menu__link {
+        transition-delay: 0.7s;
+    }
+}
+
+.cmds-takeover-member-menu__close-button {
+    position: fixed;
+    right: 20px;
+    top: 20px;
 }
