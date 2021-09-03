@@ -1,6 +1,7 @@
-import React, {forwardRef} from 'react';
+import React, {useContext, forwardRef} from 'react';
 import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import './Input.scss';
 
 interface Props {
@@ -73,10 +74,6 @@ interface Props {
      */
     required?: boolean;
     /**
-     * Sets the theme for the component.
-     */
-    theme?: 'light' | 'dark';
-    /**
      * Specifies the input type.
      */
     type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search' | 'time';
@@ -113,9 +110,10 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     maxLength = 255,
     qaOverride,
     version = 'current',
-    theme = 'light',
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref) => {
+
+    const {theme} = useContext(DarkModeContext);
 
     const formHint = (
         <FormHint
@@ -124,6 +122,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
             errorMessage={errorMessage}
             id={`${id}-hint`}
             isInvalid={isInvalid}
+            theme={theme}
         />
     );
 
