@@ -44,11 +44,13 @@
   "license": "ISC",
   "dependencies": {},
   "peerDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/form-hint": "^4.0.0",
     "react": "^16.13.1"
   },
   "devDependencies": {
     "@cmds/css-internal": "^6.1.0",
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/form-hint": "^4.0.0",
     "cross-env": "^7.0.2"
   },
