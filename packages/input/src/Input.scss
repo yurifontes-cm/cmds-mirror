@@ -38,6 +38,16 @@
     }
 }
 
+.cmds-input-wrapper.cmds-input-wrapper--theme-dark .cmds-input.is-invalid {
+    box-shadow: inset 0 0 0 1px #cf6679;
+}
+
+.cmds-input-wrapper.cmds-input-wrapper--theme-dark .cmds-input.is-invalid:focus {
+    box-shadow: inset 0 0 0 1px #cf6679,
+                0 0 4px 0 #cf6679,
+                0 0 8px -2px #cf6679;
+}
+
 .cmds-input-wrapper.cmds-input-wrapper--theme-dark .cmds-input {
     background-color: transparent;
     box-shadow: inset 0 0 0 1px #bfbfd2;

@@ -42,8 +42,18 @@
     box-shadow: $cmds-textarea-invalid-shadow;
 }
 
+.cmds-textarea.cmds-textarea--theme-dark.is-invalid {
+    box-shadow: inset 0 0 0 1px #cf6679;
+}
+
 .cmds-textarea.is-invalid:focus {
     box-shadow: $cmds-textarea-invalid-focus-shadow;
+}
+
+.cmds-textarea.cmds-textarea--theme-dark.is-invalid:focus {
+    box-shadow: inset 0 0 0 1px #cf6679,
+            0 0 4px 0 #cf6679,
+            0 0 8px -2px #cf6679;
 }
 
 .cmds-textarea--resize-none {
