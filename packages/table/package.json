@@ -1,6 +1,6 @@
 {
   "name": "@cmds/table",
-  "version": "13.2.1-0",
+  "version": "13.2.2-0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -52,8 +52,8 @@
     "es7-object-polyfill": "^1.0.1"
   },
   "peerDependencies": {
-    "react": "^16.13.1",
-    "@cmds/dark-mode-provider": "^0.0.3-0"
+    "@cmds/dark-mode-provider": "^0.0.3-0",
+    "react": "^16.13.1"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
