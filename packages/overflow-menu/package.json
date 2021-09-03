@@ -1,6 +1,6 @@
 {
   "name": "@cmds/overflow-menu",
-  "version": "8.3.4-0",
+  "version": "8.3.5-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -46,21 +46,21 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/dark-mode-provider": "^0.0.3-0",
     "es7-object-polyfill": "^1.0.1",
     "react-hotkeys": "^2.0.0"
   },
   "devDependencies": {
     "@cmds/button": "^14.0.0",
     "@cmds/css-internal": "^6.1.0",
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/divider": "^3.2.0",
     "@cmds/icon": "^10.0.0",
     "@cmds/tooltip": "^6.1.0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/button": "^14.0.0",
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/divider": "^3.2.0",
     "@cmds/icon": "^10.0.0",
     "react": "^16.13.1"
