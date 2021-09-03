@@ -1,6 +1,6 @@
 {
   "name": "@cmds/form-hint",
-  "version": "4.0.1-0",
+  "version": "4.0.2-0",
   "description": "An additional piece of text to help describe form elements, or their error states",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -39,8 +39,8 @@
   "private": false,
   "license": "ISC",
   "devDependencies": {
-    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/css-internal": "^6.1.0",
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
