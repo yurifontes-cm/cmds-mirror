@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import './FormHint.scss';
 
 /**
@@ -15,7 +16,6 @@ interface Props {
     errorMessage?: React.ReactNode;
     id: string;
     isInvalid?: boolean;
-    theme?: 'light' | 'dark';
 }
 
 class FormHint extends PureComponent<Props> {
@@ -32,19 +32,18 @@ class FormHint extends PureComponent<Props> {
         id: PropTypes.string.isRequired,
         /** Flags whether or not to show desription or error text */
         isInvalid: PropTypes.bool,
-        /**
-         * Sets the theme for the component.
-         */
-        theme: PropTypes.oneOf(['light', 'dark']),
     };
 
     static defaultProps = {
         block: true,
-        theme: 'light',
     };
 
+    static contextType = DarkModeContext;
+    context!: React.ContextType<typeof DarkModeContext>;
+
     render() {
-        const {block, id, isInvalid, errorMessage, description, theme} = this.props;
+        const {block, id, isInvalid, errorMessage, description} = this.props;
+        const {theme} = this.context;
 
         return (
             <div
@@ -55,8 +54,7 @@ class FormHint extends PureComponent<Props> {
                     'is-invalid': isInvalid,
                     [`qa-form-hint-${id}`]: true,
                 })}
-                id={`${id}-hint`}
-            >
+                id={`${id}-hint`}>
                 {isInvalid ? errorMessage : description}
             </div>
         );

@@ -45,5 +45,8 @@
   "peerDependencies": {
     "react": "^16.13.1"
   },
-  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
+  "dependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0"
+  }
 }
