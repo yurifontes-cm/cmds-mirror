@@ -12,6 +12,16 @@
     text-decoration: none;
 }
 
+@media (max-width: 1024px) {
+    .cmds-header__direct-logo {
+        order: 1;
+        margin-left: 0;
+        // left: 50%;
+        // position: absolute;
+        // transform: translateX(-50%);
+    }
+}
+
 .cmds-header__direct-logo-svg {
     color: #fff;
     height: 14px;
