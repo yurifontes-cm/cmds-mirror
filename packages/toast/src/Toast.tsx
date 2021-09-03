@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {CloseButton} from '@cmds/close-button';
@@ -11,7 +12,6 @@ interface Props {
     id: string;
     qaOverride?: string;
     onClose?: () => void;
-    theme: 'light' | 'dark';
     version?: 'legacy' | 'current' | 'next';
 }
 
@@ -49,14 +49,13 @@ class Toast extends PureComponent<Props> {
          */
         qaOverride: PropTypes.string,
         /**
-         * Sets the theme for the component.
-         */
-        theme: PropTypes.oneOf(['light', 'dark']),
-        /**
          * Provides a way to manage visual breaking changes.
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
+
+    static contextType = DarkModeContext;
+    context!: React.ContextType<typeof DarkModeContext>;
 
     static defaultProps = {
         appearance: 'caution',
@@ -65,7 +64,9 @@ class Toast extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, children, heading, id, onClose, qaOverride, theme, version} = this.props;
+        const {appearance, children, heading, id, onClose, qaOverride, version} = this.props;
+
+        const {theme} = this.context;
 
         const toastClassList = classNames({
             'cmds-toast': true,

@@ -49,10 +49,12 @@
     "prop-types": "^15.7.2"
   },
   "peerDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/close-button": "^1.0.1",
     "react": "^16.13.1"
   },
   "devDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/close-button": "^1.0.1",
     "cross-env": "^7.0.2"
   },
