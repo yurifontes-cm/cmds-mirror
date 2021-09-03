@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Dialog.scss';
@@ -32,7 +33,6 @@ interface DialogProps {
     maxHeight?: string;
     onClose: () => void;
     onOpen: () => void;
-    theme?: 'light' | 'dark';
     width?: string;
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
@@ -119,10 +119,6 @@ class Dialog extends PureComponent<DialogProps> {
          */
         onOpen: PropTypes.func,
         /**
-         * 
-         */
-        theme: PropTypes.oneOf(['light', 'dark']), 
-        /**
          * Sets the desired width of the Dialog. If the viewport width is smaller than the specified width, it will scale down to fit.
          */
         width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
@@ -136,6 +132,9 @@ class Dialog extends PureComponent<DialogProps> {
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
+    static contextType = DarkModeContext;
+    context!: React.ContextType<typeof DarkModeContext>;
+
     static defaultProps = {
         appearance: 'dialog',
         autoFocusLock: true,
@@ -144,7 +143,6 @@ class Dialog extends PureComponent<DialogProps> {
         isScrollable: false,
         onClose: () => {},
         onOpen: () => {},
-        theme: 'light',
         version: 'current',
     };
 
@@ -222,13 +220,14 @@ class Dialog extends PureComponent<DialogProps> {
             maxHeight,
             onClose,
             onOpen,
-            theme,
             width,
             isFocusLockDisabled,
             qaOverride,
             version,
             ...props
         } = this.props;
+
+        const {theme} = this.context;
 
         const dialogClassList = classNames({
             'cmds-dialog': true,

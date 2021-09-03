@@ -49,11 +49,13 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/inline-dialog": "^1.0.0",
-    "@cmds/overflow-menu": "6.1.0",
+    "@cmds/overflow-menu": "8.3.5-0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
