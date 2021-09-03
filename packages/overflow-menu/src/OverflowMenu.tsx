@@ -198,7 +198,7 @@ class OverflowMenu extends PureComponent<Props, State> {
     }
 
     static contextType = DarkModeContext;
-    declare context: React.ContextType<typeof DarkModeContext>;
+    context!: React.ContextType<typeof DarkModeContext>;
 
     componentDidUpdate(prevProps: Props, prevState: State) {
         const {isActive: prevActive} = prevState;
