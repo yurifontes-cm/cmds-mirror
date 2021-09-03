@@ -1,7 +1,8 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState, useContext} from 'react';
 import {HamburgerIcon} from '../HamburgerIcon';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {CollapsedMenuList} from './CollapsedMenuList';
+import {ActiveLayerContext} from '../../ActiveLayerContext';
 import './CollapsedMenu.scss';
 
 interface CollapsedMenuProps {
@@ -9,6 +10,13 @@ interface CollapsedMenuProps {
 }
 const CollapsedMenu = ({links}: CollapsedMenuProps) => {
     const [isMenuActive, setMenuActive] = useState(false);
+    const {setHeaderLayer} = useContext(ActiveLayerContext);
+
+    useEffect(() => {
+
+        setHeaderLayer(isMenuActive);
+
+    }, [isMenuActive]);
 
     return (
         <div className="cmds-collapsed-menu">
