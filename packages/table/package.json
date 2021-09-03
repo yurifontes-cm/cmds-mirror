@@ -49,14 +49,15 @@
   "dependencies": {
     "@cmds/choice": "^2.9.0",
     "@cmds/css-internal": "^6.1.0",
-    "@cmds/dark-mode-provider": "^0.0.3-0",
     "es7-object-polyfill": "^1.0.1"
   },
   "peerDependencies": {
-    "react": "^16.13.1"
+    "react": "^16.13.1",
+    "@cmds/dark-mode-provider": "^0.0.3-0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/icon": "^10.0.2",
     "@cmds/overflow-menu": "^8.3.3-0",
     "cross-env": "^7.0.2"
