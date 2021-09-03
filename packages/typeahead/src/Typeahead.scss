@@ -102,8 +102,18 @@
     box-shadow: $cmds-typeahead-select-invalid-control-shadow;
 }
 
+.cmds-typeahead.cmds-typeahead--theme-dark .cmds-typeahead__select.is-invalid .cmds-typeahead__control {
+    box-shadow: inset 0 0 0 1px #cf6679;
+}
+
 .cmds-typeahead__select.is-invalid:focus .cmds-typeahead__control {
     box-shadow: $cmds-typeahead-select-invalid-control-focus-shadow;
+}
+
+.cmds-typeahead.cmds-typeahead--theme-dark .cmds-typeahead__select.is-invalid .cmds-typeahead__control--is-focused {
+    box-shadow: inset 0 0 0 1px #cf6679,
+                0 0 4px 0 #cf6679,
+                0 0 8px -2px #cf6679;
 }
 
 /**
