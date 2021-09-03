@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "16.0.8-0",
+  "version": "16.0.9-0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -47,15 +47,15 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/icon": "^10.0.0",
     "@cmds/spinner": "^5.1.0",
-    "@cmds/dark-mode-provider": "^0.0.3-0",
     "react": "^16.13.1"
   },
   "devDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/icon": "^10.0.0",
     "@cmds/spinner": "^5.1.0",
-    "@cmds/dark-mode-provider": "^0.0.3-0",
     "cross-env": "^7.0.2"
   },
   "dependencies": {
