@@ -6,13 +6,13 @@ exports[`Textarea should render focused 1`] = `
     class="cmds-textarea-wrapper"
   >
     <label
-      class="cmds-label"
+      class="cmds-label cmds-label--theme-light"
       for="focus"
     >
       Standard with focus
     </label>
     <textarea
-      class="cmds-textarea cmds-textarea--version-current qa-textarea-focus"
+      class="cmds-textarea cmds-textarea--theme-light cmds-textarea--version-current qa-textarea-focus"
       id="focus"
       placeholder="Placeholder text"
     />
@@ -26,13 +26,13 @@ exports[`Textarea should render with a hidden label 1`] = `
     class="cmds-textarea-wrapper"
   >
     <label
-      class="cmds-g-visuallyhidden cmds-label"
+      class="cmds-g-visuallyhidden cmds-label cmds-label--theme-light"
       for="hidden-label"
     >
       Standard with hidden label
     </label>
     <textarea
-      class="cmds-textarea cmds-textarea--version-current qa-textarea-hidden-label"
+      class="cmds-textarea cmds-textarea--theme-light cmds-textarea--version-current qa-textarea-hidden-label"
       id="hidden-label"
     />
   </div>
@@ -45,13 +45,13 @@ exports[`Textarea should render with a placeholder 1`] = `
     class="cmds-textarea-wrapper"
   >
     <label
-      class="cmds-label"
+      class="cmds-label cmds-label--theme-light"
       for="placeholder"
     >
       Standard with placeholder
     </label>
     <textarea
-      class="cmds-textarea cmds-textarea--version-current qa-textarea-placeholder"
+      class="cmds-textarea cmds-textarea--theme-light cmds-textarea--version-current qa-textarea-placeholder"
       id="placeholder"
       placeholder="Placeholder text"
     />
@@ -65,13 +65,13 @@ exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
     class="cmds-textarea-wrapper"
   >
     <label
-      class="cmds-label"
+      class="cmds-label cmds-label--theme-light"
       for="placeholder-pre-filled"
     >
       Standard with placeholder and pre-filled text
     </label>
     <textarea
-      class="cmds-textarea cmds-textarea--version-current qa-textarea-placeholder-pre-filled"
+      class="cmds-textarea cmds-textarea--theme-light cmds-textarea--version-current qa-textarea-placeholder-pre-filled"
       id="placeholder-pre-filled"
       placeholder="Fill me out!"
     >

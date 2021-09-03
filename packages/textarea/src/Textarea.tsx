@@ -1,7 +1,8 @@
-import React, {forwardRef, PureComponent} from 'react';
+import React, {useContext, forwardRef, PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import './Textarea.scss';
 
 interface Props {
@@ -74,10 +75,6 @@ interface Props {
      */
     qaOverride?: string;
     /**
-     * Sets the theme for the component.
-     */
-    theme?: 'light' | 'dark';
-    /**
      * Contents of the Textarea.
      */
     value: string;
@@ -105,11 +102,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
             required = false,
             resize,
             qaOverride,
-            theme = 'light',
             value,
             version = 'current',
             ...props
         }: Props & React.HTMLProps<HTMLTextAreaElement>, ref) => {
+
+        const {theme} = useContext(DarkModeContext);
 
         const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 
