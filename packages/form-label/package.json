@@ -32,13 +32,13 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^6.1.0",
-    "@cmds/dark-mode-provider": "^0.0.3-0"
+    "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "react": "^16.13.1"
   }
 }
