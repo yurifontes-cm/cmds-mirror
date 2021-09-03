@@ -35,7 +35,8 @@
     "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {
-    "cross-env": "^7.0.2"
+    "cross-env": "^7.0.2",
+    "@cmds/dark-mode-provider": "^0.0.3-0"
   },
   "peerDependencies": {
     "@cmds/dark-mode-provider": "^0.0.3-0",
