@@ -13,9 +13,23 @@
     position: relative;
 }
 
+.cmds-box--theme-darktheme.cmds-box {
+    background-color: #141432;
+    border-color: #9b9bc0;
+    color: #9b9bc0;
+}
+
+.cmds-box--theme-darktheme.cmds-box .cmds-heading-sub-title {
+    color: #fff;
+}
+
 .cmds-box.cmds-box--dark {
     background-color: $cmds-box-dark-background-color;
     box-shadow: none;
+}
+
+.cmds-box--theme-darktheme.cmds-box.cmds-box--dark {
+    background-color: #1d1e42;
 }
 
 /**
