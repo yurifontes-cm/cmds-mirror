@@ -122,7 +122,6 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
             errorMessage={errorMessage}
             id={`${id}-hint`}
             isInvalid={isInvalid}
-            theme={theme}
         />
     );
 
