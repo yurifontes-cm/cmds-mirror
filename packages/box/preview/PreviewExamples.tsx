@@ -99,6 +99,21 @@ const controls = [
         type: 'select',
         values: sizeValues,
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'lighttheme',
+            },
+            {
+                name: 'Dark',
+                id: 'darktheme',
+            },
+        ],
+    },
 ];
 
 
@@ -149,6 +164,7 @@ const interactiveBox = ({controlState: exampleState}) => {
                 rightSpacing: exampleState.rightSpacing,
                 bottomSpacing: exampleState.bottomSpacing,
                 leftSpacing: exampleState.leftSpacing,
+                theme: exampleState.theme
             }}
             onClose={exampleState.isDismissible ? () => {} : undefined}>
             <Spacing between="base">
@@ -164,6 +180,7 @@ const controlSetup = {
         appearance: 'light',
         spacing: 'medium',
         isDismissible: false,
+        theme: 'lighttheme',
     }
 }
 

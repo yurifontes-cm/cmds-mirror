@@ -19,6 +19,7 @@ interface Props {
     rightSpacing?: Sizes;
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
+    theme?: 'lighttheme' | 'darktheme';
 }
 
 class Box extends PureComponent<Props, {}> {
@@ -109,6 +110,10 @@ class Box extends PureComponent<Props, {}> {
          * Provides a way to manage visual breaking changes.
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
+        /**
+         * Sets the theme for the component.
+         */ 
+        theme: PropTypes.oneOf(['lighttheme', 'darktheme']),
     };
 
     static defaultProps = {
@@ -128,6 +133,7 @@ class Box extends PureComponent<Props, {}> {
             rightSpacing,
             qaOverride,
             version,
+            theme,
         } = this.props;
 
         const appearanceTypes = {
@@ -148,6 +154,7 @@ class Box extends PureComponent<Props, {}> {
                 [`cmds-box--spacing-right-${rightSpacing}`]: rightSpacing,
                 [`cmds-box--spacing-bottom-${bottomSpacing}`]: bottomSpacing,
                 [`cmds-box--spacing-left-${leftSpacing}`]: leftSpacing,
+                [`cmds-box--theme-${theme}`]: theme,
             },
         );
 
