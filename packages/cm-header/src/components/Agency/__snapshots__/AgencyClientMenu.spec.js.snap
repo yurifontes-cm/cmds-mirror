@@ -8,7 +8,6 @@ exports[`AgencyClientMenu should render the clients 1`] = `
     <div
       class="cmds-header__drop-down-menu-inner"
       id="menu-button-target-1"
-      style="margin-top: -16px; margin-left: 16px;"
     >
       <div>
         <div
