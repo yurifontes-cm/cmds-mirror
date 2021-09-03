@@ -1,6 +1,6 @@
 {
   "name": "@cmds/dialog",
-  "version": "3.10.3",
+  "version": "3.10.4-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -49,8 +49,8 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/dark-mode-provider": "^0.0.3-0",
-    "@cmds/css-internal": "^6.1.0"
+    "@cmds/css-internal": "^6.1.0",
+    "@cmds/dark-mode-provider": "^0.0.3-0"
   },
   "devDependencies": {
     "@cmds/dark-mode-provider": "^0.0.3-0",
