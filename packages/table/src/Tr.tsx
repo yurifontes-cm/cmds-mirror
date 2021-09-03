@@ -3,6 +3,7 @@ import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Choice} from '@cmds/choice';
 import {StarIcon} from '@cmds/icon';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import './Tr.scss';
 import './RowSelectable.scss';
 import './RowFavourite.scss';
@@ -146,13 +147,11 @@ interface TrProps {
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
-    /**
-     * Sets the theme for the component.
-     */
-    theme?: 'light' | 'dark';
 }
 
 class Tr extends PureComponent<TrProps> {
+    static contextType = DarkModeContext;
+    context!: React.ContextType<typeof DarkModeContext>;
     render() {
         const {
             actions,
@@ -173,10 +172,11 @@ class Tr extends PureComponent<TrProps> {
             customRowActionSlot,
             onFavorite,
             onSelect,
-            theme,
             version,
             ...props
         } = this.props;
+
+        const {theme} = this.context;
 
         return (
             <tr
