@@ -44,6 +44,7 @@ export default [
             '@cmds/select',
             '@cmds/tooltip',
             '@cmds/close-button',
+            '@cmds/dark-mode-provider',
             '@cm-utils/hex-to-rgb',
             '@cm-utils/is-color-dark',
             '@cm-utils/react-click-outside',
