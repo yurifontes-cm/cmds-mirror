@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
@@ -15,7 +16,6 @@ export interface Props {
     type?: 'simple';
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
-    theme?: 'light' | 'dark';
 }
 
 interface AppearanceDictionary {
@@ -73,6 +73,9 @@ class Banner extends PureComponent<Props, {}> {
         theme: PropTypes.oneOf(['light', 'dark']),
     };
 
+    static contextType = DarkModeContext;
+    context!: React.ContextType<typeof DarkModeContext>;
+
     static defaultProps = {
         appearance: 'info',
         hasIcon: true,
@@ -81,8 +84,8 @@ class Banner extends PureComponent<Props, {}> {
     };
 
     render() {
-        const {appearance, children, hasIcon, heading, id, onClose, qaOverride, theme, type, version} = this.props;
-
+        const {appearance, children, hasIcon, heading, id, onClose, qaOverride, type, version} = this.props;
+        const {theme} = this.context;
         const callBackFn = onClose;
 
         const classList = classNames({
