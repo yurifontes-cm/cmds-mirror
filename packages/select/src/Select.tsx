@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import './Select.scss';
 import {CaretIcon} from '@cmds/icon';
 import {FormHint} from '@cmds/form-hint';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 
 interface Props {
     connectRight?: React.ReactNode | React.ReactNode[];
@@ -21,7 +22,6 @@ interface Props {
     value?: string;
     children: React.ReactNode | React.ReactNode[];
     qaOverride?: string;
-    theme?: 'light' | 'dark';
     version?: 'legacy' | 'current' | 'next';
 }
 
@@ -84,10 +84,6 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
          */
         required: PropTypes.string,
         /**
-         * Sets the theme for the component.
-         */
-        theme: PropTypes.oneOf(['light', 'dark']),
-        /**
          * Specifies the value of the Select.
          */
         value: PropTypes.string,
@@ -103,8 +99,10 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
         hideLabel: false,
         placeholderText: 'Select...',
         version: 'current',
-        theme: 'light',
     };
+
+    static contextType = DarkModeContext;
+    context!: React.ContextType<typeof DarkModeContext>;
 
     render() {
         const {
@@ -121,10 +119,11 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             disabled,
             required,
             qaOverride,
-            theme,
             version,
             ...props
         } = this.props;
+
+        const {theme} = this.context;
 
         if (label === '') {
             console.error('You must provide a label. Use hideLabel={true} to remove it visually');
