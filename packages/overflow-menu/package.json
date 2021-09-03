@@ -46,6 +46,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "es7-object-polyfill": "^1.0.1",
     "react-hotkeys": "^2.0.0"
   },

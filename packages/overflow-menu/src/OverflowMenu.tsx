@@ -4,6 +4,7 @@ import {OverflowMenuItem, OverflowMenuItemProps} from './OverflowMenuItem';
 import './OverflowMenu.scss';
 import {OverflowIcon} from '@cmds/icon';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 
 import {
     focusFirstElement,
@@ -108,7 +109,6 @@ interface Props {
     minWidth?: string;
     version?: 'legacy' | 'current' | 'next';
     shouldFocusTriggerOnMenuItemSelect?: boolean;
-    theme?: 'light' | 'dark';
 }
 
 type State = {
@@ -196,6 +196,9 @@ class OverflowMenu extends PureComponent<Props, State> {
         this.overflowMenu = React.createRef();
         this.trigger = React.createRef();
     }
+
+    static contextType = DarkModeContext;
+    declare context: React.ContextType<typeof DarkModeContext>;
 
     componentDidUpdate(prevProps: Props, prevState: State) {
         const {isActive: prevActive} = prevState;
@@ -429,8 +432,8 @@ class OverflowMenu extends PureComponent<Props, State> {
             qaOverride,
             version = 'current',
             shouldFocusTriggerOnMenuItemSelect = true,
-            theme,
         } = this.props;
+        const {theme} = this.context;
         const {collisions} = this.state;
         const isActive = propActive || this.state.isActive;
         const prependedId = prependId(id);
@@ -573,13 +576,23 @@ class OverflowMenu extends PureComponent<Props, State> {
                                     ...overflowMenuOffsetStyle,
                                     ...getMenuCollisionStyles(collisions),
                                 }}>
-                                <ul aria-labelledby={prependedId} className="cmds-overflow-menu__box" role="menu" style={overflowMenuStyle}>
+                                <ul
+                                    aria-labelledby={prependedId}
+                                    className="cmds-overflow-menu__box"
+                                    role="menu"
+                                    style={overflowMenuStyle}>
                                     {React.Children.toArray(children).map((overflowItem: any, index: number) => {
                                         return (
-                                            <li key={`${id}-${index}`} className={classNames({'cmds-overflow-menu__item': true})} role="none">{React.cloneElement(overflowItem, {
-                                            onClose: this.closeMenu(shouldFocusTriggerOnMenuItemSelect),
-                                            parentId: prependId(id),
-                                        })}</li>);
+                                            <li
+                                                key={`${id}-${index}`}
+                                                className={classNames({'cmds-overflow-menu__item': true})}
+                                                role="none">
+                                                {React.cloneElement(overflowItem, {
+                                                    onClose: this.closeMenu(shouldFocusTriggerOnMenuItemSelect),
+                                                    parentId: prependId(id),
+                                                })}
+                                            </li>
+                                        );
                                     })}
                                 </ul>
                             </div>
