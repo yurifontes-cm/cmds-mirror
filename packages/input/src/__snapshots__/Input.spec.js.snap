@@ -2,9 +2,11 @@
 
 exports[`Input should render correctly 1`] = `
 <div>
-  <div>
+  <div
+    class="cmds-input-wrapper cmds-input-wrapper--theme-light"
+  >
     <label
-      class="cmds-label"
+      class="cmds-label cmds-label--theme-light"
       for="yep"
     >
       Standard input
