@@ -32,6 +32,7 @@ interface DialogProps {
     maxHeight?: string;
     onClose: () => void;
     onOpen: () => void;
+    theme?: 'light' | 'dark';
     width?: string;
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
@@ -118,6 +119,10 @@ class Dialog extends PureComponent<DialogProps> {
          */
         onOpen: PropTypes.func,
         /**
+         * 
+         */
+        theme: PropTypes.oneOf(['light', 'dark']), 
+        /**
          * Sets the desired width of the Dialog. If the viewport width is smaller than the specified width, it will scale down to fit.
          */
         width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
@@ -139,6 +144,7 @@ class Dialog extends PureComponent<DialogProps> {
         isScrollable: false,
         onClose: () => {},
         onOpen: () => {},
+        theme: 'light',
         version: 'current',
     };
 
@@ -216,6 +222,7 @@ class Dialog extends PureComponent<DialogProps> {
             maxHeight,
             onClose,
             onOpen,
+            theme,
             width,
             isFocusLockDisabled,
             qaOverride,
@@ -233,6 +240,7 @@ class Dialog extends PureComponent<DialogProps> {
             [`cmds-dialog--appearance-${appearance}`]: true,
             [`qa-dialog-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
+            [`cmds-dialog--theme-${theme}`]: theme,
         });
 
         const dialogStyle = {

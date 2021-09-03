@@ -117,6 +117,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -130,6 +145,7 @@ const controlSetup = {
         isFormSubmit: false,
         isContentScrollable: true,
         isScrollable: false,
+        theme: 'light',
     },
 }
 
@@ -316,6 +332,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         }
                         width="666px"
                         onClose={() => setDialogActive(false)}
+                        theme={exampleState.theme}
                         actionSlot={
                             exampleState.footer === 'hasActions'
                                 ? [
@@ -347,11 +364,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                     setDialogActive(false);
                                                 }}
                                                 type="submit"
+                                                theme={exampleState.theme}
                                             >
                                                 {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
                                             </Button>
                                             <Button
                                                 appearance="link-secondary"
+                                                theme={exampleState.theme}
                                                 onClick={() => {
                                                     setDialogActive(false);
                                                 }}>

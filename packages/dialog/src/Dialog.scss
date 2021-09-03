@@ -38,6 +38,10 @@
     z-index: $cmds-dialog-inner-wrapper-zindex-layer;
 }
 
+.cmds-dialog--theme-dark .cmds-dialog__inner-wrapper {
+    background-color: #1d1e42;
+}
+
 .cmds-dialog__action + .cmds-dialog__action {
     margin-left: rem($cmds-dialog-action-between-spacing);
 }
@@ -47,8 +51,16 @@
     padding-top: rem($cmds-dialog-vertical-spacing);
 }
 
+.cmds-dialog--theme-dark .cmds-dialog__header h1 {
+    color: #fff;
+}
+
 .cmds-dialog__content {
     color: $cmds-dialog-content-text-color;
+}
+
+.cmds-dialog--theme-dark .cmds-dialog__content {
+    color: #9b9bc0;
 }
 
 .cmds-dialog__footer {
@@ -228,12 +240,21 @@ $cmds-dialog-header-action-offset: 16;
     transition: background $cmds-g-transition-instant linear;
 }
 
+.cmds-dialog--theme-dark .cmds-dialog-header__actions button {
+    color: #fff;
+}
+
 .cmds-dialog-header__actions button:hover,
 .cmds-dialog-header__actions button:focus {
     background: $cmds-g-color-bg-light;
     border-color: $cmds-g-color-bg-light;
     border-radius: $cmds-g-border-radius-small;
     outline: 0;
+}
+
+.cmds-dialog--theme-dark .cmds-dialog-header__actions button:hover,
+.cmds-dialog--theme-dark .cmds-dialog-header__actions button:focus {
+    background: #43435c;
 }
 
 .cmds-dialog__close-icon {
