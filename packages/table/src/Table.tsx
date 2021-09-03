@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
+import {DarkModeContext} from '@cmds/dark-mode-provider'
 import './Table.scss';
 import './StickyTable.scss';
 
@@ -52,10 +53,6 @@ interface Props {
      */
     isFlexible?: boolean;
     /**
-     * Sets the theme for the component.
-     */
-    theme?: 'light' | 'dark';
-    /**
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
@@ -68,9 +65,11 @@ class Table extends PureComponent<Props> {
         hasStickyHeaderCover: true,
         density: 'comfortable',
         isFlexible: true,
-        theme: 'light',
         version: 'current',
     }
+
+    static contextType = DarkModeContext;
+    context!: React.ContextType<typeof DarkModeContext>;
 
     render() {
         const {
@@ -84,10 +83,9 @@ class Table extends PureComponent<Props> {
             isFlexible,
             isSticky,
             qaOverride,
-            theme,
             version,
         } = this.props;
-
+        const {theme} = this.context;
         const classList = classNames(
             {
                 'cmds-table': true,
