@@ -1,6 +1,6 @@
 {
   "name": "@cmds/card",
-  "version": "5.9.1",
+  "version": "5.9.2-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -50,8 +50,8 @@
     "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {
-    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/card-layout": "^0.3.0",
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/icon": "^10.0.2",
     "@cmds/overflow-menu": "^8.3.4-0",
     "@cmds/spinner": "^5.1.0",
