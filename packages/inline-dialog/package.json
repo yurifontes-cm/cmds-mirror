@@ -1,6 +1,6 @@
 {
   "name": "@cmds/inline-dialog",
-  "version": "1.1.1",
+  "version": "1.1.2-0",
   "description": "A component for popover style behaviour which includes keyboard and focus behaviour",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -37,8 +37,8 @@
     "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {
-    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/calendar": "^2.0.1",
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
