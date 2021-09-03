@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import classNames from 'classnames';
 import Select, {
     Styles,
@@ -15,6 +15,7 @@ import Select, {
 import CreatableSelect from 'react-select/creatable';
 import {SelectComponentsProps} from 'react-select/src/Select';
 import {FormHint} from '@cmds/form-hint';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import './Typeahead.scss';
 
 export interface TypeaheadProps extends SelectComponentsProps {
@@ -73,10 +74,6 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** Uncontrolled way of setting what is selected in the Typeahead. */
     defaultValue?: ValueType<OptionTypeBase>;
     /**
-     * Sets the theme for the component.
-     */
-    theme?: 'light' | 'dark';
-    /**
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
@@ -98,11 +95,11 @@ const Typeahead = ({
     prefixText = '',
     qaOverride,
     styles,
-    theme,
     version = 'current',
     ...reactSelectProps
 }: TypeaheadProps) => {
     const {isCreateable} = reactSelectProps;
+    const {theme} = useContext(DarkModeContext);
 
     const prefixTextStyles = (prefix?: string) => {
         return prefix === '' ? {} : {
