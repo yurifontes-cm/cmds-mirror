@@ -73,6 +73,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Theme',
+        id: 'theme',
+        type: 'union',
+        values: [
+            {
+                name: 'Light (default)',
+                id: 'light',
+            },
+            {
+                name: 'Dark',
+                id: 'dark',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -86,6 +101,7 @@ const controlSetup = {
         isLoading: false,
         hasCustomActions: false,
         isMenuPositionChanged: false,
+        theme: 'light',
     },
 }
 
@@ -141,6 +157,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     };
     return (<div style={{minHeight: '435px'}}>
             <Card
+                theme={exampleState.theme}
                 id="card-1"
                 title="Juice"
                 defaultMenuPosition={exampleState.isMenuPositionChanged ? "top-right" : undefined}

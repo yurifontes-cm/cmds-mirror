@@ -20,6 +20,12 @@
     width: rem($cmds-card-width);
 }
 
+.cmds-card.cmds-card--theme-dark {
+    background-color: #1d1e42;
+    border-color: #43435c;
+    color: #fff; // may be dodgy; should be covered by global
+}
+
 .cmds-card.is-active,
 .cmds-card:hover {
     .cmds-card__title-link {
@@ -37,6 +43,17 @@
     }
 }
 
+.cmds-card.cmds-card--theme-dark.is-active,
+.cmds-card.cmds-card--theme-dark:hover {
+    .cmds-card__title-link {
+        color: #74b0f3;
+    }
+
+    .cmds-overflow-menu__trigger {
+        border-color: #43435c;
+    }
+}
+
 .cmds-card.is-active {
     border-color: $cmds-card-active-border-color;
 }
@@ -48,6 +65,10 @@
 .cmds-card.is-selected {
     border-color: $cmds-card-selected-border-color;
     box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+}
+
+.cmds-card.cmds-card--theme-dark.is-selected {
+    box-shadow: none;
 }
 
 .cmds-card__title {

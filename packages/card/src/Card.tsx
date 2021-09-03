@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
@@ -224,6 +225,9 @@ class Card extends PureComponent<CardProps> {
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
+    static contextType = DarkModeContext;
+    context!: React.ContextType<typeof DarkModeContext>;
+
     render() {
         const {
             aboveTitleSlot,
@@ -258,12 +262,15 @@ class Card extends PureComponent<CardProps> {
             version = 'current',
         } = this.props;
 
+        const {theme} = this.context;
+
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
 
         const hasActionsOrFavorite = actions || isFavoriteEnabled || customActionSlot;
 
         const classList = classNames({
             'cmds-card': true,
+            [`cmds-card--theme-${theme}`]: theme,
             [`cmds-card--version-${version}`]: true,
             [`cmds-card--layout-${layout}`]: layout,
             [`cmds-card--thumbnail-size-${thumbnailSize}`]: thumbnailSize,
