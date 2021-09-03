@@ -1,4 +1,5 @@
-import React, {useState, useRef, useEffect, forwardRef} from 'react';
+import React, {useContext, useState, useRef, useEffect, forwardRef} from 'react';
+import {DarkModeContext} from '@cmds/dark-mode-provider';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {usePrevious} from '@cm-utils/use-previous';
 import {focusTrap} from '@cm-utils/dom-focus';
@@ -86,10 +87,6 @@ interface InlineDialogProps {
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
-    /**
-     * Sets the theme for the component.
-     */
-     theme?: 'light' | 'dark';
 }
 const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     isDialogControlledOpen,
@@ -108,8 +105,8 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     isFocusTrapEnabled = true,
     width: boxWidth = 'auto',
     version = 'current',
-    theme = 'light',
 }: InlineDialogProps, ref) => {
+    const {theme} = useContext(DarkModeContext);
     const [isDialogOpen, setDialogOpen] = useState(false);
     const prevDialogOpen = usePrevious(isDialogOpen);
     const inlineDialogRef = useRef<HTMLDivElement>(null!);

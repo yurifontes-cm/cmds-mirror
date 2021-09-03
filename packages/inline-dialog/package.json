@@ -37,10 +37,12 @@
     "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/calendar": "^2.0.1",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "react": "^16.13.1"
   }
 }
