@@ -59,6 +59,7 @@
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
+    "@cmds/dark-mode-provider": "^0.0.3-0",
     "@cmds/button": "^14.0.0",
     "@cmds/divider": "^3.2.0",
     "@cmds/icon": "^10.0.0",
