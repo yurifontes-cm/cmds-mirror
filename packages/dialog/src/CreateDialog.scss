@@ -26,6 +26,15 @@ $cmds-create-dialog-width-four-panels: 1200;
     padding: 0;
 }
 
+.cmds-create-dialog .cmds-dialog__inner-wrapper {
+    border-radius: none;
+    box-shadow: none;
+    max-height: initial;
+    overflow-y: initial;
+    width: 100%;
+}
+
+
 @media (min-width: $cmds-create-dialog-medium-screen-breakpoint) {
     .cmds-create-dialog .cmds-dialog {
         background: $cmds-dialog-overlay-background-color;
@@ -35,14 +44,10 @@ $cmds-create-dialog-width-four-panels: 1200;
         overflow: initial;
         padding: rem($cmds-g-space-large);
     }
-}
 
-.cmds-create-dialog .cmds-dialog__inner-wrapper {
-    border-radius: none;
-    box-shadow: none;
-    max-height: initial;
-    overflow-y: initial;
-    width: 100%;
+    .cmds-create-dialog .cmds-dialog__inner-wrapper {
+        box-shadow: $cmds-g-elevation-2;
+    }
 }
 
 /** Necessary to overwrite the inline style CMDS puts on the inner wrapper. We shouldn't need this once we do base dialog */

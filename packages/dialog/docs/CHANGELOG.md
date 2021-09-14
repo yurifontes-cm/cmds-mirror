@@ -1,10 +1,13 @@
+#### 3.10.4 (14 Sep 2021)
+* Fix: Elevation on create dialog to be elevation level 2 in line with the other dialogs.
+
 #### 3.10.3 (26 Jul 2021)
-* Update: Minimum spacing around dialogs is changed from $cmds-g-space-large to $cmds-g-space-small
+* Change: Minimum spacing around dialogs is changed from `$cmds-g-space-large` to `$cmds-g-space-small`.
 
 #### 3.10.2 (7 Jul 2021)
 * Fix: Make close button icon in `CreateDialog` `display: block` to avoid whitespace issue.
-* Update: Hover state of panels in `CreateDialog` to differentiate it from focus state.
-* Update: Spacing between panels in `CreateDialog`.
+* Change: Hover state of panels in `CreateDialog` to differentiate it from focus state.
+* Change: Spacing between panels in `CreateDialog`.
 
 #### 3.10.1 (6 Jul 2021)
 * Fix: z-index issue with tooltip in `CreateDialog`
