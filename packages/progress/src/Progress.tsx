@@ -71,7 +71,7 @@ class Progress extends PureComponent<Props> {
         percentSlot: PropTypes.node,
         /** Custom qa hook */
         qaOverride: PropTypes.string,
-        /** Specifies the color of the progress bar. */
+        /** Adds transition-duration to the progress bar. */
         speed: PropTypes.oneOf(['slow', 'base', 'fast', 'instant']),
         /** Adds the maximum number of increments in the component. */
         stepMax: PropTypes.number,
