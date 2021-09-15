@@ -32,9 +32,10 @@ interface Props {
     isPulsing?: boolean;
     percent: number;
     percentSlot?: React.ReactNode | React.ReactNode[];
+    speed?: 'slow' | 'base' | 'fast' | 'instant';
     stepMax: number;
     stepNow?: number;
-    theme?: ProgressTheme,
+    theme?: ProgressTheme;
     version?: 'legacy' | 'current' | 'next';
     qaOverride?: string;
 }
@@ -70,6 +71,8 @@ class Progress extends PureComponent<Props> {
         percentSlot: PropTypes.node,
         /** Custom qa hook */
         qaOverride: PropTypes.string,
+        /** Specifies speed of the transition. */
+        speed: PropTypes.oneOf(['slow', 'base', 'fast', 'instant']),
         /** Adds the maximum number of increments in the component. */
         stepMax: PropTypes.number,
         /** Adds the value of the current increment. */
@@ -93,6 +96,7 @@ class Progress extends PureComponent<Props> {
         appearance: 'line',
         color: 'green',
         percent: 0,
+        speed: 'base',
         stepMax: 100,
     };
 
@@ -109,6 +113,7 @@ class Progress extends PureComponent<Props> {
             percentSlot,
             percent,
             qaOverride,
+            speed,
             stepMax,
             stepNow,
             theme = {},
@@ -135,6 +140,7 @@ class Progress extends PureComponent<Props> {
         const classList = classNames({
             'cmds-progress': true,
             [`cmds-progress--version-${version}`]: true,
+            [`cmds-progress--speed-${speed}`]: true,
             [`cmds-progress--${appearanceType}`]: appearanceType,
             [`cmds-progress--${color}`]: colorType && !showPulsingBar,
         });
@@ -145,10 +151,12 @@ class Progress extends PureComponent<Props> {
 
         const {trackColor, backgroundColor, strokeWidth, borderRadius} = theme as ProgressTheme;
 
-        const customThemeStroke = trackColor ? {
-            stroke: trackColor,
-            strokeWidth,
-        } : {};
+        const customThemeStroke = trackColor
+            ? {
+                  stroke: trackColor,
+                  strokeWidth,
+              }
+            : {};
 
         const progressStyle = {
             strokeDashoffset: reversePercent(percent),
@@ -196,9 +204,12 @@ class Progress extends PureComponent<Props> {
                             viewBox="0 0 100 4">
                             <path
                                 style={{
-                                stroke: backgroundColor,
-                                strokeWidth,
-                            }} className="cmds-progress__path cmds-progress__bg" d={svgPath.line} />
+                                    stroke: backgroundColor,
+                                    strokeWidth,
+                                }}
+                                className="cmds-progress__path cmds-progress__bg"
+                                d={svgPath.line}
+                            />
                             <path
                                 className="cmds-progress__path cmds-progress__fg"
                                 d={svgPath.line}

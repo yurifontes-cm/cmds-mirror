@@ -58,6 +58,23 @@
     &.cmds-progress--pulse {
         stroke-width: 8;
     }
+
+    // speed
+    .cmds-progress--speed-slow & {
+        transition-duration: $cmds-g-transition-slow;
+    }
+
+    .cmds-progress--speed-base & {
+        transition-duration: $cmds-g-transition-base;
+    }
+
+    .cmds-progress--speed-fast & {
+        transition-duration: $cmds-g-transition-fast;
+    }
+
+    .cmds-progress--speed-instant & {
+        transition-duration: $cmds-g-transition-instant;
+    }
 }
 
 .cmds-progress__details {
