@@ -1,3 +1,6 @@
+#### 5.4.0 (15 Sep 2021)
+* Add: `speed` prop to provide the transition duration: `slow`, `base`, `fast`, `instant`.
+
 #### 5.3.0 (6 May 2021)
 * Add: `ariaLabel` prop to provide an accessible name to the progress bar.
 
