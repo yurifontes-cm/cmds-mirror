@@ -84,7 +84,13 @@ const staticExamples = [
             <ProgressContainer>
                 {({percent, stepMax, stepNow, text, updateProgress}) => (
                     <ProgressInner>
-                        <Progress descriptionSlot={text} percent={percent} stepMax={stepMax} stepNow={stepNow} />
+                        <Progress
+                            speed="fast"
+                            descriptionSlot={text}
+                            percent={percent}
+                            stepMax={stepMax}
+                            stepNow={stepNow}
+                        />
                         <ProgressButton>
                             <button onClick={() => updateProgress(false)}>-5</button>
                             <button onClick={() => updateProgress(true)}>+5</button>

@@ -4,21 +4,26 @@ import {Progress} from '../src';
 import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
-
     const {hasCustomTheme} = exampleState;
 
-    const theme = hasCustomTheme ? {
-        trackColor: 'peachpuff',
-        backgroundColor: 'black',
-        strokeWidth: '2px',
-        borderRadius: '10px',
-    } : undefined;
+    const theme = hasCustomTheme
+        ? {
+              trackColor: 'peachpuff',
+              backgroundColor: 'black',
+              strokeWidth: '2px',
+              borderRadius: '10px',
+          }
+        : undefined;
 
     return (
         <Progress
             ariaLabel="Example progress"
             actionSlot={
-                exampleState.hasActionSlot && <Button id="cancel" appearance="link-secondary">Cancel</Button>
+                exampleState.hasActionSlot && (
+                    <Button id="cancel" appearance="link-secondary">
+                        Cancel
+                    </Button>
+                )
             }
             descriptionSlot={exampleState.hasDescriptionSlot && `You have completed 3 of 6 actions`}
             percentSlot={exampleState.hasPercentSlot && `3/6`}
@@ -27,11 +32,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
             {...{
                 color: exampleState.color,
                 appearance: exampleState.appearance,
+                speed: exampleState.speed,
             }}
         />
-)
-}
-
+    );
+};
 
 const controls = [
     {
@@ -65,6 +70,29 @@ const controls = [
         ],
     },
     {
+        name: 'Speed',
+        id: 'speed',
+        type: 'union',
+        values: [
+            {
+                name: 'Slow',
+                id: 'slow',
+            },
+            {
+                name: 'Base',
+                id: 'base',
+            },
+            {
+                name: 'Fast',
+                id: 'fast',
+            },
+            {
+                name: 'Instant',
+                id: 'instant',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -94,12 +122,13 @@ const controlSetup = {
     defaultState: {
         hasCustomTheme: false,
         color: 'green',
+        speed: 'base',
         appearance: 'line',
         hasDescriptionSlot: true,
         hasPercentSlot: true,
         hasActionSlot: true,
     },
-}
+};
 
 const examples = [
     {
@@ -109,7 +138,6 @@ const examples = [
         controlSetup,
     },
     ...staticExamples,
-
 ];
 
 export {examples};
