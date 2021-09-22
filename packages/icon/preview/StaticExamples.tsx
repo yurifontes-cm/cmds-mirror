@@ -36,6 +36,7 @@ import {
     ThumbnailIcon,
     UserIcon,
     FilterIcon,
+    Icon,
 } from '../src';
 
 import {componentIconExamples} from './ComponentIconExamples';
@@ -1024,7 +1025,6 @@ export const staticExamples = [
                 </div>
             </div>
         ),
-
     },
     {
         name: 'Filter Icon',
@@ -1069,7 +1069,27 @@ export const staticExamples = [
                 </div>
             </div>
         ),
-
+    },
+    {
+        name: 'Filter Icon',
+        category: 'Custom',
+        component: () => (
+            <button>
+                <div>
+                    <Icon
+                        size="20"
+                        fill="none"
+                        viewBox="0 -2 24 22"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        isInlineBlock={true}>
+                        <path d="M17.3332 0.5H0.666504L7.33317 8.38333V13.8333L10.6665 15.5V8.38333L17.3332 0.5Z" />
+                    </Icon>
+                </div>
+            </button>
+        ),
     },
     ...componentIconExamples,
     ...campaignActionsIconExamples,

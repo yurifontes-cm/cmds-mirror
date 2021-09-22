@@ -4,7 +4,7 @@ exports[`Icon should render AddIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 24 24"
@@ -25,7 +25,7 @@ exports[`Icon should render ArrowDownIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 8 4"
@@ -43,7 +43,7 @@ exports[`Icon should render ArrowRightIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 14 12"
@@ -61,7 +61,7 @@ exports[`Icon should render BackIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -82,7 +82,7 @@ exports[`Icon should render CalendarIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -115,7 +115,7 @@ exports[`Icon should render CaretIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 10 14"
@@ -134,7 +134,7 @@ exports[`Icon should render CautionIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 28 28"
@@ -209,7 +209,7 @@ exports[`Icon should render CheckIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 17 17"
@@ -226,7 +226,7 @@ exports[`Icon should render CloseCircleIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 28 28"
@@ -301,7 +301,7 @@ exports[`Icon should render CloseDropdownIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -322,7 +322,7 @@ exports[`Icon should render CloseIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -343,7 +343,7 @@ exports[`Icon should render CopyIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -376,7 +376,7 @@ exports[`Icon should render DeleteIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -397,7 +397,7 @@ exports[`Icon should render DownloadIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 12 14"
@@ -418,7 +418,7 @@ exports[`Icon should render EditIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -439,7 +439,7 @@ exports[`Icon should render ExternalLinkIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -460,7 +460,7 @@ exports[`Icon should render HideIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -484,7 +484,7 @@ exports[`Icon should render HorizontalArrowIcon 1`] = `
   >
     <svg
       aria-hidden="true"
-      class="cmds-icon cmds-icon--size-16"
+      class="cmds-icon cmds-icon--size-16 cmds-icon--block"
       fill="red"
       focusable="false"
       viewBox="0 0 14 12"
@@ -503,7 +503,7 @@ exports[`Icon should render InfoIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     stroke="red"
@@ -529,7 +529,7 @@ exports[`Icon should render ListIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -550,7 +550,7 @@ exports[`Icon should render OpenDropdownIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -571,7 +571,7 @@ exports[`Icon should render OverflowIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -612,7 +612,7 @@ exports[`Icon should render PreviewIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -645,7 +645,7 @@ exports[`Icon should render RemoveIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 10 10"
@@ -662,7 +662,7 @@ exports[`Icon should render ResetIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="red"
     focusable="false"
     viewBox="0 0 10 10"
@@ -679,7 +679,7 @@ exports[`Icon should render SearchIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -712,7 +712,7 @@ exports[`Icon should render StarIcon 1`] = `
   >
     <svg
       aria-hidden="true"
-      class="cmds-icon cmds-icon--size-16"
+      class="cmds-icon cmds-icon--size-16 cmds-icon--block"
       fill="currentColor"
       focusable="false"
       viewBox="-2 -2 410 410"
@@ -741,7 +741,7 @@ exports[`Icon should render TagIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -762,7 +762,7 @@ exports[`Icon should render ThumbnailIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -786,7 +786,7 @@ exports[`Icon should render TickIcon 1`] = `
   >
     <svg
       aria-hidden="true"
-      class="cmds-icon cmds-icon--size-16"
+      class="cmds-icon cmds-icon--size-16 cmds-icon--block"
       fill="red"
       focusable="false"
       viewBox="0 0 54 54"
@@ -815,7 +815,7 @@ exports[`Icon should render UserCheckIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -834,7 +834,7 @@ exports[`Icon should render UserCrossIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 24 24"
@@ -853,7 +853,7 @@ exports[`Icon should render UserIcon 1`] = `
 <div>
   <svg
     aria-hidden="true"
-    class="cmds-icon cmds-icon--size-16"
+    class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
     viewBox="0 0 23 23"

@@ -5,12 +5,15 @@
  * 1. This is being used for StepsIcon only and the class is applied directly inside the component.
  */
 
-
 .cmds-icon {
-    pointer-events: none;
+    line-height: 0;
     max-height: 100%;
     max-width: 100%;
-    line-height: 0;
+    pointer-events: none;
+}
+
+.cmds-icon--block {
+    display: block;
 }
 
 .cmds-icon--size-8,
@@ -47,7 +50,6 @@
     height: rem($cmds-icon-size-medium);
     width: rem($cmds-icon-size-medium);
 }
-
 
 .cmds-icon--size-64,
 .cmds-icon--size-x-large {
