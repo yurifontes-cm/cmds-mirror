@@ -14,7 +14,7 @@
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
-    "prepublish": "cd ../.. && npm run prepub @cmds/dialog",
+    "prepublishOnly": "cd ../.. && npm run prepub @cmds/dialog",
     "preview": "cd ../.. && npm run preview @cmds/dialog react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "vars": "node -r esm ../../scripts/createvariables.js",

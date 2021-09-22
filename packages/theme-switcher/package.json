@@ -10,7 +10,7 @@
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "node noop.js",
-    "prepublish": "cd ../.. && npm run prepub @cmds/theme-switcher",
+    "prepublishOnly": "cd ../.. && npm run prepub @cmds/theme-switcher",
     "preview": "cd ../.. && npm run preview @cmds/theme-switcher react",
     "start": "npm run preview",
     "vars": "node noop.js"

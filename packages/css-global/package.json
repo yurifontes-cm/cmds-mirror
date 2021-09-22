@@ -16,7 +16,7 @@
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
-    "prepublish": "cd ../.. && npm run prepub:css @cmds/css-global",
+    "prepublishOnly": "cd ../.. && npm run prepub:css @cmds/css-global",
     "preview": "cd ../.. && npm run preview @cmds/css-global react",
     "start": "npm run preview",
     "tagreset": "node ../../build/tagreset.js --tagversion",

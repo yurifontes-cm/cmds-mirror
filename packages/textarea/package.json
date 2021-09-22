@@ -13,7 +13,7 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-    "prepublish": "cd ../.. && npm run prepub @cmds/textarea",
+    "prepublishOnly": "cd ../.. && npm run prepub @cmds/textarea",
     "preview": "cd ../.. && npm run preview @cmds/textarea react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",

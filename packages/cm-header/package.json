@@ -13,7 +13,7 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --testURL=\"http://localhost\"",
-    "prepublish": "cd ../.. && npm run prepub @cmds/cm-header",
+    "prepublishOnly": "cd ../.. && npm run prepub @cmds/cm-header",
     "preview": "cd ../.. && npm run preview @cmds/cm-header react",
     "start": "npm run preview",
     "proxy": "proxyrep",
