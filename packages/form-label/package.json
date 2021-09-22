@@ -11,7 +11,7 @@
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublish": "cd ../.. && npm run prepub @cmds/form-label",
+    "prepublishOnly": "cd ../.. && npm run prepub @cmds/form-label",
     "preview": "cd ../.. && npm run preview @cmds/form-label react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"

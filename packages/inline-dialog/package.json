@@ -11,7 +11,7 @@
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublish": "cd ../.. && npm run prepub @cmds/inline-dialog",
+    "prepublishOnly": "cd ../.. && npm run prepub @cmds/inline-dialog",
     "preview": "cd ../.. && npm run preview @cmds/inline-dialog react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "vars": "node -r esm ../../scripts/createvariables.js",

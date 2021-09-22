@@ -14,7 +14,7 @@
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublish": "cd ../.. && npm run prepub @cmds/card-layout",
+    "prepublishOnly": "cd ../.. && npm run prepub @cmds/card-layout",
     "preview": "cd ../.. && npm run preview @cmds/card-layout react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
