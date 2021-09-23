@@ -454,7 +454,7 @@ describe('Calendar', () => {
 
         expect(document.activeElement.classList.contains('is-keyboard-active')).toBe(true);
 
-        expect(document.activeElement.textContent).toContain(6);
+        expect(document.activeElement.textContent).toContain('6');
 
         userEvent.tab({shift: true});
 
@@ -462,7 +462,7 @@ describe('Calendar', () => {
 
         userEvent.tab();
 
-        expect(document.activeElement.textContent).toContain(6);
+        expect(document.activeElement.textContent).toContain('6');
 
     });
 
