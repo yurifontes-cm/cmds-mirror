@@ -152,7 +152,7 @@
     "rollup-plugin-minify-es": "^1.1.1",
     "rollup-plugin-node-resolve": "^5.2.0",
     "rollup-plugin-postcss": "^3.1.2",
-    "typescript": "^3.9.6"
+    "typescript": "^4.4.3"
   },
   "devDependencies": {
     "@cm-tools/package-audit": "^1.0.0",

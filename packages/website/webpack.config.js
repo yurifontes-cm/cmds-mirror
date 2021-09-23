@@ -1,17 +1,9 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
-const {getIfUtils} = require('webpack-config-utils');
-const autoprefixer = require('autoprefixer');
-const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
+const {getIfUtils} = require('webpack-config-utils')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const ResourceHintWebpackPlugin = require('resource-hints-webpack-plugin');
-const precss = require('precss');
-const postcssImport = require('postcss-import');
-const postcssFunction = require('postcss-functions');
-const postcssVars = require('postcss-advanced-variables');
-const postcssRgba = require('postcss-hexrgba');
-const chalk = require('chalk');
 
 module.exports = function(env = 'dev') {
     const {ifProd} = getIfUtils(env);
@@ -135,11 +127,7 @@ module.exports = function(env = 'dev') {
             new ResourceHintWebpackPlugin(),
 
             new webpack.NamedModulesPlugin(),
-            new BundleAnalyzerPlugin({
-                analyzerMode: 'static',
-                logLevel: 'silent',
-                openAnalyzer: false,
-            }),
+
             new MiniCssExtractPlugin({
                 filename: 'cmds-website.css',
             }),
