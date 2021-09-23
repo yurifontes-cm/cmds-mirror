@@ -98,32 +98,6 @@ const cssRule = {
         },
         {
             loader: 'postcss-loader',
-            options: {
-                ident: 'postcss',
-                parser: 'postcss-scss',
-                plugins() {
-                    return [
-                        postcssImport({}),
-                        postcssVars(),
-                        postcssRgba(),
-                        postcssFunction({
-                            functions: {
-                                rem(pixel) {
-                                    return pixel / 16 + 'rem';
-                                },
-                                em(pixel) {
-                                    return pixel / 16 + 'em';
-                                },
-                            },
-                        }),
-                        precss(),
-                        autoprefixer({
-                            flexbox: 'no-2009',
-                            grid: false,
-                        }),
-                    ];
-                },
-            },
         },
     ],
 };

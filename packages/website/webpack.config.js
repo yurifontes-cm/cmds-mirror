@@ -190,47 +190,9 @@ module.exports = function(env = 'dev') {
                         },
                         {
                             loader: 'postcss-loader',
-                            options: {
-                                ident: 'postcss',
-                                parser: 'postcss-scss',
-                                plugins() {
-                                    return [
-                                        postcssImport({}),
-                                        postcssVars(),
-                                        postcssRgba(),
-                                        postcssFunction({
-                                            functions: {
-                                                rem(pixel) {
-                                                    if (isNaN(pixel)) {
-                                                        console.log(chalk.red('Error: Broken rem function call'));
-                                                        process.exit(1);
-                                                    }
-                                                    return pixel / 16 + 'rem';
-                                                },
-                                                em(pixel) {
-                                                    if (isNaN(pixel)) {
-                                                        console.log(chalk.red('Error: Broken em function call'));
-                                                        process.exit(1);
-                                                    }
-                                                    return pixel / 16 + 'em';
-                                                },
-                                            },
-                                        }),
-                                        precss(),
-                                        autoprefixer({
-                                            flexbox: 'no-2009',
-                                            grid: false,
-                                        }),
-                                    ];
-                                },
-                            },
                         },
                     ],
                 },
-                // {
-                //     test: /\.css$/,
-                //     use: ['style-loader', 'css-loader'],
-                // },
             ],
         },
     };
