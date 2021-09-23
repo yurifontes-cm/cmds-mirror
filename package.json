@@ -4,7 +4,7 @@
   "description": "",
   "main": "dist/bundle.js",
   "scripts": {
-    "coverage": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
+    "coverage": "cross-env NODE_ENV=test jest --env=jsdom --no-watchman --no-cache --runInBand --coverage",
     "deploy:website": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "cross-env NODE_ENV=test jest --env=jsdom --no-watchman --no-cache --runInBand --silent",
     "prepub": "cross-env-shell ./scripts/prepub.sh",
