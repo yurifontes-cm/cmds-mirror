@@ -9,7 +9,7 @@
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
-    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
