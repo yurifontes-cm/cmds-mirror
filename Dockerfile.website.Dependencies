@@ -23,6 +23,8 @@ COPY . .
 
 WORKDIR ./packages/website
 
+RUN yarn install
+
 RUN mkdir docs
 
 RUN yarn outdated --json | $(yarn bin)/format-yarn-outdated > docs/cmds-website.md
