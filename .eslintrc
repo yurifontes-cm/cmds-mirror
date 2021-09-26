@@ -120,7 +120,8 @@
         "no-shadow-restricted-names": 2,
         "no-shadow": 2,
         "no-undef": 2,
-        "no-use-before-define": 2,
+        "no-use-before-define": "off",
+        "@typescript-eslint/no-use-before-define": ["error"],
         "prefer-destructuring": [
             "error",
             {"array": true, "object": true},
