@@ -155,6 +155,7 @@
         "page": true,
         "browser": true,
         "jestPuppeteer": true,
-        "jest": false
+        "jest": false,
+        "JSX": true,
     }
 }
