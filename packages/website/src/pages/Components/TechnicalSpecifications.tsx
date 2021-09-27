@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import ReactMarkdown from 'react-markdown';
 import './TechnicalSpecifications.css';
 import {Spacing} from '@cmds/spacing';
 import {ComponentPanel} from '../../components/ComponentPanel';
@@ -8,6 +7,8 @@ import {CodeSample} from '../../components/CodeSample';
 import {CopyButton} from '../../components/CopyButton';
 import {GithubIcon, LinkIcon} from '../../components/Icon';
 import {HeadingWithLink} from '../../components/HeadingLink';
+import {MarkdownParser} from './MarkdownParser';
+
 
 interface PropSpec {
     name: string | React.ReactNode;
@@ -60,7 +61,7 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
             tsType &&
             tsType.elements &&
             tsType.elements.length > 0 &&
-            Object.values(tsType.elements)[0]['name'] === 'literal';
+            Object.values(tsType.elements)[0].name === 'literal';
 
         const showDefaultValue = defaultValue && !hasPropTypeOptions && !hasMultipleTypedOptions;
 
@@ -109,9 +110,9 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
                         {tsType && tsType.name === 'signature' ? (
                             tsType.raw
                         ) : (
-                            <ReactMarkdown
+                            <MarkdownParser
                                 className="cmds-docs-properties-description cmds-docs-styled-links"
-                                source={description || (tsType && tsType.raw) || ''}
+                                data={description || (tsType && tsType.raw) || ''}
                             />
                         )}
                         {showDefaultValue && <DefaultValue value={defaultValue.value} />}
@@ -170,14 +171,14 @@ const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
         );
     };
 
-    const createCSSCodeblock = (folderName: string, dependencies: []) => {
+    const createCSSCodeblock = (packageFolderName: string, dependencies: []) => {
         const dependencyString = dependencies
             ? dependencies.map(
                   (dependency) => `
 @import '~${dependency}/dist/component.css';`
               )
             : '';
-        const importString = `@import '@cmds/${folderName}/dist/component.css';`;
+        const importString = `@import '@cmds/${packageFolderName}/dist/component.css';`;
 
         return `${importString}
 ${dependencyString}`;
@@ -242,9 +243,10 @@ ${dependencyString}`;
                             />
                         </Spacing>
                         <Spacing between="base">
-                            <div className="cmds-docs-changelog__block">
-                                <ReactMarkdown source={changelogData || ''} />
-                            </div>
+
+                                <div className="cmds-docs-changelog__block">
+                                    <MarkdownParser data={changelogData} />
+                                </div>
                         </Spacing>
                     </div>
                 )}
