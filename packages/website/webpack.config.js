@@ -1,6 +1,7 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 
 
 const fontRule = {
@@ -70,6 +71,7 @@ module.exports = function() {
         },
 
         plugins: [
+            new NodePolyfillPlugin(),
             new HtmlWebpackPlugin({
                 collapseBooleanAttributes: true,
                 filename: 'index.html',
