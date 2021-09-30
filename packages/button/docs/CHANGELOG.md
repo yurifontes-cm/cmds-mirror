@@ -1,3 +1,7 @@
+#### 17.0.0 (28 Sep 2021)
+* Change: Remove old method of using `childrenArray` to display icons with text. Use `iconSlotLeft` or `iconSlotRight` instead.
+* Fix: Apply more specific style to remove background gradient image on disabled primary button.
+
 #### 16.0.4 (9 Jul 2021)
 * Fix: Update disabled state of `appearance="primary"` to have a grey background.
 
