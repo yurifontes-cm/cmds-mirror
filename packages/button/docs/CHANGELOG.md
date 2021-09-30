@@ -1,4 +1,4 @@
-#### 17.0.0 (28 Sep 2021)
+#### 17.0.5 (30 Sep 2021)
 * Change: Remove old method of using `childrenArray` to display icons with text. Use `iconSlotLeft` or `iconSlotRight` instead.
 * Fix: Apply more specific style to remove background gradient image on disabled primary button.
 
