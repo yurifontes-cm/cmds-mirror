@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button} from '@cmds/button';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -21,14 +21,14 @@ const controls = [
                 id: 'primary',
                 default: true,
                 disableRule: (exampleState: any) => {
-                    return exampleState.isIconOnly === true;
+                    return exampleState.icon === 'iconOnly'
                 },
             },
             {
                 name: 'Secondary',
                 id: 'secondary',
                 disableRule: (exampleState: any) => {
-                    return exampleState.isIconOnly === true;
+                    return exampleState.icon === 'iconOnly'
                 },
             },
             {
@@ -38,8 +38,7 @@ const controls = [
                     return (
                         exampleState.size === 'small' ||
                         exampleState.size === 'full' ||
-                        exampleState.isIconOnly === true ||
-                        exampleState.hasIcon === true
+                        exampleState.icon === 'iconOnly'
                     );
                 },
             },
@@ -50,8 +49,7 @@ const controls = [
                     return (
                         exampleState.size === 'small' ||
                         exampleState.size === 'full' ||
-                        exampleState.isIconOnly === true ||
-                        exampleState.hasIcon === true
+                        exampleState.icon === 'iconOnly'
                     );
                 },
             },
@@ -69,8 +67,7 @@ const controls = [
                     return (
                         exampleState.appearance === 'link' ||
                         exampleState.appearance === 'link-secondary' ||
-                        exampleState.isIconOnly === true ||
-                        exampleState.hasIcon === true
+                        exampleState.icon === 'iconOnly'
                     );
                 },
             },
@@ -79,7 +76,7 @@ const controls = [
                 id: 'large',
                 default: true,
                 disableRule: (exampleState: any) => {
-                    return exampleState.isIconOnly === true;
+                    return exampleState.icon === 'iconOnly'
                 },
             },
             {
@@ -89,8 +86,38 @@ const controls = [
                     return (
                         exampleState.appearance === 'link' ||
                         exampleState.appearance === 'link-secondary' ||
-                        exampleState.isIconOnly === true ||
-                        exampleState.hasIcon === true
+                        exampleState.icon === 'iconOnly'
+                    );
+                },
+            },
+        ],
+    },
+    {
+        name: 'Icon',
+        id: 'icon',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Left of text',
+                id: 'left',
+            },
+            {
+                name: 'Right of text',
+                id: 'right',
+            },
+            {
+                name: 'Icon only',
+                id: 'iconOnly',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary' ||
+                        exampleState.disabled === true ||
+                        exampleState.isLoading === true
                     );
                 },
             },
@@ -106,7 +133,7 @@ const controls = [
                 id: 'disabled',
                 disableRule: (exampleState: any) => {
                     return (
-                        exampleState.isIconOnly === true ||
+                        exampleState.icon === 'iconOnly' ||
                         exampleState.isLoading === true ||
                         exampleState.appearance === 'link' ||
                         exampleState.appearance === 'link-secondary'
@@ -121,35 +148,10 @@ const controls = [
                 },
                 disableRule: (exampleState: any) => {
                     return (
-                        exampleState.isIconOnly === true ||
+                        exampleState.icon === 'iconOnly' ||
                         exampleState.size === 'small' ||
                         exampleState.appearance === 'link' ||
                         exampleState.appearance === 'link-secondary'
-                    );
-                },
-            },
-            {
-                name: 'Has Icon with text',
-                id: 'hasIcon',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.isIconOnly === true ||
-                        exampleState.size !== 'large' ||
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
-            },
-            {
-                name: 'Icon button',
-                id: 'isIconOnly',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.hasIcon === true ||
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary' ||
-                        exampleState.disabled === true ||
-                        exampleState.isLoading === true
                     );
                 },
             },
@@ -171,6 +173,7 @@ const ButtonExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'primary',
         size: 'large',
+        icon: 'none',
     });
 
     useEffect(() => {
@@ -243,14 +246,14 @@ const ButtonExamples = () => {
                                     size: exampleState.size,
                                     disabled: exampleState.disabled,
                                     isLoading: exampleState.isLoading,
-                                    isIconOnly: exampleState.isIconOnly,
+                                    isIconOnly: exampleState.icon === 'iconOnly',
                                 }}
-                                id="wat">
-                                {exampleState.isIconOnly && <CloseCircleIcon size="32" />}
-                                {exampleState.hasIcon && <AddIcon size="16" />}
-                                {exampleState.hasIcon && 'Manage tags'}
-                                {!exampleState.isIconOnly &&
-                                    !exampleState.hasIcon &&
+                                id="example"
+                                iconSlotLeft={exampleState.icon === 'left' && <HorizontalArrowIcon size="16" />}
+                                iconSlotRight={exampleState.icon === 'right' && <ExternalLinkIcon size="16" />}
+                            >
+                                {exampleState.icon === 'iconOnly' && <CloseCircleIcon size="32" />}
+                                {exampleState.icon !== 'iconOnly' &&
                                     buttonText(exampleState.appearance)}
                             </Button>
                         }
@@ -265,7 +268,6 @@ const ButtonExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['hasIcon']}
                 name="Button"
                 exampleState={exampleState}
                 controls={controls}
@@ -279,7 +281,7 @@ import {CloseCircleIcon, AddIcon} from '@cmds/icon';
 const Example = () => {
     return (
         <Button 
-            id="wat"
+            id="send-button"
             appearance="${exampleState.appearance}"${
                     exampleState.disabled
                         ? `
@@ -292,17 +294,22 @@ const Example = () => {
             isLoading={${exampleState.isLoading}}`
                     : ''
             }${
-                    exampleState.isIconOnly
+                    exampleState.icon === 'iconOnly'
                         ? `
-            isIconOnly={${exampleState.isIconOnly}}`
+            isIconOnly={true}`
                         : ''
-                }
-            size="${exampleState.size}">
-                ${exampleState.isIconOnly ? `<CloseCircleIcon size="32" />` : ''}${
-                    exampleState.hasIcon ? `<AddIcon size="16" />` : ''
-                }${exampleState.hasIcon ? 'Manage tags' : ''}${
-                    !exampleState.isIconOnly && !exampleState.hasIcon ? `${buttonText(exampleState.appearance)}` : ''
-                }
+                } ${exampleState.icon !== 'iconOnly' ? `
+            size="${exampleState.size}"` : ''} ${
+                exampleState.icon === 'left' ? `
+            iconSlotLeft={<HorizontalArrowIcon size="16" />}` : ''
+            } ${
+                exampleState.icon === 'right' ? `
+            iconSlotRight={<ExternalLinkIcon size="16" />}` : ''
+            }
+        >
+            ${exampleState.icon === 'iconOnly' ? `<CloseCircleIcon size="32" />` : ''}${
+                exampleState.icon !== 'iconOnly' ? `${buttonText(exampleState.appearance)}` : ''
+            }
         </Button>
     );
 }
