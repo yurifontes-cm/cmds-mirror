@@ -128,7 +128,8 @@
 
 /**
  * Disabled state.
- * 1. Needed for when a button is a link as a link doesn't have a `disabled` attribute.
+ * 1. Needed for when a button is a link as a link doesn’t have a `disabled` attribute.
+ * 2. Specific style to override gradient on primary non-disabled state.
  */
 
 .cmds-button:disabled,
@@ -140,6 +141,7 @@
 .cmds-button.cmds-button--primary:disabled,
 .cmds-button.cmds-button--primary.is-disabled {
     background-color: $cmds-button-primary-disabled-background-color;
+    background-image: none; // [2]
     border-color: $cmds-button-primary-disabled-border-color;
     box-shadow: none;
     color: $cmds-button-primary-disabled-color;
@@ -322,16 +324,6 @@
 }
 
 /**
- * Button with Icon next to text.
- *
- * Allows the height of the Button to be maintained.
- */
-
-.cmds-button__text-wrapper {
-    display: inline-flex;
-}
-
-/**
  * 25/05/2021
  * New method of applying spacing between icon and text. Corresponds to usage of `iconSlotLeft` and `iconSlotRight`.
  */
@@ -351,17 +343,6 @@
     height: rem($cmds-button-icon-dimensions);
     margin-left: rem($cmds-button-icon-left-margin);
     width: rem($cmds-button-icon-dimensions);
-}
-
-// Provide margin if there is svg icon or icon wrapper
-.cmds-icon-wrapper + .cmds-button__text,
-.cmds-icon + .cmds-button__text {
-    margin-left: rem($cmds-button-icon-margin);
-}
-
-.cmds-button__text + .cmds-icon-wrapper,
-.cmds-button__text + .cmds-icon {
-    margin-left: rem($cmds-button-icon-margin);
 }
 
 .cmds-button--icon-only {
@@ -409,7 +390,7 @@
     transform: translate(-50%, -50%); // [1]
 }
 
-.cmds-button.is-loading .cmds-button__text-wrapper,
+.cmds-button.is-loading .cmds-button__text,
 .cmds-button.is-loading .cmds-button__icon-slot {
     opacity: 0;
 }

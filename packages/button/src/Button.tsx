@@ -120,8 +120,6 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        const childrenArray = React.Children.toArray(children);
-
         return React.createElement(
             Tag,
             {
@@ -149,18 +147,8 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
                     </span>
                 )}
                 {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
-                <span className="cmds-button__text-wrapper">
-                    {childrenArray.map((element, index) => {
-                        if (typeof element === 'string') {
-                            return (
-                                <span className="cmds-button__text" key={index}>
-                                    {element}
-                                </span>
-                            );
-                        }
-
-                        return element;
-                    })}
+                <span className="cmds-button__text">
+                    {children}
                 </span>
                 {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
             </span>

@@ -1,115 +1,77 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
-const webpack = require('webpack');
-const {getIfUtils} = require('webpack-config-utils');
-const autoprefixer = require('autoprefixer');
-const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const ResourceHintWebpackPlugin = require('resource-hints-webpack-plugin');
-const precss = require('precss');
-const postcssImport = require('postcss-import');
-const postcssFunction = require('postcss-functions');
-const postcssVars = require('postcss-advanced-variables');
-const postcssRgba = require('postcss-hexrgba');
-const chalk = require('chalk');
+const NodePolyfillPlugin = require('node-polyfill-webpack-plugin')
 
-module.exports = function(env = 'dev') {
-    const {ifProd} = getIfUtils(env);
 
-    return {
-        devServer: {
-            compress: true,
-            contentBase: path.join(__dirname, 'dist'),
-            // Fallback to '/index.html' for SPA's
-            historyApiFallback: true,
-            // Error overlay for console errors
-            overlay: true,
-            watchOptions: {
-                ignored: /node_modules/,
-            },
-            hot: true,
-            inline: true,
-            open: true,
-            watchContentBase: false,
-            stats: {
-                assets: false,
-                chunks: false,
-                colors: false,
-                errors: true,
-                errorDetails: true,
-                hash: false,
-                version: false,
-                timings: false,
-                modules: false,
-                reasons: false,
-                children: false,
-                performance: false,
-                source: false,
-                publicPath: false,
-                warnings: false,
+const fontRule = {
+    type: 'javascript/auto',
+    use: [
+        {
+            loader: 'file-loader',
+            options: {
+                esModule: false,
+                name: '[name].[ext]',
+                outputPath: '/',
+                publicPath: '/',
             },
         },
-        devtool: ifProd ? 'none' : 'cheap-source-map',
-        entry: ifProd ? './src/index.js' : ['react-hot-loader/patch', './src/index.js'],
-        mode: ifProd ? 'production' : 'development',
+    ],
+
+    test: /\.(otf|ttf|eot|woff|woff2)$/,
+};
+
+// images
+const imageRule = {
+    type: 'javascript/auto',
+    use: [
+        {
+            loader: 'file-loader',
+            options: {
+                name: '[name].[ext]',
+            },
+        },
+    ],
+    test: /\.(png|jpg|jpeg|gif|ico|svg)$/,
+};
+// css
+const cssRule = {
+    test: /\.(scss|css)$/,
+    use: [
+        'css-hot-loader',
+        MiniCssExtractPlugin.loader,
+        {
+            loader: 'css-loader',
+            options: {
+                modules: false,
+                url: false,
+              },
+        },
+        {
+            loader: 'postcss-loader',
+        },
+    ],
+};
+
+
+
+module.exports = function() {
+
+
+    return {
+        entry: './src/index.js',
+        mode: 'production',
         output: {
             chunkFilename: '[name].bundle.js',
             filename: '[name].js',
             path: path.resolve(__dirname, 'dist'),
         },
-
-        optimization: {
-            splitChunks: {
-                chunks: 'async',
-                cacheGroups: {
-                    react: {
-                        test(module, chunks) {
-                            const name = module.nameForCondition && module.nameForCondition();
-
-                            return chunks.some((chunk) => {
-                                return (
-                                    chunk.name === 'main' &&
-                                    /[\\/](react|react-dom|react-router|react-router-dom)[\\/]/.test(name)
-                                );
-                            });
-                        },
-                        priority: 2,
-                        name: 'react-libs',
-                        chunks: 'all',
-                        enforce: true,
-                    },
-                    cmds: {
-                        test(module, chunks) {
-                            const name = module.nameForCondition && module.nameForCondition();
-
-                            return chunks.some((chunk) => {
-                                return chunk.name === 'main' && /[\\/]@cmds[\\/]/.test(name);
-                            });
-                        },
-                        priority: 3,
-                        name: 'cmds-libs',
-                        chunks: 'all',
-                        enforce: true,
-                    },
-
-                    commons: {
-                        test(module, chunks) {
-                            const name = module.nameForCondition && module.nameForCondition();
-
-                            return chunks.some((chunk) => {
-                                return chunk.name === 'main' && /[\\/]node_modules[\\/]/.test(name);
-                            });
-                        },
-                        priority: 1,
-                        name: 'vendors',
-                        chunks: 'all',
-                        enforce: true,
-                    },
-                },
-            },
+        stats: {
+            children: true,
         },
 
         plugins: [
+            new NodePolyfillPlugin(),
             new HtmlWebpackPlugin({
                 collapseBooleanAttributes: true,
                 filename: 'index.html',
@@ -132,14 +94,7 @@ module.exports = function(env = 'dev') {
                 template: './public/index.html',
                 useShortDoctype: true,
             }),
-            new ResourceHintWebpackPlugin(),
 
-            new webpack.NamedModulesPlugin(),
-            new BundleAnalyzerPlugin({
-                analyzerMode: 'static',
-                logLevel: 'silent',
-                openAnalyzer: false,
-            }),
             new MiniCssExtractPlugin({
                 filename: 'cmds-website.css',
             }),
@@ -153,6 +108,9 @@ module.exports = function(env = 'dev') {
         resolve: {
             extensions: ['.js', '.jsx', '.ts', '.tsx'],
             mainFields: ['cmds:components', 'module', 'main'],
+            fallback: {
+                'path': false,
+            },
         },
 
         module: {
@@ -168,31 +126,9 @@ module.exports = function(env = 'dev') {
                     test: /\.md$/,
                     use: 'raw-loader',
                 },
-                {
-                    loader: 'file-loader?limit=1024152', // 2MB file limit
-                    test: /\.(gif|png|jpg)$/,
-                },
-                {
-                    loader: 'file-loader',
-                    options: {
-                        name: '[name].[ext]',
-                        // outputPath: '/',
-                        // publicPath: '/',
-                    },
-                    test: /\.(otf|ttf|eot|woff|woff2)$/,
-                },
-                {
-                    test: /\.(scss|css)$/,
-                    use: [
-                        MiniCssExtractPlugin.loader,
-                        {
-                            loader: 'css-loader',
-                        },
-                        {
-                            loader: 'postcss-loader',
-                        },
-                    ],
-                },
+                imageRule,
+                fontRule,
+                cssRule,
             ],
         },
     };

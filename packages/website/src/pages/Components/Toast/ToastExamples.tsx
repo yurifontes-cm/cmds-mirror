@@ -174,8 +174,6 @@ const ToastExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
-    console.log(exampleState, 'exampleState');
-
     return (
         <div>
             <div className="cmds-docs-example-panel">

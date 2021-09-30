@@ -64,7 +64,6 @@
         "no-invalid-regexp": 2,
         "array-bracket-spacing": [2, "never"],
         "react-hooks/rules-of-hooks": "error",
-        "react-hooks/exhaustive-deps": "warn",
         "complexity": ["error", 40],
         "no-irregular-whitespace": 2,
         "no-unreachable": 2,
@@ -118,9 +117,11 @@
         "max-params": [2, 4],
         "no-plusplus": 2,
         "no-shadow-restricted-names": 2,
-        "no-shadow": 2,
+        "no-shadow": "off",
+        "@typescript-eslint/no-shadow": ["error"],
         "no-undef": 2,
-        "no-use-before-define": 2,
+        "no-use-before-define": "off",
+        "@typescript-eslint/no-use-before-define": ["error"],
         "prefer-destructuring": [
             "error",
             {"array": true, "object": true},
@@ -154,6 +155,7 @@
         "page": true,
         "browser": true,
         "jestPuppeteer": true,
-        "jest": false
+        "jest": false,
+        "JSX": true,
     }
 }

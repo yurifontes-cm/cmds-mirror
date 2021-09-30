@@ -1,7 +1,7 @@
 import React, {useContext} from 'react';
 import {useTransition, animated} from 'react-spring';
 import {navigationData} from './data/navigationData';
-import {docsByName} from './data/docsByName';
+
 import './fonts/Graphik-Black.ttf';
 import './fonts/Graphik-Medium.ttf';
 import './fonts/Graphik-Semibold.ttf';

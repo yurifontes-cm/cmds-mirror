@@ -17,7 +17,7 @@ type PureSliderProps = {
 };
 
 class ColorpickerHelper extends PureComponent<PureSliderProps> {
-    rect!: ClientRect;
+    rect!: DOMRect;
 
     componentDidMount() {
         this.rect = this.getBoundingRect();
@@ -79,7 +79,7 @@ class ColorpickerHelper extends PureComponent<PureSliderProps> {
         return colorComponent.getBoundingClientRect();
     };
 
-    updatePosition = (rect: ClientRect, clientX: number, clientY: number) => {
+    updatePosition = (rect: DOMRect, clientX: number, clientY: number) => {
         const {vertical, onChange} = this.props;
 
         if (vertical === undefined) {
