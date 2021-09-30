@@ -11,6 +11,7 @@ export interface BaseIconProps {
 }
 
 interface IconProps extends BaseIconProps {
+    isInlineBlock?: boolean;
     viewBox: string;
     size: IconSize;
     children: React.ReactNode;
@@ -20,6 +21,8 @@ class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
     static propTypes = {
         /** Allows you to override the existing behaviour of currentColor. */
         color: PropTypes.string,
+        /** Makes SVG back to inline element. */
+        isInlineBlock: PropTypes.bool,
         /** A label to describe the Icon. */
         label: PropTypes.string,
         /** Allows you to choose from a number of standard sizes. */
@@ -34,7 +37,7 @@ class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
     };
 
     render() {
-        const {color, label, size, viewBox, children, ...props} = this.props;
+        const {color, label, size, viewBox, isInlineBlock, children, ...props} = this.props;
 
         return (
             <svg
@@ -42,11 +45,13 @@ class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
                 aria-label={label}
                 className={classNames('cmds-icon', {
                     [`cmds-icon--size-${size}`]: true,
+                    'cmds-icon--block': !isInlineBlock,
                 })}
                 focusable="false"
                 fill={color}
                 viewBox={viewBox}
-                xmlns="http://www.w3.org/2000/svg" {...props}>
+                xmlns="http://www.w3.org/2000/svg"
+                {...props}>
                 {children}
             </svg>
         );

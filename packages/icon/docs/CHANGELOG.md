@@ -1,3 +1,7 @@
+#### 12.0.0 (22 Sep 2021)
+- Update: SVG to block element.
+- Add: New prop, `isInlineBlock`, to make the SVG back to inline element.
+
 #### 11.1.0 (2 Sep 2021)
 -  Add: New icon, `FilterIcon`.
 
