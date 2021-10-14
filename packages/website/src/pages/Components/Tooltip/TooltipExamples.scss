@@ -1,0 +1,7 @@
+.c-tooltip-example-infotip {
+    display: none;
+}
+
+.c-tooltip-example-trigger:hover + .c-tooltip-example-infotip {
+    display: block;
+}

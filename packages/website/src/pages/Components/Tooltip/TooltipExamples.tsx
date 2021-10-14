@@ -10,11 +10,28 @@ import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+import {NewJourneyIllustration} from './Illustration';
+import './TooltipExamples.scss';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
 const controls = [
+    {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Tooltip',
+                id: 'component-tooltip',
+            },
+            {
+                name: 'TooltipPopover (bubble only)',
+                id: 'component-popover',
+            },
+        ],
+    },
     {
         name: 'Type',
         id: 'type',
@@ -31,6 +48,7 @@ const controls = [
         ],
     },
     {
+        viewCategories: ['component-tooltip'],
         name: 'Tooltip position',
         id: 'position',
         type: 'union',
@@ -38,51 +56,74 @@ const controls = [
             {
                 name: 'Bottom center (default)',
                 id: 'bottom-center',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
             {
                 name: 'Bottom left',
                 id: 'bottom-left',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
             {
                 name: 'Bottom right',
                 id: 'bottom-right',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
             {
                 name: 'Left middle',
                 id: 'left-middle',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
             {
                 name: 'Right middle',
                 id: 'right-middle',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
             {
                 name: 'Top center',
                 id: 'top-center',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
+            },
+            {
+                name: 'Top left',
+                id: 'top-left',
             },
             {
                 name: 'Top right',
                 id: 'top-right',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
+            },
+        ],
+    },
+    {
+        viewCategories: ['component-popover'],
+        name: 'Arrow position',
+        id: 'arrowPosition',
+        type: 'union',
+        values: [
+            {
+                name: 'Top center (default)',
+                id: 'top-center',
+            },
+            {
+                name: 'Top left',
+                id: 'top-left',
+            },
+            {
+                name: 'Top right',
+                id: 'top-right',
+            },
+            {
+                name: 'Bottom center',
+                id: 'bottom-center',
+            },
+            {
+                name: 'Bottom left',
+                id: 'bottom-left',
+            },
+            {
+                name: 'Bottom right',
+                id: 'bottom-right',
+            },
+            {
+                name: 'Left middle',
+                id: 'left-middle',
+            },
+            {
+                name: 'Right middle',
+                id: 'right-middle',
             },
         ],
     },
@@ -137,6 +178,7 @@ const controls = [
         ],
     },
     {
+        viewCategories: ['component-tooltip'],
         name: 'Tooltip trigger',
         id: 'trigger',
         type: 'union',
@@ -144,34 +186,23 @@ const controls = [
             {
                 name: 'Inline text',
                 id: 'inline',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
             {
                 name: 'Icon',
                 id: 'icon',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
             {
                 name: 'Button',
                 id: 'button',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
             {
                 name: 'Link',
                 id: 'link',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
             },
         ],
     },
     {
+        viewCategories: ['component-tooltip'],
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -179,16 +210,6 @@ const controls = [
             {
                 name: 'Always visible',
                 id: 'alwaysVisible',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isTooltipOnly === true;
-                },
-            },
-            {
-                name: 'Tooltip only (TooltipPopover)',
-                id: 'isTooltipOnly',
-                enableRule: (event: any, exampleState: any) => {
-                    return {alwaysVisible: true};
-                },
             },
         ],
     },
@@ -211,6 +232,8 @@ const TooltipExamples = () => {
         type: 'tooltip',
         width: 'default',
         textAlign: 'undefined',
+        viewCategory: 'component-tooltip',
+        arrowPosition: 'bottom-center'
     });
 
     const [isPopoverActive, setPopoverActive] = useState(true);
@@ -256,32 +279,48 @@ const TooltipExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
-    const exampleTooltipPopover = () => {
+    const exampleTooltipPopover = (type: string) => {
         const onClose = () => {
             setPopoverActive(false);
         };
 
-        return (
+        return (type === 'tooltip') ? (
             <div style={{position: 'relative', display: 'flex', justifyContent: 'center'}}>
-                <Button appearance="secondary" onClick={() => setPopoverActive(true)}>
-                    Show tooltip
-                </Button>
+                <button onClick={() => setPopoverActive(true)}>
+                    <InfoIcon size="small" />
+                </button>
                 {isPopoverActive && (
-                    <div style={{position: 'absolute', top: 'calc(100% + 16px)'}}>
+                    <div style={{position: 'absolute', bottom: 'calc(100% + 16px)'}}>
                         <ReactClickOutside id="tooltip-click-outside" callback={onClose}>
                             <TooltipPopover
                                 id="example-tooltip-click-outside"
-                                arrowPosition="top-center"
+                                arrowPosition={exampleState.arrowPosition}
                                 type={exampleState.type}
                                 width={exampleState.width !== 'default' ? exampleState.width : undefined}>
-                                Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside.
-                                Write your own CSS to position the tooltip.
+                                <p>
+                                    Click rate: 33.33% (9)<br />
+                                    Click-to-open rate: 47.37%
+                                </p>
+                                <p><a href="#">What’s the difference?</a></p>
                             </TooltipPopover>
                         </ReactClickOutside>
                     </div>
                 )}
             </div>
-        );
+        ) : (
+            <div style={{position: 'relative', display: 'flex', justifyContent: 'center'}}>
+                <div className="c-tooltip-example-trigger"><NewJourneyIllustration customerType={'Direct' as any} /></div>
+                <div className="c-tooltip-example-infotip" style={{position: 'absolute', top: '-9px', right: '-54px'}}>
+                    <TooltipPopover
+                        id="example-tooltip-click-outside"
+                        arrowPosition={exampleState.arrowPosition}
+                        type={exampleState.type}
+                        width={exampleState.width !== 'default' ? exampleState.width : undefined}>
+                        <p>We are still working on this feature</p>
+                    </TooltipPopover>
+                </div>
+            </div>
+        )
     };
 
     const tooltipData = {
@@ -349,13 +388,22 @@ const TooltipExamples = () => {
             `,
         },
         'tooltipSlot': {
-            contents: <div>You can select to exclude this segment in the Exclude step</div>,
-            code: `<div>You can select to exclude this segment in the Exclude step</div>`
+            contents: <div>Segment</div>,
+            code: `<div>Segment</div>`
         }
     }
 
     const getExampleData = (tooltipType: string) => {
         return tooltipType === 'infotip' ? infotipData : tooltipData;
+    }
+
+    const getIconOffset = {
+        'bottom-right': -10,
+        'bottom-left': -10,
+        'top-right': -10,
+        'top-left': -10,
+        'left-middle': -3,
+        'right-middle': -3,
     }
 
     return (
@@ -366,8 +414,8 @@ const TooltipExamples = () => {
                         componentSlot={
                             <Spacing below="x-large">
                                 <Spacing horizontal="x-large">
-                                    {exampleState.isTooltipOnly ? (
-                                        exampleTooltipPopover()
+                                    {exampleState.viewCategory === 'component-popover' ? (
+                                        exampleTooltipPopover(exampleState.type)
                                     ) : (
                                         <React.Fragment>
                                             {exampleState.trigger === 'inline' && `If you want to `}
@@ -375,6 +423,7 @@ const TooltipExamples = () => {
                                                 id="example-tooltip"
                                                 width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                                 textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
+                                                offset={exampleState.trigger === 'icon' && getIconOffset[exampleState.position]}
                                                 tooltipTriggerSlot={getExampleData(exampleState.type)[exampleState.trigger].trigger}
                                                 tooltipSlot={getExampleData(exampleState.type).tooltipSlot.contents}
                                                 isTriggerFocusableElement={exampleState.trigger === 'button' || exampleState.trigger === 'link'}
@@ -403,7 +452,7 @@ const TooltipExamples = () => {
             </div>
             <ExampleCode
                 hiddenProps={['trigger', 'isTooltipOnly', 'alwaysVisible']}
-                name={exampleState.isTooltipOnly ? `TooltipPopover` : `Tooltip`}
+                name={exampleState.viewCategory === 'component-popover' ? `TooltipPopover` : `Tooltip`}
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
@@ -411,25 +460,38 @@ const TooltipExamples = () => {
                 overrideOutput={`
 import React, {useState} from 'react';
 import {Tooltip, TooltipPopover} from '@cmds/tooltip';
-// Use ReactClickOutside if you would like the tooltip popover to be dismissed when clicked outside
+${exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip' ?
+`// ReactClickOutside allows the tooltip popover to be dismissed when clicked outside
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-
+` : ''}
 const Example = () => {
-${
-    exampleState.isTooltipOnly
+${exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip'
         ? `
     const [isPopoverActive, setPopoverActive] = useState(true);
 
     const onClose = () => {
         setPopoverActive(false);
-    }`
-        : ``
-}
-    return (${
-        exampleState.isTooltipOnly
+    }
+` : ``}    return (${
+        exampleState.viewCategory === 'component-popover' && exampleState.type === 'infotip'
+            ? `
+        <div style={{position: 'relative'}}>
+            <div className="c-tooltip-example-trigger"><Illustration /></div>
+            <div className="c-tooltip-example-infotip" style={{position: 'absolute', top: '-9px', right: '-54px'}}>
+                <TooltipPopover
+                    id="example-infotip"
+                    arrowPosition="${exampleState.arrowPosition}"
+                    type="${exampleState.type}" ${exampleState.width !== 'default' ? `
+                    width="${exampleState.width}"` : ''}
+                >
+                    <p>We are still working on this feature</p>
+                </TooltipPopover>
+            </div>
+        </div>` : ''} ${
+        exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip'
             ? `
         <div>
-            <Button onClick={() => setPopoverActive(true)}>Show tooltip</Button>
+            <button onClick={() => setPopoverActive(true)}><InfoIcon size="small" /></button>
             {isPopoverActive &&
                 <ReactClickOutside
                     id="tooltip-click-outside"
@@ -452,14 +514,18 @@ ${
                           : ''
                   }
                         id="example-tooltip-click-outside"
-                        arrowPosition="top-center" // top-center is default; note that the value is based on the arrow position
+                        arrowPosition="${exampleState.arrowPosition}"
                     >
-                        Click outside the tooltip to dismiss
+                        <p>
+                            Click rate: 33.33% (9)<br />
+                            Click-to-open rate: 47.37%
+                        </p>
+                        <p><a href="#">What’s the difference?</a></p>
                     </TooltipPopover>
                 </ReactClickOutside>
             }
         </div>`
-            : `
+            : ''} ${exampleState.viewCategory === 'component-tooltip' ? `
         <Tooltip
             id="example-tooltip" ${
                 exampleState.position !== 'bottom-center'
@@ -493,14 +559,14 @@ ${
                     ? `
             isTriggerFocusableElement={true}`
                     : ''
-            } ${
+            } ${exampleState.trigger === 'icon' && exampleState.position !== 'bottom-center' && exampleState !== 'top-center' ? `
+            offset={${getIconOffset[exampleState.position]}}` : ''} ${
                 exampleState.alwaysVisible
                     ? `
             isActive={true}`
                     : ''
             }
-        />`
-    }
+        />` : ''}
     );
 }
 

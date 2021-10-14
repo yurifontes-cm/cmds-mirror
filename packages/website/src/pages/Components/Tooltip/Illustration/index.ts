@@ -1,0 +1,1 @@
+export {NewJourneyIllustration} from './NewJourneyIllustration';

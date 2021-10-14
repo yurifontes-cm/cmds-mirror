@@ -18,17 +18,18 @@ const TooltipDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>
-                            Tooltip content should be brief (about one sentence), and should generally only contain
-                            text. Interactive content such as links or buttons should be avoided in most cases, unless
-                            the Tooltip is always visible.
+                            Tooltips have two types, a regular “tooltip” and an “infotip”. Tooltip content should
+                            always be brief – about one sentence is a good length – but the two types have different
+                            purposes.
                         </p>
                         <p>
-                            When using the TooltipPopover and implementing the hover behaviour, ensure that you use an
-                            interactive element such as a <code>button</code> for the trigger, so that it remains
-                            accessible. If this is not possible due to other interactive elements being used in the
-                            trigger (such as an <code>input</code>), make use of
-                            the <code>cmds-g-visually-hidden</code> helper class to provide helper text to assistive
-                            technologies.
+                            Infotips should appear on hover and are used to give extra clarification for pieces of UI.
+                            Examples include giving a very brief description of what an icon on a button means,
+                            or a quick explanation as to why a button might be disabled.
+                        </p>
+                        <p>
+                            Tooltips provide slightly more detailed explanations, for example, a sentence explaining
+                            click rates. Tooltips should never contain links unless they are opened with a click action.
                         </p>
                     </Guideline>
                 }
