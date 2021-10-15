@@ -12,8 +12,24 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Button',
+                id: 'button',
+            },
+            {
+                name: 'IconButton',
+                id: 'iconButton',
+            }
+        ]
+    },
+    {
         name: 'Appearance',
         id: 'appearance',
+        viewCategories: ['button'],
         type: 'union',
         values: [
             {
@@ -58,6 +74,7 @@ const controls = [
     {
         name: 'Size',
         id: 'size',
+        viewCategories: ['button'],
         type: 'union',
         values: [
             {
@@ -95,6 +112,7 @@ const controls = [
     {
         name: 'Icon',
         id: 'icon',
+        viewCategories: ['button'],
         type: 'union',
         values: [
             {
@@ -143,6 +161,7 @@ const controls = [
             {
                 name: 'Loading',
                 id: 'isLoading',
+                viewCategories: ['button'],
                 enableRule: (event: any, exampleState: any) => {
                     return {disabled: true};
                 },
@@ -174,6 +193,7 @@ const ButtonExamples = () => {
         appearance: 'primary',
         size: 'large',
         icon: 'none',
+        viewCategory: 'button',
     });
 
     useEffect(() => {

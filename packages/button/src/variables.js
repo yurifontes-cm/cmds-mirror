@@ -374,24 +374,6 @@ const variables = [
 		category: categories.size,
 	},
 	{
-		'id': '$cmds-button-icon-left-margin',
-		'value': '$cmds-button-padding-ends',
-		category: categories.spacing,
-		displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-button-icon-dimensions',
-		'value': '16',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-button-icon-margin',
-		'value': '12',
-		category: categories.spacing,
-		displayProperty: 'padding',
-	},
-	{
 		'id': '$cmds-button-transition',
 		'value': '0.1s',
 		category: categories.motion,
