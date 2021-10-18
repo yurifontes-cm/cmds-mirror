@@ -8,19 +8,23 @@ export interface Props {
      */
     autoFocus?: boolean;
     /**
-     * Contents of the Button.
+     * Contents of the icon button. Should be an icon.
      */
     children?: React.ReactNode | React.ReactNode[];
     /**
-     * Allow the button to be attached to a specific form. Should only be used for actual button.
+     * Signals if the component is disabled.
+     */
+    disabled?: boolean;
+    /**
+     * Allow the button to be attached to a specific form. Should only be used for actual button, not when using with a link.
      */
     form?: string;
     /**
-     * Makes a button a link and the provided string should be a URL.
+     * Makes the icon button a link and the provided string should be a URL.
      */
     href?: string;
     /**
-     * Adds a name for the icon button. Also used for ariaLabel.
+     * Adds a name for the icon button. Also applied automatically as an `aria-label`.
      */
     iconTitle: string;
     /**
@@ -30,10 +34,6 @@ export interface Props {
     onBlur?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
-    /**
-     * Signals if the component is disabled.
-     */
-    disabled?: boolean;
     /**
      * Specifies the target location of a link within the component, if `href` is provided.
      */

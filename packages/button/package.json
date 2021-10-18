@@ -35,6 +35,10 @@
   "cmds:component": "button",
   "cmds:menuname": "Button",
   "cmds:shortdesc": "The main button that is used as Call to Actions (CTAs) or form submit buttons.",
+  "cmds:imports": "Button, IconButton",
+  "cmds:childcomponents": [
+    "icon-button"
+  ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
