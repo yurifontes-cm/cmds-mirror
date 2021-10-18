@@ -338,13 +338,6 @@
  * 1. Removes vertical whitespace around the icon in an icon button.
  */
 
-.cmds-button__icon {
-    color: currentColor;
-    height: rem($cmds-button-icon-dimensions);
-    margin-left: rem($cmds-button-icon-left-margin);
-    width: rem($cmds-button-icon-dimensions);
-}
-
 .cmds-button--icon-only {
     padding: rem($cmds-button-padding-ends);
 }

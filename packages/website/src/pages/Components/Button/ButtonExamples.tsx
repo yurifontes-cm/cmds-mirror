@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Button} from '@cmds/button';
+import {Button, IconButton} from '@cmds/button';
 import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
@@ -12,24 +12,34 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Button',
+                id: 'button',
+            },
+            {
+                name: 'IconButton',
+                id: 'iconButton',
+            }
+        ]
+    },
+    {
         name: 'Appearance',
         id: 'appearance',
+        viewCategories: ['button'],
         type: 'union',
         values: [
             {
                 name: 'Primary (default)',
                 id: 'primary',
                 default: true,
-                disableRule: (exampleState: any) => {
-                    return exampleState.icon === 'iconOnly'
-                },
             },
             {
                 name: 'Secondary',
                 id: 'secondary',
-                disableRule: (exampleState: any) => {
-                    return exampleState.icon === 'iconOnly'
-                },
             },
             {
                 name: 'Link',
@@ -37,8 +47,7 @@ const controls = [
                 disableRule: (exampleState: any) => {
                     return (
                         exampleState.size === 'small' ||
-                        exampleState.size === 'full' ||
-                        exampleState.icon === 'iconOnly'
+                        exampleState.size === 'full'
                     );
                 },
             },
@@ -48,8 +57,7 @@ const controls = [
                 disableRule: (exampleState: any) => {
                     return (
                         exampleState.size === 'small' ||
-                        exampleState.size === 'full' ||
-                        exampleState.icon === 'iconOnly'
+                        exampleState.size === 'full'
                     );
                 },
             },
@@ -58,6 +66,7 @@ const controls = [
     {
         name: 'Size',
         id: 'size',
+        viewCategories: ['button'],
         type: 'union',
         values: [
             {
@@ -66,8 +75,7 @@ const controls = [
                 disableRule: (exampleState: any) => {
                     return (
                         exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary' ||
-                        exampleState.icon === 'iconOnly'
+                        exampleState.appearance === 'link-secondary'
                     );
                 },
             },
@@ -75,9 +83,6 @@ const controls = [
                 name: 'Large (default)',
                 id: 'large',
                 default: true,
-                disableRule: (exampleState: any) => {
-                    return exampleState.icon === 'iconOnly'
-                },
             },
             {
                 name: 'Full',
@@ -85,8 +90,7 @@ const controls = [
                 disableRule: (exampleState: any) => {
                     return (
                         exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary' ||
-                        exampleState.icon === 'iconOnly'
+                        exampleState.appearance === 'link-secondary'
                     );
                 },
             },
@@ -95,6 +99,7 @@ const controls = [
     {
         name: 'Icon',
         id: 'icon',
+        viewCategories: ['button'],
         type: 'union',
         values: [
             {
@@ -109,23 +114,11 @@ const controls = [
                 name: 'Right of text',
                 id: 'right',
             },
-            {
-                name: 'Icon only',
-                id: 'iconOnly',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary' ||
-                        exampleState.disabled === true ||
-                        exampleState.isLoading === true
-                    );
-                },
-            },
         ],
     },
     {
-        name: 'Attributes',
-        id: 'attributes',
+        name: 'Disabled',
+        id: 'disabled',
         type: 'options',
         values: [
             {
@@ -133,13 +126,20 @@ const controls = [
                 id: 'disabled',
                 disableRule: (exampleState: any) => {
                     return (
-                        exampleState.icon === 'iconOnly' ||
                         exampleState.isLoading === true ||
                         exampleState.appearance === 'link' ||
                         exampleState.appearance === 'link-secondary'
                     );
                 },
             },
+        ],
+    },
+    {
+        name: 'Loading',
+        id: 'loading',
+        viewCategories: ['button'],
+        type: 'options',
+        values: [
             {
                 name: 'Loading',
                 id: 'isLoading',
@@ -148,7 +148,6 @@ const controls = [
                 },
                 disableRule: (exampleState: any) => {
                     return (
-                        exampleState.icon === 'iconOnly' ||
                         exampleState.size === 'small' ||
                         exampleState.appearance === 'link' ||
                         exampleState.appearance === 'link-secondary'
@@ -174,6 +173,7 @@ const ButtonExamples = () => {
         appearance: 'primary',
         size: 'large',
         icon: 'none',
+        viewCategory: 'button',
     });
 
     useEffect(() => {
@@ -240,22 +240,30 @@ const ButtonExamples = () => {
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <Button
-                                {...{
-                                    appearance: exampleState.appearance,
-                                    size: exampleState.size,
-                                    disabled: exampleState.disabled,
-                                    isLoading: exampleState.isLoading,
-                                    isIconOnly: exampleState.icon === 'iconOnly',
-                                }}
-                                id="example"
-                                iconSlotLeft={exampleState.icon === 'left' && <HorizontalArrowIcon size="16" />}
-                                iconSlotRight={exampleState.icon === 'right' && <ExternalLinkIcon size="16" />}
-                            >
-                                {exampleState.icon === 'iconOnly' && <CloseCircleIcon size="32" />}
-                                {exampleState.icon !== 'iconOnly' &&
-                                    buttonText(exampleState.appearance)}
-                            </Button>
+                            (exampleState.viewCategory === 'button') ? (
+                                <Button
+                                    {...{
+                                        appearance: exampleState.appearance,
+                                        size: exampleState.size,
+                                        disabled: exampleState.disabled,
+                                        isLoading: exampleState.isLoading,
+                                    }}
+                                    id="example"
+                                    iconSlotLeft={exampleState.icon === 'left' && <HorizontalArrowIcon size="16" />}
+                                    iconSlotRight={exampleState.icon === 'right' && <ExternalLinkIcon size="16" />}
+                                >
+                                    {buttonText(exampleState.appearance)}
+                                </Button>
+                            ) : (
+                                <IconButton
+                                    disabled={exampleState.disabled}
+                                    id="example-icon-button"
+                                    onClick={() => {}}
+                                    iconTitle="Close this thing"
+                                >
+                                    <CloseCircleIcon size="32" />
+                                </IconButton>
+                            )
                         }
                     />
                     <ExampleControls
@@ -275,11 +283,11 @@ const ButtonExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {Button} from '@cmds/button';
+import {${exampleState.viewCategory === 'button' ? `Button` : `IconButton`}} from '@cmds/button';
 import {CloseCircleIcon, AddIcon} from '@cmds/icon';
 
 const Example = () => {
-    return (
+    return (${exampleState.viewCategory === 'button' ? `
         <Button 
             id="send-button"
             appearance="${exampleState.appearance}"${
@@ -293,13 +301,8 @@ const Example = () => {
                     ? `
             isLoading={${exampleState.isLoading}}`
                     : ''
-            }${
-                    exampleState.icon === 'iconOnly'
-                        ? `
-            isIconOnly={true}`
-                        : ''
-                } ${exampleState.icon !== 'iconOnly' ? `
-            size="${exampleState.size}"` : ''} ${
+            }
+            size="${exampleState.size}" ${
                 exampleState.icon === 'left' ? `
             iconSlotLeft={<HorizontalArrowIcon size="16" />}` : ''
             } ${
@@ -307,10 +310,16 @@ const Example = () => {
             iconSlotRight={<ExternalLinkIcon size="16" />}` : ''
             }
         >
-            ${exampleState.icon === 'iconOnly' ? `<CloseCircleIcon size="32" />` : ''}${
-                exampleState.icon !== 'iconOnly' ? `${buttonText(exampleState.appearance)}` : ''
-            }
-        </Button>
+            ${buttonText(exampleState.appearance)}
+        </Button>` : `
+        <IconButton
+            id="example-icon-button"
+            onClick={() => { console.log('icon clicked') }}
+            iconTitle="Close this thing" ${exampleState.disabled ? `
+            disabled={true}` : ''}
+        >
+            <CloseCircleIcon size="32" />
+        </IconButton>`}
     );
 }
 

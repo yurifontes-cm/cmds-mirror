@@ -1,0 +1,50 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+/**
+ * Icon Button.
+ *
+ * 1. Removes vertical whitespace around the icon in an icon button.
+ */
+
+.cmds-icon-button {
+    border: 1px solid transparent;
+    border-radius: rem($cmds-button-border-radius);
+    box-shadow: none;
+    color: $cmds-button-none-color;
+    display: inline-block;
+    line-height: 1;
+    outline: 0;
+    padding: 0;
+    text-decoration: none;
+    transition: color $cmds-g-transition-fast;
+}
+
+.cmds-icon-button:hover {
+    color: $cmds-button-none-hover-color;
+}
+
+.cmds-icon-button:focus {
+    box-shadow: $cmds-button-box-shadow-focus;
+    outline: 0;
+}
+
+.cmds-icon-button:disabled,
+.cmds-icon-button.is-disabled {
+    color: $cmds-button-secondary-disabled-border-color;
+}
+
+.cmds-icon-button .cmds-icon {
+    display: block; // [1]
+}
+
+.cmds-icon-button__svg-title {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+}

@@ -60,9 +60,6 @@ $cmds-button-box-shadow-props: 0 1px 0 0;
 $cmds-button-text-shadow-props: 0 1px 1px;
 $cmds-button-text-shadow-props-active: 0 -1px 1px;
 $cmds-button-transform-pressed: translateY(rem(1));
-$cmds-button-icon-left-margin: $cmds-button-padding-ends;
-$cmds-button-icon-dimensions: 16;
-$cmds-button-icon-margin: 12;
 $cmds-button-transition: 0.1s;
 
 :root {
@@ -127,9 +124,6 @@ $cmds-button-transition: 0.1s;
 --cmds-button-text-shadow-props: 0 1px 1px;
 --cmds-button-text-shadow-props-active: 0 -1px 1px;
 --cmds-button-transform-pressed: translateY(rem(1));
---cmds-button-icon-left-margin: $cmds-button-padding-ends;
---cmds-button-icon-dimensions: 16;
---cmds-button-icon-margin: 12;
 --cmds-button-transition: 0.1s;
 
 }
