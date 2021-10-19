@@ -238,7 +238,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                 <div className="cmds-colorpicker-inner">
                     <ColorpickerOutput background={defaultColor} onClick={this.onFocus} />
                     <div className="picker picker-right">
-                        <div id="colorpicker1" style={{maxWidth: '202px'}} className={colorClassnames}>
+                        <div id={`colorpicker-${id}`} style={{maxWidth: '202px'}} className={colorClassnames}>
                             <div className="colorpicker__preview">
                                 <button
                                     className="cmds-colorpicker__preview-box"
@@ -246,10 +246,14 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                     onClick={this.onToggleActive}
                                 />
                                 <input
-                                    onBlur={this.onToggleClosed}
                                     onFocus={this.onFocus}
                                     className="cmds-colorpicker__preview-text"
                                     type="text"
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'Tab') {
+                                            this.onToggleClosed();
+                                        }
+                                    }}
                                     spellCheck={false}
                                     maxLength={7}
                                     onChange={this.onInputChange}
@@ -260,8 +264,8 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                             </div>
                             {activeProperty && (
                                 <ReactClickOutside
-                                    id="colorpicker1" excludeIds={['colorpicker1']} callback={() => {
-                                    onClose();
+                                    id={`click-colorpicker-${id}`} callback={() => {
+                                    this.onToggleClosed();
                                 }}>
                                     <ColorKeys keyMap={{Escape: this.onToggleClosed}}>
                                         <div className="cmds-colorpicker">

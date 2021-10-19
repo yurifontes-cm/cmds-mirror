@@ -1,3 +1,8 @@
+#### 2.5.1 (19 Oct 2021)
+* Fix: picker would trigger close event when clicked on the edges. 
+* Change: picker now relies on clickoutside for triggering close.
+* Remove: `onblur` on the input and replace with event listener for tab key.
+
 #### 2.5.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
