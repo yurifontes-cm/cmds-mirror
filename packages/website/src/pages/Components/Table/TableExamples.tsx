@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Table, Tr, Th, Td} from '@cmds/table';
 import {Button} from '@cmds/button';
@@ -40,13 +41,6 @@ const controls = [
             {
                 name: 'Custom actions (on hover)',
                 id: 'hasCustomActions',
-                enableRule: (event: any, exampleState: any) => {
-                    if (exampleState.hasCustomActions === false) {
-                        return {hasClassName: true};
-                    } else {
-                        return {hasClassName: false};
-                    }
-                },
             },
         ],
     },
@@ -58,17 +52,6 @@ const controls = [
             {
                 name: 'Left aligned text',
                 id: 'isLeftAligned',
-            },
-            {
-                name: 'Use className (custom padding)',
-                id: 'hasClassName',
-                enableRule: (event: any, exampleState: any) => {
-                    if (exampleState.hasClassName === false) {
-                        return {hasCustomActions: true};
-                    } else {
-                        return {hasCustomActions: false};
-                    }
-                },
             },
         ],
     },
@@ -172,7 +155,6 @@ const TableExamples = () => {
         hasCustomActions: false,
         density: 'x-compact',
         isLeftAligned: false,
-        hasClassName: false,
     });
 
     const [selectedTableRows, updateSelectedTableRows] = useState([] as any);
@@ -245,23 +227,27 @@ const TableExamples = () => {
                                                 </Th>
                                             )}
                                             <Th
+                                                className="c-campaigns-table-name"
                                                 textAlign="left"
                                                 cellSpacing={exampleState.isSelectable ? 'none' : undefined}>
                                                 Campaign
                                             </Th>
-                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
+                                            <Th className="c-campaigns-table-opened" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
                                                 Opened
                                             </Th>
-                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
+                                            <Th className="c-campaigns-table-clicked" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
                                                 Clicked
                                             </Th>
-                                            <Th width="13%" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
+                                            <Th className="c-campaigns-table-recipients" textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
                                                 Recipients
                                             </Th>
                                             <Th
-                                                width={exampleState.hasClassName ? '23%' : '19%'}
                                                 textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
-                                                className={exampleState.hasClassName && 'c-campaigns-table-sent'}>
+                                                className={classNames({
+                                                    'c-campaigns-table-sent': true,
+                                                    'c-campaigns-table-sent--has-custom-actions': exampleState.hasCustomActions
+                                                })}
+                                            >
                                                 Sent
                                             </Th>
                                             <Th width="72px">
@@ -312,18 +298,25 @@ const TableExamples = () => {
                                                 actions={tableActionsData}
                                                 href={item.href}
                                                 label={item.campaignName}>
-                                                <Td verticalAlign="middle">{item.campaignName}</Td>
                                                 <Td
+                                                    className="c-campaigns-table-name"
+                                                    verticalAlign="middle">
+                                                    {item.campaignName}
+                                                </Td>
+                                                <Td
+                                                    className="c-campaigns-table-opened"
                                                     verticalAlign="middle"
                                                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
                                                     {item.opens}
                                                 </Td>
                                                 <Td
+                                                    className="c-campaigns-table-clicked"
                                                     verticalAlign="middle"
                                                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
                                                     {item.clicks}
                                                 </Td>
                                                 <Td
+                                                    className="c-campaigns-table-recipients"
                                                     verticalAlign="middle"
                                                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
                                                     {item.recipients}
@@ -331,7 +324,10 @@ const TableExamples = () => {
                                                 <Td
                                                     verticalAlign="middle"
                                                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
-                                                    className={exampleState.hasClassName && `c-campaigns-table-sent`}>
+                                                    className={classNames({
+                                                        'c-campaigns-table-sent': true,
+                                                        'c-campaigns-table-sent--has-custom-actions': exampleState.hasCustomActions
+                                                    })}>
                                                     {item.sent}
                                                 </Td>
                                             </Tr>
@@ -357,6 +353,36 @@ const TableExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
+                cssCode={`.c-campaigns-table-name {
+    width: 180px;
+}
+
+.c-campaigns-table-sent {
+    width: 23%;
+} ${exampleState.hasCustomActions ? `
+
+.c-campaigns-table-sent.c-campaigns-table-sent--has-custom-actions {
+    padding-right: 50px;
+    width: 35%;
+}` : ''}
+
+.c-campaigns-table-recipients,
+.c-campaigns-table-clicked {
+    display: none;
+}
+
+@media (min-width: 1380px) {
+    .c-campaigns-table-name {
+        width: 40%;
+    }
+
+    .c-campaigns-table-opened,
+    .c-campaigns-table-recipients,
+    .c-campaigns-table-clicked {
+        display: table-cell;
+        width: 20%;
+    }
+}`}
                 overrideOutput={`
 import React, {useState} from 'react';
 import {Table, Th, Td, Tr} from '@cmds/table';
@@ -370,18 +396,19 @@ const Example = () => {
             <thead>
                 <tr>${
                     exampleState.isSelectable
-                        ? `\n\t\t\t<Th width="16px">
+                        ? `
+                    <Th width="16px">
                         <span className="cmds-g-visuallyhidden">Select</span>
                     </Th>`
                         : ``
                 }
                     <Th textAlign="left"${exampleState.isSelectable ? ` cellSpacing="none"` : ''}>Campaign</Th>
-                    <Th width="13%" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Opened</Th>
-                    <Th width="13%" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Clicked</Th>
-                    <Th width="13%" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Recipients</Th>
-                    <Th width="${exampleState.hasClassName ? '23%' : '19%'}" textAlign="${
+                    <Th className="c-campaigns-table-opened" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Opened</Th>
+                    <Th className="c-campaigns-table-clicked" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Clicked</Th>
+                    <Th className="c-campaigns-table-recipients" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Recipients</Th>
+                    <Th className="c-campaigns-table-sent${exampleState.hasCustomActions ? ' c-campaigns-table-sent--has-custom-actions' : ''}" textAlign="${
                     exampleState.isLeftAligned ? 'left' : 'right'
-                }"${exampleState.hasClassName ? ` className="c-campaigns-table-sent"` : ''}>Sent</Th>
+                }">Sent</Th>
                     <Th width="72px">
                         <span className="cmds-g-visuallyhidden">Other actions</span>
                     </Th>
@@ -416,12 +443,14 @@ const Example = () => {
                         },
                     ]} ${
                         exampleState.isSelectable
-                            ? `\n\t\t\tisSelectable={true}
+                            ? `
+                    isSelectable={true}
                     onSelect={() => {onSelectChange()}} // write your own function`
                             : ''
                     } ${
                     exampleState.hasCustomActions
-                        ? `\n\t\t\tcustomRowActionSlot={
+                        ? `
+                    customRowActionSlot={
                         <button onClick={() => {console.log('you clicked copy')}}>
                             Copy
                         </button>
@@ -430,12 +459,10 @@ const Example = () => {
                 }
                 >
                     <Td verticalAlign="middle">This Time Tomorrow</Td>
-                    <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">100%</Td>
-                    <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">50%</Td>
-                    <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">14</Td>
-                    <Td verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}"${
-                    exampleState.hasClassName ? ` className="c-campaigns-table-sent"` : ''
-                }>Just now</Td>
+                    <Td className="c-campaigns-table-opened" verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">100%</Td>
+                    <Td className="c-campaigns-table-clicked" verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">50%</Td>
+                    <Td className="c-campaigns-table-recipients" verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">14</Td>
+                    <Td className="c-campaigns-table-sent${exampleState.hasCustomActions ? ' c-campaigns-table-sent--has-custom-actions' : ''}" verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Just now</Td>
                 </Tr>
             </tbody>
         </Table>

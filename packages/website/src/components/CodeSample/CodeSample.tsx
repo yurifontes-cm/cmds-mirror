@@ -11,6 +11,7 @@ interface CodeSampleProps {
     children: string;
     id?: string;
     language?: 'html' | 'css' | 'js' | 'none';
+    maxHeight?: string;
 }
 
 interface CodeSampleState {
@@ -56,6 +57,7 @@ class CodeSample extends PureComponent<CodeSampleProps, CodeSampleState> {
             children,
             id,
             language = 'js',
+            maxHeight,
         } = this.props;
 
         const {isSelected} = this.state;
@@ -78,6 +80,7 @@ class CodeSample extends PureComponent<CodeSampleProps, CodeSampleState> {
                         'c-code-sample__inner': true,
                         [`language-${language}`]: hasLanguageSet,
                     })}
+                    style={{maxHeight: `${maxHeight}`}}
                 >
                     <button
                         className="c-code-sample-button"

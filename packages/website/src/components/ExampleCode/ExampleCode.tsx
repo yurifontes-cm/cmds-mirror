@@ -39,12 +39,14 @@ interface ExampleCode {
      * Completely overrides the output code
      */
     overrideOutput?: string;
+    cssCode?: string;
 }
 /**
  * Component in charge of outputting the code sample
  */
 const ExampleCode = ({
     overrideOutput,
+    cssCode,
     customChildProps,
     hiddenProps = [],
     exampleState,
@@ -130,7 +132,12 @@ const ExampleCode = ({
             ? `${wrappingCodePrefix || ''}${generatedCode}${wrappingCodeSuffix || ''}`
             : `${generatedCode}`;
 
-    return <CodeSample>{overrideOutput || parsedAndGeneratedCode}</CodeSample>;
+    return (
+        <React.Fragment>
+            <CodeSample>{overrideOutput || parsedAndGeneratedCode}</CodeSample>
+            {cssCode && <CodeSample language="css" maxHeight="240px">{cssCode}</CodeSample>}
+        </React.Fragment>
+    );
 };
 
 export {ExampleCode};

@@ -1,3 +1,30 @@
+.c-campaigns-table-name {
+    width: 180px;
+}
+
 .c-campaigns-table-sent {
+    width: 23%;
+}
+
+.c-campaigns-table-sent.c-campaigns-table-sent--has-custom-actions {
     padding-right: 50px;
+    width: 35%;
+}
+
+.c-campaigns-table-recipients,
+.c-campaigns-table-clicked {
+    display: none;
+}
+
+@media (min-width: 1380px) {
+    .c-campaigns-table-name {
+        width: 40%;
+    }
+
+    .c-campaigns-table-opened,
+    .c-campaigns-table-recipients,
+    .c-campaigns-table-clicked {
+        display: table-cell;
+        width: 20%;
+    }
 }
