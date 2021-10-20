@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Divider} from '@cmds/divider';
+import {Spacing} from '@cmds/spacing';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -11,9 +12,25 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
+        name: 'Usage',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Divider only',
+                id: 'component',
+            },
+            {
+                name: 'With Spacing component',
+                id: 'with-spacing',
+            }
+        ]
+    },
+    {
         name: 'Spacing',
         id: 'spacing',
         type: 'union',
+        viewCategories: ['component'],
         values: [
             {
                 name: 'Tiny',
@@ -54,6 +71,7 @@ const controls = [
 
 const DividerExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
+        viewCategory: 'component',
         spacing: 'none',
     });
 
@@ -105,16 +123,26 @@ const DividerExamples = () => {
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <div>
-                                A divider appears below this paragraph.
-                                <Divider
-                                    {...{
-                                        ...exampleState,
-                                    }}
-                                    spacing={exampleState.spacing}
-                                />
-                                It is used to separate content.
-                            </div>
+                            exampleState.viewCategory === 'component' ? (
+                                <div>
+                                    <p>A divider appears below this paragraph.</p>
+                                    <Divider
+                                        {...{
+                                            ...exampleState,
+                                        }}
+                                        spacing={exampleState.spacing}
+                                    />
+                                    <p>It is used to separate content.</p>
+                                </div>
+                            ) : (
+                                <Spacing between="large">
+                                    <p>Avoid compounding spacing by setting Divider spacing to <code>none</code> when
+                                    using <code>between</code> in the Spacing component.</p>
+                                    <p>A divider appears below this paragraph.</p>
+                                    <Divider spacing="none" />
+                                    <p>Spacing between text and the divider is controlled with <code>&lt;Spacing between="large"&gt;</code>.</p>
+                                </Spacing>
+                            )
                         }
                     />
                     <ExampleControls
@@ -134,11 +162,17 @@ const DividerExamples = () => {
                 mappedOptions={{}}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {Divider} from '@cmds/divider';
+import {Divider} from '@cmds/divider'; ${exampleState.viewCategory === 'with-spacing' ? `
+import {Spacing} from '@cmds/spacing';` : ''}
 
 const Example = () => {
     return (
-        <Divider${exampleState.spacing !== 'none' ? ` spacing="${exampleState.spacing}"` : ''} />
+        ${exampleState.viewCategory === 'with-spacing' ? `<Spacing between="large">
+            <p>Text</p>
+            <p>Text</p>
+            <Divider />
+            <p>Text</p>
+        </Spacing>` : `<Divider${exampleState.spacing !== 'none' ? ` spacing="${exampleState.spacing}"` : ''} />`}
     );
 }
 
