@@ -238,11 +238,6 @@ export const fontWeight = [
            },
 ];
 
-/**
-
-$cmds-g-typography-font-html: $cmds-g-font-weight-normal rem($cmds-g-font-size--base) / $cmds-g-line-height $cmds-g-font-family;
-
- */
 export const font = [
     {
         aliasIds: [],
