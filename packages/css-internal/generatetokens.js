@@ -2,7 +2,7 @@ import fs from 'fs';
 import {spacing} from './spacing';
 import {color} from './color';
 import {border} from './border';
-import {fontFamily, fontWeight, fontSize} from './typography';
+import {fontFamily, fontWeight, fontSize, font} from './typography';
 import {layers} from './layers';
 import {easing, timing, animation} from './motion';
 import {opacity} from './opacity';
@@ -19,6 +19,7 @@ const primitiveVariables = [
     fontFamily,
     fontWeight,
     fontSize,
+    font,
     layers,
     easing,
     timing,

@@ -2,7 +2,7 @@ import {color} from './color';
 import {border} from './border';
 import {layers} from './layers';
 import {spacing} from './spacing';
-import {fontFamily, fontSize, fontWeight} from './typography';
+import {fontFamily, fontSize, fontWeight, font} from './typography';
 import {stringReplace} from '@cm-utils/string-replace';
 
 
@@ -19,6 +19,7 @@ const valueMap = [
     fontFamily,
     fontSize,
     fontWeight,
+    font,
 ].flat().reduce((acc, curr) => {
     const {id, value} = curr;
 
