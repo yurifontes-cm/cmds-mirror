@@ -1,3 +1,6 @@
+#### 6.2.0 (22 Oct 2021)
+* Add: Typographic variables and font-stack variables.
+
 #### 6.1.0 (2 Feb 2021)
 * Add: hide legacy typographic values from documentation.
 

@@ -113,6 +113,8 @@
 --cmds-g-border-radius-large: 6; 
 --cmds-g-font-family: 'Helvetica Neue', sans-serif; 
 --cmds-g-font-family-monospace: monospace, monospace; 
+--cmds-g-font-family-graphik: Graphik, 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+--cmds-g-font-family-code: Courier, monospace; 
 --cmds-g-line-height: 1.5; 
 --cmds-g-font-weight-light: 300; 
 --cmds-g-font-weight-normal: 400; 
@@ -143,6 +145,15 @@
 --cmds-g-font-size-5x-large: 48; 
 --cmds-g-font-size-6x-large: 56; 
 --cmds-g-font-size-7x-large: 72; 
+--cmds-g-typography-font-title-xl: var(--cmds-g-font-weight--medium) rem(42) / 1.19 var(--cmds-g-font-family-graphik); 
+--cmds-g-typography-font-title-1: var(--cmds-g-font-weight--medium) rem(36) / 1.17 var(--cmds-g-font-family-graphik); 
+--cmds-g-typography-font-title-2: var(--cmds-g-font-weight--medium) rem(24) / 1.42 var(--cmds-g-font-family-graphik); 
+--cmds-g-typography-font-subtitle: var(--cmds-g-font-weight--medium) rem(18) / 1.33 var(--cmds-g-font-family-graphik); 
+--cmds-g-typography-font-body: var(--cmds-g-font-weight--normal) rem(16) / 1.5 var(--cmds-g-font-family-graphik); 
+--cmds-g-typography-font-small: var(--cmds-g-font-weight--normal) rem(14) / 1.57 var(--cmds-g-font-family-graphik); 
+--cmds-g-typography-font-mini: var(--cmds-g-font-weight--normal) rem(12) / 1 var(--cmds-g-font-family-graphik); 
+--cmds-g-typography-font-code: var(--cmds-g-font-weight--normal) rem(16) / 1.5 var(--cmds-g-font-family-code); 
+--cmds-g-typography-font-html: var(--cmds-g-font-weight-normal) rem(var(--cmds-g-font-size--base)) / var(--cmds-g-line-height) var(--cmds-g-font-family); 
 --cmds-g-layer-underneath: -1; 
 --cmds-g-layer-0: 0; 
 --cmds-g-layer-1: 1; 
