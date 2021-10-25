@@ -65,7 +65,7 @@ export const cssLibData = [
             },
             {
                 name: 'cmds-g-truncate',
-                description: 'Truncates a piece of text to one line and appends an ellipsis.',
+                description: 'Truncates a piece of text to one line and appends an ellipsis. A width or max width may need to be specified on the parent.',
             },
         ],
     },

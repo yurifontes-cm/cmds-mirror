@@ -427,7 +427,7 @@ const globalTokens = [
 		"type": "global-token",
 		"category": "Form focus",
 		"value": "rgba($cmds-g-color-blue-500, 0.25)",
-		"description": "Focus colour used on the outter ring of the box shadow of form focus",
+		"description": "Focus colour used on the outer ring of the box shadow of form focus",
 		"keywords": [
 			"form focus"
 		],
