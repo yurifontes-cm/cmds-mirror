@@ -15,6 +15,15 @@ interface VariableRow {
     displayProperty: string;
 }
 
+const parseRems = (valueString: string) => {
+    const capture = /rem\((.+)\)/g;
+
+    // eslint-disable-next-line
+    const valueSingleReplace = valueString.replace(capture, `$1`);
+
+    return !valueString.startsWith('rem') ? valueString : `${valueSingleReplace}px`;
+}
+
 const VariableRow = ({variableId, value, type, description, actualValue, displayProperty}: VariableRow) => {
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
         const {currentTarget} = event;
@@ -29,10 +38,10 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
         const lookedupValue = tokenMap[valueSingle];
 
         if (lookedupValue === undefined) {
-            return valueSingle;
+            return parseRems(valueSingle);
         }
 
-        return lookedupValue;
+        return parseRems(lookedupValue);
 
     }).join(' ');
 
