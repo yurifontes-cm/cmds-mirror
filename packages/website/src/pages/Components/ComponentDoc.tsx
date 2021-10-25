@@ -13,16 +13,21 @@ import {ExamplesPanel} from './ExamplesPanel';
 import {DesignSpecs} from './DesignSpecs';
 import {useLocation} from 'react-router-dom';
 
+export interface TechSpecDescription {
+    [key: string]: React.ReactNode;
+}
+
 interface ComponentDoc {
     name: any;
     previewSlot?: React.ReactNode;
     guideSlot?: React.ReactNode;
     exampleSlot?: React.ReactNode;
     interactionSlot?: React.ReactNode;
+    techSpecDescription?: TechSpecDescription;
     routeProps: any;
 }
 
-const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlot, routeProps}: ComponentDoc) => {
+const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlot, routeProps, techSpecDescription = {}}: ComponentDoc) => {
     const {match} = routeProps;
     const {params} = match;
     const {topic} = params;
@@ -121,7 +126,7 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
                         </Tab>
                     ) : null}
                     <Tab id="technical" title="Technical specification">
-                        <TechnicalSpecifications componentProps={libraryComponent} />
+                        <TechnicalSpecifications techSpecDescription={techSpecDescription} componentProps={libraryComponent} />
                     </Tab>
 
                     {componentSpecs.length > 0 && (

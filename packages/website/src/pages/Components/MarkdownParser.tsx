@@ -4,7 +4,7 @@ import {ContentErrorBoundary} from '../../components/ContentErrorBoundary';
 
 interface MarkdownParserProps {
     data: any;
-    className: string;
+    className?: string;
 }
 const MarkdownParser = ({data, className}: MarkdownParserProps) => {
     return <ContentErrorBoundary><ReactMarkdown className={className} source={data || ''} /></ContentErrorBoundary>

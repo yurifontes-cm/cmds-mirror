@@ -9,6 +9,7 @@ import {GithubIcon, LinkIcon} from '../../components/Icon';
 import {HeadingWithLink} from '../../components/HeadingLink';
 import {MarkdownParser} from './MarkdownParser';
 
+import {TechSpecDescription} from './Componentdoc';
 
 interface PropSpec {
     name: string | React.ReactNode;
@@ -137,9 +138,10 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
 
 interface TechnicalSpecifications {
     componentProps: any;
+    techSpecDescription: TechSpecDescription;
 }
 
-const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
+const TechnicalSpecifications = ({componentProps, techSpecDescription}: TechnicalSpecifications) => {
     const {
         childComponents,
         cssDependencies,
@@ -160,9 +162,17 @@ const TechnicalSpecifications = ({componentProps}: TechnicalSpecifications) => {
                     <h2 className="cmds-docs-heading-size-large">Child component properties</h2>
                 </Spacing>
                 {childComponents.map((component: {[key: string]: any}) => {
+
+                    const {name} = component;
+
+                    const hasMatchedTechnicalDescription = Boolean(techSpecDescription[name]);
+
                     return (
                         <React.Fragment>
                             <h3 className="cmds-docs-properties-heading-size-base">{component.displayName}</h3>
+                            {hasMatchedTechnicalDescription ? <div className="cmds-docs-component-description cmds-docs-styled-links">
+                                {techSpecDescription[name]}
+                            </div> : null}
                             <PropTable rows={displayPropTableRows(component.props)} />
                         </React.Fragment>
                     );
@@ -243,10 +253,9 @@ ${dependencyString}`;
                             />
                         </Spacing>
                         <Spacing between="base">
-
-                                <div className="cmds-docs-changelog__block">
-                                    <MarkdownParser data={changelogData} />
-                                </div>
+                            <div className="cmds-docs-changelog__block">
+                                <MarkdownParser data={changelogData} />
+                            </div>
                         </Spacing>
                     </div>
                 )}

@@ -1,3 +1,17 @@
+.cmds-docs-component-description {
+    max-width: 736px;
+}
+
+.cmds-docs-component-description p {
+    font-size: var(--cmds-docs-font-size-16);
+    line-height: 1.8;
+    color: #556575;
+}
+
+.cmds-docs-component-description > p + p {
+    margin-top: 20px;
+}
+
 .cmds-docs-component-category-table__heading {
     font-weight: var(--cmds-docs-font-weight-heavy);
     text-align: left;
@@ -88,6 +102,10 @@
     font-size: var(--cmds-docs-font-size-24);
     font-weight: var(--cmds-docs-font-weight-light);
     margin-top: var(--cmds-docs-spacing-32);
+}
+
+.cmds-docs-properties-heading-size-base + .cmds-docs-component-description {
+    margin-top: 20px;
 }
 
 /**
