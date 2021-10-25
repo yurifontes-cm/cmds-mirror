@@ -295,7 +295,6 @@ const borders = [
     // borders
     createGlobalToken({
         id: '$cmds-g-color-border-primary',
-        displayProperty: 'border-color',
         value: '$cmds-g-color-grey-300',
         description: 'Primary border colour',
         category: categories.border,
@@ -303,7 +302,6 @@ const borders = [
 
     createGlobalToken({
         id: '$cmds-g-color-border-primary-dark',
-        displayProperty: 'border-color',
         value: '$cmds-g-color-grey-400',
         description: 'Primary border colour dark',
         category: categories.border,
@@ -311,7 +309,6 @@ const borders = [
 
     createGlobalToken({
         id: '$cmds-g-color-border-primary-light',
-        displayProperty: 'border-color',
         value: '$cmds-g-color-grey-200',
         description: 'Primary border colour light',
         category: categories.border,
@@ -323,7 +320,6 @@ const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-focus-border-color',
-        displayProperty: 'border-color',
         value: '$cmds-g-color-blue-500',
         category: categories.formFocus,
         keywords: ['form focus'],
@@ -332,7 +328,6 @@ const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-focus-glow-color',
-        displayProperty: 'border-color',
         value: 'rgba($cmds-g-color-blue-500, 0.25)',
         category: categories.formFocus,
         keywords: ['form focus'],
@@ -342,7 +337,6 @@ const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-border-color',
-        displayProperty: 'border-color',
         value: '$cmds-g-color-red-700',
         keywords: ['form error'],
         category: categories.formFocus,
@@ -351,7 +345,6 @@ const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-glow-color',
-        displayProperty: 'border-color',
         value: '$cmds-g-color-red-500',
         category: categories.formError,
         keywords: ['form error'],

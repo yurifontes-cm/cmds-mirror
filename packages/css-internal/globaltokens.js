@@ -342,7 +342,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "border-color",
+		"displayProperty": "background",
 		"id": "$cmds-g-color-border-primary",
 		"hidden": false,
 		"type": "global-token",
@@ -362,7 +362,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "border-color",
+		"displayProperty": "background",
 		"id": "$cmds-g-color-border-primary-dark",
 		"hidden": false,
 		"type": "global-token",
@@ -382,7 +382,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "border-color",
+		"displayProperty": "background",
 		"id": "$cmds-g-color-border-primary-light",
 		"hidden": false,
 		"type": "global-token",
@@ -402,7 +402,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "border-color",
+		"displayProperty": "background",
 		"id": "$cmds-g-form-focus-border-color",
 		"hidden": false,
 		"type": "global-token",
@@ -421,7 +421,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "border-color",
+		"displayProperty": "background",
 		"id": "$cmds-g-form-focus-glow-color",
 		"hidden": false,
 		"type": "global-token",
@@ -435,7 +435,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "border-color",
+		"displayProperty": "background",
 		"id": "$cmds-g-form-invalid-focus-border-color",
 		"hidden": false,
 		"type": "global-token",
@@ -454,7 +454,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "border-color",
+		"displayProperty": "background",
 		"id": "$cmds-g-form-invalid-glow-color",
 		"hidden": false,
 		"type": "global-token",

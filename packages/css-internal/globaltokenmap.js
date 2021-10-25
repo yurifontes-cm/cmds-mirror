@@ -94,37 +94,37 @@ const globalTokenMap = {
 	"$cmds-g-color-border-primary": {
 		"id": "$cmds-g-color-border-primary",
 		"actualvalue": "#d2d7df",
-		"displayProperty": "border-color"
+		"displayProperty": "background"
 	},
 	"$cmds-g-color-border-primary-dark": {
 		"id": "$cmds-g-color-border-primary-dark",
 		"actualvalue": "#c7cdd6",
-		"displayProperty": "border-color"
+		"displayProperty": "background"
 	},
 	"$cmds-g-color-border-primary-light": {
 		"id": "$cmds-g-color-border-primary-light",
 		"actualvalue": "#e9ebef",
-		"displayProperty": "border-color"
+		"displayProperty": "background"
 	},
 	"$cmds-g-form-focus-border-color": {
 		"id": "$cmds-g-form-focus-border-color",
 		"actualvalue": "#509cf6",
-		"displayProperty": "border-color"
+		"displayProperty": "background"
 	},
 	"$cmds-g-form-focus-glow-color": {
 		"id": "$cmds-g-form-focus-glow-color",
 		"actualvalue": "rgba(#509cf6, 0.25)",
-		"displayProperty": "border-color"
+		"displayProperty": "background"
 	},
 	"$cmds-g-form-invalid-focus-border-color": {
 		"id": "$cmds-g-form-invalid-focus-border-color",
 		"actualvalue": "#dd362a",
-		"displayProperty": "border-color"
+		"displayProperty": "background"
 	},
 	"$cmds-g-form-invalid-glow-color": {
 		"id": "$cmds-g-form-invalid-glow-color",
 		"actualvalue": "#e85244",
-		"displayProperty": "border-color"
+		"displayProperty": "background"
 	},
 	"$cmds-g-form-border-shadow": {
 		"id": "$cmds-g-form-border-shadow",

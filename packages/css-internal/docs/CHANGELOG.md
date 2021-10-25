@@ -1,3 +1,6 @@
+#### 6.2.2 (25 Oct 2021)
+* Fix: Global tokens display types that should have been `background` (website only).
+
 #### 6.2.1 (25 Oct 2021)
 * Fix: Missing documentation export (website only).
 
