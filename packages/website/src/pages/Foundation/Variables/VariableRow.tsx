@@ -29,7 +29,7 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
         <Tr>
             <Th scope="row">
                 <div>
-                    <CopyButton><code>{variableId}</code></CopyButton>
+                    <CopyButton style={{textAlign: 'left'}}><code>{variableId}</code></CopyButton>
                     <br />
                     {type === 'global-token' && (
                         <div className="cmds-docs-variables-table-description">{description}</div>
@@ -37,7 +37,7 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
                 </div>
             </Th>
             {type === 'global-token' ? (
-                <Td verticalAlign="middle">
+                <Td verticalAlign="middle" textAlign="left">
                     <DisplayVariable
                         variable={actualValue}
                         displayProperty={displayProperty}
@@ -52,12 +52,12 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
                                 <div>
                                     <div className="cmds-docs-variables-table-swatch" style={{backgroundColor: value}}></div>
                                 </div>
-                                <CopyButton>{value}</CopyButton>
+                                <CopyButton style={{textAlign: 'left'}}>{value}</CopyButton>
                             </div>
                         </Td>
                     ) : (
-                        <Td verticalAlign="middle">
-                            <CopyButton>{value}</CopyButton>
+                        <Td textAlign="left" verticalAlign="middle">
+                            <CopyButton style={{textAlign: 'left'}}>{value}</CopyButton>
                         </Td>
                     )}
                 </React.Fragment>

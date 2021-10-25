@@ -20,8 +20,6 @@ const DisplayVariable = ({variable, displayProperty, copyCode}: DisplayVariable)
         [displayProperty]: variable,
     };
 
-    console.log({displayPropertyStyle});
-
     const swatchStyles = {
         background: true,
     }
@@ -35,7 +33,7 @@ const DisplayVariable = ({variable, displayProperty, copyCode}: DisplayVariable)
                 <div className="cmds-docs-variables-table-swatch" style={displayPropertyStyle}></div>
             </div> : null}
             <div>
-                <CopyButton>
+                <CopyButton style={{textAlign: 'left'}}>
                     {variable}
                 </CopyButton>
             </div>
