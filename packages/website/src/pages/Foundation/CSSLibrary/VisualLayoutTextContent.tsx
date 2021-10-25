@@ -49,6 +49,22 @@ const VisualLayoutTextContent = () => {
                         </Spacing>
                     </div>
                 </div>
+                <div className="cmds-docs-css-library-example-wrapper">
+                    <h3>Truncate 1 line in multi-line text</h3>
+                    <div className="cmds-docs-css-library-example">
+                        <Spacing inside="base">
+                            <div style={{maxWidth: '400px'}}>
+                                Good afternoon
+                                <div className="cmds-g-truncate">
+                                    userinterfaceengineers+chrisryangeorgiesam@campaignmonitor.com
+                                </div>
+                                it’s a great day to be visiting
+                                the CSS library in our Campaign
+                                Monitor design system 🌞
+                            </div>
+                        </Spacing>
+                    </div>
+                </div>
             </div>
         </React.Fragment>
     );
