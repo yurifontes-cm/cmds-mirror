@@ -1,6 +1,6 @@
 export {spacing} from './spacing';
 export {color} from './color';
-export {fontFamily, fontWeight, fontSize} from './typography';
+export {fontFamily, fontWeight, fontSize, font} from './typography';
 export {layers} from './layers';
 export {easing, timing, animation} from './motion';
 export {opacity} from './opacity';

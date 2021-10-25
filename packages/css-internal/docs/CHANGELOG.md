@@ -1,3 +1,6 @@
+#### 6.2.1 (25 Oct 2021)
+* Fix: Missing documentation export (website only).
+
 #### 6.2.0 (22 Oct 2021)
 * Add: Typographic variables and font-stack variables.
 
