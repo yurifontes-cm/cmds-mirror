@@ -23,6 +23,8 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
         copy(targetText as string);
     };
 
+    console.log({displayProperty, variableId});
+
     return (
         <Tr>
             <Th scope="row">
