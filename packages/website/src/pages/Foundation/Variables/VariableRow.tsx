@@ -3,6 +3,7 @@ import {Tr, Th, Td} from '../../../components/Table';
 import {CopyButton} from '../../../components/CopyButton';
 import copy from 'clipboard-copy';
 import {DisplayVariable} from './DisplayVariable';
+import {tokenMap} from '@cmds/css-internal';
 
 interface VariableRow {
     variableId: string;
@@ -23,7 +24,17 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
         copy(targetText as string);
     };
 
-    console.log({displayProperty, variableId});
+    const valueInterpolated = value.split(' ').map((valueSingle) => {
+
+        const lookedupValue = tokenMap[valueSingle];
+
+        if (lookedupValue === undefined) {
+            return valueSingle;
+        }
+
+        return lookedupValue;
+
+    }).join(' ');
 
     return (
         <Tr>
@@ -52,12 +63,12 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
                                 <div>
                                     <div className="cmds-docs-variables-table-swatch" style={{backgroundColor: value}}></div>
                                 </div>
-                                <CopyButton style={{textAlign: 'left'}}>{value}</CopyButton>
+                                <CopyButton style={{textAlign: 'left'}}>{valueInterpolated}</CopyButton>
                             </div>
                         </Td>
                     ) : (
                         <Td textAlign="left" verticalAlign="middle">
-                            <CopyButton style={{textAlign: 'left'}}>{value}</CopyButton>
+                            <CopyButton style={{textAlign: 'left'}}>{valueInterpolated}</CopyButton>
                         </Td>
                     )}
                 </React.Fragment>
