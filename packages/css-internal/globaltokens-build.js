@@ -34,7 +34,7 @@ const values = Object.keys(valueMap);
 const replacements = values.sort((a, b) => {
     return b.localeCompare(a);
 }).map(value => {
-    console.log('value', value);
+
     return {
         target: new RegExp(`\\${value}`),
         replacement: valueMap[value],

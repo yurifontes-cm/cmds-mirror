@@ -10,6 +10,7 @@ import {base} from './base';
 import {elevation} from './elevation';
 import {form} from './form';
 import {grid} from './grid';
+import {globalTokenMap} from './globaltokenmap';
 import {globalTokens} from './globaltokens-build';
 
 const primitiveVariables = [
@@ -42,9 +43,15 @@ const tokenMap = primitiveVariables
 
     const {id, value} = curr;
 
+    const valueSplit = value.split(' ').map((valueSingle) => {
+      return valueSingle;
+    }).join(' ');
+
+    // go through the values and match them to whatever you can
+
     return {
         ...acc,
-        [id]: value,
+        [id]: valueSplit,
     }
 }, {});
 
