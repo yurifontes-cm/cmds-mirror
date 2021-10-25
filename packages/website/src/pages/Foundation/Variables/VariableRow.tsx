@@ -16,12 +16,21 @@ interface VariableRow {
 }
 
 const parseRems = (valueString: string) => {
+
+    if (!valueString.startsWith('rem')) {
+        return valueString;
+    }
     const capture = /rem\((.+)\)/g;
 
     // eslint-disable-next-line
     const valueSingleReplace = valueString.replace(capture, `$1`);
 
-    return !valueString.startsWith('rem') ? valueString : `${valueSingleReplace}px`;
+    // check if what we have is a cmds variable
+    const lookedupValue = tokenMap[valueSingleReplace];
+
+    return lookedupValue || `${valueSingleReplace}px`;
+
+
 }
 
 const VariableRow = ({variableId, value, type, description, actualValue, displayProperty}: VariableRow) => {
