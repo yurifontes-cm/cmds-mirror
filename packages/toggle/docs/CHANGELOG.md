@@ -1,3 +1,6 @@
+#### 6.7.0 (26 Oct 2021)
+* Add: `orientation` prop to change the orientation (order) of the label and toggle.
+
 #### 6.6.2 (29 Jun 2021)
 * Update: Add hover and focus states for `slider` appearance.
 

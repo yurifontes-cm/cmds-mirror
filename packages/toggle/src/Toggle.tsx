@@ -14,6 +14,7 @@ interface Props {
     onChange?: (event?: React.FormEvent<HTMLInputElement>) => void;
     label: string;
     hideLabel?: boolean;
+    orientation?: 'default' | 'reversed';
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
 }
@@ -48,6 +49,10 @@ class Toggle extends PureComponent<Props> {
         /** A function that is called when a change in the component is detected. */
         onChange: PropTypes.func,
         /**
+         * Sets the orientation of the toggle and its label.
+         */
+        orientation: PropTypes.oneOf(['default', 'reversed']),
+        /**
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
@@ -64,7 +69,7 @@ class Toggle extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, onClick, onChange, checked, disabled, id, label, hideLabel, qaOverride, version, ...props} = this.props;
+        const {appearance, onClick, onChange, checked, disabled, id, label, hideLabel, orientation, qaOverride, version, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
@@ -78,6 +83,7 @@ class Toggle extends PureComponent<Props> {
                         [`cmds-toggle--version-${version}`]: true,
                         'is-disabled': disabled,
                         [`cmds-toggle--${appearance}`]: appearance,
+                        [`cmds-toggle--orientation-${orientation}`]: orientation,
                     }
                 )}>
                 <fieldset>
