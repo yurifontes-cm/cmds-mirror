@@ -9,12 +9,42 @@ import {Spacing} from '@cmds/spacing';
 import {CopyIcon} from '@cmds/icon';
 import {Banner} from '@cmds/banner';
 import classNames from 'classnames';
+import {Input} from '@cmds/input';
+
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
 const controls = [
     {
+        name: 'Examples',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Choice',
+                id: 'choice',
+            },
+            {
+                name: 'Compositions',
+                id: 'compositions',
+            },
+        ],
+    },
+    {
+        name: 'Composition',
+        type: 'union',
+        id: 'compositionType',
+        viewCategories: ['compositions'],
+        values: [
+            {
+                name: 'Nested',
+                id: 'nested',
+            },
+        ],
+    },
+    {
         name: 'Type',
+        viewCategories: ['choice'],
         id: 'type',
         type: 'union',
         values: [
@@ -33,6 +63,7 @@ const controls = [
     },
     {
         name: 'Appearance',
+        viewCategories: ['choice'],
         id: 'appearance',
         type: 'union',
         values: [
@@ -67,6 +98,7 @@ const controls = [
 
     {
         name: 'Attributes',
+        viewCategories: ['choice'],
         id: 'attributes',
         type: 'options',
         values: [
@@ -98,11 +130,128 @@ const conditionalProperties: ConditionalProperty[] = [];
  */
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
+
+const ChoiceNested = () => {
+
+    const [topCategory, setTopCategory] = useState('1');
+
+    const [inputText, setInputText] = useState('Lunchtime ramen');
+
+    return (
+        <div
+            style={{
+                display: 'grid',
+                gridGap: '0.25rem',
+            }}>
+            <div>
+                <Choice
+                    checked={topCategory === '1'}
+                    name="top-category"
+                    id="example-choice1"
+                    onChange={(event) => {
+                        setTopCategory('1');
+                    }}
+                    label="Campaigns tagged as"
+                    type="radio"
+                    appearance="none"
+                />
+
+                {topCategory === '1'
+                ? <div style={{display: 'grid', paddingLeft: '1.5rem', paddingBottom: '1rem'}}>
+                    <Input
+                        label="Some label" hideLabel={true} id="topCategoryDetail" onChange={(e) => {
+                        setInputText(e.currentTarget.value);
+                    }} value={inputText} />
+                </div> : null}
+            </div>
+            <div>
+                <Choice
+                    checked={topCategory === '2'}
+                    name="top-category"
+                    id="example-choice2"
+                    onChange={(event) => {
+                        setTopCategory('2');
+                    }}
+                    label="All untagged campaigns"
+                    type="radio"
+                    appearance="none"
+                />
+            </div>
+        </div>
+    );
+}
+
+const NestedChoiceCSS = `.l-nested-choice-example {
+    display: grid;
+    grid-gap: 0.25rem;
+}
+
+.l-indented-input {
+    padding-bottom: 1rem;
+    padding-left: 1.5rem;
+}
+`;
+
+const NestedChoiceCode = `import React, {useState} from 'react';
+import {Choice} from '@cmds/choice';
+import {Input} from '@cmds/input';
+
+const Example = () => {
+
+    const [topCategory, setTopCategory] = useState('1');
+
+    const [inputText, setInputText] = useState('Lunchtime ramen');
+
+    return (
+        <div className="l-nested-choice-example>
+            <div>
+                <Choice
+                    checked={topCategory === '1'}
+                    name="top-category"
+                    id="example-choice1"
+                    onChange={(event) => {
+                        setTopCategory('1');
+                    }}
+                    label="Campaigns tagged as"
+                    type="radio"
+                    appearance="none"
+                />
+
+                {topCategory === '1'
+                ? <div className="l-indented-input">
+                    <Input
+                        label="Some label" hideLabel={true} id="topCategoryDetail" onChange={(e) => {
+                        setInputText(e.currentTarget.value);
+                    }} value={inputText} />
+                </div> : null}
+            </div>
+            <div>
+                <Choice
+                    checked={topCategory === '2'}
+                    name="top-category"
+                    id="example-choice2"
+                    onChange={(event) => {
+                        setTopCategory('2');
+                    }}
+                    label="All untagged campaigns"
+                    type="radio"
+                    appearance="none"
+                />
+            </div>
+        </div>
+    );
+}
+
+export {Example};
+`;
+
 const ChoiceExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'none',
         type: 'checkbox',
         isHorizontal: false,
+        viewCategory: 'choice',
+        compositionType: 'nested',
     });
 
     const [checkedItems, setCheckedItems] = useState([]);
@@ -144,6 +293,7 @@ const ChoiceExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -462,12 +612,15 @@ const ChoiceExamples = () => {
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <div style={parentStyles}>
+                            <React.Fragment>{exampleState.viewCategory === 'choice'
+                            ? <div style={parentStyles}>
                                 {exampleState.appearance === 'list'
                                     ? showListAppearanceExample()
                                     : showNonListAppearanceExample()}
-                            </div>
-                        }
+                            </div> : <div>
+                                <ChoiceNested />
+                                </div>
+                        }</React.Fragment>}
                     />
                     <ExampleControls
                         exampleState={exampleState}
@@ -485,7 +638,8 @@ const ChoiceExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`
+                cssCode={exampleState.viewCategory === 'compositions' ? NestedChoiceCSS : undefined}
+                overrideOutput={exampleState.viewCategory === 'compositions' ? NestedChoiceCode : `
 import React, {useState} from 'react';
 import {Choice} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';
