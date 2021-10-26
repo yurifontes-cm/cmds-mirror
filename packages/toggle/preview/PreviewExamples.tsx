@@ -19,6 +19,21 @@ const controls = [
         ],
     },
     {
+        name: 'Orientation',
+        id: 'orientation',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'orientation-default',
+            },
+            {
+                name: 'Reversed',
+                id: 'reversed',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'Attributes',
         type: 'options',
@@ -41,26 +56,30 @@ const controlSetup = {
         hideLabel: false,
         isDisabled: false,
         appearance: 'default',
+        orientation: 'default',
     },
 }
 
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
-        <Toggle
-            {...{
-                hideLabel: exampleState.hideLabel,
-                disabled: exampleState.isDisabled,
-                appearance: exampleState.appearance,
-                ...exampleState,
-            }}
-            id="example-toggle"
-            name="email-notifications"
-            label="Email notifications for updates"
-            onChange={(event) => {
-                console.log('Toggle clicked', event.currentTarget.checked);
-            }}
-        />
+        <div style={{display: 'flex'}}>
+            <Toggle
+                {...{
+                    hideLabel: exampleState.hideLabel,
+                    disabled: exampleState.isDisabled,
+                    appearance: exampleState.appearance,
+                    ...exampleState,
+                }}
+                orientation={exampleState.orientation === 'orientation-default' ? 'default' : exampleState.orientation}
+                id="example-toggle"
+                name="email-notifications"
+                label="Email notifications for updates"
+                onChange={(event) => {
+                    console.log('Toggle clicked', event.currentTarget.checked);
+                }}
+            />
+        </div>
     )
 }
 
