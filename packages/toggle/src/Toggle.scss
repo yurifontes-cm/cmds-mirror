@@ -23,12 +23,20 @@
     color: $cmds-g-color-dark-grey;
 }
 
+.cmds-toggle.cmds-toggle--orientation-reversed .cmds-toggle__legend {
+    margin-left: rem(10);
+}
+
 /**
  * The Toggle “checkbox”.
  */
 
-.cmds-toggle__box {
+.cmds-toggle.cmds-toggle--orientation-default .cmds-toggle__box {
     margin-left: rem(10);
+}
+
+.cmds-toggle.cmds-toggle--orientation-reversed .cmds-toggle__box {
+    order: -1;
 }
 
 .cmds-g-visuallyhidden + .cmds-toggle__box {

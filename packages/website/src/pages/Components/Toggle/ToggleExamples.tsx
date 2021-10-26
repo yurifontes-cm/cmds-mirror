@@ -26,6 +26,21 @@ const controls = [
         ],
     },
     {
+        name: 'Orientation',
+        id: 'orientation',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'orientation-default',
+            },
+            {
+                name: 'Reversed',
+                id: 'reversed',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'Attributes',
         type: 'options',
@@ -51,6 +66,7 @@ const ToggleExamples = () => {
         hideLabel: false,
         isDisabled: false,
         appearance: 'default',
+        orientation: 'orientation-default',
     });
 
     useEffect(() => {
@@ -109,6 +125,7 @@ const ToggleExamples = () => {
                                     appearance: exampleState.appearance,
                                     ...exampleState,
                                 }}
+                                orientation={exampleState.orientation === 'orientation-default' ? 'default' : exampleState.orientation}
                                 id="example-toggle"
                                 name="email-notifications"
                                 label="Email notifications for updates"
@@ -147,7 +164,11 @@ const Example = () => {
                 ? `
             appearance="slider"`
                 : ''
-        }${
+        } ${exampleState.orientation === 'reversed'
+                ? `
+            orientation="reversed"`
+                : ''
+        } ${
                     exampleState.hideLabel
                         ? `
             hideLabel={true}`
