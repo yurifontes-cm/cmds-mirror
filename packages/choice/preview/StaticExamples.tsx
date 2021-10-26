@@ -4,6 +4,7 @@ import {Choice, ChoiceGroup} from '../src';
 import uuid from 'uuid';
 import {Spacing} from '@cmds/spacing';
 import {ThemeSwitcher} from '@cmds/theme-switcher';
+import {Input} from '@cmds/input';
 
 
 const StoryOuter = ({children}) => (
@@ -282,8 +283,63 @@ const ChoiceInGrid = () => {
     )
 }
 
-export const staticExamples = [
+const ChoiceNested = () => {
 
+    const [topCategory, setTopCategory] = useState('1');
+
+    const [inputText, setInputText] = useState('');
+
+    return (
+        <div
+            style={{
+            display: 'grid',
+            gridGap: '0.25rem 0.5rem',
+            gridTemplateColumns: '1fr',
+        }}>
+        <div>
+            <Choice
+                checked={topCategory === '1'}
+                name="top-category"
+                id="example-choice1"
+                onChange={(event) => {
+                    setTopCategory('1');
+                }}
+                label="Campaigns tagged as"
+                type="radio"
+                appearance="none"
+            />
+
+            {topCategory === '1'
+            ? <div style={{display: 'grid', paddingLeft: '1.5rem'}}>
+                <Input
+                    label="Some label" hideLabel={true} id="topCategoryDetail" onChange={(e) => {
+                    setInputText(e.currentTarget.value);
+                }} value={inputText} />
+            </div> : null}
+        </div>
+        <div>
+            <Choice
+                checked={topCategory === '2'}
+                name="top-category"
+                id="example-choice2"
+                onChange={(event) => {
+                    setTopCategory('2');
+                }}
+                label="Trigger this journey when a subscriber is added to the segment for the first time"
+                type="radio"
+                appearance="none"
+            />
+            </div>
+        </div>
+    )
+}
+
+export const staticExamples = [
+    {
+        name: 'Choice nested',
+        category: 'Nested',
+        component: ChoiceNested,
+    },
     {
         name: 'Choice in grid',
         category: 'Layout',
