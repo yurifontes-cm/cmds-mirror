@@ -11,11 +11,9 @@
 }
 
 /**
- * Override the customization for spacing on the inner to maintain defaults.
- <Spacing between="small" top="large"> 
-  <div>hello</div> 
+ * Override the customization for spacing on the inner to maintain defaults. Needed because of inheritance.
  */
-.cmds-spacing:not([class~="cmds-spacing--children"]) > .cmds-spacing__inner {
+.cmds-spacing:not(.cmds-spacing--no-inheritance) > .cmds-spacing__inner {
     --cmds-interface-spacing-tiny: rem($cmds-g-space-tiny);
     --cmds-interface-spacing-small: rem($cmds-g-space-small);
     --cmds-interface-spacing-regular: rem($cmds-g-space-regular);
@@ -23,18 +21,6 @@
     --cmds-interface-spacing-large: rem($cmds-g-space-large);
     --cmds-interface-spacing-x-large: rem($cmds-g-space-x-large);
     --cmds-interface-spacing-xx-large: rem($cmds-g-space-xx-large);
-}
-
-// positive version of the rule. If it has spacing children, apply the reset to the children
-.cmds-spacing[class~="cmds-spacing--children"] > .cmds-spacing__inner > * {
-    --cmds-interface-spacing-tiny: rem($cmds-g-space-tiny);
-    --cmds-interface-spacing-small: rem($cmds-g-space-small);
-    --cmds-interface-spacing-regular: rem($cmds-g-space-regular);
-    --cmds-interface-spacing-medium: rem($cmds-g-space-medium);
-    --cmds-interface-spacing-large: rem($cmds-g-space-large);
-    --cmds-interface-spacing-x-large: rem($cmds-g-space-x-large);
-    --cmds-interface-spacing-xx-large: rem($cmds-g-space-xx-large);
-}
 
 /**
  * Top sizes.

@@ -16,6 +16,7 @@ interface Props {
     below?: Sizes;
     between?: Sizes;
     children: React.ReactNode | React.ReactNode[];
+    isDefaultSpacingInherited?: boolean;
 }
 
 class Spacing extends PureComponent<Props> {
@@ -118,6 +119,7 @@ class Spacing extends PureComponent<Props> {
 
     static defaultProps = {
         inside: 'none',
+        isDefaultSpacingInherited: true,
     };
 
     render() {
@@ -132,6 +134,7 @@ class Spacing extends PureComponent<Props> {
             right,
             bottom,
             left,
+            isDefaultSpacingInherited,
         } = this.props;
 
         const classList = classNames({
@@ -143,6 +146,7 @@ class Spacing extends PureComponent<Props> {
             [`cmds-spacing--outside-${below}`]: below,
             [`cmds-spacing--children`]: between,
             [`cmds-spacing--children-${between}`]: between,
+            'cmds-spacing--no-inheritance': !isDefaultSpacingInherited,
         });
 
         return (
