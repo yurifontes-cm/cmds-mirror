@@ -1,4 +1,3 @@
-
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
@@ -19,4 +18,12 @@
     font-family: 'Graphik';
     font-weight: 600;
     src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.l-space-children > div {
+    margin-bottom: 2rem;
+}
+
+.l-space-children > h1 {
+    margin-bottom: 1rem;
 }
