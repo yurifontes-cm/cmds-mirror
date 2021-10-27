@@ -143,7 +143,9 @@ class Spacing extends PureComponent<Props> {
             [`cmds-spacing--children-${between}`]: between,
         });
 
-        return <div className={classList}>{children}</div>;
+        return (<div className={classList}>
+            <div className="cmds-spacing__inner">{children}</div>
+            </div>);
     }
 }
 
