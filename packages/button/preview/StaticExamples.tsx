@@ -242,25 +242,54 @@ const Child = () => {
 
 const extendedButtonPrimary = () => (
     <BrowserRouter>
-        <div className="cmds-g-layout-grouping">
-            <ExtendedButton
-                componentType="button"
-                onClick={() => {
-                    console.log('clicked');
-                }}
-                id="extended-button">
-                Button
-            </ExtendedButton>
-            <ExtendedButton
-                componentType="external-link"
-                href="https://www.google.com"
-                target="_blank"
-                id="external-linl">
-                External Link
-            </ExtendedButton>
-            <ExtendedButton componentType="internal-link" href="button-link/button-link" id="internal-link">
-                Internal Link
-            </ExtendedButton>
+        <div className="l-space-children">
+            <h1 className="cmds-title">Primary</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    componentType="button"
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    componentType="external-link"
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-linl">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton componentType="internal-link" href="button-link/button-link" id="internal-link">
+                    Internal Link
+                </ExtendedButton>
+            </div>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    componentType="button"
+                    disabled={true}
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    componentType="external-link"
+                    disabled={true}
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-linl">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton
+                    componentType="internal-link"
+                    disabled={true}
+                    href="button-link/button-link"
+                    id="internal-link">
+                    Internal Link
+                </ExtendedButton>
+            </div>
         </div>
         <Switch>
             <Route path="/:id" children={<Child />} />

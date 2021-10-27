@@ -3,6 +3,7 @@ import {Button} from '../src/Button';
 import {IconButton} from '../src/IconButton';
 import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
+import {ExtendedButton} from '../src/ExtendedButton';
 
 const controls = [
     {
@@ -17,8 +18,12 @@ const controls = [
             {
                 name: 'IconButton',
                 id: 'iconButton',
-            }
-        ]
+            },
+            {
+                name: 'ExtendedButton',
+                id: 'extendedButton',
+            },
+        ],
     },
     {
         name: 'Appearance',
@@ -39,20 +44,14 @@ const controls = [
                 name: 'Link',
                 id: 'link',
                 disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.size === 'small' ||
-                        exampleState.size === 'full'
-                    );
+                    return exampleState.size === 'small' || exampleState.size === 'full';
                 },
             },
             {
                 name: 'Link secondary',
                 id: 'link-secondary',
                 disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.size === 'small' ||
-                        exampleState.size === 'full'
-                    );
+                    return exampleState.size === 'small' || exampleState.size === 'full';
                 },
             },
             {
@@ -75,10 +74,7 @@ const controls = [
                 name: 'Small',
                 id: 'small',
                 disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
+                    return exampleState.appearance === 'link' || exampleState.appearance === 'link-secondary';
                 },
             },
             {
@@ -90,10 +86,7 @@ const controls = [
                 name: 'Full',
                 id: 'full',
                 disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
+                    return exampleState.appearance === 'link' || exampleState.appearance === 'link-secondary';
                 },
             },
         ],
@@ -159,10 +152,9 @@ const controlSetup = {
         icon: 'none',
         viewCategory: 'button',
     },
-}
+};
 
 const interactiveExample = ({controlState}) => {
-
     const buttonText = (appearance: string) => {
         let btnText = '';
 
@@ -180,31 +172,58 @@ const interactiveExample = ({controlState}) => {
         return btnText;
     };
 
-    return (controlState.viewCategory === 'button') ? (
-        <Button
-            {...{
-                appearance: controlState.appearance,
-                size: controlState.size,
-                disabled: controlState.disabled,
-                isLoading: controlState.isLoading,
-            }}
-            id="example-button"
-            iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}
-            iconSlotRight={controlState.icon === 'right' && <ExternalLinkIcon size="16" />}
-            >
+    if (controlState.viewCategory === 'button') {
+        return (
+            <Button
+                {...{
+                    appearance: controlState.appearance,
+                    size: controlState.size,
+                    disabled: controlState.disabled,
+                    isLoading: controlState.isLoading,
+                }}
+                id="example-button"
+                iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}
+                iconSlotRight={controlState.icon === 'right' && <ExternalLinkIcon size="16" />}>
                 {buttonText(controlState.appearance)}
             </Button>
-    ) : (
-        <IconButton
-            disabled={controlState.disabled}
-            id="example-icon-button"
-            onClick={() => {}}
-            iconTitle="Close this thing"
-        >
-            <CloseCircleIcon size="32" />
-        </IconButton>
-    );
-}
+        );
+    }
+
+    if (controlState.viewCategory === 'iconButton') {
+        return (
+            <IconButton
+                disabled={controlState.disabled}
+                id="example-icon-button"
+                onClick={() => {}}
+                iconTitle="Close this thing">
+                <CloseCircleIcon size="32" />
+            </IconButton>
+        );
+    }
+
+    if (controlState.viewCategory === 'extendedButton') {
+        return (
+            <ExtendedButton
+                componentType="button"
+                onClick={() => {
+                    console.log('click');
+                }}
+                {...{
+                    appearance: controlState.appearance,
+                    size: controlState.size,
+                    disabled: controlState.disabled,
+                    isLoading: controlState.isLoading,
+                }}
+                id="example-button"
+                iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}
+                iconSlotRight={controlState.icon === 'right' && <ExternalLinkIcon size="16" />}>
+                {buttonText(controlState.appearance)}
+            </ExtendedButton>
+        );
+    }
+
+    return <React.Fragment />;
+};
 
 const examples = [
     {
@@ -214,7 +233,6 @@ const examples = [
         controlSetup,
         description: <p>The main button that is used as Call to Actions (CTAs) or form submit buttons.</p>,
         codeSample: ({controlState}) => `wat`,
-
     },
     ...staticExamples,
 ];
