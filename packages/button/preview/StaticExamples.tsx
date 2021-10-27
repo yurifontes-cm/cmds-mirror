@@ -494,6 +494,256 @@ const extendedButtonCss = () => (
     </BrowserRouter>
 );
 
+const extendedButtonCssSmall = () => (
+    <BrowserRouter>
+        <div className="l-space-children">
+            <h1 className="cmds-title">Primary</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    size="small"
+                    appearance="primary"
+                    componentType="button"
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button-primary">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="primary"
+                    componentType="external-link"
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-link-primary">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="primary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-primary">
+                    Internal Link
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Secondary</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    size="small"
+                    appearance="secondary"
+                    componentType="button"
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button-secondary">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="secondary"
+                    componentType="external-link"
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-link-secondary">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="secondary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-secondary">
+                    Internal Link
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Link</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    size="small"
+                    appearance="link"
+                    componentType="button"
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button-link">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="link"
+                    componentType="external-link"
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-link-link">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="link"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-link">
+                    Internal Link
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Link Secondary</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    size="small"
+                    appearance="link-secondary"
+                    componentType="button"
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button-link-secondary">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="link-secondary"
+                    componentType="external-link"
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-link-link-secondary">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="link-secondary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-link-secondary">
+                    Internal Link
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Link Destructive</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    size="small"
+                    appearance="link-destructive"
+                    componentType="button"
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button-destructive">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="link-destructive"
+                    componentType="external-link"
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-link-destructive">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="link-destructive"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-destructive">
+                    Internal Link
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">None</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    size="small"
+                    appearance="none"
+                    componentType="button"
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button-none">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="none"
+                    componentType="external-link"
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-link-none">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="none"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-none">
+                    Internal Link
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Outline</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    size="small"
+                    appearance="outline"
+                    componentType="button"
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button-outline">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="outline"
+                    componentType="external-link"
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-lin-outline">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="outline"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-outline">
+                    Internal Link
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Text</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    size="small"
+                    appearance="text"
+                    componentType="button"
+                    onClick={() => {
+                        console.log('clicked');
+                    }}
+                    id="extended-button-text">
+                    Button
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="text"
+                    componentType="external-link"
+                    href="https://www.google.com"
+                    target="_blank"
+                    id="external-link-text">
+                    External Link
+                </ExtendedButton>
+                <ExtendedButton
+                    size="small"
+                    appearance="text"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-text">
+                    Internal Link
+                </ExtendedButton>
+            </div>
+        </div>
+        <Switch>
+            <Route path="/:id" children={<Child />} />
+        </Switch>
+    </BrowserRouter>
+);
+
 const extendedButtonIcon = () => (
     <BrowserRouter>
         <div className="l-space-children">
@@ -887,5 +1137,6 @@ export const staticExamples = [
     },
     {name: 'Extended Button Primary', category: 'Extended Button', component: extendedButtonPrimary},
     {name: 'Extended Button Appearance', category: 'Extended Button', component: extendedButtonCss},
+    {name: 'Extended Button Small', category: 'Extended Button', component: extendedButtonCssSmall},
     {name: 'Extended Button Icon', category: 'Extended Button', component: extendedButtonIcon},
 ];

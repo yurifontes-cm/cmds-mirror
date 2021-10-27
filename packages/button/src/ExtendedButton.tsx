@@ -1,7 +1,7 @@
 import React, {forwardRef} from 'react';
 import {Link} from 'react-router-dom';
 import classNames from 'classnames';
-import {Spinner} from '@cmds/spinner';
+import {InnerButton} from './InternalButton';
 
 import './Button.scss';
 
@@ -98,42 +98,6 @@ interface ExternalLinkButtonProps extends ExtendedButtonProps {
     onFocus?: React.FocusEventHandler<HTMLAnchorElement>;
     onBlur?: React.FocusEventHandler<HTMLAnchorElement>;
 }
-
-interface InternalButtonProps {
-    iconSlotLeft?: React.ReactNode | React.ReactNode[];
-    iconSlotRight?: React.ReactNode | React.ReactNode[];
-    iconTitle?: string;
-    isIconOnly: boolean;
-    isLoading: boolean;
-    /**
-     * Contents of the Button.
-     */
-    children?: React.ReactNode | React.ReactNode[];
-}
-
-const InnerButton = ({
-    isIconOnly,
-    isLoading,
-    iconTitle,
-    iconSlotLeft,
-    iconSlotRight,
-    children,
-}: InternalButtonProps) => {
-    return (
-        <span className="cmds-button__inner">
-            {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
-            {isLoading && (
-                <span className="cmds-button__loading-wrapper">
-                    <span className="cmds-g-visuallyhidden">Currently loading...</span>
-                    <Spinner />
-                </span>
-            )}
-            {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
-            <span className="cmds-button__text">{children}</span>
-            {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
-        </span>
-    );
-};
 
 const ExtendedButton = forwardRef<
     HTMLButtonElement | HTMLAnchorElement,
@@ -235,7 +199,6 @@ const ExtendedButton = forwardRef<
                 <Link
                     id={id}
                     ref={ref as React.ForwardedRef<HTMLAnchorElement>}
-                    href={href}
                     aria-live="polite"
                     aria-disabled={disabled}
                     className={classNames(classList)}
