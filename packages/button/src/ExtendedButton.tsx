@@ -178,7 +178,8 @@ const ExtendedButton = forwardRef<
                     onFocus={onBlur}
                     role="button"
                     target={target}
-                    href={href}>
+                    href={href}
+                    tabIndex={disabled ? -1 : undefined}>
                     <InnerButton
                         isLoading={isLoading}
                         isIconOnly={isIconOnly}
@@ -206,7 +207,8 @@ const ExtendedButton = forwardRef<
                     onBlur={onFocus}
                     onFocus={onBlur}
                     role="button"
-                    to={href}>
+                    to={href}
+                    tabIndex={disabled ? -1 : undefined}>
                     <InnerButton
                         isLoading={isLoading}
                         isIconOnly={isIconOnly}
