@@ -15,7 +15,7 @@
  <Spacing between="small" top="large"> 
   <div>hello</div> 
  */
-.cmds-spacing:not([class^="cmds-spacing--children"]) > .cmds-spacing__inner {
+.cmds-spacing:not([class~="cmds-spacing--children"]) > .cmds-spacing__inner {
     --cmds-interface-spacing-tiny: rem($cmds-g-space-tiny);
     --cmds-interface-spacing-small: rem($cmds-g-space-small);
     --cmds-interface-spacing-regular: rem($cmds-g-space-regular);
@@ -26,7 +26,7 @@
 }
 
 // positive version of the rule. If it has spacing children, apply the reset to the children
-[class^="cmds-spacing--children"].cmds-spacing > .cmds-spacing__inner > * {
+.cmds-spacing[class~="cmds-spacing--children"] > .cmds-spacing__inner > * {
     --cmds-interface-spacing-tiny: rem($cmds-g-space-tiny);
     --cmds-interface-spacing-small: rem($cmds-g-space-small);
     --cmds-interface-spacing-regular: rem($cmds-g-space-regular);

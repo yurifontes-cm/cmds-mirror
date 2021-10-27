@@ -141,6 +141,7 @@ class Spacing extends PureComponent<Props> {
             [`cmds-spacing--inside-bottom-${bottom || vertical || inside}`]: (top || vertical || inside),
             [`cmds-spacing--inside-left-${left || horizontal || inside}`]: (top || horizontal || inside),
             [`cmds-spacing--outside-${below}`]: below,
+            [`cmds-spacing--children`]: between,
             [`cmds-spacing--children-${between}`]: between,
         });
 
