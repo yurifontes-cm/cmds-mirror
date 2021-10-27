@@ -10,6 +10,9 @@
     --cmds-interface-spacing-xx-large: rem($cmds-g-space-xx-large);
 }
 
+/**
+ * Override the customization for spacing on the inner to maintain defaults.
+ */
 .cmds-spacing__inner {
     --cmds-interface-spacing-tiny: rem($cmds-g-space-tiny);
     --cmds-interface-spacing-small: rem($cmds-g-space-small);
