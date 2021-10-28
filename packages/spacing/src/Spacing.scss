@@ -347,36 +347,36 @@
  * Auto spacing - Applies a margin to all children
  */
 
-.cmds-spacing--children-none .cmds-spacing__inner > * + * {
+.cmds-spacing--children-none > .cmds-spacing__inner > * + * {
     margin-top: initial;
 }
 
-.cmds-spacing--children-tiny .cmds-spacing__inner > * + * {
+.cmds-spacing--children-tiny > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-tiny);
 }
 
-.cmds-spacing--children-small .cmds-spacing__inner > * + * {
+.cmds-spacing--children-small > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-small);
 }
 
-.cmds-spacing--children-base .cmds-spacing__inner > * + *,
-.cmds-spacing--children-regular .cmds-spacing__inner > * + * {
+.cmds-spacing--children-base > .cmds-spacing__inner > * + *,
+.cmds-spacing--children-regular > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-regular);
 }
 
-.cmds-spacing--children-medium .cmds-spacing__inner > * + * {
+.cmds-spacing--children-medium > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-medium);
 }
 
-.cmds-spacing--children-large .cmds-spacing__inner > * + * {
+.cmds-spacing--children-large > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-large);
 }
 
-.cmds-spacing--children-x-large .cmds-spacing__inner > * + * {
+.cmds-spacing--children-x-large > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-x-large);
 }
 
-.cmds-spacing--children-xx-large .cmds-spacing__inner > * + * {
+.cmds-spacing--children-xx-large > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-xx-large);
 }
 
