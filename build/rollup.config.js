@@ -50,6 +50,8 @@ export default [
             '@cm-utils/react-key-controls',
             '@cm-utils/react-toggle-active',
             '@cm-utils/dom-focus',
+            'react-router',
+            'react-router-dom',
         ],
         plugins: [
             babel({
