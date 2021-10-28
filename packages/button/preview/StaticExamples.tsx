@@ -1023,6 +1023,222 @@ const extendedButtonIcon = () => (
     </BrowserRouter>
 );
 
+const extendedButtonStates = () => (
+    <BrowserRouter>
+        <div className="l-space-children">
+            <h1 className="cmds-title">Primary</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    appearance="primary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-primary">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    disabled={true}
+                    appearance="primary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-primary">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    isLoading={true}
+                    appearance="primary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-primary">
+                    Internal
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Secondary</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    appearance="secondary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-secondary">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    disabled={true}
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-secondary">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    isLoading={true}
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-secondary">
+                    Internal
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Link</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    appearance="link"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-link">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    disabled={true}
+                    appearance="link"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-link">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    isLoading={true}
+                    appearance="link"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-link">
+                    Internal
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Link Secondary</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    appearance="link-secondary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-link-secondary">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    disabled={true}
+                    appearance="link-secondary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-link-secondary">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    isLoading={true}
+                    appearance="link-secondary"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-link-secondary">
+                    Internal
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Link Destructive</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    appearance="link-destructive"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-destructive">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    disabled={true}
+                    appearance="link-destructive"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-destructive">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    isLoading={true}
+                    appearance="link-destructive"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-destructive">
+                    Internal
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">None</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    appearance="none"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-none">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    disabled={true}
+                    appearance="none"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-none">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    isLoading={true}
+                    appearance="none"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-none">
+                    Internal
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Outline</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    appearance="outline"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-outline">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    disabled={true}
+                    appearance="outline"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-outline">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    isLoading={true}
+                    appearance="outline"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-outline">
+                    Internal
+                </ExtendedButton>
+            </div>
+            <h1 className="cmds-title">Text</h1>
+            <div className="cmds-g-layout-grouping">
+                <ExtendedButton
+                    appearance="text"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-text">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    disabled={true}
+                    appearance="text"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-text">
+                    Internal
+                </ExtendedButton>
+                <ExtendedButton
+                    isLoading={true}
+                    appearance="text"
+                    componentType="internal-link"
+                    href="button-link/button-link"
+                    id="internal-link-text">
+                    Internal
+                </ExtendedButton>
+            </div>
+        </div>
+        <Switch>
+            <Route path="/:id" children={<Child />} />
+        </Switch>
+    </BrowserRouter>
+);
+
 const refTest = () => {
     const focusRef = useRef(null);
 
@@ -1241,4 +1457,5 @@ export const staticExamples = [
     {name: 'Extended Button Small', category: 'Extended Button', component: extendedButtonCssSmall},
     {name: 'Extended Button Icon', category: 'Extended Button', component: extendedButtonIcon},
     {name: 'Extended Button Ref', category: 'Extended Button', component: extendedButtonRef},
+    {name: 'Extended Button States', category: 'Extended Button', component: extendedButtonStates},
 ];
