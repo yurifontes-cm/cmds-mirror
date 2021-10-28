@@ -1043,6 +1043,78 @@ const refTest = () => {
     );
 };
 
+const extendedButtonRef = () => {
+    const buttonRef = useRef(null);
+    const aRef = useRef(null);
+    const linkRef = useRef(null);
+
+    return (
+        <BrowserRouter>
+            <div className="l-space-children">
+                <h1 className="cmds-title">Example of ref</h1>
+                <div className="cmds-g-layout-grouping">
+                    <ExtendedButton
+                        ref={buttonRef}
+                        componentType="button"
+                        onClick={() => {
+                            console.log('clicked');
+                        }}
+                        id="extended-button">
+                        Button
+                    </ExtendedButton>
+                    <ExtendedButton
+                        ref={aRef}
+                        componentType="external-link"
+                        href="https://www.google.com"
+                        target="_blank"
+                        id="external-linl">
+                        External Link
+                    </ExtendedButton>
+                    <ExtendedButton
+                        ref={linkRef}
+                        componentType="internal-link"
+                        href="button-link/button-link"
+                        id="internal-link">
+                        Internal Link
+                    </ExtendedButton>
+                </div>
+                <div className="cmds-g-layout-grouping">
+                    <button
+                        className="c-focus-button"
+                        type="button"
+                        onClick={() => {
+                            console.log('focusref: ', buttonRef);
+                            buttonRef.current.focus();
+                        }}>
+                        Focus test Button
+                    </button>
+                    <button
+                        className="c-focus-button"
+                        type="button"
+                        onClick={() => {
+                            console.log('focusref: ', aRef);
+                            aRef.current.focus();
+                        }}>
+                        Focus test External Link
+                    </button>
+                    <button
+                        className="c-focus-button"
+                        type="button"
+                        onClick={() => {
+                            console.log('focusref: ', linkRef);
+                            linkRef.current.focus();
+                        }}>
+                        Focus test Internal Link
+                    </button>
+                </div>
+            </div>
+            <Switch>
+                <Route path="/:id" children={<Child />} />
+            </Switch>
+        </BrowserRouter>
+    );
+};
+
 export const staticExamples = [
     {
         name: 'Default',
@@ -1168,4 +1240,5 @@ export const staticExamples = [
     {name: 'Extended Button Appearance', category: 'Extended Button', component: extendedButtonCss},
     {name: 'Extended Button Small', category: 'Extended Button', component: extendedButtonCssSmall},
     {name: 'Extended Button Icon', category: 'Extended Button', component: extendedButtonIcon},
+    {name: 'Extended Button Ref', category: 'Extended Button', component: extendedButtonRef},
 ];

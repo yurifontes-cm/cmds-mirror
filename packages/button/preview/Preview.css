@@ -1,6 +1,7 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
+@import '@cmds/css-internal/index.scss';
 
 @font-face {
     font-family: 'Graphik';
@@ -26,4 +27,18 @@
 
 .l-space-children > h1 {
     margin-bottom: 1rem;
+}
+
+.c-focus-button {
+    border: 1px solid steelblue;
+    border-radius: 4px;
+    padding: 1rem;
+}
+
+.c-focus-button:hover {
+    background-color: thistle;
+}
+
+.c-focus-button:focus {
+    background-color: teal;
 }
