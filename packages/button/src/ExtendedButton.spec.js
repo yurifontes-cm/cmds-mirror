@@ -299,4 +299,24 @@ describe('ExtendedButton component', () => {
 
         expect(container.querySelector('.cmds-button--link')).toBeTruthy();
     });
+
+    it('should render role if provided to external link', () => {
+        const {container} = render(
+            <ExtendedButton componentType="external-link" appearance="link" id="link" role="button">
+                Hello Button
+            </ExtendedButton>
+        );
+
+        expect(container.querySelector('a').getAttribute('role')).toEqual('button');
+    });
+
+    it('should not render role if not provided to external link', () => {
+        const {container} = render(
+            <ExtendedButton componentType="external-link" appearance="link" id="link">
+                Hello Button
+            </ExtendedButton>
+        );
+
+        expect(container.querySelector('a').getAttribute('role')).toBeFalsy();
+    });
 });
