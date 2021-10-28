@@ -15,6 +15,10 @@ export interface ExtendedButtonProps {
      */
     autoFocus?: boolean;
     /**
+     * Adds an aria-label to the component. Please use if only providing an icon
+     */
+    ariaLabel?: string;
+    /**
      * Contents of the Button.
      */
     children?: React.ReactNode | React.ReactNode[];
@@ -61,6 +65,9 @@ export interface ExtendedButtonProps {
 }
 
 interface ButtonButtonProps extends ExtendedButtonProps {
+    /**
+     * Specifies that the component will render a button
+     */
     componentType: 'button';
     /** Specifies the button type in HTML. */
     type?: 'button' | 'submit' | 'reset';
@@ -74,29 +81,43 @@ interface ButtonButtonProps extends ExtendedButtonProps {
 }
 
 interface InternalLinkButtonProps extends ExtendedButtonProps {
+    /**
+     * Specifies that the component will render a react router link
+     */
     componentType: 'internal-link';
     /**
-     * Makes a button a link and the provided string should be a URL.
+     * Provided string should be a path.
      */
     href: string;
     onClick?: React.MouseEventHandler<HTMLAnchorElement>;
     onFocus?: React.FocusEventHandler<HTMLAnchorElement>;
     onBlur?: React.FocusEventHandler<HTMLAnchorElement>;
+    /**
+     * Set the aria role of the link, e.g. "button"
+     */
+    role?: React.AriaRole;
 }
 
 interface ExternalLinkButtonProps extends ExtendedButtonProps {
+    /**
+     * Specifies that the component will render a anchor tag
+     */
     componentType: 'external-link';
     /**
-     * Makes a button a link and the provided string should be a URL.
+     * Provided string should be a URL.
      */
     href: string;
     /**
-     * Specifies the target location of a link within the component, if `href` is provided.
+     * Specifies the target location of a link within the component
      */
     target?: string;
     onClick?: React.MouseEventHandler<HTMLAnchorElement>;
     onFocus?: React.FocusEventHandler<HTMLAnchorElement>;
     onBlur?: React.FocusEventHandler<HTMLAnchorElement>;
+    /**
+     * Set the aria role of the link, e.g. "button"
+     */
+    role?: React.AriaRole;
 }
 
 const ExtendedButton = forwardRef<
@@ -107,6 +128,7 @@ const ExtendedButton = forwardRef<
         componentType,
         appearance = 'primary',
         autoFocus = false,
+        ariaLabel,
         children,
         disabled = false,
         iconSlotLeft,
@@ -142,6 +164,7 @@ const ExtendedButton = forwardRef<
                 <button
                     id={id}
                     autoFocus={autoFocus}
+                    aria-label={ariaLabel}
                     aria-live="polite"
                     ref={ref as React.ForwardedRef<HTMLButtonElement>}
                     className={classNames(classList)}
@@ -162,13 +185,14 @@ const ExtendedButton = forwardRef<
             );
         }
         case 'external-link': {
-            const {onClick, onFocus, onBlur, target, href} = props;
+            const {onClick, onFocus, onBlur, target, href, role} = props;
 
             classList['is-disabled'] = isLoading || disabled;
 
             return (
                 <a
                     id={id}
+                    aria-label={ariaLabel}
                     aria-live="polite"
                     aria-disabled={disabled}
                     ref={ref as React.ForwardedRef<HTMLAnchorElement>}
@@ -176,7 +200,7 @@ const ExtendedButton = forwardRef<
                     onClick={onClick}
                     onBlur={onFocus}
                     onFocus={onBlur}
-                    role="button"
+                    role={role}
                     target={target}
                     href={href}
                     tabIndex={disabled ? -1 : undefined}>
@@ -192,7 +216,7 @@ const ExtendedButton = forwardRef<
             );
         }
         case 'internal-link': {
-            const {href, onBlur, onClick, onFocus} = props;
+            const {href, onBlur, onClick, onFocus, role} = props;
 
             classList['is-disabled'] = isLoading || disabled;
 
@@ -200,13 +224,14 @@ const ExtendedButton = forwardRef<
                 <Link
                     id={id}
                     ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+                    aria-label={ariaLabel}
                     aria-live="polite"
                     aria-disabled={disabled}
                     className={classNames(classList)}
                     onClick={onClick}
                     onBlur={onFocus}
                     onFocus={onBlur}
-                    role="button"
+                    role={role}
                     to={href}
                     tabIndex={disabled ? -1 : undefined}>
                     <InnerButton
