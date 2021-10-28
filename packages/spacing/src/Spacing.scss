@@ -21,6 +21,7 @@
     --cmds-interface-spacing-large: rem($cmds-g-space-large);
     --cmds-interface-spacing-x-large: rem($cmds-g-space-x-large);
     --cmds-interface-spacing-xx-large: rem($cmds-g-space-xx-large);
+}
 
 /**
  * Top sizes.
@@ -377,10 +378,6 @@
 
 .cmds-spacing--children-xx-large .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-xx-large);
-}
-
-.whateverdiv {
-    margin-top: that much
 }
 
 /**
