@@ -1,3 +1,6 @@
+#### 4.2.1 (29 Oct 2021)
+* Fix: CSS bug in inside spacing `xx-large` size.
+
 #### 4.2.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
