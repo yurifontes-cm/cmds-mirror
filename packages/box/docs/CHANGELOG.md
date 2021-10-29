@@ -1,5 +1,5 @@
 #### 4.2.1 (29 Oct 2021)
-* Fix: Update inside spacing xx-large css to have class `.cmds-box--spacing-top-xx-large` 
+* Fix: CSS bug in inside spacing `xx-large` size.
 
 #### 4.2.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
