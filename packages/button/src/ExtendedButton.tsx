@@ -158,7 +158,7 @@ const ExtendedButton = forwardRef<
 
     switch (componentType) {
         case 'button': {
-            const {type = 'button', onClick, onFocus, onBlur} = props;
+            const {type = 'button', onClick, onFocus, onBlur, form} = props;
 
             return (
                 <button
@@ -172,7 +172,8 @@ const ExtendedButton = forwardRef<
                     type={type}
                     onClick={onClick}
                     onFocus={onFocus}
-                    onBlur={onBlur}>
+                    onBlur={onBlur}
+                    form={form}>
                     <InnerButton
                         isLoading={isLoading}
                         isIconOnly={isIconOnly}
