@@ -158,7 +158,8 @@ const ExtendedButton = forwardRef<
 
     switch (componentType) {
         case 'button': {
-            const {type = 'button', onClick, onFocus, onBlur, form} = props;
+            // IDE can infer type, but tsc was unable to so using as for now
+            const {type = 'button', onClick, onFocus, onBlur, form} = props as ButtonButtonProps;
 
             return (
                 <button
@@ -186,7 +187,8 @@ const ExtendedButton = forwardRef<
             );
         }
         case 'external-link': {
-            const {onClick, onFocus, onBlur, target, href, role} = props;
+            // IDE can infer type, but tsc was unable to so using as for now
+            const {onClick, onFocus, onBlur, target, href, role} = props as ExternalLinkButtonProps;
 
             classList['is-disabled'] = isLoading || disabled;
 
@@ -217,7 +219,8 @@ const ExtendedButton = forwardRef<
             );
         }
         case 'internal-link': {
-            const {href, onBlur, onClick, onFocus, role} = props;
+            // IDE can infer type, but tsc was unable to so using as for now
+            const {href, onBlur, onClick, onFocus, role} = props as InternalLinkButtonProps;
 
             classList['is-disabled'] = isLoading || disabled;
 
