@@ -1,8 +1,10 @@
 import React, {PureComponent} from 'react';
+import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Box} from '../src/index';
 import {staticExamples} from './StaticExamples';
+import './Preview.css';
 
 const sizeValues = [
     {
@@ -66,6 +68,10 @@ const controls = [
             {
                 name: 'Dismissible',
                 id: 'isDismissible',
+            },
+            {
+                name: 'Custom properties',
+                id: 'isCustomProps',
             },
         ],
     },
@@ -141,20 +147,25 @@ const DarkContent = () => {
 
 const interactiveBox = ({controlState: exampleState}) => {
     return (
-        <Box
-            {...{
-                appearance: exampleState.appearance,
-                spacing: exampleState.spacing,
-                topSpacing: exampleState.topSpacing,
-                rightSpacing: exampleState.rightSpacing,
-                bottomSpacing: exampleState.bottomSpacing,
-                leftSpacing: exampleState.leftSpacing,
-            }}
-            onClose={exampleState.isDismissible ? () => {} : undefined}>
-            <Spacing between="base">
-                {exampleState.appearance === 'light' ? <LightContent /> : <DarkContent />}
-            </Spacing>
-        </Box>
+        <div className={classNames({
+            'c-preview': true,
+            'c-preview--is-custom-properties': exampleState.isCustomProps,
+        })}>
+            <Box
+                {...{
+                    appearance: exampleState.appearance,
+                    spacing: exampleState.spacing,
+                    topSpacing: exampleState.topSpacing,
+                    rightSpacing: exampleState.rightSpacing,
+                    bottomSpacing: exampleState.bottomSpacing,
+                    leftSpacing: exampleState.leftSpacing,
+                }}
+                onClose={exampleState.isDismissible ? () => {} : undefined}>
+                <Spacing between="base">
+                    {exampleState.appearance === 'light' ? <LightContent /> : <DarkContent />}
+                </Spacing>
+            </Box>
+        </div>
     )
 }
 

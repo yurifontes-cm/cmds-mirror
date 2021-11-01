@@ -24,5 +24,21 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview.c-preview--is-custom-properties {
+    --cmds-interface-box-border-radius: 8px;
+    --cmds-interface-box-background-color: lemonchiffon;
+    --cmds-interface-box-border-color: forestgreen;
+    --cmds-interface-box-box-shadow: 0 2px 0 0 aliceblue;
+
+    @media (max-width: 1280px) {
+        --cmds-interface-box-spacing-small: 8px;
+        --cmds-interface-box-spacing-regular: 12px;
+        --cmds-interface-box-spacing-medium: 16px;
+        --cmds-interface-box-spacing-large: 20px;
+        --cmds-interface-box-spacing-x-large: 24px;
+        --cmds-interface-box-spacing-xx-large: 32px;
+    }
 }
