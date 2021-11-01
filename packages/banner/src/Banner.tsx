@@ -116,7 +116,7 @@ class Banner extends PureComponent<Props, {}> {
                         ariaLabel="Close the banner"
                         onClick={callBackFn}
                         size="small"
-                        spacing="wide"
+                        spacing="even"
                     />
                 )}
             </div>

@@ -1,8 +1,8 @@
-
 import React, {PureComponent, useState} from 'react';
+import classNames from 'classnames';
 import {staticExamples} from './StaticExamples';
-
 import {Banner} from '../src/index';
+import './Preview.css';
 
 const controls = [
     {
@@ -56,6 +56,10 @@ const controls = [
                 name: 'Has Icon',
                 id: 'hasIcon',
             },
+            {
+                name: 'Custom properties',
+                id: 'isCustomProps',
+            },
         ],
     },
 ];
@@ -97,7 +101,10 @@ const AdvancedExample = ({controlState}) => {
     const bannerContent = appearanceContent[controlState.appearance];
 
     return (
-        <div>
+        <div className={classNames({
+            'c-preview': true,
+            'c-preview--is-custom-properties': controlState.isCustomProps,
+        })}>
             <Banner
                 type={controlState.type}
                 hasIcon={controlState.hasIcon}
