@@ -92,7 +92,7 @@
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^12.2.0",
     "@cmds/skeleton-loader": "^3.2.0",
-    "@cmds/spacing": "^3.1.0",
+    "@cmds/spacing": "^3.2.0",
     "@cmds/statistic": "^6.0.0",
     "@cmds/status-badge": "^5.0.0",
     "@cmds/status-bar": "^1.1.0",
