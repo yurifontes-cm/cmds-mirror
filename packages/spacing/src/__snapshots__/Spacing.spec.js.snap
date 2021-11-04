@@ -3,13 +3,17 @@
 exports[`Spacing should render correctly 1`] = `
 <div>
   <div
-    class="cmds-spacing--inside-top-none cmds-spacing--inside-right-none cmds-spacing--inside-bottom-none cmds-spacing--inside-left-none"
+    class="cmds-spacing cmds-spacing--inside-top-none cmds-spacing--inside-right-none cmds-spacing--inside-bottom-none cmds-spacing--inside-left-none"
   >
-    <div>
-      hello
-    </div>
-    <div>
-      goodbye
+    <div
+      class="cmds-spacing__inner"
+    >
+      <div>
+        hello
+      </div>
+      <div>
+        goodbye
+      </div>
     </div>
   </div>
 </div>

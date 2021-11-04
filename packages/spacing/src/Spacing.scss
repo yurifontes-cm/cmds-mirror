@@ -11,6 +11,19 @@
 }
 
 /**
+ * Override the customization for spacing on the inner to maintain defaults. Needed because of inheritance.
+ */
+.cmds-spacing > .cmds-spacing__inner {
+    --cmds-interface-spacing-tiny: rem($cmds-g-space-tiny);
+    --cmds-interface-spacing-small: rem($cmds-g-space-small);
+    --cmds-interface-spacing-regular: rem($cmds-g-space-regular);
+    --cmds-interface-spacing-medium: rem($cmds-g-space-medium);
+    --cmds-interface-spacing-large: rem($cmds-g-space-large);
+    --cmds-interface-spacing-x-large: rem($cmds-g-space-x-large);
+    --cmds-interface-spacing-xx-large: rem($cmds-g-space-xx-large);
+}
+
+/**
  * Top sizes.
  **/
 
@@ -334,36 +347,36 @@
  * Auto spacing - Applies a margin to all children
  */
 
-.cmds-spacing--children-none > * + * {
+.cmds-spacing--children-none > .cmds-spacing__inner > * + * {
     margin-top: initial;
 }
 
-.cmds-spacing--children-tiny > * + * {
+.cmds-spacing--children-tiny > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-tiny);
 }
 
-.cmds-spacing--children-small > * + * {
+.cmds-spacing--children-small > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-small);
 }
 
-.cmds-spacing--children-base > * + *,
-.cmds-spacing--children-regular > * + * {
+.cmds-spacing--children-base > .cmds-spacing__inner > * + *,
+.cmds-spacing--children-regular > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-regular);
 }
 
-.cmds-spacing--children-medium > * + * {
+.cmds-spacing--children-medium > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-medium);
 }
 
-.cmds-spacing--children-large > * + * {
+.cmds-spacing--children-large > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-large);
 }
 
-.cmds-spacing--children-x-large > * + * {
+.cmds-spacing--children-x-large > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-x-large);
 }
 
-.cmds-spacing--children-xx-large > * + * {
+.cmds-spacing--children-xx-large > .cmds-spacing__inner > * + * {
     margin-top: var(--cmds-interface-spacing-xx-large);
 }
 

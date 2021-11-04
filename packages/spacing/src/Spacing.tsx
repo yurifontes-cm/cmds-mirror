@@ -135,15 +135,20 @@ class Spacing extends PureComponent<Props> {
         } = this.props;
 
         const classList = classNames({
+            'cmds-spacing': true,
             [`cmds-spacing--inside-top-${top || vertical || inside}`]: (top || vertical || inside),
             [`cmds-spacing--inside-right-${right || horizontal || inside}`]: (top || horizontal || inside),
             [`cmds-spacing--inside-bottom-${bottom || vertical || inside}`]: (top || vertical || inside),
             [`cmds-spacing--inside-left-${left || horizontal || inside}`]: (top || horizontal || inside),
             [`cmds-spacing--outside-${below}`]: below,
+            [`cmds-spacing--children`]: between,
             [`cmds-spacing--children-${between}`]: between,
         });
 
-        return <div className={classList}>{children}</div>;
+        return (
+            <div className={classList}>
+                <div className="cmds-spacing__inner">{children}</div>
+            </div>);
     }
 }
 
