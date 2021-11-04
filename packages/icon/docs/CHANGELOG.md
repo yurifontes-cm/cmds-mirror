@@ -10,8 +10,6 @@
 - Add: `LoaderIcon`
 - Add: `ManageTextIcon` (possible rename pending)
 - Add: `MobileIcon`
-- Add: `MoveActiveIcon` (possible rename pending)
-- Add: `MoveUnsubscribeIcon` (possible rename pending)
 - Add: `PenIcon`
 - Add: `RotateIcon`
 - Add: `SegmentIcon`

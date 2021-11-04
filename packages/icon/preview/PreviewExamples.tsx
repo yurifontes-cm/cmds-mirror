@@ -48,8 +48,6 @@ import {
     LoaderIcon,
     ManageTextIcon,
     MobileIcon,
-    MoveActiveIcon,
-    MoveUnsubscribeIcon,
     PenIcon,
     RotateIcon,
     SegmentIcon,
@@ -108,14 +106,6 @@ const controls = [
             {
                 name: 'MobileIcon',
                 id: 'MobileIcon',
-            },
-            {
-                name: 'MoveActiveIcon',
-                id: 'MoveActiveIcon',
-            },
-            {
-               name: 'MoveUnsubscribeIcon',
-               id: 'MoveUnsubscribeIcon',
             },
             {
                name: 'PenIcon',
@@ -388,11 +378,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
         LoaderIcon,
         ManageTextIcon,
         MobileIcon,
-        MoveActiveIcon,
-        MoveUnsubscribeIcon,
         PenIcon,
         RotateIcon,
-        ScheduleIcon,
         SegmentIcon,
         SendIcon,
         VisibleIcon,

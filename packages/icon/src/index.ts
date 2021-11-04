@@ -46,8 +46,6 @@ export {LineTickIcon} from './LineTickIcon';
 export {LoaderIcon} from './LoaderIcon';
 export {ManageTextIcon} from './ManageTextIcon';
 export {MobileIcon} from './MobileIcon';
-export {MoveActiveIcon} from './MoveActiveIcon';
-export {MoveUnsubscribeIcon} from './MoveUnsubscribeIcon';
 export {PenIcon} from './PenIcon';
 export {RotateIcon} from './RotateIcon';
 export {SegmentIcon} from './SegmentIcon';
