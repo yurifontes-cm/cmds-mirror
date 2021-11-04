@@ -52,7 +52,6 @@ import {
     MoveUnsubscribeIcon,
     PenIcon,
     RotateIcon,
-    ScheduleIcon,
     SegmentIcon,
     SendIcon,
     VisibleIcon,
@@ -125,10 +124,6 @@ const controls = [
             {
               name: 'RotateIcon',
               id: 'RotateIcon',
-            },
-            {
-                name: 'ScheduleIcon',
-                id: 'ScheduleIcon',
             },
             {
               name: 'SegmentIcon',

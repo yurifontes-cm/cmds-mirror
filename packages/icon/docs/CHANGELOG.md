@@ -14,7 +14,6 @@
 - Add: `MoveUnsubscribeIcon` (possible rename pending)
 - Add: `PenIcon`
 - Add: `RotateIcon`
-- Add: `ScheduleIcon`
 - Add: `SegmentIcon`
 - Add: `SendIcon`
 - Add: `VisibleIcon`
