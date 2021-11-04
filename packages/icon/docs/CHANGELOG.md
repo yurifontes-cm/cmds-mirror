@@ -1,3 +1,27 @@
+#### 12.1.0 (4 Nov 2021)
+- Add: `ArrowRightCircleIcon`
+- Add: `ClockIcon`
+- Add: `CompareIcon`
+- Add: `CrossIcon`
+- Add: `DesignSpamTestIcon` (possible rename pending)
+- Add: `EmailIcon`
+- Add: `GlobeIcon`
+- Add: `HomeIcon`
+- Add: `LineTickIcon`
+- Add: `LoaderIcon`
+- Add: `ManageTextIcon` (possible rename pending)
+- Add: `MobileIcon`
+- Add: `MoveActiveIcon` (possible rename pending)
+- Add: `MoveUnsubscribeIcon` (possible rename pending)
+- Add: `PenIcon`
+- Add: `RotateIcon`
+- Add: `ScheduleIcon`
+- Add: `SegmentIcon`
+- Add: `SendIcon`
+- Add: `VisibleIcon`
+- Add: `WarningIcon`
+
+
 #### 12.0.0 (22 Sep 2021)
 - Update: SVG to block element.
 - Add: New prop, `isInlineBlock`, to make the SVG back to inline element.

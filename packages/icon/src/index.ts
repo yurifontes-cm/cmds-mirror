@@ -51,6 +51,7 @@ export {MoveActiveIcon} from './MoveActiveIcon';
 export {MoveUnsubscribeIcon} from './MoveUnsubscribeIcon';
 export {PenIcon} from './PenIcon';
 export {RotateIcon} from './RotateIcon';
+export {ScheduleIcon} from './ScheduleIcon';
 export {SegmentIcon} from './SegmentIcon';
 export {SendIcon} from './SendIcon';
 export {VisibleIcon} from './VisibleIcon';
