@@ -76,6 +76,33 @@ const controls = [
         ],
     },
     {
+        name: 'Custom boxes',
+        id: 'custom',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Row card',
+                id: 'row-card',
+            },
+            {
+                name: 'Checklist',
+                id: 'checklist',
+            },
+            {
+                name: 'Checklist (dark)',
+                id: 'checklist-dark',
+            },
+            {
+                name: 'Report snapshot',
+                id: 'snapshot',
+            },
+        ],
+    },
+    {
         name: 'Inside spacing',
         id: 'spacing',
         type: 'select',
@@ -150,6 +177,7 @@ const interactiveBox = ({controlState: exampleState}) => {
         <div className={classNames({
             'c-preview': true,
             'c-preview--is-custom-properties': exampleState.isCustomProps,
+            [`c-preview--custom-box-${exampleState.custom}`]: exampleState.custom !== 'none',
         })}>
             <Box
                 {...{
@@ -175,6 +203,7 @@ const controlSetup = {
         appearance: 'light',
         spacing: 'medium',
         isDismissible: false,
+        custom: 'none',
     }
 }
 
