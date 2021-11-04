@@ -49,8 +49,42 @@ const PropTable = ({rows}: PropTable) => {
     );
 };
 
+
+const CustomPropTable = ({rows}: any) => {
+    return (
+        <div>
+            <Spacing top="large" bottom="small">
+                <h2 className="cmds-docs-heading-size-large">CSS Custom Properties</h2>
+            </Spacing>
+            <Spacing between="base">
+                <p>The custom properties interface gives access to specific values in a component to extend the component to meet changing requirements.</p>
+            </Spacing>
+        <Table>
+            <thead>
+                <Tr>
+                    <Th width="50%">Name</Th>
+                    <Th>Description</Th>
+                </Tr>
+            </thead>
+            <tbody>{rows.map((row, index) => {
+                return (
+                    <Tr key={index}>
+                        <Td>
+                            <CopyButton><code>{row.name}</code></CopyButton>
+                        </Td>
+                        <Td>{row.description}</Td>
+                    </Tr>
+                )
+            })}</tbody>
+        </Table>
+        </div>
+    );
+};
+
+
+
 const displayPropTableRows = (componentData: {[key: string]: any}) => {
-    console.log({componentData});
+
     return Object.keys(componentData).map((key, index) => {
         const {description, defaultValue, required, type, tsType} = componentData[key];
         const declaredType = tsType || type;
@@ -153,6 +187,7 @@ const TechnicalSpecifications = ({componentProps, techSpecDescription}: Technica
         qaHook,
         changelog,
         changelogData,
+        customPropsData,
     } = componentProps;
 
     const ChildComponentProps = () => {
@@ -219,6 +254,7 @@ ${dependencyString}`;
                     </div>
                     <PropTable rows={displayPropTableRows(props)} />
                     {hasChildComponents && <ChildComponentProps />}
+                    {customPropsData.length > 0 ? <CustomPropTable rows={customPropsData} /> : null}
                 </div>
                 <div className="cmds-docs-installation">
                     <Spacing bottom="small" top="large">

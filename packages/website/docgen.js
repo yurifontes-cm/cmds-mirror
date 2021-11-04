@@ -39,12 +39,15 @@ const packages = fs.readdirSync('..').map((key) => {
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
     const srcPath = path.resolve(__dirname, '../../packages/', key, 'src');
     const sources = path.join(docPath, 'sources.js');
+    const customPropsFile = path.join(docPath, 'customProps.js');
     // what will happen if it doesn't find one
     const variableFile = path.join(srcPath, 'variables.js');
     const changelogFile = path.join(docPath, 'CHANGELOG.md');
     const changelog = fs.existsSync(changelogFile) && fs.statSync(changelogFile).isFile();
 
     const variables = fs.existsSync(variableFile) && fs.statSync(variableFile).isFile();
+    const customProps = fs.existsSync(customPropsFile) && fs.statSync(customPropsFile).isFile();
+
     // sources come as an array, we'll map over what we have
     const docs = require(sources).map((src) => {
         const {file} = src;
@@ -53,6 +56,8 @@ const packages = fs.readdirSync('..').map((key) => {
         const code = fs.readFileSync(file).toString();
 
         const variablesData = variables ? require(variableFile) : [];
+
+        const customPropsData = customProps ? require(customPropsFile) : [];
 
         const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
 
@@ -72,6 +77,7 @@ const packages = fs.readdirSync('..').map((key) => {
             changelog,
             changelogData,
             variablesData,
+            customPropsData,
             status,
             version,
             qaHook,
