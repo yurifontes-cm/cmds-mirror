@@ -35,6 +35,27 @@ export {UserCrossIcon} from './UserCrossIcon';
 export {UserIcon} from './UserIcon';
 export {CogIcon} from './CogIcon';
 export {FilterIcon} from './FilterIcon';
+export {ArrowRightCircleIcon} from './ArrowRightCircleIcon';
+export {ClockIcon} from './ClockIcon';
+export {CompareIcon} from './CompareIcon';
+export {CrossIcon} from './CrossIcon';
+export {DesignSpamTestIcon} from './DesignSpamTestIcon';
+export {EmailIcon} from './EmailIcon';
+export {GlobeIcon} from './GlobeIcon';
+export {HomeIcon} from './HomeIcon';
+export {LineTickIcon} from './LineTickIcon';
+export {LoaderIcon} from './LoaderIcon';
+export {ManageTextIcon} from './ManageTextIcon';
+export {MobileIcon} from './MobileIcon';
+export {MoveActiveIcon} from './MoveActiveIcon';
+export {MoveUnsubscribeIcon} from './MoveUnsubscribeIcon';
+export {PenIcon} from './PenIcon';
+export {RotateIcon} from './RotateIcon';
+export {SegmentIcon} from './SegmentIcon';
+export {SendIcon} from './SendIcon';
+export {VisibleIcon} from './VisibleIcon';
+export {WarningIcon} from './WarningIcon';
+
 
 export {CloseIconDeprecated} from './CloseIconDeprecated';
 export {SearchIconDeprecated} from './SearchIconDeprecated';
