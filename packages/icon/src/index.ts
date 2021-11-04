@@ -44,7 +44,7 @@ export {GlobeIcon} from './GlobeIcon';
 export {HomeIcon} from './HomeIcon';
 export {LineTickIcon} from './LineTickIcon';
 export {LoaderIcon} from './LoaderIcon';
-export {ManageTextIcon} from './ManageTextIcon';
+export {FileTextIcon} from './FileTextIcon';
 export {MobileIcon} from './MobileIcon';
 export {PenIcon} from './PenIcon';
 export {RotateIcon} from './RotateIcon';

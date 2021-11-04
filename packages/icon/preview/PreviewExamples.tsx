@@ -46,7 +46,7 @@ import {
     HomeIcon,
     LineTickIcon,
     LoaderIcon,
-    ManageTextIcon,
+    FileTextIcon,
     MobileIcon,
     PenIcon,
     RotateIcon,
@@ -100,8 +100,8 @@ const controls = [
                id: 'LoaderIcon',
             },
             {
-                name: 'ManageTextIcon',
-                id: 'ManageTextIcon',
+                name: 'FileTextIcon',
+                id: 'FileTextIcon',
             },
             {
                 name: 'MobileIcon',
@@ -376,7 +376,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         HomeIcon,
         LineTickIcon,
         LoaderIcon,
-        ManageTextIcon,
+        FileTextIcon,
         MobileIcon,
         PenIcon,
         RotateIcon,

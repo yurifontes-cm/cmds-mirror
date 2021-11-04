@@ -8,7 +8,7 @@ interface Props extends BaseIconProps {
 }
 
 /* eslint-disable max-len */
-class ManageTextIcon extends PureComponent<Props> {
+class FileTextIcon extends PureComponent<Props> {
     render() {
         const {color = 'currentColor'} = this.props;
 
@@ -32,5 +32,5 @@ class ManageTextIcon extends PureComponent<Props> {
     }
 }
 
-export {ManageTextIcon};
+export {FileTextIcon};
 /* eslint-disable max-len */

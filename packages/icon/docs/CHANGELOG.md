@@ -8,7 +8,7 @@
 - Add: `HomeIcon`
 - Add: `LineTickIcon`
 - Add: `LoaderIcon`
-- Add: `ManageTextIcon` (possible rename pending)
+- Add: `FileTextIcon`
 - Add: `MobileIcon`
 - Add: `PenIcon`
 - Add: `RotateIcon`
