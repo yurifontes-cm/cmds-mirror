@@ -32,6 +32,20 @@ import {
     TickIcon,
     UserCheckIcon,
     UserCrossIcon,
+    ArrowRightCircleIcon,
+    ClockIcon,
+    EmailIcon,
+    GlobeIcon,
+    HomeIcon,
+    LineTickIcon,
+    LoaderIcon,
+    FileTextIcon,
+    MobileIcon,
+    RotateIcon,
+    SegmentIcon,
+    SendIcon,
+    VisibleIcon,
+    WarningIcon,
 } from '@cmds/icon';
 import './IconPreview.css';
 
@@ -48,20 +62,28 @@ const IconPreview = () => {
                 <ArrowDownIcon size={SIZE} isInlineBlock={true} />
                 <p>ArrowDown</p>
             </div>
-            {/* <div className="cmds-docs-icon-preview__icon">
-                <BackIcon size={SIZE} isInlineBlock={true} />
-                <p>Back</p>
-            </div> */}
             <div className="cmds-docs-icon-preview__icon">
                 <HorizontalArrowIcon size={SIZE} isInlineBlock={true} />
-                <p>HorizontalArrowIcon</p>
+                <p>HorizontalArrow</p>
             </div>
+            
+            <div className="cmds-docs-icon-preview__icon">
+                <ArrowRightCircleIcon size={SIZE} isInlineBlock={true} />
+                <p>ArrowRightCircle</p>
+            </div>
+
             <div className="cmds-docs-icon-preview__icon">
                 <CalendarIcon size={SIZE} isInlineBlock={true} />
                 <p>Calendar</p>
             </div>
 
             {/* Row 2 */}
+
+            <div className="cmds-docs-icon-preview__icon">
+                <ClockIcon size={SIZE} isInlineBlock={true} />
+                <p>ClockIcon</p>
+            </div>
+
             <div className="cmds-docs-icon-preview__icon">
                 <CloseCircleIcon size={SIZE} isInlineBlock={true} />
                 <p>CloseCircle</p>
@@ -80,6 +102,12 @@ const IconPreview = () => {
             </div>
 
             {/* Row 3 */}
+
+            <div className="cmds-docs-icon-preview__icon">
+                <ClockIcon size={SIZE} isInlineBlock={true} />
+                <p>Clock</p>
+            </div>
+
             <div className="cmds-docs-icon-preview__icon">
                 <CloseIcon size={SIZE} isInlineBlock={true} />
                 <p>Close</p>
@@ -102,9 +130,29 @@ const IconPreview = () => {
                 <EditIcon size={SIZE} isInlineBlock={true} />
                 <p>Edit</p>
             </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <EmailIcon size={SIZE} isInlineBlock={true} />
+                <p>Email</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <FileTextIcon size={SIZE} isInlineBlock={true} />
+                <p>FileText</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <GlobeIcon size={SIZE} isInlineBlock={true} />
+                <p>Globe</p>
+            </div>
             <div className="cmds-docs-icon-preview__icon">
                 <HideIcon size={SIZE} isInlineBlock={true} />
                 <p>Hide</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <HomeIcon size={SIZE} isInlineBlock={true} />
+                <p>Home</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
                 <InfoIcon size={SIZE} isInlineBlock={true} />
@@ -116,6 +164,22 @@ const IconPreview = () => {
                 <ListIcon size={SIZE} isInlineBlock={true} />
                 <p>List</p>
             </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <LineTickIcon size={SIZE} isInlineBlock={true} />
+                <p>LineTick</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <LoaderIcon size={SIZE} isInlineBlock={true} />
+                <p>Loader</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <MobileIcon size={SIZE} isInlineBlock={true} />
+                <p>Mobile</p>
+            </div>
+
             <div className="cmds-docs-icon-preview__icon">
                 <OpenDropdownIcon size={SIZE} isInlineBlock={true} />
                 <p>OpenDropdown</p>
@@ -138,10 +202,27 @@ const IconPreview = () => {
                 <ResetIcon size={SIZE} isInlineBlock={true} />
                 <p>Reset</p>
             </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <RotateIcon size={SIZE} isInlineBlock={true} />
+                <p>Rotate</p>
+            </div>
+
             <div className="cmds-docs-icon-preview__icon">
                 <SearchIcon size={SIZE} isInlineBlock={true} />
                 <p>Search</p>
             </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <SegmentIcon size={SIZE} isInlineBlock={true} />
+                <p>Segment</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <SendIcon size={SIZE} isInlineBlock={true} />
+                <p>Send</p>
+            </div>
+
             <div className="cmds-docs-icon-preview__icon">
                 <StarIcon size={SIZE} isInlineBlock={true} />
                 <p>Star</p>
@@ -169,6 +250,16 @@ const IconPreview = () => {
             <div className="cmds-docs-icon-preview__icon">
                 <UserCrossIcon size={SIZE} isInlineBlock={true} />
                 <p>UserCross</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <VisibleIcon size={SIZE} isInlineBlock={true} />
+                <p>Visible</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <WarningIcon size={SIZE} isInlineBlock={true} />
+                <p>Warning</p>
             </div>
         </div>
     );

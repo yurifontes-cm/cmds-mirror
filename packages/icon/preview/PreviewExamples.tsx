@@ -37,8 +37,21 @@ import {
     ThumbnailIcon,
     CogIcon,
     FilterIcon,
+    ArrowRightCircleIcon,
+    ClockIcon,
+    EmailIcon,
+    GlobeIcon,
+    HomeIcon,
+    LineTickIcon,
+    LoaderIcon,
+    FileTextIcon,
+    MobileIcon,
+    RotateIcon,
+    SegmentIcon,
+    SendIcon,
+    VisibleIcon,
+    WarningIcon,
 } from '../src';
-
 
 const controls = [
     {
@@ -46,6 +59,62 @@ const controls = [
         id: 'icon',
         type: 'select',
         values: [
+            {
+               name: 'ArrowRightCircleIcon',
+               id: 'ArrowRightCircleIcon',
+            },
+            {
+                name: 'ClockIcon',
+                id: 'ClockIcon',
+            },
+            {
+                name: 'EmailIcon',
+                id: 'EmailIcon',
+            },
+                {
+                name: 'GlobeIcon',
+                id: 'GlobeIcon',
+            },
+                {
+                name: 'HomeIcon',
+                id: 'HomeIcon',
+            },
+                {
+               name: 'LineTickIcon',
+               id: 'LineTickIcon',
+            },
+               {
+               name: 'LoaderIcon',
+               id: 'LoaderIcon',
+            },
+            {
+                name: 'FileTextIcon',
+                id: 'FileTextIcon',
+            },
+            {
+                name: 'MobileIcon',
+                id: 'MobileIcon',
+            },
+            {
+              name: 'RotateIcon',
+              id: 'RotateIcon',
+            },
+            {
+              name: 'SegmentIcon',
+              id: 'SegmentIcon',
+            },
+            {
+              name: 'SendIcon',
+              id: 'SendIcon',
+            },
+            {
+                name: 'VisibleIcon',
+                id: 'VisibleIcon',
+            },
+            {
+             name: 'WarningIcon',
+             id: 'WarningIcon',
+            },
             {
                 name: 'BackIcon',
                 id: 'BackIcon',
@@ -282,6 +351,20 @@ const InteractiveExample = ({controlState: exampleState}) => {
         UserCrossIcon,
         CogIcon,
         FilterIcon,
+        ArrowRightCircleIcon,
+        ClockIcon,
+        EmailIcon,
+        GlobeIcon,
+        HomeIcon,
+        LineTickIcon,
+        LoaderIcon,
+        FileTextIcon,
+        MobileIcon,
+        RotateIcon,
+        SegmentIcon,
+        SendIcon,
+        VisibleIcon,
+        WarningIcon,
     };
 
     const Tag = IconByType[exampleState.icon];

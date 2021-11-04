@@ -1,3 +1,19 @@
+#### 12.1.0 (4 Nov 2021)
+- Add: `ArrowRightCircleIcon`
+- Add: `ClockIcon`
+- Add: `EmailIcon`
+- Add: `GlobeIcon`
+- Add: `HomeIcon`
+- Add: `LineTickIcon`
+- Add: `LoaderIcon`
+- Add: `FileTextIcon`
+- Add: `MobileIcon`
+- Add: `RotateIcon`
+- Add: `SegmentIcon`
+- Add: `SendIcon`
+- Add: `VisibleIcon`
+- Add: `WarningIcon`
+
 #### 12.0.0 (22 Sep 2021)
 - Update: SVG to block element.
 - Add: New prop, `isInlineBlock`, to make the SVG back to inline element.
