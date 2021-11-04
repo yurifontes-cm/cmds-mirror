@@ -40,7 +40,6 @@ import {
     ArrowRightCircleIcon,
     ClockIcon,
     CompareIcon,
-    CrossIcon,
     DesignSpamTestIcon,
     EmailIcon,
     GlobeIcon,
@@ -78,10 +77,7 @@ const controls = [
                 name: 'CompareIcon',
                 id: 'CompareIcon',
             },
-                {
-                name: 'CrossIcon',
-                id: 'CrossIcon',
-            },
+
                 {
                 name: 'DesignSpamTestIcon',
                 id: 'DesignSpamTestIcon',
@@ -389,7 +385,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
         ArrowRightCircleIcon,
         ClockIcon,
         CompareIcon,
-        CrossIcon,
         DesignSpamTestIcon,
         EmailIcon,
         GlobeIcon,

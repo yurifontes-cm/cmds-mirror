@@ -2,7 +2,6 @@
 - Add: `ArrowRightCircleIcon`
 - Add: `ClockIcon`
 - Add: `CompareIcon`
-- Add: `CrossIcon`
 - Add: `DesignSpamTestIcon` (possible rename pending)
 - Add: `EmailIcon`
 - Add: `GlobeIcon`
