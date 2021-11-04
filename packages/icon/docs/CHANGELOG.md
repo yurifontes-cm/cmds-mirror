@@ -15,7 +15,6 @@
 - Add: `VisibleIcon`
 - Add: `WarningIcon`
 
-
 #### 12.0.0 (22 Sep 2021)
 - Update: SVG to block element.
 - Add: New prop, `isInlineBlock`, to make the SVG back to inline element.
