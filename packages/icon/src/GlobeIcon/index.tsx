@@ -15,7 +15,7 @@ class GlobeIcon extends PureComponent<Props, {}> {
             <Icon
                 viewBox="0 0 24 24" stroke={color} strokeWidth="2"
                 strokeLinecap="round"
-                strokeLinejoin="round" {...this.props}>
+                strokeLinejoin="round" {...this.props} fill="none">
                 <circle cx="12" cy="12" r="10" />
                 <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
             </Icon>
