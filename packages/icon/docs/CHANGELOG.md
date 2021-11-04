@@ -1,8 +1,6 @@
 #### 12.1.0 (4 Nov 2021)
 - Add: `ArrowRightCircleIcon`
 - Add: `ClockIcon`
-- Add: `CompareIcon`
-- Add: `DesignSpamTestIcon` (possible rename pending)
 - Add: `EmailIcon`
 - Add: `GlobeIcon`
 - Add: `HomeIcon`

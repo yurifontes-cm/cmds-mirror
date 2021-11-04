@@ -37,8 +37,6 @@ export {CogIcon} from './CogIcon';
 export {FilterIcon} from './FilterIcon';
 export {ArrowRightCircleIcon} from './ArrowRightCircleIcon';
 export {ClockIcon} from './ClockIcon';
-export {CompareIcon} from './CompareIcon';
-export {DesignSpamTestIcon} from './DesignSpamTestIcon';
 export {EmailIcon} from './EmailIcon';
 export {GlobeIcon} from './GlobeIcon';
 export {HomeIcon} from './HomeIcon';
