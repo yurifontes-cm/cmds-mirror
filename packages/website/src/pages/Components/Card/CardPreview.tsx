@@ -4,8 +4,8 @@ import {StarIcon} from '@cmds/icon';
 
 const CardPreview = () => (
     <React.Fragment>
-        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large cmds-grid--h-center">
-            <div className="cmds-grid__item">
+        <div style={{display: 'grid', gridTemplateColumns: 'max-content max-content', gridGap: '1.5rem'}}>
+            <div>
                 <Card
                     id="marianas"
                     title="You’ve changed but it’s not enough, in doubt it’s insidious"
@@ -34,11 +34,11 @@ const CardPreview = () => (
                             isDestructiveAction: true,
                         },
                     ]}
-                    thumbnailUrl="http://bandbent.files.wordpress.com/2013/06/main_01470001.jpg"
+                    thumbnailUrl="https://www.lehighvalleylive.com/resizer/AVvi7x8mV3QetL2pki2pRy_gpVQ=/1280x0/smart/advancelocal-adapter-image-uploads.s3.amazonaws.com/image.lehighvalleylive.com/home/lvlive-media/width2048/img/entertainment_impact/photo/marianas-trench-c4fa535d94632e92.jpg"
                     href="https://en.wikipedia.org/wiki/Marianas_Trench_(band)"
                 />
             </div>
-            <div className="cmds-grid__item">
+            <div>
                 <Card
                     id="crj"
                     title="Take me to the feeling, I’ll be your sinner in secret, when the lights go out"
