@@ -7,6 +7,8 @@ import {Search, StickySearch} from '../../../components/Search';
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 import {pluralize} from '@cm-utils/pluralize';
 import {cssLibData} from './CssData';
+import {useHistory} from 'react-router-dom';
+
 
 const readQuery = () => {
     const {location} = window;
@@ -32,6 +34,8 @@ const setQueryFromSearch = ({searchString = ''}) => {
 const createContainsString = (arr: string[]) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
 
 const CSSLibrary = ({routeProps}) => {
+    const history = useHistory();
+
     useEffect(() => {
         document.title = 'CMDS Website | CSS Library';
     }, []);
@@ -92,6 +96,24 @@ const CSSLibrary = ({routeProps}) => {
             setOutputValue(valuesFound as any);
         }
     }, []);
+
+    useEffect(() => {
+        return history.listen((location) => {
+            const queryString = readQuery();
+
+            const searchValue = queryString.split('=')[1];
+
+            if (searchValue !== undefined && searchValue !== '') {
+                const encodedSearchValue = decodeURIComponent(searchValue);
+
+                // needs to be decoded
+                setInputValue(encodedSearchValue);
+                const valuesFound = searchValues(encodedSearchValue);
+
+                setOutputValue(valuesFound as any);
+            }
+        });
+     },[history]);
 
     useEffect(() => {
         setQueryFromSearch({searchString: inputValue});

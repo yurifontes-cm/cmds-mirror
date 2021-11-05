@@ -223,17 +223,17 @@ const GlobalSearch = () => {
 
               switch (searchType) {
                   case 'component': {
-                    history.push(`/components/${label}`);
+                    window.location.assign(`/#/components/${label}`);
                     closeControlMenu();
                     return;
                   }
                   case 'library': {
-                    history.push(`/foundation/css-library?search=${name}`);
+                    window.location.assign(`/#/foundation/css-library?search=${name}`);
                     closeControlMenu();
                     break;
                   }
                   case 'variable': {
-                    history.push(`/foundation/variables?search=${id}`);
+                    window.location.assign(`/#/foundation/variables?search=${id}`);
                     closeControlMenu();
                     break;
                   }
@@ -292,28 +292,40 @@ const GlobalSearch = () => {
                                         return (
                                             <React.Fragment>
                                                 {searchType === 'variable' ? <div className="cmds-docs-global-search__result-item">
-                                                    <Link
-                                                        onClick={() => {
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        window.location.assign(`/#/foundation/variables?search=${id}`);
                                                         closeControlMenu();
-                                                    }} to={`/foundation/variables?search=${id}`}>{id}</Link>
+                                                    }}>
+                                                        {id}
+                                                </button>
                                                 </div> : null }
                                                 {searchType === 'library' ? <React.Fragment>
 
                                                     {items.map((item) => {
                                                         return (
                                                             <div className="cmds-docs-global-search__result-item">
-                                                        <Link
-                                                            onClick={() => {
-                                                            closeControlMenu();
-                                                        }} to={`/foundation/css-library?search=${item.name}`}>{item.name}</Link></div>);
+                                                                <button
+                                                                    type="button" onClick={() => {
+                                                                    window.location.assign(`/#/foundation/css-library?search=${item.name}`);
+                                                                    closeControlMenu();
+                                                                }}>
+                                                                    {item.name}
+                                                                </button>
+                                                            </div>);
                                                     })}
 
                                                 </React.Fragment> : null }
                                                 {searchType === 'component' ? <div className="cmds-docs-global-search__result-item">
-                                                    <Link
-                                                        onClick={() => {
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        window.location.assign(`/#/components/${label}`);
                                                         closeControlMenu();
-                                                    }} to={`/components/${label}`}>{label}</Link>
+                                                    }}>
+                                                        {label}
+                                                </button>
                                                 </div> : null }
                                             </React.Fragment>
 
