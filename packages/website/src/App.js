@@ -66,6 +66,7 @@ import {Navigation} from './pages/Navigation';
 
 import {Home} from './pages/Home';
 import {Stage} from './components/Stage';
+import {GlobalSearch} from './components/GlobalSearch';
 
 import {
     ComponentStatus,
@@ -196,10 +197,13 @@ function App() {
     return (
         <Router>
             <ScrollToTop />
+            <GlobalSearch />
             <div className="cmds-docs">
                 <Navigation />
 
                 <Transitions />
+
+
             </div>
         </Router>
     );

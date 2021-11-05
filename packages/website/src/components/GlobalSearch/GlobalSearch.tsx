@@ -1,0 +1,278 @@
+import React, {useState, useEffect, useRef} from 'react';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {Table, Tr, Th, Td} from '../Table';
+import {pluralize} from '@cm-utils/pluralize';
+import {Link} from 'react-router-dom';
+import {browseComponentsData} from '../../data/browseComponentsData';
+import {cssLibData} from '../../pages/Foundation/CSSLibrary/CssData';
+
+import './GlobalSearch.scss';
+
+import {
+    color as variableColours,
+    animation as variableAnimation,
+    easing as variableAnimationEasing,
+    timing as variableAnimationTiming,
+    spacing as variableSpacing,
+    layers as variableLayering,
+    opacity as variableOpacity,
+    border as variableBorder,
+    font as variableFont,
+    fontFamily as variableFontFamily,
+    fontWeight as variableFontWeight,
+    fontSize as variableFontSize,
+    globalTokens,
+} from '@cmds/css-internal';
+
+const GlobalSearch = () => {
+
+    const inputRef = useRef(null);
+
+    const [isGlobalSearchActive, setGlobalSearchActive] = useState(false);
+
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const [outputValue, setOutputValue] = useState([]);
+
+    const allVariableValues = [
+        globalTokens,
+        variableColours.reduce((acc: any, curr: any) => {
+            // check if current id is in the existing objects
+            return acc.some((existing: any) => {
+                return existing.id === curr.id;
+            })
+                ? acc
+                : [...acc, curr];
+        }, []),
+        variableAnimationEasing,
+        variableAnimationTiming,
+        variableBorder,
+        variableFont,
+        variableFontFamily,
+        variableFontSize,
+        variableFontWeight,
+        variableLayering,
+        variableSpacing,
+        variableOpacity,
+    ]
+
+        .flat()
+        .map((singleItem) => {
+            return {...singleItem, searchType: 'variable'}
+        })
+        .filter((variable) => {
+            return !variable.hidden;
+        });
+
+    const cssLibraryValues = cssLibData.map((libDataItem) => {
+        return {
+            ...libDataItem,
+            searchType: 'library',
+        }
+    });
+
+    const filteredComponents = browseComponentsData.filter((componentItem) => {
+        // exclude card layout for now
+        return !['CardLayout', 'Modal'].includes(componentItem.label);
+    }).map((componentItem) => {
+        return {
+            ...componentItem,
+            searchType: 'component',
+        }
+    });
+
+    const componentValues = filteredComponents;
+
+    // class values will appear here
+    const allValues = [...allVariableValues, ...cssLibraryValues, ...componentValues];
+
+    const normalizeString = (str: string) => str.toLowerCase().trim();
+
+    const createContainsString = (arr: string[]) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
+
+    const searchValues = (searchString: string) => {
+        // i put in a string, and its the value
+        // or I put in a value and its the id.
+
+        // dont return values if the search is less than 3 characters
+        if (searchString.length < 3) {
+            return [];
+        }
+
+        const valuesMatching = allValues.filter((el) => {
+            const {label = '', name, value, id, aliasIds = [], keywords, items, searchType, actualvalue = ''} = el;
+
+            console.log(searchString);
+            const normalizedSearchString = normalizeString(searchString);
+
+            if (searchType === 'component') {
+                const hasLabelMatch = label.toLowerCase().includes(normalizedSearchString);
+
+                const keywordsString = createContainsString(keywords);
+
+                return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(normalizedSearchString));
+            }
+
+            if (searchType === 'library') {
+                const names = items.reduce((acc, curr) => {
+                    return `${acc} ${curr.name}`;
+                }, '');
+
+                const keywordGroup = createContainsString(keywords);
+
+
+
+                return (
+                    normalizeString(name).includes(normalizedSearchString) ||
+                    normalizeString(names).includes(normalizedSearchString) ||
+                    normalizeString(keywordGroup).includes(normalizedSearchString)
+                );
+            }
+
+            if (searchType === 'variable') {
+                const aliasIdAggregate = createContainsString(aliasIds);
+
+                const keywordAggregate = createContainsString(keywords);
+
+                return (
+                    normalizeString(value || '').includes(normalizedSearchString) ||
+                    normalizeString(actualvalue || '').includes(normalizedSearchString) ||
+                    normalizeString(id || '').includes(normalizedSearchString) ||
+                    (aliasIdAggregate && normalizeString(aliasIdAggregate).includes(normalizedSearchString)) ||
+                    (keywords && (keywordAggregate as any).includes(normalizedSearchString))
+                );
+            }
+
+            return false;
+
+        });
+
+        const allMatching = valuesMatching;
+
+        return allMatching;
+    };
+
+    const closeControlMenu = () => {
+        setGlobalSearchActive(false);
+    }
+
+    useEffect(() => {
+        document.addEventListener('keydown', (event) => {
+            // command k/ control k activates
+            if (event.key === 'k' && event.metaKey || event.key === 'k' && event.ctrlKey) {
+                setGlobalSearchActive(true);
+            }
+
+            // escape closes
+            if (event.key === 'Escape') {
+                closeControlMenu();
+            }
+        })
+    }, []);
+
+    useEffect(() => {
+        const body = document.querySelector('body');
+
+        if (isGlobalSearchActive && inputRef.current) {
+
+            body.style.overflow = 'hidden';
+
+            inputRef.current.focus();
+
+        } else {
+            body.style.overflow = 'auto';
+        }
+    }, [isGlobalSearchActive]);
+
+
+    const onSelectOption = (event: React.KeyboardEvent) => {
+        if (event.key === 'Enter') {
+             // enter with min 3 characters
+              // enter with no results does nothing
+
+        }
+    }
+
+    // clear button
+
+    // results:
+    // 1. Variables - Done
+    // 2. Library classes - Done
+    // 3. Components - Doing
+    // 4. Typography classes
+    // 5. Custom properties
+
+    return isGlobalSearchActive ? (
+        <div className="cmds-docs-global-search">
+            <div className="cmds-docs-global-search__position">
+                <ReactClickOutside
+                    id="global-search" callback={() => {
+                    setGlobalSearchActive(false);
+                }}>
+                    <div className="cmds-docs-global-search__panel">
+                        <div style={{borderBottom: '1px solid #c5ced6'}}>
+                            <label className="cmds-g-visuallyhidden" htmlFor="global-search">Search the site</label>
+                            <input
+                                ref={inputRef}
+                                className="cmds-docs-global-search__input"
+                                id="global-search"
+                                onKeyDown={onSelectOption}
+                                value={searchTerm} type="text" onChange={(event) => {
+
+                                    const {currentTarget} = event;
+
+                                    const {value} = currentTarget;
+
+                                    setSearchTerm(value);
+
+                                    const valuesFound = searchValues(value);
+
+                                    setOutputValue(valuesFound as any);
+                            }} />
+                        </div>
+                        <div>
+                    {outputValue.length > 0 && (
+                        <React.Fragment>
+                            {outputValue.map(
+                                ({type, description, id, value, actualvalue, displayProperty, searchType, label}) => {
+                                    return (
+                                        <React.Fragment>
+                                            {searchType === 'variable' ? <div className="cmds-docs-global-search__result-item">
+                                                <Link
+                                                    onClick={() => {
+                                                    closeControlMenu();
+                                                }} to={`/foundation/variables?search=${id}`}>{id}</Link>
+                                            </div> : null }
+                                            {searchType === 'library' ? <div className="cmds-docs-global-search__result-item">
+                                                <Link
+                                                    onClick={() => {
+                                                    closeControlMenu();
+                                                }} to={`/foundation/css-library?search=${searchTerm}`}>{id}</Link>
+                                            </div> : null }
+                                            {searchType === 'component' ? <div className="cmds-docs-global-search__result-item">
+                                                <Link
+                                                    onClick={() => {
+                                                    closeControlMenu();
+                                                }} to={`/components/${label}`}>{label}</Link>
+                                            </div> : null }
+                                        </React.Fragment>
+
+                                    );
+                                }
+                            )}
+                        </React.Fragment>
+                    )}
+                        </div>
+                    </div>
+                </ReactClickOutside>
+
+            </div>
+        </div>
+    ) : <React.Fragment />
+}
+
+// if its a variable, the click is a copy paste
+// if its a class, the cliick is copy paste
+// if its a
+
+export {GlobalSearch};
