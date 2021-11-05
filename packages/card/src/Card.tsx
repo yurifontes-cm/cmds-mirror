@@ -23,7 +23,7 @@ interface CardProps {
     children?: React.ReactNode | React.ReactNode[];
     customActionSlot?: React.ReactNode;
     defaultMenuPosition?: 'bottom-left' | 'top-left' | 'top-right',
-    href: string;
+    href?: string;
     id: string;
     isCustomActionsAlwaysVisible?: boolean;
     isActive?: boolean;
@@ -35,12 +35,12 @@ interface CardProps {
     isSelectable?: boolean;
     isSelectableVisible?: boolean;
     isSelected?: boolean;
+    isThumbnailLinked?: boolean;
+    isTitleLinked?: boolean;
     label?: string;
-    layout?: 'default' | 'gallery' | 'full-width';
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     subtitle?: React.ReactNode | React.ReactNode[];
-    thumbnailSize?: 'small' | 'medium' | 'large';
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
     title: string;
@@ -96,7 +96,7 @@ class Card extends PureComponent<CardProps> {
         /**
          * A `href` value for the location the component links to.
          */
-        href: PropTypes.string.isRequired,
+        href: PropTypes.string,
         /**
          * A unique identifier for the component.
          */
@@ -161,6 +161,14 @@ class Card extends PureComponent<CardProps> {
          */
         isSelected: PropTypes.bool,
         /**
+         * Signals if the thumbnail is linked.
+         */
+        isThumbnailLinked: PropTypes.bool,
+        /**
+         * Signals if the title is linked.
+         */
+        isTitleLinked: PropTypes.bool,
+        /**
          * Descriptive label for the component.
          *
          * Requirements:
@@ -168,10 +176,6 @@ class Card extends PureComponent<CardProps> {
          * - `onSelect` must be defined
          */
         label: PropTypes.string,
-        /**
-         * Specifies the layout of the component.
-         */
-        layout: PropTypes.oneOf(['default', 'gallery', 'full-width']),
         /**
          * Function to pass to the component for `isFavoriteEnabled`, which should also be true.
          */
@@ -188,13 +192,6 @@ class Card extends PureComponent<CardProps> {
          */
         subtitle: PropTypes.node,
         /**
-         * Specifies the size of the thumbnail image.
-         *
-         * Requirements:
-         * - `layout="default"` or `layout="gallery"`
-         */
-        thumbnailSize: PropTypes.oneOf(['small', 'medium', 'large']),
-        /**
          * A thumbnail image or substitute message for the component, e.g. as an `img` tag with `srcset` support, a component importing an SVG, or a message in a `p`. Will override `thumbnailUrl`.
          */
         thumbnailSlot: PropTypes.node,
@@ -203,11 +200,11 @@ class Card extends PureComponent<CardProps> {
          */
         thumbnailUrl: PropTypes.string,
         /**
-         * A title for the component. Required so that a full title is supplied to the anchor tag.
+         * A title for the component. Required so that a full title is supplied to the anchor tag or the thumbnail image.
          */
         title: PropTypes.string.isRequired,
         /**
-         * Title content allows us to pass elements into the title rendering. Allows (`wbr`, `em`, `span`, `strong`).
+         * Title content allows us to pass elements into the title rendering. Will override `title`.
          */
         titleContent: PropTypes.node,
         /**
@@ -244,11 +241,11 @@ class Card extends PureComponent<CardProps> {
             isCustomActionsAlwaysVisible,
             isHighlighted,
             label,
-            layout = 'default',
+            isThumbnailLinked = true,
+            isTitleLinked = true,
             onFavorite,
             onSelect,
             subtitle,
-            thumbnailSize = 'small',
             thumbnailSlot,
             thumbnailUrl,
             title,
@@ -265,8 +262,6 @@ class Card extends PureComponent<CardProps> {
         const classList = classNames({
             'cmds-card': true,
             [`cmds-card--version-${version}`]: true,
-            [`cmds-card--layout-${layout}`]: layout,
-            [`cmds-card--thumbnail-size-${thumbnailSize}`]: thumbnailSize,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
@@ -278,40 +273,47 @@ class Card extends PureComponent<CardProps> {
             'is-selected': isSelected,
         });
 
-        const showLinkedTitle = () => (
-            <a
-                className={classNames({
-                    'cmds-card__title-link': true,
-                    'cmds-g-line-clamp': thumbnailSize !== 'large',
-                    'cmds-g-single-line-clamp': thumbnailSize === 'large',
-                })}
-                href={href}
-                title={`${title}`}
-            >
-                {titleIcon && (
-                    <div className="cmds-card__title-icon">
-                        <div className="cmds-card__title-icon-inner">{titleIcon}</div>
-                    </div>
-                )}
+        const showCardTitle = (showCardTitleLink: boolean, showCardTitleIcon: React.ReactNode) => {
+            const showTitleIcon = showCardTitleIcon && (
+                <div className="cmds-card__title-icon">
+                    <div className="cmds-card__title-icon-inner">{showCardTitleIcon}</div>
+                </div>
+            );
+
+            const showTitleContent = (
                 <span className="cmds-card__title-display">{titleContent || title}</span>
-            </a>
+            );
+
+            return showCardTitleLink ? (
+                <a
+                    className="cmds-card__title-link cmds-g-line-clamp"
+                    href={href}
+                    title={`${title}`}
+                >
+                    {showTitleIcon}
+                    {showTitleContent}
+                </a>
+            ) : (
+                <span className="cmds-g-line-clamp">
+                    {showTitleIcon}
+                    {showTitleContent}
+                </span>
+            );
+        };
+
+        const showLoadingState = (
+            <CardThumbnailIcon>
+                <Spinner />
+            </CardThumbnailIcon>
         );
 
-        const showTextTitle = () => (
-            <span
-                className={classNames({
-                    'cmds-g-line-clamp': thumbnailSize !== 'large',
-                    'cmds-g-single-line-clamp': thumbnailSize === 'large',
-                })}
-            >
-                {titleIcon && (
-                    <div className="cmds-card__title-icon">
-                        <div className="cmds-card__title-icon-inner">{titleIcon}</div>
-                    </div>
-                )}
-                <span className="cmds-card__title-display">{titleContent || title}</span>
-            </span>
+        const showThumbnail = thumbnailSlot ? (
+            <div className="cmds-card__thumbnail-slot">{thumbnailSlot}</div>
+        ) : (
+            <img alt={`Thumbnail preview for ${title}`} src={thumbnailUrl} />
         );
+
+        const Tag = isThumbnailLinked ? 'a' : 'div';
 
         return (
             <div className={classList}>
@@ -333,21 +335,9 @@ class Card extends PureComponent<CardProps> {
                             'cmds-card__thumbnail': true,
                             'is-loading': isLoading,
                         })}>
-                        <a className="cmds-card__thumbnail-link" href={href}>
-                            {isLoading ? (
-                                <CardThumbnailIcon>
-                                    <Spinner />
-                                </CardThumbnailIcon>
-                            ) : (
-                                <React.Fragment>
-                                    {thumbnailSlot ? (
-                                        <div className="cmds-card__thumbnail-slot">{thumbnailSlot}</div>
-                                    ) : (
-                                        <img alt={`Thumbnail preview for ${title}`} src={thumbnailUrl} />
-                                    )}
-                                </React.Fragment>
-                            )}
-                        </a>
+                        <Tag className="cmds-card__thumbnail-inner" href={href}>
+                            {isLoading ? showLoadingState : showThumbnail}
+                        </Tag>
                     </div>
                 )}
                 <div className="cmds-card__content">
@@ -357,7 +347,7 @@ class Card extends PureComponent<CardProps> {
                         </div>
                     )}
                     <h2 className="cmds-card__title cmds-g-break-word">
-                        {(layout === 'gallery') ? showTextTitle() : showLinkedTitle()}
+                        {showCardTitle(isTitleLinked!, titleIcon)}
                     </h2>
                     {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
                     {children && <div className="cmds-card__supporting-text">{children}</div>}
