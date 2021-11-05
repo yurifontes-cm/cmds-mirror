@@ -187,6 +187,10 @@ const GlobalSearch = () => {
 
     const findBestMatch = (output: any) => {
 
+        if (output.length === 1) {
+            return output[0];
+        }
+
         const bestMatch = output.find((value) => {
             const {label, id, name} = value;
 
@@ -194,9 +198,9 @@ const GlobalSearch = () => {
 
             return normalizeString(label) === normalizedSearchString || normalizeString(name) === normalizedSearchString || normalizeString(id) === normalizedSearchString;
 
-          });
+        });
 
-          return bestMatch;
+        return bestMatch;
     }
 
 
