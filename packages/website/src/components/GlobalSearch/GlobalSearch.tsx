@@ -322,6 +322,10 @@ const GlobalSearch = () => {
                         </div>
                         {outputValue.length > 0 ? (
                             <div className="cmds-docs-global-search__results">
+                                <div className="cmds-docs-global-search__result-category">
+                                    <h3>Closest match</h3>
+                                    <button type="button">Todo: show closest match here</button>
+                                </div>
                                 {outputComponents.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3>Components</h3>
