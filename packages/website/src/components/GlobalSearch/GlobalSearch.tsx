@@ -291,6 +291,8 @@ const GlobalSearch = () => {
     const outputPatterns = [];
     const outputCustomProps = [];
 
+    const closestMatch = [];
+
     return isGlobalSearchActive ? (
         <div className="cmds-docs-global-search">
             <div className="cmds-docs-global-search__position">
@@ -322,10 +324,12 @@ const GlobalSearch = () => {
                         </div>
                         {outputValue.length > 0 ? (
                             <div className="cmds-docs-global-search__results">
-                                <div className="cmds-docs-global-search__result-category">
+                                {closestMatch.length > 0
+                                ? <div className="cmds-docs-global-search__result-category">
                                     <h3>Closest match</h3>
                                     <button type="button">Todo: show closest match here</button>
-                                </div>
+                                    show enter key will navigate
+                                </div> : null}
                                 {outputComponents.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3>Components</h3>
