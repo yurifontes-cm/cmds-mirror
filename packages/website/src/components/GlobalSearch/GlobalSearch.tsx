@@ -256,6 +256,13 @@ const GlobalSearch = () => {
     // 5. Custom properties
     // 6. Copy writing
 
+    const outputVariables = outputValue.filter((outputItem) => outputItem.searchType === 'variable');
+    const outputComponents = outputValue.filter((outputItem) => outputItem.searchType === 'component');
+    const outputLibrary = outputValue.filter((outputItem) => outputItem.searchType === 'library');
+    const outputPatterns = [];
+    const outputCustomProps = [];
+    const outputPages = [];
+
     return isGlobalSearchActive ? (
         <div className="cmds-docs-global-search">
             <div className="cmds-docs-global-search__position">
@@ -287,52 +294,157 @@ const GlobalSearch = () => {
                         </div>
                         {outputValue.length > 0 ? (
                             <div className="cmds-docs-global-search__results">
-                                {outputValue.map(
-                                    ({type, description, id, value, actualvalue, displayProperty, searchType, label, items}) => {
-                                        return (
-                                            <React.Fragment>
-                                                {searchType === 'variable' ? <div className="cmds-docs-global-search__result-item">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => {
-                                                        window.location.assign(`/#/foundation/variables?search=${id}`);
-                                                        closeControlMenu();
-                                                    }}>
-                                                        {id}
-                                                </button>
-                                                </div> : null }
-                                                {searchType === 'library' ? <React.Fragment>
+                                {outputComponents.length > 0
+                                ? <div className="cmds-docs-global-search__result-category">
+                                    <h3>Components</h3>
+                                    {outputComponents.map(
+                                        ({type, description, id, value, actualvalue, displayProperty, searchType, label, items}) => {
+                                            return (
+                                                <React.Fragment>
+                                                    {searchType === 'variable' ? <div className="cmds-docs-global-search__result-item">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            window.location.assign(`/#/foundation/variables?search=${id}`);
+                                                            closeControlMenu();
+                                                        }}>
+                                                            {id}
+                                                    </button>
+                                                    </div> : null }
+                                                    {searchType === 'library' ? <React.Fragment>
 
-                                                    {items.map((item) => {
-                                                        return (
-                                                            <div className="cmds-docs-global-search__result-item">
-                                                                <button
-                                                                    type="button" onClick={() => {
-                                                                    window.location.assign(`/#/foundation/css-library?search=${item.name}`);
-                                                                    closeControlMenu();
-                                                                }}>
-                                                                    {item.name}
-                                                                </button>
-                                                            </div>);
-                                                    })}
+                                                        {items.map((item) => {
+                                                            return (
+                                                                <div className="cmds-docs-global-search__result-item">
+                                                                    <button
+                                                                        type="button" onClick={() => {
+                                                                        window.location.assign(`/#/foundation/css-library?search=${item.name}`);
+                                                                        closeControlMenu();
+                                                                    }}>
+                                                                        {item.name}
+                                                                    </button>
+                                                                </div>);
+                                                        })}
 
-                                                </React.Fragment> : null }
-                                                {searchType === 'component' ? <div className="cmds-docs-global-search__result-item">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => {
-                                                        window.location.assign(`/#/components/${label}`);
-                                                        closeControlMenu();
-                                                    }}>
-                                                        {label}
-                                                </button>
-                                                </div> : null }
-                                            </React.Fragment>
+                                                    </React.Fragment> : null }
+                                                    {searchType === 'component' ? <div className="cmds-docs-global-search__result-item">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            window.location.assign(`/#/components/${label}`);
+                                                            closeControlMenu();
+                                                        }}>
+                                                            {label}
+                                                    </button>
+                                                    </div> : null }
+                                                </React.Fragment>
 
-                                        );
-                                    }
-                                )}
-                            </div>
+                                            );
+                                        }
+                                    )}
+                            </div> : null }
+                            {outputLibrary.length > 0 ?
+                            <div className="cmds-docs-global-search__result-category">
+                                    <h3>Library</h3>
+                                    {outputLibrary.map(
+                                        ({type, description, id, value, actualvalue, displayProperty, searchType, label, items}) => {
+                                            return (
+                                                <React.Fragment>
+                                                    {searchType === 'variable' ? <div className="cmds-docs-global-search__result-item">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            window.location.assign(`/#/foundation/variables?search=${id}`);
+                                                            closeControlMenu();
+                                                        }}>
+                                                            {id}
+                                                    </button>
+                                                    </div> : null }
+                                                    {searchType === 'library' ? <React.Fragment>
+
+                                                        {items.map((item) => {
+                                                            return (
+                                                                <div className="cmds-docs-global-search__result-item">
+                                                                    <button
+                                                                        type="button" onClick={() => {
+                                                                        window.location.assign(`/#/foundation/css-library?search=${item.name}`);
+                                                                        closeControlMenu();
+                                                                    }}>
+                                                                        {item.name}
+                                                                    </button>
+                                                                </div>);
+                                                        })}
+
+                                                    </React.Fragment> : null }
+                                                    {searchType === 'component' ? <div className="cmds-docs-global-search__result-item">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            window.location.assign(`/#/components/${label}`);
+                                                            closeControlMenu();
+                                                        }}>
+                                                            {label}
+                                                    </button>
+                                                    </div> : null }
+                                                </React.Fragment>
+
+                                            );
+                                        }
+                                    )}
+                            </div> : null }
+                            {outputVariables.length > 0 ?
+                                <div className="cmds-docs-global-search__result-category">
+                                    <h3>Variables</h3>
+                                    {outputVariables.map(
+                                        ({type, description, id, value, actualvalue, displayProperty, searchType, label, items}) => {
+                                            return (
+                                                <React.Fragment>
+                                                    {searchType === 'variable' ? <div className="cmds-docs-global-search__result-item">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            window.location.assign(`/#/foundation/variables?search=${id}`);
+                                                            closeControlMenu();
+                                                        }}>
+                                                            {id}
+                                                    </button>
+                                                    </div> : null }
+                                                    {searchType === 'library' ? <React.Fragment>
+
+                                                        {items.map((item) => {
+                                                            return (
+                                                                <div className="cmds-docs-global-search__result-item">
+                                                                    <button
+                                                                        type="button" onClick={() => {
+                                                                        window.location.assign(`/#/foundation/css-library?search=${item.name}`);
+                                                                        closeControlMenu();
+                                                                    }}>
+                                                                        {item.name}
+                                                                    </button>
+                                                                </div>);
+                                                        })}
+
+                                                    </React.Fragment> : null }
+                                                    {searchType === 'component' ? <div className="cmds-docs-global-search__result-item">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            window.location.assign(`/#/components/${label}`);
+                                                            closeControlMenu();
+                                                        }}>
+                                                            {label}
+                                                    </button>
+                                                    </div> : null }
+                                                </React.Fragment>
+
+                                            );
+                                        }
+                                    )}
+                            </div> : null }
+
+
+
+                        </div>
                         ) : (
                             <div className="cmds-docs-global-search__empty-state">
                                 well hello there I see you have found the secret labyrinth of perennially tasty ramen 🍜
