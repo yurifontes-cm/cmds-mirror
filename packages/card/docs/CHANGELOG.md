@@ -8,7 +8,7 @@
     - `--cmds-interface-card-background-color` (color only)
     - `--cmds-interface-card-border-color` (color only)
     - `--cmds-interface-card-border-radius` (complete value with units)
-    - `--cmds-interface-card-box-shadow` (commplete value with size and color)
+    - `--cmds-interface-card-box-shadow` (complete value with size and color)
     - `--cmds-interface-card-transition` (complete value with property, duration, and delay)
     - `--cmds-interface-card-title-font-size` (font size of title only; use `titleContent` for more custom option)
     - `--cmds-interface-card-title-line-height` (line height of title only)
