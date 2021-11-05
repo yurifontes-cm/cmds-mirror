@@ -2,7 +2,7 @@ import React, {useState, useEffect, useRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {Table, Tr, Th, Td} from '../Table';
 import {pluralize} from '@cm-utils/pluralize';
-import {Link} from 'react-router-dom';
+import {Link, useHistory} from 'react-router-dom';
 import {browseComponentsData} from '../../data/browseComponentsData';
 import {cssLibData} from '../../pages/Foundation/CSSLibrary/CssData';
 
@@ -25,6 +25,8 @@ import {
 } from '@cmds/css-internal';
 
 const GlobalSearch = () => {
+
+    const history = useHistory();
 
     const inputRef = useRef(null);
 
@@ -86,7 +88,7 @@ const GlobalSearch = () => {
     // class values will appear here
     const allValues = [...allVariableValues, ...cssLibraryValues, ...componentValues];
 
-    const normalizeString = (str: string) => str.toLowerCase().trim();
+    const normalizeString = (str: string) => str && str.toLowerCase().trim();
 
     const createContainsString = (arr: string[]) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
 
@@ -102,7 +104,6 @@ const GlobalSearch = () => {
         const valuesMatching = allValues.filter((el) => {
             const {label = '', name, value, id, aliasIds = [], keywords, items, searchType, actualvalue = ''} = el;
 
-            console.log(searchString);
             const normalizedSearchString = normalizeString(searchString);
 
             if (searchType === 'component') {
@@ -184,11 +185,56 @@ const GlobalSearch = () => {
         }
     }, [isGlobalSearchActive]);
 
+    const findBestMatch = (output: any) => {
+
+        const bestMatch = output.find((value) => {
+            const {label, id, name} = value;
+
+            const normalizedSearchString = normalizeString(searchTerm);
+
+            return normalizeString(label) === normalizedSearchString || normalizeString(name) === normalizedSearchString || normalizeString(id) === normalizedSearchString;
+
+          });
+
+          return bestMatch;
+    }
+
 
     const onSelectOption = (event: React.KeyboardEvent) => {
         if (event.key === 'Enter') {
              // enter with min 3 characters
               // enter with no results does nothing
+
+
+              // find exact match, if you can't find an exact match, take the first one
+              const navigationItem = findBestMatch(outputValue);
+
+              if (!navigationItem) {
+                  return;
+              }
+
+              const {searchType, id, label, name} = navigationItem;
+
+              switch (searchType) {
+                  case 'component': {
+                    history.push(`/components/${label}`);
+                    closeControlMenu();
+                    return;
+                  }
+                  case 'library': {
+                    history.push(`/foundation/css-library?search=${name}`);
+                    closeControlMenu();
+                    break;
+                  }
+                  case 'variable': {
+                    history.push(`/foundation/variables?search=${id}`);
+                    closeControlMenu();
+                    break;
+                  }
+                  default: {
+                      return;
+                  }
+              }
 
         }
     }
