@@ -263,7 +263,7 @@ const GlobalSearch = () => {
                     setGlobalSearchActive(false);
                 }}>
                     <div className="cmds-docs-global-search__panel">
-                        <div style={{borderBottom: '1px solid #c5ced6'}}>
+                        <div className="cmds-docs-global-search__input-wrapper">
                             <label className="cmds-g-visuallyhidden" htmlFor="global-search">Search the site</label>
                             <input
                                 ref={inputRef}
@@ -283,7 +283,7 @@ const GlobalSearch = () => {
                                     setOutputValue(valuesFound as any);
                             }} />
                         </div>
-                        <div>
+                        <div className="cmds-docs-global-search__results">
                     {outputValue.length > 0 && (
                         <React.Fragment>
                             {outputValue.map(
