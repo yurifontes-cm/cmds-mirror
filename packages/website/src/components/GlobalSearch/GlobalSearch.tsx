@@ -252,6 +252,7 @@ const GlobalSearch = () => {
     // 2. Library classes - Done
     // 3. Components - Done
     // 4. Typography classes
+    // 5. Patterns
     // 5. Custom properties
     // 6. Copy writing
 
