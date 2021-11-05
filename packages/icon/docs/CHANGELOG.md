@@ -1,3 +1,6 @@
+#### 12.2.0 (5 Nov 2021)
+- Add: `CMLogoIcon`
+
 #### 12.1.0 (4 Nov 2021)
 - Add: `ArrowRightCircleIcon`
 - Add: `ClockIcon`
