@@ -160,7 +160,9 @@ const GlobalSearch = () => {
     useEffect(() => {
         document.addEventListener('keydown', (event) => {
             // command k/ control k activates
-            if (event.key === 'k' && event.metaKey || event.key === 'k' && event.ctrlKey) {
+            const isCommandKey = event.key === 'k' || event.key === '/';
+
+            if (isCommandKey && event.metaKey || isCommandKey && event.ctrlKey) {
                 setGlobalSearchActive(true);
             }
 
