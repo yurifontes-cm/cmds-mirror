@@ -1,3 +1,6 @@
+#### 12.2.1 (5 Nov 2021)
+- Fix: `isInlineBlock` is now correctly passed to the base icon props so all Icons now have access to it.
+
 #### 12.2.0 (5 Nov 2021)
 - Add: `CMLogoIcon`
 

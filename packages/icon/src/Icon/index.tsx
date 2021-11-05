@@ -8,10 +8,10 @@ export type IconSize = '8' | '16' | '20' | '24' | '28' | '32' | '64' | 'tiny' | 
 export interface BaseIconProps {
     color?: string;
     label?: string;
+    isInlineBlock?: boolean;
 }
 
 interface IconProps extends BaseIconProps {
-    isInlineBlock?: boolean;
     viewBox: string;
     size: IconSize;
     children: React.ReactNode;
