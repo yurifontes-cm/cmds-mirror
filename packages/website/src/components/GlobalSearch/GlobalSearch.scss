@@ -51,6 +51,12 @@
     cursor: pointer;
 }
 
+.cmds-docs-global-search__input:focus {
+    border-radius: 8px 8px 0 0;
+    box-shadow: inset 0 0 0 1px #509cf6;
+    outline: 0;
+}
+
 .cmds-docs-global-search__results {
     overflow-y: scroll;
     position: relative;
