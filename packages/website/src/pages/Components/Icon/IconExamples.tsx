@@ -47,6 +47,7 @@ import IconSet, {
     SendIcon,
     VisibleIcon,
     WarningIcon,
+    CMLogoIcon,
 } from '@cmds/icon';
 
 import {Button} from '@cmds/button';
@@ -198,6 +199,10 @@ const controls = [
             {
                 name: 'CloseCircleIcon',
                 id: 'CloseCircleIcon',
+            },
+            {
+                name: 'CMLogoIcon',
+                id: 'CMLogoIcon',
             },
             {
                 name: 'InfoIcon',
@@ -424,6 +429,7 @@ const IconExamples = () => {
         SendIcon,
         VisibleIcon,
         WarningIcon,
+        CMLogoIcon,
     };
 
     const Tag = IconByType[exampleState.icon];

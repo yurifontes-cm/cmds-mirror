@@ -51,6 +51,7 @@ import {
     SendIcon,
     VisibleIcon,
     WarningIcon,
+    CMLogoIcon,
 } from '../src';
 
 const controls = [
@@ -59,6 +60,10 @@ const controls = [
         id: 'icon',
         type: 'select',
         values: [
+            {
+                name: 'CMLogoIcon',
+                id: 'CMLogoIcon',
+            },
             {
                name: 'ArrowRightCircleIcon',
                id: 'ArrowRightCircleIcon',
@@ -365,6 +370,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         SendIcon,
         VisibleIcon,
         WarningIcon,
+        CMLogoIcon,
     };
 
     const Tag = IconByType[exampleState.icon];

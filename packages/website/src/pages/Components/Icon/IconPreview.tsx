@@ -46,6 +46,7 @@ import {
     SendIcon,
     VisibleIcon,
     WarningIcon,
+    CMLogoIcon,
 } from '@cmds/icon';
 import './IconPreview.css';
 
@@ -80,8 +81,13 @@ const IconPreview = () => {
             {/* Row 2 */}
 
             <div className="cmds-docs-icon-preview__icon">
-                <ClockIcon size={SIZE} isInlineBlock={true} />
-                <p>ClockIcon</p>
+                <CautionIcon size={SIZE} isInlineBlock={true} />
+                <p>Caution</p>
+            </div>
+
+            <div className="cmds-docs-icon-preview__icon">
+                <CheckIcon size={SIZE} isInlineBlock={true} />
+                <p>Check</p>
             </div>
 
             <div className="cmds-docs-icon-preview__icon">
@@ -92,13 +98,10 @@ const IconPreview = () => {
                 <CloseDropdownIcon size={SIZE} isInlineBlock={true} />
                 <p>CloseDropdown</p>
             </div>
+
             <div className="cmds-docs-icon-preview__icon">
-                <CautionIcon size={SIZE} isInlineBlock={true} />
-                <p>Caution</p>
-            </div>
-            <div className="cmds-docs-icon-preview__icon">
-                <CheckIcon size={SIZE} isInlineBlock={true} />
-                <p>Check</p>
+                <CMLogoIcon size={SIZE} isInlineBlock={true} />
+                <p>CMLogo</p>
             </div>
 
             {/* Row 3 */}
