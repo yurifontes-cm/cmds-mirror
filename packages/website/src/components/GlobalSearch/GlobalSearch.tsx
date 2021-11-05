@@ -250,9 +250,10 @@ const GlobalSearch = () => {
     // results:
     // 1. Variables - Done
     // 2. Library classes - Done
-    // 3. Components - Doing
+    // 3. Components - Done
     // 4. Typography classes
     // 5. Custom properties
+    // 6. Copy writing
 
     return isGlobalSearchActive ? (
         <div className="cmds-docs-global-search">
