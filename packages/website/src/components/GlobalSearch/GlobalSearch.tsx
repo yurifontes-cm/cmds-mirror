@@ -93,6 +93,11 @@ const GlobalSearch = () => {
 
     const createContainsString = (arr: string[]) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
 
+    const clearValues = () => {
+        setSearchTerm('');
+        setOutputValue([]);
+    }
+
     const searchValues = (searchString: string) => {
         // i put in a string, and its the value
         // or I put in a value and its the id.
@@ -188,8 +193,14 @@ const GlobalSearch = () => {
         })
     }, []);
 
+   
+
     useEffect(() => {
         const body = document.querySelector('body');
+
+        clearValues();
+
+
 
         if (isGlobalSearchActive && inputRef.current) {
 
@@ -209,15 +220,41 @@ const GlobalSearch = () => {
         }
 
         const bestMatch = output.find((value) => {
-            const {label, id, name} = value;
+            const {label, id, name, link, searchType} = value;
 
             const normalizedSearchString = normalizeString(searchTerm);
 
+            // exact match on label/name/id with trim and lowercase
             return normalizeString(label) === normalizedSearchString || normalizeString(name) === normalizedSearchString || normalizeString(id) === normalizedSearchString;
 
+            // todo partial match?
+
+            // todo keyword match?
+
+            // todo category match?
         });
 
         return bestMatch;
+    }
+
+    const getNavigateString = (searchType, identifier) => {
+        switch (searchType) {
+            case 'component': {
+              return `/#/components/${identifier}`;
+            }
+            case 'library': {
+              return `/#/foundation/css-library?search=${identifier}`;
+            }
+            case 'variable': {
+              return `/#/foundation/variables?search=${identifier}`;
+            }
+            case 'pages': {
+              return `/#${identifier}`;
+            }
+            default: {
+                return undefined;
+            }
+        }
     }
 
 
@@ -291,7 +328,10 @@ const GlobalSearch = () => {
     const outputPatterns = [];
     const outputCustomProps = [];
 
-    const closestMatch = [];
+    const closestMatch = findBestMatch(outputValue);
+
+    console.log({closestMatch});
+
 
     return isGlobalSearchActive ? (
         <div className="cmds-docs-global-search">
@@ -324,11 +364,25 @@ const GlobalSearch = () => {
                         </div>
                         {outputValue.length > 0 ? (
                             <div className="cmds-docs-global-search__results">
-                                {closestMatch.length > 0
+                                {closestMatch !== undefined
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3>Closest match</h3>
-                                    <button type="button">Todo: show closest match here</button>
-                                    show enter key will navigate
+                                    <div className="cmds-docs-global-search__result-item">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+
+                                                    // fix soon
+                                                    // also library is a bit more complex
+                                                    window.location.assign(`/#/`);
+                                                    closeControlMenu();
+                                                }}>
+                                                    {closestMatch.searchType === 'component' ? closestMatch.label: undefined}
+                                                    {closestMatch.searchType === 'library' ? closestMatch.name: undefined}
+                                                    {closestMatch.searchType === 'variable' ? closestMatch.id || closestMatch.aliasId: undefined}
+                                                    {closestMatch.searchType === 'pages' ? closestMatch.id: undefined}
+                                            </button>
+                                            </div>
                                 </div> : null}
                                 {outputComponents.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
