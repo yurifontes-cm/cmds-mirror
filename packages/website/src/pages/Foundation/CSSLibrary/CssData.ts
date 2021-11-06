@@ -1,6 +1,7 @@
 export const cssLibData = [
     {
         id: 'layout-grouping',
+        category: 'CSS Library',
         name: 'Layout grouping',
         keywords: ['separate', 'gap', 'spacing'],
         items: [
@@ -20,6 +21,7 @@ export const cssLibData = [
     },
     {
         id: 'layout-center-alignment',
+        category: 'CSS Library',
         name: 'Layout center alignment',
         keywords: ['centre', 'middle', 'vertical', 'horizontal'],
         items: [
@@ -35,6 +37,7 @@ export const cssLibData = [
     },
     {
         id: 'layout-pinned',
+        category: 'CSS Library',
         name: 'Pinned layout',
         keywords: ['spread', 'opposite', 'edges'],
         items: [
@@ -47,6 +50,7 @@ export const cssLibData = [
     },
     {
         id: 'text-content-utilities',
+        category: 'CSS Library',
         name: 'Text content utilities',
         keywords: ['truncate', 'ellipsis', 'cut off'],
         items: [
@@ -71,6 +75,7 @@ export const cssLibData = [
     },
     {
         id: 'typography',
+        category: 'CSS Library',
         name: 'Typography',
         keywords: ['typography', 'fonts', 'type'],
         items: [
@@ -126,6 +131,7 @@ export const cssLibData = [
     },
     {
         id: 'visibility',
+        category: 'CSS Library',
         name: 'Visibility',
         keywords: ['accessible', 'hide', 'screenreader', 'checkbox', 'radio'],
         items: [
@@ -145,6 +151,7 @@ export const cssLibData = [
     },
     {
         id: 'positioning',
+        category: 'CSS Library',
         name: 'Positioning',
         keywords: ['absolute', 'anchor'],
         items: [
@@ -184,6 +191,7 @@ export const cssLibData = [
     },
     {
         id: 'contained-widths',
+        category: 'CSS Library',
         name: 'Contained widths',
         keywords: ['restricted', 'inside', 'tube', 'maximum'],
         items: [

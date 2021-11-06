@@ -61,7 +61,12 @@ const GlobalSearch = () => {
 
         .flat()
         .map((singleItem) => {
-            return {...singleItem, searchType: 'variable'}
+            return {
+                ...singleItem,
+                displayText: singleItem.id,
+                identifier: singleItem.id,
+                searchType: 'variable',
+            }
         })
         .filter((variable) => {
             return !variable.hidden;
@@ -71,6 +76,13 @@ const GlobalSearch = () => {
         return {
             ...libDataItem,
             searchType: 'library',
+            items: libDataItem.items.map((item) => {
+                return {
+                    ...item,
+                    displayText: item.name,
+                    identifier: item.name,
+                }
+            }),
         }
     });
 
@@ -80,6 +92,8 @@ const GlobalSearch = () => {
     }).map((componentItem) => {
         return {
             ...componentItem,
+            displayText: componentItem.label,
+            identifier: componentItem.label,
             searchType: 'component',
         }
     });
@@ -193,8 +207,6 @@ const GlobalSearch = () => {
         })
     }, []);
 
-   
-
     useEffect(() => {
         const body = document.querySelector('body');
 
@@ -219,20 +231,46 @@ const GlobalSearch = () => {
             return output[0];
         }
 
+        // how do we find the items from library?
+
+
         const bestMatch = output.find((value) => {
             const {label, id, name, link, searchType} = value;
 
+            if (searchType === 'library') {
+                return false;
+            }
+
             const normalizedSearchString = normalizeString(searchTerm);
 
-            // exact match on label/name/id with trim and lowercase
             return normalizeString(label) === normalizedSearchString || normalizeString(name) === normalizedSearchString || normalizeString(id) === normalizedSearchString;
 
-            // todo partial match?
-
-            // todo keyword match?
-
-            // todo category match?
         });
+
+        // if no best match has been found, extract items, and see if we return a match
+        if (!bestMatch) {
+
+    
+           const bestDeepMatch = output.map((outputItem) => {
+                if (!outputItem.items) {
+                    return outputItem;
+                }
+                return outputItem.items;
+            }).filter((value) => {
+                return value.searchType === 'library';
+            }).flat().find((value) => {
+                console.log({value});
+                const {name} = value;
+
+                const normalizedSearchString = normalizeString(searchTerm);
+
+                return normalizeString(name) === normalizedSearchString;
+            });
+
+            console.log({bestDeepMatch});
+
+            return bestDeepMatch;
+        }
 
         return bestMatch;
     }
@@ -367,22 +405,13 @@ const GlobalSearch = () => {
                                 {closestMatch !== undefined
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3>Closest match</h3>
-                                    <div className="cmds-docs-global-search__result-item">
-                                            <button
-                                                type="button"
-                                                onClick={() => {
-
-                                                    // fix soon
-                                                    // also library is a bit more complex
-                                                    window.location.assign(`/#/`);
-                                                    closeControlMenu();
-                                                }}>
-                                                    {closestMatch.searchType === 'component' ? closestMatch.label: undefined}
-                                                    {closestMatch.searchType === 'library' ? closestMatch.name: undefined}
-                                                    {closestMatch.searchType === 'variable' ? closestMatch.id || closestMatch.aliasId: undefined}
-                                                    {closestMatch.searchType === 'pages' ? closestMatch.id: undefined}
-                                            </button>
-                                            </div>
+                                    <div className="cmds-docs-global-search__result-item"> <button
+                                        type="button"
+                                        onClick={() => {
+                                            window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
+                                            closeControlMenu();
+                                        }}>{closestMatch.displayText}</button>
+                                     </div>
                                 </div> : null}
                                 {outputComponents.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
