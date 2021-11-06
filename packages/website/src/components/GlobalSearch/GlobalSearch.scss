@@ -70,11 +70,13 @@
     overflow-y: scroll;
     position: relative;
     top: 0;
+    padding-top: 8px;
 }
 
 .cmds-docs-global-search__result-item {
     font-size: var(--cmds-docs-font-size-14);
     padding: 4px 16px;
+    // border-bottom: 1px solid var(--cmds-docs-color-border-other);
 }
 
 .cmds-docs-global-search__result-item a {
@@ -89,4 +91,28 @@
 .cmds-docs-global-search__result-item:hover a {
     color: #434d5d;
     font-weight: 500;
+}
+
+.cmds-docs-global-search__result__button {
+    text-align: left;
+    width: 100%;
+}
+
+.cmds-docs-global-search__result-category-heading {
+    padding-left: 16px;
+    font-weight: 500;
+    padding-bottom: 4px;
+    padding-top: 4px;
+    font-size: 14px;
+}
+
+.cmds-docs-global-search__result-category + .cmds-docs-global-search__result-category {
+    // border-top: 1px solid #ebecff;
+    padding-top: 8px;
+}
+
+// var(--cmds-docs-color-background-panel)
+.cmds-docs-global-search__result-item:nth-child(odd) {
+    // background-color: var(--cmds-docs-color-background-panel);
+
 }

@@ -126,7 +126,7 @@ const GlobalSearch = () => {
 
                 const keywordsString = createContainsString(keywords);
 
-                return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(normalizedSearchString));
+                return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(normalizedSearchString)) || normalizeString(searchType).includes(normalizedSearchString);
             }
 
             if (searchType === 'library') {
@@ -141,7 +141,7 @@ const GlobalSearch = () => {
                 return (
                     normalizeString(name).includes(normalizedSearchString) ||
                     normalizeString(names).includes(normalizedSearchString) ||
-                    normalizeString(keywordGroup).includes(normalizedSearchString)
+                    normalizeString(keywordGroup).includes(normalizedSearchString) || normalizeString(searchType).includes(normalizedSearchString)
                 );
             }
 
@@ -155,7 +155,7 @@ const GlobalSearch = () => {
                 return (
                     normalizeString(id).includes(normalizedSearchString) ||
                     normalizeString(name).includes(normalizedSearchString) ||
-                    normalizeString(keywordGroup).includes(normalizedSearchString)
+                    normalizeString(keywordGroup).includes(normalizedSearchString) || normalizeString(searchType).includes(normalizedSearchString)
                 );
             }
 
@@ -169,7 +169,7 @@ const GlobalSearch = () => {
                     normalizeString(actualvalue || '').includes(normalizedSearchString) ||
                     normalizeString(id || '').includes(normalizedSearchString) ||
                     (aliasIdAggregate && normalizeString(aliasIdAggregate).includes(normalizedSearchString)) ||
-                    (keywords && (keywordAggregate as any).includes(normalizedSearchString))
+                    (keywords && (keywordAggregate as any).includes(normalizedSearchString)) || normalizeString(searchType).includes(normalizedSearchString)
                 );
             }
 
@@ -379,7 +379,7 @@ const GlobalSearch = () => {
                             <div className="cmds-docs-global-search__results">
                                 {closestMatch !== undefined
                                 ? <div className="cmds-docs-global-search__result-category">
-                                    <h3>Closest match</h3>
+                                    <h3 className="cmds-docs-global-search__result-category-heading">Closest match</h3>
                                     <div className="cmds-docs-global-search__result-item"> <button
                                         type="button"
                                         onClick={() => {
@@ -390,7 +390,7 @@ const GlobalSearch = () => {
                                 </div> : null}
                                 {outputComponents.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
-                                    <h3>Components</h3>
+                                    <h3 className="cmds-docs-global-search__result-category-heading">Components</h3>
                                     {outputComponents.map(
                                         ({label}) => {
                                             return (
@@ -398,6 +398,7 @@ const GlobalSearch = () => {
 
                                                     <div className="cmds-docs-global-search__result-item">
                                                     <button
+                                                        className="cmds-docs-global-search__result__button"
                                                         type="button"
                                                         onClick={() => {
                                                             window.location.assign(`/#/components/${label}`);
@@ -414,7 +415,7 @@ const GlobalSearch = () => {
                             </div> : null }
                             {outputLibrary.length > 0
                             ? <div className="cmds-docs-global-search__result-category">
-                                    <h3>Library</h3>
+                                    <h3 className="cmds-docs-global-search__result-category-heading">Library</h3>
                                     {outputLibrary.map(
                                         ({items}) => {
                                             return (
@@ -424,6 +425,7 @@ const GlobalSearch = () => {
                                                             return (
                                                                 <div className="cmds-docs-global-search__result-item">
                                                                     <button
+                                                                        className="cmds-docs-global-search__result__button"
                                                                         type="button" onClick={() => {
                                                                         window.location.assign(`/#/foundation/css-library?search=${item.name}`);
                                                                         closeControlMenu();
@@ -442,13 +444,14 @@ const GlobalSearch = () => {
 
                             {outputPages.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
-                                    <h3>Pages</h3>
+                                    <h3 className="cmds-docs-global-search__result-category-heading">Pages</h3>
                                     {outputPages.map(
                                         ({id, link}) => {
                                             return (
                                                 <React.Fragment>
                                                    <div className="cmds-docs-global-search__result-item">
                                                     <button
+                                                        className="cmds-docs-global-search__result__button"
                                                         type="button"
                                                         onClick={() => {
                                                             window.location.assign(`/#${link}`);
@@ -466,7 +469,7 @@ const GlobalSearch = () => {
 
                             {outputVariables.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
-                                    <h3>Variables</h3>
+                                    <h3 className="cmds-docs-global-search__result-category-heading">Variables</h3>
                                     {outputVariables.map(
                                         ({type, id}) => {
 
@@ -474,7 +477,7 @@ const GlobalSearch = () => {
                                                 <React.Fragment>
                                                     <div className="cmds-docs-global-search__result-item">
                                                     <button
-                                                        style={{width: '100%'}}
+                                                        className="cmds-docs-global-search__result__button"
                                                         type="button"
                                                         onClick={() => {
                                                             window.location.assign(`/#/foundation/variables?search=${id}`);
