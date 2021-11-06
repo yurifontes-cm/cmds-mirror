@@ -346,6 +346,12 @@ const GlobalSearch = () => {
                 focusPreviousElementInList(resultsPanel);
                 break;
             }
+            case 'Tab': {
+                event.preventDefault();
+
+                inputRef.current.focus();
+
+            }
             default: {
                 break;
             }
