@@ -93,9 +93,13 @@
     font-weight: 500;
 }
 
-.cmds-docs-global-search__result__button {
+.cmds-docs-global-search__result-button {
     text-align: left;
     width: 100%;
+}
+
+.cmds-docs-global-search__result-button:focus-within {
+    background: #f0f;
 }
 
 .cmds-docs-global-search__result-category-heading {

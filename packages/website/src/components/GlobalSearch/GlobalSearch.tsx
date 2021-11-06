@@ -25,11 +25,29 @@ import {
     globalTokens,
 } from '@cmds/css-internal';
 
+export const getFocusableElements = (domNode: HTMLElement) => {
+    return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled])'));
+};
+
+/**
+ * Keyboard behaviour for entering a menu
+ * @param domNode
+ */
+export const focusFirstElement = (domNode: HTMLElement) => {
+    const focusableElements = getFocusableElements(domNode);
+
+    const [firstFocusableEl] = focusableElements;
+
+    (firstFocusableEl as HTMLElement).focus();
+};
+
 const GlobalSearch = () => {
 
     const history = useHistory();
 
     const inputRef = useRef(null);
+
+    const resultPanelRef = useRef(null);
 
     const [isGlobalSearchActive, setGlobalSearchActive] = useState(false);
 
@@ -266,7 +284,21 @@ const GlobalSearch = () => {
     }
 
 
-    const onSelectOption = (event: React.KeyboardEvent) => {
+    const onSearchKeydown = (event: React.KeyboardEvent) => {
+
+        if (event.key === 'ArrowDown') {
+
+            const resultsPanel = resultPanelRef.current;
+
+            focusFirstElement(resultsPanel);
+            // focus the results
+
+            // resultPanelRef.current
+
+            // make no button tabble
+            // down arrow navigates into the panel
+
+        }
         if (event.key === 'Enter') {
              // enter with min 3 characters
               // enter with no results does nothing
@@ -353,15 +385,16 @@ const GlobalSearch = () => {
                     id="global-search" callback={() => {
                     setGlobalSearchActive(false);
                 }}>
-                    <div className="cmds-docs-global-search__panel">
+                    <div className="cmds-docs-global-search__panel" ref={resultPanelRef}>
                         <div className="cmds-docs-global-search__input-wrapper">
                             <label className="cmds-g-visuallyhidden" htmlFor="global-search">Search the site</label>
                             <input
+                                autoComplete="off"
                                 placeholder="Search the Campaign Monitor Design System"
                                 ref={inputRef}
                                 className="cmds-docs-global-search__input"
                                 id="global-search"
-                                onKeyDown={onSelectOption}
+                                onKeyDown={onSearchKeydown}
                                 value={searchTerm} type="text" onChange={(event) => {
 
                                     const {currentTarget} = event;
@@ -397,8 +430,9 @@ const GlobalSearch = () => {
                                             return (
                                                     <li key={`${label}-${index}`} className="cmds-docs-global-search__result-item">
                                                         <button
-                                                            className="cmds-docs-global-search__result__button"
+                                                            className="cmds-docs-global-search__result-button"
                                                             type="button"
+                                                            tabIndex={-1}
                                                             onClick={() => {
                                                                 window.location.assign(`/#/components/${label}`);
                                                                 closeControlMenu();
@@ -425,7 +459,8 @@ const GlobalSearch = () => {
                                                             return (
                                                                 <li key={`${item.id}-${index}`} className="cmds-docs-global-search__result-item">
                                                                     <button
-                                                                        className="cmds-docs-global-search__result__button"
+                                                                        tabIndex={-1}
+                                                                        className="cmds-docs-global-search__result-button"
                                                                         type="button" onClick={() => {
                                                                         window.location.assign(`/#/foundation/css-library?search=${item.name}`);
                                                                         closeControlMenu();
@@ -452,7 +487,8 @@ const GlobalSearch = () => {
                                             return (
                                                 <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
                                                     <button
-                                                        className="cmds-docs-global-search__result__button"
+                                                        tabIndex={-1}
+                                                        className="cmds-docs-global-search__result-button"
                                                         type="button"
                                                         onClick={() => {
                                                             window.location.assign(`/#${link}`);
@@ -478,7 +514,8 @@ const GlobalSearch = () => {
                                             return (
                                                 <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
                                                     <button
-                                                        className="cmds-docs-global-search__result__button"
+                                                        tabIndex={-1}
+                                                        className="cmds-docs-global-search__result-button"
                                                         type="button"
                                                         onClick={() => {
                                                             window.location.assign(`/#/foundation/variables?search=${id}`);
