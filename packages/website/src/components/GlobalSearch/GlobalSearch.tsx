@@ -75,14 +75,9 @@ const GlobalSearch = () => {
     const cssLibraryValues = cssLibData.map((libDataItem) => {
         return {
             ...libDataItem,
+            displayText: libDataItem.name,
+            identifier: libDataItem.name,
             searchType: 'library',
-            items: libDataItem.items.map((item) => {
-                return {
-                    ...item,
-                    displayText: item.name,
-                    identifier: item.name,
-                }
-            }),
         }
     });
 
@@ -246,31 +241,6 @@ const GlobalSearch = () => {
             return normalizeString(label) === normalizedSearchString || normalizeString(name) === normalizedSearchString || normalizeString(id) === normalizedSearchString;
 
         });
-
-        // if no best match has been found, extract items, and see if we return a match
-        if (!bestMatch) {
-
-    
-           const bestDeepMatch = output.map((outputItem) => {
-                if (!outputItem.items) {
-                    return outputItem;
-                }
-                return outputItem.items;
-            }).filter((value) => {
-                return value.searchType === 'library';
-            }).flat().find((value) => {
-                console.log({value});
-                const {name} = value;
-
-                const normalizedSearchString = normalizeString(searchTerm);
-
-                return normalizeString(name) === normalizedSearchString;
-            });
-
-            console.log({bestDeepMatch});
-
-            return bestDeepMatch;
-        }
 
         return bestMatch;
     }
