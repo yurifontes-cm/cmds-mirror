@@ -361,15 +361,18 @@ const GlobalSearch = () => {
 
     const onSearchKeydown = (event: React.KeyboardEvent) => {
 
-        if (event.key === 'ArrowDown') {
-
+        if (event.key === 'Tab' || event.key === 'ArrowDown') {
             event.preventDefault();
 
-            const resultsPanel = resultPanelRef.current;
+            if (outputValue.length > 0) {
 
-            focusFirstElement(resultsPanel);
 
+                const resultsPanel = resultPanelRef.current;
+
+                focusFirstElement(resultsPanel);
+            }
         }
+
         if (event.key === 'Enter') {
              // enter with min 3 characters
               // enter with no results does nothing
