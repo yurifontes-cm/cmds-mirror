@@ -41,6 +41,50 @@ export const focusFirstElement = (domNode: HTMLElement) => {
     (firstFocusableEl as HTMLElement).focus();
 };
 
+export const focusNextElementInList = (domNode: HTMLElement) => {
+    const focusableElements = getFocusableElements(domNode);
+
+    const {activeElement} = document;
+
+    const [firstFocusableEl] = focusableElements;
+
+    const currentIndex = focusableElements.findIndex((el) => el === activeElement);
+
+    if (currentIndex === focusableElements.length - 1) {
+        (firstFocusableEl as HTMLElement).focus();
+        return;
+    }
+
+    const nextFocusableElement = focusableElements[currentIndex + 1];
+
+    (nextFocusableElement as HTMLElement).focus();
+};
+
+export const focusPreviousElementInList = (domNode: HTMLElement) => {
+    const focusableElements = getFocusableElements(domNode);
+
+    const {activeElement} = document;
+
+    const currentIndex = focusableElements.findIndex((el) => el === activeElement);
+
+    if (currentIndex === -1) {
+        return;
+    }
+
+    if (currentIndex === 0) {
+        const [nextFocusableElement] = focusableElements.slice(-1);
+
+        (nextFocusableElement as HTMLElement).focus();
+        return;
+    }
+
+    const nextFocusableElement = focusableElements[currentIndex - 1];
+
+    (nextFocusableElement as HTMLElement).focus();
+};
+
+
+
 const GlobalSearch = () => {
 
     const history = useHistory();
@@ -283,20 +327,41 @@ const GlobalSearch = () => {
         }
     }
 
+    const onButtonKeyDown = (event: React.KeyboardEvent) => {
+        switch (event.key) {
+            case 'ArrowDown': {
+
+                event.preventDefault();
+
+                const resultsPanel = resultPanelRef.current;
+
+                focusNextElementInList(resultsPanel);
+                break;
+            }
+            case 'ArrowUp': {
+                event.preventDefault();
+
+                const resultsPanel = resultPanelRef.current;
+
+                focusPreviousElementInList(resultsPanel);
+                break;
+            }
+            default: {
+                break;
+            }
+        }
+    }
+
 
     const onSearchKeydown = (event: React.KeyboardEvent) => {
 
         if (event.key === 'ArrowDown') {
 
+            event.preventDefault();
+
             const resultsPanel = resultPanelRef.current;
 
             focusFirstElement(resultsPanel);
-            // focus the results
-
-            // resultPanelRef.current
-
-            // make no button tabble
-            // down arrow navigates into the panel
 
         }
         if (event.key === 'Enter') {
@@ -385,7 +450,7 @@ const GlobalSearch = () => {
                     id="global-search" callback={() => {
                     setGlobalSearchActive(false);
                 }}>
-                    <div className="cmds-docs-global-search__panel" ref={resultPanelRef}>
+                    <div className="cmds-docs-global-search__panel">
                         <div className="cmds-docs-global-search__input-wrapper">
                             <label className="cmds-g-visuallyhidden" htmlFor="global-search">Search the site</label>
                             <input
@@ -409,12 +474,13 @@ const GlobalSearch = () => {
                             }} />
                         </div>
                         {outputValue.length > 0 ? (
-                            <div className="cmds-docs-global-search__results">
+                            <div className="cmds-docs-global-search__results" ref={resultPanelRef}>
                                 {closestMatch !== undefined
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3 className="cmds-docs-global-search__result-category-heading">Closest match</h3>
                                     <div className="cmds-docs-global-search__result-item"><button
                                         type="button"
+                                        onKeyDown={onButtonKeyDown}
                                         onClick={() => {
                                             window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
                                             closeControlMenu();
@@ -431,6 +497,7 @@ const GlobalSearch = () => {
                                                     <li key={`${label}-${index}`} className="cmds-docs-global-search__result-item">
                                                         <button
                                                             className="cmds-docs-global-search__result-button"
+                                                            onKeyDown={onButtonKeyDown}
                                                             type="button"
                                                             tabIndex={-1}
                                                             onClick={() => {
@@ -459,6 +526,7 @@ const GlobalSearch = () => {
                                                             return (
                                                                 <li key={`${item.id}-${index}`} className="cmds-docs-global-search__result-item">
                                                                     <button
+                                                                        onKeyDown={onButtonKeyDown}
                                                                         tabIndex={-1}
                                                                         className="cmds-docs-global-search__result-button"
                                                                         type="button" onClick={() => {
@@ -487,6 +555,7 @@ const GlobalSearch = () => {
                                             return (
                                                 <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
                                                     <button
+                                                        onKeyDown={onButtonKeyDown}
                                                         tabIndex={-1}
                                                         className="cmds-docs-global-search__result-button"
                                                         type="button"
@@ -514,6 +583,7 @@ const GlobalSearch = () => {
                                             return (
                                                 <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
                                                     <button
+                                                        onKeyDown={onButtonKeyDown}
                                                         tabIndex={-1}
                                                         className="cmds-docs-global-search__result-button"
                                                         type="button"
