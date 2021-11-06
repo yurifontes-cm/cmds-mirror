@@ -380,7 +380,7 @@ const GlobalSearch = () => {
                                 {closestMatch !== undefined
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3 className="cmds-docs-global-search__result-category-heading">Closest match</h3>
-                                    <div className="cmds-docs-global-search__result-item"> <button
+                                    <div className="cmds-docs-global-search__result-item"><button
                                         type="button"
                                         onClick={() => {
                                             window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
@@ -391,39 +391,39 @@ const GlobalSearch = () => {
                                 {outputComponents.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3 className="cmds-docs-global-search__result-category-heading">Components</h3>
+                                    <ul>
                                     {outputComponents.map(
-                                        ({label}) => {
+                                        ({label}, index) => {
                                             return (
-                                                <React.Fragment>
-
-                                                    <div className="cmds-docs-global-search__result-item">
-                                                    <button
-                                                        className="cmds-docs-global-search__result__button"
-                                                        type="button"
-                                                        onClick={() => {
-                                                            window.location.assign(`/#/components/${label}`);
-                                                            closeControlMenu();
-                                                        }}>
-                                                            {label}
-                                                    </button>
-                                                    </div>
-                                                </React.Fragment>
+                                                    <li key={`${label}-${index}`} className="cmds-docs-global-search__result-item">
+                                                        <button
+                                                            className="cmds-docs-global-search__result__button"
+                                                            type="button"
+                                                            onClick={() => {
+                                                                window.location.assign(`/#/components/${label}`);
+                                                                closeControlMenu();
+                                                            }}>
+                                                                {label}
+                                                        </button>
+                                                    </li>
 
                                             );
                                         }
                                     )}
+                                    </ul>
                             </div> : null }
                             {outputLibrary.length > 0
                             ? <div className="cmds-docs-global-search__result-category">
                                     <h3 className="cmds-docs-global-search__result-category-heading">Library</h3>
+                                    <ul>
                                     {outputLibrary.map(
                                         ({items}) => {
                                             return (
                                                 <React.Fragment>
 
-                                                        {items.map((item) => {
+                                                        {items.map((item, index) => {
                                                             return (
-                                                                <div className="cmds-docs-global-search__result-item">
+                                                                <li key={`${item.id}-${index}`} className="cmds-docs-global-search__result-item">
                                                                     <button
                                                                         className="cmds-docs-global-search__result__button"
                                                                         type="button" onClick={() => {
@@ -432,7 +432,7 @@ const GlobalSearch = () => {
                                                                     }}>
                                                                         {item.name}
                                                                     </button>
-                                                                </div>);
+                                                                </li>);
                                                         })}
 
                                                 </React.Fragment>
@@ -440,16 +440,17 @@ const GlobalSearch = () => {
                                             );
                                         }
                                     )}
+                                </ul>
                             </div> : null }
 
                             {outputPages.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3 className="cmds-docs-global-search__result-category-heading">Pages</h3>
+                                    <ul>
                                     {outputPages.map(
-                                        ({id, link}) => {
+                                        ({id, link}, index) => {
                                             return (
-                                                <React.Fragment>
-                                                   <div className="cmds-docs-global-search__result-item">
+                                                <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
                                                     <button
                                                         className="cmds-docs-global-search__result__button"
                                                         type="button"
@@ -459,23 +460,23 @@ const GlobalSearch = () => {
                                                         }}>
                                                             {id}
                                                     </button>
-                                                    </div>
-                                                </React.Fragment>
-
+                                                </li>
                                             );
                                         }
                                     )}
+                                   </ul>
                             </div> : null }
 
                             {outputVariables.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3 className="cmds-docs-global-search__result-category-heading">Variables</h3>
+                                    <ul>
+
                                     {outputVariables.map(
-                                        ({type, id}) => {
+                                        ({type, id}, index) => {
 
                                             return (
-                                                <React.Fragment>
-                                                    <div className="cmds-docs-global-search__result-item">
+                                                <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
                                                     <button
                                                         className="cmds-docs-global-search__result__button"
                                                         type="button"
@@ -485,13 +486,11 @@ const GlobalSearch = () => {
                                                         }}>
                                                             <div style={{display: 'flex', 'justifyContent': 'space-between'}}><span>{id}</span><span>{variableTypeMapToWord[type]}</span></div>
                                                     </button>
-                                                    </div>
-
-                                                </React.Fragment>
-
+                                                </li>
                                             );
                                         }
                                     )}
+                                </ul>
                             </div> : null }
 
 
@@ -509,9 +508,5 @@ const GlobalSearch = () => {
         </div>
     ) : <React.Fragment />
 }
-
-// if its a variable, the click is a copy paste
-// if its a class, the cliick is copy paste
-// if its a
 
 export {GlobalSearch};
