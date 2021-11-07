@@ -305,7 +305,7 @@ const GlobalSearch = () => {
 
 
         const bestMatch = output.find((value) => {
-            const {label, id, name, link, searchType} = value;
+            const {label, id, name, searchType} = value;
 
             if (searchType === 'library') {
                 return false;
@@ -401,7 +401,7 @@ const GlobalSearch = () => {
                   return;
               }
 
-              const {searchType, id, label, name, link} = navigationItem;
+              const {searchType, id, label, name, identifier} = navigationItem;
 
               switch (searchType) {
                   case 'component': {
@@ -420,7 +420,7 @@ const GlobalSearch = () => {
                     break;
                   }
                   case 'pages': {
-                    window.location.assign(`/#${link}`);
+                    window.location.assign(`/#${identifier}`);
                     closeControlMenu();
                     break;
                   }
@@ -576,7 +576,7 @@ const GlobalSearch = () => {
                                     <h3 className="cmds-docs-global-search__result-category-heading">Pages</h3>
                                     <ul>
                                     {outputPages.map(
-                                        ({id, link}, index) => {
+                                        ({id, identifier}, index) => {
                                             return (
                                                 <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
                                                     <button
@@ -585,7 +585,7 @@ const GlobalSearch = () => {
                                                         className="cmds-docs-global-search__result-button"
                                                         type="button"
                                                         onClick={() => {
-                                                            window.location.assign(`/#${link}`);
+                                                            window.location.assign(`/#${identifier}`);
                                                             closeControlMenu();
                                                         }}>
                                                             {id}
