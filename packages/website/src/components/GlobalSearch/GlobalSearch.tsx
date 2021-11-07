@@ -41,6 +41,27 @@ export const focusFirstElement = (domNode: HTMLElement) => {
     (firstFocusableEl as HTMLElement).focus();
 };
 
+export const focusFirstLetterElement = (domNode: HTMLElement, key: string) => {
+    const {activeElement} = document;
+
+    const focusableElements = getFocusableElements(domNode);
+
+    const currentIndex = focusableElements.findIndex((el) => el === activeElement);
+
+    const remainingFocusableElements = focusableElements.slice(currentIndex + 1);
+
+    const focusableTexts = remainingFocusableElements.map((item) => item.textContent!.charAt(0).toLowerCase());
+
+    const foundFocusableIndex = focusableTexts.findIndex((element) => key === element);
+
+    const nextIndex = foundFocusableIndex + currentIndex + 1;
+
+    const nextFocusElement = focusableElements[nextIndex];
+
+    (nextFocusElement as HTMLElement).focus();
+};
+
+
 export const focusNextElementInList = (domNode: HTMLElement) => {
     const focusableElements = getFocusableElements(domNode);
 
@@ -178,15 +199,20 @@ const GlobalSearch = () => {
             return [];
         }
 
+        /**
+         * if the searchstring has spaces go down a path
+         */
+
+
         const valuesMatching = allValues.filter((el) => {
             const {label = '', name, value, id, aliasIds = [], keywords, items, searchType, actualvalue = ''} = el;
 
             const normalizedSearchString = normalizeString(searchString);
 
+            const keywordsString = createContainsString(keywords);
+
             if (searchType === 'component') {
                 const hasLabelMatch = label.toLowerCase().includes(normalizedSearchString);
-
-                const keywordsString = createContainsString(keywords);
 
                 return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(normalizedSearchString)) || normalizeString(searchType).includes(normalizedSearchString);
             }
@@ -196,42 +222,33 @@ const GlobalSearch = () => {
                     return `${acc} ${curr.name}`;
                 }, '');
 
-                const keywordGroup = createContainsString(keywords);
-
-
 
                 return (
                     normalizeString(name).includes(normalizedSearchString) ||
                     normalizeString(names).includes(normalizedSearchString) ||
-                    normalizeString(keywordGroup).includes(normalizedSearchString) || normalizeString(searchType).includes(normalizedSearchString)
+                    normalizeString(keywordsString).includes(normalizedSearchString) || normalizeString(searchType).includes(normalizedSearchString)
                 );
             }
 
             if (searchType === 'pages') {
 
 
-                const keywordGroup = createContainsString(keywords);
-
-                // keywords + name + id
-
                 return (
                     normalizeString(id).includes(normalizedSearchString) ||
                     normalizeString(name).includes(normalizedSearchString) ||
-                    normalizeString(keywordGroup).includes(normalizedSearchString) || normalizeString(searchType).includes(normalizedSearchString)
+                    normalizeString(keywordsString).includes(normalizedSearchString) || normalizeString(searchType).includes(normalizedSearchString)
                 );
             }
 
             if (searchType === 'variable') {
                 const aliasIdAggregate = createContainsString(aliasIds);
 
-                const keywordAggregate = createContainsString(keywords);
-
                 return (
                     normalizeString(value || '').includes(normalizedSearchString) ||
                     normalizeString(actualvalue || '').includes(normalizedSearchString) ||
                     normalizeString(id || '').includes(normalizedSearchString) ||
                     (aliasIdAggregate && normalizeString(aliasIdAggregate).includes(normalizedSearchString)) ||
-                    (keywords && (keywordAggregate as any).includes(normalizedSearchString)) || normalizeString(searchType).includes(normalizedSearchString)
+                    (keywords && (keywordsString as any).includes(normalizedSearchString)) || normalizeString(searchType).includes(normalizedSearchString)
                 );
             }
 
@@ -269,8 +286,6 @@ const GlobalSearch = () => {
 
         clearValues();
 
-
-
         if (isGlobalSearchActive && inputRef.current) {
 
             body.style.overflow = 'hidden';
@@ -287,8 +302,6 @@ const GlobalSearch = () => {
         if (output.length === 1) {
             return output[0];
         }
-
-        // how do we find the items from library?
 
 
         const bestMatch = output.find((value) => {
@@ -328,20 +341,21 @@ const GlobalSearch = () => {
     }
 
     const onButtonKeyDown = (event: React.KeyboardEvent) => {
+
+        const resultsPanel = resultPanelRef.current;
+
+        focusFirstLetterElement(resultsPanel, event.key);
+
         switch (event.key) {
             case 'ArrowDown': {
 
                 event.preventDefault();
-
-                const resultsPanel = resultPanelRef.current;
 
                 focusNextElementInList(resultsPanel);
                 break;
             }
             case 'ArrowUp': {
                 event.preventDefault();
-
-                const resultsPanel = resultPanelRef.current;
 
                 focusPreviousElementInList(resultsPanel);
                 break;
@@ -350,6 +364,8 @@ const GlobalSearch = () => {
                 event.preventDefault();
 
                 inputRef.current.focus();
+
+                break;
 
             }
             default: {
