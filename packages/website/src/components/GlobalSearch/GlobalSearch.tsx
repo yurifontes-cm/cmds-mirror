@@ -296,19 +296,28 @@ const GlobalSearch = () => {
             * ]
             */
 
-           const foundinAllArrays = multiSearchMatch.flat().filter((item) => {
-             return item;
-           });
-            // console.log(multiSearchIds);
+           const flatMulti = [...new Set(multiSearchMatch.flat())];
 
-            // const multiSearchMatches = multiSearchMatch.
+           const appearsInAllArrays = flatMulti.filter((item) => {
+               return multiSearchMatch.every((searchGroup) => {
+                   return searchGroup.find((resultItem) => {
+                       return resultItem.id === item.id;
+                   })
+               })
+           });
+
+           console.log(appearsInAllArrays);
+
+           return appearsInAllArrays;
+
         }
 
-        console.log({hasAllMatches});
+        return [];
 
-        const matchesFound = lookUpTerm(normalizedSearchString);
 
-        return matchesFound;
+        // const matchesFound = lookUpTerm(normalizedSearchString);
+
+        // return matchesFound;
 
     };
 
