@@ -74,37 +74,6 @@
 
 }
 
-.cmds-docs-global-search__result-item {
-    border-radius: 3px;
-    font-size: var(--cmds-docs-font-size-14);
-    margin-left: 8px;
-    margin-right: 8px;
-    padding: rem(4) rem(8);
-}
-
-.cmds-docs-global-search__result-item a {
-    color: #717a8a;
-    text-decoration: none;
-}
-
-.cmds-docs-global-search__result-item:hover {
-    background: var(--cmds-docs-color-background-link-sidebar-active);
-}
-
-.cmds-docs-global-search__result-item:hover a {
-    color: #434d5d;
-    font-weight: 500;
-}
-
-.cmds-docs-global-search__result-item:focus-within {
-    background: var(--cmds-docs-color-link-underline);
-}
-
-.cmds-docs-global-search__result-button {
-    text-align: left;
-    width: 100%;
-}
-
 .cmds-docs-global-search__result-category {
     padding-bottom: rem($cmds-g-space-tiny);
     padding-top: rem($cmds-g-space-tiny);
@@ -120,10 +89,4 @@
     padding-bottom: 4px;
     padding-top: 4px;
     font-size: 14px;
-}
-
-// var(--cmds-docs-color-background-panel)
-.cmds-docs-global-search__result-item:nth-child(odd) {
-    // background-color: var(--cmds-docs-color-background-panel);
-
 }
