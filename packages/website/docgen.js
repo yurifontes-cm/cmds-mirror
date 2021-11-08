@@ -204,6 +204,51 @@ const navigationData = docs.filter(filterChildComponents).map((component) => {
     };
 });
 
+const docsCustomPropsByName = docs.filter((component) => {
+    const {customPropsData: customPropsInfo} = component;
+
+    return customPropsInfo.length > 0;
+
+}).reduce((acc, curr) => {
+        const {customPropsData: customPropsInfo, name: keyVal} = curr;
+
+        /**
+         * {
+                name: '--cmds-interface-spacing-tiny',
+                description: 'Default spacing value for tiny',
+            },
+         */
+
+        const customPropSet = customPropsInfo.reduce((customPropsAcc, customPropsCurr) => {
+
+            return {
+                ...customPropsAcc,
+                [`${customPropsCurr.name}`]: keyVal,
+            }
+        }, {});
+
+        return {
+            ...acc,
+            ...customPropSet,
+        };
+    }, {});
+
+// const customPropsData.ByName = docs.filter(filterChildComponents).reduce((acc, curr) => {
+//     const {variablesData, name: keyVal} = curr;
+
+//     return {
+//         ...acc,
+//         [keyVal]: variablesData,
+//     };
+// }, {});
+
+
+fs.writeFileSync(
+    path.resolve('src/data', 'docsCustomPropsByName.js'),
+    `export const docsVariablesByName = ${JSON.stringify(docsCustomPropsByName)};`,
+    'utf8'
+);
+
 fs.writeFileSync(
     path.resolve('src/data', 'docsVariablesByName.js'),
     `export const docsVariablesByName = ${JSON.stringify(docsVariablesByName)};`,
