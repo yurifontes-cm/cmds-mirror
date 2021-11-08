@@ -563,17 +563,19 @@ const GlobalSearch = () => {
                                 {closestMatch !== undefined
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3 className="cmds-docs-global-search__result-category-heading">Closest match</h3>
-                                    <GlobalSearchResultItem
-                                        key="closest-match"
-                                        id="closest-match"
-                                        onKeyDown={onButtonKeyDown}
-                                        onClick={() => {
-                                            window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
-                                            closeControlMenu();
-                                        }}
-                                    >
-                                        {closestMatch.displayText}
-                                    </GlobalSearchResultItem>
+                                    <ul>
+                                        <GlobalSearchResultItem
+                                            key="closest-match"
+                                            id="closest-match"
+                                            onKeyDown={onButtonKeyDown}
+                                            onClick={() => {
+                                                window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
+                                                closeControlMenu();
+                                            }}
+                                        >
+                                            {closestMatch.displayText}
+                                        </GlobalSearchResultItem>
+                                    </ul>
                                 </div> : null}
                                 {outputComponents.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
