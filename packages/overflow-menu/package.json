@@ -21,9 +21,13 @@
   },
   "keywords": [
     "menu",
-    "overflow menu",
+    "overflow",
     "dropdown",
-    "drop down"
+    "drop",
+    "overflow-menu",
+    "item",
+    "actions",
+    "popup"
   ],
   "files": [
     "dist"
