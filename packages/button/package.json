@@ -26,7 +26,8 @@
     "link",
     "icon",
     "iconbutton",
-    "anchor"
+    "anchor",
+    "action"
   ],
   "files": [
     "dist"
