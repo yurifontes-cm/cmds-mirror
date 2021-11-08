@@ -215,6 +215,7 @@ const allCustomProperties = docsCustomPropsComponents.map((component) => {
     return component.customPropsData.map((componentData) => {
         return {
             ...componentData,
+            id: componentData.name,
             displayText: componentData.name,
             componentName: component.name,
             identifier: component.folderName,

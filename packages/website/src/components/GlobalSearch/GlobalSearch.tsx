@@ -123,7 +123,8 @@ const GlobalSearch = () => {
             }
 
             if (searchType === 'custom-props') {
-                return normalizeString(name).includes(searchWord) || normalizeString(componentName).includes(searchWord);
+
+                return normalizeString(name).includes(searchWord) || normalizeString(componentName).includes(searchWord);;
             }
 
             if (searchType === 'library') {
@@ -213,7 +214,6 @@ const GlobalSearch = () => {
                     });
 
             });
-
 
            return appearsInAllArrays;
 
