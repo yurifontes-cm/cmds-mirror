@@ -258,8 +258,8 @@ const GlobalSearch = () => {
         // i put in a string, and its the value
         // or I put in a value and its the id.
 
-        // dont return values if the search is less than 3 characters
-        if (searchString.length < 3) {
+        // dont return values if the search is less than 1 characters
+        if (searchString.length < 1) {
             return [];
         }
 
