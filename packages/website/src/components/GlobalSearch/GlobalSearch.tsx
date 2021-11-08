@@ -4,6 +4,7 @@ import {Table, Tr, Th, Td} from '../Table';
 import {pluralize} from '@cm-utils/pluralize';
 import {Link, useHistory} from 'react-router-dom';
 import {browseComponentsData} from '../../data/browseComponentsData';
+import {docsCustomPropsByName} from '../../data/docsCustomPropsByName';
 import {cssLibData} from '../../pages/Foundation/CSSLibrary/CssData';
 import {pageSearchTerms} from '../../pages/pageSearchTerms';
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';

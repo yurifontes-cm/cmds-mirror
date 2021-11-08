@@ -204,12 +204,25 @@ const navigationData = docs.filter(filterChildComponents).map((component) => {
     };
 });
 
-const docsCustomPropsByName = docs.filter((component) => {
+const docsCustomPropsComponents = docs.filter((component) => {
     const {customPropsData: customPropsInfo} = component;
 
     return customPropsInfo.length > 0;
 
-}).reduce((acc, curr) => {
+});
+
+const allCustomProperties = docsCustomPropsComponents.map((component) => {
+    return component.customPropsData.map((componentData) => {
+        return {
+            ...componentData,
+            displayText: componentData.name,
+            componentName: component.name,
+            identifier: component.folderName,
+        }
+    })
+}).flat();
+
+const docsCustomPropsByName = docsCustomPropsComponents.reduce((acc, curr) => {
         const {customPropsData: customPropsInfo, name: keyVal, folderName} = curr;
 
         /**
@@ -236,6 +249,12 @@ const docsCustomPropsByName = docs.filter((component) => {
             ...customPropSet,
         };
     }, {});
+
+fs.writeFileSync(
+    path.resolve('src/data', 'customPropsData.js'),
+    `export const customPropsData = ${JSON.stringify(allCustomProperties)};`,
+    'utf8'
+);
 
 fs.writeFileSync(
     path.resolve('src/data', 'docsCustomPropsByName.js'),
