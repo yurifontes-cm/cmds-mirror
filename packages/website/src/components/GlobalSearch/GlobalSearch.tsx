@@ -128,7 +128,7 @@ const GlobalSearch = () => {
             if (searchType === 'component') {
                 const hasLabelMatch = label.toLowerCase().includes(searchWord);
 
-                return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(searchWord)) || normalizeString(searchType).includes(searchTerm);
+                return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(searchWord)) || normalizeString(searchType).includes(searchWord);
             }
 
             if (searchType === 'custom-props') {
