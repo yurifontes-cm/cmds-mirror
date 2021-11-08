@@ -13,11 +13,6 @@
     // background-color: var(--cmds-docs-color-background-panel);
 }
 
-.cmds-docs-global-search-result-item a {
-    color: #717a8a;
-    text-decoration: none;
-}
-
 .cmds-docs-global-search-result-item:hover {
     background: var(--cmds-docs-color-background-link-sidebar-active);
 }
@@ -36,7 +31,6 @@
 }
 
 .cmds-docs-global-search-result-item__action-text {
-    background-color: var(--cmds-docs-color-background-link-sidebar-active);
     color: #8aaac0;
     display: none;
     min-width: 20ch;
@@ -48,5 +42,12 @@
 }
 
 .cmds-docs-global-search-result-item:hover .cmds-docs-global-search-result-item__action-text {
+    background-color: var(--cmds-docs-color-background-link-sidebar-active);
     display: block;
+}
+
+.cmds-docs-global-search-result-item:focus-within .cmds-docs-global-search-result-item__action-text {
+    color: #717a8a;
+    display: block;
+    background: var(--cmds-docs-color-link-underline);
 }
