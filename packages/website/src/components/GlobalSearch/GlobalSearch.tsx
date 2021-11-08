@@ -567,7 +567,7 @@ const GlobalSearch = () => {
                                     <h3 className="cmds-docs-global-search__result-category-heading">Pages</h3>
                                     <ul>
                                     {outputPages.map(
-                                        ({id, identifier}, index) => {
+                                        ({id, identifier, displayText}, index) => {
                                             return (
                                                 <GlobalSearchResultItem
                                                     key={`${id}-${index}`}
@@ -578,7 +578,7 @@ const GlobalSearch = () => {
                                                         closeControlMenu();
                                                     }}
                                                 >
-                                                    {id}
+                                                    {displayText}
                                                 </GlobalSearchResultItem>
                                             );
                                         }
