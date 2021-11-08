@@ -26,6 +26,9 @@ const GlobalSearchResultItem = ({
                 onClick={onClick}
             >
                 {children}
+                <span className="cmds-docs-global-search-result-item__action-text">
+                    Jump to
+                </span>
             </button>
         </li>
     );
