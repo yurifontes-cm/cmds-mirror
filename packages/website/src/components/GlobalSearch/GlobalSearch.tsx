@@ -716,7 +716,6 @@ const GlobalSearch = () => {
                         )}
                     </div>
                 </ReactClickOutside>
-
             </div>
         </div>
     ) : <React.Fragment />
