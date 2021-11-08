@@ -224,6 +224,7 @@ const docsCustomPropsByName = docs.filter((component) => {
             return {
                 ...customPropsAcc,
                 [`${customPropsCurr.name}`]: {
+                    ...customPropsCurr,
                     name: keyVal,
                     identifier: folderName,
                 },
