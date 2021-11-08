@@ -124,7 +124,7 @@ const GlobalSearch = () => {
 
             if (searchType === 'custom-props') {
 
-                return normalizeString(name).includes(searchWord) || normalizeString(componentName).includes(searchWord);;
+                return normalizeString(name).includes(searchWord) || normalizeString(componentName).includes(searchWord);
             }
 
             if (searchType === 'library') {
@@ -398,7 +398,7 @@ const GlobalSearch = () => {
                     break;
                   }
                   case 'custom-props': {
-                    window.location.assign(`/#/components/${identifier}`);
+                    window.location.assign(`/#/components/${identifier}/technical`);
                     closeControlMenu();
                     return;
                   };
