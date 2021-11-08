@@ -190,6 +190,62 @@ const GlobalSearch = () => {
         setOutputValue([]);
     }
 
+    const lookUpTerm = (searchWord: string) => {
+        const valuesMatching = allValues.filter((el) => {
+            const {label = '', name, value, id, aliasIds = [], keywords, items, searchType, actualvalue = ''} = el;
+
+            const keywordsString = createContainsString(keywords);
+
+            if (searchType === 'component') {
+                const hasLabelMatch = label.toLowerCase().includes(searchWord);
+
+                return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(searchWord)) || normalizeString(searchType).includes(searchTerm);
+            }
+
+            if (searchType === 'library') {
+                const names = items.reduce((acc, curr) => {
+                    return `${acc} ${curr.name}`;
+                }, '');
+
+
+                return (
+                    normalizeString(name).includes(searchWord) ||
+                    normalizeString(names).includes(searchWord) ||
+                    normalizeString(keywordsString).includes(searchWord) || normalizeString(searchType).includes(searchWord)
+                );
+            }
+
+            if (searchType === 'pages') {
+
+
+                return (
+                    normalizeString(id).includes(searchWord) ||
+                    normalizeString(name).includes(searchWord) ||
+                    normalizeString(keywordsString).includes(searchWord) || normalizeString(searchType).includes(searchWord)
+                );
+            }
+
+            if (searchType === 'variable') {
+                const aliasIdAggregate = createContainsString(aliasIds);
+
+                return (
+                    normalizeString(value || '').includes(searchWord) ||
+                    normalizeString(actualvalue || '').includes(searchWord) ||
+                    normalizeString(id || '').includes(searchWord) ||
+                    (aliasIdAggregate && normalizeString(aliasIdAggregate).includes(searchWord)) ||
+                    (keywords && (keywordsString as any).includes(searchWord)) || normalizeString(searchType).includes(searchWord)
+                );
+            }
+
+            return false;
+
+        });
+
+        const allMatching = valuesMatching;
+
+        return allMatching;
+    }
+
     const searchValues = (searchString: string) => {
         // i put in a string, and its the value
         // or I put in a value and its the id.
@@ -201,64 +257,59 @@ const GlobalSearch = () => {
 
         /**
          * if the searchstring has spaces go down a path
+         *
+         * 'Overflow menu'
+         * // check if there are any results with the exact match
+         * // if there are not, check if the first word matches anything
+         * // if there is a match, check if the next word matches
          */
 
+        const normalizedSearchString = normalizeString(searchString);
 
-        const valuesMatching = allValues.filter((el) => {
-            const {label = '', name, value, id, aliasIds = [], keywords, items, searchType, actualvalue = ''} = el;
+        const searchTermArray = normalizedSearchString.split(' ');
 
-            const normalizedSearchString = normalizeString(searchString);
-
-            const keywordsString = createContainsString(keywords);
-
-            if (searchType === 'component') {
-                const hasLabelMatch = label.toLowerCase().includes(normalizedSearchString);
-
-                return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(normalizedSearchString)) || normalizeString(searchType).includes(normalizedSearchString);
-            }
-
-            if (searchType === 'library') {
-                const names = items.reduce((acc, curr) => {
-                    return `${acc} ${curr.name}`;
-                }, '');
-
-
-                return (
-                    normalizeString(name).includes(normalizedSearchString) ||
-                    normalizeString(names).includes(normalizedSearchString) ||
-                    normalizeString(keywordsString).includes(normalizedSearchString) || normalizeString(searchType).includes(normalizedSearchString)
-                );
-            }
-
-            if (searchType === 'pages') {
-
-
-                return (
-                    normalizeString(id).includes(normalizedSearchString) ||
-                    normalizeString(name).includes(normalizedSearchString) ||
-                    normalizeString(keywordsString).includes(normalizedSearchString) || normalizeString(searchType).includes(normalizedSearchString)
-                );
-            }
-
-            if (searchType === 'variable') {
-                const aliasIdAggregate = createContainsString(aliasIds);
-
-                return (
-                    normalizeString(value || '').includes(normalizedSearchString) ||
-                    normalizeString(actualvalue || '').includes(normalizedSearchString) ||
-                    normalizeString(id || '').includes(normalizedSearchString) ||
-                    (aliasIdAggregate && normalizeString(aliasIdAggregate).includes(normalizedSearchString)) ||
-                    (keywords && (keywordsString as any).includes(normalizedSearchString)) || normalizeString(searchType).includes(normalizedSearchString)
-                );
-            }
-
-            return false;
-
+        const multiSearchMatch = searchTermArray.map((singleWord) => {
+            return lookUpTerm(singleWord);
         });
 
-        const allMatching = valuesMatching;
+        const hasAllMatches = multiSearchMatch.every((searchMatch) => {
+            return searchMatch.length > 0;
+        });
 
-        return allMatching;
+
+        if (hasAllMatches) {
+            // find all the entries that aren't in all arrays
+
+            // const multiSearchIds = multiSearchMatch.map((searchResultsSet) => {
+            //     return searchResultsSet.map((singleSearchResult) => {
+            //         return singleSearchResult.id;
+            //     });
+            // });
+
+
+           /**
+            * array structure
+            * const something = [
+            *   [1, 2, 3],
+            *   [1, 2, 3, 4],
+            *   [3, 4, 5],
+            * ]
+            */
+
+           const foundinAllArrays = multiSearchMatch.flat().filter((item) => {
+             return item;
+           });
+            // console.log(multiSearchIds);
+
+            // const multiSearchMatches = multiSearchMatch.
+        }
+
+        console.log({hasAllMatches});
+
+        const matchesFound = lookUpTerm(normalizedSearchString);
+
+        return matchesFound;
+
     };
 
     const closeControlMenu = () => {
