@@ -71,12 +71,15 @@
     overflow-y: scroll;
     position: relative;
     top: 0;
-
 }
 
 .cmds-docs-global-search__result-category {
     padding-bottom: rem($cmds-g-space-tiny);
     padding-top: rem($cmds-g-space-tiny);
+}
+
+.cmds-docs-global-search__results-message {
+    padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
 }
 
 .cmds-docs-global-search__result-category:not(:last-child) {

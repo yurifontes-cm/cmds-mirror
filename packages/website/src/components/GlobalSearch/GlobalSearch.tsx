@@ -548,7 +548,12 @@ const GlobalSearch = () => {
                                     setOutputValue(valuesFound as any);
                             }} />
                         </div>
-                        {outputValue.length > 0 ? (
+                        {!searchTerm && (
+                            <div className="cmds-docs-global-search__empty-state">
+                                well hello there I see you have found the secret labyrinth of perennially tasty ramen 🍜
+                            </div>
+                        )}
+                        {outputValue.length > 0 && (
                             <div className="cmds-docs-global-search__results" ref={resultPanelRef}>
                                 {closestMatch !== undefined
                                 ? <div className="cmds-docs-global-search__result-category">
@@ -702,13 +707,11 @@ const GlobalSearch = () => {
                                     )}
                                 </ul>
                             </div> : null }
-
-
-
                         </div>
-                        ) : (
-                            <div className="cmds-docs-global-search__empty-state">
-                                well hello there I see you have found the secret labyrinth of perennially tasty ramen 🍜
+                        )}
+                        {(outputValue.length === 0 && searchTerm) && (
+                            <div className="cmds-docs-global-search__results">
+                                <div className="cmds-docs-global-search__results-message">No results matched your search for {searchTerm}</div>
                             </div>
                         )}
                     </div>
