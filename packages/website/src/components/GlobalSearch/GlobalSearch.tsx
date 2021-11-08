@@ -76,7 +76,7 @@ const GlobalSearch = () => {
                 ...singleItem,
                 displayText: singleItem.id,
                 identifier: singleItem.id,
-                searchType: 'variable',
+                searchType: 'variables',
             }
         })
         .filter((variable) => {
@@ -158,7 +158,7 @@ const GlobalSearch = () => {
                 );
             }
 
-            if (searchType === 'variable') {
+            if (searchType === 'variables') {
                 const aliasIdAggregate = createContainsString(aliasIds);
 
                 return (
@@ -302,7 +302,7 @@ const GlobalSearch = () => {
             case 'library': {
               return `/#/foundation/css-library?search=${identifier}`;
             }
-            case 'variable': {
+            case 'variables': {
               return `/#/foundation/variables?search=${identifier}`;
             }
             case 'pages': {
@@ -391,7 +391,7 @@ const GlobalSearch = () => {
                     closeControlMenu();
                     break;
                   }
-                  case 'variable': {
+                  case 'variables': {
                     window.location.assign(`/#/foundation/variables?search=${id}`);
                     closeControlMenu();
                     break;
@@ -419,7 +419,7 @@ const GlobalSearch = () => {
         }
     }
 
-    const outputVariables = outputValue.filter((outputItem) => outputItem.searchType === 'variable');
+    const outputVariables = outputValue.filter((outputItem) => outputItem.searchType === 'variables');
     const outputComponents = outputValue.filter((outputItem) => outputItem.searchType === 'component');
     const outputLibrary = outputValue.filter((outputItem) => outputItem.searchType === 'library');
     const outputPages = outputValue.filter((outputItem) => outputItem.searchType === 'pages');
