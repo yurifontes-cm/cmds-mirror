@@ -5,6 +5,7 @@ import {pluralize} from '@cm-utils/pluralize';
 import {Link, useHistory} from 'react-router-dom';
 import {browseComponentsData} from '../../data/browseComponentsData';
 import {docsCustomPropsByName} from '../../data/docsCustomPropsByName';
+import {customPropsData} from '../../data/customPropsData';
 import {cssLibData} from '../../pages/Foundation/CSSLibrary/CssData';
 import {pageSearchTerms} from '../../pages/pageSearchTerms';
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';
@@ -181,7 +182,7 @@ const GlobalSearch = () => {
     const componentValues = filteredComponents;
 
     // class values will appear here
-    const allValues = [...allVariableValues, ...cssLibraryValues, ...componentValues, ...pageSearchTerms];
+    const allValues = [...allVariableValues, ...cssLibraryValues, ...componentValues, ...pageSearchTerms, ...customPropsData];
 
     const normalizeString = (str: string) => str && str.toLowerCase().trim();
 
@@ -194,7 +195,7 @@ const GlobalSearch = () => {
 
     const lookUpTerm = (searchWord: string) => {
         const valuesMatching = allValues.filter((el) => {
-            const {label = '', name, value, id, aliasIds = [], keywords, items, searchType, actualvalue = ''} = el;
+            const {label = '', name, value, id, aliasIds = [], keywords, items, searchType, actualvalue = '', componentName} = el;
 
             const keywordsString = createContainsString(keywords);
 
@@ -202,6 +203,10 @@ const GlobalSearch = () => {
                 const hasLabelMatch = label.toLowerCase().includes(searchWord);
 
                 return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(searchWord)) || normalizeString(searchType).includes(searchTerm);
+            }
+
+            if (searchType === 'custom-props') {
+                return normalizeString(name).includes(searchWord) || normalizeString(componentName).includes(searchWord);
             }
 
             if (searchType === 'library') {
@@ -464,6 +469,11 @@ const GlobalSearch = () => {
                     closeControlMenu();
                     break;
                   }
+                  case 'custom-props': {
+                    window.location.assign(`/#/components/${identifier}`);
+                    closeControlMenu();
+                    return;
+                  };
                   default: {
                       return;
                   }
@@ -496,7 +506,7 @@ const GlobalSearch = () => {
     const outputLibrary = outputValue.filter((outputItem) => outputItem.searchType === 'library');
     const outputPages = outputValue.filter((outputItem) => outputItem.searchType === 'pages');
     const outputPatterns = [];
-    const outputCustomProps = [];
+    const outputCustomProps = outputValue.filter((outputItem) => outputItem.searchType === 'custom-props');
 
     const closestMatch = findBestMatch(outputValue);
 
@@ -574,6 +584,29 @@ const GlobalSearch = () => {
                                                     }}
                                                 >
                                                     {label}
+                                                </GlobalSearchResultItem>
+                                            );
+                                        }
+                                    )}
+                                    </ul>
+                            </div> : null }
+                            {outputCustomProps.length > 0
+                                ? <div className="cmds-docs-global-search__result-category">
+                                    <h3 className="cmds-docs-global-search__result-category-heading">CSS Custom properties</h3>
+                                    <ul>
+                                    {outputCustomProps.map(
+                                        ({displayText, identifier}, index) => {
+                                            return (
+                                                <GlobalSearchResultItem
+                                                    key={`${displayText}-${index}`}
+                                                    id={displayText}
+                                                    onKeyDown={onButtonKeyDown}
+                                                    onClick={() => {
+                                                        window.location.assign(`/#/components/${identifier}/technical`);
+                                                        closeControlMenu();
+                                                    }}
+                                                >
+                                                    {displayText}
                                                 </GlobalSearchResultItem>
                                             );
                                         }
