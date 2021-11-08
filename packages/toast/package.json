@@ -20,7 +20,9 @@
     "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
+    "toaster",
     "notifications",
+    "alert",
     "feedback",
     "overlays",
     "snackbar"

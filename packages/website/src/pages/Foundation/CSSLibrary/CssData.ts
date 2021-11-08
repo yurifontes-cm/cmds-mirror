@@ -133,7 +133,7 @@ export const cssLibData = [
         id: 'visibility',
         category: 'CSS Library',
         name: 'Visibility',
-        keywords: ['accessible', 'hide', 'screenreader', 'checkbox', 'radio'],
+        keywords: ['accessible', 'hide', 'screenreader'],
         items: [
             {
                 name: 'cmds-g-visuallyhidden',
