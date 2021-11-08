@@ -15,20 +15,20 @@
 .cmds-docs-global-search__position {
     display: flex;
     justify-content: center;
-    height: 100vh;
-    margin-top: clamp(16px, 10vh, 64px);
+    padding-top: clamp(16px, 10vh, 64px);
 }
 
 .cmds-docs-global-search__panel {
     background: #fff;
-    font-size: 14px;
-    width: min(1280px, 96vw);
     border: 1px solid #d6d7df;
     border-radius: 8px;
     display: flex;
     flex-direction: column;
+    font-size: 14px;
+    max-height: 80vh;
     overflow-y: auto;
     position: relative;
+    width: min(1280px, 96vw);
 }
 
 .cmds-docs-global-search__input-wrapper {
@@ -71,12 +71,15 @@
     overflow-y: scroll;
     position: relative;
     top: 0;
-
 }
 
 .cmds-docs-global-search__result-category {
     padding-bottom: rem($cmds-g-space-tiny);
     padding-top: rem($cmds-g-space-tiny);
+}
+
+.cmds-docs-global-search__results-message {
+    padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
 }
 
 .cmds-docs-global-search__result-category:not(:last-child) {
@@ -85,7 +88,7 @@
 
 .cmds-docs-global-search__result-category-heading {
     padding-left: 16px;
-    font-weight: 500;
+    font-weight: var(--cmds-docs-font-weight-heavy);
     padding-bottom: 4px;
     padding-top: 4px;
     font-size: 14px;

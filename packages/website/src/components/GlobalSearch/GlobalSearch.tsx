@@ -551,7 +551,12 @@ const GlobalSearch = () => {
                                     setOutputValue(valuesFound as any);
                             }} />
                         </div>
-                        {outputValue.length > 0 ? (
+                        {!searchTerm && (
+                            <div className="cmds-docs-global-search__empty-state">
+                                well hello there I see you have found the secret labyrinth of perennially tasty ramen 🍜
+                            </div>
+                        )}
+                        {outputValue.length > 0 && (
                             <div className="cmds-docs-global-search__results" ref={resultPanelRef}>
                                 {closestMatch !== undefined
                                 ? <div className="cmds-docs-global-search__result-category">
@@ -656,19 +661,17 @@ const GlobalSearch = () => {
                                     {outputPages.map(
                                         ({id, identifier}, index) => {
                                             return (
-                                                <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
-                                                    <button
-                                                        onKeyDown={onButtonKeyDown}
-                                                        tabIndex={-1}
-                                                        className="cmds-docs-global-search__result-button"
-                                                        type="button"
-                                                        onClick={() => {
-                                                            window.location.assign(`/#${identifier}`);
-                                                            closeControlMenu();
-                                                        }}>
-                                                            {id}
-                                                    </button>
-                                                </li>
+                                                <GlobalSearchResultItem
+                                                    key={`${id}-${index}`}
+                                                    id={id}
+                                                    onKeyDown={onButtonKeyDown}
+                                                    onClick={() => {
+                                                        window.location.assign(`/#${identifier}`);
+                                                        closeControlMenu();
+                                                    }}
+                                                >
+                                                    {id}
+                                                </GlobalSearchResultItem>
                                             );
                                         }
                                     )}
@@ -705,18 +708,15 @@ const GlobalSearch = () => {
                                     )}
                                 </ul>
                             </div> : null }
-
-
-
                         </div>
-                        ) : (
-                            <div className="cmds-docs-global-search__empty-state">
-                                well hello there I see you have found the secret labyrinth of perennially tasty ramen 🍜
+                        )}
+                        {(outputValue.length === 0 && searchTerm) && (
+                            <div className="cmds-docs-global-search__results">
+                                <div className="cmds-docs-global-search__results-message">No results matched your search for {searchTerm}</div>
                             </div>
                         )}
                     </div>
                 </ReactClickOutside>
-
             </div>
         </div>
     ) : <React.Fragment />
