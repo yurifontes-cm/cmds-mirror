@@ -92,7 +92,7 @@ const GlobalSearch = () => {
             ...componentItem,
             displayText: componentItem.label,
             identifier: componentItem.value,
-            searchType: 'component',
+            searchType: 'components',
         }
     });
 
@@ -116,7 +116,7 @@ const GlobalSearch = () => {
 
             const keywordsString = createContainsString(keywords);
 
-            if (searchType === 'component') {
+            if (searchType === 'components') {
                 const hasLabelMatch = label.toLowerCase().includes(searchWord);
 
                 return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(searchWord)) || normalizeString(searchType).includes(searchWord);
@@ -284,7 +284,7 @@ const GlobalSearch = () => {
 
     const getNavigateString = (searchType, identifier) => {
         switch (searchType) {
-            case 'component': {
+            case 'components': {
               return `/#/components/${identifier}`;
             }
             case 'custom-props': {
@@ -372,7 +372,7 @@ const GlobalSearch = () => {
               const {searchType, id, name, identifier} = navigationItem;
 
               switch (searchType) {
-                  case 'component': {
+                  case 'components': {
                     window.location.assign(`/#/components/${identifier}`);
                     closeControlMenu();
                     return;
@@ -411,7 +411,7 @@ const GlobalSearch = () => {
     }
 
     const outputVariables = outputValue.filter((outputItem) => outputItem.searchType === 'variables');
-    const outputComponents = outputValue.filter((outputItem) => outputItem.searchType === 'component');
+    const outputComponents = outputValue.filter((outputItem) => outputItem.searchType === 'components');
     const outputLibrary = outputValue.filter((outputItem) => outputItem.searchType === 'library');
     const outputPages = outputValue.filter((outputItem) => outputItem.searchType === 'pages');
     const outputPatterns = outputValue.filter((outputItem) => outputItem.searchType === 'patterns');
