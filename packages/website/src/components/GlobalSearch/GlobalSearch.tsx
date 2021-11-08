@@ -168,10 +168,11 @@ const GlobalSearch = () => {
         // exclude card layout for now
         return !['CardLayout', 'Modal'].includes(componentItem.label);
     }).map((componentItem) => {
+
         return {
             ...componentItem,
             displayText: componentItem.label,
-            identifier: componentItem.label,
+            identifier: componentItem.value,
             searchType: 'component',
         }
     });
@@ -439,11 +440,11 @@ const GlobalSearch = () => {
                   return;
               }
 
-              const {searchType, id, label, name, identifier} = navigationItem;
+              const {searchType, id, name, identifier} = navigationItem;
 
               switch (searchType) {
                   case 'component': {
-                    window.location.assign(`/#/components/${label}`);
+                    window.location.assign(`/#/components/${identifier}`);
                     closeControlMenu();
                     return;
                   }
@@ -560,14 +561,14 @@ const GlobalSearch = () => {
                                     <h3 className="cmds-docs-global-search__result-category-heading">Components</h3>
                                     <ul>
                                     {outputComponents.map(
-                                        ({label}, index) => {
+                                        ({label, identifier}, index) => {
                                             return (
                                                 <GlobalSearchResultItem
                                                     key={`${label}-${index}`}
                                                     id={label}
                                                     onKeyDown={onButtonKeyDown}
                                                     onClick={() => {
-                                                        window.location.assign(`/#/components/${label}`);
+                                                        window.location.assign(`/#/components/${identifier}`);
                                                         closeControlMenu();
                                                     }}
                                                 >
