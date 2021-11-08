@@ -1,8 +1,5 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {Table, Tr, Th, Td} from '../Table';
-import {pluralize} from '@cm-utils/pluralize';
-import {Link, useHistory} from 'react-router-dom';
 import {browseComponentsData} from '../../data/browseComponentsData';
 import {docsCustomPropsByName} from '../../data/docsCustomPropsByName';
 import {customPropsData} from '../../data/customPropsData';
@@ -12,7 +9,7 @@ import {UIPatternSearchTerms} from '../../pages/UIPatterns/UIPatternSearchTerms'
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';
 import './GlobalSearch.scss';
 
-import {focusFirstElement, focusFirstLetterElement, focusNextElementInList, focusPreviousElementInList} from '@cm-utils/dom-focus';
+import {focusFirstElement, focusFirstLetterElement, focusNextElementInList, focusPreviousElementInList, getFocusableElements} from './focusUtils';
 
 import {
     color as variableColours,
@@ -30,13 +27,7 @@ import {
     globalTokens,
 } from '@cmds/css-internal';
 
-export const getFocusableElements = (domNode: HTMLElement) => {
-    return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled])'));
-};
-
 const GlobalSearch = () => {
-
-    const history = useHistory();
 
     const inputRef = useRef(null);
 
