@@ -151,6 +151,7 @@ const browseComponentsData = docs
         return {
             keywords,
             category,
+            id: folderName,
             label: displayName,
             value: folderName,
         };

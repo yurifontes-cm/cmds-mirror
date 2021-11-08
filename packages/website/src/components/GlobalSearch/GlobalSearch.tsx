@@ -215,6 +215,8 @@ const GlobalSearch = () => {
 
             });
 
+        console.log(appearsInAllArrays);
+
            return appearsInAllArrays;
 
         }
