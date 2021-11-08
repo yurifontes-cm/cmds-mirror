@@ -278,46 +278,24 @@ const GlobalSearch = () => {
 
 
         if (hasAllMatches) {
-            // find all the entries that aren't in all arrays
 
-            // const multiSearchIds = multiSearchMatch.map((searchResultsSet) => {
-            //     return searchResultsSet.map((singleSearchResult) => {
-            //         return singleSearchResult.id;
-            //     });
-            // });
+           const [firstArray] = multiSearchMatch;
 
+           const appearsInAllArrays = firstArray.filter((result) => {
+            return multiSearchMatch.every((searchGroup) => {
+                           return searchGroup.find((resultItem) => {
+                               return resultItem.id === result.id;
+                           })
+                       })
 
-           /**
-            * array structure
-            * const something = [
-            *   [1, 2, 3],
-            *   [1, 2, 3, 4],
-            *   [3, 4, 5],
-            * ]
-            */
-
-           const flatMulti = [...new Set(multiSearchMatch.flat())];
-
-           const appearsInAllArrays = flatMulti.filter((item) => {
-               return multiSearchMatch.every((searchGroup) => {
-                   return searchGroup.find((resultItem) => {
-                       return resultItem.id === item.id;
-                   })
-               })
            });
 
-           console.log(appearsInAllArrays);
 
            return appearsInAllArrays;
 
         }
 
         return [];
-
-
-        // const matchesFound = lookUpTerm(normalizedSearchString);
-
-        // return matchesFound;
 
     };
 
