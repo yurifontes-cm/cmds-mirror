@@ -8,6 +8,7 @@ import {docsCustomPropsByName} from '../../data/docsCustomPropsByName';
 import {customPropsData} from '../../data/customPropsData';
 import {cssLibData} from '../../pages/Foundation/CSSLibrary/CssData';
 import {pageSearchTerms} from '../../pages/pageSearchTerms';
+import {UIPatternSearchTerms} from '../../pages/UIPatterns/UIPatternSearchTerms';
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';
 import './GlobalSearch.scss';
 
@@ -182,7 +183,7 @@ const GlobalSearch = () => {
     const componentValues = filteredComponents;
 
     // class values will appear here
-    const allValues = [...allVariableValues, ...cssLibraryValues, ...componentValues, ...pageSearchTerms, ...customPropsData];
+    const allValues = [...UIPatternSearchTerms, ...cssLibraryValues, ...componentValues, ...pageSearchTerms, ...customPropsData, ...allVariableValues];
 
     const normalizeString = (str: string) => str && str.toLowerCase().trim();
 
@@ -222,7 +223,7 @@ const GlobalSearch = () => {
                 );
             }
 
-            if (searchType === 'pages') {
+            if (searchType === 'pages' || searchType === 'patterns') {
 
 
                 return (
@@ -382,6 +383,9 @@ const GlobalSearch = () => {
             case 'pages': {
               return `/#${identifier}`;
             }
+            case 'patterns': {
+                return `/#${identifier}`;
+            }
             default: {
                 return undefined;
             }
@@ -472,6 +476,11 @@ const GlobalSearch = () => {
                     closeControlMenu();
                     break;
                   }
+                  case 'patterns': {
+                    window.location.assign(`/#${identifier}`);
+                    closeControlMenu();
+                    break;
+                  }
                   case 'custom-props': {
                     window.location.assign(`/#/components/${identifier}`);
                     closeControlMenu();
@@ -508,7 +517,7 @@ const GlobalSearch = () => {
     const outputComponents = outputValue.filter((outputItem) => outputItem.searchType === 'component');
     const outputLibrary = outputValue.filter((outputItem) => outputItem.searchType === 'library');
     const outputPages = outputValue.filter((outputItem) => outputItem.searchType === 'pages');
-    const outputPatterns = [];
+    const outputPatterns = outputValue.filter((outputItem) => outputItem.searchType === 'patterns');
     const outputCustomProps = outputValue.filter((outputItem) => outputItem.searchType === 'custom-props');
 
     const closestMatch = findBestMatch(outputValue);
@@ -659,6 +668,30 @@ const GlobalSearch = () => {
                                     <h3 className="cmds-docs-global-search__result-category-heading">Pages</h3>
                                     <ul>
                                     {outputPages.map(
+                                        ({id, identifier}, index) => {
+                                            return (
+                                                <GlobalSearchResultItem
+                                                    key={`${id}-${index}`}
+                                                    id={id}
+                                                    onKeyDown={onButtonKeyDown}
+                                                    onClick={() => {
+                                                        window.location.assign(`/#${identifier}`);
+                                                        closeControlMenu();
+                                                    }}
+                                                >
+                                                    {id}
+                                                </GlobalSearchResultItem>
+                                            );
+                                        }
+                                    )}
+                                   </ul>
+                            </div> : null }
+
+                            {outputPatterns.length > 0
+                                ? <div className="cmds-docs-global-search__result-category">
+                                    <h3 className="cmds-docs-global-search__result-category-heading">Patterns</h3>
+                                    <ul>
+                                    {outputPatterns.map(
                                         ({id, identifier}, index) => {
                                             return (
                                                 <GlobalSearchResultItem

@@ -209,7 +209,7 @@ const docsCustomPropsComponents = docs.filter((component) => {
 
     return customPropsInfo.length > 0;
 
-});
+}).filter(filterChildComponents);
 
 const allCustomProperties = docsCustomPropsComponents.map((component) => {
     return component.customPropsData.map((componentData) => {
