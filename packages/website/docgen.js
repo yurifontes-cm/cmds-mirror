@@ -210,7 +210,7 @@ const docsCustomPropsByName = docs.filter((component) => {
     return customPropsInfo.length > 0;
 
 }).reduce((acc, curr) => {
-        const {customPropsData: customPropsInfo, name: keyVal} = curr;
+        const {customPropsData: customPropsInfo, name: keyVal, folderName} = curr;
 
         /**
          * {
@@ -223,7 +223,10 @@ const docsCustomPropsByName = docs.filter((component) => {
 
             return {
                 ...customPropsAcc,
-                [`${customPropsCurr.name}`]: keyVal,
+                [`${customPropsCurr.name}`]: {
+                    name: keyVal,
+                    identifier: folderName,
+                },
             }
         }, {});
 
@@ -232,16 +235,6 @@ const docsCustomPropsByName = docs.filter((component) => {
             ...customPropSet,
         };
     }, {});
-
-// const customPropsData.ByName = docs.filter(filterChildComponents).reduce((acc, curr) => {
-//     const {variablesData, name: keyVal} = curr;
-
-//     return {
-//         ...acc,
-//         [keyVal]: variablesData,
-//     };
-// }, {});
-
 
 fs.writeFileSync(
     path.resolve('src/data', 'docsCustomPropsByName.js'),
