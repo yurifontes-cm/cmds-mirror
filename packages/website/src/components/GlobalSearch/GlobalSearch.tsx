@@ -370,6 +370,9 @@ const GlobalSearch = () => {
             case 'component': {
               return `/#/components/${identifier}`;
             }
+            case 'custom-props': {
+                return `/#/components/${identifier}/technical`;
+              }
             case 'library': {
               return `/#/foundation/css-library?search=${identifier}`;
             }
