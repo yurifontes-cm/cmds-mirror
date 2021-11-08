@@ -218,6 +218,7 @@ const allCustomProperties = docsCustomPropsComponents.map((component) => {
             displayText: componentData.name,
             componentName: component.name,
             identifier: component.folderName,
+            searchType: 'custom-props',
         }
     })
 }).flat();
