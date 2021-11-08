@@ -245,7 +245,7 @@ const docsCustomPropsByName = docs.filter((component) => {
 
 fs.writeFileSync(
     path.resolve('src/data', 'docsCustomPropsByName.js'),
-    `export const docsVariablesByName = ${JSON.stringify(docsCustomPropsByName)};`,
+    `export const docsCustomPropsByName = ${JSON.stringify(docsCustomPropsByName)};`,
     'utf8'
 );
 
