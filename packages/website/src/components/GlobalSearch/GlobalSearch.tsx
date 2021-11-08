@@ -12,6 +12,8 @@ import {UIPatternSearchTerms} from '../../pages/UIPatterns/UIPatternSearchTerms'
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';
 import './GlobalSearch.scss';
 
+import {focusFirstElement, focusFirstLetterElement, focusNextElementInList, focusPreviousElementInList} from '@cm-utils/dom-focus';
+
 import {
     color as variableColours,
     animation as variableAnimation,
@@ -31,83 +33,6 @@ import {
 export const getFocusableElements = (domNode: HTMLElement) => {
     return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled])'));
 };
-
-/**
- * Keyboard behaviour for entering a menu
- * @param domNode
- */
-export const focusFirstElement = (domNode: HTMLElement) => {
-    const focusableElements = getFocusableElements(domNode);
-
-    const [firstFocusableEl] = focusableElements;
-
-    (firstFocusableEl as HTMLElement).focus();
-};
-
-export const focusFirstLetterElement = (domNode: HTMLElement, key: string) => {
-    const {activeElement} = document;
-
-    const focusableElements = getFocusableElements(domNode);
-
-    const currentIndex = focusableElements.findIndex((el) => el === activeElement);
-
-    const remainingFocusableElements = focusableElements.slice(currentIndex + 1);
-
-    const focusableTexts = remainingFocusableElements.map((item) => item.textContent!.charAt(0).toLowerCase());
-
-    const foundFocusableIndex = focusableTexts.findIndex((element) => key === element);
-
-    const nextIndex = foundFocusableIndex + currentIndex + 1;
-
-    const nextFocusElement = focusableElements[nextIndex];
-
-    (nextFocusElement as HTMLElement).focus();
-};
-
-
-export const focusNextElementInList = (domNode: HTMLElement) => {
-    const focusableElements = getFocusableElements(domNode);
-
-    const {activeElement} = document;
-
-    const [firstFocusableEl] = focusableElements;
-
-    const currentIndex = focusableElements.findIndex((el) => el === activeElement);
-
-    if (currentIndex === focusableElements.length - 1) {
-        (firstFocusableEl as HTMLElement).focus();
-        return;
-    }
-
-    const nextFocusableElement = focusableElements[currentIndex + 1];
-
-    (nextFocusableElement as HTMLElement).focus();
-};
-
-export const focusPreviousElementInList = (domNode: HTMLElement) => {
-    const focusableElements = getFocusableElements(domNode);
-
-    const {activeElement} = document;
-
-    const currentIndex = focusableElements.findIndex((el) => el === activeElement);
-
-    if (currentIndex === -1) {
-        return;
-    }
-
-    if (currentIndex === 0) {
-        const [nextFocusableElement] = focusableElements.slice(-1);
-
-        (nextFocusableElement as HTMLElement).focus();
-        return;
-    }
-
-    const nextFocusableElement = focusableElements[currentIndex - 1];
-
-    (nextFocusableElement as HTMLElement).focus();
-};
-
-
 
 const GlobalSearch = () => {
 
@@ -289,14 +214,14 @@ const GlobalSearch = () => {
 
            const [firstArray] = multiSearchMatch;
 
-           const appearsInAllArrays = firstArray.filter((result) => {
-            return multiSearchMatch.every((searchGroup) => {
-                           return searchGroup.find((resultItem) => {
-                               return resultItem.id === result.id;
-                           })
-                       })
+            const appearsInAllArrays = firstArray.filter((result) => {
+                return multiSearchMatch.every((searchGroup) => {
+                        return searchGroup.find((resultItem) => {
+                            return resultItem.id === result.id;
+                        });
+                    });
 
-           });
+            });
 
 
            return appearsInAllArrays;
@@ -493,25 +418,6 @@ const GlobalSearch = () => {
 
         }
     }
-
-    // clear button
-
-    // results:
-    // 1. Variables - Done
-    // 2. Library classes - Done
-    // 3. Components - Done
-    // 4. Pages (pages) - Done
-    // 5. Patterns
-    // 5. Custom properties
-    // 6. Copy writing
-
-    // Search category order (smallest to largest):
-    // 1 - Component
-    // 2 - Pattern
-    // 3 - Library
-    // 4 - Custom props
-    // 5 - Pages
-    // 6 - Variables
 
     const outputVariables = outputValue.filter((outputItem) => outputItem.searchType === 'variable');
     const outputComponents = outputValue.filter((outputItem) => outputItem.searchType === 'component');
