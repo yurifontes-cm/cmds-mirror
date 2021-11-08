@@ -24,7 +24,9 @@
     "form",
     "button",
     "link",
-    "interactive"
+    "icon",
+    "iconbutton",
+    "anchor"
   ],
   "files": [
     "dist"
