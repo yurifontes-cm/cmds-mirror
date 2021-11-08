@@ -658,19 +658,17 @@ const GlobalSearch = () => {
                                     {outputPages.map(
                                         ({id, identifier}, index) => {
                                             return (
-                                                <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
-                                                    <button
-                                                        onKeyDown={onButtonKeyDown}
-                                                        tabIndex={-1}
-                                                        className="cmds-docs-global-search__result-button"
-                                                        type="button"
-                                                        onClick={() => {
-                                                            window.location.assign(`/#${identifier}`);
-                                                            closeControlMenu();
-                                                        }}>
-                                                            {id}
-                                                    </button>
-                                                </li>
+                                                <GlobalSearchResultItem
+                                                    key={`${id}-${index}`}
+                                                    id={id}
+                                                    onKeyDown={onButtonKeyDown}
+                                                    onClick={() => {
+                                                        window.location.assign(`/#${identifier}`);
+                                                        closeControlMenu();
+                                                    }}
+                                                >
+                                                    {id}
+                                                </GlobalSearchResultItem>
                                             );
                                         }
                                     )}
