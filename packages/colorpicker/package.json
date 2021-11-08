@@ -24,7 +24,11 @@
     "selector",
     "hue",
     "rgb",
-    "hex"
+    "hex",
+    "color-picker",
+    "picker",
+    "color",
+    "popup"
   ],
   "files": [
     "dist"
