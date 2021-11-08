@@ -20,7 +20,6 @@
     "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
-    "radio",
     "checkbox",
     "switch",
     "on off",
