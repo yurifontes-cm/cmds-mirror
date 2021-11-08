@@ -6,7 +6,7 @@ import {Link, useHistory} from 'react-router-dom';
 import {browseComponentsData} from '../../data/browseComponentsData';
 import {cssLibData} from '../../pages/Foundation/CSSLibrary/CssData';
 import {pageSearchTerms} from '../../pages/pageSearchTerms';
-
+import {GlobalSearchResultItem} from './GlobalSearchResultItem';
 import './GlobalSearch.scss';
 
 import {
@@ -541,14 +541,19 @@ const GlobalSearch = () => {
                                 {closestMatch !== undefined
                                 ? <div className="cmds-docs-global-search__result-category">
                                     <h3 className="cmds-docs-global-search__result-category-heading">Closest match</h3>
-                                    <div className="cmds-docs-global-search__result-item"><button
-                                        type="button"
-                                        onKeyDown={onButtonKeyDown}
-                                        onClick={() => {
-                                            window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
-                                            closeControlMenu();
-                                        }}>{closestMatch.displayText}</button>
-                                     </div>
+                                    <ul>
+                                        <GlobalSearchResultItem
+                                            key="closest-match"
+                                            id="closest-match"
+                                            onKeyDown={onButtonKeyDown}
+                                            onClick={() => {
+                                                window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
+                                                closeControlMenu();
+                                            }}
+                                        >
+                                            {closestMatch.displayText}
+                                        </GlobalSearchResultItem>
+                                    </ul>
                                 </div> : null}
                                 {outputComponents.length > 0
                                 ? <div className="cmds-docs-global-search__result-category">
@@ -557,20 +562,17 @@ const GlobalSearch = () => {
                                     {outputComponents.map(
                                         ({label}, index) => {
                                             return (
-                                                    <li key={`${label}-${index}`} className="cmds-docs-global-search__result-item">
-                                                        <button
-                                                            className="cmds-docs-global-search__result-button"
-                                                            onKeyDown={onButtonKeyDown}
-                                                            type="button"
-                                                            tabIndex={-1}
-                                                            onClick={() => {
-                                                                window.location.assign(`/#/components/${label}`);
-                                                                closeControlMenu();
-                                                            }}>
-                                                                {label}
-                                                        </button>
-                                                    </li>
-
+                                                <GlobalSearchResultItem
+                                                    key={`${label}-${index}`}
+                                                    id={label}
+                                                    onKeyDown={onButtonKeyDown}
+                                                    onClick={() => {
+                                                        window.location.assign(`/#/components/${label}`);
+                                                        closeControlMenu();
+                                                    }}
+                                                >
+                                                    {label}
+                                                </GlobalSearchResultItem>
                                             );
                                         }
                                     )}
@@ -587,18 +589,18 @@ const GlobalSearch = () => {
 
                                                         {items.map((item, index) => {
                                                             return (
-                                                                <li key={`${item.id}-${index}`} className="cmds-docs-global-search__result-item">
-                                                                    <button
-                                                                        onKeyDown={onButtonKeyDown}
-                                                                        tabIndex={-1}
-                                                                        className="cmds-docs-global-search__result-button"
-                                                                        type="button" onClick={() => {
+                                                                <GlobalSearchResultItem
+                                                                    key={`${item.id}-${index}`}
+                                                                    id={item.id}
+                                                                    onKeyDown={onButtonKeyDown}
+                                                                    onClick={() => {
                                                                         window.location.assign(`/#/foundation/css-library?search=${item.name}`);
                                                                         closeControlMenu();
-                                                                    }}>
-                                                                        {item.name}
-                                                                    </button>
-                                                                </li>);
+                                                                    }}
+                                                                >
+                                                                    {item.name}
+                                                                </GlobalSearchResultItem>
+                                                            );
                                                         })}
 
                                                 </React.Fragment>
@@ -644,19 +646,22 @@ const GlobalSearch = () => {
                                         ({type, id}, index) => {
 
                                             return (
-                                                <li key={`${id}-${index}`} className="cmds-docs-global-search__result-item">
-                                                    <button
-                                                        onKeyDown={onButtonKeyDown}
-                                                        tabIndex={-1}
-                                                        className="cmds-docs-global-search__result-button"
-                                                        type="button"
-                                                        onClick={() => {
-                                                            window.location.assign(`/#/foundation/variables?search=${id}`);
-                                                            closeControlMenu();
-                                                        }}>
-                                                            <div style={{display: 'flex', 'justifyContent': 'space-between'}}><span>{id}</span><span>{variableTypeMapToWord[type]}</span></div>
-                                                    </button>
-                                                </li>
+                                                <GlobalSearchResultItem
+                                                    key={`${id}-${index}`}
+                                                    id={id}
+                                                    onKeyDown={onButtonKeyDown}
+                                                    onClick={() => {
+                                                        window.location.assign(`/#/foundation/variables?search=${id}`);
+                                                        closeControlMenu();
+                                                    }}
+                                                >
+                                                    <div className="cmds-docs-global-search-result-item__button-inner cmds-g-layout-pinned">
+                                                        <span>{id}</span>
+                                                        <span className="cmds-docs-global-search-result-item__button-inner-type">
+                                                            {variableTypeMapToWord[type]}
+                                                        </span>
+                                                    </div>
+                                                </GlobalSearchResultItem>
                                             );
                                         }
                                     )}
