@@ -7,6 +7,7 @@ import {cssLibData} from '../../pages/Foundation/CSSLibrary/CssData';
 import {pageSearchTerms} from '../../pages/pageSearchTerms';
 import {UIPatternSearchTerms} from '../../pages/UIPatterns/UIPatternSearchTerms';
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';
+import { GlobalSearchSuggestions } from './GlobalSearchSuggestions';
 import './GlobalSearch.scss';
 
 import {focusFirstElement, focusFirstLetterElement, focusNextElementInList, focusPreviousElementInList, getFocusableElements} from './focusUtils';
@@ -469,9 +470,7 @@ const GlobalSearch = () => {
                             }} />
                         </div>
                         {!searchTerm && (
-                            <div className="cmds-docs-global-search__empty-state">
-                                well hello there I see you have found the secret labyrinth of perennially tasty ramen 🍜
-                            </div>
+                            <GlobalSearchSuggestions />
                         )}
                         {outputValue.length > 0 && (
                             <div className="cmds-docs-global-search__results" ref={resultPanelRef}>
