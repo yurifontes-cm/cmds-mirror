@@ -1,0 +1,9 @@
+@import '@cmds/css-internal/index.scss';
+
+.cmds-docs-global-search-suggestions {
+    align-items: center;
+    display: flex;
+    flex-grow: 1;
+    justify-content: center;
+    min-height: 50vh;
+}
