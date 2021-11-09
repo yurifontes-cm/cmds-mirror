@@ -14,6 +14,8 @@ import './GlobalSearch.scss';
 
 import {focusFirstElement, focusFirstLetterElement, focusNextElementInList, focusPreviousElementInList, getFocusableElements} from './focusUtils';
 
+import {normalizeString, createContainsString} from './searchUtils';
+
 import {
     color as variableColours,
     animation as variableAnimation,
@@ -105,10 +107,6 @@ const GlobalSearch = () => {
 
     // class values will appear here
     const allValues = [...UIPatternSearchTerms, ...cssLibraryValues, ...componentValues, ...pageSearchTerms, ...customPropsData, ...allVariableValues];
-
-    const normalizeString = (str: string) => str && str.toLowerCase().trim();
-
-    const createContainsString = (arr: string[]) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
 
     const clearValues = () => {
         setSearchTerm('');
