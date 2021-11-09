@@ -26,6 +26,7 @@
   ],
   "cmds:status": "experimental",
   "category": "structure",
+  "keywords": ["actions", "bar", "sticky"],
   "cmds:component": "action-bar",
   "cmds:menuname": "ActionBar",
   "cmds:shortdesc": "The ActionBar is a panel that appears on top of page content. It surfaces quick actions that can be performed on a single item, or for more than one item when selected in bulk.",
