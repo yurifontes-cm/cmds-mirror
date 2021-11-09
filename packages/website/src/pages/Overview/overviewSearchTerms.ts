@@ -7,4 +7,12 @@ export const overviewSearchTerms = [
         displayText: 'Getting started',
         identifier: '/overview/getstarted',
     },
+    {
+        searchType: 'pages',
+        name: 'component-status',
+        id: 'Component status',
+        keywords: ['status', 'version'],
+        displayText: 'Component status',
+        identifier: '/overview/status',
+    },
 ];
