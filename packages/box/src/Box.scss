@@ -14,6 +14,9 @@
     --cmds-interface-box-spacing-large: rem($cmds-g-space-large);
     --cmds-interface-box-spacing-x-large: rem($cmds-g-space-x-large);
     --cmds-interface-box-spacing-xx-large: rem($cmds-g-space-xx-large);
+    --cmds-interface-box-close-icon-dimensions: rem(16);
+    --cmds-interface-box-close-icon-spacing-horizontal: rem(20);
+    --cmds-interface-box-close-icon-spacing-vertical: rem($cmds-g-space-small);
 }
 
 /**
@@ -31,6 +34,22 @@
 .cmds-box.cmds-box--dark {
     background-color: $cmds-box-dark-background-color;
     box-shadow: none;
+}
+
+/**
+ * Close button.
+ */
+
+.cmds-box__close {
+    padding-bottom: var(--cmds-interface-box-close-icon-spacing-vertical);
+    padding-left: var(--cmds-interface-box-close-icon-spacing-horizontal);
+    padding-right: var(--cmds-interface-box-close-icon-spacing-horizontal);
+    padding-top: var(--cmds-interface-box-close-icon-spacing-vertical);
+}
+
+.cmds-box__close svg {
+    height: var(--cmds-interface-box-close-icon-dimensions);
+    width: var(--cmds-interface-box-close-icon-dimensions);
 }
 
 /**

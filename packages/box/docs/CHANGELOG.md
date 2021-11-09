@@ -1,3 +1,9 @@
+#### 4.4.0 (9 Nov 2021)
+* Add: New properties to custom property interface to customise positioning and size of close icon:
+    - `--cmds-interface-box-close-icon-dimensions`
+    - `--cmds-interface-box-close-icon-spacing-horizontal`
+    - `--cmds-interface-box-close-icon-spacing-vertical`
+
 #### 4.3.0 (1 Nov 2021)
 * Add: Custom property interface. Following the pattern `--cmds-interface-box-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. The available properties are:
     - `--cmds-interface-box-border-radius` (complete value with units)

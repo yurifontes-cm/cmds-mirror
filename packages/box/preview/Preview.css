@@ -40,6 +40,8 @@
         --cmds-interface-box-spacing-large: 20px;
         --cmds-interface-box-spacing-x-large: 24px;
         --cmds-interface-box-spacing-xx-large: 32px;
+        --cmds-interface-box-close-icon-spacing-horizontal: 12px;
+        --cmds-interface-box-close-icon-spacing-vertical: 12px;
     }
 }
 

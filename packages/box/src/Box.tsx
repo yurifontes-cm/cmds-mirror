@@ -155,7 +155,13 @@ class Box extends PureComponent<Props, {}> {
             <div className={classList}>
                 {children}
                 {onClose && (
-                    <CloseButton ariaLabel="Close the banner" size="small" spacing="wide" onClick={onClose} className="cmds-box__close" />
+                    <CloseButton
+                        ariaLabel="Close box"
+                        size="small"
+                        spacing="even"
+                        onClick={onClose}
+                        className="cmds-box__close"
+                    />
                 )}
             </div>
         );
