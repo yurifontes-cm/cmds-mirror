@@ -367,8 +367,13 @@ const GlobalSearch = () => {
             event.preventDefault();
 
             const resultsPanel = resultPanelRef.current;
+            const clearButton = clearButtonRef.current;
 
-            focusFirstElement(resultsPanel);
+            if (resultsPanel) {
+                focusFirstElement(resultsPanel);
+            } else {
+                clearButton.focus();
+            }
         }
 
         if (event.key === 'Enter') {
