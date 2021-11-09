@@ -290,7 +290,7 @@ const GlobalSearch = () => {
               return `/#/components/${identifier}`;
             }
             case 'custom-props': {
-                return `/#/components/${identifier}/technical`;
+                return `/#/components/${identifier}/technical/custom-props`;
               }
             case 'library': {
               return `/#/foundation/css-library?search=${identifier}`;
@@ -400,7 +400,7 @@ const GlobalSearch = () => {
                     break;
                   }
                   case 'custom-props': {
-                    window.location.assign(`/#/components/${identifier}/technical`);
+                    window.location.assign(`/#/components/${identifier}/technical/custom-props`);
                     closeControlMenu();
                     return;
                   };

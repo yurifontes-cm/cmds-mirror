@@ -5,7 +5,7 @@ import {ComponentPanel} from '../../components/ComponentPanel';
 import {Table, Tr, Th, Td} from '../../components/Table';
 import {CodeSample} from '../../components/CodeSample';
 import {CopyButton} from '../../components/CopyButton';
-import {GithubIcon, LinkIcon} from '../../components/Icon';
+import {GithubIcon} from '../../components/Icon';
 import {HeadingWithLink} from '../../components/HeadingLink';
 import {MarkdownParser} from './MarkdownParser';
 
@@ -52,7 +52,7 @@ const PropTable = ({rows}: PropTable) => {
 
 const CustomPropTable = ({rows}: any) => {
     return (
-        <div>
+        <div id="tab-name-technical-custom-props">
             <Spacing top="large" bottom="small">
                 <h2 className="cmds-docs-heading-size-large">CSS Custom Properties</h2>
             </Spacing>
@@ -234,7 +234,7 @@ ${dependencyString}`;
     return (
         <ComponentPanel>
             <Spacing bottom="base">
-                <div className="cmds-docs-properties">
+                <div id="tab-name-technical-properties" className="cmds-docs-properties">
                     <div style={{display: 'flex', justifyContent: 'space-between', width: '100%'}}>
                         <h2 className="cmds-docs-heading-size-large">Properties</h2>
                         <div
@@ -256,7 +256,7 @@ ${dependencyString}`;
                     {hasChildComponents && <ChildComponentProps />}
                     {customPropsData.length > 0 ? <CustomPropTable rows={customPropsData} /> : null}
                 </div>
-                <div className="cmds-docs-installation">
+                <div id="tab-name-technical-installation" className="cmds-docs-installation">
                     <Spacing bottom="small" top="large">
                         <h2 className="cmds-docs-heading-size-large">Installation</h2>
                     </Spacing>
@@ -269,7 +269,7 @@ ${dependencyString}`;
                 </div>
 
                 {Boolean(qaHook) && (
-                    <div className="cmds-docs-qa-hook">
+                    <div id="tab-name-technical-testing" className="cmds-docs-qa-hook">
                         <Spacing bottom="small" top="large">
                             <h2 className="cmds-docs-heading-size-large">Testing</h2>
                         </Spacing>
@@ -281,7 +281,7 @@ ${dependencyString}`;
                 )}
 
                 {Boolean(changelog) && (
-                    <div className="cmds-docs-changelog cmds-docs-styled-links">
+                    <div id="tab-name-technical-changelog" className="cmds-docs-changelog cmds-docs-styled-links">
                         <Spacing bottom="small" top="large">
                             <HeadingWithLink
                                 id="changelog"

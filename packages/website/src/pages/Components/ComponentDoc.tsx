@@ -30,7 +30,7 @@ interface ComponentDoc {
 const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlot, routeProps, techSpecDescription = {}}: ComponentDoc) => {
     const {match} = routeProps;
     const {params} = match;
-    const {topic} = params;
+    const {topic, subtopic} = params;
     const docLookup = docsByName as any;
 
     const variablesLookup = docsVariablesByName as any;
@@ -58,7 +58,6 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
     const location = useLocation();
 
     useEffect(() => {
-        const {pathname} = location;
 
         if (topic === undefined && location.hash === '') {
             setActiveTab('examples');
@@ -69,11 +68,15 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
 
         setActiveTab(activeTabTopic);
 
-        const targetId = document.querySelector(`#tab-name-${topic}`);
+        const targetId = subtopic ? `#tab-name-${topic}-${subtopic}` : `#tab-name-${topic}`;
 
-        if (targetId && location.hash === '') {
+        const targetElement = document.querySelector(targetId);
+
+        console.log({targetElement});
+
+        if (targetElement && location.hash === '') {
             window.setTimeout(() => {
-                targetId.scrollIntoView({
+                targetElement.scrollIntoView({
                     behavior: 'smooth',
                     block: 'start',
                     inline: 'nearest',
