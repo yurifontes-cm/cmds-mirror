@@ -437,7 +437,14 @@ const GlobalSearch = () => {
             }
             case 'Tab': {
                 event.preventDefault();
-                inputRef.current.focus();
+
+                const resultsPanel = resultPanelRef.current;
+
+                if (event.shiftKey && resultsPanel) {
+                    focusFirstElement(resultsPanel);
+                } else {
+                    inputRef.current.focus();
+                }
             }
             default: {
                 break;
