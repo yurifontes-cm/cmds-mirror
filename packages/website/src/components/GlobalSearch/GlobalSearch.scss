@@ -73,6 +73,7 @@
 
 .cmds-docs-global-search__input-clear-button:focus {
     background-color: var(--cmds-docs-color-link-underline);
+    outline: 0;
 }
 
 .cmds-docs-global-search__results {

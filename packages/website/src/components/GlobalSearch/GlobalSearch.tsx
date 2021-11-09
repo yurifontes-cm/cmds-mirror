@@ -34,6 +34,8 @@ const GlobalSearch = () => {
 
     const resultPanelRef = useRef(null);
 
+    const clearButtonRef = useRef(null);
+
     const [isGlobalSearchActive, setGlobalSearchActive] = useState(false);
 
     const [searchTerm, setSearchTerm] = useState('');
@@ -334,7 +336,11 @@ const GlobalSearch = () => {
             case 'Tab': {
                 event.preventDefault();
 
-                inputRef.current.focus();
+                if (event.shiftKey) {
+                    inputRef.current.focus();
+                } else {
+                    clearButtonRef.current.focus();
+                }
 
                 break;
 
@@ -348,7 +354,15 @@ const GlobalSearch = () => {
 
     const onSearchKeydown = (event: React.KeyboardEvent) => {
 
-        if (event.key === 'Tab' || event.key === 'ArrowDown') {
+        if (event.key === 'Tab' && event.shiftKey) {
+            event.preventDefault();
+
+            const clearButton = clearButtonRef.current;
+
+            clearButton.focus();
+        }
+
+        if (event.key === 'Tab' && !event.shiftKey || event.key === 'ArrowDown') {
             event.preventDefault();
 
             const resultsPanel = resultPanelRef.current;
@@ -409,6 +423,22 @@ const GlobalSearch = () => {
         }
     }
 
+    const onClearButtonKeyDown = (event: React.KeyboardEvent) => {
+        switch(event.key) {
+            case 'Enter': {
+                clearValues();
+                inputRef.current.focus();
+            }
+            case 'Tab': {
+                event.preventDefault();
+                inputRef.current.focus();
+            }
+            default: {
+                break;
+            }
+        }
+    }
+
     const outputVariables = outputValue.filter((outputItem) => outputItem.searchType === 'variables');
     const outputComponents = outputValue.filter((outputItem) => outputItem.searchType === 'components');
     const outputLibrary = outputValue.filter((outputItem) => outputItem.searchType === 'library');
@@ -465,7 +495,9 @@ const GlobalSearch = () => {
                                     setOutputValue(valuesFound as any);
                             }} />
                             <button
+                                ref={clearButtonRef}
                                 className="cmds-docs-global-search__input-clear-button"
+                                onKeyDown={onClearButtonKeyDown}
                                 onClick={() => {clearValues()}}
                             >
                                 Clear
