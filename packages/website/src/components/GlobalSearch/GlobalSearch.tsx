@@ -464,6 +464,12 @@ const GlobalSearch = () => {
 
                                     setOutputValue(valuesFound as any);
                             }} />
+                            <button
+                                className="cmds-docs-global-search__input-clear-button"
+                                onClick={() => {clearValues()}}
+                            >
+                                Clear
+                            </button>
                         </div>
                         {!searchTerm && (
                             <div ref={resultPanelRef}>

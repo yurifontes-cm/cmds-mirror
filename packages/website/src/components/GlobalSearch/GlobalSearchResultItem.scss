@@ -9,10 +9,6 @@
     position: relative;
 }
 
-.cmds-docs-global-search-result-item:nth-child(odd) {
-    // background-color: var(--cmds-docs-color-background-panel);
-}
-
 .cmds-docs-global-search-result-item:hover {
     background: var(--cmds-docs-color-background-link-sidebar-active);
 }

@@ -59,6 +59,22 @@
     outline: 0;
 }
 
+.cmds-docs-global-search__input-clear-button {
+    border-radius: 3px;
+    padding: rem(2) rem(8);
+    position: absolute;
+    right: 6px;
+    top: 6px;
+}
+
+.cmds-docs-global-search__input-clear-button:hover {
+    background: var(--cmds-docs-color-background-link-sidebar-active);
+}
+
+.cmds-docs-global-search__input-clear-button:focus {
+    background-color: var(--cmds-docs-color-link-underline);
+}
+
 .cmds-docs-global-search__results {
     overflow-y: scroll;
     position: relative;
@@ -71,7 +87,7 @@
 }
 
 .cmds-docs-global-search__results-message {
-    padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
+    padding: rem(12) rem($cmds-g-space-small);
 }
 
 .cmds-docs-global-search__result-category:not(:last-child) {
