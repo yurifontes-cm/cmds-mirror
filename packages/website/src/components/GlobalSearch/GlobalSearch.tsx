@@ -428,6 +428,15 @@ const GlobalSearch = () => {
         'spacing': 'Spacing',
     }
 
+    const searchTypeToWord = {
+        'custom-props': 'Custom properties',
+        'library': 'CSS Library',
+        'components': 'Component',
+        'pages': 'Page',
+        'variables': 'Variable',
+        'patterns': 'Pattern',
+    }
+
 
     return isGlobalSearchActive ? (
         <div className="cmds-docs-global-search">
@@ -479,7 +488,12 @@ const GlobalSearch = () => {
                                                 closeControlMenu();
                                             }}
                                         >
-                                            {closestMatch.displayText}
+                                            <div className="cmds-docs-global-search-result-item__button-inner cmds-g-layout-pinned">
+                                                <span>{closestMatch.displayText}</span>
+                                               {searchTypeToWord[closestMatch.searchType] ? <span className="cmds-docs-global-search-result-item__button-inner-type">
+                                                    {searchTypeToWord[closestMatch.searchType]}
+                                                </span> : null}
+                                            </div>
                                         </GlobalSearchResultItem>
                                     </ul>
                                 </div> : null}
@@ -602,12 +616,7 @@ const GlobalSearch = () => {
                                                         closeControlMenu();
                                                     }}
                                                 >
-                                                    <div className="cmds-docs-global-search-result-item__button-inner cmds-g-layout-pinned">
-                                                        <span>{id}</span>
-                                                        <span className="cmds-docs-global-search-result-item__button-inner-type">
-                                                            Pattern
-                                                        </span>
-                                                    </div>
+                                                    {id}
                                                 </GlobalSearchResultItem>
                                             );
                                         }
