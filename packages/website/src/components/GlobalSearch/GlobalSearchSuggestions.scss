@@ -4,6 +4,13 @@
     align-items: center;
     display: flex;
     flex-grow: 1;
-    justify-content: center;
-    min-height: 50vh;
+    // justify-content: center;
+    // min-height: 50vh;
+    padding: var(--cmds-docs-spacing-8) var(--cmds-docs-spacing-16);
+}
+
+.cmds-docs-global-search-suggestions__text {
+    color: #8a8f93;
+    font-size: var(--cmds-docs-font-size-14);
+    text-align: left;
 }
