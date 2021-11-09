@@ -7,7 +7,8 @@ import {cssLibData} from '../../pages/Foundation/CSSLibrary/CssData';
 import {pageSearchTerms} from '../../pages/pageSearchTerms';
 import {UIPatternSearchTerms} from '../../pages/UIPatterns/UIPatternSearchTerms';
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';
-import { GlobalSearchSuggestions } from './GlobalSearchSuggestions';
+import {GlobalSearchSuggestions} from './GlobalSearchSuggestions';
+import {GlobalSearchForm} from './GlobalSearchForm';
 import './GlobalSearch.scss';
 
 import {focusFirstElement, focusFirstLetterElement, focusNextElementInList, focusPreviousElementInList, getFocusableElements} from './focusUtils';
@@ -473,36 +474,25 @@ const GlobalSearch = () => {
                     setGlobalSearchActive(false);
                 }}>
                     <div className="cmds-docs-global-search__panel">
-                        <div className="cmds-docs-global-search__input-wrapper">
-                            <label className="cmds-g-visuallyhidden" htmlFor="global-search">Search the site</label>
-                            <input
-                                autoComplete="off"
-                                placeholder="Search the Campaign Monitor Design System"
-                                ref={inputRef}
-                                className="cmds-docs-global-search__input"
-                                id="global-search"
-                                onKeyDown={onSearchKeydown}
-                                value={searchTerm} type="text" onChange={(event) => {
+                        <GlobalSearchForm
+                            inputRef={inputRef}
+                            onInputKeydown={onSearchKeydown}
+                            value={searchTerm}
+                            onInputChange={(event) => {
+                                const {currentTarget} = event;
 
-                                    const {currentTarget} = event;
+                                const {value} = currentTarget;
 
-                                    const {value} = currentTarget;
+                                setSearchTerm(value);
 
-                                    setSearchTerm(value);
+                                const valuesFound = searchValues(value);
 
-                                    const valuesFound = searchValues(value);
-
-                                    setOutputValue(valuesFound as any);
-                            }} />
-                            <button
-                                ref={clearButtonRef}
-                                className="cmds-docs-global-search__input-clear-button"
-                                onKeyDown={onClearButtonKeyDown}
-                                onClick={() => {clearValues()}}
-                            >
-                                Clear
-                            </button>
-                        </div>
+                                setOutputValue(valuesFound as any);
+                            }}
+                            clearButtonRef={clearButtonRef}
+                            onClearButtonKeyDown={onClearButtonKeyDown}
+                            onClearButtonClick={() => {clearValues()}}
+                        />
                         {!searchTerm && (
                             <div ref={resultPanelRef}>
                                 <GlobalSearchSuggestions

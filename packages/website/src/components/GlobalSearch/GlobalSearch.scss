@@ -31,51 +31,6 @@
     width: min(1000px, 96vw);
 }
 
-.cmds-docs-global-search__input-wrapper {
-    border-bottom: 1px solid #d6d7df;
-    position: sticky;
-    top: 0;
-    width: 100%;
-    z-index: 1;
-}
-
-.cmds-docs-global-search__input {
-    appearance: none;
-    border: none;
-    box-shadow: none;
-    background: #fff;
-    width: 100%;
-    font-size: 14px;
-    line-height: 1;
-    height: 40px;
-    padding: 16px 16px;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.cmds-docs-global-search__input:focus {
-    background-color: rgba(229, 233, 236, 0.35);
-    border-radius: 8px 8px 0 0;
-    outline: 0;
-}
-
-.cmds-docs-global-search__input-clear-button {
-    border-radius: 3px;
-    padding: rem(2) rem(8);
-    position: absolute;
-    right: 6px;
-    top: 6px;
-}
-
-.cmds-docs-global-search__input-clear-button:hover {
-    background: var(--cmds-docs-color-background-link-sidebar-active);
-}
-
-.cmds-docs-global-search__input-clear-button:focus {
-    background-color: var(--cmds-docs-color-link-underline);
-    outline: 0;
-}
-
 .cmds-docs-global-search__results {
     overflow-y: scroll;
     position: relative;
