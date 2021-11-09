@@ -17,7 +17,7 @@ const customProps = [
     },
     {
         name: '--cmds-interface-box-close-icon-dimensions',
-        description: 'Dimensions of close icon in close button.'
+        description: 'Determines width and height of close icon in close button.'
     },
     {
         name: '--cmds-interface-box-close-icon-spacing-horizontal',
