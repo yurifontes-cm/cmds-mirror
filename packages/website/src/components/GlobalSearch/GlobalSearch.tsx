@@ -518,7 +518,7 @@ const GlobalSearch = () => {
                                                     id={displayText}
                                                     onKeyDown={onButtonKeyDown}
                                                     onClick={() => {
-                                                        window.location.assign(`/#/components/${identifier}/technical`);
+                                                        window.location.assign(`/#/components/${identifier}/technical/custom-props`);
                                                         closeControlMenu();
                                                     }}
                                                 >

@@ -8,6 +8,7 @@ import {CopyButton} from '../../components/CopyButton';
 import {GithubIcon} from '../../components/Icon';
 import {HeadingWithLink} from '../../components/HeadingLink';
 import {MarkdownParser} from './MarkdownParser';
+import {useParams} from 'react-router-dom';
 
 import {TechSpecDescription} from './Componentdoc';
 
@@ -52,9 +53,9 @@ const PropTable = ({rows}: PropTable) => {
 
 const CustomPropTable = ({rows}: any) => {
     return (
-        <div id="tab-name-technical-custom-props">
+        <div>
             <Spacing top="large" bottom="small">
-                <h2 className="cmds-docs-heading-size-large">CSS Custom Properties</h2>
+                <h2 id="tab-name-technical-custom-props" className="cmds-docs-heading-size-large">CSS Custom Properties</h2>
             </Spacing>
             <Spacing between="base">
                 <p>The custom properties interface gives access to specific values in a component to extend the component to meet changing requirements.</p>
@@ -230,6 +231,29 @@ ${dependencyString}`;
     };
 
     const hasChildComponents = !!(Boolean(childComponents) && childComponents.length > 0);
+
+    const params = useParams();
+
+    useEffect(() => {
+        const {subtopic, topic} = params;
+
+        if (subtopic) {
+            const targetId = subtopic ? `#tab-name-${topic}-${subtopic}` : `#tab-name-${topic}`;
+
+            const targetElement = document.querySelector(targetId);
+
+
+            if (targetElement) {
+                // window.setTimeout(() => {
+                    targetElement.scrollIntoView({
+                        // behavior: 'smooth',
+                        // block: 'start',
+                        // inline: 'nearest',
+                    });
+                // });
+            }
+        }
+    }, []);
 
     return (
         <ComponentPanel>

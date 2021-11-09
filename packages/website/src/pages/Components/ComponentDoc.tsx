@@ -68,13 +68,12 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
 
         setActiveTab(activeTabTopic);
 
-        const targetId = subtopic ? `#tab-name-${topic}-${subtopic}` : `#tab-name-${topic}`;
+        const targetId = `#tab-name-${topic}`;
 
         const targetElement = document.querySelector(targetId);
 
-        console.log({targetElement});
 
-        if (targetElement && location.hash === '') {
+        if (!subtopic && targetElement && location.hash === '') {
             window.setTimeout(() => {
                 targetElement.scrollIntoView({
                     behavior: 'smooth',

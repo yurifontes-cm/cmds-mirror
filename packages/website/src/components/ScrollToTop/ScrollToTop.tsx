@@ -3,15 +3,18 @@ import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory,
 
 export function ScrollToTop() {
     const location = useLocation();
+    const params = useParams();
 
     const {pathname} = location;
 
     useEffect(() => {
-        if (location.hash === '') {
+        const {topic, subtopic} = params;
+
+        if (location.hash === '' && topic === undefined && subtopic === undefined) {
             window.scrollTo({
                 top: 0,
                 left: 0,
-                behavior: 'smooth',
+                // behavior: 'smooth',
             });
         }
 
