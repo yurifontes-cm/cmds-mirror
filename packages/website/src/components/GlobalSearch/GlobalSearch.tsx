@@ -351,13 +351,9 @@ const GlobalSearch = () => {
         if (event.key === 'Tab' || event.key === 'ArrowDown') {
             event.preventDefault();
 
-            if (outputValue.length > 0) {
+            const resultsPanel = resultPanelRef.current;
 
-
-                const resultsPanel = resultPanelRef.current;
-
-                focusFirstElement(resultsPanel);
-            }
+            focusFirstElement(resultsPanel);
         }
 
         if (event.key === 'Enter') {
@@ -470,7 +466,12 @@ const GlobalSearch = () => {
                             }} />
                         </div>
                         {!searchTerm && (
-                            <GlobalSearchSuggestions />
+                            <div ref={resultPanelRef}>
+                                <GlobalSearchSuggestions
+                                    onClose={closeControlMenu}
+                                    onKeyDown={onButtonKeyDown}
+                                />
+                            </div>
                         )}
                         {outputValue.length > 0 && (
                             <div className="cmds-docs-global-search__results" ref={resultPanelRef}>
