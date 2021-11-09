@@ -602,7 +602,12 @@ const GlobalSearch = () => {
                                                         closeControlMenu();
                                                     }}
                                                 >
-                                                    {id}
+                                                    <div className="cmds-docs-global-search-result-item__button-inner cmds-g-layout-pinned">
+                                                        <span>{id}</span>
+                                                        <span className="cmds-docs-global-search-result-item__button-inner-type">
+                                                            Pattern
+                                                        </span>
+                                                    </div>
                                                 </GlobalSearchResultItem>
                                             );
                                         }

@@ -3,7 +3,7 @@ export const UIPatternSearchTerms = [
         searchType: 'patterns',
         name: 'Dialogs',
         id: 'Dialogs',
-        keywords: ['alert', 'dialog', 'choice', 'modal', 'close', 'prompt', 'delete'],
+        keywords: ['alert', 'dialog', 'choice', 'modal', 'close', 'prompt', 'delete', 'pain'],
         displayText: 'Dialogs',
         identifier: '/ui-patterns/dialogs',
     },
