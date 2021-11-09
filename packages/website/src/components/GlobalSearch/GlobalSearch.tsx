@@ -6,6 +6,7 @@ import {customPropsData} from '../../data/customPropsData';
 import {cssLibData} from '../../pages/Foundation/CSSLibrary/CssData';
 import {pageSearchTerms} from '../../pages/pageSearchTerms';
 import {UIPatternSearchTerms} from '../../pages/UIPatterns/UIPatternSearchTerms';
+import {GlobalSearchResultGroup} from './GlobalSearchResultGroup';
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';
 import {GlobalSearchSuggestions} from './GlobalSearchSuggestions';
 import {GlobalSearchForm} from './GlobalSearchForm';
@@ -477,6 +478,7 @@ const GlobalSearch = () => {
         'patterns': 'Pattern',
     }
 
+    const showNoResults = outputValue.length === 0 && searchTerm;
 
     return isGlobalSearchActive ? (
         <div className="cmds-docs-global-search">
@@ -515,32 +517,27 @@ const GlobalSearch = () => {
                         )}
                         {outputValue.length > 0 && (
                             <div className="cmds-docs-global-search__results" ref={resultPanelRef}>
-                                {closestMatch !== undefined
-                                ? <div className="cmds-docs-global-search__result-category">
-                                    <h3 className="cmds-docs-global-search__result-category-heading">Closest match</h3>
-                                    <ul>
-                                        <GlobalSearchResultItem
-                                            key="closest-match"
-                                            id="closest-match"
-                                            onKeyDown={onButtonKeyDown}
-                                            onClick={() => {
-                                                window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
-                                                closeControlMenu();
-                                            }}
-                                        >
-                                            <div className="cmds-docs-global-search-result-item__button-inner cmds-g-layout-pinned">
-                                                <span>{closestMatch.displayText}</span>
-                                               {searchTypeToWord[closestMatch.searchType] ? <span className="cmds-docs-global-search-result-item__button-inner-type">
-                                                    {searchTypeToWord[closestMatch.searchType]}
-                                                </span> : null}
-                                            </div>
-                                        </GlobalSearchResultItem>
-                                    </ul>
-                                </div> : null}
-                                {outputComponents.length > 0
-                                ? <div className="cmds-docs-global-search__result-category">
-                                    <h3 className="cmds-docs-global-search__result-category-heading">Components</h3>
-                                    <ul>
+                            {closestMatch !== undefined
+                                ? <GlobalSearchResultGroup heading="Closest match">
+                                    <GlobalSearchResultItem
+                                        key="closest-match"
+                                        id="closest-match"
+                                        onKeyDown={onButtonKeyDown}
+                                        onClick={() => {
+                                            window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
+                                            closeControlMenu();
+                                        }}
+                                    >
+                                        <div className="cmds-docs-global-search-result-item__button-inner cmds-g-layout-pinned">
+                                            <span>{closestMatch.displayText}</span>
+                                           {searchTypeToWord[closestMatch.searchType] ? <span className="cmds-docs-global-search-result-item__button-inner-type">
+                                                {searchTypeToWord[closestMatch.searchType]}
+                                            </span> : null}
+                                        </div>
+                                    </GlobalSearchResultItem>
+                                </GlobalSearchResultGroup> : null}
+                            {outputComponents.length > 0
+                                ? <GlobalSearchResultGroup heading="Components">
                                     {outputComponents.map(
                                         ({label, identifier}, index) => {
                                             return (
@@ -558,12 +555,9 @@ const GlobalSearch = () => {
                                             );
                                         }
                                     )}
-                                    </ul>
-                            </div> : null }
+                                </GlobalSearchResultGroup> : null }
                             {outputCustomProps.length > 0
-                                ? <div className="cmds-docs-global-search__result-category">
-                                    <h3 className="cmds-docs-global-search__result-category-heading">CSS Custom properties</h3>
-                                    <ul>
+                                ? <GlobalSearchResultGroup heading="CSS custom properties">
                                     {outputCustomProps.map(
                                         ({displayText, identifier}, index) => {
                                             return (
@@ -581,12 +575,9 @@ const GlobalSearch = () => {
                                             );
                                         }
                                     )}
-                                    </ul>
-                            </div> : null }
+                                </GlobalSearchResultGroup> : null }
                             {outputLibrary.length > 0
-                            ? <div className="cmds-docs-global-search__result-category">
-                                    <h3 className="cmds-docs-global-search__result-category-heading">Library</h3>
-                                    <ul>
+                                ? <GlobalSearchResultGroup heading="Library">
                                     {outputLibrary.map(
                                         ({items}) => {
                                             return (
@@ -613,13 +604,9 @@ const GlobalSearch = () => {
                                             );
                                         }
                                     )}
-                                </ul>
-                            </div> : null }
-
+                                </GlobalSearchResultGroup> : null }
                             {outputPages.length > 0
-                                ? <div className="cmds-docs-global-search__result-category">
-                                    <h3 className="cmds-docs-global-search__result-category-heading">Pages</h3>
-                                    <ul>
+                                ? <GlobalSearchResultGroup heading="Pages">
                                     {outputPages.map(
                                         ({id, identifier, displayText}, index) => {
                                             return (
@@ -637,13 +624,9 @@ const GlobalSearch = () => {
                                             );
                                         }
                                     )}
-                                   </ul>
-                            </div> : null }
-
+                                </GlobalSearchResultGroup> : null }
                             {outputPatterns.length > 0
-                                ? <div className="cmds-docs-global-search__result-category">
-                                    <h3 className="cmds-docs-global-search__result-category-heading">Patterns</h3>
-                                    <ul>
+                                ? <GlobalSearchResultGroup heading="Patterns">
                                     {outputPatterns.map(
                                         ({id, identifier}, index) => {
                                             return (
@@ -661,17 +644,11 @@ const GlobalSearch = () => {
                                             );
                                         }
                                     )}
-                                   </ul>
-                            </div> : null }
-
+                                </GlobalSearchResultGroup> : null }
                             {outputVariables.length > 0
-                                ? <div className="cmds-docs-global-search__result-category">
-                                    <h3 className="cmds-docs-global-search__result-category-heading">Variables</h3>
-                                    <ul>
-
+                                ? <GlobalSearchResultGroup heading="Variables">
                                     {outputVariables.map(
                                         ({type, id}, index) => {
-
                                             return (
                                                 <GlobalSearchResultItem
                                                     key={`${id}-${index}`}
@@ -692,11 +669,10 @@ const GlobalSearch = () => {
                                             );
                                         }
                                     )}
-                                </ul>
-                            </div> : null }
-                        </div>
+                                </GlobalSearchResultGroup> : null }
+                            </div>
                         )}
-                        {(outputValue.length === 0 && searchTerm) && (
+                        {showNoResults && (
                             <div className="cmds-docs-global-search__results">
                                 <div className="cmds-docs-global-search__results-message">No results matched your search for {searchTerm}</div>
                             </div>

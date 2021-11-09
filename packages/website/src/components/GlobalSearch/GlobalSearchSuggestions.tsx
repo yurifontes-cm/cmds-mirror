@@ -1,4 +1,5 @@
 import React from 'react';
+import {GlobalSearchResultGroup} from './GlobalSearchResultGroup';
 import {GlobalSearchResultItem} from './GlobalSearchResultItem';
 import './GlobalSearchSuggestions.scss';
 
@@ -59,46 +60,40 @@ const GlobalSearchSuggestions = ({onClose, onKeyDown}: GlobalSearchSuggestionsPr
     return (
         <div className="cmds-docs-global-search-suggestions">
             <div className="cmds-docs-global-search-suggestions__text">Here are some useful pages in CMDS:</div>
-            <div className="cmds-docs-global-search__result-category">
-                <h3 className="cmds-docs-global-search__result-category-heading">Components</h3>
-                <ul>
-                    {componentsArray.map((componentItem) => {
-                        return (
-                            <GlobalSearchResultItem
-                                key={componentItem.id}
-                                id={componentItem.id}
-                                onKeyDown={onKeyDown}
-                                onClick={() => {
-                                    window.location.assign(`/#${componentItem.identifier}`);
-                                    onClose();
-                                }}
-                            >
-                                {componentItem.displayText}
-                            </GlobalSearchResultItem>
-                        );
-                    })}
-                </ul>
-            </div>
-            <div className="cmds-docs-global-search__result-category">
-                <h3 className="cmds-docs-global-search__result-category-heading">Pages</h3>
-                <ul>
-                    {pagesArray.map((pageItem) => {
-                        return (
-                            <GlobalSearchResultItem
-                                key={pageItem.id}
-                                id={pageItem.id}
-                                onKeyDown={onKeyDown}
-                                onClick={() => {
-                                    window.location.assign(`/#${pageItem.identifier}`);
-                                    onClose();
-                                }}
-                            >
-                                {pageItem.displayText}
-                            </GlobalSearchResultItem>
-                        );
-                    })}
-                </ul>
-            </div>
+            <GlobalSearchResultGroup heading="Components">
+                {componentsArray.map((componentItem) => {
+                    return (
+                        <GlobalSearchResultItem
+                            key={componentItem.id}
+                            id={componentItem.id}
+                            onKeyDown={onKeyDown}
+                            onClick={() => {
+                                window.location.assign(`/#${componentItem.identifier}`);
+                                onClose();
+                            }}
+                        >
+                            {componentItem.displayText}
+                        </GlobalSearchResultItem>
+                    );
+                })}
+            </GlobalSearchResultGroup>
+            <GlobalSearchResultGroup heading="Pages">
+                {pagesArray.map((pageItem) => {
+                    return (
+                        <GlobalSearchResultItem
+                            key={pageItem.id}
+                            id={pageItem.id}
+                            onKeyDown={onKeyDown}
+                            onClick={() => {
+                                window.location.assign(`/#${pageItem.identifier}`);
+                                onClose();
+                            }}
+                        >
+                            {pageItem.displayText}
+                        </GlobalSearchResultItem>
+                    );
+                })}
+            </GlobalSearchResultGroup>
         </div>
     );
 }

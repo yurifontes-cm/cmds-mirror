@@ -37,23 +37,6 @@
     top: 0;
 }
 
-.cmds-docs-global-search__result-category {
-    padding-bottom: rem($cmds-g-space-tiny);
-    padding-top: rem($cmds-g-space-tiny);
-}
-
 .cmds-docs-global-search__results-message {
     padding: rem(12) rem($cmds-g-space-small);
-}
-
-.cmds-docs-global-search__result-category:not(:last-child) {
-    border-bottom: 1px solid #d6d7df;
-}
-
-.cmds-docs-global-search__result-category-heading {
-    padding-left: 16px;
-    font-weight: var(--cmds-docs-font-weight-heavy);
-    padding-bottom: 4px;
-    padding-top: 4px;
-    font-size: 14px;
 }

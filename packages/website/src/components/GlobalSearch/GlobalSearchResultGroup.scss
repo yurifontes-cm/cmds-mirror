@@ -1,0 +1,18 @@
+@import '@cmds/css-internal/index.scss';
+
+.cmds-docs-global-search-result-group {
+    padding-bottom: var(--cmds-docs-spacing-8);
+    padding-top: var(--cmds-docs-spacing-8);
+}
+
+.cmds-docs-global-search-result-group:not(:last-child) {
+    border-bottom: 1px solid #d6d7df;
+}
+
+.cmds-docs-global-search-result-group__heading {
+    padding-left: var(--cmds-docs-spacing-16);
+    font-weight: var(--cmds-docs-font-weight-heavy);
+    padding-bottom: var(--cmds-docs-spacing-4);
+    padding-top: var(--cmds-docs-spacing-4);
+    font-size: var(--cmds-docs-font-size-14);
+}
