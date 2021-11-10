@@ -9,7 +9,7 @@ interface ControlledTooltipProps {
     tooltipSlot: React.ReactNode;
     buttonSlot: React.HTMLProps<HTMLButtonElement>;
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
-    textAlign: 'left' | 'center';
+    textAlign?: 'left' | 'center';
     type?: 'tooltip' | 'infotip';
     width?: string;
     qaOverride?: string;
