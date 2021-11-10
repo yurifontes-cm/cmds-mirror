@@ -9,19 +9,35 @@ interface ControlledTooltipProps {
     tooltipSlot: React.ReactNode;
     buttonSlot: React.HTMLProps<HTMLButtonElement>;
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    textAlign: 'left' | 'center';
+    type?: 'tooltip' | 'infotip';
+    width?: string;
+    qaOverride?: string;
 }
 
-const TooltipControlled = ({id, tooltipSlot, buttonSlot, onClick = () => {}}: ControlledTooltipProps) => {
+const TooltipControlled = ({id, tooltipSlot, buttonSlot, onClick = () => {}, type = 'tooltip', width = 'auto', textAlign = 'left', qaOverride}: ControlledTooltipProps) => {
 
     const tooltipPopoverRef = useRef<HTMLDivElement>(null);
     const [isTooltipBelow, setIsTooltipBelow] = useState(false);
     const [isTooltipActive, setTooltipActive] = useState(false);
 
+    // handles if there's no space above
+    useLayoutEffect(() => {
+        const boundingRect = tooltipPopoverRef?.current?.getBoundingClientRect();
+
+        if (boundingRect !== undefined && boundingRect.y <= 0) {
+            setIsTooltipBelow(true);
+            return;
+        }
+        setIsTooltipBelow(false);
+    }, [isTooltipActive]);
 
     return (
         <div
             className={classNames({
             'cmds-tooltip-controlled': true,
+            'cmds-tooltip-controlled--is-below': isTooltipBelow,
+            'cmds-tooltip-controlled--is-above': !isTooltipBelow,
         })}>
             <div
                 className="cmds-tooltip-controlled__inner"
@@ -29,7 +45,7 @@ const TooltipControlled = ({id, tooltipSlot, buttonSlot, onClick = () => {}}: Co
                 {isTooltipActive && (
                     <ReactClickOutside id={id} excludeIds={[`cmds-tooltip-controlled-trigger-${id}`]} callback={() => setTooltipActive(false)}>
                         <div ref={tooltipPopoverRef} className="cmds-tooltip-controlled__popover">
-                            <TooltipPopover id={`${id}-tooltip`} arrowPosition={isTooltipBelow ? 'top-center' : 'bottom-center'}>
+                            <TooltipPopover qaOverride={qaOverride} textAlign={textAlign} type={type} width={width} id={`${id}-tooltip`} arrowPosition={isTooltipBelow ? 'top-center' : 'bottom-center'}>
                                 {tooltipSlot}
                             </TooltipPopover>
                         </div>

@@ -1,6 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-tooltip-controlled-interface-vertical-offset: 16px;
+}
+
 .cmds-tooltip-controlled {
     display: inline-block;
     position: relative;
@@ -13,7 +17,14 @@
 
 .cmds-tooltip-controlled__popover {
     position: absolute;
-    bottom: calc(100% + 16px);
     transform: translateX(-50%);
     margin-left: 50%;
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-above .cmds-tooltip-controlled__popover {
+    bottom: calc(100% + var(--cmds-tooltip-controlled-interface-vertical-offset));
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-below .cmds-tooltip-controlled__popover {
+    top: calc(100% + var(--cmds-tooltip-controlled-interface-vertical-offset));
 }

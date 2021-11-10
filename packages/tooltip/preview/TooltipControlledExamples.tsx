@@ -13,17 +13,19 @@ const ButtonWithIcon = (buttonProps) => {
 }
 
 const PopoverContent = () => {
-    return (<React.Fragment>What the fuck</React.Fragment>);
+    return (<React.Fragment>This is tooltip content</React.Fragment>);
 }
 
 const DefaultControlledTooltip = () => {
     return (
-        <div>
-            <TooltipControlled
-                id="default"
-                tooltipSlot={<PopoverContent />}
-                buttonSlot={<ButtonWithIcon />}
-            />
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '80vh'}}>
+            <div>
+                <TooltipControlled
+                    id="default"
+                    tooltipSlot={<PopoverContent />}
+                    buttonSlot={<ButtonWithIcon />}
+                />
+            </div>
         </div>
     )
 }
