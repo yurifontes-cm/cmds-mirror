@@ -102,7 +102,7 @@
     "@cmds/tag": "^0.2.0",
     "@cmds/textarea": "^12.1.0",
     "@cmds/toast": "^9.3.0",
-    "@cmds/toggle": "^6.7.0",
+    "@cmds/toggle": "^6.7.1",
     "@cmds/typeahead": "^13.2.0",
     "@testing-library/dom": "^8.5.0",
     "@testing-library/jest-dom": "^5.11.10",
