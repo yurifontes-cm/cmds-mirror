@@ -5,6 +5,7 @@ import {Button} from '@cmds/button';
 import {InfoIcon} from '@cmds/icon';
 import {popoverExamples} from './PopoverExamples';
 import {tooltipSlotExamples} from './TooltipSlotExamples';
+import { tooltipControlledExamples } from './TooltipControlledExamples';
 import {infotipExamples} from './InfotipExamples';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {Spacing} from '@cmds/spacing';
@@ -832,4 +833,5 @@ export const staticExamples = [
     ...infotipExamples,
     ...popoverExamples,
     ...tooltipSlotExamples,
+    ...tooltipControlledExamples,
 ];

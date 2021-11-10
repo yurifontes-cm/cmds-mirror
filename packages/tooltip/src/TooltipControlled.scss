@@ -1,0 +1,19 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-tooltip-controlled {
+    display: inline-block;
+    position: relative;
+}
+
+.cmds-tooltip-controlled__inner {
+    display: flex;
+    justify-content: center;
+}
+
+.cmds-tooltip-controlled__popover {
+    position: absolute;
+    bottom: calc(100% + 16px);
+    transform: translateX(-50%);
+    margin-left: 50%;
+}
