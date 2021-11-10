@@ -10,7 +10,7 @@ interface Props {
     disabled?: boolean;
     id: string;
     name: string;
-    onClick?: (event?: React.FormEvent<HTMLInputElement>) => void;
+    onClick?: (event?: React.FormEvent<HTMLInputElement | HTMLLegendElement>) => void;
     onChange?: (event?: React.FormEvent<HTMLInputElement>) => void;
     label: string;
     hideLabel?: boolean;
@@ -89,6 +89,7 @@ class Toggle extends PureComponent<Props> {
                 <fieldset>
                     <div className="cmds-toggle__inner">
                         <legend
+                            onClick={onClick}
                             className={classNames(
                                 {
                                     'cmds-g-visuallyhidden': hideLabel,

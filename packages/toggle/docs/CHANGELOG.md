@@ -1,3 +1,6 @@
+#### 6.7.1 (10 Nov 2021)
+* Fix: `label` (which is actually a legend) to be clickable.
+
 #### 6.7.0 (26 Oct 2021)
 * Add: `orientation` prop to change the orientation (order) of the label and toggle.
 

@@ -21,6 +21,7 @@
 
 .cmds-toggle__legend {
     color: $cmds-g-color-dark-grey;
+    cursor: pointer;
 }
 
 .cmds-toggle.cmds-toggle--orientation-reversed .cmds-toggle__legend {
