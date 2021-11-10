@@ -24,7 +24,7 @@
     src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
-.c-preview.c-preview--is-custom-properties {
+.c-preview.c-preview--has-custom-properties {
     @media (max-width: 1280px) {
         --cmds-interface-banner-spacing-vertical: 12px;
         --cmds-interface-banner-spacing-horizontal: 20px;
