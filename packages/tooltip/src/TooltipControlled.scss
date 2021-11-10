@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-tooltip-controlled-interface-vertical-offset: 16px;
+    --cmds-interface-tooltip-controlled-vertical-offset: rem($cmds-g-space-small);
 }
 
 .cmds-tooltip-controlled {
@@ -22,9 +22,9 @@
 }
 
 .cmds-tooltip-controlled.cmds-tooltip-controlled--is-above .cmds-tooltip-controlled__popover {
-    bottom: calc(100% + var(--cmds-tooltip-controlled-interface-vertical-offset));
+    bottom: calc(100% + var(--cmds-interface-tooltip-controlled-vertical-offset));
 }
 
 .cmds-tooltip-controlled.cmds-tooltip-controlled--is-below .cmds-tooltip-controlled__popover {
-    top: calc(100% + var(--cmds-tooltip-controlled-interface-vertical-offset));
+    top: calc(100% + var(--cmds-interface-tooltip-controlled-vertical-offset));
 }
