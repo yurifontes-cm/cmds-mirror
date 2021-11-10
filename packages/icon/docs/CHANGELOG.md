@@ -1,3 +1,6 @@
+#### 12.3.0 (10 Nov 2021)
+- Update: Make `size` open to a custom value as well as keeping existing pre-set sizes.
+
 #### 12.2.1 (5 Nov 2021)
 - Fix: `isInlineBlock` is now correctly passed to the base icon props so all Icons now have access to it.
 

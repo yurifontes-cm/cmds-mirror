@@ -56,6 +56,7 @@ import {
 } from './index';
 
 import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 
 describe('Icon', () => {
     it('should render AddIcon', () => {
@@ -260,5 +261,21 @@ describe('Icon', () => {
         const {container} = render(<UserIcon size="16" />);
 
         expect(container).toMatchSnapshot();
+    });
+});
+
+describe('Icon with custom size', () => {
+    it('should render 78px styling', () => {
+        const {container} = render(<DownloadIcon size="78px" />);
+
+        expect(container.querySelector('.cmds-icon')).toHaveStyle(`width: 78px`);
+        expect(container.querySelector('.cmds-icon')).toHaveStyle(`height: 78px`);
+    });
+
+    it('should render 60rem styling', () => {
+        const {container} = render(<DownloadIcon size="60rem" />);
+
+        expect(container.querySelector('.cmds-icon')).toHaveStyle(`width: 60rem`);
+        expect(container.querySelector('.cmds-icon')).toHaveStyle(`height: 60rem`);
     });
 });

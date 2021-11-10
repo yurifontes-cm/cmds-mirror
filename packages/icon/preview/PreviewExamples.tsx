@@ -285,6 +285,18 @@ const controls = [
                 name: 'X-Large',
                 id: 'x-large',
             },
+            {
+                name: 'Custom – 78px',
+                id: '78px'
+            },
+            {
+                name: 'Custom – 60rem',
+                id: '60rem'
+            },
+            {
+                name: 'Custom – 27px',
+                id: '27px'
+            }
         ],
     },
     {
