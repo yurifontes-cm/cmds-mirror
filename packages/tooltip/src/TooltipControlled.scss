@@ -18,7 +18,7 @@
     margin-left: 50%;
     position: absolute;
     transform: translateX(-50%);
-    z-index: $cmds-tooltip-inner-zindex-layer;;
+    z-index: $cmds-tooltip-inner-zindex-layer;
 }
 
 .cmds-tooltip-controlled.cmds-tooltip-controlled--is-above .cmds-tooltip-controlled__popover {
