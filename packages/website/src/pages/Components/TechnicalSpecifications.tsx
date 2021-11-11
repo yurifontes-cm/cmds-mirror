@@ -185,7 +185,7 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
                         )}
 
                         {hasPropTypesWithShape && <ArrayValues data={type['value']} />}
-                        {hasPropTypeOptions && <div>hi prop type<AvailableValues data={type.value} /></div>}
+                        {hasPropTypeOptions && <AvailableValues data={type.value} />}
                         {hasMultipleTypedOptions && <AvailableValues data={tsType.elements} />}
                     </div>
                 }
