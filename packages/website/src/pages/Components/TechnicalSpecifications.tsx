@@ -113,7 +113,7 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
                             const {name, description} = data[key];
                             return (
                                 <li className="cmds-docs-properties-list__item">
-                                    <code>{key}</code> ({name}): {description}
+                                    <code>{key}</code> ({name}){description && `: ${description}`}
                                 </li>
                             );
                         })}
