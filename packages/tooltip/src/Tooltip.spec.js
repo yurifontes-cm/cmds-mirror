@@ -643,6 +643,23 @@ describe('Tooltip text alignment', () => {
 });
 
 describe('Controlled Tooltip interactions', () => {
+    it('should not render the tooltip on load', () => {
+        const {container} = render(
+            <TooltipControlled
+                id="default"
+                tooltipSlot={<div>This is tooltip content</div>}
+                buttonSlot={<IconButton
+                    id="tooltip-trigger"
+                    iconTitle="Close this thing"
+                >
+                    <InfoIcon size="16" />
+                </IconButton>}
+            />
+        );
+
+        expect(container.querySelector('.cmds-tooltip-controlled__popover')).toBeFalsy();
+    });
+
     it('should render the tooltip when button is clicked', () => {
         const {container} = render(
             <TooltipControlled
@@ -659,7 +676,59 @@ describe('Controlled Tooltip interactions', () => {
 
         fireEvent.click(container.querySelector('.cmds-icon-button'));
 
-        expect(container.querySelectorAll('.cmds-tooltip-controlled__popover').length).toEqual(1);
+        expect(container.querySelector('.cmds-tooltip-controlled__popover')).toBeTruthy();
+
+    });
+
+    it('should close the opened tooltip when button is clicked', () => {
+        const {container} = render(
+            <TooltipControlled
+                id="default"
+                tooltipSlot={<div>This is tooltip content</div>}
+                buttonSlot={<IconButton
+                    id="tooltip-trigger"
+                    iconTitle="Close this thing"
+                >
+                    <InfoIcon size="16" />
+                </IconButton>}
+            />
+        );
+
+        fireEvent.click(container.querySelector('.cmds-icon-button'));
+
+        expect(container.querySelector('.cmds-tooltip-controlled__popover')).toBeTruthy();
+
+        fireEvent.click(container.querySelector('.cmds-icon-button'));
+
+        expect(container.querySelector('.cmds-tooltip-controlled__popover')).toBeFalsy();
+
+    });
+
+    it('should close the opened tooltip when external element is clicked', () => {
+        const {container} = render(
+            <div className="c-preview">
+                <TooltipControlled
+                    id="default"
+                    tooltipSlot={<div>This is tooltip content</div>}
+                    buttonSlot={<IconButton
+                        id="tooltip-trigger"
+                        iconTitle="Close this thing"
+                    >
+                        <InfoIcon size="16" />
+                    </IconButton>}
+                />
+                <button className="c-preview-button">Test</button>
+            </div>
+        );
+
+        fireEvent.click(container.querySelector('.cmds-icon-button'));
+
+        expect(container.querySelector('.cmds-tooltip-controlled__popover')).toBeTruthy();
+
+        // fireEvent.click(container.querySelector('.c-preview-button'));
+        fireEvent.mouseDown(container.querySelector('.c-preview-button'));
+
+        expect(container.querySelector('.cmds-tooltip-controlled__popover')).toBeFalsy();
 
     });
 });
