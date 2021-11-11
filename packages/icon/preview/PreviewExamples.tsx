@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
 import {staticExamples} from './StaticExamples';
+import classNames from 'classnames';
 
 import {
     AddIcon,
@@ -300,6 +301,17 @@ const controls = [
         ],
     },
     {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom properties',
+                id: 'hasCustomProps',
+            },
+        ],
+    },
+    {
         name: 'Color',
         id: 'color',
         type: 'union',
@@ -395,11 +407,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
             : {};
 
     return (
-        <Tag
-            size={exampleState.size}
-            color={exampleState.color}
-            {...specialProps}
-        />
+        <div className={classNames({
+            'c-preview': true,
+            'c-preview--has-custom-properties': exampleState.hasCustomProps,
+        })}>
+            <Tag
+                size={exampleState.size}
+                color={exampleState.color}
+                {...specialProps}
+            />
+        </div>
     );
 }
 

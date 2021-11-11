@@ -1,6 +1,15 @@
 @import '@cmds/css-internal/index.scss';
 @import '../ComponentVariables.scss';
 
+:root {
+    --cmds-interface-icon-size-tiny: rem($cmds-g-space-tiny);
+    --cmds-interface-icon-size-small: rem($cmds-g-space-small);
+    --cmds-interface-icon-size-base: rem($cmds-g-space-regular);
+    --cmds-interface-icon-size-medium: rem($cmds-g-space-medium);
+    --cmds-interface-icon-size-large: rem($cmds-g-space-large);
+    --cmds-interface-icon-size-x-large: rem($cmds-g-space-x-large);
+}
+
 /**
  * 1. This is being used for StepsIcon only and the class is applied directly inside the component.
  */
@@ -18,20 +27,20 @@
 
 .cmds-icon--size-8,
 .cmds-icon--size-tiny {
-    height: rem($cmds-icon-size-tiny);
-    width: rem($cmds-icon-size-tiny);
+    height: var(--cmds-interface-icon-size-tiny);
+    width: var(--cmds-interface-icon-size-tiny);
 }
 
 .cmds-icon--size-16,
 .cmds-icon--size-small {
-    height: rem($cmds-icon-size-small);
-    width: rem($cmds-icon-size-small);
+    height: var(--cmds-interface-icon-size-small);
+    width: var(--cmds-interface-icon-size-small);
 }
 
 .cmds-icon--size-24,
 .cmds-icon--size-base {
-    height: rem($cmds-icon-size-base);
-    width: rem($cmds-icon-size-base);
+    height: var(--cmds-interface-icon-size-base);
+    width: var(--cmds-interface-icon-size-base);
 }
 
 .cmds-icon--size-20 {
@@ -47,14 +56,14 @@
 
 .cmds-icon--size-32,
 .cmds-icon--size-medium {
-    height: rem($cmds-icon-size-medium);
-    width: rem($cmds-icon-size-medium);
+    height: var(--cmds-interface-icon-size-medium);
+    width: var(--cmds-interface-icon-size-medium);
 }
 
 .cmds-icon--size-64,
 .cmds-icon--size-x-large {
-    height: rem($cmds-icon-size-x-large);
-    width: rem($cmds-icon-size-x-large);
+    height: var(--cmds-interface-icon-size-x-large);
+    width: var(--cmds-interface-icon-size-x-large);
 }
 
 // HorizontalArrowIcon
