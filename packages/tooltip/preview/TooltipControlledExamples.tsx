@@ -1,16 +1,8 @@
 import React from 'react';
 import {TooltipControlled} from '../src/TooltipControlled';
 import {InfoIcon} from '@cmds/icon';
+import {IconButton} from '@cmds/button';
 
-// TODO: test with CMDS ButtonIcon
-const ButtonWithIcon = (buttonProps) => {
-
-    const onButtonPress = () => {
-        console.log('button pressed');
-    }
-
-    return (<button onClick={onButtonPress} {...buttonProps}><InfoIcon size="16" /></button>)
-}
 
 const PopoverContent = () => {
     return (<React.Fragment>This is tooltip content</React.Fragment>);
@@ -23,7 +15,12 @@ const DefaultControlledTooltip = () => {
                 <TooltipControlled
                     id="default"
                     tooltipSlot={<PopoverContent />}
-                    buttonSlot={<ButtonWithIcon />}
+                    buttonSlot={<IconButton
+                        id="tooltip-trigger"
+                        iconTitle="Close this thing"
+                    >
+                        <InfoIcon size="16" />
+                    </IconButton>}
                 />
             </div>
         </div>
