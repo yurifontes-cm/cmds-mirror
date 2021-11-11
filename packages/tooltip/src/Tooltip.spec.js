@@ -1,8 +1,11 @@
-import {render, fireEvent} from '@testing-library/react';
+import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Tooltip} from './Tooltip';
 import {TooltipPopover} from './TooltipPopover';
+import {TooltipControlled} from './TooltipControlled';
+import {IconButton} from '@cmds/button';
+import {InfoIcon} from '@cmds/icon';
 
 describe('Tooltip Slot', () => {
     it('should have the correct qa hook', () => {
@@ -636,5 +639,27 @@ describe('Tooltip text alignment', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--text-align-left').length).toEqual(1);
+    });
+});
+
+describe('Controlled Tooltip interactions', () => {
+    it('should render the tooltip when button is clicked', () => {
+        const {container} = render(
+            <TooltipControlled
+                id="default"
+                tooltipSlot={<div>This is tooltip content</div>}
+                buttonSlot={<IconButton
+                    id="tooltip-trigger"
+                    iconTitle="Close this thing"
+                >
+                    <InfoIcon size="16" />
+                </IconButton>}
+            />
+        );
+
+        fireEvent.click(container.querySelector('.cmds-icon-button'));
+
+        expect(container.querySelectorAll('.cmds-tooltip-controlled__popover').length).toEqual(1);
+
     });
 });
