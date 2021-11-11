@@ -4,5 +4,6 @@ import {TooltipControlled} from './TooltipControlled';
 
 export {
     Tooltip,
-    TooltipPopover
+    TooltipPopover,
+    TooltipControlled
 };
