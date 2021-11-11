@@ -27,11 +27,36 @@ const DefaultControlledTooltip = () => {
     )
 }
 
+const TooltipControlledInfotip = () => {
+    return (
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '80vh'}}>
+            <div>
+                <TooltipControlled
+                    id="default"
+                    type="infotip"
+                    tooltipSlot={<PopoverContent />}
+                    buttonSlot={<IconButton
+                        id="tooltip-trigger"
+                        iconTitle="Close this thing"
+                    >
+                        <InfoIcon size="16" />
+                    </IconButton>}
+                />
+            </div>
+        </div>
+    )
+}
+
 const tooltipControlledExamples = [
     {
         name: 'Default',
         category: 'Controlled',
         component: DefaultControlledTooltip,
+    },
+    {
+        name: 'Info tip',
+        category: 'Controlled',
+        component: TooltipControlledInfotip,
     },
 ];
 
