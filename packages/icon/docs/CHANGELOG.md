@@ -1,3 +1,12 @@
+#### 12.4.0 (11 Nov 2021)
+* Add: Custom property interface. Following the pattern `--cmds-interface-icon-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. The available properties are:
+    - `--cmds-interface-icon-size-tiny` (intended to override the default)
+    - `--cmds-interface-icon-size-small` (intended to override the default)
+    - `--cmds-interface-icon-size-base` (intended to override the default)
+    - `--cmds-interface-icon-size-medium` (intended to override the default)
+    - `--cmds-interface-icon-size-large` (intended to override the default)
+    - `--cmds-interface-icon-size-x-large` (intended to override the default)
+
 #### 12.3.0 (10 Nov 2021)
 - Update: Make `size` open to a custom value as well as keeping existing pre-set sizes.
 
