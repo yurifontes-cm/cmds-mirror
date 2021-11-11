@@ -1,6 +1,16 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-divider-spacing-tiny: rem($cmds-g-space-tiny);
+    --cmds-interface-divider-spacing-small: rem($cmds-g-space-small);
+    --cmds-interface-divider-spacing-regular: rem($cmds-g-space-regular);
+    --cmds-interface-divider-spacing-medium: rem($cmds-g-space-medium);
+    --cmds-interface-divider-spacing-large: rem($cmds-g-space-large);
+    --cmds-interface-divider-spacing-x-large: rem($cmds-g-space-x-large);
+    --cmds-interface-divider-spacing-xx-large: rem($cmds-g-space-xx-large);
+}
+
 /**
  *  Divider
  */
@@ -11,36 +21,36 @@
 }
 
 .cmds-divider.cmds-divider--spacing-tiny {
-    margin-bottom: rem($cmds-g-space-tiny);
-    padding-top: rem($cmds-g-space-tiny);
+    margin-bottom: var(--cmds-interface-divider-spacing-tiny);
+    padding-top: var(--cmds-interface-divider-spacing-tiny);
 }
 
 .cmds-divider.cmds-divider--spacing-small {
-    margin-bottom: rem($cmds-g-space-small);
-    padding-top: rem($cmds-g-space-small);
+    margin-bottom: var(--cmds-interface-divider-spacing-small);
+    padding-top: var(--cmds-interface-divider-spacing-small);
 }
 
 .cmds-divider.cmds-divider--spacing-base {
-    margin-bottom: rem($cmds-g-space-base);
-    padding-top: rem($cmds-g-space-base);
+    margin-bottom: var(--cmds-interface-divider-spacing-base);
+    padding-top: var(--cmds-interface-divider-spacing-base);
 }
 
 .cmds-divider.cmds-divider--spacing-medium {
-    margin-bottom: rem($cmds-g-space-medium);
-    padding-top: rem($cmds-g-space-medium);
+    margin-bottom: var(--cmds-interface-divider-spacing-medium);
+    padding-top: var(--cmds-interface-divider-spacing-medium);
 }
 
 .cmds-divider.cmds-divider--spacing-large {
-    margin-bottom: rem($cmds-g-space-large);
-    padding-top: rem($cmds-g-space-large);
+    margin-bottom: var(--cmds-interface-divider-spacing-large);
+    padding-top: var(--cmds-interface-divider-spacing-large);
 }
 
 .cmds-divider.cmds-divider--spacing-x-large {
-    margin-bottom: rem($cmds-g-space-x-large);
-    padding-top: rem($cmds-g-space-x-large);
+    margin-bottom: var(--cmds-interface-divider-spacing-x-large);
+    padding-top: var(--cmds-interface-divider-spacing-x-large);
 }
 
 .cmds-divider.cmds-divider--spacing-xx-large {
-    margin-bottom: rem($cmds-g-space-xx-large);
-    padding-top: rem($cmds-g-space-xx-large);
+    margin-bottom: var(--cmds-interface-divider-spacing-xx-large);
+    padding-top: var(--cmds-interface-divider-spacing-xx-large);
 }

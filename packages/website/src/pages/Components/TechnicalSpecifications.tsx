@@ -85,7 +85,6 @@ const CustomPropTable = ({rows}: any) => {
 
 
 const displayPropTableRows = (componentData: {[key: string]: any}) => {
-
     return Object.keys(componentData).map((key, index) => {
         const {description, defaultValue, required, type, tsType} = componentData[key];
         const declaredType = tsType || type;
@@ -99,7 +98,29 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
             tsType.elements.length > 0 &&
             Object.values(tsType.elements)[0].name === 'literal';
 
+        const hasTypesWithArray = tsType && tsType.name === 'Array';
+
+        const hasPropTypesWithShape = type && type['name'] === 'shape';
+
         const showDefaultValue = defaultValue && !hasPropTypeOptions && !hasMultipleTypedOptions;
+
+        const ArrayValues = ({data}) => {
+            return (
+                <Spacing top="small">
+                    <p>Array structure:</p>
+                    <ul className="cmds-docs-properties-list">
+                        {Object.keys(data).map((key, index) => {
+                            const {name, description} = data[key];
+                            return (
+                                <li className="cmds-docs-properties-list__item">
+                                    <code>{key}</code> ({name}){description && `: ${description}`}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </Spacing>
+            );
+        };
 
         const AvailableValues = ({data}) => {
             return (
@@ -162,6 +183,8 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
                                 </ul>
                             </Spacing>
                         )}
+
+                        {hasPropTypesWithShape && <ArrayValues data={type['value']} />}
                         {hasPropTypeOptions && <AvailableValues data={type.value} />}
                         {hasMultipleTypedOptions && <AvailableValues data={tsType.elements} />}
                     </div>

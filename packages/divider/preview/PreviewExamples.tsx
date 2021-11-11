@@ -1,5 +1,7 @@
 import React, {useState} from 'react';
 import {Divider} from '../src';
+import classNames from 'classnames';
+import './Preview.css';
 
 const controls = [
     {
@@ -42,6 +44,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom properties',
+                id: 'hasCustomProps',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -52,16 +65,21 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    return (<div>
-        A divider appears below this paragraph.
-        <Divider
-            {...{
-                ...exampleState,
-            }}
-            spacing={exampleState.spacing}
-        />
-        It is used to separate content.
-    </div>);
+    return (
+        <div className={classNames({
+            'c-preview': true,
+            'c-preview--has-custom-properties': exampleState.hasCustomProps,
+        })}>
+            A divider appears below this paragraph.
+            <Divider
+                {...{
+                    ...exampleState,
+                }}
+                spacing={exampleState.spacing}
+            />
+            It is used to separate content.
+        </div>
+    );
 }
 
 const examples = [

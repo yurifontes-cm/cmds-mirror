@@ -71,7 +71,7 @@ const controls = [
             },
             {
                 name: 'Custom properties',
-                id: 'isCustomProps',
+                id: 'hasCustomProps',
             },
         ],
     },
@@ -176,7 +176,7 @@ const interactiveBox = ({controlState: exampleState}) => {
     return (
         <div className={classNames({
             'c-preview': true,
-            'c-preview--is-custom-properties': exampleState.isCustomProps,
+            'c-preview--has-custom-properties': exampleState.hasCustomProps,
             [`c-preview--custom-box-${exampleState.custom}`]: exampleState.custom !== 'none',
         })}>
             <Box
