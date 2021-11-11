@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tooltip",
-  "version": "6.4.0-2",
+  "version": "6.4.0-3",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
