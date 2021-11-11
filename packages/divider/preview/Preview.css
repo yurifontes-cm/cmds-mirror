@@ -20,5 +20,14 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview.c-preview--has-custom-properties {
+    --cmds-interface-divider-spacing-small: 8px;
+    --cmds-interface-divider-spacing-regular: 12px;
+    --cmds-interface-divider-spacing-medium: 16px;
+    --cmds-interface-divider-spacing-large: 20px;
+    --cmds-interface-divider-spacing-x-large: 24px;
+    --cmds-interface-divider-spacing-xx-large: 32px;
 }

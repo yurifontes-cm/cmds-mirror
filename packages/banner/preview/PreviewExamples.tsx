@@ -58,7 +58,7 @@ const controls = [
             },
             {
                 name: 'Custom properties',
-                id: 'isCustomProps',
+                id: 'hasCustomProps',
             },
         ],
     },
@@ -103,7 +103,7 @@ const AdvancedExample = ({controlState}) => {
     return (
         <div className={classNames({
             'c-preview': true,
-            'c-preview--is-custom-properties': controlState.isCustomProps,
+            'c-preview--has-custom-properties': controlState.hasCustomProps,
         })}>
             <Banner
                 type={controlState.type}

@@ -27,7 +27,7 @@
     src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
-.c-preview.c-preview--is-custom-properties {
+.c-preview.c-preview--has-custom-properties {
     --cmds-interface-box-border-radius: 8px;
     --cmds-interface-box-background-color: lemonchiffon;
     --cmds-interface-box-border-color: forestgreen;

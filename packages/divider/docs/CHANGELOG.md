@@ -1,3 +1,13 @@
+#### 3.4.0 (10 Nov 2021)
+* Add: Custom property interface. Following the pattern `--cmds-interface-divider-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. The available properties are:
+    - `--cmds-interface-divider-spacing-tiny` (intended to override the default)
+    - `--cmds-interface-divider-spacing-small` (intended to override the default)
+    - `--cmds-interface-divider-spacing-regular` (intended to override the default)
+    - `--cmds-interface-divider-spacing-medium` (intended to override the default)
+    - `--cmds-interface-divider-spacing-large` (intended to override the default)
+    - `--cmds-interface-divider-spacing-x-large` (intended to override the default)
+    - `--cmds-interface-divider-spacing-xx-large` (intended to override the default)
+
 #### 3.3.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
