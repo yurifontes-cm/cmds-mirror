@@ -725,7 +725,6 @@ describe('Controlled Tooltip interactions', () => {
 
         expect(container.querySelector('.cmds-tooltip-controlled__popover')).toBeTruthy();
 
-        // fireEvent.click(container.querySelector('.c-preview-button'));
         fireEvent.mouseDown(container.querySelector('.c-preview-button'));
 
         expect(container.querySelector('.cmds-tooltip-controlled__popover')).toBeFalsy();
