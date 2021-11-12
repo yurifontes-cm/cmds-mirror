@@ -1,9 +1,19 @@
-### Checklist to make sure this is ready to publish
-- [ ] Checked whether the issue existed already
-- [ ] Raised an issue to discuss approach with team
-- [ ] Included the type of change in the PR and what issue it fixes with a short description
-- [ ] Written tests to cover the expected behaviour of the component and/or you've created permutations in the preview app
-- [ ] You've tested the component cross browser and it works in our required browsers
-- [ ] Included a screenshot of the new component or changes
+## Checklist to make sure this is ready to publish
+
+### Issue
+- [ ] Checked whether the issue existed already, raised an issue with the team and had some discussion
+- [ ] Documented approach in issue / PR
 - [ ] PR includes Fixes: #issuenumber
+- [ ] Short description of the change
 - [ ] Changelog updated
+- [ ] Included a screenshot of the new component or changes in the PR
+
+### Testing
+- [ ] Published pre-release version
+- [ ] Tested `pre-release` in an environment like `prototypes-build` or `createsend`
+- [ ] Cross browser tested
+- [ ] Written tests to cover the expected behaviour of the component and/or you've created permutations in the preview app
+
+### Documentation
+- [ ] Ensure any relevant documentation files are updated such as `customProps`
+- [ ] Website documentation update for examples with `pre-release`
