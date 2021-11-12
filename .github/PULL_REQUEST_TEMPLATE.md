@@ -3,7 +3,7 @@
 ### Issue
 - [ ] Checked whether the issue existed already / raised an issue with the team and had some discussion
 - [ ] Documented approach in issue / PR
-- [ ] PR includes Fixes: #issuenumber
+- [ ] PR includes Fixes: #issuenumber (this will help auto-close the issue when merged)
 - [ ] Short description of the change
 - [ ] Changelog updated
 - [ ] Included a screenshot of the new component or changes in the PR
