@@ -18,5 +18,6 @@
 - [ ] Ensure any relevant documentation files are updated such as `customProps`
 - [ ] Website documentation update for examples with `pre-release`
 
-### Post release
+### Post release reminders
 - [ ] Publish intended version, install in the root and in  `/packages/website`
+- [ ] Run the website and ensure your change is reflected
