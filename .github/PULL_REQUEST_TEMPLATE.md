@@ -19,4 +19,4 @@
 - [ ] Website documentation update for examples with `pre-release`
 
 ### Post release
-- [ ] Publish intended version, and install in cmds and docs
+- [ ] Publish intended version, and install in `/cmds` and `/website`
