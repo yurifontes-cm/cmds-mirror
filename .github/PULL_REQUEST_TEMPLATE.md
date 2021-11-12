@@ -2,11 +2,11 @@
 
 ### Issue
 - [ ] Checked whether the issue existed already / raised an issue with the team and had some discussion
-- [ ] Documented approach in issue / PR
+- [ ] **Documented approach** in issue / PR
 - [ ] PR includes Fixes: #issuenumber (this will help auto-close the issue when merged)
-- [ ] Short description of the change
-- [ ] Changelog updated
-- [ ] Included a screenshot of the new component or changes in the PR
+- [ ] **Short description** of the change
+- [ ] **Changelog** updated with relevant semantic versioning change (breaking/addition/fix)
+- [ ] **Screenshot** of the new component or changes in the PR
 
 ### Testing
 - [ ] Published pre-release version
