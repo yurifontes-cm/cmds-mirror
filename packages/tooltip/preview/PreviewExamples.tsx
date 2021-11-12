@@ -120,6 +120,25 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 const controls = [
     {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Tooltip',
+                id: 'component-tooltip',
+            },
+            {
+                name: 'TooltipPopover (bubble only)',
+                id: 'component-popover',
+            },
+            {
+                name: 'TooltipControlled',
+                id: 'component-tooltipcontrolled',
+            },
+        ],
+    },
+    {
         name: 'Type',
         id: 'type',
         type: 'union',
@@ -222,6 +241,7 @@ const controls = [
         name: 'Tooltip width',
         id: 'width',
         type: 'union',
+        viewCategories: ['component-tooltip'],
         values: [
             {
                 name: 'Default (268px)',
@@ -299,6 +319,7 @@ const controlSetup = {
         width: 'default',
         type: 'tooltip',
         textAlign: 'center',
+        viewCategory: 'component-tooltip',
     },
 }
 
