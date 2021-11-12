@@ -1,9 +1,9 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Tooltip, TooltipPopover} from '@cmds/tooltip';
+import {Tooltip, TooltipPopover, TooltipControlled} from '@cmds/tooltip';
 import {Spacing} from '@cmds/spacing';
 import {Icon, InfoIcon, StarIcon} from '@cmds/icon';
-import {Button} from '@cmds/button';
+import {Button, IconButton} from '@cmds/button';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ExampleControls} from '../../../components/ExampleControls';
@@ -29,6 +29,10 @@ const controls = [
             {
                 name: 'TooltipPopover (bubble only)',
                 id: 'component-popover',
+            },
+            {
+                name: 'TooltipControlled',
+                id: 'component-tooltipcontrolled',
             },
         ],
     },
@@ -88,7 +92,7 @@ const controls = [
         ],
     },
     {
-        viewCategories: ['component-popover'],
+        viewCategories: ['component-popover', 'component-tooltip'],
         name: 'Arrow position',
         id: 'arrowPosition',
         type: 'union',
@@ -131,6 +135,7 @@ const controls = [
         name: 'Tooltip width',
         id: 'width',
         type: 'union',
+        viewCategories: ['component-popover', 'component-tooltip'],
         values: [
             {
                 name: 'Default (268px)',
@@ -162,6 +167,7 @@ const controls = [
         name: 'Text align',
         id: 'textAlign',
         type: 'union',
+        viewCategories: ['component-popover', 'component-tooltip'],
         values: [
             {
                 name: 'Undefined (default)',
@@ -233,7 +239,7 @@ const TooltipExamples = () => {
         width: 'default',
         textAlign: 'undefined',
         viewCategory: 'component-tooltip',
-        arrowPosition: 'bottom-center'
+        arrowPosition: 'bottom-center',
     });
 
     const [isPopoverActive, setPopoverActive] = useState(true);
@@ -256,6 +262,7 @@ const TooltipExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -284,7 +291,9 @@ const TooltipExamples = () => {
             setPopoverActive(false);
         };
 
-        return (type === 'tooltip') ? (
+        return (
+        <React.Fragment>
+         {type === 'tooltip' ? (
             <div style={{position: 'relative', display: 'flex', justifyContent: 'center'}}>
                 <button onClick={() => setPopoverActive(true)}>
                     <InfoIcon size="small" />
@@ -306,8 +315,8 @@ const TooltipExamples = () => {
                         </ReactClickOutside>
                     </div>
                 )}
-            </div>
-        ) : (
+            </div>) : null}
+        {type === 'info-tip' ? (
             <div style={{position: 'relative', display: 'flex', justifyContent: 'center'}}>
                 <div className="c-tooltip-example-trigger"><NewJourneyIllustration customerType={'Direct' as any} /></div>
                 <div className="c-tooltip-example-infotip" style={{position: 'absolute', top: '-9px', right: '-54px'}}>
@@ -320,20 +329,25 @@ const TooltipExamples = () => {
                     </TooltipPopover>
                 </div>
             </div>
-        )
+        ) : null}
+        </React.Fragment>)
+
     };
 
     const tooltipData = {
         'inline': {
             trigger: <strong>add a tooltip</strong>,
-            code: `<strong>add a tooltip</strong>`
+            code: `<strong>add a tooltip</strong>`,
         },
         'icon': {
             trigger: <InfoIcon size="16" />,
             code: `<InfoIcon size="16" />`,
         },
         'button': {
-            trigger: <button className="c-preview-button" onClick={() => {console.log('Clicked the star button')}}>
+            trigger: <button
+                className="c-preview-button" onClick={() => {
+console.log('Clicked the star button')
+}}>
                 <StarIcon size="base" />
             </button>,
             code: `
@@ -350,8 +364,8 @@ const TooltipExamples = () => {
         },
         'tooltipSlot': {
             contents: <div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>,
-            code: `<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>`
-        }
+            code: `<div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>`,
+        },
     }
 
     const infotipData = {
@@ -364,7 +378,10 @@ const TooltipExamples = () => {
             code: `<InfoIcon size="16" />`,
         },
         'button': {
-            trigger: <button className="c-preview-button" onClick={() => {console.log('Clicked the segment button')}}>
+            trigger: <button
+                className="c-preview-button" onClick={() => {
+console.log('Clicked the segment button')
+}}>
                 <Icon size="base">
                     <path
                         d="M18.465 10.835l3.707-3.3.07-.07.074-.1.042-.07.04-.09.023-.067.026-.122.008-.116-.003-.08-.023-.13-.036-.108-.034-.075-.074-.115-.049-.063-.026-.025-.037-.038-3.708-3.3a.85.85 0 00-1.415.634l.008.12c.028.196.124.378.277.515l2.039 1.815h-5.43c-1.441 0-2.33.733-3.298 2.316l-.386.66c-.944 1.65-1.401 2.124-2.215 2.124H2.6a.85.85 0 100 1.7h5.445c.777 0 1.23.431 2.089 1.906l.373.646.139.232c.968 1.583 1.857 2.316 3.298 2.316h5.429l-2.038 1.815a.848.848 0 00-.07 1.2.85.85 0 001.2.07l3.758-3.35.041-.049.078-.113.04-.078.028-.073.024-.085.013-.072.008-.115-.003-.08-.023-.13-.026-.083-.03-.072-.042-.077-.075-.106-.02-.023-.066-.066-3.705-3.298a.85.85 0 00-1.415.635l.008.119c.028.197.124.38.277.516l2.039 1.815h-5.43c-.773 0-1.224-.43-2.083-1.903l-.266-.462c-.547-.942-.91-1.46-1.388-1.885.479-.426.84-.943 1.388-1.885l.266-.462c.859-1.472 1.31-1.903 2.083-1.903h5.429l-2.038 1.815a.848.848 0 00-.07 1.2.85.85 0 001.2.07z"
@@ -379,7 +396,7 @@ const TooltipExamples = () => {
                         />
                     </Icon>
                 </button>
-            `
+            `,
         },
         'link': {
             trigger: <a href="https://cmds.campmon.com/#/">UI Services list</a>,
@@ -389,8 +406,8 @@ const TooltipExamples = () => {
         },
         'tooltipSlot': {
             contents: <div>Segment</div>,
-            code: `<div>Segment</div>`
-        }
+            code: `<div>Segment</div>`,
+        },
     }
 
     const getExampleData = (tooltipType: string) => {
@@ -416,7 +433,8 @@ const TooltipExamples = () => {
                                 <Spacing horizontal="x-large">
                                     {exampleState.viewCategory === 'component-popover' ? (
                                         exampleTooltipPopover(exampleState.type)
-                                    ) : (
+                                    ) : null}
+                                    {exampleState.viewCategory === 'tooltip' ? (
                                         <React.Fragment>
                                             {exampleState.trigger === 'inline' && `If you want to `}
                                             <Tooltip
@@ -436,7 +454,18 @@ const TooltipExamples = () => {
                                             />
                                             {exampleState.trigger === 'inline' && ` to your page`}
                                         </React.Fragment>
-                                    )}
+                                    ) : null}
+                                    {exampleState.viewCategory === 'component-tooltipcontrolled' ? <React.Fragment><TooltipControlled
+                                        id="default-tooltipcontrolled"
+                                        type={exampleState.type}
+                                        tooltipSlot={<p>Out of the box</p>}
+                                        buttonSlot={<IconButton
+                                            id="tooltip-trigger"
+                                            iconTitle="Close this thing"
+                                            >
+                                                <InfoIcon size="16" />
+                                            </IconButton>}
+                /></React.Fragment> : null}
                                 </Spacing>
                             </Spacing>
                         }
@@ -459,9 +488,11 @@ const TooltipExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {Tooltip, TooltipPopover} from '@cmds/tooltip';
-${exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip' ?
-`// ReactClickOutside allows the tooltip popover to be dismissed when clicked outside
+import {Tooltip, TooltipPopover, TooltipControlled} from '@cmds/tooltip'; ${exampleState.viewCategory === 'component-tooltipcontrolled' ? `
+import {IconButton} from '@cmds/button';
+import {InfoIcon} from '@cmds/icon';` : ''}
+${exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip'
+? `// ReactClickOutside allows the tooltip popover to be dismissed when clicked outside
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 ` : ''}
 const Example = () => {
@@ -525,7 +556,17 @@ ${exampleState.viewCategory === 'component-popover' && exampleState.type === 'to
                 </ReactClickOutside>
             }
         </div>`
-            : ''} ${exampleState.viewCategory === 'component-tooltip' ? `
+            : ''}${exampleState.viewCategory === 'component-tooltipcontrolled' ? `
+        <TooltipControlled
+            id="info-tooltip"
+            type="${exampleState.type}"
+            tooltipSlot={<p>Out of the box</p>}
+            buttonSlot={
+                <IconButton id="tooltip-trigger" iconTitle="More information">
+                    <InfoIcon size="16" />
+                </IconButton>
+            } 
+        />` : ''} ${exampleState.viewCategory === 'component-tooltip' ? `
         <Tooltip
             id="example-tooltip" ${
                 exampleState.position !== 'bottom-center'

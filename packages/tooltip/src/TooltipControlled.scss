@@ -1,0 +1,30 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+:root {
+    --cmds-interface-tooltip-controlled-vertical-offset: rem($cmds-g-space-small);
+}
+
+.cmds-tooltip-controlled {
+    display: inline-block;
+    position: relative;
+}
+
+.cmds-tooltip-controlled__inner {
+    display: block;
+}
+
+.cmds-tooltip-controlled__popover {
+    margin-left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: $cmds-tooltip-inner-zindex-layer;
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-above .cmds-tooltip-controlled__popover {
+    bottom: calc(100% + var(--cmds-interface-tooltip-controlled-vertical-offset));
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-below .cmds-tooltip-controlled__popover {
+    top: calc(100% + var(--cmds-interface-tooltip-controlled-vertical-offset));
+}

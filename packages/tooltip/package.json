@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tooltip",
-  "version": "6.3.1",
+  "version": "6.4.0-4",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -54,6 +54,7 @@
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
+    "@cmds/button": "^17.1.0",
     "cross-env": "^7.0.2"
   }
 }
