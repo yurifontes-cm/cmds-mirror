@@ -434,7 +434,7 @@ console.log('Clicked the segment button')
                                     {exampleState.viewCategory === 'component-popover' ? (
                                         exampleTooltipPopover(exampleState.type)
                                     ) : null}
-                                    {exampleState.viewCategory === 'tooltip' ? (
+                                    {exampleState.viewCategory === 'component-tooltip' ? (
                                         <React.Fragment>
                                             {exampleState.trigger === 'inline' && `If you want to `}
                                             <Tooltip
