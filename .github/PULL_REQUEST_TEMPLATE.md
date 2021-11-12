@@ -1,7 +1,7 @@
 ## Checklist to make sure this is ready to publish
 
 ### Issue
-- [ ] Checked whether the issue existed already, raised an issue with the team and had some discussion
+- [ ] Checked whether the issue existed already / raised an issue with the team and had some discussion
 - [ ] Documented approach in issue / PR
 - [ ] PR includes Fixes: #issuenumber
 - [ ] Short description of the change
@@ -17,3 +17,6 @@
 ### Documentation
 - [ ] Ensure any relevant documentation files are updated such as `customProps`
 - [ ] Website documentation update for examples with `pre-release`
+
+### Post release
+- [ ] Publish intended version, and install in cmds and docs
