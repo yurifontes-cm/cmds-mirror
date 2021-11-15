@@ -28,7 +28,7 @@ interface Props {
     /**
      * A function that is called when the search form is submitted.
      */
-    onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+    onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void;
     /**
      * A function that is called when a change in the component is detected.
      */
