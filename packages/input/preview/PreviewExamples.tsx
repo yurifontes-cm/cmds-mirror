@@ -35,7 +35,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
     };
 
     const onClear = () => {
-        return exampleState.hasCustomRef ? setSearchTerm('test custom ref populate input onClear.') : setSearchTerm('');
+        return exampleState.hasCustomRef ?
+            () => {
+                setSearchTerm('test custom ref populate input onClear.'),
+                searchInputExampleRef.current.focus()
+            }
+        : setSearchTerm('');
     }
 
     return (
@@ -70,7 +75,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
                         setSearchTerm(value);
                     }}
-                    onClear={exampleState.isClearable ? onClear : undefined}
+                    onClear={exampleState.isClearable ? onClear() : undefined}
                     onKeyPress={(e) => {console.log('key press 🔑', e.currentTarget.value)}}
                     value={searchTerm}
                     ref={exampleState.hasCustomRef ? searchInputExampleRef : undefined}
