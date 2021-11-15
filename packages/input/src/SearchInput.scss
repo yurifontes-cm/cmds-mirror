@@ -24,8 +24,9 @@
 
 /**
  * Support for adding icon.
- * 1. Required so that the icon does not disappear when the Input is focused.
- * 2. Removes vertical whitespace around the icon.
+ * 1. Positions the icon button vertically centred, which can differ in different contexts.
+ * 2. Required so that the icon does not disappear when the Input is focused.
+ * 3. Removes vertical whitespace around the icon.
  */
 
 .cmds-search-input__inner {
@@ -38,20 +39,16 @@
 
 .cmds-search-input__icon {
     color: $cmds-input-icon-color;
-    left: rem($cmds-input-icon-position-offset);
-    line-height: 1;
+    left: auto;
+    line-height: 0; // [1]
     position: absolute;
+    right: rem($cmds-input-icon-position-offset);
     top: 50%;
     transform: translateY(-50%);
-    z-index: $cmds-input-icon-zindex-layer; // [1]
-}
-
-.cmds-search-input__icon {
-    left: auto;
-    right: rem($cmds-input-icon-position-offset);
+    z-index: $cmds-input-icon-zindex-layer; // [2]
 }
 
 .cmds-search-input__icon svg {
-    display: block; // [2]
+    display: block; // [3]
     pointer-events: none;
 }
