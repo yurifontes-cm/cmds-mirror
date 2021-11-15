@@ -89,7 +89,6 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                 <div className="cmds-search-input__inner">
                     <input
                         {...props}
-                        aria-describedby={`${id}-hint`}
                         aria-label={label}
                         autoFocus={autoFocus}
                         onChange={onChange}
