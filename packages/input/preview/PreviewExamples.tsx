@@ -1,5 +1,5 @@
 import React, {Component, useEffect} from 'react';
-import {Input} from '../src';
+import {Input, SearchInput} from '../src';
 import {Button} from '@cmds/button';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
 import {Select} from '@cmds/select';
@@ -33,26 +33,37 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <div style={{width: '100%'}}>
-            <Input
-                id="example-input"
-                label="Full name"
-                onChange={() => {}}
-                {...{
-                    connectRight: displayConnectRight[exampleState.connectRight],
-                    required: exampleState.required,
-                    hideLabel: !exampleState.hasLabel,
-                    placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
-                    description:
-                        exampleState.hasDescription && 'Supplying all given names is optional',
-                    errorMessage: exampleState.isInvalid && 'Please fill in this field',
-                    disabled: exampleState.disabled,
-                    isInvalid: exampleState.isInvalid,
-                    isCounterVisible: exampleState.isCounterVisible,
-                    maxLength: exampleState.isCounterVisible && 80,
-                    iconSlotLeft: exampleState.iconSlotLeft && <SearchIcon size="16" />,
-                    iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
-                }}
-            />
+            {exampleState.viewCategory === 'input' ?
+                <Input
+                    id="example-input"
+                    label="Full name"
+                    onChange={() => {}}
+                    {...{
+                        connectRight: displayConnectRight[exampleState.connectRight],
+                        required: exampleState.required,
+                        hideLabel: !exampleState.hasLabel,
+                        placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
+                        description:
+                            exampleState.hasDescription && 'Supplying all given names is optional',
+                        errorMessage: exampleState.isInvalid && 'Please fill in this field',
+                        disabled: exampleState.disabled,
+                        isInvalid: exampleState.isInvalid,
+                        isCounterVisible: exampleState.isCounterVisible,
+                        maxLength: exampleState.isCounterVisible && 80,
+                        iconSlotLeft: exampleState.iconSlotLeft && <SearchIcon size="16" />,
+                        iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
+                    }}
+                />
+            :
+                <SearchInput
+                    id="example-input"
+                    label="Search lists"
+                    onChange={() => {}}
+                    {...{
+                        hideLabel: !exampleState.showLabel,
+                    }}
+                />
+            }
         </div>
     )
 }
@@ -60,7 +71,23 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 const controls = [
     {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Input',
+                id: 'input',
+            },
+            {
+                name: 'SearchInput',
+                id: 'search-input',
+            },
+        ],
+    },
+    {
         name: 'Connect right',
+        viewCategories: ['input'],
         id: 'connectRight',
         type: 'union',
         values: [
@@ -80,6 +107,7 @@ const controls = [
     },
     {
         name: 'Attributes',
+        viewCategories: ['input'],
         id: 'attributes',
         type: 'options',
         values: [
@@ -114,7 +142,28 @@ const controls = [
         ],
     },
     {
+        name: 'Attributes',
+        viewCategories: ['search-input'],
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Show label (hidden by default)',
+                id: 'showLabel',
+            },
+            {
+                name: 'Placeholder',
+                id: 'hasPlaceholder',
+            },
+            {
+                name: 'Description',
+                id: 'hasDescription',
+            },
+        ],
+    },
+    {
         name: 'Icon',
+        viewCategories: ['input'],
         id: 'icon',
         type: 'options',
         values: [
@@ -133,6 +182,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        viewCategory: 'input',
         connectRight: 'none',
         hasLabel: true,
         required: false,

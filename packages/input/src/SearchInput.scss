@@ -1,0 +1,57 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-search-input__field {
+    -webkit-appearance: none;
+    background-color: $cmds-input-background-color;
+    border: 0;
+    border-radius: rem($cmds-input-border-radius);
+    box-shadow: $cmds-input-box-shadow;
+    box-sizing: border-box;
+    color: $cmds-input-text-color;
+    font-size: rem($cmds-input-font-size);
+    line-height: $cmds-input-line-height;
+    min-height: rem($cmds-input-min-height);
+    outline: 0;
+    padding: rem($cmds-input-padding-vertical) rem($cmds-input-padding-horizontal);
+    transition: $cmds-input-transition;
+    width: 100%;
+}
+
+.cmds-search-input__field:focus {
+    box-shadow: $cmds-input-focus-shadow;
+}
+
+/**
+ * Support for adding icon.
+ * 1. Required so that the icon does not disappear when the Input is focused.
+ * 2. Removes vertical whitespace around the icon.
+ */
+
+.cmds-search-input__inner {
+    position: relative;
+}
+
+.cmds-search-input__field {
+    padding-right: rem($cmds-input-icon-position-right-spacing);
+}
+
+.cmds-search-input__icon {
+    color: $cmds-input-icon-color;
+    left: rem($cmds-input-icon-position-offset);
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: $cmds-input-icon-zindex-layer; // [1]
+}
+
+.cmds-search-input__icon {
+    left: auto;
+    right: rem($cmds-input-icon-position-offset);
+}
+
+.cmds-search-input__icon svg {
+    display: block; // [2]
+    pointer-events: none;
+}
