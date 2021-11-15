@@ -1,15 +1,16 @@
-import React, {forwardRef} from 'react';
+import React, {useState, forwardRef} from 'react';
 import classNames from 'classnames';
+import {IconButton} from '@cmds/button';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
 import './SearchInput.scss';
 
 interface Props {
     /**
-     * Specifies if the Input should have autocomplete functionality or explicitly turned off. See [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for more information.
+     * Specifies if the SearchInput should have autocomplete functionality or explicitly turned off. See [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for more information.
      */
     autocomplete?: string;
     /**
-     * Allows the input to become automatically focused. Only one element in a form is permitted to have this set to `true`.
+     * Allows the SearchInput to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
     autoFocus?: boolean;
     /**
@@ -29,7 +30,19 @@ interface Props {
      */
     label: string;
     /**
-     * Specifies the value inside of the Input.
+     * A function that is called when the search form is submitted.
+     */
+    onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+    /**
+     * A function that is called when a change in the component is detected.
+     */
+    onChange: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
+     * A function that is called when the SearchInput is cleared.
+     */
+    onClear: () => void;
+    /**
+     * Specifies the value inside of the SearchInput.
      */
     value?: string;
     /**
@@ -43,40 +56,54 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
     hideLabel = true,
     id,
     label,
+    onChange,
+    onClear,
+    onSubmit,
     qaOverride,
+    value,
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref) => {
 
     return (
         <div className="cmds-search-input">
-            <label
-                className={classNames({
-                    'cmds-g-visuallyhidden': hideLabel,
-                    'cmds-label': true,
-                })}
-                htmlFor={id}>
-                {label}
-            </label>
-            <div className="cmds-search-input__inner">
-                <input
-                    {...props}
-                    aria-describedby={`${id}-hint`}
-                    aria-label={label}
-                    placeholder={label}
-                    autoFocus={autoFocus}
+            <form onSubmit={onSubmit}>
+                <label
                     className={classNames({
-                        'cmds-search-input__field': true,
-                        [`qa-search-input-${id}`]: id && !qaOverride,
-                        [`qa-${qaOverride}`]: qaOverride,
+                        'cmds-g-visuallyhidden': hideLabel,
+                        'cmds-label': true,
                     })}
-                    id={id}
-                    type="search"
-                    ref={ref}
-                />
-                <div className="cmds-search-input__icon">
-                    <SearchIcon size="16" />
+                    htmlFor={id}>
+                    {label}
+                </label>
+                <div className="cmds-search-input__inner">
+                    <input
+                        {...props}
+                        aria-describedby={`${id}-hint`}
+                        aria-label={label}
+                        autoFocus={autoFocus}
+                        onChange={onChange}
+                        placeholder={label}
+                        className={classNames({
+                            'cmds-search-input__field': true,
+                            [`qa-search-input-${id}`]: id && !qaOverride,
+                            [`qa-${qaOverride}`]: qaOverride,
+                        })}
+                        id={id}
+                        type="search"
+                        value={value}
+                        ref={ref}
+                    />
+                    <div className="cmds-search-input__icon">
+                        {value && onClear ? (
+                            <IconButton onClick={onClear} id="clear-search-btn" iconTitle="Clear search term">
+                                <CloseIcon size="16" />
+                            </IconButton>
+                        ) : (
+                            <SearchIcon size="16" />
+                        )}
+                    </div>
                 </div>
-            </div>
+            </form>
         </div>
     );
 });
