@@ -1,4 +1,4 @@
-import React, {Component, useEffect} from 'react';
+import React, {Component, useRef, useState, useEffect} from 'react';
 import {Input, SearchInput} from '../src';
 import {Button} from '@cmds/button';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
@@ -8,6 +8,9 @@ import {Spacing} from '@cmds/spacing';
 import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const searchInputExampleRef = useRef(null);
 
     const displayConnectRight: {[key: string]: any} = {
         select: (
@@ -30,6 +33,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
         ),
         button: <Button id="example-input-connect-right">Submit</Button>,
     };
+
+    const onClear = () => {
+        return exampleState.hasCustomRef ? setSearchTerm('test custom ref populate input onClear.') : setSearchTerm('');
+    }
 
     return (
         <div style={{width: '100%'}}>
@@ -57,8 +64,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
             :
                 <SearchInput
                     id="example-input"
-                    label="Search lists"
-                    onChange={() => {}}
+                    label={exampleState.hasCustomRef ? 'Custom ref test: Type something and clear the input' : 'Search lists'}
+                    onChange={(event: React.FormEvent<HTMLInputElement>) => {
+                        const {value} = event.currentTarget;
+
+                        setSearchTerm(value);
+                    }}
+                    onClear={onClear}
+                    onKeyPress={(e) => {console.log('key press 🔑', e.currentTarget.value)}}
+                    value={searchTerm}
+                    ref={exampleState.hasCustomRef ? searchInputExampleRef : undefined}
                     {...{
                         hideLabel: !exampleState.showLabel,
                     }}
@@ -152,12 +167,8 @@ const controls = [
                 id: 'showLabel',
             },
             {
-                name: 'Placeholder',
-                id: 'hasPlaceholder',
-            },
-            {
-                name: 'Description',
-                id: 'hasDescription',
+                name: 'Custom ref',
+                id: 'hasCustomRef',
             },
         ],
     },
@@ -189,6 +200,7 @@ const controlSetup = {
         isInvalid: false,
         hasPlaceholder: true,
         hasDescription: true,
+        hasCustomRef: false,
     }
 }
 

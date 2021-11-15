@@ -1,4 +1,4 @@
-import React, {useState, forwardRef} from 'react';
+import React, {useRef, forwardRef} from 'react';
 import classNames from 'classnames';
 import {IconButton} from '@cmds/button';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
@@ -13,10 +13,6 @@ interface Props {
      * Allows the SearchInput to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
     autoFocus?: boolean;
-    /**
-     * Allows the usage of React refs.
-     */
-    ref?: string;
     /**
      * Visually hides the label.
      */
@@ -40,7 +36,15 @@ interface Props {
     /**
      * A function that is called when the SearchInput is cleared.
      */
-    onClear: () => void;
+    onClear?: () => void;
+    /**
+     * A function that is called when a key press is detected.
+     */
+    onKeyPress?: (event: React.KeyboardEvent) => void;
+    /**
+     * Allows the usage of React refs.
+     */
+    ref?: string;
     /**
      * Specifies the value inside of the SearchInput.
      */
@@ -58,11 +62,14 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
     label,
     onChange,
     onClear,
+    onKeyPress,
     onSubmit,
     qaOverride,
     value,
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref) => {
+
+    const inputRef = useRef<HTMLInputElement>(null);
 
     return (
         <div className="cmds-search-input">
@@ -82,6 +89,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                         aria-label={label}
                         autoFocus={autoFocus}
                         onChange={onChange}
+                        onKeyPress={onKeyPress}
                         placeholder={label}
                         className={classNames({
                             'cmds-search-input__field': true,
@@ -91,11 +99,20 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                         id={id}
                         type="search"
                         value={value}
-                        ref={ref}
+                        ref={ref || inputRef}
                     />
                     <div className="cmds-search-input__icon">
                         {value && onClear ? (
-                            <IconButton onClick={onClear} id="clear-search-btn" iconTitle="Clear search term">
+                            <IconButton
+                                onClick={
+                                    () => {
+                                        onClear();
+                                        inputRef.current?.focus();
+                                    }
+                                }
+                                id={`clear-search-btn-${id}`}
+                                iconTitle="Clear search term"
+                            >
                                 <CloseIcon size="16" />
                             </IconButton>
                         ) : (
