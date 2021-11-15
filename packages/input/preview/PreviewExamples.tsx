@@ -70,7 +70,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
                         setSearchTerm(value);
                     }}
-                    onClear={onClear}
+                    onClear={exampleState.isClearable ? onClear : undefined}
                     onKeyPress={(e) => {console.log('key press 🔑', e.currentTarget.value)}}
                     value={searchTerm}
                     ref={exampleState.hasCustomRef ? searchInputExampleRef : undefined}
@@ -163,6 +163,10 @@ const controls = [
         type: 'options',
         values: [
             {
+                name: 'Clearable',
+                id: 'isClearable',
+            },
+            {
                 name: 'Show label (hidden by default)',
                 id: 'showLabel',
             },
@@ -200,6 +204,7 @@ const controlSetup = {
         isInvalid: false,
         hasPlaceholder: true,
         hasDescription: true,
+        isClearable: true,
         hasCustomRef: false,
     }
 }

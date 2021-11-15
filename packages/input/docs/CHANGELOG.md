@@ -1,3 +1,6 @@
+#### 14.2.0 (15 Nov 2021)
+* Add: New `SearchInput` export, to create a search bar with the ability to clear the input.
+
 #### 14.1.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
