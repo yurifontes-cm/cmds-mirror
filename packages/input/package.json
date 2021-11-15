@@ -36,6 +36,10 @@
   "cmds:component": "input",
   "cmds:menuname": "Input",
   "cmds:shortdesc": "A component that accepts text as an input.",
+  "cmds:imports": "Input, SearchInput",
+  "cmds:childcomponents": [
+    "search-input"
+  ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

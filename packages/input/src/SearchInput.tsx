@@ -1,4 +1,4 @@
-import React, {useRef, forwardRef} from 'react';
+import React, {useRef, forwardRef, useEffect} from 'react';
 import classNames from 'classnames';
 import {IconButton} from '@cmds/button';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
@@ -71,6 +71,10 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
 
     const inputRef = useRef<HTMLInputElement>(null);
 
+    const inputFocus = () => {
+        return inputRef ? inputRef.current?.focus() : null;
+    }
+
     return (
         <div className="cmds-search-input">
             <form onSubmit={onSubmit}>
@@ -107,10 +111,10 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                                 onClick={
                                     () => {
                                         onClear();
-                                        inputRef.current?.focus();
+                                        inputFocus();
                                     }
                                 }
-                                id={`clear-search-btn-${id}`}
+                                id={`clear-search-${id}`}
                                 iconTitle="Clear search term"
                             >
                                 <CloseIcon size="16" />
