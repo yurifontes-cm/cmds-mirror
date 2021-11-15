@@ -16,7 +16,6 @@ exports[`SearchInput should render correctly with icon 1`] = `
         class="cmds-search-input__inner"
       >
         <input
-          aria-describedby="test-hint"
           aria-label="Search!"
           class="cmds-search-input__field qa-search-input-test"
           id="test"
