@@ -2,7 +2,7 @@ import React, {useRef, useState} from 'react';
 import {Button} from '../src/Button';
 import {IconButton} from '../src/IconButton';
 import {FilterButton} from '../src/FilterButton';
-import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
+import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
 const controls = [
@@ -210,7 +210,12 @@ const interactiveExample = ({controlState}) => {
                 <CloseCircleIcon size="32" />
             </IconButton>,
         'filterButton':
-            <FilterButton id="example-button"></FilterButton>,
+            <FilterButton
+                id="example-button"
+                iconSlot={
+                    <FilterIcon size="20" />
+                }
+            />,
     }
 
     return showButton[controlState.viewCategory];
