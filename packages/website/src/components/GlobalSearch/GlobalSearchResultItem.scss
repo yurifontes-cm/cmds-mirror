@@ -1,0 +1,49 @@
+@import '@cmds/css-internal/index.scss';
+
+.cmds-docs-global-search-result-item {
+    border-radius: 3px;
+    font-size: var(--cmds-docs-font-size-14);
+    margin-left: 8px;
+    margin-right: 8px;
+    padding: rem(4) rem(8);
+    position: relative;
+}
+
+.cmds-docs-global-search-result-item:hover {
+    background: var(--cmds-docs-color-background-link-sidebar-active);
+}
+
+.cmds-docs-global-search-result-item:focus-within {
+    background: var(--cmds-docs-color-link-underline);
+}
+
+.cmds-docs-global-search-result-item__button:focus {
+    outline: 0;
+}
+
+.cmds-docs-global-search-result-item__button {
+    text-align: left;
+    width: 100%;
+}
+
+.cmds-docs-global-search-result-item__action-text {
+    color: #8aaac0;
+    display: none;
+    min-width: 20ch;
+    position: absolute;
+    right: 8px;
+    text-align: right;
+    top: 4px;
+    z-index: 1;
+}
+
+.cmds-docs-global-search-result-item:hover .cmds-docs-global-search-result-item__action-text {
+    background-color: var(--cmds-docs-color-background-link-sidebar-active);
+    display: block;
+}
+
+.cmds-docs-global-search-result-item:focus-within .cmds-docs-global-search-result-item__action-text {
+    color: #717a8a;
+    display: block;
+    background: var(--cmds-docs-color-link-underline);
+}

@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button} from '@cmds/button';
 import {Card} from '@cmds/card';
+import {Tooltip} from '@cmds/tooltip';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
@@ -24,6 +25,9 @@ const controls = [
             {
                 name: 'Subtitle',
                 id: 'hasSubtitle',
+                disableRule: (exampleState: any) => {
+                    return exampleState.hasCustomSubtitle;
+                },
             },
             {
                 name: 'Actions menu',
@@ -46,6 +50,36 @@ const controls = [
             {
                 name: 'Menu position',
                 id: 'isMenuPositionChanged',
+            },
+            {
+                name: 'Thumbnail is linked',
+                id: 'isThumbnailLinked',
+            },
+            {
+                name: 'Title is linked',
+                id: 'isTitleLinked',
+            },
+        ],
+    },
+    {
+        name: 'Custom implementations',
+        id: 'custom',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom title',
+                id: 'hasCustomTitle',
+            },
+            {
+                name: 'Custom subtitle',
+                id: 'hasCustomSubtitle',
+                enableRule: (event: any, exampleState: any) => {
+                    return {hasSubtitle: true};
+                },
+            },
+            {
+                name: 'Custom content',
+                id: 'hasCustomContent',
             },
         ],
     },
@@ -77,62 +111,6 @@ const controls = [
             },
         ],
     },
-    {
-        name: 'Thumbnail size',
-        id: 'thumbnailSize',
-        type: 'union',
-        values: [
-            {
-                name: 'Small (default)',
-                id: 'small',
-                disableRule: (exampleState: any) => {
-                    return exampleState.layout === 'full-width';
-                },
-            },
-            {
-                name: 'Medium',
-                id: 'medium',
-                disableRule: (exampleState: any) => {
-                    return exampleState.layout === 'full-width';
-                },
-            },
-            {
-                name: 'Large',
-                id: 'large',
-                disableRule: (exampleState: any) => {
-                    return exampleState.layout === 'full-width';
-                },
-            },
-        ],
-    },
-    {
-        name: 'Layout',
-        id: 'layout',
-        type: 'union',
-        values: [
-            {
-                name: 'Default',
-                id: 'default',
-                enableRule: (event: any, exampleState: any) => {
-                    return {hasActions: true};
-                },
-            },
-            {
-                name: 'Gallery',
-                id: 'gallery',
-                enableRule: (event: any, exampleState: any) => {
-                    return {hasActions: false};
-                },
-            },
-            {
-                name: 'Full width',
-                id: 'full-width',
-                enableRule: (event: any, exampleState: any) => {
-                    return {hasActions: true};
-                },
-            },
-        ],
-    },
 ];
 
 /**
@@ -154,8 +132,8 @@ const CardExamples = () => {
         isLoading: false,
         hasCustomActions: false,
         isMenuPositionChanged: false,
-        thumbnailSize: 'small',
-        layout: 'default',
+        isThumbnailLinked: true,
+        isTitleLinked: true,
     });
 
     useEffect(() => {
@@ -254,7 +232,7 @@ const CardExamples = () => {
             id: 'example-card-4',
             title: 'You’ve changed but it’s not enough, in doubt it’s insidious',
             subtitle: '3 months ago',
-            thumbnailUrl: 'http://bandbent.files.wordpress.com/2013/06/main_01470001.jpg',
+            thumbnailUrl: 'https://www.lehighvalleylive.com/resizer/AVvi7x8mV3QetL2pki2pRy_gpVQ=/1280x0/smart/advancelocal-adapter-image-uploads.s3.amazonaws.com/image.lehighvalleylive.com/home/lvlive-media/width2048/img/entertainment_impact/photo/marianas-trench-c4fa535d94632e92.jpg',
             href: 'https://en.wikipedia.org/wiki/Marianas_Trench_(band)',
         },
     ];
@@ -271,101 +249,35 @@ const CardExamples = () => {
         }
     };
 
-    const gridGap = {
-        default: '3rem',
-        gallery: '1.5rem',
-        'full-width': '1rem',
-    };
-
-    const exampleGridGap = gridGap[exampleState.layout];
-
-    const customActions = {
-        default: (
-            <div style={{display: 'flex', justifyContent: 'flex-end', paddingRight: '0.5rem', width: '100%'}}>
-                <button
-                    style={{
-                        padding: '0.5rem 0.75rem',
-                        border: '1px solid #d2d7df',
-                        borderRadius: '3px',
-                        fontSize: '13px',
-                        lineHeight: '1',
-                        fontWeight: '700',
-                    }}>
-                    Copy
-                </button>
-            </div>
-        ),
-        gallery: (
-            <div style={{display: 'grid', gridGap: '0.5rem', gridTemplateColumns: 'max-content max-content'}}>
-                <button
-                    style={{
-                        border: '1px solid #e9ebef',
-                        borderRadius: '0.1875rem',
-                        color: '#434d5d',
-                        display: 'inline-block',
-                        lineHeight: '1',
-                        outline: '0',
-                        padding: '0.5rem 1rem',
-                        textDecoration: 'none',
-                    }}>
-                    Select
-                </button>
-                <button
-                    style={{
-                        border: '1px solid transparent',
-                        borderRadius: '0.1875rem',
-                        color: '#434d5d',
-                        display: 'inline-block',
-                        lineHeight: '1',
-                        outline: '0',
-                        padding: '0.5rem 1rem',
-                        textDecoration: 'none',
-                    }}>
-                    Preview
-                </button>
-            </div>
-        ),
-        'full-width': (
-            <div style={{display: 'flex', justifyContent: 'flex-end', paddingRight: '0.5rem', width: '100%'}}>
-                <button
-                    style={{
-                        padding: '0.5rem 0.75rem',
-                        border: '1px solid #d2d7df',
-                        borderRadius: '3px',
-                        fontSize: '13px',
-                        lineHeight: '1',
-                        fontWeight: '700',
-                    }}>
-                    Copy
-                </button>
-            </div>
-        ),
-    };
-
-    const showCustomActions = customActions[exampleState.layout];
-
-    const showCustomActionsCodeSample = {
-        default: `
-        <button onClick={() => {console.log('you clicked copy')}}>
-            Copy
-        </button>
-    `,
-        gallery: `
-        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
-            <button onClick={() => {console.log('you clicked Select')}}>
-                Select
-            </button>
-            <button onClick={() => {console.log('you clicked Preview')}}>
-                Preview
+    const showCustomActions = (
+        <div style={{display: 'flex', justifyContent: 'flex-end', paddingRight: '0.5rem', width: '100%'}}>
+            <button
+                style={{
+                    padding: '0.5rem 0.75rem',
+                    border: '1px solid #d2d7df',
+                    borderRadius: '3px',
+                    fontSize: '13px',
+                    lineHeight: '1',
+                    fontWeight: '700',
+                }}>
+                Copy
             </button>
         </div>
-    `,
-        'full-width': `
-        <button onClick={() => {console.log('you clicked copy')}}>
-            Copy
-        </button>
-    `,
-    };
+    );
+
+    const showSubtitle = (cardHasCustomSubtitle: boolean, cardSubtitle: string) => {
+        const showCustomSubtitle = (
+            <Tooltip
+                id="subtitle-tooltip"
+                type="infotip"
+                width="auto"
+                tooltipTriggerSlot={<div className="cmds-g-typography-small">{cardSubtitle}</div>}
+                tooltipSlot={<div>Wed, 3 Nov 2021 at 4:10pm</div>}
+            />
+        );
+
+        return cardHasCustomSubtitle ? showCustomSubtitle : `Last edited ${cardSubtitle}`;
+    }
 
     return (
         <div>
@@ -378,20 +290,18 @@ const CardExamples = () => {
                                     style={{
                                         display: 'grid',
                                         gridTemplateColumns: 'repeat(2, fit-content(332px))',
-                                        gridGap: exampleGridGap,
+                                        gridGap: '2.5rem',
                                     }}>
                                     {cardData.map((card) => (
                                         <Card
-                                            layout={exampleState.layout}
-                                            thumbnailSize={exampleState.thumbnailSize}
                                             id={card.id}
                                             title={card.title}
+                                            titleContent={exampleState.hasCustomTitle && <h3 className="cmds-typography-subtitle">{card.title}</h3>}
+                                            isTitleLinked={exampleState.isTitleLinked}
                                             defaultMenuPosition={
                                                 exampleState.isMenuPositionChanged ? 'top-right' : undefined
                                             }
-                                            subtitle={
-                                                exampleState.hasSubtitle ? `Last edited ${card.subtitle}` : undefined
-                                            }
+                                            subtitle={exampleState.hasSubtitle ? showSubtitle(exampleState.hasCustomSubtitle, card.subtitle) : undefined}
                                             href={card.href}
                                             label={card.title}
                                             isLoading={exampleState.isLoading}
@@ -400,6 +310,7 @@ const CardExamples = () => {
                                                     ? card.thumbnailUrl
                                                     : undefined
                                             }
+                                            isThumbnailLinked={exampleState.isThumbnailLinked}
                                             actions={exampleState.hasActions ? cardActions : undefined}
                                             isSelectable={exampleState.isSelectable}
                                             onSelect={() => onSelectChange(card.id)}
@@ -412,7 +323,28 @@ const CardExamples = () => {
                                             customActionSlot={
                                                 exampleState.hasCustomActions ? showCustomActions : undefined
                                             }
-                                        />
+                                        >
+                                        {exampleState.hasCustomContent && (
+                                            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny cmds-typography-body">
+                                                <Button
+                                                    id="preview"
+                                                    appearance="outline"
+                                                    onClick={() => { console.log('do something')}}
+                                                    size="small"
+                                                >
+                                                    Select
+                                                </Button>
+                                                <Button
+                                                    id="preview"
+                                                    appearance="text"
+                                                    onClick={() => { console.log('do something')}}
+                                                    size="small"
+                                                >
+                                                    Preview
+                                                </Button>
+                                            </div>
+                                        )}
+                                        </Card>
                                     ))}
                                 </div>
                             </div>
@@ -442,7 +374,12 @@ const Example = () => {
     return (
         <Card
             id="example-card-1"
-            title="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute"
+            title="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute" ${
+                exampleState.isTitleLinked === false
+                    ? `
+            isTitleLinked={false}`
+                    : ''
+            }
             label="Mirror, mirror on the wall, don’t say it ’cause I know I’m cute" ${
                 exampleState.hasSubtitle === true
                     ? `
@@ -454,24 +391,12 @@ const Example = () => {
                     ? `
             isSelectable={true}`
                     : ''
-            } ${
-                    exampleState.thumbnailSize !== 'small'
-                        ? `
-            thumbnailSize="${exampleState.thumbnailSize}"`
-                        : ''
-                }  ${
-                    exampleState.layout !== 'default'
-                        ? `
-            layout="${exampleState.layout}"`
-                        : ''
-                } ${
-                    exampleState.isLoading === true
-                        ? `
+            } ${exampleState.isLoading === true
+                    ? `
             isLoading={true}`
-                        : ''
-                } ${
-                    exampleState.thumbnail === 'slot'
-                        ? `
+                    : ''
+            } ${exampleState.thumbnail === 'slot'
+                    ? `
             thumbnailSlot={
                 <img
                     src="lizzo.jpg"
@@ -480,22 +405,25 @@ const Example = () => {
                             lizzo-2x.jpg 2x"
                 />
             }`
-                        : ''
-                } ${
-                    exampleState.thumbnail === 'url'
-                        ? `
+                    : ''
+            } ${exampleState.thumbnail === 'url'
+                    ? `
             thumbnailUrl="https://images.squarespace-cdn.com/content/v1/593070a42994cad2710a6439/1549373564272-VEUWNHK3ERM8XWVL3QIN/ke17ZwdGBToddI8pDm48kJB_XQ3Dc5SllUdWbukQo69Zw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpx6nEhjlnWL4Jp2yRUKnAHfAtKyAEGaEsOmaOT_zZoS2TtcLgPBsTCXYa-xKfKtauE/f.jpg"`
-                        : ''
-                } ${
-                    exampleState.hasCustomActions
-                        ? `
-            customActionSlot={` +
-                          showCustomActionsCodeSample[exampleState.layout] +
-                          `}`
-                        : ''
-                } ${
-                    exampleState.hasActions
-                        ? `
+                    : ''
+            } ${exampleState.isThumbnailLinked === false
+                    ? `
+            isThumbnailLinked={false}`
+                    : ''
+            } ${exampleState.hasCustomActions
+                    ? `
+            customActionSlot={
+                <button onClick={() => {console.log('you clicked copy')}}>
+                    Copy
+                </button>
+            }`
+                    : ''
+            } ${exampleState.hasActions
+                    ? `
             actions={[
                 {
                     id: 'copy',
@@ -520,14 +448,21 @@ const Example = () => {
                     isDestructiveAction: true,
                 },
             ]}`
-                        : ''
-                } ${
-                    exampleState.isMenuPositionChanged
-                        ? `
+                    : ''
+            } ${exampleState.isMenuPositionChanged
+                    ? `
             defaultMenuPosition="top-right"`
-                        : ''
-                }
-        />
+                    : ''
+            } ${exampleState.hasCustomContent ? `>
+            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                <button onClick={() => {console.log('you clicked Select')}}>
+                    Select
+                </button>
+                <button onClick={() => {console.log('you clicked Preview')}}>
+                    Preview
+                </button>
+            </div>
+        </Card>` : `/>`}
     );
 }
 

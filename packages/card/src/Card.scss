@@ -1,6 +1,22 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-card-spacing: rem($cmds-card-content-spacing);
+    --cmds-interface-card-bottom-spacing: rem($cmds-card-content-spacing-bottom);
+    --cmds-interface-card-width: rem($cmds-card-width);
+    --cmds-interface-card-background-color: $cmds-card-background-color;
+    --cmds-interface-card-border-color: $cmds-card-border-color;
+    --cmds-interface-card-border-radius: rem($cmds-card-border-radius);
+    --cmds-interface-card-box-shadow: 0 2px 0 0 $cmds-card-shadow-color;
+    --cmds-interface-card-transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
+    --cmds-interface-card-title-font-size: rem($cmds-card-title-font-size);
+    --cmds-interface-card-title-line-height: 1.4; // design has 28px line height
+    --cmds-interface-card-thumbnail-height: rem($cmds-card-thumbnail-height-small);
+    --cmds-interface-card-thumbnail-width: 100%;
+}
+
 /**
  * Card
  *
@@ -9,19 +25,22 @@
  */
 
 .cmds-card {
-    background-color: $cmds-card-background-color;
-    border: 1px solid $cmds-card-border-color;
-    border-radius: rem($cmds-card-border-radius);
-    box-shadow: 0 2px 0 0 $cmds-card-shadow-color;
+    background-color: var(--cmds-interface-card-background-color);
+    border: 1px solid var(--cmds-interface-card-border-color);
+    border-radius: var(--cmds-interface-card-border-radius);
+    box-shadow: var(--cmds-interface-card-box-shadow);
     display: flex;
     flex-direction: column;
-    transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
-        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
-    width: rem($cmds-card-width);
+    transition: var(--cmds-interface-card-transition);
+    width: var(--cmds-interface-card-width);
 }
 
 .cmds-card.is-active,
 .cmds-card:hover {
+    .cmds-card__title-link * {
+        color: $cmds-card-title-link-color;
+    }
+
     .cmds-card__title-link {
         color: $cmds-card-title-link-color;
         text-decoration: underline;
@@ -51,8 +70,8 @@
 }
 
 .cmds-card__title {
-    font-size: rem($cmds-card-title-font-size);
-    line-height: 1.4; // design has 28px line height
+    font-size: var(--cmds-interface-card-title-font-size);
+    line-height: var(--cmds-interface-card-title-line-height);
     margin-bottom: rem($cmds-card-title-spacing-bottom); // same margin as .cmds-title
     margin-top: 0;
     max-height: calc(1.4 * 2em);
@@ -66,12 +85,6 @@
     vertical-align: middle;
 }
 
-/**
- * Whitelist for elements we are okay with being in the title display
- */
-.cmds-card__title-display *:not(span):not(wbr):not(em):not(strong) {
-    display: none !important;
-}
 /**
  * Use flexbox to align icons vertically.
  */
@@ -93,17 +106,19 @@
     border-top-left-radius: inherit;
     border-top-right-radius: inherit;
     display: flex;
+    height: var(--cmds-interface-card-thumbnail-height);
     justify-content: center;
-    max-width: 100%;
+    max-width: var(--cmds-interface-card-thumbnail-width);
     overflow: hidden;
 }
 
-.cmds-card__thumbnail-link {
+.cmds-card__thumbnail-inner {
     align-items: flex-start;
     display: flex;
+    height: var(--cmds-interface-card-thumbnail-height);
     justify-content: center;
     text-decoration: none;
-    width: 100%;
+    width: var(--cmds-interface-card-thumbnail-width);
 }
 
 .cmds-card__thumbnail-slot {
@@ -113,7 +128,7 @@
     font-size: rem($cmds-card-thumbnail-slot-font-size);
 }
 
-.cmds-card__thumbnail-link:focus {
+.cmds-card__thumbnail-inner:focus {
     opacity: $cmds-card-thumbnail-link-focus-opacity;
     outline: 0;
 }
@@ -139,7 +154,7 @@
 
 .cmds-card__thumbnail img {
     height: auto;
-    max-width: rem($cmds-card-width); // [1]
+    max-width: var(--cmds-interface-card-width); // [1]
     width: auto;
 }
 
@@ -164,17 +179,17 @@
 
 .cmds-card__subtitle + .cmds-card__supporting-text {
     font-size: rem($cmds-card-subtitle-font-size);
-    margin-top: rem($cmds-g-space-base);
+    margin-top: var(--cmds-interface-card-spacing);
 }
 
 .cmds-card__content {
-    padding-left: rem($cmds-card-content-spacing);
-    padding-right: rem($cmds-card-content-spacing);
-    padding-top: rem($cmds-card-content-spacing);
+    padding-left: var(--cmds-interface-card-spacing);
+    padding-right: var(--cmds-interface-card-spacing);
+    padding-top: var(--cmds-interface-card-spacing);
 }
 
 .cmds-card__content:last-child {
-    padding-bottom: rem($cmds-card-content-spacing-bottom);
+    padding-bottom: var(--cmds-interface-card-bottom-spacing);
 }
 
 .cmds-card__above-title-slot {
@@ -397,82 +412,4 @@
  */
 .cmds-card.is-custom-actions-always-visible .cmds-card__custom-action-slot {
     display: flex;
-}
-
-/**
- * Card layout: Gallery
- */
-
-.cmds-card.cmds-card--layout-gallery {
-    width: min(100%, 332px);
-
-    .cmds-card__overflow-actions {
-        padding-bottom: rem($cmds-g-space-base);
-        padding-left: rem($cmds-g-space-base);
-        padding-right: rem($cmds-g-space-base);
-    }
-
-    .cmds-card__thumbnail img {
-        max-width: none;
-        object-fit: cover;
-        object-position: center top;
-        width: 100%;
-    }
-}
-
-/**
- * Card layout: Full width
- *
- * 1. Restrict the height of the thumbnail wrapper to a reasonable size.
- * 2. The height of the image usually provides enough space for the loader, 
- * but because we've made it flexible, we need to make a minimum height.
- */
-
-.cmds-card.cmds-card--layout-full-width {
-    width: 100%;
-
-    .cmds-card__thumbnail {
-        height: auto;
-        max-height: rem($cmds-card-thumbnail-height-medium); // [1]
-    }
-
-    .cmds-card__thumbnail.is-loading {
-        min-height: rem($cmds-card-thumbnail-height-small); // [2]
-    }
-
-    .cmds-card__thumbnail .cmds-card__thumbnail-link {
-        height: auto;
-    }
-
-    .cmds-card__thumbnail img {
-        max-width: none;
-        object-fit: cover;
-        object-position: center top;
-        width: 100%;
-    }
-}
-
-/**
- * Thumbnail size
- */
-
-.cmds-card.cmds-card--thumbnail-size-small:not(.cmds-card--layout-full-width) {
-    .cmds-card__thumbnail,
-    .cmds-card__thumbnail-link {
-        height: rem($cmds-card-thumbnail-height-small);
-    }
-}
-
-.cmds-card.cmds-card--thumbnail-size-medium:not(.cmds-card--layout-full-width) {
-    .cmds-card__thumbnail,
-    .cmds-card__thumbnail-link {
-        height: rem($cmds-card-thumbnail-height-medium);
-    }
-}
-
-.cmds-card.cmds-card--thumbnail-size-large:not(.cmds-card--layout-full-width) {
-    .cmds-card__thumbnail,
-    .cmds-card__thumbnail-link {
-        height: rem($cmds-card-thumbnail-height-large);
-    }
 }

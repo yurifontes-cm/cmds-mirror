@@ -1,6 +1,6 @@
 {
   "name": "@cmds/banner",
-  "version": "11.1.1",
+  "version": "11.2.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -23,6 +23,7 @@
   "keywords": [
     "box",
     "structure",
+    "alert",
     "notification",
     "feedback"
   ],
@@ -53,7 +54,7 @@
   },
   "devDependencies": {
     "@cmds/close-button": "^1.0.1",
-    "@cmds/icon": "^10.0.0",
+    "@cmds/icon": "^12.0.0",
     "cross-env": "^7.0.2",
     "np": "2.17.0"
   },

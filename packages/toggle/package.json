@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toggle",
-  "version": "6.7.0",
+  "version": "6.7.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -20,7 +20,7 @@
     "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
-    "radio",
+    "checkbox",
     "switch",
     "on off",
     "forms"

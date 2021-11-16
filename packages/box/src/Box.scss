@@ -1,21 +1,55 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-box-border-radius: rem($cmds-box-border-radius);
+    --cmds-interface-box-border-color: $cmds-box-border-color;
+    --cmds-interface-box-background-color: $cmds-box-background-color;
+    --cmds-interface-box-box-shadow: 0 2px 0 0 $cmds-box-shadow-color;
+    --cmds-interface-box-spacing-none: initial;
+    --cmds-interface-box-spacing-tiny: rem($cmds-g-space-tiny);
+    --cmds-interface-box-spacing-small: rem($cmds-g-space-small);
+    --cmds-interface-box-spacing-regular: rem($cmds-g-space-regular);
+    --cmds-interface-box-spacing-medium: rem($cmds-g-space-medium);
+    --cmds-interface-box-spacing-large: rem($cmds-g-space-large);
+    --cmds-interface-box-spacing-x-large: rem($cmds-g-space-x-large);
+    --cmds-interface-box-spacing-xx-large: rem($cmds-g-space-xx-large);
+    --cmds-interface-box-close-icon-dimensions: rem(16);
+    --cmds-interface-box-close-icon-spacing-horizontal: rem(20);
+    --cmds-interface-box-close-icon-spacing-vertical: rem($cmds-g-space-small);
+}
+
 /**
  *  Box
  */
 
 .cmds-box {
-    background-color: $cmds-box-background-color;
-    border: 1px solid $cmds-box-border-color;
-    border-radius: rem($cmds-box-border-radius);
-    box-shadow: 0 2px 0 0 $cmds-box-shadow-color;
+    background-color: var(--cmds-interface-box-background-color);
+    border: 1px solid var(--cmds-interface-box-border-color);
+    border-radius: var(--cmds-interface-box-border-radius);
+    box-shadow: var(--cmds-interface-box-box-shadow);
     position: relative;
 }
 
 .cmds-box.cmds-box--dark {
     background-color: $cmds-box-dark-background-color;
     box-shadow: none;
+}
+
+/**
+ * Close button.
+ */
+
+.cmds-box__close {
+    padding-bottom: var(--cmds-interface-box-close-icon-spacing-vertical);
+    padding-left: var(--cmds-interface-box-close-icon-spacing-horizontal);
+    padding-right: var(--cmds-interface-box-close-icon-spacing-horizontal);
+    padding-top: var(--cmds-interface-box-close-icon-spacing-vertical);
+}
+
+.cmds-box__close svg {
+    height: var(--cmds-interface-box-close-icon-dimensions);
+    width: var(--cmds-interface-box-close-icon-dimensions);
 }
 
 /**
@@ -26,35 +60,35 @@
  **/
 
 .cmds-box--spacing-none {
-    padding: initial;
+    padding: var(--cmds-box-spacing-none);
 }
 
 .cmds-box--spacing-tiny {
-    padding: rem($cmds-g-space-tiny);
+    padding: var(--cmds-interface-box-spacing-tiny);
 }
 
 .cmds-box--spacing-small {
-    padding: rem($cmds-g-space-small);
+    padding: var(--cmds-interface-box-spacing-small);
 }
 
 .cmds-box--spacing-base {
-    padding: rem($cmds-g-space-regular);
+    padding: var(--cmds-interface-box-spacing-regular);
 }
 
 .cmds-box--spacing-medium {
-    padding: rem($cmds-g-space-medium);
+    padding: var(--cmds-interface-box-spacing-medium);
 }
 
 .cmds-box--spacing-large {
-    padding: rem($cmds-g-space-large);
+    padding: var(--cmds-interface-box-spacing-large);
 }
 
 .cmds-box--spacing-x-large {
-    padding: rem($cmds-g-space-x-large);
+    padding: var(--cmds-interface-box-spacing-x-large);
 }
 
-.cmds-box--spacing-top-xx-large {
-    padding: rem($cmds-g-space-xx-large);
+.cmds-box--spacing-xx-large {
+    padding: var(--cmds-interface-box-spacing-xx-large);
 }
 
 /**
@@ -62,35 +96,35 @@
  */
 
 .cmds-box--spacing-top-none {
-    padding-top: initial;
+    padding-top: var(--cmds-box-spacing-none);
 }
 
 .cmds-box--spacing-top-tiny {
-    padding-top: rem($cmds-g-space-tiny);
+    padding-top: var(--cmds-interface-box-spacing-tiny);
 }
 
 .cmds-box--spacing-top-small {
-    padding-top: rem($cmds-g-space-small);
+    padding-top: var(--cmds-interface-box-spacing-small);
 }
 
 .cmds-box--spacing-top-base {
-    padding-top: rem($cmds-g-space-regular);
+    padding-top: var(--cmds-interface-box-spacing-regular);
 }
 
 .cmds-box--spacing-top-medium {
-    padding-top: rem($cmds-g-space-medium);
+    padding-top: var(--cmds-interface-box-spacing-medium);
 }
 
 .cmds-box--spacing-top-large {
-    padding-top: rem($cmds-g-space-large);
+    padding-top: var(--cmds-interface-box-spacing-large);
 }
 
 .cmds-box--spacing-top-x-large {
-    padding-top: rem($cmds-g-space-x-large);
+    padding-top: var(--cmds-interface-box-spacing-x-large);
 }
 
 .cmds-box--spacing-top-xx-large {
-    padding-top: rem($cmds-g-space-xx-large);
+    padding-top: var(--cmds-interface-box-spacing-xx-large);
 }
 
 /**
@@ -98,35 +132,35 @@
  **/
 
 .cmds-box--spacing-right-none {
-    padding-right: initial;
+    padding-right: var(--cmds-box-spacing-none);
 }
 
 .cmds-box--spacing-right-tiny {
-    padding-right: rem($cmds-g-space-tiny);
+    padding-right: var(--cmds-interface-box-spacing-tiny);
 }
 
 .cmds-box--spacing-right-small {
-    padding-right: rem($cmds-g-space-small);
+    padding-right: var(--cmds-interface-box-spacing-small);
 }
 
 .cmds-box--spacing-right-base {
-    padding-right: rem($cmds-g-space-regular);
+    padding-right: var(--cmds-interface-box-spacing-regular);
 }
 
 .cmds-box--spacing-right-medium {
-    padding-right: rem($cmds-g-space-medium);
+    padding-right: var(--cmds-interface-box-spacing-medium);
 }
 
 .cmds-box--spacing-right-large {
-    padding-right: rem($cmds-g-space-large);
+    padding-right: var(--cmds-interface-box-spacing-large);
 }
 
 .cmds-box--spacing-right-x-large {
-    padding-right: rem($cmds-g-space-x-large);
+    padding-right: var(--cmds-interface-box-spacing-x-large);
 }
 
 .cmds-box--spacing-right-xx-large {
-    padding-right: rem($cmds-g-space-xx-large);
+    padding-right: var(--cmds-interface-box-spacing-xx-large);
 }
 
 /**
@@ -134,35 +168,35 @@
  **/
 
 .cmds-box--spacing-bottom-none {
-    padding-bottom: initial;
+    padding-bottom: var(--cmds-box-spacing-none);
 }
 
 .cmds-box--spacing-bottom-tiny {
-    padding-bottom: rem($cmds-g-space-tiny);
+    padding-bottom: var(--cmds-interface-box-spacing-tiny);
 }
 
 .cmds-box--spacing-bottom-small {
-    padding-bottom: rem($cmds-g-space-small);
+    padding-bottom: var(--cmds-interface-box-spacing-small);
 }
 
 .cmds-box--spacing-bottom-base {
-    padding-bottom: rem($cmds-g-space-regular);
+    padding-bottom: var(--cmds-interface-box-spacing-regular);
 }
 
 .cmds-box--spacing-bottom-medium {
-    padding-bottom: rem($cmds-g-space-medium);
+    padding-bottom: var(--cmds-interface-box-spacing-medium);
 }
 
 .cmds-box--spacing-bottom-large {
-    padding-bottom: rem($cmds-g-space-large);
+    padding-bottom: var(--cmds-interface-box-spacing-large);
 }
 
 .cmds-box--spacing-bottom-x-large {
-    padding-bottom: rem($cmds-g-space-x-large);
+    padding-bottom: var(--cmds-interface-box-spacing-x-large);
 }
 
 .cmds-box--spacing-bottom-xx-large {
-    padding-bottom: rem($cmds-g-space-xx-large);
+    padding-bottom: var(--cmds-interface-box-spacing-xx-large);
 }
 
 /**
@@ -170,33 +204,33 @@
  **/
 
 .cmds-box--spacing-left-none {
-    padding-left: initial;
+    padding-left: var(--cmds-box-spacing-none);
 }
 
 .cmds-box--spacing-left-tiny {
-    padding-left: rem($cmds-g-space-tiny);
+    padding-left: var(--cmds-interface-box-spacing-tiny);
 }
 
 .cmds-box--spacing-left-small {
-    padding-left: rem($cmds-g-space-small);
+    padding-left: var(--cmds-interface-box-spacing-small);
 }
 
 .cmds-box--spacing-left-base {
-    padding-left: rem($cmds-g-space-regular);
+    padding-left: var(--cmds-interface-box-spacing-regular);
 }
 
 .cmds-box--spacing-left-medium {
-    padding-left: rem($cmds-g-space-medium);
+    padding-left: var(--cmds-interface-box-spacing-medium);
 }
 
 .cmds-box--spacing-left-large {
-    padding-left: rem($cmds-g-space-large);
+    padding-left: var(--cmds-interface-box-spacing-large);
 }
 
 .cmds-box--spacing-left-x-large {
-    padding-left: rem($cmds-g-space-x-large);
+    padding-left: var(--cmds-interface-box-spacing-x-large);
 }
 
 .cmds-box--spacing-left-xx-large {
-    padding-left: rem($cmds-g-space-xx-large);
+    padding-left: var(--cmds-interface-box-spacing-xx-large);
 }

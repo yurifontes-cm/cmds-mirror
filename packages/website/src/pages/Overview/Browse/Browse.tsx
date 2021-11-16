@@ -5,6 +5,7 @@ import './Browse.css';
 import {Search, StickySearch} from '../../../components/Search';
 import {browseComponentsData} from '../../../data/browseComponentsData';
 import {componentThumbnails} from './thumbnailSetups';
+import {useHistory} from 'react-router-dom';
 
 interface CMDSComponent {
     label: string;
@@ -40,6 +41,9 @@ const setQueryFromSearch = ({searchString = ''}) => {
 };
 
 const Browse = () => {
+
+    const history = useHistory();
+
     useEffect(() => {
         document.title = 'CMDS Website | Browse components';
     }, []);
@@ -57,6 +61,20 @@ const Browse = () => {
             setSearchText(encodedSearchValue);
         }
     }, []);
+
+    useEffect(() => {
+        return history.listen((location) => {
+            const queryString = readQuery();
+
+            const searchValue = queryString.split('=')[1];
+
+            if (searchValue !== undefined && searchValue !== '') {
+                const encodedSearchValue = decodeURIComponent(searchValue);
+
+                setSearchText(encodedSearchValue);
+            }
+        });
+     },[history]);
 
     useEffect(() => {
         setQueryFromSearch({searchString: searchText});

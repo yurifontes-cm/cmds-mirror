@@ -1,3 +1,20 @@
+#### 6.0.0 (4 Nov 2021)
+* Update: Remove `layout` and `thumbnailSize` properties.
+* Update: Update `titleContent` type to be ReactNode.
+* Add: Custom property interface. Following the pattern `--cmds-interface-card-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. Some spacing and border width is determined by the values you set. The available properties are:
+    - `--cmds-interface-card-spacing` (complete value with units; spacing for content area)
+    - `--cmds-interface-card-bottom-spacing` (complete value with units; does not apply when favorite or actions menu is present)
+    - `--cmds-interface-card-width` (complete value with units, can also use values such as `min()`)
+    - `--cmds-interface-card-background-color` (color only)
+    - `--cmds-interface-card-border-color` (color only)
+    - `--cmds-interface-card-border-radius` (complete value with units)
+    - `--cmds-interface-card-box-shadow` (complete value with size and color)
+    - `--cmds-interface-card-transition` (complete value with property, duration, and delay)
+    - `--cmds-interface-card-title-font-size` (font size of title only; use `titleContent` for more custom option)
+    - `--cmds-interface-card-title-line-height` (line height of title only)
+    - `--cmds-interface-card-thumbnail-height` (complete value with units, can also use values such as `min()`)
+    - `--cmds-interface-card-thumbnail-width` (complete value with units, can also use values such as `min()`)
+
 #### 5.9.1 (16 Jun 2021)
 * Fix: Update dependency to Icon to reduce noise.
 

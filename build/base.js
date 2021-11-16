@@ -111,6 +111,8 @@ module.exports = function(env = 'dev') {
             '@cmds/input': '@cmds/input',
             '@cmds/select': '@cmds/select',
             '@cmds/tooltip': '@cmds/tooltip',
+            'react-router': 'react-router',
+            'react-router-dom': 'react-router-dom',
             '@cm-utils/dom-focus': '@cm-utils/dom-focus',
             '@cm-utils/hex-to-rgb': '@cm-utils/hex-to-rgb',
             '@cm-utils/is-color-dark': '@cm-utils/is-color-dark',

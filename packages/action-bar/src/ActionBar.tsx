@@ -7,6 +7,7 @@ interface ActionBarProps {
     actionSlot: React.ReactNode[];
     /** Adds description and actionable elements on the left side. */
     descriptionSlot: React.ReactNode | React.ReactNode[];
+    /** Provides a way to manage visual breaking changes. */
     version?: 'legacy' | 'current' | 'next';
 }
 

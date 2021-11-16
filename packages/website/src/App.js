@@ -66,6 +66,7 @@ import {Navigation} from './pages/Navigation';
 
 import {Home} from './pages/Home';
 import {Stage} from './components/Stage';
+import {GlobalSearch} from './components/GlobalSearch';
 
 import {
     ComponentStatus,
@@ -179,7 +180,7 @@ function Transitions() {
                                 <Route
                                     exact={true}
                                     key={`route-${index}`}
-                                    path={`/components/${x.folderName}/:topic?`}
+                                    path={`/components/${x.folderName}/:topic?/:subtopic?`}
                                     render={(routeProps) => (
                                         <LoadingComponent routeProps={routeProps} name={x.name} key={x.folderName} />
                                     )}
@@ -196,10 +197,13 @@ function App() {
     return (
         <Router>
             <ScrollToTop />
+            <GlobalSearch />
             <div className="cmds-docs">
                 <Navigation />
 
                 <Transitions />
+
+
             </div>
         </Router>
     );

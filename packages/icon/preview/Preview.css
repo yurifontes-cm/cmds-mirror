@@ -21,5 +21,14 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview.c-preview--has-custom-properties {
+    @media (max-width: 1280px) {
+        --cmds-interface-icon-size-base: 16px;
+        --cmds-interface-icon-size-medium: 16px;
+        --cmds-interface-icon-size-large: 20px;
+        --cmds-interface-icon-size-x-large: 24px;
+    }
 }

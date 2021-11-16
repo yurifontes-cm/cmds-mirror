@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Toggle} from '../src/toggle';
 import {staticExamples} from './StaticExamples';
 
@@ -62,6 +62,9 @@ const controlSetup = {
 
 
 const InteractiveExample = ({controlState: exampleState}) => {
+
+    const [toggleState, setToggleState] = useState(false);
+
     return (
         <div style={{display: 'flex'}}>
             <Toggle
@@ -75,9 +78,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="example-toggle"
                 name="email-notifications"
                 label="Email notifications for updates"
+                onClick={(event) => {
+                    setToggleState(!toggleState);
+                }}
                 onChange={(event) => {
                     console.log('Toggle clicked', event.currentTarget.checked);
+                    setToggleState(event.currentTarget.checked);
                 }}
+                checked={toggleState}
             />
         </div>
     )

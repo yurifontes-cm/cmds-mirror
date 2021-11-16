@@ -5,9 +5,10 @@ import {ComponentPanel} from '../../components/ComponentPanel';
 import {Table, Tr, Th, Td} from '../../components/Table';
 import {CodeSample} from '../../components/CodeSample';
 import {CopyButton} from '../../components/CopyButton';
-import {GithubIcon, LinkIcon} from '../../components/Icon';
+import {GithubIcon} from '../../components/Icon';
 import {HeadingWithLink} from '../../components/HeadingLink';
 import {MarkdownParser} from './MarkdownParser';
+import {useParams} from 'react-router-dom';
 
 import {TechSpecDescription} from './Componentdoc';
 
@@ -49,8 +50,41 @@ const PropTable = ({rows}: PropTable) => {
     );
 };
 
+
+const CustomPropTable = ({rows}: any) => {
+    return (
+        <div>
+            <Spacing top="large" bottom="small">
+                <h2 id="tab-name-technical-custom-props" className="cmds-docs-heading-size-large">CSS Custom Properties</h2>
+            </Spacing>
+            <Spacing between="base">
+                <p>The custom properties interface gives access to specific values in a component to extend the component to meet changing requirements.</p>
+            </Spacing>
+        <Table>
+            <thead>
+                <Tr>
+                    <Th width="50%">Name</Th>
+                    <Th>Description</Th>
+                </Tr>
+            </thead>
+            <tbody>{rows.map((row, index) => {
+                return (
+                    <Tr key={index}>
+                        <Td>
+                            <CopyButton><code>{row.name}</code></CopyButton>
+                        </Td>
+                        <Td>{row.description}</Td>
+                    </Tr>
+                )
+            })}</tbody>
+        </Table>
+        </div>
+    );
+};
+
+
+
 const displayPropTableRows = (componentData: {[key: string]: any}) => {
-    console.log({componentData});
     return Object.keys(componentData).map((key, index) => {
         const {description, defaultValue, required, type, tsType} = componentData[key];
         const declaredType = tsType || type;
@@ -64,7 +98,29 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
             tsType.elements.length > 0 &&
             Object.values(tsType.elements)[0].name === 'literal';
 
+        const hasTypesWithArray = tsType && tsType.name === 'Array';
+
+        const hasPropTypesWithShape = type && type['name'] === 'shape';
+
         const showDefaultValue = defaultValue && !hasPropTypeOptions && !hasMultipleTypedOptions;
+
+        const ArrayValues = ({data}) => {
+            return (
+                <Spacing top="small">
+                    <p>Array structure:</p>
+                    <ul className="cmds-docs-properties-list">
+                        {Object.keys(data).map((key, index) => {
+                            const {name, description} = data[key];
+                            return (
+                                <li className="cmds-docs-properties-list__item">
+                                    <code>{key}</code> ({name}){description && `: ${description}`}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </Spacing>
+            );
+        };
 
         const AvailableValues = ({data}) => {
             return (
@@ -127,6 +183,8 @@ const displayPropTableRows = (componentData: {[key: string]: any}) => {
                                 </ul>
                             </Spacing>
                         )}
+
+                        {hasPropTypesWithShape && <ArrayValues data={type['value']} />}
                         {hasPropTypeOptions && <AvailableValues data={type.value} />}
                         {hasMultipleTypedOptions && <AvailableValues data={tsType.elements} />}
                     </div>
@@ -153,6 +211,7 @@ const TechnicalSpecifications = ({componentProps, techSpecDescription}: Technica
         qaHook,
         changelog,
         changelogData,
+        customPropsData,
     } = componentProps;
 
     const ChildComponentProps = () => {
@@ -196,10 +255,33 @@ ${dependencyString}`;
 
     const hasChildComponents = !!(Boolean(childComponents) && childComponents.length > 0);
 
+    const params = useParams();
+
+    useEffect(() => {
+        const {subtopic, topic} = params;
+
+        if (subtopic) {
+            const targetId = subtopic ? `#tab-name-${topic}-${subtopic}` : `#tab-name-${topic}`;
+
+            const targetElement = document.querySelector(targetId);
+
+
+            if (targetElement) {
+                // window.setTimeout(() => {
+                    targetElement.scrollIntoView({
+                        // behavior: 'smooth',
+                        // block: 'start',
+                        // inline: 'nearest',
+                    });
+                // });
+            }
+        }
+    }, []);
+
     return (
         <ComponentPanel>
             <Spacing bottom="base">
-                <div className="cmds-docs-properties">
+                <div id="tab-name-technical-properties" className="cmds-docs-properties">
                     <div style={{display: 'flex', justifyContent: 'space-between', width: '100%'}}>
                         <h2 className="cmds-docs-heading-size-large">Properties</h2>
                         <div
@@ -219,8 +301,9 @@ ${dependencyString}`;
                     </div>
                     <PropTable rows={displayPropTableRows(props)} />
                     {hasChildComponents && <ChildComponentProps />}
+                    {customPropsData.length > 0 ? <CustomPropTable rows={customPropsData} /> : null}
                 </div>
-                <div className="cmds-docs-installation">
+                <div id="tab-name-technical-installation" className="cmds-docs-installation">
                     <Spacing bottom="small" top="large">
                         <h2 className="cmds-docs-heading-size-large">Installation</h2>
                     </Spacing>
@@ -233,7 +316,7 @@ ${dependencyString}`;
                 </div>
 
                 {Boolean(qaHook) && (
-                    <div className="cmds-docs-qa-hook">
+                    <div id="tab-name-technical-testing" className="cmds-docs-qa-hook">
                         <Spacing bottom="small" top="large">
                             <h2 className="cmds-docs-heading-size-large">Testing</h2>
                         </Spacing>
@@ -245,7 +328,7 @@ ${dependencyString}`;
                 )}
 
                 {Boolean(changelog) && (
-                    <div className="cmds-docs-changelog cmds-docs-styled-links">
+                    <div id="tab-name-technical-changelog" className="cmds-docs-changelog cmds-docs-styled-links">
                         <Spacing bottom="small" top="large">
                             <HeadingWithLink
                                 id="changelog"

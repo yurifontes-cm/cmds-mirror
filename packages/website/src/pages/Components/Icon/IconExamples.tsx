@@ -33,6 +33,21 @@ import IconSet, {
     UserCheckIcon,
     UserCrossIcon,
     FilterIcon,
+    ArrowRightCircleIcon,
+    ClockIcon,
+    EmailIcon,
+    GlobeIcon,
+    HomeIcon,
+    LineTickIcon,
+    LoaderIcon,
+    FileTextIcon,
+    MobileIcon,
+    RotateIcon,
+    SegmentIcon,
+    SendIcon,
+    VisibleIcon,
+    WarningIcon,
+    CMLogoIcon,
 } from '@cmds/icon';
 
 import {Button} from '@cmds/button';
@@ -53,10 +68,62 @@ const controls = [
             return exampleState.isCustom === true;
         },
         values: [
-            // {
-            //     name: 'BackIcon',
-            //     id: 'BackIcon',
-            // },
+            {
+                name: 'ArrowRightCircleIcon',
+                id: 'ArrowRightCircleIcon',
+             },
+             {
+                 name: 'ClockIcon',
+                 id: 'ClockIcon',
+             },
+             {
+                 name: 'EmailIcon',
+                 id: 'EmailIcon',
+             },
+                 {
+                 name: 'GlobeIcon',
+                 id: 'GlobeIcon',
+             },
+                 {
+                 name: 'HomeIcon',
+                 id: 'HomeIcon',
+             },
+                 {
+                name: 'LineTickIcon',
+                id: 'LineTickIcon',
+             },
+                {
+                name: 'LoaderIcon',
+                id: 'LoaderIcon',
+             },
+             {
+                 name: 'FileTextIcon',
+                 id: 'FileTextIcon',
+             },
+             {
+                 name: 'MobileIcon',
+                 id: 'MobileIcon',
+             },
+             {
+               name: 'RotateIcon',
+               id: 'RotateIcon',
+             },
+             {
+               name: 'SegmentIcon',
+               id: 'SegmentIcon',
+             },
+             {
+               name: 'SendIcon',
+               id: 'SendIcon',
+             },
+             {
+                 name: 'VisibleIcon',
+                 id: 'VisibleIcon',
+             },
+             {
+              name: 'WarningIcon',
+              id: 'WarningIcon',
+             },
             {
                 name: 'HorizontalArrowIcon',
                 id: 'HorizontalArrowIcon',
@@ -132,6 +199,10 @@ const controls = [
             {
                 name: 'CloseCircleIcon',
                 id: 'CloseCircleIcon',
+            },
+            {
+                name: 'CMLogoIcon',
+                id: 'CMLogoIcon',
             },
             {
                 name: 'InfoIcon',
@@ -344,6 +415,21 @@ const IconExamples = () => {
         UserCheckIcon,
         UserCrossIcon,
         FilterIcon,
+        ArrowRightCircleIcon,
+        ClockIcon,
+        EmailIcon,
+        GlobeIcon,
+        HomeIcon,
+        LineTickIcon,
+        LoaderIcon,
+        FileTextIcon,
+        MobileIcon,
+        RotateIcon,
+        SegmentIcon,
+        SendIcon,
+        VisibleIcon,
+        WarningIcon,
+        CMLogoIcon,
     };
 
     const Tag = IconByType[exampleState.icon];

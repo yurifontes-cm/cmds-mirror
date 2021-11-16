@@ -8,12 +8,12 @@ export type IconSize = '8' | '16' | '20' | '24' | '28' | '32' | '64' | 'tiny' | 
 export interface BaseIconProps {
     color?: string;
     label?: string;
+    isInlineBlock?: boolean;
 }
 
 interface IconProps extends BaseIconProps {
-    isInlineBlock?: boolean;
     viewBox: string;
-    size: IconSize;
+    size: IconSize | string;
     children: React.ReactNode;
 }
 
@@ -26,7 +26,7 @@ class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
         /** A label to describe the Icon. */
         label: PropTypes.string,
         /** Allows you to choose from a number of standard sizes. */
-        size: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'x-large']),
+        size: PropTypes.oneOfType([PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'x-large']), PropTypes.string]),
         /** SVG viewbox. */
         viewBox: PropTypes.string,
     };
@@ -39,17 +39,29 @@ class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
     render() {
         const {color, label, size, viewBox, isInlineBlock, children, ...props} = this.props;
 
+        const iconSizes = [
+            '8', '16', '20', '24', '28', '32', '64', 'tiny', 'small', 'base', 'medium', 'x-large',
+        ];
+
+        const isStandardSize = iconSizes.includes(size);
+
+        const iconStyles = {
+            height: size,
+            width: size,
+        };
+
         return (
             <svg
                 aria-hidden="true"
                 aria-label={label}
                 className={classNames('cmds-icon', {
-                    [`cmds-icon--size-${size}`]: true,
+                    [`cmds-icon--size-${size}`]: isStandardSize,
                     'cmds-icon--block': !isInlineBlock,
                 })}
                 focusable="false"
                 fill={color}
                 viewBox={viewBox}
+                style={!isStandardSize && size ? iconStyles : {}}
                 xmlns="http://www.w3.org/2000/svg"
                 {...props}>
                 {children}

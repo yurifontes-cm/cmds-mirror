@@ -1,3 +1,14 @@
+#### 11.2.0 (1 Nov 2021)
+* Add: Custom property interface. Following the pattern `--cmds-interface-banner-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. Some spacing and border width is determined by the values you set. The available properties are:
+    - `--cmds-interface-banner-spacing-vertical` (top and bottom spacing)
+    - `--cmds-interface-banner-spacing-horizontal` (left and right spacing)
+    - `--cmds-interface-banner-heading-font-size` (font size of heading only)
+    - `--cmds-interface-banner-heading-line-height` (line height of heading only)
+    - `--cmds-interface-banner-font-size` (font size of text content as a whole)
+    - `--cmds-interface-banner-line-height` (line height of text content as a whole)
+    - `--cmds-interface-banner-icon-dimensions` (width and height of icon)
+    - `--cmds-interface-banner-close-icon-dimensions` (width and height of icon in close button)
+
 #### 11.1.1 (16 Jun 2021)
 * Fix: issue where incorrect props were passed to the icon causing noisy warnings.
 

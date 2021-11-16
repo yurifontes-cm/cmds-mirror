@@ -39,12 +39,15 @@ const packages = fs.readdirSync('..').map((key) => {
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
     const srcPath = path.resolve(__dirname, '../../packages/', key, 'src');
     const sources = path.join(docPath, 'sources.js');
+    const customPropsFile = path.join(docPath, 'customProps.js');
     // what will happen if it doesn't find one
     const variableFile = path.join(srcPath, 'variables.js');
     const changelogFile = path.join(docPath, 'CHANGELOG.md');
     const changelog = fs.existsSync(changelogFile) && fs.statSync(changelogFile).isFile();
 
     const variables = fs.existsSync(variableFile) && fs.statSync(variableFile).isFile();
+    const customProps = fs.existsSync(customPropsFile) && fs.statSync(customPropsFile).isFile();
+
     // sources come as an array, we'll map over what we have
     const docs = require(sources).map((src) => {
         const {file} = src;
@@ -53,6 +56,8 @@ const packages = fs.readdirSync('..').map((key) => {
         const code = fs.readFileSync(file).toString();
 
         const variablesData = variables ? require(variableFile) : [];
+
+        const customPropsData = customProps ? require(customPropsFile) : [];
 
         const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
 
@@ -72,6 +77,7 @@ const packages = fs.readdirSync('..').map((key) => {
             changelog,
             changelogData,
             variablesData,
+            customPropsData,
             status,
             version,
             qaHook,
@@ -145,6 +151,7 @@ const browseComponentsData = docs
         return {
             keywords,
             category,
+            id: folderName,
             label: displayName,
             value: folderName,
         };
@@ -197,6 +204,66 @@ const navigationData = docs.filter(filterChildComponents).map((component) => {
         folderName,
     };
 });
+
+const docsCustomPropsComponents = docs.filter((component) => {
+    const {customPropsData: customPropsInfo} = component;
+
+    return customPropsInfo.length > 0;
+
+}).filter(filterChildComponents);
+
+const allCustomProperties = docsCustomPropsComponents.map((component) => {
+    return component.customPropsData.map((componentData) => {
+        return {
+            ...componentData,
+            id: componentData.name,
+            displayText: componentData.name,
+            componentName: component.name,
+            identifier: component.folderName,
+            searchType: 'custom-props',
+        }
+    })
+}).flat();
+
+const docsCustomPropsByName = docsCustomPropsComponents.reduce((acc, curr) => {
+        const {customPropsData: customPropsInfo, name: keyVal, folderName} = curr;
+
+        /**
+         * {
+                name: '--cmds-interface-spacing-tiny',
+                description: 'Default spacing value for tiny',
+            },
+         */
+
+        const customPropSet = customPropsInfo.reduce((customPropsAcc, customPropsCurr) => {
+
+            return {
+                ...customPropsAcc,
+                [`${customPropsCurr.name}`]: {
+                    ...customPropsCurr,
+                    name: keyVal,
+                    identifier: folderName,
+                },
+            }
+        }, {});
+
+        return {
+            ...acc,
+            ...customPropSet,
+        };
+    }, {});
+
+fs.writeFileSync(
+    path.resolve('src/data', 'customPropsData.js'),
+    `export const customPropsData = ${JSON.stringify(allCustomProperties)};`,
+    'utf8'
+);
+
+fs.writeFileSync(
+    path.resolve('src/data', 'docsCustomPropsByName.js'),
+    `export const docsCustomPropsByName = ${JSON.stringify(docsCustomPropsByName)};`,
+    'utf8'
+);
 
 fs.writeFileSync(
     path.resolve('src/data', 'docsVariablesByName.js'),

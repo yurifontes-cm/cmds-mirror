@@ -1,3 +1,6 @@
+#### 6.4.0 (11 Nov 2021)
+* Add: `TooltipControlled` component to better suit the use cases where a tooltip is click-based and needs to detect if there's enough room above/below to show it.
+
 #### 6.3.1 (9 Jul 2021)
 * Remove: Animation delay on `infotip` appearance.
 

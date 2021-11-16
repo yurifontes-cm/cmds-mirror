@@ -1,11 +1,22 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-banner-spacing-vertical: rem($cmds-banner-padding-vertical);
+    --cmds-interface-banner-spacing-horizontal: rem($cmds-banner-padding-horizontal);
+    --cmds-interface-banner-heading-font-size: rem($cmds-banner-heading-font-size);
+    --cmds-interface-banner-heading-line-height: $cmds-g-line-height;
+    --cmds-interface-banner-font-size: rem($cmds-g-font-size--base);
+    --cmds-interface-banner-line-height: $cmds-g-line-height;
+    --cmds-interface-banner-icon-dimensions: rem($cmds-banner-icon-min-width);
+    --cmds-interface-banner-close-icon-dimensions: rem(16);
+}
+
 .cmds-banner {
     background-color: $cmds-banner-background-color;
     border: 1px solid transparent;
     border-radius: rem($cmds-banner-border-radius);
-    padding: rem($cmds-banner-padding-vertical) rem($cmds-banner-padding-horizontal);
+    padding: var(--cmds-interface-banner-spacing-vertical) var(--cmds-interface-banner-spacing-horizontal);
     position: relative;
 
     &::before {
@@ -16,7 +27,7 @@
         left: 0;
         position: absolute;
         top: 0;
-        width: rem($cmds-banner-color-inset-width);
+        width: calc(0.34375 * var(--cmds-interface-banner-spacing-horizontal));
     }
 
     svg {
@@ -63,28 +74,33 @@
 }
 
 .cmds-banner__content {
+    font-size: var(--cmds-interface-banner-font-size);
     margin-top: rem(2);
-    padding-left: rem($cmds-banner-content-spacing-left);
+    padding-left: calc(0.75 * var(--cmds-interface-banner-spacing-horizontal));
 }
 
 .cmds-banner__heading {
-    font-size: rem($cmds-banner-heading-font-size);
+    font-size: var(--cmds-interface-banner-heading-font-size);
     font-weight: $cmds-banner-heading-font-weight;
+    line-height: var(--cmds-interface-banner-heading-line-height);
     margin: 0; // defensive margin for Approvals banner in monolith: app/js/src/app/global/approvalsbanner/app.scss
 }
 
 .cmds-banner__text {
+    font-size: var(--cmds-interface-banner-font-size);
+    line-height: var(--cmds-interface-banner-line-height);
+
     .cmds-banner__heading + & {
         margin-top: rem($cmds-g-spacing-x-small);
     }
 
     p {
-        font-size: 1rem; // to have higher specificity than any legacy/monolith code
+        font-size: var(--cmds-interface-banner-font-size); // to have higher specificity than any legacy/monolith code
     }
 }
 
 .cmds-banner__icon {
-    min-width: rem($cmds-banner-icon-min-width);
+    min-width: var(--cmds-interface-banner-icon-dimensions);
 
     .cmds-banner--success & {
         color: $cmds-banner-appearance-success-color;
@@ -101,6 +117,11 @@
     .cmds-banner--caution & {
         color: $cmds-banner-appearance-caution-color;
     }
+
+    svg {
+        height: var(--cmds-interface-banner-icon-dimensions);
+        width: var(--cmds-interface-banner-icon-dimensions);
+    }
 }
 
 /**
@@ -115,4 +136,16 @@
     .cmds-banner__icon {
         color: inherit;
     }
+}
+
+.cmds-banner__close {
+    padding-bottom: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
+    padding-left: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
+    padding-right: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
+    padding-top: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
+}
+
+.cmds-banner__close svg {
+    height: var(--cmds-interface-banner-close-icon-dimensions);
+    width: var(--cmds-interface-banner-close-icon-dimensions);
 }

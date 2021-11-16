@@ -23,7 +23,13 @@
     "structure",
     "data table",
     "row",
-    "cell"
+    "cell",
+    "header",
+    "th",
+    "td",
+    "tr",
+    "tbody",
+    "sticky"
   ],
   "files": [
     "dist"

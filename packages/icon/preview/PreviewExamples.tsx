@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
 import {staticExamples} from './StaticExamples';
+import classNames from 'classnames';
 
 import {
     AddIcon,
@@ -37,8 +38,22 @@ import {
     ThumbnailIcon,
     CogIcon,
     FilterIcon,
+    ArrowRightCircleIcon,
+    ClockIcon,
+    EmailIcon,
+    GlobeIcon,
+    HomeIcon,
+    LineTickIcon,
+    LoaderIcon,
+    FileTextIcon,
+    MobileIcon,
+    RotateIcon,
+    SegmentIcon,
+    SendIcon,
+    VisibleIcon,
+    WarningIcon,
+    CMLogoIcon,
 } from '../src';
-
 
 const controls = [
     {
@@ -46,6 +61,66 @@ const controls = [
         id: 'icon',
         type: 'select',
         values: [
+            {
+                name: 'CMLogoIcon',
+                id: 'CMLogoIcon',
+            },
+            {
+               name: 'ArrowRightCircleIcon',
+               id: 'ArrowRightCircleIcon',
+            },
+            {
+                name: 'ClockIcon',
+                id: 'ClockIcon',
+            },
+            {
+                name: 'EmailIcon',
+                id: 'EmailIcon',
+            },
+                {
+                name: 'GlobeIcon',
+                id: 'GlobeIcon',
+            },
+                {
+                name: 'HomeIcon',
+                id: 'HomeIcon',
+            },
+                {
+               name: 'LineTickIcon',
+               id: 'LineTickIcon',
+            },
+               {
+               name: 'LoaderIcon',
+               id: 'LoaderIcon',
+            },
+            {
+                name: 'FileTextIcon',
+                id: 'FileTextIcon',
+            },
+            {
+                name: 'MobileIcon',
+                id: 'MobileIcon',
+            },
+            {
+              name: 'RotateIcon',
+              id: 'RotateIcon',
+            },
+            {
+              name: 'SegmentIcon',
+              id: 'SegmentIcon',
+            },
+            {
+              name: 'SendIcon',
+              id: 'SendIcon',
+            },
+            {
+                name: 'VisibleIcon',
+                id: 'VisibleIcon',
+            },
+            {
+             name: 'WarningIcon',
+             id: 'WarningIcon',
+            },
             {
                 name: 'BackIcon',
                 id: 'BackIcon',
@@ -211,6 +286,29 @@ const controls = [
                 name: 'X-Large',
                 id: 'x-large',
             },
+            {
+                name: 'Custom – 78px',
+                id: '78px'
+            },
+            {
+                name: 'Custom – 60rem',
+                id: '60rem'
+            },
+            {
+                name: 'Custom – 27px',
+                id: '27px'
+            }
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom properties',
+                id: 'hasCustomProps',
+            },
         ],
     },
     {
@@ -282,6 +380,21 @@ const InteractiveExample = ({controlState: exampleState}) => {
         UserCrossIcon,
         CogIcon,
         FilterIcon,
+        ArrowRightCircleIcon,
+        ClockIcon,
+        EmailIcon,
+        GlobeIcon,
+        HomeIcon,
+        LineTickIcon,
+        LoaderIcon,
+        FileTextIcon,
+        MobileIcon,
+        RotateIcon,
+        SegmentIcon,
+        SendIcon,
+        VisibleIcon,
+        WarningIcon,
+        CMLogoIcon,
     };
 
     const Tag = IconByType[exampleState.icon];
@@ -294,11 +407,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
             : {};
 
     return (
-        <Tag
-            size={exampleState.size}
-            color={exampleState.color}
-            {...specialProps}
-        />
+        <div className={classNames({
+            'c-preview': true,
+            'c-preview--has-custom-properties': exampleState.hasCustomProps,
+        })}>
+            <Tag
+                size={exampleState.size}
+                color={exampleState.color}
+                {...specialProps}
+            />
+        </div>
     );
 }
 

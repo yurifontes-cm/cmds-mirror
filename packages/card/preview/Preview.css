@@ -10,6 +10,27 @@
 @import '@cmds/tooltip/dist/component.css';
 @import '@cmds/card-layout/dist/component.css';
 
+
+.c-preview.c-preview--has-custom-properties {
+    --cmds-interface-card-width: max(300px, 100%);
+}
+
+@media (max-width: 1000px) {
+    .cmds-l-card-layout,
+    .c-preview.c-preview--has-custom-properties {
+        --cmds-interface-card-background-color: lemonchiffon;
+        --cmds-interface-card-border-color: #f0f;
+        --cmds-interface-card-spacing: 24px;
+        --cmds-interface-card-bottom-spacing: 24px;
+        --cmds-interface-card-border-radius: 8px;
+        --cmds-interface-card-title-font-size: 16px;
+        --cmds-interface-card-title-line-height: 1.4;
+        --cmds-interface-card-width: 260px;
+        --cmds-interface-card-thumbnail-height: 100px;
+        --cmds-interface-card-thumbnail-width: auto;
+    }
+}
+
 @font-face {
     font-family: 'Graphik';
     font-weight: 400;

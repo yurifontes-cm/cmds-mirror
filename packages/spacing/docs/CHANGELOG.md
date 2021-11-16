@@ -1,4 +1,7 @@
-#### 3.1.0 (6 August 2020)
+#### 3.2.0 (5 Nov 2021)
+* Add: guard for custom properties so they don't inherit.
+
+#### 3.1.0 (6 August 2021)
 * Add: custom property interfaces to size values. Following the pattern `--cmds-interface-spacing-<size>` this is intended for use in media queries where we need to override a size at a specific screen size.
 
 #### 3.0.0 (20 January 2020)

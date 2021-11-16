@@ -24,5 +24,52 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview.c-preview--has-custom-properties {
+    --cmds-interface-box-border-radius: 8px;
+    --cmds-interface-box-background-color: lemonchiffon;
+    --cmds-interface-box-border-color: forestgreen;
+    --cmds-interface-box-box-shadow: 0 2px 0 0 aliceblue;
+
+    @media (max-width: 1280px) {
+        --cmds-interface-box-spacing-small: 8px;
+        --cmds-interface-box-spacing-regular: 12px;
+        --cmds-interface-box-spacing-medium: 16px;
+        --cmds-interface-box-spacing-large: 20px;
+        --cmds-interface-box-spacing-x-large: 24px;
+        --cmds-interface-box-spacing-xx-large: 32px;
+        --cmds-interface-box-close-icon-spacing-horizontal: 12px;
+        --cmds-interface-box-close-icon-spacing-vertical: 12px;
+    }
+}
+
+.c-preview.c-preview--custom-box-row-card {
+    --cmds-interface-box-border-radius: 0;
+    --cmds-interface-box-background-color: #fafafa;
+    --cmds-interface-box-border-color: transparent;
+    --cmds-interface-box-box-shadow: none;
+    --cmds-interface-box-spacing-medium: 16px;
+}
+
+.c-preview.c-preview--custom-box-snapshot {
+    --cmds-interface-box-border-radius: 0;
+    --cmds-interface-box-background-color: #fafafa;
+    --cmds-interface-box-border-color: transparent;
+    --cmds-interface-box-box-shadow: none;
+}
+
+.c-preview.c-preview--custom-box-checklist {
+    --cmds-interface-box-border-radius: 8px;
+    --cmds-interface-box-background-color: #fff;
+    --cmds-interface-box-border-color: #d2d7df;
+    --cmds-interface-box-box-shadow: 0 2px 0 0 rgba(142, 154, 173, 0.1);
+}
+
+.c-preview.c-preview--custom-box-checklist-dark {
+    --cmds-interface-box-border-radius: 8px;
+    --cmds-interface-box-background-color: #f5f6f8;
+    --cmds-interface-box-border-color: #d2d7df;
+    --cmds-interface-box-box-shadow: none;
 }

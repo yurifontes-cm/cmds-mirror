@@ -1,4 +1,3 @@
-
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
@@ -22,5 +21,17 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview.c-preview--has-custom-properties {
+    @media (max-width: 1280px) {
+        --cmds-interface-banner-spacing-vertical: 12px;
+        --cmds-interface-banner-spacing-horizontal: 20px;
+        --cmds-interface-banner-heading-font-size: 14px;
+        --cmds-interface-banner-heading-line-height: 1.25;
+        --cmds-interface-banner-font-size: 14px;
+        --cmds-interface-banner-line-height: 1.25;
+        --cmds-interface-banner-icon-dimensions: 20px;
+    }
 }

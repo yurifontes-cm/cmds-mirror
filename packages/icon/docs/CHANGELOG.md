@@ -1,3 +1,37 @@
+#### 12.4.0 (11 Nov 2021)
+* Add: Custom property interface. Following the pattern `--cmds-interface-icon-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. The available properties are:
+    - `--cmds-interface-icon-size-tiny` (intended to override the default)
+    - `--cmds-interface-icon-size-small` (intended to override the default)
+    - `--cmds-interface-icon-size-base` (intended to override the default)
+    - `--cmds-interface-icon-size-medium` (intended to override the default)
+    - `--cmds-interface-icon-size-large` (intended to override the default)
+    - `--cmds-interface-icon-size-x-large` (intended to override the default)
+
+#### 12.3.0 (10 Nov 2021)
+- Update: Make `size` open to a custom value as well as keeping existing pre-set sizes.
+
+#### 12.2.1 (5 Nov 2021)
+- Fix: `isInlineBlock` is now correctly passed to the base icon props so all Icons now have access to it.
+
+#### 12.2.0 (5 Nov 2021)
+- Add: `CMLogoIcon`
+
+#### 12.1.0 (4 Nov 2021)
+- Add: `ArrowRightCircleIcon`
+- Add: `ClockIcon`
+- Add: `EmailIcon`
+- Add: `GlobeIcon`
+- Add: `HomeIcon`
+- Add: `LineTickIcon`
+- Add: `LoaderIcon`
+- Add: `FileTextIcon`
+- Add: `MobileIcon`
+- Add: `RotateIcon`
+- Add: `SegmentIcon`
+- Add: `SendIcon`
+- Add: `VisibleIcon`
+- Add: `WarningIcon`
+
 #### 12.0.0 (22 Sep 2021)
 - Update: SVG to block element.
 - Add: New prop, `isInlineBlock`, to make the SVG back to inline element.
