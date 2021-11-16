@@ -5,13 +5,19 @@ import {IconButton} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
 
 export interface Props {
+    children: React.ReactNode | React.ReactNode[];
     iconSlot?: React.ReactNode | React.ReactNode[];
     id: string;
+    onClear: () => void;
+    onClick: () => void;
 }
 
 const FilterButton = forwardRef<HTMLButtonElement, Props>(({
+    children,
     iconSlot,
     id,
+    onClear,
+    onClick,
     ...props
 }: Props, ref) => {
 
@@ -23,16 +29,21 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(({
                         {iconSlot}
                     </div>
                 )}
-                <button className="cmds-filter-button__text-btn">
-                    thing you selected
-                </button>
-                <IconButton
-                    id={`clear-btn-${id}`}
-                    iconTitle="Clear selection"
-                    onClick={() => {}}
+                <button
+                    className="cmds-filter-button__text-btn"
+                    onClick={onClick}
                 >
-                    <CloseIcon size="16" />
-                </IconButton>
+                    {children}
+                </button>
+                {onClear && (
+                    <IconButton
+                        id={`clear-btn-${id}`}
+                        iconTitle="Clear selection"
+                        onClick={onClear}
+                    >
+                        <CloseIcon size="16" />
+                    </IconButton>
+                )}
             </div>
         </div>
     );

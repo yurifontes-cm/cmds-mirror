@@ -7,7 +7,7 @@
     border-radius: rem($cmds-button-border-radius);
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
-    padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+    padding: rem($cmds-button-padding-ends) rem($cmds-g-space-small) rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
 }
 
 .cmds-filter-button__text-btn {

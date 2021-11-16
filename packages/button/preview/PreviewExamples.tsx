@@ -185,6 +185,9 @@ const interactiveExample = ({controlState}) => {
         return btnText;
     };
 
+    const [filterButtonText, setFilterButtonText] = useState('Filter me please');
+    const [isFiltered, setIsFiltered] = useState(false);
+
     const showButton = {
         'button':
             <Button
@@ -215,7 +218,17 @@ const interactiveExample = ({controlState}) => {
                 iconSlot={
                     <FilterIcon size="20" />
                 }
-            />,
+                onClick={() => [
+                    setFilterButtonText('G’day'),
+                    setIsFiltered(true),
+                ]}
+                onClear={isFiltered ? () => [
+                    setFilterButtonText('Filter me please'),
+                    setIsFiltered(false),
+                ] : undefined}
+            >
+                {filterButtonText}
+            </FilterButton>,
     }
 
     return showButton[controlState.viewCategory];
