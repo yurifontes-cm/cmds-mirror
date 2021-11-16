@@ -1,6 +1,7 @@
 import React, {useRef, useState} from 'react';
 import {Button} from '../src/Button';
 import {IconButton} from '../src/IconButton';
+import {FilterButton} from '../src/FilterButton';
 import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
@@ -17,6 +18,10 @@ const controls = [
             {
                 name: 'IconButton',
                 id: 'iconButton',
+            },
+            {
+                name: 'FilterButton',
+                id: 'filterButton',
             }
         ]
     },
@@ -180,30 +185,35 @@ const interactiveExample = ({controlState}) => {
         return btnText;
     };
 
-    return (controlState.viewCategory === 'button') ? (
-        <Button
-            {...{
-                appearance: controlState.appearance,
-                size: controlState.size,
-                disabled: controlState.disabled,
-                isLoading: controlState.isLoading,
-            }}
-            id="example-button"
-            iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}
-            iconSlotRight={controlState.icon === 'right' && <ExternalLinkIcon size="16" />}
-            >
+    const showButton = {
+        'button':
+            <Button
+                {...{
+                    appearance: controlState.appearance,
+                    size: controlState.size,
+                    disabled: controlState.disabled,
+                    isLoading: controlState.isLoading,
+                }}
+                id="example-button"
+                iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}
+                iconSlotRight={controlState.icon === 'right' && <ExternalLinkIcon size="16" />}
+                >
                 {buttonText(controlState.appearance)}
-            </Button>
-    ) : (
-        <IconButton
-            disabled={controlState.disabled}
-            id="example-icon-button"
-            onClick={() => {}}
-            iconTitle="Close this thing"
-        >
-            <CloseCircleIcon size="32" />
-        </IconButton>
-    );
+            </Button>,
+        'iconButton':
+            <IconButton
+                disabled={controlState.disabled}
+                id="example-icon-button"
+                onClick={() => {}}
+                iconTitle="Close this thing"
+            >
+                <CloseCircleIcon size="32" />
+            </IconButton>,
+        'filterButton':
+            <FilterButton id="example-button"></FilterButton>,
+    }
+
+    return showButton[controlState.viewCategory];
 }
 
 const examples = [

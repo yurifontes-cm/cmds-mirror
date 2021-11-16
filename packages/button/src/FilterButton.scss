@@ -1,0 +1,14 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-filter-button {
+    background-color: $cmds-button-secondary-background-color;
+    border: 1px solid $cmds-button-secondary-border-color;
+    border-radius: rem($cmds-button-border-radius);
+    display: inline-block;
+    font-weight: $cmds-g-font-weight-bold;
+    padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+}
+
+.cmds-filter-button__text-btn {
+}
