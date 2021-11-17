@@ -8,6 +8,8 @@ const variableInputPath = path.resolve(cwd, `./src/variables.js`);
 
 const variableOutputPath = path.join(cwd, `./src/ComponentVariables.scss`);
 
+const documentedVariableOutputPath = path.join(cwd, `./src/DocumentedVariables.scss`);
+
 const variables = require(variableInputPath);
 
 const sassVariables = variables.reduce((acc, curr) => {
@@ -32,12 +34,20 @@ const customPropertySection = variables.length > 0 ? `:root {\n
 ${cssCustomProperties}
 }` : '';
 
-const fileOutput = `${sassFileStart}${sassVariables}\n${customPropertySection}`;
+const documentedFileOutput = `${sassFileStart}\n${customPropertySection}`;
+
+const fileOutput = `${sassFileStart}${sassVariables}`;
 
 const createVariableFile = () => {
     fs.writeFileSync(variableOutputPath, fileOutput);
     console.log('Variables file created!');
 }
 
+const createDocumentedVariableFile = () => {
+    fs.writeFileSync(documentedVariableOutputPath, documentedFileOutput);
+    console.log('Custom properties documentation file created!');
+}
+
 createVariableFile();
+createDocumentedVariableFile();
 

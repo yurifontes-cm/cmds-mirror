@@ -20,6 +20,7 @@ import '@cmds/spacing/dist/component.css';
 import '@cmds/input/dist/component.css';
 import '@cmds/choice/dist/component.css';
 import '@cmds/activity-gauge/dist/component.css';
+import '@cmds/activity-gauge/dist/DocumentedVariables.scss';
 import '@cmds/banner/dist/component.css';
 import '@cmds/bar-chart/dist/component.css';
 import '@cmds/box/dist/component.css';

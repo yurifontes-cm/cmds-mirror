@@ -11,6 +11,18 @@ const categories = {
 
 const variables = [
 	{
+		id: '$cmds-button-link-outline-color-focus',
+		value: '$cmds-g-color-blue-400',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
+		id: '$cmds-button-link-secondary-outline-color-focus',
+		value: '$cmds-g-color-border-primary',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-button-border-radius',
 		'value': '$cmds-g-border-radius-small',
 		category: categories.border,
@@ -222,7 +234,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-button-secondary-disabled-background-color',
-		'value': '$cmds-g-color-grey-100',
+		'value': '$cmds-g-color-white',
 		category: categories.color,
 		displayProperty: 'background',
 	},

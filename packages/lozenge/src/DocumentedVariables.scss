@@ -1,0 +1,17 @@
+@import '@cmds/css-internal/index.scss';
+
+
+:root {
+
+--cmds-lozenge-border-radius: 2;
+--cmds-lozenge-font-size: $cmds-g-font-size-2x-small;
+--cmds-lozenge-font-weight: $cmds-g-font-weight-bold;
+--cmds-lozenge-line-height: 1.2;
+--cmds-lozenge-vertical-spacing: $cmds-g-spacing-2x-small;
+--cmds-lozenge-horizontal-spacing: $cmds-g-spacing-small;
+--cmds-lozenge-light-background-color: $cmds-g-color-grey-100;
+--cmds-lozenge-light-text-color: $cmds-g-color-grey-700;
+--cmds-lozenge-dark-background-color: $cmds-g-color-grey-900;
+--cmds-lozenge-dark-text-color: $cmds-g-color-white;
+
+}

@@ -6,7 +6,7 @@ import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
-import {Input} from '@cmds/input';
+import {Input, SearchInput} from '@cmds/input';
 import {Select} from '@cmds/select';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
 
@@ -15,7 +15,23 @@ import {SearchIcon, CloseIcon} from '@cmds/icon';
  */
 const controls = [
     {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Input',
+                id: 'input',
+            },
+            {
+                name: 'SearchInput',
+                id: 'search-input',
+            },
+        ],
+    },
+    {
         name: 'Connect right',
+        viewCategories: ['input'],
         id: 'connectRight',
         type: 'union',
         values: [
@@ -35,6 +51,7 @@ const controls = [
     },
     {
         name: 'Attributes',
+        viewCategories: ['input'],
         id: 'attributes',
         type: 'options',
         values: [
@@ -70,6 +87,7 @@ const controls = [
     },
     {
         name: 'Icon',
+        viewCategories: ['input'],
         id: 'icon',
         type: 'options',
         values: [
@@ -80,6 +98,18 @@ const controls = [
             {
                 name: 'Right position',
                 id: 'iconSlotRight',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        viewCategories: ['search-input'],
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Show label (hidden by default)',
+                id: 'showLabel',
             },
         ],
     },
@@ -97,6 +127,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const InputExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
+        viewCategory: 'input',
         connectRight: 'none',
         hasLabel: true,
         required: false,
@@ -169,54 +200,10 @@ const InputExamples = () => {
         button: <Button id="example-input-connect-right">Submit</Button>,
     };
 
-    return (
-        <div>
-            <div className="cmds-docs-example-panel">
-                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
-                    <ExampleRender
-                        componentSlot={
-                            <div style={{width: '100%'}}>
-                                <Input
-                                    id="example-input"
-                                    label="Full name"
-                                    onChange={() => {}}
-                                    {...{
-                                        connectRight: displayConnectRight[exampleState.connectRight],
-                                        required: exampleState.required,
-                                        hideLabel: !exampleState.hasLabel,
-                                        placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
-                                        description:
-                                            exampleState.hasDescription && 'Supplying all given names is optional',
-                                        errorMessage: exampleState.isInvalid && 'Please fill in this field',
-                                        disabled: exampleState.disabled,
-                                        isInvalid: exampleState.isInvalid,
-                                        isCounterVisible: exampleState.isCounterVisible,
-                                        maxLength: exampleState.isCounterVisible && 80,
-                                        iconSlotLeft: exampleState.iconSlotLeft && <SearchIcon size="16" />,
-                                        iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
-                                    }}
-                                />
-                            </div>
-                        }
-                    />
-                    <ExampleControls
-                        exampleState={exampleState}
-                        controls={controls}
-                        onChangeExampleState={(newState) => {
-                            setExampleState(newState);
-                        }}
-                    />
-                </div>
-            </div>
-            <ExampleCode
-                hiddenProps={['hasPlaceholder', 'hasDescription', 'iconSlotLeft', 'iconSlotRight', 'connectRight']}
-                name="Input"
-                exampleState={exampleState}
-                controls={controls}
-                conditionalProperties={conditionalProperties}
-                mappedOptions={mappedOptions}
-                overrideOutput={`
-import React, {useState} from 'react';
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const codeSample = {
+        'input': `import React, {useState} from 'react';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
 import {CloseIcon, SearchIcon} from '@cmds/icon';
@@ -272,7 +259,7 @@ const Example = () => {
                 const {currentTarget} = event;
 
                 const {value} = currentTarget;
-    
+
                 setInputValue(value);
             }}
             onBlur={(event) => {
@@ -321,8 +308,99 @@ const Example = () => {
     );
 }
 
-export {Example};
-`}
+export {Example};`,
+        'search-input': `import React, {useState} from 'react';
+import {SearchInput} from '@cmds/input';
+
+const Example = () => {
+
+    const [searchTerm, setSearchTerm] = useState('');
+
+    return (
+        <SearchInput
+            id="example-search-input"
+            label="Search lists"
+            onChange={(event: React.FormEvent<HTMLInputElement>) => {
+                const {value} = event.currentTarget;
+
+                setSearchTerm(value);
+            }}
+            onClear={() => setSearchTerm('')}
+            value={searchTerm} ${
+                exampleState.showLabel ? `
+            hideLabel={false}` : ''
+            }
+        />
+    );
+}
+
+export {Example};`,
+    }
+
+    return (
+        <div>
+            <div className="cmds-docs-example-panel">
+                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
+                    <ExampleRender
+                        componentSlot={
+                            <div style={{width: '100%'}}>
+                            {exampleState.viewCategory === 'input' ?
+                                <Input
+                                    id="example-input"
+                                    label="Full name"
+                                    onChange={() => {}}
+                                    {...{
+                                        connectRight: displayConnectRight[exampleState.connectRight],
+                                        required: exampleState.required,
+                                        hideLabel: !exampleState.hasLabel,
+                                        placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
+                                        description:
+                                            exampleState.hasDescription && 'Supplying all given names is optional',
+                                        errorMessage: exampleState.isInvalid && 'Please fill in this field',
+                                        disabled: exampleState.disabled,
+                                        isInvalid: exampleState.isInvalid,
+                                        isCounterVisible: exampleState.isCounterVisible,
+                                        maxLength: exampleState.isCounterVisible && 80,
+                                        iconSlotLeft: exampleState.iconSlotLeft && <SearchIcon size="16" />,
+                                        iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
+                                    }}
+                                />
+                            :
+                                <SearchInput
+                                    id="example-search-input"
+                                    label="Search lists"
+                                    onChange={(event: React.FormEvent<HTMLInputElement>) => {
+                                        const {value} = event.currentTarget;
+
+                                        setSearchTerm(value);
+                                    }}
+                                    onClear={() => setSearchTerm('')}
+                                    value={searchTerm}
+                                    {...{
+                                        hideLabel: !exampleState.showLabel,
+                                    }}
+                                />
+                            }
+                            </div>
+                        }
+                    />
+                    <ExampleControls
+                        exampleState={exampleState}
+                        controls={controls}
+                        onChangeExampleState={(newState) => {
+                            setExampleState(newState);
+                        }}
+                    />
+                </div>
+            </div>
+            <ExampleCode
+                hiddenProps={['hasPlaceholder', 'hasDescription', 'iconSlotLeft', 'iconSlotRight', 'connectRight']}
+                name="Input"
+                exampleState={exampleState}
+                controls={controls}
+                conditionalProperties={conditionalProperties}
+                mappedOptions={mappedOptions}
+                overrideOutput={codeSample[exampleState.viewCategory]}
             />
         </div>
     );

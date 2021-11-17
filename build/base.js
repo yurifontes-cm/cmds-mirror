@@ -6,13 +6,6 @@ const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssoWebpackPlugin = require('csso-webpack-plugin').default;
 const CopyWebpackPlugin = require('copy-webpack-plugin');
-const shell = require('shelljs');
-const precss = require('precss');
-const postcssImport = require('postcss-import');
-const postcssFunction = require('postcss-functions');
-const postcssVars = require('postcss-advanced-variables');
-const postcssRgba = require('postcss-hexrgba');
-const chalk = require('chalk');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -156,6 +149,10 @@ module.exports = function(env = 'dev') {
                     from: paths.src,
                     to: paths.dist,
                     ignore: ['*.spec.js', '*.ts', '*.tsx', '*.jsx', '*.scss', '*.snap', '*.DS_Store'],
+                },
+                {
+                    from: `${paths.src}/DocumentedVariables.scss`,
+                    to: paths.dist,
                 },
             ]),
         ],

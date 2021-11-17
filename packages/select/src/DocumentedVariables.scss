@@ -1,0 +1,27 @@
+@import '@cmds/css-internal/index.scss';
+
+
+:root {
+
+--cmds-select-line-height: 1.5;
+--cmds-select-control-background-color: $cmds-g-color-white;
+--cmds-select-control-border-radius: $cmds-g-border-radius-small;
+--cmds-select-control-border-color: $cmds-g-color-border-primary;
+--cmds-select-control-text-color: $cmds-g-color-text;
+--cmds-select-control-font-size: $cmds-g-font-size-small;
+--cmds-select-control-min-height: $cmds-g-form-min-height;
+--cmds-select-control-spacing-bottom: $cmds-g-spacing-small;
+--cmds-select-control-spacing-left: $cmds-g-spacing;
+--cmds-select-control-spacing-right: $cmds-g-spacing-2x-large;
+--cmds-select-control-spacing-top: $cmds-g-spacing-small;
+--cmds-select-control-focus-shadow: $cmds-g-form-focus-shadow;
+--cmds-select-control-invalid-shadow: $cmds-g-form-invalid-shadow;
+--cmds-select-control-invalid-focus-shadow: $cmds-g-form-invalid-focus-shadow;
+--cmds-select-caret-color: $cmds-g-color-grey-700;
+--cmds-select-caret-spacing-right: $cmds-g-spacing;
+--cmds-select-connect-right-spacing: $cmds-g-form-connect-right-spacing;
+--cmds-select-theme-envelope-bridge-label-font-size: $cmds-g-font-size;
+--cmds-select-theme-envelope-bridge-label-spacing-below: $cmds-g-space-small;
+--cmds-select-theme-envelope-bridge-control-font-size: $cmds-g-font-size;
+
+}

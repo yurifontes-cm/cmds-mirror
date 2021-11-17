@@ -1,5 +1,5 @@
 import React, {Component, useEffect} from 'react';
-import {Input} from '../src';
+import {Input, SearchInput} from '../src';
 import {Button} from '@cmds/button';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
 import {Select} from '@cmds/select';
@@ -343,6 +343,26 @@ export const staticExamples = [
                     label="Your alias"
                     required={true}
                     connectRight={<Input id="yep" label="somelabel" hideLabel={true} />}
+                />
+            </div>
+        ),
+    },
+    {
+        name: 'Input added with SearchInput',
+        category: 'connectRight',
+        component: () => (
+            <div>
+                <Input
+                    id="input-connectright"
+                    label="Your alias"
+                    required={true}
+                    connectRight={
+                        <SearchInput
+                            id="example-input"
+                            label="Search lists"
+                            onChange={() => {}}
+                        />
+                    }
                 />
             </div>
         ),
