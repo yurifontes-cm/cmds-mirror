@@ -27,7 +27,8 @@
     "icon",
     "iconbutton",
     "anchor",
-    "action"
+    "action",
+    "filter"
   ],
   "files": [
     "dist"
@@ -38,9 +39,10 @@
   "cmds:component": "button",
   "cmds:menuname": "Button",
   "cmds:shortdesc": "The main button that is used as Call to Actions (CTAs) or form submit buttons.",
-  "cmds:imports": "Button, IconButton",
+  "cmds:imports": "Button, IconButton, FilterButton",
   "cmds:childcomponents": [
-    "icon-button"
+    "icon-button",
+    "filter-button"
   ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
