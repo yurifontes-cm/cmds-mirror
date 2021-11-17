@@ -5,16 +5,37 @@ import {IconButton} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
 
 export interface Props {
+    /**
+     * Text content of the component.
+     */
     children: React.ReactNode | React.ReactNode[];
+    /**
+     * An optional icon for the component.
+     */
     iconSlot?: React.ReactNode | React.ReactNode[];
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * Signals if the component is in an active state.
+     */
     isFilterActive: boolean;
+    /**
+     * A function that is called when the FilterButton is cleared.
+     */
     onClear: () => void;
+    /**
+     * A function that is called when the FilterButton is clicked.
+     */
     onClick?: () => void;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Allows the usage of React refs.
+     */
     ref?: string;
 }
 
