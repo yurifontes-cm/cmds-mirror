@@ -32,6 +32,7 @@
 }
 
 .cmds-filter-button__clear-btn {
+    line-height: 0;
     position: absolute;
     right: rem($cmds-g-space-small);
     top: 50%;
