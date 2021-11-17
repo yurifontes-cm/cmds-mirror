@@ -10,7 +10,12 @@ export interface Props {
     id: string;
     isFilterActive: boolean;
     onClear: () => void;
-    onClick: () => void;
+    onClick?: () => void;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
+    qaOverride?: string;
+    ref?: string;
 }
 
 const FilterButton = forwardRef<HTMLButtonElement, Props>(({
@@ -20,6 +25,7 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(({
     isFilterActive = false,
     onClear,
     onClick,
+    qaOverride,
     ...props
 }: Props, ref) => {
 
@@ -40,12 +46,14 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(({
             className={classNames({
                 'cmds-filter-button': true,
                 'is-active': isFilterActive,
+                [`qa-filter-button-${id}`]: id && !qaOverride,
             })}
             ref={filterButtonRef}
         >
             <button
                 className="cmds-filter-button__text-btn js-cmds-filter-button"
                 onClick={onClick}
+                ref={ref}
             >
                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                     {iconSlot && (
@@ -60,7 +68,7 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(({
                 <div className="cmds-filter-button__clear-btn">
                     <IconButton
                         id={`clear-btn-${id}`}
-                        iconTitle="Clear selection"
+                        iconTitle="Clear filter"
                         onClick={() => {
                             focusButton();
                             onClear();

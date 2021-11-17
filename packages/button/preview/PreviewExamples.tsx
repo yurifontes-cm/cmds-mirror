@@ -258,10 +258,6 @@ const interactiveExample = ({controlState}) => {
                                 <FilterIcon size="20" />
                             }
                             isFilterActive={isFiltered}
-                            onClick={() => [
-                                setFilterButtonText('G’day'),
-                                setIsFiltered(true),
-                            ]}
                             onClear={() => [
                                 setFilterButtonText('Filter me please'),
                                 setIsFiltered(false),
@@ -276,31 +272,20 @@ const interactiveExample = ({controlState}) => {
                             <Choice
                                 id="lists-inline-dialog"
                                 name="recipient-type"
+                                checked={isFiltered}
                                 onChange={
                                     () => {
                                         if (filterButtonText === 'Lists') {
-                                            setFilterButtonText('Filter me please')
+                                            setFilterButtonText('Filter me please');
+                                            setIsFiltered(!isFiltered);
                                         } else {
-                                            setFilterButtonText('Lists')
+                                            setFilterButtonText('Lists');
+                                            setIsFiltered(!isFiltered);
                                         }
                                     }
                                 }
                                 type="checkbox"
                                 label="Lists"
-                            />
-                            <Choice
-                                id="segments"
-                                name="lists-inline-dialog"
-                                onChange={() => {}}
-                                type="checkbox"
-                                label="Segments"
-                            />
-                            <Choice
-                                id="engagement-segments"
-                                name="lists-inline-dialog"
-                                onChange={() => {}}
-                                type="checkbox"
-                                label="Engagement segments"
                             />
                         </Spacing>
                     }
