@@ -16,8 +16,7 @@
 
 .cmds-filter-button:focus-within {
     background-color: $cmds-button-secondary-background-focus-color;
-    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color,
-        $cmds-button-box-shadow-focus;
+    box-shadow: $cmds-button-box-shadow-focus;
 }
 
 .cmds-filter-button.is-active {

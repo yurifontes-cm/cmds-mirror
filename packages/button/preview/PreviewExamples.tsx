@@ -105,6 +105,7 @@ const controls = [
     },
     {
         name: 'Icon',
+        viewCategories: ['button'],
         id: 'icon',
         type: 'union',
         values: [
@@ -124,6 +125,7 @@ const controls = [
     },
     {
         name: 'Attributes',
+        viewCategories: ['button', 'iconButton'],
         id: 'attributes',
         type: 'options',
         values: [
