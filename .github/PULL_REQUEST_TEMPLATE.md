@@ -16,6 +16,7 @@
 
 ### Documentation
 - [ ] Ensure any relevant documentation files are updated such as `customProps`
+- [ ] If you changed a variable, did you update the `variables.js` file?
 - [ ] Website documentation update for examples with `pre-release`
 
 ### Post release reminders
