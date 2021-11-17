@@ -36,7 +36,7 @@ ${cssCustomProperties}
 
 const documentedFileOutput = `${sassFileStart}\n${customPropertySection}`;
 
-const fileOutput = `${sassFileStart}${sassVariables}\n${customPropertySection}`;
+const fileOutput = `${sassFileStart}${sassVariables}`;
 
 const createVariableFile = () => {
     fs.writeFileSync(variableOutputPath, fileOutput);
