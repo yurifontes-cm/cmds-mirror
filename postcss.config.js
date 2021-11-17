@@ -17,6 +17,7 @@ module.exports = {
             functions: {
                 rem(pixel) {
                     if (isNaN(pixel)) {
+                        console.log(chalk.red(pixel));
                         console.log(chalk.red('Error: Broken rem function call'));
                         process.exit(1);
                     }
@@ -24,6 +25,7 @@ module.exports = {
                 },
                 em(pixel) {
                     if (isNaN(pixel)) {
+                        console.log(chalk.red(pixel));
                         console.log(chalk.red('Error: Broken em function call'));
                         process.exit(1);
                     }
