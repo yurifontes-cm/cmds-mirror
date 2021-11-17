@@ -11,6 +11,18 @@ const categories = {
 
 const variables = [
     {
+        id: '$cmds-dialog-spacing',
+        value: '$cmds-g-space-small',
+        category: categories.spacing,
+        displayProperty: 'padding',
+    },
+    {
+        id: '$cmds-dialog-spacing-double-px',
+        value: '32px',
+        category: categories.spacing,
+        displayProperty: 'padding',
+    },
+    {
         'id': '$cmds-dialog-horizontal-spacing',
         'value': '$cmds-g-space-medium',
         category: categories.spacing,

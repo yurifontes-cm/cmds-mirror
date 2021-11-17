@@ -3,6 +3,8 @@
 
 :root {
 
+--cmds-dialog-spacing: $cmds-g-space-small;
+--cmds-dialog-spacing-double-px: 32px;
 --cmds-dialog-horizontal-spacing: $cmds-g-space-medium;
 --cmds-dialog-vertical-spacing: $cmds-g-space-base;
 --cmds-dialog-overlay-background-color: rgba($cmds-g-color-almost-black, 0.25);
