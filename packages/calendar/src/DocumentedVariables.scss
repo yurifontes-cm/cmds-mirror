@@ -1,0 +1,26 @@
+@import '@cmds/css-internal/index.scss';
+
+
+:root {
+
+--cmds-calendar-background: $cmds-g-color-white;
+--cmds-calendar-border-radius: $cmds-g-border-radius-large;
+--cmds-calendar-visible-width: 336;
+--cmds-calendar-day-button-size: 40;
+--cmds-calendar-day-button-hover-border-color: rgba($cmds-g-color-grey, 0.5);
+--cmds-calendar-day-button-border-radius: 4;
+--cmds-calendar-day-button-current-background-color: rgba($cmds-g-color-blue-600, 0.5);
+--cmds-calendar-day-button-within-date-range-background-color: rgba(66,140,244, 0.2);
+--cmds-calendar-day-button-color: $cmds-g-color-black;
+--cmds-calendar-day-button-selected-background-color: rgba($cmds-g-color-blue-600, 0.25);
+--cmds-calendar-navigation-button-spacing-above: 16;
+--cmds-calendar-navigation-button-padding: 8;
+--cmds-calendar-inner-spacing: 20;
+--cmds-calendar-grid-spacing-above: 10;
+--cmds-calendar-weekday-color: $cmds-g-color-grey;
+--cmds-calendar-weekday-font-weight: 400;
+--cmds-calendar-weekday-inside-spacing: 10;
+--cmds-calendar-navigation-button-spacing-from-edge: 28;
+--cmds-calendar-navigation-button-layer: 2;
+
+}

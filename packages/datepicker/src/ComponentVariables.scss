@@ -19,27 +19,3 @@ $cmds-datepicker-day-button-current-background-color: rgba($cmds-g-color-blue-60
 $cmds-datepicker-day-button-color: $cmds-g-color-black;
 $cmds-datepicker-day-button-selected-background-color: rgba($cmds-g-color-blue-600, 0.25);
 $cmds-datepicker-theme-envelope-day-button-background-color: rgba($cmds-g-color-purple, 0.6);
-
-:root {
-
---cmds-datepicker-width: rem(328);
---cmds-datepicker-icon-clear-size: 14;
---cmds-datepicker-calendar-background: $cmds-g-color-white;
---cmds-datepicker-calendar-border-radius: $cmds-g-border-radius-small;
---cmds-datepicker-calendar-shadow: 0 7px 10px 4px rgba(67, 77, 93, 0.2);
---cmds-datepicker-calendar-min-height: 276;
---cmds-datepicker-calendar-top-offset: 10;
---cmds-datepicker-calendar-inside-spacing: 20;
---cmds-datepicker-calendar-zindex-layer: $cmds-g-layer-7;
---cmds-datepicker-weekday-color: $cmds-g-color-grey;
---cmds-datepicker-weekday-font-weight: 400;
---cmds-datepicker-weekday-inside-spacing: 10;
---cmds-datepicker-day-button-size: 40;
---cmds-datepicker-day-button-hover-border-color: rgba($cmds-g-color-grey, 0.5);
---cmds-datepicker-day-button-border-radius: 4;
---cmds-datepicker-day-button-current-background-color: rgba($cmds-g-color-blue-600, 0.5);
---cmds-datepicker-day-button-color: $cmds-g-color-black;
---cmds-datepicker-day-button-selected-background-color: rgba($cmds-g-color-blue-600, 0.25);
---cmds-datepicker-theme-envelope-day-button-background-color: rgba($cmds-g-color-purple, 0.6);
-
-}

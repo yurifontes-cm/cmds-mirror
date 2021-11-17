@@ -15,33 +15,7 @@ $cmds-tooltip-arrow-color: $cmds-g-color-white;
 $cmds-tooltip-arrow-border-color: $cmds-g-color-border-primary;
 $cmds-tooltip-arrow-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
 $cmds-tooltip-arrow-size: 14;
-
 $cmds-tooltip-type-infotip-background-color: $cmds-g-color-almost-black;
 $cmds-tooltip-type-infotip-text-color: $cmds-g-color-white;
 $cmds-tooltip-type-infotip-arrow-color: $cmds-g-color-almost-black;
 $cmds-tooltip-type-infotip-spacing-inside-ends: $cmds-g-space-tiny;
-
-:root {
-
---cmds-tooltip-background-color: $cmds-g-color-white;
---cmds-tooltip-border-color: $cmds-g-color-border-primary;
---cmds-tooltip-border-radius: 4;
---cmds-tooltip-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
---cmds-tooltip-text-color: $cmds-g-color-grey-900;
---cmds-tooltip-font-size: $cmds-g-font-size-small;
---cmds-tooltip-spacing-inside: $cmds-g-spacing;
---cmds-tooltip-width: 268;
---cmds-tooltip-inner-zindex-layer: 3;
---cmds-tooltip-arrow-height: 14;
---cmds-tooltip-arrow-width: 28;
---cmds-tooltip-arrow-color: $cmds-g-color-white;
---cmds-tooltip-arrow-border-color: $cmds-g-color-border-primary;
---cmds-tooltip-arrow-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
---cmds-tooltip-arrow-size: 14;
-
---cmds-tooltip-type-infotip-background-color: $cmds-g-color-almost-black;
---cmds-tooltip-type-infotip-text-color: $cmds-g-color-white;
---cmds-tooltip-type-infotip-arrow-color: $cmds-g-color-almost-black;
---cmds-tooltip-type-infotip-spacing-inside-ends: $cmds-g-space-tiny;
-
-}

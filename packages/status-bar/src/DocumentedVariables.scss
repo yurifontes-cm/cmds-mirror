@@ -1,0 +1,16 @@
+@import '@cmds/css-internal/index.scss';
+
+
+:root {
+
+--cmds-status-bar-height: 4;
+--cmds-status-bar-gap-background-color: $cmds-g-color-white;
+--cmds-status-bar-gap-width: 4;
+--cmds-status-bar-gap-zindex-layer: 1;
+--cmds-status-bar-spacing-above: $cmds-g-space-tiny;
+--cmds-status-bar-step-unfinished-background-color: $cmds-g-color-grey-200;
+--cmds-status-bar-step-1-background-color: $cmds-g-color-red-700;
+--cmds-status-bar-step-2-background-color: $cmds-g-color-orange-400;
+--cmds-status-bar-step-3-background-color: $cmds-g-color-green-400;
+
+}

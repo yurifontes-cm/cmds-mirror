@@ -1,0 +1,20 @@
+@import '@cmds/css-internal/index.scss';
+
+
+:root {
+
+--cmds-dialog-horizontal-spacing: $cmds-g-space-medium;
+--cmds-dialog-vertical-spacing: $cmds-g-space-base;
+--cmds-dialog-overlay-background-color: rgba($cmds-g-color-almost-black, 0.25);
+--cmds-dialog-overlay-zindex-layer: $cmds-g-layer-8;
+--cmds-dialog-takeover-background-color: $cmds-g-color-white;
+--cmds-dialog-border-color: $cmds-g-color-grey-200;
+--cmds-dialog-inner-wrapper-background-color: $cmds-g-color-white;
+--cmds-dialog-inner-wrapper-border-radius: 8;
+--cmds-dialog-inner-wrapper-zindex-layer: $cmds-g-layer-9;
+--cmds-dialog-content-text-color: $cmds-g-color-text-primary;
+--cmds-dialog-action-between-spacing: $cmds-g-space-base;
+--cmds-dialog-close-button-top-position: 10;
+--cmds-dialog-close-button-right-position: 10;
+
+}

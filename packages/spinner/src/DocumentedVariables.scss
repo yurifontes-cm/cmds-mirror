@@ -1,0 +1,13 @@
+@import '@cmds/css-internal/index.scss';
+
+
+:root {
+
+--cmds-spinner-color: $cmds-g-color-grey-700;
+--cmds-spinner-full-zindex-layer: $cmds-g-layer-loader;
+--cmds-spinner-size: 24;
+--cmds-spinner-thickness: 2;
+--cmds-spinner-base-font-size: $cmds-g-font-size;
+--cmds-spinner-large-font-size: $cmds-g-font-size-4x-large;
+
+}

@@ -1,0 +1,68 @@
+@import '@cmds/css-internal/index.scss';
+
+
+:root {
+
+--cmds-button-border-radius: $cmds-g-border-radius-small;
+--cmds-button-box-shadow-focus: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+--cmds-link-outline-color-focus: $cmds-g-color-blue-400;
+--cmds-link-secondary-outline-color-focus: $cmds-g-color-border-primary;
+--cmds-button-small-font-size: $cmds-g-font-size-x-small;
+--cmds-button-none-color: $cmds-g-color-grey-700;
+--cmds-button-none-hover-color: $cmds-g-color-grey-900;
+--cmds-button-link-destructive-color: $cmds-g-color-red-700;
+--cmds-button-link-destructive-font-weight: $cmds-g-font-weight-normal;
+--cmds-button-link-secondary-color: $cmds-g-color-grey-700;
+--cmds-button-link-secondary-font-weight: $cmds-g-font-weight-normal;
+--cmds-button-primary-foreground-color: $cmds-g-color-white;
+--cmds-button-primary-background-color: $cmds-g-legacy-color-green-700;
+--cmds-button-primary-background-color-hover: $cmds-g-legacy-color-green-400;
+--cmds-button-primary-gradient-top-color: $cmds-g-legacy-color-green-500;
+--cmds-button-primary-gradient-top-color-hover: $cmds-button-primary-gradient-top-color;
+--cmds-button-primary-gradient-bottom-color: $cmds-button-primary-background-color;
+--cmds-button-primary-gradient-bottom-color-hover: $cmds-button-primary-background-color-hover;
+--cmds-button-primary-border-color: $cmds-button-primary-background-color;
+--cmds-button-primary-border-bottom-color: $cmds-g-legacy-color-green-900;
+--cmds-button-primary-box-shadow-color: $cmds-button-primary-background-color-hover;
+--cmds-button-primary-box-shadow-color-active: $cmds-g-color-black;
+--cmds-button-primary-text-shadow-color: $cmds-g-legacy-color-green-800;
+--cmds-button-secondary-foreground-color: $cmds-g-color-grey-900;
+--cmds-button-secondary-background-color: $cmds-g-color-white;
+--cmds-button-secondary-background-hover-color: $cmds-g-color-grey-100;
+--cmds-button-secondary-background-focus-color: $cmds-g-color-white;
+--cmds-button-secondary-border-color: $cmds-g-color-grey-300;
+--cmds-button-secondary-box-shadow-color: $cmds-g-color-white;
+--cmds-button-link-foreground-color: $cmds-g-color-blue-600;
+--cmds-button-link-focus-color: $cmds-g-color-grey-900;
+--cmds-button-primary-disabled-color: $cmds-g-color-medium-grey;
+--cmds-button-primary-disabled-background-color: $cmds-g-color-light-grey;
+--cmds-button-primary-disabled-border-color: $cmds-g-color-light-grey;
+--cmds-button-secondary-disabled-color: $cmds-g-color-text-inactive;
+--cmds-button-secondary-disabled-background-color: $cmds-g-color-grey-100;
+--cmds-button-secondary-disabled-border-color: $cmds-g-color-border-primary;
+--cmds-button-padding-ends: $cmds-g-spacing-small;
+--cmds-button-padding-sides: $cmds-g-spacing-large;
+--cmds-button-small-padding-ends: $cmds-g-spacing-x-small;
+--cmds-button-small-padding-sides: $cmds-g-spacing-small;
+--cmds-button-envelope-padding-ends: $cmds-g-space-small;
+--cmds-button-envelope-padding-sides: $cmds-g-space-base;
+--cmds-button-small-envelope-padding-ends: $cmds-g-space-tiny;
+--cmds-button-small-envelope-padding-sides: $cmds-g-space-small;
+--cmds-button-envelope-outline-background-color: $cmds-g-color-white;
+--cmds-button-envelope-outline-border-color: $cmds-g-color-border-primary-light;
+--cmds-button-envelope-outline-color: $cmds-g-color-text-primary;
+--cmds-button-envelope-outline-border-color-focus: $cmds-g-color-text-secondary-dark;
+--cmds-button-envelope-outline-border-color-hover: $cmds-g-color-border-primary;
+--cmds-button-envelope-outline-disabled-color: $cmds-g-color-grey;
+--cmds-button-envelope-outline-disabled-border-color: $cmds-g-color-light-grey;
+--cmds-button-envelope-text-color: $cmds-g-color-text-primary;
+--cmds-button-envelope-text-background-color: $cmds-g-color-bg-light;
+--cmds-button-envelope-text-border-color: $cmds-g-color-bg-light;
+--cmds-button-envelope-text-background-color-focus: $cmds-g-color-bg-medium;
+--cmds-button-box-shadow-props: 0 1px 0 0;
+--cmds-button-text-shadow-props: 0 1px 1px;
+--cmds-button-text-shadow-props-active: 0 -1px 1px;
+--cmds-button-transform-pressed: translateY(rem(1));
+--cmds-button-transition: 0.1s;
+
+}
