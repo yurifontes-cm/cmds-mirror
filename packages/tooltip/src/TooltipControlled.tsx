@@ -43,7 +43,7 @@ const TooltipControlled = ({id, tooltipSlot, buttonSlot, onClick = () => {}, typ
                 className="cmds-tooltip-controlled__inner"
                 >
                 {isTooltipActive && (
-                    <ReactClickOutside enableInlineBlock={true} id={id} excludeIds={[`cmds-tooltip-controlled-trigger-${id}`]} callback={() => setTooltipActive(false)}>
+                    <ReactClickOutside className="cmds-tooltip-controlled__click-outside" id={id} excludeIds={[`cmds-tooltip-controlled-trigger-${id}`]} callback={() => setTooltipActive(false)}>
                         <div ref={tooltipPopoverRef} className="cmds-tooltip-controlled__popover">
                             <TooltipPopover qaOverride={qaOverride} textAlign={textAlign} type={type} width={width} id={`${id}`} arrowPosition={isTooltipBelow ? 'top-center' : 'bottom-center'}>
                                 {tooltipSlot}
