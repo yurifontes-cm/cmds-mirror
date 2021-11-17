@@ -7,8 +7,39 @@
     border-radius: rem($cmds-button-border-radius);
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
-    padding: rem($cmds-button-padding-ends) rem($cmds-g-space-small) rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+    position: relative;
+}
+
+.cmds-filter-button:hover {
+    background-color: $cmds-button-secondary-background-hover-color;
+}
+
+.cmds-filter-button:focus-within {
+    background-color: $cmds-button-secondary-background-focus-color;
+    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color,
+        $cmds-button-box-shadow-focus;
+}
+
+.cmds-filter-button.is-active {
+    background-color: $cmds-g-color-light-grey;
+    border-color: transparent;
 }
 
 .cmds-filter-button__text-btn {
+    padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+}
+
+.cmds-filter-button__text-btn:focus {
+    outline: 0;
+}
+
+.cmds-filter-button.is-active .cmds-filter-button__text-btn {
+    padding-right: rem(44);
+}
+
+.cmds-filter-button__clear-btn {
+    position: absolute;
+    right: rem($cmds-g-space-small);
+    top: 50%;
+    transform: translateY(-50%);
 }

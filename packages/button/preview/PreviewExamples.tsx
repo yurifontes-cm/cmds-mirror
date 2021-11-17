@@ -218,14 +218,15 @@ const interactiveExample = ({controlState}) => {
                 iconSlot={
                     <FilterIcon size="20" />
                 }
+                isFilterActive={isFiltered}
                 onClick={() => [
                     setFilterButtonText('G’day'),
                     setIsFiltered(true),
                 ]}
-                onClear={isFiltered ? () => [
+                onClear={() => [
                     setFilterButtonText('Filter me please'),
                     setIsFiltered(false),
-                ] : undefined}
+                ]}
             >
                 {filterButtonText}
             </FilterButton>,
