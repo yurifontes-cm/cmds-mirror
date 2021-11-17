@@ -108,10 +108,6 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Clearable',
-                id: 'isClearable',
-            },
-            {
                 name: 'Show label (hidden by default)',
                 id: 'showLabel',
             },
@@ -138,7 +134,6 @@ const InputExamples = () => {
         isInvalid: false,
         hasPlaceholder: true,
         hasDescription: true,
-        isClearable: true,
     });
 
     useEffect(() => {
@@ -329,9 +324,8 @@ const Example = () => {
                 const {value} = event.currentTarget;
 
                 setSearchTerm(value);
-            }} ${
-                exampleState.isClearable ? `
-            onClear={() => setSearchTerm('')}` : ''}
+            }}
+            onClear={() => setSearchTerm('')}
             value={searchTerm} ${
                 exampleState.showLabel ? `
             hideLabel={false}` : ''
@@ -380,7 +374,7 @@ export {Example};`,
 
                                         setSearchTerm(value);
                                     }}
-                                    onClear={exampleState.isClearable ? () => setSearchTerm('') : undefined}
+                                    onClear={() => setSearchTerm('')}
                                     value={searchTerm}
                                     {...{
                                         hideLabel: !exampleState.showLabel,
