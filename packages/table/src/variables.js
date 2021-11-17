@@ -62,7 +62,7 @@ const variables = [
     },
     {
         'id': '$cmds-table-sticky-th-inner-width',
-        'value': '48',
+        'value': '52',
         category: categories.size,
         displayProperty: 'padding',
     },
