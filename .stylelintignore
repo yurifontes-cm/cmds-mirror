@@ -4,5 +4,6 @@ prismjs-vs.scss
 codeblock.scss
 confetti.scss
 ComponentVariables.scss
+DocumentedVariables.scss
 grid.scss
 modal.scss
