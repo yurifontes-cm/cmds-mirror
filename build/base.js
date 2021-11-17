@@ -154,6 +154,10 @@ module.exports = function(env = 'dev') {
                     from: `${paths.src}/DocumentedVariables.scss`,
                     to: paths.dist,
                 },
+                {
+                    from: `${paths.src}/ComponentVariables.scss`,
+                    to: paths.dist,
+                },
             ]),
         ],
     };
