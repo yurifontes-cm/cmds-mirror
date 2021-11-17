@@ -307,7 +307,7 @@ export const font = [
         aliasIds: [],
         id: '$cmds-g-typography-font-html',
         hidden: false,
-        value: '$cmds-g-font-weight-normal rem($cmds-g-font-size--base) / $cmds-g-line-height $cmds-g-font-family',
+        value: '$cmds-g-font-weight-normal rem(16) / $cmds-g-line-height $cmds-g-font-family',
         type: 'font',
         keywords: ['font', 'fonts', 'typography'],
     },
