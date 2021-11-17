@@ -2,6 +2,9 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
+@import '@cmds/inline-dialog/dist/component.css';
+@import '@cmds/choice/dist/component.css';
+@import '@cmds/spacing/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';

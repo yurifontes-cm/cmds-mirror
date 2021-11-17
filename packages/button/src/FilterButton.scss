@@ -2,38 +2,33 @@
 @import './ComponentVariables.scss';
 
 .cmds-filter-button {
-    background-color: $cmds-button-secondary-background-color;
-    border: 1px solid $cmds-button-secondary-border-color;
-    border-radius: rem($cmds-button-border-radius);
     display: inline-block;
-    font-weight: $cmds-g-font-weight-bold;
     position: relative;
 }
 
-.cmds-filter-button:hover {
-    background-color: $cmds-button-secondary-background-hover-color;
-}
-
-.cmds-filter-button:focus-within {
-    background-color: $cmds-button-secondary-background-focus-color;
-    box-shadow: $cmds-button-box-shadow-focus;
-}
-
-.cmds-filter-button.is-active {
-    background-color: $cmds-g-color-light-grey;
-    border-color: transparent;
-}
-
 .cmds-filter-button__text-btn {
+    background-color: $cmds-button-secondary-background-color;
+    border: 1px solid $cmds-button-secondary-border-color;
+    border-radius: rem($cmds-button-border-radius);
+    font-weight: $cmds-g-font-weight-bold;
+    line-height: 1;
     padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
 }
 
-.cmds-filter-button__text-btn:focus {
-    outline: 0;
+.cmds-filter-button.is-active .cmds-filter-button__text-btn {
+    background-color: $cmds-g-color-light-grey;
+    border-color: transparent;
+    padding-right: rem(44);
 }
 
-.cmds-filter-button.is-active .cmds-filter-button__text-btn {
-    padding-right: rem(44);
+.cmds-filter-button__text-btn:hover {
+    background-color: $cmds-button-secondary-background-hover-color;
+}
+
+.cmds-filter-button__text-btn:focus {
+    background-color: $cmds-button-secondary-background-focus-color;
+    box-shadow: $cmds-button-box-shadow-focus;
+    outline: 0;
 }
 
 .cmds-filter-button__clear-btn {

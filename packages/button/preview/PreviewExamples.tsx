@@ -2,6 +2,9 @@ import React, {useRef, useState} from 'react';
 import {Button} from '../src/Button';
 import {IconButton} from '../src/IconButton';
 import {FilterButton} from '../src/FilterButton';
+import {InlineDialog} from '@cmds/inline-dialog';
+import {Spacing} from '@cmds/spacing';
+import {Choice} from '@cmds/choice';
 import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
@@ -156,6 +159,18 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Attributes',
+        viewCategories: ['filterButton'],
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'In inline dialog',
+                id: 'inInlineDialog',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -190,6 +205,15 @@ const interactiveExample = ({controlState}) => {
     const [filterButtonText, setFilterButtonText] = useState('Filter me please');
     const [isFiltered, setIsFiltered] = useState(false);
 
+    const [dialogOffset, setDialogOffset] = useState({
+        top: '50px',
+        bottom: 'auto',
+        right: 'auto',
+        left: 'auto',
+    });
+
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
     const showButton = {
         'button':
             <Button
@@ -215,23 +239,92 @@ const interactiveExample = ({controlState}) => {
                 <CloseCircleIcon size="32" />
             </IconButton>,
         'filterButton':
-            <FilterButton
-                id="example-button"
-                iconSlot={
-                    <FilterIcon size="20" />
-                }
-                isFilterActive={isFiltered}
-                onClick={() => [
-                    setFilterButtonText('G’day'),
-                    setIsFiltered(true),
-                ]}
-                onClear={() => [
-                    setFilterButtonText('Filter me please'),
-                    setIsFiltered(false),
-                ]}
-            >
-                {filterButtonText}
-            </FilterButton>,
+            <div>
+            {controlState.inInlineDialog ?
+                <InlineDialog
+                    width={300}
+                    onTriggerClick={(openState) => {
+                        setDialogOpen(openState as any);
+                    }}
+                    onClose={() => {
+                        setDialogOpen(false);
+                    }}
+                    isDialogControlledOpen={isDialogOpen}
+                    id="dialog-preview"
+                    buttonSlot={
+                        <FilterButton
+                            id="example-button"
+                            iconSlot={
+                                <FilterIcon size="20" />
+                            }
+                            isFilterActive={isFiltered}
+                            onClick={() => [
+                                setFilterButtonText('G’day'),
+                                setIsFiltered(true),
+                            ]}
+                            onClear={() => [
+                                setFilterButtonText('Filter me please'),
+                                setIsFiltered(false),
+                            ]}
+                        >
+                            {filterButtonText}
+                        </FilterButton>
+                    }
+                    offset={dialogOffset}
+                    contentSlot={
+                        <Spacing inside="base">
+                            <Choice
+                                id="lists-inline-dialog"
+                                name="recipient-type"
+                                onChange={
+                                    () => {
+                                        if (filterButtonText === 'Lists') {
+                                            setFilterButtonText('Filter me please')
+                                        } else {
+                                            setFilterButtonText('Lists')
+                                        }
+                                    }
+                                }
+                                type="checkbox"
+                                label="Lists"
+                            />
+                            <Choice
+                                id="segments"
+                                name="lists-inline-dialog"
+                                onChange={() => {}}
+                                type="checkbox"
+                                label="Segments"
+                            />
+                            <Choice
+                                id="engagement-segments"
+                                name="lists-inline-dialog"
+                                onChange={() => {}}
+                                type="checkbox"
+                                label="Engagement segments"
+                            />
+                        </Spacing>
+                    }
+                />
+                :
+                <FilterButton
+                    id="example-button"
+                    iconSlot={
+                        <FilterIcon size="20" />
+                    }
+                    isFilterActive={isFiltered}
+                    onClick={() => [
+                        setFilterButtonText('G’day'),
+                        setIsFiltered(true),
+                    ]}
+                    onClear={() => [
+                        setFilterButtonText('Filter me please'),
+                        setIsFiltered(false),
+                    ]}
+                >
+                    {filterButtonText}
+                </FilterButton>
+            }
+            </div>,
     }
 
     return showButton[controlState.viewCategory];
