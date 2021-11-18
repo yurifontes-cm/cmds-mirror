@@ -1,0 +1,68 @@
+@import '@cmds/css-internal/index.scss';
+
+.cmds-snackbar {
+    animation: snackbarSlideIn 0.35s ease-in-out;
+    backface-visibility: hidden;
+    background-color: $cmds-g-color-almost-black;
+    border-radius: rem(4);
+    bottom: rem(50);
+    color: $cmds-g-color-white;
+    display: flex;
+    left: 50%;
+    padding: rem(12) rem(24) rem(12) rem(16);
+    pointer-events: all;
+    position: fixed;
+    will-change: transform, opacity;
+    transform: translateX(-50%);
+    z-index: $cmds-g-layer-notification;
+}
+
+.cmds-snackbar.is-closing {
+    animation: snackbarSlideOut 0.35s ease-in-out forwards;
+}
+
+.cmds-snackbar.is-auto-disappear {
+    animation: 0.35s ease-in-out 1 snackbarSlideIn, 0.35s ease-in-out 1 forwards snackbarSlideOut;
+}
+
+.cmds-snackbar .cmds-icon {
+    height: rem(24);
+}
+
+.cmds-snackbar__text {
+    margin-left: rem(17);
+}
+
+.cmds-snackbar__button {
+    color: $cmds-g-color-teal;
+    font-size: $cmds-g-font-size--small;
+    margin-left: rem(12);
+}
+
+.cmds-snackbar__button:hover {
+    text-decoration: underline;
+}
+
+@keyframes snackbarSlideIn {
+    from {
+        opacity: 0;
+        transform: translate3d(-50%, 5px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes snackbarSlideOut {
+    from {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate3d(-50%, -5px, 0);
+    }
+}
