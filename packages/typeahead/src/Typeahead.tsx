@@ -51,7 +51,7 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /* Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the select. */
-    onChange?: (value: ValueType<OptionTypeBase>, action?: ActionMeta<OptionTypeBase>) => void;
+    onChange?: (value: ValueType<OptionTypeBase, any>, action?: ActionMeta<OptionTypeBase>) => void;
     /* Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the input field. */
@@ -69,9 +69,9 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** An array of custom styles supplied to the Typeahead. */
     styles?: object;
     /** Controlled way of setting what is selected in the Typeahead. */
-    value?: ValueType<OptionTypeBase>;
+    value?: ValueType<OptionTypeBase, any>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
-    defaultValue?: ValueType<OptionTypeBase>;
+    defaultValue?: ValueType<OptionTypeBase, any>;
     /**
      * Provides a way to manage visual breaking changes.
      */
@@ -113,9 +113,9 @@ const Typeahead = ({
     };
 
     const presetStyles = {
-        input: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
-        placeholder: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
-        singleValue: (typeaheadStyles: Styles) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        input: (typeaheadStyles: Styles<OptionTypeBase, any>) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        placeholder: (typeaheadStyles: Styles<OptionTypeBase, any>) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        singleValue: (typeaheadStyles: Styles<OptionTypeBase, any>) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
         ...styles,
     };
 
@@ -147,7 +147,7 @@ const Typeahead = ({
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
-                styles={selectStyles as Partial<Styles>}
+                styles={selectStyles as Partial<Styles<OptionTypeBase, any>>}
             />
         );
     };
@@ -169,7 +169,7 @@ const Typeahead = ({
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
-                styles={selectStyles as Partial<Styles>}
+                styles={selectStyles as Partial<Styles<OptionTypeBase, any>>}
             />
         );
     };
