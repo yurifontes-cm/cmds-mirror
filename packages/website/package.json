@@ -23,7 +23,7 @@
     "@cm-utils/dom-focus": "^1.0.0",
     "@cm-utils/pluralize": "^1.2.0",
     "@cm-utils/polyfills": "^3.4.3",
-    "@cm-utils/react-click-outside": "^3.0.0",
+    "@cm-utils/react-click-outside": "^3.0.1",
     "@cm-utils/react-toggle-active": "^2.2.0",
     "@cmds/action-bar": "^1.3.6",
     "@cmds/activity-gauge": "^5.1.8",
