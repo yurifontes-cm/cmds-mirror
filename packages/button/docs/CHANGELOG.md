@@ -1,3 +1,6 @@
+#### 17.2.0 (17 Nov 2021)
+* Add: New `FilterButton` export.
+
 #### 17.1.0 (18 Oct 2021)
 * Add: New `IconButton` export. To be used instead of `isIconOnly={true}`.
 

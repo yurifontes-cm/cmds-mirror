@@ -1,0 +1,107 @@
+import React, {forwardRef, useRef} from 'react';
+import classNames from 'classnames';
+import './FilterButton.scss';
+import {IconButton} from '@cmds/button';
+import {CloseIcon} from '@cmds/icon';
+
+export interface Props {
+    /**
+     * Text content of the component.
+     */
+    children: React.ReactNode | React.ReactNode[];
+    /**
+     * An optional icon for the component.
+     */
+    iconSlot?: React.ReactNode | React.ReactNode[];
+    /**
+     * A unique identifier for the component.
+     */
+    id: string;
+    /**
+     * Signals if the component is in an active state.
+     */
+    isFilterActive: boolean;
+    /**
+     * A function that is called when the FilterButton is cleared.
+     */
+    onClear: () => void;
+    /**
+     * A function that is called when the FilterButton is clicked.
+     */
+    onClick?: () => void;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
+    qaOverride?: string;
+    /**
+     * Allows the usage of React refs.
+     */
+    ref?: string;
+}
+
+const FilterButton = forwardRef<HTMLButtonElement, Props>(({
+    children,
+    iconSlot,
+    id,
+    isFilterActive = false,
+    onClear,
+    onClick,
+    qaOverride,
+    ...props
+}: Props, ref) => {
+
+    const filterButtonRef = useRef(null);
+
+    const focusButton = () => {
+        if (filterButtonRef && filterButtonRef.current) {
+            const filterButtonWrapper = filterButtonRef.current;
+
+            const filterButton = (filterButtonWrapper as HTMLElement).querySelector('.js-cmds-filter-button');
+
+            (filterButton as HTMLButtonElement).focus();
+        }
+    }
+
+    return (
+        <div
+            className={classNames({
+                'cmds-filter-button': true,
+                'is-active': isFilterActive,
+                [`qa-filter-button-${id}`]: id && !qaOverride,
+            })}
+            ref={filterButtonRef}
+        >
+            <button
+                className="cmds-filter-button__text-btn js-cmds-filter-button"
+                onClick={onClick}
+                ref={ref}
+            >
+                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                    {iconSlot && (
+                        <div className="cmds-filter-button__icon">
+                            {iconSlot}
+                        </div>
+                    )}
+                    <span>{children}</span>
+                </div>
+            </button>
+            {isFilterActive && (
+                <div className="cmds-filter-button__clear-btn">
+                    <IconButton
+                        id={`clear-btn-${id}`}
+                        iconTitle="Clear filter"
+                        onClick={() => {
+                            focusButton();
+                            onClear();
+                        }}
+                    >
+                        <CloseIcon size="16" />
+                    </IconButton>
+                </div>
+            )}
+        </div>
+    );
+
+});
+
+export {FilterButton};

@@ -1,0 +1,40 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-filter-button {
+    display: inline-block;
+    position: relative;
+}
+
+.cmds-filter-button__text-btn {
+    background-color: $cmds-button-secondary-background-color;
+    border: 1px solid $cmds-button-secondary-border-color;
+    border-radius: rem($cmds-button-border-radius);
+    font-weight: $cmds-g-font-weight-bold;
+    line-height: 1;
+    padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+}
+
+.cmds-filter-button.is-active .cmds-filter-button__text-btn {
+    background-color: $cmds-g-color-light-grey;
+    border-color: transparent;
+    padding-right: rem(44);
+}
+
+.cmds-filter-button__text-btn:hover {
+    background-color: $cmds-button-secondary-background-hover-color;
+}
+
+.cmds-filter-button__text-btn:focus {
+    background-color: $cmds-button-secondary-background-focus-color;
+    box-shadow: $cmds-button-box-shadow-focus;
+    outline: 0;
+}
+
+.cmds-filter-button__clear-btn {
+    line-height: 0;
+    position: absolute;
+    right: rem($cmds-g-space-small);
+    top: 50%;
+    transform: translateY(-50%);
+}

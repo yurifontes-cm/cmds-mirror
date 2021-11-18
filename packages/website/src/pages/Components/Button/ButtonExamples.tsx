@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Button, IconButton} from '@cmds/button';
-import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
+import {Button, IconButton, FilterButton} from '@cmds/button';
+import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -23,6 +23,10 @@ const controls = [
             {
                 name: 'IconButton',
                 id: 'iconButton',
+            },
+            {
+                name: 'FilterButton',
+                id: 'filterButton',
             }
         ]
     },
@@ -119,6 +123,7 @@ const controls = [
     {
         name: 'Disabled',
         id: 'disabled',
+        viewCategories: ['button', 'iconButton'],
         type: 'options',
         values: [
             {
@@ -218,6 +223,9 @@ const ButtonExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const [filterButtonText, setFilterButtonText] = useState('Filter coffee');
+    const [isFiltered, setIsFiltered] = useState(false);
+
     const buttonText = (appearance: string) => {
         let buttonText = '';
         switch (appearance) {
@@ -234,61 +242,59 @@ const ButtonExamples = () => {
         return buttonText;
     };
 
-    return (
-        <div>
-            <div className="cmds-docs-example-panel">
-                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
-                    <ExampleRender
-                        componentSlot={
-                            (exampleState.viewCategory === 'button') ? (
-                                <Button
-                                    {...{
-                                        appearance: exampleState.appearance,
-                                        size: exampleState.size,
-                                        disabled: exampleState.disabled,
-                                        isLoading: exampleState.isLoading,
-                                    }}
-                                    id="example"
-                                    iconSlotLeft={exampleState.icon === 'left' && <HorizontalArrowIcon size="16" />}
-                                    iconSlotRight={exampleState.icon === 'right' && <ExternalLinkIcon size="16" />}
-                                >
-                                    {buttonText(exampleState.appearance)}
-                                </Button>
-                            ) : (
-                                <IconButton
-                                    disabled={exampleState.disabled}
-                                    id="example-icon-button"
-                                    onClick={() => {}}
-                                    iconTitle="Close this thing"
-                                >
-                                    <CloseCircleIcon size="32" />
-                                </IconButton>
-                            )
-                        }
-                    />
-                    <ExampleControls
-                        exampleState={exampleState}
-                        controls={controls}
-                        onChangeExampleState={(newState) => {
-                            setExampleState(newState);
-                        }}
-                    />
-                </div>
-            </div>
-            <ExampleCode
-                name="Button"
-                exampleState={exampleState}
-                controls={controls}
-                conditionalProperties={conditionalProperties}
-                mappedOptions={mappedOptions}
-                overrideOutput={`
-import React, {useState} from 'react';
-import {${exampleState.viewCategory === 'button' ? `Button` : `IconButton`}} from '@cmds/button';
-import {CloseCircleIcon, AddIcon} from '@cmds/icon';
+    const showButton = {
+        'button':
+            <Button
+                {...{
+                    appearance: exampleState.appearance,
+                    size: exampleState.size,
+                    disabled: exampleState.disabled,
+                    isLoading: exampleState.isLoading,
+                }}
+                id="example"
+                iconSlotLeft={exampleState.icon === 'left' && <HorizontalArrowIcon size="16" />}
+                iconSlotRight={exampleState.icon === 'right' && <ExternalLinkIcon size="16" />}
+            >
+                {buttonText(exampleState.appearance)}
+            </Button>,
+        'iconButton':
+            <IconButton
+                disabled={exampleState.disabled}
+                id="example-icon-button"
+                onClick={() => {}}
+                iconTitle="Close this thing"
+            >
+                <CloseCircleIcon size="32" />
+            </IconButton>,
+        'filterButton':
+            <FilterButton
+                id="example-button"
+                iconSlot={
+                    <FilterIcon size="20" />
+                }
+                isFilterActive={isFiltered}
+                onClick={() => [
+                    setFilterButtonText('Ordered!'),
+                    setIsFiltered(true),
+                ]}
+                onClear={() => [
+                    setFilterButtonText('Filter coffee'),
+                    setIsFiltered(false),
+                ]}
+            >
+                {filterButtonText}
+            </FilterButton>
+    };
+
+    const codeSample = {
+        'button': `import React from 'react';
+import {Button} from '@cmds/button'; ${exampleState.icon === 'left' ? `
+import {HorizontalArrowIcon} from '@cmds/icon';` : ''} ${exampleState.icon === 'right' ? `
+import {ExternalLinkIcon} from '@cmds/icon';` : ''}
 
 const Example = () => {
-    return (${exampleState.viewCategory === 'button' ? `
-        <Button 
+    return (
+        <Button
             id="send-button"
             appearance="${exampleState.appearance}"${
                     exampleState.disabled
@@ -311,7 +317,15 @@ const Example = () => {
             }
         >
             ${buttonText(exampleState.appearance)}
-        </Button>` : `
+        </Button>
+    );
+}`,
+        'iconButton': `import React from 'react';
+import {IconButton} from '@cmds/button';
+import {CloseCircleIcon} from '@cmds/icon';
+
+const Example = () => {
+    return (
         <IconButton
             id="example-icon-button"
             onClick={() => { console.log('icon clicked') }}
@@ -319,9 +333,63 @@ const Example = () => {
             disabled={true}` : ''}
         >
             <CloseCircleIcon size="32" />
-        </IconButton>`}
+        </IconButton>
     );
-}
+}`,
+        'filterButton': `import React from 'react';
+import {FilterButton} from '@cmds/button';
+import {FilterIcon} from '@cmds/icon';
+
+const Example = () => {
+
+    const [filterButtonText, setFilterButtonText] = useState('Filter coffee');
+    const [isFiltered, setIsFiltered] = useState(false);
+
+    return (
+        <FilterButton
+            id="example-button"
+            iconSlot={
+                <FilterIcon size="20" />
+            }
+            isFilterActive={isFiltered}
+            onClick={() => [
+                setFilterButtonText('Ordered!'),
+                setIsFiltered(true),
+            ]}
+            onClear={() => [
+                setFilterButtonText('Filter coffee'),
+                setIsFiltered(false),
+            ]}
+        >
+            {filterButtonText}
+        </FilterButton>
+    );
+}`,
+    }
+
+    return (
+        <div>
+            <div className="cmds-docs-example-panel">
+                <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
+                    <ExampleRender
+                        componentSlot={showButton[exampleState.viewCategory]}
+                    />
+                    <ExampleControls
+                        exampleState={exampleState}
+                        controls={controls}
+                        onChangeExampleState={(newState) => {
+                            setExampleState(newState);
+                        }}
+                    />
+                </div>
+            </div>
+            <ExampleCode
+                name="Button"
+                exampleState={exampleState}
+                controls={controls}
+                conditionalProperties={conditionalProperties}
+                mappedOptions={mappedOptions}
+                overrideOutput={`${codeSample[exampleState.viewCategory]}
 
 export {Example};`}
             />
