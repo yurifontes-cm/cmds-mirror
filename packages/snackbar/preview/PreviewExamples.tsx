@@ -12,29 +12,20 @@ const controls = [
                 name: 'Persistent',
                 id: 'persistent',
             },
-            {
-                name: 'Automatically disappears',
-                id: 'isAutoDisappear',
-            },
         ],
     },
     {
-        name: 'Delay',
-        id: 'delay',
-        viewCategories: ['isAutoDisappear'],
-        type: 'union',
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
         values: [
             {
-                name: '1 second',
-                id: '1',
+                name: 'Icon',
+                id: 'hasIcon',
             },
             {
-                name: '3 seconds',
-                id: '3',
-            },
-            {
-                name: '10 seconds',
-                id: '10',
+                name: 'Action',
+                id: 'hasAction',
             },
         ],
     },
@@ -43,6 +34,8 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        hasAction: true,
+        hasIcon: true,
         viewCategory: 'persistent',
     },
 }
@@ -52,9 +45,11 @@ const InteractiveExample = ({controlState}) => {
     return (
         <Snackbar
             id="example"
-            iconSlot={<LoaderIcon />}
-            isAutoDisappear={controlState.viewCategory === 'isAutoDisappear' ? true : false}
-            slideOutDelayInSeconds={controlState.delay}
+            iconSlot={controlState.hasIcon && <LoaderIcon />}
+            action={controlState.hasAction && {
+                onClick: () => {},
+                buttonText: 'Buy'
+            }}
         >
             Eat me before I fucking disappear
         </Snackbar>
