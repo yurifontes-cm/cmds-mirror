@@ -1,3 +1,6 @@
+#### 14.0.0 (22 Nov 2021)
+* Change: update dependency for `react-select@5.2.0` this library is external to the module, but defensively published as a breaking change.
+
 #### 13.3.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
