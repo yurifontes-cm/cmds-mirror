@@ -3,6 +3,14 @@ import classNames from 'classnames';
 import Select, {
     ActionMeta,
     InputActionMeta,
+    StylesConfig,
+    SelectComponentsConfig,
+    ContainerProps,
+    IndicatorsContainerProps,
+    ValueContainerProps,
+    ControlProps,
+    GroupProps,
+    GroupHeadingProps,
 } from 'react-select';
 
 
@@ -10,6 +18,12 @@ import CreatableSelect from 'react-select/creatable';
 import {SelectComponentsProps} from 'react-select/src/Select';
 import {FormHint} from '@cmds/form-hint';
 import './Typeahead.scss';
+
+
+type StyleObject = {
+    [key: string]: any;
+}
+
 
 export interface TypeaheadProps extends SelectComponentsProps {
     /**
@@ -61,7 +75,7 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** An array of options supplied to the Typeahead. */
     options?: any;
     /** An array of custom styles supplied to the Typeahead. */
-    styles?: object;
+    styles?: StyleObject;
     /** Controlled way of setting what is selected in the Typeahead. */
     value?: any;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
@@ -107,9 +121,9 @@ const Typeahead = ({
     };
 
     const presetStyles = {
-        input: (typeaheadStyles: any) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
-        placeholder: (typeaheadStyles: any) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
-        singleValue: (typeaheadStyles: any) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        input: (typeaheadStyles: StyleObject) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        placeholder: (typeaheadStyles: StyleObject) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        singleValue: (typeaheadStyles: StyleObject) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
         ...styles,
     };
 
@@ -139,7 +153,7 @@ const Typeahead = ({
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
-                styles={selectStyles as any}
+                styles={selectStyles as StyleObject}
             />
         );
     };
@@ -161,7 +175,7 @@ const Typeahead = ({
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
-                styles={selectStyles as any}
+                styles={selectStyles as StyleObject}
             />
         );
     };
