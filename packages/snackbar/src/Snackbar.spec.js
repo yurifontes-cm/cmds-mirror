@@ -126,7 +126,7 @@ describe('Snackbar', () => {
 });
 
 describe('SnackbarWrapper', () => {
-    it('should position correctly', () => {
+    it('should render correctly', () => {
         const {container} = render(
             <SnackbarWrapper>
                 <Snackbar id="test">
