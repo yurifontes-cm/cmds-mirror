@@ -42,7 +42,6 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@types/react-select": "^3.0.14",
     "prop-types": "^15.7.2",
     "react-select": "^5.2.1"
   },
