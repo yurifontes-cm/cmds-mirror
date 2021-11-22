@@ -1,0 +1,13 @@
+@import '@cmds/css-internal/index.scss';
+
+$cmds-snackbar-border-radius: 4;
+$cmds-snackbar-padding-ends: 12;
+$cmds-snackbar-padding-sides: $cmds-g-space-base;
+$cmds-snackbar-text-color: $cmds-g-color-white;
+$cmds-snackbar-background-color: $cmds-g-color-almost-black;
+$cmds-snackbar-box-shadow-focus: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+$cmds-snackbar-button-color: $cmds-g-color-teal;
+$cmds-snackbar-button-font-size: $cmds-g-font-size--small;
+
+$cmds-snackbar-wrapper-bottom-spacing: 50;
+$cmds-snackbar-wrapper-zindex-layer: $cmds-g-layer-notification;

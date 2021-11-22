@@ -3,6 +3,7 @@ import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import {act} from 'react-dom/test-utils';
 import {Snackbar} from './Snackbar';
+import {SnackbarWrapper} from './SnackbarWrapper';
 import {CloseCircleIcon} from '@cmds/icon';
 
 describe('Snackbar', () => {
@@ -121,5 +122,20 @@ describe('Snackbar', () => {
         fireEvent.click(container.querySelector('.qa-focuser'));
 
         expect(document.activeElement).toEqual(document.querySelector('.qa-snackbar-test button'));
+    });
+});
+
+describe('SnackbarWrapper', () => {
+    it('should position correctly', () => {
+        const {container} = render(
+            <SnackbarWrapper>
+                <Snackbar id="test">
+                    Fruit salad, yummy yummy
+                </Snackbar>
+            </SnackbarWrapper>
+        );
+
+        expect(container.querySelector('.cmds-snackbar-wrapper')).toBeTruthy();
+        expect(container).toMatchSnapshot();
     });
 });

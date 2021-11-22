@@ -1,19 +1,15 @@
 @import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
 
 .cmds-snackbar {
     backface-visibility: hidden;
-    background-color: $cmds-g-color-almost-black;
-    border-radius: rem(4);
-    bottom: rem(50);
-    color: $cmds-g-color-white;
+    background-color: $cmds-snackbar-background-color;
+    border-radius: rem($cmds-snackbar-border-radius);
+    color: $cmds-snackbar-text-color;
     display: flex;
-    left: 50%;
-    padding: rem(12) rem($cmds-g-space-base) rem(12) rem($cmds-g-space-base);
+    justify-content: center;
+    padding: rem($cmds-snackbar-padding-ends) rem($cmds-snackbar-padding-sides);
     pointer-events: all;
-    position: fixed;
-    transform: translateX(-50%);
-    will-change: transform, opacity;
-    z-index: $cmds-g-layer-notification;
 }
 
 .cmds-snackbar__icon {
@@ -22,9 +18,8 @@
 }
 
 .cmds-snackbar__button {
-    border-radius: rem($cmds-g-border-radius-small);
-    color: $cmds-g-color-teal;
-    font-size: rem($cmds-g-font-size--small);
+    color: $cmds-snackbar-button-color;
+    font-size: rem($cmds-snackbar-button-font-size);
     margin-left: rem(12);
 }
 
@@ -35,6 +30,6 @@
 }
 
 .cmds-snackbar:focus-within {
-    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    box-shadow: $cmds-snackbar-box-shadow-focus;
     outline: 0;
 }

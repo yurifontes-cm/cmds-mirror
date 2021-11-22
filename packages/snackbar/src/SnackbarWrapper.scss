@@ -1,0 +1,10 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-snackbar-wrapper {
+    bottom: rem($cmds-snackbar-wrapper-bottom-spacing);
+    left: 50%;
+    position: fixed;
+    transform: translateX(-50%);
+    z-index: $cmds-snackbar-wrapper-zindex-layer;
+}

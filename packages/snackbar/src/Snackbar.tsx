@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef, forwardRef} from 'react';
+import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import './Snackbar.scss';
 
