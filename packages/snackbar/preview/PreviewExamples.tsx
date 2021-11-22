@@ -12,15 +12,11 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Persistent',
-                id: 'persistent',
-            },
-            {
                 name: 'Fade after delay',
                 id: 'fade',
             },
             {
-                name: 'Interactive – click to show',
+                name: 'Interactive',
                 id: 'interactive',
             },
         ],
@@ -47,8 +43,7 @@ const controlSetup = {
     defaultState: {
         hasAction: true,
         hasIcon: true,
-        type: 'persistent',
-        action: 'default',
+        type: 'fade',
     },
 }
 
@@ -58,19 +53,18 @@ const InteractiveExample = ({controlState}) => {
     const [isSnackbarSaved, setSnackbarSaved] = useState(false);
     const [isFading, setFading] = useState(false);
 
-    // Persistent
+    // Reset everything in case you were viewing the interactive version
+
+    const resetExample = () => {
+        setSnackbarActive(true);
+        setFading(false);
+        setSnackbarSaved(false);
+    }
 
     useEffect(() => {
-        if (controlState.type === 'persistent') {
-            setSnackbarActive(true);
-            setFading(false);
-        };
-    }, [controlState]);
-
-    // Fading
-
-    useEffect(() => {
+        resetExample();
         if (controlState.type === 'fade') {
+            resetExample();
             const fadeSnackbar = setTimeout(() => {
                 setFading(true);
             }, 2000);
@@ -129,18 +123,21 @@ const InteractiveExample = ({controlState}) => {
 
     return (
         <div>
-            {controlState.type === 'interactive' &&
-                <Button
-                    appearance="secondary"
-                    onClick={() => {
-                        setSnackbarActive(true);
-                        setFading(false);
-                        setSnackbarSaved(false);
-                    }}
-                >
-                    polly wants a cracker
-                </Button>
-            }
+            {controlState.type === 'interactive' ?
+                <div>
+                    <p style={{marginBottom: '1rem'}}>Click “Retry” in the Snackbar to watch the interaction</p>
+                    <Button
+                        appearance="secondary"
+                        onClick={() => {
+                            setSnackbarActive(true);
+                            setFading(false);
+                            setSnackbarSaved(false);
+                        }}
+                    >
+                        Show the Snackbar again
+                    </Button>
+                </div>
+            : 'The Snackbar will start to fade and disappear after 2 seconds; refresh to view again'}
             <SnackbarWrapper>
                 {isSnackbarActive &&
                     <div className={classNames({
