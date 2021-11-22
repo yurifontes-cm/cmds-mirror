@@ -59,7 +59,7 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /* Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the select. */
-    onChange?: (changeHandler: {value: string; label: string;}) => void;
+    onChange?: (changeHandler: {value?: string; label?: string;} | string) => void;
     /* Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the input field. */
