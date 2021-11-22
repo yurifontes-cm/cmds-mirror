@@ -1,17 +1,11 @@
 import React from 'react';
 import classNames from 'classnames';
 import Select, {
-    Styles,
-    FocusEventHandler,
     ActionMeta,
-    MouseEventHandler,
-    KeyboardEventHandler,
-    ValueType,
-    OptionTypeBase,
-    OptionsType,
-    GroupedOptionsType,
     InputActionMeta,
 } from 'react-select';
+
+
 import CreatableSelect from 'react-select/creatable';
 import {SelectComponentsProps} from 'react-select/src/Select';
 import {FormHint} from '@cmds/form-hint';
@@ -51,13 +45,13 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /* Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the select. */
-    onChange?: (value: ValueType<OptionTypeBase, any>, action?: ActionMeta<OptionTypeBase>) => void;
+    onChange?: (value: string, action?: any) => void;
     /* Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the input field. */
     onInputChange?: (newValue: string, actionMeta?: InputActionMeta) => void;
     /* Handle key down events on the select. */
-    onKeyDown?: KeyboardEventHandler;
+    onKeyDown?: (event: React.KeyboardEvent) => void;
     /* Handle the menu opening. */
     onMenuOpen?: () => void;
     /* Handle the menu closing. */
@@ -65,13 +59,13 @@ export interface TypeaheadProps extends SelectComponentsProps {
     /** Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook. */
     qaOverride?: string;
     /** An array of options supplied to the Typeahead. */
-    options?: GroupedOptionsType<OptionTypeBase> | OptionsType<OptionTypeBase>;
+    options?: any;
     /** An array of custom styles supplied to the Typeahead. */
     styles?: object;
     /** Controlled way of setting what is selected in the Typeahead. */
-    value?: ValueType<OptionTypeBase, any>;
+    value?: any;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
-    defaultValue?: ValueType<OptionTypeBase, any>;
+    defaultValue?: any;
     /**
      * Provides a way to manage visual breaking changes.
      */
@@ -113,9 +107,9 @@ const Typeahead = ({
     };
 
     const presetStyles = {
-        input: (typeaheadStyles: Styles<OptionTypeBase, any>) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
-        placeholder: (typeaheadStyles: Styles<OptionTypeBase, any>) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
-        singleValue: (typeaheadStyles: Styles<OptionTypeBase, any>) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        input: (typeaheadStyles: any) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        placeholder: (typeaheadStyles: any) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
+        singleValue: (typeaheadStyles: any) => ({...typeaheadStyles, ...prefixTextStyles(prefixText)}),
         ...styles,
     };
 
@@ -124,7 +118,6 @@ const Typeahead = ({
     const {
         createOptionPosition = 'first',
         components,
-        onSelectResetsInput = false,
         hideSelectedOptions = false,
         closeMenuOnSelect = true,
         blurInputOnSelect = true,
@@ -135,7 +128,6 @@ const Typeahead = ({
         return (
             <Select
                 {...reactSelectProps}
-                onSelectResetsInput={onSelectResetsInput}
                 hideSelectedOptions={hideSelectedOptions}
                 closeMenuOnSelect={closeMenuOnSelect}
                 className={classNames({
@@ -147,7 +139,7 @@ const Typeahead = ({
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
-                styles={selectStyles as Partial<Styles<OptionTypeBase, any>>}
+                styles={selectStyles as any}
             />
         );
     };
@@ -169,7 +161,7 @@ const Typeahead = ({
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
-                styles={selectStyles as Partial<Styles<OptionTypeBase, any>>}
+                styles={selectStyles as any}
             />
         );
     };
