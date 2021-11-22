@@ -24,3 +24,20 @@
     font-weight: 600;
     src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
+
+
+.c-snackbar-wrapper.c-snackbar-wrapper--is-fading {
+    animation: c-snackbar-fade-out 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+
+@keyframes c-snackbar-fade-out {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}

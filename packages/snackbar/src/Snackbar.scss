@@ -1,8 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 
 .cmds-snackbar {
-    // animation: snackbarSlideIn 0.35s ease-in-out;
-    animation: cmds-slightfade 0.35s ease-in-out;
     backface-visibility: hidden;
     background-color: $cmds-g-color-almost-black;
     border-radius: rem(4);
