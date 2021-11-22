@@ -141,23 +141,23 @@ const InteractiveExample = ({controlState}) => {
                     polly wants a cracker
                 </Button>
             }
-                {isSnackbarActive &&
-                    <div className={classNames({
-                        'c-snackbar-wrapper': true,
-                        'c-snackbar-wrapper--is-fading': isFading,
-                    })}>
-                        <Snackbar
-                            id="example"
-                            iconSlot={controlState.hasIcon && showSnackbarIcon()}
-                            action={controlState.hasAction && {
-                                onClick: () => retrySnackbar(),
-                                buttonText: !isSnackbarLoading && !isSnackbarSaved && 'Retry',
-                            }}
-                        >
-                            {showSnackbarText()}
-                        </Snackbar>
-                    </div>
-                }
+            {isSnackbarActive &&
+                <div className={classNames({
+                    'c-snackbar-wrapper': true,
+                    'c-snackbar-wrapper--is-fading': isFading,
+                })}>
+                    <Snackbar
+                        id="example"
+                        iconSlot={controlState.hasIcon && showSnackbarIcon()}
+                        action={controlState.hasAction && {
+                            onClick: () => retrySnackbar(),
+                            buttonText: !isSnackbarLoading && !isSnackbarSaved && 'Retry',
+                        }}
+                    >
+                        {showSnackbarText()}
+                    </Snackbar>
+                </div>
+            }
         </div>
     );
 }

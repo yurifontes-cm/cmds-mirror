@@ -11,8 +11,8 @@
     padding: rem(12) rem($cmds-g-space-base) rem(12) rem($cmds-g-space-base);
     pointer-events: all;
     position: fixed;
-    will-change: transform, opacity;
     transform: translateX(-50%);
+    will-change: transform, opacity;
     z-index: $cmds-g-layer-notification;
 }
 
