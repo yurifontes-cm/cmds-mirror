@@ -1,21 +1,13 @@
 import React from 'react';
 import classNames from 'classnames';
 import Select, {
-    ActionMeta,
     InputActionMeta,
-    StylesConfig,
-    SelectComponentsConfig,
-    ContainerProps,
-    IndicatorsContainerProps,
-    ValueContainerProps,
-    ControlProps,
-    GroupProps,
-    GroupHeadingProps,
+    Props,
+    OnChangeValue,
 } from 'react-select';
 
 
 import CreatableSelect from 'react-select/creatable';
-import {SelectComponentsProps} from 'react-select/src/Select';
 import {FormHint} from '@cmds/form-hint';
 import './Typeahead.scss';
 
@@ -25,11 +17,11 @@ type StyleObject = {
 }
 
 
-export interface TypeaheadProps extends SelectComponentsProps {
+export interface TypeaheadProps extends Props {
     /**
      * Allows you to add a component or element that appears to the right of the Typeahead.
      */
-    connectRight?: React.ReactNode | React.ReactNode[];
+    connectRight?: React.ReactNode;
     /**
      * Allows you to add descriptive text below the Typeahead.
      */
@@ -58,8 +50,6 @@ export interface TypeaheadProps extends SelectComponentsProps {
     noOptionsMessage?: (obj: {inputValue: string}) => string | null;
     /* Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
-    /* Handle change events on the select. */
-    onChange?: (changeHandler: {value?: string; label?: string;} | string) => void;
     /* Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
     /* Handle change events on the input field. */
@@ -105,7 +95,13 @@ const Typeahead = ({
     version = 'current',
     ...reactSelectProps
 }: TypeaheadProps) => {
-    const {isCreateable} = reactSelectProps;
+    const {
+        isCreateable,
+        blurInputOnSelect = true,
+        closeMenuOnSelect = true,
+        components,
+        hideSelectedOptions = false,
+    } = reactSelectProps;
 
     const prefixTextStyles = (prefix?: string) => {
         return prefix === '' ? {} : {
@@ -129,14 +125,13 @@ const Typeahead = ({
 
     const selectStyles = presetStyles;
 
+    /**
+     * The type definition doesn't seem to recognize createable select here
+     */
     const {
         createOptionPosition = 'first',
-        components,
-        hideSelectedOptions = false,
-        closeMenuOnSelect = true,
-        blurInputOnSelect = true,
         formatCreateLabel = (labelValue: string) => `Use ${labelValue}`,
-    } = reactSelectProps;
+    } = reactSelectProps as any;
 
     const renderSelect = () => {
         return (
