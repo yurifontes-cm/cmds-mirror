@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`SnackbarWrapper should position correctly 1`] = `
+exports[`SnackbarWrapper should render correctly 1`] = `
 <div>
   <div
     class="cmds-snackbar-wrapper"
