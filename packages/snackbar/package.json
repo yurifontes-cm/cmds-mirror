@@ -1,6 +1,6 @@
 {
     "name": "@cmds/snackbar",
-    "version": "0.0.0",
+    "version": "0.0.1",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -21,8 +21,10 @@
         "vars": "node -r esm ../../scripts/createvariables.js",
         "start": "npm run preview"
     },
-    "files": ["dist"],
-    "cmds:status": "experimental", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "experimental",
     "category": "structure",
     "cmds:component": "snackbar",
     "cmds:menuname": "Snackbar",
