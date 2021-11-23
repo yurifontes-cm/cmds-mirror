@@ -1,2 +1,2 @@
 
-export { {{Name}} } from './{{Name}}Document';
+export { {{Name}}Document } from './{{Name}}Document';
