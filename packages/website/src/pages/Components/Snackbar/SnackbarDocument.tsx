@@ -13,27 +13,12 @@ export const SnackbarDocument = ({routeProps}: any) => {
         <div>
             <ComponentDoc
                 routeProps={routeProps}
-                name="Banner"
+                name="Snackbar"
                 previewSlot={<SnackbarPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>
-                            There are four types of banners:
-                            <ul>
-                                <li>
-                                    <strong>Information</strong>: general information for the user
-                                </li>
-                                <li>
-                                    <strong>Success</strong>: confirmation that something has happened successfully
-                                </li>
-                                <li>
-                                    <strong>Caution</strong>: something needs attention/action
-                                </li>
-                                <li>
-                                    <strong>Error</strong>: something has gone wrong and needs attention
-                                </li>
-                            </ul>
-                        </p>
+                        <p>Snackbars shouldn’t interrupt the user experience, and don’t require user input to disappear. Only one snackbar may be displayed at a time.</p>
+                        <p>A snackbar can contain a single action.</p>
                     </Guideline>
                 }
                 exampleSlot={<SnackbarExamples />}

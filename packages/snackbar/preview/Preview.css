@@ -32,9 +32,11 @@
     --cmds-interface-snackbar-background-color: lemonchiffon;
     --cmds-interface-snackbar-text-color: hotpink;
     --cmds-interface-snackbar-font-size: 18px;
+    --cmds-interface-snackbar-button-left-spacing: 88px;
     --cmds-interface-snackbar-button-text-color: green;
     --cmds-interface-snackbar-button-font-size: 18px;
-    --cmds-interface-snackbar-icon-dimensions: 48px;
+    --cmds-interface-snackbar-icon-dimensions: 36px;
+    --cmds-interface-snackbar-icon-right-spacing: 20px;
 }
 
 .c-snackbar-wrapper.c-snackbar-wrapper--is-fading {

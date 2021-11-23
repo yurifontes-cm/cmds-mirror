@@ -83,6 +83,8 @@ const InteractiveExample = ({controlState}) => {
         }
     }, [controlState]);
 
+    const shouldShowAction = controlState.hasAction && !isSnackbarLoading && !isSnackbarSaved;
+
     const showSnackbarIcon = () => {
         if (isSnackbarLoading) {
             return <LoaderIcon />;
@@ -157,9 +159,9 @@ const InteractiveExample = ({controlState}) => {
                         <Snackbar
                             id="example"
                             iconSlot={controlState.hasIcon && showSnackbarIcon()}
-                            action={controlState.hasAction && {
+                            action={shouldShowAction && {
                                 onClick: () => retrySnackbar(),
-                                buttonText: !isSnackbarLoading && !isSnackbarSaved && 'Retry',
+                                buttonText: 'Retry',
                             }}
                         >
                             {showSnackbarText()}

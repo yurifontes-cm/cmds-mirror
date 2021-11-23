@@ -1,8 +1,8 @@
 @import '@cmds/css-internal/index.scss';
 
 $cmds-snackbar-border-radius: 4;
-$cmds-snackbar-padding-ends: 12;
-$cmds-snackbar-padding-sides: $cmds-g-space-base;
+$cmds-snackbar-padding-vertical: 12;
+$cmds-snackbar-padding-horizontal: $cmds-g-space-base;
 $cmds-snackbar-border-color: transparent;
 $cmds-snackbar-text-color: $cmds-g-color-white;
 $cmds-snackbar-font-size: $cmds-g-font-size--base;

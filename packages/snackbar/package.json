@@ -26,7 +26,11 @@
     "category": "structure",
     "cmds:component": "snackbar",
     "cmds:menuname": "Snackbar",
-    "cmds:shortdesc": "A short description goes here",
+    "cmds:shortdesc": "Snackbars inform users of a process that an app has performed or will perform, and appear temporarily.",
+    "cmds:imports": "Snackbar, SnackbarWrapper",
+    "cmds:childcomponents": [
+        "snackbar-wrapper"
+    ],
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",

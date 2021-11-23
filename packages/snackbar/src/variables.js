@@ -29,13 +29,13 @@ const variables = [
         displayProperty: 'border-radius',
     },
     {
-        id: '$cmds-snackbar-padding-ends',
+        id: '$cmds-snackbar-spacing-vertical',
         'value': '12',
         category: categories.spacing,
         displayProperty: 'padding',
     },
     {
-        id: '$cmds-snackbar-padding-sides',
+        id: '$cmds-snackbar-spacing-horizontal',
         'value': '$cmds-g-space-base',
         category: categories.spacing,
         displayProperty: 'padding',
