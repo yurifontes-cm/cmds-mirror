@@ -73,9 +73,9 @@ export interface TypeaheadProps extends Props {
     /** An array of custom styles supplied to the Typeahead. */
     styles?: StyleObject;
     /** Controlled way of setting what is selected in the Typeahead. */
-    value?: ValueType<any, any>;
+    value?: ValueType<OptionTypeBase | any, any>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
-    defaultValue?: ValueType<any, any>;
+    defaultValue?: ValueType<OptionTypeBase | any, any>;
     /**
      * Provides a way to manage visual breaking changes.
      */
