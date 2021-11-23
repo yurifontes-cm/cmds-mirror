@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import { Snackbar } from '@cmds/snackbar'; // fix this
+import {Snackbar} from '@cmds/snackbar'; // fix this
 
 export const SnackbarPreview = () => (
     <React.Fragment>

@@ -1,36 +1,31 @@
 import React, {useState, useEffect} from 'react';
+import classNames from 'classNames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import { Snackbar } from '@cmds/snackbar';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {Snackbar, SnackbarWrapper} from '@cmds/snackbar';
+import {Button} from '@cmds/button';
+import {LineTickIcon, LoaderIcon, CloseCircleIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+import './SnackbarPreview.css';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
 const controls = [
     {
-        name: 'Appearance',
-        id: 'appearance',
+        name: 'Composition',
+        id: 'composition',
         type: 'union',
         values: [
             {
-                name: 'Info (default)',
-                id: 'info',
+                name: 'Component',
+                id: 'snackbar',
             },
             {
-                name: 'Error',
-                id: 'error',
-            },
-            {
-                name: 'Caution',
-                id: 'caution',
-            },
-            {
-                name: 'Success',
-                id: 'success',
+                name: 'Positioned (SnackbarWrapper)',
+                id: 'snackbar-wrapper',
             },
         ],
     },
@@ -40,12 +35,12 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Default',
-                id: 'default',
+                name: 'Interactive',
+                id: 'interactive',
             },
             {
-                name: 'Simple',
-                id: 'simple',
+                name: 'Fade after 2s delay',
+                id: 'fade',
             },
         ],
     },
@@ -55,12 +50,12 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Dismissible',
-                id: 'isDismissible',
+                name: 'Icon',
+                id: 'hasIcon',
             },
             {
-                name: 'Has Icon',
-                id: 'hasIcon',
+                name: 'Action',
+                id: 'hasAction',
             },
         ],
     },
@@ -68,10 +63,10 @@ const controls = [
 
 export const SnackbarExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'info',
-        type: 'default',
+        composition: 'snackbar',
+        hasAction: true,
         hasIcon: true,
-        isDismissible: false,
+        type: 'interactive',
     });
 
     useEffect(() => {
@@ -121,21 +116,126 @@ export const SnackbarExamples = () => {
     const panelLayoutStyle = {
         display: 'grid', 
         gridTemplateColumns: '1fr 250px'
-    } 
-
-    const resizeSettings = {
-        top: false,
-        right: true,
-        left: true,
-        bottom: false,
-    }
-
-    const resizeDefaultSize = {
-        width: '100%',
-        height: 'auto',
     }
 
     const mappedOptions = {}
+
+    const [isSnackbarActive, setSnackbarActive] = useState(true);
+    const [isSnackbarLoading, setSnackbarLoading] = useState(false);
+    const [isSnackbarSaved, setSnackbarSaved] = useState(false);
+    const [isFading, setFading] = useState(false);
+
+    const resetExample = () => {
+        setSnackbarActive(true);
+        setFading(false);
+        setSnackbarSaved(false);
+    }
+
+    useEffect(() => {
+        resetExample();
+        if (exampleState.type === 'fade') {
+            const fadeSnackbar = setTimeout(() => {
+                setFading(true);
+            }, 2000);
+            const removeSnackbar = setTimeout(() => {
+                setSnackbarActive(false);
+            }, 2500);
+            return () => {
+                clearTimeout(fadeSnackbar);
+                clearTimeout(removeSnackbar);
+            };
+        }
+    }, [exampleState]);
+
+    const shouldShowAction = exampleState.hasAction && !isSnackbarLoading && !isSnackbarSaved;
+
+    const showSnackbarIcon = () => {
+        if (isSnackbarLoading) {
+            return <LoaderIcon />;
+        } else if (isSnackbarSaved) {
+            return <LineTickIcon />;
+        } else {
+            return <CloseCircleIcon />;
+        }
+    }
+
+    const showSnackbarText = () => {
+        if (isSnackbarLoading) {
+            return 'Saving changes';
+        } else if (isSnackbarSaved) {
+            return 'Changes saved';
+        } else {
+            return 'An error occurred while saving changes';
+        }
+    }
+
+    const retrySnackbar = () => {
+        setSnackbarLoading(true);
+
+        const stopLoadingSnackbar = setTimeout(() => {
+            setSnackbarLoading(false);
+            setSnackbarSaved(true);
+        }, 2000);
+
+        const fadeSnackbar = setTimeout(() => {
+            setFading(true);
+        }, 3500);
+
+        const removeSnackbar = setTimeout(() => {
+            setSnackbarActive(false);
+        }, 4000);
+
+        return () => {
+            clearTimeout(stopLoadingSnackbar);
+            clearTimeout(fadeSnackbar);
+            clearTimeout(removeSnackbar);
+        };
+    }
+
+    const showSnackbar = (
+        <div
+            className={classNames({
+                'c-example-preview': true,
+                'c-example-preview--is-fading': isFading,
+            })}
+        >
+            <Snackbar
+                id="example"
+                iconSlot={exampleState.hasIcon && showSnackbarIcon()}
+                action={shouldShowAction && {
+                    onClick: () => retrySnackbar(),
+                    buttonText: 'Retry',
+                }}
+            >
+                {showSnackbarText()}
+            </Snackbar>
+        </div>
+    );
+
+    const snackbarCodeOutput = {
+        'snackbar': `<Snackbar
+            id="example-error"${exampleState.hasIcon ? `
+            iconSlot={<CloseCircleIcon />}` : ''} ${exampleState.hasAction ? `
+            action={{
+                onClick: () => {},
+                buttonText: 'Retry',
+            }}` : ''}
+        >
+            An error occurred while saving changes
+        </Snackbar>`,
+        'snackbar-wrapper': `<SnackbarWrapper>
+            <Snackbar
+                id="example-error"${exampleState.hasIcon ? `
+                iconSlot={<CloseCircleIcon />}` : ''} ${exampleState.hasAction ? `
+                action={{
+                    onClick: () => {},
+                    buttonText: 'Retry',
+                }}` : ''}
+            >
+                An error occurred while saving changes
+            </Snackbar>
+        </SnackbarWrapper>`,
+    }
 
     return (
         <div>
@@ -144,16 +244,33 @@ export const SnackbarExamples = () => {
                     <ExampleRender
                         isFullWidth={true}
                         componentSlot={
-                            <Resizable
-                                bounds="parent"
-                                maxWidth="100%"
-                                minWidth={400}
-                                enable={resizeSettings}
-                                defaultSize={resizeDefaultSize}>
-                                <div>
-                                    your component goes here
-                                </div>
-                            </Resizable>
+                            <React.Fragment>
+                                <p style={{marginBottom: '1rem'}}>
+                                    {exampleState.type === 'interactive'
+                                        ? 'Click “Retry” in the Snackbar to watch the interaction'
+                                        : 'The Snackbar will start to fade and disappear after 2 seconds; refresh to view again'
+                                    }
+                                </p>
+                                {!isSnackbarActive && exampleState.type === 'interactive' &&
+                                    <Button
+                                        appearance="secondary"
+                                        size="small"
+                                        onClick={() => {
+                                            setSnackbarActive(true);
+                                            setFading(false);
+                                            setSnackbarSaved(false);
+                                        }}
+                                    >
+                                        Show the Snackbar again
+                                    </Button>
+                                }
+                                {exampleState.composition === 'snackbar-wrapper' ?
+                                    <SnackbarWrapper>
+                                        {isSnackbarActive && showSnackbar}
+                                    </SnackbarWrapper>
+                                :
+                                isSnackbarActive && showSnackbar}
+                            </React.Fragment>
                         }
                     />
                     <ExampleControls
@@ -166,13 +283,21 @@ export const SnackbarExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['isDismissible']}
-                name="Banner"
+                name="Snackbar"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
-                overrideOutput={`your code output goes here`}
+                overrideOutput={`import React, {useState} from 'react';
+import {Snackbar${exampleState.composition === 'snackbar-wrapper' ? `, SnackbarWrapper` : ''}} from '@cmds/snackbar';
+
+const Example = () => {
+    return (
+        ${snackbarCodeOutput[exampleState.composition]}
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

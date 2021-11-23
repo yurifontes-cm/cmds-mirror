@@ -2,11 +2,37 @@ import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import './Snackbar.scss';
 
+export interface SnackbarAction {
+    /**
+     * A function that calls when the action button is clicked.
+     */
+    onClick: () => void;
+    /**
+     * Text for the button.
+     */
+    buttonText: string;
+}
+
 interface SnackbarProps {
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
-    action?: {onClick: () => void; buttonText: string};
+    /**
+     * Action button for the component.
+     */
+    action?: SnackbarAction;
+    /**
+     * Text content of the component.
+     */
     children: React.ReactNode;
+    /**
+     * Allows you to add an icon to the left of the text in the button.
+     */
     iconSlot?: React.ReactNode;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
 }
 

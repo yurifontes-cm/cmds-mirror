@@ -1,2 +1,1 @@
-
-export { Snackbar } from './SnackbarDocument';
+export {SnackbarDocument} from './SnackbarDocument';

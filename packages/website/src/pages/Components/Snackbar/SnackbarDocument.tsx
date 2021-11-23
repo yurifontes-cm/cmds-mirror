@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react';
 import {ComponentDoc} from '../ComponentDoc';
-import { SnackbarPreview} from './SnackbarPreview';
-import { SnackbarExamples} from './SnackbarExamples';
+import {SnackbarPreview} from './SnackbarPreview';
+import {SnackbarExamples} from './SnackbarExamples';
 import {Guideline} from '../../../components/Guideline';
 
 export const SnackbarDocument = ({routeProps}: any) => {
