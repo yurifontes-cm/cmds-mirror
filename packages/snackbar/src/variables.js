@@ -41,16 +41,28 @@ const variables = [
         displayProperty: 'padding',
     },
     {
+        id: '$cmds-snackbar-border-color',
+        'value': 'transparent',
+        category: categories.border,
+        displayProperty: 'background',
+    },
+    {
         id: '$cmds-snackbar-text-color',
         'value': '$cmds-g-color-white',
         category: categories.color,
         displayProperty: 'color',
     },
     {
+        id: '$cmds-snackbar-font-size',
+        'value': '$cmds-g-font-size--base',
+        category: categories.type,
+        displayProperty: 'font-size',
+    },
+    {
         id: '$cmds-snackbar-background-color',
         'value': '$cmds-g-color-almost-black',
         category: categories.color,
-        displayProperty: 'background-color',
+        displayProperty: 'background',
     },
     {
         id: '$cmds-snackbar-box-shadow-focus',
@@ -62,13 +74,19 @@ const variables = [
         id: '$cmds-snackbar-button-color',
         'value': '$cmds-g-color-teal',
         category: categories.color,
-        displayProperty: 'background-color',
+        displayProperty: 'background',
     },
     {
         id: '$cmds-snackbar-button-font-size',
         'value': '$cmds-g-font-size--small',
         category: categories.type,
         displayProperty: 'font-size',
+    },
+    {
+        id: '$cmds-snackbar-icon-dimensions',
+        'value': '16',
+        category: categories.size,
+        displayProperty: 'padding',
     },
 ];
 

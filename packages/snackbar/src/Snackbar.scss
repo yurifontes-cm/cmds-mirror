@@ -1,26 +1,48 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-snackbar-spacing-ends: rem($cmds-snackbar-padding-ends);
+    --cmds-interface-snackbar-spacing-sides: rem($cmds-snackbar-padding-sides);
+    --cmds-interface-snackbar-background-color: $cmds-snackbar-background-color;
+    --cmds-interface-snackbar-border-color: $cmds-snackbar-border-color;
+    --cmds-interface-snackbar-text-color: $cmds-snackbar-text-color;
+    --cmds-interface-snackbar-font-size: rem($cmds-snackbar-font-size);
+    --cmds-interface-snackbar-button-left-spacing: rem(12);
+    --cmds-interface-snackbar-button-text-color: $cmds-snackbar-button-color;
+    --cmds-interface-snackbar-button-font-size: rem($cmds-snackbar-button-font-size);
+    --cmds-interface-snackbar-icon-dimensions: rem($cmds-snackbar-icon-dimensions);
+    --cmds-interface-snackbar-icon-right-spacing: rem($cmds-g-space-small);
+}
+
 .cmds-snackbar {
+    align-items: center;
     backface-visibility: hidden;
-    background-color: $cmds-snackbar-background-color;
+    background-color: var(--cmds-interface-snackbar-background-color);
+    border: 1px solid var(--cmds-interface-snackbar-border-color);
     border-radius: rem($cmds-snackbar-border-radius);
-    color: $cmds-snackbar-text-color;
+    color: var(--cmds-interface-snackbar-text-color);
     display: flex;
+    font-size: var(--cmds-interface-snackbar-font-size);
     justify-content: center;
-    padding: rem($cmds-snackbar-padding-ends) rem($cmds-snackbar-padding-sides);
+    padding: var(--cmds-interface-snackbar-spacing-ends) var(--cmds-interface-snackbar-spacing-sides);
     pointer-events: all;
 }
 
 .cmds-snackbar__icon {
     align-self: center;
-    margin-right: rem($cmds-g-space-small);
+    margin-right: var(--cmds-interface-snackbar-icon-right-spacing);
+}
+
+.cmds-snackbar__icon svg {
+    height: var(--cmds-interface-snackbar-icon-dimensions);
+    width: var(--cmds-interface-snackbar-icon-dimensions);
 }
 
 .cmds-snackbar__button {
-    color: $cmds-snackbar-button-color;
-    font-size: rem($cmds-snackbar-button-font-size);
-    margin-left: rem(12);
+    color: var(--cmds-interface-snackbar-button-text-color);
+    font-size: var(--cmds-interface-snackbar-button-font-size);
+    margin-left: var(--cmds-interface-snackbar-button-left-spacing);
 }
 
 .cmds-snackbar__button:hover,

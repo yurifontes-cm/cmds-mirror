@@ -34,6 +34,10 @@ const controls = [
                 name: 'Action',
                 id: 'hasAction',
             },
+            {
+                name: 'Custom properties',
+                id: 'hasCustomProps',
+            },
         ],
     },
 ];
@@ -44,6 +48,7 @@ const controlSetup = {
         hasAction: true,
         hasIcon: true,
         type: 'fade',
+        hasCustomProps: false,
     },
 }
 
@@ -122,7 +127,12 @@ const InteractiveExample = ({controlState}) => {
     }
 
     return (
-        <div>
+        <div
+            className={classNames({
+                'c-preview': true,
+                'c-preview--has-custom-properties': controlState.hasCustomProps,
+            })}
+        >
             {controlState.type === 'interactive' ?
                 <div>
                     <p style={{marginBottom: '1rem'}}>Click “Retry” in the Snackbar to watch the interaction</p>
