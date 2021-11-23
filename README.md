@@ -154,11 +154,15 @@ yarn add @cmds/whateverpackage@latest
 We then either add or modify the examples file related to the component.
 
 #### What to do next:
-- Go to /packages/website/src/pages/Components and duplicate one of the other components
-- Making button as an example: Its guidelines are written in `ButtonDocument.tsx`
+- In `/packages/website/src/pages/Components` you should find some files already set up.
+- Using Button as an example: Its guidelines are written in `ButtonDocument.tsx`
 - The preview at the top of the page is in `ButtonPreview.tsx`
 - The examples are in `ButtonExamples.tsx`
 - Learn the main concepts of how the examples are put together within `ButtonExamples`.
+
+### Getting the component’s documentation page working
+- In `/packages/website/src/App.js`, import the CSS, i.e. `import '@cmds/button/dist/component.css'`
+- In `/packages/website/src/pages/Components/index.js`, import the appropriate document file and add it to the `componentDocumentRegister`
 
 ### Other useful information for display
 We try to keep meta data related to components local to the components, when it comes to displaying examples we leave this up to the website setup. Most of this data is found in the `package.json` in the components.
