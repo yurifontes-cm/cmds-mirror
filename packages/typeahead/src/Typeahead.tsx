@@ -18,6 +18,10 @@ type StyleObject = {
     [key: string]: any;
 }
 
+type OptionTypeBase = {
+   label: string;
+   value: string;
+}
 
 export interface TypeaheadProps extends Props {
     /**
@@ -65,7 +69,7 @@ export interface TypeaheadProps extends Props {
     /** Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook. */
     qaOverride?: string;
     /** An array of options supplied to the Typeahead. */
-    options?: OptionsType<any>;
+    options?: GroupedOptionsType<OptionTypeBase> | OptionsType<OptionTypeBase>;
     /** An array of custom styles supplied to the Typeahead. */
     styles?: StyleObject;
     /** Controlled way of setting what is selected in the Typeahead. */
