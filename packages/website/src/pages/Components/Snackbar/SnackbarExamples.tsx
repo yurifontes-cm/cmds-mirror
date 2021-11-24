@@ -245,31 +245,37 @@ export const SnackbarExamples = () => {
                         isFullWidth={true}
                         componentSlot={
                             <React.Fragment>
-                                <p style={{marginBottom: '1rem'}}>
+                                <p style={{marginBottom: '1rem', textAlign: 'center'}}>
                                     {exampleState.type === 'interactive'
                                         ? 'Click “Retry” in the Snackbar to watch the interaction'
                                         : 'The Snackbar will start to fade and disappear after 2 seconds; refresh to view again'
                                     }
                                 </p>
                                 {!isSnackbarActive && exampleState.type === 'interactive' &&
-                                    <Button
-                                        appearance="secondary"
-                                        size="small"
-                                        onClick={() => {
-                                            setSnackbarActive(true);
-                                            setFading(false);
-                                            setSnackbarSaved(false);
-                                        }}
-                                    >
-                                        Show the Snackbar again
-                                    </Button>
+                                    <div className="cmds-g-layout-horizontal-center">
+                                        <Button
+                                            appearance="secondary"
+                                            size="small"
+                                            onClick={() => {
+                                                setSnackbarActive(true);
+                                                setFading(false);
+                                                setSnackbarSaved(false);
+                                            }}
+                                        >
+                                            Show the Snackbar again
+                                        </Button>
+                                    </div>
                                 }
                                 {exampleState.composition === 'snackbar-wrapper' ?
                                     <SnackbarWrapper>
                                         {isSnackbarActive && showSnackbar}
                                     </SnackbarWrapper>
                                 :
-                                isSnackbarActive && showSnackbar}
+                                isSnackbarActive &&
+                                    <div className="cmds-g-layout-horizontal-center">
+                                        {showSnackbar}
+                                    </div>
+                                }
                             </React.Fragment>
                         }
                     />
