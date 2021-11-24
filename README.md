@@ -216,6 +216,7 @@ To get the page to load, you will need to add some imports:
 
 - In `/packages/website/src/App.js`, import the CSS, i.e. `import '@cmds/button/dist/component.css'`
 - In `/packages/website/src/pages/Components/index.js`, import the appropriate document file and add it to the `componentDocumentRegister`
+- In `/packages/website/src/DocumentVariables.scss`, import the DocumentedVariables for the component
 
 Some other pieces to consider:
 
