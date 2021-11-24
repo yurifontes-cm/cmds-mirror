@@ -3,9 +3,9 @@ import classNames from 'classnames';
 import Select, {
     InputActionMeta,
     Props,
-    GroupedOptionsType,
-    ValueType,
-    OptionsType,
+    SingleValue,
+    MultiValue,
+    Options,
 } from 'react-select';
 
 
@@ -69,13 +69,13 @@ export interface TypeaheadProps extends Props {
     /** Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook. */
     qaOverride?: string;
     /** An array of options supplied to the Typeahead. */
-    options?: GroupedOptionsType<OptionTypeBase> | OptionsType<OptionTypeBase>;
+    options?: Options<OptionTypeBase>;
     /** An array of custom styles supplied to the Typeahead. */
     styles?: StyleObject;
     /** Controlled way of setting what is selected in the Typeahead. */
-    value?: ValueType<OptionTypeBase | any, any>;
+    value?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
-    defaultValue?: ValueType<OptionTypeBase | any, any>;
+    defaultValue?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
     /**
      * Provides a way to manage visual breaking changes.
      */
