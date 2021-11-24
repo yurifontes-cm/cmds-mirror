@@ -221,7 +221,7 @@ To get the page to load, you will need to add some imports:
 Some other pieces to consider:
 
 - If you have added custom properties, create a `customProps.js` in the component’s `docs` folder in the website so that it can be documented.
-- Add a thumbnail for the component to the [thumbnail setups file](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/pages/Overview/Browse/thumbnailSetups.tsx) so that it appears in the [Browse components page](https://cmds.campmon.com/#/overview/browse).
+- Add a thumbnail for the component to the [thumbnail setups file](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/pages/Overview/Browse/thumbnailSetups.tsx) so that it appears in the [Browse components page](https://cmds.campmon.com/#/overview/browse). To avoid the website build breaking, update the `NUM_COMPONENTS` value in the website’s [spec.js file](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/website.spec.js#L31).
 
 ## Announce
 Announce the updated version in the #ui-cm channel. As a general rule to reduce noise, we only announce breaking and minor changes.
