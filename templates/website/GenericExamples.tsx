@@ -6,7 +6,7 @@ import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
-
+import {Resizable} from 're-resizable';
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
@@ -167,7 +167,7 @@ export const {{Name}}Examples = () => {
             </div>
             <ExampleCode
                 hiddenProps={['isDismissible']}
-                name="Banner"
+                name="{{Name}}"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={[]}
