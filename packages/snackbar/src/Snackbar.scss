@@ -1,0 +1,67 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+:root {
+    --cmds-interface-snackbar-padding-vertical: rem($cmds-snackbar-padding-vertical);
+    --cmds-interface-snackbar-padding-horizontal: rem($cmds-snackbar-padding-horizontal);
+    --cmds-interface-snackbar-background-color: $cmds-snackbar-background-color;
+    --cmds-interface-snackbar-border-color: $cmds-snackbar-border-color;
+    --cmds-interface-snackbar-border-radius: rem($cmds-snackbar-border-radius);
+    --cmds-interface-snackbar-text-color: $cmds-snackbar-text-color;
+    --cmds-interface-snackbar-font-size: rem($cmds-snackbar-font-size);
+    --cmds-interface-snackbar-button-left-spacing: rem(12);
+    --cmds-interface-snackbar-button-text-color: $cmds-snackbar-button-color;
+    --cmds-interface-snackbar-button-font-size: rem($cmds-snackbar-button-font-size);
+    --cmds-interface-snackbar-icon-dimensions: rem($cmds-snackbar-icon-dimensions);
+    --cmds-interface-snackbar-icon-right-spacing: rem($cmds-g-space-small);
+}
+
+/**
+ * 1. Stops the contents of the Snackbar from shrinking.
+ */
+
+.cmds-snackbar {
+    align-items: center;
+    backface-visibility: hidden;
+    background-color: var(--cmds-interface-snackbar-background-color);
+    border: 1px solid var(--cmds-interface-snackbar-border-color);
+    border-radius: var(--cmds-interface-snackbar-border-radius);
+    color: var(--cmds-interface-snackbar-text-color);
+    display: flex;
+    font-size: var(--cmds-interface-snackbar-font-size);
+    justify-content: center;
+    padding: var(--cmds-interface-snackbar-padding-vertical) var(--cmds-interface-snackbar-padding-horizontal);
+    pointer-events: all;
+}
+
+.cmds-snackbar__icon {
+    align-self: center;
+    flex-shrink: 0;
+    margin-right: var(--cmds-interface-snackbar-icon-right-spacing);
+}
+
+.cmds-snackbar__icon svg {
+    height: var(--cmds-interface-snackbar-icon-dimensions);
+    width: var(--cmds-interface-snackbar-icon-dimensions);
+}
+
+.cmds-snackbar__text {
+    min-width: 0; // [1]
+}
+
+.cmds-snackbar__button {
+    color: var(--cmds-interface-snackbar-button-text-color);
+    font-size: var(--cmds-interface-snackbar-button-font-size);
+    margin-left: var(--cmds-interface-snackbar-button-left-spacing);
+}
+
+.cmds-snackbar__button:hover,
+.cmds-snackbar__button:focus {
+    outline: 0;
+    text-decoration: underline;
+}
+
+.cmds-snackbar:focus-within {
+    box-shadow: $cmds-snackbar-box-shadow-focus;
+    outline: 0;
+}

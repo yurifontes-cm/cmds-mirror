@@ -1,0 +1,55 @@
+@import '@cmds/css-global/dist/cmds.css';
+@import '@cmds/icon/dist/component.css';
+@import '@cmds/button/dist/component.css';
+@import '@cmds/choice/dist/component.css';
+@import '@cmds/close-button/dist/component.css';
+@import '@cmds/dialog/dist/component.css';
+@import '@cmds/inline-dialog/dist/component.css';
+@import '@cmds/spacing/dist/component.css';
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 400;
+    src: url(../../../fonts/Graphik-Regular.otf) format('opentype');
+}
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 500;
+    src: url(../../../fonts/Graphik-Medium.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 600;
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview.c-preview--has-custom-properties {
+    --cmds-interface-snackbar-spacing-ends: 16px;
+    --cmds-interface-snackbar-spacing-sides: 24px;
+    --cmds-interface-snackbar-border-color: orange;
+    --cmds-interface-snackbar-background-color: lemonchiffon;
+    --cmds-interface-snackbar-text-color: hotpink;
+    --cmds-interface-snackbar-font-size: 18px;
+    --cmds-interface-snackbar-button-left-spacing: 88px;
+    --cmds-interface-snackbar-button-text-color: green;
+    --cmds-interface-snackbar-button-font-size: 18px;
+    --cmds-interface-snackbar-icon-dimensions: 36px;
+    --cmds-interface-snackbar-icon-right-spacing: 20px;
+}
+
+.c-snackbar-wrapper.c-snackbar-wrapper--is-fading {
+    animation: c-snackbar-fade-out 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes c-snackbar-fade-out {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}

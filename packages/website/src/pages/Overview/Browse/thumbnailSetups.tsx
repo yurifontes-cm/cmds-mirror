@@ -38,6 +38,7 @@ import {Progress} from '@cmds/progress';
 import {SkeletonLoader, SkeletonLoaderItem, SkeletonLoaderRow} from '@cmds/skeleton-loader';
 import {Spinner} from '@cmds/spinner';
 import {Toast} from '@cmds/toast';
+import {Snackbar} from '@cmds/snackbar';
 
 // overlays
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
@@ -411,6 +412,22 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     Successfully deleted ‘21 places to visit in 2021 (copy)’ and moved to <a href="#">Deleted</a>
                 </p>
             </Toast>
+        </ComponentThumbnail>
+    ),
+    Snackbar: (href) => (
+        <ComponentThumbnail href={href} scale="0.8">
+            <div className="cmds-g-layout-horizontal-center" style={{marginRight: '-2rem', marginLeft: '-2rem'}}>
+                <Snackbar
+                    id="thumbnail"
+                    iconSlot={<CloseCircleIcon />}
+                    action={{
+                        onClick: () => {},
+                        buttonText: 'Retry',
+                    }}
+                >
+                    An error occurred while saving
+                </Snackbar>
+            </div>
         </ComponentThumbnail>
     ),
     Modal: (href) => (

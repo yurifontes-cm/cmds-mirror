@@ -1,0 +1,14 @@
+.c-example-preview.c-example-preview--is-fading {
+    animation: c-example-preview-fade 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes c-example-preview-fade {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}

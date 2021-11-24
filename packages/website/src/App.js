@@ -15,93 +15,51 @@ import '@cmds/css-global/dist/cmds.css';
 import '@cmds/action-bar/dist/component.css';
 import '@cmds/button/dist/component.css';
 import '@cmds/icon/dist/component.css';
-
 import '@cmds/spinner/dist/component.css';
-
 import '@cmds/lozenge/dist/component.css';
-
 import '@cmds/spacing/dist/component.css';
-
 import '@cmds/input/dist/component.css';
 import '@cmds/input/dist/DocumentedVariables.scss';
 import '@cmds/choice/dist/component.css';
 // import '@cmds/choice/dist/DocumentedVariables.scss';
 import '@cmds/activity-gauge/dist/component.css';
-
 import '@cmds/banner/dist/component.css';
-
 import '@cmds/bar-chart/dist/component.css';
-
 import '@cmds/box/dist/component.css';
-
 import '@cmds/calendar/dist/component.css';
-
 import '@cmds/card/dist/component.css';
-
 import '@cmds/toggle/dist/component.css';
-
 import '@cmds/status-bar/dist/component.css';
-
-
 import '@cmds/textarea/dist/component.css';
-
-
 import '@cmds/chart-legend/dist/component.css';
-
 import '@cmds/cm-header/dist/component.css';
 import '@cmds/codeblock/dist/component.css';
-
 import '@cmds/colorpicker/dist/component.css';
-
 import '@cmds/datepicker/dist/component.css';
-
 import '@cmds/dialog/dist/component.css';
-
-
 import '@cmds/divider/dist/component.css';
-
-
 import '@cmds/edit-inline/dist/component.css';
-
-
 import '@cmds/form-label/dist/component.css';
 import '@cmds/close-button/dist/component.css';
 import '@cmds/inline-dialog/dist/component.css';
-
-
-
 import '@cmds/progress/dist/component.css';
-
 import '@cmds/select/dist/component.css';
-
-
 import '@cmds/skeleton-loader/dist/component.css';
-
 import '@cmds/tooltip/dist/component.css';
-
 import '@cmds/toast/dist/component.css';
-
-
 import '@cmds/table/dist/component.css';
-
-
 import '@cmds/tabs/dist/component.css';
-
 import '@cmds/status-badge/dist/component.css';
-
 import '@cmds/form-hint/dist/component.css';
 import '@cmds/statistic/dist/component.css';
-
 import '@cmds/steps/dist/component.css';
-
 import '@cmds/modal/dist/component.css';
 import '@cmds/typeahead/dist/component.css';
 import '@cmds/overflow-menu/dist/component.css';
-
 import '@cmds/tag/dist/component.css';
 import '@cmds/tag/dist/DocumentedVariables.scss';
 import '@cmds/drinks-menu/dist/component.css';
-
+import '@cmds/snackbar/dist/component.css';
 
 import './App.css';
 

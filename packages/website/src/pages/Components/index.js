@@ -42,6 +42,7 @@ import {FormLabelDocument} from './FormLabel';
 import {TagDocument} from './Tag';
 import {DrinksMenuDocument} from './DrinksMenu';
 import {BrowserSupportDocument} from './BrowserSupport';
+import {SnackbarDocument} from './Snackbar';
 
 export const componentDocumentRegister = {
     ActionBar: ActionBarDocument,
@@ -70,6 +71,7 @@ export const componentDocumentRegister = {
     Progress: ProgressDocument,
     Select: SelectDocument,
     SkeletonLoader: SkeletonLoaderDocument,
+    Snackbar: SnackbarDocument,
     Spacing: SpacingDocument,
     Spinner: SpinnerDocument,
     Statistic: StatisticDocument,

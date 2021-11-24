@@ -83,16 +83,18 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                 const categoryHeading = categoryHeadings[categoryName.toLowerCase()] || categoryHeadings.default;
 
                 return (
-                    <div>
+                    <div key={catIndex}>
                         <div className="c-props-table" style={{marginBottom: '2rem'}}>
                             <Table>
                                 <thead>
-                                    <Th scope="col" width="65%">
-                                        {categoryHeading.heading}
-                                    </Th>
-                                    <Th scope="col" width="35%">
-                                        {categoryHeading.value}
-                                    </Th>
+                                    <tr>
+                                        <Th scope="col" width="65%">
+                                            {categoryHeading.heading}
+                                        </Th>
+                                        <Th scope="col" width="35%">
+                                            {categoryHeading.value}
+                                        </Th>
+                                    </tr>
                                 </thead>
                                 <tbody>
                                     {variablesByCategory[categoryName].map((variableItem: any, vId: number) => {
@@ -109,7 +111,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                 </Th>
                                                 <Td verticalAlign="middle">
                                                     <React.Fragment>
-                                                        {displayProperty === 'background' && (
+                                                        {(displayProperty === 'background' || displayProperty === 'color') && (
                                                             <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
                                                                 <div>
                                                                     <div
@@ -178,6 +180,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                             </div>
                                                         )}
                                                         {displayProperty !== 'background' &&
+                                                            displayProperty !== 'color' &&
                                                             displayProperty !== 'box-shadow' &&
                                                             displayProperty !== 'font-size' && (
                                                                 <React.Fragment>
