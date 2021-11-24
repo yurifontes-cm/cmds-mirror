@@ -83,7 +83,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                 const categoryHeading = categoryHeadings[categoryName.toLowerCase()] || categoryHeadings.default;
 
                 return (
-                    <div>
+                    <div key={catIndex}>
                         <div className="c-props-table" style={{marginBottom: '2rem'}}>
                             <Table>
                                 <thead>
