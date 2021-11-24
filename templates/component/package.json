@@ -18,6 +18,9 @@
         "vars": "node -r esm ../../scripts/createvariables.js",
         "start": "npm run preview"
     },
+    "keywords": [
+        "{{KebabName}}"
+    ],
     "files": ["dist"],
     "cmds:status": "experimental", 
     "category": "structure",
