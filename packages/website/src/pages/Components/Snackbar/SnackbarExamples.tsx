@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import classNames from 'classNames';
+import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Snackbar, SnackbarWrapper} from '@cmds/snackbar';
 import {Button} from '@cmds/button';
