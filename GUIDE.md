@@ -92,23 +92,8 @@ Because we composed its children with it, Button no longer has to manage all of 
 Aim to test all inputs of each component, this way we can be sure that if a test breaks we know its likely a major version change that needs to occur in publishing.
 
 ## Publishing and documenting
-Once a component has been reviewed, we will merge that component. Using `np` we'll publish that component to Nexus, the next step is to add it to the Website documentation.
+Once a component has been reviewed, we will merge the PR for that component. Using `np` we’ll publish that component to Nexus. You can use `np --any-branch` to do a prepublished version with the `@next` flag and test it before your PR is merged. 
 
-Be sure to commit the version bump.
+If you are publishing a brand new component, it won’t exist in Nexus, so if you need to test it, please publish a `0.0.1` version.
 
-Each component by default has three entries in their `package.json`
-```js
-{
-    "cmds:status": "stable",
-    "cmds:component": "the directory name",
-    "cmds:menuname": "What appears in the sidebar",
-}
-```
-This will add it to the website when the `docgen` command is run in the website directory. When you visit you'll see there's nothing on the page. To add an example you'll need to do the following:
-
-1. Create an example component in the `website/src/components/Examples` directory, copying one of the other example files.  (we will provide a script to do this in the future)
-
-2. Open the `index.js` in the `/Examples` directory and add the component reference in the `exampleRegister` object.
-
-3. It should appear on the website now.
-
+Please view the [readme in the cmds root](https://git.campmon.com/CMDS/cmds#adding-a-component-to-the-website) for detailed instructions on adding component documentation.

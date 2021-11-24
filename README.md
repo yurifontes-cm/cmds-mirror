@@ -1,5 +1,5 @@
 # CMDS - Component library
-Last updated: 1 Sept 2021 💫
+Last updated: 24 Nov 2021 💫
 
 ## Prerequisite
  * Install [node/npm](https://nodejs.org/en/)
@@ -77,6 +77,16 @@ Includes:
 - package.json setup
 - preview app setup
 
+## Adding a new export to a component package
+
+Some examples of exports that are part of a component’s package include:
+- [IconButton](https://git.campmon.com/CMDS/cmds/blob/master/packages/button/src/IconButton.tsx) (in [@cmds/button](https://git.campmon.com/CMDS/cmds/tree/master/packages/button))
+- [Toaster](https://git.campmon.com/CMDS/cmds/blob/master/packages/toast/src/Toaster.tsx) (in [@cmds/toast](https://git.campmon.com/CMDS/cmds/tree/master/packages/toast))
+- [Tr](https://git.campmon.com/CMDS/cmds/blob/master/packages/table/src/Tr.tsx) (in [@cmds/toast](https://git.campmon.com/CMDS/cmds/tree/master/packages/table))
+- [SearchInput](https://git.campmon.com/CMDS/cmds/blob/master/packages/input/src/SearchInput.tsx) (in [@cmds/input](https://git.campmon.com/CMDS/cmds/tree/master/packages/input))
+
+To create a new export, follow the same structure for the `.tsx` and `.scss` files. You can create a separate test `.spec.js` file if you wish. Don’t forget to add the component to the `index.ts` file so it can be properly used.
+
 #### Adding dependencies to a component
 When a component must come with dependencies, we want to de-duplicate as much as possible for two reasons, one is for performance the otehr is with CSS - having 2 different versions of the same CSS file is non-optimal because you might get the version you don't want.
 
@@ -144,36 +154,73 @@ Once your module is published, the next step is to ensure that the website is up
 
 ![Website](https://git.campmon.com/CMDS/cmds/blob/master/documentation/website.png)
 
-In order to protect the website from unintended version breakages, we have designed it so that you must install the specific package you want in the website.
+In order to protect the website from unintended version breakages, we have designed it so that you must install the specific package you want in the [website root directory](https://git.campmon.com/CMDS/cmds/tree/master/packages/website).
 
 ```
 cd /packages/website
 yarn add @cmds/whateverpackage@latest
 ```
 
-We then either add or modify the examples file related to the component.
+### Configure component package
+We try to keep meta data related to components local to the components, when it comes to displaying examples we leave this up to the website setup. Most of this data is found in the `package.json` in the components. If you are missing any of these, you might not see certain pieces of information in the documentation page.
 
-#### What to do next:
-- In `/packages/website/src/pages/Components` you should find some files already set up.
-- Using Button as an example: Its guidelines are written in `ButtonDocument.tsx`
-- The preview at the top of the page is in `ButtonPreview.tsx`
-- The examples are in `ButtonExamples.tsx`
-- Learn the main concepts of how the examples are put together within `ButtonExamples`.
+```
+  "cmds:qahook": "qa-button-${id}",
+  "category": "forms",
+  "cmds:status": "stable",
+  "cmds:component": "button",
+  "cmds:menuname": "Button",
+  "cmds:shortdesc": "The main button that is used as Call to Actions (CTAs) or form submit buttons.",
+  "cmds:imports": "Button, IconButton, FilterButton",
+  "cmds:childcomponents": [
+    "icon-button",
+    "filter-button"
+  ],
+```
 
-### Getting the component’s documentation page working
+#### Note: Components with child components
+
+Some components have child components that also need to be documented. The [Table](https://git.campmon.com/CMDS/cmds/blob/master/packages/table/package.json#L33) component is an example. The child components should be included in both `cmds:imports` and `cmds:childcomponents` as an array:
+
+```
+"cmds:imports": "Table, Tr, Th, Td",
+"cmds:childcomponents": [
+    "tr",
+    "th",
+    "td"
+  ],
+```
+
+The `cmds:imports` is vital for the correct imports to be shown to the user in the website.
+
+For the website examples to appear properly and not cause an error, you will also need to update `docs/sources.js` to import the child components. The `id` should match what appears in `cmds:childcomponents` in the `package.json`.
+
+```
+module.exports = [
+    { name: 'Table', file: path.join(__dirname, '../src/Table.tsx') },
+    { name: 'Tr', file: path.join(__dirname, '../src/Tr.tsx'), child: true, id: 'tr' },
+    { name: 'Th', file: path.join(__dirname, '../src/Th.tsx'), child: true, id: 'th' },
+    { name: 'Td', file: path.join(__dirname, '../src/Td.tsx'), child: true, id: 'td' },
+];
+```
+
+### Update component documentation page
+
+In `/packages/website/src/pages/Components` you should find some files already set up. Using Button as an example:
+
+- `ButtonDocument.tsx`: guidelines
+- `ButtonPreview.tsx`: component preview that appears in the preview box at the top of each component page
+- `ButtonExamples.tsx`: component examples in the Examples tab on the website
+
+To get the page to load, you will need to add some imports:
+
 - In `/packages/website/src/App.js`, import the CSS, i.e. `import '@cmds/button/dist/component.css'`
 - In `/packages/website/src/pages/Components/index.js`, import the appropriate document file and add it to the `componentDocumentRegister`
 
-### Other useful information for display
-We try to keep meta data related to components local to the components, when it comes to displaying examples we leave this up to the website setup. Most of this data is found in the `package.json` in the components.
+Some other pieces to consider:
 
-These are fields found in the `Button` package.json
-- "cmds:qahook": "qa-button-${id}",
-- "category": "forms",
--  "cmds:status": "stable",
-- "cmds:component": "button",
-- "cmds:menuname": "Button",
-- "cmds:shortdesc": "The main button that is used as Call to Actions (CTAs) or form submit buttons.",
+- If you have added custom properties, create a `customProps.js` in the component’s `docs` folder in the website so that it can be documented.
+- Add a thumbnail for the component to the [thumbnail setups file](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/pages/Overview/Browse/thumbnailSetups.tsx) so that it appears in the [Browse components page](https://cmds.campmon.com/#/overview/browse).
 
 ## Announce
 Announce the updated version in the #ui-cm channel. As a general rule to reduce noise, we only announce breaking and minor changes.
