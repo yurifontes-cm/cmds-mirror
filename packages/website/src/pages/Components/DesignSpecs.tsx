@@ -87,12 +87,14 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                         <div className="c-props-table" style={{marginBottom: '2rem'}}>
                             <Table>
                                 <thead>
-                                    <Th scope="col" width="65%">
-                                        {categoryHeading.heading}
-                                    </Th>
-                                    <Th scope="col" width="35%">
-                                        {categoryHeading.value}
-                                    </Th>
+                                    <tr>
+                                        <Th scope="col" width="65%">
+                                            {categoryHeading.heading}
+                                        </Th>
+                                        <Th scope="col" width="35%">
+                                            {categoryHeading.value}
+                                        </Th>
+                                    </tr>
                                 </thead>
                                 <tbody>
                                     {variablesByCategory[categoryName].map((variableItem: any, vId: number) => {
