@@ -55,7 +55,7 @@ const controls = [
         viewCategories: ['component-tooltip'],
         name: 'Tooltip position',
         id: 'position',
-        type: 'union',
+        type: 'select',
         values: [
             {
                 name: 'Bottom center (default)',
@@ -95,7 +95,7 @@ const controls = [
         viewCategories: ['component-popover', 'component-tooltip'],
         name: 'Arrow position',
         id: 'arrowPosition',
-        type: 'union',
+        type: 'select',
         values: [
             {
                 name: 'Top center (default)',
@@ -134,7 +134,7 @@ const controls = [
     {
         name: 'Tooltip width',
         id: 'width',
-        type: 'union',
+        type: 'select',
         viewCategories: ['component-popover', 'component-tooltip'],
         values: [
             {
@@ -164,30 +164,10 @@ const controls = [
         ],
     },
     {
-        name: 'Text align',
-        id: 'textAlign',
-        type: 'union',
-        viewCategories: ['component-popover', 'component-tooltip'],
-        values: [
-            {
-                name: 'Undefined (default)',
-                id: 'undefined',
-            },
-            {
-                name: 'Center',
-                id: 'center',
-            },
-            {
-                name: 'Left',
-                id: 'left',
-            },
-        ],
-    },
-    {
         viewCategories: ['component-tooltip'],
         name: 'Tooltip trigger',
         id: 'trigger',
-        type: 'union',
+        type: 'select',
         values: [
             {
                 name: 'Inline text',
@@ -207,6 +187,27 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Text align',
+        id: 'textAlign',
+        type: 'union',
+        viewCategories: ['component-popover', 'component-tooltip'],
+        values: [
+            {
+                name: 'Undefined (default)',
+                id: 'undefined',
+            },
+            {
+                name: 'Center',
+                id: 'center',
+            },
+            {
+                name: 'Left',
+                id: 'left',
+            },
+        ],
+    },
+    
     {
         viewCategories: ['component-tooltip'],
         name: 'Attributes',
