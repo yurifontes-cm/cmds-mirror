@@ -31,7 +31,8 @@
     display: flex;
     font-size: var(--cmds-interface-snackbar-font-size);
     justify-content: center;
-    padding: var(--cmds-interface-snackbar-padding-vertical) var(--cmds-interface-snackbar-padding-right) var(--cmds-interface-snackbar-padding-vertical) var(--cmds-interface-snackbar-padding-left);
+    padding: var(--cmds-interface-snackbar-padding-vertical) var(--cmds-interface-snackbar-padding-right)
+        var(--cmds-interface-snackbar-padding-vertical) var(--cmds-interface-snackbar-padding-left);
     pointer-events: all;
 }
 

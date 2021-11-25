@@ -1,4 +1,4 @@
-#### 0.1.1 (25 Nov 2021)
+#### 0.1.2 (25 Nov 2021)
 * Fix: Update default icon sizing to be `24`.
 * Fix: Update left and right spacing.
 
