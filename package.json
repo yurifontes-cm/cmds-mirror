@@ -104,7 +104,7 @@
     "@cmds/textarea": "^12.1.2",
     "@cmds/toast": "^9.3.2",
     "@cmds/toggle": "^6.7.3",
-    "@cmds/typeahead": "^13.2.0",
+    "@cmds/typeahead": "^14.1.1",
     "@testing-library/dom": "^8.5.0",
     "@testing-library/jest-dom": "^5.11.10",
     "@testing-library/react": "^12.1.0",

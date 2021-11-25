@@ -80,7 +80,7 @@
     "@cmds/toast": "^9.3.2",
     "@cmds/toggle": "^6.7.3",
     "@cmds/tooltip": "^6.4.2",
-    "@cmds/typeahead": "^13.2.0",
+    "@cmds/typeahead": "^14.1.1",
     "clipboard": "^2.0.4",
     "copy-webpack-plugin": "^9.0.1",
     "core-js": "^3.6.5",
