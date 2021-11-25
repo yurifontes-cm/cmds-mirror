@@ -1,12 +1,12 @@
 import React, {useEffect, useState} from 'react';
 import {Snackbar} from '@cmds/snackbar';
-import {CloseCircleIcon} from '@cmds/icon';
+import {WarningIcon} from '@cmds/icon';
 
 export const SnackbarPreview = () => (
     <div className="cmds-g-layout-horizontal-center">
         <Snackbar
             id="example"
-            iconSlot={<CloseCircleIcon />}
+            iconSlot={<WarningIcon />}
             action={{
                 onClick: () => {},
                 buttonText: 'Retry',

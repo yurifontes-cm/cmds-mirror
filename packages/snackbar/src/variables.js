@@ -35,7 +35,13 @@ const variables = [
         displayProperty: 'padding',
     },
     {
-        id: '$cmds-snackbar-padding-horizontal',
+        id: '$cmds-snackbar-padding-left',
+        'value': '$cmds-g-space-small',
+        category: categories.spacing,
+        displayProperty: 'padding',
+    },
+    {
+        id: '$cmds-snackbar-padding-right',
         'value': '$cmds-g-space-base',
         category: categories.spacing,
         displayProperty: 'padding',
@@ -84,7 +90,7 @@ const variables = [
     },
     {
         id: '$cmds-snackbar-icon-dimensions',
-        'value': '16',
+        'value': '24',
         category: categories.size,
         displayProperty: 'padding',
     },

@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Snackbar, SnackbarWrapper} from '@cmds/snackbar';
 import {Button} from '@cmds/button';
-import {LineTickIcon, LoaderIcon, CloseCircleIcon} from '@cmds/icon';
+import {LineTickIcon, LoaderIcon, WarningIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -155,7 +155,7 @@ export const SnackbarExamples = () => {
         } else if (isSnackbarSaved) {
             return <LineTickIcon />;
         } else {
-            return <CloseCircleIcon />;
+            return <WarningIcon size="base" />;
         }
     }
 
@@ -215,7 +215,7 @@ export const SnackbarExamples = () => {
     const snackbarCodeOutput = {
         'snackbar': `<Snackbar
             id="example-error"${exampleState.hasIcon ? `
-            iconSlot={<CloseCircleIcon />}` : ''} ${exampleState.hasAction ? `
+            iconSlot={<WarningIcon />}` : ''} ${exampleState.hasAction ? `
             action={{
                 onClick: () => {},
                 buttonText: 'Retry',
@@ -226,7 +226,7 @@ export const SnackbarExamples = () => {
         'snackbar-wrapper': `<SnackbarWrapper>
             <Snackbar
                 id="example-error"${exampleState.hasIcon ? `
-                iconSlot={<CloseCircleIcon />}` : ''} ${exampleState.hasAction ? `
+                iconSlot={<WarningIcon />}` : ''} ${exampleState.hasAction ? `
                 action={{
                     onClick: () => {},
                     buttonText: 'Retry',

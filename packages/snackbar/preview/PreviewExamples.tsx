@@ -1,7 +1,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import classNames from 'classnames';
 import {Snackbar, SnackbarWrapper} from '../src/index';
-import {LineTickIcon, LoaderIcon, CloseCircleIcon} from '@cmds/icon';
+import {LineTickIcon, LoaderIcon, WarningIcon} from '@cmds/icon';
 import {Button} from '@cmds/button';
 import './Preview.css';
 
@@ -91,7 +91,7 @@ const InteractiveExample = ({controlState}) => {
         } else if (isSnackbarSaved) {
             return <LineTickIcon />;
         } else {
-            return <CloseCircleIcon />;
+            return <WarningIcon />;
         }
     }
 

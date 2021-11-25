@@ -3,7 +3,8 @@
 
 :root {
     --cmds-interface-snackbar-padding-vertical: rem($cmds-snackbar-padding-vertical);
-    --cmds-interface-snackbar-padding-horizontal: rem($cmds-snackbar-padding-horizontal);
+    --cmds-interface-snackbar-padding-left: rem($cmds-snackbar-padding-left);
+    --cmds-interface-snackbar-padding-right: rem($cmds-snackbar-padding-right);
     --cmds-interface-snackbar-background-color: $cmds-snackbar-background-color;
     --cmds-interface-snackbar-border-color: $cmds-snackbar-border-color;
     --cmds-interface-snackbar-border-radius: rem($cmds-snackbar-border-radius);
@@ -30,7 +31,7 @@
     display: flex;
     font-size: var(--cmds-interface-snackbar-font-size);
     justify-content: center;
-    padding: var(--cmds-interface-snackbar-padding-vertical) var(--cmds-interface-snackbar-padding-horizontal);
+    padding: var(--cmds-interface-snackbar-padding-vertical) var(--cmds-interface-snackbar-padding-right) var(--cmds-interface-snackbar-padding-vertical) var(--cmds-interface-snackbar-padding-left);
     pointer-events: all;
 }
 
