@@ -17,7 +17,7 @@ const controls = [
     {
         name: 'Variant',
         id: 'variant',
-        type: 'union',
+        type: 'select',
         values: [
             {
                 name: 'Default',

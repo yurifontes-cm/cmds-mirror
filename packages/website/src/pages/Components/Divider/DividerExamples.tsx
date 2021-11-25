@@ -29,7 +29,7 @@ const controls = [
     {
         name: 'Spacing',
         id: 'spacing',
-        type: 'union',
+        type: 'select',
         viewCategories: ['component'],
         values: [
             {

@@ -34,7 +34,7 @@ const controls = [
     {
         name: 'Spacing',
         id: 'spacing',
-        type: 'union',
+        type: 'select',
         values: [
             {
                 name: 'None',

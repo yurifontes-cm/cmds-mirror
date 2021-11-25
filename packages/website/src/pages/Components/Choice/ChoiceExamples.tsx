@@ -65,7 +65,7 @@ const controls = [
         name: 'Appearance',
         viewCategories: ['choice'],
         id: 'appearance',
-        type: 'union',
+        type: 'select',
         values: [
             {
                 name: 'None',

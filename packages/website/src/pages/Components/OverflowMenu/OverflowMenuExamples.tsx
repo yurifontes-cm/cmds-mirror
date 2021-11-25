@@ -18,7 +18,7 @@ const controls = [
     {
         name: 'Menu position',
         id: 'position',
-        type: 'union',
+        type: 'select',
         values: [
             {
                 name: 'Bottom center',
@@ -53,7 +53,7 @@ const controls = [
     {
         name: 'Menu minimum width',
         id: 'minWidth',
-        type: 'union',
+        type: 'select',
         values: [
             {
                 name: 'Default (255px)',
