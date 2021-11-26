@@ -35,6 +35,7 @@
     display: block;
     font-size: rem($cmds-tabs-tab-label-font-size);
     padding: rem($cmds-tabs-tab-label-spacing-vertical) rem($cmds-tabs-tab-label-spacing-horizontal);
+    pointer-events: none;
 }
 
 .cmds-tabs__input:focus + .cmds-tabs__label {

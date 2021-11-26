@@ -1,3 +1,6 @@
+### 5.3.2 (26 Nov 2021)
+* Fix: Introduce `pointer-events: none` to prevent the label capturing the event.
+
 ### 5.3.1 (19 Aug 2021)
 * Add: Add `qa-hook` to the tabs tab element.
 
