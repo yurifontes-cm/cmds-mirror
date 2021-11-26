@@ -108,7 +108,6 @@ class Tabs extends PureComponent<Props, State> {
                                     'is-active': isCurrentTab,
                                     [`qa-tab-${tabId}`]: true,
                                 })}
-                                onClick={this.onTabSelect(index, tabId)}
                                 role="tab">
                                <input
                                    className="cmds-tabs__input cmds-g-visuallyhidden"
@@ -116,6 +115,7 @@ class Tabs extends PureComponent<Props, State> {
                                    name={label}
                                    tabIndex={tabindex}
                                    type="radio"
+                                   onClick={this.onTabSelect(index, tabId)}
                                 />
                                 <label className="cmds-tabs__label" htmlFor={`input-${tabId}`}>
                                     <div id={`tab-name-${tabId}`} className={`cmds-tabs__title`} title={title}>
