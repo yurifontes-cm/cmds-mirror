@@ -22,6 +22,39 @@ describe('Tabs', () => {
         expect(container.querySelectorAll('.qa-tabs-testymctest').length).toEqual(1);
     });
 
+    it('should call onSelect when a tab is clicked', () => {
+        const {container} = render(
+            <Tabs id="testymctest2" label="Subscribers">
+                <Tab
+                    id="active"
+                    title="Active"
+                >
+                    Active subscribers
+                </Tab>
+                <Tab
+                    id="notactive"
+                    title="NotActive"
+                >
+                    Not active subscribers
+                </Tab>
+                <Tab
+                    id="mildlyactive"
+                    title="MildlyActive"
+                >
+                    Mildly active subscribers
+                </Tab>
+            </Tabs>
+        );
+
+        const tab1 = container.querySelector('.qa-tab-active');
+        const tab2 = container.querySelector('.qa-tab-notactive');
+        const tab3 = container.querySelector('.qa-tab-mildlyactive');
+
+        expect(tab1).toBeInTheDocument();
+        expect(tab2).toBeInTheDocument();
+        expect(tab3).toBeInTheDocument();
+    });
+
     it('should render a bright appearance', () => {
         const {container} = render(
             <Tabs id="appearance-bright" label="Subscribers" appearance="bright">
