@@ -106,7 +106,6 @@ class Tabs extends PureComponent<Props, State> {
                                 className={classNames({
                                     'cmds-tabs__tab': true,
                                     'is-active': isCurrentTab,
-                                    [`qa-tab-${tabId}`]: true,
                                 })}
                                 role="tab">
                                <input
@@ -118,7 +117,11 @@ class Tabs extends PureComponent<Props, State> {
                                    onClick={this.onTabSelect(index, tabId)}
                                 />
                                 <label className="cmds-tabs__label" htmlFor={`input-${tabId}`}>
-                                    <div id={`tab-name-${tabId}`} className={`cmds-tabs__title`} title={title}>
+                                    <div
+                                        id={`tab-name-${tabId}`} className={classNames({
+                                            'cmds-tabs__title': true,
+                                            [`qa-tab-${tabId}`]: true,
+                                    })} title={title}>
                                         {title}
                                     </div>
                                     {supplementaryText && (
