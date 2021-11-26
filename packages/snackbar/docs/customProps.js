@@ -4,8 +4,12 @@ const customProps = [
         description: 'Vertical spacing of Snackbar.'
     },
     {
-        name: '--cmds-interface-snackbar-padding-horizontal',
-        description: 'Horizontal spacing of Snackbar.'
+        name: '--cmds-interface-snackbar-padding-left',
+        description: 'Left spacing of Snackbar.'
+    },
+    {
+        name: '--cmds-interface-snackbar-padding-right',
+        description: 'Right spacing of Snackbar.'
     },
     {
         name: '--cmds-interface-snackbar-background-color',
