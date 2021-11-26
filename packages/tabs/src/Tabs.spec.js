@@ -1,5 +1,6 @@
 import {render, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
+import userEvent from '@testing-library/user-event';
 import React from 'react';
 import {Tabs} from './Tabs';
 import {Tab} from './Tab';
@@ -23,8 +24,11 @@ describe('Tabs', () => {
     });
 
     it('should call onSelect when a tab is clicked', () => {
+
+        const onSelectMock = jest.fn();
+
         const {container} = render(
-            <Tabs id="testymctest2" label="Subscribers">
+            <Tabs id="testymctest2" label="Subscribers" onSelect={onSelectMock}>
                 <Tab
                     id="active"
                     title="Active"
@@ -53,6 +57,11 @@ describe('Tabs', () => {
         expect(tab1).toBeInTheDocument();
         expect(tab2).toBeInTheDocument();
         expect(tab3).toBeInTheDocument();
+
+        userEvent.click(tab2);
+
+        expect(onSelectMock).toHaveBeenCalled();
+        expect(onSelectMock).toHaveBeenCalledTimes(1);
     });
 
     it('should render a bright appearance', () => {

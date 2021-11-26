@@ -96,15 +96,18 @@ class Tabs extends PureComponent<Props, State> {
                         const {id: tabId, supplementaryText, title} = props;
                         const isCurrentTab = index === currentTab || tabId === currentTab;
                         const ariaSelected = isCurrentTab ? 'true' : 'false';
-                        const tabStyles = isCurrentTab ? 'cmds-tabs__tab is-active' : 'cmds-tabs__tab';
                         const tabindex = isCurrentTab ? undefined : -1;
 
                         return (
                             <li
                                 aria-controls={`tab-${tabId}`}
                                 aria-selected={ariaSelected}
-                                className={tabStyles}
                                 key={`item-${tabId}`}
+                                className={classNames({
+                                    'cmds-tabs__tab': true,
+                                    'is-active': isCurrentTab,
+                                    [`qa-tab-${tabId}`]: true,
+                                })}
                                 onClick={this.onTabSelect(index, tabId)}
                                 role="tab">
                                <input
@@ -115,7 +118,7 @@ class Tabs extends PureComponent<Props, State> {
                                    type="radio"
                                 />
                                 <label className="cmds-tabs__label" htmlFor={`input-${tabId}`}>
-                                    <div id={`tab-name-${tabId}`} className={`cmds-tabs__title qa-tab-${tabId}`} title={title}>
+                                    <div id={`tab-name-${tabId}`} className={`cmds-tabs__title`} title={title}>
                                         {title}
                                     </div>
                                     {supplementaryText && (
