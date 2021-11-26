@@ -209,22 +209,24 @@ const BoxExamples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
-                        isFullWidth={true}
+                        isResizable={true}
                         componentSlot={
-                            <Box
-                                {...{
-                                    appearance: exampleState.appearance,
-                                    spacing: exampleState.spacing,
-                                    topSpacing: exampleState.topSpacing,
-                                    rightSpacing: exampleState.rightSpacing,
-                                    bottomSpacing: exampleState.bottomSpacing,
-                                    leftSpacing: exampleState.leftSpacing,
-                                }}
-                                onClose={exampleState.isDismissible ? () => {} : undefined}>
-                                <Spacing between="base">
-                                    {exampleState.appearance === 'light' ? <LightContent /> : <DarkContent />}
-                                </Spacing>
-                            </Box>
+                            <div style={{width: '100%'}}>
+                                <Box
+                                    {...{
+                                        appearance: exampleState.appearance,
+                                        spacing: exampleState.spacing,
+                                        topSpacing: exampleState.topSpacing,
+                                        rightSpacing: exampleState.rightSpacing,
+                                        bottomSpacing: exampleState.bottomSpacing,
+                                        leftSpacing: exampleState.leftSpacing,
+                                    }}
+                                    onClose={exampleState.isDismissible ? () => {} : undefined}>
+                                    <Spacing between="base">
+                                        {exampleState.appearance === 'light' ? <LightContent /> : <DarkContent />}
+                                    </Spacing>
+                                </Box>
+                            </div>
                         }
                     />
                     <ExampleControls

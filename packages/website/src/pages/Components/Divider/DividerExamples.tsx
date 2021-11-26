@@ -122,6 +122,7 @@ const DividerExamples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
+                        isResizable={true}
                         componentSlot={
                             exampleState.viewCategory === 'component' ? (
                                 <div>

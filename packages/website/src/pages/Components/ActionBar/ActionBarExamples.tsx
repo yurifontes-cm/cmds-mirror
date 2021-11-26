@@ -290,6 +290,8 @@ const ActionBarExamples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
+                        isResizable={true}
+                        minWidth={550}
                         componentSlot={
                             <div style={{width: '100%'}}>
                                 <ActionBar

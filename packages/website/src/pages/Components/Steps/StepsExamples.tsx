@@ -156,6 +156,7 @@ const StepsExamples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
+                        isResizable={true}
                         componentSlot={
                             <div style={{width: '100%'}}>
                                 <Steps spacing={exampleState.spacing} step={1} status={statusSetup.step1} title="Your domain">

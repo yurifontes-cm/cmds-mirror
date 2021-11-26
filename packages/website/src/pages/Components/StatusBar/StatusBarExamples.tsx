@@ -85,7 +85,10 @@ const StatusBarExamples = () => {
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
-                    <ExampleRender componentSlot={<StatusBar {...{level: exampleState.level}} />} />
+                    <ExampleRender
+                        isResizable={true}
+                        componentSlot={<StatusBar {...{level: exampleState.level}} />}
+                    />
                     <ExampleControls
                         exampleState={exampleState}
                         controls={controls}

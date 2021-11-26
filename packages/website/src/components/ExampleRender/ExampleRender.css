@@ -1,4 +1,21 @@
 .cmds-docs-example-render {
+    align-items: center;
+    display: flex;
     font-family: 'Helvetica Neue', Arial, sans-serif;
+    height: 100%;
     line-height: 1.5;
+    padding: 40px;
+    position: relative;
+}
+
+.cmds-docs-example-render.cmds-docs-example-render--is-resizable {
+    margin-right: 23px;
+}
+
+.cmds-docs-example-render__inner {
+    align-items: center;
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
 }

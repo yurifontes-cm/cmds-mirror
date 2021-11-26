@@ -242,9 +242,10 @@ export const SnackbarExamples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={panelLayoutStyle}>
                     <ExampleRender
+                        isResizable={true}
                         isFullWidth={true}
                         componentSlot={
-                            <React.Fragment>
+                            <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%'}}>
                                 <p style={{marginBottom: '1rem', textAlign: 'center'}}>
                                     {exampleState.type === 'interactive'
                                         ? 'Click “Retry” in the Snackbar to watch the interaction'
@@ -276,7 +277,7 @@ export const SnackbarExamples = () => {
                                         {showSnackbar}
                                     </div>
                                 }
-                            </React.Fragment>
+                            </div>
                         }
                     />
                     <ExampleControls

@@ -183,6 +183,8 @@ const SpacingExamples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
+                        isResizable={true}
+                        isFullWidth={true}
                         componentSlot={
                             <div style={{display: 'flex', flexDirection: 'column'}}>
                                 <div className={!exampleState.hasGuides ? 'cmds-docs-spacing-bg-none' : ''}>

@@ -158,33 +158,22 @@ const BannerExamples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
-                        isFullWidth={true}
+                        isResizable={true}
                         componentSlot={
-                            <Resizable
-                                bounds="parent"
-                                maxWidth="100%"
-                                minWidth={400}
-                                enable={{
-                                    top: false,
-                                    right: true,
-                                    left: true,
-                                    bottom: false,
-                                }}
-                                defaultSize={{
-                                    width: '100%',
-                                    height: 'auto',
-                                }}>
-                                <Banner
-                                    {...{
-                                        appearance: exampleState.appearance,
-                                        type: exampleState.type,
-                                        ...bannerContent,
-                                        ...exampleState,
-                                    }}
-                                    id="wat"
-                                    onClose={exampleState.isDismissible ? () => {} : undefined}
-                                />
-                            </Resizable>
+                            <div style={{display: 'flex', alignItems: 'center', width: '100%'}}>
+                                <div style={{flexGrow: 1}}>
+                                    <Banner
+                                        {...{
+                                            appearance: exampleState.appearance,
+                                            type: exampleState.type,
+                                            ...bannerContent,
+                                            ...exampleState,
+                                        }}
+                                        id="wat"
+                                        onClose={exampleState.isDismissible ? () => {} : undefined}
+                                    />
+                                </div>
+                            </div>
                         }
                     />
                     <ExampleControls
