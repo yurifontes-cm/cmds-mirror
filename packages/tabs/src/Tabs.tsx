@@ -91,32 +91,37 @@ class Tabs extends PureComponent<Props, State> {
                     'cmds-tabs'
                 )}>
                 <ul aria-label={label} className="cmds-tabs__tab-list" role="tablist">
-                    {React.Children.toArray(children).map((tab: any, index: number) => {
-                        const {id: tabId, supplementaryText, title} = tab.props;
-
+                    {React.Children.toArray(children).map((tab, index: number) => {
+                        const {props} = tab as React.ReactElement;
+                        const {id: tabId, supplementaryText, title} = props;
                         const isCurrentTab = index === currentTab || tabId === currentTab;
-
                         const ariaSelected = isCurrentTab ? 'true' : 'false';
-                        const tabStyles = isCurrentTab ? 'cmds-tabs__tab is-active' : 'cmds-tabs__tab';
                         const tabindex = isCurrentTab ? undefined : -1;
 
                         return (
                             <li
                                 aria-controls={`tab-${tabId}`}
                                 aria-selected={ariaSelected}
-                                className={tabStyles}
                                 key={`item-${tabId}`}
-                                onClick={this.onTabSelect(index, tabId)}
+                                className={classNames({
+                                    'cmds-tabs__tab': true,
+                                    'is-active': isCurrentTab,
+                                })}
                                 role="tab">
-                                <input
-                                    className="cmds-tabs__input cmds-g-visuallyhidden"
-                                    id={`input-${tabId}`}
-                                    name={label}
-                                    tabIndex={tabindex}
-                                    type="radio"
+                               <input
+                                   className="cmds-tabs__input cmds-g-visuallyhidden"
+                                   id={`input-${tabId}`}
+                                   name={label}
+                                   tabIndex={tabindex}
+                                   type="radio"
+                                   onClick={this.onTabSelect(index, tabId)}
                                 />
                                 <label className="cmds-tabs__label" htmlFor={`input-${tabId}`}>
-                                    <div id={`tab-name-${tabId}`} className={`cmds-tabs__title qa-tab-${tabId}`} title={title}>
+                                    <div
+                                        id={`tab-name-${tabId}`} className={classNames({
+                                            'cmds-tabs__title': true,
+                                            [`qa-tab-${tabId}`]: true,
+                                    })} title={title}>
                                         {title}
                                     </div>
                                     {supplementaryText && (
