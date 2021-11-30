@@ -96,7 +96,7 @@
     "@cmds/spacing": "^3.2.2",
     "@cmds/statistic": "^6.0.2",
     "@cmds/status-badge": "^5.0.2",
-    "@cmds/status-bar": "^1.1.2",
+    "@cmds/status-bar": "^2.0.0",
     "@cmds/steps": "^1.9.2",
     "@cmds/table": "^13.2.2",
     "@cmds/tabs": "^5.3.3",
