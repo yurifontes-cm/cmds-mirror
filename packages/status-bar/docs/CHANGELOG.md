@@ -1,3 +1,6 @@
+#### 2.0.0 (30 Nov 2021)
+* Change: type definition for status bar now is more appropriately a union of the available numbers, instead of `number`
+
 #### 1.1.0 (8 Jul 2020)
 * Add: Css Custom properties.
 

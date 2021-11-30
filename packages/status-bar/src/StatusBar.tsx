@@ -4,7 +4,7 @@ import './StatusBar.scss';
 
 interface StatusBarProps {
     /** The level of the Status bar. Should be either `1`, `2`, or `3`. */
-    level: number;
+    level: 1 | 2 | 3;
 }
 
 const StatusBar = ({level}: StatusBarProps) => {
