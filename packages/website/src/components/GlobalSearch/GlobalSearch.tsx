@@ -32,6 +32,8 @@ import {
     globalTokens,
 } from '@cmds/css-internal';
 
+const specialKeywords = ['technical', 'design', 'examples'];
+
 const GlobalSearch = () => {
 
     const inputRef = useRef(null);
@@ -194,7 +196,16 @@ const GlobalSearch = () => {
 
         const normalizedSearchString = normalizeString(searchString);
 
-        const searchTermArray = normalizedSearchString.split(' ');
+        // TODO: exact match on dialog doesn't happen anymore because of this, investigate
+        const searchTermArray = normalizedSearchString.split(' ').filter((term) => {
+
+            const isSpecialKeyword = specialKeywords.find((specialKeyword) => {
+                return specialKeyword.includes(term);
+            });
+
+            return !isSpecialKeyword;
+
+        });
 
         const multiSearchMatch = searchTermArray.map((singleWord) => {
             return lookUpTerm(singleWord);
@@ -217,8 +228,6 @@ const GlobalSearch = () => {
                     });
 
             });
-
-        console.log(appearsInAllArrays);
 
            return appearsInAllArrays;
 
@@ -278,7 +287,11 @@ const GlobalSearch = () => {
                 return false;
             }
 
-            const normalizedSearchString = normalizeString(searchTerm);
+            const searchTermFilteredSpecialKeywords = searchTerm.split(' ').filter((term) => {
+                return !specialKeywords.includes(term);
+            }).join();
+
+            const normalizedSearchString = normalizeString(searchTermFilteredSpecialKeywords);
 
             return normalizeString(label) === normalizedSearchString || normalizeString(name) === normalizedSearchString || normalizeString(id) === normalizedSearchString;
 
@@ -290,7 +303,16 @@ const GlobalSearch = () => {
     const getNavigateString = (searchType, identifier) => {
         switch (searchType) {
             case 'components': {
-              return `/#/components/${identifier}`;
+
+                const searchTermSplit = searchTerm.trim().split(' ');
+
+                const [lastSearchTermElement] = searchTermSplit.slice(-1);
+
+                const hasSpecialKeywordInSearchTerm = specialKeywords.includes(lastSearchTermElement);
+
+                const componentLocation = hasSpecialKeywordInSearchTerm ? `/#/components/${identifier}/${lastSearchTermElement}` : `/#/components/${identifier}`;
+
+              return componentLocation;
             }
             case 'custom-props': {
                 return `/#/components/${identifier}/technical/custom-props`;
@@ -391,7 +413,16 @@ const GlobalSearch = () => {
 
               switch (searchType) {
                   case 'components': {
-                    window.location.assign(`/#/components/${identifier}`);
+
+                    const searchTermSplit = searchTerm.trim().split(' ');
+
+                    const [lastSearchTermElement] = searchTermSplit.slice(-1);
+
+                    const hasSpecialKeywordInSearchTerm = specialKeywords.includes(lastSearchTermElement);
+
+                    const componentLocation = hasSpecialKeywordInSearchTerm ? `/#/components/${identifier}/${lastSearchTermElement}` : `/#/components/${identifier}`;
+
+                    window.location.assign(componentLocation);
                     closeControlMenu();
                     return;
                   }
@@ -503,7 +534,9 @@ const GlobalSearch = () => {
                             }}
                             clearButtonRef={clearButtonRef}
                             onClearButtonKeyDown={onClearButtonKeyDown}
-                            onClearButtonClick={() => {clearValues()}}
+                            onClearButtonClick={() => {
+clearValues()
+}}
                         />
                         {!searchTerm && (
                             <div ref={resultPanelRef}>
@@ -522,6 +555,7 @@ const GlobalSearch = () => {
                                         id="closest-match"
                                         onKeyDown={onButtonKeyDown}
                                         onClick={() => {
+
                                             window.location.assign(getNavigateString(closestMatch.searchType, closestMatch.identifier));
                                             closeControlMenu();
                                         }}
@@ -538,13 +572,22 @@ const GlobalSearch = () => {
                                 ? <GlobalSearchResultGroup heading="Components">
                                     {outputComponents.map(
                                         ({label, identifier}, index) => {
+
+                                            const searchTermSplit = searchTerm.trim().split(' ');
+
+                                            const [lastSearchTermElement] = searchTermSplit.slice(-1);
+
+                                            const hasSpecialKeywordInSearchTerm = specialKeywords.includes(lastSearchTermElement);
+
+                                            const componentLocation = hasSpecialKeywordInSearchTerm ? `/#/components/${identifier}/${lastSearchTermElement}` : `/#/components/${identifier}`;
+
                                             return (
                                                 <GlobalSearchResultItem
                                                     key={`${label}-${index}`}
                                                     id={label}
                                                     onKeyDown={onButtonKeyDown}
                                                     onClick={() => {
-                                                        window.location.assign(`/#/components/${identifier}`);
+                                                        window.location.assign(componentLocation);
                                                         closeControlMenu();
                                                     }}
                                                 >
