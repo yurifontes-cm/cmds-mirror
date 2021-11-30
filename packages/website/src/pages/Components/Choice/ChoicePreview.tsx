@@ -1,8 +1,10 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Choice} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';
 
-const ChoicePreview = () => { 
+const ChoicePreview = () => {
+
+    const [selectedChoicePanel, setSelectedChoicePanel] = useState('bowie')
     return (
     <Spacing between="medium">
         <div>
@@ -62,54 +64,57 @@ const ChoicePreview = () => {
             <Spacing below="small">
                 <h4 className="doc-h4">Panel appearance</h4>
             </Spacing>
-                        <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--gutter-v">
-                            <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
+                        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridGap: '0.5rem'}}>
                                 <Choice
                                     appearance="panel"
-                                    checked={true}
+                                    checked={selectedChoicePanel === 'bowie'}
                                     label="Musician, deceased"
                                     name="radio-panel"
                                     heading="David Bowie"
                                     id="preview-panel-1"
-                                    onChange={() => {}}
+                                    onChange={() => {
+                                        setSelectedChoicePanel('bowie');
+                                    }}
                                 />
-                            </div>
-                            <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
+
                                 <Choice
                                     appearance="panel"
-                                    checked={false}
+                                    checked={selectedChoicePanel ==='kobain'}
                                     label="Musician, deceased"
                                     defaultChecked={true}
                                     name="radio-panel"
                                     heading="Kurt Cobain"
                                     id="preview-panel-2"
-                                    onChange={() => {}}
+                                    onChange={() => {
+                                        setSelectedChoicePanel('kobain');
+                                    }}
                                 />
-                            </div>
-                            <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
+
                                 <Choice
                                     appearance="panel"
-                                    checked={false}
+                                    checked={selectedChoicePanel === 'grohl'}
                                     label="Foo Fighters"
                                     name="radio-panel"
                                     heading="Dave Grohl"
                                     id="preview-panel-3"
-                                    onChange={() => {}}
+                                    onChange={() => {
+                                        setSelectedChoicePanel('grohl');
+                                    }}
                                 />
-                            </div>
-                            <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
+
                                 <Choice
                                     appearance="panel"
-                                    checked={false}
+                                    checked={selectedChoicePanel === 'ramsay'}
                                     label="Marianas Trench"
                                     name="radio-panel"
                                     heading="Josh Ramsay"
                                     id="preview-panel-4"
-                                    onChange={() => {}}
+                                    onChange={() => {
+                                        setSelectedChoicePanel('ramsay');
+                                    }}
                                 />
-                            </div>
                         </div>
-                    
+
         </div>
     </Spacing>
 )
