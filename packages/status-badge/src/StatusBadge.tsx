@@ -28,8 +28,17 @@ const formatValue = (num: number) => (Math.abs(num)).toFixed(1);
 type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
 
 interface StatusBadgeData {
+    /**
+     * Numeric value on status badge.
+     */
     value?: number;
+    /**
+     * Result on status badge that determines colour of component.
+     */
     result?: 'growth' | 'neutral' | 'reduction';
+    /**
+     * Status on status badge. Can be empty.
+     */
     status?: 'negative' | 'neutral' | 'positive' | 'empty';
 }
 

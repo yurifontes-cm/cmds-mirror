@@ -2,17 +2,20 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import './FormLabel.scss';
 
-type FormLabelProps =
-    | {
-          children: React.ReactNode | React.ReactNode[];
-          htmlFor: string;
-          type: 'single';
-      }
-    | {
-          children: React.ReactNode | React.ReactNode[];
-          htmlFor?: string;
-          type: 'multi';
-      };
+type FormLabelProps = {
+    /**
+     * Contents of the Form label.
+     */
+    children: React.ReactNode | React.ReactNode[];
+    /**
+     * The id of a form-related element in the same document to provide association with that element. Only required for `single` type.
+     */
+    htmlFor: string;
+    /**
+     * Either single for `label`, or multi for `legend`.
+     */
+    type: 'single' | 'multi';
+}
 
 enum LabelTypes {
     Single = 'single',
@@ -31,19 +34,4 @@ export const FormLabel = ({children, htmlFor, type, ...props}: FormLabelProps) =
         },
         children
     );
-};
-
-FormLabel.propTypes = {
-    /**
-     * Contents of the Form label.
-     */
-    children: PropTypes.node,
-    /**
-     * The id of a form-related element in the same document to provide association with that element. Only required for `single` type.
-     */
-    htmlFor: PropTypes.string,
-    /**
-     * Either single for `label`, or multi for `legend`.
-     */
-    type: PropTypes.oneOf(['single', 'multi']),
 };

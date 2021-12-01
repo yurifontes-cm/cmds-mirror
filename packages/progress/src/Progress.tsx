@@ -55,7 +55,7 @@ class Progress extends PureComponent<Props> {
         appearance: PropTypes.oneOf(['line', 'line-top']),
         /** Adds an accessible name to the progress bar. */
         ariaLabel: PropTypes.string,
-        /** (Deprecated - use descriptionSlot) Content that displays above the component. */
+        /** 💀 Deprecated - use `descriptionSlot` for displaying content above the component. */
         children: PropTypes.node,
         /** Specifies the color of the progress bar. */
         color: PropTypes.oneOf(['green', 'yellow']),

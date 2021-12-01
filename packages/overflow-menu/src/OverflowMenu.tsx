@@ -140,7 +140,7 @@ class OverflowMenu extends PureComponent<Props, State> {
          */
         isDisabled: PropTypes.bool,
         /**
-         * Description of the menu for accessibility `aria-label` (e.g., Georgie’s campaign, Chris’s list, Ryan’s subscribers). The SR (screenreader) will output "Additional actions for Georgie’s campaign".
+         * Description of the menu for accessibility `aria-label` (e.g., Georgie’s campaign, Chris’s list, Ryan’s subscribers). The SR (screenreader) will output “Additional actions for Georgie’s campaign”.
          */
         menuTitle: PropTypes.string,
         /**

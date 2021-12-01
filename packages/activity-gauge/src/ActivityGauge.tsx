@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {ActivityGaugeData} from './ActivityGaugeDataType';
 import PropTypes, {number} from 'prop-types';
 import classNames from 'classnames';
 import './ActivityGauge.scss';
@@ -40,18 +41,13 @@ const numberWithCommas = (num: number) => Number(num).toLocaleString();
 const formatValue = (val: number, isPercentage: boolean = false) =>
     (isPercentage ? appendPercentageSymbol(convertToDecimal(val, 1)) : numberWithCommas(convertToDecimal(val)));
 
-interface ActivityGaugeData {
-    value: number;
-    percentage: number;
-}
-
 export interface Props {
     /**
-     * An array containing `value` and `percentage`, used for displaying the outer circle of the component.
+     * Data for displaying the outer circle of the component.
      */
     comparisonDataA: ActivityGaugeData;
     /**
-     * An array containing `value` and `percentage`, used for displaying the inner circle of the component.
+     * Data for displaying the inner circle of the component.
      */
     comparisonDataB: ActivityGaugeData;
     /**
@@ -74,6 +70,9 @@ export interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
      */
     qaOverride?: string;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
     version?: 'legacy' | 'current' | 'next';
 }
 
