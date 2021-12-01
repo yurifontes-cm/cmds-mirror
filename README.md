@@ -6,7 +6,7 @@ Last updated: 24 Nov 2021 💫
  * Install [yarn](https://yarnpkg.com/lang/en/)
 
 ## Getting started
-In the root of the repo:
+In the root of the repo
 ```
 $ yarn install
 ```
