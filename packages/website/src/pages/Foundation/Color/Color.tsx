@@ -1,48 +1,9 @@
 import React, {useEffect} from 'react';
 import './Color.css';
 import {PageHeading} from '../../../components/PageHeading';
-import copy from 'clipboard-copy';
-import {color as variableColours, globalTokens} from '@cmds/css-internal';
-
 import {ColorSwatch} from './ColorSwatch';
-
-interface ColourItem {
-    [key: string]: any;
-}
-
-const legacyColours = (variableColours as ColourItem[]).filter((colourSet) => {
-    return colourSet.category === 'legacy';
-});
-
-const colours = (legacyColours as ColourItem[]).reduce((colourSet, colourMeta) => {
-    const {groupName: key} = colourMeta;
-
-    const keyExists = Boolean(colourSet[key]);
-
-    return {
-        ...colourSet,
-        [key]: [...(keyExists ? [...colourSet[key], colourMeta] : [colourMeta])],
-    };
-}, {});
-
-const colorTokenCategories = ['Text', 'Background', 'Border'];
-
-const colorTokens = (globalTokens as ColourItem[]).filter((token) => {
-    return !token.hidden && colorTokenCategories.includes(token.category);
-});
-
-const colorTokensByCategory = colorTokens.reduce((tokenGroups, token) => {
-    const {category} = token;
-
-    const tokenGroupExistingCategory = tokenGroups[category];
-
-    const appendedToken = tokenGroupExistingCategory ? [...tokenGroupExistingCategory, token] : [token];
-
-    return {
-        ...tokenGroups,
-        [category]: appendedToken,
-    };
-}, {});
+import {ColorLayout} from './ColorLayout';
+import {ColorGroup} from './ColorGroup';
 
 const Color = () => {
     useEffect(() => {
@@ -56,9 +17,9 @@ const Color = () => {
                 introduction="Our color palette creates visual hierarchy between elements on a page, below are sets of color applied to different aspects of our user interfaces."
             />
 
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '0.5rem', marginTop: '48px', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px', paddingBottom: '20px'}}>
+            <ColorLayout gridTemplateColumns="1fr 1fr 1fr">
 
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none" style={{}}>
+            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
 
                 <h2 className="cmds-docs-heading-size-large">Typography</h2>
 
@@ -195,10 +156,7 @@ const Color = () => {
 
 
             </div>
-
-
-
-            </div>
+            </ColorLayout>
 
             <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px', paddingBottom: '20px'}}>
 
@@ -910,7 +868,6 @@ const Color = () => {
                             description="$cmds-g-color-teal-lighter"
                         />
                     </div>
-                    
                 </div>
 
 
