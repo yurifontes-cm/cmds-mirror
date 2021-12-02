@@ -19,58 +19,44 @@ const Color = () => {
 
             <ColorLayout gridTemplateColumns="1fr 1fr 1fr">
 
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
+                <ColorGroup
+                    title="Typography" colors={[
+                    {
+                        id: 'primary-text',
+                        color: '#434d5d',
+                        textColor: 'rgba(255, 255, 255, 0.8)',
+                        description: 'Default text color used everywhere in our application',
+                        title: 'Primary text grey',
+                    },
+                    {
+                        id: 'text-primary-alternate',
+                        color: '#717a8a',
+                        textColor: 'rgba(255, 255, 255, 0.8)',
+                        description: 'Alternative text color, darker',
+                        title: 'Secondary text grey',
+                    },
 
-                <h2 className="cmds-docs-heading-size-large">Typography</h2>
+                    {
+                        id: 'text-medium-alternate',
+                        color: '#8e9aad',
+                        description: 'Alternative text color, medium',
+                        title: 'Tertiary text grey medium',
+                    },
+                    {
+                        id: 'text-light-alternate',
+                        color: '#a5afbe',
+                        title: 'Secondary text grey light',
+                        description: 'Alternative text color, light',
+                    },
+                    {
+                        id: 'text-inactive',
+                        color: '#bcc3ce',
+                        description: 'Inactive text color',
+                        title: 'Inactive text',
 
-                <div className="cmds-docs-color-column">
-                    <ColorSwatch
-                        id="primary-text"
-                        backgroundColor="#434d5d"
-                        color="#fff"
-                        size="normal"
-                        description="Default text color used everywhere in our application"
-                        title="Primary text grey"
-                    />
+                    },
+                ]} />
 
-                    <ColorSwatch
-                        id="text-primary-alternate"
-                        backgroundColor="#717a8a"
-                        color="#fff"
-                        size="normal"
-                        description="Alternative text color, darker"
-                        title="Secondary text grey"
-                    />
-
-                    <ColorSwatch
-                        id="text-medium-alternate"
-                        backgroundColor="#8e9aad"
-                        color="#fff"
-                        size="normal"
-                        description="Alternative text color, medium"
-                        title="Tertiary text grey medium"
-                    />
-
-                    <ColorSwatch
-                        id="text-light-alternate"
-                        backgroundColor="#a5afbe"
-                        color="#000"
-                        size="normal"
-                        title="Secondary text grey light"
-                        description="Alternative text color, light"
-                        />
-
-                    <ColorSwatch
-                        id="text-inactive"
-                        backgroundColor="#bcc3ce"
-                        color="#000"
-                        size="normal"
-                        description="Inactive text color"
-                        title="Inactive text"
-                    />
-
-                </div>
-            </div>
 
             <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
                 <h2>Feedback</h2>

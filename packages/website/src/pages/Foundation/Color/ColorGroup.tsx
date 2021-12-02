@@ -23,7 +23,7 @@ const ColorGroup = ({colors, title}: ColorGroupProps) => {
 
                 <div className="cmds-docs-color-column">
                     {colors.map((colorItem => {
-                        const {id, color, textColor, description, title: colorTitle} = colorItem;
+                        const {id, color, textColor = 'rgba(0, 0, 0, 0.8)', description, title: colorTitle} = colorItem;
 
                         return (
                             <ColorSwatch
