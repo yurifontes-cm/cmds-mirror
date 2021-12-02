@@ -292,7 +292,7 @@ const Color = () => {
             </div>
 
 
-            
+
             </div>
 
             <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px', paddingBottom: '20px'}}>
@@ -877,6 +877,41 @@ const Color = () => {
             </div>
             </div>
 
+            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px'}}>
+
+                <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
+                    <h2>Teal</h2>
+                    <div className="cmds-docs-color-column">
+                        <ColorSwatch
+                            id="teal"
+                            backgroundColor="#51cfdb"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Teal"
+                            description="$cmds-g-color-teal"
+                        />
+
+                        <ColorSwatch
+                            id="teal-light"
+                            backgroundColor="#beedf2"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Teal light"
+                            description="$cmds-g-color-teal-light"
+                        />
+
+                        <ColorSwatch
+                            id="teal-lighter"
+                            backgroundColor="#e9f9fb"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Teal lighter"
+                            description="$cmds-g-color-teal-lighter"
+                        />
+                    </div>
+                </div>
+
+            </div>
         </div>
     );
 };
