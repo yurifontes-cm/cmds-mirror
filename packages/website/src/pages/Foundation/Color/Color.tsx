@@ -879,6 +879,38 @@ const Color = () => {
 
             <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px'}}>
 
+            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
+                    <h2>Aquamarine</h2>
+                    <div className="cmds-docs-color-column">
+                        <ColorSwatch
+                            id="aquamarine"
+                            backgroundColor="#3cd7ab"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Aquamarine"
+                            description="$cmds-g-color-aquamarine"
+                        />
+
+                        <ColorSwatch
+                            id="aquamarine-light"
+                            backgroundColor="#b6f0df"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Aquamarine light"
+                            description="$cmds-g-color-aquamarine-light"
+                        />
+
+                        <ColorSwatch
+                            id="aquamarine-lighter"
+                            backgroundColor="#e7faf4"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Aquamarine lighter"
+                            description="$cmds-g-color-aquamarine-lighter"
+                        />
+                    </div>
+                </div>
+
                 <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
                     <h2>Teal</h2>
                     <div className="cmds-docs-color-column">
@@ -910,6 +942,72 @@ const Color = () => {
                         />
                     </div>
                 </div>
+
+                <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
+                    <h2>Periwinkle</h2>
+                    <div className="cmds-docs-color-column">
+                        <ColorSwatch
+                            id="periwinkle"
+                            backgroundColor="#5675dc"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Periwinkle"
+                            description="$cmds-g-color-periwinkle"
+                        />
+
+                        <ColorSwatch
+                            id="periwinkle-light"
+                            backgroundColor="#C0CBF2"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Periwinkle light"
+                            description="$cmds-g-color-periwinkle-light"
+                        />
+
+                        <ColorSwatch
+                            id="periwinkle-lighter"
+                            backgroundColor="#eaeefb"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Periwinkle lighter"
+                            description="$cmds-g-color-periwinkle-lighter"
+                        />
+                    </div>
+                </div>
+
+                <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
+                    <h2>Purple</h2>
+                    <div className="cmds-docs-color-column">
+                        <ColorSwatch
+                            id="purple"
+                            backgroundColor="#7856ff"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Purple"
+                            description="$cmds-g-color-purple"
+                        />
+
+                        <ColorSwatch
+                            id="purple-light"
+                            backgroundColor="#ccc0ff"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Purple light"
+                            description="$cmds-g-color-purple-light"
+                        />
+
+                        <ColorSwatch
+                            id="purple-lighter"
+                            backgroundColor="#eeeaff"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Purple lighter"
+                            description="$cmds-g-color-purple-lighter"
+                        />
+                    </div>
+                </div>
+
+                
 
             </div>
         </div>
