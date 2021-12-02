@@ -9,6 +9,7 @@ interface ColorSwatch {
     size?: 'normal' | 'large';
     color?: string;
     style?: any;
+    title?: string;
 }
 const ColorSwatch = ({
     id,
@@ -17,6 +18,7 @@ const ColorSwatch = ({
     size = 'normal',
     color = 'rgba(0, 0, 0, 0.9)',
     style = {},
+    title,
 }: ColorSwatch) => {
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
         const {currentTarget} = event;
@@ -27,7 +29,7 @@ const ColorSwatch = ({
     };
 
     return (
-        <div>
+        <div style={{display: 'flex', gap: '1rem'}}>
             <InfoTip
                 id={id}
                 infoTipSlot={<span>{description}</span>}
@@ -42,6 +44,10 @@ const ColorSwatch = ({
                     </button>
                 }
             />
+            {title
+            ? <p>
+                {title}
+            </p> : null}
         </div>
     );
 };
