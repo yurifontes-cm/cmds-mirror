@@ -5,6 +5,160 @@ import {ColorSwatch} from './ColorSwatch';
 import {ColorLayout} from './ColorLayout';
 import {ColorGroup} from './ColorGroup';
 
+const typographyColours = [
+    {
+        id: 'primary-text',
+        color: '#434d5d',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        description: 'Default text color used everywhere in our application',
+        title: 'Primary text grey',
+    },
+    {
+        id: 'text-primary-alternate',
+        color: '#717a8a',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        description: 'Alternative text color, darker',
+        title: 'Secondary text grey',
+    },
+
+    {
+        id: 'text-medium-alternate',
+        color: '#8e9aad',
+        description: 'Alternative text color, medium',
+        title: 'Tertiary text grey medium',
+    },
+    {
+        id: 'text-light-alternate',
+        color: '#a5afbe',
+        title: 'Secondary text grey light',
+        description: 'Alternative text color, light',
+    },
+    {
+        id: 'text-inactive',
+        color: '#bcc3ce',
+        description: 'Inactive text color',
+        title: 'Inactive text',
+
+    },
+];
+
+const feedbackColours = [
+    {
+        id: 'stateful-focus-blue',
+        color: '#509cf6',
+        title:'Focus',
+        description: 'Focus blue',
+    },
+    {
+        id: 'stateful-selected-blue',
+        color: '#a2c6fa',
+        title:'Focus selected and active',
+        description: 'Selected and active',
+    },
+    {
+        id: 'stateful-selected-light',
+        color:'#d1e2fc',
+        title:'Focus selected light',
+        description: 'Selected',
+    },
+    {
+        id:'stateful-highlight',
+        color:'#f0f4fa',
+        title: 'Focus highlight',
+        description:'Highlight',
+    },
+    {
+        id:'stateful-focus-red',
+        color:'#dd362a',
+        title:'Focus error',
+        description:'Focus error',
+    },
+];
+
+const linksColours = [
+    {
+        id:'primary-link',
+        color:'#428cf4',
+        description:'Primary link style',
+        title:'Primary',
+    },
+    {
+        id:'secondary-link',
+        color:'#717a8a',
+        description:'Secondary link style',
+        title:'Secondary',
+    },
+    {
+        id:'destructive-link',
+        color:'#dd362a',
+        title:'Destructive',
+        description:'Destructive link style',
+    },
+]
+
+const backgroundColours = [
+    {
+        id:'main-bg-color',
+        color:'#fff',
+        description:'Background white color',
+        title:'Background white',
+        borderStyle: '1px solid #ddd',
+    },
+    {
+        id:'background-dark',
+        color:'#434d5d',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        title:'Background grey dark',
+        description:'Background grey dark',
+    },
+    {
+        id:'background-medium',
+        color:'#e9ebef',
+        title:'Background grey medium',
+        description:'Background grey medium',
+    },
+    {
+        id:'background-light',
+        color:'#f5f6f8',
+        title:'Background grey light',
+        description:'Background grey light',
+    },
+    {
+        id:'background-primary-green',
+        color:'#61962b',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        title:'Background green dark',
+        description:'Background green dark',
+    },
+    {
+        id:'background-secondary-green',
+        color:'#81b245',
+        title:'Background green light',
+        description:'Background green light',
+    },
+];
+
+const borderColours = [
+    {
+        id:'border-primary',
+        color:'#d2d7df',
+        title:'Primary border grey',
+        description:'Primary border',
+    },
+    {
+        id:'border-tertiary',
+        color:'#e9ebef',
+        title:'Primary border grey light',
+        description:'Border lighter',
+    },
+    {
+        id:'border-secondary',
+        color:'#c7cdd6',
+        title:'Secondary border grey',
+        description:'Border dark',
+    },
+]
+
 const Color = () => {
     useEffect(() => {
         document.title = 'CMDS Website | Color';
@@ -18,228 +172,17 @@ const Color = () => {
             />
 
             <ColorLayout gridTemplateColumns="1fr 1fr 1fr">
-
-                <ColorGroup
-                    title="Typography" colors={[
-                    {
-                        id: 'primary-text',
-                        color: '#434d5d',
-                        textColor: 'rgba(255, 255, 255, 0.8)',
-                        description: 'Default text color used everywhere in our application',
-                        title: 'Primary text grey',
-                    },
-                    {
-                        id: 'text-primary-alternate',
-                        color: '#717a8a',
-                        textColor: 'rgba(255, 255, 255, 0.8)',
-                        description: 'Alternative text color, darker',
-                        title: 'Secondary text grey',
-                    },
-
-                    {
-                        id: 'text-medium-alternate',
-                        color: '#8e9aad',
-                        description: 'Alternative text color, medium',
-                        title: 'Tertiary text grey medium',
-                    },
-                    {
-                        id: 'text-light-alternate',
-                        color: '#a5afbe',
-                        title: 'Secondary text grey light',
-                        description: 'Alternative text color, light',
-                    },
-                    {
-                        id: 'text-inactive',
-                        color: '#bcc3ce',
-                        description: 'Inactive text color',
-                        title: 'Inactive text',
-
-                    },
-                ]} />
-
-
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Feedback</h2>
-                <div>
-                <div className="cmds-docs-color-column">
-                        <ColorSwatch
-                            id="stateful-focus-blue"
-                            backgroundColor="#509cf6"
-                            color="rgba(255,255,255,0.9)"
-                            size="normal"
-                            title="Focus"
-                            description="Focus blue"
-                        />
-                        <ColorSwatch
-                            id="stateful-selected-blue"
-                            backgroundColor="#a2c6fa"
-                            color="rgba(0,0,0,0.8)"
-                            size="normal"
-                            title="Focus selected and active"
-                            description="Selected and active"
-                        />
-                        <ColorSwatch
-                            id="stateful-selected-light"
-                            backgroundColor="#d1e2fc"
-                            color="rgba(0,0,0,0.8)"
-                            size="normal"
-                            title="Focus selected light"
-                            description="Selected"
-                        />
-                        <ColorSwatch
-                            id="stateful-highlight"
-                            backgroundColor="#f0f4fa"
-                            color="rgba(0,0,0,0.8)"
-                            size="normal"
-                            title="Focus highlight"
-                            description="Highlight"
-                        />
-                        <ColorSwatch
-                            id="stateful-focus-red"
-                            backgroundColor="#dd362a"
-                            color="rgba(255,255,255,0.8)"
-                            size="normal"
-                            title="Focus error"
-                            description="Focus error"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Links</h2>
-                <div>
-                <div className="cmds-docs-color-column">
-                        <ColorSwatch
-                            id="primary-link"
-                            backgroundColor="#428cf4"
-                            color="rgba(255,255,255,0.9)"
-                            size="normal"
-                            description="Primary link style"
-                            title="Primary"
-                        />
-
-                        <ColorSwatch
-                            id="secondary-link"
-                            backgroundColor="#717a8a"
-                            color="rgba(255,255,255,0.8)"
-                            size="normal"
-                            description="Secondary link style"
-                            title="Secondary"
-                        />
-                        <ColorSwatch
-                            id="destructive-link"
-                            backgroundColor="#dd362a"
-                            color="rgba(255,255,255,0.8)"
-                            size="normal"
-                            title="Destructive"
-                            description="Destructive link style"
-                        />
-                    </div>
-
-
-                </div>
-
-
-            </div>
+                <ColorGroup title="Typography" colors={typographyColours} />
+                <ColorGroup title="Feedback" colors={feedbackColours} />
+                <ColorGroup title="Links" colors={linksColours} />
             </ColorLayout>
 
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px', paddingBottom: '20px'}}>
+            <ColorLayout gridTemplateColumns="1fr 1fr 1fr" marginTop="0px">
+                <ColorGroup title="Backgrounds" colors={backgroundColours} />
+                <ColorGroup title="Borders" colors={borderColours} />
+            </ColorLayout>
 
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Backgrounds</h2>
-                <div className="cmds-docs-color-column">
-                    <ColorSwatch
-                        id="main-bg-color"
-                        backgroundColor="#fff"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        description="Background white color"
-                        title="Background white"
-                        style={{border: '1px solid #ddd'}}
-                    />
-                    <ColorSwatch
-                        id="background-dark"
-                        backgroundColor="#434d5d"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Background grey dark"
-                        description="Background grey dark"
-                    />
-                    <ColorSwatch
-                        id="background-medium"
-                        backgroundColor="#e9ebef"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Background grey medium"
-                        description="Background grey medium"
-                    />
-                    <ColorSwatch
-                        id="background-light"
-                        backgroundColor="#f5f6f8"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Background grey light"
-                        description="Background grey light"
-                    />
-
-                    <ColorSwatch
-                        id="background-primary-green"
-                        backgroundColor="#61962b"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Background green dark"
-                        description="Background green dark"
-                    />
-                    <ColorSwatch
-                        id="background-secondary-green"
-                        backgroundColor="#81b245"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Background green light"
-                        description="Background green light"
-                    />
-                </div>
-
-
-            </div>
-
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Borders</h2>
-                <div className="cmds-docs-color-column">
-                    <ColorSwatch
-                        id="border-primary"
-                        backgroundColor="#d2d7df"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Primary border grey"
-                        description="Primary border"
-                    />
-                    <ColorSwatch
-                        id="border-tertiary"
-                        backgroundColor="#e9ebef"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Primary border grey light"
-                        description="Border lighter"
-                    />
-                    <ColorSwatch
-                        id="border-secondary"
-                        backgroundColor="#c7cdd6"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Secondary border grey"
-                        description="Border dark"
-                    />
-
-                </div>
-            </div>
-
-
-
-            </div>
-
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px', paddingBottom: '20px'}}>
+            <ColorLayout gridTemplateColumns="1fr 1fr 1fr" marginTop="0px">
             <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
                 <h2>Statuses</h2>
                 <div>
@@ -433,7 +376,9 @@ const Color = () => {
                     />
                 </div>
             </div>
-            </div>
+            </ColorLayout>
+
+
             <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px'}}>
 
             <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">

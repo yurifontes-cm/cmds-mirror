@@ -7,6 +7,7 @@ interface ColorItem {
     textColor?: string;
     description: string;
     title: string;
+    borderStyle?: string;
 }
 
 interface ColorGroupProps {
@@ -23,7 +24,7 @@ const ColorGroup = ({colors, title}: ColorGroupProps) => {
 
                 <div className="cmds-docs-color-column">
                     {colors.map((colorItem => {
-                        const {id, color, textColor = 'rgba(0, 0, 0, 0.8)', description, title: colorTitle} = colorItem;
+                        const {id, color, textColor = 'rgba(0, 0, 0, 0.8)', description, title: colorTitle, borderStyle} = colorItem;
 
                         return (
                             <ColorSwatch
@@ -34,6 +35,9 @@ const ColorGroup = ({colors, title}: ColorGroupProps) => {
                                 size="normal"
                                 description={description}
                                 title={colorTitle}
+                                style={{
+                                    border: borderStyle,
+                                }}
                     />)
                     }))}
 
