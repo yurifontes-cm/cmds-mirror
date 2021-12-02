@@ -2,7 +2,6 @@ import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import './Snackbar.scss';
 import {SnackbarAction} from './SnackbarActionType';
-import {TestAction} from './TestActionType';
 
 interface SnackbarProps {
     /**
