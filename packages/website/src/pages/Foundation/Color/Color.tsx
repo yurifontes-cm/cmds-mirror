@@ -880,39 +880,8 @@ const Color = () => {
             <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px'}}>
 
             <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                    <h2>Aquamarine</h2>
-                    <div className="cmds-docs-color-column">
-                        <ColorSwatch
-                            id="aquamarine"
-                            backgroundColor="#3cd7ab"
-                            color="rgba(0, 0, 0,0.8)"
-                            size="normal"
-                            title="Aquamarine"
-                            description="$cmds-g-color-aquamarine"
-                        />
 
-                        <ColorSwatch
-                            id="aquamarine-light"
-                            backgroundColor="#b6f0df"
-                            color="rgba(0, 0, 0,0.8)"
-                            size="normal"
-                            title="Aquamarine light"
-                            description="$cmds-g-color-aquamarine-light"
-                        />
-
-                        <ColorSwatch
-                            id="aquamarine-lighter"
-                            backgroundColor="#e7faf4"
-                            color="rgba(0, 0, 0,0.8)"
-                            size="normal"
-                            title="Aquamarine lighter"
-                            description="$cmds-g-color-aquamarine-lighter"
-                        />
-                    </div>
-                </div>
-
-                <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                    <h2>Teal</h2>
+                <h2>Teal</h2>
                     <div className="cmds-docs-color-column">
                         <ColorSwatch
                             id="teal"
@@ -939,6 +908,40 @@ const Color = () => {
                             size="normal"
                             title="Teal lighter"
                             description="$cmds-g-color-teal-lighter"
+                        />
+                    </div>
+                    
+                </div>
+
+
+                <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
+                <h2>Aquamarine</h2>
+                    <div className="cmds-docs-color-column">
+                        <ColorSwatch
+                            id="aquamarine"
+                            backgroundColor="#3cd7ab"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Aquamarine"
+                            description="$cmds-g-color-aquamarine"
+                        />
+
+                        <ColorSwatch
+                            id="aquamarine-light"
+                            backgroundColor="#b6f0df"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Aquamarine light"
+                            description="$cmds-g-color-aquamarine-light"
+                        />
+
+                        <ColorSwatch
+                            id="aquamarine-lighter"
+                            backgroundColor="#e7faf4"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Aquamarine lighter"
+                            description="$cmds-g-color-aquamarine-lighter"
                         />
                     </div>
                 </div>
@@ -1007,7 +1010,69 @@ const Color = () => {
                     </div>
                 </div>
 
-                
+                <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
+                    <h2>Yellow</h2>
+                    <div className="cmds-docs-color-column">
+                        <ColorSwatch
+                            id="yellow"
+                            backgroundColor="#dcbd56"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Yellow"
+                            description="$cmds-g-color-yellow"
+                        />
+
+                        <ColorSwatch
+                            id="yellow-light"
+                            backgroundColor="#f2e6c0"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Yellow light"
+                            description="$cmds-g-color-yellow-light"
+                        />
+
+                        <ColorSwatch
+                            id="yellow-lighter"
+                            backgroundColor="#fbf7ea"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Yellow lighter"
+                            description="$cmds-g-color-yellow-lighter"
+                        />
+                    </div>
+                </div>
+
+                <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
+                    <h2>Tangerine</h2>
+                    <div className="cmds-docs-color-column">
+                        <ColorSwatch
+                            id="tangerine"
+                            backgroundColor="#dc7e56"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Tangerine"
+                            description="$cmds-g-color-tangerine"
+                        />
+
+                        <ColorSwatch
+                            id="tangerine-light"
+                            backgroundColor="#f2cfc0"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Tangerine light"
+                            description="$cmds-g-color-tangerine-light"
+                        />
+
+                        <ColorSwatch
+                            id="tangerine-lighter"
+                            backgroundColor="#fbefea"
+                            color="rgba(0, 0, 0,0.8)"
+                            size="normal"
+                            title="Tangerine lighter"
+                            description="$cmds-g-color-tangerine-lighter"
+                        />
+                    </div>
+                </div>
 
             </div>
         </div>
