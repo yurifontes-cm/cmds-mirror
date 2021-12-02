@@ -8,12 +8,8 @@ import {Button} from '@cmds/button';
 import {TooltipPopover} from '@cmds/tooltip';
 import {CloseIcon} from '@cmds/icon';
 
-interface ActionObject {
-    [key: string]: any;
-}
-
 interface DialogProps {
-    actionSlot?: ActionObject[];
+    actionSlot?: {[key: string]: any}[];
     appearance?: 'dialog' | 'takeover';
     ariaLabel: string;
     autoFocusLock?: boolean;

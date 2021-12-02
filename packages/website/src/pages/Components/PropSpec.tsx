@@ -36,10 +36,13 @@ const getElementType = (tsType, type) => {
 
 
 export const PropSpec = ({name, defaultValue, type, tsType, description, dictionary = {}}: PropSpec) => {
-    const isInDictionary = Boolean(dictionary && dictionary[type]);
     const {elements = [], name: typeName} = tsType || {};
 
-    const isArrayType = typeName === 'Array';
+    const getTypeName = elements.map((item, index) => {
+        return item.name;
+    });
+
+    const isInDictionary = Boolean(dictionary && (dictionary[getTypeName] || dictionary[type]));
 
     const isUnionType = typeName === 'union';
 
@@ -69,12 +72,6 @@ export const PropSpec = ({name, defaultValue, type, tsType, description, diction
             <Td>
                 {description}
                 {isInDictionary && <TypeDefinitions data={dictionary} />}
-                {(isArrayType || unionContainsArrayType) &&
-                    <TypeDefinitions
-                        title={`${Object.keys(dictionary)[0]} structure:`}
-                        data={dictionary}
-                    />
-                }
                 {(isUnionType || hasLiteralTypes) && <UnionTypeDefinitions defaultValue={defaultValue} dictionary={dictionary} data={elements} />}
             </Td>
         </Tr>

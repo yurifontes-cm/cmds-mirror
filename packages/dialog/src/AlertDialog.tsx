@@ -3,11 +3,26 @@ import {Spacing} from '@cmds/spacing';
 import {Dialog} from './Dialog';
 
 interface AlertDialogProps {
-    primaryButtonSlot: React.ReactNode;
-    secondaryButtonSlot?: React.ReactNode;
-    title: string;
-    message: React.ReactNode;
+    /**
+     * A unique identifier for the component.
+     */
     id?: string;
+    /**
+     * Text content of the dialog.
+     */
+    message: React.ReactNode;
+    /**
+     * Primary call to action.
+     */
+    primaryButtonSlot: React.ReactNode;
+    /**
+     * Secondary action.
+     */
+    secondaryButtonSlot?: React.ReactNode;
+    /**
+     * Title for the dialog.
+     */
+    title: string;
 }
 
 const AlertDialog = ({title, message, id = 'alert', primaryButtonSlot, secondaryButtonSlot}: AlertDialogProps) => {

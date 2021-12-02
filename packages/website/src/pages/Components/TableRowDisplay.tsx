@@ -60,21 +60,27 @@ const TableRowDisplay = ({componentData, componentTypeDefinitions}: TableRowDisp
                                 </code>
                             </Spacing>
                         )}
-                        <MarkdownParser
-                            className="cmds-docs-properties-description cmds-docs-styled-links"
-                            data={description || ''}
-                        />
-                        {showDefaultValue && <DefaultValue value={defaultValue.value} />}
-                        {hasSingleTypedOptions && (
-                            <Spacing top="small">
-                                <p>Available values:</p>
-                                <ul className="cmds-docs-properties-list">
-                                    <li className="cmds-docs-properties-list__item">
-                                        <code>{tsType.value}</code>
-                                    </li>
-                                </ul>
-                            </Spacing>
-                        )}
+                        <Spacing between="small">
+                            {description &&
+                                <MarkdownParser
+                                    className="cmds-docs-properties-description cmds-docs-styled-links"
+                                    data={description}
+                                />
+                            }
+                            {showDefaultValue &&
+                                <DefaultValue value={defaultValue.value} />
+                            }
+                            {hasSingleTypedOptions && (
+                                <React.Fragment>
+                                    <p>Available values:</p>
+                                    <ul className="cmds-docs-properties-list">
+                                        <li className="cmds-docs-properties-list__item">
+                                            <code>{tsType.value}</code>
+                                        </li>
+                                    </ul>
+                                </React.Fragment>
+                            )}
+                        </Spacing>
 
                         {hasPropTypesWithShape && <ObjectValues data={type.value} />}
                         {hasPropTypeOptions && <AvailableValues defaultValue={defaultValue} data={type.value} />}
