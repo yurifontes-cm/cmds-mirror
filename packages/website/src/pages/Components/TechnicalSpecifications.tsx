@@ -31,9 +31,8 @@ const TechnicalSpecifications = ({componentProps, techSpecDescription}: Technica
         changelog,
         changelogData,
         customPropsData,
-        typeDefinitions
+        typeDefinitions,
     } = componentProps;
-
 
     const createCSSCodeblock = (packageFolderName: string, dependencies: []) => {
         const dependencyString = dependencies

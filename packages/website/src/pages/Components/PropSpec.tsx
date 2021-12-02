@@ -46,8 +46,6 @@ export const PropSpec = ({name, defaultValue, type, tsType, description, diction
 
     const isUnionType = typeName === 'union';
 
-    const unionContainsArrayType = isUnionType && elements.filter((item) => item.name === Object.keys(dictionary)[0]).length > 0;
-
     const propType = getElementType(tsType, type);
     const hasLiteralTypes = elements.filter((item) => item.name === 'literal').length > 0;
 

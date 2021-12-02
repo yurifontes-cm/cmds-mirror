@@ -13,7 +13,7 @@ interface TableRowDisplayProps {
 }
 
 const TableRowDisplay = ({componentData, componentTypeDefinitions}: TableRowDisplayProps) => {
-    return <React.Fragment>{Object.keys(componentData).map((key, index) => {
+    return (<React.Fragment>{Object.keys(componentData).map((key, index) => {
         const {description, defaultValue, required, type, tsType} = componentData[key];
 
         const declaredType = tsType || type;
@@ -27,13 +27,11 @@ const TableRowDisplay = ({componentData, componentTypeDefinitions}: TableRowDisp
             tsType &&
             tsType.elements &&
             tsType.elements.length > 0 &&
-            Object.values(tsType.elements)[0]['name'] === 'literal';
+            Object.values(tsType.elements)[0].name === 'literal';
 
         const hasPropTypesWithShape = type && type.name === 'shape';
 
         const showDefaultValue = defaultValue && !hasPropTypeOptions && !hasMultipleTypedOptions;
-
-        const typeSignature = hasDeclaredTsType && tsType.name;
 
         const hasTypescriptDesc = Boolean(hasDeclaredTsType && description);
 
@@ -89,7 +87,7 @@ const TableRowDisplay = ({componentData, componentTypeDefinitions}: TableRowDisp
                 }
             />
         );
-    })}</React.Fragment>
+    })}</React.Fragment>)
 };
 
 export {TableRowDisplay};

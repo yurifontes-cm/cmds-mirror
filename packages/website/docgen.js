@@ -78,7 +78,7 @@ const packages = fs.readdirSync('..').map((key) => {
             return source.type === 'definition';
         }).map((source) => {
             return source.id;
-        })
+        });
 
         return Object.assign(gen, {
             name: isChildComponent || isTypeDefinition ? src.id : menuName,
@@ -161,13 +161,18 @@ const docs = flattenedPackages.map((docComponent) => {
     const typeDefinitionDictionary = typeDefinitionsArray.reduce((acc, curr) => {
         const {docName, props, name, type} = curr;
 
+        // work around for union type definitions as react docgen needs an interface.
+        const isUnionType = Boolean(props.union);
+
+        const attachedProps = isUnionType ? {
+            ...props.union.tsType,
+        } : props;
 
         return {
             ...acc,
-            [docName]: props,
+            [docName]: attachedProps,
         };
     }, {});
-
 
     return {
         ...docComponent,
