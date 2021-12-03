@@ -157,6 +157,37 @@ const borderColours = [
         title:'Secondary border grey',
         description:'Border dark',
     },
+];
+
+const statusColours = [
+    {
+        id:'status-success',
+        color:'#61962b',
+        title:'Success green',
+        description:'Success',
+    },
+    {
+        id:'status-info',
+        color:'#104ce8',
+        title:'Info blue',
+        description:'Info',
+    },
+    {
+        id:'status-error',
+        color:'#e24437',
+        title:'Error red',
+        description:'Error',
+    },
+    {
+        id:'status-warning',
+        color:'#fb911b',
+        title:'Caution orange',
+        description:'Caution',
+    },
+];
+
+const dataVizColours = [
+
 ]
 
 const Color = () => {
@@ -183,45 +214,8 @@ const Color = () => {
             </ColorLayout>
 
             <ColorLayout gridTemplateColumns="1fr 1fr 1fr" marginTop="0px">
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Statuses</h2>
-                <div>
-                <div className="cmds-docs-color-column">
-                        <ColorSwatch
-                            id="status-success"
-                            backgroundColor="#61962b"
-                            color="rgba(255,255,255,0.9)"
-                            size="normal"
-                            title="Success green"
-                            description="Success"
-                        />
-                        <ColorSwatch
-                            id="status-info"
-                            backgroundColor="#104ce8"
-                            color="rgba(255,255,255,0.8)"
-                            size="normal"
-                            title="Info blue"
-                            description="Info"
-                        />
-                        <ColorSwatch
-                            id="status-error"
-                            backgroundColor="#e24437"
-                            color="rgba(0,0,0,0.8)"
-                            size="normal"
-                            title="Error red"
-                            description="Error"
-                        />
-                        <ColorSwatch
-                            id="status-warning"
-                            backgroundColor="#fb911b"
-                            color="rgba(0,0,0,0.8)"
-                            size="normal"
-                            title="Caution orange"
-                            description="Caution"
-                        />
-                    </div>
-                </div>
-            </div>
+                <ColorGroup title="Statuses" colors={statusColours} />
+
             <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
                 <h2>Data visualization</h2>
                 <div className="cmds-docs-color-column">
