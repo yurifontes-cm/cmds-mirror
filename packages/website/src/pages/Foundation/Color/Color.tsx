@@ -187,7 +187,357 @@ const statusColours = [
 ];
 
 const dataVizColours = [
+    {
+        id:'comparison-1',
+        color:'#cae1fc',
+        title:'Comparison 1 blue',
+        description:'Similar data comparison point 1',
+    },
+    {
+        id:'comparison-2',
+        color:'#96c4fa',
+        title:'Comparison 2 blue',
+        description:'Similar data comparison point 2',
+    },
+    {
+        id:'comparison-3',
+        color:'#509cf6',
+        title:'Comparison 3 blue',
+        description:'Similar data comparison point 3',
+    },
+    {
+        id:'comparison-4',
+        color:'#347df1',
+        title:'Comparison 4 blue',
+        description:'Similar data comparison point 4',
+    },
+    {
+        id:'comparison-5',
+        color:'#104ce8',
+        title:'Comparison 5 blue',
+        description:'Similar data comparison point 5',
+    },
 
+    {
+        id:'positive-bg',
+        color:'#bae8cf',
+        title:'Positive change background',
+        description:'Positive change',
+    },
+
+    {
+        id:'positive-text',
+        color:'#016a19',
+        title:'Positive change text',
+        description:'Positive change text colour',
+    },
+
+    {
+        id:'negative-bg',
+        color:'#f9cbc7',
+        title:'Negative change background',
+        description:'Negative change background color',
+    },
+
+    {
+        id:'negative-text',
+        color:'#ad0201',
+        title:'Negative change text',
+        description:'Negative change text color',
+    },
+
+    {
+        id:'neutral-bg',
+        color:'#e9ebef',
+        title:'Neutral change',
+        description:'Neutral',
+    },
+];
+
+const codeColours = [
+    {
+        id:'syntax-bg-color',
+        color:'#fff',
+        title:'Code background color white',
+        description:'Syntax background color',
+        borderStyle: '1px solid #ddd',
+    },
+    {
+        id:'syntax-text-color',
+        color:'#393A34',
+        title:'Code text color grey',
+        description:'Default text color',
+    },
+    {
+        id:'syntax-comment-color',
+        color:'#008000',
+        title:'Code comment text color green',
+        description:'Comment color',
+    },
+
+    {
+        id:'syntax-markup-component-color',
+        color:'#2B91AF',
+        title:'Code markup text color turquoise',
+        description:'Markup component color',
+    },
+    {
+        id:'syntax-attribute-color',
+        color:'#5675dc',
+        title:'Code attribute text color periwinkle',
+        description:'Attribute name color',
+    },
+    {
+        id:'syntax-css-color',
+        color:'#dc7e56',
+        title:'Code CSS text color rust',
+        description:'CSS Color',
+    },
+    {
+        id:'syntax-css-attribute-color',
+        color:'#8a8b93',
+        title:'Code CSS attribute name text color grey medium',
+        description:'CSS Attribute name color',
+    },
+];
+
+
+const greyColours = [
+    {
+        id:'dark-grey',
+        color:'#5d5d65',
+        title:'Dark grey',
+        description:'$cmds-g-color-dark-grey',
+    },
+    {
+        id:'grey',
+        color:'#8a8b93',
+        title:'Grey',
+        description:'$cmds-g-color-grey',
+    },
+    {
+        id:'medium-grey',
+        color:'#bebec2',
+        title:'Medium grey',
+        description:'$cmds-g-color-medium-grey',
+    },
+    {
+        id:'light-grey',
+        color:'#ececed',
+        title:'Light grey',
+        description:'$cmds-g-color-light-grey',
+    },
+    {
+        id:'grey-100',
+        color:'#f5f6f8',
+        title:'Grey 100',
+        description:'$cmds-g-color-grey-100',
+    },
+    {
+        id:'grey-200',
+        color:'#e9ebef',
+        title:'Grey 200',
+        description:'$cmds-g-color-grey-200',
+    },
+    {
+        id:'grey-300',
+        color:'#d2d7df',
+        title:'Grey 300',
+        description:'$cmds-g-color-grey-300',
+    },
+    {
+        id:'grey-400',
+        color:'#c7cdd6',
+        title:'Grey 400',
+        description:'$cmds-g-color-grey-400',
+    },
+    {
+        id:'grey-500',
+        color:'#bcc3ce',
+        title:'Grey 500',
+        description:'$cmds-g-color-grey-500',
+    },
+    {
+        id:'grey-600',
+        color:'#a5afbe',
+        title:'Grey 600',
+        description:'$cmds-g-color-grey-600',
+    },
+    {
+        id:'grey-700',
+        color:'#8e9aad',
+        title:'Grey 700',
+        description:'$cmds-g-color-grey-700',
+    },
+    {
+        id:'grey-800',
+        color:'#717a8a',
+        title:'Grey 800',
+        description:'$cmds-g-color-grey-800',
+    },
+    {
+        id:'grey-900',
+        color:'#434d5d',
+        title:'Grey 900',
+        description:'$cmds-g-color-grey-900',
+    },
+];
+
+const greenColours = [
+    {
+        id:'g-color-green',
+        color:'#a6dc56',
+        size:'normal',
+        title:'Green',
+        description:'$cmds-g-color-green',
+    },
+    {
+        id:'green-300',
+        color:'#76d1a1',
+        size:'normal',
+        title:'Green 300',
+        description:'$cmds-g-color-green-300',
+    },
+    {
+        id:'green-400',
+        color:'#23c576',
+        size:'normal',
+        title:'Green 400',
+        description:'$cmds-g-color-green-400',
+    },
+    {
+        id:'green-500',
+        color:'#1bb362',
+        size:'normal',
+        title:'Green 500',
+        description:'$cmds-g-color-green-500',
+    },
+    {
+        id:'green-600',
+        color:'#14a553',
+        size:'normal',
+        title:'Green 600',
+        description:'$cmds-g-color-green-600',
+    },
+    {
+        id:'green-700',
+        color:'#0e9843',
+        size:'normal',
+        title:'Green 700',
+        description:'$cmds-g-color-green-700',
+    },
+    {
+        id:'green-900',
+        color:'#016a19',
+        size:'normal',
+        title:'Green 900',
+        description:'$cmds-g-color-green-900',
+    },
+    {
+        id:'legacy-green-400',
+        color:'#97c456',
+        size:'normal',
+        title:'Legacy green 400',
+        description:'$cmds-g-legacy-color-green-400',
+    },
+    {
+        id:'legacy-green-500',
+        color:'#81b245',
+        size:'normal',
+        title:'Legacy green 500',
+        description:'$cmds-g-legacy-color-green-500',
+    },
+    {
+        id:'legacy-green-600',
+        color:'#70a438',
+        size:'normal',
+        title:'Legacy green 600',
+        description:'$cmds-g-legacy-color-green-600',
+    },
+    {
+        id:'legacy-green-700',
+        color:'#61962b',
+        size:'normal',
+        title:'Legacy green 700',
+        description:'$cmds-g-legacy-color-green-700',
+    },
+    {
+        id:'legacy-green-800',
+        color:'#518a1f',
+        size:'normal',
+        title:'Legacy green 800',
+        description:'$cmds-g-legacy-color-green-800',
+    },
+    {
+        id:'legacy-green-900',
+        color:'#30690b',
+        size:'normal',
+        title:'Legacy green 900',
+        description:'$cmds-g-legacy-color-green-900',
+    },
+];
+
+const blueColours = [
+    {
+        id:'blue',
+        color:'#65b9ff',
+        title:'Blue',
+        description:'$cmds-g-color-blue',
+    },
+    {
+        id:'blue-100',
+        color:'#d1e2fc',
+        title:'Blue 100',
+        description:'$cmds-g-color-blue-100',
+    },
+    {
+        id:'blue-200',
+        color:'#b0d2fb',
+        title:'Blue 200',
+        description:'$cmds-g-color-blue-200',
+    },
+    {
+        id:'blue-300',
+        color:'#a2c6fa',
+        title:'Blue 300',
+        description:'$cmds-g-color-blue-300',
+    },
+    {
+        id:'blue-400',
+        color:'#63b1f9',
+        title:'Blue 400',
+        description:'$cmds-g-color-blue-400',
+    },
+    {
+        id:'blue-500',
+        color:'#509cf6',
+        title:'Blue 500',
+        description:'$cmds-g-color-blue-500',
+    },
+    {
+        id:'blue-600',
+        color:'#428cf4',
+        title:'Blue 600',
+        description:'$cmds-g-color-blue-600',
+    },
+    {
+        id:'blue-700',
+        color:'#347df1',
+        title:'Blue 700',
+        description:'$cmds-g-color-blue-700',
+    },
+    {
+        id:'blue-800',
+        color:'#266ef0',
+        title:'Blue 800',
+        description:'$cmds-g-color-blue-800',
+    },
+    {
+        id:'blue-900',
+        color:'#104ce8',
+        title:'Blue 900',
+        description:'$cmds-g-color-blue-900',
+    },
 ]
 
 const Color = () => {
@@ -215,470 +565,17 @@ const Color = () => {
 
             <ColorLayout gridTemplateColumns="1fr 1fr 1fr" marginTop="0px">
                 <ColorGroup title="Statuses" colors={statusColours} />
-
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Data visualization</h2>
-                <div className="cmds-docs-color-column">
-                    <ColorSwatch
-                        id="comparison-1"
-                        backgroundColor="#cae1fc"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Comparison 1 blue"
-                        description="Similar data comparison point 1"
-                    />
-                    <ColorSwatch
-                        id="comparison-2"
-                        backgroundColor="#96c4fa"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Comparison 2 blue"
-                        description="Similar data comparison point 2"
-                    />
-                    <ColorSwatch
-                        id="comparison-3"
-                        backgroundColor="#509cf6"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Comparison 3 blue"
-                        description="Similar data comparison point 3"
-                    />
-                    <ColorSwatch
-                        id="comparison-4"
-                        backgroundColor="#347df1"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Comparison 4 blue"
-                        description="Similar data comparison point 4"
-                    />
-                    <ColorSwatch
-                        id="comparison-5"
-                        backgroundColor="#104ce8"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Comparison 5 blue"
-                        description="Similar data comparison point 5"
-                    />
-
-                    <ColorSwatch
-                        id="positive-bg"
-                        backgroundColor="#bae8cf"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Positive change background"
-                        description="Positive change"
-                    />
-
-                    <ColorSwatch
-                        id="positive-text"
-                        backgroundColor="#016a19"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Positive change text"
-                        description="Positive change text colour"
-                    />
-
-                    <ColorSwatch
-                        id="negative-bg"
-                        backgroundColor="#f9cbc7"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Negative change background"
-                        description="Negative change background color"
-                    />
-
-                    <ColorSwatch
-                        id="negative-text"
-                        backgroundColor="#ad0201"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Negative change text"
-                        description="Negative change text color"
-                    />
-
-                    <ColorSwatch
-                        id="neutral-bg"
-                        backgroundColor="#e9ebef"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Neutral change"
-                        description="Neutral"
-                    />
-                </div>
-            </div>
-
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Code syntax</h2>
-                <div className="cmds-docs-color-column">
-                    <ColorSwatch
-                        id="syntax-bg-color"
-                        backgroundColor="#fff"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Code background color white"
-                        description="Syntax background color"
-                        style={{border: '1px solid #ddd'}}
-                    />
-                    <ColorSwatch
-                        id="syntax-text-color"
-                        backgroundColor="#393A34"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Code text color grey"
-                        description="Default text color"
-                    />
-                    <ColorSwatch
-                        id="syntax-comment-color"
-                        backgroundColor="#008000"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Code comment text color green"
-                        description="Comment color"
-                    />
-
-                    <ColorSwatch
-                        id="syntax-markup-component-color"
-                        backgroundColor="#2B91AF"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Code markup text color turquoise"
-                        description="Markup component color"
-                    />
-                    <ColorSwatch
-                        id="syntax-attribute-color"
-                        backgroundColor="#5675dc"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Code attribute text color periwinkle"
-                        description="Attribute name color"
-                    />
-                    <ColorSwatch
-                        id="syntax-css-color"
-                        backgroundColor="#dc7e56"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Code CSS text color rust"
-                        description="CSS Color"
-                    />
-                    <ColorSwatch
-                        id="syntax-css-attribute-color"
-                        backgroundColor="#8a8b93"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Code CSS attribute name text color grey medium"
-                        description="CSS Attribute name color"
-                    />
-                </div>
-            </div>
+                <ColorGroup title="Data visualization" colors={dataVizColours} />
+                <ColorGroup title="Code syntax" colors={codeColours} />
             </ColorLayout>
 
 
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px'}}>
-
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Greys</h2>
-                <div className="cmds-docs-color-column">
-                    <ColorSwatch
-                        id="dark-grey"
-                        backgroundColor="#5d5d65"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Dark grey"
-                        description="$cmds-g-color-dark-grey"
-                    />
-                    <ColorSwatch
-                        id="grey"
-                        backgroundColor="#8a8b93"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Grey"
-                        description="$cmds-g-color-grey"
-                    />
-                    <ColorSwatch
-                        id="medium-grey"
-                        backgroundColor="#bebec2"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Medium grey"
-                        description="$cmds-g-color-medium-grey"
-                    />
-                    <ColorSwatch
-                        id="light-grey"
-                        backgroundColor="#ececed"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Light grey"
-                        description="$cmds-g-color-light-grey"
-                    />
-                    <ColorSwatch
-                        id="grey-100"
-                        backgroundColor="#f5f6f8"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Grey 100"
-                        description="$cmds-g-color-grey-100"
-                    />
-                    <ColorSwatch
-                        id="grey-200"
-                        backgroundColor="#e9ebef"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Grey 200"
-                        description="$cmds-g-color-grey-200"
-                    />
-                    <ColorSwatch
-                        id="grey-300"
-                        backgroundColor="#d2d7df"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Grey 300"
-                        description="$cmds-g-color-grey-300"
-                    />
-                    <ColorSwatch
-                        id="grey-400"
-                        backgroundColor="#c7cdd6"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Grey 400"
-                        description="$cmds-g-color-grey-400"
-                    />
-                    <ColorSwatch
-                        id="grey-500"
-                        backgroundColor="#bcc3ce"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Grey 500"
-                        description="$cmds-g-color-grey-500"
-                    />
-                    <ColorSwatch
-                        id="grey-600"
-                        backgroundColor="#a5afbe"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Grey 600"
-                        description="$cmds-g-color-grey-600"
-                    />
-                    <ColorSwatch
-                        id="grey-700"
-                        backgroundColor="#8e9aad"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Grey 700"
-                        description="$cmds-g-color-grey-700"
-                    />
-                    <ColorSwatch
-                        id="grey-800"
-                        backgroundColor="#717a8a"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Grey 800"
-                        description="$cmds-g-color-grey-800"
-                    />
-                    <ColorSwatch
-                        id="grey-900"
-                        backgroundColor="#434d5d"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Grey 900"
-                        description="$cmds-g-color-grey-900"
-                    />
-                </div>
-            </div>
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Greens</h2>
-                <div className="cmds-docs-color-column">
-                    <ColorSwatch
-                        id="g-color-green"
-                        backgroundColor="#a6dc56"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Green"
-                        description="$cmds-g-color-green"
-                    />
-                    <ColorSwatch
-                        id="green-300"
-                        backgroundColor="#76d1a1"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Green 300"
-                        description="$cmds-g-color-green-300"
-                    />
-                    <ColorSwatch
-                        id="green-400"
-                        backgroundColor="#23c576"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Green 400"
-                        description="$cmds-g-color-green-400"
-                    />
-                    <ColorSwatch
-                        id="green-500"
-                        backgroundColor="#1bb362"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Green 500"
-                        description="$cmds-g-color-green-500"
-                    />
-                    <ColorSwatch
-                        id="green-600"
-                        backgroundColor="#14a553"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Green 600"
-                        description="$cmds-g-color-green-600"
-                    />
-                    <ColorSwatch
-                        id="green-700"
-                        backgroundColor="#0e9843"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Green 700"
-                        description="$cmds-g-color-green-700"
-                    />
-                    <ColorSwatch
-                        id="green-900"
-                        backgroundColor="#016a19"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Green 900"
-                        description="$cmds-g-color-green-900"
-                    />
-                    <ColorSwatch
-                        id="legacy-green-400"
-                        backgroundColor="#97c456"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Legacy green 400"
-                        description="$cmds-g-legacy-color-green-400"
-                    />
-                    <ColorSwatch
-                        id="legacy-green-500"
-                        backgroundColor="#81b245"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Legacy green 500"
-                        description="$cmds-g-legacy-color-green-500"
-                    />
-                    <ColorSwatch
-                        id="legacy-green-600"
-                        backgroundColor="#70a438"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Legacy green 600"
-                        description="$cmds-g-legacy-color-green-600"
-                    />
-                    <ColorSwatch
-                        id="legacy-green-700"
-                        backgroundColor="#61962b"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Legacy green 700"
-                        description="$cmds-g-legacy-color-green-700"
-                    />
-                    <ColorSwatch
-                        id="legacy-green-800"
-                        backgroundColor="#518a1f"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Legacy green 800"
-                        description="$cmds-g-legacy-color-green-800"
-                    />
-                    <ColorSwatch
-                        id="legacy-green-900"
-                        backgroundColor="#30690b"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Legacy green 900"
-                        description="$cmds-g-legacy-color-green-900"
-                    />
-                </div>
-            </div>
-
-            <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-                <h2>Blues</h2>
-                <div className="cmds-docs-color-column">
-                    <ColorSwatch
-                        id="blue"
-                        backgroundColor="#65b9ff"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Blue"
-                        description="$cmds-g-color-blue"
-                    />
-                    <ColorSwatch
-                        id="blue-100"
-                        backgroundColor="#d1e2fc"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Blue 100"
-                        description="$cmds-g-color-blue-100"
-                    />
-                    <ColorSwatch
-                        id="blue-200"
-                        backgroundColor="#b0d2fb"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Blue 200"
-                        description="$cmds-g-color-blue-200"
-                    />
-                    <ColorSwatch
-                        id="blue-300"
-                        backgroundColor="#a2c6fa"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Blue 300"
-                        description="$cmds-g-color-blue-300"
-                    />
-                    <ColorSwatch
-                        id="blue-400"
-                        backgroundColor="#63b1f9"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Blue 400"
-                        description="$cmds-g-color-blue-400"
-                    />
-                    <ColorSwatch
-                        id="blue-500"
-                        backgroundColor="#509cf6"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Blue 500"
-                        description="$cmds-g-color-blue-500"
-                    />
-                    <ColorSwatch
-                        id="blue-600"
-                        backgroundColor="#428cf4"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Blue 600"
-                        description="$cmds-g-color-blue-600"
-                    />
-                    <ColorSwatch
-                        id="blue-700"
-                        backgroundColor="#347df1"
-                        color="rgba(0,0,0,0.8)"
-                        size="normal"
-                        title="Blue 700"
-                        description="$cmds-g-color-blue-700"
-                    />
-                    <ColorSwatch
-                        id="blue-800"
-                        backgroundColor="#266ef0"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Blue 800"
-                        description="$cmds-g-color-blue-800"
-                    />
-                    <ColorSwatch
-                        id="blue-900"
-                        backgroundColor="#104ce8"
-                        color="rgba(255,255,255,0.8)"
-                        size="normal"
-                        title="Blue 900"
-                        description="$cmds-g-color-blue-900"
-                    />
-                </div>
-            </div>
+            <ColorLayout gridTemplateColumns="1fr 1fr 1fr 1fr" marginTop="0px">
+                <ColorGroup title="Greys" colors={greyColours} />
+                <ColorGroup title="Greens" colors={greenColours} />
+                <ColorGroup title="Blues" colors={blueColours} />
+                <ColorGroup title="Reds" colors={[]} />
+                <ColorGroup title="Oranges" colors={[]} />
 
             <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
                 <h2>Reds</h2>
@@ -758,9 +655,10 @@ const Color = () => {
 
                 </div>
             </div>
-            </div>
+            </ColorLayout>
 
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gridGap: '0.5rem', borderTop: '1px solid var(--cmds-docs-color-border-other)', paddingTop: '48px'}}>
+            <ColorLayout gridTemplateColumns="1fr 1fr 1fr 1fr" marginTop="0px">
+
 
             <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
 
@@ -956,7 +854,7 @@ const Color = () => {
                     </div>
                 </div>
 
-            </div>
+            </ColorLayout>
         </div>
     );
 };
