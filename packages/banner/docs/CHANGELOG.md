@@ -1,3 +1,6 @@
+#### 11.3.0 (6 Dec 2021)
+* Add: Custom property for heading `margin-top`: `--cmds-interface-banner-heading-margin-top`. Move the margin-top from the `.cmds-banner__content` to the `.cmds-banner__heading` since it was relevant to the heading, not the content and provides more flexibility if the header is not present.
+
 #### 11.2.0 (1 Nov 2021)
 * Add: Custom property interface. Following the pattern `--cmds-interface-banner-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. Some spacing and border width is determined by the values you set. The available properties are:
     - `--cmds-interface-banner-spacing-vertical` (top and bottom spacing)

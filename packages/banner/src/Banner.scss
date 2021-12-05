@@ -6,6 +6,7 @@
     --cmds-interface-banner-spacing-horizontal: rem($cmds-banner-padding-horizontal);
     --cmds-interface-banner-heading-font-size: rem($cmds-banner-heading-font-size);
     --cmds-interface-banner-heading-line-height: $cmds-g-line-height;
+    --cmds-interface-banner-heading-margin-top: rem(2);
     --cmds-interface-banner-font-size: rem($cmds-g-font-size--base);
     --cmds-interface-banner-line-height: $cmds-g-line-height;
     --cmds-interface-banner-icon-dimensions: rem($cmds-banner-icon-min-width);
@@ -75,7 +76,6 @@
 
 .cmds-banner__content {
     font-size: var(--cmds-interface-banner-font-size);
-    margin-top: rem(2);
     padding-left: calc(0.75 * var(--cmds-interface-banner-spacing-horizontal));
 }
 
@@ -84,6 +84,7 @@
     font-weight: $cmds-banner-heading-font-weight;
     line-height: var(--cmds-interface-banner-heading-line-height);
     margin: 0; // defensive margin for Approvals banner in monolith: app/js/src/app/global/approvalsbanner/app.scss
+    margin-top: var(--cmds-interface-banner-heading-margin-top);
 }
 
 .cmds-banner__text {
