@@ -12,9 +12,10 @@ const UnionTypeDefinitions = ({title = 'Available values:', data, defaultValue, 
                     <ul className="cmds-docs-properties-list">
                     {data.map((item, index) => {
                         const isDefaultValue = defaultValue === item.value;
+                        const hasValue = Boolean(item.value);
                         return (
                             <li key={`prop-${index}`} className="cmds-docs-properties-list__item">
-                                <code>{item.value}</code> {isDefaultValue && <span>(default)</span>}
+                                <code>{hasValue ? item.value : item.name}</code> {isDefaultValue && <span>(default)</span>}
                             </li>
                         );
                     })}
