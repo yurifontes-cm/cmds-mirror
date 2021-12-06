@@ -1,3 +1,6 @@
+#### 18.0.0 (6 Dec 2021)
+* Change: Buttons no longer wrap when there is not enough space, this will prevent the UI from collapsing in an undesirable manner.
+
 #### 17.2.0 (17 Nov 2021)
 * Add: New `FilterButton` export.
 
