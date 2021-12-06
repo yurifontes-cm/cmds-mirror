@@ -1,5 +1,40 @@
 @import '@cmds/css-internal/index.scss';
 
-// .cmds-multi-state-icon.cmds-multi-state-icon--state-active .cmds-icon {
-//     color: $cmds-g-color-orange-400;
-// }
+/**
+ * Tick icon.
+ */
+
+.cmds-multi-state-icon-tick__path {
+    stroke-width: 3;
+    // stroke-dashoffset: 0;
+    transition: stroke-dashoffset $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+}
+
+.cmds-multi-state-icon-tick__circle {
+    stroke-dasharray: 157;
+}
+
+.cmds-multi-state-icon-tick__check {
+    stroke-dasharray: 34;
+    transform: translate(1px, 1px);
+}
+
+/**
+ * Tick icon animated.
+ */
+
+.cmds-multi-state-icon.cmds-multi-state-icon--state-animated .cmds-multi-state-icon-tick__path {
+    stroke-dashoffset: 0;
+}
+
+.cmds-multi-state-icon.cmds-multi-state-icon--state-animated .cmds-multi-state-icon-tick__check {
+    transition-delay: 0.5s;
+}
+
+.cmds-multi-state-icon.cmds-multi-state-icon--state-animated .cmds-multi-state-icon-tick__circle {
+    stroke-dashoffset: 157;
+}
+
+.cmds-multi-state-icon.cmds-multi-state-icon--state-animated .cmds-multi-state-icon-tick__check {
+    stroke-dashoffset: 34;
+}

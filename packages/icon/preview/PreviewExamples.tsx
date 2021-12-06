@@ -106,6 +106,10 @@ const controls = [
                 name: 'Disabled',
                 id: 'disabled',
             },
+            {
+                name: 'Animated',
+                id: 'animated',
+            },
         ],
     },
     {

@@ -7,7 +7,7 @@ import {TickIcon} from './TickIcon';
 import './MultiStateIcon.scss';
 
 interface Props extends BaseIconProps {
-    state: 'active' | 'inactive' | 'disabled';
+    state: 'active' | 'inactive' | 'disabled' | 'animated';
     symbol: 'star' | 'tick';
 }
 
@@ -44,17 +44,25 @@ const MultiStateIcon = (({
         },
         tick: {
             active: {
-                icon: <TickIcon />,
+                icon: <TickIcon color="#70a438" />, // $cmds-g-legacy-color-green-600
                 viewBox: `0 0 54 54`,
+                color: '',
             },
             inactive: {
-                icon: <TickIcon />,
+                icon: <TickIcon color="#8e9aad" />, // $cmds-g-color-text-secondary-medium
                 viewBox: `0 0 54 54`,
+                color: '',
             },
             disabled: {
-                icon: <TickIcon />,
+                icon: <TickIcon color="#d2d7df" />, // $cmds-g-color-disabled or grey-300
                 viewBox: `0 0 54 54`,
-            }
+                color: '',
+            },
+            animated: {
+                icon: <TickIcon color="#70a438" />, // $cmds-g-legacy-color-green-600
+                viewBox: `0 0 54 54`,
+                color: '',
+            },
         }
     }
 
@@ -69,6 +77,7 @@ const MultiStateIcon = (({
             <Icon
                 viewBox={viewBox}
                 color={color}
+                size={props.size}
             >
                 {displayIcon}
             </Icon>
