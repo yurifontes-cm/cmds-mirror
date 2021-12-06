@@ -6,14 +6,14 @@ export const typographyColours = [
         color: '#434d5d',
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Default text color used everywhere in our application',
-        title: 'Primary text grey',
+        title: 'Primary',
     },
     {
         id: 'text-primary-alternate',
         color: '#717a8a',
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Alternative text color, darker',
-        title: 'Secondary text grey',
+        title: 'Secondary',
     },
 
     {
@@ -21,19 +21,19 @@ export const typographyColours = [
         color: '#8e9aad',
         textColor: 'rgba(255, 255, 255, 0.8)',
         description: 'Alternative text color, medium',
-        title: 'Tertiary text grey medium',
+        title: 'Tertiary',
     },
-    {
-        id: 'text-light-alternate',
-        color: '#a5afbe',
-        title: 'Secondary text grey light',
-        description: 'Alternative text color, light',
-    },
+    // {
+    //     id: 'text-light-alternate',
+    //     color: '#a5afbe',
+    //     title: 'Secondary text grey light',
+    //     description: 'Alternative text',
+    // },
     {
         id: 'text-inactive',
         color: '#bcc3ce',
         description: 'Inactive text color',
-        title: 'Inactive text',
+        title: 'Inactive',
 
     },
 ];
@@ -101,41 +101,28 @@ export const backgroundColours = [
     {
         id:'main-bg-color',
         color:'#fff',
-        description:'Background white color',
-        title:'Background white',
+        description:'Default background',
+        title:'Base',
         borderStyle: '1px solid #ddd',
     },
     {
         id:'background-dark',
         color:'#434d5d',
         textColor: 'rgba(255, 255, 255, 0.8)',
-        title:'Background grey dark',
+        title:'Dark',
         description:'Background grey dark',
     },
     {
         id:'background-medium',
         color:'#e9ebef',
-        title:'Background grey medium',
+        title:'Medium',
         description:'Background grey medium',
     },
     {
         id:'background-light',
         color:'#f5f6f8',
-        title:'Background grey light',
+        title:'Light',
         description:'Background grey light',
-    },
-    {
-        id:'background-primary-green',
-        color:'#61962b',
-        textColor: 'rgba(255, 255, 255, 0.8)',
-        title:'Background green dark',
-        description:'Background green dark',
-    },
-    {
-        id:'background-secondary-green',
-        color:'#81b245',
-        title:'Background green light',
-        description:'Background green light',
     },
 ];
 
@@ -143,19 +130,19 @@ export const borderColours = [
     {
         id:'border-primary',
         color:'#d2d7df',
-        title:'Primary border grey',
+        title:'Primary',
         description:'Primary border',
     },
     {
         id:'border-tertiary',
         color:'#e9ebef',
-        title:'Primary border grey light',
+        title:'Primary light',
         description:'Border lighter',
     },
     {
         id:'border-secondary',
         color:'#c7cdd6',
-        title:'Secondary border grey',
+        title:'Secondary',
         description:'Border dark',
     },
 ];
