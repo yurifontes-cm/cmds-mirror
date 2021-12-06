@@ -556,6 +556,7 @@ export const redColours = [
         id:'red-600',
         color:'#e24437',
         title:'Red 600',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         description:'$cmds-g-color-red-600',
     },
     {
@@ -633,6 +634,7 @@ export const periwinkleColours = [
     {
         id:'periwinkle',
         color:'#5675dc',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Periwinkle',
         description:'$cmds-g-color-periwinkle',
     },
@@ -727,6 +729,7 @@ export const redColoursEnvelope = [
         id:'red',
         color:'#d63838',
         title:'Red',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         description:'$cmds-g-color-red',
     },
     {
@@ -778,6 +781,7 @@ export const coralColoursEnvelope = [
         id:'coral',
         color:'#ff7055',
         title:'Coral',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         description:'$cmds-g-color-coral',
     },
 ];
