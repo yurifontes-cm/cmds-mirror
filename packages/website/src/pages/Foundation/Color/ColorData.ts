@@ -299,30 +299,6 @@ export const codeColours = [
 
 export const greyColours = [
     {
-        id:'dark-grey',
-        color:'#5d5d65',
-        title:'Dark grey',
-        description:'$cmds-g-color-dark-grey',
-    },
-    {
-        id:'grey',
-        color:'#8a8b93',
-        title:'Grey',
-        description:'$cmds-g-color-grey',
-    },
-    {
-        id:'medium-grey',
-        color:'#bebec2',
-        title:'Medium grey',
-        description:'$cmds-g-color-medium-grey',
-    },
-    {
-        id:'light-grey',
-        color:'#ececed',
-        title:'Light grey',
-        description:'$cmds-g-color-light-grey',
-    },
-    {
         id:'grey-100',
         color:'#f5f6f8',
         title:'Grey 100',
@@ -361,31 +337,27 @@ export const greyColours = [
     {
         id:'grey-700',
         color:'#8e9aad',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Grey 700',
         description:'$cmds-g-color-grey-700',
     },
     {
         id:'grey-800',
         color:'#717a8a',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Grey 800',
         description:'$cmds-g-color-grey-800',
     },
     {
         id:'grey-900',
         color:'#434d5d',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Grey 900',
         description:'$cmds-g-color-grey-900',
     },
 ];
 
 export const greenColours = [
-    {
-        id:'g-color-green',
-        color:'#a6dc56',
-        size:'normal',
-        title:'Green',
-        description:'$cmds-g-color-green',
-    },
     {
         id:'green-300',
         color:'#76d1a1',
@@ -417,15 +389,15 @@ export const greenColours = [
     {
         id:'green-700',
         color:'#0e9843',
-        size:'normal',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Green 700',
         description:'$cmds-g-color-green-700',
     },
     {
         id:'green-900',
         color:'#016a19',
-        size:'normal',
         title:'Green 900',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         description:'$cmds-g-color-green-900',
     },
     {
@@ -445,40 +417,34 @@ export const greenColours = [
     {
         id:'legacy-green-600',
         color:'#70a438',
-        size:'normal',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Legacy green 600',
         description:'$cmds-g-legacy-color-green-600',
     },
     {
         id:'legacy-green-700',
         color:'#61962b',
-        size:'normal',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Legacy green 700',
         description:'$cmds-g-legacy-color-green-700',
     },
     {
         id:'legacy-green-800',
         color:'#518a1f',
-        size:'normal',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Legacy green 800',
         description:'$cmds-g-legacy-color-green-800',
     },
     {
         id:'legacy-green-900',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         color:'#30690b',
-        size:'normal',
         title:'Legacy green 900',
         description:'$cmds-g-legacy-color-green-900',
     },
 ];
 
 export const blueColours = [
-    {
-        id:'blue',
-        color:'#65b9ff',
-        title:'Blue',
-        description:'$cmds-g-color-blue',
-    },
     {
         id:'blue-100',
         color:'#d1e2fc',
@@ -513,22 +479,26 @@ export const blueColours = [
         id:'blue-600',
         color:'#428cf4',
         title:'Blue 600',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         description:'$cmds-g-color-blue-600',
     },
     {
         id:'blue-700',
         color:'#347df1',
         title:'Blue 700',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         description:'$cmds-g-color-blue-700',
     },
     {
         id:'blue-800',
         color:'#266ef0',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Blue 800',
         description:'$cmds-g-color-blue-800',
     },
     {
         id:'blue-900',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         color:'#104ce8',
         title:'Blue 900',
         description:'$cmds-g-color-blue-900',
@@ -536,13 +506,6 @@ export const blueColours = [
 ];
 
 export const redColours = [
-    {
-        id:'color-red',
-        color:'#d63838',
-        title:'Red',
-        description:'$cmds-g-color-red',
-    },
-
     {
         id:'red-100',
         color:'#f9cbc7',
@@ -570,11 +533,13 @@ export const redColours = [
     {
         id:'red-700',
         color:'#dd362a',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         title:'Red 700',
         description:'$cmds-g-color-red-700',
     },
     {
         id:'red-800',
+        textColor: 'rgba(255, 255, 255, 0.8)',
         color:'#d8281e',
         title:'Red 800',
         description:'$cmds-g-color-red-800',
@@ -589,3 +554,247 @@ export const orangeColours = [
         description:'$cmds-g-color-orange-400',
     },
 ];
+
+export const tealColours = [
+    {
+        id:'teal',
+        color:'#51cfdb',
+        title:'Teal',
+        description:'$cmds-g-color-teal',
+    },
+
+    {
+        id:'teal-light',
+        color:'#beedf2',
+        title:'Teal light',
+        description:'$cmds-g-color-teal-light',
+    },
+
+    {
+        id:'teal-lighter',
+        color:'#e9f9fb',
+        title:'Teal lighter',
+        description:'$cmds-g-color-teal-lighter',
+    },
+];
+
+export const aquamarineColours = [
+    {
+        id:'aquamarine',
+        color:'#3cd7ab',
+        title:'Aquamarine',
+        description:'$cmds-g-color-aquamarine',
+    },
+
+    {
+        id:'aquamarine-light',
+        color:'#b6f0df',
+        title:'Aquamarine light',
+        description:'$cmds-g-color-aquamarine-light',
+    },
+
+    {
+        id:'aquamarine-lighter',
+        color:'#e7faf4',
+        title:'Aquamarine lighter',
+        description:'$cmds-g-color-aquamarine-lighter',
+    },
+];
+
+export const periwinkleColours = [
+    {
+        id:'periwinkle',
+        color:'#5675dc',
+        title:'Periwinkle',
+        description:'$cmds-g-color-periwinkle',
+    },
+
+    {
+        id:'periwinkle-light',
+        color:'#C0CBF2',
+        title:'Periwinkle light',
+        description:'$cmds-g-color-periwinkle-light',
+    },
+
+    {
+        id:'periwinkle-lighter',
+        color:'#eaeefb',
+        title:'Periwinkle lighter',
+        description:'$cmds-g-color-periwinkle-lighter',
+    },
+];
+
+export const purpleColours = [
+    {
+        id:'purple',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        color:'#7856ff',
+        title:'Purple',
+        description:'$cmds-g-color-purple',
+    },
+
+    {
+        id:'purple-light',
+        color:'#ccc0ff',
+        title:'Purple light',
+        description:'$cmds-g-color-purple-light',
+    },
+
+    {
+        id:'purple-lighter',
+        color:'#eeeaff',
+        title:'Purple lighter',
+        description:'$cmds-g-color-purple-lighter',
+    },
+];
+
+export const yellowColours = [
+    {
+        id:'yellow',
+        color:'#dcbd56',
+        title:'Yellow',
+        description:'$cmds-g-color-yellow',
+    },
+
+    {
+        id:'yellow-light',
+        color:'#f2e6c0',
+        title:'Yellow light',
+        description:'$cmds-g-color-yellow-light',
+    },
+
+    {
+        id:'yellow-lighter',
+        color:'#fbf7ea',
+        title:'Yellow lighter',
+        description:'$cmds-g-color-yellow-lighter',
+    },
+];
+
+export const tangerineColours = [
+    {
+        id:'tangerine',
+        color:'#dc7e56',
+        title:'Tangerine',
+        description:'$cmds-g-color-tangerine',
+    },
+
+    {
+        id:'tangerine-light',
+        color:'#f2cfc0',
+        title:'Tangerine light',
+        description:'$cmds-g-color-tangerine-light',
+    },
+
+    {
+        id:'tangerine-lighter',
+        color:'#fbefea',
+        title:'Tangerine lighter',
+        description:'$cmds-g-color-tangerine-lighter',
+    },
+];
+
+export const redColoursEnvelope = [
+    {
+        id:'red',
+        color:'#d63838',
+        title:'Red',
+        description:'$cmds-g-color-red',
+    },
+    {
+        id:'red-light',
+        color:'#f0b4b4',
+        title:'Red light',
+        description:'$cmds-g-color-red-light',
+    },
+    {
+        id:'red-lighter',
+        color:'#fae6e6',
+        title:'Red lighter',
+        description:'$cmds-g-color-red-lighter',
+    },
+];
+
+export const blueColoursEnvelope = [
+    {
+        id:'blue',
+        color:'#65b9ff',
+        title:'Blue',
+        description:'$cmds-g-color-blue',
+    },
+];
+
+export const greenColoursEnvelope = [
+    {
+        id:'green',
+        color:'#a6dc56',
+        title:'Green',
+        description:'$cmds-g-color-green',
+    },
+    {
+        id:'green-light',
+        color:'#a6dc56',
+        title:'Green light',
+        description:'$cmds-g-color-green-light',
+    },
+    {
+        id:'green-lighter',
+        color:'#f4fbea',
+        title:'Green lighter',
+        description:'$cmds-g-color-green-lighter',
+    },
+];
+
+export const coralColoursEnvelope = [
+    {
+        id:'coral',
+        color:'#ff7055',
+        title:'Coral',
+        description:'$cmds-g-color-coral',
+    },
+];
+
+export const blackColoursEnvelope = [
+    {
+        id: 'almost-black',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        color: '#2a2941',
+        title: 'Almost black',
+        description: '$cmds-g-color-almost-black',
+    },
+];
+
+export const greyColoursEnvelope = [
+    {
+        id: 'dark-grey',
+        color: '#5d5d65',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        title: 'Dark grey',
+        description: '$cmds-g-color-grey-dark',
+    },
+    {
+        id: 'grey',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        color: '#8a8b93',
+        title: 'Grey',
+        description: '$cmds-g-color-grey',
+    },
+    {
+        id: 'medium-grey',
+        color: '#bebec2',
+        title: 'Medium grey',
+        description: '$cmds-g-color-grey-medium',
+    },
+    {
+        id: 'light-grey',
+        color: '#ececed',
+        title: 'Light grey',
+        description: '$cmds-g-color-grey-light',
+    },
+    {
+        id: 'lighter-grey',
+        color: '#f6f6f6',
+        title: 'Lighter grey',
+        description: '$cmds-g-color-grey-lighter',
+    },
+]

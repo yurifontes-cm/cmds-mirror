@@ -6,22 +6,20 @@ interface ColorItem {
     color: string;
     textColor?: string;
     description: string;
-    title: string;
+    title?: string;
     borderStyle?: string;
 }
 
 interface ColorGroupProps {
     colors: ColorItem[];
-    title: string;
+    title?: string;
 }
 
 const ColorGroup = ({colors, title}: ColorGroupProps) => {
 
    return (
         <div className="cmds-docs-typography cmds-docs-typography--heading-spacing-none">
-
-                <h2 className="cmds-docs-heading-size-large">{title}</h2>
-
+                {title ? <h2 className="cmds-docs-heading-size-large">{title}</h2> : null}
                 <div className="cmds-docs-color-column">
                     {colors.map((colorItem => {
                         const {id, color, textColor = 'rgba(0, 0, 0, 0.8)', description, title: colorTitle, borderStyle} = colorItem;
