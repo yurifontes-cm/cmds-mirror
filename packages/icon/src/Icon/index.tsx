@@ -12,13 +12,13 @@ export interface BaseIconProps {
     label?: string;
     /** Signals if the icon’s SVG is an inline element. */
     isInlineBlock?: boolean;
+    /** Allows you to choose from a number of standard sizes. */
+    size: '8' | '16' | '20' | '24' | '28' | '32' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large' | string;
 }
 
 interface IconProps extends BaseIconProps {
     /** SVG viewbox. */
     viewBox: string;
-    /** Allows you to choose from a number of standard sizes. */
-    size: IconSize | string;
     /** Contents of the Icon, used for custom icons with `<Icon>` wrapper. */
     children: React.ReactNode;
 }
