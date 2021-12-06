@@ -3,6 +3,7 @@ import {staticExamples} from './StaticExamples';
 import classNames from 'classnames';
 
 import {
+    MultiStateIcon,
     AddIcon,
     ArrowRightIcon,
     ArrowDownIcon,
@@ -57,8 +58,60 @@ import {
 
 const controls = [
     {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Icon',
+                id: 'category-icon',
+            },
+            {
+                name: 'MultiStateIcon',
+                id: 'category-multi',
+            },
+        ]
+    },
+    {
+        name: 'Symbol',
+        id: 'symbol',
+        viewCategories: ['category-multi'],
+        type: 'select',
+        values: [
+            {
+                name: 'Star',
+                id: 'star',
+            },
+            {
+                name: 'Tick',
+                id: 'tick',
+            },
+        ]
+    },
+    {
+        name: 'State',
+        id: 'state',
+        viewCategories: ['category-multi'],
+        type: 'union',
+        values: [
+            {
+                name: 'Active',
+                id: 'active',
+            },
+            {
+                name: 'Inactive',
+                id: 'inactive',
+            },
+            {
+                name: 'Disabled',
+                id: 'disabled',
+            },
+        ],
+    },
+    {
         name: 'Icon',
         id: 'icon',
+        viewCategories: ['category-icon'],
         type: 'select',
         values: [
             {
@@ -264,6 +317,7 @@ const controls = [
     {
         name: 'Size',
         id: 'size',
+        viewCategories: ['category-icon', 'category-multi'],
         type: 'union',
         values: [
             {
@@ -303,6 +357,7 @@ const controls = [
     {
         name: 'Attributes',
         id: 'attributes',
+        viewCategories: ['category-icon', 'category-multi'],
         type: 'options',
         values: [
             {
@@ -314,6 +369,7 @@ const controls = [
     {
         name: 'Color',
         id: 'color',
+        viewCategories: ['category-icon'],
         type: 'union',
         values: [
             {
@@ -340,9 +396,12 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        viewCategory: 'category-icon',
         size: 'x-large',
         icon: 'InfoIcon',
         color: 'currentColor',
+        symbol: 'star',
+        state: 'active',
     },
 }
 
@@ -411,11 +470,21 @@ const InteractiveExample = ({controlState: exampleState}) => {
             'c-preview': true,
             'c-preview--has-custom-properties': exampleState.hasCustomProps,
         })}>
-            <Tag
-                size={exampleState.size}
-                color={exampleState.color}
-                {...specialProps}
-            />
+            {exampleState.viewCategory === 'category-icon' ?
+                <Tag
+                    size={exampleState.size}
+                    color={exampleState.color}
+                    {...specialProps}
+                />
+            :
+                <MultiStateIcon
+                    size={exampleState.size}
+                    color={exampleState.color}
+                    state={exampleState.state}
+                    symbol={exampleState.symbol}
+                    {...specialProps}
+                />
+            }
         </div>
     );
 }
