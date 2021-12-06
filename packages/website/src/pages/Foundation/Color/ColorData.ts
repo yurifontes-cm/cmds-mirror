@@ -164,69 +164,95 @@ export const statusColours = [
     {
         id:'status-success',
         color:'#61962b',
-        title:'Success green',
+        title:'Success',
         textColor: 'rgba(255, 255, 255, 0.8)',
         description:'Success',
     },
     {
         id:'status-info',
         color:'#104ce8',
-        title:'Info blue',
+        title:'Info',
         description:'Info',
         textColor: 'rgba(255, 255, 255, 0.8)',
     },
     {
         id:'status-error',
         color:'#e24437',
-        title:'Error red',
+        title:'Error',
         description:'Error',
     },
     {
         id:'status-warning',
         color:'#fb911b',
-        title:'Caution orange',
+        title:'Caution',
         description:'Caution',
     },
 ];
 
 export const dataVizColours = [
     {
+        id: 'opens',
+        color: '#60c775',
+        title: 'Opened',
+        description: 'Email opens',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+    },
+    {
+        id: 'clicks',
+        color: '#509cf6',
+        title: 'Clicked',
+        description: 'Email clicks',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+    },
+    {
+        id: 'delivered',
+        color: '#ffd06b',
+        title: 'Delivered',
+        description: 'Email delivered',
+    },
+    {
+        id: 'bounced',
+        color: '#fb911b',
+        title: 'Bounced',
+        description: 'Email delivered',
+    },
+    {
         id:'comparison-1',
         color:'#cae1fc',
-        title:'Comparison 1 blue',
+        title:'Comparison 1',
         description:'Similar data comparison point 1',
     },
     {
         id:'comparison-2',
         color:'#96c4fa',
-        title:'Comparison 2 blue',
+        title:'Comparison 2',
         description:'Similar data comparison point 2',
     },
     {
         id:'comparison-3',
         color:'#509cf6',
-        title:'Comparison 3 blue',
+        title:'Comparison 3',
         description:'Similar data comparison point 3',
     },
     {
         id:'comparison-4',
         color:'#347df1',
         textColor: 'rgba(255, 255, 255, 0.8)',
-        title:'Comparison 4 blue',
+        title:'Comparison 4',
         description:'Similar data comparison point 4',
     },
     {
         id:'comparison-5',
         color:'#104ce8',
         textColor: 'rgba(255, 255, 255, 0.8)',
-        title:'Comparison 5 blue',
+        title:'Comparison 5',
         description:'Similar data comparison point 5',
     },
 
     {
         id:'positive-bg',
         color:'#bae8cf',
-        title:'Positive change background',
+        title:'Positive background',
         description:'Positive change',
     },
 
@@ -234,14 +260,14 @@ export const dataVizColours = [
         id:'positive-text',
         color:'#016a19',
         textColor: 'rgba(255, 255, 255, 0.8)',
-        title:'Positive change text',
+        title:'Positive text',
         description:'Positive change text colour',
     },
 
     {
         id:'negative-bg',
         color:'#f9cbc7',
-        title:'Negative change background',
+        title:'Negative background',
         description:'Negative change background color',
     },
 
@@ -249,14 +275,14 @@ export const dataVizColours = [
         id:'negative-text',
         textColor: 'rgba(255, 255, 255, 0.8)',
         color:'#ad0201',
-        title:'Negative change text',
+        title:'Negative text',
         description:'Negative change text color',
     },
 
     {
         id:'neutral-bg',
         color:'#e9ebef',
-        title:'Neutral change',
+        title:'Neutral',
         description:'Neutral',
     },
 ];
@@ -265,14 +291,14 @@ export const codeColours = [
     {
         id:'syntax-bg-color',
         color:'#fff',
-        title:'Code background color white',
+        title:'Background',
         description:'Syntax background color',
         borderStyle: '1px solid #ddd',
     },
     {
         id:'syntax-text-color',
         color:'#393A34',
-        title:'Code text color grey',
+        title:'Default text',
         textColor: 'rgba(255, 255, 255, 0.8)',
         description:'Default text color',
     },
@@ -280,33 +306,34 @@ export const codeColours = [
         id:'syntax-comment-color',
         color:'#008000',
         textColor: 'rgba(255, 255, 255, 0.8)',
-        title:'Code comment text color green',
+        title:'Comment text',
         description:'Comment color',
     },
 
     {
         id:'syntax-markup-component-color',
         color:'#2B91AF',
-        title:'Code markup text color turquoise',
+        title:'Markup text',
         description:'Markup component color',
     },
     {
         id:'syntax-attribute-color',
         color:'#5675dc',
-        title:'Code attribute text color periwinkle',
+        title:'Attribute text',
         description:'Attribute name color',
     },
     {
         id:'syntax-css-color',
         color:'#dc7e56',
-        title:'Code CSS text color rust',
+        title:'CSS text',
         description:'CSS Color',
     },
     {
         id:'syntax-css-attribute-color',
         color:'#8a8b93',
-        title:'Code CSS attribute name text color grey medium',
+        title:'CSS attribute name text',
         description:'CSS Attribute name color',
+        textColor: 'rgba(255, 255, 255, 0.8)',
     },
 ];
 

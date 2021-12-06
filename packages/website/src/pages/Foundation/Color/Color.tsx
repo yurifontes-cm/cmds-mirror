@@ -1,7 +1,6 @@
 import React, {useEffect} from 'react';
 import './Color.css';
 import {PageHeading} from '../../../components/PageHeading';
-import {ColorSwatch} from './ColorSwatch';
 import {ColorLayout} from './ColorLayout';
 import {ColorGroup} from './ColorGroup';
 import {
@@ -56,8 +55,8 @@ const Color = () => {
                 </ColorLayout>
 
                 <ColorLayout columns={3}>
-                    <ColorGroup title="Statuses" colors={statusColours} />
                     <ColorGroup title="Data visualization" colors={dataVizColours} />
+                    <ColorGroup title="Statuses" colors={statusColours} />
                     <ColorGroup title="Code syntax" colors={codeColours} />
                 </ColorLayout>
 
