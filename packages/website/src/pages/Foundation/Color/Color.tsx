@@ -54,8 +54,10 @@ const Color = () => {
                 <ColorGroup title="Greys" colors={greyColours} />
                 <ColorGroup title="Greens" colors={greenColours} />
                 <ColorGroup title="Blues" colors={blueColours} />
-                <ColorGroup title="Reds" colors={redColours} />
-                <ColorGroup title="Oranges" colors={orangeColours} />
+                <div>
+                    <ColorGroup title="Reds" colors={redColours} />
+                    <ColorGroup title="Oranges" colors={orangeColours} />
+                </div>
             </ColorLayout>
 
             <ColorLayout gridTemplateColumns="1fr 1fr 1fr 1fr" marginTop="0px">
