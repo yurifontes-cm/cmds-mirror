@@ -68,7 +68,7 @@ const MultiStateIcon = (({
                 viewBox: `0 0 54 54`,
                 color: '',
             },
-        }
+        },
     }
 
     const iconSymbol = iconOutput[symbol];
