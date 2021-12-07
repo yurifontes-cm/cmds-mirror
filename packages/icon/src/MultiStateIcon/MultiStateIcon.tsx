@@ -7,7 +7,7 @@ import {TickIcon} from './TickIcon';
 import './MultiStateIcon.scss';
 
 interface Props extends BaseIconProps {
-    state: 'active' | 'inactive' | 'disabled' | 'animated';
+    state: 'active' | 'inactive' | 'disabled' | 'resting' | 'animated';
     symbol: 'star' | 'tick';
 }
 
@@ -21,6 +21,7 @@ const MultiStateIcon = (({
         {
             'cmds-multi-state-icon': true,
             [`cmds-multi-state-icon--state-${state}`]: true,
+            [`cmds-multi-state-icon--state-resting`]: state === 'resting' || state === 'animated',
         }
     );
 
@@ -55,6 +56,11 @@ const MultiStateIcon = (({
             },
             disabled: {
                 icon: <TickIcon color="#d2d7df" />, // $cmds-g-color-disabled or grey-300
+                viewBox: `0 0 54 54`,
+                color: '',
+            },
+            resting: {
+                icon: <TickIcon />,
                 viewBox: `0 0 54 54`,
                 color: '',
             },

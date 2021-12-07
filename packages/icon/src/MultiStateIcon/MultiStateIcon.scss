@@ -6,8 +6,6 @@
 
 .cmds-multi-state-icon-tick__path {
     stroke-width: 3;
-    // stroke-dashoffset: 0;
-    transition: stroke-dashoffset $cmds-g-transition-base $cmds-g-transition-ease-in-out;
 }
 
 .cmds-multi-state-icon-tick__circle {
@@ -20,21 +18,23 @@
 }
 
 /**
- * Tick icon animated.
+ * Tick icon animated “resting state” & animated.
+ * The `--state-resting` serves as the starting point of animating the icon.
  */
 
-.cmds-multi-state-icon.cmds-multi-state-icon--state-animated .cmds-multi-state-icon-tick__path {
-    stroke-dashoffset: 0;
+.cmds-multi-state-icon.cmds-multi-state-icon--state-resting .cmds-multi-state-icon-tick__path {
+    transition: stroke-dashoffset $cmds-g-transition-base $cmds-g-transition-ease-in-out;
 }
 
-.cmds-multi-state-icon.cmds-multi-state-icon--state-animated .cmds-multi-state-icon-tick__check {
-    transition-delay: 0.5s;
-}
-
-.cmds-multi-state-icon.cmds-multi-state-icon--state-animated .cmds-multi-state-icon-tick__circle {
+.cmds-multi-state-icon.cmds-multi-state-icon--state-resting .cmds-multi-state-icon-tick__circle {
     stroke-dashoffset: 157;
 }
 
-.cmds-multi-state-icon.cmds-multi-state-icon--state-animated .cmds-multi-state-icon-tick__check {
+.cmds-multi-state-icon.cmds-multi-state-icon--state-resting .cmds-multi-state-icon-tick__check {
     stroke-dashoffset: 34;
+    transition-delay: 0.5s;
+}
+
+.cmds-multi-state-icon.cmds-multi-state-icon--state-resting.cmds-multi-state-icon--state-animated .cmds-multi-state-icon-tick__path {
+    stroke-dashoffset: 0;
 }

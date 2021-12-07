@@ -107,6 +107,10 @@ const controls = [
                 id: 'disabled',
             },
             {
+                name: 'Resting (invisible, to allow animated)',
+                id: 'resting',
+            },
+            {
                 name: 'Animated',
                 id: 'animated',
             },
