@@ -21,6 +21,7 @@
     // stylelint-disable-next-line max-line-length
     transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+    white-space: nowrap;
 }
 
 .cmds-button:active {

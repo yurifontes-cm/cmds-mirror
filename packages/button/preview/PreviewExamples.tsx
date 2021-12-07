@@ -25,8 +25,8 @@ const controls = [
             {
                 name: 'FilterButton',
                 id: 'filterButton',
-            }
-        ]
+            },
+        ],
     },
     {
         name: 'Appearance',
