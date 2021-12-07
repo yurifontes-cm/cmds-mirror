@@ -303,6 +303,14 @@ describe('MultiStateIcon', () => {
         expect(container.querySelector('.cmds-icon--size-small')).toBeTruthy();
     });
 
+    it('should render isInlineBlock and label passed in', () => {
+        const {container} = render(<MultiStateIcon size="x-large" state="active" symbol="tick" size="small" isInlineBlock={false} label="Test label" />);
+
+        expect(container).toMatchSnapshot();
+        expect(container.querySelector('.cmds-icon--block')).toBeTruthy();
+        expect(container.querySelector('.cmds-multi-state-icon .cmds-icon').getAttribute('aria-label')).toEqual('Test label');
+    });
+
     it('should not render colour passed in', () => {
         const {container} = render(<MultiStateIcon size="x-large" state="active" symbol="star" color="pink" />);
 

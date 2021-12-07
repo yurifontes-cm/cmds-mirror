@@ -478,6 +478,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     color={exampleState.color}
                     state={exampleState.state}
                     symbol={exampleState.symbol}
+                    label="Example label"
+                    isInlineBlock={false}
                     {...specialProps}
                 />
             }

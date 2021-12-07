@@ -973,3 +973,36 @@ exports[`MultiStateIcon should render correct state 1`] = `
   </span>
 </div>
 `;
+
+exports[`MultiStateIcon should render isInlineBlock and label passed in 1`] = `
+<div>
+  <span
+    class="cmds-multi-state-icon cmds-multi-state-icon--state-active"
+  >
+    <svg
+      aria-hidden="true"
+      aria-label="Test label"
+      class="cmds-icon cmds-icon--size-small cmds-icon--block"
+      fill=""
+      focusable="false"
+      viewBox="0 0 54 54"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        class="cmds-multi-state-icon-tick__path cmds-multi-state-icon-tick__circle"
+        cx="27"
+        cy="27"
+        fill="none"
+        r="25"
+        stroke="#70a438"
+      />
+      <path
+        class="cmds-multi-state-icon-tick__path cmds-multi-state-icon-tick__check"
+        d="M14.1 27.2l7.1 7.2 16.7-16.8"
+        fill="none"
+        stroke="#70a438"
+      />
+    </svg>
+  </span>
+</div>
+`;
