@@ -1,6 +1,6 @@
 {
   "name": "@cmds/icon",
-  "version": "12.4.2",
+  "version": "12.5.0-0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -35,7 +35,10 @@
   "cmds:component": "icon",
   "cmds:menuname": "Icon",
   "cmds:shortdesc": "The Icon component contains premade icons that can be imported individually as needed.",
-  "cmds:imports": "AddIcon, ArrowRightIcon, ArrowDownIcon, CaretIcon, CautionIcon, CheckIcon, CloseCircleIcon, CloseIcon, DownloadIcon, InfoIcon, ListIcon, OverflowIcon, RemoveIcon, SearchIcon, StarIcon, TickIcon, ThumbnailIcon",
+  "cmds:imports": "Icon, MultiStateIcon, AddIcon, ArrowDownIcon, BackIcon, CalendarIcon, CloseCircleIcon, CloseDropdownIcon, CautionIcon, CheckIcon, CloseIcon, CopyIcon, DeleteIcon, DownloadIcon, EditIcon, HorizontalArrowIcon, HideIcon, InfoIcon, ListIcon, OpenDropdownIcon, OverflowIcon, PreviewIcon, RemoveIcon, ResetIcon, SearchIcon, StarIcon, StepsIcon, TagIcon, ThumbnailIcon, TickIcon, UserCheckIcon, UserCrossIcon, FilterIcon, ArrowRightCircleIcon, ClockIcon, EmailIcon, GlobeIcon, HomeIcon, LineTickIcon, LoaderIcon, FileTextIcon, MobileIcon, RotateIcon, SegmentIcon, SendIcon, VisibleIcon, WarningIcon, CMLogoIcon",
+  "cmds:childcomponents": [
+    "multi-state-icon"
+  ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
