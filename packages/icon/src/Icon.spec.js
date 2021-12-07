@@ -18,6 +18,7 @@
 
 import React from 'react';
 import {
+    MultiStateIcon,
     AddIcon,
     ArrowDownIcon,
     ArrowRightIcon,
@@ -277,5 +278,35 @@ describe('Icon with custom size', () => {
 
         expect(container.querySelector('.cmds-icon')).toHaveStyle(`width: 60rem`);
         expect(container.querySelector('.cmds-icon')).toHaveStyle(`height: 60rem`);
+    });
+});
+
+
+describe('MultiStateIcon', () => {
+    it('should render correct icon', () => {
+        const {container} = render(<MultiStateIcon size="x-large" state="active" symbol="star" size="small" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render correct state', () => {
+        const {container} = render(<MultiStateIcon size="x-large" symbol="tick" state="inactive" />);
+
+        expect(container).toMatchSnapshot();
+        expect(container.querySelector('.cmds-multi-state-icon--state-inactive')).toBeTruthy();
+    });
+
+    it('should render correct icon and size', () => {
+        const {container} = render(<MultiStateIcon size="x-large" state="active" symbol="tick" size="small" />);
+
+        expect(container).toMatchSnapshot();
+        expect(container.querySelector('.cmds-icon--size-small')).toBeTruthy();
+    });
+
+    it('should not render colour passed in', () => {
+        const {container} = render(<MultiStateIcon size="x-large" state="active" symbol="star" color="pink" />);
+
+        expect(container.querySelector('.cmds-multi-state-icon .cmds-icon').getAttribute('fill')).toEqual('#fb911b');
+        expect(container.querySelector('.cmds-multi-state-icon .cmds-icon').getAttribute('fill')).not.toEqual('pink');
     });
 });

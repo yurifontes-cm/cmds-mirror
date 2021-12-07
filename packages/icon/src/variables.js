@@ -40,6 +40,18 @@ const variables = [
 		category: categories.size,
 		displayProperty: 'padding',
 	},
+	{
+		'id': '$cmds-multi-state-icon-tick-transition',
+		'value': '$cmds-g-transition-base',
+		category: categories.motion,
+		displayProperty: 'transition',
+	},
+	{
+		'id': '$cmds-multi-state-icon-tick-delay',
+		'value': '0.5s',
+		category: categories.motion,
+		displayProperty: 'transition-delay',
+	},
 ];
 
 module.exports = variables;

@@ -1,31 +1,50 @@
 import React from 'react';
 import classNames from 'classnames';
-import {Icon, BaseIconProps} from '../Icon';
+import {Icon, IconSize, BaseIconProps} from '../Icon';
 import {StarIcon} from './StarIcon';
 import {StarIconFilled} from './StarIconFilled';
 import {TickIcon} from './TickIcon';
 import './MultiStateIcon.scss';
 
 interface Props extends BaseIconProps {
-    state: 'active' | 'inactive' | 'disabled' | 'resting' | 'animated';
+    /**
+     * Signals if the icon’s SVG is an inline element.
+     */
+    isInlineBlock?: boolean;
+    /**
+     * An accessible label to describe the icon.
+     */
+    label?: string;
+    /**
+     * Allows you to choose from a number of standard sizes.
+     */
+    size: IconSize;
+    /**
+     * The state of the icon. Some icons have animation built in.
+     */
+    state: 'active' | 'inactive';
+    /**
+     * The symbol for the icon.
+     */
     symbol: 'star' | 'tick';
 }
 
 const MultiStateIcon = (({
+    isInlineBlock,
+    label,
+    size,
     state,
     symbol,
-    ...props
 }: Props) => {
 
     const classList = classNames(
         {
             'cmds-multi-state-icon': true,
             [`cmds-multi-state-icon--state-${state}`]: true,
-            [`cmds-multi-state-icon--state-resting`]: state === 'resting' || state === 'animated',
         }
     );
 
-    const iconOutput = {
+    const iconOutput: {[key: string]: any} = {
         star: {
             active: {
                 icon: <StarIconFilled />,
@@ -37,11 +56,6 @@ const MultiStateIcon = (({
                 viewBox: `-2 -2 410 410`,
                 color: `#bebec2`, // $cmds-g-color-grey-medium
             },
-            disabled: {
-                icon: <StarIcon />,
-                viewBox: `-2 -2 410 410`,
-                color: `#d2d7df`, // $cmds-g-color-disabled or grey-300
-            }
         },
         tick: {
             active: {
@@ -50,22 +64,7 @@ const MultiStateIcon = (({
                 color: '',
             },
             inactive: {
-                icon: <TickIcon color="#8e9aad" />, // $cmds-g-color-text-secondary-medium
-                viewBox: `0 0 54 54`,
-                color: '',
-            },
-            disabled: {
-                icon: <TickIcon color="#d2d7df" />, // $cmds-g-color-disabled or grey-300
-                viewBox: `0 0 54 54`,
-                color: '',
-            },
-            resting: {
-                icon: <TickIcon />,
-                viewBox: `0 0 54 54`,
-                color: '',
-            },
-            animated: {
-                icon: <TickIcon color="#70a438" />, // $cmds-g-legacy-color-green-600
+                icon: <TickIcon />, // $cmds-g-color-text-secondary-medium
                 viewBox: `0 0 54 54`,
                 color: '',
             },
@@ -81,9 +80,11 @@ const MultiStateIcon = (({
     return (
         <span className={classList}>
             <Icon
-                viewBox={viewBox}
                 color={color}
-                size={props.size}
+                isInlineBlock={isInlineBlock}
+                label={label}
+                size={size}
+                viewBox={viewBox}
             >
                 {displayIcon}
             </Icon>

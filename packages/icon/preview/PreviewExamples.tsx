@@ -99,20 +99,8 @@ const controls = [
                 id: 'active',
             },
             {
-                name: 'Inactive',
+                name: 'Inactive (appears invisible for animation)',
                 id: 'inactive',
-            },
-            {
-                name: 'Disabled',
-                id: 'disabled',
-            },
-            {
-                name: 'Resting (invisible, to allow animated)',
-                id: 'resting',
-            },
-            {
-                name: 'Animated',
-                id: 'animated',
             },
         ],
     },
@@ -503,6 +491,20 @@ const examples = [
         category: 'Interactive',
         component: InteractiveExample,
         controlSetup,
+        codeSample: ({controlState}) => {
+            const showMultiStateIconCode = `<MultiStateIcon${controlState.size ? `
+    size="${controlState.size}"` : '' } ${controlState.state ? `
+    state="${controlState.state}"` : '' } ${controlState.symbol ? `
+    symbol="${controlState.symbol}"` : '' }
+/>`;
+
+            const showCode = {
+                'category-multi': showMultiStateIconCode,
+                'category-icon': `code already in docs 🍩`,
+            }
+
+            return showCode[controlState.viewCategory];
+        },
     },
     ...staticExamples,
 ];
