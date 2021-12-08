@@ -7,6 +7,10 @@
     white-space: nowrap;
 }
 
+.cmds-filter-button__icon {
+    flex-shrink: 0;
+}
+
 .cmds-filter-button__text-btn {
     background-color: $cmds-button-secondary-background-color;
     border: 1px solid $cmds-button-secondary-border-color;
