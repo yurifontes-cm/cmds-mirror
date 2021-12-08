@@ -165,6 +165,12 @@ const controls = [
     },
     {
         viewCategories: ['component-tooltip'],
+        name: 'Offset',
+        id: 'offset',
+        type: 'input',
+    },
+    {
+        viewCategories: ['component-tooltip'],
         name: 'Tooltip trigger',
         id: 'trigger',
         type: 'select',
@@ -207,7 +213,6 @@ const controls = [
             },
         ],
     },
-    
     {
         viewCategories: ['component-tooltip'],
         name: 'Attributes',
@@ -241,6 +246,7 @@ const TooltipExamples = () => {
         textAlign: 'undefined',
         viewCategory: 'component-tooltip',
         arrowPosition: 'bottom-center',
+        offset: 0,
     });
 
     const [isPopoverActive, setPopoverActive] = useState(true);
@@ -442,7 +448,7 @@ console.log('Clicked the segment button')
                                                 id="example-tooltip"
                                                 width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                                 textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
-                                                offset={exampleState.trigger === 'icon' && getIconOffset[exampleState.position]}
+                                                offset={exampleState.trigger === 'icon' ? getIconOffset[exampleState.position] : exampleState.offset}
                                                 tooltipTriggerSlot={getExampleData(exampleState.type)[exampleState.trigger].trigger}
                                                 tooltipSlot={getExampleData(exampleState.type).tooltipSlot.contents}
                                                 isTriggerFocusableElement={exampleState.trigger === 'button' || exampleState.trigger === 'link'}
@@ -570,6 +576,9 @@ ${exampleState.viewCategory === 'component-popover' && exampleState.type === 'to
         />` : ''} ${exampleState.viewCategory === 'component-tooltip' ? `
         <Tooltip
             id="example-tooltip" ${
+                exampleState.offset !== '0' ? `
+            offset={${exampleState.offset}}` : ``
+            } ${
                 exampleState.position !== 'bottom-center'
                     ? `
             position="${exampleState.position}"`

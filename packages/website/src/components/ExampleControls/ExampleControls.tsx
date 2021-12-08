@@ -158,28 +158,6 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                         <div key={controlIndex}>
                             <h4 style={{fontSize: '12px', fontWeight: 500, paddingBottom: '8px'}}>{name}</h4>
                             <div className="cmds-docs-example-controls__items">
-                                {type === 'input' && (
-                                    <React.Fragment>
-                                        {values.map((value: any, vIndex: number) => {
-                                            const {disableRule, enableRule} = value;
-
-                                            const isDisabled = disableRule && disableRule(exampleState);
-
-                                            return (
-                                                <div key={value.id}>
-                                                    <Input
-                                                        disabled={isDisabled}
-                                                        id={value.id}
-                                                        hideLabel={true}
-                                                        onChange={onSetPropery(type, id, enableRule)}
-                                                        label={name}
-                                                        value={exampleState[value.id]}
-                                                    />
-                                                </div>
-                                            );
-                                        })}
-                                    </React.Fragment>
-                                )}
                                 {type === 'union' && (
                                     <React.Fragment>
                                         {values.map((value: any, vIndex: number) => {
@@ -246,6 +224,17 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                                                 );
                                             })}
                                         </Select>
+                                    </React.Fragment>
+                                )}
+                                {type === 'input' && (
+                                    <React.Fragment>
+                                        <Input
+                                            id={id}
+                                            hideLabel={true}
+                                            onChange={onSetPropery(type, id)}
+                                            label={name}
+                                            value={exampleState[id]}
+                                        />
                                     </React.Fragment>
                                 )}
                             </div>
