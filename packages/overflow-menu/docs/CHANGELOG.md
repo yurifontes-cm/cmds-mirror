@@ -1,3 +1,6 @@
+#### 8.3.1 (8 Dec 2021)
+* Fix: Unmounted component warning in component tests.
+
 #### 8.3.0 (4 June 2021)
 * Add: `shouldFocusTriggerOnMenuItemSelect` property to `OverflowMenu`. Default value is true. This allows the focus on the trigger to be turned off after selecting an `OverflowMenuItem`.
 
