@@ -10,6 +10,7 @@ import {staticExamples} from './StaticExamples';
 import {createDialogExamples} from './CreateDialogExamples';
 import {alertDialogExamples} from './AlertDialogExamples';
 import {choiceDialogExamples} from './ChoiceDialogExamples';
+import {contentDialogExamples} from './ContentDialogExamples';
 
 const controls = [
     {
@@ -39,7 +40,7 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isContentScrollable: true,
-                    }
+                    };
                 },
             },
             {
@@ -48,7 +49,7 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isContentScrollable: true,
-                    }
+                    };
                 },
             },
         ],
@@ -97,12 +98,11 @@ const controls = [
                         return {
                             hasDividers: false,
                             isFullScreenHeight: false,
-                        }
+                        };
                     }
-                        return {
-                            isScrollable: false,
-                        }
-
+                    return {
+                        isScrollable: false,
+                    };
                 },
             },
             {
@@ -112,7 +112,7 @@ const controls = [
                     return {
                         hasDividers: false,
                         isContentScrollable: false,
-                    }
+                    };
                 },
             },
         ],
@@ -131,7 +131,7 @@ const controlSetup = {
         isContentScrollable: true,
         isScrollable: false,
     },
-}
+};
 
 const DialogTypeaheadExample = () => (
     <Typeahead
@@ -156,7 +156,6 @@ const DialogTypeaheadExample = () => (
     />
 );
 
-
 const DialogForm = ({children, isForm, onClose}) => {
     return isForm ? (
         <form
@@ -172,17 +171,14 @@ const DialogForm = ({children, isForm, onClose}) => {
 };
 
 const InteractiveExample = ({controlState: exampleState}) => {
-
     const [isDialogActive, setDialogActive] = useState(false);
 
-    const showContentScrollableExample = () => (
+    const showContentScrollableExample = () =>
         exampleState.hasDividers ? (
             <Spacing inside="medium" between="medium">
                 <div>
-                    You are about to delete{' '}
-                    <strong>1a COVID-19 New South Wales</strong> and all of its
-                    subscribers. This will not affect the same subscribers in
-                    any other lists, even if they use the same email. This
+                    You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
+                    This will not affect the same subscribers in any other lists, even if they use the same email. This
                     action cannot be undone.
                 </div>
                 <div>Are you sure you want to do this?</div>
@@ -198,37 +194,41 @@ const InteractiveExample = ({controlState: exampleState}) => {
             </Spacing>
         ) : (
             <Spacing inside="medium">
-                The list <strong>1a COVID-19 New South Wales</strong> will be
-                deleted.
+                The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
             </Spacing>
-        )
-    );
+        );
 
-    const showContentNotScrollableExample = (isDialogScrollable: boolean) => (
+    const showContentNotScrollableExample = (isDialogScrollable: boolean) =>
         isDialogScrollable ? (
             <Spacing inside="medium">
                 <Spacing between="base" bottom="base">
-                    <div><strong>👋 Hello.</strong></div>
-                    <div>A Dialog is a secondary window with information that catches the
-                        attention of the user and temporarily covers the content of the page,
-                        but is still within the context of the task.</div>
-                    <div>The Dialog can be built with different sizes and anatomy to best fit the
-                        amount of content you have. It should never completely cover the screen
-                        it belongs to.</div>
                     <div>
-                        The Dialog must be triggered by user interaction, but should never be
-                        triggered from another dialog – a dialog should never appear inside of
-                        another dialog.</div>
-                    <div>A Dialog is a secondary window with information that catches the
-                        attention of the user and temporarily covers the content of the page,
-                        but is still within the context of the task.</div>
-                    <div>The Dialog can be built with different sizes and anatomy to best fit the
-                        amount of content you have. It should never completely cover the screen
-                        it belongs to.</div>
+                        <strong>👋 Hello.</strong>
+                    </div>
                     <div>
-                        The Dialog must be triggered by user interaction, but should never be
-                        triggered from another dialog – a dialog should never appear inside of
-                        another dialog.</div>
+                        A Dialog is a secondary window with information that catches the attention of the user and
+                        temporarily covers the content of the page, but is still within the context of the task.
+                    </div>
+                    <div>
+                        The Dialog can be built with different sizes and anatomy to best fit the amount of content you
+                        have. It should never completely cover the screen it belongs to.
+                    </div>
+                    <div>
+                        The Dialog must be triggered by user interaction, but should never be triggered from another
+                        dialog – a dialog should never appear inside of another dialog.
+                    </div>
+                    <div>
+                        A Dialog is a secondary window with information that catches the attention of the user and
+                        temporarily covers the content of the page, but is still within the context of the task.
+                    </div>
+                    <div>
+                        The Dialog can be built with different sizes and anatomy to best fit the amount of content you
+                        have. It should never completely cover the screen it belongs to.
+                    </div>
+                    <div>
+                        The Dialog must be triggered by user interaction, but should never be triggered from another
+                        dialog – a dialog should never appear inside of another dialog.
+                    </div>
                 </Spacing>
                 <Steps step={1} status="completed" title="Your domain">
                     <div>@ripcurl.com.au</div>
@@ -243,8 +243,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         </Tab>
                         <Tab id="tab-id-2" title="Share instructions">
                             <p>
-                                Donec ullamcorper nulla non metus auctor fringilla. Integer posuere erat a ante venenatis
-                                dapibus posuere velit aliquet.
+                                Donec ullamcorper nulla non metus auctor fringilla. Integer posuere erat a ante
+                                venenatis dapibus posuere velit aliquet.
                             </p>
                         </Tab>
                         <Tab id="tab-id-3" title="Use existing details">
@@ -258,40 +258,45 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <p>
                         Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
                         Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus, porta ac
-                        consectetur ac, vestibulum at eros. Nullam quis risus eget urna mollis ornare vel eu leo. Integer
-                        posuere erat a ante venenatis dapibus posuere velit aliquet.
+                        consectetur ac, vestibulum at eros. Nullam quis risus eget urna mollis ornare vel eu leo.
+                        Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
                     </p>
                 </Steps>
                 <Spacing between="base" bottom="base">
-                    <div><strong>👋 Hello.</strong></div>
-                    <div>A Dialog is a secondary window with information that catches the
-                        attention of the user and temporarily covers the content of the page,
-                        but is still within the context of the task.</div>
-                    <div>The Dialog can be built with different sizes and anatomy to best fit the
-                        amount of content you have. It should never completely cover the screen
-                        it belongs to.</div>
                     <div>
-                        The Dialog must be triggered by user interaction, but should never be
-                        triggered from another dialog – a dialog should never appear inside of
-                        another dialog.</div>
-                    <div>A Dialog is a secondary window with information that catches the
-                        attention of the user and temporarily covers the content of the page,
-                        but is still within the context of the task.</div>
-                    <div>The Dialog can be built with different sizes and anatomy to best fit the
-                        amount of content you have. It should never completely cover the screen
-                        it belongs to.</div>
+                        <strong>👋 Hello.</strong>
+                    </div>
                     <div>
-                        The Dialog must be triggered by user interaction, but should never be
-                        triggered from another dialog – a dialog should never appear inside of
-                        another dialog.</div>
+                        A Dialog is a secondary window with information that catches the attention of the user and
+                        temporarily covers the content of the page, but is still within the context of the task.
+                    </div>
+                    <div>
+                        The Dialog can be built with different sizes and anatomy to best fit the amount of content you
+                        have. It should never completely cover the screen it belongs to.
+                    </div>
+                    <div>
+                        The Dialog must be triggered by user interaction, but should never be triggered from another
+                        dialog – a dialog should never appear inside of another dialog.
+                    </div>
+                    <div>
+                        A Dialog is a secondary window with information that catches the attention of the user and
+                        temporarily covers the content of the page, but is still within the context of the task.
+                    </div>
+                    <div>
+                        The Dialog can be built with different sizes and anatomy to best fit the amount of content you
+                        have. It should never completely cover the screen it belongs to.
+                    </div>
+                    <div>
+                        The Dialog must be triggered by user interaction, but should never be triggered from another
+                        dialog – a dialog should never appear inside of another dialog.
+                    </div>
                 </Spacing>
             </Spacing>
         ) : (
             <Spacing inside="medium">
                 <DialogTypeaheadExample />
             </Spacing>
-        )
-    );
+        );
 
     return (
         <div>
@@ -299,9 +304,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                <DialogForm
-                    onClose={() => setDialogActive(false)}
-                    isForm={exampleState.isFormSubmit}>
+                <DialogForm onClose={() => setDialogActive(false)} isForm={exampleState.isFormSubmit}>
                     <Dialog
                         maxHeight={exampleState.hasCustomMaxHeight ? 'min(80vh, 300px)' : undefined}
                         id="example-dialog"
@@ -312,7 +315,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             </h1>
                         }
                         contentSlot={
-                            exampleState.isContentScrollable ? showContentScrollableExample() : showContentNotScrollableExample(exampleState.isScrollable)
+                            exampleState.isContentScrollable
+                                ? showContentScrollableExample()
+                                : showContentNotScrollableExample(exampleState.isScrollable)
                         }
                         width="666px"
                         onClose={() => setDialogActive(false)}
@@ -346,8 +351,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                 onClick={() => {
                                                     setDialogActive(false);
                                                 }}
-                                                type="submit"
-                                            >
+                                                type="submit">
                                                 {exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
                                             </Button>
                                             <Button
@@ -378,9 +382,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 </DialogForm>
             )}
         </div>
-    )
-}
-
+    );
+};
 
 const examples = [
     {
@@ -392,8 +395,8 @@ const examples = [
     ...alertDialogExamples,
     ...choiceDialogExamples,
     ...createDialogExamples,
+    ...contentDialogExamples,
     ...staticExamples,
-
-]
+];
 
 export {examples};

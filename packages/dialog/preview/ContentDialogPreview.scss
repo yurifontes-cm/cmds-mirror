@@ -1,0 +1,12 @@
+@import '@cmds/css-internal/index.scss';
+
+.c-cal {
+    position: relative;
+}
+
+.c-cal__inner {
+    border: 1px solid #cccc;
+    position: absolute;
+    top: 5px;
+    z-index: 1;
+}

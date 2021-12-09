@@ -1,4 +1,3 @@
-
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/button/dist/component.css';
@@ -13,6 +12,7 @@
 @import '@cmds/close-button/dist/component.css';
 @import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
+@import '@cmds/calendar/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';
@@ -31,8 +31,6 @@
     font-weight: 600;
     src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
 }
-
-
 
 .c-list {
     list-style: disc;
