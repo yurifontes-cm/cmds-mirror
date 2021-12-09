@@ -1,3 +1,6 @@
+#### 12.5.0 (7 Dec 2021)
+* Add: New `MultiStateIcon` export for icons with multiple states.
+
 #### 12.4.0 (11 Nov 2021)
 * Add: Custom property interface. Following the pattern `--cmds-interface-icon-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. The available properties are:
     - `--cmds-interface-icon-size-tiny` (intended to override the default)

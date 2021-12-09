@@ -869,3 +869,119 @@ exports[`Icon should render UserIcon 1`] = `
   </svg>
 </div>
 `;
+
+exports[`MultiStateIcon should render correct icon 1`] = `
+<div>
+  <span
+    class="cmds-multi-state-icon cmds-multi-state-icon--state-active"
+  >
+    <svg
+      aria-hidden="true"
+      class="cmds-icon cmds-icon--size-small cmds-icon--block"
+      fill="#fb911b"
+      focusable="false"
+      viewBox="0 0 16 16"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12.442 15.999a.807.807 0 01-.383-.099l-4.03-2.22-4.064 2.22a.785.785 0 01-.865-.066.878.878 0 01-.327-.843l.77-4.7a.039.039 0 01-.034 0L.25 6.963a.884.884 0 01-.209-.882.83.83 0 01.664-.585L5.21 4.81c.011-.002.021-.009.025-.021L7.25.513C7.413.183 7.694 0 8.011 0s.598.183.738.48l2.015 4.276c.006.01.016.019.026.02l4.506.687a.825.825 0 01.663.585.88.88 0 01-.209.882l-3.256 3.33a.039.039 0 01.033 0l.726 4.733a.88.88 0 01-.327.843.808.808 0 01-.484.163z"
+      />
+    </svg>
+  </span>
+</div>
+`;
+
+exports[`MultiStateIcon should render correct icon and size 1`] = `
+<div>
+  <span
+    class="cmds-multi-state-icon cmds-multi-state-icon--state-active"
+  >
+    <svg
+      aria-hidden="true"
+      class="cmds-icon cmds-icon--size-small cmds-icon--block"
+      fill=""
+      focusable="false"
+      viewBox="0 0 54 54"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        class="cmds-multi-state-icon-tick__path cmds-multi-state-icon-tick__circle"
+        cx="27"
+        cy="27"
+        fill="none"
+        r="25"
+        stroke="#70a438"
+      />
+      <path
+        class="cmds-multi-state-icon-tick__path cmds-multi-state-icon-tick__check"
+        d="M14.1 27.2l7.1 7.2 16.7-16.8"
+        fill="none"
+        stroke="#70a438"
+      />
+    </svg>
+  </span>
+</div>
+`;
+
+exports[`MultiStateIcon should render correct state 1`] = `
+<div>
+  <span
+    class="cmds-multi-state-icon cmds-multi-state-icon--state-inactive"
+  >
+    <svg
+      aria-hidden="true"
+      class="cmds-icon cmds-icon--size-x-large cmds-icon--block"
+      fill=""
+      focusable="false"
+      viewBox="0 0 54 54"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        class="cmds-multi-state-icon-tick__path cmds-multi-state-icon-tick__circle"
+        cx="27"
+        cy="27"
+        fill="none"
+        r="25"
+      />
+      <path
+        class="cmds-multi-state-icon-tick__path cmds-multi-state-icon-tick__check"
+        d="M14.1 27.2l7.1 7.2 16.7-16.8"
+        fill="none"
+      />
+    </svg>
+  </span>
+</div>
+`;
+
+exports[`MultiStateIcon should render isInlineBlock and label passed in 1`] = `
+<div>
+  <span
+    class="cmds-multi-state-icon cmds-multi-state-icon--state-active"
+  >
+    <svg
+      aria-hidden="true"
+      aria-label="Test label"
+      class="cmds-icon cmds-icon--size-small cmds-icon--block"
+      fill=""
+      focusable="false"
+      viewBox="0 0 54 54"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        class="cmds-multi-state-icon-tick__path cmds-multi-state-icon-tick__circle"
+        cx="27"
+        cy="27"
+        fill="none"
+        r="25"
+        stroke="#70a438"
+      />
+      <path
+        class="cmds-multi-state-icon-tick__path cmds-multi-state-icon-tick__check"
+        d="M14.1 27.2l7.1 7.2 16.7-16.8"
+        fill="none"
+        stroke="#70a438"
+      />
+    </svg>
+  </span>
+</div>
+`;

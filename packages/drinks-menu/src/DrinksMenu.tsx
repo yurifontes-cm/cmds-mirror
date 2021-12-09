@@ -48,6 +48,9 @@ interface DrinksMenuProps {
      * Unique identifier for drinks menu.
      */
     id: string;
+    /**
+     * Signals if the menu is open when the component is loaded.
+     */
     isOpenOnLoad?: boolean;
     /**
      * Provides a way to manage visual breaking changes.

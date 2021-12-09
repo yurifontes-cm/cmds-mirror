@@ -196,7 +196,6 @@ const GlobalSearch = () => {
 
         const normalizedSearchString = normalizeString(searchString);
 
-        // TODO: exact match on dialog doesn't happen anymore because of this, investigate
         const searchTermArray = normalizedSearchString.split(' ').filter((term) => {
 
             const isSpecialKeyword = specialKeywords.find((specialKeyword) => {

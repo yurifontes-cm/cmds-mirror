@@ -1,3 +1,4 @@
+export {MultiStateIcon} from './MultiStateIcon';
 export {AddIcon} from './AddIcon';
 export {ArrowDownIcon} from './ArrowDownIcon';
 export {ArrowRightIcon} from './ArrowRightIcon';

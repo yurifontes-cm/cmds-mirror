@@ -3,14 +3,41 @@ import {Dialog} from './Dialog';
 import {Spacing} from '@cmds/spacing';
 
 interface ChoiceDialogProps {
-    primaryButtonSlot: React.ReactNode;
-    secondaryButtonSlot?: React.ReactNode;
+    /**
+     * Contents of the dialog.
+     */
     children: React.ReactNode;
+    /**
+     * Title for the dialog.
+     */
     title: string;
-    onClose: () => void;
+    /**
+     * A unique identifier for the component.
+     */
     id?: string;
+    /**
+     * Allows the Dialog to be dismissed by clicking the area outside of it.
+     */
     isDismissibleOutside?: boolean;
+    /**
+     * Signals if focus lock is disabled on the component.
+     */
     isFocusLockDisabled?: boolean;
+    /**
+     * A hook to fire when the dialog close button is clicked. To be set in the parent component.
+     */
+    onClose: () => void;
+    /**
+     * Primary call to action.
+     */
+    primaryButtonSlot: React.ReactNode;
+    /**
+     * Secondary action.
+     */
+    secondaryButtonSlot?: React.ReactNode;
+    /**
+     * Sets the width of the dialog.
+     */
     width?: string;
 }
 

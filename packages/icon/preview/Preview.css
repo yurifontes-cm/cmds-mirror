@@ -30,5 +30,13 @@
         --cmds-interface-icon-size-medium: 16px;
         --cmds-interface-icon-size-large: 20px;
         --cmds-interface-icon-size-x-large: 24px;
+
+        --cmds-interface-multi-state-icon-size-base: 16px;
+        --cmds-interface-multi-state-icon-size-medium: 16px;
+        --cmds-interface-multi-state-icon-size-large: 20px;
+        --cmds-interface-multi-state-icon-size-x-large: 24px;
     }
+
+    --cmds-interface-multi-state-icon-transition-speed: 1.3s;
+    --cmds-interface-multi-state-icon-tick-delay: 0.6s;
 }

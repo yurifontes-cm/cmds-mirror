@@ -97,6 +97,7 @@
     --cmds-docs-font-size-display-font-weight: 5rem;
     --cmds-docs-font-size-heading-page: 4rem;
     --cmds-docs-font-size-heading-large: 1.5rem;
+    --cmds-docs-font-size-heading-medium: 1.1rem;
 
     --cmds-docs-font-weight-light: 400;
     --cmds-docs-font-weight-medium: 500;
@@ -122,6 +123,12 @@
 .cmds-docs-heading-size-large {
     font-weight: var(--cmds-docs-font-weight-heavy);
     font-size: var(--cmds-docs-font-size-heading-large);
+    color: var(--cmds-docs-color-text-heavy);
+}
+
+.cmds-docs-heading-size-medium.cmds-docs-heading-size-medium {
+    font-weight: var(--cmds-docs-font-weight-heavy);
+    font-size: var(--cmds-docs-font-size-heading-medium);
     color: var(--cmds-docs-color-text-heavy);
 }
 

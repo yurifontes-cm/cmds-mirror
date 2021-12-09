@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {StatusBadgeData} from './StatusBadgeDataType';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './StatusBadge.scss';
@@ -26,12 +27,6 @@ const CHANGE_TEXT: ChangeDictionary = {
 const formatValue = (num: number) => (Math.abs(num)).toFixed(1);
 
 type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
-
-interface StatusBadgeData {
-    value?: number;
-    result?: 'growth' | 'neutral' | 'reduction';
-    status?: 'negative' | 'neutral' | 'positive' | 'empty';
-}
 
 interface Props {
     /**

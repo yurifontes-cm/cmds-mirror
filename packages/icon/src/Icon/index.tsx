@@ -6,31 +6,24 @@ import './Icon.scss';
 export type IconSize = '8' | '16' | '20' | '24' | '28' | '32' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large';
 
 export interface BaseIconProps {
+    /** Allows you to override the existing behaviour of currentColor. */
     color?: string;
+    /** A label to describe the Icon. */
     label?: string;
+    /** Signals if the icon’s SVG is an inline element. */
     isInlineBlock?: boolean;
+    /** Allows you to choose from a number of standard sizes. */
+    size: '8' | '16' | '20' | '24' | '28' | '32' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large' | string;
 }
 
 interface IconProps extends BaseIconProps {
+    /** SVG viewbox. */
     viewBox: string;
-    size: IconSize | string;
+    /** Contents of the Icon, used for custom icons with `<Icon>` wrapper. */
     children: React.ReactNode;
 }
 
 class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
-    static propTypes = {
-        /** Allows you to override the existing behaviour of currentColor. */
-        color: PropTypes.string,
-        /** Makes SVG back to inline element. */
-        isInlineBlock: PropTypes.bool,
-        /** A label to describe the Icon. */
-        label: PropTypes.string,
-        /** Allows you to choose from a number of standard sizes. */
-        size: PropTypes.oneOfType([PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'x-large']), PropTypes.string]),
-        /** SVG viewbox. */
-        viewBox: PropTypes.string,
-    };
-
     static defaultProps = {
         color: 'currentColor',
         size: 'small',

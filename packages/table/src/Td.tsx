@@ -30,11 +30,11 @@ class Td extends PureComponent<Props> {
          */
         hasSubtleLink: PropTypes.bool,
         /**
-         * Alignment of text in a table data cell. The default is **left**.
+         * Alignment of text in a table data cell.
          */
         textAlign: PropTypes.string,
         /**
-         * Vertical alignment of text in a table data cell. The default is **top**.
+         * Vertical alignment of text in a table data cell.
          */
         verticalAlign: PropTypes.string,
     };

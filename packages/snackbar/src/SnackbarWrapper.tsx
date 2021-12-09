@@ -1,11 +1,14 @@
 import React from 'react';
 import './SnackbarWrapper.scss';
 
-interface SnackbarProps {
+interface SnackbarWrapperProps {
+    /**
+     * Contents of the SnackbarWrapper. Should be one single `Snackbar` component.
+     */
     children: React.ReactNode;
 }
 
-const SnackbarWrapper = ({children}: SnackbarProps) => {
+const SnackbarWrapper = ({children}: SnackbarWrapperProps) => {
     return (
         <div className="cmds-snackbar-wrapper">
             {children}

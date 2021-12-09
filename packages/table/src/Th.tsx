@@ -40,11 +40,11 @@ class Th extends PureComponent<Props> {
          */
         stickyOffset: PropTypes.number,
         /**
-         * Alignment of text in a table header cell. The default is **center**.
+         * Alignment of text in a table header cell.
          */
         textAlign: PropTypes.string,
         /**
-         * Vertical alignment of text in a table header cell. The default is **top**.
+         * Vertical alignment of text in a table header cell.
          */
         verticalAlign: PropTypes.string,
         /**

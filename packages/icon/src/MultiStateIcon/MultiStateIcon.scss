@@ -1,0 +1,87 @@
+@import '@cmds/css-internal/index.scss';
+@import '../ComponentVariables.scss';
+
+:root {
+    --cmds-interface-multi-state-icon-size-tiny: rem($cmds-icon-size-tiny);
+    --cmds-interface-multi-state-icon-size-small: rem($cmds-icon-size-small);
+    --cmds-interface-multi-state-icon-size-base: rem($cmds-icon-size-base);
+    --cmds-interface-multi-state-icon-size-medium: rem($cmds-icon-size-medium);
+    --cmds-interface-multi-state-icon-size-x-large: rem($cmds-icon-size-x-large);
+    --cmds-interface-multi-state-icon-tick-transition: $cmds-multi-state-icon-tick-transition;
+    --cmds-interface-multi-state-icon-tick-delay: $cmds-multi-state-icon-tick-delay;
+}
+
+/**
+ * Tick icon.
+ */
+
+.cmds-multi-state-icon-tick__path {
+    stroke-width: 3;
+}
+
+.cmds-multi-state-icon-tick__circle {
+    stroke-dasharray: 157;
+}
+
+.cmds-multi-state-icon-tick__check {
+    stroke-dasharray: 34;
+    transform: translate(1px, 1px);
+}
+
+/**
+ * Tick icon animated “resting state” and animated.
+ * These rules are separate from the above as a consideration for future additions to new states.
+ * Note: If a new state is added, `stroke-dashoffset: 0;` must be applied to the class `.cmds-multi-state-icon-tick__path`.
+ */
+
+.cmds-multi-state-icon .cmds-multi-state-icon-tick__path {
+    transition: stroke-dashoffset var(--cmds-interface-multi-state-icon-tick-transition) $cmds-g-transition-ease-in-out;
+}
+
+.cmds-multi-state-icon .cmds-multi-state-icon-tick__circle {
+    stroke-dashoffset: 157;
+}
+
+.cmds-multi-state-icon .cmds-multi-state-icon-tick__check {
+    stroke-dashoffset: 34;
+    transition-delay: var(--cmds-interface-multi-state-icon-tick-delay);
+}
+
+.cmds-multi-state-icon.cmds-multi-state-icon--state-active .cmds-multi-state-icon-tick__path {
+    stroke-dashoffset: 0;
+}
+
+/**
+ * Sizes.
+ * This ensures that CSS custom properties will override `.cmds-icon--size-` classes.
+ */
+
+.cmds-multi-state-icon .cmds-icon--size-8,
+.cmds-multi-state-icon .cmds-icon--size-tiny {
+    height: var(--cmds-interface-multi-state-icon-size-tiny);
+    width: var(--cmds-interface-multi-state-icon-size-tiny);
+}
+
+.cmds-multi-state-icon .cmds-icon--size-16,
+.cmds-multi-state-icon .cmds-icon--size-small {
+    height: var(--cmds-interface-multi-state-icon-size-small);
+    width: var(--cmds-interface-multi-state-icon-size-small);
+}
+
+.cmds-multi-state-icon .cmds-icon--size-24,
+.cmds-multi-state-icon .cmds-icon--size-base {
+    height: var(--cmds-interface-multi-state-icon-size-base);
+    width: var(--cmds-interface-multi-state-icon-size-base);
+}
+
+.cmds-multi-state-icon .cmds-icon--size-32,
+.cmds-multi-state-icon .cmds-icon--size-medium {
+    height: var(--cmds-interface-multi-state-icon-size-medium);
+    width: var(--cmds-interface-multi-state-icon-size-medium);
+}
+
+.cmds-multi-state-icon .cmds-icon--size-64,
+.cmds-multi-state-icon .cmds-icon--size-x-large {
+    height: var(--cmds-interface-multi-state-icon-size-x-large);
+    width: var(--cmds-interface-multi-state-icon-size-x-large);
+}

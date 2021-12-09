@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import {RowActionsData} from './RowActionsDataType.tsx';
 import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Choice} from '@cmds/choice';
@@ -6,37 +7,6 @@ import {StarIcon} from '@cmds/icon';
 import './Tr.scss';
 import './RowSelectable.scss';
 import './RowFavourite.scss';
-
-export interface RowActionsData {
-    /**
-     * A `href` value for the location the component links to.
-     */
-    href?: string;
-    /**
-     * A unique identifier for the action.
-     */
-    id: string;
-    /**
-     * The name of the action.
-     */
-    name: string;
-    /**
-     * A function that calls when clicked.
-     */
-    onClick?: () => void;
-    /**
-     * Signals if the action is a destructive action and should be highlighted.
-     */
-    isDestructiveAction?: boolean;
-    /**
-     * Adds a divider underneath the item it is applied to.
-     */
-    hasDivider?: boolean;
-    /**
-     * An optional icon for the action item.
-     */
-    iconSlot?: React.ReactNode | React.ReactNode[];
-}
 
 interface TrProps {
     /**
