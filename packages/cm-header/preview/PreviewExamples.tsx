@@ -187,18 +187,7 @@ const controls = [
                 id: 'read',
             },
         ],
-    },
-    {
-        name: 'Permissions',
-        id: 'attributes',
-        type: 'options',
-        values: [
-            {
-                name: 'Has Help Link',
-                id: 'hasHeaderHelpLink',
-            },
-        ],
-    },
+    }
 ];
 
 const controlSetup = {
@@ -210,7 +199,6 @@ const controlSetup = {
         backgroundSetting: 'default',
         chromeOptions: 'all',
         notificationOption: 'none',
-        hasHeaderHelpLink: true,
     },
 };
 
@@ -261,7 +249,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             admin: true,
                             templates: true,
                             chromeOptions: exampleState.chromeOptions,
-                            hasHeaderHelpLink: exampleState.hasHeaderHelpLink,
                         },
                         actions: {
                             actionOnNotification: () => {},

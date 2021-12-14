@@ -98,17 +98,6 @@ const MemberNavigation = () => {
                         <Pill link={`/account/billing/plan?s=${billingPlanSource}`} text="View Plans" />
                     </li>
                 )}
-                <li>
-                    {(permissions as Permissions).hasHeaderHelpLink && (
-                        <a
-                            className="cmds-header__member-link qa-drop-down-menu-list-link-help"
-                            href="/help-doc/campus-home"
-                            rel="noopener"
-                            target="_blank">
-                            Help
-                        </a>
-                    )}
-                </li>
                 {(permissions as Permissions).notificationcenter && (
                     <li>
                         <NotificationInbox actions={notificationsActions} notifications={notifications} />
