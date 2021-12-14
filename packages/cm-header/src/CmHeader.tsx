@@ -93,7 +93,7 @@ const CmHeader = ({
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
 
-    const {chromeOptions, admin, isCommerceInNewTab, hasHeaderHelpLink} = permissions;
+    const {chromeOptions, admin, isCommerceInNewTab} = permissions;
 
     const isAdmin = admin;
 
