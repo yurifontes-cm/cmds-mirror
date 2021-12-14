@@ -22,7 +22,7 @@ describe('Statistic', () => {
     it('should render with empty state if isEmpty is true', () => {
         const {container} = render(<Statistic id="empty-value" isEmpty={true} />);
 
-        expect(container.querySelector('.cmds-statistic__value').textContent).toEqual('No results at this time—');
+        expect(container.querySelector('.cmds-statistic__value').textContent).toEqual('—');
     });
     it('should render with value', () => {
         const {container} = render(
@@ -46,7 +46,7 @@ describe('Statistic', () => {
             />
         );
 
-        expect(container.querySelector('.cmds-statistic__label').textContent).toEqual('Metric for: Emails sent');
+        expect(container.querySelector('.cmds-statistic__label').textContent).toEqual('Emails sent');
     });
     it('should render with label description', () => {
         const numberWithCommas = (num) => Number(num).toLocaleString();

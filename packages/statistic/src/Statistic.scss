@@ -1,24 +1,52 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-statistic-label-color: $cmds-statistic-text-color;
+    --cmds-interface-statistic-label-font-size: rem($cmds-statistic-label-font-size);
+    --cmds-interface-statistic-label-font-weight: $cmds-statistic-label-font-weight;
+    --cmds-interface-statistic-value-font-size: rem($cmds-statistic-value-font-size);
+    --cmds-interface-statistic-value-font-weight: normal;
+    --cmds-interface-statistic-value-color: initial;
+    --cmds-interface-statistic-value-line-height: initial;
+    --cmds-interface-statistic-value-margin-top: rem($cmds-statistic-value-spacing-above);
+    --cmds-interface-statistic-supplementary-label-margin-top: rem($cmds-statistic-supplementary-label-spacing-above);
+}
+
+.cmds-statistic.cmds-statistic--has-indicator {
+    display: grid;
+    grid-gap: rem(12);
+    grid-template-columns: rem(16) auto;
+}
+
+.cmds-statistic__indicator {
+    border-radius: 50%;
+    height: rem(12);
+    margin-top: rem(8);
+    width: rem(12);
+}
+
 .cmds-statistic--empty {
     color: $cmds-statistic-text-color;
 }
 
 .cmds-statistic__label {
-    color: $cmds-statistic-text-color;
-    font-size: rem($cmds-statistic-label-font-size);
-    font-weight: $cmds-statistic-label-font-weight;
+    color: var(--cmds-interface-statistic-label-color);
+    font-size: var(--cmds-interface-statistic-label-font-size);
+    font-weight: var(--cmds-interface-statistic-label-font-weight);
 }
 
 .cmds-statistic__value-wrapper {
     align-items: center;
     display: flex;
-    margin-top: rem($cmds-statistic-value-spacing-above);
+    margin-top: var(--cmds-interface-statistic-value-margin-top);
 }
 
 .cmds-statistic__value {
-    font-size: rem($cmds-statistic-value-font-size);
+    color: var(--cmds-interface-statistic-value-color);
+    font-size: var(--cmds-interface-statistic-value-font-size);
+    font-weight: var(--cmds-interface-statistic-value-font-weight);
+    line-height: var(--cmds-interface-statistic-value-line-height);
 }
 
 .cmds-statistic .cmds-status-badge {
@@ -28,6 +56,6 @@
 .cmds-statistic__supplementary-label {
     color: $cmds-statistic-text-color;
     font-size: rem($cmds-statistic-supplementary-label-font-size);
-    margin-top: rem($cmds-statistic-supplementary-label-spacing-above);
+    margin-top: var(--cmds-interface-statistic-supplementary-label-margin-top);
     text-transform: lowercase;
 }

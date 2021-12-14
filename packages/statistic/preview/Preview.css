@@ -21,5 +21,24 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview.c-preview--custom-label {
+    --cmds-interface-statistic-label-color: orange;
+    --cmds-interface-statistic-label-font-size: 20px;
+    --cmds-interface-statistic-label-font-weight: 500;
+}
+
+.c-preview.c-preview--custom-value,
+.c-preview.c-preview--snapshot-statistic {
+    --cmds-interface-statistic-value-color: #434d5d;
+    --cmds-interface-statistic-value-font-size: 24px;
+    --cmds-interface-statistic-value-font-weight: 500;
+    --cmds-interface-statistic-value-line-height: 1.4;
+}
+
+.c-preview.c-preview--snapshot-statistic {
+    --cmds-interface-statistic-value-margin-top: 0;
+    --cmds-interface-statistic-supplementary-label-margin-top: 0;
 }

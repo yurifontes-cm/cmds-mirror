@@ -3,16 +3,10 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Statistic.scss';
 
-const I18N = {
-    ASSISTIVE_TEXT: {
-        STATISTIC_HEADING: 'Metric for: ',
-        STATISTIC_VALUE: 'Currently no data available.',
-    },
-};
-
 interface Props {
     connectRight?: React.ReactNode | React.ReactNode[];
     id: string;
+    indicatorColor: string;
     isEmpty: boolean;
     isValuePercentage?: boolean;
     label: React.ReactNode;
@@ -42,6 +36,10 @@ class Statistic extends PureComponent<Props> {
          */
         id: PropTypes.string.isRequired,
         /**
+         * A color for the indicator. If left undefined, the indicator will not display.
+         */
+        indicatorColor: PropTypes.string,
+        /**
          * Signals if the state is empty (will display no numeric value).
          */
         isEmpty: PropTypes.bool,
@@ -55,14 +53,11 @@ class Statistic extends PureComponent<Props> {
         /**
          * A label describing the statistic.
          */
-        label: PropTypes.string.isRequired,
+        label: PropTypes.string,
         /**
          * Supplementary text that displays at the bottom of the component.
-         *
-         * Requirements:
-         * - `isValuePercentage={true}`
          */
-        supplementaryText: PropTypes.string,
+        supplementaryText: PropTypes.node,
         /**
          * A value for the statistic. A percentage value is rounded up to one decimal place. A whole
          * number value has commas as thousand separators, no decimals, and will be rounded up.
@@ -79,6 +74,7 @@ class Statistic extends PureComponent<Props> {
         const {
             connectRight,
             id,
+            indicatorColor,
             isEmpty,
             isValuePercentage,
             label,
@@ -90,12 +86,12 @@ class Statistic extends PureComponent<Props> {
             {
                 'cmds-statistic': true,
                 'cmds-statistic--empty': isEmpty,
+                'cmds-statistic--has-indicator': indicatorColor,
             }
         );
 
         const showEmptyState = (
             <span>
-                <span className="cmds-g-visuallyhidden">No results at this time</span>
                 <span aria-hidden={true}>—</span>
             </span>
         );
@@ -103,7 +99,6 @@ class Statistic extends PureComponent<Props> {
         const showValueOutput = (val: number | undefined, isValPercentage: boolean | undefined) => {
             const zeroValueOutput = (
                 <span>
-                    <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}</span>
                     <span aria-hidden={true}>{formatValue(0, isValPercentage)}</span>
                 </span>
             );
@@ -113,19 +108,25 @@ class Statistic extends PureComponent<Props> {
 
         return (
             <div className={classList}>
-                <strong className="cmds-statistic__label">
-                    <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}</span>
-                    {label}
-                </strong>
-                <div className="cmds-statistic__value-wrapper">
-                    <span className="cmds-statistic__value">
-                        {isEmpty ? showEmptyState : showValueOutput(value, isValuePercentage)}
-                    </span>
-                    {connectRight}
-                </div>
-                {isValuePercentage && (
-                    <p className="cmds-statistic__supplementary-label">{supplementaryText}</p>
+                {indicatorColor && (
+                    <div className="cmds-statistic__indicator" style={{backgroundColor: indicatorColor}}></div>
                 )}
+                <div>
+                    {label && (
+                        <strong className="cmds-statistic__label">
+                            {label}
+                        </strong>
+                    )}
+                    <div className="cmds-statistic__value-wrapper">
+                        <span className="cmds-statistic__value">
+                            {isEmpty ? showEmptyState : showValueOutput(value, isValuePercentage)}
+                        </span>
+                        {connectRight}
+                    </div>
+                    {supplementaryText && (
+                        <div className="cmds-statistic__supplementary-label">{supplementaryText}</div>
+                    )}
+                </div>
             </div>
         );
     }
