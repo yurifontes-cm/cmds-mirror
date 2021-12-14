@@ -197,7 +197,6 @@ describe('CMHeader', () => {
                 expect(container.querySelector('.qa-nav-main-link-Insights')).toBeTruthy();
 
                 expect(container.querySelector('.qa-nav-main-link-Integrations')).toBeTruthy();
-                expect(container.querySelector('.qa-drop-down-menu-list-link-help')).toBeTruthy();
                 expect(container.querySelector('.qa-member-menu-trigger')).toBeTruthy();
                 expect(container.querySelector('.qa-avatar')).toBeTruthy();
 
