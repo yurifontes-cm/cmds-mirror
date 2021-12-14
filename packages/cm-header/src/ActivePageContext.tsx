@@ -1,5 +1,5 @@
 import React from 'react';
-import {ActivePage} from './ActivePageType';
+import {ActivePage} from './CmHeader.types';
 import {AGENCY_ADMIN_PAGES} from './CmHeader.constants';
 
 interface ActivePageContextProps {

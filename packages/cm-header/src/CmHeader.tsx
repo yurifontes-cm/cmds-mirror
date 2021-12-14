@@ -4,7 +4,7 @@ import {DirectHeader} from './components/Direct/DirectHeader';
 import './CmHeader.scss';
 import {CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
 import {Notification, Permissions, NotificationInboxActions, AccountType, Client} from './CmHeader.types';
-import {ActivePage} from './ActivePageType';
+import {ActivePage} from './CmHeader.types';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
 import {HeaderUserDataProvider} from './HeaderUserDataContext';
 import {ActivePageContextProvider} from './ActivePageContext';

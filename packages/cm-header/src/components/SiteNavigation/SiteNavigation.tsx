@@ -4,8 +4,7 @@ import {Indicator} from '../Indicator/Indicator';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import classNames from 'classnames';
 import {createSiteNavigationLinks} from '../../CmHeader.paths';
-import {Permissions} from '../../CmHeader.types';
-import {ActivePage} from '../../ActivePageType';
+import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
 
