@@ -10,18 +10,8 @@ interface Props {
     isEmpty: boolean;
     title?: React.ReactNode;
     description?: React.ReactNode;
-    value?: number;
+    value?: string;
 }
-
-const numberWithCommas = (num: number) => Number(num).toLocaleString();
-
-const appendPercentageSymbol = (num: number): string => `${num}%`;
-
-const convertToDecimal = (num: number, decCount: number = 0) => {
-    return Number(num.toFixed(decCount));
-};
-
-const formatValue = (value: number) => numberWithCommas(convertToDecimal(value));
 
 class Statistic extends PureComponent<Props> {
     static propTypes = {
@@ -79,20 +69,20 @@ class Statistic extends PureComponent<Props> {
             }
         );
 
-        const showEmptyState = (
-            <span>
-                <span aria-hidden={true}>—</span>
-            </span>
-        );
+        const getValueOutput = () => {
+            if (isEmpty) {
+                return (
+                    <span aria-hidden={true}>—</span>
+                );
+            }
 
-        const showValueOutput = (val: number | undefined) => {
-            const zeroValueOutput = (
-                <span>
-                    <span aria-hidden={true}>{formatValue(0)}</span>
-                </span>
+            if (value) {
+                return value;
+            }
+
+            return (
+                <span aria-hidden={true}>0</span>
             );
-
-            return val ? formatValue(val) : zeroValueOutput;
         }
 
         return (
@@ -108,7 +98,7 @@ class Statistic extends PureComponent<Props> {
                     )}
                     <div className="cmds-statistic__value-wrapper">
                         <span className="cmds-statistic__value">
-                            {isEmpty ? showEmptyState : showValueOutput(value)}
+                            {getValueOutput()}
                         </span>
                         {connectRight}
                     </div>

@@ -140,7 +140,7 @@ const variantProps: {[key: string]: any} = {
         percentage: {
             id: 'percentage-value',
             title: 'Delivery rate',
-            value: 34.312,
+            value: '34.3%',
         },
         zero: {
             title: 'Subscriber rate',
@@ -156,7 +156,7 @@ const variantProps: {[key: string]: any} = {
         'whole-number': {
             id: 'whole-number-value',
             title: 'Emails sent',
-            value: 354855.9999,
+            value: '354,855',
         },
     };
 
