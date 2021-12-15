@@ -38,6 +38,12 @@
     --cmds-interface-statistic-value-line-height: 1.4;
 }
 
+.c-preview.c-preview--custom-description {
+    --cmds-interface-statistic-description-color: dodgerblue;
+    --cmds-interface-statistic-description-font-size: 16px;
+    --cmds-interface-statistic-description-margin-top: 0;
+}
+
 .c-preview.c-preview--snapshot-statistic {
     --cmds-interface-statistic-value-margin-top: 0;
     --cmds-interface-statistic-description-margin-top: 0;

@@ -17,6 +17,12 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
+		'id': '$cmds-statistic-empty-state-text-color',
+		'value': '$cmds-g-color-text-secondary-medium',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-statistic-title-font-size',
 		'value': '$cmds-g-font-size-small',
 		category: categories.type,

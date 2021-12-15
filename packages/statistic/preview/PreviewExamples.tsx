@@ -127,6 +127,10 @@ const controls = [
                 name: 'Custom value',
                 id: 'custom-value',
             },
+            {
+                name: 'Custom description',
+                id: 'custom-description',
+            },
         ],
     },
 ];
@@ -213,6 +217,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         'custom-default': '489 emails',
         'custom-title': 'Sent emails',
         'custom-value': 'Delivered',
+        'custom-description': 'Great emails sent',
     }
 
     const showStatisticConfiguration = {
