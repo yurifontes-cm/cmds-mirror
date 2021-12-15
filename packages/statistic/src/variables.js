@@ -17,13 +17,13 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
-		'id': '$cmds-statistic-label-font-size',
+		'id': '$cmds-statistic-title-font-size',
 		'value': '$cmds-g-font-size-small',
 		category: categories.type,
 		displayProperty: 'font-size',
 	},
 	{
-		'id': '$cmds-statistic-label-font-weight',
+		'id': '$cmds-statistic-title-font-weight',
 		'value': '$cmds-g-font-weight-normal',
 		category: categories.type,
 		displayProperty: 'font-weight',
@@ -47,13 +47,13 @@ const variables = [
 		displayProperty: 'padding',
 	},
 	{
-		'id': '$cmds-statistic-supplementary-label-font-size',
+		'id': '$cmds-statistic-description-font-size',
 		'value': '$cmds-g-font-size-x-small',
 		category: categories.type,
 		displayProperty: 'font-size',
 	},
 	{
-		'id': '$cmds-statistic-supplementary-label-spacing-above',
+		'id': '$cmds-statistic-description-spacing-above',
 		'value': '$cmds-g-spacing-2x-small',
 		category: categories.spacing,
 		displayProperty: 'padding',

@@ -103,6 +103,10 @@ const controls = [
                 name: 'Title with tooltip',
                 id: 'hasTooltip',
             },
+            {
+                name: 'Indicator',
+                id: 'hasIndicator',
+            },
         ],
     },
     {
@@ -219,6 +223,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             })}>
                 <Statistic
                     id="example-statistic"
+                    indicatorColor={exampleState.hasIndicator && 'peachpuff'}
                     {...statisticProps}
                     connectRight={exampleState.connectRight !== 'none' && getStatusBadge[exampleState.connectRight]}
                     title={exampleState.hasTooltip === true ?

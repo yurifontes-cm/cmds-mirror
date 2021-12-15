@@ -3,14 +3,15 @@
 
 :root {
     --cmds-interface-statistic-title-color: $cmds-statistic-text-color;
-    --cmds-interface-statistic-title-font-size: rem($cmds-statistic-label-font-size);
-    --cmds-interface-statistic-title-font-weight: $cmds-statistic-label-font-weight;
+    --cmds-interface-statistic-title-font-size: rem($cmds-statistic-title-font-size);
+    --cmds-interface-statistic-title-font-weight: $cmds-statistic-title-font-weight;
     --cmds-interface-statistic-value-font-size: rem($cmds-statistic-value-font-size);
     --cmds-interface-statistic-value-font-weight: normal;
     --cmds-interface-statistic-value-color: initial;
     --cmds-interface-statistic-value-line-height: initial;
     --cmds-interface-statistic-value-margin-top: rem($cmds-statistic-value-spacing-above);
-    --cmds-interface-statistic-description-margin-top: rem($cmds-statistic-supplementary-label-spacing-above);
+    --cmds-interface-statistic-description-margin-top: rem($cmds-statistic-description-spacing-above);
+    --cmds-interface-statistic-indicator-margin-top: rem(8);
 }
 
 .cmds-statistic.cmds-statistic--has-indicator {
@@ -22,7 +23,7 @@
 .cmds-statistic__indicator {
     border-radius: 50%;
     height: rem(12);
-    margin-top: rem(8);
+    margin-top: var(--cmds-interface-statistic-indicator-margin-top);
     width: rem(12);
 }
 
@@ -55,7 +56,6 @@
 
 .cmds-statistic__description {
     color: $cmds-statistic-text-color;
-    font-size: rem($cmds-statistic-supplementary-label-font-size);
+    font-size: rem($cmds-statistic-description-font-size);
     margin-top: var(--cmds-interface-statistic-description-margin-top);
-    text-transform: lowercase;
 }
