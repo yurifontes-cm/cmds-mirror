@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import classNames from 'classnames';
 import {Statistic} from '../src';
-
+import {InfoIcon} from '@cmds/icon';
 import {StatusBadge} from '@cmds/status-badge';
 import {Tooltip} from '@cmds/tooltip';
 import {staticExamples} from './StaticExamples';
@@ -48,9 +48,6 @@ const controls = [
             {
                 name: 'Whole number',
                 id: 'whole-number',
-                disableRule: (exampleState: any) => {
-                    return exampleState.hasSuppText === true;
-                },
             },
         ],
     },
@@ -77,14 +74,11 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Supplementary text',
-                id: 'hasSuppText',
-                disableRule: (exampleState: any) => {
-                    return exampleState.variants === 'whole-number';
-                },
+                name: 'Description',
+                id: 'hasDescription',
             },
             {
-                name: 'Label with tooltip',
+                name: 'Title with tooltip',
                 id: 'hasTooltip',
             },
         ],
@@ -100,8 +94,8 @@ const controls = [
                 id: 'custom-default',
             },
             {
-                name: 'Custom label',
-                id: 'custom-label',
+                name: 'Custom title',
+                id: 'custom-title',
             },
             {
                 name: 'Custom value',
@@ -115,23 +109,23 @@ const controls = [
 const variantProps: {[key: string]: any} = {
         percentage: {
             id: 'percentage-value',
-            label: 'Delivery rate',
+            title: 'Delivery rate',
             value: 34.312,
         },
         zero: {
-            label: 'Subscriber rate',
+            title: 'Subscriber rate',
             id: 'zero-value',
             value: 0,
         },
         empty: {
-            label: 'Delivery rate',
+            title: 'Delivery rate',
             id: 'empty-value',
             value: undefined,
             isEmpty: true,
         },
         'whole-number': {
             id: 'whole-number-value',
-            label: 'Emails sent',
+            title: 'Emails sent',
             isValuePercentage: false,
             value: 354855.9999,
         },
@@ -151,9 +145,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const statisticProps = variantProps[exampleState.variants];
 
-    const getSuppText = {
+    const getDescription = {
         'custom-default': '489 emails',
-        'custom-label': 'what the hell',
+        'custom-title': 'Sent emails',
         'custom-value': 'Delivered',
     }
 
@@ -172,18 +166,18 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             data={{value: 12, status: 'positive', result: 'growth'}}
                         />
                     }
-                    label={exampleState.hasTooltip === true ?
+                    title={exampleState.hasTooltip === true ?
                         <Tooltip
                             id="example-statistic-tip"
                             tooltipTriggerSlot={
-                                <span style={{borderBottom: '1px dashed'}}>{`${variantProps[exampleState.variants].label}`}</span>
+                                <span style={{borderBottom: '1px dashed'}}>{`${variantProps[exampleState.variants].title}`}</span>
                             }
-                            tooltipSlot="Description for label"
+                            tooltipSlot="Description for title"
                             position="top-center"
-                        /> : `${variantProps[exampleState.variants].label}`
+                        /> : `${variantProps[exampleState.variants].title}`
                     }
-                    supplementaryText={
-                        exampleState.hasSuppText && getSuppText[exampleState.customProps]
+                    description={
+                        exampleState.hasDescription && getDescription[exampleState.customProps]
                     }
                 />
             </div>,
@@ -192,26 +186,38 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <Statistic
                     id="example-statistic"
                     {...statisticProps}
-                    supplementaryText={
+                    description={
                         <div>
                             <div style={{color: '#434d5d', fontSize: '14px'}}>27 emails</div>
                             <div style={{color: '#8e9aad', fontSize: '12px', textTransform: 'none'}}>Delivered</div>
                         </div>
                     }
-                    label={undefined}
+                    title={undefined}
                     indicatorColor="#ffd06b"
                 />
             </div>,
         engagement:
-            <div className={classNames({
-                'c-preview': true,
-                [`c-preview--${exampleState.customProps}`]: exampleState.customProps,
-            })}>
+            <div className="c-preview c-preview--snapshot-engagement">
                 <Statistic
                     id="example-statistic"
                     {...statisticProps}
-                    label="fuck yeah"
-                    supplementaryText="nah"
+                    title={
+                        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                            <div>
+                                <a href="#">
+                                    Active
+                                </a>
+                            </div>
+                            <Tooltip
+                                id="example-statistic"
+                                tooltipTriggerSlot={<InfoIcon size="small" />}
+                                tooltipSlot="Last opened or clicked in past 30 days"
+                                position="top-center"
+                                width="auto"
+                            />
+                        </div>
+                    }
+                    description="0 subscribers"
                 />
             </div>,
     }

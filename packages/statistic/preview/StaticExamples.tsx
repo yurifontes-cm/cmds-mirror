@@ -12,52 +12,9 @@ const convertToDecimal = (num: number, decCount: number = 0) => {
     return Number(num.toFixed(decCount));
 };
 
-const defaultStatistic = () => <Statistic id="type" label="Type of statistic" />;
+const defaultStatistic = () => <Statistic id="type" title="Type of statistic" />;
 
-const emptyState = () => <Statistic id="empty-state" isEmpty={true} label="Emails sent" />;
-
-const wholeNumberEmpty = () => <Statistic id="empty-value" isValuePercentage={false} label="Emails sent" />;
-
-const percentageValue = () => <Statistic id="percentage-value" label="Delivery rate" value={34.312} />;
-
-const wholeNumberValue = () => <Statistic id="whole-number-value" isValuePercentage={false} label="Emails sent" value={354855.9999} />;
-
-const suppLabelEmpty = () => (
-    <Statistic id="supp-label-empty-value" isValuePercentage={true} label="Emails sent" supplementaryLabel="emails" />
-);
-
-const suppLabel = () => (
-    <Statistic
-        id="supp-label"
-        isValuePercentage={true}
-        label="Emails sent"
-        supplementaryText={<React.Fragment>{numberWithCommas(convertToDecimal(489))} emails</React.Fragment>}
-        value={22}
-    />
-);
-
-const labelReactNode = () => (
-    <div
-        style={{
-            margin: '15rem',
-        }}
-    >
-        <Statistic
-            id="label-desc"
-            isValuePercentage={true}
-            label={
-                <Tooltip
-                    id="label-desc"
-                    tooltipTriggerSlot="Emails sent"
-                    tooltipSlot="ok cool"
-                    position="top-center"
-                />
-            }
-            supplementaryText={<React.Fragment>{numberWithCommas(convertToDecimal(489))} emails</React.Fragment>}
-            value={22}
-        />
-    </div>
-);
+const wholeNumberEmpty = () => <Statistic id="empty-value" isValuePercentage={false} title="Emails sent" />;
 
 const statusBadgePosReduction = () => (
     <Statistic
@@ -69,7 +26,7 @@ const statusBadgePosReduction = () => (
         }
         id="status-badge-positive-reduction"
         isValuePercentage={true}
-        label="Emails sent"
+        title="Emails sent"
         value={13.66}
     />
 );
@@ -84,7 +41,7 @@ const statusBadgePosGrowth = () => (
         }
         id="status-badge-positive-growth"
         isValuePercentage={true}
-        label="Emails sent"
+        title="Emails sent"
         value={98.567}
     />
 );
@@ -99,7 +56,7 @@ const statusBadgeNegReduction = () => (
         }
         id="status-badge-negative-reduction"
         isValuePercentage={true}
-        label="Emails sent"
+        title="Emails sent"
         value={67}
     />
 );
@@ -114,7 +71,7 @@ const statusBadgeNegGrowth = () => (
         }
         id="status-badge-negative-growth"
         isValuePercentage={true}
-        label="Emails sent"
+        title="Emails sent"
         value={21}
     />
 );
@@ -129,7 +86,7 @@ const statusBadgeNeutral = () => (
         }
         id="status-badge-neutral"
         isValuePercentage={true}
-        label="Emails sent"
+        title="Emails sent"
         value={89.23}
     />
 );
@@ -144,7 +101,7 @@ const statusBadgeEmpty = () => (
         }
         id="status-badge-empty-value"
         isValuePercentage={true}
-        label="Emails sent"
+        title="Emails sent"
     />
 );
 
@@ -158,7 +115,7 @@ const statusBadgeZero = () => (
         }
         id="status-badge-neutral"
         isValuePercentage={true}
-        label="Emails sent"
+        title="Emails sent"
         value={0}
     />
 );
@@ -173,32 +130,8 @@ export const staticExamples = [
         component: statusBadgeZero,
     },
     {
-        name: 'Empty state',
-        component: emptyState,
-    },
-    {
         name: 'Whole number empty value',
         component: wholeNumberEmpty,
-    },
-    {
-        name: 'Percentage value',
-        component: percentageValue,
-    },
-    {
-        name: 'Whole number value',
-        component: wholeNumberValue,
-    },
-    {
-        name: 'Supplementary label empty value',
-        component: suppLabelEmpty,
-    },
-    {
-        name: 'Supplementary label',
-        component: suppLabel,
-    },
-    {
-        name: 'Label as Tooltip',
-        component: labelReactNode,
     },
     {
         name: 'With Status badge positive reduction',

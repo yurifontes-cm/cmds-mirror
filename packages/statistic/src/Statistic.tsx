@@ -9,8 +9,8 @@ interface Props {
     indicatorColor: string;
     isEmpty: boolean;
     isValuePercentage?: boolean;
-    label: React.ReactNode;
-    supplementaryText?: React.ReactNode;
+    title?: React.ReactNode;
+    description?: React.ReactNode;
     value?: number;
 }
 
@@ -51,13 +51,13 @@ class Statistic extends PureComponent<Props> {
          */
         isValuePercentage: PropTypes.bool,
         /**
-         * A label describing the statistic.
+         * A title slot above the value.
          */
-        label: PropTypes.string,
+        title: PropTypes.node,
         /**
-         * Supplementary text that displays at the bottom of the component.
+         * A description slot below the value.
          */
-        supplementaryText: PropTypes.node,
+        description: PropTypes.node,
         /**
          * A value for the statistic. A percentage value is rounded up to one decimal place. A whole
          * number value has commas as thousand separators, no decimals, and will be rounded up.
@@ -77,8 +77,8 @@ class Statistic extends PureComponent<Props> {
             indicatorColor,
             isEmpty,
             isValuePercentage,
-            label,
-            supplementaryText,
+            title,
+            description,
             value,
         } = this.props;
 
@@ -112,10 +112,10 @@ class Statistic extends PureComponent<Props> {
                     <div className="cmds-statistic__indicator" style={{backgroundColor: indicatorColor}}></div>
                 )}
                 <div>
-                    {label && (
-                        <strong className="cmds-statistic__label">
-                            {label}
-                        </strong>
+                    {title && (
+                        <div className="cmds-statistic__title">
+                            {title}
+                        </div>
                     )}
                     <div className="cmds-statistic__value-wrapper">
                         <span className="cmds-statistic__value">
@@ -123,8 +123,8 @@ class Statistic extends PureComponent<Props> {
                         </span>
                         {connectRight}
                     </div>
-                    {supplementaryText && (
-                        <div className="cmds-statistic__supplementary-label">{supplementaryText}</div>
+                    {description && (
+                        <div className="cmds-statistic__description">{description}</div>
                     )}
                 </div>
             </div>

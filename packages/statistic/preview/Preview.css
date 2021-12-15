@@ -24,10 +24,10 @@
     src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
-.c-preview.c-preview--custom-label {
-    --cmds-interface-statistic-label-color: orange;
-    --cmds-interface-statistic-label-font-size: 20px;
-    --cmds-interface-statistic-label-font-weight: 500;
+.c-preview.c-preview--custom-title {
+    --cmds-interface-statistic-title-color: orange;
+    --cmds-interface-statistic-title-font-size: 20px;
+    --cmds-interface-statistic-title-font-weight: 500;
 }
 
 .c-preview.c-preview--custom-value,
@@ -40,5 +40,13 @@
 
 .c-preview.c-preview--snapshot-statistic {
     --cmds-interface-statistic-value-margin-top: 0;
-    --cmds-interface-statistic-supplementary-label-margin-top: 0;
+    --cmds-interface-statistic-description-margin-top: 0;
+}
+
+.c-preview.c-preview--snapshot-engagement {
+    --cmds-interface-statistic-title-font-size: 16px;
+    --cmds-interface-statistic-value-margin-top: 12px;
+    --cmds-interface-statistic-value-font-size: 24px;
+    --cmds-interface-statistic-value-line-height: 1.5;
+    --cmds-interface-statistic-description-margin-top: 0;
 }
