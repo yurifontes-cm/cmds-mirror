@@ -24,9 +24,9 @@
 
 .cmds-statistic__indicator {
     border-radius: 50%;
-    height: rem(12);
+    height: rem($cmds-statistic-indicator-dimensions);
     margin-top: var(--cmds-interface-statistic-indicator-margin-top);
-    width: rem(12);
+    width: rem($cmds-statistic-indicator-dimensions);
 }
 
 .cmds-statistic__title {

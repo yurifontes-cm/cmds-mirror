@@ -64,6 +64,12 @@ const variables = [
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},
+	{
+		'id': '$cmds-statistic-indicator-dimensions',
+		'value': '12',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
 ];
 
 module.exports = variables;
