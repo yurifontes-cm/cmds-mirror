@@ -156,7 +156,6 @@ const variantProps: {[key: string]: any} = {
         'whole-number': {
             id: 'whole-number-value',
             title: 'Emails sent',
-            isValuePercentage: false,
             value: 354855.9999,
         },
     };

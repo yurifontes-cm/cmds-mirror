@@ -1,3 +1,8 @@
+#### 7.0.0 (15 Dec 2021)
+* Change: Rename `label` property to `title`.
+* Change: Rename `supplementaryText` to `description` and allow it to accept ReactNode.
+* Remove: `isValuePercentage` as this is now deprecated. Percentage symbols can be added when using the component.
+
 #### 6.0.0 (26 Oct 2020)
 * Remove: `labelDescription` as this is now deprecated. Use `label` instead.
 * Change: Allow `label` to accept ReactNode. Tooltips previously automatically added via `labelDescription` can now be added here.

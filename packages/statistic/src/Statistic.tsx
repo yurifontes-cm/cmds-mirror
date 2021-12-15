@@ -8,7 +8,6 @@ interface Props {
     id: string;
     indicatorColor: string;
     isEmpty: boolean;
-    isValuePercentage?: boolean;
     title?: React.ReactNode;
     description?: React.ReactNode;
     value?: number;
@@ -22,8 +21,7 @@ const convertToDecimal = (num: number, decCount: number = 0) => {
     return Number(num.toFixed(decCount));
 };
 
-const formatValue = (value: number, type: boolean | undefined) =>
-    (type ? appendPercentageSymbol(convertToDecimal(value, 1)) : numberWithCommas(convertToDecimal(value)));
+const formatValue = (value: number) => numberWithCommas(convertToDecimal(value));
 
 class Statistic extends PureComponent<Props> {
     static propTypes = {
@@ -44,13 +42,6 @@ class Statistic extends PureComponent<Props> {
          */
         isEmpty: PropTypes.bool,
         /**
-         * Signals if the statistic will show a percentage symbol after the `value`.
-         *
-         * Requirements:
-         * - `value` must be defined
-         */
-        isValuePercentage: PropTypes.bool,
-        /**
          * A title slot above the value.
          */
         title: PropTypes.node,
@@ -67,7 +58,6 @@ class Statistic extends PureComponent<Props> {
 
     static defaultProps = {
         isEmpty: false,
-        isValuePercentage: true,
     };
 
     render() {
@@ -76,7 +66,6 @@ class Statistic extends PureComponent<Props> {
             id,
             indicatorColor,
             isEmpty,
-            isValuePercentage,
             title,
             description,
             value,
@@ -96,14 +85,14 @@ class Statistic extends PureComponent<Props> {
             </span>
         );
 
-        const showValueOutput = (val: number | undefined, isValPercentage: boolean | undefined) => {
+        const showValueOutput = (val: number | undefined) => {
             const zeroValueOutput = (
                 <span>
-                    <span aria-hidden={true}>{formatValue(0, isValPercentage)}</span>
+                    <span aria-hidden={true}>{formatValue(0)}</span>
                 </span>
             );
 
-            return val ? formatValue(val, isValPercentage) : zeroValueOutput;
+            return val ? formatValue(val) : zeroValueOutput;
         }
 
         return (
@@ -119,7 +108,7 @@ class Statistic extends PureComponent<Props> {
                     )}
                     <div className="cmds-statistic__value-wrapper">
                         <span className="cmds-statistic__value">
-                            {isEmpty ? showEmptyState : showValueOutput(value, isValuePercentage)}
+                            {isEmpty ? showEmptyState : showValueOutput(value)}
                         </span>
                         {connectRight}
                     </div>
