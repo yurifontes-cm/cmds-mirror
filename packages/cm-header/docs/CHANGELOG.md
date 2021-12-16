@@ -1,4 +1,4 @@
-### 14.2.0 (25 Aug 2021)
+### 14.2.0 (16 Dec 2021)
 * Change: remove hasHeaderHelpLink permission and remove help link
 
 ### 14.1.0 (25 Aug 2021)
