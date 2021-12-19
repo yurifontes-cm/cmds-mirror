@@ -5,36 +5,36 @@ const ButtonPreview = () => (
     <React.Fragment>
         <div style={{display: 'flex', gap: '0.5rem'}}>
         <Button
-            id="send-test-campaign"
+            id="preview-primary"
         >
             Primary
         </Button>
 
         <Button
-            id="secondary"
+            id="preview-secondary"
             appearance="secondary"
         >
             Secondary
         </Button>
 
         <Button
-            id="secondary"
+            id="preview-link"
             appearance="link"
         >
-            link
+            Link
         </Button>
 
         <Button
-            id="secondary"
+            id="preview-link-secondary"
             appearance="link-secondary"
         >
-            link secondary
+            Link secondary
         </Button>
         <Button
-            id="secondary"
+            id="preview-link-destructive"
             appearance="link-destructive"
         >
-            link destructive
+            Link destructive
         </Button>
         </div>
     </React.Fragment>

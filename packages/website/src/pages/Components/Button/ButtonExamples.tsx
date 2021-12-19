@@ -295,7 +295,7 @@ import {ExternalLinkIcon} from '@cmds/icon';` : ''}
 const Example = () => {
     return (
         <Button
-            id="send-button"
+            id="example-button"
             appearance="${exampleState.appearance}"${
                     exampleState.disabled
                         ? `
