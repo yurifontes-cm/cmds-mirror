@@ -51,7 +51,8 @@ const controls = [
                 disableRule: (exampleState: any) => {
                     return (
                         exampleState.size === 'small' ||
-                        exampleState.size === 'full'
+                        exampleState.size === 'full' ||
+                        exampleState.icon !== 'none'
                     );
                 },
             },
@@ -61,7 +62,8 @@ const controls = [
                 disableRule: (exampleState: any) => {
                     return (
                         exampleState.size === 'small' ||
-                        exampleState.size === 'full'
+                        exampleState.size === 'full' ||
+                        exampleState.icon !== 'none'
                     );
                 },
             },
@@ -113,10 +115,22 @@ const controls = [
             {
                 name: 'Left of text',
                 id: 'left',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary'
+                    );
+                },
             },
             {
                 name: 'Right of text',
                 id: 'right',
+                disableRule: (exampleState: any) => {
+                    return (
+                        exampleState.appearance === 'link' ||
+                        exampleState.appearance === 'link-secondary'
+                    );
+                },
             },
         ],
     },
