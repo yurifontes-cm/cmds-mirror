@@ -104,7 +104,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                             <Tr key={vId}>
                                                 <Th scope="row">
                                                     <div>
-                                                        <CopyButton>
+                                                        <CopyButton style={{textAlign: 'left'}}>
                                                             <code>{id}</code>
                                                         </CopyButton>
                                                     </div>
@@ -146,11 +146,11 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                     </div>
                                                                 </div>
                                                                 <div className="">
-                                                                    <button
+                                                                    <CopyButton
                                                                         onClick={() => {}}
                                                                         style={{textAlign: 'left'}}>
                                                                         {value}
-                                                                    </button>
+                                                                    </CopyButton>
                                                                 </div>
                                                             </div>
                                                         )}
@@ -175,7 +175,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                     </div>
                                                                 </div>
                                                                 <div style={{paddingLeft: '8px'}}>
-                                                                    <button onClick={() => {}}>{value}</button>
+                                                                    <CopyButton onClick={() => {}}>{value}</CopyButton>
                                                                 </div>
                                                             </div>
                                                         )}
@@ -184,7 +184,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                             displayProperty !== 'box-shadow' &&
                                                             displayProperty !== 'font-size' && (
                                                                 <React.Fragment>
-                                                                    <button onClick={() => {}}>{value}</button>
+                                                                    <CopyButton onClick={() => {}}>{value}</CopyButton>
                                                                 </React.Fragment>
                                                             )}
                                                     </React.Fragment>
