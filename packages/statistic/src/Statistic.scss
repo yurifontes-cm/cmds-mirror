@@ -1,33 +1,64 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-.cmds-statistic--empty {
-    color: $cmds-statistic-text-color;
+:root {
+    --cmds-interface-statistic-title-color: $cmds-statistic-text-color;
+    --cmds-interface-statistic-title-font-size: rem($cmds-statistic-title-font-size);
+    --cmds-interface-statistic-title-font-weight: $cmds-statistic-title-font-weight;
+    --cmds-interface-statistic-value-font-size: rem($cmds-statistic-value-font-size);
+    --cmds-interface-statistic-value-font-weight: normal;
+    --cmds-interface-statistic-value-color: initial;
+    --cmds-interface-statistic-value-line-height: initial;
+    --cmds-interface-statistic-value-margin-top: rem($cmds-statistic-value-spacing-above);
+    --cmds-interface-statistic-description-color: $cmds-statistic-text-color;
+    --cmds-interface-statistic-description-font-size: rem($cmds-statistic-description-font-size);
+    --cmds-interface-statistic-description-margin-top: rem($cmds-statistic-description-spacing-above);
+    --cmds-interface-statistic-indicator-margin-top: rem(8);
+    --cmds-interface-statistic-indicator-margin-right: rem($cmds-g-space-small);
 }
 
-.cmds-statistic__label {
-    color: $cmds-statistic-text-color;
-    font-size: rem($cmds-statistic-label-font-size);
-    font-weight: $cmds-statistic-label-font-weight;
+.cmds-statistic.cmds-statistic--has-indicator {
+    display: grid;
+    grid-gap: var(--cmds-interface-statistic-indicator-margin-right);
+    grid-template-columns: rem(12) auto;
+}
+
+.cmds-statistic__indicator {
+    border-radius: 50%;
+    height: rem($cmds-statistic-indicator-dimensions);
+    margin-top: var(--cmds-interface-statistic-indicator-margin-top);
+    width: rem($cmds-statistic-indicator-dimensions);
+}
+
+.cmds-statistic__title {
+    color: var(--cmds-interface-statistic-title-color);
+    font-size: var(--cmds-interface-statistic-title-font-size);
+    font-weight: var(--cmds-interface-statistic-title-font-weight);
 }
 
 .cmds-statistic__value-wrapper {
     align-items: center;
     display: flex;
-    margin-top: rem($cmds-statistic-value-spacing-above);
+    margin-top: var(--cmds-interface-statistic-value-margin-top);
 }
 
 .cmds-statistic__value {
-    font-size: rem($cmds-statistic-value-font-size);
+    color: var(--cmds-interface-statistic-value-color);
+    font-size: var(--cmds-interface-statistic-value-font-size);
+    font-weight: var(--cmds-interface-statistic-value-font-weight);
+    line-height: var(--cmds-interface-statistic-value-line-height);
+}
+
+.cmds-statistic.cmds-statistic--empty .cmds-statistic__value {
+    color: $cmds-statistic-empty-state-text-color;
 }
 
 .cmds-statistic .cmds-status-badge {
     margin-left: rem($cmds-statistic-status-badge-spacing);
 }
 
-.cmds-statistic__supplementary-label {
-    color: $cmds-statistic-text-color;
-    font-size: rem($cmds-statistic-supplementary-label-font-size);
-    margin-top: rem($cmds-statistic-supplementary-label-spacing-above);
-    text-transform: lowercase;
+.cmds-statistic__description {
+    color: var(--cmds-interface-statistic-description-color);
+    font-size: var(--cmds-interface-statistic-description-font-size);
+    margin-top: var(--cmds-interface-statistic-description-margin-top);
 }
