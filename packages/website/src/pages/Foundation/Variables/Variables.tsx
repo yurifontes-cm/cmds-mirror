@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {PageHeading} from '../../../components/PageHeading';
 import {Table, Tr, Th, Td} from '../../../components/Table';
+import {Toggle} from '../../../components/Toggle';
 import {Search, StickySearch} from '../../../components/Search';
 import {VariableRow} from './VariableRow';
 import './Variables.css';
@@ -62,6 +63,12 @@ const Variables = () => {
 
     const [outputValue, setOutputValue] = useState([]);
 
+    const [showLegacyVars, setShowLegacyVars] = useState(false);
+
+    const filterLegacyVars = (data: any) => data.filter((el) => {
+        return (el.keywords && el.keywords.length > 0) && !el.keywords.includes('legacy');
+    });
+
     const allValues = [
         globalTokens,
         variableColours.reduce((acc: any, curr: any) => {
@@ -117,13 +124,17 @@ const Variables = () => {
             );
         });
 
-        const allMatching = valuesMatching;
+        const allMatching = showLegacyVars ? valuesMatching : filterLegacyVars(valuesMatching);
 
         return allMatching;
     };
 
     useEffect(() => {
-        setOutputValue(allValues as any);
+        if (showLegacyVars) {
+            setOutputValue(allValues as any);
+        } else {
+            setOutputValue(filterLegacyVars(allValues) as any);
+        }
 
         const queryString = readQuery();
 
@@ -138,7 +149,7 @@ const Variables = () => {
 
             setOutputValue(valuesFound as any);
         }
-    }, []);
+    }, [showLegacyVars]);
 
     useEffect(() => {
         return history.listen((location) => {
@@ -201,18 +212,31 @@ const Variables = () => {
                         />
                     </HotKeys>
                     <div className="cmds-docs-variables-search-result">
-                        {outputLength} {pluralize('variable', outputLength)} found.
+                        <div>{outputLength} {pluralize('variable', outputLength)} found.</div>
+                        <Toggle
+                            appearance="slider"
+                            orientation="reversed"
+                            id="show-legacy-variables"
+                            name="legacy-variables"
+                            label="Show legacy variables"
+                            checked={showLegacyVars}
+                            onChange={() => {
+                                setShowLegacyVars(!showLegacyVars);
+                            }}
+                        />
                     </div>
                 </StickySearch>
                 {outputValue.length > 0 && (
                     <Table>
                         <thead>
-                            <Th scope="col" width="65%">
-                                Variable
-                            </Th>
-                            <Th scope="col" width="35%">
-                                Value
-                            </Th>
+                            <tr>
+                                <Th scope="col" width="65%">
+                                    Variable
+                                </Th>
+                                <Th scope="col" width="35%">
+                                    Value
+                                </Th>
+                            </tr>
                         </thead>
                         <tbody>
                             <React.Fragment>

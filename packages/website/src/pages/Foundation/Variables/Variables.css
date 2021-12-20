@@ -1,5 +1,7 @@
 .cmds-docs-variables-search-result {
-    margin-top: var(--cmds-docs-spacing-24);
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--cmds-docs-spacing-20);
 }
 
 .cmds-docs-variables-table-swatch {
