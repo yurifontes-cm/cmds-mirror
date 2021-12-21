@@ -103,7 +103,7 @@ const Variables = () => {
         // or I put in a value and its the id.
 
         if (searchString === '') {
-            return allValues;
+            return showLegacyVars ? allValues : filterLegacyVars(allValues);
         }
 
         const valuesMatching = allValues.filter((el) => {
