@@ -334,7 +334,7 @@ const formBase = [
     createGlobalToken({
         id: '$cmds-g-form-focus-glow-color',
         value: 'rgba($cmds-g-color-blue-500, 0.25)',
-        category: categories.shadow,
+        category: categories.color,
         keywords: ['form focus'],
         description: 'Focus colour used on the outer ring of the box shadow of form focus',
     }),

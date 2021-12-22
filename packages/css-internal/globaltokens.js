@@ -425,7 +425,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-focus-glow-color",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Shadow",
+		"category": "Color",
 		"value": "rgba($cmds-g-color-blue-500, 0.25)",
 		"description": "Focus colour used on the outer ring of the box shadow of form focus",
 		"keywords": [
@@ -533,7 +533,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-font-size",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form font size",
+		"category": "Typography",
 		"value": "$cmds-g-font-size-small",
 		"description": "Standard font size on all form elements",
 		"keywords": [
@@ -548,7 +548,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-label-font-size",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form font size",
+		"category": "Typography",
 		"value": "$cmds-g-font-size-small",
 		"description": "Font size for form label elements",
 		"keywords": [
@@ -564,7 +564,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-label-font-weight",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form font size",
+		"category": "Typography",
 		"value": "$cmds-g-font-weight-normal",
 		"description": "Font size for form label elements",
 		"keywords": [

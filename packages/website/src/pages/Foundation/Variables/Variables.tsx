@@ -150,9 +150,9 @@ const Variables = () => {
             return !hidden && category !== 'none';
         })
         .reduce((acc: any, curr: any) => {
-            const {category, id, type, value, actualvalue, displayProperty} = curr;
+            const {category, description, id, type, value, actualvalue, displayProperty} = curr;
 
-            const variable = {category, id, type, value, actualvalue, displayProperty};
+            const variable = {category, description, id, type, value, actualvalue, displayProperty};
 
             const existingCategory = acc[category];
 
