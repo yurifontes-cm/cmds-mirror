@@ -159,7 +159,7 @@ const globalTokenMap = {
 	"$cmds-g-form-label-font-weight": {
 		"id": "$cmds-g-form-label-font-weight",
 		"actualvalue": "400",
-		"displayProperty": "font-size"
+		"displayProperty": "typography"
 	},
 	"$cmds-g-form-connect-right-spacing": {
 		"id": "$cmds-g-form-connect-right-spacing",

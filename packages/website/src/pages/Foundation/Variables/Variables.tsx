@@ -24,7 +24,7 @@ import {
     fontWeight as variableFontWeight,
     fontSize as variableFontSize,
     globalTokens,
-} from '@cmds/css-internal';
+} from '../../../../../css-internal';
 
 configure({
     ignoreTags: [],
@@ -98,6 +98,30 @@ const Variables = () => {
 
     const normalizeString = (str: string) => str.toLowerCase().trim();
 
+    const variablesByCategory = allValues
+        .filter((item: any) => {
+            const {category, hidden} = item;
+
+            // there's an undefined in there
+
+            return !hidden && category !== 'none';
+        })
+        .reduce((acc: any, curr: any) => {
+            const {category, id, value, displayProperty} = curr;
+
+            const variable = {id, displayProperty};
+
+            const existingCategory = acc[category];
+
+            return {
+                ...acc,
+                [category]: [...(existingCategory || []), variable],
+            };
+        }, {});
+
+
+console.log('hi', variablesByCategory)
+
     const searchValues = (searchString: string) => {
         // i put in a string, and its the value
         // or I put in a value and its the id.
@@ -128,6 +152,7 @@ const Variables = () => {
 
         return allMatching;
     };
+    console.log(allValues)
 
     useEffect(() => {
         if (showLegacyVars) {
@@ -241,7 +266,7 @@ const Variables = () => {
                         <tbody>
                             <React.Fragment>
                                 {outputValue.map(
-                                    ({type, description, id, value, actualvalue, aliasIds, displayProperty}) => {
+                                    ({type, description, id, value, actualvalue, aliasIds, displayProperty, category}) => {
                                         return (
                                             <VariableRow
                                                 displayProperty={displayProperty}
@@ -251,6 +276,7 @@ const Variables = () => {
                                                 key={id}
                                                 variableId={id}
                                                 value={value}
+                                                category={category}
                                             />
                                         );
                                     }

@@ -416,7 +416,7 @@ const form = [
 
     createGlobalToken({
         id: '$cmds-g-form-label-font-weight',
-        displayProperty: 'font-size',
+        displayProperty: 'typography',
         value: '$cmds-g-font-weight-normal',
         keywords: ['font size', 'form', 'label'],
         category: categories.formFont,

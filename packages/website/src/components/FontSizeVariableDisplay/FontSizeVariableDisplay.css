@@ -1,0 +1,11 @@
+.cmds-docs-font-size-variable-display {
+    align-items: center;
+    background-color: var(--cmds-docs-color-black);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    color: var(--cmds-docs-color-white);
+    display: flex;
+    justify-content: center;
+    height: 2rem;
+    width: 2rem;
+}

@@ -559,7 +559,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "font-size",
+		"displayProperty": "typography",
 		"id": "$cmds-g-form-label-font-weight",
 		"hidden": false,
 		"type": "global-token",
