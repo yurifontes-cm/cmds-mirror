@@ -103,6 +103,10 @@ const Variables = () => {
             heading: 'Color',
             value: 'Hex code',
         },
+        background: {
+            heading: 'Background',
+            value: 'Hex code',
+        },
         spacing: {
             heading: 'Spacing',
             value: 'Pixel value',

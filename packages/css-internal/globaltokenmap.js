@@ -113,7 +113,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-form-focus-glow-color": {
 		"id": "$cmds-g-form-focus-glow-color",
-		"actualvalue": "rgba(#509cf6, 0.25)",
+		"actualvalue": "rgba(80, 156, 246, 0.25)",
 		"displayProperty": "background"
 	},
 	"$cmds-g-form-invalid-focus-border-color": {
@@ -133,7 +133,7 @@ const globalTokenMap = {
 	},
 	"$cmds-g-form-focus-shadow": {
 		"id": "$cmds-g-form-focus-shadow",
-		"actualvalue": "inset 0 0 0 1px #509cf6, 0 0 0 3px rgba(#509cf6, 0.25)",
+		"actualvalue": "inset 0 0 0 1px #509cf6, 0 0 0 3px rgba(80, 156, 246, 0.25)",
 		"displayProperty": "box-shadow"
 	},
 	"$cmds-g-form-invalid-shadow": {

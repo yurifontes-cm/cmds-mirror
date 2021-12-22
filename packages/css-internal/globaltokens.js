@@ -426,12 +426,12 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Color",
-		"value": "rgba($cmds-g-color-blue-500, 0.25)",
+		"value": "rgba(80, 156, 246, 0.25)",
 		"description": "Focus colour used on the outer ring of the box shadow of form focus",
 		"keywords": [
 			"form focus"
 		],
-		"actualvalue": "rgba(#509cf6, 0.25)"
+		"actualvalue": "rgba(80, 156, 246, 0.25)"
 	},
 	{
 		"aliasIds": [],
@@ -497,7 +497,7 @@ const globalTokens = [
 		"keywords": [
 			"form focus"
 		],
-		"actualvalue": "inset 0 0 0 1px #509cf6, 0 0 0 3px rgba(#509cf6, 0.25)"
+		"actualvalue": "inset 0 0 0 1px #509cf6, 0 0 0 3px rgba(80, 156, 246, 0.25)"
 	},
 	{
 		"aliasIds": [],
