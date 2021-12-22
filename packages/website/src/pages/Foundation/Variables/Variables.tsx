@@ -24,7 +24,7 @@ import {
     fontWeight as variableFontWeight,
     fontSize as variableFontSize,
     globalTokens,
-} from '../../../../../css-internal';
+} from '@cmds/css-internal';
 
 configure({
     ignoreTags: [],
