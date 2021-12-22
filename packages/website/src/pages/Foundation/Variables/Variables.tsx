@@ -98,7 +98,50 @@ const Variables = () => {
 
     const normalizeString = (str: string) => str.toLowerCase().trim();
 
-    const variablesByCategory = allValues
+    const categoryHeadings: {[key: string]: {heading: string; value: string}} = {
+        color: {
+            heading: 'Color',
+            value: 'Hex code',
+        },
+        spacing: {
+            heading: 'Spacing',
+            value: 'Pixel value',
+        },
+        size: {
+            heading: 'Size',
+            value: 'Pixel value',
+        },
+        border: {
+            heading: 'Border',
+            value: 'Value',
+        },
+        typography: {
+            heading: 'Typography',
+            value: 'Font information',
+        },
+        shadow: {
+            heading: 'Shadow',
+            value: 'Value',
+        },
+        motion: {
+            heading: 'Motion',
+            value: 'Value',
+        },
+        opacity: {
+            heading: 'Opacity',
+            value: 'Value',
+        },
+        layers: {
+            heading: 'Layer',
+            value: 'Value',
+        },
+        default: {
+            heading: 'Variable',
+            value: 'Value',
+        },
+    };
+
+    const variablesByCategory = outputValue
         .filter((item: any) => {
             const {category, hidden} = item;
 
@@ -107,9 +150,9 @@ const Variables = () => {
             return !hidden && category !== 'none';
         })
         .reduce((acc: any, curr: any) => {
-            const {category, id, value, displayProperty} = curr;
+            const {category, id, type, value, actualvalue, displayProperty} = curr;
 
-            const variable = {id, displayProperty};
+            const variable = {category, id, type, value, actualvalue, displayProperty};
 
             const existingCategory = acc[category];
 
@@ -152,7 +195,6 @@ console.log('hi', variablesByCategory)
 
         return allMatching;
     };
-    console.log(allValues)
 
     useEffect(() => {
         if (showLegacyVars) {
@@ -252,38 +294,45 @@ console.log('hi', variablesByCategory)
                     </div>
                 </StickySearch>
                 {outputValue.length > 0 && (
-                    <Table>
-                        <thead>
-                            <tr>
-                                <Th scope="col" width="65%">
-                                    Variable
-                                </Th>
-                                <Th scope="col" width="35%">
-                                    Value
-                                </Th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <React.Fragment>
-                                {outputValue.map(
-                                    ({type, description, id, value, actualvalue, aliasIds, displayProperty, category}) => {
-                                        return (
-                                            <VariableRow
-                                                displayProperty={displayProperty}
-                                                actualValue={actualvalue}
-                                                description={description}
-                                                type={type}
-                                                key={id}
-                                                variableId={id}
-                                                value={value}
-                                                category={category}
-                                            />
-                                        );
-                                    }
-                                )}
-                            </React.Fragment>
-                        </tbody>
-                    </Table>
+                    Object.keys(variablesByCategory).map((categoryName, catIndex) => {
+                        const categoryHeading = categoryHeadings[categoryName.toLowerCase()] || categoryHeadings.default;
+                        console.log(categoryHeading)
+
+                        return (
+                            <Table>
+                                <thead>
+                                    <tr>
+                                        <Th scope="col" width="65%">
+                                            {categoryHeading.heading}
+                                        </Th>
+                                        <Th scope="col" width="35%">
+                                            {categoryHeading.value}
+                                        </Th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <React.Fragment>
+                                        {variablesByCategory[categoryName].map(
+                                            ({type, description, id, value, actualvalue, aliasIds, displayProperty, category}) => {
+                                                return (
+                                                    <VariableRow
+                                                        displayProperty={displayProperty}
+                                                        actualValue={actualvalue}
+                                                        description={description}
+                                                        type={type}
+                                                        key={id}
+                                                        variableId={id}
+                                                        value={value}
+                                                        category={category}
+                                                    />
+                                                );
+                                            }
+                                        )}
+                                    </React.Fragment>
+                                </tbody>
+                            </Table>
+                        );
+                    })
                 )}
             </div>
         </div>

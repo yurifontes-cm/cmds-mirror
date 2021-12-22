@@ -59,7 +59,6 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
         <Tr>
             <Th scope="row">
                 <div>
-                category: {category}; displayProperty: {displayProperty}; type: {type}
                     <CopyButton style={{textAlign: 'left'}}><code>{variableId}</code></CopyButton>
                     <br />
                     {type === 'global-token' && (

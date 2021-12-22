@@ -7,7 +7,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-text-primary",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-grey-900",
 		"description": "Default text colour used everywhere in our application",
 		"keywords": [
@@ -28,7 +28,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-text-secondary-dark",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-grey-800",
 		"description": "Darker alternative text colour",
 		"keywords": [
@@ -48,7 +48,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-text-secondary-medium",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-grey-700",
 		"description": "Medium alternative text colour",
 		"keywords": [
@@ -68,7 +68,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-text-secondary-light",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-grey-600",
 		"description": "Light alternative text colour",
 		"keywords": [
@@ -88,7 +88,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-text-inactive",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-grey-500",
 		"description": "Inactive text colour",
 		"keywords": [
@@ -108,7 +108,7 @@ const globalTokens = [
 		"id": "$cmds-g-label-color",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "#434d5d",
 		"description": "Form label color",
 		"keywords": [
@@ -122,7 +122,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-link",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-blue-600",
 		"description": "The main link colour for our application",
 		"keywords": [
@@ -140,7 +140,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-link-destructive",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-red-700",
 		"description": "The text colour for a destructive action",
 		"keywords": [
@@ -158,7 +158,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-link-secondary",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-grey-800",
 		"description": "The main link colour for our application",
 		"keywords": [
@@ -178,7 +178,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-text-status-badge-positive",
 		"hidden": true,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-green-900",
 		"description": "Colour for positive status badge text on a green background",
 		"keywords": [
@@ -196,7 +196,7 @@ const globalTokens = [
 		"id": "$cmds-g-color-text-status-badge-negative",
 		"hidden": true,
 		"type": "global-token",
-		"category": "Text",
+		"category": "Color",
 		"value": "$cmds-g-color-red-900",
 		"description": "Colour for negative status badge text on a red background",
 		"keywords": [
@@ -406,7 +406,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-focus-border-color",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form focus",
+		"category": "Border",
 		"value": "$cmds-g-color-blue-500",
 		"description": "Focus colour used on the inner ring of the box shadow of form focus",
 		"keywords": [
@@ -425,9 +425,9 @@ const globalTokens = [
 		"id": "$cmds-g-form-focus-glow-color",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form focus",
+		"category": "Shadow",
 		"value": "rgba($cmds-g-color-blue-500, 0.25)",
-		"description": "Focus colour used on the outter ring of the box shadow of form focus",
+		"description": "Focus colour used on the outer ring of the box shadow of form focus",
 		"keywords": [
 			"form focus"
 		],
@@ -439,7 +439,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-invalid-focus-border-color",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form focus",
+		"category": "Border",
 		"value": "$cmds-g-color-red-700",
 		"description": "Focus colour used on the inner ring of the box shadow of invalid form focus",
 		"keywords": [
@@ -458,7 +458,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-invalid-glow-color",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form error",
+		"category": "Color",
 		"value": "$cmds-g-color-red-500",
 		"description": "Focus colour used on the outer ring of the box shadow of invalid form focus",
 		"keywords": [
@@ -477,6 +477,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-border-shadow",
 		"hidden": false,
 		"type": "global-token",
+		"category": "Shadow",
 		"value": "inset 0 0 0 1px $cmds-g-color-border-primary",
 		"description": "Box shadow to create a faux-border around form elements",
 		"keywords": [
@@ -490,7 +491,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-focus-shadow",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form focus",
+		"category": "Shadow",
 		"value": "inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color",
 		"description": "Box shadow to create a faux-border around form elements",
 		"keywords": [
@@ -504,7 +505,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-invalid-shadow",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form error",
+		"category": "Shadow",
 		"value": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color",
 		"description": "Box shadow to create an invalid state around a form element",
 		"keywords": [
@@ -518,7 +519,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-invalid-focus-shadow",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form error",
+		"category": "Shadow",
 		"value": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 11px -2px $cmds-g-form-invalid-glow-color",
 		"description": "Box shadow to create an invalid state around a form element while focused",
 		"keywords": [
@@ -579,7 +580,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-connect-right-spacing",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form spacing",
+		"category": "Spacing",
 		"value": "$cmds-g-space-tiny",
 		"description": "Space between a form element and its connected element",
 		"keywords": [
@@ -594,7 +595,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-label-spacing-below",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form spacing",
+		"category": "Spacing",
 		"value": "$cmds-g-spacing-x-small",
 		"description": "Space between a form element and its connected element",
 		"keywords": [
@@ -610,7 +611,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-min-height",
 		"hidden": false,
 		"type": "global-token",
-		"category": "Form sizing",
+		"category": "Size",
 		"value": "46",
 		"description": "Minimum height for elements like select and input",
 		"keywords": [
