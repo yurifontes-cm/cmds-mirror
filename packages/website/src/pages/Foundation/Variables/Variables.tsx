@@ -162,9 +162,6 @@ const Variables = () => {
             };
         }, {});
 
-
-console.log('hi', variablesByCategory)
-
     const searchValues = (searchString: string) => {
         // i put in a string, and its the value
         // or I put in a value and its the id.
@@ -296,7 +293,6 @@ console.log('hi', variablesByCategory)
                 {outputValue.length > 0 && (
                     Object.keys(variablesByCategory).map((categoryName, catIndex) => {
                         const categoryHeading = categoryHeadings[categoryName.toLowerCase()] || categoryHeadings.default;
-                        console.log(categoryHeading)
 
                         return (
                             <Table>
