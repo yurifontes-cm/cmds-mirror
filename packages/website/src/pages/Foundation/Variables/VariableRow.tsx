@@ -109,22 +109,25 @@ const VariableRow = ({variableId, value, type, description, actualValue, display
                     )}
                 </Td>
             ) : (
-                <React.Fragment>
-                    {type === 'color' ? (
-                        <Td verticalAlign="middle">
-                            <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
-                                <div>
-                                    <div className="cmds-docs-variables-table-swatch" style={{backgroundColor: value}}></div>
-                                </div>
-                                <CopyButton style={{textAlign: 'left'}}>{valueInterpolated}</CopyButton>
+                <Td verticalAlign="middle" textAlign="left">
+                    {type === 'color' && (
+                        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                            <div>
+                                <div className="cmds-docs-variables-table-swatch" style={{backgroundColor: value}}></div>
                             </div>
-                        </Td>
-                    ) : (
-                        <Td textAlign="left" verticalAlign="middle">
                             <CopyButton style={{textAlign: 'left'}}>{valueInterpolated}</CopyButton>
-                        </Td>
+                        </div>
                     )}
-                </React.Fragment>
+                    {displayProperty === 'font-size' && (
+                        <div className="cmds-g-layout-vertical-center cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                            <FontSizeVariableDisplay />
+                            <CopyButton>{valueInterpolated}</CopyButton>
+                        </div>
+                    )}
+                    {(type !== 'color' && displayProperty !== 'font-size') && (
+                        <CopyButton style={{textAlign: 'left'}}>{valueInterpolated}</CopyButton>
+                    )}
+                </Td>
             )}
         </Tr>
     );

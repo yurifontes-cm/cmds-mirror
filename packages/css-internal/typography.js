@@ -52,6 +52,7 @@ export const fontSize = [
                value: '12px',
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '0.75rem'],
            },
             {
@@ -61,6 +62,7 @@ export const fontSize = [
                 hidden: true,
                 type: 'font',
                 category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '0.75rem'],
             },
             {
@@ -70,6 +72,7 @@ export const fontSize = [
                 hidden: true,
                 type: 'font',
                 category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '0.8125rem'],
             },
             {
@@ -79,6 +82,7 @@ export const fontSize = [
                 hidden: true,
                 type: 'font',
                 category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '0.875rem'],
             },
            {
@@ -87,6 +91,7 @@ export const fontSize = [
                value: '14px',
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '0.875rem'],
            },
             {
@@ -95,6 +100,7 @@ export const fontSize = [
                 value: '16px',
                 type: 'font',
                 category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', '1rem'],
             },
            {
@@ -104,6 +110,7 @@ export const fontSize = [
                hidden: true,
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', 'legacy', '1rem'],
            },
             {
@@ -113,6 +120,7 @@ export const fontSize = [
                 hidden: true,
                 type: 'font',
                 category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '1.125rem'],
             },
            {
@@ -121,6 +129,7 @@ export const fontSize = [
                value: '18px',
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '1.125rem'],
            },
            {
@@ -129,6 +138,7 @@ export const fontSize = [
                value: '24px',
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '1.5rem'],
            },
             {
@@ -138,6 +148,7 @@ export const fontSize = [
                 hidden: true,
                 type: 'font',
                 category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '1.5rem'],
             },
             {
@@ -147,6 +158,7 @@ export const fontSize = [
                 hidden: true,
                 type: 'font',
                 category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '1.75rem'],
             },
             {
@@ -156,6 +168,7 @@ export const fontSize = [
                 hidden: true,
                 type: 'font',
                 category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '2rem'],
             },
            {
@@ -165,6 +178,7 @@ export const fontSize = [
                hidden: true,
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '2.25rem'],
            },
             {
@@ -174,6 +188,7 @@ export const fontSize = [
                 value: '40px',
                 type: 'font',
                 category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '2.5rem'],
             },
            {
@@ -181,6 +196,7 @@ export const fontSize = [
                id: '$cmds-g-font-size--3x-large',
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                value: '42px',
                keywords: ['font', 'fonts', 'font size', '2.625rem'],
            },
@@ -191,6 +207,7 @@ export const fontSize = [
                hidden: true,
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', 'legacy', '3rem'],
            },
            {
@@ -200,6 +217,7 @@ export const fontSize = [
                hidden: true,
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', 'legacy', '3.5rem'],
            },
            {
@@ -209,6 +227,7 @@ export const fontSize = [
                hidden: true,
                type: 'font',
                category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', 'legacy', '4.5rem'],
            },
        ];
