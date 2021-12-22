@@ -3,6 +3,7 @@ import {Spacing} from '@cmds/spacing';
 import {ComponentPanel} from '../../components/ComponentPanel';
 import {Table, Tr, Th, Td} from '../../components/Table';
 import {CopyButton} from '../../components/CopyButton';
+import {FontSizeVariableDisplay} from '../../components/FontSizeVariableDisplay';
 
 interface DesignSpecs {
     componentSpecs: any;
@@ -155,24 +156,9 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                             </div>
                                                         )}
                                                         {displayProperty === 'font-size' && (
-                                                            <div
-                                                                className=""
-                                                                style={{display: 'flex', alignItems: 'center'}}>
-                                                                <div className="">
-                                                                    <div
-                                                                        style={{
-                                                                            background: '#000',
-                                                                            color: '#fff',
-                                                                            border: '1px solid rgba(0, 0, 0, 0.2)',
-                                                                            borderRadius: '3px',
-                                                                            height: '2rem',
-                                                                            width: '2rem',
-                                                                            display: 'flex',
-                                                                            alignItems: 'center',
-                                                                            justifyContent: 'center',
-                                                                        }}>
-                                                                        Aa
-                                                                    </div>
+                                                            <div style={{display: 'flex', alignItems: 'center'}}>
+                                                                <div>
+                                                                    <FontSizeVariableDisplay />
                                                                 </div>
                                                                 <div style={{paddingLeft: '8px'}}>
                                                                     <CopyButton onClick={() => {}}>{value}</CopyButton>
