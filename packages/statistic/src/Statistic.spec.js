@@ -36,7 +36,7 @@ describe('Statistic', () => {
         expect(container.querySelector('.cmds-statistic__value').textContent).toEqual('50%');
     });
     it('should render with value computed from function', () => {
-        const num = 354855;
+        const num = 354855.99999;
         const getStatisticValue = (value) => Number(value).toLocaleString();
 
         const {container} = render(
@@ -47,7 +47,7 @@ describe('Statistic', () => {
             />
         );
 
-        expect(container.querySelector('.cmds-statistic__value').textContent).toEqual('354,855');
+        expect(container.querySelector('.cmds-statistic__value').textContent).toEqual('354,856');
     });
     it('should render with title', () => {
         const {container} = render(

@@ -156,7 +156,7 @@ const StatisticExamples = () => {
             id: 'whole-number-value',
             title: 'Emails sent',
             value: Number(354855).toLocaleString(),
-            valueCode: `{getStatisticValue(354855)}`,
+            valueCode: `{getStatisticValue(num)}`,
             valueVars: `const num = 354855;
     const getStatisticValue = (value) => Number(value).toLocaleString();`
         },
