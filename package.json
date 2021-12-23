@@ -67,7 +67,7 @@
     "@cmds/colorpicker": "^2.5.3",
     "@cmds/confetti": "^2.0.1",
     "@cmds/css-global": "^15.1.2",
-    "@cmds/css-internal": "^6.3.0",
+    "@cmds/css-internal": "^6.3.2",
     "@cmds/date-picker": "^2.0.2",
     "@cmds/datepicker": "^2.8.2",
     "@cmds/dialog": "^3.10.7",
