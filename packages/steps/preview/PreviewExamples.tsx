@@ -164,6 +164,79 @@ const examples = [
         component: InteractiveExample,
         category: 'Interactive',
         controlSetup,
+        codeSample: ({controlState}) => {
+            const statusConfigOutput: {[key: string]: any} = {
+                completed: {
+                    step1: `completed`,
+                    step2: `completed`,
+                    step3: `completed`,
+                    step4: `completed`,
+                    step5: `completed`,
+                },
+                progress: {
+                    step1: `completed`,
+                    step2: `active`,
+                    step3: `inactive`,
+                    step4: `inactive`,
+                    step5: `inactive`,
+                },
+                inactive: {
+                    step1: `inactive`,
+                    step2: `inactive`,
+                    step3: `inactive`,
+                    step4: `inactive`,
+                    step5: `inactive`,
+                },
+            };
+
+            return `<Steps
+    spacing="${controlState.spacing}"
+    step={1}
+    status="${statusConfigOutput[controlState.composition].step1}"
+    title={
+        <div style={{display: 'flex'}}>
+            <div>Your domain</div>
+            <button
+                style={{marginLeft: '16px', fontWeight: 'normal', textDecoration: 'underline'}}
+                onClick={() => console.log('Change clicked')}>
+                Change
+            </button>
+        </div>
+    }>
+    <div>@ripcurl.com.au</div>
+</Steps>
+<Steps spacing="${controlState.spacing}" step={2} status="${statusConfigOutput[controlState.composition].step2}" title="DNS settings">
+    <Spacing bottom="base">
+        You (or someone else) will need access to your domain's DNS host to complete this.
+    </Spacing>
+    <div>
+        <Box spacing="medium">
+            <Spacing bottom="base">
+                <h2 className="cmds-typography-subtitle">
+                    <em>No menu no taco 🌮</em> is ready to send to 82,675 recipients
+                </h2>
+            </Spacing>
+            <Input
+                id="send-notify"
+                label="Notify this email address"
+                placeholder="fry@planetexpress.co"
+                description="Will be sent when the campaign finishes sending. Use commas for multiple email addresses."
+                onChange={(event) => {
+                    console.log('event:', event.currentTarget.value);
+                }}
+                onBlur={(event) => {
+                    console.log('event:', event.currentTarget.value);
+                }}
+            />
+        </Box>
+    </div>
+</Steps>
+<Steps spacing="${controlState.spacing}" step={3} status="${statusConfigOutput[controlState.composition].step3}" title="Confirmation" />
+<Steps spacing="${controlState.spacing}" step={4} status="${statusConfigOutput[controlState.composition].step4}" title="The end" />
+<Steps spacing="${controlState.spacing}" step={5} status="${statusConfigOutput[controlState.composition].step5}" title="Not ready!">
+    this is gonna be, gonna be
+</Steps>`;
+        }
     },
 ];
 
