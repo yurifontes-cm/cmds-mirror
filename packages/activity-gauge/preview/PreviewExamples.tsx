@@ -1,8 +1,6 @@
 import React from 'react';
 import {ActivityGauge} from '../src';
 import {StatusBadge} from '@cmds/status-badge';
-import {staticExamples} from './StaticExamples';
-
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
@@ -24,6 +22,10 @@ const controls = [
             {
                 name: 'Almost full gauge',
                 id: 'full',
+            },
+            {
+                name: 'No data available',
+                id: 'no-data',
             },
         ],
     },
@@ -66,6 +68,12 @@ const variants = {
             status: 'negative',
         },
     },
+    'no-data': {
+        heading: 'New subscribers',
+        id: 'new-subscribers',
+        comparisonDataA: {value: 0, percentage: 0},
+        comparisonDataB: {value: 0, percentage: 0},
+    }
 }
 
 const interactiveActivityGauge = ({controlState}) => {
@@ -108,18 +116,18 @@ export const examples = [
 
             return `<ActivityGauge
     heading="${activityGaugeData.heading}" 
-    id="${activityGaugeData.id}" 
-    periodOfTime="${activityGaugeData.periodOfTime}" 
+    id="${activityGaugeData.id}" ${activityGaugeData.periodOfTime ? `
+    periodOfTime="${activityGaugeData.periodOfTime}"` : ''}
     comparisonDataA={${JSON.stringify(activityGaugeData.comparisonDataA)}} 
-    comparisonDataB={${JSON.stringify(activityGaugeData.comparisonDataB)}}  
+    comparisonDataB={${JSON.stringify(activityGaugeData.comparisonDataB)}} ${controlState.variants !== 'no-data' ? `
     statusBadgeSlot={
         <StatusBadge
             id="activity-gauge-example"
             data={${JSON.stringify(activityGaugeData.statusBadgeData)}}
-        />} 
+        />
+    }` : ''}
 />`
             },
         component: interactiveActivityGauge,
     },
-    ...staticExamples,
 ];
