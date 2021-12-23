@@ -32,6 +32,10 @@ const controls = [
                 name: 'Custom theme',
                 id: 'customTheme',
             },
+            {
+                name: 'Alongside text',
+                id: 'isAlongsideText',
+            },
         ],
     },
 ];
@@ -41,10 +45,9 @@ const controlSetup = {
     defaultState: {
         appearance: 'light',
         isUppercase: true,
-        custombg: false,
+        customTheme: false,
     },
 }
-
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
@@ -62,20 +65,37 @@ const InteractiveExample = ({controlState: exampleState}) => {
         return lozengeTxt;
     };
 
+    const theme = exampleState.customTheme ? {
+        backgroundColor: 'peachpuff',
+        color: '#444',
+    } : undefined;
 
-   const theme = exampleState.customTheme ? {
-       backgroundColor: 'peachpuff',
-       color: '#444',
-   } : undefined;
+    const showLozengeWithText = (
+        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+            <div>Authentication settings</div>
+            <Lozenge
+                {...{
+                    isUppercase: exampleState.isUppercase,
+                    theme,
+                    ...exampleState,
+                }}>
+                {lozengeText(exampleState.appearance)}
+            </Lozenge>
+        </div>
+    );
 
-    return (<Lozenge
-        {...{
+    const showLozenge = (
+        <Lozenge
+            {...{
                 isUppercase: exampleState.isUppercase,
                 theme,
                 ...exampleState,
             }}>
             {lozengeText(exampleState.appearance)}
-        </Lozenge>);
+        </Lozenge>
+    );
+
+    return exampleState.isAlongsideText ? showLozengeWithText : showLozenge;
 }
 
 const examples = [
@@ -84,8 +104,30 @@ const examples = [
         category: 'Interactive',
         component: InteractiveExample,
         controlSetup,
+        codeSample: ({controlState}) => {
+            const getLozengeText = {
+                'dark': 'New tier',
+                'light': 'Developer',
+            }
+
+            const getLozengeOutput = `<Lozenge ${!controlState.isUppercase ? `
+    isUppercase={false}` : ''} ${controlState.customTheme ? `
+    theme={{
+       backgroundColor: 'peachpuff',
+       color: '#444',
+   }}` : ''}
+>
+    ${getLozengeText[controlState.appearance]}
+</Lozenge>`;
+
+            const getLozengeWithTextOutput = `<div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+    <div>Authentication settings</div>
+        ${getLozengeOutput}
+</div>`;
+
+            return controlState.isAlongsideText ? getLozengeWithTextOutput : getLozengeOutput;
+        }
     },
-    ...staticExamples,
 ];
 
 export {examples};
