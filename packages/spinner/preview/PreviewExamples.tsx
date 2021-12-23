@@ -51,6 +51,12 @@ const examples = [
         component: InteractiveExample,
         category: 'Interactive',
         controlSetup,
+        codeSample: ({controlState}) => {
+            return `${controlState.size === 'full' ?
+`<div style={{height: '30rem', width: '100%', position: 'relative'}}>
+    <Spinner size="full" />
+</div>` : `<Spinner size="${controlState.size}" />`}`
+        },
     },
 ];
 
