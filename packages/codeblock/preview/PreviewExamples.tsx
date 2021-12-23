@@ -1,33 +1,23 @@
 import React from 'react';
 import {Codeblock} from '../src';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
         name: 'Language',
-        id: 'language',
+        id: 'viewCategory',
         type: 'union',
         values: [
             {
                 name: 'Javascript (default)',
                 id: 'js',
-                enableRule: (event: any, exampleState: any) => {
-                    return {hasSuffixText: false};
-                },
             },
             {
                 name: 'HTML',
                 id: 'html',
-                enableRule: (event: any, exampleState: any) => {
-                    return {hasSuffixText: false};
-                },
             },
             {
                 name: 'CSS',
                 id: 'css',
-                enableRule: (event: any, exampleState: any) => {
-                    return {hasSuffixText: false};
-                },
             },
             {
                 name: 'None',
@@ -35,23 +25,29 @@ const controls = [
             },
         ],
     },
-
     {
-        name: 'Attributes',
-        id: 'attributes',
+        name: 'Appended text',
+        id: 'appended-text',
         type: 'options',
+        viewCategories: ['none'],
         values: [
             {
                 name: 'Appended text',
                 id: 'hasSuffixText',
                 enableRule: (event: any, exampleState: any) => {
                     return {
-                        language: 'none',
                         isSingleLine: false,
                         isScrollable: false
                     };
                 },
             },
+        ]
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
             {
                 name: 'Button always visible',
                 id: 'isButtonVisible',
@@ -156,7 +152,7 @@ Let me know once this record is added so that I can finalise the authentication 
 const controlSetup = {
     controls,
     defaultState: {
-        language: 'js',
+        viewCategory: 'js',
         isButtonVisible: false,
         isScrollable: false,
         isSingleLine: false,
@@ -166,15 +162,15 @@ const controlSetup = {
 
 const InteractiveExample = ({controlState: exampleState}) => {
     return (<div style={{maxWidth: '700px', width: '100%'}}>
-                                <Codeblock
-                                    suffixText={exampleState.hasSuffixText ? `.ripcurl.com.au` : undefined}
-                                    type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}
-                                    isButtonVisible={exampleState.isButtonVisible}
-                                    isScrollable={exampleState.isScrollable}
-                                    language={exampleState.language}>
-                                    {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.language]}
-                                </Codeblock>
-                            </div>)
+        <Codeblock
+            suffixText={exampleState.hasSuffixText ? `.ripcurl.com.au` : undefined}
+            type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}
+            isButtonVisible={exampleState.isButtonVisible}
+            isScrollable={exampleState.isScrollable}
+            language={exampleState.viewCategory}>
+            {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.viewCategory]}
+        </Codeblock>
+    </div>)
 }
 
 const examples = [
@@ -183,8 +179,19 @@ const examples = [
         category: 'Interactive',
         component: InteractiveExample,
         controlSetup,
+        codeSample: ({controlState}) => {
+            return `<Codeblock ${controlState.hasSuffixText ? `
+    suffixText=".ripcurl.com.au"` : ''}
+    type="${controlState.isSingleLine ? 'single-line' : 'multi-line'}" ${controlState.isButtonVisible ? `
+    isButtonVisible={true}` : ''} ${controlState.isScrollable ? `
+    isScrollable={true}` : ''}
+    language="${controlState.viewCategory}"
+>
+    ${controlState.hasSuffixText ? `cm._domainkey` : '{`' + codeSample[controlState.viewCategory] + '`}'}
+</Codeblock>
+            `;
+        },
     },
-    ...staticExamples,
 ];
 
 export {examples};
