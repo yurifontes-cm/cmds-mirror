@@ -161,11 +161,12 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                                 {type === 'union' && (
                                     <React.Fragment>
                                         {values.map((value: any, vIndex: number) => {
-                                            const {disableRule, enableRule} = value;
+                                            const {disableRule, enableRule, hideOption} = value;
 
                                             const isDisabled = disableRule && disableRule(exampleState);
+                                            const shouldHideOption = hideOption && hideOption(exampleState);
 
-                                            return (
+                                            return !shouldHideOption && (
                                                 <div key={value.id}>
                                                     <Choice
                                                         label={value.name}
