@@ -1,4 +1,4 @@
-#### 6.3.1 (22 Dec 2021)
+#### 6.3.2 (23 Dec 2021)
 * Add: Categories for variables where it was missing.
 * Update: Categories for existing variables to be more generic.
 
