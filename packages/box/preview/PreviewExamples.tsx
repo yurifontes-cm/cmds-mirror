@@ -3,7 +3,6 @@ import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Box} from '../src/index';
-import {staticExamples} from './StaticExamples';
 import './Preview.css';
 
 const sizeValues = [
@@ -234,5 +233,4 @@ export const examples = [
     </Box>`;
         },
     },
-    ...staticExamples,
 ];
