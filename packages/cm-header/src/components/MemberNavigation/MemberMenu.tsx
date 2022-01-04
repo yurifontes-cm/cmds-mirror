@@ -1,35 +1,22 @@
 import React, {useContext} from 'react';
 import {DropDownMenu} from '../DropDownMenu/DropDownMenu';
 import classNames from 'classnames';
-import {memberNavigationLinks} from '../../CmHeader.paths';
+import {MemberNavigationLink, memberNavigationLinks} from '../../CmHeader.paths';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import {ActivePageContext} from '../../ActivePageContext';
 
-const MemberMenu = () => {
+const MemberMenu = ({links}: {links: MemberNavigationLink[]}) => {
     const {activePage} = useContext(ActivePageContext);
-    const {accountType, permissions, clientId} = useContext(HeaderUserDataContext);
+    const {accountType} = useContext(HeaderUserDataContext);
 
     return (
-    <div style={{position: 'relative'}}>
-        <DropDownMenu id="menu-button-target-2" offsetTop={accountType !== 'Direct' ? -14 : undefined} position="right">
-            <ul>
-                {memberNavigationLinks(clientId!)
-                    .filter(({accountType: itemAccountType, permissions: linkPermissions, exclusions}) => {
-                        const isSameLinkType = !itemAccountType || itemAccountType === accountType;
-
-                        const hasAccess =
-                            permissions!.admin ||
-                            linkPermissions.every((permission) => {
-                                return permissions![permission] as boolean;
-                            });
-
-                        const isExcluded = exclusions.some((exclusion) => {
-                            return permissions![exclusion] as boolean;
-                        });
-
-                        return isSameLinkType && hasAccess && !isExcluded;
-                    })
-                    .map(({id, link, divider, name, qaHook}, index) => (
+        <div style={{position: 'relative'}}>
+            <DropDownMenu
+                id="menu-button-target-2"
+                offsetTop={accountType !== 'Direct' ? -14 : undefined}
+                position="right">
+                <ul>
+                    {links.map(({id, link, divider, name, qaHook}, index) => (
                         <li
                             className={classNames({
                                 'cmds-header__drop-down-menu-divider': divider,
@@ -48,10 +35,10 @@ const MemberMenu = () => {
                             </a>
                         </li>
                     ))}
-            </ul>
-        </DropDownMenu>
-    </div>
-);
+                </ul>
+            </DropDownMenu>
+        </div>
+    );
 };
 
 export {MemberMenu};

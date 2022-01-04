@@ -3,6 +3,14 @@
     padding: 5.008px 8px 12px;
 }
 
+.cmds-cm-header--direct .cmds-header__search-filter {
+    padding: 12px 8px;
+
+    @media (min-width: 1024px) {
+        padding: 5.008px 8px 12px;
+    }
+}
+
 .cmds-header__search-filter-inner {
     position: relative;
 }
@@ -12,9 +20,8 @@
     border: 1px solid #d3d3d3;
     border-radius: 12px;
     border-top-color: #c9c9c9;
-    box-shadow: 0 1px 1px hsla(0, 0%, 100%, 0.45), 0 0 2px rgba(74, 139, 217, 0),
-        0 -1px 0 rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(0, 0, 0, 0.04),
-        inset 0 2px 0 rgba(0, 0, 0, 0.02), inset 1px 0 0 rgba(0, 0, 0, 0.04),
+    box-shadow: 0 1px 1px hsla(0, 0%, 100%, 0.45), 0 0 2px rgba(74, 139, 217, 0), 0 -1px 0 rgba(0, 0, 0, 0.02),
+        inset 0 1px 0 rgba(0, 0, 0, 0.04), inset 0 2px 0 rgba(0, 0, 0, 0.02), inset 1px 0 0 rgba(0, 0, 0, 0.04),
         inset -1px 0 0 rgba(0, 0, 0, 0.04);
     color: #444;
     font-family: Helvetica Neue, sans-serif;

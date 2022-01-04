@@ -1,4 +1,3 @@
-
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
@@ -22,4 +21,20 @@
     font-family: 'Graphik';
     font-weight: 600;
     src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.preview-app-controls {
+    bottom: 0;
+    top: auto;
+    z-index: -1;
+}
+
+@media (min-width: 1024px) {
+    .preview-app-controls {
+        top: 60px;
+    }
+}
+
+.cmds-preview-stage {
+    z-index: 2;
 }

@@ -5,14 +5,22 @@
     display: flex;
     text-decoration: none;
     height: 49.008px;
-    margin-right: -16px;
     outline: 0;
+}
+.cmds-cm-header--agency .cmds-header__avatar-menu {
+    margin-right: -16px;
+}
+
+@media (min-width: 1024px) {
+    .cmds-cm-header--direct .cmds-header__avatar-menu {
+        margin-right: -16px;
+    }
 }
 
 .cmds-header__avatar-name {
     letter-spacing: 0.439px;
     align-self: center;
-    display: block;
+    display: none;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -23,6 +31,16 @@
     max-width: 260px;
     text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
     transition: color 0.11s;
+}
+
+.cmds-cm-header--agency .cmds-header__avatar-name {
+    display: block;
+}
+
+@media (min-width: 1024px) {
+    .cmds-cm-header--direct .cmds-header__avatar-name {
+        display: block;
+    }
 }
 
 .cmds-icon.cmds-header__avatar-arrow {
@@ -50,7 +68,7 @@
 
 .cmds-header__avatar-menu:focus .cmds-header__avatar-name,
 .cmds-header__avatar-menu:hover .cmds-header__avatar-name,
-.cmds-header__avatar-menu.is-visible .cmds-header__avatar-name  {
+.cmds-header__avatar-menu.is-visible .cmds-header__avatar-name {
     color: #fff;
 }
 
