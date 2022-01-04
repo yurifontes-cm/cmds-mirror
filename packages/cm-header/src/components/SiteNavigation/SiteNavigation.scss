@@ -21,6 +21,10 @@
     display: none;
 }
 
+.cmds-cm-header--agency .cmds-header__device-navigation {
+    display: none;
+}
+
 .cmds-cm-header--direct .cmds-header__device-navigation {
     align-items: center;
     display: flex;
