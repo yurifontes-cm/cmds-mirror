@@ -94,11 +94,12 @@
 }
 
 .cmds-collapsed-menu__trigger {
-    color: #fff;
+    color: $cmds-g-color-white;
     height: 53.0008px; // same as logo
     position: relative;
     padding-left: 8px;
     padding-right: 8px;
+    transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 
     &:after {
         content: '';
@@ -108,4 +109,8 @@
         bottom: 0;
         right: 0;
     }
+}
+
+.cmds-collapsed-menu__trigger:focus {
+    background: $cmds-g-color-purple;
 }

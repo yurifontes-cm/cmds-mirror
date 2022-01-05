@@ -1,6 +1,7 @@
 @import '../tokens.scss';
+@import '@cmds/css-internal/index.scss';
 
-.cmds-header__direct-logo {
+.cmds-header-direct-logo {
     align-items: center;
     display: flex;
     height: 53.008px;
@@ -10,21 +11,26 @@
     padding-left: 16px;
     padding-right: 16px;
     text-decoration: none;
+    transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
 @media (max-width: 1024px) {
-    .cmds-header__direct-logo {
+    .cmds-header-direct-logo {
         order: 1;
         margin-left: 0;
     }
 }
 
-.cmds-header__direct-logo-svg {
-    color: #fff;
+.cmds-header-direct-logo__svg {
+    color: $cm-brand-purple;
     height: 14px;
     width: 22px;
 }
 
-.cmds-header--theme-purple .cmds-header__direct-logo-svg {
-    color: $cm-brand-purple;
+.cmds-header-direct-logo:focus {
+    background-color: $cmds-g-color-purple;
+}
+
+.cmds-header-direct-logo:focus .cmds-header-direct-logo__svg {
+    color: $cmds-g-color-white;
 }
