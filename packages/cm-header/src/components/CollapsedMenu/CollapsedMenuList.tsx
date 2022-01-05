@@ -1,7 +1,8 @@
-import React, {useState, useRef, useLayoutEffect} from 'react';
+import React, {useRef, useLayoutEffect, useContext} from 'react';
+import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
-import classNames from 'classnames';
+import {ActivePageContext} from '../../ActivePageContext';
 import './CollapsedMenu.scss';
 
 interface CollapsedMenuProps {
@@ -9,6 +10,7 @@ interface CollapsedMenuProps {
     onClose: () => void;
 }
 const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
+    const {activePage} = useContext(ActivePageContext);
     const collapsedMenu = useRef<HTMLDivElement>(null);
 
     useLayoutEffect(() => {
@@ -32,7 +34,7 @@ const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
                             className={classNames({
                                 'cmds-collapsed-menu__link': true,
                                 [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
-                                'is-active': false,
+                                'is-active': id === activePage,
                             })}
                             href={link}
                             title={name}>

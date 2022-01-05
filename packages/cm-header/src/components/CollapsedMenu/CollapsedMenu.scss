@@ -36,6 +36,16 @@
     transition: all 0.5s ease;
     width: 100%;
     will-change: transform;
+
+    &:focus {
+        color: $cmds-g-color-teal;
+        transition: none;
+    }
+}
+
+.cmds-collapsed-menu__link.is-active {
+    color: $cmds-g-color-periwinkle;
+    font-weight: 600;
 }
 
 .is-menu-active .cmds-collapsed-menu__link {
