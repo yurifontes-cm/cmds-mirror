@@ -29,10 +29,13 @@ const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
         <div ref={collapsedMenu} className="cmds-collapsed-menu__content">
             <ul>
                 {links.map(({name, link, id, qaOverride}: any) => (
-                    <li key={`collapsed-site-navigation-${id}`}>
+                    <li
+                        key={`collapsed-site-navigation-${id}`}
+                        className="cmds-collapsed-menu__item"
+                    >
                         <a
                             className={classNames({
-                                'cmds-collapsed-menu__link': true,
+                                'cmds-collapsed-menu__item-link': true,
                                 [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
                                 'is-active': id === activePage,
                             })}
