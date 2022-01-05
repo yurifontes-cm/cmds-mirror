@@ -1,3 +1,4 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
 $cmds-header-avatar-size: 30px;
@@ -9,4 +10,8 @@ $cmds-header-avatar-size: 30px;
     overflow: hidden;
     transition: box-shadow 0.11s;
     width: $cmds-header-avatar-size;
+}
+
+.cmds-header__avatar-menu:focus .cmds-header-avatar {
+    box-shadow: 0 0 0 2px $cmds-g-color-purple;
 }
