@@ -13,6 +13,10 @@
     position: relative;
 }
 
+.cmds-notification-inbox__btn:focus {
+    outline: 0;
+}
+
 .cmds-notification-inbox__svg {
     fill: hsla(0, 0%, 100%, 0.4);
     height: 18px;
