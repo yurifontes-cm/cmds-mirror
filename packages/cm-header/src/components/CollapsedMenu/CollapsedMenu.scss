@@ -3,7 +3,7 @@
 
 .cmds-collapsed-menu {
     color: #fff;
-    margin: 0; // placeholder
+    margin: 0;
 }
 
 .cmds-collapsed-menu__content {
@@ -87,13 +87,25 @@
     }
 }
 
-// .cmds-collapsed-menu__link:hover {
-//     background: #fff;
-//     color: #7856ff;
-// }
-
 .cmds-collapsed-menu__close-button {
     position: fixed;
     right: 20px;
     top: 20px;
+}
+
+.cmds-collapsed-menu__trigger {
+    color: #fff;
+    height: 53.0008px; // same as logo
+    position: relative;
+    padding-left: 8px;
+    padding-right: 8px;
+
+    &:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        right: 0;
+    }
 }

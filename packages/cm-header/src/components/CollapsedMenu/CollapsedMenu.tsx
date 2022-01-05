@@ -19,8 +19,8 @@ const CollapsedMenu = ({links}: CollapsedMenuProps) => {
     return (
         <div className="cmds-collapsed-menu">
             <button
-                id="cmds-collapsed-menu-trigger"
-                style={{color: '#fff'}}
+                id="cmds-collapsed-menu__trigger"
+                className="cmds-collapsed-menu__trigger"
                 type="button"
                 onClick={() => {
                     setMenuActive(!isMenuActive);
