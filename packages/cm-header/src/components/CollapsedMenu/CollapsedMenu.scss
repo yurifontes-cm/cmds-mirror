@@ -94,9 +94,12 @@
 }
 
 .cmds-collapsed-menu__close-button {
+    border-radius: rem($cmds-g-border-radius-small);
+    padding: rem(4);
     position: fixed;
-    right: 20px;
-    top: 20px;
+    right: 16px;
+    top: 16px;
+    transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
 .cmds-collapsed-menu__trigger {
@@ -117,6 +120,7 @@
     }
 }
 
-.cmds-collapsed-menu__trigger:focus {
+.cmds-collapsed-menu__trigger:focus,
+.cmds-collapsed-menu__close-button:focus {
     background: $cmds-g-color-purple;
 }

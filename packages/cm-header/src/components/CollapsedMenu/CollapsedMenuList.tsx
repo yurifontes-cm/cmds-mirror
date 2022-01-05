@@ -43,11 +43,13 @@ const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
                     </li>
                 ))}
             </ul>
-            <div className="cmds-collapsed-menu__close-button">
-                <Button id="close-nav" isIconOnly={true} onClick={onClose}>
-                    <CloseIcon size="base" />
-                </Button>
-            </div>
+            <button
+                id="close-nav"
+                className="cmds-collapsed-menu__close-button"
+                onClick={onClose}
+            >
+                <CloseIcon size="base" />
+            </button>
         </div>
     );
 };
