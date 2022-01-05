@@ -1,7 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
-$cmds-cm-header-collapsed-menu-trigger-height: 53.0008px; // same as logo
 $cmds-cm-header-collapsed-menu-padding: 40;
 
 .cmds-collapsed-menu {
@@ -111,7 +110,7 @@ $cmds-cm-header-collapsed-menu-padding: 40;
 
 .cmds-collapsed-menu__trigger {
     color: $cmds-g-color-white;
-    height: $cmds-cm-header-collapsed-menu-trigger-height;
+    height: $cm-header-logo-height;
     position: relative;
     padding-left: rem($cmds-g-space-tiny);
     padding-right: rem($cmds-g-space-tiny);
@@ -130,4 +129,5 @@ $cmds-cm-header-collapsed-menu-padding: 40;
 .cmds-collapsed-menu__trigger:focus,
 .cmds-collapsed-menu__close-button:focus {
     background: $cmds-g-color-purple;
+    outline: 0;
 }

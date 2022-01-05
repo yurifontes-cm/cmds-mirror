@@ -1,15 +1,20 @@
 @import '../tokens.scss';
 @import '@cmds/css-internal/index.scss';
 
+$cmds-cm-header-direct-logo-max-width: 512;
+$cmds-cm-header-direct-logo-svg-height: 14;
+$cmds-cm-header-direct-logo-svg-width: 22;
+
 .cmds-header-direct-logo {
     align-items: center;
     display: flex;
-    height: 53.008px;
-    margin-left: -16px;
-    max-width: 512px;
+    height: $cm-header-logo-height;
+    margin-left: rem(-$cmds-g-space-small);
+    max-width: rem($cmds-cm-header-direct-logo-max-width);
+    outline: 0;
     overflow: hidden;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: rem($cmds-g-space-small);
+    padding-right: rem($cmds-g-space-small);
     text-decoration: none;
     transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
@@ -23,8 +28,8 @@
 
 .cmds-header-direct-logo__svg {
     color: $cm-brand-purple;
-    height: 14px;
-    width: 22px;
+    height: rem($cmds-cm-header-direct-logo-svg-height);
+    width: rem($cmds-cm-header-direct-logo-svg-width);
 }
 
 .cmds-header-direct-logo:focus {
