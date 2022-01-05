@@ -18,4 +18,9 @@
         background-color: $cm-brand-purple-highlight;
         color: #fff;
     }
+
+    &:focus {
+        box-shadow: 0 0 0 3px #111324, 0 0 0 4px #ccc0ff;
+        outline: 0;
+    }
 }

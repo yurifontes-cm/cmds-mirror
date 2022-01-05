@@ -22,7 +22,7 @@ const Avatar = ({email, name}: Avatar) => {
                 className="qa-avatar"
                 height="30"
                 id="avatar"
-                src={getGravatarUrl('samantac@campaignmonitor.com')}
+                src={getGravatarUrl(email)}
                 width="30"
             />
         </span>
