@@ -46,6 +46,12 @@
 .cmds-collapsed-menu__link.is-active {
     color: $cmds-g-color-purple;
     font-weight: 600;
+
+    &:focus {
+        color: #fff;
+        background-color: $cmds-g-color-purple;
+        transition: none;
+    }
 }
 
 .is-menu-active .cmds-collapsed-menu__link {
