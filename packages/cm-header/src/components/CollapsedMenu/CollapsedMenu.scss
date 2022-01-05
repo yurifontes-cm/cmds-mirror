@@ -38,13 +38,13 @@
     will-change: transform;
 
     &:focus {
-        color: $cmds-g-color-teal;
+        background-color: $cmds-g-color-purple;
         transition: none;
     }
 }
 
 .cmds-collapsed-menu__link.is-active {
-    color: $cmds-g-color-periwinkle;
+    color: $cmds-g-color-purple;
     font-weight: 600;
 }
 
