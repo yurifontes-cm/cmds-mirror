@@ -113,8 +113,8 @@ const controls = [
         id: 'icon',
         viewCategories: ['component-icon'],
         type: 'select',
-        renderControlWhen: (exampleState: any) => {
-            return exampleState.isCustom === false;
+        hideGroup: (exampleState: any) => {
+            return exampleState.isCustom === true;
         },
         values: [
             {

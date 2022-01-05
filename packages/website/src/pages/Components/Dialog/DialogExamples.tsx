@@ -117,8 +117,8 @@ const controls = [
         name: 'Dialog contents',
         id: 'contents',
         type: 'options',
-        renderControlWhen: (exampleState: any) => {
-            return exampleState.isContentScrollable === true;
+        hideGroup: (exampleState: any) => {
+            return exampleState.isContentScrollable === false;
         },
         values: [
             {

@@ -84,8 +84,8 @@ const controls = [
         name: 'Thumbnail image',
         id: 'thumbnail',
         type: 'union',
-        renderControlWhen: (exampleState: any) => {
-            return exampleState.isLoading === false;
+        hideGroup: (exampleState: any) => {
+            return exampleState.isLoading === true;
         },
         values: [
             {

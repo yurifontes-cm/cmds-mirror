@@ -14,7 +14,7 @@ export interface ControlValue {
     /**
      * Id of prop to emit when changes happen
      */
-    id: string | number;
+    id: string;
     /**
      * Predicate function to determine whether this value should be disabled by other values.
      */
@@ -22,7 +22,11 @@ export interface ControlValue {
     /**
      * Ability to set state extra state in response to a change. Has access to current state and the triggering event.
      */
-    enableRule?: (event: React.FormEvent<HTMLInputElement | HTMLSelectElement>, state: any) => void;
+    enableRule?: (event: React.FormEvent<HTMLInputElement | HTMLSelectElement>, state: any) => {};
+    /**
+     * Allows us to hide the option based on state.
+     */
+    hideOption?: (exampleState: any) => boolean;
 }
 
 export interface ExampleControl {
@@ -43,9 +47,9 @@ export interface ExampleControl {
      */
     values: ControlValue[];
     /**
-     * Allows us to hide the controls based on state
+     * Allows us to hide the group of controls based on state.
      */
-    renderControlWhen?: (exampleState?: any) => void;
+    hideGroup?: (exampleState?: any) => void;
     /**
      * Predicate function to determine whether this value should be disabled by other values.
      */
@@ -159,7 +163,7 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                         viewSubCategories,
                         enableRule: enableRuleControl,
                         disableRule: disableRuleControl,
-                        renderControlWhen = () => true,
+                        hideGroup = () => false,
                     } = control;
 
                     const shouldDisplayOptionGroup =
@@ -180,13 +184,13 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                         return;
                     }
 
-                    return renderControlWhen(exampleState) ? (
+                    return !hideGroup(exampleState) ? (
                         <div key={controlIndex}>
                             <h4 style={{fontSize: '12px', fontWeight: 500, paddingBottom: '8px'}}>{name}</h4>
                             <div className="cmds-docs-example-controls__items">
                                 {type === 'union' && (
                                     <React.Fragment>
-                                        {values.map((value: any, vIndex: number) => {
+                                        {values.map((value: ControlValue, vIndex: number) => {
                                             const {disableRule, enableRule, hideOption} = value;
 
                                             const isDisabled = disableRule && disableRule(exampleState);
@@ -210,7 +214,7 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                                 )}
                                 {type === 'options' && (
                                     <React.Fragment>
-                                        {values.map((value: any, vIndex: number) => {
+                                        {values.map((value: ControlValue, vIndex: number) => {
                                             const {disableRule, enableRule, hideOption} = value;
                                             const isDisabled = disableRule && disableRule(exampleState);
                                             const shouldHideOption = hideOption && hideOption(exampleState);
@@ -240,7 +244,7 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
                                             label={name}
                                             onChange={onSetProperty(type, id, enableRuleControl)}
                                             id={id}>
-                                            {values.map((value: any, vIndex: number) => {
+                                            {values.map((value: ControlValue, vIndex: number) => {
                                                 const {disableRule, hideOption} = value;
                                                 const isDisabled = disableRule && disableRule(exampleState);
                                                 const shouldHideOption = hideOption && hideOption(exampleState);
