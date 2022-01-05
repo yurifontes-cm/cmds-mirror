@@ -44,7 +44,6 @@ const controls = [
             },
         ],
     },
-
     {
         name: 'Attributes',
         id: 'attributes',
@@ -53,13 +52,11 @@ const controls = [
             {
                 name: 'Appended text',
                 id: 'hasSuffixText',
-                enableRule: (event: any, exampleState: any) => {
-                    return {
-                        language: 'none',
-                        isSingleLine: false,
-                        isScrollable: false,
-                    };
-                },
+                hideOption: (exampleState: any) => {
+                    return (exampleState.language !== 'none' ||
+                        exampleState.isSingleLine === true ||
+                        exampleState.isScrollable === true) && true;
+                }
             },
             {
                 name: 'Button always visible',
@@ -68,20 +65,16 @@ const controls = [
             {
                 name: 'Single line',
                 id: 'isSingleLine',
-                enableRule: (event: any, exampleState: any) => {
-                    return {
-                        hasSuffixText: false,
-                    };
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasSuffixText === true;
+                }
             },
             {
                 name: 'Horizontal scroll',
                 id: 'isScrollable',
-                enableRule: (event: any, exampleState: any) => {
-                    return {
-                        hasSuffixText: false,
-                    };
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasSuffixText === true;
+                }
             },
         ],
     },

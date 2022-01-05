@@ -113,8 +113,8 @@ const controls = [
         id: 'icon',
         viewCategories: ['component-icon'],
         type: 'select',
-        disableRule: (exampleState: any) => {
-            return exampleState.isCustom === true;
+        renderControlWhen: (exampleState: any) => {
+            return exampleState.isCustom === false;
         },
         values: [
             {
