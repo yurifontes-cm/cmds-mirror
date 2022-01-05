@@ -28,7 +28,7 @@ const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
 
     return (
         <div ref={collapsedMenu} className="cmds-collapsed-menu__content">
-            <FocusLock autoFocus={true}>
+            <FocusLock>
                 <ul>
                     {links.map(({name, link, id, qaOverride}: any) => (
                         <li
@@ -49,6 +49,7 @@ const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
                     ))}
                 </ul>
                 <button
+                    autoFocus={true}
                     id="close-nav"
                     className="cmds-collapsed-menu__close-button"
                     onClick={onClose}
