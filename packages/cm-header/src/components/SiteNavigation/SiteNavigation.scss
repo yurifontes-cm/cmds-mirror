@@ -1,4 +1,7 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
+
+$cmds-site-navigation-link-color: #d8dee3;
 
 .cmds-site-navigation__large-screen-wrapper {
     display: flex;
@@ -35,7 +38,7 @@
 }
 
 .cmds-site-navigation__link {
-    color: #d8dee3;
+    color: $cmds-site-navigation-link-color;
     height: 48px;
     letter-spacing: 0.683px;
     padding-left: 16px;
@@ -57,11 +60,11 @@
 
 .cmds-site-navigation__link:focus,
 .cmds-site-navigation__link:hover {
-    color: #fff;
+    color: $cmds-g-color-white;
 }
 
 .cmds-site-navigation__link.is-active {
-    color: #fff;
+    color: $cmds-g-color-white;
     position: relative;
 }
 

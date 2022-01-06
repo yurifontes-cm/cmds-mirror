@@ -1,9 +1,10 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
 .cmds-site-navigation-panel {
     position: relative;
-    z-index: 1;
-    border-bottom: 1px solid #000;
+    z-index: $cmds-g-layer-1;
+    border-bottom: 1px solid $cmds-g-color-black;
 }
 
 .cmds-site-navigation-panel__inner {
@@ -15,7 +16,7 @@
     display: flex;
     flex-flow: row wrap;
     justify-content: space-between;
-    margin-left: -16px;
+    margin-left: rem(-$cmds-g-spacing-small);
 }
 
 .cmds-site-navigation-panel__inner > * {
@@ -42,7 +43,7 @@
 
 @media (min-width: 1024px) {
     .cmds-cm-header--direct .cmds-site-navigation-panel__inner {
-        margin-left: -16px;
+        margin-left: rem(-$cmds-g-spacing-small);
     }
 
     .cmds-cm-header--direct .cmds-header__inner-agency-offset {
