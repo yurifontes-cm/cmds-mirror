@@ -4,6 +4,68 @@ import {MemberMenu} from './MemberMenu';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 
+const MEMBER_MENU_AGENCY_CLIENT = [
+    {
+        link: '/settings/',
+        id: 'account',
+        name: 'Account settings',
+        permissions: [],
+        exclusions: ['admin'],
+        qaHook: 'manage-account',
+    },
+    {
+        exclusions: [],
+        id: 'help',
+        link: '/help-doc/campus-home',
+        name: 'Help',
+        permissions: [],
+        qaHook: 'help',
+    },
+    {
+        exclusions: [],
+        id: 'logout',
+        link: '/logout.aspx',
+        name: 'Log out',
+        permissions: [],
+        qaHook: 'logout',
+    },
+];
+const MEMBER_MENU_LINKS_DIRECT = [
+    {
+        link: '/settings/',
+        id: 'account',
+        name: 'Account settings',
+        permissions: [],
+        exclusions: ['admin'],
+        qaHook: 'manage-account',
+    },
+    {
+        accountType: 'Direct',
+        exclusions: [],
+        id: 'integrations',
+        link: '/integrations/',
+        name: 'Integrations',
+        permissions: ['integrations'],
+        qaHook: 'integrationstore',
+    },
+    {
+        exclusions: [],
+        id: 'help',
+        link: '/help-doc/campus-home',
+        name: 'Help',
+        permissions: [],
+        qaHook: 'help',
+    },
+    {
+        exclusions: [],
+        id: 'logout',
+        link: '/logout.aspx',
+        name: 'Log out',
+        permissions: [],
+        qaHook: 'logout',
+    },
+];
+
 describe('SecondaryMenu', () => {
     it('should render correctly for direct', () => {
         const {container} = render(
@@ -17,13 +79,13 @@ describe('SecondaryMenu', () => {
                         campaigns: true,
                         automation: true,
                         transactional: true,
-                        isAdmin: false,
+                        admin: false,
                         subscribers: true,
                         insights: true,
                         integrations: true,
                     },
                 }}>
-                <MemberMenu />
+                <MemberMenu links={MEMBER_MENU_LINKS_DIRECT} />
             </HeaderUserDataProvider>
         );
 
@@ -42,13 +104,13 @@ describe('SecondaryMenu', () => {
                         campaigns: true,
                         automation: true,
                         transactional: true,
-                        isAdmin: false,
+                        admin: false,
                         subscribers: true,
                         insights: true,
                         integrations: true,
                     },
                 }}>
-                <MemberMenu />
+                <MemberMenu links={MEMBER_MENU_AGENCY_CLIENT} />
             </HeaderUserDataProvider>
         );
 

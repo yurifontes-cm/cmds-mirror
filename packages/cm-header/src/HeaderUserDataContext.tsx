@@ -2,6 +2,24 @@ import React from 'react';
 import {ACCOUNT_TYPES} from './CmHeader.constants';
 import {AccountType, Client, ChromeOptions} from './CmHeader.types';
 
+export type Permissions = {
+    automation: boolean;
+    campaigns: boolean;
+    insights: boolean;
+    integrations: boolean;
+    notificationCenter: boolean;
+    overview: boolean;
+    subscribers: boolean;
+    setupguide: boolean;
+    transactional: boolean;
+    commerce: boolean;
+    isCommerceInNewTab: boolean;
+    chromeOptions: ChromeOptions;
+    templates: boolean;
+    admin: boolean;
+    [key: string]: string | boolean | ChromeOptions;
+};
+
 type HeaderUserData = {
     accountType: AccountType;
     accountId: string;
@@ -13,30 +31,14 @@ type HeaderUserData = {
     clients: Client[];
     logoUrl: string;
     name: string;
-    permissions: {
-        automation: boolean;
-        campaigns: boolean;
-        insights: boolean;
-        integrations: boolean;
-        notificationCenter: boolean;
-        overview: boolean;
-        subscribers: boolean;
-        setupguide: boolean;
-        transactional: boolean;
-        commerce: boolean;
-        isCommerceInNewTab: boolean;
-        chromeOptions: ChromeOptions;
-        templates: boolean;
-        admin: boolean;
-        [key: string]: string | boolean | ChromeOptions;
-    };
+    permissions: Permissions;
     siteName: string;
-}
+};
 
 type additionalHeaderData = {
     isDirectAccount: boolean;
     isTabsMode: boolean;
-}
+};
 
 type HeaderDataContextProps = Partial<HeaderUserData & additionalHeaderData>;
 
@@ -44,11 +46,10 @@ export const HeaderUserDataContext = React.createContext<HeaderDataContextProps>
 
 interface HeaderUserDataProviderProps {
     children: React.ReactNode;
-    headerUserData: HeaderUserData,
+    headerUserData: HeaderUserData;
 }
 
 function HeaderUserDataProvider({children, headerUserData}: HeaderUserDataProviderProps) {
-
     const {accountType, permissions} = headerUserData;
 
     const isDirectAccount = accountType === ACCOUNT_TYPES.direct;
@@ -66,7 +67,7 @@ function HeaderUserDataProvider({children, headerUserData}: HeaderUserDataProvid
             }}>
             {children}
         </HeaderUserDataContext.Provider>
-    )
+    );
 }
 
 export {HeaderUserDataProvider};

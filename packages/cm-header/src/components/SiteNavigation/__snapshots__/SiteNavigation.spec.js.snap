@@ -5,6 +5,73 @@ exports[`Navigation should render direct correctly 1`] = `
   <nav
     aria-label="Main navigation"
   >
+    <div
+      class="cmds-header__device-navigation"
+    >
+      <a
+        aria-label="home"
+        class="cmds-header-direct-logo"
+        href="/"
+        rel="home"
+      >
+        <svg
+          class="cmds-header-direct-logo__svg"
+          height="14"
+          viewBox="0 0 22 14"
+          width="22"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g
+            fill="currentColor"
+            fill-rule="evenodd"
+          >
+            <path
+              d="M21.77.344c-.264-.355-.783-.442-1.16-.193L.157 13.64c.15.2.4.334.682.333h20.248c.46 0 .834-.35.834-.785V.782c-.003-.152-.052-.304-.15-.438M1.32.15C.942-.097.423-.01.158.344.058.477.01.63.008.78v12.43L9.745 5.7 1.32.15"
+            />
+          </g>
+        </svg>
+      </a>
+      <div
+        class="cmds-collapsed-menu"
+      >
+        <button
+          class="cmds-collapsed-menu__trigger"
+          id="cmds-collapsed-menu__trigger"
+          type="button"
+        >
+          <svg
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line
+              x1="3"
+              x2="21"
+              y1="12"
+              y2="12"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="6"
+              y2="6"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="18"
+              y2="18"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
     <ul
       class="cmds-header__site-navigation"
       id="main-nav"
@@ -12,12 +79,12 @@ exports[`Navigation should render direct correctly 1`] = `
       <li>
         <a
           aria-label="home"
-          class="cmds-header__direct-logo"
+          class="cmds-header-direct-logo"
           href="/"
           rel="home"
         >
           <svg
-            class="cmds-header__direct-logo-svg"
+            class="cmds-header-direct-logo__svg"
             height="14"
             viewBox="0 0 22 14"
             width="22"
@@ -121,6 +188,73 @@ exports[`Navigation should render permissions correctly 1`] = `
   <nav
     aria-label="Main navigation"
   >
+    <div
+      class="cmds-header__device-navigation"
+    >
+      <a
+        aria-label="home"
+        class="cmds-header-direct-logo"
+        href="/"
+        rel="home"
+      >
+        <svg
+          class="cmds-header-direct-logo__svg"
+          height="14"
+          viewBox="0 0 22 14"
+          width="22"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g
+            fill="currentColor"
+            fill-rule="evenodd"
+          >
+            <path
+              d="M21.77.344c-.264-.355-.783-.442-1.16-.193L.157 13.64c.15.2.4.334.682.333h20.248c.46 0 .834-.35.834-.785V.782c-.003-.152-.052-.304-.15-.438M1.32.15C.942-.097.423-.01.158.344.058.477.01.63.008.78v12.43L9.745 5.7 1.32.15"
+            />
+          </g>
+        </svg>
+      </a>
+      <div
+        class="cmds-collapsed-menu"
+      >
+        <button
+          class="cmds-collapsed-menu__trigger"
+          id="cmds-collapsed-menu__trigger"
+          type="button"
+        >
+          <svg
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line
+              x1="3"
+              x2="21"
+              y1="12"
+              y2="12"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="6"
+              y2="6"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="18"
+              y2="18"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
     <ul
       class="cmds-header__site-navigation"
       id="main-nav"
@@ -128,12 +262,12 @@ exports[`Navigation should render permissions correctly 1`] = `
       <li>
         <a
           aria-label="home"
-          class="cmds-header__direct-logo"
+          class="cmds-header-direct-logo"
           href="/"
           rel="home"
         >
           <svg
-            class="cmds-header__direct-logo-svg"
+            class="cmds-header-direct-logo__svg"
             height="14"
             viewBox="0 0 22 14"
             width="22"

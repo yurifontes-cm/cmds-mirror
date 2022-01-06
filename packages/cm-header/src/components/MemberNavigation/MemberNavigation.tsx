@@ -19,7 +19,7 @@ import {Permissions} from '../../CmHeader.types';
 import {NotificationsContext} from '../Notifications/NotificationsContext';
 
 import './MemberNavigation.scss';
-import {memberNavigationLinks} from '../../CmHeader.paths';
+import {MemberNavigationLink, memberNavigationLinks} from '../../CmHeader.paths';
 import {CollapsedMenuList} from '../CollapsedMenu';
 
 const MEMBER_MENU_ID = {
@@ -27,21 +27,15 @@ const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.agency]: 'agency-account-menu',
 };
 
-const MemberNavigation = () => {
-    const {notifications, notificationsActions} = useContext(NotificationsContext);
-    const {setHeaderLayer} = useContext(ActiveLayerContext);
-    const {permissions, billingPlanSelected, billingPlanSource, accountType, clientId} = useContext(
-        HeaderUserDataContext
-    );
-
-    const links = memberNavigationLinks(clientId!).filter(
+const getMemberLinks = (clientId: string, permissions: Permissions, accountType?: string): MemberNavigationLink[] => {
+    return memberNavigationLinks(clientId!).filter(
         ({accountType: itemAccountType, permissions: linkPermissions, exclusions}) => {
             const isSameLinkType = !itemAccountType || itemAccountType === accountType;
 
             const hasAccess =
-                permissions!.admin ||
+                permissions.admin ||
                 linkPermissions.every((permission) => {
-                    return permissions![permission] as boolean;
+                    return permissions[permission] as boolean;
                 });
 
             const isExcluded = exclusions.some((exclusion) => {
@@ -51,6 +45,16 @@ const MemberNavigation = () => {
             return isSameLinkType && hasAccess && !isExcluded;
         }
     );
+};
+
+const MemberNavigation = () => {
+    const {notifications, notificationsActions} = useContext(NotificationsContext);
+    const {setHeaderLayer} = useContext(ActiveLayerContext);
+    const {permissions, billingPlanSelected, billingPlanSource, accountType, clientId} = useContext(
+        HeaderUserDataContext
+    );
+
+    const links = getMemberLinks(clientId!, permissions!, accountType);
 
     const menuPanel = useRef(null);
     const trigger = useRef(null);
@@ -205,4 +209,4 @@ const MemberNavigation = () => {
     );
 };
 
-export {MemberNavigation};
+export {MemberNavigation, getMemberLinks};

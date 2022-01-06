@@ -30,30 +30,25 @@ const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
         <div ref={collapsedMenu} className="cmds-collapsed-menu__content">
             <FocusLock>
                 <ul>
-                    {links.map(({name, link, id, qaOverride}: any) => (
-                        <li
-                            key={`collapsed-site-navigation-${id}`}
-                            className="cmds-collapsed-menu__item"
-                        >
-                            <a
-                                className={classNames({
-                                    'cmds-collapsed-menu__item-link': true,
-                                    [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
-                                    'is-active': id === activePage,
-                                })}
-                                href={link}
-                                title={name}>
-                                <span>{name}</span>
-                            </a>
-                        </li>
-                    ))}
+                    {links.map(({name, link, id, qaOverride}: any) => {
+                        console.log('here', link);
+                        return (
+                            <li key={`collapsed-site-navigation-${id}`} className="cmds-collapsed-menu__item">
+                                <a
+                                    className={classNames({
+                                        'cmds-collapsed-menu__item-link': true,
+                                        [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
+                                        'is-active': id === activePage,
+                                    })}
+                                    href={link}
+                                    title={name}>
+                                    <span>{name}</span>
+                                </a>
+                            </li>
+                        );
+                    })}
                 </ul>
-                <button
-                    autoFocus={true}
-                    id="close-nav"
-                    className="cmds-collapsed-menu__close-button"
-                    onClick={onClose}
-                >
+                <button autoFocus={true} id="close-nav" className="cmds-collapsed-menu__close-button" onClick={onClose}>
                     <CloseIcon size="base" />
                 </button>
             </FocusLock>
