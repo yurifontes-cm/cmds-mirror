@@ -32,10 +32,10 @@ describe('CollapsedMenu', () => {
         const menuTrigger = container.querySelector('.cmds-collapsed-menu__trigger');
 
         expect(menuTrigger).toBeInTheDocument();
-        expect(container.querySelector('.cmds-collapsed-menu__content')).not.toBeInTheDocument();
+        expect(container.querySelector('.cmds-collapsed-menu-list')).not.toBeInTheDocument();
 
         fireEvent.click(menuTrigger);
-        const menuList = container.querySelector('.cmds-collapsed-menu__content');
+        const menuList = container.querySelector('.cmds-collapsed-menu-list');
 
         expect(menuList).toBeInTheDocument();
     });
@@ -50,11 +50,11 @@ describe('CollapsedMenu', () => {
         const menuTrigger = container.querySelector('.cmds-collapsed-menu__trigger');
 
         expect(menuTrigger).toBeInTheDocument();
-        expect(container.querySelector('.cmds-collapsed-menu__content')).not.toBeInTheDocument();
+        expect(container.querySelector('.cmds-collapsed-menu-list')).not.toBeInTheDocument();
 
         fireEvent.click(menuTrigger);
 
-        expect(container.querySelectorAll('.cmds-collapsed-menu__item').length).toEqual(8);
+        expect(container.querySelectorAll('.cmds-collapsed-menu-list__item').length).toEqual(8);
     });
 
     it('should close menu only if close button is clicked', () => {
@@ -65,13 +65,13 @@ describe('CollapsedMenu', () => {
         );
 
         const menuTrigger = container.querySelector('.cmds-collapsed-menu__trigger');
-        const menuList = container.querySelector('.cmds-collapsed-menu__content');
+        const menuList = container.querySelector('.cmds-collapsed-menu-list');
 
         expect(menuTrigger).toBeInTheDocument();
 
         fireEvent.click(menuTrigger);
 
-        const menuCloseButton = container.querySelector('.cmds-collapsed-menu__close-button');
+        const menuCloseButton = container.querySelector('.cmds-collapsed-menu-list__close-button');
 
         fireEvent.click(menuCloseButton);
 

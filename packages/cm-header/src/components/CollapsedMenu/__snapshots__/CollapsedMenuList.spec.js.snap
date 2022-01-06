@@ -3,7 +3,7 @@
 exports[`CollapsedMenuList should render as expected 1`] = `
 <div>
   <div
-    class="cmds-collapsed-menu__content"
+    class="cmds-collapsed-menu-list"
   >
     <div
       data-focus-guard="true"
@@ -20,10 +20,10 @@ exports[`CollapsedMenuList should render as expected 1`] = `
     >
       <ul>
         <li
-          class="cmds-collapsed-menu__item"
+          class="cmds-collapsed-menu-list__item"
         >
           <a
-            class="cmds-collapsed-menu__item-link qa-collapsed-nav-main-link-Overview is-active"
+            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Overview is-active"
             href="/overview/7A9C2FC7378FE3A5"
             title="Overview"
           >
@@ -33,10 +33,10 @@ exports[`CollapsedMenuList should render as expected 1`] = `
           </a>
         </li>
         <li
-          class="cmds-collapsed-menu__item"
+          class="cmds-collapsed-menu-list__item"
         >
           <a
-            class="cmds-collapsed-menu__item-link qa-collapsed-nav-main-link-Campaigns"
+            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Campaigns"
             href="/campaigns/7A9C2FC7378FE3A5"
             title="Campaigns"
           >
@@ -46,10 +46,10 @@ exports[`CollapsedMenuList should render as expected 1`] = `
           </a>
         </li>
         <li
-          class="cmds-collapsed-menu__item"
+          class="cmds-collapsed-menu-list__item"
         >
           <a
-            class="cmds-collapsed-menu__item-link qa-collapsed-nav-main-link-Automation"
+            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Automation"
             href="/automation/7A9C2FC7378FE3A5"
             title="Automation"
           >
@@ -59,10 +59,10 @@ exports[`CollapsedMenuList should render as expected 1`] = `
           </a>
         </li>
         <li
-          class="cmds-collapsed-menu__item"
+          class="cmds-collapsed-menu-list__item"
         >
           <a
-            class="cmds-collapsed-menu__item-link qa-collapsed-nav-main-link-Transactional"
+            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Transactional"
             href="/triggered/campaigns/7A9C2FC7378FE3A5"
             title="Transactional"
           >
@@ -72,10 +72,10 @@ exports[`CollapsedMenuList should render as expected 1`] = `
           </a>
         </li>
         <li
-          class="cmds-collapsed-menu__item"
+          class="cmds-collapsed-menu-list__item"
         >
           <a
-            class="cmds-collapsed-menu__item-link qa-collapsed-nav-main-link-lists-and-subscriber"
+            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-lists-and-subscriber"
             href="/audience/7A9C2FC7378FE3A5"
             title="Lists & subscribers"
           >
@@ -85,10 +85,10 @@ exports[`CollapsedMenuList should render as expected 1`] = `
           </a>
         </li>
         <li
-          class="cmds-collapsed-menu__item"
+          class="cmds-collapsed-menu-list__item"
         >
           <a
-            class="cmds-collapsed-menu__item-link qa-collapsed-nav-main-link-Insights"
+            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Insights"
             href="/insights/7A9C2FC7378FE3A5/"
             title="Insights"
           >
@@ -98,10 +98,10 @@ exports[`CollapsedMenuList should render as expected 1`] = `
           </a>
         </li>
         <li
-          class="cmds-collapsed-menu__item"
+          class="cmds-collapsed-menu-list__item"
         >
           <a
-            class="cmds-collapsed-menu__item-link qa-collapsed-nav-main-link-Integrations"
+            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Integrations"
             href="/integrations/"
             title="Integrations"
           >
@@ -111,10 +111,10 @@ exports[`CollapsedMenuList should render as expected 1`] = `
           </a>
         </li>
         <li
-          class="cmds-collapsed-menu__item"
+          class="cmds-collapsed-menu-list__item"
         >
           <a
-            class="cmds-collapsed-menu__item-link qa-collapsed-nav-main-link-Commerce"
+            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Commerce"
             href="/cmcommerce/login/7A9C2FC7378FE3A5"
             title="Commerce"
           >
@@ -125,7 +125,7 @@ exports[`CollapsedMenuList should render as expected 1`] = `
         </li>
       </ul>
       <button
-        class="cmds-collapsed-menu__close-button"
+        class="cmds-collapsed-menu-list__close-button"
         id="close-nav"
       >
         <svg

@@ -40,14 +40,15 @@ exports[`Navigation should render direct correctly 1`] = `
           type="button"
         >
           <svg
+            aria-hidden="true"
+            class="cmds-icon cmds-icon--size-20"
             fill="none"
-            height="20"
+            focusable="false"
             stroke="currentColor"
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
             viewBox="0 0 24 24"
-            width="20"
             xmlns="http://www.w3.org/2000/svg"
           >
             <line
@@ -223,14 +224,15 @@ exports[`Navigation should render permissions correctly 1`] = `
           type="button"
         >
           <svg
+            aria-hidden="true"
+            class="cmds-icon cmds-icon--size-20"
             fill="none"
-            height="20"
+            focusable="false"
             stroke="currentColor"
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
             viewBox="0 0 24 24"
-            width="20"
             xmlns="http://www.w3.org/2000/svg"
           >
             <line
