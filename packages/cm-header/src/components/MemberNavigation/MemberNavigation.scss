@@ -11,15 +11,27 @@
     margin-left: 12px;
 }
 
+// Agency (no small screen handling)
+
+.cmds-cm-header--agency .c-small-screen-member-menu-wrapper {
+    display: none;
+}
+
+.cmds-cm-header--agency .c-large-screen-member-menu-wrapper {
+    display: block;
+}
+
+// Direct with small screen handling
+
 .cmds-cm-header--direct .cmds-header__member-link {
     display: none;
 }
 
-.c-small-screen-member-menu-wrapper {
+.cmds-cm-header--direct .c-small-screen-member-menu-wrapper {
     display: block;
 }
 
-.c-large-screen-member-menu-wrapper {
+.cmds-cm-header--direct .c-large-screen-member-menu-wrapper {
     display: none;
 }
 
@@ -28,11 +40,11 @@
         display: flex;
     }
 
-    .c-small-screen-member-menu-wrapper {
+    .cmds-cm-header--direct .c-small-screen-member-menu-wrapper {
         display: none;
     }
 
-    .c-large-screen-member-menu-wrapper {
+    .cmds-cm-header--direct .c-large-screen-member-menu-wrapper {
         display: block;
     }
 }

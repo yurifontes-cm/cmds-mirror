@@ -12,6 +12,16 @@ $cmds-header-avatar-size: 30px;
     width: $cmds-header-avatar-size;
 }
 
-.cmds-header__avatar-menu:focus .cmds-header-avatar {
+.cmds-cm-header--direct .cmds-header__avatar-menu:focus .cmds-header-avatar {
     box-shadow: 0 0 0 3px #111324, 0 0 0 4px #ccc0ff;
 }
+
+// Maybe one day we can change the focus state
+
+// .cmds-cm-header--agency .cmds-header__avatar-menu:focus .cmds-header-avatar {
+//     box-shadow: 0 0 0 2px #fff;
+// }
+
+// .cmds-cm-header--agency.t-light-header .cmds-header__avatar-menu:focus .cmds-header-avatar {
+//     box-shadow: 0 0 0 2px rgb(147, 147, 147);
+// }
