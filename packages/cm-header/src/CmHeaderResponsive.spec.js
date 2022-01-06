@@ -8,7 +8,6 @@ import 'whatwg-fetch';
 import fetchMock from 'fetch-mock';
 
 describe('CMHeader', () => {
-
     beforeAll(() => {
         global.fetch = fetch;
     });
@@ -19,12 +18,16 @@ describe('CMHeader', () => {
 
     beforeEach(() => {
         window.CSS = false;
-    })
+    });
 
     const CmHeaderWithData = (data) => {
         return class extends Component {
             render() {
-                return <ActiveLayerContextProvider><CmHeader {...data} /></ActiveLayerContextProvider>;
+                return (
+                    <ActiveLayerContextProvider>
+                        <CmHeader {...data} />
+                    </ActiveLayerContextProvider>
+                );
             }
         };
     };
@@ -38,7 +41,7 @@ describe('CMHeader', () => {
 
     Object.defineProperty(window, 'matchMedia', {
         writable: true,
-        value: jest.fn().mockImplementation(query => ({
+        value: jest.fn().mockImplementation((query) => ({
             matches: false,
             media: query,
             onchange: null,
@@ -52,7 +55,7 @@ describe('CMHeader', () => {
         window.innerWidth = x;
         window.innerHeight = y;
         window.dispatchEvent(new Event('resize'));
-    }
+    };
 
     it('should show the mobile/device navigation if the viewport width is below 1024px', () => {
         const DirectHeaderTest = CmHeaderWithData({
@@ -79,9 +82,9 @@ describe('CMHeader', () => {
 
         const {container} = render(<DirectHeaderTest />);
 
-        window.matchMedia = jest.fn().mockImplementation(query => {
+        window.matchMedia = jest.fn().mockImplementation((query) => {
             return {
-                matches: query === '(min-width: 1024px)' ? false : true ,
+                matches: query === '(min-width: 1024px)' ? false : true,
                 media: '',
                 onchange: null,
                 addListener: jest.fn(),
@@ -91,7 +94,7 @@ describe('CMHeader', () => {
 
         resizeWindow(1024, 768);
 
-        const deviceNavigation = container.querySelector('.cmds-header__device-navigation');
+        const deviceNavigation = container.querySelector('.cmds-site-navigation__small-screen-wrapper');
 
         expect(window.innerWidth).toBe(1024);
         expect(deviceNavigation).toHaveStyle(`display: block`);

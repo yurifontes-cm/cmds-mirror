@@ -4,9 +4,10 @@ exports[`Navigation should render direct correctly 1`] = `
 <div>
   <nav
     aria-label="Main navigation"
+    class="cmds-site-navigation"
   >
     <div
-      class="cmds-header__device-navigation"
+      class="cmds-site-navigation__small-screen-wrapper"
     >
       <a
         aria-label="home"
@@ -74,7 +75,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </div>
     </div>
     <ul
-      class="cmds-header__site-navigation"
+      class="cmds-site-navigation__large-screen-wrapper"
       id="main-nav"
     >
       <li>
@@ -104,7 +105,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Overview is-active"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Overview is-active"
           href="/overview/123"
           title="Overview"
         >
@@ -115,7 +116,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Campaigns"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Campaigns"
           href="/campaigns/123"
           title="Campaigns"
         >
@@ -126,7 +127,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Automation"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Automation"
           href="/automation/123"
           title="Automation"
         >
@@ -137,7 +138,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Transactional"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Transactional"
           href="/triggered/campaigns/123"
           title="Transactional"
         >
@@ -148,7 +149,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-lists-and-subscriber"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-lists-and-subscriber"
           href="/audience/123"
           title="Lists & subscribers"
         >
@@ -159,7 +160,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Insights"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Insights"
           href="/insights/123/"
           title="Insights"
         >
@@ -170,7 +171,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Integrations"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Integrations"
           href="/integrations/"
           title="Integrations"
         >
@@ -188,9 +189,10 @@ exports[`Navigation should render permissions correctly 1`] = `
 <div>
   <nav
     aria-label="Main navigation"
+    class="cmds-site-navigation"
   >
     <div
-      class="cmds-header__device-navigation"
+      class="cmds-site-navigation__small-screen-wrapper"
     >
       <a
         aria-label="home"
@@ -258,7 +260,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </div>
     </div>
     <ul
-      class="cmds-header__site-navigation"
+      class="cmds-site-navigation__large-screen-wrapper"
       id="main-nav"
     >
       <li>
@@ -288,7 +290,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Campaigns"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Campaigns"
           href="/campaigns/123"
           title="Campaigns"
         >
@@ -299,7 +301,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Automation"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Automation"
           href="/automation/123"
           title="Automation"
         >
@@ -310,7 +312,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-lists-and-subscriber"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-lists-and-subscriber"
           href="/audience/123"
           title="Lists & subscribers"
         >
@@ -321,7 +323,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Insights"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Insights"
           href="/insights/123/"
           title="Insights"
         >
@@ -332,7 +334,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Integrations"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Integrations"
           href="/integrations/"
           title="Integrations"
         >
