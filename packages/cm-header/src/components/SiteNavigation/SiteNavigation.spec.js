@@ -1,6 +1,6 @@
 import React from 'react';
 import {HeaderUserDataProvider} from '../../HeaderUserDataContext';
-import {SiteNavigation} from './SiteNavigation';
+import {SiteNavigation, getNavigationLinks} from './SiteNavigation';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 
@@ -9,20 +9,20 @@ describe('Navigation', () => {
         const {container} = render(
             <HeaderUserDataProvider
                 headerUserData={{
-                accountType: 'Direct',
-                clientId:'123',
-                name: 'Chris',
-                permissions: {
-                    overview: true,
-                    campaigns: true,
-                    automation: true,
-                    transactional: true,
-                    isAdmin: false,
-                    subscribers: true,
-                    insights: true,
-                    integrations: true,
-                },
-            }}>
+                    accountType: 'Direct',
+                    clientId: '123',
+                    name: 'Chris',
+                    permissions: {
+                        overview: true,
+                        campaigns: true,
+                        automation: true,
+                        transactional: true,
+                        isAdmin: false,
+                        subscribers: true,
+                        insights: true,
+                        integrations: true,
+                    },
+                }}>
                 <SiteNavigation />
             </HeaderUserDataProvider>
         );
@@ -34,24 +34,138 @@ describe('Navigation', () => {
         const {container} = render(
             <HeaderUserDataProvider
                 headerUserData={{
-                accountType: 'Direct',
-                clientId:'123',
-                name:'Chris',
-                permissions:{
-                    overview: false,
-                    campaigns: true,
-                    isAdmin: false,
-                    automation: true,
-                    transactional: false,
-                    subscribers: true,
-                    insights: true,
-                    integrations: true,
-                },
-            }}>
+                    accountType: 'Direct',
+                    clientId: '123',
+                    name: 'Chris',
+                    permissions: {
+                        overview: false,
+                        campaigns: true,
+                        isAdmin: false,
+                        automation: true,
+                        transactional: false,
+                        subscribers: true,
+                        insights: true,
+                        integrations: true,
+                    },
+                }}>
                 <SiteNavigation />
             </HeaderUserDataProvider>
         );
 
         expect(container).toMatchSnapshot();
+    });
+
+    it('should render permissions correctly', () => {
+        const {container} = render(
+            <HeaderUserDataProvider
+                headerUserData={{
+                    accountType: 'Direct',
+                    clientId: '123',
+                    name: 'Chris',
+                    permissions: {
+                        overview: false,
+                        campaigns: true,
+                        isAdmin: false,
+                        automation: true,
+                        transactional: false,
+                        subscribers: true,
+                        insights: true,
+                        integrations: true,
+                    },
+                }}>
+                <SiteNavigation />
+            </HeaderUserDataProvider>
+        );
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should get links for admin agency', () => {
+        const accountType = 'Agency';
+        const clientId = '123';
+        const permissions = {
+            overview: true,
+            campaigns: true,
+            automation: true,
+            transactional: true,
+            admin: true,
+            subscribers: true,
+            insights: true,
+            integrations: true,
+            templates: true,
+            commerce: true,
+        };
+
+        const expected = [
+            `/campaigns/${clientId}`,
+            `/audience/${clientId}`,
+            `/cmcommerce/login/${clientId}`,
+            `/overview/${clientId}`,
+            `/triggered/campaigns/${clientId}`,
+            '/integrations/',
+            `/insights/${clientId}/`,
+            `/automation/${clientId}`,
+        ];
+        const results = getNavigationLinks(clientId, permissions, accountType);
+
+        expect(results.length).toBe(8);
+        expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
+    });
+
+    it('should get links for admin direct', () => {
+        const accountType = 'Direct';
+        const clientId = '123';
+        const permissions = {
+            overview: true,
+            campaigns: true,
+            automation: true,
+            transactional: true,
+            admin: true,
+            subscribers: true,
+            insights: true,
+            integrations: true,
+            templates: true,
+            commerce: true,
+        };
+
+        const expected = [
+            `/campaigns/${clientId}`,
+            `/audience/${clientId}`,
+            `/cmcommerce/login/${clientId}`,
+            `/overview/${clientId}`,
+            `/triggered/campaigns/${clientId}`,
+            '/integrations/',
+            `/insights/${clientId}/`,
+            `/automation/${clientId}`,
+        ];
+
+        const results = getNavigationLinks(clientId, permissions, accountType);
+
+        expect(results.length).toBe(8);
+        expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
+    });
+
+    it('should get links for person direct with only campaigns', () => {
+        const accountType = 'Direct';
+        const clientId = '123';
+        const permissions = {
+            overview: false,
+            campaigns: true,
+            automation: false,
+            transactional: false,
+            admin: false,
+            subscribers: false,
+            insights: false,
+            integrations: false,
+            templates: false,
+            commerce: false,
+        };
+
+        const expected = [`/campaigns/${clientId}`];
+
+        const results = getNavigationLinks(clientId, permissions, accountType);
+
+        expect(results.length).toBe(1);
+        expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
     });
 });

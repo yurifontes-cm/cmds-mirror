@@ -28,13 +28,17 @@ type NavigationLink = {
     qaOverride?: string;
 };
 
+const getNavigationLinks = (clientId: string, permissions: Permissions) => {
+    return createSiteNavigationLinks(clientId!).filter(({id}) => {
+        return Boolean(permissions![id]);
+    });
+};
+
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
     const {permissions, isDirectAccount, clientId} = useContext(HeaderUserDataContext);
 
-    const siteLinksWithPermissions = createSiteNavigationLinks(clientId!).filter(({id}) => {
-        return Boolean(permissions![id]);
-    });
+    const siteLinksWithPermissions = getNavigationLinks(clientId!, permissions!);
 
     return (
         <nav aria-label="Main navigation">
@@ -72,4 +76,4 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     );
 };
 
-export {SiteNavigation};
+export {SiteNavigation, getNavigationLinks};
