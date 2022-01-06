@@ -31,6 +31,7 @@ describe('CollapsedMenuList', () => {
         );
 
         expect(container.querySelector('.qa-collapsed-nav-main-link-Overview')).toHaveClass('is-active');
+        expect(container.querySelector('.qa-collapsed-nav-main-link-Automation')).not.toHaveClass('is-active');
     });
 
     it('should render correct active page if automation', () => {
@@ -41,6 +42,7 @@ describe('CollapsedMenuList', () => {
         );
 
         expect(container.querySelector('.qa-collapsed-nav-main-link-Automation')).toHaveClass('is-active');
+        expect(container.querySelector('.qa-collapsed-nav-main-link-Overview')).not.toHaveClass('is-active');
     });
 
     it('should render as expected', () => {
