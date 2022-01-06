@@ -129,6 +129,10 @@ const controls = [
                 name: 'Integrations',
                 id: 'integrations',
             },
+            {
+                name: 'Templates',
+                id: 'templates',
+            },
         ],
     },
     {

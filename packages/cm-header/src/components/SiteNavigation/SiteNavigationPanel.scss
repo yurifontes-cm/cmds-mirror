@@ -1,0 +1,56 @@
+@import '../tokens.scss';
+
+.cmds-site-navigation-panel {
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid #000;
+}
+
+.cmds-site-navigation-panel__inner {
+    min-height: 50px;
+}
+
+.cmds-site-navigation-panel__inner {
+    align-items: center;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    margin-left: -16px;
+}
+
+.cmds-site-navigation-panel__inner > * {
+    padding-left: 15px;
+}
+
+.cmds-header__inner-agency-offset {
+    margin-left: -21px;
+    margin-right: 0;
+}
+
+.cmds-cm-header--direct .cmds-site-navigation-panel__inner {
+    margin-left: 0;
+}
+
+.cmds-cm-header--direct .cmds-site-navigation-panel__inner > * {
+    padding-left: 0;
+}
+
+.cmds-cm-header--direct .cmds-header__inner-agency-offset {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+@media (min-width: 1024px) {
+    .cmds-cm-header--direct .cmds-site-navigation-panel__inner {
+        margin-left: -16px;
+    }
+
+    .cmds-cm-header--direct .cmds-header__inner-agency-offset {
+        margin-left: -21px;
+        margin-right: 0;
+    }
+
+    .cmds-cm-header--direct .cmds-site-navigation-panel__inner > * {
+        padding-left: 15px;
+    }
+}
