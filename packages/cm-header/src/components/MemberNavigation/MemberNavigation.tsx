@@ -118,7 +118,7 @@ const MemberNavigation = () => {
 
     return (
         <nav aria-label="My Account navigation">
-            <ul className="cmds-header__member-navigation">
+            <ul className="cmds-member-navigation">
                 {!billingPlanSelected && accountType === ACCOUNT_TYPES.direct && (
                     <li>
                         <Pill link={`/account/billing/plan?s=${billingPlanSource}`} text="View Plans" />
@@ -130,14 +130,14 @@ const MemberNavigation = () => {
                     </li>
                 )}
                 <li>
-                    <div className="cmds-header__drop-down-menu-container" id={MEMBER_MENU_ID[accountType!]}>
+                    <div className="cmds-member-navigation__drop-down-menu-container" id={MEMBER_MENU_ID[accountType!]}>
                         <HotKeys keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space']}} handlers={{OPEN: enterMenu}}>
                             <AvatarMenuButton isActive={isActive} ref={trigger} onClick={toggleActive} />
                         </HotKeys>
 
                         {isActive && (
                             <React.Fragment>
-                                <div className="c-large-screen-member-menu-wrapper">
+                                <div className="cmds-member-navigation__large-screen-wrapper">
                                     <ReactClickOutside
                                         id="member-navigation"
                                         callback={toggleActive}
@@ -192,7 +192,7 @@ const MemberNavigation = () => {
                                         </HotKeys>
                                     </ReactClickOutside>{' '}
                                 </div>
-                                <div className="c-small-screen-member-menu-wrapper">
+                                <div className="cmds-member-navigation__small-screen-wrapper">
                                     <ReactClickOutside
                                         id="member-navigation"
                                         callback={toggleActive}

@@ -1,11 +1,11 @@
 @import '../tokens.scss';
 
-.cmds-header__member-navigation {
+.cmds-member-navigation {
     display: flex;
 }
 
-.cmds-header__member-navigation > li,
-.cmds-header__member-link {
+.cmds-member-navigation > li,
+.cmds-member-navigation__member-link {
     align-items: center;
     display: flex;
     margin-left: 12px;
@@ -13,43 +13,43 @@
 
 // Agency (no small screen handling)
 
-.cmds-cm-header--agency .c-small-screen-member-menu-wrapper {
+.cmds-cm-header--agency .cmds-member-navigation__small-screen-wrapper {
     display: none;
 }
 
-.cmds-cm-header--agency .c-large-screen-member-menu-wrapper {
+.cmds-cm-header--agency .cmds-member-navigation__large-screen-wrapper {
     display: block;
 }
 
 // Direct with small screen handling
 
-.cmds-cm-header--direct .cmds-header__member-link {
+.cmds-cm-header--direct .cmds-member-navigation__member-link {
     display: none;
 }
 
-.cmds-cm-header--direct .c-small-screen-member-menu-wrapper {
+.cmds-cm-header--direct .cmds-member-navigation__small-screen-wrapper {
     display: block;
 }
 
-.cmds-cm-header--direct .c-large-screen-member-menu-wrapper {
+.cmds-cm-header--direct .cmds-member-navigation__large-screen-wrapper {
     display: none;
 }
 
 @media (min-width: 1024px) {
-    .cmds-cm-header--direct .cmds-header__member-link {
+    .cmds-cm-header--direct .cmds-member-navigation__member-link {
         display: flex;
     }
 
-    .cmds-cm-header--direct .c-small-screen-member-menu-wrapper {
+    .cmds-cm-header--direct .cmds-member-navigation__small-screen-wrapper {
         display: none;
     }
 
-    .cmds-cm-header--direct .c-large-screen-member-menu-wrapper {
+    .cmds-cm-header--direct .cmds-member-navigation__large-screen-wrapper {
         display: block;
     }
 }
 
-.cmds-header__member-link {
+.cmds-member-navigation__member-link {
     color: hsla(0, 0%, 100%, 0.8);
     font-size: 12px;
     height: 49px;
@@ -68,11 +68,11 @@
     }
 }
 
-.cmds-header__member-link.is-active::after {
+.cmds-member-navigation__member-link.is-active::after {
     background-color: #b7bbc1;
 }
 
-.t-light-header .cmds-header__member-link {
+.t-light-header .cmds-member-navigation__member-link {
     color: rgba(51, 60, 78, 0.5);
     letter-spacing: 0.32px;
     font-weight: 600;
