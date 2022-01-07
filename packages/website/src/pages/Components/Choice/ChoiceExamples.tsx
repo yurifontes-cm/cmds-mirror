@@ -66,6 +66,14 @@ const controls = [
         viewCategories: ['choice'],
         id: 'appearance',
         type: 'select',
+        enableRule: (event: any, exampleState: any) => {
+            return {
+                // whenever there is a change in the select, reset these values.
+                // the `hasBanner` only appears for id `none` so this works for now
+                // ExampleControls.tsx may need to be refined if there is a more complex case
+                hasBanner: false,
+            };
+        },
         values: [
             {
                 name: 'None',
@@ -74,11 +82,8 @@ const controls = [
             {
                 name: 'List',
                 id: 'list',
-                disableRule: (exampleState: any) => {
+                hideOption: (exampleState: any) => {
                     return exampleState.type === 'radio' || exampleState.isHorizontal === true;
-                },
-                enableRule: (event: any, exampleState: any) => {
-                    return {type: 'checkbox'};
                 },
             },
             {
@@ -98,22 +103,23 @@ const controls = [
 
     {
         name: 'Attributes',
-        viewCategories: ['choice'],
+        viewCategories: ['choice', 'appearance'],
+        viewSubCategories: ['none', 'panel', 'compact-panel', 'base-panel'],
         id: 'attributes',
         type: 'options',
         values: [
             {
                 name: 'Horizontal',
                 id: 'isHorizontal',
-                disableRule: (exampleState: any) => {
-                    return exampleState.appearance === 'list';
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasBanner === true;
                 },
             },
             {
                 name: 'Banner (select HTML/CSS Crew)',
                 id: 'hasBanner',
-                disableRule: (exampleState: any) => {
-                    return exampleState.appearance !== 'none';
+                hideOption: (exampleState: any) => {
+                    return exampleState.appearance !== 'none' || exampleState.isHorizontal === true;
                 },
             },
         ],
@@ -252,6 +258,7 @@ const ChoiceExamples = () => {
         isHorizontal: false,
         viewCategory: 'choice',
         compositionType: 'nested',
+        hasBanner: false,
     });
 
     const [checkedItems, setCheckedItems] = useState([]);
@@ -446,6 +453,7 @@ const ChoiceExamples = () => {
                     <Choice
                         {...{
                             type: exampleState.type,
+                            hasBanner: exampleState.hasBanner,
                         }}
                         appearance="base-panel"
                         checked={isChecked('1')}
@@ -556,6 +564,7 @@ const ChoiceExamples = () => {
                         {...{
                             appearance: exampleState.appearance,
                             type: exampleState.type,
+                            hasBanner: exampleState.hasBanner,
                         }}
                         checked={isChecked('2')}
                         onChange={() => {

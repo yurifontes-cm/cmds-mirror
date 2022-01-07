@@ -20,23 +20,14 @@ const controls = [
             {
                 name: 'Neutral',
                 id: 'neutral',
-                enableRule: (event: any, exampleState: any) => {
-                    return {status: 'empty'};
-                },
             },
             {
                 name: 'Growth',
                 id: 'growth',
-                disableRule: (exampleState: any) => {
-                    return exampleState.status === 'empty';
-                },
             },
             {
                 name: 'Reduction',
                 id: 'reduction',
-                disableRule: (exampleState: any) => {
-                    return exampleState.status === 'empty';
-                },
             },
         ],
     },
@@ -48,9 +39,9 @@ const controls = [
             {
                 name: 'Empty',
                 id: 'empty',
-                enableRule: (event: any, exampleState: any) => {
-                    return {result: 'neutral'};
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.result !== 'neutral';
+                }
             },
             {
                 name: 'Neutral',
@@ -70,20 +61,16 @@ const controls = [
         name: 'Badge value',
         id: 'badgeValue',
         type: 'union',
+        viewCategories: ['result', 'status'],
+        viewSubCategories: ['neutral-value', 'positive', 'negative'],
         values: [
             {
                 name: 'Zero',
                 id: 'zero',
-                disableRule: (exampleState: any) => {
-                    return exampleState.status === 'empty';
-                },
             },
             {
                 name: 'Fifty',
                 id: 'fifty',
-                disableRule: (exampleState: any) => {
-                    return exampleState.status === 'empty';
-                },
             },
         ],
     },

@@ -48,24 +48,10 @@ const controls = [
             {
                 name: 'Link',
                 id: 'link',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.size === 'small' ||
-                        exampleState.size === 'full' ||
-                        exampleState.icon !== 'none'
-                    );
-                },
             },
             {
                 name: 'Link secondary',
                 id: 'link-secondary',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.size === 'small' ||
-                        exampleState.size === 'full' ||
-                        exampleState.icon !== 'none'
-                    );
-                },
             },
         ],
     },
@@ -73,17 +59,12 @@ const controls = [
         name: 'Size',
         id: 'size',
         viewCategories: ['button'],
+        viewSubCategories: ['primary', 'secondary'],
         type: 'union',
         values: [
             {
                 name: 'Small',
                 id: 'small',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
             },
             {
                 name: 'Large (default)',
@@ -93,12 +74,6 @@ const controls = [
             {
                 name: 'Full',
                 id: 'full',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
             },
         ],
     },
@@ -106,6 +81,7 @@ const controls = [
         name: 'Icon',
         id: 'icon',
         viewCategories: ['button'],
+        viewSubCategories: ['primary', 'secondary'],
         type: 'union',
         values: [
             {
@@ -115,22 +91,10 @@ const controls = [
             {
                 name: 'Left of text',
                 id: 'left',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
             },
             {
                 name: 'Right of text',
                 id: 'right',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
             },
         ],
     },
@@ -138,18 +102,15 @@ const controls = [
         name: 'Disabled',
         id: 'disabled',
         viewCategories: ['button', 'iconButton'],
+        viewSubCategories: ['primary', 'secondary'],
         type: 'options',
         values: [
             {
                 name: 'Disabled',
                 id: 'disabled',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.isLoading === true ||
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.isLoading === true
+                }
             },
         ],
     },
@@ -157,21 +118,15 @@ const controls = [
         name: 'Loading',
         id: 'loading',
         viewCategories: ['button'],
+        viewSubCategories: ['primary', 'secondary', 'small'],
         type: 'options',
         values: [
             {
                 name: 'Loading',
                 id: 'isLoading',
-                enableRule: (event: any, exampleState: any) => {
-                    return {disabled: true};
-                },
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.size === 'small' ||
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.size === 'small'
+                }
             },
         ],
     },
