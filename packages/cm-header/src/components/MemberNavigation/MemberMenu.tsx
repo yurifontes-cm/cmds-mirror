@@ -21,6 +21,7 @@ const MemberMenu = ({links}: {links: MemberNavigationLink[]}) => {
                         <DropDownMenuItem
                             id={id}
                             key={`member-menu-${index}`}
+                            keyName={`member-menu-${index}`}
                             activeItem={activePage}
                             link={link}
                             hasDivider={divider}
