@@ -102,3 +102,7 @@ $cmds-cm-header-collapsed-menu-list-padding: 40;
     top: rem($cmds-g-space-small);
     transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
+
+.cmds-collapsed-menu-list__close-button:focus {
+    background-color: $cmds-g-color-purple;
+}
