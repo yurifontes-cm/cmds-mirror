@@ -130,7 +130,7 @@ exports[`CollapsedMenuList should render as expected 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="cmds-icon cmds-icon--size-base"
+          class="cmds-icon cmds-icon--size-base cmds-icon--block"
           fill="none"
           focusable="false"
           viewBox="0 0 24 24"
