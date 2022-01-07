@@ -42,7 +42,7 @@ exports[`Navigation should render direct correctly 1`] = `
         >
           <svg
             aria-hidden="true"
-            class="cmds-icon cmds-icon--size-20 cmds-icon--block"
+            class="cmds-icon cmds-icon--size-20"
             fill="none"
             focusable="false"
             stroke="currentColor"
@@ -227,7 +227,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         >
           <svg
             aria-hidden="true"
-            class="cmds-icon cmds-icon--size-20 cmds-icon--block"
+            class="cmds-icon cmds-icon--size-20"
             fill="none"
             focusable="false"
             stroke="currentColor"

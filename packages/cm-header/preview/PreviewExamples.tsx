@@ -8,7 +8,7 @@ const clientSetups: {[key: string]: any} = {
     none: [],
     two: [
         {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-        {id: 'a3asfasf', name: 'Prepare to die'},
+        {id: '7A9C2FC7378FE3A5', name: 'chrisw'},
     ],
     eleven: [
         {id: '6BAAC868B1BB6F1C', name: 'aa'},
@@ -19,7 +19,7 @@ const clientSetups: {[key: string]: any} = {
         {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
         {id: '3asfasf', name: 'You killed my father'},
         {id: 'a3asfasf', name: 'Prepare to die'},
-        {id: 'aggg3asfasf', name: 'errr'},
+        {id: '7A9C2FC7378FE3A5', name: 'chrisw'},
         {id: 'aggg3asfasf', name: 'Great scott!'},
         {id: 'aggg3asfasggf', name: 'Yet another client'},
     ],

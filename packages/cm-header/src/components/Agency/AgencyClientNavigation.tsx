@@ -18,7 +18,6 @@ configure({
 });
 
 const AgencyClientNavigation = () => {
-
     const {logoUrl, siteName, clients, clientName, clientId, permissions} = useContext(HeaderUserDataContext);
 
     const [isActive, setActive] = useState(false);
@@ -36,14 +35,11 @@ const AgencyClientNavigation = () => {
     const trigger = useRef(null);
 
     useEffect(() => {
-
         if (shouldShowClientSwitcher) {
-
             setHeaderLayer(isActive);
             // if it switches from close, focus the trigger
 
             if (isActive === false) {
-
                 const target = trigger!.current!;
 
                 (target as HTMLElement).focus();
@@ -57,16 +53,15 @@ const AgencyClientNavigation = () => {
     };
 
     const toggleMenu = () => {
-
         setActive(!isActive);
-    }
+    };
 
     const downMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
         const menu = menuPanel.current;
 
         focusNextElementInList(menu!);
-    }
+    };
 
     const enterMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
@@ -76,16 +71,14 @@ const AgencyClientNavigation = () => {
         const menu = menuPanel.current;
 
         focusFirstElement(menu!);
-
-    }
+    };
 
     const upMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
         const menu = menuPanel.current;
 
         focusPreviousElementInList(menu!);
-
-    }
+    };
 
     const handleFilter = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
@@ -94,77 +87,87 @@ const AgencyClientNavigation = () => {
         setSearchFilter(value);
     };
 
-
-
     return (
-            <ul className="cmds-header__agency-client-navigation" id="main-nav">
+        <ul className="cmds-header__agency-client-navigation" id="main-nav">
             <li>
                 <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
             </li>
-            {shouldShowClientSwitcher &&
-            <React.Fragment>
-            <li>
-                <a className="cmds-header__agency-link  qa-nav-main-link-clients" href="/admin/clients/" rel="home">
-                    <span>Clients</span>
-                    <BreadCrumbArrowIcon />
-                </a>
-            </li>
+            {shouldShowClientSwitcher && (
+                <React.Fragment>
+                    <li>
+                        <a
+                            className="cmds-header__agency-link  qa-nav-main-link-clients"
+                            href="/admin/clients/"
+                            rel="home">
+                            <span>Clients</span>
+                            <BreadCrumbArrowIcon />
+                        </a>
+                    </li>
 
-            <li>
-                <div className="cmds-header__drop-down-menu-container" id="client-list-menu">
-                    <HotKeys
-                        keyMap={{
-                        OPEN: ['ArrowDown','Space','Enter'],
-                    }} handlers={{
-                        OPEN: enterMenu,
-                    }}>
-                    <button
-                        ref={trigger}
-                        aria-expanded="false"
-                        aria-haspopup="true"
-                        className={classNames({
-                            'cmds-header__agency-link': true,
-                            'cmds-header__client-name': true,
-                            'qa-client-drop-down': true,
-                            'is-visible': isActive,
-                        })}
-                        disabled={isOnlyClient}
-                        onClick={toggleMenu}
-                    >
-                        <span className="c-nav-main__link__client-name js-client-name qa-nav-selected-client">{clientName}</span>
-                        <ScreenReaderText
-                            text="Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to
-                            navigate." />
-                        {!isOnlyClient && <CaretIcon className="cmds-header__drop-down-arrow" />}
-                    </button>
-                    </HotKeys>
-                    {isActive && Boolean(clients) && (
-                        <ReactClickOutside
-                            callback={closeMenu}
-                            id="agency-client-navigation"
-                            excludeIds={['client-list-menu']}
-                        >
+                    <li>
+                        <div className="cmds-header__drop-down-menu-container" id="client-list-menu">
                             <HotKeys
                                 keyMap={{
-                                DOWN: ['ArrowDown'],
-                                UP: ['ArrowUp'],
-                                CLOSE: ['tab', 'Escape', 'shift+tab'],
-                                }} handlers={{
-                                    CLOSE: closeMenu,
-                                    DOWN: downMenu,
-                                    UP: upMenu,
+                                    OPEN: ['ArrowDown', 'Space', 'Enter'],
+                                }}
+                                handlers={{
+                                    OPEN: enterMenu,
                                 }}>
-                                <AgencyClientMenu handleFilter={handleFilter} id="clients" searchFilter={searchFilter} clientId={clientId!} clients={clients!} ref={menuPanel} />
+                                <button
+                                    ref={trigger}
+                                    aria-expanded="false"
+                                    aria-haspopup="true"
+                                    className={classNames({
+                                        'cmds-header__agency-link': true,
+                                        'cmds-header__client-name': true,
+                                        'qa-client-drop-down': true,
+                                        'is-visible': isActive,
+                                    })}
+                                    disabled={isOnlyClient}
+                                    onClick={toggleMenu}>
+                                    <span className="c-nav-main__link__client-name js-client-name qa-nav-selected-client">
+                                        {clientName}
+                                    </span>
+                                    <ScreenReaderText
+                                        text="Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to
+                            navigate."
+                                    />
+                                    {!isOnlyClient && <CaretIcon className="cmds-drop-down-menu__arrow" />}
+                                </button>
                             </HotKeys>
-                        </ReactClickOutside>
-                    )}
-                </div>
-            </li>
-            </React.Fragment>
-            }
+                            {isActive && Boolean(clients) && (
+                                <ReactClickOutside
+                                    callback={closeMenu}
+                                    id="agency-client-navigation"
+                                    excludeIds={['client-list-menu']}>
+                                    <HotKeys
+                                        keyMap={{
+                                            DOWN: ['ArrowDown'],
+                                            UP: ['ArrowUp'],
+                                            CLOSE: ['tab', 'Escape', 'shift+tab'],
+                                        }}
+                                        handlers={{
+                                            CLOSE: closeMenu,
+                                            DOWN: downMenu,
+                                            UP: upMenu,
+                                        }}>
+                                        <AgencyClientMenu
+                                            handleFilter={handleFilter}
+                                            id="clients"
+                                            searchFilter={searchFilter}
+                                            clientId={clientId!}
+                                            clients={clients!}
+                                            ref={menuPanel}
+                                        />
+                                    </HotKeys>
+                                </ReactClickOutside>
+                            )}
+                        </div>
+                    </li>
+                </React.Fragment>
+            )}
         </ul>
-        );
-
-}
+    );
+};
 
 export {AgencyClientNavigation};

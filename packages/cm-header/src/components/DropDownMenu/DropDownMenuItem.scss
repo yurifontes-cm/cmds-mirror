@@ -1,0 +1,58 @@
+@import '../tokens.scss';
+
+.cmds-drop-down-menu-item__link {
+    color: #737c84;
+    display: block;
+    margin-top: 1.008px;
+    outline: none;
+    padding: 8px 16px;
+    text-decoration: none;
+    width: 100%;
+}
+
+.cmds-cm-header--direct .cmds-drop-down-menu-item__link {
+    color: #fff;
+}
+
+@media (min-width: 1024px) {
+    .cmds-cm-header--direct .cmds-drop-down-menu-item__link {
+        color: #737c84;
+    }
+}
+
+.cmds-drop-down-menu-item__link.is-active {
+    color: #19a9e5;
+}
+
+.cmds-drop-down-menu-item__link.is-active:focus,
+.cmds-drop-down-menu-item__link.is-active:hover,
+.cmds-drop-down-menu-item__link.is-focused,
+.cmds-drop-down-menu-item__link:focus,
+.cmds-drop-down-menu-item__link:hover {
+    background-color: #19a9e5;
+    color: #fff;
+}
+
+.cmds-drop-down-menu-item--divider + .cmds-drop-down-menu-item .cmds-drop-down-menu-item__link,
+.cmds-drop-down-menu-item:first-child .cmds-drop-down-menu-item__link {
+    margin-top: 0;
+}
+
+.cmds-header--theme-purple .cmds-header__drop-down-menu-link.is-active {
+    color: $cm-brand-purple-highlight;
+}
+
+.cmds-header--theme-purple .cmds-drop-down-menu-item__link.is-active:focus,
+.cmds-header--theme-purple .cmds-drop-down-menu-item__link.is-active:hover,
+.cmds-header--theme-purple .cmds-drop-down-menu-item__link.is-focused,
+.cmds-header--theme-purple .cmds-drop-down-menu-item__link:focus,
+.cmds-header--theme-purple .cmds-drop-down-menu-item__link:hover {
+    background-color: $cm-brand-purple-highlight;
+    color: #fff;
+}
+
+.cmds-drop-down-menu-item--divider {
+    border-bottom: 1px solid #e0e5e9;
+    margin-bottom: 7.008px;
+    padding-bottom: 7.008px;
+}

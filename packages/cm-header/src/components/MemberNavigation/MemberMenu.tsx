@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import {MemberNavigationLink, memberNavigationLinks} from '../../CmHeader.paths';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import {ActivePageContext} from '../../ActivePageContext';
+import {DropDownMenuItem} from '../DropDownMenu/DropDownMenuItem';
 
 const MemberMenu = ({links}: {links: MemberNavigationLink[]}) => {
     const {activePage} = useContext(ActivePageContext);
@@ -17,23 +18,15 @@ const MemberMenu = ({links}: {links: MemberNavigationLink[]}) => {
                 position="right">
                 <ul>
                     {links.map(({id, link, divider, name, qaHook}, index) => (
-                        <li
-                            className={classNames({
-                                'cmds-header__drop-down-menu-divider': divider,
-                                'cmds-header__drop-down-menu-item': true,
-                            })}
-                            key={`member-menu-${index}`}>
-                            <a
-                                className={classNames({
-                                    'cmds-header__drop-down-menu-link': true,
-                                    'is-active': id === activePage,
-                                    [`qa-drop-down-menu-list-link-${qaHook ? qaHook : name}`]: true,
-                                })}
-                                href={link}
-                                tabIndex={0}>
-                                {name}
-                            </a>
-                        </li>
+                        <DropDownMenuItem
+                            id={id}
+                            key={`member-menu-${index}`}
+                            activeItem={activePage}
+                            link={link}
+                            hasDivider={divider}
+                            name={name}
+                            qaHook={`qa-drop-down-menu-list-link-${qaHook ? qaHook : name}`}
+                        />
                     ))}
                 </ul>
             </DropDownMenu>
