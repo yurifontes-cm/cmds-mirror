@@ -8,15 +8,11 @@
 }
 
 .cmds-site-navigation-panel__inner {
-    min-height: 50px;
-}
-
-.cmds-site-navigation-panel__inner {
     align-items: center;
     display: flex;
     flex-flow: row wrap;
     justify-content: space-between;
-    margin-left: rem(-$cmds-g-spacing-small);
+    margin-left: -16px;
 }
 
 .cmds-site-navigation-panel__inner > * {
@@ -43,7 +39,7 @@
 
 @media (min-width: 1024px) {
     .cmds-cm-header--direct .cmds-site-navigation-panel__inner {
-        margin-left: rem(-$cmds-g-spacing-small);
+        margin-left: -16px;
     }
 
     .cmds-cm-header--direct .cmds-header__inner-agency-offset {

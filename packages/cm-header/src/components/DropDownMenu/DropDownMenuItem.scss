@@ -1,7 +1,15 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
+$cmds-drop-down-menu-item-link-color: #737c84;
+$cmds-cm-header-direct-drop-down-menu-item-link-color: $cmds-g-color-white;
+$cmds-drop-down-menu-item-link-background-color-hover: $cm-brand-header-default-agency-background;
+$cmds-drop-down-menu-item-link-color-hover: $cmds-g-color-white;
+$cmds-drop-down-menu-item-link-color-active: $cm-brand-header-default-agency-background;
+$cmds-drop-down-menu-item-link-divider-color: #e0e5e9;
+
 .cmds-drop-down-menu-item__link {
-    color: #737c84;
+    color: $cmds-drop-down-menu-item-link-color;
     display: block;
     margin-top: 1.008px;
     outline: none;
@@ -11,17 +19,17 @@
 }
 
 .cmds-cm-header--direct .cmds-drop-down-menu-item__link {
-    color: #fff;
+    color: $cmds-cm-header-direct-drop-down-menu-item-link-color;
 }
 
 @media (min-width: 1024px) {
     .cmds-cm-header--direct .cmds-drop-down-menu-item__link {
-        color: #737c84;
+        color: $cmds-drop-down-menu-item-link-color;
     }
 }
 
 .cmds-drop-down-menu-item__link.is-active {
-    color: #19a9e5;
+    color: $cmds-drop-down-menu-item-link-color-active;
 }
 
 .cmds-drop-down-menu-item__link.is-active:focus,
@@ -29,11 +37,11 @@
 .cmds-drop-down-menu-item__link.is-focused,
 .cmds-drop-down-menu-item__link:focus,
 .cmds-drop-down-menu-item__link:hover {
-    background-color: #19a9e5;
-    color: #fff;
+    background-color: $cmds-drop-down-menu-item-link-background-color-hover;
+    color: $cmds-drop-down-menu-item-link-color-hover;
 }
 
-.cmds-drop-down-menu-item--divider + .cmds-drop-down-menu-item .cmds-drop-down-menu-item__link,
+.cmds-drop-down-menu-item--has-divider + .cmds-drop-down-menu-item .cmds-drop-down-menu-item__link,
 .cmds-drop-down-menu-item:first-child .cmds-drop-down-menu-item__link {
     margin-top: 0;
 }
@@ -48,11 +56,11 @@
 .cmds-header--theme-purple .cmds-drop-down-menu-item__link:focus,
 .cmds-header--theme-purple .cmds-drop-down-menu-item__link:hover {
     background-color: $cm-brand-purple-highlight;
-    color: #fff;
+    color: $cmds-drop-down-menu-item-link-color-hover;
 }
 
-.cmds-drop-down-menu-item--divider {
-    border-bottom: 1px solid #e0e5e9;
+.cmds-drop-down-menu-item--has-divider {
+    border-bottom: 1px solid $cmds-drop-down-menu-item-link-divider-color;
     margin-bottom: 7.008px;
     padding-bottom: 7.008px;
 }

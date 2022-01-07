@@ -4,7 +4,7 @@ import React from 'react';
 import './DropDownMenuItem.scss';
 
 interface DropDownMenuItemProps {
-    key: string;
+    keyName: string;
     id: string;
     link: string;
     activeItem: string;
@@ -14,14 +14,14 @@ interface DropDownMenuItemProps {
     role?: 'presentation';
 }
 
-const DropDownMenuItem = ({id, key, hasDivider, qaHook, link, name, activeItem, role}: DropDownMenuItemProps) => {
+const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeItem, role}: DropDownMenuItemProps) => {
     return (
         <li
             className={classNames({
-                'cmds-drop-down-menu-item--divider': hasDivider,
+                'cmds-drop-down-menu-item--has-divider': hasDivider,
                 'cmds-drop-down-menu-item': true,
             })}
-            key={key}
+            key={keyName}
             role={role}>
             <a
                 className={classNames({
