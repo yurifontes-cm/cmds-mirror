@@ -1,4 +1,5 @@
 @import '@cmds/css-global/dist/cmds.css';
+@import '@cmds/button/dist/component.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
@@ -20,7 +21,7 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
 .preview-app-controls {
