@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {Textarea} from '../src';
+import {Icon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
 const controls = [
@@ -59,6 +60,10 @@ const controls = [
                 name: 'Counter',
                 id: 'isCounterVisible',
             },
+            {
+                name: 'Toolbar',
+                id: 'hasToolbar',
+            },
         ],
     },
 ];
@@ -72,12 +77,38 @@ const controlSetup = {
         isInvalid: false,
         hasPlaceholder: true,
         hasDescription: true,
+        hasToolbar: false,
     }
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
     const [textValue, setTextValue] = useState('');
+
+    const showToolbar =
+        <div>
+            <button style={{padding: '14px'}} onClick={() => console.log('clicked button')} id="toolbar-user">
+                <Icon
+                    size="base"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                >
+                    <path d="M20 20v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 10a4 4 0 100-8 4 4 0 000 8z" />
+                </Icon>
+            </button>
+            <button style={{padding: '14px'}} onClick={() => console.log('clicked button')} id="toolbar-link">
+                <Icon
+                    size="base"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                >
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </Icon>
+            </button>
+        </div>;
 
     return (
         <div style={{width: '100%'}}>
@@ -101,6 +132,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     maxLength: exampleState.isCounterVisible && 500,
                     height: exampleState.height,
                 }}
+                toolbarSlot={exampleState.hasToolbar && showToolbar}
             />
         </div>
     )

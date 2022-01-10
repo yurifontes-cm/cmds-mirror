@@ -3,7 +3,7 @@
 exports[`Textarea should render focused 1`] = `
 <div>
   <div
-    class="cmds-textarea-wrapper"
+    class="cmds-textarea"
   >
     <label
       class="cmds-label"
@@ -11,11 +11,15 @@ exports[`Textarea should render focused 1`] = `
     >
       Standard with focus
     </label>
-    <textarea
-      class="cmds-textarea cmds-textarea--version-current qa-textarea-focus"
-      id="focus"
-      placeholder="Placeholder text"
-    />
+    <div
+      class="cmds-textarea__inner-focus"
+    >
+      <textarea
+        class="cmds-textarea__inner cmds-textarea cmds-textarea--version-current qa-textarea-focus"
+        id="focus"
+        placeholder="Placeholder text"
+      />
+    </div>
   </div>
 </div>
 `;
@@ -23,7 +27,7 @@ exports[`Textarea should render focused 1`] = `
 exports[`Textarea should render with a hidden label 1`] = `
 <div>
   <div
-    class="cmds-textarea-wrapper"
+    class="cmds-textarea"
   >
     <label
       class="cmds-g-visuallyhidden cmds-label"
@@ -31,10 +35,14 @@ exports[`Textarea should render with a hidden label 1`] = `
     >
       Standard with hidden label
     </label>
-    <textarea
-      class="cmds-textarea cmds-textarea--version-current qa-textarea-hidden-label"
-      id="hidden-label"
-    />
+    <div
+      class="cmds-textarea__inner-focus"
+    >
+      <textarea
+        class="cmds-textarea__inner cmds-textarea cmds-textarea--version-current qa-textarea-hidden-label"
+        id="hidden-label"
+      />
+    </div>
   </div>
 </div>
 `;
@@ -42,7 +50,7 @@ exports[`Textarea should render with a hidden label 1`] = `
 exports[`Textarea should render with a placeholder 1`] = `
 <div>
   <div
-    class="cmds-textarea-wrapper"
+    class="cmds-textarea"
   >
     <label
       class="cmds-label"
@@ -50,11 +58,15 @@ exports[`Textarea should render with a placeholder 1`] = `
     >
       Standard with placeholder
     </label>
-    <textarea
-      class="cmds-textarea cmds-textarea--version-current qa-textarea-placeholder"
-      id="placeholder"
-      placeholder="Placeholder text"
-    />
+    <div
+      class="cmds-textarea__inner-focus"
+    >
+      <textarea
+        class="cmds-textarea__inner cmds-textarea cmds-textarea--version-current qa-textarea-placeholder"
+        id="placeholder"
+        placeholder="Placeholder text"
+      />
+    </div>
   </div>
 </div>
 `;
@@ -62,7 +74,7 @@ exports[`Textarea should render with a placeholder 1`] = `
 exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
 <div>
   <div
-    class="cmds-textarea-wrapper"
+    class="cmds-textarea"
   >
     <label
       class="cmds-label"
@@ -70,13 +82,17 @@ exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
     >
       Standard with placeholder and pre-filled text
     </label>
-    <textarea
-      class="cmds-textarea cmds-textarea--version-current qa-textarea-placeholder-pre-filled"
-      id="placeholder-pre-filled"
-      placeholder="Fill me out!"
+    <div
+      class="cmds-textarea__inner-focus"
     >
-      Hello!
-    </textarea>
+      <textarea
+        class="cmds-textarea__inner cmds-textarea cmds-textarea--version-current qa-textarea-placeholder-pre-filled"
+        id="placeholder-pre-filled"
+        placeholder="Fill me out!"
+      >
+        Hello!
+      </textarea>
+    </div>
   </div>
 </div>
 `;

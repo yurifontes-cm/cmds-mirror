@@ -33,7 +33,7 @@ describe('Textarea', () => {
             <Textarea id="pre-filled" label="Standard with pre-filled text" value="Hello!" onChange={() => {}} />
         );
 
-        expect(container.querySelector('.cmds-textarea').value).toEqual('Hello!');
+        expect(container.querySelector('.cmds-textarea__inner').value).toEqual('Hello!');
     });
 
     it('should render with a placeholder and pre-filled text', () => {
