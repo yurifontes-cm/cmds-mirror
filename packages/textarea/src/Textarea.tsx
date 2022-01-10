@@ -73,6 +73,9 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Adds any toolbar actions below the text field but above the description, error message, or counter.
+     */
     toolbarSlot?: React.ReactNode | React.ReactNode[];
     /**
      * Contents of the Textarea.
@@ -115,9 +118,11 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
         return (
             <div className={classNames({
                 'cmds-textarea': true,
+                'is-invalid': isInvalid,
                 'cmds-textarea--has-toolbar': toolbarSlot,
                 [`cmds-textarea--resize-${resize}`]: resize,
                 [`cmds-textarea--${height}`]: height,
+                [`cmds-textarea--version-${version}`]: true,
             })}>
                 <label
                     className={classNames({
@@ -135,9 +140,6 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                         autoFocus={autoFocus}
                         className={classNames({
                             'cmds-textarea__inner': true,
-                            'cmds-textarea': true,
-                            [`cmds-textarea--version-${version}`]: true,
-                            'is-invalid': isInvalid,
                             [`qa-textarea-${id}`]: id && !qaOverride,
                             [`qa-${qaOverride}`]: qaOverride,
                         })}

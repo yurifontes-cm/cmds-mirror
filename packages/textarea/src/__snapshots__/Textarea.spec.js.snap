@@ -3,7 +3,7 @@
 exports[`Textarea should render focused 1`] = `
 <div>
   <div
-    class="cmds-textarea"
+    class="cmds-textarea cmds-textarea--version-current"
   >
     <label
       class="cmds-label"
@@ -15,7 +15,7 @@ exports[`Textarea should render focused 1`] = `
       class="cmds-textarea__inner-focus"
     >
       <textarea
-        class="cmds-textarea__inner cmds-textarea cmds-textarea--version-current qa-textarea-focus"
+        class="cmds-textarea__inner qa-textarea-focus"
         id="focus"
         placeholder="Placeholder text"
       />
@@ -27,7 +27,7 @@ exports[`Textarea should render focused 1`] = `
 exports[`Textarea should render with a hidden label 1`] = `
 <div>
   <div
-    class="cmds-textarea"
+    class="cmds-textarea cmds-textarea--version-current"
   >
     <label
       class="cmds-g-visuallyhidden cmds-label"
@@ -39,7 +39,7 @@ exports[`Textarea should render with a hidden label 1`] = `
       class="cmds-textarea__inner-focus"
     >
       <textarea
-        class="cmds-textarea__inner cmds-textarea cmds-textarea--version-current qa-textarea-hidden-label"
+        class="cmds-textarea__inner qa-textarea-hidden-label"
         id="hidden-label"
       />
     </div>
@@ -50,7 +50,7 @@ exports[`Textarea should render with a hidden label 1`] = `
 exports[`Textarea should render with a placeholder 1`] = `
 <div>
   <div
-    class="cmds-textarea"
+    class="cmds-textarea cmds-textarea--version-current"
   >
     <label
       class="cmds-label"
@@ -62,7 +62,7 @@ exports[`Textarea should render with a placeholder 1`] = `
       class="cmds-textarea__inner-focus"
     >
       <textarea
-        class="cmds-textarea__inner cmds-textarea cmds-textarea--version-current qa-textarea-placeholder"
+        class="cmds-textarea__inner qa-textarea-placeholder"
         id="placeholder"
         placeholder="Placeholder text"
       />
@@ -74,7 +74,7 @@ exports[`Textarea should render with a placeholder 1`] = `
 exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
 <div>
   <div
-    class="cmds-textarea"
+    class="cmds-textarea cmds-textarea--version-current"
   >
     <label
       class="cmds-label"
@@ -86,7 +86,7 @@ exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
       class="cmds-textarea__inner-focus"
     >
       <textarea
-        class="cmds-textarea__inner cmds-textarea cmds-textarea--version-current qa-textarea-placeholder-pre-filled"
+        class="cmds-textarea__inner qa-textarea-placeholder-pre-filled"
         id="placeholder-pre-filled"
         placeholder="Fill me out!"
       >

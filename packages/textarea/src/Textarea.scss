@@ -27,11 +27,11 @@
     opacity: $cmds-g-opacity-disabled;
 }
 
-.cmds-textarea__inner.is-invalid {
+.cmds-textarea.is-invalid .cmds-textarea__inner {
     box-shadow: $cmds-textarea-invalid-shadow;
 }
 
-.cmds-textarea__inner.is-invalid:focus {
+.cmds-textarea.is-invalid .cmds-textarea__inner:focus {
     box-shadow: $cmds-textarea-invalid-focus-shadow;
 }
 
