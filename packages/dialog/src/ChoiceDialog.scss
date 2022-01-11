@@ -6,6 +6,8 @@ $cmds-choice-dialog-small-screen-breakpoint: 370px;
 $cmds-choice-dialog-medium-screen-breakpoint: 550px;
 $cmds-choice-dialog-large-screen-breakpoint: 1010px;
 
+$cmds-choice-dialog-small-screen-footer-buffer: 64px;
+
 // 370
 .cmds-choice-dialog .cmds-dialog {
     background: $cmds-g-color-white;
@@ -34,7 +36,7 @@ $cmds-choice-dialog-large-screen-breakpoint: 1010px;
 }
 
 .cmds-dialog__content {
-    padding-bottom: 64px;
+    padding-bottom: rem($cmds-choice-dialog-small-screen-footer-buffer);
 }
 
 // 550
