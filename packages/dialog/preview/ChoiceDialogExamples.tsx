@@ -45,6 +45,7 @@ const ChoiceDialogInteractiveExample = ({controlState: exampleState}) => {
                     primaryButtonSlot={
                         <div>
                         <Button
+                            size="full"
                             id="save" onClick={() => {
                                 setDialogActive(false);
                             }}>Save</Button></div>}

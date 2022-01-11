@@ -6,7 +6,7 @@ $cmds-choice-dialog-small-screen-breakpoint: 370px;
 $cmds-choice-dialog-medium-screen-breakpoint: 550px;
 $cmds-choice-dialog-large-screen-breakpoint: 1010px;
 
-$cmds-choice-dialog-small-screen-footer-buffer: 64px;
+$cmds-choice-dialog-small-screen-footer-buffer: 64;
 
 // 370
 .cmds-choice-dialog .cmds-dialog {
@@ -35,14 +35,38 @@ $cmds-choice-dialog-small-screen-footer-buffer: 64px;
     width: 100%;
 }
 
-.cmds-dialog__content {
+.cmds-choice-dialog .cmds-dialog__content {
     padding-bottom: rem($cmds-choice-dialog-small-screen-footer-buffer);
 }
+
+.cmds-choice-dialog .cmds-choice-dialog__actions > * {
+    width: 100%;
+}
+
+.cmds-choice-dialog .cmds-choice-dialog__actions > * + * {
+    margin-top: rem(16);
+}
+
 
 // 550
 @media (min-width: $cmds-choice-dialog-medium-screen-breakpoint) {
     .cmds-choice-dialog .cmds-dialog {
         background: $cmds-dialog-overlay-background-color;
+    }
+
+    .cmds-choice-dialog .cmds-choice-dialog__actions {
+        align-items: center;
+        display: flex;
+    }
+
+    .cmds-choice-dialog .cmds-choice-dialog__actions > * {
+        width: auto;
+    }
+    
+
+    .cmds-choice-dialog .cmds-choice-dialog__actions > * + * {
+        margin-left: rem(24);
+        margin-top: initial;
     }
 
     .cmds-choice-dialog .cmds-dialog__footer {

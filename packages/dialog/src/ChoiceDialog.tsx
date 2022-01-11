@@ -2,6 +2,7 @@ import React from 'react';
 import {Dialog} from './Dialog';
 import {Spacing} from '@cmds/spacing';
 import './ChoiceDialog.scss';
+import classNames from 'classnames';
 
 interface ChoiceDialogProps {
     /**
@@ -44,7 +45,12 @@ interface ChoiceDialogProps {
 
 const ChoiceDialog = ({title, onClose, id = 'choice', children, isDismissibleOutside = false, isFocusLockDisabled = false, width = '652px', primaryButtonSlot, secondaryButtonSlot}: ChoiceDialogProps) => {
     return (
-        <div className="cmds-choice-dialog">
+        <div
+            className={classNames({
+            'cmds-choice-dialog': true,
+            'cmds-choice-dialog--has-primary-action': Boolean(primaryButtonSlot),
+            'cmds-choice-dialog--has-secondary-action': Boolean(secondaryButtonSlot),
+        })}>
             <Dialog
                 ariaLabel={title}
                 hasDividers={true}
@@ -58,7 +64,7 @@ const ChoiceDialog = ({title, onClose, id = 'choice', children, isDismissibleOut
                     {children}
                 </Spacing>}
                 footerSlot={<Spacing horizontal="medium" vertical="base">
-                    <div className="cmds-g-layout-grouping">
+                    <div className="cmds-choice-dialog__actions">
                         {primaryButtonSlot}
                         {secondaryButtonSlot}
                     </div>
