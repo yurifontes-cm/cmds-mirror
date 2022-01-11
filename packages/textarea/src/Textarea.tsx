@@ -20,7 +20,7 @@ interface Props {
     /**
      * Sets the height of the component. Will be a default height if not set.
      */
-    height?: 'small' | 'medium' | 'large';
+    height?: 'small' | 'medium' | 'large' | 'x-large';
     /**
      * Visually hides the label.
      */
@@ -74,6 +74,10 @@ interface Props {
      */
     qaOverride?: string;
     /**
+     * Adds any toolbar actions below the text field but above the description, error message, or counter.
+     */
+    toolbarSlot?: React.ReactNode | React.ReactNode[];
+    /**
      * Contents of the Textarea.
      */
     value: string;
@@ -101,6 +105,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
             required = false,
             resize,
             qaOverride,
+            toolbarSlot,
             value,
             version = 'current',
             ...props
@@ -111,7 +116,15 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
         const showHints = Boolean(description || isInvalid || isCounterVisible);
 
         return (
-            <div className="cmds-textarea-wrapper">
+            <div
+                className={classNames({
+                    'cmds-textarea': true,
+                    'is-invalid': isInvalid,
+                    'cmds-textarea--has-toolbar': toolbarSlot,
+                    [`cmds-textarea--resize-${resize}`]: resize,
+                    [`cmds-textarea--${height}`]: height,
+                    [`cmds-textarea--version-${version}`]: true,
+                })}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
@@ -120,30 +133,31 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                     htmlFor={id}>
                     {label}
                 </label>
-                <textarea
-                    {...props}
-                    aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                    aria-invalid={isInvalid || undefined}
-                    autoFocus={autoFocus}
-                    className={classNames({
-                        'cmds-textarea': true,
-                        [`cmds-textarea--version-${version}`]: true,
-                        [`cmds-textarea--resize-${resize}`]: resize,
-                        'is-invalid': isInvalid,
-                        [`qa-textarea-${id}`]: id && !qaOverride,
-                        [`qa-${qaOverride}`]: qaOverride,
-                        [`cmds-textarea--${height}`]: height,
-                    })}
-                    id={id}
-                    onMouseDown={onMouseDown}
-                    onMouseUp={onMouseUp}
-                    onBlur={onBlur}
-                    maxLength={maxLength}
-                    onChange={onChange}
-                    ref={ref}
-                    required={required}
-                    value={textareaValue}
-                />
+                <div className="cmds-textarea__inner-focus">
+                    <textarea
+                        {...props}
+                        aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                        aria-invalid={isInvalid || undefined}
+                        autoFocus={autoFocus}
+                        className={classNames({
+                            'cmds-textarea__inner': true,
+                            [`qa-textarea-${id}`]: id && !qaOverride,
+                            [`qa-${qaOverride}`]: qaOverride,
+                        })}
+                        id={id}
+                        onMouseDown={onMouseDown}
+                        onMouseUp={onMouseUp}
+                        onBlur={onBlur}
+                        maxLength={maxLength}
+                        onChange={onChange}
+                        ref={ref}
+                        required={required}
+                        value={textareaValue}
+                    />
+                    {toolbarSlot && (
+                        <div className="cmds-textarea__toolbar">{toolbarSlot}</div>
+                    )}
+                </div>
                 {showHints && (
                     <div className="cmds-textarea__hints">
                         <div>

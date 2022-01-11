@@ -1,5 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import {Textarea} from '../src';
+import {Icon} from '@cmds/icon';
+import {Tooltip} from '@cmds/tooltip';
+import {InlineDialog} from '@cmds/inline-dialog';
 import {staticExamples} from './StaticExamples';
 
 const controls = [
@@ -23,6 +26,29 @@ const controls = [
             {
                 name: 'Large',
                 id: 'large',
+            },
+            {
+                name: 'X-Large',
+                id: 'x-large',
+            },
+        ],
+    },
+    {
+        name: 'Resize',
+        id: 'resize',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Horizontal',
+                id: 'horizontal',
+            },
+            {
+                name: 'Vertical',
+                id: 'vertical',
             },
         ],
     },
@@ -59,6 +85,10 @@ const controls = [
                 name: 'Counter',
                 id: 'isCounterVisible',
             },
+            {
+                name: 'Toolbar',
+                id: 'hasToolbar',
+            },
         ],
     },
 ];
@@ -72,12 +102,74 @@ const controlSetup = {
         isInvalid: false,
         hasPlaceholder: true,
         hasDescription: true,
+        hasToolbar: false,
+        resize: 'vertical',
     }
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
     const [textValue, setTextValue] = useState('');
+    const [isDialogOpen, setDialogOpen] = useState(false);
+
+    const [dialogOffset, setDialogOffset] = useState({
+        top: 'auto',
+        bottom: '56px',
+        right: 'auto',
+        left: 'auto',
+    });
+
+    const showToolbar =
+        <div>
+            <InlineDialog
+                onClose={() => {
+                    setDialogOpen(false);
+                }}
+                onTriggerClick={(isActive) => {
+                    setDialogOpen(isActive);
+                }}
+                buttonSlot={
+                    <div>
+                        <Tooltip
+                            type="infotip"
+                            width="auto"
+                            id="preview-toolbar-button-personalization"
+                            isTriggerFocusableElement={true}
+                            tooltipSlot="Insert personalization"
+                            tooltipTriggerSlot={
+                                <button className="c-preview-toolbar-button" id="toolbar-user">
+                                    <Icon
+                                        size="base"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                    >
+                                        <path d="M20 20v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 10a4 4 0 100-8 4 4 0 000 8z" />
+                                    </Icon>
+                                </button>
+                            }
+                            position="top-center"
+                        />
+                    </div>
+                }
+                contentSlot={
+                    <div style={{padding: '24px'}}>I’m an inline dialog</div>
+                }
+                offset={dialogOffset}
+                isDialogControlledOpen={isDialogOpen}
+            />
+            <button className="c-preview-toolbar-button" onClick={() => console.log('clicked button')} id="toolbar-link">
+                <Icon
+                    size="base"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                >
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </Icon>
+            </button>
+        </div>;
 
     return (
         <div style={{width: '100%'}}>
@@ -100,7 +192,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     isCounterVisible: exampleState.isCounterVisible,
                     maxLength: exampleState.isCounterVisible && 500,
                     height: exampleState.height,
+                    resize: exampleState.resize,
                 }}
+                toolbarSlot={exampleState.hasToolbar && showToolbar}
             />
         </div>
     )
