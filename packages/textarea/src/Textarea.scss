@@ -2,7 +2,10 @@
 @import './ComponentVariables.scss';
 
 /**
- * 1: there is a gap underneath the textarea to reserve for the descenders. To remove it, we could use `vertical-align`: https://developer.mozilla.org/en-US/docs/Web/CSS/vertical-align#Parent-relative_values
+ * 1: there is a gap underneath the textarea to reserve for the descenders. To remove it, we could use `vertical-align`:
+ *    https://developer.mozilla.org/en-US/docs/Web/CSS/vertical-align#Parent-relative_values
+ * 2. The text field needs layering set so that the hover state of any toolbar buttons doesn’t overlay the box shadow
+ *    focus.
  */
 
 .cmds-textarea__inner {
@@ -31,8 +34,14 @@
     box-shadow: $cmds-textarea-invalid-shadow;
 }
 
-.cmds-textarea.is-invalid .cmds-textarea__inner:focus {
+.cmds-textarea.is-invalid .cmds-textarea__inner:focus,
+.cmds-textarea.cmds-textarea--has-toolbar.is-invalid .cmds-textarea__inner:focus {
     box-shadow: $cmds-textarea-invalid-focus-shadow;
+}
+
+.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner {
+    position: relative; // [2]
+    z-index: 1; // [2]
 }
 
 /**
@@ -52,33 +61,6 @@
 }
 
 /**
- * Toolbar variants.
- */
-
-.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner-focus {
-    border-radius: rem($cmds-textarea-border-radius);
-    transition: box-shadow $cmds-g-transition-instant ease;
-}
-
-.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner:focus {
-    box-shadow: $cmds-textarea-box-shadow;
-}
-
-.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner-focus:focus-within {
-    box-shadow: $cmds-textarea-focus-shadow;
-}
-
-.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__toolbar {
-    border-bottom-left-radius: rem($cmds-textarea-border-radius);
-    border-bottom-right-radius: rem($cmds-textarea-border-radius);
-}
-
-/**
  * Heights
  */
 
@@ -92,6 +74,10 @@
 
 .cmds-textarea.cmds-textarea--large .cmds-textarea__inner {
     height: rem(213);
+}
+
+.cmds-textarea.cmds-textarea--x-large .cmds-textarea__inner {
+    height: rem(400);
 }
 
 /**
@@ -119,4 +105,27 @@
     border-bottom: 1px solid $cmds-g-color-grey-300;
     border-left: 1px solid $cmds-g-color-grey-300;
     border-right: 1px solid $cmds-g-color-grey-300;
+}
+
+/**
+ * Toolbar variants.
+ */
+
+.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner-focus {
+    border-radius: rem($cmds-textarea-border-radius);
+    transition: box-shadow $cmds-g-transition-instant ease;
+}
+
+.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner:focus {
+    box-shadow: $cmds-textarea-focus-shadow;
+}
+
+.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__toolbar {
+    border-bottom-left-radius: rem($cmds-textarea-border-radius);
+    border-bottom-right-radius: rem($cmds-textarea-border-radius);
 }

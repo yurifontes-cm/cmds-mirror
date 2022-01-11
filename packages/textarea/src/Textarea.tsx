@@ -20,7 +20,7 @@ interface Props {
     /**
      * Sets the height of the component. Will be a default height if not set.
      */
-    height?: 'small' | 'medium' | 'large';
+    height?: 'small' | 'medium' | 'large' | 'x-large';
     /**
      * Visually hides the label.
      */
