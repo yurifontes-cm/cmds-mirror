@@ -86,6 +86,10 @@ const controls = [
                 id: 'isCounterVisible',
             },
             {
+                name: 'Custom counter',
+                id: 'isCustomCounter',
+            },
+            {
                 name: 'Toolbar',
                 id: 'hasToolbar',
             },
@@ -104,7 +108,7 @@ const controlSetup = {
         hasDescription: true,
         hasToolbar: false,
         resize: 'vertical',
-    }
+    },
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
@@ -119,8 +123,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
         left: 'auto',
     });
 
+    const {isCustomCounter} = exampleState;
+
     const showToolbar =
-        <div>
+        (<div>
             <InlineDialog
                 onClose={() => {
                     setDialogOpen(false);
@@ -169,7 +175,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                 </Icon>
             </button>
-        </div>;
+        </div>);
 
     return (
         <div style={{width: '100%'}}>
@@ -194,6 +200,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     height: exampleState.height,
                     resize: exampleState.resize,
                 }}
+                counterSlot={exampleState.isCustomCounter && <React.Fragment>191 characters - 2 SMS</React.Fragment>}
                 toolbarSlot={exampleState.hasToolbar && showToolbar}
             />
         </div>
