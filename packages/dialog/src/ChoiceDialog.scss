@@ -1,0 +1,18 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+// breakpoints
+$cmds-choice-dialog-small-screen-breakpoint: 370px;
+$cmds-choice-dialog-medium-screen-breakpoint: 550px;
+$cmds-choice-dialog-large-screen-breakpoint: 1010px;
+
+// 370
+
+// 550
+@media (min-width: $cmds-choice-dialog-medium-screen-breakpoint) {
+}
+
+//1010+
+
+@media (min-width: $cmds-choice-dialog-large-screen-breakpoint) {
+}

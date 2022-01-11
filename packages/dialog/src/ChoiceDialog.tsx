@@ -1,6 +1,7 @@
 import React from 'react';
 import {Dialog} from './Dialog';
 import {Spacing} from '@cmds/spacing';
+import './ChoiceDialog.scss';
 
 interface ChoiceDialogProps {
     /**
