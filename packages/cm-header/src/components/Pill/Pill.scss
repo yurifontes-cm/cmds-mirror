@@ -1,21 +1,33 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
+$cmds-cm-header-pill-background-color: $cm-brand-purple;
+$cmds-cm-header-pill-background-color-hover: $cm-brand-purple-highlight;
+$cmds-cm-header-pill-color: $cmds-g-color-white;
+$cmds-cm-header-pill-text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+$cmds-cm-header-pill-box-shadow-focus: 0 0 0 3px #111324, 0 0 0 4px #ccc0ff;
+
 .cmds-header__pill {
-    background-color: $cm-brand-purple;
+    background-color: $cmds-cm-header-pill-background-color;
     border-radius: 2em;
-    color: #fff;
+    color: $cmds-cm-header-pill-color;
     display: inline-block;
     font-size: 12px;
     line-height: 1;
     padding: 4px 12px;
     text-decoration: none;
     vertical-align: middle;
-    transition: background-color 0.15s;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.15s, box-shadow 0.11s;
+    text-shadow: $cmds-cm-header-pill-text-shadow;
 
     &:hover,
     &:focus {
-        background-color: $cm-brand-purple-highlight;
-        color: #fff;
+        background-color: $cmds-cm-header-pill-background-color-hover;
+        color: $cmds-cm-header-pill-color;
+    }
+
+    &:focus {
+        box-shadow: $cmds-cm-header-pill-box-shadow-focus;
+        outline: 0;
     }
 }

@@ -4,12 +4,12 @@ exports[`DirectLogo should render correctly 1`] = `
 <div>
   <a
     aria-label="home"
-    class="cmds-header__direct-logo"
+    class="cmds-header-direct-logo"
     href="/"
     rel="home"
   >
     <svg
-      class="cmds-header__direct-logo-svg"
+      class="cmds-header-direct-logo__svg"
       height="14"
       viewBox="0 0 22 14"
       width="22"

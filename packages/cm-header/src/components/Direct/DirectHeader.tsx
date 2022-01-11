@@ -8,28 +8,26 @@ interface DirectHeaderProps {
     hasErrors?: boolean;
 }
 
-const DirectHeader = ({
-    hasErrors,
-}: DirectHeaderProps) => {
+const DirectHeader = ({hasErrors}: DirectHeaderProps) => {
+    const {isHeaderLayerActive} = useContext(ActiveLayerContext);
 
-const {isHeaderLayerActive} = useContext(ActiveLayerContext);
-
-return (
-    <header
-        className={classNames({
-            'cmds-cm-header': true,
-            'is-layer-active': isHeaderLayerActive,
-            'cmds-header--theme-purple': true,
-            'qa-site-header': true,
-            'qa-site-header-direct': true,
-        })}
-        role="banner">
-        <SiteNavigationPanel isAgencyClient={false}>
-            <SiteNavigation hasErrors={hasErrors} />
-            <MemberNavigation />
-        </SiteNavigationPanel>
-    </header>
-)
+    return (
+        <header
+            className={classNames({
+                'cmds-cm-header': true,
+                'is-layer-active': isHeaderLayerActive,
+                'cmds-header--theme-purple': true,
+                'qa-site-header': true,
+                'qa-site-header-direct': true,
+                'cmds-cm-header--direct': true,
+            })}
+            role="banner">
+            <SiteNavigationPanel isAgencyClient={false}>
+                <SiteNavigation hasErrors={hasErrors} />
+                <MemberNavigation />
+            </SiteNavigationPanel>
+        </header>
+    );
 };
 
 export {DirectHeader};

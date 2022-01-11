@@ -7,6 +7,7 @@ import {createSiteNavigationLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
+import {CollapsedMenu} from '../CollapsedMenu';
 
 import './SiteNavigation.scss';
 
@@ -27,44 +28,52 @@ type NavigationLink = {
     qaOverride?: string;
 };
 
+const getNavigationLinks = (clientId: string, permissions: Permissions) => {
+    return createSiteNavigationLinks(clientId!).filter(({id}) => {
+        return Boolean(permissions![id]);
+    });
+};
+
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
     const {permissions, isDirectAccount, clientId} = useContext(HeaderUserDataContext);
 
+    const siteLinksWithPermissions = getNavigationLinks(clientId!, permissions!);
+
     return (
-        <nav aria-label="Main navigation">
-            <ul className="cmds-header__site-navigation" id="main-nav">
+        <nav aria-label="Main navigation" className="cmds-site-navigation">
+            <div className="cmds-site-navigation__small-screen-wrapper">
+                {isDirectAccount && !hasErrors && <DirectLogo />}
+                <CollapsedMenu links={siteLinksWithPermissions} />
+            </div>
+
+            <ul className="cmds-site-navigation__large-screen-wrapper" id="main-nav">
                 {isDirectAccount && !hasErrors && (
                     <li>
                         <DirectLogo />
                     </li>
                 )}
-                {createSiteNavigationLinks(clientId!)
-                    .filter(({id}) => {
-                        return Boolean(permissions![id]);
-                    })
-                    .map(({name, link, id, qaOverride}: NavigationLink) => (
-                        <li key={`site-navigation-${id}`}>
-                            <a
-                                className={classNames({
-                                    'cmds-header__site-navigation-link': true,
-                                    'cmds-header__site-navigation-link--direct': isDirectAccount,
-                                    'cmds-header__site-navigation-link--agency': !isDirectAccount,
-                                    [`qa-nav-main-link-${qaOverride ?? name}`]: true,
-                                    'is-active': activePage === id,
-                                })}
-                                href={link}
-                                title={name}
-                                {...(shouldOpenInNewTab(permissions!, id) && {target: '_blank'})}
-                            >
-                                <span>{name}</span>
-                                {shouldShowIndicator(permissions!, id, activePage) && <Indicator />}
-                            </a>
-                        </li>
-                    ))}
+                {siteLinksWithPermissions.map(({name, link, id, qaOverride}: NavigationLink) => (
+                    <li key={`site-navigation-${id}`}>
+                        <a
+                            className={classNames({
+                                'cmds-site-navigation__link': true,
+                                'cmds-site-navigation__link--direct': isDirectAccount,
+                                'cmds-site-navigation__link--agency': !isDirectAccount,
+                                [`qa-nav-main-link-${qaOverride ?? name}`]: true,
+                                'is-active': activePage === id,
+                            })}
+                            href={link}
+                            title={name}
+                            {...(shouldOpenInNewTab(permissions!, id) && {target: '_blank'})}>
+                            <span>{name}</span>
+                            {shouldShowIndicator(permissions!, id, activePage) && <Indicator />}
+                        </a>
+                    </li>
+                ))}
             </ul>
         </nav>
     );
 };
 
-export {SiteNavigation};
+export {SiteNavigation, getNavigationLinks};

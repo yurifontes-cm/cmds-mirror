@@ -1,0 +1,109 @@
+@import '@cmds/css-internal/index.scss';
+@import '../tokens.scss';
+
+$cmds-cm-header-collapsed-menu-list-padding: 40;
+
+.cmds-collapsed-menu-list {
+    background: $cm-brand-navigation-background;
+    color: $cmds-g-color-white;
+    height: 100vh;
+    left: 0;
+    opacity: 0;
+    padding: rem($cmds-cm-header-collapsed-menu-list-padding);
+    position: fixed;
+    right: 0;
+    top: 0;
+    transition: opacity $cmds-g-transition-fast ease;
+    width: 100%;
+    z-index: $cmds-g-layer-1;
+}
+
+.cmds-collapsed-menu-list.cmds-collapsed-menu-list--is-active {
+    opacity: 1;
+}
+
+.cmds-collapsed-menu-list__item {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all $cmds-g-transition-fast ease;
+}
+
+.cmds-collapsed-menu-list--is-active .cmds-collapsed-menu-list__item {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.cmds-collapsed-menu-list__item {
+    &:nth-child(1) {
+        transition-delay: 0.1s;
+    }
+
+    &:nth-child(2) {
+        transition-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+        transition-delay: 0.3s;
+    }
+
+    &:nth-child(4) {
+        transition-delay: 0.4s;
+    }
+
+    &:nth-child(5) {
+        transition-delay: 0.5s;
+    }
+
+    &:nth-child(6) {
+        transition-delay: 0.6s;
+    }
+
+    &:nth-child(7) {
+        transition-delay: 0.7s;
+    }
+
+    &:nth-child(8) {
+        transition-delay: 0.8s;
+    }
+}
+
+.cmds-collapsed-menu-list__item-link {
+    border-radius: rem($cmds-g-border-radius-small);
+    color: $cmds-g-color-white;
+    display: block;
+    font-size: rem($cmds-g-font-size--base);
+    padding: rem($cmds-g-space-small);
+    text-decoration: none;
+    width: 100%;
+    will-change: transform;
+    transition: background-color $cmds-g-transition-fast ease;
+
+    &:focus {
+        background-color: $cmds-g-color-purple;
+        outline: 0;
+    }
+}
+
+.cmds-collapsed-menu-list__item-link.is-active {
+    color: $cmds-g-color-purple;
+    font-weight: $cmds-g-font-weight--medium;
+
+    &:focus {
+        color: $cmds-g-color-white;
+        background-color: $cmds-g-color-purple;
+    }
+}
+
+.cmds-collapsed-menu-list__close-button {
+    border-radius: rem($cmds-g-border-radius-small);
+    padding: rem(4);
+    position: fixed;
+    right: rem($cmds-g-space-small);
+    top: rem($cmds-g-space-small);
+    transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+.cmds-collapsed-menu-list__close-button:focus {
+    background-color: $cmds-g-color-purple;
+    outline: 0;
+}

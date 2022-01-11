@@ -19,16 +19,42 @@ import {Permissions} from '../../CmHeader.types';
 import {NotificationsContext} from '../Notifications/NotificationsContext';
 
 import './MemberNavigation.scss';
+import {MemberNavigationLink, memberNavigationLinks} from '../../CmHeader.paths';
+import {CollapsedMenuList} from '../CollapsedMenu';
 
 const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.direct]: 'menu-button',
     [ACCOUNT_TYPES.agency]: 'agency-account-menu',
 };
 
+const getMemberLinks = (clientId: string, permissions: Permissions, accountType?: string): MemberNavigationLink[] => {
+    return memberNavigationLinks(clientId!).filter(
+        ({accountType: itemAccountType, permissions: linkPermissions, exclusions}) => {
+            const isSameLinkType = !itemAccountType || itemAccountType === accountType;
+
+            const hasAccess =
+                permissions.admin ||
+                linkPermissions.every((permission) => {
+                    return permissions[permission] as boolean;
+                });
+
+            const isExcluded = exclusions.some((exclusion) => {
+                return permissions![exclusion] as boolean;
+            });
+
+            return isSameLinkType && hasAccess && !isExcluded;
+        }
+    );
+};
+
 const MemberNavigation = () => {
     const {notifications, notificationsActions} = useContext(NotificationsContext);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
-    const {permissions, billingPlanSelected, billingPlanSource, accountType} = useContext(HeaderUserDataContext);
+    const {permissions, billingPlanSelected, billingPlanSource, accountType, clientId} = useContext(
+        HeaderUserDataContext
+    );
+
+    const links = getMemberLinks(clientId!, permissions!, accountType);
 
     const menuPanel = useRef(null);
     const trigger = useRef(null);
@@ -92,7 +118,7 @@ const MemberNavigation = () => {
 
     return (
         <nav aria-label="My Account navigation">
-            <ul className="cmds-header__member-navigation">
+            <ul className="cmds-member-navigation">
                 {!billingPlanSelected && accountType === ACCOUNT_TYPES.direct && (
                     <li>
                         <Pill link={`/account/billing/plan?s=${billingPlanSource}`} text="View Plans" />
@@ -104,65 +130,77 @@ const MemberNavigation = () => {
                     </li>
                 )}
                 <li>
-                    <div className="cmds-header__drop-down-menu-container" id={MEMBER_MENU_ID[accountType!]}>
+                    <div className="cmds-member-navigation__drop-down-menu-container" id={MEMBER_MENU_ID[accountType!]}>
                         <HotKeys keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space']}} handlers={{OPEN: enterMenu}}>
                             <AvatarMenuButton isActive={isActive} ref={trigger} onClick={toggleActive} />
                         </HotKeys>
 
                         {isActive && (
-                            <ReactClickOutside
-                                id="member-navigation"
-                                callback={toggleActive}
-                                excludeIds={[MEMBER_MENU_ID[accountType!]]}>
-                                <HotKeys
-                                    handlers={
-                                        {
-                                            CLOSE: toggleActive,
-                                            UP: upMenu,
-                                            DOWN: downMenu,
-                                            SEEK: seekItem,
-                                            SPACE: preventScroll,
-                                        } as {[key: string]: (event?: KeyboardEvent) => void}
-                                    }
-                                    keyMap={{
-                                        CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
-                                        SPACE: ['Space'],
-                                        DOWN: ['ArrowDown'],
-                                        UP: ['ArrowUp'],
-                                        SEEK: [
-                                            'a',
-                                            'b',
-                                            'c',
-                                            'd',
-                                            'e',
-                                            'f',
-                                            'g',
-                                            'h',
-                                            'i',
-                                            'j',
-                                            'k',
-                                            'l',
-                                            'm',
-                                            'n',
-                                            'o',
-                                            'p',
-                                            'q',
-                                            'r',
-                                            's',
-                                            't',
-                                            'u',
-                                            'v',
-                                            'w',
-                                            'x',
-                                            'y',
-                                            'z',
-                                        ],
-                                    }}>
-                                    <div ref={menuPanel}>
-                                        <MemberMenu />
-                                    </div>
-                                </HotKeys>
-                            </ReactClickOutside>
+                            <React.Fragment>
+                                <div className="cmds-member-navigation__large-screen-wrapper">
+                                    <ReactClickOutside
+                                        id="member-navigation"
+                                        callback={toggleActive}
+                                        excludeIds={[MEMBER_MENU_ID[accountType!]]}>
+                                        <HotKeys
+                                            handlers={
+                                                {
+                                                    CLOSE: toggleActive,
+                                                    UP: upMenu,
+                                                    DOWN: downMenu,
+                                                    SEEK: seekItem,
+                                                    SPACE: preventScroll,
+                                                } as {[key: string]: (event?: KeyboardEvent) => void}
+                                            }
+                                            keyMap={{
+                                                CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
+                                                SPACE: ['Space'],
+                                                DOWN: ['ArrowDown'],
+                                                UP: ['ArrowUp'],
+                                                SEEK: [
+                                                    'a',
+                                                    'b',
+                                                    'c',
+                                                    'd',
+                                                    'e',
+                                                    'f',
+                                                    'g',
+                                                    'h',
+                                                    'i',
+                                                    'j',
+                                                    'k',
+                                                    'l',
+                                                    'm',
+                                                    'n',
+                                                    'o',
+                                                    'p',
+                                                    'q',
+                                                    'r',
+                                                    's',
+                                                    't',
+                                                    'u',
+                                                    'v',
+                                                    'w',
+                                                    'x',
+                                                    'y',
+                                                    'z',
+                                                ],
+                                            }}>
+                                            <div ref={menuPanel}>
+                                                <MemberMenu links={links} />
+                                            </div>
+                                        </HotKeys>
+                                    </ReactClickOutside>{' '}
+                                </div>
+                                <div className="cmds-member-navigation__small-screen-wrapper">
+                                    <ReactClickOutside
+                                        id="member-navigation"
+                                        callback={toggleActive}
+                                        excludeIds={[MEMBER_MENU_ID[accountType!]]}>
+                                        <CollapsedMenuList links={links} onClose={() => setActive(false)} />
+                                    </ReactClickOutside>
+                                </div>
+                            </React.Fragment>
                         )}
                     </div>
                 </li>
@@ -171,4 +209,4 @@ const MemberNavigation = () => {
     );
 };
 
-export {MemberNavigation};
+export {MemberNavigation, getMemberLinks};

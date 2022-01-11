@@ -49,7 +49,7 @@ export const createSiteNavigationLinks = (clientId: string) => [
 /**
  * Links for the member navigation
  */
-interface MemberNavigationLink {
+export interface MemberNavigationLink {
     accountType?: 'Direct' | 'Agency';
     divider?: boolean;
     link: string;
@@ -239,5 +239,3 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
         qaHook: 'client-settings',
     },
 ];
-
-

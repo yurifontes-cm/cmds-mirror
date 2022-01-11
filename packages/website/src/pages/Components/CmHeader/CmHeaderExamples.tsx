@@ -11,6 +11,21 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
+        name: 'View',
+        id: 'view',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (in example preview)',
+                id: 'default',
+            },
+            {
+                name: 'Fixed (top of page)',
+                id: 'fixed',
+            },
+        ],
+    },
+    {
         name: 'Account type',
         id: 'accountType',
         type: 'select',
@@ -207,6 +222,7 @@ const notificationSettings: {[key: string]: any[]} = {
 
 const CmHeaderExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
+        view: 'default',
         accountType: 'Direct',
         clients: 'none',
         active: 'automation',
@@ -283,53 +299,62 @@ const CmHeaderExamples = () => {
 
     const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
 
+    const displayHeader =
+        <CmHeader
+            {...{
+                permissions: {
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true,
+                    notificationCenter: true,
+                    setupguide: false,
+                    admin: true,
+                    templates: true,
+                    chromeOptions: exampleState.chromeOptions,
+                },
+                actions: {
+                    actionOnNotification: () => {},
+                },
+
+                notifications: notification,
+                accountId: '123',
+                active: exampleState.active,
+                clients,
+                accountType: exampleState.accountType,
+                backgroundColor,
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: true,
+                clientName: 'chrisw',
+                clientId: '7A9C2FC7378FE3A5',
+                email: 'chrisw@campaignmonitor.com',
+                logoUrl: '',
+                name: 'Chris',
+
+                siteName: 'Campaign Monitor',
+            }}
+        />;
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <div style={{maxWidth: '770px', overflowX: 'scroll'}}>
-                                <div style={{width: '1600px', height: '30rem'}}>
-                                    <CmHeader
-                                        {...{
-                                            permissions: {
-                                                automation: true,
-                                                campaigns: true,
-                                                insights: true,
-                                                integrations: true,
-                                                overview: true,
-                                                subscribers: true,
-                                                transactional: true,
-                                                notificationCenter: true,
-                                                setupguide: false,
-                                                admin: true,
-                                                templates: true,
-                                                chromeOptions: exampleState.chromeOptions,
-                                            },
-                                            actions: {
-                                                actionOnNotification: () => {},
-                                            },
-
-                                            notifications: notification,
-                                            accountId: '123',
-                                            active: exampleState.active,
-                                            clients,
-                                            accountType: exampleState.accountType,
-                                            backgroundColor,
-                                            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-                                            billingPlanSelected: true,
-                                            clientName: 'chrisw',
-                                            clientId: '7A9C2FC7378FE3A5',
-                                            email: 'chrisw@campaignmonitor.com',
-                                            logoUrl: '',
-                                            name: 'Chris',
-
-                                            siteName: 'Campaign Monitor',
-                                        }}
-                                    />
+                            (exampleState.view === 'fixed') ? (
+                                <div style={{left: '0', position: 'fixed', top: '0', width: '100vw', zIndex: '9'}}>
+                                    {displayHeader}
                                 </div>
-                            </div>
+                            ) : (
+                                <div style={{maxWidth: '770px', overflowX: 'scroll'}}>
+                                    <div style={{width: '1600px', height: '30rem'}}>
+                                        {displayHeader}
+                                    </div>
+                                </div>
+                            )
                         }
                     />
                     <ExampleControls

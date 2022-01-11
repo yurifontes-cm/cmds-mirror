@@ -413,7 +413,7 @@ describe('CMHeader', () => {
                 body: {
                     status: 'InProgress',
                 }
-                
+
             });
 
             const DirectHeaderAutomationActiveSetupGuide = CmHeaderWithData({

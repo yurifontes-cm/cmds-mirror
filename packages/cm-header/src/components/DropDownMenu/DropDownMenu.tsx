@@ -25,35 +25,32 @@ const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft}
         <div
             className={classNames(
                 {
-                    'cmds-header__drop-down-menu': true,
-                    [`cmds-header__drop-down-menu--position-${position}`]: true,
+                    'cmds-drop-down-menu': true,
+                    [`cmds-drop-down-menu--position-${position}`]: true,
                     'qa-menu-target': true,
                 },
                 className
-            )}
-        >
+            )}>
             <div
                 className={classNames(
                     {
-                        'cmds-header__drop-down-menu-inner': true,
+                        'cmds-drop-down-menu__inner': true,
                     },
                     className
                 )}
                 style={offsetStyles}
-                id={id}
-            >
+                id={id}>
                 {children}
-                <span className="cmds-header__drop-down-tip">
+                <span className="cmds-drop-down-menu__tip">
                     <svg
                         aria-hidden="true"
-                        className="cmds-icon cmds-icon--size-16 cmds-header__drop-down-arrow-icon"
+                        className="cmds-icon cmds-icon--size-16 cmds-drop-down-menu__arrow-icon"
                         focusable="false"
                         fill="currentColor"
-                        viewBox="0 0 12 6"
-                    >
+                        viewBox="0 0 12 6">
                         <polygon points="6 0 12 6 0 6" />
                     </svg>
-                    <span className="cmds-header__drop-down-arrow-icon-overlap" />
+                    <span className="cmds-drop-down-menu__arrow-icon-overlap" />
                 </span>
             </div>
         </div>

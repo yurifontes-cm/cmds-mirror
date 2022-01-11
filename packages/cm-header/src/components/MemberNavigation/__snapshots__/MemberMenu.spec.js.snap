@@ -6,19 +6,19 @@ exports[`SecondaryMenu should render correctly for agency 1`] = `
     style="position: relative;"
   >
     <div
-      class="cmds-header__drop-down-menu cmds-header__drop-down-menu--position-right qa-menu-target"
+      class="cmds-drop-down-menu cmds-drop-down-menu--position-right qa-menu-target"
     >
       <div
-        class="cmds-header__drop-down-menu-inner"
+        class="cmds-drop-down-menu__inner"
         id="menu-button-target-2"
         style="margin-top: -14px;"
       >
         <ul>
           <li
-            class="cmds-header__drop-down-menu-item"
+            class="cmds-drop-down-menu-item"
           >
             <a
-              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-manage-account"
+              class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-manage-account"
               href="/settings/"
               tabindex="0"
             >
@@ -26,10 +26,10 @@ exports[`SecondaryMenu should render correctly for agency 1`] = `
             </a>
           </li>
           <li
-            class="cmds-header__drop-down-menu-item"
+            class="cmds-drop-down-menu-item"
           >
             <a
-              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-help"
+              class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-help"
               href="/help-doc/campus-home"
               tabindex="0"
             >
@@ -37,10 +37,10 @@ exports[`SecondaryMenu should render correctly for agency 1`] = `
             </a>
           </li>
           <li
-            class="cmds-header__drop-down-menu-item"
+            class="cmds-drop-down-menu-item"
           >
             <a
-              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-logout"
+              class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-logout"
               href="/logout.aspx"
               tabindex="0"
             >
@@ -49,11 +49,11 @@ exports[`SecondaryMenu should render correctly for agency 1`] = `
           </li>
         </ul>
         <span
-          class="cmds-header__drop-down-tip"
+          class="cmds-drop-down-menu__tip"
         >
           <svg
             aria-hidden="true"
-            class="cmds-icon cmds-icon--size-16 cmds-header__drop-down-arrow-icon"
+            class="cmds-icon cmds-icon--size-16 cmds-drop-down-menu__arrow-icon"
             fill="currentColor"
             focusable="false"
             viewBox="0 0 12 6"
@@ -63,7 +63,7 @@ exports[`SecondaryMenu should render correctly for agency 1`] = `
             />
           </svg>
           <span
-            class="cmds-header__drop-down-arrow-icon-overlap"
+            class="cmds-drop-down-menu__arrow-icon-overlap"
           />
         </span>
       </div>
@@ -78,18 +78,18 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
     style="position: relative;"
   >
     <div
-      class="cmds-header__drop-down-menu cmds-header__drop-down-menu--position-right qa-menu-target"
+      class="cmds-drop-down-menu cmds-drop-down-menu--position-right qa-menu-target"
     >
       <div
-        class="cmds-header__drop-down-menu-inner"
+        class="cmds-drop-down-menu__inner"
         id="menu-button-target-2"
       >
         <ul>
           <li
-            class="cmds-header__drop-down-menu-item"
+            class="cmds-drop-down-menu-item"
           >
             <a
-              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-manage-account"
+              class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-manage-account"
               href="/settings/"
               tabindex="0"
             >
@@ -97,10 +97,10 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
             </a>
           </li>
           <li
-            class="cmds-header__drop-down-menu-item"
+            class="cmds-drop-down-menu-item"
           >
             <a
-              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-integrationstore"
+              class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-integrationstore"
               href="/integrations/"
               tabindex="0"
             >
@@ -108,10 +108,10 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
             </a>
           </li>
           <li
-            class="cmds-header__drop-down-menu-item"
+            class="cmds-drop-down-menu-item"
           >
             <a
-              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-help"
+              class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-help"
               href="/help-doc/campus-home"
               tabindex="0"
             >
@@ -119,10 +119,10 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
             </a>
           </li>
           <li
-            class="cmds-header__drop-down-menu-item"
+            class="cmds-drop-down-menu-item"
           >
             <a
-              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-logout"
+              class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-logout"
               href="/logout.aspx"
               tabindex="0"
             >
@@ -131,11 +131,11 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
           </li>
         </ul>
         <span
-          class="cmds-header__drop-down-tip"
+          class="cmds-drop-down-menu__tip"
         >
           <svg
             aria-hidden="true"
-            class="cmds-icon cmds-icon--size-16 cmds-header__drop-down-arrow-icon"
+            class="cmds-icon cmds-icon--size-16 cmds-drop-down-menu__arrow-icon"
             fill="currentColor"
             focusable="false"
             viewBox="0 0 12 6"
@@ -145,7 +145,7 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
             />
           </svg>
           <span
-            class="cmds-header__drop-down-arrow-icon-overlap"
+            class="cmds-drop-down-menu__arrow-icon-overlap"
           />
         </span>
       </div>
