@@ -33,7 +33,7 @@ describe('Textarea', () => {
             <Textarea id="pre-filled" label="Standard with pre-filled text" value="Hello!" onChange={() => {}} />
         );
 
-        expect(container.querySelector('.cmds-textarea').value).toEqual('Hello!');
+        expect(container.querySelector('.cmds-textarea__inner').value).toEqual('Hello!');
     });
 
     it('should render with a placeholder and pre-filled text', () => {
@@ -108,6 +108,18 @@ describe('Textarea', () => {
         const {container} = render(<Textarea height="large" id="testymctest" label="Standard textarea" />);
 
         expect(container.querySelectorAll('.cmds-textarea--large').length).toEqual(1);
+    });
+
+    it('should render x-large height', () => {
+        const {container} = render(<Textarea height="x-large" id="testymctest" label="Standard textarea" />);
+
+        expect(container.querySelectorAll('.cmds-textarea--x-large').length).toEqual(1);
+    });
+
+    it('should render contents of toolbarSlot', () => {
+        const {container} = render(<Textarea height="x-large" id="testymctest" label="Standard textarea" toolbarSlot={<div>I like doughnuts</div>} />);
+
+        expect(container.querySelector('.cmds-textarea__toolbar').textContent).toBe('I like doughnuts');
     });
 
     it('should accept React ref on Textarea and allow focus behaviour', () => {

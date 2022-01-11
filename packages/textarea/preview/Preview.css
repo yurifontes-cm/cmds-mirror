@@ -8,6 +8,7 @@
 @import '@cmds/form-hint/dist/component.css';
 @import '@cmds/banner/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
+@import '@cmds/inline-dialog/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';
@@ -24,5 +25,15 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.c-preview-toolbar-button {
+    padding: 14px;
+}
+
+.c-preview-toolbar-button:hover,
+.c-preview-toolbar-button:focus {
+    background-color: #f5f6f8;
+    outline: 0;
 }
