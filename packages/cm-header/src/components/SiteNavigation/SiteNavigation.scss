@@ -21,7 +21,7 @@ $cmds-site-navigation-link-color: #d8dee3;
     display: flex;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-cm-header--direct .cmds-site-navigation__large-screen-wrapper {
         display: flex;
     }

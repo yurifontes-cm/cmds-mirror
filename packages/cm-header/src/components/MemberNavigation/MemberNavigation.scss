@@ -35,7 +35,7 @@
     display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-cm-header--direct .cmds-member-navigation__member-link {
         display: flex;
     }

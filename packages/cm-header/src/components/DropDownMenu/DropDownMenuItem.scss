@@ -22,7 +22,7 @@ $cmds-drop-down-menu-item-link-divider-color: #e0e5e9;
     color: $cmds-cm-header-direct-drop-down-menu-item-link-color;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-cm-header--direct .cmds-drop-down-menu-item__link {
         color: $cmds-drop-down-menu-item-link-color;
     }

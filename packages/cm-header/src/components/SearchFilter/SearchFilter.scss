@@ -1,3 +1,5 @@
+@import '../tokens.scss';
+
 .cmds-header__search-filter {
     border-bottom: 1px solid #e0e5e9;
     padding: 5.008px 8px 12px;
@@ -6,7 +8,7 @@
 .cmds-cm-header--direct .cmds-header__search-filter {
     padding: 12px 8px;
 
-    @media (min-width: 1024px) {
+    @media (min-width: $cm-header-small-screen-breakpoint) {
         padding: 5.008px 8px 12px;
     }
 }

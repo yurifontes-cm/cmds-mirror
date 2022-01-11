@@ -9,7 +9,7 @@
     right: 0;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-cm-header--direct .cmds-drop-down-menu--position-right .cmds-drop-down-menu__inner {
         left: auto;
         right: 0;
@@ -33,7 +33,7 @@
     display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-cm-header--direct .cmds-drop-down-menu__tip {
         display: block;
     }
@@ -91,7 +91,7 @@
     width: 194px;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-cm-header--direct .cmds-drop-down-menu__inner {
         background-color: #fff;
         border-radius: 3px;
