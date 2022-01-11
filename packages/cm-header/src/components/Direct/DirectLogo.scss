@@ -9,8 +9,9 @@ $cmds-cm-header-direct-logo-svg-width: 22;
     align-items: center;
     display: flex;
     height: $cm-header-logo-height;
-    margin-left: rem(-$cmds-g-space-small);
+    margin-left: 0;
     max-width: rem($cmds-cm-header-direct-logo-max-width);
+    order: 1;
     outline: 0;
     overflow: hidden;
     padding-left: rem($cmds-g-space-small);
@@ -19,10 +20,10 @@ $cmds-cm-header-direct-logo-svg-width: 22;
     transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
-@media (max-width: 1024px) {
+@media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-header-direct-logo {
-        order: 1;
-        margin-left: 0;
+        order: unset;
+        margin-left: rem(-$cmds-g-space-small);
     }
 }
 
