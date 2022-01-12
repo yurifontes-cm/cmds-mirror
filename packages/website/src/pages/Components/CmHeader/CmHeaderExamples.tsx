@@ -167,6 +167,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Has a Billing plan',
+        id: 'hasBillingPlan',
+        type: 'options',
+        values: [
+            {
+                name: 'Has a billing plan (only visually effects Direct)',
+                id: 'hasBillingPlanDirect',
+            },
+        ],
+    },
 ];
 
 /**
@@ -229,6 +240,7 @@ const CmHeaderExamples = () => {
         backgroundSetting: 'default',
         chromeOptions: 'all',
         notificationOption: 'none',
+        hasBillingPlanDirect: true,
     });
 
     useEffect(() => {
@@ -299,7 +311,7 @@ const CmHeaderExamples = () => {
 
     const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
 
-    const displayHeader =
+    const displayHeader = (
         <CmHeader
             {...{
                 permissions: {
@@ -327,7 +339,7 @@ const CmHeaderExamples = () => {
                 accountType: exampleState.accountType,
                 backgroundColor,
                 billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-                billingPlanSelected: true,
+                billingPlanSelected: exampleState.hasBillingPlanDirect,
                 clientName: 'chrisw',
                 clientId: '7A9C2FC7378FE3A5',
                 email: 'chrisw@campaignmonitor.com',
@@ -336,7 +348,8 @@ const CmHeaderExamples = () => {
 
                 siteName: 'Campaign Monitor',
             }}
-        />;
+        />
+    );
 
     return (
         <div>
@@ -344,15 +357,13 @@ const CmHeaderExamples = () => {
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            (exampleState.view === 'fixed') ? (
+                            exampleState.view === 'fixed' ? (
                                 <div style={{left: '0', position: 'fixed', top: '0', width: '100vw', zIndex: '9'}}>
                                     {displayHeader}
                                 </div>
                             ) : (
                                 <div style={{maxWidth: '770px', overflowX: 'scroll'}}>
-                                    <div style={{width: '1600px', height: '30rem'}}>
-                                        {displayHeader}
-                                    </div>
+                                    <div style={{width: '1600px', height: '30rem'}}>{displayHeader}</div>
                                 </div>
                             )
                         }

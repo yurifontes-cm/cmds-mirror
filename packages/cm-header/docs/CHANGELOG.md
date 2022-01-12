@@ -1,3 +1,6 @@
+### 15.1.0 (12 Jan 2022)
+* Change: Change location of View plans call to Member Navigation action when in small screen
+
 ### 15.0.0 (10 Jan 2022)
 * Change: Add small-screen-friendly menu to direct account type.
 * Change: Add focus states to navigation items.
