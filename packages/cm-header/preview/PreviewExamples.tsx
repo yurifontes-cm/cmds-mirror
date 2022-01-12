@@ -192,6 +192,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Has View Plans',
+                id: 'hasViewPlans',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -203,6 +214,7 @@ const controlSetup = {
         backgroundSetting: 'default',
         chromeOptions: 'all',
         notificationOption: 'none',
+        hasViewPlans: false,
     },
 };
 
@@ -265,7 +277,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         accountType: exampleState.accountType,
                         backgroundColor,
                         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-                        billingPlanSelected: true,
+                        billingPlanSelected: !exampleState.hasViewPlans,
                         clientName: 'chrisw',
                         clientId: '7A9C2FC7378FE3A5',
                         email: 'chrisw@campaignmonitor.com',
@@ -338,7 +350,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                         accountType: exampleState.accountType,
                         backgroundColor,
                         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-                        billingPlanSelected: false,
+                        billingPlanSelected: !exampleState.hasViewPlans,
                         clientName: 'chrisw',
                         clientId: '7A9C2FC7378FE3A5',
                         email: 'chrisw@campaignmonitor.com',

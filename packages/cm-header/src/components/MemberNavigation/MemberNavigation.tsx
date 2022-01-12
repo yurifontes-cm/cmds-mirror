@@ -17,10 +17,11 @@ import {ActiveLayerContext} from '../../ActiveLayerContext';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import {Permissions} from '../../CmHeader.types';
 import {NotificationsContext} from '../Notifications/NotificationsContext';
-
-import './MemberNavigation.scss';
 import {MemberNavigationLink, memberNavigationLinks} from '../../CmHeader.paths';
 import {CollapsedMenuList} from '../CollapsedMenu';
+import {CollapsedViewPlans} from '../CollapsedViewPlans';
+
+import './MemberNavigation.scss';
 
 const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.direct]: 'menu-button',
@@ -120,7 +121,7 @@ const MemberNavigation = () => {
         <nav aria-label="My Account navigation">
             <ul className="cmds-member-navigation">
                 {!billingPlanSelected && accountType === ACCOUNT_TYPES.direct && (
-                    <li>
+                    <li className="cmds-member-navigation__large-screen-wrapper">
                         <Pill link={`/account/billing/plan?s=${billingPlanSource}`} text="View Plans" />
                     </li>
                 )}
@@ -197,7 +198,19 @@ const MemberNavigation = () => {
                                         id="member-navigation"
                                         callback={toggleActive}
                                         excludeIds={[MEMBER_MENU_ID[accountType!]]}>
-                                        <CollapsedMenuList links={links} onClose={() => setActive(false)} />
+                                        <CollapsedMenuList
+                                            links={links}
+                                            onClose={() => setActive(false)}
+                                            bannerSlot={
+                                                !billingPlanSelected && accountType === ACCOUNT_TYPES.direct ? (
+                                                    <CollapsedViewPlans
+                                                        link={`/account/billing/plan?s=${billingPlanSource}`}
+                                                    />
+                                                ) : (
+                                                    undefined
+                                                )
+                                            }
+                                        />
                                     </ReactClickOutside>
                                 </div>
                             </React.Fragment>

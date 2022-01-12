@@ -1,0 +1,21 @@
+@import '@cmds/css-internal/index.scss';
+@import '../tokens.scss';
+
+.c-collapsed-view-plans {
+    background-color: $cmds-g-color-purple-light;
+    border-radius: 4px;
+    height: 54px;
+    padding: 0 24px 0 24px;
+    width: 324px;
+}
+
+.c-collapsed-view-plans__label {
+    color: $cmds-g-color-almost-black;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.c-collapsed-view-plans__link {
+    color: $cmds-g-color-almost-black;
+    font-size: 14px;
+}
