@@ -47,7 +47,6 @@ $cmds-choice-dialog-small-screen-footer-buffer: 64;
     margin-top: rem(16);
 }
 
-
 // 550
 @media (min-width: $cmds-choice-dialog-medium-screen-breakpoint) {
     .cmds-choice-dialog .cmds-dialog {
@@ -62,7 +61,6 @@ $cmds-choice-dialog-small-screen-footer-buffer: 64;
     .cmds-choice-dialog .cmds-choice-dialog__actions > * {
         width: auto;
     }
-    
 
     .cmds-choice-dialog .cmds-choice-dialog__actions > * + * {
         margin-left: rem(24);
