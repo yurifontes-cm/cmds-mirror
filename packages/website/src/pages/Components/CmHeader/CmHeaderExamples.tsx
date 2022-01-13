@@ -173,8 +173,11 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Has a billing plan (only visually effects Direct)',
+                name: 'Has a billing plan',
                 id: 'hasBillingPlanDirect',
+                hideOption: (exampleState: any) => {
+                    return exampleState.accountType !== 'Direct'
+                },
             },
         ],
     },
