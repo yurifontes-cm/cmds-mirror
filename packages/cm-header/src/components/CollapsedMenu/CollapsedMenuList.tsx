@@ -9,8 +9,9 @@ import './CollapsedMenuList.scss';
 interface CollapsedMenuProps {
     links: any[];
     onClose: () => void;
+    bannerSlot?: React.ReactNode;
 }
-const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
+const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => {
     const {activePage} = useContext(ActivePageContext);
     const collapsedMenu = useRef<HTMLDivElement>(null);
 
@@ -27,8 +28,8 @@ const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
     }, []);
 
     return (
-        <div ref={collapsedMenu} className="cmds-collapsed-menu-list">
-            <FocusLock>
+        <FocusLock>
+            <div ref={collapsedMenu} className="cmds-collapsed-menu-list">
                 <ul>
                     {links.map(({name, link, id, qaOverride}: any) => (
                         <li key={`collapsed-site-navigation-${id}`} className="cmds-collapsed-menu-list__item">
@@ -45,6 +46,9 @@ const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
                         </li>
                     ))}
                 </ul>
+                <div className="cmds-collapsed-menu-list__banner-slot cmds-g-layout-horizontal-center">
+                    {bannerSlot}
+                </div>
                 <button
                     autoFocus={true}
                     id="close-nav"
@@ -52,8 +56,8 @@ const CollapsedMenuList = ({links, onClose}: CollapsedMenuProps) => {
                     onClick={onClose}>
                     <CloseIcon size="base" />
                 </button>
-            </FocusLock>
-        </div>
+            </div>
+        </FocusLock>
     );
 };
 
