@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {Textarea} from '../src';
+import {Button} from '@cmds/button';
 import {Icon} from '@cmds/icon';
 import {Tooltip} from '@cmds/tooltip';
 import {InlineDialog} from '@cmds/inline-dialog';
@@ -7,9 +8,31 @@ import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'type-default',
+            },
+            {
+                name: 'Pre-filled',
+                id: 'type-pre-filled',
+            },
+            {
+                name: 'Using ref',
+                id: 'type-ref',
+            },
+        ],
+    },
+    {
         name: 'Height',
         id: 'height',
         type: 'union',
+        hideGroup: (exampleState) => {
+            return exampleState.type === 'type-ref';
+        },
         values: [
             {
                 name: 'Default',
@@ -37,6 +60,9 @@ const controls = [
         name: 'Resize',
         id: 'resize',
         type: 'union',
+        hideGroup: (exampleState) => {
+            return exampleState.type === 'type-ref';
+        },
         values: [
             {
                 name: 'None',
@@ -56,7 +82,14 @@ const controls = [
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
+        hideGroup: (exampleState) => {
+            return exampleState.type === 'type-ref';
+        },
         values: [
+            {
+                name: 'Automatically focused',
+                id: 'autoFocus',
+            },
             {
                 name: 'Required',
                 id: 'required',
@@ -96,8 +129,10 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        type: 'type-default',
         height: 'default',
         hasLabel: true,
+        autoFocus: false,
         required: false,
         isInvalid: false,
         hasPlaceholder: true,
@@ -108,8 +143,8 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
-
     const [textValue, setTextValue] = useState('');
+    const [textPreFilledValue, setTextPreFilledValue] = useState('Collapse my veins, wearing beautiful shoes, it’s not living if it’s not with you');
     const [isDialogOpen, setDialogOpen] = useState(false);
 
     const [dialogOffset, setDialogOffset] = useState({
@@ -171,31 +206,76 @@ const InteractiveExample = ({controlState: exampleState}) => {
             </button>
         </div>;
 
-    return (
-        <div style={{width: '100%'}}>
+    const RefTextarea = () => {
+        const textareaRef = React.createRef();
+
+        useEffect(() => {
+            if (!textareaRef.current) return;
+
+            console.log('ref', textareaRef);
+        });
+
+        return (
+            <div>
+                <Textarea ref={textareaRef} id="standard" label="Check console log for the ref" />
+                <div style={{marginTop: '16px'}}>
+                    <Button size="small" appearance="outline" onClick={() => textareaRef.current.focus()}>Focus the textarea</Button>
+                </div>
+            </div>
+        );
+    }
+
+    const textareaState = {
+        autoFocus: exampleState.autoFocus ? true : false,
+        required: exampleState.required,
+        hideLabel: !exampleState.hasLabel,
+        placeholder: exampleState.hasPlaceholder && 'The Button! It’s easy to use',
+        description:
+            exampleState.hasDescription && 'This can give us ideas on how to improve',
+        errorMessage: exampleState.isInvalid && 'Sorry, you need a better description',
+        disabled: exampleState.disabled,
+        isInvalid: exampleState.isInvalid,
+        isCounterVisible: exampleState.isCounterVisible,
+        maxLength: exampleState.isCounterVisible && 500,
+        height: exampleState.height,
+        resize: exampleState.resize,
+    }
+
+    const showTextarea = {
+        'type-default':
             <Textarea
                 onChange={(event) => {
+                    const {currentTarget} = event;
+                    const {value} = currentTarget;
+
                     setTextValue(event.currentTarget.value);
                 }}
                 value={textValue}
                 id="textarea-example"
                 label="Favourite CMDS component and why"
-                {...{
-                    required: exampleState.required,
-                    hideLabel: !exampleState.hasLabel,
-                    placeholder: exampleState.hasPlaceholder && 'The Button! It’s easy to use',
-                    description:
-                        exampleState.hasDescription && 'This can give us ideas on how to improve',
-                    errorMessage: exampleState.isInvalid && 'Sorry, you need a better description',
-                    disabled: exampleState.disabled,
-                    isInvalid: exampleState.isInvalid,
-                    isCounterVisible: exampleState.isCounterVisible,
-                    maxLength: exampleState.isCounterVisible && 500,
-                    height: exampleState.height,
-                    resize: exampleState.resize,
-                }}
                 toolbarSlot={exampleState.hasToolbar && showToolbar}
-            />
+                {...textareaState}
+            />,
+        'type-pre-filled':
+            <Textarea
+                onChange={(event) => {
+                    const {currentTarget} = event;
+                    const {value} = currentTarget;
+
+                    setTextPreFilledValue(event.currentTarget.value);
+                }}
+                value={textPreFilledValue}
+                id="textarea-example"
+                label="Favourite CMDS component and why"
+                toolbarSlot={exampleState.hasToolbar && showToolbar}
+                {...textareaState}
+            />,
+        'type-ref': <RefTextarea />,
+    };
+
+    return (
+        <div style={{width: '100%'}}>
+            {showTextarea[exampleState.type]}
         </div>
     )
 }
@@ -207,8 +287,6 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
-    ...staticExamples,
-
 ];
 
 export {examples};
