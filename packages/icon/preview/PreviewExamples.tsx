@@ -508,7 +508,6 @@ const examples = [
             return showCode[controlState.viewCategory];
         },
     },
-    ...staticExamples,
 ];
 
 export {examples};

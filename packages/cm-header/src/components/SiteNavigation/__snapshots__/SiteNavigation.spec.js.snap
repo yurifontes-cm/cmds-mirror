@@ -4,20 +4,89 @@ exports[`Navigation should render direct correctly 1`] = `
 <div>
   <nav
     aria-label="Main navigation"
+    class="cmds-site-navigation"
   >
+    <div
+      class="cmds-site-navigation__small-screen-wrapper"
+    >
+      <a
+        aria-label="home"
+        class="cmds-header-direct-logo"
+        href="/"
+        rel="home"
+      >
+        <svg
+          class="cmds-header-direct-logo__svg"
+          height="14"
+          viewBox="0 0 22 14"
+          width="22"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g
+            fill="currentColor"
+            fill-rule="evenodd"
+          >
+            <path
+              d="M21.77.344c-.264-.355-.783-.442-1.16-.193L.157 13.64c.15.2.4.334.682.333h20.248c.46 0 .834-.35.834-.785V.782c-.003-.152-.052-.304-.15-.438M1.32.15C.942-.097.423-.01.158.344.058.477.01.63.008.78v12.43L9.745 5.7 1.32.15"
+            />
+          </g>
+        </svg>
+      </a>
+      <div
+        class="cmds-collapsed-menu"
+      >
+        <button
+          class="cmds-collapsed-menu__trigger"
+          id="cmds-collapsed-menu__trigger"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="cmds-icon cmds-icon--size-20 cmds-icon--block"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line
+              x1="3"
+              x2="21"
+              y1="12"
+              y2="12"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="6"
+              y2="6"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="18"
+              y2="18"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
     <ul
-      class="cmds-header__site-navigation"
+      class="cmds-site-navigation__large-screen-wrapper"
       id="main-nav"
     >
       <li>
         <a
           aria-label="home"
-          class="cmds-header__direct-logo"
+          class="cmds-header-direct-logo"
           href="/"
           rel="home"
         >
           <svg
-            class="cmds-header__direct-logo-svg"
+            class="cmds-header-direct-logo__svg"
             height="14"
             viewBox="0 0 22 14"
             width="22"
@@ -36,7 +105,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Overview is-active"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Overview is-active"
           href="/overview/123"
           title="Overview"
         >
@@ -47,7 +116,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Campaigns"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Campaigns"
           href="/campaigns/123"
           title="Campaigns"
         >
@@ -58,7 +127,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Automation"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Automation"
           href="/automation/123"
           title="Automation"
         >
@@ -69,7 +138,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Transactional"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Transactional"
           href="/triggered/campaigns/123"
           title="Transactional"
         >
@@ -80,7 +149,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-lists-and-subscriber"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-lists-and-subscriber"
           href="/audience/123"
           title="Lists & subscribers"
         >
@@ -91,7 +160,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Insights"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Insights"
           href="/insights/123/"
           title="Insights"
         >
@@ -102,7 +171,7 @@ exports[`Navigation should render direct correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Integrations"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Integrations"
           href="/integrations/"
           title="Integrations"
         >
@@ -120,20 +189,89 @@ exports[`Navigation should render permissions correctly 1`] = `
 <div>
   <nav
     aria-label="Main navigation"
+    class="cmds-site-navigation"
   >
+    <div
+      class="cmds-site-navigation__small-screen-wrapper"
+    >
+      <a
+        aria-label="home"
+        class="cmds-header-direct-logo"
+        href="/"
+        rel="home"
+      >
+        <svg
+          class="cmds-header-direct-logo__svg"
+          height="14"
+          viewBox="0 0 22 14"
+          width="22"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g
+            fill="currentColor"
+            fill-rule="evenodd"
+          >
+            <path
+              d="M21.77.344c-.264-.355-.783-.442-1.16-.193L.157 13.64c.15.2.4.334.682.333h20.248c.46 0 .834-.35.834-.785V.782c-.003-.152-.052-.304-.15-.438M1.32.15C.942-.097.423-.01.158.344.058.477.01.63.008.78v12.43L9.745 5.7 1.32.15"
+            />
+          </g>
+        </svg>
+      </a>
+      <div
+        class="cmds-collapsed-menu"
+      >
+        <button
+          class="cmds-collapsed-menu__trigger"
+          id="cmds-collapsed-menu__trigger"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="cmds-icon cmds-icon--size-20 cmds-icon--block"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line
+              x1="3"
+              x2="21"
+              y1="12"
+              y2="12"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="6"
+              y2="6"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="18"
+              y2="18"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
     <ul
-      class="cmds-header__site-navigation"
+      class="cmds-site-navigation__large-screen-wrapper"
       id="main-nav"
     >
       <li>
         <a
           aria-label="home"
-          class="cmds-header__direct-logo"
+          class="cmds-header-direct-logo"
           href="/"
           rel="home"
         >
           <svg
-            class="cmds-header__direct-logo-svg"
+            class="cmds-header-direct-logo__svg"
             height="14"
             viewBox="0 0 22 14"
             width="22"
@@ -152,7 +290,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Campaigns"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Campaigns"
           href="/campaigns/123"
           title="Campaigns"
         >
@@ -163,7 +301,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Automation"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Automation"
           href="/automation/123"
           title="Automation"
         >
@@ -174,7 +312,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-lists-and-subscriber"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-lists-and-subscriber"
           href="/audience/123"
           title="Lists & subscribers"
         >
@@ -185,7 +323,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Insights"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Insights"
           href="/insights/123/"
           title="Insights"
         >
@@ -196,7 +334,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       </li>
       <li>
         <a
-          class="cmds-header__site-navigation-link cmds-header__site-navigation-link--direct qa-nav-main-link-Integrations"
+          class="cmds-site-navigation__link cmds-site-navigation__link--direct qa-nav-main-link-Integrations"
           href="/integrations/"
           title="Integrations"
         >

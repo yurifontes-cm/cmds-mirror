@@ -1,23 +1,42 @@
 @import '../tokens.scss';
+@import '@cmds/css-internal/index.scss';
 
-.cmds-header__direct-logo {
+$cmds-cm-header-direct-logo-max-width: 512;
+$cmds-cm-header-direct-logo-svg-height: 14;
+$cmds-cm-header-direct-logo-svg-width: 22;
+
+.cmds-header-direct-logo {
     align-items: center;
     display: flex;
-    height: 53.008px;
-    margin-left: -16px;
-    max-width: 512px;
+    height: $cm-header-logo-height;
+    margin-left: 0;
+    max-width: rem($cmds-cm-header-direct-logo-max-width);
+    order: 1;
+    outline: 0;
     overflow: hidden;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: rem($cmds-g-space-small);
+    padding-right: rem($cmds-g-space-small);
     text-decoration: none;
+    transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
-.cmds-header__direct-logo-svg {
-    color: #fff;
-    height: 14px;
-    width: 22px;
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-header-direct-logo {
+        order: unset;
+        margin-left: rem(-$cmds-g-space-small);
+    }
 }
 
-.cmds-header--theme-purple .cmds-header__direct-logo-svg {
+.cmds-header-direct-logo__svg {
     color: $cm-brand-purple;
+    height: rem($cmds-cm-header-direct-logo-svg-height);
+    width: rem($cmds-cm-header-direct-logo-svg-width);
+}
+
+.cmds-header-direct-logo:focus {
+    background-color: $cmds-g-color-purple;
+}
+
+.cmds-header-direct-logo:focus .cmds-header-direct-logo__svg {
+    color: $cmds-g-color-white;
 }

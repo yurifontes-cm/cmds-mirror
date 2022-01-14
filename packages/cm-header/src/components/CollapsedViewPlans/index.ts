@@ -1,0 +1,1 @@
+export {CollapsedViewPlans} from './CollapsedViewPlans';

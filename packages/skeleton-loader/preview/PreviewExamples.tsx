@@ -83,7 +83,6 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
-    ...staticExamples,
 ];
 
 export {examples};
