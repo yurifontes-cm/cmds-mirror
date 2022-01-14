@@ -1,3 +1,9 @@
+#### 3.11.1 (14 Jan 2022)
+* Fix: Small screen responsive `ChoiceDialog` footer buffer to handle the scrollable content.
+
+#### 3.11.0 (14 Jan 2022)
+* Add: Small screen responsive optimization to `ChoiceDialog` for sub `550px` sizes, matching the behaviour of `CreateDialog`.
+
 #### 3.10.4 (14 Sep 2021)
 * Fix: Elevation on create dialog to be elevation level 2 in line with the other dialogs.
 
