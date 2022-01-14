@@ -99,6 +99,10 @@ const controls = [
                 id: 'isCounterVisible',
             },
             {
+                name: 'Custom counter',
+                id: 'hasCustomCounter',
+            },
+            {
                 name: 'Toolbar',
                 id: 'hasToolbar',
             },
@@ -145,6 +149,7 @@ const TextareaExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -181,7 +186,7 @@ const TextareaExamples = () => {
     });
 
     const showToolbar =
-        <div className="c-textarea-toolbar">
+        (<div className="c-textarea-toolbar">
             <InlineDialog
                 onClose={() => {
                     setPersonalizationDialogOpen(false);
@@ -241,7 +246,7 @@ const TextareaExamples = () => {
                 offset={dialogOffset}
                 isDialogControlledOpen={isLinkDialogOpen}
             />
-        </div>;
+        </div>);
 
     return (
         <div>
@@ -268,6 +273,8 @@ const TextareaExamples = () => {
                                         disabled: exampleState.disabled,
                                         readOnly: exampleState.readonly,
                                         isInvalid: exampleState.isInvalid,
+                                        counterSlot: exampleState.hasCustomCounter && <React.Fragment>191 characters - 2 SMS
+                                        </React.Fragment>,
                                         isCounterVisible: exampleState.isCounterVisible,
                                         maxLength: exampleState.isCounterVisible && 500,
                                         height: exampleState.height,
@@ -356,6 +363,10 @@ const Example = () => {
                         ? `
             resize="${exampleState.resize}"`
                         : ''
+                } ${
+                    exampleState.hasCustomCounter ? `
+            counterSlot={<React.Fragment>191 characters - 2 SMS
+                        </React.Fragment>}` : ``
                 }
             value={textValue}
             onChange={(event) => {

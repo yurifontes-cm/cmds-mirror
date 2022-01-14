@@ -1,5 +1,4 @@
 import React, {forwardRef, PureComponent} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
 import './Textarea.scss';
@@ -9,6 +8,10 @@ interface Props {
      * Allows the input area to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
     autoFocus?: boolean;
+    /**
+     * Allows for a custom counter in place of the one provided by default.
+     */
+    counterSlot?: React.ReactNode;
     /**
      * Allows you to add descriptive text below the Textarea.
      */
@@ -88,6 +91,7 @@ interface Props {
 }
 
 const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
+            counterSlot,
             description,
             errorMessage,
             height,
@@ -171,10 +175,17 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                                 />
                             )}
                         </div>
-                        {isCounterVisible && (
-                            <div className="cmds-textarea__counter">
-                                {value ? (value as string).length : 0} / {maxLength}
-                            </div>
+                        {(isCounterVisible || counterSlot) && (
+                                <div className="cmds-textarea__counter">
+                                    {counterSlot
+                                        ? <span className="cmds-textarea__counter-custom-value">
+                                            {counterSlot}
+                                        </span>
+                                        : <span className="cmds-textarea__counter-preset-value">
+                                            {value ? (value as string).length : 0} / {maxLength}
+                                        </span>
+                                    }
+                                </div>
                         )}
                     </div>
                 )}

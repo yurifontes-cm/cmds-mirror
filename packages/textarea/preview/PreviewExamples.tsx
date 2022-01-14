@@ -118,6 +118,10 @@ const controls = [
                 id: 'isCounterVisible',
             },
             {
+                name: 'Custom counter',
+                id: 'isCustomCounter',
+            },
+            {
                 name: 'Toolbar',
                 id: 'hasToolbar',
             },
@@ -138,7 +142,7 @@ const controlSetup = {
         hasDescription: true,
         hasToolbar: false,
         resize: 'vertical',
-    }
+    },
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
@@ -153,8 +157,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
         left: 'auto',
     });
 
+    const {isCustomCounter} = exampleState;
+
     const showToolbar =
-        <div>
+        (<div>
             <InlineDialog
                 onClose={() => {
                     setDialogOpen(false);
@@ -203,7 +209,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                 </Icon>
             </button>
-        </div>;
+        </div>);
 
     const RefTextarea = () => {
         const textareaRef = React.createRef();
@@ -250,6 +256,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     setTextValue(event.currentTarget.value);
                 }}
                 value={textValue}
+                counterSlot={exampleState.isCustomCounter && <React.Fragment>191 characters - 2 SMS</React.Fragment>}
                 id="textarea-example"
                 label="Favourite CMDS component and why"
                 toolbarSlot={exampleState.hasToolbar && showToolbar}
@@ -263,6 +270,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
                     setTextPreFilledValue(event.currentTarget.value);
                 }}
+                counterSlot={exampleState.isCustomCounter && <React.Fragment>191 characters - 2 SMS</React.Fragment>}
                 value={textPreFilledValue}
                 id="textarea-example"
                 label="Favourite CMDS component and why"
