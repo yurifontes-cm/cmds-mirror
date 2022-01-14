@@ -1,3 +1,6 @@
+#### 3.11.1 (14 Jan 2021)
+* Fix: Small screen responsive `ChoiceDialog` footer buffer to handle the scrollable content.
+
 #### 3.11.0 (14 Jan 2021)
 * Add: Small screen responsive optimization to `ChoiceDialog` for sub `550px` sizes, matching the behaviour of `CreateDialog`.
 
