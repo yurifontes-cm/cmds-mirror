@@ -2,66 +2,84 @@ import React, {Component} from 'react';
 import {FormHint} from '../src';
 import {Button} from '@cmds/button';
 
+const controls = [
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'With button link',
+                id: 'button-link',
+            },
+            {
+                name: 'With regular link',
+                id: 'regular-link',
+            },
+            {
+                name: 'Error state',
+                id: 'error-state',
+            },
+            {
+                name: 'No block spacing',
+                id: 'no-block-spacing',
+            },
+        ],
+    },
+];
+
+const controlSetup = {
+    controls,
+    defaultState: {
+        type: 'default',
+    }
+}
+
+const InteractiveExample = ({controlState: exampleState}) => {
+    const formHintText = {
+        'default': 'Include all details',
+        'button-link':
+            <React.Fragment>
+                An effective subject line will boost your open rates.{' '}
+                <Button appearance="link-secondary" onClick={() => {console.log('hello')}}>View latest</Button>
+            </React.Fragment>,
+        'regular-link':
+            <React.Fragment>
+                Control the preview text that appears in most inboxes. <a href="#">Learn more</a>
+            </React.Fragment>,
+        'error-state': 'Please type a response',
+        'no-block-spacing': 'Type a response'
+    }
+
+    const isInvalid = exampleState.type === 'error-state';
+    const isBlock = !exampleState.type === 'no-block-spacing';
+
+    return (
+        <div style={{width: '100%'}}>
+            <div style={{padding: '1rem', backgroundColor: '#666'}} />
+                <FormHint
+                    id="preview-form-hint"
+                    description={!isInvalid && formHintText[exampleState.type]}
+                    errorMessage={isInvalid && formHintText[exampleState.type]}
+                    isInvalid={isInvalid && true}
+                    block={!isBlock && false}
+                />
+            <div style={{padding: '1rem', backgroundColor: '#666'}} />
+        </div>
+    )
+}
+
 const examples = [
     {
-        name: 'Default',
-        component: () => (
-            <div>
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-                <FormHint id="wat" description="this would be under an input" />
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-            </div>
-        )
+        name: 'Interactive',
+        component: InteractiveExample,
+        category: 'Interactive',
+        controlSetup,
     },
-    {
-        name: 'Default with button link',
-        component: () => (
-            <div>
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-                <FormHint id="wat" description={
-                    <React.Fragment>
-                        An effective subject line will boost your open rates.{' '}
-                        <Button appearance="link-secondary" onClick={() => {console.log('hello')}}>View latest</Button>
-                    </React.Fragment>
-                } />
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-            </div>
-        )
-    },
-    {
-        name: 'Default with regular link',
-        component: () => (
-            <div>
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-                <FormHint id="wat" description={
-                    <React.Fragment>
-                        Control the preview text that appears in most inboxes. <a href="#">Learn more</a>
-                    </React.Fragment>
-                } />
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-            </div>
-        )
-    },
-    {
-        name: 'Invalid with error',
-        component: () => (
-            <div>
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-                <FormHint id="huh" errorMessage="noooo" isInvalid={true} />
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-            </div>
-        )
-    },
-    {
-        name: 'No block spacing',
-        component: () => (
-            <div>
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-                <FormHint id="block" block={false} errorMessage="noooo" isInvalid={true} />
-                <div style={{padding: '1rem', backgroundColor: '#666'}} />
-            </div>
-        )
-    }
 ];
 
 export {examples};
