@@ -257,6 +257,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     setTextValue(event.currentTarget.value);
                 }}
                 value={textValue}
+                counterSlot={exampleState.isCustomCounter && <React.Fragment>191 characters - 2 SMS</React.Fragment>}
                 id="textarea-example"
                 label="Favourite CMDS component and why"
                 toolbarSlot={exampleState.hasToolbar && showToolbar}
