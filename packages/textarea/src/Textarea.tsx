@@ -175,7 +175,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                                 />
                             )}
                         </div>
-                        {isCounterVisible && (
+                        {(isCounterVisible || counterSlot) && (
                                 <div className="cmds-textarea__counter">
                                     {counterSlot
                                         ? <span className="cmds-textarea__counter-custom-value">
