@@ -7,6 +7,7 @@ $cmds-choice-dialog-medium-screen-breakpoint: 550px;
 $cmds-choice-dialog-large-screen-breakpoint: 1010px;
 
 $cmds-choice-dialog-small-screen-footer-buffer: 64;
+$cmds-choice-dialog-small-screen-footer-buffer-secondary-action: 80;
 
 // 370
 .cmds-choice-dialog .cmds-dialog {
@@ -37,6 +38,10 @@ $cmds-choice-dialog-small-screen-footer-buffer: 64;
 
 .cmds-choice-dialog .cmds-dialog__content {
     padding-bottom: rem($cmds-choice-dialog-small-screen-footer-buffer);
+}
+
+.cmds-choice-dialog.cmds-choice-dialog--has-secondary-action .cmds-dialog__content {
+    padding-bottom: rem($cmds-choice-dialog-small-screen-footer-buffer-secondary-action);
 }
 
 .cmds-choice-dialog .cmds-choice-dialog__actions > * {
@@ -72,13 +77,15 @@ $cmds-choice-dialog-small-screen-footer-buffer: 64;
         position: relative;
     }
 
+    .cmds-choice-dialog.cmds-choice-dialog--has-secondary-action .cmds-dialog__content,
     .cmds-choice-dialog .cmds-dialog__content {
         padding-bottom: initial;
     }
-
+    
     .cmds-choice-dialog .cmds-dialog {
         background: $cmds-dialog-overlay-background-color;
     }
+
     .cmds-choice-dialog .cmds-dialog__position {
         align-items: center;
         overflow: initial;
