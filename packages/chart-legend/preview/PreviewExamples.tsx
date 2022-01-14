@@ -1,6 +1,5 @@
 import React from 'react';
 import {ChartLegend} from '../src';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
     {

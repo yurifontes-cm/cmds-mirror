@@ -1,7 +1,6 @@
 import React, {Component, useState} from 'react';
 import {Button} from '@cmds/button';
 import {Progress} from '../src';
-import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const {hasCustomTheme} = exampleState;

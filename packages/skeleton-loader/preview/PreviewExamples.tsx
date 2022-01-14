@@ -1,8 +1,6 @@
 import React, {Component} from 'react';
 import {SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem} from '../src';
 import './Preview.css';
-import {staticExamples} from './StaticExamples';
-
 
 const controls = [
     {

@@ -4,7 +4,6 @@ import {Button} from '@cmds/button';
 import {Icon} from '@cmds/icon';
 import {Tooltip} from '@cmds/tooltip';
 import {InlineDialog} from '@cmds/inline-dialog';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
     {

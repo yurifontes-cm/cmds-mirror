@@ -5,7 +5,6 @@ import {SearchIcon, CloseIcon} from '@cmds/icon';
 import {Select} from '@cmds/select';
 import {Banner} from '@cmds/banner';
 import {Spacing} from '@cmds/spacing';
-import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const [searchTerm, setSearchTerm] = useState('');

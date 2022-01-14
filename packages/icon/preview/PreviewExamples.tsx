@@ -1,5 +1,4 @@
 import React, {Component} from 'react';
-import {staticExamples} from './StaticExamples';
 import classNames from 'classnames';
 
 import {

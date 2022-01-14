@@ -1,6 +1,5 @@
 import React, {Component, useState} from 'react';
 import {Toggle} from '../src/toggle';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
     {

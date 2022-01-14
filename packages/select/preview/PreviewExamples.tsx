@@ -1,7 +1,6 @@
 import React, {Component, useState} from 'react';
 import {Select} from '../src';
 import {Button} from '@cmds/button';
-import {staticExamples} from './StaticExamples';
 import {ThemeSwitcher} from '@cmds/theme-switcher';
 
 const controls = [
