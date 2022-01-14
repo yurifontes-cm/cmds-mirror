@@ -178,12 +178,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                         {isCounterVisible && (
                                 <div className="cmds-textarea__counter">
                                     {counterSlot
-                                        ? <React.Fragment>
+                                        ? <span className="cmds-textarea__counter-custom-value">
                                             {counterSlot}
-                                        </React.Fragment>
-                                        : <React.Fragment>
+                                        </span>
+                                        : <span className="cmds-textarea__counter-preset-value">
                                             {value ? (value as string).length : 0} / {maxLength}
-                                        </React.Fragment>
+                                        </span>
                                     }
                                 </div>
                         )}
