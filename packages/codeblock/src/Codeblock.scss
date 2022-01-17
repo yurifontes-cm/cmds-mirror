@@ -185,6 +185,8 @@
     .cmds-codeblock-button {
         font-size: rem($cmds-g-font-size--x-small);
         padding: 8px 12px;
+        right: rem($cmds-codeblock-button-compact-spacing);
+        top: rem($cmds-codeblock-button-compact-spacing);
     }
 }
 
@@ -196,6 +198,11 @@
     .cmds-codeblock-button-wrapper {
         right: rem($cmds-codeblock-button-compact-spacing);
         top: rem($cmds-codeblock-button-compact-spacing);
+    }
+
+    .cmds-codeblock-button {
+        right: 0;
+        top: 0;
     }
 }
 
