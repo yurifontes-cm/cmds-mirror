@@ -21,7 +21,6 @@ const variables = [
         'value': '#c1def1',
         category: categories.color,
         displayProperty: 'background',
-
     },
     {
         'id': '$cmds-codeblock-button-padding-ends',
@@ -46,6 +45,12 @@ const variables = [
         'value': '0.1s',
         category: categories.motion,
         displayProperty: 'transition',
+    },
+    {
+        'id': '$cmds-codeblock-button-box-shadow-focus',
+        'value': 'inset 0 1px 0 0 $cmds-g-color-white, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
+        category: categories.shadow,
+        displayProperty: 'box-shadow',
     },
     {
         'id': '$cmds-codeblock-background-color',
@@ -121,13 +126,7 @@ const variables = [
     },
     {
         'id': '$cmds-codeblock-button-hover-background-color',
-        'value': '$cmds-g-color-grey-50',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-codeblock-button-focus-background-color',
-        'value': '$cmds-g-color-grey-200',
+        'value': '$cmds-g-color-grey-100',
         category: categories.color,
         displayProperty: 'background',
     },

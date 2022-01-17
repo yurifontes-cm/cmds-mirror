@@ -86,7 +86,7 @@
     top: rem($cmds-codeblock-button-spacing); // [1]
     // stylelint-disable-next-line max-line-length
     transition: background-color $cmds-codeblock-button-transition $cmds-g-transition-ease-in,
-                box-shadow $cmds-codeblock-button-transition $cmds-g-transition-ease-in,
+                box-shadow $cmds-g-transition-instant $cmds-g-transition-ease,
                 opacity $cmds-codeblock-button-transition;
 
     &:hover {
@@ -94,8 +94,8 @@
     }
 
     &:focus {
-        background-color: $cmds-codeblock-button-focus-background-color;
-        box-shadow: none;
+        background-color: $cmds-codeblock-button-background-color;
+        box-shadow: $cmds-codeblock-button-box-shadow-focus;
         outline: 0;
     }
 

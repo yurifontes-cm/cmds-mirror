@@ -9,6 +9,7 @@
 --cmds-codeblock-button-padding-sides: $cmds-g-spacing-large;
 --cmds-codeblock-button-transform-pressed: translateY(rem(1));
 --cmds-codeblock-button-transition: 0.1s;
+--cmds-codeblock-button-box-shadow-focus: inset 0 1px 0 0 $cmds-g-color-white, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
 --cmds-codeblock-background-color: $cmds-g-color-white;
 --cmds-codeblock-border-color: $cmds-g-color-grey-200;
 --cmds-codeblock-border-radius: $cmds-g-border-radius-small;
@@ -21,8 +22,7 @@
 --cmds-codeblock-css-property-color: $cmds-g-color-tangerine;
 --cmds-codeblock-css-attribute-name-color: $cmds-g-color-grey;
 --cmds-codeblock-button-background-color: $cmds-g-color-white;
---cmds-codeblock-button-hover-background-color: $cmds-g-color-grey-50;
---cmds-codeblock-button-focus-background-color: $cmds-g-color-grey-200;
+--cmds-codeblock-button-hover-background-color: $cmds-g-color-grey-100;
 --cmds-codeblock-button-border-color: $cmds-g-color-grey-300;
 --cmds-codeblock-button-border-radius: $cmds-g-border-radius-small;
 --cmds-codeblock-button-shadow: inset 0 1px 0 0 $cmds-g-color-white;
