@@ -8,15 +8,45 @@ import './Codeblock.scss';
 import 'prismjs/components/prism-jsx';
 
 interface CodeblockProps {
+    /**
+     * Specifies the appearance of the component.
+     */
     appearance?: 'regular' | 'compact';
+    /**
+     * Contents of the Codeblock. Text is preformatted, so does not need any HTML to add line breaks or spacing.
+     */
     children: string;
+    /**
+     * A unique identifier for the component.
+     */
     id?: string;
+    /**
+     * The language in which the code is written.
+     */
     language?: 'html' | 'css' | 'js' | 'none';
+    /**
+     * Suffix text to appear immediately after the text to be copied. Applicable only when `language` is set to `none`.
+     */
     suffixText?: string;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
+    /**
+     * Signals if the component’s “Copy” button is always visible. By default is only visible on hover.
+     */
     isButtonVisible?: boolean;
+    /**
+     * Signals if the Codeblock content should be horizontally scrollable.
+     */
     isScrollable?: boolean;
+    /**
+     * Alters how the code is displayed. `single-line` will scroll horizontally automatically.
+     */
     type?: 'multi-line' | 'single-line';
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
     version?: 'legacy' | 'current' | 'next';
 }
 
