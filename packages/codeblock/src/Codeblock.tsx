@@ -54,34 +54,33 @@ const Codeblock = ({
     appearance,
     children,
     id,
-    language,
+    language = 'js',
     suffixText,
     qaOverride,
     isButtonVisible,
-    isScrollable,
-    type,
+    isScrollable = false,
+    type = 'multi-line',
     version,
 }: CodeblockProps) => {
-    const copyCodeButtonRef = useRef<HTMLButtonElement>(null);
-    const codeSnippetRef = useRef<HTMLElement>(null);
+    const copyCodeButtonRef = useRef<HTMLButtonElement>(null!);
+    const codeSnippetRef = useRef<HTMLElement>(null!);
 
     const [isCodeSelected, setCodeSelected] = useState(false);
 
     const copyCode = (event: any) => {
-        const {codeSnippet} = event;
         const {current} = codeSnippetRef;
-        const rawMarkup = current.textContent;
+        const rawMarkup = current && current.textContent;
 
-        copy(rawMarkup);
+        copy(rawMarkup!);
 
-        copyCodeButtonRef.current.textContent = 'Copied';
+        copyCodeButtonRef!.current.textContent = 'Copied';
         setCodeSelected(true);
     }
 
     useEffect(() => {
         if (isCodeSelected) {
             setTimeout(() => {
-                copyCodeButtonRef.current.textContent = 'Copy';
+                copyCodeButtonRef!.current.textContent = 'Copy';
                 setCodeSelected(false);
             }, 1200);
         }
