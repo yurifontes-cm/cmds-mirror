@@ -8,6 +8,7 @@ import './Codeblock.scss';
 import 'prismjs/components/prism-jsx';
 
 interface CodeblockProps {
+    appearance?: 'regular' | 'compact';
     children: string;
     id?: string;
     language?: 'html' | 'css' | 'js' | 'none';
@@ -28,6 +29,13 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
     copyCodeButton: any;
 
     static propTypes = {
+        /**
+         * Appearance of the Codeblock.
+         */
+        appearance: PropTypes.oneOf([
+            'regular',
+            'compact',
+        ]),
         /**
          * Contents of the Codeblock. Text is preformatted, so does not need any HTML to add line breaks or spacing.
          */
@@ -109,6 +117,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
 
     render() {
         const {
+            appearance = 'regular',
             children,
             id,
             language = 'js',
@@ -132,8 +141,10 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             <div
                 className={classNames({
                     'cmds-codeblock': true,
+                    [`cmds-codeblock--appearance-${appearance}`]: appearance,
                     [`cmds-codeblock--version-${version}`]: true,
                     'cmds-codeblock--is-button-visible': isButtonVisible,
+                    'cmds-codeblock--is-single-line': type === 'single-line',
                     'cmds-codeblock--is-scrollable': isScrollable || type === 'single-line',
                     [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,
                     [`qa-${qaOverride}`]: qaOverride,

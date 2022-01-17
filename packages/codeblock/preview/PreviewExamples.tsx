@@ -26,6 +26,21 @@ const controls = [
         ],
     },
     {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Regular',
+                id: 'regular',
+            },
+            {
+                name: 'Compact',
+                id: 'compact',
+            },
+        ],
+    },
+    {
         name: 'Appended text',
         id: 'appended-text',
         type: 'options',
@@ -152,6 +167,7 @@ Let me know once this record is added so that I can finalise the authentication 
 const controlSetup = {
     controls,
     defaultState: {
+        appearance: 'regular',
         viewCategory: 'js',
         isButtonVisible: false,
         isScrollable: false,
@@ -167,7 +183,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
             type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}
             isButtonVisible={exampleState.isButtonVisible}
             isScrollable={exampleState.isScrollable}
-            language={exampleState.viewCategory}>
+            language={exampleState.viewCategory}
+            appearance={exampleState.appearance}
+        >
             {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.viewCategory]}
         </Codeblock>
     </div>)

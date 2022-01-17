@@ -80,10 +80,10 @@
     outline: 0;
     padding: rem($cmds-codeblock-button-padding-ends) rem($cmds-codeblock-button-padding-sides);
     position: absolute;
-    right: rem($cmds-g-space-base);
+    right: rem($cmds-codeblock-button-spacing);
     text-decoration: none;
     text-shadow: none;
-    top: rem($cmds-codeblock-button-top-spacing); // [1]
+    top: rem($cmds-codeblock-button-spacing); // [1]
     // stylelint-disable-next-line max-line-length
     transition: background-color $cmds-codeblock-button-transition $cmds-g-transition-ease-in,
                 box-shadow $cmds-codeblock-button-transition $cmds-g-transition-ease-in,
@@ -96,6 +96,7 @@
     &:focus {
         background-color: $cmds-codeblock-button-focus-background-color;
         box-shadow: none;
+        outline: 0;
     }
 
     &:active {
@@ -120,8 +121,8 @@
 
     .cmds-codeblock-button-wrapper {
         position: absolute;
-        right: rem($cmds-g-space-small);
-        top: rem($cmds-codeblock-button-top-spacing);
+        right: rem($cmds-codeblock-button-spacing);
+        top: rem($cmds-codeblock-button-spacing);
     }
 
     .cmds-codeblock-button {
@@ -157,11 +158,48 @@
 
     .cmds-codeblock-button {
         position: absolute;
-        right: rem($cmds-g-space-small);
-        top: rem($cmds-codeblock-button-top-spacing);
+        right: rem($cmds-codeblock-button-spacing);
+        top: rem($cmds-codeblock-button-spacing);
     }
 
     .cmds-codeblock__code {
         padding-right: rem($cmds-g-space-base);
     }
+}
+
+/**
+ * Compact appearance.
+ *
+ * 1. Font size of 13px matches the CMDS Button `small` size.
+ */
+
+.cmds-codeblock.cmds-codeblock--appearance-compact {
+    .cmds-codeblock__inner {
+        padding: 12px;
+    }
+
+    .cmds-codeblock__code {
+        font-size: rem(13); // [1]
+    }
+
+    .cmds-codeblock-button {
+        font-size: rem($cmds-g-font-size--x-small);
+        padding: 8px 12px;
+    }
+}
+
+.cmds-codeblock.cmds-codeblock--appearance-compact.cmds-codeblock--is-button-visible {
+    .cmds-codeblock__inner {
+        padding-right: rem(82);
+    }
+
+    .cmds-codeblock-button-wrapper {
+        right: rem($cmds-codeblock-button-compact-spacing);
+        top: rem($cmds-codeblock-button-compact-spacing);
+    }
+}
+
+.cmds-codeblock.cmds-codeblock--appearance-compact.cmds-codeblock--is-single-line .cmds-codeblock-button {
+    right: rem($cmds-codeblock-button-compact-single-line-spacing);
+    top: rem($cmds-codeblock-button-compact-single-line-spacing);
 }
