@@ -1,4 +1,4 @@
-import React, {forwardRef, useState, useEffect} from 'react';
+import React, {useRef, useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import copy from 'clipboard-copy';
@@ -50,10 +50,6 @@ interface CodeblockProps {
     version?: 'legacy' | 'current' | 'next';
 }
 
-interface CodeblockState {
-    isSelected?: boolean;
-}
-
 const Codeblock = ({
     appearance,
     children,
@@ -65,9 +61,9 @@ const Codeblock = ({
     isScrollable,
     type,
     version,
-}: CodeblockProps, CodeblockState) => {
-    const copyCodeButtonRef = React.createRef();
-    const codeSnippetRef = React.createRef();
+}: CodeblockProps) => {
+    const copyCodeButtonRef = useRef<HTMLButtonElement>(null);
+    const codeSnippetRef = useRef<HTMLElement>(null);
 
     const [isCodeSelected, setCodeSelected] = useState(false);
 

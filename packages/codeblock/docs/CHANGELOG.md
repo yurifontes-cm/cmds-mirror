@@ -1,5 +1,5 @@
 #### 2.0.0 (17 Jan 2022)
-* Change: Update component to be class-based.
+* Change: Update component to be function-based.
 * Add: New `appearance` property to provide a compact appearance.
 * Update: Apply hover and focus state of CMDS Button to Codeblock button.
 
