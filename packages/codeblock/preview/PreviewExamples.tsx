@@ -10,14 +10,29 @@ const controls = [
             {
                 name: 'Javascript (default)',
                 id: 'js',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasSuffixText: false,
+                    };
+                },
             },
             {
                 name: 'HTML',
                 id: 'html',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasSuffixText: false,
+                    };
+                },
             },
             {
                 name: 'CSS',
                 id: 'css',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasSuffixText: false,
+                    };
+                },
             },
             {
                 name: 'None',
@@ -49,6 +64,9 @@ const controls = [
             {
                 name: 'Appended text',
                 id: 'hasSuffixText',
+                hideOption: (exampleState: any) => {
+                    return exampleState.isSingleLine === true || exampleState.isScrollable === true;
+                },
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isSingleLine: false,
@@ -70,20 +88,16 @@ const controls = [
             {
                 name: 'Single line',
                 id: 'isSingleLine',
-                enableRule: (event: any, exampleState: any) => {
-                    return {
-                        hasSuffixText: false
-                    };
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasSuffixText === true;
+                }
             },
             {
                 name: 'Horizontal scroll',
                 id: 'isScrollable',
-                enableRule: (event: any, exampleState: any) => {
-                    return {
-                        hasSuffixText: false
-                    };
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasSuffixText === true;
+                }
             },
         ],
     },

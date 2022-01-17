@@ -1,3 +1,7 @@
+#### 2.0.0 (17 Jan 2022)
+* Change: Update component to be class-based.
+* Add: New `appearance` property to provide a compact appearance.
+
 #### 1.3.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 

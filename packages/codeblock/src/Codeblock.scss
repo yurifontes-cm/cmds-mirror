@@ -171,6 +171,8 @@
  * Compact appearance.
  *
  * 1. Font size of 13px matches the CMDS Button `small` size.
+ * 2. Re-declares `.cmds-codeblock.cmds-codeblock--is-button-visible .cmds-codeblock-button` for the compact appearance,
+ *    because of specificity, now that `--appearance-compact` has been chained.
  */
 
 .cmds-codeblock.cmds-codeblock--appearance-compact {
@@ -200,9 +202,16 @@
         top: rem($cmds-codeblock-button-compact-spacing);
     }
 
-    .cmds-codeblock-button {
+    .cmds-codeblock-button { // [2]
         right: 0;
         top: 0;
+    }
+}
+
+.cmds-codeblock.cmds-codeblock--appearance-compact.cmds-codeblock--is-scrollable {
+    .cmds-codeblock-button {
+        right: rem($cmds-codeblock-button-compact-spacing);
+        top: rem($cmds-codeblock-button-compact-spacing);
     }
 }
 
