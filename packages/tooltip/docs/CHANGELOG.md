@@ -1,3 +1,6 @@
+#### 6.4.3 (18 Jan 2022)
+* Add: ReactClickOutside as a dependency to package file.
+
 #### 6.4.0 (11 Nov 2021)
 * Add: `TooltipControlled` component to better suit the use cases where a tooltip is click-based and needs to detect if there's enough room above/below to show it.
 
