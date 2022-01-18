@@ -41,8 +41,8 @@ const controls = [
         ],
     },
     {
-        name: 'Appearance',
-        id: 'appearance',
+        name: 'Density',
+        id: 'density',
         type: 'union',
         values: [
             {
@@ -181,7 +181,7 @@ Let me know once this record is added so that I can finalise the authentication 
 const controlSetup = {
     controls,
     defaultState: {
-        appearance: 'regular',
+        density: 'regular',
         viewCategory: 'js',
         isButtonVisible: false,
         isScrollable: false,
@@ -198,7 +198,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             isButtonVisible={exampleState.isButtonVisible}
             isScrollable={exampleState.isScrollable}
             language={exampleState.viewCategory}
-            appearance={exampleState.appearance}
+            density={exampleState.density}
         >
             {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.viewCategory]}
         </Codeblock>
@@ -217,7 +217,8 @@ const examples = [
     type="${controlState.isSingleLine ? 'single-line' : 'multi-line'}" ${controlState.isButtonVisible ? `
     isButtonVisible={true}` : ''} ${controlState.isScrollable ? `
     isScrollable={true}` : ''}
-    language="${controlState.viewCategory}"
+    language="${controlState.viewCategory}" ${controlState.density === 'compact' ? `
+    density="compact"` : ''}
 >
     ${controlState.hasSuffixText ? `cm._domainkey` : '{`' + codeSample[controlState.viewCategory] + '`}'}
 </Codeblock>

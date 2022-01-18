@@ -45,8 +45,8 @@ const controls = [
         ],
     },
     {
-        name: 'Appearance',
-        id: 'appearance',
+        name: 'Density',
+        id: 'density',
         type: 'union',
         values: [
             {
@@ -193,7 +193,7 @@ Let me know once this record is added so that I can finalise the authentication 
 
 const CodeblockExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'regular',
+        density: 'regular',
         language: 'js',
         isButtonVisible: false,
         isScrollable: false,
@@ -257,7 +257,7 @@ const CodeblockExamples = () => {
                                     isButtonVisible={exampleState.isButtonVisible}
                                     isScrollable={exampleState.isScrollable}
                                     language={exampleState.language}
-                                    appearance={exampleState.appearance}
+                                    density={exampleState.density}
                                 >
                                     {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.language]}
                                 </Codeblock>
@@ -282,7 +282,7 @@ const CodeblockExamples = () => {
                 mappedOptions={mappedOptions}
                 customChildProps={`{Your code here}`}
                 overrideOutput={`
-import React, {useState} from 'react';
+import React from 'react';
 import {Codeblock} from '@cmds/codeblock';
 
 const Example = () => {
@@ -294,9 +294,9 @@ const Example = () => {
             isButtonVisible={true}`
                         : ''
                 } ${
-                    exampleState.appearance === 'compact'
+                    exampleState.density === 'compact'
                         ? `
-            appearance="compact"`
+            density="compact"`
                         : ''
                 } ${
                     exampleState.isScrollable === true

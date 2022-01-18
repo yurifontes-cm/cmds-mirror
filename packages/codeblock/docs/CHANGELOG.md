@@ -1,6 +1,6 @@
 #### 2.0.0 (17 Jan 2022)
 * Change: Update component to be function-based.
-* Add: New `appearance` property to provide a compact appearance.
+* Add: New `density` property to provide compact density.
 * Update: Apply hover and focus state of CMDS Button to Codeblock button.
 
 #### 1.3.0 (20 Apr 2021)
