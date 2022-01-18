@@ -8,8 +8,8 @@ const customProps = [
         description: 'Default divider spacing value for small.'
     },
     {
-        name: '--cmds-interface-divider-spacing-regular',
-        description: 'Default divider spacing value for regular.'
+        name: '--cmds-interface-divider-spacing-base',
+        description: 'Default divider spacing value for base.'
     },
     {
         name: '--cmds-interface-divider-spacing-medium',
