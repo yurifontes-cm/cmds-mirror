@@ -45,19 +45,46 @@ const controls = [
         ],
     },
     {
-        name: 'Attributes',
-        id: 'attributes',
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'Regular',
+                id: 'regular',
+            },
+            {
+                name: 'Compact',
+                id: 'compact',
+            },
+        ],
+    },
+    {
+        name: 'Appended text',
+        id: 'appended-text',
         type: 'options',
+        viewCategories: ['none'],
         values: [
             {
                 name: 'Appended text',
                 id: 'hasSuffixText',
                 hideOption: (exampleState: any) => {
-                    return (exampleState.language !== 'none' ||
-                        exampleState.isSingleLine === true ||
-                        exampleState.isScrollable === true) && true;
-                }
+                    return exampleState.isSingleLine === true || exampleState.isScrollable === true;
+                },
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isSingleLine: false,
+                        isScrollable: false
+                    };
+                },
             },
+        ]
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
             {
                 name: 'Button always visible',
                 id: 'isButtonVisible',
@@ -166,6 +193,7 @@ Let me know once this record is added so that I can finalise the authentication 
 
 const CodeblockExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
+        appearance: 'regular',
         language: 'js',
         isButtonVisible: false,
         isScrollable: false,
@@ -228,7 +256,9 @@ const CodeblockExamples = () => {
                                     type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}
                                     isButtonVisible={exampleState.isButtonVisible}
                                     isScrollable={exampleState.isScrollable}
-                                    language={exampleState.language}>
+                                    language={exampleState.language}
+                                    appearance={exampleState.appearance}
+                                >
                                     {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.language]}
                                 </Codeblock>
                             </div>
@@ -262,6 +292,11 @@ const Example = () => {
                     exampleState.isButtonVisible === true
                         ? `
             isButtonVisible={true}`
+                        : ''
+                } ${
+                    exampleState.appearance === 'compact'
+                        ? `
+            appearance="compact"`
                         : ''
                 } ${
                     exampleState.isScrollable === true
