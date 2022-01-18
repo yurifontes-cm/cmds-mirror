@@ -62,8 +62,8 @@ const Codeblock = ({
     type = 'multi-line',
     version,
 }: CodeblockProps) => {
-    const copyCodeButtonRef = useRef<HTMLButtonElement>(null!);
-    const codeSnippetRef = useRef<HTMLElement>(null!);
+    const copyCodeButtonRef = useRef<HTMLButtonElement>(null);
+    const codeSnippetRef = useRef<HTMLElement>(null);
 
     const [isCodeSelected, setCodeSelected] = useState(false);
 
@@ -73,21 +73,26 @@ const Codeblock = ({
 
         copy(rawMarkup!);
 
-        copyCodeButtonRef!.current.textContent = 'Copied';
+        if (copyCodeButtonRef && copyCodeButtonRef.current) {
+            copyCodeButtonRef.current.textContent = 'Copied';
+        }
+
         setCodeSelected(true);
     }
 
     useEffect(() => {
         if (isCodeSelected) {
             setTimeout(() => {
-                copyCodeButtonRef!.current.textContent = 'Copy';
+                if (copyCodeButtonRef && copyCodeButtonRef.current) {
+                    copyCodeButtonRef.current.textContent = 'Copy';
+                }
                 setCodeSelected(false);
             }, 1200);
         }
     });
 
     const prismHTML = {
-        __html: Prism.highlight(children as string, Prism.languages.jsx, language),
+        __html: Prism.highlight(children, Prism.languages.jsx, language),
     };
 
     const hasLanguageSet = language !== 'none';
