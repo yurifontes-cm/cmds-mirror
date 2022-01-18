@@ -167,6 +167,12 @@ const variables = [
         displayProperty: 'font-size',
     },
     {
+        'id': '$cmds-codeblock-button-compact-font-size',
+        'value': '13',
+        category: categories.type,
+        displayProperty: 'font-size',
+    },
+    {
         'id': '$cmds-codeblock-button-font-weight',
         'value': '$cmds-g-font-weight-bold',
         category: categories.type,
@@ -174,7 +180,19 @@ const variables = [
     },
     {
         'id': '$cmds-codeblock-button-spacing',
-        'value': '13',
+        'value': '14',
+        category: categories.spacing,
+        displayProperty: 'padding',
+    },
+    {
+        'id': '$cmds-codeblock-button-compact-padding-ends',
+        'value': '8',
+        category: categories.spacing,
+        displayProperty: 'padding',
+    },
+    {
+        'id': '$cmds-codeblock-button-compact-padding-sides',
+        'value': '12',
         category: categories.spacing,
         displayProperty: 'padding',
     },

@@ -119,7 +119,7 @@ const Codeblock = ({
                 [`cmds-codeblock--version-${version}`]: true,
                 'cmds-codeblock--is-button-visible': isButtonVisible,
                 'cmds-codeblock--is-single-line': type === 'single-line' || suffixText,
-                'cmds-codeblock--is-scrollable': isScrollable || type === 'single-line',
+                'cmds-codeblock--is-scrollable': type === 'single-line' || isScrollable,
                 [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
                 'cmds-codeblock--no-syntax': !hasLanguageSet,
@@ -132,16 +132,13 @@ const Codeblock = ({
                     [`language-${language}`]: hasLanguageSet,
                 })}
             >
-                {isButtonVisible ? (
-                    <div className="cmds-codeblock-button-wrapper">{copyCodeButton}</div>
-                ) : copyCodeButton}
+                <div className="cmds-codeblock-button-wrapper">{copyCodeButton}</div>
                 {hasLanguageSet ? (
                     <code
                         className={classNames({
                             'cmds-codeblock__code': true,
                             [`language-${language}`]: true,
                             'is-selected': isCodeSelected,
-                            'is-single-line': type === 'single-line',
                         })}
                         dangerouslySetInnerHTML={prismHTML}
                         ref={codeSnippetRef}
@@ -157,7 +154,6 @@ const Codeblock = ({
                         className={classNames({
                             'cmds-codeblock__code': true,
                             'is-selected': isCodeSelected,
-                            'is-single-line': type === 'single-line',
                         })}
                         ref={codeSnippetRef}
                     >
