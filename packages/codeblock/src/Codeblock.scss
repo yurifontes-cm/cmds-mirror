@@ -4,15 +4,18 @@
 /**
  * 1. Allows non-code text to wrap when it is really long (e.g. TXT records).
  * 2. Custom line height to match design. Specific to Codeblock component only.
+ * 3. Display flex allows extra spacing to be removed to allow for consistent line heights.
  */
 
 .cmds-codeblock {
     position: relative;
 
     .cmds-codeblock__inner {
+        align-items: center; // [3]
         background-color: $cmds-codeblock-background-color;
         border: 1px solid $cmds-codeblock-border-color;
         border-radius: rem($cmds-codeblock-border-radius);
+        display: flex; // [3]
         font-family: $cmds-codeblock-font-family;
         margin: 0;
         padding: rem($cmds-g-space-base);
@@ -52,7 +55,7 @@
     color: $cmds-codeblock-suffix-text-color;
 }
 
-.cmds-codeblock-button-wrapper {
+.cmds-codeblock__button-wrapper {
     opacity: 0;
     position: absolute;
     right: rem($cmds-codeblock-button-spacing);
@@ -60,12 +63,12 @@
     transition: opacity $cmds-codeblock-button-transition;
 }
 
-.cmds-codeblock-button-wrapper:focus-within,
-.cmds-codeblock:hover .cmds-codeblock-button-wrapper {
+.cmds-codeblock__button-wrapper:focus-within,
+.cmds-codeblock:hover .cmds-codeblock__button-wrapper {
     opacity: 1;
 }
 
-.cmds-codeblock-button {
+.cmds-codeblock__button {
     background-color: $cmds-codeblock-button-background-color;
     border: 1px solid $cmds-codeblock-button-border-color;
     border-radius: rem($cmds-codeblock-button-border-radius);
@@ -100,9 +103,18 @@
     }
 }
 
+.cmds-codeblock.cmds-codeblock--is-single-line .cmds-codeblock__button-wrapper {
+    transform: translateY(-50%);
+    top: 50%;
+}
+
 .cmds-codeblock.cmds-codeblock--is-single-line .cmds-codeblock__code,
 .cmds-codeblock.cmds-codeblock--is-single-line.cmds-codeblock--is-button-visible .cmds-codeblock__code {
     white-space: nowrap;
+}
+
+.cmds-codeblock.cmds-codeblock--is-button-visible .cmds-codeblock__code {
+    white-space: pre-wrap;
 }
 
 /**
@@ -114,7 +126,7 @@
         padding-right: rem(128);
     }
 
-    .cmds-codeblock-button-wrapper {
+    .cmds-codeblock__button-wrapper {
         opacity: 1;
     }
 }
@@ -154,12 +166,12 @@
         line-height: $cmds-codeblock-line-height;
     }
 
-    .cmds-codeblock-button-wrapper {
+    .cmds-codeblock__button-wrapper {
         right: rem($cmds-codeblock-button-compact-spacing);
         top: rem($cmds-codeblock-button-compact-spacing);
     }
 
-    .cmds-codeblock-button {
+    .cmds-codeblock__button {
         font-size: rem($cmds-g-font-size--x-small);
         padding: rem($cmds-codeblock-button-compact-padding-ends) rem($cmds-codeblock-button-compact-padding-sides);
     }
@@ -172,8 +184,9 @@
 }
 
 .cmds-codeblock.cmds-codeblock--density-compact.cmds-codeblock--is-single-line {
-    .cmds-codeblock-button-wrapper {
+    .cmds-codeblock__button-wrapper {
         right: rem($cmds-codeblock-button-compact-single-line-spacing);
-        top: rem($cmds-codeblock-button-compact-single-line-spacing);
+        transform: translateY(-50%);
+        top: 50%;
     }
 }

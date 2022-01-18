@@ -100,7 +100,7 @@ const Codeblock = ({
     const copyCodeButton = (
         <button
             className={classNames({
-                'cmds-codeblock-button': true,
+                'cmds-codeblock__button': true,
                 [`qa-codeblock-button qa-codeblock-button-${id}`]: id && !qaOverride,
             })}
             type="button"
@@ -132,7 +132,7 @@ const Codeblock = ({
                     [`language-${language}`]: hasLanguageSet,
                 })}
             >
-                <div className="cmds-codeblock-button-wrapper">{copyCodeButton}</div>
+                <div className="cmds-codeblock__button-wrapper">{copyCodeButton}</div>
                 {hasLanguageSet ? (
                     <code
                         className={classNames({

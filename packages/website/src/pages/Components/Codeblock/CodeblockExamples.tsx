@@ -250,7 +250,7 @@ const CodeblockExamples = () => {
                     <ExampleRender
                         isResizable={true}
                         componentSlot={
-                            <div style={{width: '100%'}}>
+                            <div style={{maxWidth: '700px', width: '100%'}}>
                                 <Codeblock
                                     suffixText={exampleState.hasSuffixText ? `.ripcurl.com.au` : undefined}
                                     type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}

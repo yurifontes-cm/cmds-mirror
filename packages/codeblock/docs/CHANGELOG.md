@@ -1,5 +1,6 @@
 #### 2.0.1 (18 Jan 2022)
 * Fix: Update positioning and line height of compact density for single line type.
+* Fix: Various CSS bugs and improvements.
 
 #### 2.0.0 (17 Jan 2022)
 * Change: Update component to be function-based.
