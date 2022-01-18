@@ -45,19 +45,46 @@ const controls = [
         ],
     },
     {
-        name: 'Attributes',
-        id: 'attributes',
+        name: 'Density',
+        id: 'density',
+        type: 'union',
+        values: [
+            {
+                name: 'Regular',
+                id: 'regular',
+            },
+            {
+                name: 'Compact',
+                id: 'compact',
+            },
+        ],
+    },
+    {
+        name: 'Appended text',
+        id: 'appended-text',
         type: 'options',
+        viewCategories: ['none'],
         values: [
             {
                 name: 'Appended text',
                 id: 'hasSuffixText',
                 hideOption: (exampleState: any) => {
-                    return (exampleState.language !== 'none' ||
-                        exampleState.isSingleLine === true ||
-                        exampleState.isScrollable === true) && true;
-                }
+                    return exampleState.isSingleLine === true || exampleState.isScrollable === true;
+                },
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isSingleLine: false,
+                        isScrollable: false
+                    };
+                },
             },
+        ]
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
             {
                 name: 'Button always visible',
                 id: 'isButtonVisible',
@@ -166,6 +193,7 @@ Let me know once this record is added so that I can finalise the authentication 
 
 const CodeblockExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
+        density: 'regular',
         language: 'js',
         isButtonVisible: false,
         isScrollable: false,
@@ -222,13 +250,15 @@ const CodeblockExamples = () => {
                     <ExampleRender
                         isResizable={true}
                         componentSlot={
-                            <div style={{maxWidth: '700px', width: '100%'}}>
+                            <div style={{width: '100%'}}>
                                 <Codeblock
                                     suffixText={exampleState.hasSuffixText ? `.ripcurl.com.au` : undefined}
                                     type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}
                                     isButtonVisible={exampleState.isButtonVisible}
                                     isScrollable={exampleState.isScrollable}
-                                    language={exampleState.language}>
+                                    language={exampleState.language}
+                                    density={exampleState.density}
+                                >
                                     {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.language]}
                                 </Codeblock>
                             </div>
@@ -252,7 +282,7 @@ const CodeblockExamples = () => {
                 mappedOptions={mappedOptions}
                 customChildProps={`{Your code here}`}
                 overrideOutput={`
-import React, {useState} from 'react';
+import React from 'react';
 import {Codeblock} from '@cmds/codeblock';
 
 const Example = () => {
@@ -262,6 +292,11 @@ const Example = () => {
                     exampleState.isButtonVisible === true
                         ? `
             isButtonVisible={true}`
+                        : ''
+                } ${
+                    exampleState.density === 'compact'
+                        ? `
+            density="compact"`
                         : ''
                 } ${
                     exampleState.isScrollable === true

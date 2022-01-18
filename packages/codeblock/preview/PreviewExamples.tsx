@@ -10,18 +10,48 @@ const controls = [
             {
                 name: 'Javascript (default)',
                 id: 'js',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasSuffixText: false,
+                    };
+                },
             },
             {
                 name: 'HTML',
                 id: 'html',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasSuffixText: false,
+                    };
+                },
             },
             {
                 name: 'CSS',
                 id: 'css',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasSuffixText: false,
+                    };
+                },
             },
             {
                 name: 'None',
                 id: 'none',
+            },
+        ],
+    },
+    {
+        name: 'Density',
+        id: 'density',
+        type: 'union',
+        values: [
+            {
+                name: 'Regular',
+                id: 'regular',
+            },
+            {
+                name: 'Compact',
+                id: 'compact',
             },
         ],
     },
@@ -34,6 +64,9 @@ const controls = [
             {
                 name: 'Appended text',
                 id: 'hasSuffixText',
+                hideOption: (exampleState: any) => {
+                    return exampleState.isSingleLine === true || exampleState.isScrollable === true;
+                },
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isSingleLine: false,
@@ -55,20 +88,16 @@ const controls = [
             {
                 name: 'Single line',
                 id: 'isSingleLine',
-                enableRule: (event: any, exampleState: any) => {
-                    return {
-                        hasSuffixText: false
-                    };
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasSuffixText === true;
+                }
             },
             {
                 name: 'Horizontal scroll',
                 id: 'isScrollable',
-                enableRule: (event: any, exampleState: any) => {
-                    return {
-                        hasSuffixText: false
-                    };
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasSuffixText === true;
+                }
             },
         ],
     },
@@ -152,6 +181,7 @@ Let me know once this record is added so that I can finalise the authentication 
 const controlSetup = {
     controls,
     defaultState: {
+        density: 'regular',
         viewCategory: 'js',
         isButtonVisible: false,
         isScrollable: false,
@@ -161,13 +191,15 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    return (<div style={{maxWidth: '700px', width: '100%'}}>
+    return (<div style={{width: '100%'}}>
         <Codeblock
             suffixText={exampleState.hasSuffixText ? `.ripcurl.com.au` : undefined}
             type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}
             isButtonVisible={exampleState.isButtonVisible}
             isScrollable={exampleState.isScrollable}
-            language={exampleState.viewCategory}>
+            language={exampleState.viewCategory}
+            density={exampleState.density}
+        >
             {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.viewCategory]}
         </Codeblock>
     </div>)
@@ -185,7 +217,8 @@ const examples = [
     type="${controlState.isSingleLine ? 'single-line' : 'multi-line'}" ${controlState.isButtonVisible ? `
     isButtonVisible={true}` : ''} ${controlState.isScrollable ? `
     isScrollable={true}` : ''}
-    language="${controlState.viewCategory}"
+    language="${controlState.viewCategory}" ${controlState.density === 'compact' ? `
+    density="compact"` : ''}
 >
     ${controlState.hasSuffixText ? `cm._domainkey` : '{`' + codeSample[controlState.viewCategory] + '`}'}
 </Codeblock>
