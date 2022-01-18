@@ -1,3 +1,6 @@
+#### 1.1.4 (19 Jan 2022)
+* Fix: `package.json` inconsistencies.
+
 #### 1.1.1 (20 Jul 2021)
 * Fix: Remove `min-width` CSS when `width` property is specified.
 
