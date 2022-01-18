@@ -173,6 +173,7 @@
  * 1. Font size of 13px matches the CMDS Button `small` size.
  * 2. Re-declares `.cmds-codeblock.cmds-codeblock--is-button-visible .cmds-codeblock-button` for the compact density,
  *    because of specificity, now that `--density-compact` has been chained.
+ * 3. Temporary offset of 1px because button is positioned against a different element in `--is-button-visible`.
  */
 
 .cmds-codeblock.cmds-codeblock--density-compact {
@@ -182,6 +183,11 @@
 
     .cmds-codeblock__code {
         font-size: rem(13); // [1]
+    }
+
+    .cmds-codeblock__suffix-text {
+        font-size: rem(13);
+        line-height: $cmds-codeblock-line-height;
     }
 
     .cmds-codeblock-button {
@@ -218,4 +224,16 @@
 .cmds-codeblock.cmds-codeblock--density-compact.cmds-codeblock--is-single-line .cmds-codeblock-button {
     right: rem($cmds-codeblock-button-compact-single-line-spacing);
     top: rem($cmds-codeblock-button-compact-single-line-spacing);
+}
+
+.cmds-codeblock.cmds-codeblock--density-compact.cmds-codeblock--is-button-visible.cmds-codeblock--is-single-line {
+    .cmds-codeblock-button-wrapper {
+        right: rem(4); // [3]
+        top: rem(4); // [3];
+    }
+
+    .cmds-codeblock-button {
+        right: 0;
+        top: 0;
+    }
 }

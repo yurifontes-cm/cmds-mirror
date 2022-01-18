@@ -118,7 +118,7 @@ const Codeblock = ({
                 [`cmds-codeblock--density-${density}`]: density,
                 [`cmds-codeblock--version-${version}`]: true,
                 'cmds-codeblock--is-button-visible': isButtonVisible,
-                'cmds-codeblock--is-single-line': type === 'single-line',
+                'cmds-codeblock--is-single-line': type === 'single-line' || suffixText,
                 'cmds-codeblock--is-scrollable': isScrollable || type === 'single-line',
                 [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,

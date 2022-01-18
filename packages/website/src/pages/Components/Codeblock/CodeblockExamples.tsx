@@ -14,7 +14,7 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 const controls = [
     {
         name: 'Language',
-        id: 'language',
+        id: 'viewCategory',
         type: 'union',
         values: [
             {
@@ -194,7 +194,7 @@ Let me know once this record is added so that I can finalise the authentication 
 const CodeblockExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         density: 'regular',
-        language: 'js',
+        viewCategory: 'js',
         isButtonVisible: false,
         isScrollable: false,
         isSingleLine: false,
@@ -256,10 +256,10 @@ const CodeblockExamples = () => {
                                     type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}
                                     isButtonVisible={exampleState.isButtonVisible}
                                     isScrollable={exampleState.isScrollable}
-                                    language={exampleState.language}
+                                    language={exampleState.viewCategory}
                                     density={exampleState.density}
                                 >
-                                    {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.language]}
+                                    {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.viewCategory]}
                                 </Codeblock>
                             </div>
                         }
@@ -288,7 +288,7 @@ import {Codeblock} from '@cmds/codeblock';
 const Example = () => {
     return (
         <Codeblock
-            language="${exampleState.language}" ${
+            language="${exampleState.viewCategory}" ${
                     exampleState.isButtonVisible === true
                         ? `
             isButtonVisible={true}`
@@ -315,7 +315,7 @@ const Example = () => {
                         : ''
                 }
         >
-            {\`${codeSample[exampleState.language]}\`}
+            {\`${codeSample[exampleState.viewCategory]}\`}
         </Codeblock>
     );
 }

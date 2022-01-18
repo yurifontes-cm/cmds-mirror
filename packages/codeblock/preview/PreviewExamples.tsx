@@ -191,7 +191,7 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    return (<div style={{width: '100%'}}>
+    return (<div style={{maxWidth: '700px', width: '100%'}}>
         <Codeblock
             suffixText={exampleState.hasSuffixText ? `.ripcurl.com.au` : undefined}
             type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}
