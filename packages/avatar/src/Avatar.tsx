@@ -51,7 +51,7 @@ const Avatar = ({
     useEffect(() => {
         fetch(avatarUrl)
             .then((res) => setIsUsingGravatar(res.status < 400));
-    }, []);
+    }, [avatarUrl]);
 
     return (
         <div
@@ -59,14 +59,14 @@ const Avatar = ({
                 'cmds-avatar': true,
                 [`cmds-avatar--status-${status}`]: status,
                 [`cmds-avatar--size-${size}`]: size,
-                'cmds-avatar--is-gravatar-active': isUsingGravatar,
+                'cmds-avatar--is-gravatar-active': avatarUrl && isUsingGravatar,
             })}
         >
-            {isUsingGravatar ? (
-                <img className="cmds-avatar__gravatar" src={avatarUrl} alt={`Avatar for ${name}`} />
+            {avatarUrl && isUsingGravatar ? (
+                <img className="cmds-avatar__gravatar" src={avatarUrl} alt={`${name ? `Avatar for ${name}` : 'User avatar'}`} />
             ) : (
                 <React.Fragment>
-                    {initials ? <div className="cmds-avatar__initials">{getNameInitials(name)}</div> : <UserIcon />}
+                    {initials ? <div className="cmds-avatar__initials">{getNameInitials(name)}</div> : <UserIcon size="base" />}
                 </React.Fragment>
             )}
             {children}
