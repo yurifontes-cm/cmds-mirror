@@ -4,15 +4,18 @@
 /**
  * 1. Allows non-code text to wrap when it is really long (e.g. TXT records).
  * 2. Custom line height to match design. Specific to Codeblock component only.
+ * 3. Display flex allows extra spacing to be removed to allow for consistent line heights.
  */
 
 .cmds-codeblock {
     position: relative;
 
     .cmds-codeblock__inner {
+        align-items: center; // [3]
         background-color: $cmds-codeblock-background-color;
         border: 1px solid $cmds-codeblock-border-color;
         border-radius: rem($cmds-codeblock-border-radius);
+        display: flex; // [3]
         font-family: $cmds-codeblock-font-family;
         margin: 0;
         padding: rem($cmds-g-space-base);
@@ -24,10 +27,6 @@
         font-size: rem($cmds-g-font-size);
         line-height: $cmds-codeblock-line-height; // [2]
         transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
-    }
-
-    .cmds-codeblock__code.is-single-line {
-        white-space: nowrap;
     }
 
     code[class*="language-css"],
@@ -44,11 +43,6 @@
     }
 }
 
-.cmds-codeblock-button:focus,
-.cmds-codeblock:hover .cmds-codeblock-button {
-    opacity: 1;
-}
-
 .cmds-codeblock.cmds-codeblock--no-syntax .cmds-codeblock__inner {
     color: $cmds-codeblock-no-syntax-color;
 }
@@ -61,11 +55,20 @@
     color: $cmds-codeblock-suffix-text-color;
 }
 
-/**
- * 1. Custom non-variable spacing for positioning, particularly to be visually aligned in the case of a single line Codeblock.
- */
+.cmds-codeblock__button-wrapper {
+    opacity: 0;
+    position: absolute;
+    right: rem($cmds-codeblock-button-spacing);
+    top: rem($cmds-codeblock-button-spacing);
+    transition: opacity $cmds-codeblock-button-transition;
+}
 
-.cmds-codeblock-button {
+.cmds-codeblock__button-wrapper:focus-within,
+.cmds-codeblock:hover .cmds-codeblock__button-wrapper {
+    opacity: 1;
+}
+
+.cmds-codeblock__button {
     background-color: $cmds-codeblock-button-background-color;
     border: 1px solid $cmds-codeblock-button-border-color;
     border-radius: rem($cmds-codeblock-button-border-radius);
@@ -76,18 +79,13 @@
     font-size: rem($cmds-codeblock-button-font-size);
     font-weight: $cmds-codeblock-button-font-weight;
     line-height: 1;
-    opacity: 0;
     outline: 0;
     padding: rem($cmds-codeblock-button-padding-ends) rem($cmds-codeblock-button-padding-sides);
-    position: absolute;
-    right: rem($cmds-codeblock-button-spacing);
     text-decoration: none;
     text-shadow: none;
-    top: rem($cmds-codeblock-button-spacing); // [1]
     // stylelint-disable-next-line max-line-length
     transition: background-color $cmds-codeblock-button-transition $cmds-g-transition-ease-in,
-                box-shadow $cmds-g-transition-instant $cmds-g-transition-ease,
-                opacity $cmds-codeblock-button-transition;
+                box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 
     &:hover {
         background-color: $cmds-codeblock-button-hover-background-color;
@@ -105,39 +103,31 @@
     }
 }
 
+.cmds-codeblock.cmds-codeblock--is-single-line .cmds-codeblock__button-wrapper {
+    transform: translateY(-50%);
+    top: 50%;
+}
+
+.cmds-codeblock.cmds-codeblock--is-single-line .cmds-codeblock__code,
+.cmds-codeblock.cmds-codeblock--is-single-line.cmds-codeblock--is-button-visible .cmds-codeblock__code {
+    white-space: nowrap;
+}
+
+.cmds-codeblock.cmds-codeblock--is-button-visible .cmds-codeblock__code {
+    white-space: pre-wrap;
+}
+
 /**
  * Modifier for when button is always visible.
- *
- * 1. Always wrap the code if isButtonVisible={true}, so the contents of the component don’t scroll but leave the button static.
  */
 
 .cmds-codeblock.cmds-codeblock--is-button-visible {
     .cmds-codeblock__inner {
-        align-items: center;
-        display: flex;
         padding-right: rem(128);
-        position: relative;
     }
 
-    .cmds-codeblock-button-wrapper {
-        position: absolute;
-        right: rem($cmds-codeblock-button-spacing);
-        top: rem($cmds-codeblock-button-spacing);
-    }
-
-    .cmds-codeblock-button {
+    .cmds-codeblock__button-wrapper {
         opacity: 1;
-        position: relative;
-        right: 0;
-        top: 0;
-    }
-
-    .cmds-codeblock__code {
-        white-space: pre-wrap; // [1]
-    }
-
-    .cmds-codeblock__code.is-single-line {
-        white-space: nowrap;
     }
 }
 
@@ -149,17 +139,6 @@
     .cmds-codeblock__inner {
         overflow-y: scroll;
         padding-right: rem($cmds-g-space-base);
-        position: initial;
-    }
-
-    .cmds-codeblock-button-wrapper {
-        position: static;
-    }
-
-    .cmds-codeblock-button {
-        position: absolute;
-        right: rem($cmds-codeblock-button-spacing);
-        top: rem($cmds-codeblock-button-spacing);
     }
 
     .cmds-codeblock__code {
@@ -171,30 +150,32 @@
  * Compact density.
  *
  * 1. Font size of 13px matches the CMDS Button `small` size.
- * 2. Re-declares `.cmds-codeblock.cmds-codeblock--is-button-visible .cmds-codeblock-button` for the compact density,
- *    because of specificity, now that `--density-compact` has been chained.
- * 3. Temporary offset of 1px because button is positioned against a different element in `--is-button-visible`.
+ * 2. Needs to be explicitly set again, since chained mods `.cmds-codeblock.cmds-codeblock--density-compact` and
+ *    `.cmds-codeblock.cmds-codeblock--is-single-line` earlier in the CSS will take effect.
  */
 
 .cmds-codeblock.cmds-codeblock--density-compact {
     .cmds-codeblock__inner {
-        padding: 12px;
+        padding: rem(12);
     }
 
     .cmds-codeblock__code {
-        font-size: rem(13); // [1]
+        font-size: rem($cmds-codeblock-button-compact-font-size); // [1]
     }
 
     .cmds-codeblock__suffix-text {
-        font-size: rem(13);
+        font-size: rem($cmds-codeblock-button-compact-font-size);
         line-height: $cmds-codeblock-line-height;
     }
 
-    .cmds-codeblock-button {
-        font-size: rem($cmds-g-font-size--x-small);
-        padding: 8px 12px;
+    .cmds-codeblock__button-wrapper {
         right: rem($cmds-codeblock-button-compact-spacing);
         top: rem($cmds-codeblock-button-compact-spacing);
+    }
+
+    .cmds-codeblock__button {
+        font-size: rem($cmds-g-font-size--x-small);
+        padding: rem($cmds-codeblock-button-compact-padding-ends) rem($cmds-codeblock-button-compact-padding-sides);
     }
 }
 
@@ -202,38 +183,12 @@
     .cmds-codeblock__inner {
         padding-right: rem(82);
     }
-
-    .cmds-codeblock-button-wrapper {
-        right: rem($cmds-codeblock-button-compact-spacing);
-        top: rem($cmds-codeblock-button-compact-spacing);
-    }
-
-    .cmds-codeblock-button { // [2]
-        right: 0;
-        top: 0;
-    }
 }
 
-.cmds-codeblock.cmds-codeblock--density-compact.cmds-codeblock--is-scrollable {
-    .cmds-codeblock-button {
-        right: rem($cmds-codeblock-button-compact-spacing);
-        top: rem($cmds-codeblock-button-compact-spacing);
-    }
-}
-
-.cmds-codeblock.cmds-codeblock--density-compact.cmds-codeblock--is-single-line .cmds-codeblock-button {
-    right: rem($cmds-codeblock-button-compact-single-line-spacing);
-    top: rem($cmds-codeblock-button-compact-single-line-spacing);
-}
-
-.cmds-codeblock.cmds-codeblock--density-compact.cmds-codeblock--is-button-visible.cmds-codeblock--is-single-line {
-    .cmds-codeblock-button-wrapper {
-        right: rem(4); // [3]
-        top: rem(4); // [3];
-    }
-
-    .cmds-codeblock-button {
-        right: 0;
-        top: 0;
+.cmds-codeblock.cmds-codeblock--density-compact.cmds-codeblock--is-single-line {
+    .cmds-codeblock__button-wrapper {
+        right: rem($cmds-codeblock-button-compact-single-line-spacing);
+        transform: translateY(-50%); // [2]
+        top: 50%; // [2]
     }
 }
