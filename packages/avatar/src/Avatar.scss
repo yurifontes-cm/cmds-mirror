@@ -1,0 +1,38 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ *  Avatar
+ */
+
+
+.cmds-avatar {
+    background-color: $cmds-g-color-text-secondary-dark;
+    border-radius: 50%;
+    color: $cmds-g-color-white;
+    height: rem(48); // size should be changed later
+    width: rem(48);
+}
+
+.cmds-avatar.cmds-avatar--is-gravatar-active {
+    background: none;
+    padding: 0;
+}
+
+.cmds-avatar__gravatar {
+    border-radius: 50%;
+    height: rem(48);
+    min-width: rem(48);
+    width: rem(48);
+}
+
+.cmds-avatar__initials {
+    align-items: center;
+    display: flex;
+    font-family: $cmds-g-font-family-graphik;
+    font-size: rem($cmds-g-font-size--base);
+    font-weight: $cmds-g-font-weight--medium;
+    height: rem(48);
+    justify-content: center;
+    text-align: center;
+    width: rem(48);
+}
