@@ -4,7 +4,6 @@
  *  Avatar
  */
 
-
 .cmds-avatar {
     align-items: center;
     background-color: $cmds-g-color-text-secondary-dark;
@@ -21,7 +20,6 @@
 
 .cmds-avatar__gravatar {
     border-radius: 50%;
-    min-width: rem(48);
 }
 
 .cmds-avatar__initials {
@@ -59,4 +57,8 @@
 
 .cmds-avatar.cmds-avatar--size-large .cmds-avatar__gravatar {
     min-width: rem(60);
+}
+
+.cmds-avatar.cmds-avatar--size-small .cmds-avatar__initials {
+    font-size: rem($cmds-g-font-size--x-small);
 }
