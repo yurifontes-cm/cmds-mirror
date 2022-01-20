@@ -10,29 +10,19 @@ const getNameInitials = (name: string) => {
         return '';
     }
 
-    // if the name is a [] and is greater than length 1
-    // need to treat the strings separately like first name and last name
-
     if (Array.isArray(name)) {
         const firstInitial = name[0].substr(0, 1);
-        const lastName = name[name.length - 1].trim().split(' ');
-
-        // if the lastName has a lowercase to start with, e.g.:
-        // d’Orsay, de’Ath, da Silva, van Leeuwen, van Laar Veth
-        // take the first letter and print it, ignore the rest of the name regardless of length
-        // and regardless of spaces
+        const lastName = name[name.length - 1].trim().split(/[' '-]/);
 
         const getLastInitial = name[name.length - 1].substr(0, 1);
         const isLastInitialLowercase = getLastInitial === getLastInitial.toLowerCase();
 
-        // otherwise grab all the first letters of the lastName
-        // probably to a certain limit, maybe 2 or 3
-
-        // if the last name has hyphens then take the first letter and then first letters after a hyphen
         // what to do if the name is:
         // `Priya Shankar-McDonald-Brown`
-        // `Jessica de’Anth-Hansel`
-        // or even `Jessica Hansel-de’Anth`
+        // `Lysette Leighton-Amaro Quartz`
+        // we should consider truncating this to just one letter, for triple-barrelled
+        // names or for last names that end up having three letters
+        // pick the first letter only.
 
         const lastInitials = lastName.map(name => name[0]).join('');
 
@@ -40,9 +30,21 @@ const getNameInitials = (name: string) => {
             return '';
         }
 
-        // also need to check if the last initial is alphabetical and not numeric
+        const getInitials = () => {
+            if (!isAlpha(getLastInitial)) {
+                return firstInitial.toUpperCase();
+            }
 
-        return isLastInitialLowercase ? `${firstInitial}${getLastInitial}` : `${firstInitial}${lastInitials}`.toUpperCase();
+            if (isLastInitialLowercase) {
+                return `${firstInitial}${getLastInitial}`;
+            }
+
+            else {
+                return `${firstInitial}${lastInitials}`.toUpperCase();
+            }
+        }
+
+        return getInitials();
     } else {
         const names = name.trim().split(' ');
         const firstInitial = names[0].substr(0, 1);

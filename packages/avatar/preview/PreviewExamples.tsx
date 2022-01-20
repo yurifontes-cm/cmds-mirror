@@ -71,6 +71,22 @@ const controls = [
                 id: 'adele',
             },
             {
+                name: 'Priya Shankar-McDonald-Brown',
+                id: 'priya',
+            },
+            {
+                name: 'Jessica de’Anth-Hansel',
+                id: 'jessica',
+            },
+            {
+                name: 'Antonio Clark-d’Jonge',
+                id: 'antonio',
+            },
+            {
+                name: 'Lysette Leighton-Amaro Quartz',
+                id: 'lysette',
+            },
+            {
                 name: 'Jerry van Leeuwen',
                 id: 'jerry',
             },
@@ -128,11 +144,14 @@ const InteractiveExample = ({controlState}) => {
         'jenny': ['Jenny', 'd’Orsay'],
         'aimy': ['Ai-my', 'Watts Chang'],
         'adele': 'Adele',
+        'priya': ['Priya', 'Shankar-McDonald-Brown'],
+        'jessica': ['Jessica', 'de’Anth-Hansel'],
+        'antonio': ['Antonio', 'Clark-d’Jonge'],
+        'lysette': ['Lysette', 'Leighton-Amaro Quartz'],
         'jerry': ['Jerry', 'van Leeuwen'],
         'david': ['David', 'van Laar Veth'],
         'random': 'Random Company SYD Corp',
-        // 'magic': 'Magic Ball 8',
-        'magic': ['Magic Ball', '8'],
+        'magic': 'Magic Ball 8',
     }
 
     return (
