@@ -10,25 +10,60 @@ const getNameInitials = (name: string) => {
         return '';
     }
 
-    const names = name.trim().split(' ');
-    const firstInitial = names[0].substr(0, 1);
+    // if the name is a [] and is greater than length 1
+    // need to treat the strings separately like first name and last name
 
-    if (!isAlpha(firstInitial)) {
-        return '';
+    if (Array.isArray(name)) {
+        const firstInitial = name[0].substr(0, 1);
+        const lastName = name[name.length - 1].trim().split(' ');
+
+        // if the lastName has a lowercase to start with, e.g.:
+        // d’Orsay, de’Ath, da Silva, van Leeuwen, van Laar Veth
+        // take the first letter and print it, ignore the rest of the name regardless of length
+        // and regardless of spaces
+
+        const getLastInitial = name[name.length - 1].substr(0, 1);
+        const isLastInitialLowercase = getLastInitial === getLastInitial.toLowerCase();
+
+        // otherwise grab all the first letters of the lastName
+        // probably to a certain limit, maybe 2 or 3
+
+        // if the last name has hyphens then take the first letter and then first letters after a hyphen
+        // what to do if the name is:
+        // `Priya Shankar-McDonald-Brown`
+        // `Jessica de’Anth-Hansel`
+        // or even `Jessica Hansel-de’Anth`
+
+        const lastInitials = lastName.map(name => name[0]).join('');
+
+        if (!isAlpha(firstInitial)) {
+            return '';
+        }
+
+        // also need to check if the last initial is alphabetical and not numeric
+
+        return isLastInitialLowercase ? `${firstInitial}${getLastInitial}` : `${firstInitial}${lastInitials}`.toUpperCase();
+    } else {
+        const names = name.trim().split(' ');
+        const firstInitial = names[0].substr(0, 1);
+
+        if (!isAlpha(firstInitial)) {
+            return '';
+        }
+
+        if (names.length > 1) {
+            const lastInitial = names[names.length - 1].substr(0, 1);
+
+            return isAlpha(lastInitial) ? `${firstInitial}${lastInitial}`.toUpperCase() : '';
+        }
+
+        return firstInitial.toUpperCase();
     }
-
-    if (names.length > 1) {
-        const lastInitial = names[names.length - 1].substr(0, 1);
-
-        return isAlpha(lastInitial) ? `${firstInitial}${lastInitial}`.toUpperCase() : '';
-    }
-
-    return firstInitial.toUpperCase();
 };
 
 interface AvatarProps {
     avatarUrl: string;
-    name: string;
+    name: React.ReactNode[];
     size?: 'small' | 'base' | 'large';
     status: 'active' | 'inactive';
 }

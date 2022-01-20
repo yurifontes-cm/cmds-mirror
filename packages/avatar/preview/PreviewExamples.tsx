@@ -22,25 +22,80 @@ const controls = [
         ],
     },
     {
-        name: 'Configuration',
-        id: 'config',
+        name: 'Name',
+        id: 'name',
         type: 'union',
         values: [
             {
-                name: 'Gravatar and name',
-                id: 'gravatar-and-name',
+                name: 'None/empty',
+                id: 'none',
             },
             {
-                name: 'Gravatar',
-                id: 'gravatar',
+                name: 'Georgie Cooke',
+                id: 'georgie',
             },
             {
-                name: 'Name only',
-                id: 'name',
+                name: 'Richard da Silva',
+                id: 'richard',
             },
             {
-                name: 'No Gravatar or name',
-                id: 'no-gravatar-or-name',
+                name: 'Krystalyn De Mesa',
+                id: 'krys',
+            },
+            {
+                name: 'Bruno Berner-Wright',
+                id: 'bruno',
+            },
+            {
+                name: 'Alexandria Ocasio-Cortez',
+                id: 'alexandria',
+            },
+            {
+                name: 'Brandon Alistair Luhur',
+                id: 'brandon',
+            },
+            {
+                name: 'Mary Jane Ng',
+                id: 'mj',
+            },
+            {
+                name: 'Jenny d’Orsay',
+                id: 'jenny',
+            },
+            {
+                name: 'Ai-my Watts Chang',
+                id: 'aimy',
+            },
+            {
+                name: 'Adele',
+                id: 'adele',
+            },
+            {
+                name: 'Jerry van Leeuwen',
+                id: 'jerry',
+            },
+            {
+                name: 'David van Laar Veth',
+                id: 'david',
+            },
+            {
+                name: 'Random Company SYD Corp',
+                id: 'random',
+            },
+            {
+                name: 'Magic Ball 8',
+                id: 'magic',
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Has Gravatar',
+                id: 'hasGravatar',
             },
         ],
     },
@@ -50,21 +105,41 @@ const controlSetup = {
     controls,
     defaultState: {
         size: 'base',
-        config: 'gravatar',
+        name: 'none',
+        hasGravatar: true,
     },
 }
 
 const InteractiveExample = ({controlState}) => {
     const gravatarUrl = `https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70`;
 
-    const shouldShowName = controlState.config === 'name' || controlState.config === 'gravatar-and-name';
-    const shouldShowGravatar = controlState.config === 'gravatar' || controlState.config === 'gravatar-and-name';
+    const shouldShowName = controlState.name !== 'none' || controlState.hasGravatar === false;
+    const shouldShowGravatar = controlState.name !== 'none' && controlState.hasGravatar === true;
+
+    const getExampleName = {
+        'none': undefined,
+        'georgie': 'Georgie Cooke',
+        'richard': ['Richard', 'da Silva'],
+        'krys': ['Krystalyn', 'De Mesa'],
+        'bruno': ['Bruno', 'Berner-Wright'],
+        'alexandria': ['Alexandria', 'Ocasio-Cortez'],
+        'brandon': ['Brandon Alistair', 'Luhur'],
+        'mj': ['Mary Jane', 'Ng'],
+        'jenny': ['Jenny', 'd’Orsay'],
+        'aimy': ['Ai-my', 'Watts Chang'],
+        'adele': 'Adele',
+        'jerry': ['Jerry', 'van Leeuwen'],
+        'david': ['David', 'van Laar Veth'],
+        'random': 'Random Company SYD Corp',
+        // 'magic': 'Magic Ball 8',
+        'magic': ['Magic Ball', '8'],
+    }
 
     return (
         <div>
             <Avatar
                 size={controlState.size}
-                name={shouldShowName ? 'Georgie Cooke' : undefined}
+                name={shouldShowName ? getExampleName[controlState.name] : undefined}
                 avatarUrl={shouldShowGravatar ? gravatarUrl : undefined}
             />
         </div>
