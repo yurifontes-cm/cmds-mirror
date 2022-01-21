@@ -54,9 +54,29 @@ const getNameInitials = (name: string) => {
         }
 
         if (names.length > 1) {
-            const lastInitial = names[names.length - 1].substr(0, 1);
+            const lastName = name.substr(name.indexOf(' '));
+            const lastInitial = lastName.trim().charAt(0);
 
-            return isAlpha(lastInitial) ? `${firstInitial}${lastInitial}`.toUpperCase() : '';
+            // if there is a hyphen in the last name
+            // take two initials
+            // we might be taking a middle name here, but how do we tell
+            // can assume last name if:
+            // - lowercase first letter e.g. da Silva, van Leeuwen
+            // - if hyphenated
+
+            const isLastInitialLowercase = lastInitial === lastInitial.toLowerCase();
+
+            const getInitials = () => {
+                if (isLastInitialLowercase) {
+                    return `${firstInitial}${lastInitial}`;
+                }
+
+                else {
+                    return `${firstInitial}${lastInitial}`.toUpperCase();
+                }
+            }
+
+            return getInitials();
         }
 
         return firstInitial.toUpperCase();
