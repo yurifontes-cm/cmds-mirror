@@ -56,13 +56,15 @@ const getNameInitials = (name: string) => {
         if (names.length > 1) {
             const lastName = name.substr(name.indexOf(' ')).trim();
             const lastInitial = lastName.charAt(0);
-            const isLastNameHyphenated = lastName.includes('-');
-
 
             const isLastInitialLowercase = lastInitial === lastInitial.toLowerCase();
-            const isLastNameMultiName = lastName.includes(' ');
 
-            // isLastNameMultiName and isLastNameHyphenated could potentially be a function
+            const lastNameIncludes = (value: string, character: string) => {
+                return value.includes(character) ? true : false;
+            }
+
+            const isLastNameHyphenated = lastNameIncludes(lastName, '-');
+            const isLastNameMultiName = lastNameIncludes(lastName, ' ');
 
             const getInitials = () => {
                 if (isLastInitialLowercase) {
@@ -71,7 +73,7 @@ const getNameInitials = (name: string) => {
 
                 if (isLastNameHyphenated) {
                     const hyphenatedLastName = lastName.split('-');
-                    const lastHyphenatedInitials = hyphenatedLastName.map(name => name[0]).join('')
+                    const lastHyphenatedInitials = hyphenatedLastName.map(name => name[0]).join('');
 
                     return `${firstInitial}${lastHyphenatedInitials}`;
                 }
@@ -81,8 +83,7 @@ const getNameInitials = (name: string) => {
                     // it will cover middle names which is fine
                     // but we are restricted by the UI to keep it at 2 initials after the first name
                     const multiNameLastName = lastName.split(' ');
-                    const lastNameInitials = multiNameLastName.map(name => name[0]).join('')
-                    console.log('calling america', lastNameInitials)
+                    const lastNameInitials = multiNameLastName.map(name => name[0]).join('');
 
                     return `${firstInitial}${lastNameInitials}`;
                 }
