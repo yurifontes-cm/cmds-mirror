@@ -54,27 +54,37 @@ const getNameInitials = (name: string) => {
         }
 
         if (names.length > 1) {
-            const lastName = name.substr(name.indexOf(' '));
-            const lastInitial = lastName.trim().charAt(0);
+            const lastName = name.substr(name.indexOf(' ')).trim();
+            const lastInitial = lastName.charAt(0);
             const isLastNameHyphenated = lastName.includes('-');
 
-            // we might be taking a middle name here, but how do we tell
-            // can assume last name if:
-            // - lowercase first letter e.g. da Silva, van Leeuwen
-            // - if hyphenated
 
             const isLastInitialLowercase = lastInitial === lastInitial.toLowerCase();
+            const isLastNameMultiName = lastName.includes(' ');
+
+            // isLastNameMultiName and isLastNameHyphenated could potentially be a function
 
             const getInitials = () => {
+                if (isLastInitialLowercase) {
+                    return `${firstInitial}${lastInitial}`;
+                }
+
                 if (isLastNameHyphenated) {
-                    const hyphenatedLastName = lastName.trim().split('-');
+                    const hyphenatedLastName = lastName.split('-');
                     const lastHyphenatedInitials = hyphenatedLastName.map(name => name[0]).join('')
 
                     return `${firstInitial}${lastHyphenatedInitials}`;
                 }
 
-                if (isLastInitialLowercase) {
-                    return `${firstInitial}${lastInitial}`;
+                if (isLastNameMultiName) {
+                    // limit these multi last names to two separate names (with just one space)
+                    // it will cover middle names which is fine
+                    // but we are restricted by the UI to keep it at 2 initials after the first name
+                    const multiNameLastName = lastName.split(' ');
+                    const lastNameInitials = multiNameLastName.map(name => name[0]).join('')
+                    console.log('calling america', lastNameInitials)
+
+                    return `${firstInitial}${lastNameInitials}`;
                 }
 
                 else {
