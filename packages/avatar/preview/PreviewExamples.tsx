@@ -31,7 +31,11 @@ const controls = [
                 id: 'none',
             },
             {
-                name: 'Georgie Cooke',
+                name: 'Ryan Yu',
+                id: 'ryan',
+            },
+            {
+                name: 'Georgie Celestine Cooke',
                 id: 'georgie',
             },
             {
@@ -51,7 +55,7 @@ const controls = [
                 id: 'alexandria',
             },
             {
-                name: 'Brandon Alistair Luhur',
+                name: 'Brandon Alistair Luke Luhur',
                 id: 'brandon',
             },
             {
@@ -95,12 +99,32 @@ const controls = [
                 id: 'david',
             },
             {
+                name: 'Jack Shu Wellington-Chan',
+                id: 'jack',
+            },
+            {
+                name: 'lowercase mcdonald',
+                id: 'lowercase',
+            },
+            {
                 name: 'Random Company SYD Corp',
                 id: 'random',
             },
             {
                 name: 'Magic Ball 8',
                 id: 'magic',
+            },
+            {
+                name: '日本語',
+                id: 'japanese',
+            },
+            {
+                name: 'doughnut boi 🍩🍩🍩',
+                id: 'emoji',
+            },
+            {
+                name: '🥛 milk it',
+                id: 'emoji2',
             },
         ],
     },
@@ -134,12 +158,13 @@ const InteractiveExample = ({controlState}) => {
 
     const getExampleName = {
         'none': undefined,
-        'georgie': 'Georgie Cooke',
+        'ryan': 'Ryan Yu',
+        'georgie': 'Georgie Celestine Cooke',
         'richard': 'Richard da Silva',
         'krys': 'Krystalyn De Mesa',
         'bruno': 'Bruno Berner-Wright',
         'alexandria': 'Alexandria Ocasio-Cortez',
-        'brandon': 'Brandon Alistair Luhur',
+        'brandon': 'Brandon Alistair Luke Luhur',
         'mj': 'Mary Jane Ng',
         'jenny': 'Jenny d’Orsay',
         'aimy': 'Ai-my Watts Chang',
@@ -150,8 +175,13 @@ const InteractiveExample = ({controlState}) => {
         'lysette': 'Lysette Leighton-Amaro Quartz',
         'jerry': 'Jerry van Leeuwen',
         'david': 'David van Laar Veth',
+        'jack': 'Jack Shu Wellington-Chan',
+        'lowercase': 'lowercase mcdonald',
         'random': 'Random Company SYD Corp',
         'magic': 'Magic Ball 8',
+        'japanese': '日本語',
+        'emoji': 'doughnut boi 🍩🍩🍩',
+        'emoji2': '🥛 milk it',
     }
 
     return (

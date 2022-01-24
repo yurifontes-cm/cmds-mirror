@@ -4,12 +4,12 @@ import './Avatar.scss';
 import {UserIcon} from '@cmds/icon';
 
 import {
+    isAlpha,
     isLowerCase,
     valueIncludes,
     splitValueByCharacter,
+    getFirstLetters,
 } from './avatarUtils';
-
-const isAlpha = (char: string) => (/^[a-zA-Z]$/).exec(char);
 
 const getNameInitials = (name: string) => {
     if (!name) {
@@ -17,7 +17,7 @@ const getNameInitials = (name: string) => {
     }
 
     const names = name.trim().split(' ');
-    const firstInitial = names[0].substr(0, 1);
+    const firstInitial = names[0].charAt(0);
 
     if (!isAlpha(firstInitial)) {
         return '';
@@ -28,39 +28,48 @@ const getNameInitials = (name: string) => {
         const lastName = name.substr(name.indexOf(' ')).trim();
         const lastInitial = lastName.charAt(0);
 
-        const isLastNameHyphenated = valueIncludes(lastName, '-');
-        const isLastNameMultiName = valueIncludes(lastName, ' ');
-
         const getInitials = () => {
             if (isLowerCase(lastInitial)) {
-                return `${firstInitial}${lastInitial}`;
+                return `${firstInitial}`.toUpperCase() + `${lastInitial}`;
             }
 
-            if (isLastNameHyphenated) {
-                const lastHyphenatedInitials = splitValueByCharacter(lastName, '-').map(name => name[0]).join('');
+            if (valueIncludes(lastName, '-') && valueIncludes(lastName, ' ')) {
+                const splitBySpace = splitValueByCharacter(lastName, ' ');
+                const splitNameInitials = getFirstLetters(splitBySpace);
 
-                return `${firstInitial}${lastHyphenatedInitials}`;
+                return (splitBySpace.length <= initialLimit)
+                    ? `${firstInitial}${splitNameInitials}`.toUpperCase()
+                    : `${firstInitial}${lastInitial}`.toUpperCase();
+
             }
 
-            if (isLastNameMultiName) {
-                // limit these multi last names to two separate names (with just one space)
-                // this will also cover cases with one middle name
-                const multiNameLastName = splitValueByCharacter(lastName, ' ');
+            if (valueIncludes(lastName, '-')) {
+                const hyphenatedLastName = splitValueByCharacter(lastName, '-');
+                const hyphenatedInitials = getFirstLetters(splitValueByCharacter(lastName, '-'));
 
-                if (multiNameLastName.length <= initialLimit) {
-                    const lastNameInitials = multiNameLastName.map(name => name[0]).join('');
+                return (hyphenatedLastName.length <= initialLimit)
+                    ? `${firstInitial}${hyphenatedInitials}`.toUpperCase()
+                    : `${firstInitial}${lastInitial}`.toUpperCase();
+            }
 
-                    return `${firstInitial}${lastNameInitials}`;
+            if (valueIncludes(lastName, ' ')) {
+                // cover cases with:
+                // - three names in total (first, middle, last)
+                // - first name + last name with two words
+                // if there are more than two words, take the first letter of the last word
+
+                const multiLastName = splitValueByCharacter(lastName, ' ');
+                const multiLastNameInitials = getFirstLetters(multiLastName);
+                const multiLastInitial = multiLastName[multiLastName.length - 1].charAt(0);
+                const hasInitialsNonAlpha = multiLastName.some(arrayItem => !isAlpha(arrayItem.charAt(0)));
+
+                if (hasInitialsNonAlpha) {
+                    return;
                 }
 
-                else {
-                    // if the second to last name includes more than two words,
-                    // assume the last word is the last name,
-                    // and take that initial
-                    const lastNameInitial = multiNameLastName[multiNameLastName.length - 1].substr(0, 1);
-
-                    return `${firstInitial}${lastNameInitial}`;
-                }
+                return (multiLastName.length <= initialLimit)
+                    ? `${firstInitial}${multiLastNameInitials}`.toUpperCase()
+                    : `${firstInitial}${multiLastInitial}`.toUpperCase();
             }
 
             else {
