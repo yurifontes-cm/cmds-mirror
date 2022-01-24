@@ -54,6 +54,7 @@ const getNameInitials = (name: string) => {
         }
 
         if (names.length > 1) {
+            const initialLimit = 2;
             const lastName = name.substr(name.indexOf(' ')).trim();
             const lastInitial = lastName.charAt(0);
 
@@ -83,9 +84,21 @@ const getNameInitials = (name: string) => {
                     // it will cover middle names which is fine
                     // but we are restricted by the UI to keep it at 2 initials after the first name
                     const multiNameLastName = lastName.split(' ');
-                    const lastNameInitials = multiNameLastName.map(name => name[0]).join('');
 
-                    return `${firstInitial}${lastNameInitials}`;
+                    if (multiNameLastName.length <= initialLimit) {
+                        const lastNameInitials = multiNameLastName.map(name => name[0]).join('');
+
+                        return `${firstInitial}${lastNameInitials}`;
+                    }
+
+                    else {
+                        // if the second to last name includes more than two words,
+                        // assume the last word is the last name,
+                        // and take that initial
+                        const lastNameInitial = multiNameLastName[multiNameLastName.length - 1].substr(0, 1);
+
+                        return `${firstInitial}${lastNameInitial}`;
+                    }
                 }
 
                 else {
