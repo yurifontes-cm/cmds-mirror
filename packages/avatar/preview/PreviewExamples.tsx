@@ -3,6 +3,21 @@ import {Avatar} from '../src/Avatar';
 
 const controls = [
     {
+        name: 'Configuration',
+        id: 'configuration',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Inside button',
+                id: 'button',
+            },
+        ],
+    },
+    {
         name: 'Size',
         id: 'size',
         type: 'union',
@@ -144,6 +159,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        configuration: 'default',
         size: 'base',
         name: 'none',
         hasGravatar: true,
@@ -184,13 +200,20 @@ const InteractiveExample = ({controlState}) => {
         'emoji2': '🥛 milk it',
     }
 
+    const showAvatarExample = <Avatar
+        size={controlState.size}
+        name={shouldShowName ? getExampleName[controlState.name] : undefined}
+        avatarUrl={shouldShowGravatar ? gravatarUrl : undefined}
+    />;
+
+    const showExample = {
+        'default': showAvatarExample,
+        'button': <button id="avatar-example" onClick={() => console.log('you clicked ' + getExampleName[controlState.name])}>{showAvatarExample}</button>,
+    }
+
     return (
         <div>
-            <Avatar
-                size={controlState.size}
-                name={shouldShowName ? getExampleName[controlState.name] : undefined}
-                avatarUrl={shouldShowGravatar ? gravatarUrl : undefined}
-            />
+            {showExample[controlState.configuration]}
         </div>
     );
 }

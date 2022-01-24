@@ -28,6 +28,8 @@ const getNameInitials = (name: string) => {
         const lastName = name.substr(name.indexOf(' ')).trim();
         const lastInitial = lastName.charAt(0);
 
+        const showTwoInitials = `${firstInitial}${lastInitial}`.toUpperCase();
+
         const getInitials = () => {
             if (isLowerCase(lastInitial)) {
                 return `${firstInitial}`.toUpperCase() + `${lastInitial}`;
@@ -39,8 +41,7 @@ const getNameInitials = (name: string) => {
 
                 return (splitBySpace.length <= initialLimit)
                     ? `${firstInitial}${splitNameInitials}`.toUpperCase()
-                    : `${firstInitial}${lastInitial}`.toUpperCase();
-
+                    : showTwoInitials;
             }
 
             if (valueIncludes(lastName, '-')) {
@@ -48,8 +49,8 @@ const getNameInitials = (name: string) => {
                 const hyphenatedInitials = getFirstLetters(splitValueByCharacter(lastName, '-'));
 
                 return (hyphenatedLastName.length <= initialLimit)
-                    ? `${firstInitial}${hyphenatedInitials}`.toUpperCase()
-                    : `${firstInitial}${lastInitial}`.toUpperCase();
+                    ? `${firstInitial}`.toUpperCase() + `${hyphenatedInitials}`
+                    : showTwoInitials;
             }
 
             if (valueIncludes(lastName, ' ')) {
@@ -73,7 +74,7 @@ const getNameInitials = (name: string) => {
             }
 
             else {
-                return `${firstInitial}${lastInitial}`.toUpperCase();
+                return showTwoInitials;
             }
         }
 
