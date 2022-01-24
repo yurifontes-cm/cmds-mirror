@@ -2,197 +2,16 @@ import React, {useEffect, useState} from 'react';
 import './TechnicalSpecifications.css';
 import {Spacing} from '@cmds/spacing';
 import {ComponentPanel} from '../../components/ComponentPanel';
-import {Table, Tr, Th, Td} from '../../components/Table';
 import {CodeSample} from '../../components/CodeSample';
-import {CopyButton} from '../../components/CopyButton';
 import {GithubIcon} from '../../components/Icon';
 import {HeadingWithLink} from '../../components/HeadingLink';
 import {MarkdownParser} from './MarkdownParser';
 import {useParams} from 'react-router-dom';
-
+import {PropTable} from './PropTable';
 import {TechSpecDescription} from './Componentdoc';
-
-interface PropSpec {
-    name: string | React.ReactNode;
-    type: string;
-    description: React.ReactNode;
-}
-
-interface PropTable {
-    rows?: React.ReactNode;
-    [key: string]: any;
-}
-
-const PropSpec = ({name, type, description}: PropSpec) => {
-    return (
-        <Tr>
-            <Td>
-                <code>{name}</code>
-            </Td>
-            <Td>{type}</Td>
-            <Td>{description}</Td>
-        </Tr>
-    );
-};
-
-const PropTable = ({rows}: PropTable) => {
-    return (
-        <Table>
-            <thead>
-                <Tr>
-                    <Th width="330px">Name</Th>
-                    <Th width="200px">Type</Th>
-                    <Th>Description</Th>
-                </Tr>
-            </thead>
-            <tbody>{rows}</tbody>
-        </Table>
-    );
-};
-
-
-const CustomPropTable = ({rows}: any) => {
-    return (
-        <div>
-            <Spacing top="large" bottom="small">
-                <h2 id="tab-name-technical-custom-props" className="cmds-docs-heading-size-large">CSS Custom Properties</h2>
-            </Spacing>
-            <Spacing between="base">
-                <p>The custom properties interface gives access to specific values in a component to extend the component to meet changing requirements.</p>
-            </Spacing>
-        <Table>
-            <thead>
-                <Tr>
-                    <Th width="50%">Name</Th>
-                    <Th>Description</Th>
-                </Tr>
-            </thead>
-            <tbody>{rows.map((row, index) => {
-                return (
-                    <Tr key={index}>
-                        <Td>
-                            <CopyButton><code>{row.name}</code></CopyButton>
-                        </Td>
-                        <Td>{row.description}</Td>
-                    </Tr>
-                )
-            })}</tbody>
-        </Table>
-        </div>
-    );
-};
-
-
-
-const displayPropTableRows = (componentData: {[key: string]: any}) => {
-    return Object.keys(componentData).map((key, index) => {
-        const {description, defaultValue, required, type, tsType} = componentData[key];
-        const declaredType = tsType || type;
-        const hasPropTypeOptions = !tsType && type && type.name === 'enum';
-
-        const hasSingleTypedOptions = tsType && tsType.name === 'literal';
-
-        const hasMultipleTypedOptions =
-            tsType &&
-            tsType.elements &&
-            tsType.elements.length > 0 &&
-            Object.values(tsType.elements)[0].name === 'literal';
-
-        const hasTypesWithArray = tsType && tsType.name === 'Array';
-
-        const hasPropTypesWithShape = type && type['name'] === 'shape';
-
-        const showDefaultValue = defaultValue && !hasPropTypeOptions && !hasMultipleTypedOptions;
-
-        const ArrayValues = ({data}) => {
-            return (
-                <Spacing top="small">
-                    <p>Array structure:</p>
-                    <ul className="cmds-docs-properties-list">
-                        {Object.keys(data).map((key, index) => {
-                            const {name, description} = data[key];
-                            return (
-                                <li className="cmds-docs-properties-list__item">
-                                    <code>{key}</code> ({name}){description && `: ${description}`}
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </Spacing>
-            );
-        };
-
-        const AvailableValues = ({data}) => {
-            return (
-                <Spacing top="small">
-                    <p>Available values:</p>
-                    <ul className="cmds-docs-properties-list">
-                        {data.map((val: {[key: string]: string}) => {
-                            const isDefaultValue = defaultValue && defaultValue.value === val.value;
-
-                            return (
-                                <li className="cmds-docs-properties-list__item">
-                                    <code>{val.value}</code> {isDefaultValue && <span>(default)</span>}
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </Spacing>
-            );
-        };
-
-        const DefaultValue = ({value}) => {
-            return (
-                <Spacing top="small">
-                    <p>
-                        Default value: <code>{value}</code>
-                    </p>
-                </Spacing>
-            );
-        };
-
-        return (
-            <PropSpec
-                name={
-                    <React.Fragment>
-                        <CopyButton style={{color: 'currentColor'}}>
-                            <span>{`${key}`}</span>
-                        </CopyButton>
-                        {required && <span className="cmds-docs-properties-highlight">required</span>}
-                    </React.Fragment>
-                }
-                type={declaredType && declaredType.name}
-                description={
-                    <div>
-                        {tsType && tsType.name === 'signature' ? (
-                            tsType.raw
-                        ) : (
-                            <MarkdownParser
-                                className="cmds-docs-properties-description cmds-docs-styled-links"
-                                data={description || (tsType && tsType.raw) || ''}
-                            />
-                        )}
-                        {showDefaultValue && <DefaultValue value={defaultValue.value} />}
-                        {hasSingleTypedOptions && (
-                            <Spacing top="small">
-                                <p>Available values:</p>
-                                <ul className="cmds-docs-properties-list">
-                                    <li className="cmds-docs-properties-list__item">
-                                        <code>{tsType.value}</code>
-                                    </li>
-                                </ul>
-                            </Spacing>
-                        )}
-
-                        {hasPropTypesWithShape && <ArrayValues data={type['value']} />}
-                        {hasPropTypeOptions && <AvailableValues data={type.value} />}
-                        {hasMultipleTypedOptions && <AvailableValues data={tsType.elements} />}
-                    </div>
-                }
-            />
-        );
-    });
-};
+import {CustomPropTable} from './CustomPropTable';
+import {ChildComponentProps} from './ChildComponentProps';
+import {TableRowDisplay} from './TableRowDisplay';
 
 interface TechnicalSpecifications {
     componentProps: any;
@@ -212,33 +31,8 @@ const TechnicalSpecifications = ({componentProps, techSpecDescription}: Technica
         changelog,
         changelogData,
         customPropsData,
+        typeDefinitions,
     } = componentProps;
-
-    const ChildComponentProps = () => {
-        return (
-            <React.Fragment>
-                <Spacing top="large">
-                    <h2 className="cmds-docs-heading-size-large">Child component properties</h2>
-                </Spacing>
-                {childComponents.map((component: {[key: string]: any}) => {
-
-                    const {name} = component;
-
-                    const hasMatchedTechnicalDescription = Boolean(techSpecDescription[name]);
-
-                    return (
-                        <React.Fragment>
-                            <h3 className="cmds-docs-properties-heading-size-base">{component.displayName}</h3>
-                            {hasMatchedTechnicalDescription ? <div className="cmds-docs-component-description cmds-docs-styled-links">
-                                {techSpecDescription[name]}
-                            </div> : null}
-                            <PropTable rows={displayPropTableRows(component.props)} />
-                        </React.Fragment>
-                    );
-                })}
-            </React.Fragment>
-        );
-    };
 
     const createCSSCodeblock = (packageFolderName: string, dependencies: []) => {
         const dependencyString = dependencies
@@ -299,8 +93,8 @@ ${dependencyString}`;
                             </a>
                         </div>
                     </div>
-                    <PropTable rows={displayPropTableRows(props)} />
-                    {hasChildComponents && <ChildComponentProps />}
+                    <PropTable rows={<TableRowDisplay componentData={props} componentTypeDefinitions={typeDefinitions} />} />
+                    {hasChildComponents && <ChildComponentProps childComponents={childComponents} techSpecDescription={techSpecDescription} typeDefinitions={typeDefinitions} />}
                     {customPropsData.length > 0 ? <CustomPropTable rows={customPropsData} /> : null}
                 </div>
                 <div id="tab-name-technical-installation" className="cmds-docs-installation">

@@ -26,7 +26,7 @@ const packages = fs.readdirSync('..').map((key) => {
     const menuName = packageFile['cmds:menuname'] || name;
     const qaHook = packageFile['cmds:qahook'] || '';
     const shortdesc = packageFile['cmds:shortdesc'];
-    const keywords = packageFile['keywords'] || [];
+    const keywords = packageFile.keywords || [];
     const {category} = packageFile;
     const imports = packageFile['cmds:imports'] ? packageFile['cmds:imports'] || imports : null;
     const childComponents = packageFile['cmds:childcomponents'] || null;
@@ -48,9 +48,10 @@ const packages = fs.readdirSync('..').map((key) => {
     const variables = fs.existsSync(variableFile) && fs.statSync(variableFile).isFile();
     const customProps = fs.existsSync(customPropsFile) && fs.statSync(customPropsFile).isFile();
 
+    const requiredSources = require(sources);
     // sources come as an array, we'll map over what we have
-    const docs = require(sources).map((src) => {
-        const {file} = src;
+    const docs = requiredSources.map((src) => {
+        const {file, child, type, name: docName} = src;
 
         // read in the code as a string
         const code = fs.readFileSync(file).toString();
@@ -63,13 +64,28 @@ const packages = fs.readdirSync('..').map((key) => {
 
         const gen = docGen.parse(code);
 
-        const isChildComponent = !!src.child;
+        const isChildComponent = !!child;
+
+        const isTypeDefinition = type === 'definition';
+
+        const currentChildComponents = requiredSources.filter((source) => {
+            return source.child || source.type === 'child';
+        }).map((source) => {
+            return source.id;
+        });
+
+        const typeDefinitions = requiredSources.filter((source) => {
+            return source.type === 'definition';
+        }).map((source) => {
+            return source.id;
+        });
 
         return Object.assign(gen, {
-            name: isChildComponent ? src.id : menuName,
+            name: isChildComponent || isTypeDefinition ? src.id : menuName,
+            docName,
             category,
             isChildComponent,
-            childComponents,
+            childComponents: currentChildComponents,
             shortdesc,
             cssDependencies,
             folderName,
@@ -78,10 +94,12 @@ const packages = fs.readdirSync('..').map((key) => {
             changelogData,
             variablesData,
             customPropsData,
+            typeDefinitions,
             status,
             version,
             qaHook,
             keywords,
+            type,
         });
     });
 
@@ -122,29 +140,49 @@ const flattenedPackages = [].concat
     .sort(sortByName);
 
 const docs = flattenedPackages.map((docComponent) => {
-    const {childComponents} = docComponent;
+    const {childComponents, typeDefinitions} = docComponent;
 
-    // for each component: we create a route
-    const getChildComponents = (childComponentsArray) => {
-        return childComponentsArray.map((childComponentName) => {
+    const getChildData = (childDataArray) => {
+        return childDataArray.map((childComponentName) => {
             return flattenedPackages.find((componentDoc) => {
                 return componentDoc.name === childComponentName;
             });
         });
-    };
+    }
 
     const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
 
-    const childComponentsArray = hasChildComponents ? getChildComponents(childComponents) : [];
+    const hasTypeDefinitions = Boolean(typeDefinitions) && typeDefinitions.length > 0;
+
+    const childComponentsArray = hasChildComponents ? getChildData(childComponents) : [];
+
+    const typeDefinitionsArray = hasTypeDefinitions ? getChildData(typeDefinitions) : [];
+
+    const typeDefinitionDictionary = typeDefinitionsArray.reduce((acc, curr) => {
+        const {docName, props, name, type} = curr;
+
+        // work around for union type definitions as react docgen needs an interface.
+        const isUnionType = Boolean(props.union);
+
+        const attachedProps = isUnionType ? {
+            ...props.union.tsType,
+        } : props;
+
+        return {
+            ...acc,
+            [docName]: attachedProps,
+        };
+    }, {});
 
     return {
         ...docComponent,
         childComponents: childComponentsArray,
+        typeDefinitions: typeDefinitionDictionary,
     };
 });
 
 const browseComponentsData = docs
-    .filter((doc) => !doc.isChildComponent)
+    .filter((doc) => !doc.isChildComponent && doc.type !== 'definition' && doc.type !== 'child')
     .map((item) => {
         const {displayName, folderName, category, keywords} = item;
 
@@ -157,7 +195,12 @@ const browseComponentsData = docs
         };
     });
 
-const filterChildComponents = (component) => !component.isChildComponent;
+const filterChildComponents = (component) => {
+
+    const isParent = !component.isChildComponent && component.type !== 'definition';
+
+    return isParent;
+}
 
 const groupByCategory = groupBy('category');
 

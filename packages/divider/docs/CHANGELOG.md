@@ -1,8 +1,14 @@
+#### 3.4.4 (19 Jan 2022)
+* Fix: Custom property for `--cmds-interface-divider-spacing-base` was named as `--cmds-interface-divider-spacing-regular` causing that divider spacing level to not apply any spacing. 
+
+### 3.4.1-3.4.3
+* No op
+
 #### 3.4.0 (10 Nov 2021)
 * Add: Custom property interface. Following the pattern `--cmds-interface-divider-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. The available properties are:
     - `--cmds-interface-divider-spacing-tiny` (intended to override the default)
     - `--cmds-interface-divider-spacing-small` (intended to override the default)
-    - `--cmds-interface-divider-spacing-regular` (intended to override the default)
+    - `--cmds-interface-divider-spacing-base` (intended to override the default)
     - `--cmds-interface-divider-spacing-medium` (intended to override the default)
     - `--cmds-interface-divider-spacing-large` (intended to override the default)
     - `--cmds-interface-divider-spacing-x-large` (intended to override the default)

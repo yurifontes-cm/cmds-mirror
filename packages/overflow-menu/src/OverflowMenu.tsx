@@ -140,7 +140,7 @@ class OverflowMenu extends PureComponent<Props, State> {
          */
         isDisabled: PropTypes.bool,
         /**
-         * Description of the menu for accessibility `aria-label` (e.g., Georgie’s campaign, Chris’s list, Ryan’s subscribers). The SR (screenreader) will output "Additional actions for Georgie’s campaign".
+         * Description of the menu for accessibility `aria-label` (e.g., Georgie’s campaign, Chris’s list, Ryan’s subscribers). The SR (screenreader) will output “Additional actions for Georgie’s campaign”.
          */
         menuTitle: PropTypes.string,
         /**
@@ -182,6 +182,8 @@ class OverflowMenu extends PureComponent<Props, State> {
         shouldFocusTriggerOnMenuItemSelect: PropTypes.bool,
     };
 
+    isComponentMounted = false;
+
     constructor(props: Props) {
         super(props);
         this.state = {
@@ -197,6 +199,8 @@ class OverflowMenu extends PureComponent<Props, State> {
     }
 
     componentDidUpdate(prevProps: Props, prevState: State) {
+        this.isComponentMounted = true;
+
         const {isActive: prevActive} = prevState;
         const {isActive} = this.state;
         const {overflowMenu, trigger} = this;
@@ -231,6 +235,10 @@ class OverflowMenu extends PureComponent<Props, State> {
         }
     }
 
+    componentWillUnmount() {
+        this.isComponentMounted = false;
+    }
+
     setCollisionSpace = (collisions: Collisions) => {
         this.setState((currentState) => {
             return {
@@ -252,11 +260,13 @@ class OverflowMenu extends PureComponent<Props, State> {
     };
 
     closeWithoutFocus = () => {
-        this.setState(() => {
-            return {
-                isActive: false,
-            };
-        });
+        if (this.isComponentMounted) {
+            this.setState(() => {
+                return {
+                    isActive: false,
+                };
+            });
+        }
     };
 
     closeMenu = (shouldFocusTriggerOnMenuItemSelect: Boolean) => (): void => {

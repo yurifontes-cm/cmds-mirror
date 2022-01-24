@@ -10,6 +10,15 @@ describe('Textarea', () => {
         expect(container.querySelectorAll('.qa-textarea-testymctest').length).toEqual(1);
     });
 
+    it('should render the custom counter', () => {
+        const {container} = render(<Textarea id="testymctest" label="Counter textarea" isCounterVisible={true} counterSlot={<React.Fragment>over 9000</React.Fragment>} />);
+
+        const counter = container.querySelector('.cmds-textarea__counter');
+
+        expect(counter.textContent).toEqual('over 9000');
+
+    })
+
     it('should render focused', () => {
         const {container} = render(
             <Textarea id="focus" autoFocus={true} label="Standard with focus" placeholder="Placeholder text" />
@@ -33,7 +42,7 @@ describe('Textarea', () => {
             <Textarea id="pre-filled" label="Standard with pre-filled text" value="Hello!" onChange={() => {}} />
         );
 
-        expect(container.querySelector('.cmds-textarea').value).toEqual('Hello!');
+        expect(container.querySelector('.cmds-textarea__inner').value).toEqual('Hello!');
     });
 
     it('should render with a placeholder and pre-filled text', () => {
@@ -81,15 +90,23 @@ describe('Textarea', () => {
     });
 
     it('should render the counter', () => {
+
+        const TEXTAREA_MAX_LENGTH = 500;
+
         const {container} = render(
             <Textarea
                 id="textarea-standard"
                 label="Eat food"
                 isCounterVisible={true}
-                maxLength={500} />
+                maxLength={TEXTAREA_MAX_LENGTH} />
         );
 
-        expect(container.querySelectorAll('.cmds-textarea__counter').length).toEqual(1);
+        const counter = container.querySelector('.cmds-textarea__counter');
+
+        expect(counter).toBeInTheDocument();
+
+        expect(counter.textContent).toEqual(`0 / ${TEXTAREA_MAX_LENGTH}`);
+
     });
 
     it('should render small height', () => {
@@ -110,6 +127,18 @@ describe('Textarea', () => {
         expect(container.querySelectorAll('.cmds-textarea--large').length).toEqual(1);
     });
 
+    it('should render x-large height', () => {
+        const {container} = render(<Textarea height="x-large" id="testymctest" label="Standard textarea" />);
+
+        expect(container.querySelectorAll('.cmds-textarea--x-large').length).toEqual(1);
+    });
+
+    it('should render contents of toolbarSlot', () => {
+        const {container} = render(<Textarea height="x-large" id="testymctest" label="Standard textarea" toolbarSlot={<div>I like doughnuts</div>} />);
+
+        expect(container.querySelector('.cmds-textarea__toolbar').textContent).toBe('I like doughnuts');
+    });
+
     it('should accept React ref on Textarea and allow focus behaviour', () => {
         const TextAreaComponent = () => {
 
@@ -119,7 +148,8 @@ describe('Textarea', () => {
             return (
                 <div>
                 <Textarea ref={focusRef} height="large" id="testymctest" label="Standard textarea" />
-                <button type="button" onClick={() => {
+                <button
+                    type="button" onClick={() => {
                     focusRef.current.focus();
                 }}>Focus</button>
             </div>

@@ -1,3 +1,14 @@
+#### 2.0.2 (19 Jan 2022)
+* Fix: Various CSS bugs and improvements.
+
+#### 2.0.1 (18 Jan 2022)
+* Fix: Update positioning and line height of compact density for single line type.
+
+#### 2.0.0 (17 Jan 2022)
+* Change: Update component to be function-based.
+* Add: New `density` property to provide compact density.
+* Update: Apply hover and focus state of CMDS Button to Codeblock button.
+
 #### 1.3.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 

@@ -117,6 +117,9 @@ const controls = [
         name: 'Dialog contents',
         id: 'contents',
         type: 'options',
+        hideGroup: (exampleState: any) => {
+            return exampleState.isContentScrollable === false;
+        },
         values: [
             {
                 name: 'Dividers',
@@ -180,8 +183,14 @@ const controls = [
                 name: 'Dismissible outside',
                 id: 'isDismissibleOutside',
                 enableRule: (event: any, exampleState: any) => {
-                    return {
-                        hasCloseButton: true,
+                    if (exampleState.isDismissibleOutside === true) {
+                        return {
+                            hasCloseButton: false,
+                        }
+                    } else {
+                        return {
+                            hasCloseButton: true,
+                        }
                     }
                 },
             },

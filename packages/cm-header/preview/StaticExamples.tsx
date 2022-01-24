@@ -170,6 +170,36 @@ export const CmHeaderDirectBillingNotSelected = () => (
     />
 );
 
+export const CmHeaderDirectBillingNotSelectedNotifications = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: false,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                setupguide: false,
+                notificationCenter: true,
+                chromeOptions: 'All',
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
+
+
 const CmHeaderDirectBillingNotSelectedPurpleTheme = () => (
     <CmHeader
         {...{
@@ -250,7 +280,6 @@ const CmHeaderDirectTeamActive = () => (
         }}
     />
 );
-
 
 const CmHeaderDirectSubscribersActive = () => (
     <CmHeader
@@ -1589,6 +1618,11 @@ export const staticExamples = [
     {
         name: 'Direct No Notifications',
         component: CmHeaderDirectNoNotifications,
+        category: 'Direct',
+    },
+    {
+        name: 'Direct Upgrade with No Notifications',
+        component: CmHeaderDirectBillingNotSelectedNotifications,
         category: 'Direct',
     },
     {

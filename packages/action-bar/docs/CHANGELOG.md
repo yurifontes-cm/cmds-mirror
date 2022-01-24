@@ -1,3 +1,6 @@
+#### 1.3.8 (17 Jan 2022)
+* Fix: Remove unnecessary icon import from ActionBarButton.
+
 #### 1.3.1 (16 Jun 2021)
 * Fix: key warning when using ActionBar
 

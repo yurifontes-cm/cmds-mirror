@@ -2,12 +2,11 @@
 @import '../ComponentVariables.scss';
 
 :root {
-    --cmds-interface-icon-size-tiny: rem($cmds-g-space-tiny);
-    --cmds-interface-icon-size-small: rem($cmds-g-space-small);
-    --cmds-interface-icon-size-base: rem($cmds-g-space-regular);
-    --cmds-interface-icon-size-medium: rem($cmds-g-space-medium);
-    --cmds-interface-icon-size-large: rem($cmds-g-space-large);
-    --cmds-interface-icon-size-x-large: rem($cmds-g-space-x-large);
+    --cmds-interface-icon-size-tiny: rem($cmds-icon-size-tiny);
+    --cmds-interface-icon-size-small: rem($cmds-icon-size-small);
+    --cmds-interface-icon-size-base: rem($cmds-icon-size-base);
+    --cmds-interface-icon-size-medium: rem($cmds-icon-size-medium);
+    --cmds-interface-icon-size-x-large: rem($cmds-icon-size-x-large);
 }
 
 /**

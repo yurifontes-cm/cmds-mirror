@@ -4,7 +4,13 @@ import classNames from 'classnames';
 import './Divider.scss';
 
 interface Props {
+    /**
+     * Specifies amount of spacing above and below the Divider.
+     */
     spacing: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
     version?: 'legacy' | 'current' | 'next';
 }
 
@@ -15,9 +21,6 @@ interface SpacingDictionary {
 
 class Divider extends PureComponent<Props> {
     static propTypes = {
-        /**
-         * Specifies amount of spacing above and below the Divider.
-         */
         spacing: PropTypes.oneOf([
             'tiny',
             'small',

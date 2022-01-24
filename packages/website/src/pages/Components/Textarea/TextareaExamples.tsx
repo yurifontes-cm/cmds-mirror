@@ -1,6 +1,11 @@
 import React, {useState, useEffect} from 'react';
+import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Textarea} from '@cmds/textarea';
+import './TextareaExamples.scss';
+import {Icon} from '@cmds/icon';
+import {Spacing} from '@cmds/spacing';
+import {InlineDialog} from '@cmds/inline-dialog';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -30,6 +35,29 @@ const controls = [
             {
                 name: 'Large',
                 id: 'large',
+            },
+            {
+                name: 'X-Large',
+                id: 'x-large',
+            },
+        ],
+    },
+    {
+        name: 'Resize',
+        id: 'resize',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Horizontal',
+                id: 'horizontal',
+            },
+            {
+                name: 'Vertical',
+                id: 'vertical',
             },
         ],
     },
@@ -70,6 +98,14 @@ const controls = [
                 name: 'Counter',
                 id: 'isCounterVisible',
             },
+            {
+                name: 'Custom counter',
+                id: 'hasCustomCounter',
+            },
+            {
+                name: 'Toolbar',
+                id: 'hasToolbar',
+            },
         ],
     },
 ];
@@ -92,6 +128,7 @@ const TextareaExamples = () => {
         isInvalid: false,
         hasPlaceholder: true,
         hasDescription: true,
+        resize: 'vertical',
     });
 
     useEffect(() => {
@@ -112,6 +149,7 @@ const TextareaExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -137,6 +175,78 @@ const TextareaExamples = () => {
     }, [exampleState]);
 
     const [textValue, setTextValue] = useState('');
+    const [isPersonalizationDialogOpen, setPersonalizationDialogOpen] = useState(false);
+    const [isLinkDialogOpen, setLinkDialogOpen] = useState(false);
+
+    const [dialogOffset, setDialogOffset] = useState({
+        top: 'auto',
+        bottom: '56px',
+        right: 'auto',
+        left: 'auto',
+    });
+
+    const showToolbar =
+        (<div className="c-textarea-toolbar">
+            <InlineDialog
+                onClose={() => {
+                    setPersonalizationDialogOpen(false);
+                }}
+                onTriggerClick={(isActive) => {
+                    setLinkDialogOpen(false);
+                    setPersonalizationDialogOpen(isActive);
+                }}
+                buttonSlot={
+                    <button
+                        className="c-textarea-toolbar-button"
+                        id="toolbar-user"
+                    >
+                        <Icon
+                            size="base"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                        >
+                            <path d="M20 20v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 10a4 4 0 100-8 4 4 0 000 8z" />
+                        </Icon>
+                    </button>
+                }
+                contentSlot={
+                    <Spacing inside="small">Personalization menu</Spacing>
+                }
+                offset={dialogOffset}
+                isDialogControlledOpen={isPersonalizationDialogOpen}
+            />
+            <InlineDialog
+                onClose={() => {
+                    setLinkDialogOpen(false);
+                }}
+                onTriggerClick={(isActive) => {
+                    setPersonalizationDialogOpen(false);
+                    setLinkDialogOpen(isActive);
+                }}
+                buttonSlot={
+                    <button
+                        className="c-textarea-toolbar-button"
+                        id="toolbar-link"
+                    >
+                        <Icon
+                            size="base"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                        >
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </Icon>
+                    </button>
+                }
+                contentSlot={
+                    <Spacing inside="small">Insert important links menu</Spacing>
+                }
+                offset={dialogOffset}
+                isDialogControlledOpen={isLinkDialogOpen}
+            />
+        </div>);
 
     return (
         <div>
@@ -163,10 +273,14 @@ const TextareaExamples = () => {
                                         disabled: exampleState.disabled,
                                         readOnly: exampleState.readonly,
                                         isInvalid: exampleState.isInvalid,
+                                        counterSlot: exampleState.hasCustomCounter && <React.Fragment>191 characters - 2 SMS
+                                        </React.Fragment>,
                                         isCounterVisible: exampleState.isCounterVisible,
                                         maxLength: exampleState.isCounterVisible && 500,
                                         height: exampleState.height,
+                                        resize: exampleState.resize,
                                     }}
+                                    toolbarSlot={exampleState.hasToolbar && showToolbar}
                                 />
                             </div>
                         }
@@ -244,11 +358,38 @@ const Example = () => {
                         ? `
             description="This can give us ideas on how to improve"`
                         : ''
+                } ${
+                    exampleState.resize !== 'vertical'
+                        ? `
+            resize="${exampleState.resize}"`
+                        : ''
+                } ${
+                    exampleState.hasCustomCounter ? `
+            counterSlot={<React.Fragment>191 characters - 2 SMS
+                        </React.Fragment>}` : ``
                 }
             value={textValue}
             onChange={(event) => {
                 setTextValue(event.currentTarget.value);
-            }}
+            }} ${exampleState.hasToolbar ? `
+            toolbarSlot={
+                <div>
+                    <button
+                        onClick={() => console.log('clicked personalization button')}
+                        className="c-plain-text-version-toolbar-button"
+                        id="plain-text-version-personalization"
+                    >
+                        <UserIcon>
+                    </button>
+                    <button
+                        onClick={() => console.log('clicked link button')}
+                        className="c-plain-text-version-toolbar-button"
+                        id="plain-text-version-important-links"
+                    >
+                        <LinkIcon>
+                    </button>
+                </div>
+            }` : ''}
         />
     );
 }

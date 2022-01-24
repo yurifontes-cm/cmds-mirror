@@ -1,25 +1,28 @@
 import React from 'react';
+import {CreateDialogPanel} from './CreateDialogPanelType';
 import {Dialog} from './Dialog';
 import {Spacing} from '@cmds/spacing';
 import classNames from 'classnames';
 import {TooltipPopover} from '@cmds/tooltip';
 import './CreateDialog.scss';
 
-export interface CreateDialogPanel {
-    id: string;
-    title: string;
-    description: string;
-    icon: React.ReactNode;
-    onClick: () => void;
-    isDisabled?: boolean;
-    tooltipText?: string;
-}
-
 interface CreateDialogProps {
-    panels: CreateDialogPanel[];
-    onClose: () => void;
-    title?: string;
+    /**
+     * A unique identifier for the component.
+     */
     id?: string;
+    /**
+     * A hook to fire when the dialog close button is clicked. To be set in the parent component.
+     */
+    onClose: () => void;
+    /**
+     * Inside panels for the dialog.
+     */
+    panels: CreateDialogPanel[];
+    /**
+     * Title for the dialog.
+     */
+    title?: string;
 }
 
 const CreateDialog = ({panels, id = 'create', onClose, title = 'What do you want to create?'}: CreateDialogProps) => {

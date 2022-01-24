@@ -23,3 +23,16 @@
     height: var(--cmds-docs-dimensions-color-swatch-size-large);
     font-size: var(--cmds-docs-font-size-14);
 }
+
+.cmds-docs-typography.cmds-docs-typography--heading-spacing-none h2 {
+    /* margin-bottom: 0; */
+    margin-top: 0;
+}
+
+.cmds-docs-color-column {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 1rem;
+    padding: 0.5rem 0 1.5rem;
+    display: 'grid';
+}

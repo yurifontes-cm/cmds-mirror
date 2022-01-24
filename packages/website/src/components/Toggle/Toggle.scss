@@ -1,0 +1,72 @@
+@import '@cmds/css-internal/index.scss';
+
+:root {
+    --cmds-docs-toggle-background-color: #bebec2;
+    --cmds-docs-toggle-border-radius: 10px;
+    --cmds-docs-toggle-width: 42px;
+    --cmds-docs-toggle-height: 16px;
+    --cmds-docs-toggle-nib-box-shadow: 0px 2px 8px rgba(17, 19, 36, 0.23), inset 0 0 0 0 transparent;
+    --cmds-docs-toggle-nib-size: 24px;
+    --cmds-docs-toggle-nib-top-offset: -4px;
+    --cmds-docs-toggle-focus-box-shadow: 0 0 0 0 transparent, inset 0 0 0 2px #63b1f9;
+    --cmds-docs-toggle-hover-background-color: #bac1cc;
+    --cmds-docs-toggle-active-background-color: var(--cmds-docs-color-border-link-sidebar-active);
+    --cmds-docs-toggle-active-hover-background-color: var(--cmds-docs-color-link-underline);
+    --cmds-docs-toggle-nib-transition: transform $cmds-g-transition-fast, box-shadow $cmds-g-transition-instant;
+}
+
+.cmds-docs-toggle__inner {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cmds-docs-toggle__legend {
+    cursor: pointer;
+    font-size: var(--cmds-docs-font-size-14);
+    margin-right: rem(10);
+}
+
+.cmds-docs-toggle__label {
+    background-color: var(--cmds-docs-toggle-background-color);
+    border-radius: var(--cmds-docs-toggle-border-radius);
+    display: block;
+    height: var(--cmds-docs-toggle-height);
+    position: relative;
+    transition: background-color 0.4s $cmds-g-transition-ease;
+    width: var(--cmds-docs-toggle-width);
+}
+
+.cmds-docs-toggle__label::after {
+    background-color: var(--cmds-docs-color-white);
+    border-radius: 50%;
+    box-shadow: var(--cmds-docs-toggle-nib-box-shadow);
+    content: '';
+    height: var(--cmds-docs-toggle-nib-size);
+    left: 0;
+    position: absolute;
+    top: var(--cmds-docs-toggle-nib-top-offset);
+    transition: var(--cmds-docs-toggle-nib-transition);
+    width: var(--cmds-docs-toggle-nib-size);
+}
+
+.cmds-docs-toggle__checkbox:checked + .cmds-docs-toggle__label {
+    background-color: var(--cmds-docs-toggle-active-background-color);
+}
+
+.cmds-docs-toggle__checkbox:checked + .cmds-docs-toggle__label::after {
+    transform: translateX(19px);
+}
+
+.cmds-docs-toggle__checkbox:hover + .cmds-docs-toggle__label {
+    background-color: var(--cmds-docs-toggle-hover-background-color);
+}
+
+.cmds-docs-toggle__checkbox:checked:hover + .cmds-docs-toggle__label {
+    background-color: var(--cmds-docs-toggle-active-hover-background-color);
+}
+
+.cmds-docs-toggle__checkbox:focus + .cmds-docs-toggle__label::after {
+    box-shadow: var(--cmds-docs-toggle-focus-box-shadow);
+    outline: 0;
+}

@@ -9,108 +9,50 @@ type Appearance = 'dark' | 'light';
 type Sizes = 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
 
 interface Props {
+    /**
+     * Adds styling to the box.
+     */
     appearance: Appearance;
+    /**
+     * Contents of the Box.
+     */
     children: React.ReactNode | React.ReactNode[];
+    /**
+     * A hook to fire when the close button is clicked. To be set in the parent component.
+     * The close button will only appear if this is specified.
+     */
     onClose?: () => void;
+    /**
+     * Adds spacing to the inside of the component, on all four sides.
+     */
     spacing?: Sizes;
+    /**
+     * Adds spacing to the inside of the component, on the top.
+     */
     bottomSpacing?: Sizes;
+    /**
+     * Adds spacing to the inside of the component, on the right.
+     */
     topSpacing?: Sizes;
+    /**
+     * Adds spacing to the inside of the component, on the bottom.
+     */
     leftSpacing?: Sizes;
+    /**
+     * Adds spacing to the inside of the component, on the left.
+     */
     rightSpacing?: Sizes;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
+    /**
+     * Provides a way to manage visual breaking changes.
+     */
     version?: 'legacy' | 'current' | 'next';
 }
 
 class Box extends PureComponent<Props, {}> {
-    static propTypes = {
-        /**
-         * Adds styling to the box.
-         */
-        appearance: PropTypes.oneOf(['dark', 'light']),
-        /**
-         * Contents of the Box.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * A hook to fire when the close button is clicked. To be set in the parent component.
-         * The close button will only appear if this is specified.
-         */
-        onClose: PropTypes.func,
-        /**
-         * Adds spacing to the inside of the component, on all four sides.
-         */
-        spacing: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing to the inside of the component, on the top.
-         */
-        topSpacing: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing to the inside of the component, on the right.
-         */
-        rightSpacing: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing to the inside of the component, on the bottom.
-         */
-        bottomSpacing: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Adds spacing to the inside of the component, on the left.
-         */
-        leftSpacing: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
-        /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
-         */
-        qaOverride: PropTypes.string,
-        /**
-         * Provides a way to manage visual breaking changes.
-         */
-        version: PropTypes.oneOf(['legacy', 'current', 'next']),
-    };
-
     static defaultProps = {
         appearance: 'light',
         version: 'current',

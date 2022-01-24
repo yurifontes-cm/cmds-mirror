@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import IconSet, {
     Icon,
+    MultiStateIcon,
     AddIcon,
     ArrowDownIcon,
     BackIcon,
@@ -61,10 +62,58 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Icon',
+                id: 'component-icon',
+            },
+            {
+                name: 'MultiStateIcon',
+                id: 'component-multi',
+            },
+        ]
+    },
+    {
+        name: 'Symbol',
+        id: 'symbol',
+        viewCategories: ['component-multi'],
+        type: 'select',
+        values: [
+            {
+                name: 'Star',
+                id: 'star',
+            },
+            {
+                name: 'Tick',
+                id: 'tick',
+            },
+        ]
+    },
+    {
+        name: 'State',
+        id: 'state',
+        viewCategories: ['component-multi'],
+        type: 'union',
+        values: [
+            {
+                name: 'Active',
+                id: 'active',
+            },
+            {
+                name: 'Inactive (appears invisible for animation)',
+                id: 'inactive',
+            },
+        ],
+    },
+    {
         name: 'Icon',
         id: 'icon',
+        viewCategories: ['component-icon'],
         type: 'select',
-        disableRule: (exampleState: any) => {
+        hideGroup: (exampleState: any) => {
             return exampleState.isCustom === true;
         },
         values: [
@@ -263,6 +312,7 @@ const controls = [
     {
         name: 'Attributes',
         id: 'attributes',
+        viewCategories: ['component-icon'],
         type: 'options',
         values: [
             {
@@ -274,6 +324,7 @@ const controls = [
     {
         name: 'Size',
         id: 'size',
+        viewCategories: ['component-icon', 'component-multi'],
         type: 'union',
         values: [
             {
@@ -301,6 +352,7 @@ const controls = [
     {
         name: 'Color',
         id: 'color',
+        viewCategories: ['component-icon'],
         type: 'union',
         values: [
             {
@@ -335,10 +387,13 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const IconExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
+        viewCategory: 'component-icon',
         size: 'x-large',
         icon: 'InfoIcon',
         isCustom: false,
         color: 'currentColor',
+        symbol: 'star',
+        state: 'active',
     });
 
     useEffect(() => {
@@ -448,29 +503,80 @@ const IconExamples = () => {
         `:''}/>`
     );
 
+    const showIconCode = `import React, {useState} from 'react';
+import {Icon, ${exampleState.icon}} from '@cmds/icon';
+
+const Example = () => {
+    return (
+        ${exampleState.isCustom ? `<Icon
+            fill="none"
+            size="${exampleState.size}"
+            stroke="${exampleState.color}"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+        >
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+        </Icon>` : showIconOutput()}
+    );
+}
+
+export {Example};`;
+
+    const showMultiStateIconCode = `import React from 'react';
+import {MultiStateIcon} from '@cmds/icon';
+
+const Example = () => {
+    return (
+        <MultiStateIcon${exampleState.size ? `
+            size="${exampleState.size}"` : '' } ${exampleState.state ? `
+            state="${exampleState.state}"` : '' } ${exampleState.symbol ? `
+            symbol="${exampleState.symbol}"` : '' }
+        />
+    );
+}
+
+export {Example};`;
+
+    const showCode = {
+        'component-multi': showMultiStateIconCode,
+        'component-icon': showIconCode,
+    }
+
+    const displayExample = {
+        'component-icon':
+            <Tag
+                color={exampleState.color}
+                size={exampleState.size}
+                {...specialProps}
+            />,
+        'component-icon-custom':
+            <Icon
+                fill="none"
+                size={exampleState.size}
+                stroke={exampleState.color}
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+            >
+                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+            </Icon>,
+        'component-multi':
+            <MultiStateIcon
+                size={exampleState.size}
+                color={exampleState.color}
+                state={exampleState.state}
+                symbol={exampleState.symbol}
+                {...specialProps}
+            />,
+    }
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
-                        componentSlot={
-                            exampleState.isCustom ? (
-                                <Icon
-                                    fill="none"
-                                    size={exampleState.size}
-                                    stroke={exampleState.color}
-                                    strokeWidth="2"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
-                                </Icon>
-                            ) : (
-                                <Tag
-                                    color={exampleState.color}
-                                    size={exampleState.size}
-                                    {...specialProps}
-                                />
-                            )
+                        componentSlot={exampleState.isCustom
+                            ? displayExample['component-icon-custom']
+                            : displayExample[exampleState.viewCategory]
                         }
                     />
                     <ExampleControls
@@ -489,26 +595,7 @@ const IconExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`
-import React, {useState} from 'react';
-import {Icon, ${exampleState.icon}} from '@cmds/icon';
-
-const Example = () => {
-    return (
-        ${exampleState.isCustom ? `<Icon
-            fill="none"
-            size="${exampleState.size}"
-            stroke="${exampleState.color}"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-        >
-            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
-        </Icon>` : showIconOutput()}
-    );
-}
-
-export {Example};
-`}
+                overrideOutput={showCode[exampleState.viewCategory]}
             />
         </div>
     );

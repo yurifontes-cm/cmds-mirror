@@ -1,19 +1,8 @@
-export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
+import {ActivePage} from './ActivePageType';
 
-export type ActivePage =
-    | 'getstarted'
-    | 'account'
-    | 'team'
-    | 'billing'
-    | 'overview'
-    | 'campaigns'
-    | 'automation'
-    | 'subscribers'
-    | 'transactional'
-    | 'insights'
-    | 'integrations'
-    | 'templates'
-    | 'client-settings';
+export {ActivePage};
+
+export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
 export type ChromeOptions = 'none' | 'tabs' | 'all' | string;
 

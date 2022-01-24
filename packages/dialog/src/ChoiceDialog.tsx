@@ -1,22 +1,56 @@
 import React from 'react';
 import {Dialog} from './Dialog';
 import {Spacing} from '@cmds/spacing';
+import './ChoiceDialog.scss';
+import classNames from 'classnames';
 
 interface ChoiceDialogProps {
-    primaryButtonSlot: React.ReactNode;
-    secondaryButtonSlot?: React.ReactNode;
+    /**
+     * Contents of the dialog.
+     */
     children: React.ReactNode;
+    /**
+     * Title for the dialog.
+     */
     title: string;
-    onClose: () => void;
+    /**
+     * A unique identifier for the component.
+     */
     id?: string;
+    /**
+     * Allows the Dialog to be dismissed by clicking the area outside of it.
+     */
     isDismissibleOutside?: boolean;
+    /**
+     * Signals if focus lock is disabled on the component.
+     */
     isFocusLockDisabled?: boolean;
+    /**
+     * A hook to fire when the dialog close button is clicked. To be set in the parent component.
+     */
+    onClose: () => void;
+    /**
+     * Primary call to action.
+     */
+    primaryButtonSlot: React.ReactNode;
+    /**
+     * Secondary action.
+     */
+    secondaryButtonSlot?: React.ReactNode;
+    /**
+     * Sets the width of the dialog.
+     */
     width?: string;
 }
 
 const ChoiceDialog = ({title, onClose, id = 'choice', children, isDismissibleOutside = false, isFocusLockDisabled = false, width = '652px', primaryButtonSlot, secondaryButtonSlot}: ChoiceDialogProps) => {
     return (
-        <div className="cmds-choice-dialog">
+        <div
+            className={classNames({
+            'cmds-choice-dialog': true,
+            'cmds-choice-dialog--has-primary-action': Boolean(primaryButtonSlot),
+            'cmds-choice-dialog--has-secondary-action': Boolean(secondaryButtonSlot),
+        })}>
             <Dialog
                 ariaLabel={title}
                 hasDividers={true}
@@ -30,7 +64,7 @@ const ChoiceDialog = ({title, onClose, id = 'choice', children, isDismissibleOut
                     {children}
                 </Spacing>}
                 footerSlot={<Spacing horizontal="medium" vertical="base">
-                    <div className="cmds-g-layout-grouping">
+                    <div className="cmds-choice-dialog__actions">
                         {primaryButtonSlot}
                         {secondaryButtonSlot}
                     </div>

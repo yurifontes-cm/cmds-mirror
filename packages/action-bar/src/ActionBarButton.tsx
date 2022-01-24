@@ -1,6 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import {PreviewIcon} from '@cmds/icon';
 import './ActionBar.scss';
 
 interface ActionBarButonProps {

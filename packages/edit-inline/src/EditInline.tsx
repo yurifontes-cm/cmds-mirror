@@ -6,15 +6,45 @@ import FocusLock from 'react-focus-lock';
 import './EditInline.scss';
 
 interface EditInlineProps {
+    /**
+     * Supplies an accessible label for the component.
+     */
     ariaLabel: string;
+    /**
+     * Text for the call to action.
+     */
     buttonText?: string;
+    /**
+     * A function that is called when the component is saved in the editable state.
+     */
     onSave: (value: string) => void;
+    /**
+     * A function that is called to handle temporary state change before the user saves.
+     */
     onTempChange?: (value: string) => void;
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * Signals if focus lock is disabled on the component.
+     */
     isFocusLockDisabled?: boolean;
+    /**
+     * Signals if the component is in an invalid state.
+     */
     isInvalid?: boolean;
+    /**
+     * Sets the component to require user input for successful form submission.
+     */
     required?: boolean;
+    /**
+     * Determines the type of form interaction for the component, whether confirmation is required for saving.
+     */
     type?: 'confirm' | 'basic';
+    /**
+     * The value of the text input.
+     */
     value: string;
     /**
      * Provides a way to manage visual breaking changes.

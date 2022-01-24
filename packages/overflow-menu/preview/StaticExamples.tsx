@@ -57,89 +57,6 @@ const CustomOverflowMenuItem = (overflowItemProps) => {
 
 export const staticExamples = [
     {
-        name: 'Default',
-        component: () => (
-            <div>
-                <div style={{display: 'flex', padding: '10rem'}}>
-                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                        <OverflowMenu id="menu-1" position="bottom-left">
-                            <CustomOverflowMenuItem>Duplicate</CustomOverflowMenuItem>
-                            <OverflowMenuItem>Delete</OverflowMenuItem>
-                            <OverflowMenuItem>Move</OverflowMenuItem>
-                            <OverflowMenuItem>Something else</OverflowMenuItem>
-                        </OverflowMenu>
-                        <div style={{paddingTop: '1rem'}}>(bottom left)</div>
-                    </div>
-                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                        <OverflowMenu id="menu-2" position="bottom-right">
-                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                            <OverflowMenuItem>Delete</OverflowMenuItem>
-                            <OverflowMenuItem>Move</OverflowMenuItem>
-                            <OverflowMenuItem>Something else</OverflowMenuItem>
-                        </OverflowMenu>
-                        <div style={{paddingTop: '1rem'}}>(bottom right)</div>
-                    </div>
-                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                        <OverflowMenu id="menu-3" position="top-left">
-                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                            <OverflowMenuItem>Delete</OverflowMenuItem>
-                            <OverflowMenuItem>Move</OverflowMenuItem>
-                            <OverflowMenuItem>Something else</OverflowMenuItem>
-                        </OverflowMenu>
-                        <div style={{paddingTop: '1rem'}}>(top left)</div>
-                    </div>
-                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                        <OverflowMenu id="menu-4" position="left-middle">
-                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                            <OverflowMenuItem>Delete</OverflowMenuItem>
-                            <OverflowMenuItem>Move</OverflowMenuItem>
-                            <OverflowMenuItem>Something else</OverflowMenuItem>
-                        </OverflowMenu>
-                        <div style={{paddingTop: '1rem'}}>(left middle)</div>
-                    </div>
-                </div>
-                <div style={{display: 'flex', padding: '10rem'}}>
-                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                        <OverflowMenu id="menu-5" position="right-middle">
-                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                            <OverflowMenuItem>Delete</OverflowMenuItem>
-                            <OverflowMenuItem>Move</OverflowMenuItem>
-                            <OverflowMenuItem>Something else</OverflowMenuItem>
-                        </OverflowMenu>
-                        <div style={{paddingTop: '1rem'}}>(right middle)</div>
-                    </div>
-                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                        <OverflowMenu id="menu-6" position="top-right">
-                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                            <OverflowMenuItem>Delete</OverflowMenuItem>
-                            <OverflowMenuItem>Move</OverflowMenuItem>
-                            <OverflowMenuItem>Something else</OverflowMenuItem>
-                        </OverflowMenu>
-                        <div style={{paddingTop: '1rem'}}>(top right)</div>
-                    </div>
-                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                        <OverflowMenu id="menu-7" position="top-center">
-                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                            <OverflowMenuItem>Delete</OverflowMenuItem>
-                            <OverflowMenuItem>Move</OverflowMenuItem>
-                            <OverflowMenuItem>Something else</OverflowMenuItem>
-                        </OverflowMenu>
-                        <div style={{paddingTop: '1rem'}}>(top center)</div>
-                    </div>
-                    <div style={{width: '25%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                        <OverflowMenu id="menu-8" position="bottom-center">
-                            <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                            <OverflowMenuItem>Delete</OverflowMenuItem>
-                            <OverflowMenuItem>Move</OverflowMenuItem>
-                            <OverflowMenuItem>Something else</OverflowMenuItem>
-                        </OverflowMenu>
-                        <div style={{paddingTop: '1rem'}}>(bottom center)</div>
-                    </div>
-                </div>
-            </div>
-        ),
-    },
-    {
         name: 'Custom button',
         category: 'Trigger',
         component: () => (
@@ -196,33 +113,13 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Trigger with icon',
-        category: 'Trigger',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu
-                    buttonSlot={
-                        <button>
-                            <SearchIcon />
-                        </button>
-                    }
-                    id="yup">
-                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                    <OverflowMenuItem>Move</OverflowMenuItem>
-                    <OverflowMenuItem>Click me</OverflowMenuItem>
-                    <OverflowMenuItem>Delete</OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        ),
-    },
-    {
         name: 'Fully custom trigger',
         category: 'Trigger',
         component: () => (
             <div style={{padding: '0 15rem'}}>
                 <OverflowMenu
                     buttonSlot={
-                        <button className="jimmy">
+                        <button>
                             <span style={{display: 'flex'}}>
                                 <span>
                                     <SearchIcon />
@@ -296,89 +193,6 @@ export const staticExamples = [
                     </OverflowMenuItem>
                     <OverflowMenuItem href="https://cmds.campmon.com/" onClick={() => console.log('Ooooo HELLLo')}>
                         should be button if I add link and onClick
-                    </OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        ),
-    },
-    {
-        name: '`isActive` with state container',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <StateContainer>
-                    {(isActive) => (
-                        <OverflowMenu id="stuff" isActive={isActive}>
-                            <OverflowMenuItem href="https://campaignmonitor.com/">
-                                help! I am a link to CM
-                            </OverflowMenuItem>
-                            <OverflowMenuItem href="https://cmds.campmon.com/">CMDS docs</OverflowMenuItem>
-                            <OverflowMenuItem onClick={() => console.log('Ooooo HELLLo')}>
-                                button will console log ⚡️
-                            </OverflowMenuItem>
-                            <OverflowMenuItem
-                                href="https://cmds.campmon.com/"
-                                onClick={() => console.log('Ooooo HELLLo')}>
-                                should be button if I add link and onClick
-                            </OverflowMenuItem>
-                        </OverflowMenu>
-                    )}
-                </StateContainer>
-            </div>
-        ),
-    },
-    {
-        name: 'Applying links and buttons',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu id="stuff">
-                    <OverflowMenuItem href="https://campaignmonitor.com/" isLinkNewWindow={true}>
-                        help! I am a link to CM
-                    </OverflowMenuItem>
-                    <OverflowMenuItem href="https://cmds.campmon.com/">CMDS docs</OverflowMenuItem>
-                    <OverflowMenuItem onClick={() => console.log('Ooooo HELLLo')}>
-                        button will console log ⚡️
-                    </OverflowMenuItem>
-                    <OverflowMenuItem href="https://cmds.campmon.com/" onClick={() => console.log('Ooooo HELLLo')}>
-                        should be button if I add link and onClick
-                    </OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        ),
-    },
-    {
-        name: 'Destructive action',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu id="campaigns">
-                    <OverflowMenuItem href="https://cmds.campmon.com/">Duplicate</OverflowMenuItem>
-                    <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>
-                        Run a design and spam test
-                    </OverflowMenuItem>
-                    <OverflowMenuItem
-                        isDestructiveAction={true}
-                        onClick={(event) => {
-                            // event!.preventDefault();
-                            console.log('Delete!');
-                        }}>
-                        Delete
-                    </OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        ),
-    },
-    {
-        name: 'Links in new window',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu id="campaigns">
-                    <OverflowMenuItem href="https://cmds.campmon.com/" isLinkNewWindow={true}>
-                        Duplicate
-                    </OverflowMenuItem>
-                    <OverflowMenuItem href="https://cmds.campmon.com/" isLinkNewWindow={true}>
-                        Run a design and spam test
-                    </OverflowMenuItem>
-                    <OverflowMenuItem href="https://cmds.campmon.com/" isLinkNewWindow={true}>
-                        Delete
                     </OverflowMenuItem>
                 </OverflowMenu>
             </div>
@@ -650,61 +464,6 @@ export const staticExamples = [
                     </OverflowMenu>
                     <div style={{paddingTop: '1rem'}}>5</div>
                 </div>
-            </div>
-        ),
-    },
-    {
-        name: 'Default',
-        category: 'With Divider',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu id="with-divider">
-                    <OverflowMenuItem hasDivider={true}>Duplicate</OverflowMenuItem>
-                    <OverflowMenuItem>Move</OverflowMenuItem>
-                    <OverflowMenuItem hasDivider={true}>Click me</OverflowMenuItem>
-                    <OverflowMenuItem>Delete</OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        ),
-    },
-    {
-        name: 'Default',
-        category: 'Accessibility',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu menuTitle="Campaigns" id="yup">
-                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                    <OverflowMenuItem>Move</OverflowMenuItem>
-                    <OverflowMenuItem>Click me</OverflowMenuItem>
-                    <OverflowMenuItem>Delete</OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        ),
-    },
-    {
-        name: 'Default',
-        category: 'Disabled',
-        component: () => (
-            <div style={{padding: '0 25rem'}}>
-                <OverflowMenu id="icons">
-                    <OverflowMenuItem iconSlot={<StarIcon size="24" />} isDisabled={true}>
-                        Disabled Button
-                    </OverflowMenuItem>
-                    <OverflowMenuItem
-                        iconSlot={<SearchIcon size="24" />}
-                        href="https://campaignmonitor.com"
-                        isDisabled={true}>
-                        Disabled Link
-                    </OverflowMenuItem>
-                    <OverflowMenuItem iconSlot={<SearchIcon size="24" />} href="https://campaignmonitor.com">
-                        Enabled Links
-                    </OverflowMenuItem>
-                    <OverflowMenuItem iconSlot={<SearchIcon size="24" />}>Magnify that shit</OverflowMenuItem>
-                    <OverflowMenuItem iconSlot={<DownloadIcon size="24" />}>Download that shit</OverflowMenuItem>
-                    <OverflowMenuItem isDestructiveAction={true} iconSlot={<CloseIcon size="24" />}>
-                        Cancel and move to drafts
-                    </OverflowMenuItem>
-                </OverflowMenu>
             </div>
         ),
     },

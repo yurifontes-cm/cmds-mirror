@@ -65,7 +65,12 @@ const colorCategories = {
 }
 
 const generalCategories = {
+    color: 'Color',
     layers: 'Layers',
+    shadow: 'Shadow',
+    size: 'Size',
+    spacing: 'Spacing',
+    typography: 'Typography',
 }
 
 const colorCategoryKeys = Object.keys(colorCategories);
@@ -153,7 +158,7 @@ const textTokens = [
         value: '$cmds-g-color-grey-900',
         keywords: ['form'],
         description: 'Default text colour used everywhere in our application',
-        category: categories.text,
+        category: categories.color,
     }),
 
     // greys
@@ -161,25 +166,25 @@ const textTokens = [
         id: '$cmds-g-color-text-secondary-dark',
         value: '$cmds-g-color-grey-800',
         description: 'Darker alternative text colour',
-        category: categories.text,
+        category: categories.color,
     }),
     createGlobalToken({
         id: '$cmds-g-color-text-secondary-medium',
         value: '$cmds-g-color-grey-700',
         description: 'Medium alternative text colour',
-        category: categories.text,
+        category: categories.color,
     }),
     createGlobalToken({
         id: '$cmds-g-color-text-secondary-light',
         value: '$cmds-g-color-grey-600',
         description: 'Light alternative text colour',
-        category: categories.text,
+        category: categories.color,
     }),
     createGlobalToken({
         id: '$cmds-g-color-text-inactive',
         value: '$cmds-g-color-grey-500',
         description: 'Inactive text colour',
-        category: categories.text,
+        category: categories.color,
     }),
 
     createGlobalToken({
@@ -189,14 +194,14 @@ const textTokens = [
         value: '#434d5d',
         description: 'Form label color',
         keywords: ['form'],
-        category: categories.text,
+        category: categories.color,
     }),
 
     createGlobalToken({
         id: '$cmds-g-color-link',
         value: '$cmds-g-color-blue-600',
         description: 'The main link colour for our application',
-        category: categories.text,
+        category: categories.color,
     }),
 
     // red
@@ -204,14 +209,14 @@ const textTokens = [
         id: '$cmds-g-color-link-destructive',
         value: '$cmds-g-color-red-700',
         description: 'The text colour for a destructive action',
-        category: categories.text,
+        category: categories.color,
     }),
 
     createGlobalToken({
         id: '$cmds-g-color-link-secondary',
         value: '$cmds-g-color-grey-800',
         description: 'The main link colour for our application',
-        category: categories.text,
+        category: categories.color,
     }),
 
 ]
@@ -223,7 +228,7 @@ const statusBadgeTokens = [
         value: '$cmds-g-color-green-900',
         hidden: true,
         description: 'Colour for positive status badge text on a green background',
-        category: categories.text,
+        category: categories.color,
     }),
 
     createGlobalToken({
@@ -231,7 +236,7 @@ const statusBadgeTokens = [
         value: '$cmds-g-color-red-900',
         hidden: true,
         description: 'Colour for negative status badge text on a red background',
-        category: categories.text,
+        category: categories.color,
     }),
 ];
 
@@ -321,17 +326,19 @@ const formBase = [
     createGlobalToken({
         id: '$cmds-g-form-focus-border-color',
         value: '$cmds-g-color-blue-500',
-        category: categories.formFocus,
+        category: categories.border,
         keywords: ['form focus'],
         description: 'Focus colour used on the inner ring of the box shadow of form focus',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-focus-glow-color',
-        value: 'rgba($cmds-g-color-blue-500, 0.25)',
-        category: categories.formFocus,
+        // should map to $cmds-g-color-blue, 0.25
+        // value: 'rgba($cmds-g-color-blue-500, 0.25)',
+        value: 'rgba(80, 156, 246, 0.25)',
+        category: categories.color,
         keywords: ['form focus'],
-        description: 'Focus colour used on the outter ring of the box shadow of form focus',
+        description: 'Focus colour used on the outer ring of the box shadow of form focus',
     }),
 
 
@@ -339,14 +346,14 @@ const formBase = [
         id: '$cmds-g-form-invalid-focus-border-color',
         value: '$cmds-g-color-red-700',
         keywords: ['form error'],
-        category: categories.formFocus,
+        category: categories.border,
         description: 'Focus colour used on the inner ring of the box shadow of invalid form focus',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-glow-color',
         value: '$cmds-g-color-red-500',
-        category: categories.formError,
+        category: categories.color,
         keywords: ['form error'],
         description: 'Focus colour used on the outer ring of the box shadow of invalid form focus',
     }),
@@ -359,7 +366,7 @@ const form = [
         id: '$cmds-g-form-border-shadow',
         value: `inset 0 0 0 1px $cmds-g-color-border-primary`,
         displayProperty: 'box-shadow',
-        category: categories.form,
+        category: categories.shadow,
         keywords: ['form'],
         actualValue: `inset 0 0 0 1px ${extractTokenValue(borders, '$cmds-g-color-border-primary')}`,
         description: 'Box shadow to create a faux-border around form elements',
@@ -370,7 +377,7 @@ const form = [
         displayProperty: 'box-shadow',
         value: `inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color`,
         actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-focus-border-color')}, 0 0 0 3px ${extractTokenValue(formBase, '$cmds-g-form-focus-glow-color')}`,
-        category: categories.formFocus,
+        category: categories.shadow,
         keywords: ['form focus'],
         description: 'Box shadow to create a faux-border around form elements',
     }),
@@ -381,7 +388,7 @@ const form = [
         value: `inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color`,
         keywords: ['form error'],
         actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-invalid-focus-border-color')}, 0 0 4px 0 ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}, 0 0 2px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
-        category: categories.formError,
+        category: categories.shadow,
         description: 'Box shadow to create an invalid state around a form element',
     }),
 
@@ -391,7 +398,7 @@ const form = [
         value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 11px -2px $cmds-g-form-invalid-glow-color',
         actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-invalid-focus-border-color')}, 0 0 4px 0 ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}, 0 0 11px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
         keywords: ['form error'],
-        category: categories.formError,
+        category: categories.shadow,
         description: 'Box shadow to create an invalid state around a form element while focused',
     }),
 
@@ -401,7 +408,7 @@ const form = [
         displayProperty: 'font-size',
         value: '$cmds-g-font-size-small',
         keywords: ['font size', 'form'],
-        category: categories.formFont,
+        category: categories.typography,
         description: 'Standard font size on all form elements',
     }),
 
@@ -410,16 +417,16 @@ const form = [
         displayProperty: 'font-size',
         value: '$cmds-g-font-size-small',
         keywords: ['font size', 'form', 'label'],
-        category: categories.formFont,
+        category: categories.typography,
         description: 'Font size for form label elements',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-label-font-weight',
-        displayProperty: 'font-size',
+        displayProperty: 'typography',
         value: '$cmds-g-font-weight-normal',
         keywords: ['font size', 'form', 'label'],
-        category: categories.formFont,
+        category: categories.typography,
         description: 'Font size for form label elements',
     }),
 
@@ -429,7 +436,7 @@ const form = [
         displayProperty: 'padding',
         value: '$cmds-g-space-tiny',
         keywords: ['font size', 'form'],
-        category: categories.formSpacing,
+        category: categories.spacing,
         description: 'Space between a form element and its connected element',
     }),
 
@@ -438,7 +445,7 @@ const form = [
         displayProperty: 'padding',
         value: '$cmds-g-spacing-x-small',
         keywords: ['font size', 'form', 'label'],
-        category: categories.formSpacing,
+        category: categories.spacing,
         description: 'Space between a form element and its connected element',
     }),
 
@@ -448,7 +455,7 @@ const form = [
         displayProperty: 'padding',
         value: '46',
         keywords: ['min height', 'height', 'form'],
-        category: categories.formSizing,
+        category: categories.size,
         description: 'Minimum height for elements like select and input',
     }),
 

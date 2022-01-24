@@ -1,6 +1,6 @@
 {
   "name": "@cmds/banner",
-  "version": "11.2.2",
+  "version": "11.3.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",

@@ -1,3 +1,10 @@
+#### 6.3.2 (23 Dec 2021)
+* Add: Categories for variables where it was missing.
+* Update: Categories for existing variables to be more generic.
+
+#### 6.3.0 (25 Nov 2021)
+* Add: new set of Envelope colours with `light` and `lighter` shades.
+
 #### 6.2.2 (25 Oct 2021)
 * Fix: Global tokens display types that should have been `background` (website only).
 

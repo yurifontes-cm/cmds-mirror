@@ -3,7 +3,8 @@ import {AgencyHeader} from './components/Agency/AgencyHeader';
 import {DirectHeader} from './components/Direct/DirectHeader';
 import './CmHeader.scss';
 import {CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
-import {Notification, Permissions, NotificationInboxActions, AccountType, ActivePage, Client} from './CmHeader.types';
+import {Notification, Permissions, NotificationInboxActions, AccountType, Client} from './CmHeader.types';
+import {ActivePage} from './CmHeader.types';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
 import {HeaderUserDataProvider} from './HeaderUserDataContext';
 import {ActivePageContextProvider} from './ActivePageContext';
@@ -11,22 +12,39 @@ import {NotificationsContextProvider} from './components/Notifications/Notificat
 import {SkipLinks} from './components/SkipLinks/SkipLinks';
 
 export interface CmHeaderProps {
+     /** accountType - handled by the request  */
     accountType: AccountType;
+    /** accountId - handled by the request  */
     accountId: string;
+    /** A set of actions for the notification inbox */
     actions: NotificationInboxActions;
+    /** Allows you to set the active page in the navigation */
     active: ActivePage;
+    /** Background colour - sets the background of the agency/multi team header - handled by the request */
     backgroundColor: string;
+    /** Boolean to show the billing lozenge - handled by the request */
     billingPlanSelected: boolean;
+    /** Billing plan source - handled by the request */
     billingPlanSource: string;
+    /** clientId - handled by the request */
     clientId: string;
+    /** Shows the client name - handled by the request */
     clientName: string;
+    /** Email address - handled by the request */
     email: string;
+    /** client list - handled by the request */
     clients: Client[];
+    /** logoUrl - handled by the request */
     logoUrl: string;
+    /** name - handled by the request */
     name: string;
+    /** notifications - handled by the notification request */
     notifications: Notification[];
+    /** permissions - handled by the request */
     permissions: Permissions;
+    /** client siteName - handled by the request */
     siteName: string;
+    /** hasErrors - handled by the request */
     hasErrors?: boolean;
 }
 
@@ -69,14 +87,13 @@ const CmHeader = ({
         setupguide: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
-        hasHeaderHelpLink: true,
     },
     siteName = 'Site',
     hasErrors,
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
 
-    const {chromeOptions, admin, isCommerceInNewTab, hasHeaderHelpLink} = permissions;
+    const {chromeOptions, admin, isCommerceInNewTab} = permissions;
 
     const isAdmin = admin;
 
@@ -96,7 +113,6 @@ const CmHeader = ({
             isAdmin,
             nonadmin: !admin,
             isCommerceInNewTab,
-            hasHeaderHelpLink: hasHeaderHelpLink ?? true,
         },
         email,
         name,

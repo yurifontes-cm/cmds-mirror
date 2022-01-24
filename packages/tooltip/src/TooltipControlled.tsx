@@ -5,13 +5,37 @@ import classNames from 'classnames';
 import './TooltipControlled.scss';
 
 interface ControlledTooltipProps {
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * Main content for the tooltip.
+     */
     tooltipSlot: React.ReactNode;
+    /**
+     * Button trigger for the tooltip.
+     */
     buttonSlot: React.HTMLProps<HTMLButtonElement>;
+    /**
+     * A function that is called when the tooltip trigger button is clicked.
+     */
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    /**
+     * Align the text in the tooltip.
+     */
     textAlign?: 'left' | 'center';
+    /**
+     * Specifies the type of tooltip.
+     */
     type?: 'tooltip' | 'infotip';
+    /**
+     * Allows you to set the width of the tooltip.
+     */
     width?: string;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
 }
 

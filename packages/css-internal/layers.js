@@ -4,6 +4,7 @@ export const layers = [
                id: '$cmds-g-layer-underneath',
                value: '-1',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -11,6 +12,7 @@ export const layers = [
                id: '$cmds-g-layer-0',
                value: '0',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -18,6 +20,7 @@ export const layers = [
                id: '$cmds-g-layer-1',
                value: '1',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -25,6 +28,7 @@ export const layers = [
                id: '$cmds-g-layer-2',
                value: '2',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -32,6 +36,7 @@ export const layers = [
                id: '$cmds-g-layer-3',
                value: '3',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -39,6 +44,7 @@ export const layers = [
                id: '$cmds-g-layer-4',
                value: '4',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -46,6 +52,7 @@ export const layers = [
                id: '$cmds-g-layer-5',
                value: '5',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -53,6 +60,7 @@ export const layers = [
                id: '$cmds-g-layer-6',
                value: '6',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -60,6 +68,7 @@ export const layers = [
                id: '$cmds-g-layer-7',
                value: '7',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -67,6 +76,7 @@ export const layers = [
                id: '$cmds-g-layer-8',
                value: '8',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -74,6 +84,7 @@ export const layers = [
                id: '$cmds-g-layer-9',
                value: '9',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
            {
@@ -81,6 +92,7 @@ export const layers = [
                id: '$cmds-g-layer-10',
                value: '10',
                type: 'layers',
+               category: 'Layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
            },
        ];

@@ -16,6 +16,10 @@ const customProps = [
         description: 'Line height of heading only.',
     },
     {
+        name: '--cmds-interface-banner-heading-margin-top',
+        description: 'Margin above heading to align with icon',
+    },
+    {
         name:'--cmds-interface-banner-font-size',
         description: 'Font size of text content as a whole.',
     },

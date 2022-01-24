@@ -32,9 +32,6 @@ const controls = [
             {
                 name: 'Actions menu',
                 id: 'hasActions',
-                disableRule: (exampleState: any) => {
-                    return exampleState.layout === 'gallery';
-                },
             },
             {
                 name: 'Custom actions',
@@ -43,7 +40,7 @@ const controls = [
             {
                 name: 'Loading state',
                 id: 'isLoading',
-                disableRule: (exampleState: any) => {
+                hideOption: (exampleState: any) => {
                     return exampleState.thumbnail === 'none';
                 },
             },
@@ -87,27 +84,21 @@ const controls = [
         name: 'Thumbnail image',
         id: 'thumbnail',
         type: 'union',
+        hideGroup: (exampleState: any) => {
+            return exampleState.isLoading === true;
+        },
         values: [
             {
                 name: 'URL',
                 id: 'url',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isLoading === true;
-                },
             },
             {
                 name: 'Image tag',
                 id: 'slot',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isLoading === true;
-                },
             },
             {
                 name: 'None',
                 id: 'none',
-                disableRule: (exampleState: any) => {
-                    return exampleState.isLoading === true;
-                },
             },
         ],
     },

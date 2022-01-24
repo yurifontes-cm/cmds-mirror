@@ -50,21 +50,21 @@ export interface TypeaheadProps extends Props {
     prefixText?: string;
     /** Allows for options to be created on the fly. */
     isCreateable?: boolean;
-    /** validation */
+    /** 🚀 validation 🚀 */
     isValidNewOption?: (value: string) => boolean;
-    /* Text to display when there are no options. */
+    /** Text to display when there are no options. */
     noOptionsMessage?: (obj: {inputValue: string}) => string | null;
-    /* Handle blur events on the control. */
+    /** Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
-    /* Handle focus events on the control. */
+    /** Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
-    /* Handle change events on the input field. */
+    /** Handle change events on the input field. */
     onInputChange?: (newValue: string, actionMeta?: InputActionMeta) => void;
-    /* Handle key down events on the select. */
+    /** Handle key down events on the select. */
     onKeyDown?: (event: React.KeyboardEvent) => void;
-    /* Handle the menu opening. */
+    /** Handle the menu opening. */
     onMenuOpen?: () => void;
-    /* Handle the menu closing. */
+    /** Handle the menu closing. */
     onMenuClose?: () => void;
     /** Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook. */
     qaOverride?: string;

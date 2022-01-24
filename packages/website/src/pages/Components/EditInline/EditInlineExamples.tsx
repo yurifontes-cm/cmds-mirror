@@ -156,7 +156,7 @@ const Example = () => {
             id="default"${exampleState.hasButtonText ? `
             buttonText="Rename"` : ``}
             type="${exampleState.type}"
-            label="Name your campaign"
+            ariaLabel="Name your campaign"
             onSave={(text) => {
                 setTextValue(text);
             }}

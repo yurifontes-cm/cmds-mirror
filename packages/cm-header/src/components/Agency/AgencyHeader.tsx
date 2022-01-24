@@ -23,9 +23,7 @@ interface AgencyHeaderProps {
     backgroundColor: string;
 }
 
-const AgencyHeader = ({
-    backgroundColor,
-}: AgencyHeaderProps) => {
+const AgencyHeader = ({backgroundColor}: AgencyHeaderProps) => {
     const {isHeaderLayerActive} = useContext(ActiveLayerContext);
     const {clientId, permissions, name, isTabsMode} = useContext(HeaderUserDataContext);
 
@@ -38,11 +36,10 @@ const AgencyHeader = ({
                 'is-layer-active': isHeaderLayerActive,
                 'qa-site-header': true,
                 't-light-header': isLightHeader(backgroundColor),
+                'cmds-cm-header--agency': true,
             })}
             role="banner">
-            {!isTabsMode && (
-                <AgencyPanel backgroundColor={backgroundColor} />
-            )}
+            {!isTabsMode && <AgencyPanel backgroundColor={backgroundColor} />}
             {!isAgencyAdminPageActive && (
                 <SiteNavigationPanel isAgencyClient={true}>
                     <SiteNavigation />
@@ -50,7 +47,6 @@ const AgencyHeader = ({
                         <ul className="cmds-header__site-navigation-secondary">
                             {createAgencySiteNavigationSecondaryLinks(clientId!)
                                 .filter((item) => {
-
                                     const hasNoPermissionRequirement = item.permissions.length === 0;
 
                                     if (hasNoPermissionRequirement) {
@@ -59,7 +55,8 @@ const AgencyHeader = ({
 
                                     return (
                                         permissions!.admin ||
-                                        item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode
+                                        (item.permissions.every((permission) => permissions![permission] as boolean) &&
+                                            !isTabsMode)
                                     );
                                 })
                                 .map(({name: linkName, link, qaHook, id}, index) => {

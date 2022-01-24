@@ -4,13 +4,17 @@
  *  NotificationInbox
  */
 .cmds-notification-inbox {
+    display: block;
     height: 18px;
     margin-left: 0;
-    margin-right: 12px;
     padding-left: 4px;
     padding-right: 12px;
     top: 0;
     position: relative;
+}
+
+.cmds-notification-inbox__btn:focus {
+    outline: 0;
 }
 
 .cmds-notification-inbox__svg {

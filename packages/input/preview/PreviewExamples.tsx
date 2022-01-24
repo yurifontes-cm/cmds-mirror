@@ -1,11 +1,10 @@
 import React, {Component, useRef, useState, useEffect} from 'react';
 import {Input, SearchInput} from '../src';
-import {Button} from '@cmds/button';
+import {Button, IconButton} from '@cmds/button';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
 import {Select} from '@cmds/select';
 import {Banner} from '@cmds/banner';
 import {Spacing} from '@cmds/spacing';
-import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const [searchTerm, setSearchTerm] = useState('');
@@ -13,6 +12,18 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const searchInputExampleRef = useRef(null);
 
     const displayConnectRight: {[key: string]: any} = {
+        'connectinput':
+            <Input
+                id="example-connect-right"
+                label="suffix"
+                hideLabel={true}
+            />,
+        'searchinput':
+            <SearchInput
+                id="example-connect-right"
+                label="Search lists"
+                onChange={() => {}}
+            />,
         select: (
             <Select
                 defaultValue=""
@@ -31,7 +42,26 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <option>D.Phil.</option>
             </Select>
         ),
-        button: <Button id="example-input-connect-right">Submit</Button>,
+        'select-error':
+            <Select
+                defaultValue=""
+                label="Suffix"
+                hideLabel={true}
+                id="name-suffix"
+                errorMessage="Please select an option"
+                isInvalid={true}
+                placeholderText="Choose name suffix...">
+                <option>esq.</option>
+                <option>B.A.</option>
+                <option>B.A., Hons.</option>
+                <option>M.A.</option>
+                <option>M.Sc.</option>
+                <option>M.Eng</option>
+                <option>M.D.</option>
+                <option>Ph.D.</option>
+                <option>D.Phil.</option>
+            </Select>,
+        'button': <Button id="example-input-connect-right">Submit</Button>,
     };
 
     const onClear = () => {
@@ -43,47 +73,88 @@ const InteractiveExample = ({controlState: exampleState}) => {
         : setSearchTerm('');
     }
 
-    return (
-        <div style={{width: '100%'}}>
-            {exampleState.viewCategory === 'input' ?
+    const getIcon = (isButton: boolean, icon: React.ReactNode) => {
+        return isButton ? <IconButton onClick={() => console.log('button clicked')}>{icon}</IconButton> : icon
+    }
+
+    const getMaxLength = (isHidden: boolean) => {
+        return isHidden ? 30 : 80;
+    }
+
+    const DefaultInput = () => (
+        <Input
+            id="example-input"
+            label="Full name"
+            onChange={() => {}}
+            {...{
+                connectRight: displayConnectRight[exampleState.connectRight],
+                required: exampleState.required,
+                hideLabel: !exampleState.hasLabel,
+                placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
+                description:
+                    exampleState.hasDescription && 'Supplying all given names is optional',
+                descriptionAction:
+                    exampleState.hasDescriptionAction && <Button appearance="link-secondary">Insert personalization</Button>,
+                errorMessage: exampleState.isInvalid && 'Please fill in this field',
+                disabled: exampleState.disabled,
+                isInvalid: exampleState.isInvalid,
+                isCounterVisible: (exampleState.isCounterVisible || exampleState.isCounterPreFilled) && !exampleState.isCounterHidden,
+                maxLength: (exampleState.isCounterVisible || exampleState.isCounterPreFilled) && getMaxLength(exampleState.isCounterHidden),
+                iconSlotLeft: exampleState.iconSlotLeft && getIcon(exampleState.isIconButton, <SearchIcon size="16" />),
+                iconSlotRight: exampleState.iconSlotRight && getIcon(exampleState.isIconButton, <CloseIcon size="16" />),
+                value: exampleState.isCounterPreFilled ? 'Give yourself a try' : undefined,
+            }}
+        />
+    );
+
+    const RefInput = () => {
+        const inputRef = React.createRef();
+
+        useEffect(() => {
+            if (!inputRef.current) return;
+
+            console.log('ref', inputRef);
+        });
+
+        return (
+            <div>
                 <Input
                     id="example-input"
                     label="Full name"
-                    onChange={() => {}}
-                    {...{
-                        connectRight: displayConnectRight[exampleState.connectRight],
-                        required: exampleState.required,
-                        hideLabel: !exampleState.hasLabel,
-                        placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
-                        description:
-                            exampleState.hasDescription && 'Supplying all given names is optional',
-                        errorMessage: exampleState.isInvalid && 'Please fill in this field',
-                        disabled: exampleState.disabled,
-                        isInvalid: exampleState.isInvalid,
-                        isCounterVisible: exampleState.isCounterVisible,
-                        maxLength: exampleState.isCounterVisible && 80,
-                        iconSlotLeft: exampleState.iconSlotLeft && <SearchIcon size="16" />,
-                        iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
-                    }}
+                    ref={inputRef}
                 />
-            :
-                <SearchInput
-                    id="example-input"
-                    label={exampleState.hasCustomRef ? 'Custom ref test: Type something and clear the input' : 'Search lists'}
-                    onChange={(event: React.FormEvent<HTMLInputElement>) => {
-                        const {value} = event.currentTarget;
+                <div style={{marginTop: '16px'}}>
+                    <Button size="small" appearance="outline" onClick={() => inputRef.current.focus()}>Focus the input</Button>
+                </div>
+            </div>
+        );
+    }
 
-                        setSearchTerm(value);
-                    }}
-                    onClear={onClear}
-                    onKeyPress={(e) => {console.log('key press 🔑', e.currentTarget.value)}}
-                    value={searchTerm}
-                    ref={exampleState.hasCustomRef ? searchInputExampleRef : undefined}
-                    {...{
-                        hideLabel: !exampleState.showLabel,
-                    }}
-                />
-            }
+    const showInput = {
+        'input': <DefaultInput />,
+        'search-input':
+            <SearchInput
+                id="example-input"
+                label={exampleState.hasCustomRef ? 'Custom ref test: Type something and clear the input' : 'Search lists'}
+                onChange={(event: React.FormEvent<HTMLInputElement>) => {
+                    const {value} = event.currentTarget;
+
+                    setSearchTerm(value);
+                }}
+                onClear={onClear}
+                onKeyPress={(e) => {console.log('key press 🔑', e.currentTarget.value)}}
+                value={searchTerm}
+                ref={exampleState.hasCustomRef ? searchInputExampleRef : undefined}
+                {...{
+                    hideLabel: !exampleState.showLabel,
+                }}
+            />,
+        'input-ref': <RefInput />,
+    }
+
+    return (
+        <div style={{width: '100%'}}>
+            {showInput[exampleState.viewCategory]}
         </div>
     )
 }
@@ -103,6 +174,10 @@ const controls = [
                 name: 'SearchInput',
                 id: 'search-input',
             },
+            {
+                name: 'Input with ref',
+                id: 'input-ref',
+            },
         ],
     },
     {
@@ -116,12 +191,60 @@ const controls = [
                 id: 'none',
             },
             {
+                name: 'Input',
+                id: 'connectinput',
+            },
+            {
+                name: 'SearchInput component',
+                id: 'searchinput',
+            },
+            {
                 name: 'Select',
                 id: 'select',
             },
             {
                 name: 'Button',
                 id: 'button',
+            },
+            {
+                name: 'Select with error',
+                id: 'select-error',
+            },
+        ],
+    },
+    {
+        name: 'Description',
+        viewCategories: ['input'],
+        id: 'description',
+        type: 'options',
+        values: [
+            {
+                name: 'Description',
+                id: 'hasDescription',
+            },
+            {
+                name: 'Description action',
+                id: 'hasDescriptionAction',
+            },
+        ],
+    },
+    {
+        name: 'Counter',
+        viewCategories: ['input'],
+        id: 'counter',
+        type: 'options',
+        values: [
+            {
+                name: 'Counter',
+                id: 'isCounterVisible',
+            },
+            {
+                name: 'Pre-filled text',
+                id: 'isCounterPreFilled',
+            },
+            {
+                name: 'Counter hidden with maxLength 30',
+                id: 'isCounterHidden',
             },
         ],
     },
@@ -154,10 +277,6 @@ const controls = [
             {
                 name: 'Disabled',
                 id: 'disabled',
-            },
-            {
-                name: 'Counter',
-                id: 'isCounterVisible',
             },
         ],
     },
@@ -193,6 +312,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Icon properties',
+        viewCategories: ['input'],
+        hideGroup: (exampleState) => {
+            return !exampleState.iconSlotLeft && !exampleState.iconSlotRight
+        },
+        id: 'icon-properties',
+        type: 'options',
+        values: [
+            {
+                name: 'Use IconButton',
+                id: 'isIconButton',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -205,6 +339,7 @@ const controlSetup = {
         isInvalid: false,
         hasPlaceholder: true,
         hasDescription: true,
+        hasDescriptionAction: false,
         hasCustomRef: false,
     }
 }
@@ -216,7 +351,6 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
-    ...staticExamples,
 ];
 
 export {examples};

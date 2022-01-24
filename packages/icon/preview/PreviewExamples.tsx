@@ -1,8 +1,8 @@
 import React, {Component} from 'react';
-import {staticExamples} from './StaticExamples';
 import classNames from 'classnames';
 
 import {
+    MultiStateIcon,
     AddIcon,
     ArrowRightIcon,
     ArrowDownIcon,
@@ -57,8 +57,56 @@ import {
 
 const controls = [
     {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Icon',
+                id: 'component-icon',
+            },
+            {
+                name: 'MultiStateIcon',
+                id: 'component-multi',
+            },
+        ]
+    },
+    {
+        name: 'Symbol',
+        id: 'symbol',
+        viewCategories: ['component-multi'],
+        type: 'select',
+        values: [
+            {
+                name: 'Star',
+                id: 'star',
+            },
+            {
+                name: 'Tick',
+                id: 'tick',
+            },
+        ]
+    },
+    {
+        name: 'State',
+        id: 'state',
+        viewCategories: ['component-multi'],
+        type: 'union',
+        values: [
+            {
+                name: 'Active',
+                id: 'active',
+            },
+            {
+                name: 'Inactive (appears invisible for animation)',
+                id: 'inactive',
+            },
+        ],
+    },
+    {
         name: 'Icon',
         id: 'icon',
+        viewCategories: ['component-icon'],
         type: 'select',
         values: [
             {
@@ -264,6 +312,7 @@ const controls = [
     {
         name: 'Size',
         id: 'size',
+        viewCategories: ['component-icon', 'component-multi'],
         type: 'union',
         values: [
             {
@@ -303,6 +352,7 @@ const controls = [
     {
         name: 'Attributes',
         id: 'attributes',
+        viewCategories: ['component-icon', 'component-multi'],
         type: 'options',
         values: [
             {
@@ -314,6 +364,7 @@ const controls = [
     {
         name: 'Color',
         id: 'color',
+        viewCategories: ['component-icon'],
         type: 'union',
         values: [
             {
@@ -340,9 +391,12 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        viewCategory: 'component-icon',
         size: 'x-large',
         icon: 'InfoIcon',
         color: 'currentColor',
+        symbol: 'star',
+        state: 'active',
     },
 }
 
@@ -411,11 +465,23 @@ const InteractiveExample = ({controlState: exampleState}) => {
             'c-preview': true,
             'c-preview--has-custom-properties': exampleState.hasCustomProps,
         })}>
-            <Tag
-                size={exampleState.size}
-                color={exampleState.color}
-                {...specialProps}
-            />
+            {exampleState.viewCategory === 'component-icon' ?
+                <Tag
+                    size={exampleState.size}
+                    color={exampleState.color}
+                    {...specialProps}
+                />
+            :
+                <MultiStateIcon
+                    size={exampleState.size}
+                    color={exampleState.color}
+                    state={exampleState.state}
+                    symbol={exampleState.symbol}
+                    label="Example label"
+                    isInlineBlock={false}
+                    {...specialProps}
+                />
+            }
         </div>
     );
 }
@@ -426,8 +492,21 @@ const examples = [
         category: 'Interactive',
         component: InteractiveExample,
         controlSetup,
+        codeSample: ({controlState}) => {
+            const showMultiStateIconCode = `<MultiStateIcon${controlState.size ? `
+    size="${controlState.size}"` : '' } ${controlState.state ? `
+    state="${controlState.state}"` : '' } ${controlState.symbol ? `
+    symbol="${controlState.symbol}"` : '' }
+/>`;
+
+            const showCode = {
+                'component-multi': showMultiStateIconCode,
+                'component-icon': `code already in docs 🍩`,
+            }
+
+            return showCode[controlState.viewCategory];
+        },
     },
-    ...staticExamples,
 ];
 
 export {examples};

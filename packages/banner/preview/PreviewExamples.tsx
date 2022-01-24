@@ -1,6 +1,5 @@
 import React, {PureComponent, useState} from 'react';
 import classNames from 'classnames';
-import {staticExamples} from './StaticExamples';
 import {Banner} from '../src/index';
 import './Preview.css';
 
@@ -57,6 +56,10 @@ const controls = [
                 id: 'hasIcon',
             },
             {
+                name: 'No heading',
+                id: 'hideHeading',
+            },
+            {
                 name: 'Custom properties',
                 id: 'hasCustomProps',
             },
@@ -93,6 +96,7 @@ const controlSetup = {
         type: 'default',
         hasIcon: true,
         isDismissible: false,
+        hideHeading: false,
     },
 }
 
@@ -108,11 +112,11 @@ const AdvancedExample = ({controlState}) => {
             <Banner
                 type={controlState.type}
                 hasIcon={controlState.hasIcon}
-                id="ok"
+                id="preview-banner"
                 onClose={controlState.isDismissible ? () => {
                     console.log('close me!');
                 } : undefined}
-                heading={bannerContent.heading}
+                heading={controlState.hideHeading ? '' : bannerContent.heading}
                 appearance={controlState.appearance}>
                     {bannerContent.children}
             </Banner>
@@ -130,5 +134,4 @@ export const examples = [
         description: <p>Hey hows it going</p>,
         codeSample: ({controlState}) => `<Banner type="${controlState.type}" appearance="${controlState.appearance}" />`,
     },
-    ...staticExamples,
 ];

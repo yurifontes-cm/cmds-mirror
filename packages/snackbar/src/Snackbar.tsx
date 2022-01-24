@@ -1,17 +1,7 @@
 import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import './Snackbar.scss';
-
-export interface SnackbarAction {
-    /**
-     * A function that calls when the action button is clicked.
-     */
-    onClick: () => void;
-    /**
-     * Text for the button.
-     */
-    buttonText: string;
-}
+import {SnackbarAction} from './SnackbarActionType';
 
 interface SnackbarProps {
     /**

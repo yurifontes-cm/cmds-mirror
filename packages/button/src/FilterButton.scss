@@ -4,6 +4,11 @@
 .cmds-filter-button {
     display: inline-block;
     position: relative;
+    white-space: nowrap;
+}
+
+.cmds-filter-button__icon {
+    flex-shrink: 0;
 }
 
 .cmds-filter-button__text-btn {

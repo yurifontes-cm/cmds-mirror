@@ -1,16 +1,19 @@
 import React from 'react';
 import {ChartLegend} from '../src';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
         name: 'Variants',
-        id: 'attributes',
-        type: 'options',
+        id: 'appearance',
+        type: 'union',
         values: [
             {
+                name: 'Default',
+                id: 'default',
+            },
+            {
                 name: 'Stacked',
-                id: 'isStacked',
+                id: 'stacked',
             },
         ],
     },
@@ -19,7 +22,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
-        isStacked: false,
+        appearance: 'default',
     },
 }
 
@@ -54,7 +57,7 @@ const chartData = [
 const InteractiveExample = ({controlState: exampleState}) => {
     return (
         <div>
-            <ChartLegend isStacked={exampleState.isStacked} data={chartData as any} />
+            <ChartLegend isStacked={exampleState.appearance === 'stacked'} data={chartData as any} />
         </div>
     )
 }
@@ -66,7 +69,6 @@ const examples = [
         controlSetup,
         component: InteractiveExample,
     },
-    ...staticExamples,
 ];
 
 export {examples};

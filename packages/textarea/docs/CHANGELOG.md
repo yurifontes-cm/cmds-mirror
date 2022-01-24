@@ -1,3 +1,10 @@
+#### 12.3.0 (11 Jan 2022)
+* Add: `counterSlot` for the ability to provide a customised counter.
+
+#### 12.2.0 (11 Jan 2022)
+* Add: `toolbarSlot` for the ability to add toolbar actions under the text input.
+* Add: New `size`, `x-large`.
+
 #### 12.1.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
