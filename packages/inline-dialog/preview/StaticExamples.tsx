@@ -1,8 +1,6 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {InlineDialog, ViewportData} from '../src/InlineDialog';
-import {Calendar} from '@cmds/calendar';
 import {TagIcon} from '@cmds/icon';
-import {Input} from '@cmds/input';
 import {InlineDialogButton} from '../src/InlineDialogButton';
 
 const PropsControlledInlineDialogWithoutFocusableElements = () => {
@@ -207,100 +205,6 @@ const refTest = () => {
 }
 
 
-const CalendarInlineDialogExample = () => {
-
-    const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(false);
-
-    const [dialogOffset, setDialogOffset] = useState<any>({
-        top: '50px',
-        bottom: 'auto',
-        right: 'auto',
-        left: 'auto',
-    });
-
-	const viewportCheck = (viewportData: ViewportData) => {
-        const {isOutOfBoundsTop, isOutOfBoundsBottom} = viewportData;
-
-        if (isOutOfBoundsBottom) {
-
-            setDialogOffset({
-                bottom: '50px',
-                top: 'auto',
-            });
-            // go up
-        }
-
-        if (isOutOfBoundsTop) {
-            setDialogOffset({
-                top: '50px',
-                bottom: 'auto',
-            });
-        }
-
-
-        console.log('viewportData: ', viewportData);
-
-
-    }
-
-
-    const [currentDate, setCurrentDate] = useState({
-        day: 2,
-        month: 2,
-        year: 2020,
-    })
-
-    console.log('current date! ', currentDate);
-
-    return (
-        <div style={{paddingBottom: '100vh'}}>
-            <div style={{marginTop: '50vh'}}>
-                Offset for viewport test
-            </div>
-        <InlineDialog
-            onClose={() => {
-                setCalendarPopupOpen(false);
-            }}
-            onTriggerClick={(openState) => {
-                setCalendarPopupOpen(openState);
-            }}
-            buttonSlot={
-                <button>
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        style={{
-                            display: 'block',
-                            width: '20px',
-                            height: '20px',
-                        }}
-                        viewBox="0 0 24 24">
-                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-                        <path d="M16 2v4M8 2v4M3 10h18" />
-                    </svg>
-                </button>
-            }
-            offset={dialogOffset}
-            onOpenViewportCheck={viewportCheck}
-            contentSlot={
-                <div>
-                <Calendar
-                    numberOfMonths="one" date={currentDate} onSelectDate={({day, month, year}) => {
-        console.log('setting current date to: ', {day, month, year});
-        setCurrentDate({day, month, year});
-    }} id="yep" />
-                </div>
-            }
-            isDialogControlledOpen={isCalendarPopupOpen}
-            id="dialog-calendar"
-        />
-        </div>
-    )
-}
 
 
 const UnstyledButton = () => {
@@ -356,7 +260,7 @@ const InlineDialogButtonExample = () => {
                }
                contentSlot={
                 <div style={{padding: '2rem'}}>
-                    <Input label="Your name" id="inline-dialog-input" onChange={() => {}} value="wat" />
+                    <input />
                 </div>
               }
            />

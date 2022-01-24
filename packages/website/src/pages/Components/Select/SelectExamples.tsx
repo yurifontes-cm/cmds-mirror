@@ -66,16 +66,18 @@ const controls = [
             {
                 name: 'Placeholder',
                 id: 'hasPlaceholder',
-                disableRule: (exampleState: any) => {
-                    return exampleState.hasCustomPlaceholder === true;
+                enableRule: (event: any, exampleState: any) => {
+                    return exampleState.hasCustomPlaceholder === true ? {
+                        hasCustomPlaceholder: false,
+                    } : {}
                 },
             },
             {
                 name: 'Custom placeholder',
                 id: 'hasCustomPlaceholder',
-                enableRule: (event: any, exampleState: any) => {
-                    return {hasPlaceholder: true};
-                },
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasPlaceholder === false;
+                }
             },
             {
                 name: 'Error state',

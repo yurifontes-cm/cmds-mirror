@@ -1,6 +1,6 @@
 {
   "name": "@cmds/card",
-  "version": "6.0.1",
+  "version": "6.0.2",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -51,6 +51,7 @@
   },
   "devDependencies": {
     "@cmds/card-layout": "^0.3.0",
+    "@cmds/choice": "^2.10.2",
     "@cmds/icon": "^10.0.2",
     "@cmds/overflow-menu": "6.1.0",
     "@cmds/spinner": "^5.1.0",

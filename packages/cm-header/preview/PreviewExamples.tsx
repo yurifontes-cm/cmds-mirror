@@ -8,7 +8,7 @@ const clientSetups: {[key: string]: any} = {
     none: [],
     two: [
         {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-        {id: 'a3asfasf', name: 'Prepare to die'},
+        {id: '7A9C2FC7378FE3A5', name: 'chrisw'},
     ],
     eleven: [
         {id: '6BAAC868B1BB6F1C', name: 'aa'},
@@ -19,7 +19,7 @@ const clientSetups: {[key: string]: any} = {
         {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
         {id: '3asfasf', name: 'You killed my father'},
         {id: 'a3asfasf', name: 'Prepare to die'},
-        {id: 'aggg3asfasf', name: 'errr'},
+        {id: '7A9C2FC7378FE3A5', name: 'chrisw'},
         {id: 'aggg3asfasf', name: 'Great scott!'},
         {id: 'aggg3asfasggf', name: 'Yet another client'},
     ],
@@ -129,6 +129,10 @@ const controls = [
                 name: 'Integrations',
                 id: 'integrations',
             },
+            {
+                name: 'Templates',
+                id: 'templates',
+            },
         ],
     },
     {
@@ -189,13 +193,13 @@ const controls = [
         ],
     },
     {
-        name: 'Permissions',
+        name: 'Attributes',
         id: 'attributes',
         type: 'options',
         values: [
             {
-                name: 'Has Help Link',
-                id: 'hasHeaderHelpLink',
+                name: 'Has View Plans',
+                id: 'hasViewPlans',
             },
         ],
     },
@@ -210,7 +214,7 @@ const controlSetup = {
         backgroundSetting: 'default',
         chromeOptions: 'all',
         notificationOption: 'none',
-        hasHeaderHelpLink: true,
+        hasViewPlans: false,
     },
 };
 
@@ -261,7 +265,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             admin: true,
                             templates: true,
                             chromeOptions: exampleState.chromeOptions,
-                            hasHeaderHelpLink: exampleState.hasHeaderHelpLink,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -274,7 +277,80 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         accountType: exampleState.accountType,
                         backgroundColor,
                         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-                        billingPlanSelected: true,
+                        billingPlanSelected: !exampleState.hasViewPlans,
+                        clientName: 'chrisw',
+                        clientId: '7A9C2FC7378FE3A5',
+                        email: 'chrisw@campaignmonitor.com',
+                        logoUrl: '',
+                        name: 'Chris',
+
+                        siteName: 'Campaign Monitor',
+                    }}
+                />
+            </div>
+        </div>
+    );
+};
+const InteractiveExampleResponsive = ({controlState: exampleState}) => {
+    const backgroundSettings: {[key: string]: string} = {
+        default: '4967de',
+        light: 'ffffff',
+        dark: '111111',
+    };
+
+    const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
+
+    const clients = clientSetups[exampleState.clients];
+
+    const renderedClientString =
+        exampleState.accountType !== 'Direct' && exampleState.clients !== 'none'
+            ? `\n\tclients={${JSON.stringify(clients)}}`
+            : '';
+
+    const renderedBackgroundColor =
+        exampleState.accountType !== 'Direct' ? `\n\tbackgroundColor="${backgroundColor}"` : '';
+
+    const renderedPermissions = `\n\tpermissions={
+        chromeOptions: "${exampleState.chromeOptions}",
+    }`;
+
+    const notification = notificationSettings[exampleState.notificationOption];
+
+    const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
+
+    return (
+        <div style={{position: 'fixed', top: '0', left: '0'}}>
+            <div style={{width: '100vw'}}>
+                <CmHeader
+                    {...{
+                        permissions: {
+                            automation: true,
+                            campaigns: true,
+                            insights: true,
+                            integrations: true,
+                            overview: true,
+                            subscribers: true,
+                            transactional: true,
+                            commerce: true,
+                            isCommerceInNewTab: true,
+                            notificationCenter: true,
+                            setupguide: false,
+                            admin: true,
+                            templates: true,
+                            chromeOptions: exampleState.chromeOptions,
+                        },
+                        actions: {
+                            actionOnNotification: () => {},
+                        },
+
+                        notifications: notification,
+                        accountId: '123',
+                        active: exampleState.active,
+                        clients,
+                        accountType: exampleState.accountType,
+                        backgroundColor,
+                        billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                        billingPlanSelected: !exampleState.hasViewPlans,
                         clientName: 'chrisw',
                         clientId: '7A9C2FC7378FE3A5',
                         email: 'chrisw@campaignmonitor.com',
@@ -296,6 +372,13 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
+    {
+        name: 'Responsive',
+        component: InteractiveExampleResponsive,
+        category: 'Interactive',
+        controlSetup,
+    },
+
     ...staticExamples,
 ];
 

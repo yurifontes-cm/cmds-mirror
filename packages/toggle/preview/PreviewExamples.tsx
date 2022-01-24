@@ -1,8 +1,22 @@
 import React, {Component, useState} from 'react';
 import {Toggle} from '../src/toggle';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'type-default',
+            },
+            {
+                name: '5s delay after click',
+                id: 'type-delay',
+            },
+        ],
+    },
     {
         name: 'Appearance',
         id: 'appearance',
@@ -53,6 +67,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        type: 'type-default',
         hideLabel: false,
         isDisabled: false,
         appearance: 'default',
@@ -60,13 +75,22 @@ const controlSetup = {
     },
 }
 
-
 const InteractiveExample = ({controlState: exampleState}) => {
 
     const [toggleState, setToggleState] = useState(false);
 
-    return (
-        <div style={{display: 'flex'}}>
+    const toggleDelayState = () => {
+        console.log('toggle state!');
+        setToggleState(!toggleState);
+    }
+
+    const handleDelayClick = (event: React.FormEvent<HTMLInputElement>) => {
+        event.preventDefault();
+        setTimeout(toggleDelayState, 5000);
+    };
+
+    const showToggle = {
+        'type-default':
             <Toggle
                 {...{
                     hideLabel: exampleState.hideLabel,
@@ -79,16 +103,33 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 name="email-notifications"
                 label="Email notifications for updates"
                 onClick={(event) => {
-                    setToggleState(!toggleState);
+                    setToggleState(!toggleState)
                 }}
                 onChange={(event) => {
                     console.log('Toggle clicked', event.currentTarget.checked);
                     setToggleState(event.currentTarget.checked);
                 }}
                 checked={toggleState}
-            />
-        </div>
-    )
+            />,
+        'type-delay':
+            <Toggle
+                {...{
+                    hideLabel: exampleState.hideLabel,
+                    disabled: exampleState.isDisabled,
+                    appearance: exampleState.appearance,
+                    ...exampleState,
+                }}
+                orientation={exampleState.orientation === 'orientation-default' ? 'default' : exampleState.orientation}
+                id="example-toggle"
+                name="email-notifications"
+                label="Email notifications for updates"
+                onClick={handleDelayClick}
+                onChange={() => {}}
+                checked={toggleState}
+            />,
+    }
+
+    return showToggle[exampleState.type];
 }
 
 
@@ -99,7 +140,6 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
-    ...staticExamples,
 ];
 
 export {examples};

@@ -1,0 +1,98 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+// breakpoints
+$cmds-choice-dialog-small-screen-breakpoint: 370px;
+$cmds-choice-dialog-medium-screen-breakpoint: 550px;
+$cmds-choice-dialog-large-screen-breakpoint: 1010px;
+
+$cmds-choice-dialog-small-screen-footer-buffer: 64;
+$cmds-choice-dialog-small-screen-footer-buffer-secondary-action: 80;
+
+// 370
+.cmds-choice-dialog .cmds-dialog {
+    background: $cmds-g-color-white;
+}
+
+.cmds-choice-dialog .cmds-dialog__position {
+    align-items: flex-start;
+    height: auto;
+    padding: 0;
+}
+
+.cmds-choice-dialog .cmds-dialog__inner-wrapper {
+    border-radius: none;
+    box-shadow: none;
+    max-height: initial;
+    overflow-y: initial;
+    width: 100%;
+}
+
+.cmds-choice-dialog .cmds-dialog__footer {
+    background: $cmds-g-color-white;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    width: 100%;
+}
+
+.cmds-choice-dialog .cmds-dialog__content {
+    padding-bottom: rem($cmds-choice-dialog-small-screen-footer-buffer);
+}
+
+.cmds-choice-dialog.cmds-choice-dialog--has-secondary-action .cmds-dialog__content {
+    padding-bottom: rem($cmds-choice-dialog-small-screen-footer-buffer-secondary-action);
+}
+
+.cmds-choice-dialog .cmds-choice-dialog__actions > * {
+    width: 100%;
+}
+
+.cmds-choice-dialog .cmds-choice-dialog__actions > * + * {
+    margin-top: rem($cmds-g-space-small);
+}
+
+// 550
+@media (min-width: $cmds-choice-dialog-medium-screen-breakpoint) {
+    .cmds-choice-dialog .cmds-dialog {
+        background: $cmds-dialog-overlay-background-color;
+    }
+
+    .cmds-choice-dialog .cmds-choice-dialog__actions {
+        align-items: center;
+        display: flex;
+    }
+
+    .cmds-choice-dialog .cmds-choice-dialog__actions > * {
+        width: auto;
+    }
+
+    .cmds-choice-dialog .cmds-choice-dialog__actions > * + * {
+        margin-left: rem($cmds-g-space-base);
+        margin-top: initial;
+    }
+
+    .cmds-choice-dialog .cmds-dialog__footer {
+        background: initial;
+        position: relative;
+    }
+
+    .cmds-choice-dialog.cmds-choice-dialog--has-secondary-action .cmds-dialog__content,
+    .cmds-choice-dialog .cmds-dialog__content {
+        padding-bottom: initial;
+    }
+
+    .cmds-choice-dialog .cmds-dialog {
+        background: $cmds-dialog-overlay-background-color;
+    }
+
+    .cmds-choice-dialog .cmds-dialog__position {
+        align-items: center;
+        overflow: initial;
+        padding: rem($cmds-g-space-large);
+    }
+
+    .cmds-choice-dialog .cmds-dialog__inner-wrapper {
+        box-shadow: $cmds-g-elevation-2;
+    }
+}

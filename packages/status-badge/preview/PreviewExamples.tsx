@@ -12,6 +12,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     status: exampleState.status === 'neutral-value' ? 'neutral' : exampleState.status,
                     result: exampleState.result
                 }}
+                tooltipPosition={exampleState.tooltipPosition}
             />
         </div>
     )
@@ -27,22 +28,23 @@ const controls = [
             {
                 name: 'Neutral',
                 id: 'neutral',
-                enableRule: (event: any, exampleState: any) => {
-                    return {status: 'empty'};
-                },
             },
             {
                 name: 'Growth',
                 id: 'growth',
-                disableRule: (exampleState: any) => {
-                    return exampleState.status === 'empty';
+                enableRule: (event: any, exampleState: any) => {
+                    if (exampleState.status === 'empty') {
+                        return {status: 'neutral-value'};
+                    }
                 },
             },
             {
                 name: 'Reduction',
                 id: 'reduction',
-                disableRule: (exampleState: any) => {
-                    return exampleState.status === 'empty';
+                enableRule: (event: any, exampleState: any) => {
+                    if (exampleState.status === 'empty') {
+                        return {status: 'neutral-value'};
+                    }
                 },
             },
         ],
@@ -55,8 +57,8 @@ const controls = [
             {
                 name: 'Empty',
                 id: 'empty',
-                enableRule: (event: any, exampleState: any) => {
-                    return {result: 'neutral'};
+                hideOption: (exampleState: any) => {
+                    return exampleState.result !== 'neutral';
                 },
             },
             {
@@ -77,20 +79,52 @@ const controls = [
         name: 'Badge value',
         id: 'badgeValue',
         type: 'union',
+        viewCategories: ['result', 'status'],
+        viewSubCategories: ['neutral-value', 'positive', 'negative'],
         values: [
             {
                 name: 'Zero',
                 id: 'zero',
-                disableRule: (exampleState: any) => {
-                    return exampleState.status === 'empty';
-                },
             },
             {
                 name: 'Fifty',
                 id: 'fifty',
-                disableRule: (exampleState: any) => {
-                    return exampleState.status === 'empty';
-                },
+            },
+        ],
+    },
+    {
+        name: 'Tooltip position',
+        viewSubCategories: ['empty'],
+        id: 'tooltipPosition',
+        type: 'union',
+        values: [
+            {
+                name: 'Bottom center',
+                id: 'bottom-center',
+            },
+            {
+                name: 'Bottom left',
+                id: 'bottom-left',
+            },
+            {
+                name: 'Bottom right',
+                id: 'bottom-right',
+            },
+            {
+                name: 'Left middle',
+                id: 'left-middle',
+            },
+            {
+                name: 'Right middle (default)',
+                id: 'right-middle',
+            },
+            {
+                name: 'Top center',
+                id: 'top-center',
+            },
+            {
+                name: 'Top right',
+                id: 'top-right',
             },
         ],
     },
@@ -102,6 +136,7 @@ const controlSetup = {
         status: 'positive',
         result: 'growth',
         badgeValue: 'fifty',
+        tooltipPosition: 'right-middle',
     }
 }
 
@@ -117,7 +152,6 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
-    ...staticExamples,
 ];
 
 export {examples};

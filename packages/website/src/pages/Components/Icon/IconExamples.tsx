@@ -113,7 +113,7 @@ const controls = [
         id: 'icon',
         viewCategories: ['component-icon'],
         type: 'select',
-        disableRule: (exampleState: any) => {
+        hideGroup: (exampleState: any) => {
             return exampleState.isCustom === true;
         },
         values: [

@@ -1,0 +1,23 @@
+@import '@cmds/css-internal/index.scss';
+
+.c-textarea-toolbar {
+    display: flex;
+}
+
+.c-textarea-toolbar-button {
+    padding: 14px;
+}
+
+.c-textarea-toolbar-button:not(.is-active):hover,
+.c-textarea-toolbar-button:not(.is-active):focus {
+    background-color: $cmds-g-color-grey-100;
+    outline: 0;
+}
+
+.c-textarea-toolbar-button.is-active {
+    background-color: $cmds-g-color-bg-medium;
+}
+
+.c-textarea-toolbar-button.is-active:focus {
+    outline: 0;
+}

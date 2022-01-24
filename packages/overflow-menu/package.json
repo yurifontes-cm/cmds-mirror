@@ -1,6 +1,6 @@
 {
   "name": "@cmds/overflow-menu",
-  "version": "8.3.2",
+  "version": "8.3.7",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -50,6 +50,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
+    "@cm-utils/dom-click-outside": "^2.2.0",
     "es7-object-polyfill": "^1.0.1",
     "react-hotkeys": "^2.0.0"
   },

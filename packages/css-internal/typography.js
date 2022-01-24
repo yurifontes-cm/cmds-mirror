@@ -1,6 +1,6 @@
 export const fontFamily = [
            {
-               category: 'Font stacks',
+               category: 'Typography',
                aliasIds: [],
                type: 'font',
                id: '$cmds-g-font-family',
@@ -8,7 +8,7 @@ export const fontFamily = [
                keywords: ['font', 'fonts', 'font family'],
            },
            {
-               category: 'Font stacks',
+               category: 'Typography',
                aliasIds: [],
                type: 'font',
                id: '$cmds-g-font-family-monospace',
@@ -16,7 +16,7 @@ export const fontFamily = [
                keywords: ['font', 'fonts', 'font family'],
            },
            {
-               category: 'Font stacks',
+               category: 'Typography',
                aliasIds: [],
                type: 'font',
                id: '$cmds-g-font-family-graphik',
@@ -24,7 +24,7 @@ export const fontFamily = [
                keywords: ['font', 'fonts', 'font family'],
            },
            {
-                category: 'Font stacks',
+                category: 'Typography',
                 aliasIds: [],
                 type: 'font',
                 id: '$cmds-g-font-family-code',
@@ -34,6 +34,7 @@ export const fontFamily = [
            {
                aliasIds: [],
                type: 'font',
+               category: 'Typography',
                id: '$cmds-g-line-height',
                value: `1.5`,
                keywords: ['font', 'fonts', 'line-height', 'line height'],
@@ -46,6 +47,8 @@ export const fontSize = [
                id: '$cmds-g-font-size--x-small',
                value: '12px',
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '0.75rem'],
            },
             {
@@ -54,6 +57,8 @@ export const fontSize = [
                 value: '12px',
                 hidden: true,
                 type: 'font',
+                category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '0.75rem'],
             },
             {
@@ -62,6 +67,8 @@ export const fontSize = [
                 value: '13px',
                 hidden: true,
                 type: 'font',
+                category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '0.8125rem'],
             },
             {
@@ -70,6 +77,8 @@ export const fontSize = [
                 value: '14px',
                 hidden: true,
                 type: 'font',
+                category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '0.875rem'],
             },
            {
@@ -77,6 +86,8 @@ export const fontSize = [
                id: '$cmds-g-font-size--small',
                value: '14px',
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '0.875rem'],
            },
             {
@@ -84,6 +95,8 @@ export const fontSize = [
                 id: '$cmds-g-font-size--base',
                 value: '16px',
                 type: 'font',
+                category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', '1rem'],
             },
            {
@@ -92,6 +105,8 @@ export const fontSize = [
                value: '16px',
                hidden: true,
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', 'legacy', '1rem'],
            },
             {
@@ -100,6 +115,8 @@ export const fontSize = [
                 value: '18px',
                 hidden: true,
                 type: 'font',
+                category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '1.125rem'],
             },
            {
@@ -107,6 +124,8 @@ export const fontSize = [
                id: '$cmds-g-font-size--large',
                value: '18px',
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '1.125rem'],
            },
            {
@@ -114,6 +133,8 @@ export const fontSize = [
                id: '$cmds-g-font-size--x-large',
                value: '24px',
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '1.5rem'],
            },
             {
@@ -122,6 +143,8 @@ export const fontSize = [
                 value: '24px',
                 hidden: true,
                 type: 'font',
+                category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '1.5rem'],
             },
             {
@@ -130,6 +153,8 @@ export const fontSize = [
                 value: '28px',
                 hidden: true,
                 type: 'font',
+                category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '1.75rem'],
             },
             {
@@ -138,6 +163,8 @@ export const fontSize = [
                 value: '32px',
                 hidden: true,
                 type: 'font',
+                category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '2rem'],
             },
            {
@@ -146,6 +173,8 @@ export const fontSize = [
                value: '36px',
                hidden: true,
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', '2.25rem'],
            },
             {
@@ -154,12 +183,16 @@ export const fontSize = [
                 hidden: true,
                 value: '40px',
                 type: 'font',
+                category: 'Typography',
+                displayProperty: 'font-size',
                 keywords: ['font', 'fonts', 'font size', 'legacy', '2.5rem'],
             },
            {
                aliasIds: [],
                id: '$cmds-g-font-size--3x-large',
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                value: '42px',
                keywords: ['font', 'fonts', 'font size', '2.625rem'],
            },
@@ -169,6 +202,8 @@ export const fontSize = [
                value: '48px',
                hidden: true,
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', 'legacy', '3rem'],
            },
            {
@@ -177,6 +212,8 @@ export const fontSize = [
                value: '56px',
                hidden: true,
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', 'legacy', '3.5rem'],
            },
            {
@@ -185,6 +222,8 @@ export const fontSize = [
                value: '72px',
                hidden: true,
                type: 'font',
+               category: 'Typography',
+               displayProperty: 'font-size',
                keywords: ['font', 'fonts', 'font size', 'legacy', '4.5rem'],
            },
        ];
@@ -196,6 +235,7 @@ export const fontWeight = [
                 value: '300',
                 hidden: true,
                 type: 'font',
+                category: 'Typography',
                 keywords: ['font', 'fonts', 'font weight', 'legacy'],
             },
             {
@@ -204,6 +244,7 @@ export const fontWeight = [
                 hidden: true,
                 value: '400',
                 type: 'font',
+                category: 'Typography',
                 keywords: ['font', 'fonts', 'font weight', 'legacy'],
             },
             {
@@ -211,6 +252,7 @@ export const fontWeight = [
                 id: '$cmds-g-font-weight--normal',
                 value: '400',
                 type: 'font',
+                category: 'Typography',
                 keywords: ['font', 'fonts', 'font weight'],
             },
             {
@@ -219,6 +261,7 @@ export const fontWeight = [
                 hidden: true,
                 value: '500',
                 type: 'font',
+                category: 'Typography',
                 keywords: ['font', 'fonts', 'font weight', 'legacy'],
             },
            {
@@ -226,6 +269,7 @@ export const fontWeight = [
                id: '$cmds-g-font-weight--medium',
                value: '500',
                type: 'font',
+               category: 'Typography',
                keywords: ['font', 'fonts', 'font weight'],
            },
            {
@@ -234,6 +278,7 @@ export const fontWeight = [
                hidden: true,
                value: '700',
                type: 'font',
+               category: 'Typography',
                keywords: ['font', 'fonts', 'font weight', 'legacy'],
            },
 ];
@@ -245,6 +290,7 @@ export const font = [
         hidden: false,
         value: '$cmds-g-font-weight--medium rem(42) / 1.19 $cmds-g-font-family-graphik',
         type: 'font',
+        category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],
     },
     {
@@ -253,6 +299,7 @@ export const font = [
         hidden: false,
         value: '$cmds-g-font-weight--medium rem(36) / 1.17 $cmds-g-font-family-graphik',
         type: 'font',
+        category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],
     },
     {
@@ -261,6 +308,7 @@ export const font = [
         hidden: false,
         value: '$cmds-g-font-weight--medium rem(24) / 1.42 $cmds-g-font-family-graphik',
         type: 'font',
+        category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],
     },
     {
@@ -269,6 +317,7 @@ export const font = [
         hidden: false,
         value: '$cmds-g-font-weight--medium rem(18) / 1.33 $cmds-g-font-family-graphik',
         type: 'font',
+        category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],
     },
     {
@@ -277,6 +326,7 @@ export const font = [
         hidden: false,
         value: '$cmds-g-font-weight--normal rem(16) / 1.5 $cmds-g-font-family-graphik',
         type: 'font',
+        category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],
     },
     {
@@ -285,6 +335,7 @@ export const font = [
         hidden: false,
         value: '$cmds-g-font-weight--normal rem(14) / 1.57 $cmds-g-font-family-graphik',
         type: 'font',
+        category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],
     },
     {
@@ -293,6 +344,7 @@ export const font = [
         hidden: false,
         value: '$cmds-g-font-weight--normal rem(12) / 1 $cmds-g-font-family-graphik',
         type: 'font',
+        category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],
     },
     {
@@ -301,6 +353,7 @@ export const font = [
         hidden: false,
         value: '$cmds-g-font-weight--normal rem(16) / 1.5 $cmds-g-font-family-code',
         type: 'font',
+        category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],
     },
     {
@@ -309,6 +362,7 @@ export const font = [
         hidden: false,
         value: '$cmds-g-font-weight-normal rem(16) / $cmds-g-line-height $cmds-g-font-family',
         type: 'font',
+        category: 'Typography',
         keywords: ['font', 'fonts', 'typography'],
     },
 ]

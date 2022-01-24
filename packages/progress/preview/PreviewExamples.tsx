@@ -1,7 +1,6 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Button} from '@cmds/button';
 import {Progress} from '../src';
-import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const {hasCustomTheme} = exampleState;
@@ -15,26 +14,68 @@ const InteractiveExample = ({controlState: exampleState}) => {
           }
         : undefined;
 
-    return (
-        <Progress
-            ariaLabel="Example progress"
-            actionSlot={
-                exampleState.hasActionSlot && (
-                    <Button id="cancel" appearance="link-secondary">
-                        Cancel
-                    </Button>
-                )
+    const [progPercent, setProgPercent] = useState(50.1);
+    const [currentStep, setCurrentStep] = useState(3);
+
+    const totalStep = 6;
+
+    const updateStep = (progress) => {
+        if (progress) {
+            if (currentStep < totalStep) {
+                setCurrentStep(currentStep + 1);
             }
-            descriptionSlot={exampleState.hasDescriptionSlot && `You have completed 3 of 6 actions`}
-            percentSlot={exampleState.hasPercentSlot && `3/6`}
-            percent={50}
-            theme={theme}
-            {...{
-                color: exampleState.color,
-                appearance: exampleState.appearance,
-                speed: exampleState.speed,
-            }}
-        />
+        } else if (currentStep > 0) {
+            setCurrentStep(currentStep - 1);
+        }
+    };
+
+    const updateProgress = (progress) => {
+        if (progress) {
+            if (progPercent < 100) {
+                setProgPercent(progPercent + 16.7)
+            }
+        } else if (progPercent > 0.5) {
+            setProgPercent(progPercent - 16.7);
+        }
+
+        updateStep(progress);
+    };
+
+    const getDescription = `You have completed ${currentStep} of ${totalStep} actions`;
+
+    const getPercentSlot = `${currentStep}/${totalStep}`;
+
+    return (
+        <React.Fragment>
+            <Progress
+                ariaLabel="Example progress"
+                actionSlot={
+                    exampleState.hasActionSlot && (
+                        <Button id="cancel" appearance="link-secondary">
+                            Cancel
+                        </Button>
+                    )
+                }
+                descriptionSlot={exampleState.hasDescriptionSlot && getDescription}
+                percentSlot={exampleState.hasPercentSlot && getPercentSlot}
+                percent={progPercent}
+                theme={theme}
+                stepMax={totalStep}
+                stepNow={currentStep}
+                {...{
+                    color: exampleState.color,
+                    appearance: exampleState.appearance,
+                    speed: exampleState.speed,
+                    isPulsing: exampleState.isPulsing,
+                }}
+            />
+            <div>
+                <div className="c-progress-button">
+                    <button onClick={() => updateProgress(false)}>-</button>
+                    <button onClick={() => updateProgress(true)}>+</button>
+                </div>
+            </div>
+        </React.Fragment>
     );
 };
 
@@ -98,16 +139,20 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Has description slot',
+                name: 'Description',
                 id: 'hasDescriptionSlot',
             },
             {
-                name: 'Has percent slot',
+                name: 'Percent slot',
                 id: 'hasPercentSlot',
             },
             {
-                name: 'Has action slot',
+                name: 'Action slot',
                 id: 'hasActionSlot',
+            },
+            {
+                name: 'Pulsing animation',
+                id: 'isPulsing',
             },
             {
                 name: 'Custom theme',
@@ -127,6 +172,7 @@ const controlSetup = {
         hasDescriptionSlot: true,
         hasPercentSlot: true,
         hasActionSlot: true,
+        isPulsing: false,
     },
 };
 
@@ -137,7 +183,6 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
     },
-    ...staticExamples,
 ];
 
 export {examples};

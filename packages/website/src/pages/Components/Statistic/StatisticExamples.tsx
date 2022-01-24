@@ -34,9 +34,6 @@ const controls = [
             {
                 name: 'Whole number',
                 id: 'whole-number',
-                disableRule: (exampleState: any) => {
-                    return exampleState.hasSuppText === true;
-                },
             },
         ],
     },
@@ -61,14 +58,15 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Supplementary text',
-                id: 'hasSuppText',
-                disableRule: (exampleState: any) => {
-                    return exampleState.variants === 'whole-number';
-                },
+                name: 'Description',
+                id: 'hasDescription',
             },
             {
-                name: 'Label with tooltip',
+                name: 'Indicator',
+                id: 'hasIndicator',
+            },
+            {
+                name: 'Title with tooltip',
                 id: 'hasTooltip',
             },
         ],
@@ -128,7 +126,7 @@ const StatisticExamples = () => {
     useEffect(() => {
         setQueryFromState({
             state: exampleState,
-            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+            filterKeys: ['errorMessage', 'title', 'placeholderText', 'description', 'placeholder'],
         });
         // any time exampleState changes, change the url
     }, [exampleState]);
@@ -136,25 +134,31 @@ const StatisticExamples = () => {
     const variantProps: {[key: string]: any} = {
         percentage: {
             id: 'percentage-value',
-            label: 'Delivery rate',
-            value: 34.312,
+            title: 'Delivery rate',
+            value: Number(34.312.toFixed(1)) + `%`,
+            valueCode: `{getStatisticValue(num)}`,
+            valueVars: `const num = 34.312;
+    const getStatisticValue = (value) => Number(value.toFixed(1)) + \`%\`;`
         },
         zero: {
-            label: 'Subscriber rate',
+            title: 'Subscriber rate',
             id: 'zero-value',
-            value: 0,
+            value: '0%',
+            valueCode: `"0%"`,
         },
         empty: {
-            label: 'Delivery rate',
+            title: 'Delivery rate',
             id: 'empty-value',
             value: undefined,
             isEmpty: true,
         },
         'whole-number': {
             id: 'whole-number-value',
-            label: 'Emails sent',
-            isValuePercentage: false,
-            value: 354855.9999,
+            title: 'Emails sent',
+            value: Number(354855).toLocaleString(),
+            valueCode: `{getStatisticValue(num)}`,
+            valueVars: `const num = 354855;
+    const getStatisticValue = (value) => Number(value).toLocaleString();`
         },
     };
 
@@ -170,6 +174,7 @@ const StatisticExamples = () => {
                                 <Statistic
                                     id="example-statistic"
                                     {...statisticProps}
+                                    indicatorColor={exampleState.hasIndicator ? '#ffd06b' : undefined}
                                     connectRight={
                                         exampleState.connectRight === 'status-badge' && (
                                             <StatusBadge
@@ -178,23 +183,24 @@ const StatisticExamples = () => {
                                             />
                                         )
                                     }
-                                    label={
+                                    title={
                                         exampleState.hasTooltip === true ? (
                                             <Tooltip
                                                 id="example-statistic-tip"
                                                 tooltipTriggerSlot={
                                                     <span style={{borderBottom: '1px dashed'}}>{`${
-                                                        variantProps[exampleState.variants].label
+                                                        variantProps[exampleState.variants].title
                                                     }`}</span>
                                                 }
-                                                tooltipSlot="Description for label"
+                                                tooltipSlot="Description for title"
                                                 position="top-center"
+                                                width="auto"
                                             />
                                         ) : (
-                                            `${variantProps[exampleState.variants].label}`
+                                            `${variantProps[exampleState.variants].title}`
                                         )
                                     }
-                                    supplementaryText={exampleState.hasSuppText === true && '489 emails'}
+                                    description={exampleState.hasDescription === true && '489 emails'}
                                 />
                             </div>
                         }
@@ -209,25 +215,38 @@ const StatisticExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['variants', 'connectRight', 'hasSuppText', 'hasTooltip']}
+                hiddenProps={['variants', 'connectRight', 'hasDescription', 'hasTooltip']}
                 name="Statistic"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 overrideOutput={`
-import React, {useState} from 'react';
-import {Statistic} from '@cmds/statistic';
-import {StatusBadge} from '@cmds/status-badge';
-import {Tooltip} from '@cmds/tooltip';
+import React from 'react';
+import {Statistic} from '@cmds/statistic'; ${exampleState.connectRight === 'status-badge'
+    ? `
+import {StatusBadge} from '@cmds/status-badge';`
+    :
+'' } ${exampleState.hasTooltip === true
+    ? `
+import {Tooltip} from '@cmds/tooltip';`
+    :
+''}
 
-const Example = () => {
+const Example = () => {${exampleState.variants === 'percentage' || exampleState.variants === 'whole-number' ? `
+
+    ${variantProps[exampleState.variants].valueVars}
+` : ''}
     return (
         <Statistic
-            id="example-statistic" ${
+            id="example-statistic" ${exampleState.hasIndicator
+                    ? `
+            indicatorColor="#ffd06b"`
+                    : ''
+            } ${
                 variantProps[exampleState.variants].value !== undefined
                     ? `
-            value={${variantProps[exampleState.variants].value}}`
+            value=${variantProps[exampleState.variants].valueCode}`
                     : ''
             } ${
                     variantProps[exampleState.variants].isEmpty
@@ -235,11 +254,6 @@ const Example = () => {
             isEmpty={true}`
                         : ''
                 } ${
-                    variantProps[exampleState.variants].isValuePercentage === false
-                        ? `
-            isValuePercentage={false}`
-                        : ''
-                }${
                     exampleState.connectRight === 'status-badge'
                         ? `
             connectRight={
@@ -250,27 +264,28 @@ const Example = () => {
             }`
                         : ''
                 }${
-                    exampleState.hasSuppText === true
+                    exampleState.hasDescription === true
                         ? `
-            supplementaryText="489 emails"`
+            description="489 emails"`
                         : ''
                 } ${
                     exampleState.hasTooltip === true
                         ? `
-            label={
+            title={
                 <Tooltip
                     id="example-statistic-tip"
                     tooltipTriggerSlot={
                         <span className="c-example-statistic-tooltip-trigger">${
-                            variantProps[exampleState.variants].label
+                            variantProps[exampleState.variants].title
                         }</span>
                     }
-                    tooltipSlot="Description for label"
+                    tooltipSlot="Description for title"
                     position="top-center"
+                    width="auto"
                 />
             }`
                         : `
-            label="${variantProps[exampleState.variants].label}"`
+            title="${variantProps[exampleState.variants].title}"`
                 }
         />
     );

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/statistic",
-  "version": "6.0.2",
+  "version": "7.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",

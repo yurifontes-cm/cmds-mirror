@@ -4,7 +4,7 @@ import {DirectHeader} from './components/Direct/DirectHeader';
 import './CmHeader.scss';
 import {CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
 import {Notification, Permissions, NotificationInboxActions, AccountType, Client} from './CmHeader.types';
-import {ActivePage} from './ActivePageType';
+import {ActivePage} from './CmHeader.types';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
 import {HeaderUserDataProvider} from './HeaderUserDataContext';
 import {ActivePageContextProvider} from './ActivePageContext';
@@ -87,14 +87,13 @@ const CmHeader = ({
         setupguide: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
-        hasHeaderHelpLink: true,
     },
     siteName = 'Site',
     hasErrors,
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
 
-    const {chromeOptions, admin, isCommerceInNewTab, hasHeaderHelpLink} = permissions;
+    const {chromeOptions, admin, isCommerceInNewTab} = permissions;
 
     const isAdmin = admin;
 
@@ -114,7 +113,6 @@ const CmHeader = ({
             isAdmin,
             nonadmin: !admin,
             isCommerceInNewTab,
-            hasHeaderHelpLink: hasHeaderHelpLink ?? true,
         },
         email,
         name,

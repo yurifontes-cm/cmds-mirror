@@ -246,6 +246,8 @@ const GlobalSearch = () => {
             const isCommandKey = event.key === 'k' || event.key === '/';
 
             if (isCommandKey && event.metaKey || isCommandKey && event.ctrlKey) {
+                event.stopPropagation();
+                event.preventDefault();
                 setGlobalSearchActive(true);
             }
 

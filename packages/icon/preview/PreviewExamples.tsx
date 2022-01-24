@@ -1,5 +1,4 @@
 import React, {Component} from 'react';
-import {staticExamples} from './StaticExamples';
 import classNames from 'classnames';
 
 import {
@@ -508,7 +507,6 @@ const examples = [
             return showCode[controlState.viewCategory];
         },
     },
-    ...staticExamples,
 ];
 
 export {examples};

@@ -1,3 +1,12 @@
+#### 7.0.0 (15 Dec 2021)
+* Change: Update component to function component.
+* Add: `indicatorColor` for an indicator next to the component. Will not display if not supplied.
+* Change: Rename `label` property to `title`.
+* Change: Rename `supplementaryText` to `description` and allow it to accept ReactNode.
+* Remove: `isValuePercentage` as this is now deprecated. Percentage symbols can be added when using the component.
+* Change: `value` from number to string type. Formatting for numbers should now be handled in the implementation of the component, and
+will no longer be handled automatically.
+
 #### 6.0.0 (26 Oct 2020)
 * Remove: `labelDescription` as this is now deprecated. Use `label` instead.
 * Change: Allow `label` to accept ReactNode. Tooltips previously automatically added via `labelDescription` can now be added here.

@@ -13,11 +13,10 @@ describe('AgencyClientMenu', () => {
             id: '2',
             name: 'jimmy',
         },
-
     ];
 
     it('should render the clients', () => {
-        const {container} = render(<AgencyClientMenu clients={clients} />);
+        const {container} = render(<AgencyClientMenu clients={clients} id="clients" />);
         expect(container).toMatchSnapshot();
     });
 });

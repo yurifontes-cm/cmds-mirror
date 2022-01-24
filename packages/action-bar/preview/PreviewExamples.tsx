@@ -8,7 +8,6 @@ import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
 import {ActionBar} from '../src/ActionBar';
 import {ActionBarButton} from '../src/ActionBarButton';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
@@ -58,7 +57,7 @@ const controlSetup = {
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
-     const [isInlineDialogOpen, setInlineDialogOpen] = useState(true);
+    const [isInlineDialogOpen, setInlineDialogOpen] = useState(true);
     const [inlineDialogOffset, setInlineDialogOffset] = useState({
         top: '60px',
         bottom: 'auto',
@@ -223,14 +222,159 @@ const InteractiveExample = ({controlState: exampleState}) => {
     )
 }
 
+const getActionSlotOutput = {
+    button: `[
+        <ActionBarButton
+            icon={<CopyIcon size="base" />}
+            text="Copy"
+            onClick={() => {
+                console.log('Copy button clicked');
+            }}
+        />,
+        <ActionBarButton
+            icon={<DeleteIcon size="base" />}
+            text="Delete"
+            onClick={() => {
+                console.log('Delete button clicked');
+            }}
+        />
+    ]`,
+    inlineDialog: `[
+        <ActionBarButton
+            icon={<CopyIcon size="base" />}
+            text="Copy"
+            onClick={() => {
+                console.log('Copy button clicked');
+            }}
+        />,
+        <InlineDialog
+            onClose={() => {
+                setInlineDialogOpen(false);
+            }}
+            onTriggerClick={(openState) => {
+                setInlineDialogOpen(openState);
+            }}
+            buttonSlot={
+                <ActionBarButton
+                    icon={<TagIcon size="base" />}
+                    text="Tag"
+                    onClick={() => {
+                        console.log('Tag button clicked');
+                    }}
+                />
+            }
+            contentSlot={
+                <Spacing inside="base">
+                    <Choice
+                        id="shopping"
+                        name="tag-name"
+                        onChange={() => {
+                            console.log('Option clicked');
+                        }}
+                        type="checkbox"
+                        label="🛍 Shopping"
+                    />
+                    <Choice
+                        id="newsletters"
+                        name="tag-name"
+                        onChange={() => {
+                            console.log('Option clicked');
+                        }}
+                        type="checkbox"
+                        label="🗞 Newsletters"
+                    />
+                    <Choice
+                        id="cooking"
+                        name="tag-name"
+                        onChange={() => {
+                            console.log('Option clicked');
+                        }}
+                        type="checkbox"
+                        label="🥘 Cooking"
+                    />
+                </Spacing>
+            }
+            offset={inlineDialogOffset}
+            isDialogControlledOpen={isInlineDialogOpen}
+            id="dialog-examplepreview"
+        />,
+    ]`,
+    dialog: `[
+        <React.Fragment>
+            <button
+                className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+                onClick={() => {
+                    setDialogActive(true);
+                }}
+            >
+                <DeleteIcon size="base" />
+                <span>Delete</span>
+            </button>
+            {dialogActive && (
+                <Dialog
+                    appearance="dialog"
+                    onClose={() => setDialogActive(false)}
+                    headingSlot={
+                        <h1 className="cmds-font-size--large">
+                            Delete ‘dancing with a ghost (copy 6)’?
+                        </h1>
+                    }
+                    contentSlot={
+                        <Spacing inside="medium" between="medium">
+                            <div>
+                                You can restore this campaign from the <strong>Deleted</strong> view
+                                for 30 days after deletion.
+                            </div>
+                        </Spacing>
+                    }
+                    actionSlot={[
+                        {
+                            appearance: 'primary',
+                            text: 'Yes, delete',
+                            onClick: () => {
+                                setDialogActive(false);
+                            },
+                        },
+                        {
+                            appearance: 'link-secondary',
+                            text: 'No, keep',
+                            onClick: () => {
+                                setDialogActive(false);
+                            },
+                        },
+                    ]}
+                />
+            )}
+        </React.Fragment>,
+    ]`,
+}
+
 const examples = [
     {
         name: 'Interactive',
         category: 'Interactive',
         component: InteractiveExample,
         controlSetup,
+        codeSample: ({controlState}) => {
+            return `<ActionBar
+    descriptionSlot={
+        <React.Fragment>
+            <div>1 campaign selected</div> ${controlState.description === 'hasButton' ? `
+            <div>
+                <Button
+                    appearance="link"
+                    onClick={() => {
+                        console.log('Clicked the action');
+                    }}>
+                    Select All
+                </Button>
+            </div>` : ''}
+        </React.Fragment>
+    }
+    actionSlot={${getActionSlotOutput[controlState.actionType]}}
+/>`
+        },
     },
-    ...staticExamples,
 ];
 
 export {examples};

@@ -3,10 +3,10 @@
 exports[`AgencyClientMenu should render the clients 1`] = `
 <div>
   <div
-    class="cmds-header__drop-down-menu cmds-header__drop-down-menu--position-undefined qa-menu-target"
+    class="cmds-drop-down-menu cmds-drop-down-menu--position-undefined qa-menu-target"
   >
     <div
-      class="cmds-header__drop-down-menu-inner"
+      class="cmds-drop-down-menu__inner"
       id="menu-button-target-1"
       style="margin-top: -16px; margin-left: 16px;"
     >
@@ -18,10 +18,11 @@ exports[`AgencyClientMenu should render the clients 1`] = `
             class="cmds-header__client-filter qa-filter-results"
           >
             <li
+              class="cmds-drop-down-menu-item"
               role="presentation"
             >
               <a
-                class="cmds-header__drop-down-menu-link"
+                class="cmds-drop-down-menu-item__link qa-clients-clientmenu-1"
                 href="/?ID=1"
                 tabindex="0"
               >
@@ -29,10 +30,11 @@ exports[`AgencyClientMenu should render the clients 1`] = `
               </a>
             </li>
             <li
+              class="cmds-drop-down-menu-item"
               role="presentation"
             >
               <a
-                class="cmds-header__drop-down-menu-link"
+                class="cmds-drop-down-menu-item__link qa-clients-clientmenu-2"
                 href="/?ID=2"
                 tabindex="0"
               >
@@ -43,11 +45,11 @@ exports[`AgencyClientMenu should render the clients 1`] = `
         </div>
       </div>
       <span
-        class="cmds-header__drop-down-tip"
+        class="cmds-drop-down-menu__tip"
       >
         <svg
           aria-hidden="true"
-          class="cmds-icon cmds-icon--size-16 cmds-header__drop-down-arrow-icon"
+          class="cmds-icon cmds-icon--size-16 cmds-drop-down-menu__arrow-icon"
           fill="currentColor"
           focusable="false"
           viewBox="0 0 12 6"
@@ -57,7 +59,7 @@ exports[`AgencyClientMenu should render the clients 1`] = `
           />
         </svg>
         <span
-          class="cmds-header__drop-down-arrow-icon-overlap"
+          class="cmds-drop-down-menu__arrow-icon-overlap"
         />
       </span>
     </div>

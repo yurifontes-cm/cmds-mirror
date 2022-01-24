@@ -3,8 +3,6 @@ import {Spacing} from '../src';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
 import {Select} from '@cmds/select';
-import {staticExamples} from './StaticExamples';
-
 
 const sizeValues = [
     {
@@ -244,7 +242,6 @@ const examples = [
         category: 'Interactive',
         controlSetup,
     },
-    ...staticExamples,
 ];
 
 export {examples};

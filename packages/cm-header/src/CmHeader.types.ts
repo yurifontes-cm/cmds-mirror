@@ -1,5 +1,7 @@
 import {ActivePage} from './ActivePageType';
 
+export {ActivePage};
+
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
 export type ChromeOptions = 'none' | 'tabs' | 'all' | string;

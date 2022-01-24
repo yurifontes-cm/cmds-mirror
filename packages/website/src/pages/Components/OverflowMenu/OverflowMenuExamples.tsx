@@ -92,30 +92,25 @@ const controls = [
             {
                 name: 'Disabled item',
                 id: 'hasDisabledItem',
-                disableRule: (exampleState: any) => {
-                    return exampleState.hasTooltipPopover === true;
+                enableRule: (event: any, exampleState: any) => {
+                    return exampleState.hasTooltipPopover === true ? {
+                        hasTooltipPopover: false,
+                    } : {}
                 },
             },
             {
                 name: 'Disabled item has tooltip',
                 id: 'hasTooltipPopover',
-                enableRule: (event: any, exampleState: any) => {
-                    return exampleState.hasTooltipPopover === true ? {
-                        hasDisabledItem: false,
-                    } : {
-                        hasDisabledItem: true
-                    }
-                },
-                disableRule: (exampleState: any) => {
-                    return exampleState.isLinkNewWindow === true;
-                },
+                hideOption: (exampleState: any) => {
+                    return (exampleState.isLinkNewWindow === true || exampleState.hasDisabledItem === false);
+                }
             },
             {
                 name: 'With links opening new window',
                 id: 'isLinkNewWindow',
-                disableRule: (exampleState: any) => {
+                hideOption: (exampleState: any) => {
                     return exampleState.hasTooltipPopover === true;
-                },
+                }
             },
             {
                 name: 'Custom trigger',

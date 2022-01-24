@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import {ChoiceDialog} from '../src/ChoiceDialog';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
+import {Spacing} from '@cmds/spacing';
 
 const controls = [
     {
@@ -42,13 +43,24 @@ const ChoiceDialogInteractiveExample = ({controlState: exampleState}) => {
                     }}
                     title="Edit campaign name"
                     primaryButtonSlot={
+                        <div>
                         <Button
+                            size="full"
                             id="save" onClick={() => {
                                 setDialogActive(false);
-                            }}>Save</Button>}
+                            }}>Save</Button></div>}
                     secondaryButtonSlot={hasSecondary ? <Button appearance="link-secondary" id="cancel">Cancel</Button> : undefined}
                 >
-                    <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
+                    <div>
+                    <Spacing between="medium">
+                        <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
+                        <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
+                        <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
+                        <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
+                        <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
+                    </Spacing>
+                    </div>
+
                 </ChoiceDialog>)}
 
         </div>

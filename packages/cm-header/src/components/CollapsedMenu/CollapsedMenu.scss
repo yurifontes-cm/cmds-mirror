@@ -1,0 +1,31 @@
+@import '@cmds/css-internal/index.scss';
+@import '../tokens.scss';
+
+.cmds-collapsed-menu {
+    color: $cmds-g-color-white;
+    margin: 0;
+}
+
+.cmds-collapsed-menu__trigger {
+    color: $cmds-g-color-white;
+    height: $cm-header-logo-height;
+    position: relative;
+    padding-left: rem($cmds-g-space-tiny);
+    padding-right: rem($cmds-g-space-tiny);
+    transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
+
+    &:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        right: 0;
+    }
+}
+
+.cmds-collapsed-menu__trigger:focus,
+.cmds-collapsed-menu__close-button:focus {
+    background: $cmds-g-color-purple;
+    outline: 0;
+}
