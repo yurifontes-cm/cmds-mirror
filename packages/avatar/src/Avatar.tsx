@@ -3,6 +3,12 @@ import classNames from 'classnames';
 import './Avatar.scss';
 import {UserIcon} from '@cmds/icon';
 
+import {
+    isLowerCase,
+    valueIncludes,
+    splitValueByCharacter,
+} from './avatarUtils';
+
 const isAlpha = (char: string) => (/^[a-zA-Z]$/).exec(char);
 
 const getNameInitials = (name: string) => {
@@ -15,7 +21,6 @@ const getNameInitials = (name: string) => {
         const lastName = name[name.length - 1].trim().split(/[' '-]/);
 
         const getLastInitial = name[name.length - 1].substr(0, 1);
-        const isLastInitialLowercase = getLastInitial === getLastInitial.toLowerCase();
 
         // what to do if the name is:
         // `Priya Shankar-McDonald-Brown`
@@ -35,7 +40,7 @@ const getNameInitials = (name: string) => {
                 return firstInitial.toUpperCase();
             }
 
-            if (isLastInitialLowercase) {
+            if (isLowerCase(getLastInitial)) {
                 return `${firstInitial}${getLastInitial}`;
             }
 
@@ -58,32 +63,24 @@ const getNameInitials = (name: string) => {
             const lastName = name.substr(name.indexOf(' ')).trim();
             const lastInitial = lastName.charAt(0);
 
-            const isLastInitialLowercase = lastInitial === lastInitial.toLowerCase();
-
-            const lastNameIncludes = (value: string, character: string) => {
-                return value.includes(character) ? true : false;
-            }
-
-            const isLastNameHyphenated = lastNameIncludes(lastName, '-');
-            const isLastNameMultiName = lastNameIncludes(lastName, ' ');
+            const isLastNameHyphenated = valueIncludes(lastName, '-');
+            const isLastNameMultiName = valueIncludes(lastName, ' ');
 
             const getInitials = () => {
-                if (isLastInitialLowercase) {
+                if (isLowerCase(lastInitial)) {
                     return `${firstInitial}${lastInitial}`;
                 }
 
                 if (isLastNameHyphenated) {
-                    const hyphenatedLastName = lastName.split('-');
-                    const lastHyphenatedInitials = hyphenatedLastName.map(name => name[0]).join('');
+                    const lastHyphenatedInitials = splitValueByCharacter(lastName, '-').map(name => name[0]).join('');
 
                     return `${firstInitial}${lastHyphenatedInitials}`;
                 }
 
                 if (isLastNameMultiName) {
                     // limit these multi last names to two separate names (with just one space)
-                    // it will cover middle names which is fine
-                    // but we are restricted by the UI to keep it at 2 initials after the first name
-                    const multiNameLastName = lastName.split(' ');
+                    // this will also cover cases with one middle name
+                    const multiNameLastName = splitValueByCharacter(lastName(' '));
 
                     if (multiNameLastName.length <= initialLimit) {
                         const lastNameInitials = multiNameLastName.map(name => name[0]).join('');
