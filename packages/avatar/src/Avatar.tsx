@@ -80,7 +80,7 @@ const getNameInitials = (name: string) => {
                 if (isLastNameMultiName) {
                     // limit these multi last names to two separate names (with just one space)
                     // this will also cover cases with one middle name
-                    const multiNameLastName = splitValueByCharacter(lastName(' '));
+                    const multiNameLastName = splitValueByCharacter(lastName, ' ');
 
                     if (multiNameLastName.length <= initialLimit) {
                         const lastNameInitials = multiNameLastName.map(name => name[0]).join('');
