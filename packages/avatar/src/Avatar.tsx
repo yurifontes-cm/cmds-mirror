@@ -16,103 +16,67 @@ const getNameInitials = (name: string) => {
         return '';
     }
 
-    if (Array.isArray(name)) {
-        const firstInitial = name[0].substr(0, 1);
-        const lastName = name[name.length - 1].trim().split(/[' '-]/);
+    const names = name.trim().split(' ');
+    const firstInitial = names[0].substr(0, 1);
 
-        const getLastInitial = name[name.length - 1].substr(0, 1);
+    if (!isAlpha(firstInitial)) {
+        return '';
+    }
 
-        // what to do if the name is:
-        // `Priya Shankar-McDonald-Brown`
-        // `Lysette Leighton-Amaro Quartz`
-        // we should consider truncating this to just one letter, for triple-barrelled
-        // names or for last names that end up having three letters
-        // pick the first letter only.
+    if (names.length > 1) {
+        const initialLimit = 2;
+        const lastName = name.substr(name.indexOf(' ')).trim();
+        const lastInitial = lastName.charAt(0);
 
-        const lastInitials = lastName.map(name => name[0]).join('');
-
-        if (!isAlpha(firstInitial)) {
-            return '';
-        }
+        const isLastNameHyphenated = valueIncludes(lastName, '-');
+        const isLastNameMultiName = valueIncludes(lastName, ' ');
 
         const getInitials = () => {
-            if (!isAlpha(getLastInitial)) {
-                return firstInitial.toUpperCase();
+            if (isLowerCase(lastInitial)) {
+                return `${firstInitial}${lastInitial}`;
             }
 
-            if (isLowerCase(getLastInitial)) {
-                return `${firstInitial}${getLastInitial}`;
+            if (isLastNameHyphenated) {
+                const lastHyphenatedInitials = splitValueByCharacter(lastName, '-').map(name => name[0]).join('');
+
+                return `${firstInitial}${lastHyphenatedInitials}`;
+            }
+
+            if (isLastNameMultiName) {
+                // limit these multi last names to two separate names (with just one space)
+                // this will also cover cases with one middle name
+                const multiNameLastName = splitValueByCharacter(lastName, ' ');
+
+                if (multiNameLastName.length <= initialLimit) {
+                    const lastNameInitials = multiNameLastName.map(name => name[0]).join('');
+
+                    return `${firstInitial}${lastNameInitials}`;
+                }
+
+                else {
+                    // if the second to last name includes more than two words,
+                    // assume the last word is the last name,
+                    // and take that initial
+                    const lastNameInitial = multiNameLastName[multiNameLastName.length - 1].substr(0, 1);
+
+                    return `${firstInitial}${lastNameInitial}`;
+                }
             }
 
             else {
-                return `${firstInitial}${lastInitials}`.toUpperCase();
+                return `${firstInitial}${lastInitial}`.toUpperCase();
             }
         }
 
         return getInitials();
-    } else {
-        const names = name.trim().split(' ');
-        const firstInitial = names[0].substr(0, 1);
-
-        if (!isAlpha(firstInitial)) {
-            return '';
-        }
-
-        if (names.length > 1) {
-            const initialLimit = 2;
-            const lastName = name.substr(name.indexOf(' ')).trim();
-            const lastInitial = lastName.charAt(0);
-
-            const isLastNameHyphenated = valueIncludes(lastName, '-');
-            const isLastNameMultiName = valueIncludes(lastName, ' ');
-
-            const getInitials = () => {
-                if (isLowerCase(lastInitial)) {
-                    return `${firstInitial}${lastInitial}`;
-                }
-
-                if (isLastNameHyphenated) {
-                    const lastHyphenatedInitials = splitValueByCharacter(lastName, '-').map(name => name[0]).join('');
-
-                    return `${firstInitial}${lastHyphenatedInitials}`;
-                }
-
-                if (isLastNameMultiName) {
-                    // limit these multi last names to two separate names (with just one space)
-                    // this will also cover cases with one middle name
-                    const multiNameLastName = splitValueByCharacter(lastName, ' ');
-
-                    if (multiNameLastName.length <= initialLimit) {
-                        const lastNameInitials = multiNameLastName.map(name => name[0]).join('');
-
-                        return `${firstInitial}${lastNameInitials}`;
-                    }
-
-                    else {
-                        // if the second to last name includes more than two words,
-                        // assume the last word is the last name,
-                        // and take that initial
-                        const lastNameInitial = multiNameLastName[multiNameLastName.length - 1].substr(0, 1);
-
-                        return `${firstInitial}${lastNameInitial}`;
-                    }
-                }
-
-                else {
-                    return `${firstInitial}${lastInitial}`.toUpperCase();
-                }
-            }
-
-            return getInitials();
-        }
-
-        return firstInitial.toUpperCase();
     }
+
+    return firstInitial.toUpperCase();
 };
 
 interface AvatarProps {
     avatarUrl: string;
-    name: React.ReactNode[];
+    name: string;
     size?: 'small' | 'base' | 'large';
     status: 'active' | 'inactive';
 }
