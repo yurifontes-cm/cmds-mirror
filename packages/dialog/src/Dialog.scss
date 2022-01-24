@@ -159,28 +159,6 @@
 }
 
 /**
- * When hasDividers is enabled and it's content dialog
- */
-
-.cmds-dialog.cmds-dialog--has-dividers.cmds-dialog--is-content-dialog {
-    .cmds-dialog__inner {
-        max-height: none;
-    }
-
-    .cmds-dialog__content {
-        overflow-y: visible;
-    }
-
-    .cmds-dialog__content + .cmds-dialog__footer {
-        border-top: 0;
-    }
-
-    .cmds-dialog__content + .cmds-dialog__footer .cmds-dialog__footer-inner {
-        border-top: 1px solid $cmds-dialog-border-color;
-    }
-}
-
-/**
  * Modal with height full screen.
  *
  * 1. Height calculated based on viewport height minus spacing around dialog.
@@ -228,7 +206,7 @@
         overflow: scroll; // [2]
     }
 
-    .cmds-dialog__position.is-center {
+    .cmds-dialog__position--center {
         align-items: center;
     }
 

@@ -1,5 +1,4 @@
 import React, {useRef, useLayoutEffect} from 'react';
-import _ from 'lodash';
 import classNames from 'classnames';
 import {Spacing} from '@cmds/spacing';
 import {Dialog, DialogHandle} from './Dialog';
@@ -132,10 +131,10 @@ const ContentDialog = ({
 
         if (dialogInnerHeight + dialogPaddings < viewportHeight) {
             // center in Dialog.scss
-            dialogPos!.classList.add('is-center');
+            dialogPos!.classList.add('cmds-dialog__position--center');
         } else {
             // flex-start
-            dialogPos!.classList.remove('is-center');
+            dialogPos!.classList.remove('cmds-dialog__position--center');
         }
     }
 
@@ -167,43 +166,44 @@ const ContentDialog = ({
     const showFooter = (primaryButton || secondaryButton || footerSlot) && !isFooterHidden;
 
     return (
-        <Dialog
-            ariaLabel={title}
-            headingSlot={<h1 className="cmds-typography-subtitle">{title}</h1>}
-            hasCloseButton={hasCloseButton}
-            id={id}
-            contentSlot={contentSlot}
-            isContentScrollable={false}
-            isScrollable={true}
-            width={sizes[size]}
-            onClose={onClose}
-            onOpen={onOpen}
-            isDismissibleOutside={isDismissibleOutside}
-            isFocusLockDisabled={isFocusLockDisabled}
-            footerSlot={
-                showFooter && (
-                    <div className={footerClassNames}>
-                        <Spacing vertical="base" horizontal="medium">
-                            <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                                {showFooter && (
-                                    <React.Fragment>
-                                        <div className="cmds-g-layout-grouping">
-                                            {primaryButton}
-                                            {secondaryButton}
-                                        </div>
-                                        {footerSlot}
-                                    </React.Fragment>
-                                )}
-                            </div>
-                        </Spacing>
-                    </div>
-                )
-            }
-            hasAutoFocus={false}
-            ref={dialogRef}
-            hasDividers={hasDividers}
-            isContentDialog={true}
-        />
+        <div className="cmds-content-dialog">
+            <Dialog
+                ariaLabel={title}
+                headingSlot={<h1 className="cmds-typography-subtitle">{title}</h1>}
+                hasCloseButton={hasCloseButton}
+                id={id}
+                contentSlot={contentSlot}
+                isContentScrollable={false}
+                isScrollable={true}
+                width={sizes[size]}
+                onClose={onClose}
+                onOpen={onOpen}
+                isDismissibleOutside={isDismissibleOutside}
+                isFocusLockDisabled={isFocusLockDisabled}
+                footerSlot={
+                    showFooter && (
+                        <div className={footerClassNames}>
+                            <Spacing vertical="base" horizontal="medium">
+                                <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                    {showFooter && (
+                                        <React.Fragment>
+                                            <div className="cmds-g-layout-grouping">
+                                                {primaryButton}
+                                                {secondaryButton}
+                                            </div>
+                                            {footerSlot}
+                                        </React.Fragment>
+                                    )}
+                                </div>
+                            </Spacing>
+                        </div>
+                    )
+                }
+                hasAutoFocus={false}
+                ref={dialogRef}
+                hasDividers={hasDividers}
+            />
+        </div>
     );
 };
 

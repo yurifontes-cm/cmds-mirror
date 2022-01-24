@@ -1,51 +1,77 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-.cmds-dialog__inner {
+.cmds-content-dialog .cmds-dialog__inner {
     padding-bottom: 0;
 }
 
-.cmds-dialog__header {
+.cmds-content-dialog .cmds-dialog__header {
+    // Added the extra 22px on the right to give enough room for the close button so the title won't go over the close button.
     padding: rem($cmds-dialog-vertical-spacing) calc(rem($cmds-dialog-horizontal-spacing) + 22px) 0
         rem($cmds-dialog-horizontal-spacing);
 }
 
-.cmds-dialog__inner.is-footer-sticky {
+.cmds-content-dialog .cmds-dialog__inner.is-footer-sticky {
     padding-bottom: rem(90);
-    // width: calc(100% - rem(32));
 }
 
-.is-footer-sticky .cmds-dialog__footer-inner {
+.cmds-content-dialog .is-footer-sticky .cmds-dialog__footer-inner {
     border-radius: 0;
     bottom: 0;
     position: fixed;
 }
 
-.cmds-dialog__footer-inner {
-    background-color: #fff;
+.cmds-content-dialog .cmds-dialog__footer-inner {
+    background-color: $cmds-g-color-white;
     border-bottom-left-radius: rem(8);
     border-bottom-right-radius: rem(8);
     width: 100%;
 }
 
-.cmds-dialog__inner.is-footer-sticky .cmds-dialog__footer-inner {
+.cmds-content-dialog .cmds-dialog__inner.is-footer-sticky .cmds-dialog__footer-inner {
     width: calc(100% - rem(32));
 }
 
-.cmds-dialog__inner.is-footer-sticky.is-scrollbar-visible .cmds-dialog__footer-inner {
+.cmds-content-dialog .cmds-dialog__inner.is-footer-sticky.is-scrollbar-visible .cmds-dialog__footer-inner {
     width: calc(100% - rem(32) - rem(17)); // scrollbar width 17px on Windows
+}
+
+/**
+ * When hasDividers is enabled and it's content dialog
+ */
+
+.cmds-content-dialog .cmds-dialog.cmds-dialog--has-dividers {
+    .cmds-dialog__inner {
+        max-height: none;
+    }
+
+    .cmds-dialog__content {
+        overflow-y: visible;
+    }
+
+    .cmds-dialog__content + .cmds-dialog__footer {
+        border-top: 0;
+    }
+
+    .cmds-dialog__content + .cmds-dialog__footer .cmds-dialog__footer-inner {
+        border-top: 1px solid $cmds-dialog-border-color;
+    }
 }
 
 // Small dialog
 @media (min-width: 684px) {
-    .cmds-dialog__inner.is-footer-sticky .cmds-dialog__footer-inner.cmds-dialog__footer-inner--small {
+    .cmds-content-dialog
+        .cmds-dialog__inner.is-footer-sticky
+        .cmds-dialog__footer-inner.cmds-dialog__footer-inner--small {
         width: rem(652);
     }
 }
 
 // Medium dialog
 @media (min-width: 1010px) {
-    .cmds-dialog__inner.is-footer-sticky .cmds-dialog__footer-inner.cmds-dialog__footer-inner--medium {
+    .cmds-content-dialog
+        .cmds-dialog__inner.is-footer-sticky
+        .cmds-dialog__footer-inner.cmds-dialog__footer-inner--medium {
         width: rem(962);
     }
 }

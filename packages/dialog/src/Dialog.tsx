@@ -53,10 +53,6 @@ interface DialogProps {
      */
     id: string;
     /**
-     * Signals this is a content dialog and when hasDiviers are enabled, do not scroll the content, but the entire page.
-     */
-    isContentDialog?: boolean;
-    /**
      * Signals if the scrolling of the Dialog content is on or off. Can be turned off when popup items such as the [Typeahead](/#/components/typeahead) increase the contents of the Dialog.
      */
     isContentScrollable?: boolean;
@@ -175,6 +171,7 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
             }
         };
 
+        // handle the null without `!`
         useLayoutEffect(() => {
             const body = document.querySelector('body');
 
@@ -189,9 +186,6 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
             handleKeydown();
 
             return () => {
-                // handle the null without `!`
-                // const body = document.querySelector('body');
-
                 if (body && !isHtmlBodyScrollable) {
                     body.style.overflow = 'visible';
                 }
@@ -204,7 +198,6 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
             'cmds-dialog': true,
             [`cmds-dialog--version-${version}`]: true,
             'cmds-dialog--has-dividers': hasDividers,
-            'cmds-dialog--is-content-dialog': isContentDialog,
             'cmds-dialog--full-screen-height': isFullScreenHeight,
             'cmds-dialog--is-overflow-disabled': !isContentScrollable,
             'cmds-dialog--is-scrollable': isScrollable,
