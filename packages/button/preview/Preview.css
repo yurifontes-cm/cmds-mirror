@@ -37,6 +37,9 @@
     --cmds-interface-button-primary-box-shadow-active: none;
     --cmds-interface-button-primary-text-shadow-active: none;
     --cmds-interface-button-primary-focus-inset-shadow-color: #886aff;
+    --cmds-interface-button-primary-focus-ring-color: #886aff;
+    --cmds-interface-button-primary-focus-ring-gap-weight: 1px;
+    --cmds-interface-button-primary-focus-ring-weight: 2px;
 }
 
 /**

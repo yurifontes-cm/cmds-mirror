@@ -25,7 +25,10 @@
     inset -2px 0 0 rgba($cmds-button-primary-box-shadow-color-active, 0.03);
     --cmds-interface-button-primary-text-shadow-active: $cmds-button-text-shadow-props-active $cmds-button-primary-text-shadow-color;
     --cmds-interface-button-primary-focus-inset-shadow-color: $cmds-button-primary-box-shadow-color;
-
+    --cmds-interface-button-primary-focus-ring-gap-color: $cmds-g-color-white;
+    --cmds-interface-button-primary-focus-ring-gap-weight: 2px;
+    --cmds-interface-button-primary-focus-ring-color: $cmds-g-color-blue-400;
+    --cmds-interface-button-primary-focus-ring-weight: 4px;
 }
 
 /**
@@ -86,7 +89,7 @@
 }
 
 .cmds-button.cmds-button--primary:focus {
-    box-shadow: inset $cmds-button-box-shadow-props var(--cmds-interface-button-primary-focus-inset-shadow-color), $cmds-button-box-shadow-focus;
+    box-shadow: inset $cmds-button-box-shadow-props var(--cmds-interface-button-primary-focus-inset-shadow-color), 0 0 0 var(--cmds-interface-button-primary-focus-ring-gap-weight) var(--cmds-interface-button-primary-focus-ring-gap-color), 0 0 0 var(--cmds-interface-button-primary-focus-ring-weight) var(--cmds-interface-button-primary-focus-ring-color);
 }
 
 .cmds-button.cmds-button--primary:active {
