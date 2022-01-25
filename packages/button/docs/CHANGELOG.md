@@ -1,3 +1,6 @@
+#### 18.1.0 (25 Jan 2022)
+* Add: custom props to control the appearance of the primary button.
+
 #### 18.0.1 (8 Dec 2021)
 * Fix: Bug where icon shrinks at smaller sizes in FilterButton.
 

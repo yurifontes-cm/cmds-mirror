@@ -23,3 +23,38 @@
     font-weight: 600;
     src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
+
+/** purple button **/
+.c-branded {
+    --cmds-interface-button-box-shadow: none;
+    --cmds-interface-button-primary-background: #7856FF;
+    --cmds-interface-button-primary-text-color: white;
+    --cmds-interface-button-primary-background-hover: #886aff;
+    --cmds-interface-button-border-color: none;
+    --cmds-interface-button-text-shadow: none;
+    --cmds-interface-button-border-radius: 3px;
+    --cmds-interface-button-font-weight: 400;
+    --cmds-interface-button-primary-box-shadow-active: none;
+    --cmds-interface-button-primary-text-shadow-active: none;
+    --cmds-interface-button-primary-focus-inset-shadow-color: #886aff;
+    --cmds-interface-button-primary-focus-ring-color: #886aff;
+    --cmds-interface-button-primary-focus-ring-gap-weight: 1px;
+    --cmds-interface-button-primary-focus-ring-weight: 2px;
+}
+
+/**
+    Marketing site white button
+*/
+/*
+.c-branded {
+    --cmds-interface-button-box-shadow: none;
+    --cmds-interface-button-primary-background: white;
+    --cmds-interface-button-primary-text-color: #7856FF;
+    --cmds-interface-button-primary-text-color-hover: white;
+    --cmds-interface-button-primary-background-hover: #886aff;
+    --cmds-interface-button-border-color: #7856FF;
+    --cmds-interface-button-text-shadow: none;
+    --cmds-interface-button-border-radius: 3px;
+    --cmds-interface-button-font-weight: 400;
+}
+*/
