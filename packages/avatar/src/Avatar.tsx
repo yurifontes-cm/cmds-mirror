@@ -54,11 +54,6 @@ const getNameInitials = (name: string) => {
             }
 
             if (valueIncludes(lastName, ' ')) {
-                // cover cases with:
-                // - three names in total (first, middle, last)
-                // - first name + last name with two words
-                // if there are more than two words, take the first letter of the last word
-
                 const multiLastName = splitValueByCharacter(lastName, ' ');
                 const multiLastNameInitials = getFirstLetters(multiLastName);
                 const multiLastInitial = multiLastName[multiLastName.length - 1].charAt(0);
