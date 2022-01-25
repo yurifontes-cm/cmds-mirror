@@ -85,9 +85,29 @@ const getNameInitials = (name: string) => {
 };
 
 interface AvatarProps {
+    /**
+     * An image URL to be displayed in the component.
+     */
     avatarUrl: string;
+    /**
+     * A unique identifier for the component.
+     */
+    id: string;
+    /**
+     * The name to be passed into the component. Will be used to create a fallback when the `avatarUrl` returns empty.
+     */
     name: string;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
+    qaOverride?: string;
+    /**
+     * Specifies the size of the component.
+     */
     size?: 'small' | 'base' | 'large';
+    /**
+     * The status of the component.
+     */
     status: 'active' | 'inactive';
 }
 
@@ -96,8 +116,9 @@ interface AvatarProps {
  */
 const Avatar = ({
     avatarUrl,
+    id,
     name,
-    children,
+    qaOverride,
     size = 'base',
     status,
 }: AvatarProps) => {
@@ -122,6 +143,8 @@ const Avatar = ({
                 [`cmds-avatar--status-${status}`]: status,
                 [`cmds-avatar--size-${size}`]: size,
                 'cmds-avatar--is-gravatar-active': hasAvatar,
+                [`qa-avatar-${id}`]: id && !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
             })}
         >
             {hasAvatar ? (
@@ -131,7 +154,6 @@ const Avatar = ({
                     {initials ? <div className="cmds-avatar__initials">{getNameInitials(name)}</div> : <UserIcon size="base" />}
                 </React.Fragment>
             )}
-            {children}
         </div>
     )
 }

@@ -201,6 +201,7 @@ const InteractiveExample = ({controlState}) => {
     }
 
     const showAvatarExample = <Avatar
+        id="avatar-example"
         size={controlState.size}
         name={shouldShowName ? getExampleName[controlState.name] : undefined}
         avatarUrl={shouldShowGravatar ? gravatarUrl : undefined}
