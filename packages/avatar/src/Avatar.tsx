@@ -90,9 +90,17 @@ interface AvatarProps {
      */
     avatarUrl: string;
     /**
+     * Signals if the `avatarUrl` returns a valid URL.
+     */
+    hasValidAvatarUrl: boolean;
+    /**
      * A unique identifier for the component.
      */
     id: string;
+    /**
+     * Signals if the component is active.
+     */
+    isActive: boolean;
     /**
      * The name to be passed into the component. Will be used to create a fallback when the `avatarUrl` returns empty.
      */
@@ -105,10 +113,6 @@ interface AvatarProps {
      * Specifies the size of the component.
      */
     size?: 'small' | 'base' | 'large';
-    /**
-     * The status of the component.
-     */
-    status: 'active' | 'inactive';
 }
 
 /**
@@ -116,25 +120,21 @@ interface AvatarProps {
  */
 const Avatar = ({
     avatarUrl,
+    hasValidAvatarUrl,
     id,
+    isActive = true,
     name,
     qaOverride,
     size = 'base',
-    status,
 }: AvatarProps) => {
 
     const initials = getNameInitials(name);
 
-    const [isUsingGravatar, setIsUsingGravatar] = useState(false);
-
-    useEffect(() => {
-        fetch(avatarUrl)
-            .then((res) => setIsUsingGravatar(res.status < 400));
-    }, []);
-
-    // the following should ideally be only `isUsingGravatar`; state isn’t working with
-    // the useEffect at the moment
-    const hasAvatar = avatarUrl && isUsingGravatar;
+    const iconSize = {
+        'small': 'small',
+        'base': 'base',
+        'large': 'base',
+    }
 
     return (
         <div
@@ -142,16 +142,17 @@ const Avatar = ({
                 'cmds-avatar': true,
                 [`cmds-avatar--status-${status}`]: status,
                 [`cmds-avatar--size-${size}`]: size,
-                'cmds-avatar--is-gravatar-active': hasAvatar,
+                'cmds-avatar--is-inactive': !isActive,
+                'cmds-avatar--is-gravatar-active': hasValidAvatarUrl,
                 [`qa-avatar-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}
         >
-            {hasAvatar ? (
+            {hasValidAvatarUrl ? (
                 <img className="cmds-avatar__gravatar" src={avatarUrl} alt={`${name ? `Avatar for ${name}` : 'User avatar'}`} />
             ) : (
                 <React.Fragment>
-                    {initials ? <div className="cmds-avatar__initials">{getNameInitials(name)}</div> : <UserIcon size="base" />}
+                    {initials ? <div className="cmds-avatar__initials">{getNameInitials(name)}</div> : <UserIcon size={iconSize[size]} />}
                 </React.Fragment>
             )}
         </div>

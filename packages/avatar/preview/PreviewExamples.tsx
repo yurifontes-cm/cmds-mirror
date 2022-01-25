@@ -150,7 +150,11 @@ const controls = [
         values: [
             {
                 name: 'Has Gravatar',
-                id: 'hasGravatar',
+                id: 'hasValidAvatarUrl',
+            },
+            {
+                name: 'Active',
+                id: 'isActive',
             },
         ],
     },
@@ -162,15 +166,16 @@ const controlSetup = {
         configuration: 'default',
         size: 'base',
         name: 'none',
-        hasGravatar: true,
+        hasValidAvatarUrl: true,
+        isActive: true,
     },
 }
 
 const InteractiveExample = ({controlState}) => {
     const gravatarUrl = `https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70`;
 
-    const shouldShowName = controlState.name !== 'none' || controlState.hasGravatar === false;
-    const shouldShowGravatar = controlState.name !== 'none' && controlState.hasGravatar === true;
+    const shouldShowName = controlState.name !== 'none' || controlState.hasValidAvatarUrl === false;
+    const shouldShowGravatar = controlState.name !== 'none' && controlState.hasValidAvatarUrl === true;
 
     const getExampleName = {
         'none': undefined,
@@ -204,7 +209,9 @@ const InteractiveExample = ({controlState}) => {
         id="avatar-example"
         size={controlState.size}
         name={shouldShowName ? getExampleName[controlState.name] : undefined}
-        avatarUrl={shouldShowGravatar ? gravatarUrl : undefined}
+        avatarUrl={gravatarUrl}
+        hasValidAvatarUrl={controlState.hasValidAvatarUrl}
+        isActive={controlState.isActive}
     />;
 
     const showExample = {

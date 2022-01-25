@@ -62,3 +62,7 @@
 .cmds-avatar.cmds-avatar--size-small .cmds-avatar__initials {
     font-size: rem($cmds-g-font-size--x-small);
 }
+
+.cmds-avatar.cmds-avatar--is-inactive .cmds-avatar__gravatar {
+    filter: grayscale(100%);
+}
