@@ -34,6 +34,9 @@
     --cmds-interface-button-text-shadow: none;
     --cmds-interface-button-border-radius: 3px;
     --cmds-interface-button-font-weight: 400;
+    --cmds-interface-button-primary-active-box-shadow: none;
+    --cmds-interface-button-primary-active-text-shadow: none;
+    --cmds-interface-button-primary-focus-shadow-color: #886aff;
 }
 
 /**

@@ -21,6 +21,11 @@
     --cmds-interface-button-text-shadow: $cmds-button-text-shadow-props $cmds-button-primary-text-shadow-color;
     --cmds-interface-button-box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color;
     --cmds-interface-button-font-weight: $cmds-g-font-weight-bold;
+    --cmds-interface-button-primary-active-box-shadow: inset 0 1px 0 rgba($cmds-button-primary-box-shadow-color-active, 0.08),
+    inset -2px 0 0 rgba($cmds-button-primary-box-shadow-color-active, 0.03);
+    --cmds-interface-button-primary-active-text-shadow: $cmds-button-text-shadow-props-active $cmds-button-primary-text-shadow-color;
+    --cmds-interface-button-primary-focus-inset-shadow-color: $cmds-button-primary-box-shadow-color;
+
 }
 
 /**
@@ -81,14 +86,13 @@
 }
 
 .cmds-button.cmds-button--primary:focus {
-    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color, $cmds-button-box-shadow-focus;
+    box-shadow: inset $cmds-button-box-shadow-props var(--cmds-interface-button-primary-focus-inset-shadow-color), $cmds-button-box-shadow-focus;
 }
 
 .cmds-button.cmds-button--primary:active {
     // stylelint-disable-next-line max-line-length
-    box-shadow: inset 0 1px 0 rgba($cmds-button-primary-box-shadow-color-active, 0.08),
-        inset -2px 0 0 rgba($cmds-button-primary-box-shadow-color-active, 0.03);
-    text-shadow: $cmds-button-text-shadow-props-active $cmds-button-primary-text-shadow-color;
+    box-shadow: var(--cmds-interface-button-primary-active-box-shadow);
+    text-shadow: var(--cmds-interface-button-primary-active-text-shadow)
 }
 
 /**
