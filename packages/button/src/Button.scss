@@ -3,6 +3,8 @@
 
 
 :root {
+    --cmds-interface-button-border-radius: rem($cmds-button-border-radius);
+    --cmds-interface-button-padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
     --cmds-interface-button-primary-background: $cmds-button-primary-background-color linear-gradient(
         to bottom,
         $cmds-button-primary-gradient-top-color,
@@ -14,7 +16,11 @@
         to bottom,
         $cmds-button-primary-gradient-top-color-hover,
         rgba($cmds-button-primary-gradient-top-color-hover, 0)
-    )
+    );
+    --cmds-interface-button-border-color: $cmds-button-primary-border-color $cmds-button-primary-border-color $cmds-button-primary-border-bottom-color $cmds-button-primary-border-color;
+    --cmds-interface-button-text-shadow: $cmds-button-text-shadow-props $cmds-button-primary-text-shadow-color;
+    --cmds-interface-button-box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color;
+    --cmds-interface-button-font-weight: $cmds-g-font-weight-bold;
 }
 
 /**
@@ -26,13 +32,13 @@
 
 .cmds-button {
     border: 1px solid transparent;
-    border-radius: rem($cmds-button-border-radius);
+    border-radius: var(--cmds-interface-button-border-radius);
     box-shadow: none;
     display: inline-block;
-    font-weight: $cmds-g-font-weight-bold;
+    font-weight: var(--cmds-interface-button-font-weight);
     line-height: 1; // [1]
     outline: 0;
-    padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+    padding: var(--cmds-interface-button-padding);
     text-decoration: none;
     // stylelint-disable-next-line max-line-length
     transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
@@ -59,13 +65,14 @@
 
 .cmds-button.cmds-button--primary {
     background: var(--cmds-interface-button-primary-background);
-    border-color: $cmds-button-primary-border-color;
-    border-bottom-color: $cmds-button-primary-border-bottom-color;
+    // border width style color
+    // border top right bottom left topstyle rightstyle bottom left // 
+    border-color: var(--cmds-interface-button-border-color);
     // stylelint-disable-next-line max-line-length
-    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color;
+    box-shadow: var(--cmds-interface-button-box-shadow);
     color: var(--cmds-interface-button-primary-text-color);
     // stylelint-disable-next-line max-line-length
-    text-shadow: $cmds-button-text-shadow-props $cmds-button-primary-text-shadow-color;
+    text-shadow: var(--cmds-interface-button-text-shadow);
 }
 
 .cmds-button.cmds-button--primary:hover {

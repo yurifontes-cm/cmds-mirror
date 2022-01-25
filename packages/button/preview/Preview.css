@@ -24,7 +24,13 @@
     src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
-
-.c-custom-branded-button {
-    
+.c-branded {
+    --cmds-interface-button-box-shadow: none;
+    --cmds-interface-button-primary-background: #7856FF;
+    --cmds-interface-button-primary-text-color: white;
+    --cmds-interface-button-primary-background-hover: #886aff;
+    --cmds-interface-button-border-color: none;
+    --cmds-interface-button-text-shadow: none;
+    --cmds-interface-button-border-radius: 3px;
+    --cmds-interface-button-font-weight: 400;
 }
