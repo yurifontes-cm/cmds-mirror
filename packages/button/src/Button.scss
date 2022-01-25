@@ -1,6 +1,22 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+
+:root {
+    --cmds-interface-button-primary-background: $cmds-button-primary-background-color linear-gradient(
+        to bottom,
+        $cmds-button-primary-gradient-top-color,
+        $cmds-button-primary-gradient-bottom-color
+    );
+    --cmds-interface-button-primary-text-color: $cmds-button-primary-foreground-color;
+    --cmds-interface-button-primary-text-color-hover: $cmds-button-primary-foreground-color;
+    --cmds-interface-button-primary-background-hover: $cmds-button-primary-background-color-hover linear-gradient(
+        to bottom,
+        $cmds-button-primary-gradient-top-color-hover,
+        rgba($cmds-button-primary-gradient-top-color-hover, 0)
+    )
+}
+
 /**
  * Skeleton of the button.
  *
@@ -42,29 +58,19 @@
  */
 
 .cmds-button.cmds-button--primary {
-    background-color: $cmds-button-primary-background-color;
-    background-image: linear-gradient(
-        to bottom,
-        $cmds-button-primary-gradient-top-color,
-        $cmds-button-primary-gradient-bottom-color
-    );
+    background: var(--cmds-interface-button-primary-background);
     border-color: $cmds-button-primary-border-color;
     border-bottom-color: $cmds-button-primary-border-bottom-color;
     // stylelint-disable-next-line max-line-length
     box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color;
-    color: $cmds-button-primary-foreground-color;
+    color: var(--cmds-interface-button-primary-text-color);
     // stylelint-disable-next-line max-line-length
     text-shadow: $cmds-button-text-shadow-props $cmds-button-primary-text-shadow-color;
 }
 
 .cmds-button.cmds-button--primary:hover {
-    background-color: $cmds-button-primary-background-color-hover;
-    background-image: linear-gradient(
-        to bottom,
-        $cmds-button-primary-gradient-top-color-hover,
-        rgba($cmds-button-primary-gradient-top-color-hover, 0)
-    );
-    color: $cmds-button-primary-foreground-color; // [3]
+    background-color: var(--cmds-interface-button-primary-background-hover);
+    color: var(--cmds-interface-button-primary-text-color-hover); // [3]
 }
 
 .cmds-button.cmds-button--primary:focus {
@@ -141,8 +147,7 @@
 
 .cmds-button.cmds-button--primary:disabled,
 .cmds-button.cmds-button--primary.is-disabled {
-    background-color: $cmds-button-primary-disabled-background-color;
-    background-image: none; // [2]
+    background: $cmds-button-primary-disabled-background-color none;
     border-color: $cmds-button-primary-disabled-border-color;
     box-shadow: none;
     color: $cmds-button-primary-disabled-color;

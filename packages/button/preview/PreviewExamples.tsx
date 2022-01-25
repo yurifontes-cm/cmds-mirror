@@ -1,4 +1,5 @@
 import React, {useRef, useState} from 'react';
+import classNames from 'classnames';
 import {Button} from '../src/Button';
 import {IconButton} from '../src/IconButton';
 import {FilterButton} from '../src/FilterButton';
@@ -171,6 +172,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'CustomProps',
+        id: 'customprops',
+        type: 'options',
+        values: [
+            {
+                name: 'Custom props',
+                id: 'hasCustomProps',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -240,18 +252,18 @@ const interactiveExample = ({controlState}) => {
             </IconButton>,
         'filterButton':
             <div>
-            {controlState.inInlineDialog ?
-                <InlineDialog
-                    width={300}
-                    onTriggerClick={(openState) => {
+            {controlState.inInlineDialog
+                ? <InlineDialog
+                        width={300}
+                        onTriggerClick={(openState) => {
                         setDialogOpen(openState as any);
                     }}
-                    onClose={() => {
+                        onClose={() => {
                         setDialogOpen(false);
                     }}
-                    isDialogControlledOpen={isDialogOpen}
-                    id="dialog-preview"
-                    buttonSlot={
+                        isDialogControlledOpen={isDialogOpen}
+                        id="dialog-preview"
+                        buttonSlot={
                         <FilterButton
                             id="example-button"
                             iconSlot={
@@ -266,8 +278,8 @@ const interactiveExample = ({controlState}) => {
                             {filterButtonText}
                         </FilterButton>
                     }
-                    offset={dialogOffset}
-                    contentSlot={
+                        offset={dialogOffset}
+                        contentSlot={
                         <Spacing inside="base">
                             <Choice
                                 id="lists-inline-dialog"
@@ -290,18 +302,17 @@ const interactiveExample = ({controlState}) => {
                         </Spacing>
                     }
                 />
-                :
-                <FilterButton
-                    id="example-button"
-                    iconSlot={
+                : <FilterButton
+                        id="example-button"
+                        iconSlot={
                         <FilterIcon size="20" />
                     }
-                    isFilterActive={isFiltered}
-                    onClick={() => [
+                        isFilterActive={isFiltered}
+                        onClick={() => [
                         setFilterButtonText('G’day'),
                         setIsFiltered(true),
                     ]}
-                    onClear={() => [
+                        onClear={() => [
                         setFilterButtonText('Filter me please'),
                         setIsFiltered(false),
                     ]}
@@ -312,7 +323,10 @@ const interactiveExample = ({controlState}) => {
             </div>,
     }
 
-    return showButton[controlState.viewCategory];
+    return (<div
+        className={classNames({
+        'c-branded': controlState.hasCustomProps,
+    })}>{showButton[controlState.viewCategory]}</div>);
 }
 
 const examples = [
