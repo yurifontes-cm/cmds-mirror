@@ -120,7 +120,7 @@ interface AvatarProps {
  */
 const Avatar = ({
     avatarUrl,
-    hasValidAvatarUrl,
+    hasValidAvatarUrl = false,
     id,
     isActive = true,
     name,
@@ -140,7 +140,6 @@ const Avatar = ({
         <div
             className={classNames({
                 'cmds-avatar': true,
-                [`cmds-avatar--status-${status}`]: status,
                 [`cmds-avatar--size-${size}`]: size,
                 'cmds-avatar--is-inactive': !isActive,
                 'cmds-avatar--is-gravatar-active': hasValidAvatarUrl,
