@@ -9,75 +9,8 @@ import {
     valueIncludes,
     splitValueByCharacter,
     getFirstLetters,
+    getNameInitials,
 } from './avatarUtils';
-
-const getNameInitials = (name: string) => {
-    if (!name) {
-        return '';
-    }
-
-    const names = name.trim().split(' ');
-    const firstInitial = names[0].charAt(0);
-
-    if (!isAlpha(firstInitial)) {
-        return '';
-    }
-
-    if (names.length > 1) {
-        const initialLimit = 2;
-        const lastName = name.substr(name.indexOf(' ')).trim();
-        const lastInitial = lastName.charAt(0);
-
-        const showTwoInitials = `${firstInitial}${lastInitial}`.toUpperCase();
-
-        const getInitials = () => {
-            if (isLowerCase(lastInitial)) {
-                return `${firstInitial}`.toUpperCase() + `${lastInitial}`;
-            }
-
-            if (valueIncludes(lastName, '-') && valueIncludes(lastName, ' ')) {
-                const splitBySpace = splitValueByCharacter(lastName, ' ');
-                const splitNameInitials = getFirstLetters(splitBySpace);
-
-                return (splitBySpace.length <= initialLimit)
-                    ? `${firstInitial}${splitNameInitials}`.toUpperCase()
-                    : showTwoInitials;
-            }
-
-            if (valueIncludes(lastName, '-')) {
-                const hyphenatedLastName = splitValueByCharacter(lastName, '-');
-                const hyphenatedInitials = getFirstLetters(splitValueByCharacter(lastName, '-'));
-
-                return (hyphenatedLastName.length <= initialLimit)
-                    ? `${firstInitial}`.toUpperCase() + `${hyphenatedInitials}`
-                    : showTwoInitials;
-            }
-
-            if (valueIncludes(lastName, ' ')) {
-                const multiLastName = splitValueByCharacter(lastName, ' ');
-                const multiLastNameInitials = getFirstLetters(multiLastName);
-                const multiLastInitial = multiLastName[multiLastName.length - 1].charAt(0);
-                const hasInitialsNonAlpha = multiLastName.some(arrayItem => !isAlpha(arrayItem.charAt(0)));
-
-                if (hasInitialsNonAlpha) {
-                    return;
-                }
-
-                return (multiLastName.length <= initialLimit)
-                    ? `${firstInitial}${multiLastNameInitials}`.toUpperCase()
-                    : `${firstInitial}${multiLastInitial}`.toUpperCase();
-            }
-
-            else {
-                return showTwoInitials;
-            }
-        }
-
-        return getInitials();
-    }
-
-    return firstInitial.toUpperCase();
-};
 
 interface AvatarProps {
     /**
