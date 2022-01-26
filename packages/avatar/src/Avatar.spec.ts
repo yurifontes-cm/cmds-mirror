@@ -60,31 +60,6 @@ describe('Avatar', () => {
         expect(container.querySelector('.cmds-avatar--is-inactive')).toBeTruthy();
     });
 
-    it('should render correct size', () => {
-        const {container} = render(
-            <Avatar
-                size="small"
-                id="example"
-                name="Peking Duk"
-                avatarUrl="https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70"
-                isActive={false}
-            />
-        );
-
-        expect(container.querySelector('.cmds-avatar--size-small')).toBeTruthy();
-    });
-
-    it('should render correct size icon', () => {
-        const {container} = render(
-            <Avatar
-                size="small"
-                id="example"
-            />
-        );
-
-        expect(container.querySelector('.cmds-avatar .cmds-icon--size-small')).toBeTruthy();
-    });
-
     it('should render initials if there is no avatar', () => {
         const {container} = render(
             <Avatar
@@ -113,6 +88,58 @@ describe('Avatar', () => {
         expect(container.querySelector('.cmds-avatar__gravatar')).toBeFalsy();
     });
 });
+
+describe('Avatar: Size', () => {
+    it('should render correct size', () => {
+        const {container} = render(
+            <Avatar
+                size="small"
+                id="example"
+                name="Peking Duk"
+                avatarUrl="https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70"
+            />
+        );
+
+        expect(container.querySelector('.cmds-avatar--size-small')).toBeTruthy();
+    });
+
+    it('should render correct size icon', () => {
+        const {container} = render(
+            <Avatar
+                size="small"
+                id="example"
+            />
+        );
+
+        expect(container.querySelector('.cmds-avatar .cmds-icon--size-small')).toBeTruthy();
+    });
+
+    it('should render correct single initial for small size when two names are supplied', () => {
+        const {container} = render(
+            <Avatar
+                size="small"
+                id="example"
+                name="Peking Duk"
+                avatarUrl="https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70"
+            />
+        );
+
+        expect(container.querySelector('.cmds-avatar').textContent).toBe('P');
+    });
+
+    it('should render correct single initial for small size when four names are supplied', () => {
+        const {container} = render(
+            <Avatar
+                size="small"
+                id="example"
+                name="Adele Laurie Blue Adkins"
+                avatarUrl="https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70"
+            />
+        );
+
+        expect(container.querySelector('.cmds-avatar').textContent).toBe('A');
+    });
+})
 
 describe('Avatar initials: Single name', () => {
     it('should render single initial letter for one name', () => {

@@ -58,6 +58,12 @@ const Avatar = ({
 
     const initials = getNameInitials(name);
 
+    const showInitials = {
+        'small': initials.substring(0, 1),
+        'base': initials,
+        'large': initials,
+    }
+
     const iconSize = {
         'small': 'small',
         'base': 'base',
@@ -79,7 +85,7 @@ const Avatar = ({
                 <img className="cmds-avatar__gravatar" src={avatarUrl} alt={`${name ? `Avatar for ${name}` : 'User avatar'}`} />
             ) : (
                 <React.Fragment>
-                    {initials ? <div className="cmds-avatar__initials">{getNameInitials(name)}</div> : <UserIcon size={iconSize[size]} />}
+                    {initials ? <div className="cmds-avatar__initials">{showInitials[size]}</div> : <UserIcon size={iconSize[size]} />}
                 </React.Fragment>
             )}
         </div>
