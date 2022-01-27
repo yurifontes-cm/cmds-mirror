@@ -253,7 +253,8 @@ const Example = (${exampleState.viewCategory === 'gravatar' ? `{gravatarUrl}` : 
                 } ${shouldShowName ? `
             name="${getExampleName[exampleState.name]}"` : ''
                 } ${shouldShowGravatar ? `
-            avatarUrl={gravatarUrl}` : ''
+            avatarUrl={gravatarUrl}
+            hasValidAvatarUrl={true}` : ''
                 } ${exampleState.isActive !== true ? `
             isActive={false}` : ''
                 } ${exampleState.viewCategory === 'gravatar' ? `
