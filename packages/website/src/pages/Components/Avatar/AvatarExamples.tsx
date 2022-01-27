@@ -12,31 +12,8 @@ import {Resizable} from 're-resizable';
  */
 const controls = [
     {
-        name: 'Appearance',
-        id: 'appearance',
-        type: 'union',
-        values: [
-            {
-                name: 'Info (default)',
-                id: 'info',
-            },
-            {
-                name: 'Error',
-                id: 'error',
-            },
-            {
-                name: 'Caution',
-                id: 'caution',
-            },
-            {
-                name: 'Success',
-                id: 'success',
-            },
-        ],
-    },
-    {
-        name: 'Type',
-        id: 'type',
+        name: 'Configuration',
+        id: 'viewCategory',
         type: 'union',
         values: [
             {
@@ -44,23 +21,102 @@ const controls = [
                 id: 'default',
             },
             {
-                name: 'Simple',
-                id: 'simple',
+                name: 'Check Gravatar URL with fetch',
+                id: 'gravatar',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasGravatar: false,
+                    };
+                },
             },
         ],
     },
     {
+        name: 'Size',
+        id: 'size',
+        type: 'union',
+        values: [
+            {
+                name: 'Small',
+                id: 'small',
+            },
+            {
+                name: 'Base',
+                id: 'base',
+            },
+            {
+                name: 'Large',
+                id: 'large',
+            },
+        ],
+    },
+    {
+        name: 'Name',
+        id: 'name',
+        type: 'union',
+        values: [
+            {
+                name: 'None/empty',
+                id: 'none',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        customName: '',
+                    };
+                },
+            },
+            {
+                name: '2 names',
+                id: 'two-names',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        customName: '',
+                    };
+                },
+            },
+            {
+                name: '3 names',
+                id: 'three-names',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        customName: '',
+                    };
+                },
+            },
+            {
+                name: 'Custom name',
+                id: 'custom',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        customName: '',
+                    };
+                },
+            },
+        ],
+    },
+    {
+        name: 'Custom name',
+        id: 'customName',
+        type: 'input',
+        hideGroup: (exampleState: any) => {
+            return exampleState.name !== 'custom';
+        },
+    },
+    {
+        viewCategories: ['default'],
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
         values: [
             {
-                name: 'Dismissible',
-                id: 'isDismissible',
+                name: 'Has Gravatar',
+                id: 'hasGravatar',
+                hideOption: (exampleState: any) => {
+                    return exampleState.configuration === 'gravatar';
+                },
             },
             {
-                name: 'Has Icon',
-                id: 'hasIcon',
+                name: 'Active',
+                id: 'isActive',
             },
         ],
     },
@@ -68,10 +124,12 @@ const controls = [
 
 export const AvatarExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'info',
-        type: 'default',
-        hasIcon: true,
-        isDismissible: false,
+        viewCategory: 'default',
+        size: 'base',
+        name: 'none',
+        hasGravatar: true,
+        isActive: true,
+        customName: '',
     });
 
     useEffect(() => {
@@ -113,7 +171,7 @@ export const AvatarExamples = () => {
     useEffect(() => {
         setQueryFromState({
             state: exampleState,
-            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+            filterKeys: [],
         });
         // any time exampleState changes, change the url
     }, [exampleState]);
@@ -121,39 +179,41 @@ export const AvatarExamples = () => {
     const panelLayoutStyle = {
         display: 'grid', 
         gridTemplateColumns: '1fr 250px'
-    } 
-
-    const resizeSettings = {
-        top: false,
-        right: true,
-        left: true,
-        bottom: false,
-    }
-
-    const resizeDefaultSize = {
-        width: '100%',
-        height: 'auto',
     }
 
     const mappedOptions = {}
+
+    const gravatarUrl = `https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70`;
+
+    const shouldShowName = exampleState.name !== 'none';
+    const shouldShowGravatar = exampleState.hasGravatar === true;
+    const getCustomName = exampleState.customName;
+
+    const getExampleName = {
+        'none': '',
+        'custom': getCustomName,
+        'two-names': 'Ryan Yu',
+        'three-names': 'Krystalyn De Mesa',
+    }
 
     return (
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={panelLayoutStyle}>
                     <ExampleRender
+                        isResizable={true}
                         isFullWidth={true}
                         componentSlot={
-                            <Resizable
-                                bounds="parent"
-                                maxWidth="100%"
-                                minWidth={400}
-                                enable={resizeSettings}
-                                defaultSize={resizeDefaultSize}>
-                                <div>
-                                    your component goes here
-                                </div>
-                            </Resizable>
+                            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%'}}>
+                                <Avatar
+                                    id="avatar-example"
+                                    size={exampleState.size}
+                                    name={shouldShowName ? getExampleName[exampleState.name] : undefined}
+                                    avatarUrl={gravatarUrl}
+                                    hasValidAvatarUrl={exampleState.hasGravatar}
+                                    isActive={exampleState.isActive}
+                                />
+                            </div>
                         }
                     />
                     <ExampleControls
@@ -166,13 +226,43 @@ export const AvatarExamples = () => {
                 </div>
             </div>
             <ExampleCode
-                hiddenProps={['isDismissible']}
                 name="Avatar"
                 exampleState={exampleState}
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
-                overrideOutput={`your code output goes here`}
+                overrideOutput={`
+import React${exampleState.viewCategory === 'gravatar' ? `, {useEffect}` : ''} from 'react';
+import {Avatar} from '@cmds/avatar';
+
+const Example = (${exampleState.viewCategory === 'gravatar' ? `{gravatarUrl}` : ''}) => {${exampleState.viewCategory === 'gravatar' ? `
+    const [isUsingGravatar, setIsUsingGravatar] = useState(false);
+
+    useEffect(() => {
+        fetch(avatarUrl).then((res) => setIsUsingGravatar(res.status < 400));
+    }, []);`
+        : ''} ${exampleState.hasGravatar ? `
+    const gravatarUrl = 'https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70';`
+        : ''}
+
+    return (
+        <Avatar
+            id="avatar-example" ${
+                exampleState.size !== 'base' ? `
+            size="${exampleState.size}"` : ''
+                } ${shouldShowName ? `
+            name="${getExampleName[exampleState.name]}"` : ''
+                } ${shouldShowGravatar ? `
+            avatarUrl={gravatarUrl}` : ''
+                } ${exampleState.isActive !== true ? `
+            isActive={false}` : ''
+                } ${exampleState.viewCategory === 'gravatar' ? `
+            hasValidAvatarUrl={isUsingGravatar}` : ''}
+        />
+    );
+}
+
+export {Example};`}
             />
         </div>
     );

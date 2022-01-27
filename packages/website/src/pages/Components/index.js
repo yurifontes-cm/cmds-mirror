@@ -43,10 +43,12 @@ import {TagDocument} from './Tag';
 import {DrinksMenuDocument} from './DrinksMenu';
 import {BrowserSupportDocument} from './BrowserSupport';
 import {SnackbarDocument} from './Snackbar';
+import {AvatarDocument} from './Avatar';
 
 export const componentDocumentRegister = {
     ActionBar: ActionBarDocument,
     ActivityGauge: ActivityGaugeDocument,
+    Avatar: AvatarDocument,
     BrowserSupport: BrowserSupportDocument,
     Banner: BannerDocument,
     BarChart: BarChartDocument,

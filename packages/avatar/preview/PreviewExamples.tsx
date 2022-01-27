@@ -175,7 +175,6 @@ const InteractiveExample = ({controlState}) => {
     const gravatarUrl = `https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70`;
 
     const shouldShowName = controlState.name !== 'none' || controlState.hasValidAvatarUrl === false;
-    const shouldShowGravatar = controlState.name !== 'none' && controlState.hasValidAvatarUrl === true;
 
     const getExampleName = {
         'none': undefined,
