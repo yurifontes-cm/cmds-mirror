@@ -43,6 +43,8 @@ interface AvatarProps {
     size?: 'small' | 'base' | 'large';
 }
 
+type IconSize = 'small' | 'base';
+
 /**
  * The Avatar displays a user’s image or initials based on data provided to the component.
  */
@@ -85,7 +87,10 @@ const Avatar = ({
                 <img className="cmds-avatar__gravatar" src={avatarUrl} alt={`${name ? `Avatar for ${name}` : 'User avatar'}`} />
             ) : (
                 <React.Fragment>
-                    {initials ? <div className="cmds-avatar__initials">{showInitials[size]}</div> : <UserIcon size={iconSize[size]} />}
+                    {initials
+                        ? <div className="cmds-avatar__initials">{showInitials[size]}</div>
+                        : <UserIcon size={iconSize[size] as IconSize} />
+                    }
                 </React.Fragment>
             )}
         </div>

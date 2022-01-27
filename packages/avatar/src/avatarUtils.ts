@@ -1,3 +1,5 @@
+import React from 'react';
+
 /**
  * Returns true if value is a letter of the alphabet
  * @param string of text
@@ -31,7 +33,7 @@ export const splitValueByCharacter = (value: string, character: string) => value
  * @param string of text
  * @param string representing character
  */
-export const getFirstLetters = (array: React.ReactNode[]) => array.map(arrayItem => arrayItem[0]).join('');
+export const getFirstLetters = (array: React.ReactNode[]) => array.map((arrayItem: any) => arrayItem[0]).join('');
 
 /**
  * Filters and returns initials based on a given string
@@ -86,7 +88,7 @@ export const getNameInitials = (name: string) => {
                 const hasInitialsNonAlpha = multiLastName.some(arrayItem => !isAlpha(arrayItem.charAt(0)));
 
                 if (hasInitialsNonAlpha) {
-                    return;
+                    return '';
                 }
 
                 return (multiLastName.length <= initialLimit)
@@ -94,9 +96,7 @@ export const getNameInitials = (name: string) => {
                     : `${firstInitial}${multiLastInitial}`.toUpperCase();
             }
 
-            else {
-                return showTwoInitials;
-            }
+            return showTwoInitials;
         }
 
         return getInitials();
