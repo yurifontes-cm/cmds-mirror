@@ -1,4 +1,5 @@
 @import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
 
 /**
  *  Avatar
@@ -6,9 +7,9 @@
 
 .cmds-avatar {
     align-items: center;
-    background-color: $cmds-g-color-text-secondary-dark;
+    background-color: $cmds-avatar-background-color;
     border-radius: 50%;
-    color: $cmds-g-color-white;
+    color: $cmds-avatar-text-color;
     display: flex;
     justify-content: center;
 }
@@ -24,43 +25,43 @@
 
 .cmds-avatar__initials {
     font-family: $cmds-g-font-family-graphik;
-    font-size: rem($cmds-g-font-size--base);
-    font-weight: $cmds-g-font-weight--medium;
+    font-size: rem($cmds-avatar-size-base-font-size);
+    font-weight: $cmds-avatar-font-weight;
     text-align: center;
 }
 
 .cmds-avatar.cmds-avatar--size-small,
 .cmds-avatar.cmds-avatar--size-small .cmds-avatar__gravatar {
-    height: rem(30);
-    width: rem(30);
+    height: rem($cmds-avatar-size-small-dimensions);
+    width: rem($cmds-avatar-size-small-dimensions);
 }
 
 .cmds-avatar.cmds-avatar--size-small .cmds-avatar__gravatar {
-    min-width: rem(30);
+    min-width: rem($cmds-avatar-size-small-dimensions);
 }
 
 .cmds-avatar.cmds-avatar--size-base,
 .cmds-avatar.cmds-avatar--size-base .cmds-avatar__gravatar {
-    height: rem(48);
-    width: rem(48);
+    height: rem($cmds-avatar-size-base-dimensions);
+    width: rem($cmds-avatar-size-base-dimensions);
 }
 
 .cmds-avatar.cmds-avatar--size-base .cmds-avatar__gravatar {
-    min-width: rem(48);
+    min-width: rem($cmds-avatar-size-base-dimensions);
 }
 
 .cmds-avatar.cmds-avatar--size-large,
 .cmds-avatar.cmds-avatar--size-large .cmds-avatar__gravatar {
-    height: rem(60);
-    width: rem(60);
+    height: rem($cmds-avatar-size-large-dimensions);
+    width: rem($cmds-avatar-size-large-dimensions);
 }
 
 .cmds-avatar.cmds-avatar--size-large .cmds-avatar__gravatar {
-    min-width: rem(60);
+    min-width: rem($cmds-avatar-size-large-dimensions);
 }
 
 .cmds-avatar.cmds-avatar--size-small .cmds-avatar__initials {
-    font-size: rem($cmds-g-font-size--x-small);
+    font-size: rem($cmds-avatar-size-small-font-size);
 }
 
 .cmds-avatar.cmds-avatar--is-inactive .cmds-avatar__gravatar {

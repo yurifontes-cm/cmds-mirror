@@ -1,0 +1,15 @@
+@import '@cmds/css-internal/index.scss';
+
+
+:root {
+
+--cmds-avatar-background-color: $cmds-g-color-text-secondary-dark;
+--cmds-avatar-text-color: $cmds-g-color-white;
+--cmds-avatar-font-weight: $cmds-g-font-weight--medium;
+--cmds-avatar-size-small-dimensions: 30;
+--cmds-avatar-size-base-dimensions: 48;
+--cmds-avatar-size-large-dimensions: 60;
+--cmds-avatar-size-small-font-size: $cmds-g-font-size--x-small;
+--cmds-avatar-size-base-font-size: $cmds-g-font-size--base;
+
+}
