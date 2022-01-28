@@ -13,7 +13,7 @@ export const {{Name}}Document = ({routeProps}: any) => {
         <div>
             <ComponentDoc
                 routeProps={routeProps}
-                name="Banner"
+                name="{{Name}}"
                 previewSlot={<{{Name}}Preview />}
                 guideSlot={
                     <Guideline title="Guidelines">
