@@ -28,7 +28,7 @@ describe('Variable search', () => {
 
 describe('Browse explorer', () => {
     it('should be able to run Browse explorer', () => {
-        const NUM_COMPONENTS = 43;
+        const NUM_COMPONENTS = 44;
 
         const history = createMemoryHistory();
 

@@ -27,6 +27,7 @@
     "@cm-utils/react-toggle-active": "^2.2.0",
     "@cmds/action-bar": "^1.3.6",
     "@cmds/activity-gauge": "^5.1.8",
+    "@cmds/avatar": "^0.0.2-0",
     "@cmds/banner": "^11.3.0",
     "@cmds/bar-chart": "^4.3.2",
     "@cmds/box": "^4.4.2",

@@ -1,0 +1,53 @@
+{
+    "name": "@cmds/avatar",
+    "version": "0.0.2-0",
+    "description": "",
+    "main": "dist",
+    "module": "dist/esm/index.js",
+    "typings": "dist/index.d.ts",
+    "scripts": {
+        "define": "tsc",
+        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+        "typescript:watch": "tsc --watch --noEmit",
+        "lint:css": "cd ../.. && yarn run lint:css",
+        "lint:js": "cd ../.. && yarn run lint:js",
+        "lint": "cd ../.. && yarn run lint && yarn run typecheck",
+        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "test:watch": "yarn run test -- --watch",
+        "prepublishOnly": "cd ../.. && npm run prepub @cmds/avatar",
+        "preview": "cd ../.. && npm run preview @cmds/avatar react",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
+        "revars": "node -r esm ../../scripts/createjsvariables.js",
+        "vars": "node -r esm ../../scripts/createvariables.js",
+        "start": "npm run preview"
+    },
+    "keywords": [
+        "avatar"
+    ],
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "experimental",
+    "category": "icons-labels",
+    "cmds:component": "avatar",
+    "cmds:menuname": "Avatar",
+    "cmds:shortdesc": "Displays a user’s image or initials based on data provided to the component.",
+    "cmds:imports": "Avatar",
+    "webpack:entry": "src/index.ts",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cmds/css-internal": "^6.3.2",
+        "@cmds/icon": "^12.5.0"
+    },
+    "devDependencies": {
+        "cross-env": "^5.2.0"
+    },
+    "peerDependencies": {
+        "react": ">=16.0.0"
+    }
+}

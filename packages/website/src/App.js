@@ -60,6 +60,7 @@ import '@cmds/tag/dist/component.css';
 import '@cmds/tag/dist/DocumentedVariables.scss';
 import '@cmds/drinks-menu/dist/component.css';
 import '@cmds/snackbar/dist/component.css';
+import '@cmds/avatar/dist/component.css';
 
 import './App.css';
 
