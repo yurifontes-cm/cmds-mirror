@@ -1,3 +1,6 @@
+#### 18.1.1 (28 Jan 2022)
+* Fix: incorrect import in FilterButton
+
 #### 18.1.0 (25 Jan 2022)
 * Add: custom props to control the appearance of the primary button.
 
