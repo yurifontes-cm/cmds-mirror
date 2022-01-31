@@ -1,3 +1,6 @@
+### 15.1.1 (12 Jan 2022)
+* Fix: takeover menu needs scroll for small height
+
 ### 15.1.0 (12 Jan 2022)
 * Change: Change location of View plans call to Member Navigation action when in small screen
 
