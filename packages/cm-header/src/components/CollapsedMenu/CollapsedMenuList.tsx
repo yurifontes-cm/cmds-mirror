@@ -24,7 +24,7 @@ const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => 
 
                 const body = document.querySelector('body');
 
-                if (body) {
+                if (body && body.clientWidth < 1024) {
                     body.style.overflow = 'hidden';
                 }
             }, 100);
