@@ -24,7 +24,29 @@ const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => 
             }, 100);
         }
 
+        function handleBodyScrollHidden() {
+            const body = document.querySelector('body');
+
+            if (body) {
+                body.style.overflow = 'hidden';
+            }
+        }
+
+        function handleBodyScrollAuto(){
+            const body = document.querySelector('body');
+
+            if (body) {
+                body.style.overflow = 'visible';
+            }
+
+        }
+
         handleClassList();
+        handleBodyScrollHidden();
+
+        return () => {
+            handleBodyScrollAuto();
+        }
     }, []);
 
     return (
