@@ -24,8 +24,8 @@ const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => 
 
                 const body = document.querySelector('body');
 
-                if (body && body.clientWidth < 1024) {
-                    body.style.overflow = 'hidden';
+                if (body) {
+                    body.classList.add('cmds-small-screen-overflow-hidden');
                 }
             }, 100);
         }
@@ -34,7 +34,7 @@ const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => 
             const body = document.querySelector('body');
 
             if (body) {
-                body.style.overflow = 'visible';
+                body.classList.remove('cmds-small-screen-overflow-hidden');
             }
         }
 
