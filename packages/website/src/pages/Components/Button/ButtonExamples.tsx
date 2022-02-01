@@ -48,10 +48,22 @@ const controls = [
             {
                 name: 'Link',
                 id: 'link',
+                hideOption: (controlState: any) => {
+                    return (
+                        controlState.size === 'small' ||
+                        controlState.size === 'full'
+                    );
+                },
             },
             {
                 name: 'Link secondary',
                 id: 'link-secondary',
+                hideOption: (controlState: any) => {
+                    return (
+                        controlState.size === 'small' ||
+                        controlState.size === 'full'
+                    );
+                },
             },
         ],
     },
@@ -60,6 +72,9 @@ const controls = [
         id: 'size',
         viewCategories: ['button'],
         viewSubCategories: ['primary', 'secondary'],
+        hideGroup: (controlState: any) => {
+            return controlState.icon !== 'none'
+        },
         type: 'union',
         values: [
             {
@@ -81,7 +96,11 @@ const controls = [
         name: 'Icon',
         id: 'icon',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'secondary'],
+        hideGroup: (controlState: any) => {
+            return (
+                controlState.size === 'small'
+            );
+        },
         type: 'union',
         values: [
             {
