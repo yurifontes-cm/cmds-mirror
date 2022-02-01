@@ -16,15 +16,33 @@ const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => 
     const collapsedMenu = useRef<HTMLDivElement>(null);
 
     useLayoutEffect(() => {
-        function handleClassList() {
+        function handleStyles() {
             setTimeout(() => {
                 if (collapsedMenu.current !== null) {
                     collapsedMenu.current.classList.add('cmds-collapsed-menu-list--is-active');
                 }
+
+                const body = document.querySelector('body');
+
+                if (body) {
+                    body.classList.add('cmds-small-screen-overflow-hidden');
+                }
             }, 100);
         }
 
-        handleClassList();
+        function handleBodyScrollAuto() {
+            const body = document.querySelector('body');
+
+            if (body) {
+                body.classList.remove('cmds-small-screen-overflow-hidden');
+            }
+        }
+
+        handleStyles();
+
+        return () => {
+            handleBodyScrollAuto();
+        };
     }, []);
 
     return (

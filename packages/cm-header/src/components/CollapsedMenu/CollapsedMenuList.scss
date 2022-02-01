@@ -20,6 +20,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-8: 0.8s;
     justify-content: space-between;
     left: 0;
     opacity: 0;
+    overflow: auto;
     padding: rem($cmds-cm-header-collapsed-menu-list-padding);
     position: fixed;
     right: 0;
