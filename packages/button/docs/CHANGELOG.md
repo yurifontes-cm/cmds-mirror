@@ -1,8 +1,11 @@
+#### 18.2.0 (1 Feb 2022)
+* Add: Ability to add icon alongside text for link appearances.
+
 #### 18.1.1 (28 Jan 2022)
-* Fix: incorrect import in FilterButton
+* Fix: Incorrect import in FilterButton.
 
 #### 18.1.0 (25 Jan 2022)
-* Add: custom props to control the appearance of the primary button.
+* Add: Custom props to control the appearance of the primary button.
 
 #### 18.0.1 (8 Dec 2021)
 * Fix: Bug where icon shrinks at smaller sizes in FilterButton.

@@ -253,12 +253,18 @@
 }
 
 /**
- * Remove flex from inner part of Button Link so it can be used inline.
+ * 1. Remove flex from inner part of link appearance so it can be used inline – only if it has no icon.
+ * 2. Space between text and icon in link appearances is 8px. (Other appearances is 12px.)
  */
 
-.cmds-button--link .cmds-button__inner,
-.cmds-button--link-secondary .cmds-button__inner {
-    display: inline;
+:not(.cmds-button--has-icon).cmds-button--link .cmds-button__inner,
+:not(.cmds-button--has-icon).cmds-button--link-secondary .cmds-button__inner {
+    display: inline; // [1]
+}
+
+.cmds-button.cmds-button--has-icon.cmds-button--link .cmds-button__inner > * + *,
+.cmds-button.cmds-button--has-icon.cmds-button--link-secondary .cmds-button__inner > * + * {
+    margin-left: rem(8); // [2]
 }
 
 // Disabled.
@@ -346,11 +352,6 @@
     pointer-events: none; // [1]
     position: relative;
 }
-
-/**
- * 25/05/2021
- * New method of applying spacing between icon and text. Corresponds to usage of `iconSlotLeft` and `iconSlotRight`.
- */
 
 .cmds-button.cmds-button--has-icon .cmds-button__inner > * + * {
     margin-left: rem(12);
