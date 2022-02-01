@@ -1,0 +1,150 @@
+@import '@cmds/css-global/dist/cmds.css';
+@import '@cmds/icon/dist/component.css';
+@import '@cmds/spacing/dist/component.css';
+@import '@cmds/css-internal/index.scss';
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 400;
+    src: url(../../../fonts/Graphik-Regular.otf) format('opentype');
+}
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 500;
+    src: url(../../../fonts/Graphik-Medium.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Graphik';
+    font-weight: 600;
+    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+}
+
+.story-outer {
+    margin: 50px auto;
+    width: 75%;
+}
+
+.story-outer > div > div {
+    margin: 5px;
+}
+
+.checkbox-outer {
+    margin: 50px auto;
+    width: 50%;
+}
+
+/**
+ * stuff ripped from prototype
+ */
+
+.c-design-email-options__label {
+    align-items: center;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 8px;
+    text-align: center;
+}
+
+.c-design-email-options__label > * + * {
+    margin-top: 1.5rem;
+}
+
+.c-design-email-options__icon {
+    background-color: #e9ebef;
+    border-radius: 50%;
+    height: 10rem;
+    width: 10rem;
+}
+
+.c-design-email-options__title {
+    font-family: Graphik, Helvetica Neue;
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+/*
+* Branded template rebuild
+*/
+
+.c-branded-template-template__label,
+.c-branded-template-logo__label {
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-border-primary;
+    border-radius: rem($cmds-g-border-radius-small);
+    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3);
+    box-sizing: border-box;
+    display: block;
+    height: 100%;
+    padding: rem(8);
+    transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
+    width: 100%;
+
+    &::after {
+        content: '';
+    }
+}
+
+.c-branded-template-template__info-panel {
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-border-primary;
+    border-radius: rem($cmds-g-border-radius-small);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    bottom: 1;
+    left: 1;
+    opacity: 0;
+    padding: rem($cmds-g-space-small);
+    position: absolute;
+    right: 1;
+    transition: visibility 0.3s linear, opacity 0.3s linear;
+    visibility: hidden;
+}
+
+.c-preview-template .cmds-choice-label,
+.c-preview-logo .cmds-choice-label {
+    padding: 0 !important;
+}
+
+.c-branded-template-template__label img {
+    object-fit: cover;
+    object-position: center top;
+    width: 100%;
+    max-width: 100%;
+}
+
+.cmds-choice-label:hover .c-branded-template-template__label .c-branded-template-template__info-panel,
+.c-branded-template-template__label.is-template-checked .c-branded-template-template__info-panel {
+    opacity: 1;
+    visibility: visible;
+}
+
+.c-branded-template-logo__logo {
+    background-image: linear-gradient(45deg, #d3d3d3 25%, transparent 25%),
+        linear-gradient(-45deg, #d3d3d3 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #d3d3d3 75%),
+        linear-gradient(-45deg, transparent 75%, #d3d3d3 75%);
+    background-position: 0 0, 0 0.3125rem, 0.3125rem 0.3125rem, 0.3125rem 0;
+    background-size: 0.625rem 0.625rem;
+    margin: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+// .c-branded-template-logo__label.is-landscape {
+//     min-width: 5rem;
+// }
+
+// .c-branded-templates__choice-wrapper {
+//     display: flex;
+//     flex-wrap: wrap;
+//     margin-top: rem(-8);
+// }
+
+.c-branded-template-logo__label {
+    height: rem(80);
+    margin: rem($cmds-g-space-small) rem($cmds-g-space-small);
+    position: relative;
+}
