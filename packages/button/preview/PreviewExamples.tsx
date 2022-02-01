@@ -22,10 +22,20 @@ const controls = [
             {
                 name: 'IconButton',
                 id: 'iconButton',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isInlineText: false,
+                    }
+                },
             },
             {
                 name: 'FilterButton',
                 id: 'filterButton',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isInlineText: false,
+                    }
+                },
             },
         ],
     },
@@ -39,38 +49,58 @@ const controls = [
                 name: 'Primary (default)',
                 id: 'primary',
                 default: true,
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isInlineText: false,
+                    }
+                },
             },
             {
                 name: 'Secondary',
                 id: 'secondary',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isInlineText: false,
+                    }
+                },
             },
             {
                 name: 'Link',
                 id: 'link',
-                disableRule: (exampleState: any) => {
+                hideOption: (controlState: any) => {
                     return (
-                        exampleState.size === 'small' ||
-                        exampleState.size === 'full'
+                        controlState.size === 'small' ||
+                        controlState.size === 'full'
                     );
                 },
             },
             {
                 name: 'Link secondary',
                 id: 'link-secondary',
-                disableRule: (exampleState: any) => {
+                hideOption: (controlState: any) => {
                     return (
-                        exampleState.size === 'small' ||
-                        exampleState.size === 'full'
+                        controlState.size === 'small' ||
+                        controlState.size === 'full'
                     );
                 },
             },
             {
                 name: 'Outline',
                 id: 'outline',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isInlineText: false,
+                    }
+                },
             },
             {
                 name: 'Text',
                 id: 'text',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isInlineText: false,
+                    }
+                },
             },
         ],
     },
@@ -78,17 +108,12 @@ const controls = [
         name: 'Size',
         id: 'size',
         viewCategories: ['button'],
+        viewSubCategories: ['primary', 'secondary'],
         type: 'union',
         values: [
             {
                 name: 'Small',
                 id: 'small',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
             },
             {
                 name: 'Large (default)',
@@ -98,12 +123,6 @@ const controls = [
             {
                 name: 'Full',
                 id: 'full',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
             },
         ],
     },
@@ -128,58 +147,79 @@ const controls = [
         ],
     },
     {
-        name: 'Attributes',
+        name: 'Disabled',
+        id: 'disabled',
         viewCategories: ['button', 'iconButton'],
-        id: 'attributes',
+        viewSubCategories: ['primary', 'secondary'],
         type: 'options',
         values: [
             {
                 name: 'Disabled',
                 id: 'disabled',
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.isLoading === true ||
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
+                hideOption: (controlState: any) => {
+                    return controlState.isLoading === true
+                }
             },
+        ],
+    },
+    {
+        name: 'Loading',
+        id: 'loading',
+        viewCategories: ['button'],
+        viewSubCategories: ['primary', 'secondary', 'small'],
+        type: 'options',
+        values: [
             {
                 name: 'Loading',
                 id: 'isLoading',
-                enableRule: (event: any, exampleState: any) => {
-                    return {disabled: true};
-                },
-                disableRule: (exampleState: any) => {
-                    return (
-                        exampleState.size === 'small' ||
-                        exampleState.appearance === 'link' ||
-                        exampleState.appearance === 'link-secondary'
-                    );
-                },
+                hideOption: (controlState: any) => {
+                    return controlState.size === 'small'
+                }
             },
         ],
     },
     {
         name: 'Attributes',
-        viewCategories: ['filterButton'],
         id: 'attributes',
         type: 'options',
         values: [
             {
                 name: 'In inline dialog',
                 id: 'inInlineDialog',
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory !== 'filterButton'
+                }
+            },
+        ],
+    },
+    {
+        name: 'Attributes',
+        id: 'attributes-inline',
+        viewCategory: ['button'],
+        viewSubCategories: ['link', 'link-secondary'],
+        type: 'options',
+        values: [
+            {
+                name: 'Inline with text',
+                id: 'isInlineText',
+                hideOption: (controlState: any) => {
+                    return controlState.hasCustomProps === true
+                }
             },
         ],
     },
     {
         name: 'CustomProps',
         id: 'customprops',
+        viewCategories: ['button'],
         type: 'options',
         values: [
             {
                 name: 'Custom props',
                 id: 'hasCustomProps',
+                hideOption: (controlState: any) => {
+                    return controlState.isInlineText === true
+                }
             },
         ],
     },
@@ -192,6 +232,7 @@ const controlSetup = {
         size: 'large',
         icon: 'none',
         viewCategory: 'button',
+        isInlineText: false,
     },
 }
 
@@ -323,10 +364,19 @@ const interactiveExample = ({controlState}) => {
             </div>,
     }
 
-    return (<div
-        className={classNames({
-        'c-branded': controlState.hasCustomProps,
-    })}>{showButton[controlState.viewCategory]}</div>);
+    return controlState.isInlineText ? (
+        <div>
+            If you ever leave, {showButton[controlState.viewCategory]} I’m coming with you
+        </div>
+        ) : (
+            <div
+                className={classNames({
+                    'c-branded': controlState.hasCustomProps,
+                })}
+            >
+                {showButton[controlState.viewCategory]}
+            </div>
+        );
 }
 
 const examples = [
