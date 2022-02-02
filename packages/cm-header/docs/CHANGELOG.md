@@ -1,3 +1,6 @@
+### 15.1.3 (2 Feb 2022)
+* Fix: missing type for `admin` in active pages.
+
 ### 15.1.2 (2 Feb 2022)
 * Fix: missing type for `customize` in active pages.
 

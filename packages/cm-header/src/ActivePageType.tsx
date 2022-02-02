@@ -3,6 +3,7 @@ import React from 'react';
 export type ActivePage =
     | 'getstarted'
     | 'account'
+    | 'admin'
     | 'team'
     | 'billing'
     | 'overview'
