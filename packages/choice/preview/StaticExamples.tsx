@@ -1314,8 +1314,8 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Custom CSS - Branded Templates - Template selection',
-        category: 'Base panel',
+        name: 'Branded Templates - Template selection',
+        category: 'Custom CSS',
         component: () => {
             const [checkedItem, setCheckedItem] = useState('');
             const [hasImageLoaded, setHasImageLoaded] = useState(false);
@@ -1535,8 +1535,8 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Custom CSS - Branded Templates - Logo selection',
-        category: 'Base panel',
+        name: 'Branded Templates - Logo selection',
+        category: 'Custom CSS',
         component: () => {
             const [checkedItem, setCheckedItem] = useState('');
             const [hasImageLoaded, setHasImageLoaded] = useState(false);
@@ -1640,8 +1640,8 @@ export const staticExamples = [
     },
 
     {
-        name: 'Custom CSS - Branded Templates - Colour selection',
-        category: 'Base panel',
+        name: 'Branded Templates - Colour selection',
+        category: 'Custom CSS',
         component: () => {
             const [checkedItem, setCheckedItem] = useState('');
 
