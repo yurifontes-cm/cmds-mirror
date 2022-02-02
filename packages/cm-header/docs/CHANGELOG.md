@@ -1,3 +1,6 @@
+### 15.1.2 (2 Feb 2022)
+* Fix: missing type for `customize` in active pages.
+
 ### 15.1.1 (12 Jan 2022)
 * Fix: takeover menu needs scroll for small height
 
