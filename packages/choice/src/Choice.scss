@@ -1,6 +1,14 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-choice-panel-spacing-vertical: rem($cmds-choice-panel-spacing-vertical);
+    --cmds-interface-choice-panel-spacing-horizontal: rem($cmds-choice-panel-spacing-horizontal);
+    --cmds-interface-choice-panel-width: 100%;
+    --cmds-interface-choice-panel-height: 100%;
+    --cmds-interface-choice-panel-display: flex;
+}
+
 /**
  * 17/05/2021 – Choice version next
  */

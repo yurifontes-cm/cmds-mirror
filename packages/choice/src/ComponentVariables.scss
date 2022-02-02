@@ -45,11 +45,3 @@ $cmds-choice-envelope-bridge-radio-inner-size: 16;
 $cmds-choice-envelope-bridge-radio-inner-background: $cmds-g-color-blue-400;
 $cmds-choice-panel-spacing-vertical: 23;
 $cmds-choice-panel-spacing-horizontal: 32;
-
-:root {
-    --cmds-interface-choice-panel-spacing-vertical: rem($cmds-choice-panel-spacing-vertical);
-    --cmds-interface-choice-panel-spacing-horizontal: rem($cmds-choice-panel-spacing-horizontal);
-    --cmds-interface-choice-panel-width: 100%;
-    --cmds-interface-choice-panel-height: 100%;
-    --cmds-interface-choice-panel-display: flex;
-}
