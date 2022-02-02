@@ -195,7 +195,7 @@
     justify-content: center;
     width: rem(62);
     margin: rem(8);
-    font-size: 1rem;
+    font-size: 14px;
     font-weight: 500;
     color: #fff;
 }
@@ -208,10 +208,10 @@
     display: none;
 }
 
-.c-branded-templates-color__label-text:hover {
+.c-branded-templates-color__label:hover .c-branded-templates-color__label-text {
     display: none;
 }
 
-.c-branded-templates-color__label-color:hover {
+.c-branded-templates-color__label:hover .c-branded-templates-color__label-color {
     display: block;
 }
