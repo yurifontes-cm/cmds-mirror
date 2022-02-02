@@ -1,6 +1,17 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+$cmds-choice-panel-spacing-vertical: 23;
+$cmds-choice-panel-spacing-horizontal: 32;
+
+:root {
+    --cmds-interface-choice-panel-spacing-vertical: rem($cmds-choice-panel-spacing-vertical);
+    --cmds-interface-choice-panel-spacing-horizontal: rem($cmds-choice-panel-spacing-horizontal);
+    --cmds-interface-choice-panel-width: 100%;
+    --cmds-interface-choice-panel-height: 100%;
+    --cmds-interface-choice-panel-display: flex;
+}
+
 /**
  * 17/05/2021 – Choice version next
  */
@@ -395,16 +406,16 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
  */
 
 .cmds-choice--panel {
-    display: flex;
-    height: 100%;
+    display: var(--cmds-interface-choice-panel-display);
+    height: var(--cmds-interface-choice-panel-height);
     position: relative;
-    width: 100%;
+    width: var(--cmds-interface-choice-panel-width);
 }
 
 .cmds-choice--panel .cmds-choice-input.is-checkbox-visible + .cmds-choice-styled-wrapper {
     align-items: center;
     display: flex;
-    height: 100%;
+    height: var(--cmds-interface-choice-panel-height);
     left: rem(15);
     opacity: 1;
     pointer-events: none;
@@ -423,9 +434,9 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
     border-radius: rem($cmds-choice-panel-label-border-radius);
     box-shadow: $cmds-choice-panel-label-shadow;
     display: block;
-    padding: rem(23) rem(32);
+    padding: var(--cmds-interface-choice-panel-spacing-vertical) var(--cmds-interface-choice-panel-spacing-horizontal);
     transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
-    width: 100%;
+    width: var(--cmds-interface-choice-panel-width);
 
     &::after {
         content: '';

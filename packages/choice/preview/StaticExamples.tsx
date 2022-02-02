@@ -1314,7 +1314,7 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Branded Templates - Template selection',
+        name: 'Custom CSS - Branded Templates - Template selection',
         category: 'Base panel',
         component: () => {
             const [checkedItem, setCheckedItem] = useState('');
@@ -1328,7 +1328,7 @@ export const staticExamples = [
                         gridTemplateColumns: '1fr 1fr 1fr',
                         gridGap: '8px',
                     }}>
-                    <div>
+                    <div className="c-choice-wrapper">
                         <Choice
                             appearance="base-panel"
                             ariaLabel="Reuse"
@@ -1366,7 +1366,7 @@ export const staticExamples = [
                             }}
                         />
                     </div>
-                    <div>
+                    <div className="c-choice-wrapper">
                         <Choice
                             appearance="base-panel"
                             ariaLabel="Template"
@@ -1404,7 +1404,7 @@ export const staticExamples = [
                             }}
                         />
                     </div>
-                    <div>
+                    <div className="c-choice-wrapper">
                         <Choice
                             appearance="base-panel"
                             ariaLabel="HTML"
@@ -1533,6 +1533,183 @@ export const staticExamples = [
                 </StatePanel>
             </CheckboxOuter>
         ),
+    },
+    {
+        name: 'Custom CSS - Branded Templates - Logo selection',
+        category: 'Base panel',
+        component: () => {
+            const [checkedItem, setCheckedItem] = useState('');
+            const [hasImageLoaded, setHasImageLoaded] = useState(false);
+            const [isCustomLogo, setIsSetCustomLogo] = useState(false);
+
+            return (
+                <div
+                    className="c-preview-logo"
+                    style={{
+                        display: 'flex',
+                        height: '5rem',
+                        gap: '8px',
+                    }}>
+                    <Choice
+                        appearance="base-panel"
+                        ariaLabel="Reuse"
+                        type="radio"
+                        disabled={false}
+                        {...(isCustomLogo ? {checked: false} : {checked: checkedItem === '1'})}
+                        label={
+                            <div
+                                className={classNames({
+                                    'c-branded-template-logo__label': true,
+                                    'is-landscape': true,
+                                })}>
+                                <img
+                                    alt={`Logo choice 1`}
+                                    className="c-branded-template__logo"
+                                    src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png"
+                                />
+                            </div>
+                        }
+                        name="radio-panel"
+                        id={'radio-1'}
+                        onChange={() => {
+                            setCheckedItem('1');
+                            setIsSetCustomLogo(false);
+                        }}
+                    />
+                    <Choice
+                        appearance="base-panel"
+                        ariaLabel="Template"
+                        type="radio"
+                        disabled={false}
+                        {...(isCustomLogo ? {checked: false} : {checked: checkedItem === '2'})}
+                        label={
+                            <div
+                                className={classNames({
+                                    'c-branded-template-logo__label': true,
+                                })}>
+                                <img
+                                    alt={`Logo choice 1`}
+                                    className="c-branded-template-logo__logo"
+                                    src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png"
+                                />
+                            </div>
+                        }
+                        name="radio-panel"
+                        id={'radio-2'}
+                        onChange={() => {
+                            setCheckedItem('2');
+                            setIsSetCustomLogo(false);
+                        }}
+                    />
+                    <Choice
+                        appearance="base-panel"
+                        ariaLabel="HTML"
+                        type="radio"
+                        disabled={false}
+                        checked={isCustomLogo}
+                        label={
+                            <div
+                                className={classNames({
+                                    'c-branded-template-logo__label': true,
+                                    'c-branded-templates-logo__custom-choice-label': !isCustomLogo,
+                                    'is-landscape': !isCustomLogo,
+                                })}>
+                                {isCustomLogo ? (
+                                    <React.Fragment>
+                                        <img
+                                            alt={`Uploaded logo`}
+                                            className="c-branded-template-logo__logo"
+                                            src="https://images.unsplash.com/photo-1553835973-dec43bfddbeb?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80"
+                                        />
+                                    </React.Fragment>
+                                ) : (
+                                    <AddIcon color="#8e9aad" size="16" />
+                                )}
+                            </div>
+                        }
+                        name="radio-panel"
+                        id={'radio-3'}
+                        onChange={() => {
+                            setCheckedItem('3');
+                            setIsSetCustomLogo(true);
+                        }}
+                    />
+                </div>
+            );
+        },
+    },
+
+    {
+        name: 'Custom CSS - Branded Templates - Colour selection',
+        category: 'Base panel',
+        component: () => {
+            const [checkedItem, setCheckedItem] = useState('');
+
+            return (
+                <div
+                    className="c-preview-color"
+                    style={{
+                        display: 'flex',
+                        height: '5rem',
+                        gap: '8px',
+                    }}>
+                    <Choice
+                        appearance="base-panel"
+                        ariaLabel="Reuse"
+                        type="radio"
+                        disabled={false}
+                        checked={checkedItem === '1'}
+                        label={
+                            <div className="c-branded-templates-color__label" style={{backgroundColor: '#ed6f3e'}}>
+                                <p className="c-branded-templates-color__label-color">ED6f3E</p>
+                                <p className="c-branded-templates-color__label-text">Aa</p>
+                            </div>
+                        }
+                        name="radio-panel"
+                        id={'radio-1'}
+                        onChange={() => {
+                            setCheckedItem('1');
+                        }}
+                    />
+                    <Choice
+                        appearance="base-panel"
+                        ariaLabel="Template"
+                        type="radio"
+                        disabled={false}
+                        checked={checkedItem === '2'}
+                        label={
+                            <div className="c-branded-templates-color__label" style={{backgroundColor: '#3ec4ed'}}>
+                                <p className="c-branded-templates-color__label-color">3EC4ED</p>
+                                <p className="c-branded-templates-color__label-text">Aa</p>
+                            </div>
+                        }
+                        name="radio-panel"
+                        id={'radio-2'}
+                        onChange={() => {
+                            setCheckedItem('2');
+                        }}
+                    />
+                    <Choice
+                        appearance="base-panel"
+                        ariaLabel="Template"
+                        type="radio"
+                        disabled={false}
+                        checked={checkedItem === '3'}
+                        label={
+                            <div className="c-branded-templates-color__label" style={{backgroundColor: '#63D455'}}>
+                                <p className="c-branded-templates-color__label-color">63D455</p>
+                                <p className="c-branded-templates-color__label-text">Aa</p>
+                            </div>
+                        }
+                        name="radio-panel"
+                        id={'radio-3'}
+                        onChange={() => {
+                            setCheckedItem('3');
+                        }}
+                    />
+                </div>
+            );
+        },
     },
     {
         name: 'Indeterminate checkbox',
