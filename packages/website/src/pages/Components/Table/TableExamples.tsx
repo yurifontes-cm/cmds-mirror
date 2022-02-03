@@ -146,7 +146,7 @@ const TableExamples = () => {
     }, [exampleState]);
 
     const showBanner =
-        <div className="c-campaigns-table-banner">
+        <div className="cmds-docs-example-component-table__banner">
             <h2><span role="img">🍯</span> Welcome to a good serving of honeypot</h2>
         </div>
 
@@ -289,7 +289,7 @@ const TableExamples = () => {
         ));
 
     const getBannerCode =
-        `<div className="cmds-docs-example-component-table__banner">
+        `<div className="c-campaigns-table-banner">
                 <h2><span role="img">🍯</span> Welcome to a good serving of honeypot</h2>
             </div>`;
 
