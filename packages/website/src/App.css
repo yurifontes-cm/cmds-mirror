@@ -67,6 +67,7 @@
     --cmds-docs-color-border-link-sidebar-active: #b8d8ef;
 
     /* UI element colours */
+    --cmds-docs-color-background-overlay: rgba(229, 233, 236, 0.75);
     --cmds-docs-color-background-panel: #f9fafa;
     --cmds-docs-color-code: #216a9b;
     --cmds-docs-color-code-highlight: #d4eafb;

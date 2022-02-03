@@ -4,6 +4,7 @@ import {selectableTableData, tableActionsData} from './selectableTableData';
 import {staticExamples} from './StaticExamples';
 import {Banner} from '@cmds/banner';
 import {Spacing} from '@cmds/spacing';
+import {Tooltip, TooltipPopover} from '@cmds/tooltip';
 
 const controls = [
     {
@@ -308,7 +309,20 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
                                 </Td>
                                 <Td verticalAlign="middle">
-                                    <div>Fun extra cell</div>
+                                    <div className="c-preview-table-tooltip">
+                                        <button className="c-preview-table-tooltip__trigger">Custom 🍿</button>
+                                        <div className="c-preview-table-tooltip__popover">
+                                            <TooltipPopover id={item.id} arrowPosition="bottom-center">
+                                                Very fun extra cell
+                                            </TooltipPopover>
+                                        </div>
+                                    </div>
+                                    <Tooltip
+                                        id={item.id}
+                                        tooltipSlot="I think we’d better go"
+                                        tooltipTriggerSlot="Fun extra cell Tooltip"
+                                        position="top-center"
+                                    />
                                 </Td>
                                 <Td verticalAlign="middle" textAlign="right">
                                     {item.lastEdited}
