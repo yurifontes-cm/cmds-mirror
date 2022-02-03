@@ -3,6 +3,7 @@ import React from 'react';
 export type ActivePage =
     | 'getstarted'
     | 'account'
+    | 'admin'
     | 'team'
     | 'billing'
     | 'overview'
@@ -13,7 +14,8 @@ export type ActivePage =
     | 'insights'
     | 'integrations'
     | 'templates'
-    | 'client-settings';
+    | 'client-settings'
+    | 'customize';
 
 export interface Active {
     union: ActivePage;

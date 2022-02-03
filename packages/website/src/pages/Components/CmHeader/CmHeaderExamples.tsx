@@ -108,6 +108,19 @@ const controls = [
                 name: 'Integrations',
                 id: 'integrations',
             },
+            {
+                name: 'Account (admin)',
+                id: 'account',
+            },
+            {
+                name: 'Clients (admin)',
+                id: 'admin',
+            },
+            {
+                name: 'Customize (admin)',
+                id: 'customize',
+            },
+            
         ],
     },
     {
@@ -177,6 +190,20 @@ const controls = [
                 id: 'hasBillingPlanDirect',
                 hideOption: (exampleState: any) => {
                     return exampleState.accountType !== 'Direct'
+                },
+            },
+        ],
+    },
+    {
+        name: 'Admin section',
+        id: 'hasAdmin',
+        type: 'options',
+        values: [
+            {
+                name: 'Admin section',
+                id: 'isAdmin',
+                hideOption: (exampleState: any) => {
+                    return exampleState.accountType === 'Direct'
                 },
             },
         ],

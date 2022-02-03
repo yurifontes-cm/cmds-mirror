@@ -63,7 +63,7 @@
     "@cmds/choice": "^2.10.1",
     "@cmds/click-outside": "^2.0.2",
     "@cmds/close-button": "^1.0.1",
-    "@cmds/cm-header": "^15.1.0",
+    "@cmds/cm-header": "^15.1.1",
     "@cmds/codeblock": "^2.0.2",
     "@cmds/colorpicker": "^2.5.3",
     "@cmds/confetti": "^2.0.1",

@@ -37,3 +37,13 @@ $cmds-header-active-zindex-layer: 10;
     position: relative;
     z-index: 1;
 }
+
+.cmds-small-screen-overflow-hidden {
+    overflow: hidden;
+}
+
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-small-screen-overflow-hidden {
+        overflow: visible;
+    }
+}
