@@ -52,6 +52,9 @@
     --cmds-docs-color-border-other: #e5e9ec;
     --cmds-docs-color-border-darker: #c1cbd4;
 
+    /** background colours */
+    --cmds-docs-background-color-dark: #36414e;
+
     /** text colours */
     --cmds-docs-color-text-heavy: #2a2941;
     --cmds-docs-color-text-light: #5a6979;
