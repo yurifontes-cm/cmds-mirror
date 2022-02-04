@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../../components/Spacing';
 import {PageHeading} from '../../../components/PageHeading';
 import './Browse.css';
 import {Search, StickySearch} from '../../../components/Search';
@@ -120,7 +120,7 @@ const Browse = () => {
                 </StickySearch>
 
                 <div style={{minHeight: '200vh'}}>
-                    <Spacing top="large">
+                    <Spacing top="48">
                         <div className="cmds-docs-browse__grid">
                             {componentsSearched.map((cmdsComponent, cIndex) => {
                                 return (
@@ -129,7 +129,7 @@ const Browse = () => {
                                             href={`/components/${cmdsComponent.value}`}
                                             id={cmdsComponent.label}
                                         />
-                                        <Spacing top="tiny">
+                                        <Spacing top="8">
                                             <p style={{fontSize: '14px', textAlign: 'center'}}>{cmdsComponent.label}</p>
                                         </Spacing>
                                     </div>

@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import {Spacing} from '@cmds/spacing';
 import {Banner} from '@cmds/banner';
 import {Tabs, Tab} from '@cmds/tabs';
 
@@ -8,6 +7,7 @@ import {ReducerHelp} from './ReducerHelp';
 import {EffectHelp} from './EffectHelp';
 import {ContextHelp} from './ContextHelp';
 
+import {Spacing} from '../../../components/Spacing';
 import {PageHeading} from '../../../components/PageHeading';
 import {WalkthroughNavigation} from '../../../components/WalkthroughNavigation';
 
@@ -21,7 +21,7 @@ const HooksInPractice = () => {
                 title="Hooks in Practice"
                 introduction="Hooks, we're using them. Here is a handy guide using the various hooks."
             />
-            <Spacing bottom="small">
+            <Spacing bottom="16">
                 <div className="cmds-docs-typography">
                     <p>
                         React Hooks are tools React provides to help manage state and behaviour in your javascript
