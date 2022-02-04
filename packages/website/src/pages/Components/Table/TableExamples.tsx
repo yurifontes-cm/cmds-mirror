@@ -5,7 +5,7 @@ import {Table, Tr, Th, Td} from '@cmds/table';
 import {Button} from '@cmds/button';
 import {Dialog} from '@cmds/dialog';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
-import {ActionButton} from '../../Foundation/Layout/ActionButton';
+import {ActionButton} from '../../../components/ActionButton';
 import {MaximiseIcon} from '../../../components/Icon/MaximiseIcon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
