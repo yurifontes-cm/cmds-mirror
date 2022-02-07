@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Tooltip, TooltipPopover, TooltipControlled} from '@cmds/tooltip';
-import {Spacing} from '../../components/Spacing';
+import {Spacing} from '../../../components/Spacing';
 import {Icon, InfoIcon, StarIcon} from '@cmds/icon';
 import {Button, IconButton} from '@cmds/button';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';

@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Spacing} from '../../components/Spacing';
+import {Spacing} from '../../../components/Spacing';
 import {Textarea} from '@cmds/textarea';
 import './TextareaExamples.scss';
 import {Icon} from '@cmds/icon';

@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {Spacing} from '../../components/Spacing';
+import {Spacing} from '../../../components/Spacing';
 import {Tooltip} from '@cmds/tooltip';
 import {InfoIcon} from '@cmds/icon';
 
