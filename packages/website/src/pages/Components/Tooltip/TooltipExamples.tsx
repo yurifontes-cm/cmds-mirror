@@ -301,7 +301,7 @@ const TooltipExamples = () => {
         return (
             <React.Fragment>
                 {type === 'tooltip' ? (
-                    <div style={{position: 'relative', display: 'flex', justifyContent: 'center'}}>
+                    <div className="c-tooltip-example">
                         <button onClick={() => setPopoverActive(true)}>
                             <InfoIcon size="small" />
                         </button>
@@ -326,9 +326,9 @@ const TooltipExamples = () => {
                     </div>
                 ) : null}
                 {type === 'infotip' ? (
-                    <div style={{position: 'relative', display: 'flex', justifyContent: 'center'}}>
-                        <div className="c-tooltip-example-trigger"><NewJourneyIllustration customerType={'Direct' as any} /></div>
-                        <div className="c-tooltip-example-infotip" style={{position: 'absolute', top: '-9px', right: '-54px'}}>
+                    <div className="c-tooltip-example">
+                        <div className="c-tooltip-example__trigger"><NewJourneyIllustration customerType={'Direct' as any} /></div>
+                        <div className="c-tooltip-example__infotip">
                             <TooltipPopover
                                 id="example-tooltip-click-outside"
                                 arrowPosition={exampleState.arrowPosition}
@@ -496,13 +496,25 @@ console.log('Clicked the segment button')
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
+                cssCode={exampleState.viewCategory === 'component-popover' && exampleState.type === 'infotip'
+? `.c-tooltip-example {
+    position: relative;
+}
+
+.c-tooltip-example-infotip {
+    display: none;
+}
+
+.c-tooltip-example__trigger:hover + .c-tooltip-example__infotip {
+    display: block;
+}` : ''}
                 overrideOutput={`
 import React, {useState} from 'react';
 import {Tooltip, TooltipPopover, TooltipControlled} from '@cmds/tooltip'; ${exampleState.viewCategory === 'component-tooltipcontrolled' ? `
 import {IconButton} from '@cmds/button';
 import {InfoIcon} from '@cmds/icon';` : ''}
 ${exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip'
-? `// ReactClickOutside allows the tooltip popover to be dismissed when clicked outside
+? `// ReactClickOutside allows the TooltipPopover to be dismissed when clicked outside
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 ` : ''}
 const Example = () => {
@@ -513,12 +525,13 @@ ${exampleState.viewCategory === 'component-popover' && exampleState.type === 'to
     const onClose = () => {
         setPopoverActive(false);
     }
-` : ``}    return (${
+` : ``}
+    return (${
         exampleState.viewCategory === 'component-popover' && exampleState.type === 'infotip'
             ? `
-        <div style={{position: 'relative'}}>
-            <div className="c-tooltip-example-trigger"><Illustration /></div>
-            <div className="c-tooltip-example-infotip" style={{position: 'absolute', top: '-9px', right: '-54px'}}>
+        <div className="c-tooltip-example">
+            <div className="c-tooltip-example__trigger"><Illustration /></div>
+            <div className="c-tooltip-example__infotip">
                 <TooltipPopover
                     id="example-infotip"
                     arrowPosition="${exampleState.arrowPosition}"
@@ -538,6 +551,8 @@ ${exampleState.viewCategory === 'component-popover' && exampleState.type === 'to
                     id="tooltip-click-outside"
                     callback={onClose}
                 >
+                    // wrap the TooltipPopover in a div and apply z-index
+                    // if you need it to appear above other elements
                     <TooltipPopover ${
                         exampleState.type === 'infotip'
                             ? `

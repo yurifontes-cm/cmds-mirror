@@ -51,6 +51,8 @@ import {CmHeader} from '@cmds/cm-header';
 
 // icons and labels
 // icon
+import {Avatar} from '@cmds/avatar';
+
 import {Lozenge} from '@cmds/lozenge';
 
 import {Spacing} from '@cmds/spacing';
@@ -427,6 +429,24 @@ export const componentThumbnails: ComponentThumbnailMap = {
                 >
                     An error occurred while saving
                 </Snackbar>
+            </div>
+        </ComponentThumbnail>
+    ),
+    Avatar: (href) => (
+        <ComponentThumbnail href={href} scale="0.8">
+            <div className="cmds-g-layout-horizontal-center cmds-g-layout-grouping" style={{marginRight: '-2rem', marginLeft: '-2rem'}}>
+                <Avatar
+                    id="avatar-browse-thumbnail"
+                    avatarUrl="https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70"
+                    hasValidAvatarUrl={true}
+                />
+                <Avatar
+                    id="avatar-browse-thumbnail-2"
+                    name="Samantha Crome"
+                />
+                <Avatar
+                    id="avatar-browse-thumbnail-3"
+                />
             </div>
         </ComponentThumbnail>
     ),

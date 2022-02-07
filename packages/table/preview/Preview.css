@@ -7,6 +7,7 @@
 @import '@cmds/button/dist/component.css';
 @import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/divider/dist/component.css';
+@import '@cmds/tooltip/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';
@@ -23,7 +24,7 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
 
 
@@ -45,4 +46,25 @@
 .cmds-preview-stage {
     overflow-x: visible;
     overflow-y: visible;
+}
+
+.c-preview-table-tooltip {
+    position: relative;
+}
+
+.c-preview-table-tooltip__trigger {
+    margin-bottom: 2rem;
+}
+
+.c-preview-table-tooltip__popover {
+    bottom: calc(100% + 8px);
+    display: none;
+    margin-left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.c-preview-table-tooltip__trigger:focus + .c-preview-table-tooltip__popover,
+.c-preview-table-tooltip__trigger:hover + .c-preview-table-tooltip__popover {
+    display: block;
 }

@@ -1,3 +1,6 @@
+#### 2.11.0 (2 Feb 2022)
+* Add: Custom CSS properties for added flexibility for `panel` and `base-panel` appearances
+
 #### 2.10.0 (30 Jun 2021)
 * Add: New `next` version:
     * Change: Update visual appearance, hover states, and focus states of `panel`, `compact-panel` and `base-panel` appearances.

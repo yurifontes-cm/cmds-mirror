@@ -16,13 +16,16 @@ const TooltipDocument = ({routeProps}: any) => {
                 name="Tooltip"
                 previewSlot={<TooltipPreview />}
                 techSpecDescription={
-                    {'tooltip-popover':
-                        <React.Fragment>
+                    {
+                        'tooltip-popover':
                             <p>
                                 The TooltipPopover can be used when more control is needed over positioning of the tooltip’s bubble.
                                 It should also be used when the tooltip needs to appear based on the user’s click.
+                            </p>,
+                        'tooltip-controlled':
+                            <p>
+                                TooltipControlled suits use cases where a tooltip is click-based and needs to detect if there’s enough room above/below to show it.
                             </p>
-                        </React.Fragment>
                     }
                 }
                 guideSlot={

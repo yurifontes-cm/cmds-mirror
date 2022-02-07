@@ -1,8 +1,9 @@
-.c-walkthrough__navigation-item {
-    font-size: var(--cmds-docs-font-size-24);
+.c-walkthrough-nav {
+    border-top: 1px solid var(--cmds-docs-color-border);
+    padding-bottom: var(--cmds-docs-spacing-48);
+    padding-top: var(--cmds-docs-spacing-48);
 }
 
-.c-walkthrough__navigation-item a {
-    /* text-decoration: none; */
-    /* color: #2a53c9; */
+.c-walkthrough-nav__link {
+    font-size: var(--cmds-docs-font-size-24);
 }

@@ -10,8 +10,14 @@
     padding: var(--cmds-docs-spacing-16);
 }
 
-.cmds-docs-intro-preview .cmds-lozenge {
-    font-weight: 500;
-    padding-top: 6px;
-    padding-bottom: 6px;
+.cmds-docs-intro-preview__lozenge {
+    background-color: var(--cmds-docs-background-color-dark);
+    border-radius: var(--cmds-docs-border-radius-not-quite-square);
+    color: var(--cmds-docs-color-white);
+    display: inline-block;
+    font-family: var(--cmds-docs-font-family);
+    font-size: var(--cmds-docs-font-size-12);
+    font-weight: var(--cmds-docs-font-weight-medium);
+    padding: var(--cmds-docs-spacing-4) var(--cmds-docs-spacing-12);
+    vertical-align: middle;
 }

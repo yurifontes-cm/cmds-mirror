@@ -1,7 +1,7 @@
 import React, {forwardRef, useRef} from 'react';
 import classNames from 'classnames';
 import './FilterButton.scss';
-import {IconButton} from '@cmds/button';
+import {IconButton} from './IconButton';
 import {CloseIcon} from '@cmds/icon';
 
 export interface Props {

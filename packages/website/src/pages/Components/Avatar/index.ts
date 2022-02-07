@@ -1,0 +1,2 @@
+
+export { AvatarDocument } from './AvatarDocument';

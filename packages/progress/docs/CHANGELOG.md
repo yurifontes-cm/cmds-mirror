@@ -1,3 +1,6 @@
+#### 5.4.1 (25 Jan 2021)
+* Remove: import of button css in progress.
+
 #### 5.4.0 (15 Sep 2021)
 * Add: `speed` prop to provide the transition duration: `slow`, `base`, `fast`, `instant`.
 

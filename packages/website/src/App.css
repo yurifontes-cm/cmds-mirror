@@ -52,6 +52,9 @@
     --cmds-docs-color-border-other: #e5e9ec;
     --cmds-docs-color-border-darker: #c1cbd4;
 
+    /** background colours */
+    --cmds-docs-background-color-dark: #36414e;
+
     /** text colours */
     --cmds-docs-color-text-heavy: #2a2941;
     --cmds-docs-color-text-light: #5a6979;
@@ -67,6 +70,7 @@
     --cmds-docs-color-border-link-sidebar-active: #b8d8ef;
 
     /* UI element colours */
+    --cmds-docs-color-background-overlay: rgba(229, 233, 236, 0.75);
     --cmds-docs-color-background-panel: #f9fafa;
     --cmds-docs-color-code: #216a9b;
     --cmds-docs-color-code-highlight: #d4eafb;
@@ -118,6 +122,7 @@
     --cmds-docs-spacing-48: 3rem;
     --cmds-docs-spacing-56: 3.5rem;
     --cmds-docs-spacing-64: 4rem;
+    --cmds-docs-spacing-96: 6rem;
 }
 
 .cmds-docs-heading-size-large {

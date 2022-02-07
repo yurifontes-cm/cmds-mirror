@@ -101,7 +101,7 @@ const DrinksMenuExamples = () => {
                                         heading="Assistant"
                                         actions={
                                             exampleState.panels === 'two' && [
-                                                {controlsPanelKey: 'settings', PanelIcon: <CogIcon size="base" />},
+                                                {controlsPanelKey: 'settings', PanelIcon: <CogIcon stroke="currentColor" size="base" />},
                                             ]
                                         }>
                                         <Spacing bottom="small">

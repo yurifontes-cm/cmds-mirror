@@ -9,9 +9,12 @@
         "define": "tsc",
         "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
         "typescript:watch": "tsc --watch --noEmit",
+        "lint:css": "cd ../.. && yarn run lint:css",
+        "lint:js": "cd ../.. && yarn run lint:js",
+        "lint": "cd ../.. && yarn run lint && yarn run typecheck",
         "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
         "test:watch": "yarn run test -- --watch",
-        "prepublish": "cd ../.. && npm run prepub @cmds/{{KebabName}}",
+        "prepublishOnly": "cd ../.. && npm run prepub @cmds/{{KebabName}}",
         "preview": "cd ../.. && npm run preview @cmds/{{KebabName}} react",
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "revars": "node -r esm ../../scripts/createjsvariables.js",
@@ -35,7 +38,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/css-internal": "5.2.16"
+        "@cmds/css-internal": "6.3.2"
     },
     "devDependencies": {
         "cross-env": "^5.2.0"

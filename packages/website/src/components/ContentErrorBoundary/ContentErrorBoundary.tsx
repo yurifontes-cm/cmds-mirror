@@ -24,24 +24,13 @@ class ContentErrorBoundary extends Component<any, any> {
         if (this.state.hasError) {
             return (
                 <Alert appearance="error">
-                    {/* <p>
-                        Check that an examples file for this component has been both imported and exported in{' '}
-                        <strong>Examples/index.js</strong>.
-                    </p>
-                    <p>
-                        If you added a new child component, check that you’ve added it in the the component’s{' '}
-                        <strong>package.json</strong> as <code>cmds:childcomponents</code>, and also in{' '}
-                        <strong>docs/sources.js</strong>.
-                    </p>
-                    <p>Check that you have run yarn in the website / root</p> */}
-
-                    <Spacing between="tiny">
+                    <div className="c-content-error-boundary">
                         <p>Logged errors:</p>
                         <pre style={{whiteSpace: 'pre-wrap'}}>
                             <code className="cmds-g-break-word">{`${this.state.error}`}</code>
                         </pre>
                         <p>Check your browser console for further information.</p>
-                    </Spacing>
+                    </div>
                 </Alert>
             );
         }

@@ -6,7 +6,6 @@ import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
-import {Resizable} from 're-resizable';
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
@@ -121,18 +120,6 @@ export const {{Name}}Examples = () => {
     const panelLayoutStyle = {
         display: 'grid', 
         gridTemplateColumns: '1fr 250px'
-    } 
-
-    const resizeSettings = {
-        top: false,
-        right: true,
-        left: true,
-        bottom: false,
-    }
-
-    const resizeDefaultSize = {
-        width: '100%',
-        height: 'auto',
     }
 
     const mappedOptions = {}
@@ -142,18 +129,12 @@ export const {{Name}}Examples = () => {
             <div className="cmds-docs-example-panel">
                 <div style={panelLayoutStyle}>
                     <ExampleRender
+                        isResizable={true}
                         isFullWidth={true}
                         componentSlot={
-                            <Resizable
-                                bounds="parent"
-                                maxWidth="100%"
-                                minWidth={400}
-                                enable={resizeSettings}
-                                defaultSize={resizeDefaultSize}>
-                                <div>
-                                    your component goes here
-                                </div>
-                            </Resizable>
+                            <div>
+                                your component goes here
+                            </div>
                         }
                     />
                     <ExampleControls

@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import './IntroPreview.css';
-import {Lozenge} from '@cmds/lozenge';
 import {Positioner} from '../Positioner';
 
 interface IntroPreviewProps {
@@ -11,9 +10,7 @@ const IntroPreview = ({children}: IntroPreviewProps) => {
         <div className="cmds-docs-intro-preview">
             <Positioner top="0px" right="0px" layer={8}>
                 <div className="cmds-docs-intro-preview__inner">
-                    <Lozenge appearance="dark" isUppercase={false}>
-                        Preview
-                    </Lozenge>
+                    <div className="cmds-docs-intro-preview__lozenge">Preview</div>
                 </div>
             </Positioner>
             {children}

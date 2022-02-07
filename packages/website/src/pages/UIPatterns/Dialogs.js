@@ -1,8 +1,8 @@
 import React, {useEffect, useState} from 'react';
+import {Spacing} from '../../components/Spacing';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
 import {CloseIcon} from '@cmds/icon';
-import {Spacing} from '@cmds/spacing';
 import {Link} from 'react-router-dom';
 
 const Dialogs = () => {
@@ -14,12 +14,8 @@ const Dialogs = () => {
         <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Dialogs"
-                introduction={
-                    <p>
-                        A dialog is a type of modal window that appears in front of the app to provide critical
-                        information or ask for a decision.
-                    </p>
-                }
+                introduction="A dialog is a type of modal window that appears in front of the app to provide critical
+                information or ask for a decision."
             />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -95,7 +91,7 @@ const Dialogs = () => {
                         </Link>
                         :
                     </p>
-                    <Spacing bottom="medium">
+                    <Spacing bottom="32">
                         <ul>
                             <li>a user deletes a campaign</li>
                             <li>a user cancels a subscriber import</li>

@@ -1,7 +1,16 @@
-.c-tooltip-example-infotip {
-    display: none;
+.c-tooltip-example {
+    display: flex;
+    justify-content: center;
+    position: relative;
 }
 
-.c-tooltip-example-trigger:hover + .c-tooltip-example-infotip {
+.c-tooltip-example__infotip {
+    display: none;
+    position: absolute;
+    right: -54px;
+    top: -9px;
+}
+
+.c-tooltip-example__trigger:hover + .c-tooltip-example__infotip {
     display: block;
 }

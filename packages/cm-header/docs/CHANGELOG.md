@@ -1,3 +1,12 @@
+### 15.1.3 (2 Feb 2022)
+* Fix: missing type for `admin` in active pages.
+
+### 15.1.2 (2 Feb 2022)
+* Fix: missing type for `customize` in active pages.
+
+### 15.1.1 (12 Jan 2022)
+* Fix: takeover menu needs scroll for small height
+
 ### 15.1.0 (12 Jan 2022)
 * Change: Change location of View plans call to Member Navigation action when in small screen
 

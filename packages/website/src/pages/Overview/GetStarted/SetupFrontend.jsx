@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {PageHeading} from '../../../components/PageHeading';
 import {Highlight} from '../../../components/Highlight';
 import {OrderedList} from '../../../components/OrderedList';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../../components/Spacing';
 import tests from './tests.png';
 import {WalkthroughNavigation} from '../../../components/WalkthroughNavigation';
 
@@ -19,16 +19,16 @@ const SetupFrontend = () => {
             />
 
             <div className="cmds-docs-constrained-column">
-                <Spacing bottom="medium">
+                <Spacing bottom="32">
                     <p>
                         Ensure you have up to date versions of the tools required to build the front-end. If you need to
                         update your node version, we recommend removing your node_modules folder to prevent strange
                         version mismatches between old and new versions of node.
                     </p>
                 </Spacing>
-                <Spacing between="medium">
+                <Spacing between="32">
                     <div>
-                        <Spacing bottom="base">
+                        <Spacing bottom="24">
                             <h2 className="cmds-docs-heading-size-large">
                                 Step 1: Install the major project dependencies
                             </h2>
@@ -55,7 +55,7 @@ const SetupFrontend = () => {
                     </div>
 
                     <div>
-                        <Spacing bottom="base" between="small">
+                        <Spacing bottom="24" between="16">
                             <h2 className="cmds-docs-heading-size-large">Step 2: Verify your install worked</h2>
                             <p>
                                 Ensure you've pulled the latest copy of master, make sure you're in createsend.com/app
