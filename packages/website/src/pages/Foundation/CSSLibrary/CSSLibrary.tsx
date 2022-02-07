@@ -165,8 +165,8 @@ const CSSLibrary = ({routeProps}) => {
             </StickySearch>
             {outputLength > 0 ? (
                 <React.Fragment>
-                    {outputValue.map((libCategory) => {
-                        return <ClassCategory {...libCategory} />;
+                    {outputValue.map((libCategory, index) => {
+                        return <ClassCategory key={`key-${index}`} {...libCategory} />;
                     })}
                 </React.Fragment>
             ) : null}

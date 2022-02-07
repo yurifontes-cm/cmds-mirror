@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
+import {Spacing} from '../../components/Spacing';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
-import {Spacing} from '@cmds/spacing';
 import {Table, Th, Tr, Td} from '@cmds/table';
 import {tableActionsData, tableData} from './TableData';
 
@@ -59,7 +59,7 @@ const Tables = () => {
                     </ul>
                 </div>
             </div>
-            <Spacing top="medium" bottom="medium">
+            <Spacing top="32" bottom="32">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '32px',
@@ -193,7 +193,7 @@ const Tables = () => {
                     </ul>
                 </div>
             </div>
-            <Spacing top="medium" bottom="medium">
+            <Spacing top="32" bottom="32">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '32px 32px 32px 56px',
@@ -353,7 +353,7 @@ const Tables = () => {
                     </ul>
                 </div>
             </div>
-            <Spacing top="medium" bottom="medium">
+            <Spacing top="32" bottom="32">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '32px 24px',
@@ -493,7 +493,7 @@ const Tables = () => {
                     </ul>
                 </div>
             </div>
-            <Spacing top="medium" bottom="medium">
+            <Spacing top="32" bottom="32">
                 <div className="cmds-docs-table-patterns-rows" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '24px 24px 24px 56px',
@@ -671,7 +671,7 @@ const Tables = () => {
                         id="loading-states"
                     />
                     <p>For the table’s loading state, we load the search, filters, and headers of the table, since we already know about the table structure prior to data being loaded.</p>
-                    <Spacing bottom="medium">
+                    <Spacing bottom="32">
                         <p>While data in the table is loading, we show the approximate shape of the data with <a href="/#/components/skeleton-loader">Skeleton loaders</a> to indicate to the customer that something is happening – it does not need to be exact.</p>
                     </Spacing>
                     <HeadingWithLink
@@ -691,7 +691,7 @@ const Tables = () => {
                         component={<h3>Multiple row select</h3>}
                         id="row-selection"
                     />
-                    <Spacing bottom="medium">
+                    <Spacing bottom="32">
                         <p>Multiple row selection adopts the <kbd>Shift + click</kbd> behaviour similar to that of operating systems and their applications. The user can select multiple items using the <kbd>Shift</kbd> key on their keyboard.</p>
                         <p>The behaviour is as follows:</p>
                         <ul>
@@ -734,7 +734,7 @@ const Tables = () => {
                         component={<h3>Data formats</h3>}
                         id="data-formats"
                     />
-                    <Spacing bottom="medium">
+                    <Spacing bottom="32">
                         <p>Dates in tables are relative. Dates follow <a href="/#/writing/dates-and-times#date-formats">Date formats</a> unless there is a good reason not to. For example, exact dates and times hold extreme importance in scheduling a campaign.</p>
                     </Spacing>
                     <HeadingWithLink

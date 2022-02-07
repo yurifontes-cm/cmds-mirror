@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import {PageHeading} from '../../../components/PageHeading';
-import {Spacing} from '@cmds/spacing';
 
 const Accessibility = () => {
     useEffect(() => {

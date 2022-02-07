@@ -62,6 +62,7 @@ import {InlineDialog} from '@cmds/inline-dialog';
 
 import {CloseIcon, SearchIcon, TickIcon, CopyIcon, CautionIcon, CloseCircleIcon, InfoIcon, PreviewIcon} from '@cmds/icon';
 import {ComponentThumbnail} from './ComponentThumbnail';
+import {Spacing as DocsSpacing} from '../../../components/Spacing';
 
 interface ComponentThumbnailMap {
     [key: string]: (href: string) => React.ReactNode;
@@ -101,7 +102,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                             <h3 className="cmds-font-size--large">Delete list?</h3>
                         </div>
                         <div className="cmds-dialog__content">
-                            <Spacing inside="medium" between="medium">
+                            <DocsSpacing inside="32" between="32">
                                 <div>
                                     You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its
                                     subscribers. This will not affect the same subscribers in any other lists, even if
@@ -116,7 +117,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                                         console.log('Choice clicked');
                                     }}
                                 />
-                            </Spacing>
+                            </DocsSpacing>
                         </div>
                         <div className="cmds-dialog__footer">
                             <span className="cmds-dialog__action">

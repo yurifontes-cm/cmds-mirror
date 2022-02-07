@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
-import {Spacing} from '@cmds/spacing';
 import './GetStarted.css';
+import {Spacing} from '../../../components/Spacing';
 import {PageHeading} from '../../../components/PageHeading';
 import {ContentList} from '../../../components/ContentList';
 import {Link} from 'react-router-dom';
@@ -21,8 +21,8 @@ const GetStarted = () => {
 "
             />
             <div className="cmds-docs-constrained-column">
-                <Spacing between="large" top="medium">
-                    <Spacing between="base">
+                <Spacing between="48" top="32">
+                    <Spacing between="24">
                         <h2 className="cmds-docs-heading-size-large">Setting up your front-end</h2>
 
                         <p>
@@ -46,7 +46,7 @@ const GetStarted = () => {
                         />
                     </Spacing>
 
-                    <Spacing between="base">
+                    <Spacing between="24">
                         <h2 className="cmds-docs-heading-size-large">Building your front-end</h2>
 
                         <p>For building Front-End at Campaign Monitor.</p>

@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import './Layout.css';
+import {Spacing} from '../../../components/Spacing';
 import {PageHeading} from '../../../components/PageHeading';
-import {Spacing} from '@cmds/spacing';
 import {LayoutExample} from './LayoutExample';
 import {LayoutCmNavigation} from './LayoutCmNavigation';
 import {LayoutPageWrapper} from './LayoutPageWrapper';
@@ -40,14 +40,14 @@ const Layout = () => {
                 introduction="A layout is a structural template to maintain consistency across our application by defining different sections and use cases for different visual compositions."
             />
 
-            <Spacing top="medium" bottom="medium">
-                <Spacing below="small">
+            <Spacing top="32" bottom="32">
+                <Spacing below="16">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Sidebar layout</h2>}
                         id="sidebar-layout"
                     />
                 </Spacing>
-                <Spacing between="small">
+                <Spacing between="16">
                     <p style={{maxWidth: '736px'}}>
                         The sidebar layout is used for overview listing pages of data. It consists of a main content
                         area with sidebar, a primary action button, a heading and subtitle, and a table with data.
@@ -58,7 +58,7 @@ const Layout = () => {
                         wrapping content has a maximum width of 1600px and is centered horizontally.
                     </p>
                 </Spacing>
-                <Spacing top="tiny" bottom="small">
+                <Spacing top="8" bottom="16">
                     <ActionButtonLayout>
                         Layout guides
                         <ActionButton
@@ -163,14 +163,14 @@ const Layout = () => {
                 </LayoutExample>
             </Spacing>
 
-            <Spacing top="large" bottom="medium">
-                <Spacing below="small">
+            <Spacing top="48" bottom="32">
+                <Spacing below="16">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Focus task layout</h2>}
                         id="focus-task-layout"
                     />
                 </Spacing>
-                <Spacing between="small">
+                <Spacing between="16">
                     <p style={{maxWidth: '736px'}}>
                         Focus-task pages are used to guide users through complex or multi-step tasks without the
                         distraction of primary/secondary/tertiary navigation menus that could lead them away.
@@ -180,7 +180,7 @@ const Layout = () => {
                         primary action button to proceed. The rest of the content is flexible.
                     </p>
                 </Spacing>
-                <Spacing top="small" bottom="small">
+                <Spacing top="16" bottom="16">
                     <ActionButtonLayout>
                         Layout guides
                         <ActionButton
@@ -270,14 +270,14 @@ const Layout = () => {
                 </LayoutExample>
             </Spacing>
 
-            <Spacing top="large" bottom="large">
-                <Spacing below="small">
+            <Spacing top="48" bottom="48">
+                <Spacing below="16">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Tube layout</h2>}
                         id="tube-layout"
                     />
                 </Spacing>
-                <Spacing between="small">
+                <Spacing between="16">
                     <p style={{maxWidth: '736px'}}>
                         The tube layout is used to provide a distraction-free way to complete a task and is often paired
                         with a focus task layout, or standalone. It's ideal for providing a flexible column that could
@@ -289,7 +289,7 @@ const Layout = () => {
                     </p>
                 </Spacing>
 
-                <Spacing bottom="medium" top="tiny">
+                <Spacing bottom="32" top="8">
                     <ActionButtonLayout>
                         Layout guides
                         <ActionButton
@@ -347,14 +347,14 @@ const Layout = () => {
                 </LayoutExample>
             </Spacing>
 
-            <Spacing top="large" bottom="large">
-                <Spacing below="small">
+            <Spacing top="48" bottom="48">
+                <Spacing below="16">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Card layout</h2>}
                         id="card-layout"
                     />
                 </Spacing>
-                <Spacing between="small">
+                <Spacing between="16">
                     <p style={{maxWidth: '736px'}}>
                         The card layout exists to display equally weighted items in a visual manner, such as showing
                         campaigns or template thumbnails. It is designed to show 4 items on a large enough screen and
@@ -365,7 +365,7 @@ const Layout = () => {
                     </p>
                 </Spacing>
 
-                <Spacing bottom="medium" top="tiny">
+                <Spacing bottom="32" top="8">
                     <ActionButtonLayout>
                         Layout guides
                         <ActionButton

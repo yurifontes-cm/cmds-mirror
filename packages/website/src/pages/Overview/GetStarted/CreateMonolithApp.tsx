@@ -1,5 +1,4 @@
 import React, {useEffect} from 'react';
-import {Spacing} from '@cmds/spacing';
 import {Codeblock} from '@cmds/codeblock';
 
 import yarnruncreateAppType from './yarnruncreate-apptype.png';
@@ -10,6 +9,7 @@ import createdapp from './created-app.png';
 import {PageHeading} from '../../../components/PageHeading';
 import {Highlight} from '../../../components/Highlight';
 import {Link} from 'react-router-dom';
+import {Spacing} from '../../../components/Spacing';
 import {WalkthroughNavigation} from '../../../components/WalkthroughNavigation';
 import {CodeSample} from '../../../components/CodeSample';
 
@@ -52,7 +52,7 @@ const CreateMonolithApp = () => {
                         found on the page that uses that bundle.
                     </p>
 
-                    <Spacing top="large" bottom="small">
+                    <Spacing top="48" bottom="16">
                         <h3 className="cmds-docs-heading-size-large">Step 1: Run the scaffold tool</h3>
                     </Spacing>
 
@@ -65,7 +65,7 @@ const CreateMonolithApp = () => {
                         Type <Highlight>yarn run create</Highlight> to get started. This will ask you a series of
                         questions.
                     </p>
-                    <Spacing top="small">
+                    <Spacing top="16">
                         <img className="c-walkthrough-image" src={yarnruncreateName} alt="Name your bundle" />
                     </Spacing>
                     <p>
@@ -73,7 +73,7 @@ const CreateMonolithApp = () => {
                         choose <Highlight>React single page app with hooks</Highlight> this is our recommended
                         boilerplate setup.
                     </p>
-                    <Spacing top="small" bottom="small">
+                    <Spacing top="16" bottom="16">
                         <img className="c-walkthrough-image" src={yarnruncreateAppType} alt="Choose your app type" />
                     </Spacing>
 
@@ -82,7 +82,7 @@ const CreateMonolithApp = () => {
                         <Highlight>global</Highlight>, which is designed for code that crosses context areas.
                     </p>
 
-                    <Spacing vertical="small">
+                    <Spacing vertical="16">
                         <img className="c-walkthrough-image" src={yarnruncreateContext} alt="Choose your app context" />
                     </Spacing>
 
@@ -92,7 +92,7 @@ const CreateMonolithApp = () => {
                         use to watch/run the bundle.
                     </p>
 
-                    <Spacing vertical="small">
+                    <Spacing vertical="16">
                         <img
                             className="c-walkthrough-image"
                             src={yarnruncreateFeedback}
@@ -100,7 +100,7 @@ const CreateMonolithApp = () => {
                         />
                     </Spacing>
 
-                    <Spacing top="large" bottom="small">
+                    <Spacing top="48" bottom="16">
                         <h3 className="cmds-docs-heading-size-large">Step 2: Verify it worked</h3>
                     </Spacing>
 
@@ -110,7 +110,7 @@ const CreateMonolithApp = () => {
                         version of the project in the browser.
                     </p>
 
-                    <Spacing bottom="medium">
+                    <Spacing bottom="32">
                         <img className="c-walkthrough-image" src={createdapp} alt="Created react app" />
                     </Spacing>
 
@@ -119,7 +119,7 @@ const CreateMonolithApp = () => {
                         for the change in the browser.
                     </p>
 
-                    <Spacing top="large" bottom="small">
+                    <Spacing top="48" bottom="16">
                         <h3 className="cmds-docs-heading-size-large">Step 3: Including files in your page</h3>
                     </Spacing>
 
@@ -130,10 +130,10 @@ const CreateMonolithApp = () => {
                         <Highlight>Javascript</Highlight> bundle.
                     </p>
 
-                    <Spacing bottom="small" top="medium">
+                    <Spacing bottom="16" top="32">
                         <p>Set the template via the Layout</p>
                     </Spacing>
-                    <Spacing bottom="large">
+                    <Spacing bottom="48">
                         <CodeSample>
                             {` @{
     Layout = "~/Views/Shared/_CMDSLayout.cshtml";
@@ -141,10 +141,10 @@ const CreateMonolithApp = () => {
  }`}
                         </CodeSample>
                     </Spacing>
-                    <Spacing bottom="small">
+                    <Spacing bottom="16">
                         <p>Include the css file in the headContent</p>
                     </Spacing>
-                    <Spacing bottom="large">
+                    <Spacing bottom="48">
                         <CodeSample>
                             {`@section headContent
 {
@@ -154,10 +154,10 @@ const CreateMonolithApp = () => {
                         </CodeSample>
                     </Spacing>
 
-                    <Spacing bottom="small">
+                    <Spacing bottom="16">
                         <p>Include the Javascript bundle in the scripts</p>
                     </Spacing>
-                    <Spacing bottom="large">
+                    <Spacing bottom="48">
                         <CodeSample>
                             {`@section scripts
 {

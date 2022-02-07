@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {CodeSample} from '../../../components/CodeSample';
 import {Highlight} from '../../../components/Highlight';
-import {Spacing} from '@cmds/spacing';
 import tsDispatcher from './hooks-ts-dispatcher.png';
 
 const ReducerHelp = () => {
