@@ -1,6 +1,6 @@
 import React, {Component, useState} from 'react';
 import {Choice} from '@cmds/choice';
-import {Spacing} from '../../components/Spacing';
+import {Spacing} from '../../../components/Spacing';
 
 const ChoicePreview = () => {
 
