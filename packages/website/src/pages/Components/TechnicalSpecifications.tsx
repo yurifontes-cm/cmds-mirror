@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import './TechnicalSpecifications.css';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../components/Spacing';
 import {ComponentPanel} from '../../components/ComponentPanel';
 import {CodeSample} from '../../components/CodeSample';
 import {GithubIcon} from '../../components/Icon';
@@ -74,7 +74,7 @@ ${dependencyString}`;
 
     return (
         <ComponentPanel>
-            <Spacing bottom="base">
+            <Spacing bottom="24">
                 <div id="tab-name-technical-properties" className="cmds-docs-properties">
                     <div style={{display: 'flex', justifyContent: 'space-between', width: '100%'}}>
                         <h2 className="cmds-docs-heading-size-large">Properties</h2>
@@ -98,10 +98,10 @@ ${dependencyString}`;
                     {customPropsData.length > 0 ? <CustomPropTable rows={customPropsData} /> : null}
                 </div>
                 <div id="tab-name-technical-installation" className="cmds-docs-installation">
-                    <Spacing bottom="small" top="large">
+                    <Spacing bottom="16" top="48">
                         <h2 className="cmds-docs-heading-size-large">Installation</h2>
                     </Spacing>
-                    <Spacing between="base">
+                    <Spacing between="24">
                         <p>Include this component in your application:</p>
                         <CodeSample>{`import {${imports ? imports : name}} from '@cmds/${folderName}';`}</CodeSample>
                         <p>Import CSS for the component:</p>
@@ -111,10 +111,10 @@ ${dependencyString}`;
 
                 {Boolean(qaHook) && (
                     <div id="tab-name-technical-testing" className="cmds-docs-qa-hook">
-                        <Spacing bottom="small" top="large">
+                        <Spacing bottom="16" top="48">
                             <h2 className="cmds-docs-heading-size-large">Testing</h2>
                         </Spacing>
-                        <Spacing between="base">
+                        <Spacing between="24">
                             <p>Use this pattern for your QA hook:</p>
                             <CodeSample>{`${qaHook}`}</CodeSample>
                         </Spacing>
@@ -123,13 +123,13 @@ ${dependencyString}`;
 
                 {Boolean(changelog) && (
                     <div id="tab-name-technical-changelog" className="cmds-docs-changelog cmds-docs-styled-links">
-                        <Spacing bottom="small" top="large">
+                        <Spacing bottom="16" top="48">
                             <HeadingWithLink
                                 id="changelog"
                                 component={<h2 className="cmds-docs-heading-size-large">Changelog</h2>}
                             />
                         </Spacing>
-                        <Spacing between="base">
+                        <Spacing between="24">
                             <div className="cmds-docs-changelog__block">
                                 <MarkdownParser data={changelogData} />
                             </div>

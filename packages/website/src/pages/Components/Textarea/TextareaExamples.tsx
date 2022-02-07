@@ -1,10 +1,10 @@
 import React, {useState, useEffect} from 'react';
 import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
+import {Spacing} from '../../components/Spacing';
 import {Textarea} from '@cmds/textarea';
 import './TextareaExamples.scss';
 import {Icon} from '@cmds/icon';
-import {Spacing} from '@cmds/spacing';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
@@ -211,7 +211,7 @@ const TextareaExamples = () => {
                     </button>
                 }
                 contentSlot={
-                    <Spacing inside="small">Personalization menu</Spacing>
+                    <Spacing inside="16">Personalization menu</Spacing>
                 }
                 offset={dialogOffset}
                 isDialogControlledOpen={isPersonalizationDialogOpen}
@@ -241,7 +241,7 @@ const TextareaExamples = () => {
                     </button>
                 }
                 contentSlot={
-                    <Spacing inside="small">Insert important links menu</Spacing>
+                    <Spacing inside="16">Insert important links menu</Spacing>
                 }
                 offset={dialogOffset}
                 isDialogControlledOpen={isLinkDialogOpen}

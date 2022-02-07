@@ -1,14 +1,14 @@
 import React, {Component, useState} from 'react';
 import {Choice} from '@cmds/choice';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../components/Spacing';
 
 const ChoicePreview = () => {
 
     const [selectedChoicePanel, setSelectedChoicePanel] = useState('bowie')
     return (
-    <Spacing between="medium">
+    <Spacing between="32">
         <div>
-            <Spacing below="small">
+            <Spacing below="16">
                 <h4 className="doc-h4">Radio type</h4>
             </Spacing>
             <Choice
@@ -26,7 +26,7 @@ const ChoicePreview = () => {
             />
         </div>
         <div>
-            <Spacing below="small">
+            <Spacing below="16">
                 <h4 className="doc-h4">Checkbox type</h4>
             </Spacing>
                         <div>
@@ -61,7 +61,7 @@ const ChoicePreview = () => {
                         </div>
         </div>
         <div>
-            <Spacing below="small">
+            <Spacing below="16">
                 <h4 className="doc-h4">Panel appearance</h4>
             </Spacing>
                         <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridGap: '0.5rem'}}>

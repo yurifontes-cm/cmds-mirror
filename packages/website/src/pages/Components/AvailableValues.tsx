@@ -1,9 +1,9 @@
 import React from 'react';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../components/Spacing';
 
 const AvailableValues = ({data, defaultValue}) => {
     return (
-        <Spacing top="small">
+        <Spacing top="16">
             <p>Available values:</p>
             <ul className="cmds-docs-properties-list">
                 {data.map((val: {[key: string]: string}, index) => {

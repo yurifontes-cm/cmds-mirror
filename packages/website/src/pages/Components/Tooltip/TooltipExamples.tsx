@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Tooltip, TooltipPopover, TooltipControlled} from '@cmds/tooltip';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../components/Spacing';
 import {Icon, InfoIcon, StarIcon} from '@cmds/icon';
 import {Button, IconButton} from '@cmds/button';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
@@ -439,8 +439,8 @@ console.log('Clicked the segment button')
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <Spacing below="x-large">
-                                <Spacing horizontal="x-large">
+                            <Spacing below="64">
+                                <Spacing horizontal="64">
                                     {exampleState.viewCategory === 'component-popover' ? (
                                         exampleTooltipPopover(exampleState.type)
                                     ) : null}
