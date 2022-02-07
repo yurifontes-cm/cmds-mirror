@@ -1,14 +1,21 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+// breakpoints
+$cmds-content-dialog-small-size-breakpoint: 684px;
+$cmds-content-dialog-medium-size-breakpoint: 1010px;
+
 .cmds-content-dialog .cmds-dialog__inner {
     padding-bottom: 0;
 }
 
+/**
+ * 1. Added the extra 22px on the right to give enough room for the close button so the title won't go over the close button.
+ */
+
 .cmds-content-dialog .cmds-dialog__header {
-    // Added the extra 22px on the right to give enough room for the close button so the title won't go over the close button.
     padding: rem($cmds-dialog-vertical-spacing) calc(rem($cmds-dialog-horizontal-spacing) + 22px) 0
-        rem($cmds-dialog-horizontal-spacing);
+        rem($cmds-dialog-horizontal-spacing); // [1]
 }
 
 .cmds-content-dialog .cmds-dialog__inner.is-footer-sticky {
@@ -59,7 +66,7 @@
 }
 
 // Small dialog
-@media (min-width: 684px) {
+@media (min-width: $cmds-content-dialog-small-size-breakpoint) {
     .cmds-content-dialog
         .cmds-dialog__inner.is-footer-sticky
         .cmds-dialog__footer-inner.cmds-dialog__footer-inner--small {
@@ -68,7 +75,7 @@
 }
 
 // Medium dialog
-@media (min-width: 1010px) {
+@media (min-width: $cmds-content-dialog-medium-size-breakpoint) {
     .cmds-content-dialog
         .cmds-dialog__inner.is-footer-sticky
         .cmds-dialog__footer-inner.cmds-dialog__footer-inner--medium {
