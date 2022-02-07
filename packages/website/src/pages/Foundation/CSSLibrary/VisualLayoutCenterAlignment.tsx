@@ -1,6 +1,6 @@
 import React from 'react';
+import {Spacing} from '../../../components/Spacing';
 import {LayoutExample} from '../Layout/LayoutExample';
-import {Spacing} from '@cmds/spacing';
 import {LayoutPageTitle} from '../Layout/LayoutPageTitle';
 import {LayoutPagePrimaryButton} from '../Layout/LayoutPagePrimaryButton';
 import {LayoutCardItem} from '../Layout/LayoutCardItem';
@@ -10,13 +10,13 @@ const VisualLayoutCenterAlignment = () => {
         <React.Fragment>
             <h3>Vertically centered</h3>
             <LayoutExample>
-                <Spacing inside="base">
+                <Spacing inside="24">
                     <div className="cmds-g-layout-vertical-center">
                         <div style={{marginRight: '24px', width: '200px'}}>
                             <LayoutCardItem />
                         </div>
                         <div>
-                            <Spacing bottom="medium">
+                            <Spacing bottom="32">
                                 <LayoutPageTitle />
                             </Spacing>
                             <LayoutPagePrimaryButton />
@@ -26,11 +26,11 @@ const VisualLayoutCenterAlignment = () => {
             </LayoutExample>
             <h3>Horizontally centered</h3>
             <LayoutExample>
-                <Spacing inside="base">
+                <Spacing inside="24">
                     <div className="cmds-g-layout-horizontal-center">
                         <div style={{display: 'flex', flexDirection: 'column'}}>
                             <LayoutPageTitle />
-                            <Spacing top="medium">
+                            <Spacing top="32">
                                 <div style={{width: '400px'}}>
                                     <LayoutCardItem />
                                 </div>

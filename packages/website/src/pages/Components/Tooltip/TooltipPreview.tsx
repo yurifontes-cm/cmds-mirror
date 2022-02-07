@@ -1,12 +1,12 @@
 import React, {Component} from 'react';
+import {Spacing} from '../../../components/Spacing';
 import {Tooltip} from '@cmds/tooltip';
-import {Spacing} from '@cmds/spacing';
 import {InfoIcon} from '@cmds/icon';
 
 const TooltipPreview = () => (
     <React.Fragment>
-        <Spacing below="x-large">
-            <Spacing horizontal="x-large">
+        <Spacing below="64">
+            <Spacing horizontal="64">
                 <Tooltip
                     isCssControlled={false}
                     isActive={true}

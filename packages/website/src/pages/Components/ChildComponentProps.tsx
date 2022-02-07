@@ -1,12 +1,12 @@
 import React from 'react';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../components/Spacing';
 import {PropTable} from './PropTable';
 import {TableRowDisplay} from './TableRowDisplay';
 
 const ChildComponentProps = ({childComponents, techSpecDescription, typeDefinitions}) => {
         return (
             <React.Fragment>
-                <Spacing top="large">
+                <Spacing top="48">
                     <h2 className="cmds-docs-heading-size-large">Child component properties</h2>
                 </Spacing>
                 {childComponents.map((component: {[key: string]: any}, index) => {

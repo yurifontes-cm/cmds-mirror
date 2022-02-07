@@ -1,6 +1,6 @@
 import React from 'react';
+import {Spacing} from '../../../components/Spacing';
 import {LayoutExample} from '../Layout/LayoutExample';
-import {Spacing} from '@cmds/spacing';
 import {LayoutPageTitle} from '../Layout/LayoutPageTitle';
 import {LayoutPagePrimaryButton} from '../Layout/LayoutPagePrimaryButton';
 import {LayoutCardItem} from '../Layout/LayoutCardItem';
@@ -10,7 +10,7 @@ const VisualLayoutPinned = () => {
         <React.Fragment>
             <h3>Pinned layout: 2 items</h3>
             <LayoutExample>
-                <Spacing inside="base">
+                <Spacing inside="24">
                     <div className="cmds-g-layout-pinned">
                         <LayoutPageTitle />
                         <LayoutPagePrimaryButton />
@@ -19,7 +19,7 @@ const VisualLayoutPinned = () => {
             </LayoutExample>
             <h3>Pinned layout: 3 items</h3>
             <LayoutExample>
-                <Spacing inside="base">
+                <Spacing inside="24">
                     <div className="cmds-g-layout-pinned">
                         <LayoutPageTitle />
                         <div className="cmds-docs-css-library-icon"></div>

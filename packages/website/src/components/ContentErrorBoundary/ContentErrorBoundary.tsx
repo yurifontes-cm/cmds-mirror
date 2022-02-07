@@ -1,6 +1,5 @@
 import React, {Component} from 'react';
 import {Alert} from '../Alert';
-import {Spacing} from '@cmds/spacing';
 
 class ContentErrorBoundary extends Component<any, any> {
     constructor(props: any) {

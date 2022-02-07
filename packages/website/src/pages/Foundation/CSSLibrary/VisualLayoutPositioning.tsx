@@ -1,6 +1,6 @@
 import React from 'react';
+import {Spacing} from '../../../components/Spacing';
 import {LayoutExample} from '../Layout/LayoutExample';
-import {Spacing} from '@cmds/spacing';
 import {LayoutPageTitle} from '../Layout/LayoutPageTitle';
 import {LayoutPagePrimaryButton} from '../Layout/LayoutPagePrimaryButton';
 import {LayoutCardItem} from '../Layout/LayoutCardItem';
@@ -13,7 +13,7 @@ const VisualLayoutPositioning = () => {
                 Every element in the box is a child of the same parent, that has <code>position: relative</code> set.
             </p>
             <LayoutExample>
-                <Spacing inside="base" between="base">
+                <Spacing inside="24" between="24">
                     <div style={{position: 'relative', height: '500px'}}>
                         <div
                             className="cmds-g-position-top-left"

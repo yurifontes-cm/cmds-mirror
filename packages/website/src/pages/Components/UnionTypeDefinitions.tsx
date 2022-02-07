@@ -1,11 +1,11 @@
 import React from 'react';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../components/Spacing';
 
 const UnionTypeDefinitions = ({title = 'Available values:', data, defaultValue, dictionary}) => {
     const isLiteralType = data.length > 0 && Boolean(Object.values(data)[0]['name'] === 'literal');
 
     return (
-        <Spacing top="small">
+        <Spacing top="16">
             {isLiteralType ? (
                 <React.Fragment>
                     <p>Available values:</p>
@@ -54,7 +54,7 @@ const UnionTypeDefinitions = ({title = 'Available values:', data, defaultValue, 
                                 const typeDictionary = dictionary[componentTypeName];
 
                                 return (
-                                    <Spacing top="small">
+                                    <Spacing top="16">
                                         <p>{componentTypeName} structure:</p>
                                         <ul className="cmds-docs-properties-list">
                                             {Object.keys(typeDictionary).map((typeItem, index) => {
@@ -76,7 +76,7 @@ const UnionTypeDefinitions = ({title = 'Available values:', data, defaultValue, 
 
                 if (isInDictionary) {
                     return (
-                        <Spacing top="small">
+                        <Spacing top="16">
                             <p>{item.name} structure:</p>
                             <ul className="cmds-docs-properties-list">
                                 {displayDictionaryProps()}

@@ -1,9 +1,9 @@
 import React from 'react';
 import {PropSpec} from './PropSpec';
+import {Spacing} from '../../components/Spacing';
 import {CopyButton} from '../../components/CopyButton';
 import {MarkdownParser} from './MarkdownParser';
 import {DefaultValue} from './DefaultValue';
-import {Spacing} from '@cmds/spacing';
 import {ObjectValues} from './ObjectValues';
 import {AvailableValues} from './AvailableValues';
 
@@ -52,13 +52,13 @@ const TableRowDisplay = ({componentData, componentTypeDefinitions}: TableRowDisp
                 description={
                     <div>
                         {(hasDeclaredTsType && tsType.name === 'signature') && (
-                            <Spacing below="tiny">
+                            <Spacing below="8">
                                 <code>
                                     {tsType.raw}
                                 </code>
                             </Spacing>
                         )}
-                        <Spacing between="small">
+                        <Spacing between="16">
                             {description &&
                                 <MarkdownParser
                                     className="cmds-docs-properties-description cmds-docs-styled-links"

@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
+import {Spacing} from '../../components/Spacing';
 import {IntroPreview} from '../../components/IntroPreview';
 import {PageHeading} from '../../components/PageHeading';
-import {Spacing} from '@cmds/spacing';
 import {ContentErrorBoundary} from '../../components/ContentErrorBoundary';
 
 import {Tabs, Tab} from '@cmds/tabs';
@@ -104,7 +104,7 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
 
             <IntroPreview><ContentErrorBoundary>{previewSlot}</ContentErrorBoundary></IntroPreview>
 
-            <Spacing bottom="large" top="large">
+            <Spacing bottom="48" top="48">
                 {guideSlot}
             </Spacing>
 

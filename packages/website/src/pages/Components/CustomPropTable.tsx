@@ -1,15 +1,15 @@
 import React from 'react';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../components/Spacing';
 import {Table, Tr, Th, Td} from '../../components/Table';
 import {CopyButton} from '../../components/CopyButton';
 
 const CustomPropTable = ({rows}: any) => {
     return (
         <div>
-            <Spacing top="large" bottom="small">
+            <Spacing top="48" bottom="16">
                 <h2 id="tab-name-technical-custom-props" className="cmds-docs-heading-size-large">CSS Custom Properties</h2>
             </Spacing>
-            <Spacing between="base">
+            <Spacing between="24">
                 <p>The custom properties interface gives access to specific values in a component to extend the component to meet changing requirements.</p>
             </Spacing>
         <Table>

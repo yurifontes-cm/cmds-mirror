@@ -1,5 +1,5 @@
 import React from 'react';
-import {Spacing} from '@cmds/spacing';
+import {Spacing} from '../../components/Spacing';
 
 
 const getTypeInformation = (propItem) => (
@@ -21,7 +21,7 @@ const TypeDefinitions = ({title = 'Array structure:', data}) => {
                 const mappableItem = hasElements ? propTable.elements : propTable;
 
                 return (
-                    <Spacing top="small">
+                    <Spacing top="16">
                         <p>{key} structure:</p>
                         <ul className="cmds-docs-properties-list">
                             {Object.keys(mappableItem).map((propKey, propIndex) => {

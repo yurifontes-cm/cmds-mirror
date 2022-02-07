@@ -1,6 +1,6 @@
 import React from 'react';
+import {Spacing} from '../../../components/Spacing';
 import {LayoutExample} from '../Layout/LayoutExample';
-import {Spacing} from '@cmds/spacing';
 import {LayoutPageTitle} from '../Layout/LayoutPageTitle';
 import {LayoutPagePrimaryButton} from '../Layout/LayoutPagePrimaryButton';
 import {LayoutCardItem} from '../Layout/LayoutCardItem';
@@ -10,7 +10,7 @@ const VisualLayoutGrouping = () => {
         <React.Fragment>
             <h3>Layout grouping</h3>
             <LayoutExample>
-                <Spacing inside="base" between="base">
+                <Spacing inside="24" between="24">
                     <div className="cmds-g-layout-grouping">
                         <div className="cmds-docs-css-library-icon cmds-docs-css-library-icon--square"></div>
                         <div className="cmds-docs-css-library-icon"></div>
@@ -24,7 +24,7 @@ const VisualLayoutGrouping = () => {
             </LayoutExample>
             <h3>Layout grouping: Small</h3>
             <LayoutExample>
-                <Spacing inside="base" between="base">
+                <Spacing inside="24" between="24">
                     <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
                         <div className="cmds-docs-css-library-icon cmds-docs-css-library-icon--square"></div>
                         <div className="cmds-docs-css-library-icon"></div>
@@ -38,7 +38,7 @@ const VisualLayoutGrouping = () => {
             </LayoutExample>
             <h3>Layout grouping: Tiny</h3>
             <LayoutExample>
-                <Spacing inside="base" between="base">
+                <Spacing inside="24" between="24">
                     <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                         <div className="cmds-docs-css-library-icon cmds-docs-css-library-icon--square"></div>
                         <div className="cmds-docs-css-library-icon"></div>

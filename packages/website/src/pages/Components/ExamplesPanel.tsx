@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import {Spacing} from '@cmds/spacing';
 import {ComponentPanel} from '../../components/ComponentPanel';
 
 interface ExamplesPanelProps {

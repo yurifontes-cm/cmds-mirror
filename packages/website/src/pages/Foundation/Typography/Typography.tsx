@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
-import {Spacing} from '@cmds/spacing';
 import './Typography.css';
+import {Spacing} from '../../../components/Spacing';
 import {PageHeading} from '../../../components/PageHeading';
 import {TypographySection} from './TypographySection';
 import {FontFamily} from './FontFamily';
@@ -24,9 +24,9 @@ const Typography = () => {
                     </p>
                 }
             />
-            <Spacing top="medium" between="x-large">
+            <Spacing top="32" between="64">
                 <div>
-                    <Spacing bottom="base">
+                    <Spacing bottom="24">
                         <HeadingWithLink
                             component={<h2 className="cmds-docs-heading-size-large">Font weights</h2>}
                             id="font-weights"
@@ -47,7 +47,7 @@ const Typography = () => {
                 </div>
 
                 <div>
-                    <Spacing bottom="medium" between="small">
+                    <Spacing bottom="32" between="16">
                         <HeadingWithLink
                             component={<h2 className="cmds-docs-heading-size-large">Envelope titles and copy</h2>}
                             id="typography-envelope"
