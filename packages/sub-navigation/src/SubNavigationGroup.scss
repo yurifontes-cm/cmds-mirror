@@ -1,0 +1,55 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-sub-navigation-group ~ .cmds-sub-navigation-group {
+    padding-top: rem(16);
+}
+
+.cmds-sub-navigation--responsive .cmds-sub-navigation-group__list {
+    padding-left: rem(8);
+}
+
+.cmds-sub-navigation-group .cmds-sub-navigation-group__name {
+    font-weight: 700;
+}
+
+.cmds-sub-navigation-group--base .cmds-sub-navigation-group__title {
+    margin-bottom: rem(16);
+}
+
+.cmds-sub-navigation--responsive .cmds-sub-navigation-group__title {
+    border-bottom: 1px solid $cmds-g-color-grey-200;
+    padding: 0.5rem 0;
+    width: 100%;
+}
+
+.cmds-sub-navigation--responsive .cmds-sub-navigation-group--base .cmds-sub-navigation-group__title {
+    margin-bottom: 0;
+}
+
+.cmds-sub-navigation-group--accordion .cmds-sub-navigation-group__title {
+    cursor: pointer;
+}
+
+.cmds-sub-navigation-group--accordion .cmds-sub-navigation-group__list {
+    display: none;
+}
+
+.cmds-sub-navigation-group.cmds-sub-navigation-group--accordion.cmds-sub-navigation-group--is-open
+    .cmds-sub-navigation-group__list {
+    display: block;
+}
+
+@media screen and (min-width: rem($cmds-sub-navigation-general-breakpoint-medium)) {
+    .cmds-sub-navigation--responsive .cmds-sub-navigation-group--base .cmds-sub-navigation-group__title {
+        margin-bottom: rem(16);
+    }
+    .cmds-sub-navigation--responsive .cmds-sub-navigation-group__title {
+        border-bottom: none;
+        padding: initial;
+        width: auto;
+    }
+    .cmds-sub-navigation--responsive .cmds-sub-navigation-group__list {
+        padding-left: 0;
+    }
+}

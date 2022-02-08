@@ -1,0 +1,58 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-sub-navigation-item {
+    color: #434d5d;
+    margin-bottom: 1rem;
+}
+
+.cmds-sub-navigation--responsive .cmds-sub-navigation-item {
+    align-items: center;
+    border-bottom: 1px solid $cmds-g-color-grey-200;
+    margin-bottom: 0;
+}
+
+.cmds-sub-navigation-item--active {
+    color: #428cf4;
+    font-weight: 500;
+}
+
+.cmds-sub-navigation-item__href {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cmds-sub-navigation--responsive .cmds-sub-navigation-item__href {
+    column-gap: rem(8);
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+
+.cmds-sub-navigation-item__href:hover {
+    color: $cmds-g-color-link;
+}
+
+.cmds-sub-navigation-item__link--active {
+    color: $cmds-g-color-link;
+    font-weight: $cmds-g-font-weight--medium;
+}
+
+.cmds-sub-navigation-item__link--disabled {
+    color: $cmds-g-color-text-secondary-medium;
+    cursor: not-allowed;
+}
+
+@media screen and (min-width: rem($cmds-sub-navigation-general-breakpoint-medium)) {
+    .cmds-sub-navigation--responsive .cmds-sub-navigation-item {
+        border-bottom: none;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .cmds-sub-navigation--responsive .cmds-sub-navigation-item__href {
+        display: inline;
+        padding: initial;
+        width: auto;
+    }
+}

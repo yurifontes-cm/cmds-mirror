@@ -1,0 +1,70 @@
+import React from 'react';
+import classNames from 'classnames';
+import {NavLink, useLocation} from 'react-router-dom';
+
+import './SubNavigationItem.scss';
+
+interface SubNavigationItemProps {
+    /**
+     * The link name
+     */
+    name: string;
+    /**
+     * The link path
+     */
+    to: string;
+    /**
+     * linkType external will create an `a` tag and internal will create a react-router `NavLink`
+     */
+    linkType: 'external' | 'internal';
+    /**
+     * A slot for statistcs about the link, it appears below the name in desktop mode and to the right in mobile mode`
+     */
+    statSlot?: React.ReactNode;
+    /**
+     * Optional QA class
+     */
+    qaClass?: string;
+    /**
+     * Children are rendered within a ul as a sub list, recommended to use li tags
+     */
+    children?: React.ReactNode | React.ReactNode[];
+}
+
+const SubNavigationItem = ({name, to, linkType, statSlot, qaClass, children}: SubNavigationItemProps) => {
+    const location = useLocation();
+
+    const componentClassNames = classNames({
+        'cmds-sub-navigation-item': true,
+        'cmds-sub-navigation-item--active': location.pathname === to,
+    });
+
+    const linkClassNames = classNames({
+        'cmds-sub-navigation-item__href': true,
+        'envelope-font-graphik': true,
+        [`qa-link-${qaClass}`]: qaClass !== undefined,
+        'qa-link-external': linkType === 'external',
+    });
+
+    return (
+        <li className={componentClassNames}>
+            {linkType === 'external' ? (
+                <a className={linkClassNames} href={to}>
+                    {name}
+                    {statSlot}
+                </a>
+            ) : null}
+            {linkType === 'internal' ? (
+                <NavLink className={linkClassNames} to={to}>
+                    {name}
+                    {statSlot}
+                </NavLink>
+            ) : null}
+            {children !== undefined && children !== null ? (
+                <ul className="cmds-sub-navigation-item__list">{children}</ul>
+            ) : null}
+        </li>
+    );
+};
+
+export {SubNavigationItem};
