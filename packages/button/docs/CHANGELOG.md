@@ -1,3 +1,6 @@
+#### 18.3.0 (8 Feb 2022)
+* Add: alias for `danger` buttons which have been deprecated, if `cmds-button--danger` appears as a class it will show the primary button styles.
+
 #### 18.2.0 (1 Feb 2022)
 * Add: Ability to add icon alongside text for link appearances.
 
