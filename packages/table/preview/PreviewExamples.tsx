@@ -1,9 +1,12 @@
 import React, {Component, useState} from 'react';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {Table, Tr, Th, Td} from '../src';
 import {selectableTableData, tableActionsData} from './selectableTableData';
 import {PreviewBanner} from './PreviewBanner';
+import {InfoIcon} from '@cmds/icon';
+import {IconButton} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {Tooltip} from '@cmds/tooltip';
+import {Tooltip, TooltipControlled} from '@cmds/tooltip';
 
 const controls = [
     {
@@ -285,6 +288,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
         }
     }
 
+    const setZIndex = () => {
+        console.log('shtit')
+    }
+
     return (
         <div style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}>
             {isBannerActive && (
@@ -353,7 +360,24 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                             stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                         >
-                            Something fun
+                            <div style={{display: 'flex', justifyContent: 'flex-end'}}>
+                                <div style={{marginRight: '8px'}}>Something fun</div>
+
+                                    <TooltipControlled
+                                        id="example-tooltip"
+                                        type="tooltip"
+                                        tooltipSlot={<div>the birthday party</div>}
+                                        buttonSlot={
+                                            <IconButton
+                                                id="example-icon-button"
+                                                onClick={() => setZIndex()}
+                                                iconTitle="Info"
+                                            >
+                                                <InfoIcon size="16" />
+                                            </IconButton>
+                                        }
+                                    />
+                            </div>
                         </Th>
                         <Th
                             width="19%"

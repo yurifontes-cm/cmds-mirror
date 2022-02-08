@@ -21,6 +21,10 @@
         z-index: $cmds-g-layer-sticky;
     }
 
+    .cmds-table.cmds-table--is-sticky .cmds-th.cmds-th--has-higher-z-index {
+        z-index: 4;
+    }
+
     .cmds-table.cmds-table--is-sticky .cmds-th__border-bottom {
         border-bottom: 1px solid $cmds-table-sticky-th-border-color;
         bottom: 0;
