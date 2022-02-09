@@ -40,7 +40,6 @@ const SubNavigationItem = ({name, to, linkType, statSlot, qaClass, children, dis
 
     const componentClassNames = classNames({
         'cmds-sub-navigation-item': true,
-        'cmds-sub-navigation-item--active': location.pathname.startsWith(to),
         'cmds-sub-navigation-item--disabled': disabled,
     });
 
@@ -60,7 +59,7 @@ const SubNavigationItem = ({name, to, linkType, statSlot, qaClass, children, dis
                 </a>
             ) : null}
             {linkType === 'internal' ? (
-                <NavLink className={linkClassNames} to={to}>
+                <NavLink activeClassName="cmds-sub-navigation-item__href--active" className={linkClassNames} to={to}>
                     {name}
                     {statSlot}
                 </NavLink>

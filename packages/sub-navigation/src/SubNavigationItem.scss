@@ -12,7 +12,7 @@
     margin-bottom: 0;
 }
 
-.cmds-sub-navigation-item--active .cmds-sub-navigation-item__href {
+.cmds-sub-navigation-item__href.cmds-sub-navigation-item__href--active {
     color: $cmds-g-color-link;
     font-weight: $cmds-g-font-weight--medium;
 }
