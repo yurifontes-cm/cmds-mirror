@@ -93,7 +93,8 @@ const InteractiveExample = ({controlState}) => {
                 <SubNavigationItem
                     name="Recipient activity"
                     to="/interactive/interactive/recipientactivity"
-                    linkType="internal">
+                    linkType="internal"
+                    statSlot={<p style={{color: 'inherit'}}>100</p>}>
                     {subItems}
                 </SubNavigationItem>
                 <SubNavigationItem name="Link activity & overlay" to="https://www.google.com" linkType="external" />
@@ -102,6 +103,7 @@ const InteractiveExample = ({controlState}) => {
                     name="Bounce summary"
                     to="/interactive/interactive/bouncesummary"
                     linkType="internal"
+                    statSlot={<p style={{color: 'inherit'}}>100</p>}
                 />
                 <SubNavigationItem name="Opens & clicks" to="https://www.google.com" linkType="external" />
                 <SubNavigationItem name="Email client usage" to="https://www.google.com" linkType="external" />
@@ -116,16 +118,27 @@ const InteractiveExample = ({controlState}) => {
                         linkType="internal">
                         {subItems}
                     </SubNavigationItem>
-                    <SubNavigationItem name="Pixel" to="/interactive/interactive/pixel" linkType="internal" />
+                    <SubNavigationItem
+                        name="Pixel"
+                        to="/interactive/interactive/pixel"
+                        linkType="internal"
+                        statSlot={<p>100</p>}
+                    />
                     <SubNavigationItem
                         name="Samsung s21"
                         to="/interactive/interactive/samsungs21"
                         linkType="internal"
+                        statSlot={<p style={{color: 'inherit'}}>100</p>}
                     />
                 </SubNavigationGroup>
                 <SubNavigationGroup name="Web" groupType={controlState.appearance}>
                     <SubNavigationItem name="Gmail" to="/interactive/interactive/gmail" linkType="internal" />
-                    <SubNavigationItem name="Yahoo" to="/interactive/interactive/yahoo" linkType="internal" />
+                    <SubNavigationItem
+                        name="Yahoo"
+                        to="/interactive/interactive/yahoo"
+                        linkType="internal"
+                        statSlot={<p style={{color: 'inherit'}}>100</p>}
+                    />
                     <SubNavigationItem name="Outlook" to="/interactive/interactive/Outlook" linkType="internal" />
                 </SubNavigationGroup>
             </SubNavigation>
