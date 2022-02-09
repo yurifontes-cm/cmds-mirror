@@ -95,7 +95,7 @@ const Table = ({
         }
     );
 
-    return <table className={classList} style={stickyOffsetStyle}>{children}</table>;
+    return <table className={classList} style={stickyOffset ? stickyOffsetStyle : {}}>{children}</table>;
 }
 
 export {Table};
