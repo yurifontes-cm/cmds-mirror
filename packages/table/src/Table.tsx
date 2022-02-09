@@ -77,7 +77,7 @@ const Table = ({
 
     const stickyOffsetStyle = {
         '--cmds-interface-table-sticky-offset': stickyOffset,
-    };
+    } as React.CSSProperties;
 
     const classList = classNames(
         {
