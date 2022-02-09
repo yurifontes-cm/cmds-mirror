@@ -1,6 +1,6 @@
 {
     "name": "@cmds/sub-navigation",
-    "version": "0.0.0",
+    "version": "0.0.1",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -22,16 +22,17 @@
         "start": "npm run preview"
     },
     "keywords": [
-        "sub-navigation"
+        "sub-navigation",
+        "sidebar"
     ],
     "files": [
         "dist"
     ],
     "cmds:status": "experimental",
-    "category": "structure",
+    "category": "navigation",
     "cmds:component": "sub-navigation",
     "cmds:menuname": "SubNavigation",
-    "cmds:shortdesc": "A short description goes here",
+    "cmds:shortdesc": "Sidebar sub navigation",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
@@ -44,6 +45,7 @@
         "react-router-dom": "5.2.0"
     },
     "devDependencies": {
+        "@types/react-router-dom": "^5.3.3",
         "cross-env": "^5.2.0"
     },
     "peerDependencies": {
