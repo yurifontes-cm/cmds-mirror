@@ -5,9 +5,18 @@ import {CloseDropdownIcon, OpenDropdownIcon} from '@cmds/icon';
 import './SubNavigationGroup.scss';
 
 interface SubNavigationGroupProps {
+    /**
+     * Name of the group
+     */
     name: string;
     children: React.ReactNode | React.ReactNode[];
+    /**
+     * Group type changes appearance and behaviour of the group
+     */
     groupType: 'base' | 'accordion';
+    /**
+     * Optional qa class
+     */
     qaClass?: string;
 }
 

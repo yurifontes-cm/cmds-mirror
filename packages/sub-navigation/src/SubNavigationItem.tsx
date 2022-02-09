@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import {NavLink, useLocation} from 'react-router-dom';
+import {NavLink} from 'react-router-dom';
 
 import './SubNavigationItem.scss';
 
@@ -22,7 +22,7 @@ interface SubNavigationItemProps {
      */
     statSlot?: React.ReactNode;
     /**
-     * Optional QA class
+     * Optional qa class
      */
     qaClass?: string;
     /**
@@ -36,8 +36,6 @@ interface SubNavigationItemProps {
 }
 
 const SubNavigationItem = ({name, to, linkType, statSlot, qaClass, children, disabled}: SubNavigationItemProps) => {
-    const location = useLocation();
-
     const componentClassNames = classNames({
         'cmds-sub-navigation-item': true,
         'cmds-sub-navigation-item--disabled': disabled,

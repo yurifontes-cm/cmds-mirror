@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, {useState} from 'react';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {ArrowDownIcon} from '@cmds/icon';
@@ -19,7 +19,8 @@ interface SubNavigationProps {
 }
 
 /**
- * Write your component purpose here.
+ * SubNavigation - sidebar navigation with react-router and external links.
+ * If this is used the react-router-dom version needs to be kept in sync
  */
 const SubNavigation = ({children, qaClass, responsive}: SubNavigationProps) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -31,8 +32,6 @@ const SubNavigation = ({children, qaClass, responsive}: SubNavigationProps) => {
         [`qa-${qaClass}`]: qaClass !== undefined,
         'cmds-sub-navigation--responsive': responsive,
     });
-
-    console.log(responsive, componentClassNames);
 
     return (
         <div className={componentClassNames}>
