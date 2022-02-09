@@ -1,6 +1,5 @@
-import React, {useState} from 'react';
+import React from 'react';
 import classNames from 'classnames';
-import {ReactClickOutside} from '@cm-utils/react-click-outside';
 
 interface Props {
     /**
@@ -19,10 +18,6 @@ interface Props {
      * Allows you to set the minimum width of the column.
      */
     minWidth?: string;
-    /**
-     * Applies a pixel value offset for the Table header, applied at the top of the header. For use with sticky table headers.
-     */
-    stickyOffset: number;
     /**
      * Alignment of text in a table header cell.
      */
@@ -45,14 +40,11 @@ const Th = ({
     children,
     className,
     minWidth = 'auto',
-    stickyOffset = 0,
     textAlign = 'center',
     verticalAlign = 'top',
     width,
     ...props
 }: Props) => {
-
-    const [isHigherZIndex, setHigherZIndex] = useState(false);
 
     const classList = classNames(
         {
@@ -60,7 +52,6 @@ const Th = ({
             [`cmds-th--text-align-${textAlign}`]: true,
             [`cmds-th--vertical-align-${verticalAlign}`]: true,
             [`cmds-th--cellspacing-${cellSpacing}`]: cellSpacing,
-            'cmds-th--has-higher-z-index': isHigherZIndex,
         },
         className
     );
@@ -72,7 +63,6 @@ const Th = ({
     )
 
     const cellStyle = {
-        top: `${stickyOffset}px`,
         minWidth,
         width: `${width}`,
     };
@@ -80,15 +70,7 @@ const Th = ({
     return (
         <th className={classList} scope="col" style={cellStyle} {...props}>
             <div className={innerClassList}>
-                <ReactClickOutside
-                    id="th-click-outside" // probably need real ID
-                    callback={() => setHigherZIndex(false)}
-                    excludeSelectors={[`c-click-ouside`, `cmds-th__inner`]}
-                >
-                    <div onClick={() => setHigherZIndex(true)}>
-                        {children}
-                    </div>
-                </ReactClickOutside>
+                {children}
             </div>
             <span className="cmds-th__border-bottom"></span>
         </th>

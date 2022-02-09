@@ -326,13 +326,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 hasStickyHeaderCover={exampleState.hasStickyHeaderCover}
                 hasBorderBottom={exampleState.hasBorderBottom}
                 isFlexible={!exampleState.isOverflow}
+                stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
             >
                 <thead>
                     <tr>
                         {(exampleState.tableRow === 'component' && exampleState.isSelectable) && (
                             <Th
                                 width={exampleState.isFavoriteEnabled ? '0' : '16px'}
-                                stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                                 textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                                 cellSpacing={
                                     exampleState.isSelectable || exampleState.isFavoriteEnabled
@@ -345,7 +345,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         )}
                         <Th
                             minWidth={exampleState.isOverflow ? `600px` : undefined}
-                            stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                             cellSpacing={
                                 exampleState.isSelectable || exampleState.isFavoriteEnabled
@@ -358,11 +357,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             width="19%"
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
-                            stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                         >
-                            <div style={{display: 'flex', justifyContent: 'flex-end'}}>
+                            <div style={{alignItems: 'center', display: 'flex', justifyContent: 'flex-end'}}>
                                 <div style={{marginRight: '8px'}}>Something fun</div>
-
                                     <TooltipControlled
                                         id="example-tooltip"
                                         type="tooltip"
@@ -370,7 +367,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                         buttonSlot={
                                             <IconButton
                                                 id="example-icon-button"
-                                                onClick={() => setZIndex()}
                                                 iconTitle="Info"
                                             >
                                                 <InfoIcon size="16" />
@@ -383,12 +379,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             width="19%"
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}
-                            stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                         >
                             Last edited
                         </Th>
                         {exampleState.tableRow === 'component' &&
-                            <Th width="72px" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
+                            <Th width="72px">
                                 <span className="cmds-g-visuallyhidden">Other actions</span>
                             </Th>
                         }
