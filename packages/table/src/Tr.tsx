@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import {RowActionsData} from './RowActionsDataType.tsx';
+import {RowActionsData} from './RowActionsDataType';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Choice} from '@cmds/choice';
 import {MultiStateIcon} from '@cmds/icon';

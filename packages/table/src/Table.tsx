@@ -1,6 +1,5 @@
+import React from 'react';
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
-import React, {PureComponent} from 'react';
 import './Table.scss';
 import './StickyTable.scss';
 
@@ -71,13 +70,13 @@ const Table = ({
     id,
     isFlexible = true,
     isSticky,
-    stickyOffset = 0,
+    stickyOffset = '0',
     qaOverride,
     version = 'current',
 }: Props) => {
 
     const stickyOffsetStyle = {
-        '--cmds-interface-table-sticky-offset': `${stickyOffset}`,
+        '--cmds-interface-table-sticky-offset': stickyOffset,
     };
 
     const classList = classNames(
