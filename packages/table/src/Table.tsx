@@ -45,7 +45,7 @@ interface Props {
     /**
      * Applies a pixel value offset for the Table header, applied at the top of the header. For use with sticky table headers.
      */
-    stickyOffset: string;
+    stickyOffset?: string;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -95,7 +95,7 @@ const Table = ({
         }
     );
 
-    return <table className={classList} style={stickyOffset ? stickyOffsetStyle : {}}>{children}</table>;
+    return <table className={classList} style={stickyOffsetStyle}>{children}</table>;
 }
 
 export {Table};
