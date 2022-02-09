@@ -29,14 +29,19 @@ interface SubNavigationItemProps {
      * Children are rendered within a ul as a sub list, recommended to use li tags
      */
     children?: React.ReactNode | React.ReactNode[];
+    /**
+     * Disables the link
+     */
+    disabled?: boolean;
 }
 
-const SubNavigationItem = ({name, to, linkType, statSlot, qaClass, children}: SubNavigationItemProps) => {
+const SubNavigationItem = ({name, to, linkType, statSlot, qaClass, children, disabled}: SubNavigationItemProps) => {
     const location = useLocation();
 
     const componentClassNames = classNames({
         'cmds-sub-navigation-item': true,
-        'cmds-sub-navigation-item--active': location.pathname === to,
+        'cmds-sub-navigation-item--active': location.pathname.startsWith(to),
+        'cmds-sub-navigation-item--disabled': disabled,
     });
 
     const linkClassNames = classNames({

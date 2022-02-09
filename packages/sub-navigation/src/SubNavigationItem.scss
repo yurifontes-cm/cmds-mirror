@@ -13,8 +13,8 @@
 }
 
 .cmds-sub-navigation-item--active .cmds-sub-navigation-item__href {
-    color: #428cf4;
-    font-weight: 500;
+    color: $cmds-g-color-link;
+    font-weight: $cmds-g-font-weight--medium;
 }
 
 .cmds-sub-navigation-item__href {
@@ -33,12 +33,7 @@
     color: $cmds-g-color-link;
 }
 
-.cmds-sub-navigation-item__link--active {
-    color: $cmds-g-color-link;
-    font-weight: $cmds-g-font-weight--medium;
-}
-
-.cmds-sub-navigation-item__link--disabled {
+.cmds-sub-navigation-item--disabled .cmds-sub-navigation-item__href {
     color: $cmds-g-color-text-secondary-medium;
     cursor: not-allowed;
 }
