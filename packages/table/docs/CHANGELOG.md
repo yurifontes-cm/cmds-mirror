@@ -1,3 +1,9 @@
+#### 14.0.0 (10 Feb 2022)
+* Change: Move sticky header functionality to be based on `tr` element instead of `th`. This approach is now possible thanks to a June 2021 [Google Chrome update](https://developer.chrome.com/blog/tablesng/) that included a number of bug fixes.
+* Change: Move `stickyOffset` property from `Th` to `Table`. [See migration guide](#).
+* Change: Update components and child components to be function components.
+* Change: Replace Icon with MultiStateIcon for favoritable row.
+
 #### 13.2.0 (5 Jul 2021)
 * Add: Functionality for sticky header to all table appearances.
 * Add: Functionality for `Th` cellspacing="none` to all table appearances.

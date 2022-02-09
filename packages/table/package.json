@@ -62,7 +62,7 @@
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
-    "@cmds/icon": "^10.0.2",
+    "@cmds/icon": "^12.5.0",
     "@cmds/overflow-menu": "^8.2.1",
     "cross-env": "^7.0.2"
   }

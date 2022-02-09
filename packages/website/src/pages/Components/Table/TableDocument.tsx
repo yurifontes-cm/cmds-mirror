@@ -17,6 +17,26 @@ const TableDocument = ({routeProps}: any) => {
                 routeProps={routeProps}
                 name="Table"
                 previewSlot={<TablePreview />}
+                techSpecDescription={
+                    {
+                        'tr':
+                            <p>
+                                A table row element (<code>&lt;tr&gt;</code>) that contains rows of cells within a table.
+                                Also used inside of <code>&lt;thead&gt;</code> for header cell elements (<code>&lt;th&gt;</code>).
+                            </p>,
+                        'th':
+                            <p>
+                                A table header cell element (<code>&lt;th&gt;</code>) that is used to clearly describe a
+                                column within a table header element (<code>&lt;thead&gt;</code>).
+                            </p>,
+                        'td':
+                            <p>
+                                A table data cell element (<code>&lt;td&gt;</code>) that is used to contain all table data
+                                within a table body (<code>&lt;tbody&gt;</code>) element. Rows of cells are wrapped with
+                                the table row element (<code>&lt;tr&gt;</code>).
+                            </p>
+                    }
+                }
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p>

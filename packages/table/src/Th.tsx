@@ -32,9 +32,6 @@ interface Props {
     width?: string;
 }
 
-/**
- * A table header cell element (`<th>`) that is used to clearly describe a column within a table header element (`<thead>`).
- */
 const Th = ({
     cellSpacing,
     children,
@@ -56,12 +53,6 @@ const Th = ({
         className
     );
 
-    const innerClassList = classNames(
-        {
-            'cmds-th__inner': true,
-        }
-    )
-
     const cellStyle = {
         minWidth,
         width: `${width}`,
@@ -69,7 +60,7 @@ const Th = ({
 
     return (
         <th className={classList} scope="col" style={cellStyle} {...props}>
-            <div className={innerClassList}>
+            <div className="cmds-th__inner">
                 {children}
             </div>
             <span className="cmds-th__border-bottom"></span>
