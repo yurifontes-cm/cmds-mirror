@@ -43,7 +43,7 @@ interface Props {
      */
     isSticky?: boolean;
     /**
-     * Applies a pixel value offset for the Table header, applied at the top of the header. For use with sticky table headers.
+     * Applies an offset for the Table header, applied at the top of the header.
      */
     stickyOffset?: string;
     /**
@@ -95,7 +95,7 @@ const Table = ({
         }
     );
 
-    return <table className={classList} style={stickyOffset && stickyOffsetStyle}>{children}</table>;
+    return <table className={classList} style={stickyOffset ? stickyOffsetStyle : undefined}>{children}</table>;
 }
 
 export {Table};
