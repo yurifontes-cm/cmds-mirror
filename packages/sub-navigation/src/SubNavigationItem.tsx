@@ -33,9 +33,22 @@ interface SubNavigationItemProps {
      * Disables the link
      */
     disabled?: boolean;
+    /**
+     * Only shows active if it is the exact link, same as NavLink `exact`
+     */
+    exact?: boolean;
 }
 
-const SubNavigationItem = ({name, to, linkType, statSlot, qaClass, children, disabled}: SubNavigationItemProps) => {
+const SubNavigationItem = ({
+    name,
+    to,
+    linkType,
+    statSlot,
+    qaClass,
+    children,
+    disabled,
+    exact,
+}: SubNavigationItemProps) => {
     const componentClassNames = classNames({
         'cmds-sub-navigation-item': true,
         'cmds-sub-navigation-item--disabled': disabled,
@@ -57,7 +70,11 @@ const SubNavigationItem = ({name, to, linkType, statSlot, qaClass, children, dis
                 </a>
             ) : null}
             {linkType === 'internal' ? (
-                <NavLink activeClassName="cmds-sub-navigation-item__href--active" className={linkClassNames} to={to}>
+                <NavLink
+                    activeClassName="cmds-sub-navigation-item__href--active"
+                    className={linkClassNames}
+                    to={to}
+                    exact={exact}>
                     {name}
                     {statSlot}
                 </NavLink>

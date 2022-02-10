@@ -51,3 +51,11 @@
         width: auto;
     }
 }
+
+.cmds-sub-navigation-item__list {
+    display: none;
+}
+
+.cmds-sub-navigation-item__href--active + .cmds-sub-navigation-item__list {
+    display: block;
+}

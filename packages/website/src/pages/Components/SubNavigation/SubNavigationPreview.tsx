@@ -1,9 +1,13 @@
 import React, {useEffect, useState} from 'react';
-import { SubNavigation } from '@cmds/sub-navigation'; // fix this
+import {HashRouter as Router} from 'react-router-dom';
+import {SubNavigation, SubNavigationItem} from '@cmds/sub-navigation';
 
 export const SubNavigationPreview = () => (
-    <React.Fragment>
-        Your component goes here
-    </React.Fragment>
+    <Router>
+        <SubNavigation responsive={true}>
+            <SubNavigationItem name="Chris Wright" to="https://google.com" linkType="external" />
+            <SubNavigationItem name="Ryan Yu" to="/overview/getstarted" linkType="internal" />
+            <SubNavigationItem name="Georgie Cooke" to="/components/sub-navigation" linkType="internal" />
+        </SubNavigation>
+    </Router>
 );
-

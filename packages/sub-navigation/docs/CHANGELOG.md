@@ -1,3 +1,5 @@
+#### 0.0.6 (10 Feb 2021)
+* 🧪 Experimental release. Show sub-items when navigation is active.
 #### 0.0.5 (10 Feb 2021)
 * 🧪 Experimental release. Cleaning up commments and change-log.
 #### 0.0.4 (9 Feb 2021)

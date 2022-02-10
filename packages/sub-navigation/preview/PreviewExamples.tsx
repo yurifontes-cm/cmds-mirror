@@ -94,7 +94,7 @@ const InteractiveExample = ({controlState}) => {
                     name="Recipient activity"
                     to="/interactive/interactive/recipientactivity"
                     linkType="internal"
-                    statSlot={<p style={{color: 'inherit'}}>100</p>}>
+                    statSlot={controlState.stats === 'stats' ? <p>221</p> : null}>
                     {subItems}
                 </SubNavigationItem>
                 <SubNavigationItem name="Link activity & overlay" to="https://www.google.com" linkType="external" />
@@ -103,7 +103,7 @@ const InteractiveExample = ({controlState}) => {
                     name="Bounce summary"
                     to="/interactive/interactive/bouncesummary"
                     linkType="internal"
-                    statSlot={<p style={{color: 'inherit'}}>100</p>}
+                    statSlot={controlState.stats === 'stats' ? <p>111</p> : null}
                 />
                 <SubNavigationItem name="Opens & clicks" to="https://www.google.com" linkType="external" />
                 <SubNavigationItem name="Email client usage" to="https://www.google.com" linkType="external" />
@@ -122,13 +122,13 @@ const InteractiveExample = ({controlState}) => {
                         name="Pixel"
                         to="/interactive/interactive/pixel"
                         linkType="internal"
-                        statSlot={<p>100</p>}
+                        statSlot={controlState.stats === 'stats' ? <p>100</p> : null}
                     />
                     <SubNavigationItem
                         name="Samsung s21"
                         to="/interactive/interactive/samsungs21"
                         linkType="internal"
-                        statSlot={<p style={{color: 'inherit'}}>100</p>}
+                        statSlot={controlState.stats === 'stats' ? <p>750</p> : null}
                     />
                 </SubNavigationGroup>
                 <SubNavigationGroup name="Web" groupType={controlState.appearance}>
@@ -137,7 +137,7 @@ const InteractiveExample = ({controlState}) => {
                         name="Yahoo"
                         to="/interactive/interactive/yahoo"
                         linkType="internal"
-                        statSlot={<p style={{color: 'inherit'}}>100</p>}
+                        statSlot={controlState.stats === 'stats' ? <p>53</p> : null}
                     />
                     <SubNavigationItem name="Outlook" to="/interactive/interactive/Outlook" linkType="internal" />
                 </SubNavigationGroup>
