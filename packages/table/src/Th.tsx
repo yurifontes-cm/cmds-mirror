@@ -1,108 +1,72 @@
+import React from 'react';
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
-import React, {PureComponent} from 'react';
 
 interface Props {
+    /**
+     * Allows a CSS class to be applied to the component.
+     */
     className?: string;
+    /**
+     * Set cell spacing. The component has spacing by default; `none` will turn it off.
+     */
     cellSpacing?: 'none';
+    /**
+     * Contents of the table header.
+     */
     children?: React.ReactNode | React.ReactNode[];
+    /**
+     * Allows you to set the minimum width of the column.
+     */
     minWidth?: string;
-    stickyOffset: number;
+    /**
+     * Alignment of text in a table header cell.
+     */
     textAlign: string;
+    /**
+     * Vertical alignment of text in a table header cell.
+     */
     verticalAlign: string;
+    /**
+     * A fixed width for the table cell. Will apply to all cells in that column.
+     */
     width?: string;
 }
 
-/**
- * A table header cell element (`<th>`) that is used to clearly describe a column within a table header element (`<thead>`).
- */
+const Th = ({
+    cellSpacing,
+    children,
+    className,
+    minWidth = 'auto',
+    textAlign = 'center',
+    verticalAlign = 'top',
+    width,
+    ...props
+}: Props) => {
 
-class Th extends PureComponent<Props> {
-    static propTypes = {
-        /**
-         * Set cell spacing. The component has spacing by default; `none` will turn it off.
-         */
-        cellSpacing: PropTypes.oneOf(['none']),
-        /**
-         * Contents of the table header.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * Allows a CSS class to be applied to the component.
-         */
-        className: PropTypes.string,
-        /**
-         * Allows you to set the minimum width of the column.
-         */
-        minWidth: PropTypes.string,
-        /**
-         * Applies a pixel value offset for the Table header, applied at the top of the header. For use with sticky table headers.
-         */
-        stickyOffset: PropTypes.number,
-        /**
-         * Alignment of text in a table header cell.
-         */
-        textAlign: PropTypes.string,
-        /**
-         * Vertical alignment of text in a table header cell.
-         */
-        verticalAlign: PropTypes.string,
-        /**
-         * A fixed width for the table cell. Will apply to all cells in that column.
-         */
-        width: PropTypes.string,
+    const classList = classNames(
+        {
+            'cmds-th': true,
+            [`cmds-th--text-align-${textAlign}`]: true,
+            [`cmds-th--vertical-align-${verticalAlign}`]: true,
+            [`cmds-th--cellspacing-${cellSpacing}`]: cellSpacing,
+        },
+        className
+    );
+
+    const cellStyle = {
+        minWidth,
+        width: `${width}`,
     };
 
-    static defaultProps = {
-        stickyOffset: 0,
-        textAlign: 'center',
-        verticalAlign: 'top',
-    };
-
-    render() {
-        const {
-            cellSpacing,
-            children,
-            className,
-            minWidth = 'auto',
-            stickyOffset,
-            textAlign,
-            verticalAlign,
-            width,
-            ...props
-        } = this.props;
-
-        const classList = classNames(
-            {
-                'cmds-th': true,
-                [`cmds-th--text-align-${textAlign}`]: true,
-                [`cmds-th--vertical-align-${verticalAlign}`]: true,
-                [`cmds-th--cellspacing-${cellSpacing}`]: cellSpacing,
-            },
-            className
-        );
-
-        const innerClassList = classNames(
-            {
-                'cmds-th__inner': true,
-            }
-        )
-
-        const cellStyle = {
-            top: `${stickyOffset}px`,
-            minWidth,
-            width: `${width}`,
-        };
-
-        return (
-            <th className={classList} scope="col" style={cellStyle} {...props}>
-                <div className={innerClassList}>
-                    {children}
-                </div>
-                <span className="cmds-th__border-bottom"></span>
-            </th>
-        );
-    }
+    return (
+        <th className={classList} scope="col" style={cellStyle} {...props}>
+            <div className="cmds-th__inner">
+                {children}
+            </div>
+            <span className="cmds-th__border-bottom"></span>
+        </th>
+    );
 }
+
 
 export {Th};

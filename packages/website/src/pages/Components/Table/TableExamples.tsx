@@ -4,7 +4,9 @@ import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Table, Tr, Th, Td} from '@cmds/table';
 import {Button} from '@cmds/button';
 import {Dialog} from '@cmds/dialog';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {InfoIcon} from '@cmds/icon';
+import {IconButton} from '@cmds/button';
+import {TooltipControlled} from '@cmds/tooltip';
 import {ActionButton} from '../../../components/ActionButton';
 import {MaximiseIcon} from '../../../components/Icon/MaximiseIcon';
 import {ExampleControls} from '../../../components/ExampleControls';
@@ -41,10 +43,22 @@ const controls = [
             {
                 name: 'Sticky header',
                 id: 'isSticky',
+                enableRule: (event: any, exampleState: any) => {
+                    if (exampleState.isSticky) {
+                        return {
+                            hasStickyOffset: false
+                        }
+                    }
+                },
             },
             {
                 name: 'Sticky offset (content above table)',
                 id: 'hasStickyOffset',
+                hideOption: (exampleState: any) => {
+                    return (
+                        exampleState.isSticky === false
+                    );
+                },
             },
             {
                 name: 'Selectable rows',
@@ -155,14 +169,12 @@ const TableExamples = () => {
             <tr>
                 {exampleState.isSelectable && (
                     <Th
-                        stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                         width="16px"
                     >
                         <span className="cmds-g-visuallyhidden">Select</span>
                     </Th>
                 )}
                 <Th
-                    stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                     className="c-campaigns-table-name"
                     textAlign="left"
                     cellSpacing={exampleState.isSelectable ? 'none' : undefined}
@@ -170,28 +182,42 @@ const TableExamples = () => {
                     Campaign
                 </Th>
                 <Th
-                    stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                     className="c-campaigns-table-opened"
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
                 >
-                    Opened
+                    <div className="c-campaigns-table-opened__inner">
+                        <div className="c-campaigns-table-opened__text">Opened</div>
+                        <div className="c-campaigns-table-opened__tooltip">
+                            <TooltipControlled
+                                id="info-opened"
+                                type="tooltip"
+                                tooltipSlot={<p>Compares the number of unique opens to emails delivered.</p>}
+                                buttonSlot={
+                                    <IconButton
+                                        id="info-btn-opened"
+                                        iconTitle="More information on Opened rate"
+                                    >
+                                        <InfoIcon size="16" />
+                                    </IconButton>
+                                }
+                                width="240px"
+                            />
+                        </div>
+                    </div>
                 </Th>
                 <Th
-                    stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                     className="c-campaigns-table-clicked"
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
                 >
                     Clicked
                 </Th>
                 <Th
-                    stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                     className="c-campaigns-table-recipients"
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
                 >
                     Recipients
                 </Th>
                 <Th
-                    stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
                     className={classNames({
                         'c-campaigns-table-sent': true,
@@ -201,7 +227,6 @@ const TableExamples = () => {
                     Sent
                 </Th>
                 <Th
-                    stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                     width="72px"
                 >
                     <span className="cmds-g-visuallyhidden">Other actions</span>
@@ -262,7 +287,7 @@ const TableExamples = () => {
                     className="c-campaigns-table-opened"
                     verticalAlign="middle"
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
-                    {item.opens}
+                        {item.opens}
                 </Td>
                 <Td
                     className="c-campaigns-table-clicked"
@@ -297,7 +322,10 @@ const TableExamples = () => {
             `<Table
                 id="example-table"
                 density="${exampleState.density}" ${exampleState.isSticky === true ? `
-                isSticky={true}` : ''}
+                isSticky={true}`
+                    : ''} ${exampleState.hasStickyOffset ? `
+                stickyOffset="60px"`
+                    : ''}
             >
                 <thead>
                     <tr>${
@@ -308,14 +336,33 @@ const TableExamples = () => {
                         </Th>`
                             : ``
                     }
-                        <Th ${exampleState.hasStickyOffset ? `stickyOffset={60} ` : ''}textAlign="left"${exampleState.isSelectable ? ` cellSpacing="none"` : ''}>Campaign</Th>
-                        <Th ${exampleState.hasStickyOffset ? `stickyOffset={60} ` : ''}className="c-campaigns-table-opened" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Opened</Th>
-                        <Th ${exampleState.hasStickyOffset ? `stickyOffset={60} ` : ''}className="c-campaigns-table-clicked" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Clicked</Th>
-                        <Th ${exampleState.hasStickyOffset ? `stickyOffset={60} ` : ''}className="c-campaigns-table-recipients" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Recipients</Th>
-                        <Th ${exampleState.hasStickyOffset ? `stickyOffset={60} ` : ''}className="c-campaigns-table-sent${exampleState.hasCustomActions ? ' c-campaigns-table-sent--has-custom-actions' : ''}" textAlign="${
+                        <Th textAlign="left"${exampleState.isSelectable ? ` cellSpacing="none"` : ''}>Campaign</Th>
+                        <Th className="c-campaigns-table-opened" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">
+                            <div className="c-campaigns-table-opened__text">Opened</div>
+                            <div className="c-campaigns-table-opened__tooltip">
+                                <TooltipControlled
+                                    id="info-opened"
+                                    type="tooltip"
+                                    tooltipSlot={<p>Compares the number of unique opens to emails delivered.</p>}
+                                    buttonSlot={
+                                        <IconButton
+                                            id="info-btn-opened"
+                                            iconTitle="More information on Opened rate"
+                                        >
+                                            <InfoIcon size="16" />
+                                        </IconButton>
+                                    }
+                                    width="240px"
+                                />
+                            </div>
+                        </div>
+                        </Th>
+                        <Th className="c-campaigns-table-clicked" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Clicked</Th>
+                        <Th className="c-campaigns-table-recipients" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Recipients</Th>
+                        <Th className="c-campaigns-table-sent${exampleState.hasCustomActions ? ' c-campaigns-table-sent--has-custom-actions' : ''}" textAlign="${
                         exampleState.isLeftAligned ? 'left' : 'right'
                     }">Sent</Th>
-                        <Th ${exampleState.hasStickyOffset ? `stickyOffset={60} ` : ''}width="72px">
+                        <Th width="72px">
                             <span className="cmds-g-visuallyhidden">Other actions</span>
                         </Th>
                     </tr>
@@ -402,6 +449,7 @@ const TableExamples = () => {
                                                     id="table-preview"
                                                     density={exampleState.density}
                                                     isSticky={exampleState.isSticky}
+                                                    stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
                                                 >
                                                     {showTableHeader}
                                                     <tbody>
@@ -423,6 +471,7 @@ const TableExamples = () => {
                                             id="table-preview"
                                             density={exampleState.density}
                                             isSticky={exampleState.isSticky}
+                                            stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
                                         >
                                             {showTableHeader}
                                             <tbody>{showTableContents(tableData)}</tbody>
@@ -479,6 +528,20 @@ const TableExamples = () => {
     display: none;
 }
 
+.c-campaigns-table-opened__inner {
+    align-items: center;
+    display: inline-flex;
+}
+
+.c-campaigns-table-opened__text {
+    margin-right: 4px;
+}
+
+.c-campaigns-table-opened__tooltip {
+    flex-shrink: 0;
+    margin-bottom: -4px;
+}
+
 @media (min-width: 1380px) {
     .c-campaigns-table-name {
         width: 40%;
@@ -494,6 +557,9 @@ const TableExamples = () => {
                 overrideOutput={`
 import React, {useState} from 'react';
 import {Table, Th, Td, Tr} from '@cmds/table';
+import {InfoIcon} from '@cmds/icon';
+import {IconButton} from '@cmds/button';
+import {TooltipControlled} from '@cmds/tooltip';
 
 const Example = () => {
     return (

@@ -1,6 +1,5 @@
+import React from 'react';
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
-import React, {PureComponent} from 'react';
 import './Table.scss';
 import './StickyTable.scss';
 
@@ -44,6 +43,10 @@ interface Props {
      */
     isSticky?: boolean;
     /**
+     * Applies a pixel value offset for the Table header, applied at the top of the header. For use with sticky table headers.
+     */
+    stickyOffset?: string;
+    /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
@@ -57,49 +60,42 @@ interface Props {
     version?: 'legacy' | 'current' | 'next';
 }
 
-class Table extends PureComponent<Props> {
-    static defaultProps = {
-        appearance: 'data-table',
-        hasBorderBottom: false,
-        hasStickyHeaderCover: true,
-        density: 'comfortable',
-        isFlexible: true,
-        version: 'current',
-    }
+const Table = ({
+    appearance = 'data-table',
+    cellSpacing,
+    children,
+    density = 'comfortable',
+    hasBorderBottom = false,
+    hasStickyHeaderCover = true,
+    id,
+    isFlexible = true,
+    isSticky,
+    stickyOffset,
+    qaOverride,
+    version = 'current',
+}: Props) => {
 
-    render() {
-        const {
-            appearance,
-            cellSpacing,
-            children,
-            density,
-            hasBorderBottom,
-            hasStickyHeaderCover,
-            id,
-            isFlexible,
-            isSticky,
-            qaOverride,
-            version,
-        } = this.props;
+    const stickyOffsetStyle = {
+        '--cmds-interface-table-sticky-offset': stickyOffset,
+    } as React.CSSProperties;
 
-        const classList = classNames(
-            {
-                'cmds-table': true,
-                [`cmds-table--version-${version}`]: true,
-                [`cmds-table--is-sticky`]: isSticky,
-                [`cmds-table--has-sticky-header-cover`]: hasStickyHeaderCover && isSticky,
-                [`cmds-table--density-${density}`]: density,
-                [`cmds-table--is-flexible`]: isFlexible,
-                [`cmds-table--${appearance}`]: appearance,
-                [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,
-                [`cmds-table--has-border-bottom`]: hasBorderBottom,
-                [`qa-table-${id}`]: id && !qaOverride,
-                [`qa-${qaOverride}`]: qaOverride,
-            }
-        );
+    const classList = classNames(
+        {
+            'cmds-table': true,
+            [`cmds-table--version-${version}`]: true,
+            [`cmds-table--is-sticky`]: isSticky,
+            [`cmds-table--has-sticky-header-cover`]: hasStickyHeaderCover && isSticky,
+            [`cmds-table--density-${density}`]: density,
+            [`cmds-table--is-flexible`]: isFlexible,
+            [`cmds-table--${appearance}`]: appearance,
+            [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,
+            [`cmds-table--has-border-bottom`]: hasBorderBottom,
+            [`qa-table-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        }
+    );
 
-        return <table className={classList}>{children}</table>;
-    }
+    return <table className={classList} style={stickyOffset && stickyOffsetStyle}>{children}</table>;
 }
 
 export {Table};

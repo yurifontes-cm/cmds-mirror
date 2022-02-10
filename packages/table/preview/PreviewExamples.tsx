@@ -2,8 +2,10 @@ import React, {Component, useState} from 'react';
 import {Table, Tr, Th, Td} from '../src';
 import {selectableTableData, tableActionsData} from './selectableTableData';
 import {PreviewBanner} from './PreviewBanner';
+import {InfoIcon} from '@cmds/icon';
+import {IconButton} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {Tooltip} from '@cmds/tooltip';
+import {Tooltip, TooltipControlled} from '@cmds/tooltip';
 
 const controls = [
     {
@@ -319,13 +321,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 hasStickyHeaderCover={exampleState.hasStickyHeaderCover}
                 hasBorderBottom={exampleState.hasBorderBottom}
                 isFlexible={!exampleState.isOverflow}
+                stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
             >
                 <thead>
                     <tr>
                         {(exampleState.tableRow === 'component' && exampleState.isSelectable) && (
                             <Th
                                 width={exampleState.isFavoriteEnabled ? '0' : '16px'}
-                                stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                                 textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                                 cellSpacing={
                                     exampleState.isSelectable || exampleState.isFavoriteEnabled
@@ -338,7 +340,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         )}
                         <Th
                             minWidth={exampleState.isOverflow ? `600px` : undefined}
-                            stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                             cellSpacing={
                                 exampleState.isSelectable || exampleState.isFavoriteEnabled
@@ -351,20 +352,35 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             width="19%"
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
-                            stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                         >
-                            Something fun
+                            <div style={{alignItems: 'center', display: 'inline-flex'}}>
+                                <div style={{marginRight: '4px'}}>Something fun</div>
+                                <div style={{flexShrink: 0}}>
+                                    <TooltipControlled
+                                        id="example-tooltip"
+                                        type="tooltip"
+                                        tooltipSlot={<div>the birthday party</div>}
+                                        buttonSlot={
+                                            <IconButton
+                                                id="example-icon-button"
+                                                iconTitle="Info"
+                                            >
+                                                <InfoIcon size="16" />
+                                            </IconButton>
+                                        }
+                                    />
+                                </div>
+                            </div>
                         </Th>
                         <Th
                             width="19%"
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}
-                            stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
                         >
                             Last edited
                         </Th>
                         {exampleState.tableRow === 'component' &&
-                            <Th width="72px" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
+                            <Th width="72px">
                                 <span className="cmds-g-visuallyhidden">Other actions</span>
                             </Th>
                         }

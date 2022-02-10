@@ -1,5 +1,5 @@
 import {Table} from './Table';
-import {RowActionsData as _RowActionsData, Tr} from './Tr';
+import {Tr} from './Tr';
 import {Th} from './Th';
 import {Td} from './Td';
 
@@ -9,5 +9,3 @@ export {
     Th,
     Td
 };
-
-export type RowActionsData = _RowActionsData;
