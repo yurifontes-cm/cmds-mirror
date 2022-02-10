@@ -3,10 +3,11 @@ import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Table, Tr, Th, Td} from '@cmds/table';
 import {Button} from '@cmds/button';
-import {Dialog} from '@cmds/dialog';
 import {InfoIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
 import {TooltipControlled} from '@cmds/tooltip';
+import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {Dialog} from '../../../components/Dialog';
 import {ActionButton} from '../../../components/ActionButton';
 import {MaximiseIcon} from '../../../components/Icon/MaximiseIcon';
 import {ExampleControls} from '../../../components/ExampleControls';
@@ -437,11 +438,13 @@ const TableExamples = () => {
                                 </div>
                                 {isTakeoverActive ? (
                                     <Dialog
+                                        ariaLabel="CMDS Table example on full page"
                                         appearance="takeover"
                                         id="table-example-full"
                                         onClose={() => setTakeoverActive(false)}
-                                        headingSlot={<h1 className="cmds-typography-subtitle">CMDS Table example on full page</h1>}
-                                        hasDividers={true}
+                                        headingSlot={
+                                            <h1 className="cmds-typography-subtitle">CMDS Table example on full page</h1>
+                                        }
                                         contentSlot={
                                             <div className="cmds-docs-example-component-table__full-table">
                                                 {exampleState.hasStickyOffset && showBanner}
