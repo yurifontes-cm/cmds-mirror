@@ -1,7 +1,5 @@
 import React, {useState} from 'react';
-import {ActionBar} from '@cmds/action-bar';
-import {ActionBarButton} from '@cmds/action-bar';
-import {Button} from '@cmds/button';
+import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Choice} from '@cmds/choice';
 import {CopyIcon, DeleteIcon, TagIcon} from '@cmds/icon';
 import {Dialog} from '@cmds/dialog';
@@ -25,13 +23,12 @@ const ActionBarPreview = () => {
                     <React.Fragment>
                         <div>1 campaign selected</div>
                         <div>
-                            <Button
-                                appearance="link"
+                            <ActionBarButton
+                                text="Select all"
                                 onClick={() => {
                                     console.log('Clicked the action');
-                                }}>
-                                Select All
-                            </Button>
+                                }}
+                            />
                         </div>
                     </React.Fragment>
                 }

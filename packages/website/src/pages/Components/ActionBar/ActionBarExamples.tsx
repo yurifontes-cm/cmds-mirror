@@ -300,13 +300,12 @@ const ActionBarExamples = () => {
                                             <div>1 campaign selected</div>
                                             {exampleState.description === 'hasButton' && (
                                                 <div>
-                                                    <Button
-                                                        appearance="link"
+                                                    <ActionBarButton
+                                                        text="Select all"
                                                         onClick={() => {
                                                             console.log('Clicked the action');
-                                                        }}>
-                                                        Select all
-                                                    </Button>
+                                                        }}
+                                                    />
                                                 </div>
                                             )}
                                         </React.Fragment>
@@ -338,7 +337,6 @@ const ActionBarExamples = () => {
                 overrideOutput={`
 import React, {useState} from 'react';
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
-import {Button} from '@cmds/button';
 import {CopyIcon, DeleteIcon} from '@cmds/icon';
 import {InlineDialog} from '@cmds/inline-dialog';
 
@@ -375,13 +373,12 @@ return (
             <React.Fragment>
                 <div>1 campaign selected</div>
                 <div>
-                    <Button
-                        appearance="link"
+                    <ActionBarButton
+                        text="Select all"
                         onClick={() => {
                             console.log('Clicked the action');
-                        }}>
-                        Select all
-                    </Button>
+                        }}
+                    />
                 </div>
             </React.Fragment>`
                         : ''
