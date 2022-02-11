@@ -126,6 +126,84 @@ export const SubNavigationExamples = () => {
 
     const mappedOptions = {};
 
+    const basicSubNav = `<SubNavigation${exampleState.responsive ? ' responsive={true}' : ''}>
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Snapshot"
+                        to="/snapshot"
+                        linkType="internal"
+                    />
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Recipient activity"
+                        to="/recipientactivity"
+                        linkType="internal"${
+                            exampleState.stats === 'stats'
+                                ? `
+                        statSlot={<p>5,000</p>}`
+                                : ''
+                        }
+                        ${
+                            exampleState.hasCustomSubItems
+                                ? `>
+                        <SubNavigationItem
+                            appearance="secondary"
+                            name="First item"
+                            to="/recipientactivity/first"
+                            linkType="internal"
+                        />
+                        <SubNavigationItem
+                            appearance="secondary"
+                            name="Second item"
+                            to="/recipientactivity/second"
+                            linkType="internal"
+                        />
+                        <SubNavigationItem
+                            appearance="secondary"
+                            name="Third item"
+                            to="/recipientactivity/third"
+                            linkType="internal"
+                        />
+                    </SubNavigationItem>`
+                                : `/>`
+                        }
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Link activity & overlay"
+                        to="https://www.google.com"
+                        linkType="external"
+                    />
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Worldview"
+                        to="https://www.google.com"
+                        linkType="external"
+                    />
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Bounce summary"
+                        to="/bouncesummary"
+                        linkType="internal"${
+                            exampleState.stats === 'stats'
+                                ? `
+                        statSlot={<p>100</p>}`
+                                : ''
+                        }
+                    />
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Opens & clicks"
+                        to="https://www.google.com"
+                        linkType="external"
+                    />
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Email client usage"
+                        to="https://www.google.com"
+                        linkType="external"
+                    />
+                </SubNavigation>`;
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -155,7 +233,24 @@ export const SubNavigationExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
-                overrideOutput={`your code output goes here`}
+                overrideOutput={`import React, {useMemo} from 'react';
+import {BrowserRouter as Router, Route, useParams} from 'react-router-dom';
+import {SubNavigation, SubNavigationGroup, SubNavigationItem} from '@cmds/sub-navigation';
+
+const Example = () => {
+    return (
+        <Router>
+            <div className="l-sidebar">
+                ${basicSubNav}    
+            </div>
+            <div className="l-content">
+                <Route path="/components/sub-navigation/examples/:test/:secondary?" component={TestPage} />
+            </div>
+        </Router>;
+};
+
+export {Example};
+`}
             />
         </div>
     );
