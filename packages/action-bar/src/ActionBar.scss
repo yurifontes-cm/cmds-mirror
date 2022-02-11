@@ -53,14 +53,6 @@
     opacity: $cmds-g-opacity-disabled;
 }
 
-.cmds-action-bar__button + .cmds-action-bar__button {
-    margin-left: 2px;
-}
-
-.cmds-action-bar__button-icon {
-    flex-shrink: 0;
-}
-
 /**
  * Override ActionBarButton used in descriptionSlot.
  * This changes the colour of the text to be blue.
@@ -71,14 +63,26 @@
 }
 
 /**
- * Override CMDS
+ * 1. Overrides required for when CMDS InlineDialog is used.
  */
 
-.cmds-action-bar .cmds-inline-dialog {
-    margin-left: 0;
+.cmds-action-bar__button + .cmds-action-bar__button,
+.cmds-action-bar__button + .cmds-inline-dialog > .cmds-action-bar__button {
+    margin-left: 2px; // [1]
 }
 
-// Removes the extra margin added to the button when the dialog is open.
+.cmds-action-bar__button-icon {
+    flex-shrink: 0;
+}
+
+.cmds-action-bar .cmds-inline-dialog {
+    margin-left: 0; // [1]
+}
+
+/**
+ * Removes the extra margin added to the button when the InlineDialog is open.
+ */
+
 .cmds-action-bar__button ~ div[data-focus-lock-disabled] {
     margin-left: 0;
 }
