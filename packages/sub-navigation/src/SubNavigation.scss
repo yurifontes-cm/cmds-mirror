@@ -10,14 +10,7 @@
 
 .cmds-sub-navigation__menu {
     display: none;
-}
-
-.cmds-sub-navigation--responsive .cmds-sub-navigation__menu {
-    display: block;
-}
-
-.cmds-sub-navigation--responsive .cmds-sub-navigation__subnavigation-list {
-    display: none;
+    padding-bottom: rem($cmds-g-space-regular);
 }
 
 .cmds-sub-navigation.cmds-sub-navigation--responsive.cmds-sub-navigation--is-open
@@ -30,8 +23,16 @@
     transform: rotate(180deg);
 }
 
-.cmds-sub-navigation__menu {
-    padding-bottom: rem($cmds-g-space-regular);
+/**
+* Responsive 
+*/
+
+.cmds-sub-navigation--responsive .cmds-sub-navigation__menu {
+    display: block;
+}
+
+.cmds-sub-navigation--responsive .cmds-sub-navigation__subnavigation-list {
+    display: none;
 }
 
 @media screen and (min-width: rem($cmds-sub-navigation-general-breakpoint-medium)) {

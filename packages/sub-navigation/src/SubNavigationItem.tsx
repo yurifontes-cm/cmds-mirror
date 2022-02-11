@@ -18,6 +18,10 @@ interface SubNavigationItemProps {
      */
     linkType: 'external' | 'internal';
     /**
+     * Changes the appearance of the item
+     */
+    appearance: 'primary' | 'secondary';
+    /**
      * A slot for statistcs about the link, it appears below the name in desktop mode and to the right in mobile mode`
      */
     statSlot?: React.ReactNode;
@@ -48,10 +52,12 @@ const SubNavigationItem = ({
     children,
     disabled,
     exact,
+    appearance,
 }: SubNavigationItemProps) => {
     const componentClassNames = classNames({
         'cmds-sub-navigation-item': true,
         'cmds-sub-navigation-item--disabled': disabled,
+        [`cmds-sub-navigation-item--${appearance}`]: appearance,
     });
 
     const linkClassNames = classNames({

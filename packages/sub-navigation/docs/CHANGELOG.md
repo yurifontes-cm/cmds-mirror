@@ -1,3 +1,5 @@
+#### 0.0.7 (11 Feb 2021)
+* 🧪 Experimental release. Add primary and secondary appearance to SubNavigationItem
 #### 0.0.6 (10 Feb 2021)
 * 🧪 Experimental release. Show sub-items when navigation is active.
 #### 0.0.5 (10 Feb 2021)
