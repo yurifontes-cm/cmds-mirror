@@ -5,9 +5,14 @@ import {SubNavigation, SubNavigationItem} from '@cmds/sub-navigation';
 export const SubNavigationPreview = () => (
     <Router>
         <SubNavigation responsive={true}>
-            <SubNavigationItem name="Chris Wright" to="https://google.com" linkType="external" />
-            <SubNavigationItem name="Ryan Yu" to="/overview/getstarted" linkType="internal" />
-            <SubNavigationItem name="Georgie Cooke" to="/components/sub-navigation" linkType="internal" />
+            <SubNavigationItem appearance="primary" name="Chris Wright" to="https://google.com" linkType="external" />
+            <SubNavigationItem appearance="primary" name="Ryan Yu" to="/overview/getstarted" linkType="internal" />
+            <SubNavigationItem
+                appearance="primary"
+                name="Georgie Cooke"
+                to="/components/sub-navigation"
+                linkType="internal"
+            />
         </SubNavigation>
     </Router>
 );

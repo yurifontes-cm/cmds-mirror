@@ -186,7 +186,7 @@ function Transitions() {
                                 <Route
                                     exact={true}
                                     key={`route-${index}`}
-                                    path={`/components/${x.folderName}/:topic?/:subtopic?`}
+                                    path={`/components/${x.folderName}/:topic?/:subtopic?/:optional?`}
                                     render={(routeProps) => (
                                         <LoadingComponent routeProps={routeProps} name={x.name} key={x.folderName} />
                                     )}
