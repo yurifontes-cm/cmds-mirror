@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import classNames from 'classnames';
 import './Dialog.css';
 import {ActionButton} from './../ActionButton';
@@ -26,6 +26,26 @@ const Dialog = ({
     width = '500px',
 }: DialogProps) => {
 
+    const [isBodyScrollable, setBodyScrollable] = useState(true);
+
+    useEffect(() => {
+        const body = document.querySelector('body');
+
+        if (body && isBodyScrollable) {
+            body.style.overflow = 'hidden';
+            setBodyScrollable(false);
+        }
+    });
+
+    const onDialogClose = () => {
+        const body = document.querySelector('body');
+
+        if (body && !isBodyScrollable) {
+            body.style.overflow = 'visible';
+            setBodyScrollable(true);
+        }
+    }
+
     const classList = classNames({
         'cmds-docs-dialog': true,
         [`cmds-docs-dialog--appearance-${appearance}`]: true,
@@ -52,7 +72,12 @@ const Dialog = ({
                     </div>
                     {hasCloseButton &&
                         <div className="cmds-docs-dialog__close-button">
-                            <ActionButton onClick={onClose}>
+                            <ActionButton onClick={
+                                () => {
+                                    onDialogClose();
+                                    onClose();
+                                }
+                            }>
                                 <CloseIcon size="base" />
                             </ActionButton>
                         </div>
