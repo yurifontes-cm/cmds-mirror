@@ -5,11 +5,12 @@
 
 --cmds-actionbar-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
 --cmds-actionbar-font-size: $cmds-g-font-size--base;
---cmds-actionbar-background-color-hover: #f2f3f5;
---cmds-actionbar-background-color-focus: #e3effe;
---cmds-actionbar-background-color-active: #f2f3f5;
+--cmds-actionbar-background-color-hover: $cmds-g-color-bg-light;
+--cmds-actionbar-outline-color-focus: $cmds-g-color-blue-400;
+--cmds-actionbar-background-color-active: rgba(209, 226, 252, 0.25);
+--cmds-actionbar-background-color-selected: $cmds-g-color-bg-light;
+--cmds-actionbar-background-color-selected-hover: $cmds-g-color-bg-medium;
 --cmds-actionbar-text-color: $cmds-g-color-text-primary;
---cmds-actionbar-text-color-hover: $cmds-g-color-blue-500;
---cmds-actionbar-text-color-focus: $cmds-g-color-blue-500;
+--cmds-actionbar-description-button-text-color: $cmds-g-color-link;
 
 }

@@ -1,3 +1,6 @@
+#### 1.4.0 (11 Feb 2022)
+* Add: Improved focus states to `ActionBarButton`.
+
 #### 1.3.8 (17 Jan 2022)
 * Fix: Remove unnecessary icon import from ActionBarButton.
 

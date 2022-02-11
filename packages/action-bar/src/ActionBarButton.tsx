@@ -53,7 +53,7 @@ const ActionBarButton = ({id, className, disabled, icon, isActive, text, onKeyDo
             onKeyDown={onKeyDown}
             type="button"
         >
-            {icon}
+            {icon && <span className="cmds-action-bar__button-icon">{icon}</span>}
             <span>{text}</span>
         </button>
     );

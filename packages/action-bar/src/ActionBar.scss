@@ -15,7 +15,7 @@
 }
 
 .cmds-action-bar__description {
-    padding: rem($cmds-g-space-small) rem($cmds-g-space-regular);
+    padding-left: rem($cmds-g-space-regular);
 }
 
 .cmds-action-bar__button {
@@ -26,24 +26,48 @@
     transition: background-color $cmds-g-transition-base $cmds-g-transition-ease-in-out;
 }
 
-.cmds-action-bar__button:hover {
+.cmds-action-bar__button:hover,
+.cmds-action-bar__button:hover:focus {
     background-color: $cmds-actionbar-background-color-hover;
-    color: $cmds-actionbar-text-color-hover;
 }
 
 .cmds-action-bar__button:focus {
-    background-color: $cmds-actionbar-background-color-focus;
-    color: $cmds-actionbar-text-color-focus;
+    outline: 2px solid $cmds-actionbar-outline-color-focus;
+}
+
+.cmds-action-bar__button:active {
+    background-color: $cmds-actionbar-background-color-active;
 }
 
 .cmds-action-bar__button.is-active {
-    background-color: $cmds-actionbar-background-color-active;
+    background-color: $cmds-actionbar-background-color-selected;
+}
+
+.cmds-action-bar__button.is-active:hover {
+    background-color: $cmds-actionbar-background-color-selected-hover;
 }
 
 .cmds-action-bar__button:disabled,
 .cmds-action-bar__button.is-disabled {
     cursor: not-allowed;
     opacity: $cmds-g-opacity-disabled;
+}
+
+.cmds-action-bar__button + .cmds-action-bar__button {
+    margin-left: 2px;
+}
+
+.cmds-action-bar__button-icon {
+    flex-shrink: 0;
+}
+
+/**
+ * Override ActionBarButton used in descriptionSlot.
+ * This changes the colour of the text to be blue.
+ */
+
+.cmds-action-bar__description .cmds-action-bar__button {
+    color: $cmds-actionbar-description-button-text-color;
 }
 
 /**
