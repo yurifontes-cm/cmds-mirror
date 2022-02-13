@@ -2,6 +2,7 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
+@import '@cmds/close-button/dist/component.css';
 @import '@cmds/banner/dist/component.css';
 @import '@cmds/choice/dist/component.css';
 @import '@cmds/button/dist/component.css';
@@ -46,25 +47,4 @@
 .cmds-preview-stage {
     overflow-x: visible;
     overflow-y: visible;
-}
-
-.c-preview-table-tooltip {
-    position: relative;
-}
-
-.c-preview-table-tooltip__trigger {
-    margin-bottom: 2rem;
-}
-
-.c-preview-table-tooltip__popover {
-    bottom: calc(100% + 8px);
-    display: none;
-    margin-left: 50%;
-    position: absolute;
-    transform: translateX(-50%);
-}
-
-.c-preview-table-tooltip__trigger:focus + .c-preview-table-tooltip__popover,
-.c-preview-table-tooltip__trigger:hover + .c-preview-table-tooltip__popover {
-    display: block;
 }

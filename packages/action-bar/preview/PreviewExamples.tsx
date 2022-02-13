@@ -201,13 +201,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         <div>1 campaign selected</div>
                         {exampleState.description === 'hasButton' && (
                             <div>
-                                <Button
-                                    appearance="link"
+                                <ActionBarButton
+                                    text="Select all"
                                     onClick={() => {
                                         console.log('Clicked the action');
-                                    }}>
-                                    Select All
-                                </Button>
+                                    }}
+                                />
                             </div>
                         )}
                     </React.Fragment>
@@ -361,13 +360,12 @@ const examples = [
         <React.Fragment>
             <div>1 campaign selected</div> ${controlState.description === 'hasButton' ? `
             <div>
-                <Button
-                    appearance="link"
+                <ActionBarButton
+                    text="Select all"
                     onClick={() => {
                         console.log('Clicked the action');
-                    }}>
-                    Select All
-                </Button>
+                    }}
+                />
             </div>` : ''}
         </React.Fragment>
     }

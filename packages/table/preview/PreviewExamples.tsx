@@ -1,12 +1,28 @@
 import React, {Component, useState} from 'react';
 import {Table, Tr, Th, Td} from '../src';
 import {selectableTableData, tableActionsData} from './selectableTableData';
-import {staticExamples} from './StaticExamples';
-import {Banner} from '@cmds/banner';
+import {PreviewBanner} from './PreviewBanner';
+import {InfoIcon} from '@cmds/icon';
+import {IconButton} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {Tooltip, TooltipPopover} from '@cmds/tooltip';
+import {Tooltip, TooltipControlled} from '@cmds/tooltip';
 
 const controls = [
+    {
+        name: 'Table contents',
+        id: 'contents',
+        type: 'union',
+        values: [
+            {
+                name: 'Single line',
+                id: 'single',
+            },
+            {
+                name: 'Multi line',
+                id: 'multi',
+            },
+        ],
+    },
     {
         name: 'Appearance',
         id: 'appearance',
@@ -68,37 +84,145 @@ const controls = [
         ],
     },
     {
+        name: 'Text alignment',
+        id: 'textAlign',
+        type: 'union',
+        values: [
+            {
+                name: 'Example default',
+                id: 'default',
+            },
+            {
+                name: 'Left (default Td value)',
+                id: 'left',
+            },
+            {
+                name: 'Center (default Th value)',
+                id: 'center',
+            },
+            {
+                name: 'Right',
+                id: 'right',
+            },
+        ],
+    },
+    {
+        name: 'Vertical alignment',
+        id: 'verticalAlign',
+        type: 'union',
+        values: [
+            {
+                name: 'Top (default Td value)',
+                id: 'top',
+            },
+            {
+                name: 'Middle (example default)',
+                id: 'middle',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
         values: [
             {
+                name: 'Bottom border',
+                id: 'hasBorderBottom',
+            },
+            {
                 name: 'Sticky header',
                 id: 'isSticky',
+                hideOption: (exampleState: any) => {
+                    return (
+                        exampleState.isOverflow === true
+                    );
+                },
             },
             {
                 name: 'Sticky offset (content above table)',
                 id: 'hasStickyOffset',
+                hideOption: (exampleState: any) => {
+                    return (
+                        exampleState.isOverflow === true
+                    );
+                },
             },
             {
                 name: 'Sticky header covers checkboxes',
                 id: 'hasStickyHeaderCover',
+                hideOption: (exampleState: any) => {
+                    return (
+                        exampleState.isOverflow === true || exampleState.tableRow === 'html'
+                    );
+                },
             },
             {
                 name: 'Selectable rows',
                 id: 'isSelectable',
+                hideOption: (exampleState: any) => {
+                    return (
+                        exampleState.isOverflow === true || exampleState.tableRow === 'html'
+                    );
+                },
             },
             {
                 name: 'Custom actions (on hover)',
                 id: 'hasCustomActions',
+                hideOption: (exampleState: any) => {
+                    return (
+                        exampleState.tableRow === 'html'
+                    );
+                },
             },
             {
                 name: 'Show menu on hover',
                 id: 'showMenuOnHover',
+                hideOption: (exampleState: any) => {
+                    return (
+                        exampleState.tableRow === 'html'
+                    );
+                },
             },
             {
                 name: 'Favorite rows',
                 id: 'isFavoriteEnabled',
+                hideOption: (exampleState: any) => {
+                    return (
+                        exampleState.tableRow === 'html'
+                    );
+                },
+            },
+        ],
+    },
+    {
+        name: 'Horizontal overflow',
+        id: 'attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'On',
+                id: 'isOverflow',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isSelectable: false,
+                    }
+                },
+            },
+        ],
+    },
+    {
+        name: 'States',
+        id: 'states',
+        type: 'options',
+        values: [
+            {
+                name: 'Disabled rows',
+                id: 'isDisabled',
+            },
+            {
+                name: 'Highlighted rows',
+                id: 'isHighlighted',
             },
         ],
     },
@@ -107,7 +231,14 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        contents: 'multi',
+        appearance: 'data-table',
+        density: 'comfortable',
+        tableRow: 'component',
         cellSpacing: 'cellspacing-default',
+        textAlign: 'default',
+        verticalAlign: 'middle',
+        hasBorderBottom: false,
         isSticky: false,
         hasStickyOffset: false,
         hasStickyHeaderCover: true,
@@ -115,13 +246,12 @@ const controlSetup = {
         showMenuOnHover: false,
         hasCustomActions: false,
         isFavoriteEnabled: false,
-        appearance: 'data-table',
-        density: 'comfortable',
-        tableRow: 'component',
+        isOverflow: false,
     }
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
+    const [isBannerActive, setBannerActive] = useState(true);
 
     const [selectedRows, updateSelectedRows] = useState([] as any);
     const [favoritedRows, updateFavoritedRows] = useState([] as any);
@@ -146,48 +276,24 @@ const InteractiveExample = ({controlState: exampleState}) => {
         }
     }
 
+    const getStyles = {
+        'default': {
+            paddingTop: '1.5rem',
+        },
+        'overflow': {
+            maxWidth: '700px',
+            overflowX: 'auto',
+            paddingTop: '1.5rem',
+        }
+    }
+
     return (
-        <div style={{paddingTop: '1.5rem'}}>
-            <Spacing below="large">
-                <Banner>
-                    <Spacing between="small">
-                        {exampleState.tableRow === 'component' ? (
-                            <React.Fragment>
-                                <p>This example uses the <code>Tr</code> component.{' '}
-                                {exampleState.isSticky && <span>This table has a sticky header.</span>}{' '}
-                                {exampleState.hasStickyOffset && <span>It has an offset since we have some content above the table that we want to appear above the sticky header while scrolling.</span>}{' '}
-                                {!exampleState.hasStickyHeaderCover && <span>Usually, while scrolling, the checkboxes in a selectable table will be covered by the sticky header on the left, but in this case it is turned off.</span>}
-                                </p>
-                                {exampleState.isFavoriteEnabled && <p>Unfilled stars should be visible at all times.</p>}
-                                {(exampleState.isSelectable && exampleState.isFavoriteEnabled) && (
-                                    <React.Fragment>
-                                        <p>The hidden table header cell for the selectable checkbox needs to have a width of 0 so that the favorite star is flush with the left edge:</p>
-                                        <pre>&lt;Th width="0"&gt;&lt;span className="cmds-g-visuallyhidden"&gt;Select&lt;/span&gt;&lt;/Th&gt;</pre>
-                                    </React.Fragment>
-                                )}
-                                {(exampleState.isSelectable || exampleState.isFavoriteEnabled) && (
-                                    <React.Fragment>
-                                        <p>In both selectable tables and favoritable tables, the table header for the first cell after the checkbox header cell (e.g. Campaign name) must have a <code>cellspacing="none"</code> to ensure it is flush with the table edge on the left.</p>
-                                        <pre>&lt;Th textAlign="left" cellSpacing="none"&gt;Campaign&lt;/Th&gt;</pre>
-                                        <p>This can also be done at the <code>Table</code> component level with <code>cellspacing="none"</code> but it will apply across all headers and cells.</p>
-                                    </React.Fragment>
-                                )}
-                            </React.Fragment>
-                        ) : (
-                            <React.Fragment>
-                                <p>This example uses the <code>tr</code> HTML element for table rows. These features are not available and will only be available in the <code>Tr</code> component:</p>
-                                <ul className="c-list">
-                                    <li>selectable rows</li>
-                                    <li>favoritable rows</li>
-                                    <li>overflow menu actions (unless you do it manually)</li>
-                                    <li>showing overflow menu on hover</li>
-                                    <li>custom actions on hover</li>
-                                </ul>
-                            </React.Fragment>
-                        )}
-                    </Spacing>
-                </Banner>
-            </Spacing>
+        <div style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}>
+            {isBannerActive && (
+                <Spacing below="large">
+                    <PreviewBanner state={exampleState} onClose={() => setBannerActive(false)} />
+                </Spacing>
+            )}
             {exampleState.hasStickyOffset &&
                 <div
                     style={{
@@ -213,13 +319,16 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 density={exampleState.density}
                 cellSpacing={exampleState.cellSpacing === 'cellspacing-default' ? 'default' : 'none'}
                 hasStickyHeaderCover={exampleState.hasStickyHeaderCover}
+                hasBorderBottom={exampleState.hasBorderBottom}
+                isFlexible={!exampleState.isOverflow}
+                stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
             >
                 <thead>
                     <tr>
                         {(exampleState.tableRow === 'component' && exampleState.isSelectable) && (
                             <Th
                                 width={exampleState.isFavoriteEnabled ? '0' : '16px'}
-                                stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
+                                textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                                 cellSpacing={
                                     exampleState.isSelectable || exampleState.isFavoriteEnabled
                                         ? 'none'
@@ -230,8 +339,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             </Th>
                         )}
                         <Th
-                            stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}
-                            textAlign="left"
+                            minWidth={exampleState.isOverflow ? `600px` : undefined}
+                            textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                             cellSpacing={
                                 exampleState.isSelectable || exampleState.isFavoriteEnabled
                                     ? 'none'
@@ -239,14 +348,39 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             }>
                             Campaign
                         </Th>
-                        <Th width="19%" textAlign="left" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
-                            Something fun
+                        <Th
+                            width="19%"
+                            minWidth={exampleState.isOverflow ? `200px` : undefined}
+                            textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                        >
+                            <div style={{alignItems: 'center', display: 'inline-flex'}}>
+                                <div style={{marginRight: '4px'}}>Something fun</div>
+                                <div style={{flexShrink: 0}}>
+                                    <TooltipControlled
+                                        id="example-tooltip"
+                                        type="tooltip"
+                                        tooltipSlot={<div>the birthday party</div>}
+                                        buttonSlot={
+                                            <IconButton
+                                                id="example-icon-button"
+                                                iconTitle="Info"
+                                            >
+                                                <InfoIcon size="16" />
+                                            </IconButton>
+                                        }
+                                    />
+                                </div>
+                            </div>
                         </Th>
-                        <Th width="19%" textAlign="right" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
+                        <Th
+                            width="19%"
+                            minWidth={exampleState.isOverflow ? `200px` : undefined}
+                            textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}
+                        >
                             Last edited
                         </Th>
                         {exampleState.tableRow === 'component' &&
-                            <Th width="72px" stickyOffset={exampleState.hasStickyOffset ? '60' : undefined}>
+                            <Th width="72px">
                                 <span className="cmds-g-visuallyhidden">Other actions</span>
                             </Th>
                         }
@@ -256,6 +390,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {exampleState.tableRow === 'component' ? (
                         selectableTableData.map((item, i) => (
                             <Tr
+                                key={`key-${i}`}
                                 isMenuVisible={!exampleState.showMenuOnHover}
                                 onSelect={() => onSelectChange(item.id)}
                                 isSelectable={exampleState.isSelectable}
@@ -303,28 +438,35 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 id={item.id}
                                 actions={tableActionsData}
                                 href={item.href}
-                                label={item.campaignName}>
-                                <Td verticalAlign="middle">
+                                label={item.campaignName}
+                                isDisabled={exampleState.isDisabled ? item.isDisabled : undefined}
+                                isHighlighted={exampleState.isHighlighted ? item.isHighlighted : undefined}
+                            >
+                                <Td
+                                    minWidth={exampleState.isOverflow ? `600px` : undefined}
+                                    verticalAlign={exampleState.verticalAlign}
+                                    textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                                >
                                     <div>{item.campaignName}</div>
-                                    <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
+                                    {exampleState.contents === 'multi' && <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>}
                                 </Td>
-                                <Td verticalAlign="middle">
-                                    <div className="c-preview-table-tooltip">
-                                        <button className="c-preview-table-tooltip__trigger">Custom 🍿</button>
-                                        <div className="c-preview-table-tooltip__popover">
-                                            <TooltipPopover id={item.id} arrowPosition="bottom-center">
-                                                Very fun extra cell
-                                            </TooltipPopover>
-                                        </div>
-                                    </div>
+                                <Td
+                                    minWidth={exampleState.isOverflow ? `200px` : undefined}
+                                    verticalAlign={exampleState.verticalAlign}
+                                    textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                                >
                                     <Tooltip
                                         id={item.id}
                                         tooltipSlot="I think we’d better go"
-                                        tooltipTriggerSlot="Fun extra cell Tooltip"
+                                        tooltipTriggerSlot="Fun extra cell"
                                         position="top-center"
                                     />
                                 </Td>
-                                <Td verticalAlign="middle" textAlign="right">
+                                <Td
+                                    minWidth={exampleState.isOverflow ? `200px` : undefined}
+                                    verticalAlign={exampleState.verticalAlign}
+                                    textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}
+                                >
                                     {item.lastEdited}
                                 </Td>
                             </Tr>
@@ -332,14 +474,23 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     ) : (
                         selectableTableData.map((item, i) => (
                             <tr>
-                                <Td verticalAlign="middle">
+                                <Td
+                                    verticalAlign={exampleState.verticalAlign}
+                                    textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                                >
                                     <div>{item.campaignName}</div>
                                     <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
                                 </Td>
-                                <Td verticalAlign="middle">
+                                <Td
+                                    verticalAlign={exampleState.verticalAlign}
+                                    textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                                >
                                     <div>Fun extra cell</div>
                                 </Td>
-                                <Td verticalAlign="middle" textAlign="right">
+                                <Td
+                                    verticalAlign={exampleState.verticalAlign}
+                                    textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}
+                                >
                                     {item.lastEdited}
                                 </Td>
                             </tr>
@@ -353,12 +504,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 const examples = [
     {
-        name: 'Interactive',
+        name: 'Default',
         component: InteractiveExample,
         category: 'Interactive',
         controlSetup,
     },
-    ...staticExamples,
 ];
 
 export {examples};

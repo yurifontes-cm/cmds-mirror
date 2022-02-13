@@ -1,6 +1,5 @@
 import React, {Component} from 'react';
 import {Tabs, Tab} from '../src';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
@@ -41,6 +40,25 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Active tab',
+        id: 'activeTab',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (undefined)',
+                id: 'default',
+            },
+            {
+                name: 'Using number: activeTab={1}',
+                id: 'number',
+            },
+            {
+                name: 'Using id: activeTab="example-georgie"',
+                id: 'id',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -49,10 +67,17 @@ const controlSetup = {
         appearance: 'dark',
         supplementaryText: false,
         noTopSpacing: false,
+        activeTab: 'default',
     },
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
+    const getActiveTab = {
+        'default': undefined,
+        'number': 1,
+        'id': 'example-georgie',
+    }
+
     return (
         <div style={{width: '100%'}}>
             <Tabs
@@ -62,9 +87,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     console.log('you selected number: ', index);
                     console.log('it has an id of: ', tabId);
                 }}
+                activeTab={getActiveTab[exampleState.activeTab]}
                 {...{
                     appearance: exampleState.appearance,
-                }}>
+                }}
+            >
                 <Tab
                     topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
                     id="example-ryan"
@@ -76,7 +103,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
                     id="example-chris"
                     title="Chris Wright"
-                    supplementaryText={exampleState.supplementaryText && '2015'}>
+                    supplementaryText={exampleState.supplementaryText && '2015'}
+                >
                     Chris likes avocado
                 </Tab>
                 <Tab
@@ -93,12 +121,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 const examples = [
     {
-        name: 'Interactive',
+        name: 'Default',
         component: InteractiveExample,
         category: 'Interactive',
         controlSetup,
     },
-    ...staticExamples,
 ];
 
 export {examples};
