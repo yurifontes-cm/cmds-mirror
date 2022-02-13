@@ -30,6 +30,10 @@ export interface Props {
      */
     onClick?: () => void;
     /**
+     * A function for when a key is pressed.
+     */
+    onKeyDown?: () => void;
+    /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
@@ -46,6 +50,7 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(({
     isFilterActive = false,
     onClear,
     onClick,
+    onKeyDown,
     qaOverride,
     ...props
 }: Props, ref) => {
@@ -74,6 +79,7 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(({
             <button
                 className="cmds-filter-button__text-btn js-cmds-filter-button"
                 onClick={onClick}
+                onKeyDown={onKeyDown}
                 ref={ref}
             >
                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
