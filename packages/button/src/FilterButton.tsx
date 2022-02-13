@@ -55,13 +55,13 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(({
     ...props
 }: Props, ref) => {
 
-    const filterButtonRef = useRef(null);
+    const filterButtonRef = useRef<HTMLDivElement>(null);
 
     const focusButton = () => {
         if (filterButtonRef && filterButtonRef.current) {
             const filterButtonWrapper = filterButtonRef.current;
 
-            const filterButton = (filterButtonWrapper as HTMLElement).querySelector('.js-cmds-filter-button');
+            const filterButton = filterButtonWrapper.querySelector('.js-cmds-filter-button');
 
             (filterButton as HTMLButtonElement).focus();
         }
