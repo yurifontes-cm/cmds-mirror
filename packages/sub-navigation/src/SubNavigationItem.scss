@@ -76,7 +76,7 @@
 .cmds-sub-navigation--responsive
     .cmds-sub-navigation-item.cmds-sub-navigation-item--secondary
     .cmds-sub-navigation-item__href {
-    padding: rem(4) 0 rem(4) rem(8);
+    padding: rem(4) 0 rem(4) rem($cmds-g-space-tiny);
     margin-bottom: rem($cmds-g-space-tiny);
 }
 
