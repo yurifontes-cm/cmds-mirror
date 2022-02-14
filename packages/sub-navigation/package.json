@@ -32,7 +32,7 @@
     "category": "navigation",
     "cmds:component": "sub-navigation",
     "cmds:menuname": "SubNavigation",
-    "cmds:shortdesc": "Sidebar sub navigation",
+    "cmds:shortdesc": "A list of navigation links. This should be used for sub navigation in the sidebar.",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
