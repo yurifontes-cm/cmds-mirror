@@ -1,36 +1,49 @@
-import React, {useState, useEffect, useMemo} from 'react';
-import {HashRouter as Router, useParams, Route, useLocation} from 'react-router-dom';
-import {generateQueryFromState, getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import React, {useState, useEffect} from 'react';
+import {HashRouter as Router} from 'react-router-dom';
+import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
-import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
-import {Spacing} from '@cmds/spacing';
-import {Box} from '@cmds/box';
-import './SubNavigationExamples.scss';
 import {FILTER_KEYS} from './data';
 import {SubNavigationExampleApp} from './SubNavigationExampleApp';
+
+import './SubNavigationExamples.scss';
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
 
 const controls = [
     {
-        name: 'Appearance',
-        id: 'appearance',
+        name: 'Composition',
+        id: 'viewCategory',
         type: 'union',
         values: [
             {
-                name: 'Just items',
+                name: 'Just Items',
                 id: 'items',
             },
             {
-                name: 'Base grouping',
+                name: 'Groups',
+                id: 'groups',
+            },
+            {
+                name: 'Scroll to section',
+                id: 'scroll',
+            },
+        ],
+    },
+    {
+        name: 'SubNavigationGroup Appearance',
+        id: 'appearance',
+        viewCategories: ['groups'],
+        type: 'union',
+        values: [
+            {
+                name: 'Base',
                 id: 'base',
             },
             {
-                name: 'Accordion grouping',
+                name: 'Accordion',
                 id: 'accordion',
             },
         ],
@@ -38,6 +51,7 @@ const controls = [
     {
         name: 'Stats',
         id: 'stats',
+        viewCategories: ['items', 'groups'],
         type: 'union',
         values: [
             {
@@ -61,6 +75,9 @@ const controls = [
             },
             {
                 name: 'Has custom subitems',
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory === 'scroll';
+                },
                 id: 'hasCustomSubItems',
             },
         ],
@@ -69,10 +86,11 @@ const controls = [
 
 export const SubNavigationExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'items',
+        appearance: 'base',
         stats: 'noStats',
         responsive: true,
         hasCustomSubItems: false,
+        viewCategory: 'items',
     });
 
     useEffect(() => {
@@ -289,6 +307,76 @@ export const SubNavigationExamples = () => {
                     </SubNavigationGroup>
                 </SubNavigation>`;
 
+    const scrollExample = `<SubNavigation${exampleState.responsive ? ' responsive={true}' : ''}>
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="No scroll match"
+                        to="/noscrollmatch"
+                        linkType="internal"
+                    />
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="iPhone X"
+                        to="/iphonex"
+                        linkType="internal"
+                    />
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Samsung Note"
+                        to="/samsungnote"
+                        linkType="internal"
+                    />
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Pixel"
+                        to="/pixel"
+                        linkType="internal"
+                    />
+                    <SubNavigationItem
+                        appearance="primary"
+                        name="Samsung s21"
+                        to="/samsungs21"
+                        linkType="internal"
+                    />
+                </SubNavigation>`;
+
+    const scrollSetupExample = `
+// Page setup for scroll example
+const ASection = ({name, id}: {name: string; id: string}) => {
+    let {test} = useParams();
+    const h1Ref = useRef<HTMLHeadingElement>(null);
+
+    useEffect(() => {
+        if (id === test && h1Ref.current !== null) {
+            h1Ref.current.scrollIntoView();
+        }
+    }, [test]);
+
+    return (
+        <Box spacing="medium">
+            <h1 ref={h1Ref} className="cmds-typography-subtitle">
+                // Section header here
+            </h1>
+            <p>
+                // Your section
+            </p>
+        </Box>
+    );
+};
+
+const TestPage = () => {
+    return (
+        <div className="c-test-page">
+            <ASection id="iphonex" name="iPhone X" />
+            <ASection id="samsungnote" name="Samsung Note" />
+            <ASection id="pixel" name="Pixel" />
+            <ASection id="samsungs21" name="Samsung s21" />
+        </div>
+    );
+};
+
+// SubNavigation components`;
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -318,15 +406,22 @@ export const SubNavigationExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
-                overrideOutput={`import React, {useMemo} from 'react';
+                overrideOutput={`${
+                    exampleState.viewCategory === 'scroll'
+                        ? "import React from 'react';"
+                        : "import React, {useEffect, useRef} from 'react';"
+                }
 import {BrowserRouter as Router, Route, useParams} from 'react-router-dom';
 import {SubNavigation, SubNavigationGroup, SubNavigationItem} from '@cmds/sub-navigation';
+${exampleState.viewCategory === 'scroll' ? scrollSetupExample : ''}
 
 const Example = () => {
     return (
         <Router>
             <div className="l-sidebar">
-                ${exampleState.appearance === 'items' ? basicSubNav : groupingSubNav}    
+                ${exampleState.viewCategory === 'items' ? basicSubNav : ''}${
+                    exampleState.viewCategory === 'groups' ? groupingSubNav : ''
+                }${exampleState.viewCategory === 'scroll' ? scrollExample : ''}    
             </div>
             <div className="l-content">
                 <Route path="/components/sub-navigation/examples/:test/:secondary?" component={TestPage} />

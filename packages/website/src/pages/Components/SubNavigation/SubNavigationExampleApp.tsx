@@ -1,10 +1,11 @@
-import React, {useMemo} from 'react';
+import React, {useEffect, useMemo, useRef} from 'react';
 import {Route, useParams} from 'react-router-dom';
 import {SubNavigation, SubNavigationGroup, SubNavigationItem} from '@cmds/sub-navigation';
 import {generateQueryFromState} from '../../../utils';
 import {FILTER_KEYS, NAME_MAP} from './data';
 import {Box} from '@cmds/box';
 import './SubNavigationExamples.scss';
+import {Spacing} from '@cmds/spacing';
 
 const generateLink = (path: string, queryString: string) => `${path}?${queryString}`;
 
@@ -50,6 +51,37 @@ const SubItems = ({base, hasStats, queryString}: {base: string; hasStats?: boole
     );
 };
 
+const ASection = ({name, id}: {name: string; id: string}) => {
+    let {test} = useParams();
+    const h1Ref = useRef<HTMLHeadingElement>(null);
+
+    useEffect(() => {
+        if (id === test && h1Ref.current !== null) {
+            h1Ref.current.scrollIntoView();
+        }
+    }, [test]);
+
+    return (
+        <Box spacing="medium">
+            <h1 ref={h1Ref} className="cmds-typography-subtitle">
+                {name}
+            </h1>
+            <p>This is an example of the scroll sub navigation</p>
+        </Box>
+    );
+};
+
+const LongPage = () => {
+    return (
+        <div className="c-long-page">
+            <ASection id="iphonex" name="iPhone X" />
+            <ASection id="samsungnote" name="Samsung Note" />
+            <ASection id="pixel" name="Pixel" />
+            <ASection id="samsungs21" name="Samsung s21" />
+        </div>
+    );
+};
+
 const SubNavigationExampleApp = ({exampleState}: {exampleState: any}) => {
     const queryString = useMemo(() => {
         return generateQueryFromState({
@@ -61,7 +93,7 @@ const SubNavigationExampleApp = ({exampleState}: {exampleState: any}) => {
     return (
         <div className="c-mini-nav">
             <div className="l-sidebar">
-                {exampleState.appearance === 'items' ? (
+                {exampleState.viewCategory === 'items' ? (
                     <SubNavigation responsive={exampleState.responsive}>
                         <SubNavigationItem
                             appearance="primary"
@@ -115,7 +147,8 @@ const SubNavigationExampleApp = ({exampleState}: {exampleState: any}) => {
                             linkType="external"
                         />
                     </SubNavigation>
-                ) : (
+                ) : null}
+                {exampleState.viewCategory === 'groups' ? (
                     <SubNavigation responsive={exampleState.responsive}>
                         <SubNavigationGroup name="Mobile" groupType={exampleState.appearance}>
                             <SubNavigationItem
@@ -174,10 +207,48 @@ const SubNavigationExampleApp = ({exampleState}: {exampleState: any}) => {
                             />
                         </SubNavigationGroup>
                     </SubNavigation>
-                )}
+                ) : null}
+                {exampleState.viewCategory === 'scroll' ? (
+                    <SubNavigation responsive={exampleState.responsive}>
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="No scroll match"
+                            to={generateLink('/components/sub-navigation/examples/noscrollmatch', queryString)}
+                            linkType="internal"
+                        />
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="iPhone X"
+                            to={generateLink('/components/sub-navigation/examples/iphonex', queryString)}
+                            linkType="internal"
+                        />
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="Samsung Note"
+                            to={generateLink('/components/sub-navigation/examples/samsungnote', queryString)}
+                            linkType="internal"
+                        />
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="Pixel"
+                            to={generateLink('/components/sub-navigation/examples/pixel', queryString)}
+                            linkType="internal"
+                        />
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="Samsung s21"
+                            to={generateLink('/components/sub-navigation/examples/samsungs21', queryString)}
+                            linkType="internal"
+                        />
+                    </SubNavigation>
+                ) : null}
             </div>
             <div className="l-content">
-                <Route path="/components/sub-navigation/examples/:test/:secondary?" component={Test} />
+                {exampleState.viewCategory === 'scroll' ? (
+                    <Route path="/components/sub-navigation/examples/:test/:secondary?" component={LongPage} />
+                ) : (
+                    <Route path="/components/sub-navigation/examples/:test/:secondary?" component={Test} />
+                )}
             </div>
         </div>
     );

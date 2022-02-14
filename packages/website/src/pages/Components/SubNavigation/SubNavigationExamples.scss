@@ -15,6 +15,7 @@ $cmds-sub-navigation-general-breakpoint-large: 768;
     background-color: #fff;
     padding: rem(24);
     overflow: scroll;
+    scroll-behavior: smooth;
 }
 
 .l-sidebar {
@@ -47,4 +48,20 @@ $cmds-sub-navigation-general-breakpoint-large: 768;
 
 .c-test__secondary-result {
     background-color: #def2c0;
+}
+
+.c-long-page > div:nth-child(1) {
+    background-color: rgb(235, 203, 97);
+}
+
+.c-long-page > div:nth-child(2) {
+    background-color: rgb(122, 189, 120);
+}
+
+.c-long-page > div:nth-child(3) {
+    background-color: antiquewhite;
+}
+
+.c-long-page > div:nth-child(4) {
+    background-color: rgb(143, 187, 189);
 }
