@@ -204,6 +204,91 @@ export const SubNavigationExamples = () => {
                     />
                 </SubNavigation>`;
 
+    const groupingSubNav = `<SubNavigation${exampleState.responsive ? ' responsive={true}' : ''}>
+                    <SubNavigationGroup name="Mobile" groupType="${exampleState.appearance}">
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="iPhone X"
+                            to="/iphonex"
+                            linkType="internal"
+                        />
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="Samsung Note"
+                            to="/samsungnote"
+                            linkType="internal"${
+                                exampleState.hasCustomSubItems
+                                    ? `>
+                            <SubNavigationItem
+                                appearance="secondary"
+                                name="First item"
+                                to="/samsungnote/first"
+                                linkType="internal"
+                            />
+                            <SubNavigationItem
+                                appearance="secondary"
+                                name="Second item"
+                                to="/samsungnote/second"
+                                linkType="internal"
+                            />
+                            <SubNavigationItem
+                                appearance="secondary"
+                                name="Third item"
+                                to="/samsungnote/third"
+                                linkType="internal"
+                            />
+                        </SubNavigationItem>`
+                                    : `/>`
+                            }
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="Pixel"
+                            to="/pixel"
+                            linkType="internal"${
+                                exampleState.stats === 'stats'
+                                    ? `
+                            statSlot={<p>10</p>}`
+                                    : ''
+                            }/>
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="Samsung s21"
+                            to="/samsungs21"
+                            linkType="internal"${
+                                exampleState.stats === 'stats'
+                                    ? `
+                            statSlot={<p>100</p>}`
+                                    : ''
+                            }
+                        />
+                    </SubNavigationGroup>
+                    <SubNavigationGroup name="Mobile" groupType="${exampleState.appearance}">
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="Gmail"
+                            to="/gmail"
+                            linkType="internal"
+                        />
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="Yahoo"
+                            to="/yahoo"
+                            linkType="internal"${
+                                exampleState.stats === 'stats'
+                                    ? `
+                            statSlot={<p>53</p>}`
+                                    : ''
+                            }
+                        />
+                        <SubNavigationItem
+                            appearance="primary"
+                            name="Outlook"
+                            to="/outlook"
+                            linkType="internal"
+                        />
+                    </SubNavigationGroup>
+                </SubNavigation>`;
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -241,7 +326,7 @@ const Example = () => {
     return (
         <Router>
             <div className="l-sidebar">
-                ${basicSubNav}    
+                ${exampleState.appearance === 'items' ? basicSubNav : groupingSubNav}    
             </div>
             <div className="l-content">
                 <Route path="/components/sub-navigation/examples/:test/:secondary?" component={TestPage} />
