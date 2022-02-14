@@ -408,8 +408,8 @@ const TestPage = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`${
                     exampleState.viewCategory === 'scroll'
-                        ? "import React from 'react';"
-                        : "import React, {useEffect, useRef} from 'react';"
+                        ? "import React, {useEffect, useRef} from 'react';"
+                        : "import React from 'react';"
                 }
 import {BrowserRouter as Router, Route, useParams} from 'react-router-dom';
 import {SubNavigation, SubNavigationGroup, SubNavigationItem} from '@cmds/sub-navigation';

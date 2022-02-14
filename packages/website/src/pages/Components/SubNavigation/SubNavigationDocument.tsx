@@ -17,7 +17,11 @@ export const SubNavigationDocument = ({routeProps}: any) => {
                 previewSlot={<SubNavigationPreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>Sub NAAAAV</p>
+                        <p>
+                            SubNavigation is the sub navigation of the Campaign Monitor product. It is used when there
+                            are multiple pages or sub pages for the same feature. It is used in the sidebar of a page,
+                            and in responsive pages where the sidebar stacks on top of the content.
+                        </p>
                     </Guideline>
                 }
                 exampleSlot={<SubNavigationExamples />}
