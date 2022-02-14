@@ -2,8 +2,8 @@
 @import './ComponentVariables.scss';
 
 .cmds-sub-navigation-item {
-    color: #434d5d;
-    margin-bottom: 1rem;
+    color: $cmds-g-color-text-primary;
+    margin-bottom: rem($cmds-g-space-small);
 }
 
 .cmds-sub-navigation-item__href.cmds-sub-navigation-item__href--active {
@@ -22,16 +22,17 @@
 */
 
 .cmds-sub-navigation-item.cmds-sub-navigation-item--secondary {
-    margin-bottom: 0.5rem;
+    margin-bottom: rem($cmds-g-space-tiny);
 }
 
-.cmds-sub-navigation-item--secondary .cmds-sub-navigation-item__href {
-    border-left: rem(2) solid rgba(0, 0, 0, 0);
-    padding: rem(4) 0 rem(4) rem(8);
+.cmds-sub-navigation-item.cmds-sub-navigation-item--secondary .cmds-sub-navigation-item__href {
+    border-left: 2px solid rgba(0, 0, 0, 0);
+    padding: rem(4) 0 rem(4) rem($cmds-g-space-tiny);
 }
 
-.cmds-sub-navigation-item--secondary .cmds-sub-navigation-item__href.cmds-sub-navigation-item__href--active {
-    border-left: rem(2) solid currentColor;
+.cmds-sub-navigation-item.cmds-sub-navigation-item--secondary
+    .cmds-sub-navigation-item__href.cmds-sub-navigation-item__href--active {
+    border-left: 2px solid currentColor;
 }
 
 .cmds-sub-navigation-item__href:hover {
@@ -66,15 +67,17 @@
 }
 
 .cmds-sub-navigation--responsive .cmds-sub-navigation-item__href {
-    column-gap: rem(8);
+    column-gap: rem($cmds-g-space-tiny);
     display: flex;
     justify-content: space-between;
-    padding: rem(8) 0;
+    padding: rem($cmds-g-space-tiny) 0;
 }
 
-.cmds-sub-navigation--responsive .cmds-sub-navigation-item--secondary .cmds-sub-navigation-item__href {
+.cmds-sub-navigation--responsive
+    .cmds-sub-navigation-item.cmds-sub-navigation-item--secondary
+    .cmds-sub-navigation-item__href {
     padding: rem(4) 0 rem(4) rem(8);
-    margin-bottom: rem(8);
+    margin-bottom: rem($cmds-g-space-tiny);
 }
 
 .cmds-sub-navigation--responsive .cmds-sub-navigation-item__list {
@@ -83,7 +86,7 @@
 
 @media screen and (min-width: rem($cmds-sub-navigation-general-breakpoint-medium)) {
     .cmds-sub-navigation--responsive .cmds-sub-navigation-item {
-        margin-bottom: 1rem;
+        margin-bottom: rem($cmds-g-space-small);
         display: block;
     }
 
@@ -92,7 +95,7 @@
     }
 
     .cmds-sub-navigation--responsive .cmds-sub-navigation-item.cmds-sub-navigation-item--secondary {
-        margin-bottom: 0.5rem;
+        margin-bottom: rem($cmds-g-space-tiny);
     }
 
     .cmds-sub-navigation--responsive .cmds-sub-navigation-item__href {
@@ -101,7 +104,9 @@
         width: auto;
     }
 
-    .cmds-sub-navigation--responsive .cmds-sub-navigation-item--secondary .cmds-sub-navigation-item__href {
+    .cmds-sub-navigation--responsive
+        .cmds-sub-navigation-item.cmds-sub-navigation-item--secondary
+        .cmds-sub-navigation-item__href {
         margin-bottom: 0;
     }
 

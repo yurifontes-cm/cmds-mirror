@@ -13,14 +13,14 @@ $cmds-sub-navigation-general-breakpoint-large: 768;
     bottom: 0;
     right: 0;
     background-color: #fff;
-    padding: rem(24);
+    padding: rem($cmds-g-space-regular);
     overflow: scroll;
     scroll-behavior: smooth;
 }
 
 .l-sidebar {
     width: 100%;
-    padding-bottom: rem(16);
+    padding-bottom: rem($cmds-g-space-small);
 }
 
 .l-content {
