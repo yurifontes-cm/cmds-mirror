@@ -1,3 +1,6 @@
+#### 18.4.0 (14 Feb 2022)
+* Add: `onKeyDown` to button types to enable menu button style patterns.
+
 #### 18.3.0 (8 Feb 2022)
 * Add: alias for `danger` buttons which have been deprecated, if `cmds-button--danger` appears as a class it will show the primary button styles.
 
