@@ -18,11 +18,19 @@ const ActionBarDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <React.Fragment>
-                            <p>There can only be one primary ActionBar on a page at a time.</p>
+                            <p>There can only be one primary ActionBar on a page at a time. The ActionBarButton
+                            component should be used for buttons inside of the ActionBar.</p>
                         </React.Fragment>
                     </Guideline>
                 }
                 exampleSlot={<ActionBarExamples />}
+                techSpecDescription={
+                    {
+                        'action-bar-button':
+                            <p>A button that is styled for use inside of the ActionBar description
+                            or action slots.</p>,
+                    }
+                }
             />
         </div>
     );

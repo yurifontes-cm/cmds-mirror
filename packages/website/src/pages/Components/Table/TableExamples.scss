@@ -64,6 +64,20 @@
     display: none;
 }
 
+.c-campaigns-table-opened__inner {
+    align-items: center;
+    display: inline-flex;
+}
+
+.c-campaigns-table-opened__text {
+    margin-right: 4px;
+}
+
+.c-campaigns-table-opened__tooltip {
+    flex-shrink: 0;
+    margin-bottom: -4px;
+}
+
 @media (min-width: 1380px) {
     .c-campaigns-table-name {
         width: 40%;

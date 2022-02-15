@@ -4,14 +4,15 @@ export const selectableTableData = [
         href: 'https://cmds.campmon.com/',
         campaignName: 'Keep on Running',
         lastEdited: 'Just now',
-        extra: 'more stuff,'
-
+        extra: 'more stuff,',
+        isHighlighted: true,
     },
     {
         id: '2',
         href: 'https://cmds.campmon.com/',
         campaignName: 'Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea',
         lastEdited: '3 minutes ago',
+        isHighlighted: true,
     },
     {
         id: '3',
@@ -52,18 +53,21 @@ export const selectableTableData = [
         href: 'https://cmds.campmon.com/',
         campaignName: 'This Time Tomorrow',
         lastEdited: '6 days ago',
+        isDisabled: true,
     },
     {
         id: '9',
         href: 'https://cmds.campmon.com/',
         campaignName: 'Dope Calypso',
         lastEdited: '10 days ago',
+        isDisabled: true,
     },
     {
         id: '10',
         href: 'https://cmds.campmon.com/',
         campaignName: 'Tinderbox',
         lastEdited: '14 February 2020',
+        isDisabled: true,
     },
     {
         id: '11',

@@ -71,7 +71,8 @@
  * Primary.
  */
 
-.cmds-button.cmds-button--primary {
+.cmds-button.cmds-button--primary,
+.cmds-button.cmds-button--danger {
     background: var(--cmds-interface-button-primary-background);
     // border width style color
     // border top right bottom left topstyle rightstyle bottom left //
@@ -83,12 +84,14 @@
     text-shadow: var(--cmds-interface-button-text-shadow);
 }
 
-.cmds-button.cmds-button--primary:hover {
+.cmds-button.cmds-button--primary:hover,
+.cmds-button.cmds-button--danger:hover {
     background-color: var(--cmds-interface-button-primary-background-hover);
     color: var(--cmds-interface-button-primary-text-color-hover); // [3]
 }
 
-.cmds-button.cmds-button--primary:focus {
+.cmds-button.cmds-button--primary:focus,
+.cmds-button.cmds-button--danger:focus {
     box-shadow: inset $cmds-button-box-shadow-props var(--cmds-interface-button-primary-focus-inset-shadow-color),
         0 0 0 var(--cmds-interface-button-primary-focus-ring-gap-weight)
             var(--cmds-interface-button-primary-focus-ring-gap-color),
@@ -96,7 +99,8 @@
             var(--cmds-interface-button-primary-focus-ring-color);
 }
 
-.cmds-button.cmds-button--primary:active {
+.cmds-button.cmds-button--primary:active,
+.cmds-button.cmds-button--danger:active {
     // stylelint-disable-next-line max-line-length
     box-shadow: var(--cmds-interface-button-primary-box-shadow-active);
     text-shadow: var(--cmds-interface-button-primary-text-shadow-active);
@@ -164,7 +168,9 @@
 }
 
 .cmds-button.cmds-button--primary:disabled,
-.cmds-button.cmds-button--primary.is-disabled {
+.cmds-button.cmds-button--primary.is-disabled,
+.cmds-button.cmds-button--danger:disabled,
+.cmds-button.cmds-button--danger.is-disabled {
     background: $cmds-button-primary-disabled-background-color none;
     border-color: $cmds-button-primary-disabled-border-color;
     box-shadow: none;

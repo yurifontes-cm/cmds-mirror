@@ -33,6 +33,7 @@ export interface Props {
     id: string;
     onBlur?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onKeyDown?: (event: React.KeyboardEvent) => void;
     onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
     /**
      * Specifies the target location of a link within the component, if `href` is provided.

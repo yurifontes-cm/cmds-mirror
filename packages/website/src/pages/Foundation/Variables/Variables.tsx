@@ -63,7 +63,7 @@ const Variables = () => {
 
     const [outputValue, setOutputValue] = useState([]);
 
-    const [showLegacyVars, setShowLegacyVars] = useState(false);
+    const [showLegacyVars, setShowLegacyVars] = useState(true);
 
     const filterLegacyVars = (data: any) => data.filter((el) => {
         return (el.keywords && el.keywords.length > 0) && !el.keywords.includes('legacy');
