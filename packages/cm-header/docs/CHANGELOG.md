@@ -1,3 +1,6 @@
+### 15.2.0 (16 Feb 2022)
+* Add: better breakpoint handling between 1024px and 1280px.
+
 ### 15.1.3 (2 Feb 2022)
 * Fix: missing type for `admin` in active pages.
 
