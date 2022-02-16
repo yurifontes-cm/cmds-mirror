@@ -82,6 +82,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     const DefaultInput = () => (
+        <div style={{display: 'grid', gridTemplateColumns: 'repeat(1fr, 2)', gridGap: '1rem'}}>
         <Input
             id="example-input"
             label="Full name"
@@ -105,6 +106,30 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 value: exampleState.isCounterPreFilled ? 'Give yourself a try' : undefined,
             }}
         />
+        {exampleState.hasTwoInputs ? <Input
+            id="example-input"
+            label="Full name"
+            onChange={() => {}}
+            {...{
+                connectRight: displayConnectRight[exampleState.connectRight],
+                required: exampleState.required,
+                hideLabel: true,
+                placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
+                description:
+                    exampleState.hasDescription && 'Supplying all given names is optional',
+                descriptionAction:
+                    exampleState.hasDescriptionAction && <Button appearance="link-secondary">Insert personalization</Button>,
+                errorMessage: exampleState.isInvalid && 'Please fill in this field',
+                disabled: exampleState.disabled,
+                isInvalid: exampleState.isInvalid,
+                isCounterVisible: (exampleState.isCounterVisible || exampleState.isCounterPreFilled) && !exampleState.isCounterHidden,
+                maxLength: (exampleState.isCounterVisible || exampleState.isCounterPreFilled) && getMaxLength(exampleState.isCounterHidden),
+                iconSlotLeft: exampleState.iconSlotLeft && getIcon(exampleState.isIconButton, <SearchIcon size="16" />),
+                iconSlotRight: exampleState.iconSlotRight && getIcon(exampleState.isIconButton, <CloseIcon size="16" />),
+                value: exampleState.isCounterPreFilled ? 'Give yourself a try' : undefined,
+            }}
+        /> : null}
+        </div>
     );
 
     const RefInput = () => {
@@ -277,6 +302,10 @@ const controls = [
             {
                 name: 'Disabled',
                 id: 'disabled',
+            },
+            {
+                name: 'Two inputs horizontal',
+                id: 'hasTwoInputs',
             },
         ],
     },
