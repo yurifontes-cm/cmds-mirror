@@ -1,8 +1,13 @@
 @import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
-.cmds-collapsed-menu {
+.cmds-cm-header--direct .cmds-collapsed-menu {
     color: $cmds-g-color-white;
+    margin: 0;
+}
+
+.cmds-cm-header--agency .cmds-collapsed-menu {
+    color: $cmds-g-color-black;
     margin: 0;
 }
 
@@ -24,8 +29,14 @@
     }
 }
 
-.cmds-collapsed-menu__trigger:focus,
-.cmds-collapsed-menu__close-button:focus {
+.cmds-cm-header--direct .cmds-collapsed-menu__trigger:focus,
+.cmds-cm-header--direct .cmds-collapsed-menu__close-button:focus {
     background: $cmds-g-color-purple;
+    outline: 0;
+}
+
+.cmds-cm-header--agency .cmds-collapsed-menu__trigger:focus,
+.cmds-cm-header--agency .cmds-collapsed-menu__close-button:focus {
+    background: #509cf6;
     outline: 0;
 }

@@ -8,10 +8,12 @@ import './CollapsedMenuList.scss';
 
 interface CollapsedMenuProps {
     links: any[];
+    secondaryLinks?: any[];
+    title?: string;
     onClose: () => void;
     bannerSlot?: React.ReactNode;
 }
-const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => {
+const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title}: CollapsedMenuProps) => {
     const {activePage} = useContext(ActivePageContext);
     const collapsedMenu = useRef<HTMLDivElement>(null);
 
@@ -48,22 +50,47 @@ const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => 
     return (
         <FocusLock>
             <div ref={collapsedMenu} className="cmds-collapsed-menu-list">
-                <ul>
-                    {links.map(({name, link, id, qaOverride}: any) => (
-                        <li key={`collapsed-site-navigation-${id}`} className="cmds-collapsed-menu-list__item">
-                            <a
-                                className={classNames({
-                                    'cmds-collapsed-menu-list__item-link': true,
-                                    [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
-                                    'is-active': id === activePage,
-                                })}
-                                href={link}
-                                title={name}>
-                                <span>{name}</span>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
+                <div>
+                    {title ? <h1 className="cmds-collapsed-menu-list__title">{title}</h1> : null}
+                    <ul className="cmds-collapsed-menu-list__primary-links">
+                        {links.map(({name, link, id, qaOverride}: any) => (
+                            <li
+                                key={`collapsed-site-navigation-primary-${id}`}
+                                className="cmds-collapsed-menu-list__item">
+                                <a
+                                    className={classNames({
+                                        'cmds-collapsed-menu-list__item-link': true,
+                                        [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
+                                        'is-active': id === activePage,
+                                    })}
+                                    href={link}
+                                    title={name}>
+                                    <span>{name}</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    {secondaryLinks !== undefined ? (
+                        <ul className="cmds-collapsed-menu-list__secondary-links">
+                            {secondaryLinks.map(({name, link, id, qaOverride}: any) => (
+                                <li
+                                    key={`collapsed-site-navigation-secondary-${id}`}
+                                    className="cmds-collapsed-menu-list__item">
+                                    <a
+                                        className={classNames({
+                                            'cmds-collapsed-menu-list__item-link': true,
+                                            [`qa-collapsed-nav-secondary-link-${qaOverride ?? name}`]: true,
+                                            'is-active': id === activePage,
+                                        })}
+                                        href={link}
+                                        title={name}>
+                                        <span>{name}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : null}
+                </div>
                 <div className="cmds-collapsed-menu-list__banner-slot cmds-g-layout-horizontal-center">
                     {bannerSlot}
                 </div>

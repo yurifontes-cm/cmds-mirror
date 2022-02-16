@@ -7,8 +7,10 @@ import './CollapsedMenu.scss';
 
 interface CollapsedMenuProps {
     links: any[];
+    secondaryLinks?: any[];
+    title?: string;
 }
-const CollapsedMenu = ({links}: CollapsedMenuProps) => {
+const CollapsedMenu = ({links, secondaryLinks, title}: CollapsedMenuProps) => {
     const [isMenuActive, setMenuActive] = useState(false);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
 
@@ -34,7 +36,12 @@ const CollapsedMenu = ({links}: CollapsedMenuProps) => {
                     }}
                     id="collapsed-navigation-panel"
                     excludeIds={['cmds-collapsed-menu-trigger']}>
-                    <CollapsedMenuList links={links} onClose={() => setMenuActive(false)} />
+                    <CollapsedMenuList
+                        title={title}
+                        links={links}
+                        secondaryLinks={secondaryLinks}
+                        onClose={() => setMenuActive(false)}
+                    />
                 </ReactClickOutside>
             ) : null}
         </div>

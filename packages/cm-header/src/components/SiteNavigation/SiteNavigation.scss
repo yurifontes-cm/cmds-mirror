@@ -3,30 +3,23 @@
 
 $cmds-site-navigation-link-color: #d8dee3;
 
+
+// menu below 1024px 
 .cmds-site-navigation__large-screen-wrapper {
-    display: flex;
-}
-
-// menu below 1024px for direct
-.cmds-cm-header--direct .cmds-site-navigation__large-screen-wrapper {
     display: none;
 }
 
-.cmds-cm-header--agency .cmds-site-navigation__small-screen-wrapper {
-    display: none;
-}
-
-.cmds-cm-header--direct .cmds-site-navigation__small-screen-wrapper {
+.cmds-site-navigation__small-screen-wrapper {
     align-items: center;
     display: flex;
 }
 
 @media (min-width: $cm-header-small-screen-breakpoint) {
-    .cmds-cm-header--direct .cmds-site-navigation__large-screen-wrapper {
+    .cmds-site-navigation__large-screen-wrapper {
         display: flex;
     }
 
-    .cmds-cm-header--direct .cmds-site-navigation__small-screen-wrapper {
+    .cmds-site-navigation__small-screen-wrapper {
         display: none;
     }
 }
