@@ -29,6 +29,10 @@
     }
 }
 
+.cmds-cm-header--agency .cmds-collapsed-menu__trigger {
+    height: $cm-header-height-small;
+}
+
 .cmds-cm-header--direct .cmds-collapsed-menu__trigger:focus,
 .cmds-cm-header--direct .cmds-collapsed-menu__close-button:focus {
     background: $cmds-g-color-purple;

@@ -1,3 +1,5 @@
+@import '../tokens.scss';
+
 .cmds-header__agency-admin-navigation {
     display: flex;
 }
@@ -11,7 +13,7 @@
 .cmds-header__agency-admin-link {
     color: #d8dee3;
     font-size: 14px;
-    height: 80px;
+    height: $cm-header-height-small;
     letter-spacing: 0.41px;
     padding-top: 4px;
     padding-left: 16px;
@@ -23,6 +25,11 @@
     &:focus,
     &:hover {
         color: #fff;
+    }
+}
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-header__agency-admin-link {
+        height: $cm-header-agency-height-large;
     }
 }
 
@@ -52,7 +59,6 @@
 .t-light-header .cmds-header__agency-admin-link:hover {
     color: #333c4e;
 }
-
 
 .cmds-header__agency-admin-link.is-active::after {
     bottom: 0;

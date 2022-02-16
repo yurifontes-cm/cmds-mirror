@@ -54,7 +54,13 @@
 }
 
 .cmds-header__avatar-menu.cmds-header__avatar-menu--agency {
-    height: 80px;
+    height: $cm-header-height-small;
+}
+
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-header__avatar-menu.cmds-header__avatar-menu--agency {
+        height: $cm-header-agency-height-large;
+    }
 }
 
 .cmds-header__avatar-menu--agency .cmds-header__avatar-name {
