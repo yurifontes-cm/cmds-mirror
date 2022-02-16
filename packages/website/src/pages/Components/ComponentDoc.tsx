@@ -27,7 +27,15 @@ interface ComponentDoc {
     routeProps: any;
 }
 
-const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlot, routeProps, techSpecDescription = {}}: ComponentDoc) => {
+const ComponentDoc = ({
+    name,
+    previewSlot,
+    guideSlot,
+    exampleSlot,
+    interactionSlot,
+    routeProps,
+    techSpecDescription = {},
+}: ComponentDoc) => {
     const {match} = routeProps;
     const {params} = match;
     const {topic, subtopic} = params;
@@ -58,7 +66,6 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
     const location = useLocation();
 
     useEffect(() => {
-
         if (topic === undefined && location.hash === '') {
             setActiveTab('examples');
             return;
@@ -72,8 +79,8 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
 
         const targetElement = document.querySelector(targetId);
 
-
         if (!subtopic && targetElement && location.hash === '') {
+            console.log(targetId, targetElement);
             window.setTimeout(() => {
                 targetElement.scrollIntoView({
                     behavior: 'smooth',
@@ -102,7 +109,9 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
         <div>
             <PageHeading title={name} introduction={libraryComponent.shortdesc} status={libraryComponent.status} />
 
-            <IntroPreview><ContentErrorBoundary>{previewSlot}</ContentErrorBoundary></IntroPreview>
+            <IntroPreview>
+                <ContentErrorBoundary>{previewSlot}</ContentErrorBoundary>
+            </IntroPreview>
 
             <Spacing bottom="48" top="48">
                 {guideSlot}
@@ -128,7 +137,10 @@ const ComponentDoc = ({name, previewSlot, guideSlot, exampleSlot, interactionSlo
                         </Tab>
                     ) : null}
                     <Tab id="technical" title="Technical specification">
-                        <TechnicalSpecifications techSpecDescription={techSpecDescription} componentProps={libraryComponent} />
+                        <TechnicalSpecifications
+                            techSpecDescription={techSpecDescription}
+                            componentProps={libraryComponent}
+                        />
                     </Tab>
 
                     {componentSpecs.length > 0 && (

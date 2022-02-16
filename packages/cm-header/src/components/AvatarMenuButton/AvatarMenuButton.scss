@@ -37,7 +37,7 @@
     display: block;
 }
 
-@media (min-width: $cm-header-small-screen-breakpoint) {
+@media (min-width: $cm-header-large-screen-breakpoint) {
     .cmds-cm-header--direct .cmds-header__avatar-name {
         display: block;
     }

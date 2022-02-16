@@ -282,7 +282,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         clientId: '7A9C2FC7378FE3A5',
                         email: 'chrisw@campaignmonitor.com',
                         logoUrl: '',
-                        name: 'Chris',
+                        name: 'Christopher Wright',
 
                         siteName: 'Campaign Monitor',
                     }}
@@ -355,7 +355,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                         clientId: '7A9C2FC7378FE3A5',
                         email: 'chrisw@campaignmonitor.com',
                         logoUrl: '',
-                        name: 'Chris',
+                        name: 'Christopher Wright',
 
                         siteName: 'Campaign Monitor',
                     }}

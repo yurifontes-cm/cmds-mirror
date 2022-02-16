@@ -45,7 +45,6 @@ import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Tooltip} from '@cmds/tooltip';
 import {DrinksMenu} from '@cmds/drinks-menu';
 
-
 // navigation
 import {CmHeader} from '@cmds/cm-header';
 
@@ -60,9 +59,19 @@ import {Spacing} from '@cmds/spacing';
 import {Calendar} from '@cmds/calendar';
 import {InlineDialog} from '@cmds/inline-dialog';
 
-import {CloseIcon, SearchIcon, TickIcon, CopyIcon, CautionIcon, CloseCircleIcon, InfoIcon, PreviewIcon} from '@cmds/icon';
+import {
+    CloseIcon,
+    SearchIcon,
+    TickIcon,
+    CopyIcon,
+    CautionIcon,
+    CloseCircleIcon,
+    InfoIcon,
+    PreviewIcon,
+} from '@cmds/icon';
 import {ComponentThumbnail} from './ComponentThumbnail';
 import {Spacing as DocsSpacing} from '../../../components/Spacing';
+import {SubNavigation, SubNavigationItem} from '@cmds/sub-navigation';
 
 interface ComponentThumbnailMap {
     [key: string]: (href: string) => React.ReactNode;
@@ -426,8 +435,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     action={{
                         onClick: () => {},
                         buttonText: 'Retry',
-                    }}
-                >
+                    }}>
                     An error occurred while saving
                 </Snackbar>
             </div>
@@ -435,19 +443,16 @@ export const componentThumbnails: ComponentThumbnailMap = {
     ),
     Avatar: (href) => (
         <ComponentThumbnail href={href} scale="0.8">
-            <div className="cmds-g-layout-horizontal-center cmds-g-layout-grouping" style={{marginRight: '-2rem', marginLeft: '-2rem'}}>
+            <div
+                className="cmds-g-layout-horizontal-center cmds-g-layout-grouping"
+                style={{marginRight: '-2rem', marginLeft: '-2rem'}}>
                 <Avatar
                     id="avatar-browse-thumbnail"
                     avatarUrl="https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70"
                     hasValidAvatarUrl={true}
                 />
-                <Avatar
-                    id="avatar-browse-thumbnail-2"
-                    name="Samantha Crome"
-                />
-                <Avatar
-                    id="avatar-browse-thumbnail-3"
-                />
+                <Avatar id="avatar-browse-thumbnail-2" name="Samantha Crome" />
+                <Avatar id="avatar-browse-thumbnail-3" />
             </div>
         </ComponentThumbnail>
     ),
@@ -529,11 +534,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
             </div>
         </ComponentThumbnail>
     ),
-    BrowserSupport: (href) => (
-        <ComponentThumbnail href={href} scale="0.6">
-
-        </ComponentThumbnail>
-    ),
+    BrowserSupport: (href) => <ComponentThumbnail href={href} scale="0.6"></ComponentThumbnail>,
     DrinksMenu: (href) => (
         <ComponentThumbnail href={href} scale="0.6">
             <div style={{marginRight: '-8.65rem', marginTop: '-10.75rem', position: 'relative'}}>
@@ -542,13 +543,17 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     style={{
                         position: 'absolute',
                         transform: 'none',
-                        zIndex: '2'
-                    }}
-                >
+                        zIndex: '2',
+                    }}>
                     <div className="cmds-drinks-menu-panel__header">
                         <h2 className="cmds-typography-subtitle">Assistant</h2>
                         <div className="cmds-drinks-menu-panel__controls">
-                            <button onClick={() => {console.log('clicked DrinksMenu button')}} type="button" className="cmds-drinks-menu-panel__control-button">
+                            <button
+                                onClick={() => {
+                                    console.log('clicked DrinksMenu button');
+                                }}
+                                type="button"
+                                className="cmds-drinks-menu-panel__control-button">
                                 <CloseIcon size="base" />
                             </button>
                         </div>
@@ -942,6 +947,25 @@ export const componentThumbnails: ComponentThumbnailMap = {
                 ]}
                 placeholder="Select your name"
             />
+        </ComponentThumbnail>
+    ),
+    SubNavigation: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <SubNavigation>
+                <SubNavigationItem
+                    appearance="primary"
+                    name="Chris Wright"
+                    to="https://google.com"
+                    linkType="external"
+                />
+                <SubNavigationItem appearance="primary" name="Ryan Yu" to="/overview/getstarted" linkType="internal" />
+                <SubNavigationItem
+                    appearance="primary"
+                    name="Georgie Cooke"
+                    to="/components/sub-navigation"
+                    linkType="internal"
+                />
+            </SubNavigation>
         </ComponentThumbnail>
     ),
 };

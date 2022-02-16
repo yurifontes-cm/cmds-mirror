@@ -1,0 +1,46 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+/**
+ *  SubNavigation
+ */
+
+.cmds-sub-navigation__subnavigation-list {
+    display: block;
+}
+
+.cmds-sub-navigation__menu {
+    display: none;
+    padding-bottom: rem($cmds-g-space-regular);
+}
+
+.cmds-sub-navigation.cmds-sub-navigation--responsive.cmds-sub-navigation--is-open
+    .cmds-sub-navigation__subnavigation-list {
+    display: block;
+}
+
+.cmds-sub-navigation.cmds-sub-navigation--responsive.cmds-sub-navigation--is-open
+    .cmds-sub-navigation__menu-icon-orientation {
+    transform: rotate(180deg);
+}
+
+/**
+* Responsive 
+*/
+
+.cmds-sub-navigation--responsive .cmds-sub-navigation__menu {
+    display: block;
+}
+
+.cmds-sub-navigation--responsive .cmds-sub-navigation__subnavigation-list {
+    display: none;
+}
+
+@media screen and (min-width: rem($cmds-sub-navigation-general-breakpoint-medium)) {
+    .cmds-sub-navigation--responsive .cmds-sub-navigation__subnavigation-list {
+        display: block;
+    }
+
+    .cmds-sub-navigation--responsive .cmds-sub-navigation__menu {
+        display: none;
+    }
+}

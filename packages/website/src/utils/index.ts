@@ -1,4 +1,3 @@
-
 export const getPropsFromQueryString = () => {
     const {location} = window;
     const {href} = location;
@@ -46,7 +45,7 @@ export const getPropsFromQueryString = () => {
     return appliedProperties;
 };
 
-export const setQueryFromState = ({state, filterKeys = []}: any) => {
+export const generateQueryFromState = ({state, filterKeys = []}: any) => {
     const stateProps: {[key: string]: any} = Object.keys(state)
         .filter((key) => {
             return !filterKeys.includes(key);
@@ -67,6 +66,12 @@ export const setQueryFromState = ({state, filterKeys = []}: any) => {
     const queryString = Object.keys(stateProps)
         .map((key) => key + '=' + stateProps[key])
         .join('&');
+
+    return queryString;
+};
+
+export const setQueryFromState = ({state, filterKeys = []}: any) => {
+    const queryString = generateQueryFromState({state, filterKeys});
 
     const cleanHash = window.location.hash.split('?')[0];
 
