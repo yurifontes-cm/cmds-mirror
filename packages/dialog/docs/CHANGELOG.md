@@ -1,3 +1,6 @@
+#### 3.11.2 (17 Feb 2022)
+* Fix: Close button tooltip getting overlapped by content.
+
 #### 3.11.1 (14 Jan 2022)
 * Fix: Small screen responsive `ChoiceDialog` footer buffer to handle the scrollable content.
 
