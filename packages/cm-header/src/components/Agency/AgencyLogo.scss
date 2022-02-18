@@ -21,18 +21,19 @@
     align-items: center;
     display: flex;
     height: $cm-header-height-small;
-    margin-left: -16px;
+    margin-left: -14px;
     margin-right: 1px;
     max-width: 512px;
     overflow: hidden;
     padding-left: 16px;
     padding-right: 16px;
     padding-top: 6px;
+    padding-bottom: 6px;
     text-decoration: none;
 }
 
 .cmds-header__agency-logo-image {
-    height: 24px;
+    height: 32px;
     max-width: 100%;
     width: auto;
 }
@@ -46,10 +47,13 @@
     .cmds-header__site-name {
         font-size: 22px;
     }
+
     .cmds-header__agency-logo {
+        margin-left: -16px;
         height: 80px;
         margin-right: 1px;
         padding-top: 6px;
+        padding-bottom: 0;
     }
 
     .cmds-header__agency-logo-image {

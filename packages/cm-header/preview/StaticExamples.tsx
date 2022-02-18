@@ -73,7 +73,6 @@ export const AgencyNoAdmin = () => (
     />
 );
 
-
 export const AgencyNoAdminTwoClient = () => (
     <CmHeader
         {...{
@@ -108,7 +107,6 @@ export const AgencyNoAdminTwoClient = () => (
     />
 );
 
-
 export const AgencyAdminOneClient = () => (
     <CmHeader
         {...{
@@ -134,9 +132,7 @@ export const AgencyAdminOneClient = () => (
                 transactional: true,
                 chromeOptions: null,
             },
-            clients: [
-                {id: '6BAAC868B1BB6F1C', name: 'aa'},
-            ],
+            clients: [{id: '6BAAC868B1BB6F1C', name: 'aa'}],
             siteName: 'Emails',
         }}
     />
@@ -198,7 +194,6 @@ export const CmHeaderDirectBillingNotSelectedNotifications = () => (
         }}
     />
 );
-
 
 const CmHeaderDirectBillingNotSelectedPurpleTheme = () => (
     <CmHeader
@@ -308,7 +303,6 @@ const CmHeaderDirectSubscribersActive = () => (
         }}
     />
 );
-
 
 const CmHeaderDirectTeamActivePurple = () => (
     <CmHeader
@@ -428,7 +422,8 @@ const CmHeaderAgencyBillingNotSelected = () => (
             clientName: 'Why not zoidberg',
             clientId: '900647BE60FD78D9',
             email: 'hello@chriswrightdesign.com',
-            logoUrl: '/static/logos/t/DC04DFE4/zoidberg_093648--resized.jpg',
+            logoUrl:
+                'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60',
             name: 'Chris Wright',
             permissions: {
                 admin: true,
@@ -465,7 +460,8 @@ const CmHeaderAgencyBillingSelected = () => (
             clientName: 'Why not zoidberg',
             clientId: '900647BE60FD78D9',
             email: 'hello@chriswrightdesign.com',
-            logoUrl: '/static/logos/t/DC04DFE4/zoidberg_093648--resized.jpg',
+            logoUrl:
+                'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60',
             name: 'Chris Wright',
             permissions: {
                 admin: true,
@@ -926,7 +922,10 @@ const CmHeaderAgencyBackgroundColorLightWithClients = () => (
                 transactional: true,
             },
             siteName: 'Chris Wright design',
-            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '900647BE60FD78D9', name: 'Bob'}],
+            clients: [
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+                {id: '900647BE60FD78D9', name: 'Bob'},
+            ],
         }}
     />
 );
@@ -1016,7 +1015,6 @@ const CmHeaderAgencyChromeOptionsTabs = () => (
         }}
     />
 );
-
 
 const CmHeaderAgencyNoAdminChromeOptionsTabs = () => (
     <CmHeader
@@ -1368,7 +1366,6 @@ const CmHeaderAgencyBackgroundColorDarkWithNotificationCenter = () => (
     />
 );
 
-
 const CmHeaderAgencyTemplatesActive = () => (
     <CmHeader
         {...{
@@ -1432,7 +1429,7 @@ export const staticExamples = [
     {
         name: 'Agency templates active',
         component: CmHeaderAgencyTemplatesActive,
-        category: 'Agency'
+        category: 'Agency',
     },
     {
         name: 'Agency no admin one client',
@@ -1444,7 +1441,7 @@ export const staticExamples = [
         component: AgencyNoAdminTwoClient,
         category: 'Agency clients',
     },
-     {
+    {
         name: 'Agency admin 1 client',
         component: AgencyAdminOneClient,
         category: 'Agency clients',

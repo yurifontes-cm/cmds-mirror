@@ -1,0 +1,95 @@
+import React, {useContext, useEffect, useRef, useState} from 'react';
+import {OpenDropdownIcon} from '@cmds/icon';
+import {SearchInput, Input} from '@cmds/input';
+import {getFilteredClients} from '../../CmHeaderUtils';
+import {HeaderUserDataContext} from '../../HeaderUserDataContext';
+import {CollapsedMenuList} from '../CollapsedMenu';
+import './TakeoverAgencyClientNavigation.scss';
+
+const CLIENT_FILTER_THRESHOLD = 10;
+
+const TakeoverAgencyClientNavigation = () => {
+    const {logoUrl, siteName, clients = [], clientName, clientId, permissions} = useContext(HeaderUserDataContext);
+
+    const [isActive, setIsActive] = useState(false);
+
+    const [searchFilter, setSearchFilter] = useState('');
+
+    const {admin} = permissions as any;
+
+    const isOnlyClient = clients.length === 1 || clients!.length === 0;
+
+    const shouldShowClientSwitcher = admin || clients!.length > 1;
+
+    const handleFilter = (event: React.FormEvent<HTMLInputElement>) => {
+        const {currentTarget} = event;
+        const {value} = currentTarget;
+
+        setSearchFilter(value);
+    };
+
+    const navigateToClient = (event?: React.KeyboardEvent) => {
+        if (event?.key !== 'Enter') {
+            return;
+        }
+
+        event!.preventDefault();
+        const filteredClients = getFilteredClients(clients!, searchFilter);
+
+        if (filteredClients.length === 1) {
+            const [filteredClient] = filteredClients;
+
+            const {id} = filteredClient;
+
+            window.location.assign(`/?=ID=${id}`);
+        }
+    };
+
+    const clientAmount = clients.length;
+    const clientFilterEnabled = clientAmount > CLIENT_FILTER_THRESHOLD;
+
+    const filteredClientLinks = getFilteredClients(clients, searchFilter).map(({name, id}) => {
+        return {name, id, link: `/?=ID=${id}`, qaHook: `qa-clients-clientmenu-${id}`, isActive: id === clientId};
+    });
+
+    console.log(shouldShowClientSwitcher, isActive);
+
+    return shouldShowClientSwitcher ? (
+        <div className="cmds-takeover-agency-client-navigation">
+            {isOnlyClient ? (
+                <h1 className="cmds-takeover-agency-client-navigation__client-name">{clientName}</h1>
+            ) : (
+                <React.Fragment>
+                    <button
+                        className="cmds-takeover-agency-client-navigation__trigger"
+                        onClick={() => setIsActive(!isActive)}>
+                        {clientName}
+                        <OpenDropdownIcon size="small" isInlineBlock={true} />
+                    </button>
+                    {isActive ? (
+                        <CollapsedMenuList
+                            title="Clients"
+                            topSlot={
+                                clientFilterEnabled ? (
+                                    <SearchInput
+                                        id="client-filter-search"
+                                        label="Search for a client"
+                                        hideLabel={true}
+                                        onChange={handleFilter}
+                                        value={searchFilter}
+                                        onClear={() => setSearchFilter('')}
+                                        onKeyPress={navigateToClient}
+                                    />
+                                ) : null
+                            }
+                            links={filteredClientLinks}
+                            onClose={() => setIsActive(false)}
+                        />
+                    ) : null}
+                </React.Fragment>
+            )}
+        </div>
+    ) : null;
+};
+
+export {TakeoverAgencyClientNavigation};

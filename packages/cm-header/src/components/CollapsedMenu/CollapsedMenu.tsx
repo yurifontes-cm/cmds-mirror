@@ -1,12 +1,12 @@
 import React, {useEffect, useState, useContext} from 'react';
 import {HamburgerIcon} from '../Icons';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {CollapsedMenuList} from './CollapsedMenuList';
+import {BaseLink, CollapsedMenuList} from './CollapsedMenuList';
 import {ActiveLayerContext} from '../../ActiveLayerContext';
 import './CollapsedMenu.scss';
 
 interface CollapsedMenuProps {
-    links: any[];
+    links: BaseLink[];
     secondaryLinks?: any[];
     title?: string;
 }

@@ -10,6 +10,7 @@ import {NAVIGATION_PAGE} from '../../CmHeader.constants';
 import {CollapsedMenu} from '../CollapsedMenu';
 
 import './SiteNavigation.scss';
+import {TakeoverAgencyClientNavigation} from '../Agency/TakeoverAgencyClientNavigation';
 
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
     Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');
@@ -63,12 +64,15 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
         <React.Fragment>
             <nav aria-label="Main navigation" className="cmds-site-navigation">
                 <div className="cmds-site-navigation__small-screen-wrapper">
-                    {isDirectAccount && !hasErrors && <DirectLogo />}
+                    {isDirectAccount && !hasErrors ? <DirectLogo /> : null}
                     <CollapsedMenu
-                        links={siteLinksWithPermissions}
+                        links={siteLinksWithPermissions.map((linkWithPermisions) => {
+                            return {...linkWithPermisions, qaHook: linkWithPermisions.qaOverride};
+                        })}
                         secondaryLinks={agencyClientSubNavigation}
                         title={isDirectAccount ? undefined : clientName}
                     />
+                    {!isDirectAccount && !isTabsMode ? <TakeoverAgencyClientNavigation /> : null}
                 </div>
 
                 <ul className="cmds-site-navigation__large-screen-wrapper" id="main-nav">
