@@ -48,7 +48,7 @@ const TakeoverAgencyClientNavigation = () => {
 
             const {id} = filteredClient;
 
-            window.location.assign(`/?=ID=${id}`);
+            window.location.assign(`/?ID=${id}`);
         }
     };
 
@@ -56,7 +56,7 @@ const TakeoverAgencyClientNavigation = () => {
     const clientFilterEnabled = clientAmount > CLIENT_FILTER_THRESHOLD;
 
     const filteredClientLinks = getFilteredClients(clients, searchFilter).map(({name, id}) => {
-        return {name, id, link: `/?=ID=${id}`, qaHook: `qa-clients-clientmenu-${id}`, isActive: id === clientId};
+        return {name, id, link: `/?ID=${id}`, qaHook: `qa-clients-clientmenu-${id}`, isActive: id === clientId};
     });
 
     return shouldShowClientSwitcher ? (
