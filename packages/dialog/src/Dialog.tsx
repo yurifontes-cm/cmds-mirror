@@ -89,7 +89,7 @@ interface DialogProps {
     /**
      * A function that is triggered when the Dialog is open.
      */
-    onOpen: () => void;
+    onOpen?: () => void;
     /**
      * Sets the desired width of the Dialog. If the viewport width is smaller than the specified width, it will scale down to fit.
      */
