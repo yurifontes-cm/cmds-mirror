@@ -5,11 +5,14 @@ import {getFilteredClients} from '../../CmHeaderUtils';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import {CollapsedMenuList} from '../CollapsedMenu';
 import './TakeoverAgencyClientNavigation.scss';
+import {ActiveLayerContext} from '../../ActiveLayerContext';
 
 const CLIENT_FILTER_THRESHOLD = 10;
 
 const TakeoverAgencyClientNavigation = () => {
-    const {logoUrl, siteName, clients = [], clientName, clientId, permissions} = useContext(HeaderUserDataContext);
+    const {clients = [], clientName, clientId, permissions} = useContext(HeaderUserDataContext);
+
+    const {setHeaderLayer} = useContext(ActiveLayerContext);
 
     const [isActive, setIsActive] = useState(false);
 
@@ -20,6 +23,10 @@ const TakeoverAgencyClientNavigation = () => {
     const isOnlyClient = clients.length === 1 || clients!.length === 0;
 
     const shouldShowClientSwitcher = admin || clients!.length > 1;
+
+    useEffect(() => {
+        setHeaderLayer(isActive);
+    }, [isActive]);
 
     const handleFilter = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
@@ -51,8 +58,6 @@ const TakeoverAgencyClientNavigation = () => {
     const filteredClientLinks = getFilteredClients(clients, searchFilter).map(({name, id}) => {
         return {name, id, link: `/?=ID=${id}`, qaHook: `qa-clients-clientmenu-${id}`, isActive: id === clientId};
     });
-
-    console.log(shouldShowClientSwitcher, isActive);
 
     return shouldShowClientSwitcher ? (
         <div className="cmds-takeover-agency-client-navigation">
