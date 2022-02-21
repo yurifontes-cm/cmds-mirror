@@ -156,11 +156,15 @@ class Choice extends PureComponent<ChoiceProps, {}> {
 
             const showCompactPanelIcon = (type === 'radio') ? showRadioIcon : showCheckboxIcon;
 
-            const nextVersionIcon = (appearance === 'compact-panel') ? showCompactPanelIcon : <CheckIcon />;
+            const panelIcon = (appearance === 'compact-panel') ? showCompactPanelIcon : <CheckIcon />;
 
             return (
                 <span className="cmds-choice-icon">
-                    {choiceVersion === 'next' ? nextVersionIcon : currentVersionIcon}
+                    {/*
+                      * Doing this check to exclude compact-panel from 2.12.0 changes. Condition will be
+                      * removed in a future update when new icons for compact-panel are brought in.
+                    */}
+                    {appearance === 'compact-panel' ? currentVersionIcon : panelIcon}
                 </span>
             );
         }
