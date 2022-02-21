@@ -1,7 +1,9 @@
 #### 4.0.0 (25 Jan 2022)
-
 -   Update: Add forwardRef in Dialog component.
 -   Add: new content dialog
+
+#### 3.11.4 (18 Feb 2022)
+* Fix: Increase Dialog `z-index` layer to `10` to address issue in Campaigns with toasts obscuring dialog actions.
 
 #### 3.11.3 (17 Feb 2022)
 * Fix: Close button tooltip getting overlapped by content.
