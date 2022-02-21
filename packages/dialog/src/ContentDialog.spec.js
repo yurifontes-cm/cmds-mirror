@@ -3,7 +3,7 @@ import {render, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import {ContentDialog} from './ContentDialog';
 import {Button} from '@cmds/button';
-import {Spacing} from '@cmds/Spacing';
+import {Spacing} from '@cmds/spacing';
 
 describe('ContentDialog', () => {
     it('should have a correct qa hook when id is default', () => {
