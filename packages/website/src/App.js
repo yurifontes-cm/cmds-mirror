@@ -61,6 +61,7 @@ import '@cmds/tag/dist/DocumentedVariables.scss';
 import '@cmds/drinks-menu/dist/component.css';
 import '@cmds/snackbar/dist/component.css';
 import '@cmds/avatar/dist/component.css';
+import '@cmds/sub-navigation/dist/component.css';
 
 import './App.css';
 
@@ -149,8 +150,8 @@ function Transitions() {
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
 
                     {/* UI Patterns */}
-                    <Route exact={true} path="/ui-patterns/dialogs" render={() => <Dialogs/>} />
-                    <Route exact={true} path="/ui-patterns/tables" render={() => <Tables/>} />
+                    <Route exact={true} path="/ui-patterns/dialogs" render={() => <Dialogs />} />
+                    <Route exact={true} path="/ui-patterns/tables" render={() => <Tables />} />
 
                     {/* Writing */}
                     <Route exact={true} path="/writing/voice-and-tone" render={() => <VoiceAndTone />} />
@@ -185,7 +186,7 @@ function Transitions() {
                                 <Route
                                     exact={true}
                                     key={`route-${index}`}
-                                    path={`/components/${x.folderName}/:topic?/:subtopic?`}
+                                    path={`/components/${x.folderName}/:topic?/:subtopic?/:optional?`}
                                     render={(routeProps) => (
                                         <LoadingComponent routeProps={routeProps} name={x.name} key={x.folderName} />
                                     )}
@@ -201,14 +202,12 @@ function Transitions() {
 function App() {
     return (
         <Router>
-            <ScrollToTop />
+            <Route path="/:group?/:page?/:topic?/:subtopic?" render={() => <ScrollToTop />} />
             <GlobalSearch />
             <div className="cmds-docs">
                 <Navigation />
 
                 <Transitions />
-
-
             </div>
         </Router>
     );

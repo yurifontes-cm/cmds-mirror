@@ -1,0 +1,67 @@
+@import '@cmds/css-internal/index.scss';
+
+$cmds-sub-navigation-general-breakpoint-small: 520;
+$cmds-sub-navigation-general-breakpoint-medium: 601;
+$cmds-sub-navigation-general-breakpoint-large: 768;
+
+.c-mini-nav {
+    display: flex;
+    flex-wrap: wrap;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-color: #fff;
+    padding: rem($cmds-g-space-regular);
+    overflow: scroll;
+    scroll-behavior: smooth;
+}
+
+.l-sidebar {
+    width: 100%;
+    padding-bottom: rem($cmds-g-space-small);
+}
+
+.l-content {
+    height: 100%;
+    width: 100%;
+}
+
+@media screen and (min-width: rem($cmds-sub-navigation-general-breakpoint-medium)) {
+    .c-mini-nav {
+        flex-wrap: nowrap;
+        position: relative;
+        top: auto;
+        left: auto;
+        bottom: auto;
+        right: auto;
+        padding: 0;
+        overflow: auto;
+    }
+
+    .l-sidebar {
+        width: auto;
+        min-width: 300px;
+    }
+}
+
+.c-test__secondary-result {
+    background-color: #def2c0;
+}
+
+.c-long-page > div:nth-child(1) {
+    background-color: rgb(235, 203, 97);
+}
+
+.c-long-page > div:nth-child(2) {
+    background-color: rgb(122, 189, 120);
+}
+
+.c-long-page > div:nth-child(3) {
+    background-color: antiquewhite;
+}
+
+.c-long-page > div:nth-child(4) {
+    background-color: rgb(143, 187, 189);
+}

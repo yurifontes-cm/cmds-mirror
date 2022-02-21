@@ -44,6 +44,7 @@ import {DrinksMenuDocument} from './DrinksMenu';
 import {BrowserSupportDocument} from './BrowserSupport';
 import {SnackbarDocument} from './Snackbar';
 import {AvatarDocument} from './Avatar';
+import { SubNavigationDocument } from './SubNavigation/SubNavigationDocument';
 
 export const componentDocumentRegister = {
     ActionBar: ActionBarDocument,
@@ -91,6 +92,7 @@ export const componentDocumentRegister = {
     Icon: IconDocument,
     FormLabel: FormLabelDocument,
     Tag: TagDocument,
+    SubNavigation: SubNavigationDocument,
 };
 
 export const LoadingComponent = ({name, routeProps}) => {

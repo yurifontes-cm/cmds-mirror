@@ -100,6 +100,13 @@ const variables = [
         category: categories.spacing,
         displayProperty: 'padding',
     },
+    {
+        id: '$cmds-dialog-close-button-zindex-layer',
+        value: '$cmds-g-layer-3',
+        actualValue: '3',
+        category: categories.layer,
+        displayProperty: 'z-index',
+    },
 ];
 
 module.exports = variables;

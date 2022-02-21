@@ -224,6 +224,7 @@ $cmds-dialog-header-action-offset: 16;
     position: absolute;
     right: 0;
     top: rem($cmds-dialog-header-action-offset);
+    z-index: $cmds-dialog-close-button-zindex-layer;
 }
 
 .cmds-dialog-header__actions button {

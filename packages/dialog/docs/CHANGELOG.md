@@ -3,6 +3,9 @@
 -   Update: Add forwardRef in Dialog component.
 -   Add: new content dialog
 
+#### 3.11.3 (17 Feb 2022)
+* Fix: Close button tooltip getting overlapped by content.
+
 #### 3.11.1 (14 Jan 2022)
 
 -   Fix: Small screen responsive `ChoiceDialog` footer buffer to handle the scrollable content.

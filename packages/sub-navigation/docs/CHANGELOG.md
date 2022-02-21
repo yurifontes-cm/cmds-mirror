@@ -1,0 +1,18 @@
+#### 0.0.9 (14 Feb 2021)
+* 🧪 Experimental release. Update short description for website.
+#### 0.0.8 (14 Feb 2021)
+* 🧪 Experimental release. Fix non-responsive spacing for secondary SubNavigationItem appearance.
+#### 0.0.7 (11 Feb 2021)
+* 🧪 Experimental release. Add primary and secondary appearance to SubNavigationItem.
+#### 0.0.6 (10 Feb 2021)
+* 🧪 Experimental release. Show sub-items when navigation is active.
+#### 0.0.5 (10 Feb 2021)
+* 🧪 Experimental release. Cleaning up commments and change-log.
+#### 0.0.4 (9 Feb 2021)
+* 🧪 Experimental release. Experimenting with active as it doesn't work with audience.
+#### 0.0.3 (9 Feb 2021)
+* 🧪 Experimental release. Experimenting with active as it doesn't work with audience.
+#### 0.0.2 (9 Feb 2021)
+* 🧪 Experimental release. This component will be rapidly changing up until the first major release.
+#### 0.0.1 (9 Feb 2021)
+* 🧪 Experimental release. This component will be rapidly changing up until the first major release.

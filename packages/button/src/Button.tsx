@@ -42,6 +42,7 @@ export interface Props {
     id: string;
     onBlur?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onKeyDown?: (event: React.KeyboardEvent) => void;
     onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
     /**
      * Signals if the component is disabled.
