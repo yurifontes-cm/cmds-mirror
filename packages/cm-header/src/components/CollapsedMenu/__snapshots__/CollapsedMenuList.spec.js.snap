@@ -18,112 +18,116 @@ exports[`CollapsedMenuList should render as expected 1`] = `
     <div
       class="cmds-collapsed-menu-list"
     >
-      <ul>
-        <li
-          class="cmds-collapsed-menu-list__item"
+      <div>
+        <ul
+          class="cmds-collapsed-menu-list__primary-links"
         >
-          <a
-            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Overview is-active"
-            href="/overview/7A9C2FC7378FE3A5"
-            title="Overview"
+          <li
+            class="cmds-collapsed-menu-list__item"
           >
-            <span>
-              Overview
-            </span>
-          </a>
-        </li>
-        <li
-          class="cmds-collapsed-menu-list__item"
-        >
-          <a
-            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Campaigns"
-            href="/campaigns/7A9C2FC7378FE3A5"
-            title="Campaigns"
+            <a
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Overview is-active"
+              href="/overview/7A9C2FC7378FE3A5"
+              title="Overview"
+            >
+              <span>
+                Overview
+              </span>
+            </a>
+          </li>
+          <li
+            class="cmds-collapsed-menu-list__item"
           >
-            <span>
-              Campaigns
-            </span>
-          </a>
-        </li>
-        <li
-          class="cmds-collapsed-menu-list__item"
-        >
-          <a
-            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Automation"
-            href="/automation/7A9C2FC7378FE3A5"
-            title="Automation"
+            <a
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Campaigns"
+              href="/campaigns/7A9C2FC7378FE3A5"
+              title="Campaigns"
+            >
+              <span>
+                Campaigns
+              </span>
+            </a>
+          </li>
+          <li
+            class="cmds-collapsed-menu-list__item"
           >
-            <span>
-              Automation
-            </span>
-          </a>
-        </li>
-        <li
-          class="cmds-collapsed-menu-list__item"
-        >
-          <a
-            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Transactional"
-            href="/triggered/campaigns/7A9C2FC7378FE3A5"
-            title="Transactional"
+            <a
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Automation"
+              href="/automation/7A9C2FC7378FE3A5"
+              title="Automation"
+            >
+              <span>
+                Automation
+              </span>
+            </a>
+          </li>
+          <li
+            class="cmds-collapsed-menu-list__item"
           >
-            <span>
-              Transactional
-            </span>
-          </a>
-        </li>
-        <li
-          class="cmds-collapsed-menu-list__item"
-        >
-          <a
-            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-lists-and-subscriber"
-            href="/audience/7A9C2FC7378FE3A5"
-            title="Lists & subscribers"
+            <a
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Transactional"
+              href="/triggered/campaigns/7A9C2FC7378FE3A5"
+              title="Transactional"
+            >
+              <span>
+                Transactional
+              </span>
+            </a>
+          </li>
+          <li
+            class="cmds-collapsed-menu-list__item"
           >
-            <span>
-              Lists & subscribers
-            </span>
-          </a>
-        </li>
-        <li
-          class="cmds-collapsed-menu-list__item"
-        >
-          <a
-            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Insights"
-            href="/insights/7A9C2FC7378FE3A5/"
-            title="Insights"
+            <a
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-lists-and-subscriber"
+              href="/audience/7A9C2FC7378FE3A5"
+              title="Lists & subscribers"
+            >
+              <span>
+                Lists & subscribers
+              </span>
+            </a>
+          </li>
+          <li
+            class="cmds-collapsed-menu-list__item"
           >
-            <span>
-              Insights
-            </span>
-          </a>
-        </li>
-        <li
-          class="cmds-collapsed-menu-list__item"
-        >
-          <a
-            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Integrations"
-            href="/integrations/"
-            title="Integrations"
+            <a
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Insights"
+              href="/insights/7A9C2FC7378FE3A5/"
+              title="Insights"
+            >
+              <span>
+                Insights
+              </span>
+            </a>
+          </li>
+          <li
+            class="cmds-collapsed-menu-list__item"
           >
-            <span>
-              Integrations
-            </span>
-          </a>
-        </li>
-        <li
-          class="cmds-collapsed-menu-list__item"
-        >
-          <a
-            class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Commerce"
-            href="/cmcommerce/login/7A9C2FC7378FE3A5"
-            title="Commerce"
+            <a
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Integrations"
+              href="/integrations/"
+              title="Integrations"
+            >
+              <span>
+                Integrations
+              </span>
+            </a>
+          </li>
+          <li
+            class="cmds-collapsed-menu-list__item"
           >
-            <span>
-              Commerce
-            </span>
-          </a>
-        </li>
-      </ul>
+            <a
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-Commerce"
+              href="/cmcommerce/login/7A9C2FC7378FE3A5"
+              title="Commerce"
+            >
+              <span>
+                Commerce
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
       <div
         class="cmds-collapsed-menu-list__banner-slot cmds-g-layout-horizontal-center"
       />
