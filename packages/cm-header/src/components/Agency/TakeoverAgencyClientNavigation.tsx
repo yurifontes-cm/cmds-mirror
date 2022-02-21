@@ -83,7 +83,10 @@ const TakeoverAgencyClientNavigation = () => {
                                 ) : null
                             }
                             links={filteredClientLinks}
-                            onClose={() => setIsActive(false)}
+                            onClose={() => {
+                                setIsActive(false);
+                                setSearchFilter('');
+                            }}
                         />
                     ) : null}
                 </React.Fragment>

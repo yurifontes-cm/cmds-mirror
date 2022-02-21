@@ -67,7 +67,7 @@ const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title, t
                     'cmds-collapsed-menu-list--is-active': isMenuActive,
                 })}>
                 <div>
-                    {title ? <h1 className="cmds-collapsed-menu-list__title">{title}</h1> : null}
+                    {title ? <h1 className="cmds-collapsed-menu-list__title cmds-g-truncate">{title}</h1> : null}
                     {topSlot ? <div className="cmds-collapsed-menu-list__top-slot">{topSlot}</div> : null}
                     <ul className="cmds-collapsed-menu-list__primary-links">
                         {links.map(({name, link, id, qaOverride, isActive}: any) => (

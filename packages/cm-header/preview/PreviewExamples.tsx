@@ -246,7 +246,7 @@ const controlSetup = {
 const SITE_NAME = {
     short: 'CM',
     medium: 'Campaign Monitor',
-    long: 'This is a long site name wow so long very long',
+    long: 'This is a long site name wow so long very long long long',
 };
 
 const InteractiveExample = ({controlState: exampleState}) => {

@@ -2,12 +2,25 @@
 
 .cmds-agency-client-navigation {
     display: flex;
+    width: 100%;
 }
 
 .cmds-agency-client-navigation > li,
 .cmds-agency-client-navigation__agency-link {
     align-items: center;
     display: flex;
+    width: 100%;
+}
+
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-agency-client-navigation {
+        width: auto;
+    }
+
+    .cmds-agency-client-navigation > li,
+    .cmds-agency-client-navigation__agency-link {
+        width: auto;
+    }
 }
 
 .cmds-agency-client-navigation__agency-link {

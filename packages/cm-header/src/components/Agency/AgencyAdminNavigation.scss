@@ -1,16 +1,29 @@
 @import '../tokens.scss';
 
-.cmds-header__agency-admin-navigation {
+.cmds-agency-admin-navigation {
     display: flex;
+    width: 100%;
 }
 
-.cmds-header__agency-admin-navigation > li,
-.cmds-header__agency-admin-link {
+.cmds-agency-admin-navigation > li,
+.cmds-agency-admin-navigation__link {
     align-items: center;
     display: flex;
+    width: 100%;
 }
 
-.cmds-header__agency-admin-link {
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-agency-admin-navigation {
+        width: auto;
+    }
+
+    .cmds-agency-admin-navigation > li,
+    .cmds-agency-admin-navigation__link {
+        width: auto;
+    }
+}
+
+.cmds-agency-admin-navigation__link {
     color: #d8dee3;
     font-size: 14px;
     height: $cm-header-height-small;
@@ -28,18 +41,25 @@
     }
 }
 
+.cmds-agency-admin-navigation__large-screen-size {
+    display: none;
+}
+
 @media (min-width: $cm-header-small-screen-breakpoint) {
-    .cmds-header__agency-admin-link {
+    .cmds-agency-admin-navigation__link {
         height: $cm-header-agency-height-large;
+    }
+    .cmds-agency-admin-navigation__large-screen-size {
+        display: flex;
     }
 }
 
-.cmds-header__agency-admin-link.is-active {
+.cmds-agency-admin-navigation__link.is-active {
     color: #fff;
     position: relative;
 }
 
-.cmds-header__agency-admin-link.is-active::after {
+.cmds-agency-admin-navigation__link.is-active::after {
     background-color: #19a9e5;
     bottom: 0;
     content: '';
@@ -49,30 +69,30 @@
     right: 6px;
 }
 
-.t-light-header .cmds-header__agency-admin-link {
+.t-light-header .cmds-agency-admin-navigation__link {
     color: rgba(51, 60, 78, 0.5);
     font-weight: 600;
     text-shadow: none;
 }
 
-.t-light-header .cmds-header__agency-admin-link.is-active,
-.t-light-header .cmds-header__agency-admin-link:focus,
-.t-light-header .cmds-header__agency-admin-link:hover {
+.t-light-header .cmds-agency-admin-navigation__link.is-active,
+.t-light-header .cmds-agency-admin-navigation__link:focus,
+.t-light-header .cmds-agency-admin-navigation__link:hover {
     color: #333c4e;
 }
 
-.cmds-header__agency-admin-link.is-active::after {
+.cmds-agency-admin-navigation__link.is-active::after {
     bottom: 0;
 }
 
-.t-light-header .cmds-header__agency-admin-link {
+.t-light-header .cmds-agency-admin-navigation__link {
     color: rgba(51, 60, 78, 0.5);
     font-weight: 600;
     text-shadow: none;
 }
 
-.t-light-header .cmds-header__agency-admin-link.is-active,
-.t-light-header .cmds-header__agency-admin-link:focus,
-.t-light-header .cmds-header__agency-admin-link:hover {
+.t-light-header .cmds-agency-admin-navigation__link.is-active,
+.t-light-header .cmds-agency-admin-navigation__link:focus,
+.t-light-header .cmds-agency-admin-navigation__link:hover {
     color: #333c4e;
 }

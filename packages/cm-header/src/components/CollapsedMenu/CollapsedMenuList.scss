@@ -2,6 +2,7 @@
 @import '../tokens.scss';
 
 $cmds-cm-header-collapsed-menu-list-padding: 40;
+$cmds-cm-header-collapsed-menu-slot-padding: 56;
 $cmds-cm-header-collapsed-menu-transition-delay-1: 0.1s;
 $cmds-cm-header-collapsed-menu-transition-delay-2: 0.2s;
 $cmds-cm-header-collapsed-menu-transition-delay-3: 0.3s;
@@ -168,7 +169,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list__banner-slot {
     opacity: 0;
-    margin-top: 16px;
+    margin-top: rem($cmds-g-space-small);
     margin-bottom: rem($cmds-cm-header-collapsed-menu-list-padding);
     transform: translateX(-20px);
     transition: all $cmds-g-transition-fast ease;
@@ -177,18 +178,22 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list--is-active .cmds-collapsed-menu-list__banner-slot {
     opacity: 1;
-    margin-top: 16px;
+    margin-top: rem($cmds-g-space-small);
     transform: translateX(0);
 }
 
 .cmds-collapsed-menu-list__primary-links {
-    padding: rem(24) rem($cmds-cm-header-collapsed-menu-list-padding) rem($cmds-g-space-small)
+    padding: rem($cmds-g-space-regular) rem($cmds-cm-header-collapsed-menu-list-padding) rem($cmds-g-space-small)
         rem($cmds-cm-header-collapsed-menu-list-padding);
 }
 
 .cmds-collapsed-menu-list__secondary-links {
     padding: rem($cmds-g-space-small) rem($cmds-cm-header-collapsed-menu-list-padding)
         rem($cmds-cm-header-collapsed-menu-list-padding) rem($cmds-cm-header-collapsed-menu-list-padding);
+}
+
+.cmds-collapsed-menu-list__top-slot + .cmds-collapsed-menu-list__primary-links {
+    padding-top: rem($cmds-g-space-small);
 }
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list__secondary-links {
@@ -205,6 +210,6 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 }
 
 .cmds-collapsed-menu-list__top-slot {
-    padding: rem($cmds-g-space-small) rem($cmds-cm-header-collapsed-menu-list-padding) 0
-        rem($cmds-cm-header-collapsed-menu-list-padding);
+    padding: rem($cmds-g-space-small) rem($cmds-cm-header-collapsed-menu-slot-padding) 0
+        rem($cmds-cm-header-collapsed-menu-slot-padding);
 }
