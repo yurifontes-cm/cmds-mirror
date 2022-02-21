@@ -206,6 +206,10 @@
         overflow: scroll; // [2]
     }
 
+    .cmds-dialog__position--center {
+        align-items: center;
+    }
+
     .cmds-dialog__inner-wrapper {
         max-height: initial; // [3]
     }
