@@ -1,4 +1,4 @@
-#### 4.0.0 (25 Jan 2022)
+#### 4.0.0 (22 Feb 2022)
 -   Update: Add forwardRef in Dialog component.
 -   Add: new content dialog
 
