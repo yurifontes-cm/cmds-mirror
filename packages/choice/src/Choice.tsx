@@ -149,7 +149,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         const showStyledCheckbox = version === 'current' && isCheckboxVisible && type === 'checkbox' && appearance === 'compact-panel';
 
         const showPanelIcon = (choiceVersion: string | undefined, panelAppearance: string, panelType: string, panelChecked: boolean | undefined) => {
-            const currentVersionIcon = <CMDSCheckIcon size="16" />;
 
             const showRadioIcon = checked ? <RadioSelectedIcon /> : <RadioIcon />;
             const showCheckboxIcon = checked ? <CheckboxSelectedIcon /> : <CheckboxIcon />;
@@ -162,9 +161,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                 <span className="cmds-choice-icon">
                     {/*
                       * Doing this check to exclude compact-panel from 2.12.0 changes. Condition will be
-                      * removed in a future update when new icons for compact-panel are brought in.
+                      * removed in a future update when new icons for compact-panel are brought in,
+                      * upon which we will use `panelIcon`.
                     */}
-                    {appearance === 'compact-panel' ? currentVersionIcon : panelIcon}
+                    {appearance === 'compact-panel' ? <CheckIcon /> : panelIcon}
                 </span>
             );
         }
