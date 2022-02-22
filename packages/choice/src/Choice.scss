@@ -10,23 +10,8 @@
 }
 
 /**
- * 17/05/2021 – Choice version next
+ * 22/02/2022 – Major difference to compact panel icons reserved under the `next` flag until 2.12.0 is released.
  */
-
-$cmds-choice-next-heading-color: $cmds-g-color-text-primary;
-$cmds-choice-next-icon-color: $cmds-g-color-border-primary;
-$cmds-choice-next-icon-color-selected: $cmds-g-color-blue-600;
-$cmds-choice-next-panel-label-color: $cmds-g-color-text-secondary-dark;
-$cmds-choice-next-panel-label-border-color-hover: $cmds-g-color-border-primary-light;
-$cmds-choice-next-panel-label-box-shadow-hover: 0 0 0 4px $cmds-g-color-bg-light;
-$cmds-choice-next-panel-label-box-shadow-focus: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
-$cmds-choice-next-panel-label-checked-border-color: $cmds-g-color-blue-600;
-$cmds-choice-next-panel-label-checked-box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400;
-$cmds-choice-next-panel-label-checked-box-shadow-focus: inset 0 0 0 1px $cmds-g-color-blue-400,
-    0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
-$cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-color-blue-400,
-    0 0 0 4px $cmds-g-color-bg-light;
-
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-label {
     padding-left: rem(56);
@@ -37,7 +22,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 }
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-icon {
-    color: $cmds-choice-next-icon-color;
+    color: $cmds-choice-icon-color;
     left: rem($cmds-g-space-base);
     opacity: 1;
     top: 50%;
@@ -50,7 +35,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 }
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-input:checked ~ .cmds-choice-icon {
-    color: $cmds-choice-next-icon-color-selected;
+    color: $cmds-choice-icon-color-selected;
 }
 
 /**
@@ -113,7 +98,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 }
 
 .cmds-choice-heading {
-    color: $cmds-choice-next-heading-color;
+    color: $cmds-choice-heading-color;
     font-size: rem($cmds-choice-heading-font-size);
     font-weight: $cmds-choice-heading-font-weight;
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
@@ -134,7 +119,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
  */
 
 .cmds-choice-icon {
-    color: $cmds-choice-next-icon-color-selected;
+    color: $cmds-choice-icon-color-selected;
     opacity: 0;
     pointer-events: none;
     position: absolute;
@@ -361,7 +346,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
     border: 1px solid $cmds-choice-panel-label-border-color;
     border-radius: rem($cmds-choice-panel-label-border-radius);
     box-shadow: none;
-    color: $cmds-choice-next-panel-label-color;
+    color: $cmds-choice-panel-label-color;
     display: block;
     padding: rem($cmds-g-space-base);
     transition: border $cmds-g-transition-instant $cmds-g-transition-ease,
@@ -376,7 +361,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 .cmds-choice--panel .cmds-choice-input.is-disabled ~ .cmds-choice-label,
 .cmds-choice--panel .cmds-choice-input.is-disabled ~ .cmds-choice-label .cmds-choice-heading,
 .cmds-choice--panel .cmds-choice-input.is-disabled ~ .cmds-choice-label .cmds-choice-description {
-    border-color: $cmds-choice-next-icon-color;
+    border-color: $cmds-choice-icon-color;
     color: $cmds-g-color-text-inactive;
     cursor: default;
 }
@@ -400,8 +385,8 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
  */
 
 .cmds-choice--panel .cmds-choice-input:not(.is-disabled) ~ .cmds-choice-label:hover {
-    border-color: $cmds-choice-next-panel-label-border-color-hover;
-    box-shadow: $cmds-choice-next-panel-label-box-shadow-hover;
+    border-color: $cmds-choice-panel-label-border-color-hover;
+    box-shadow: $cmds-choice-panel-label-box-shadow-hover;
 }
 
 /**
@@ -410,7 +395,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 
 .cmds-choice--panel .cmds-choice-input:focus ~ .cmds-choice-label {
     background-color: transparent;
-    box-shadow: $cmds-choice-next-panel-label-box-shadow-focus;
+    box-shadow: $cmds-choice-panel-label-box-shadow-focus;
 }
 
 /**
@@ -418,8 +403,8 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
  */
 
 .cmds-choice--panel .cmds-choice-input:checked ~ .cmds-choice-label {
-    border-color: $cmds-choice-next-panel-label-checked-border-color;
-    box-shadow: $cmds-choice-next-panel-label-checked-box-shadow;
+    border-color: $cmds-choice-panel-label-checked-border-color;
+    box-shadow: $cmds-choice-panel-label-checked-box-shadow;
 }
 
 /**
@@ -427,8 +412,8 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
  */
 
 .cmds-choice--panel .cmds-choice-input:checked:focus ~ .cmds-choice-label {
-    border: 1px solid $cmds-choice-next-icon-color;
-    box-shadow: $cmds-choice-next-panel-label-checked-box-shadow-focus;
+    border: 1px solid $cmds-choice-icon-color;
+    box-shadow: $cmds-choice-panel-label-checked-box-shadow-focus;
 }
 
 /**
@@ -436,8 +421,8 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
  */
 
 .cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) ~ .cmds-choice-label:hover {
-    border-color: $cmds-choice-next-panel-label-checked-border-color;
-    box-shadow: $cmds-choice-next-panel-label-checked-box-shadow-hover;
+    border-color: $cmds-choice-panel-label-checked-border-color;
+    box-shadow: $cmds-choice-panel-label-checked-box-shadow-hover;
 }
 
 .cmds-choice--panel .cmds-choice-input:checked ~ .cmds-choice-icon {
