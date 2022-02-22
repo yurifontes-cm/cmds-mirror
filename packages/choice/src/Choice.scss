@@ -490,29 +490,6 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 
 .cmds-choice--panel.cmds-choice--base-panel .cmds-choice-label {
     background-color: transparent;
-    border: 1px solid transparent;
-    box-shadow: none;
-    transition: background 0.2s linear, border 0.2s linear;
-}
-
-.cmds-choice--base-panel .cmds-choice-input[type='checkbox']:focus + .cmds-choice-label {
-    background-color: $cmds-choice-background-highlight-color;
-}
-
-.cmds-choice--base-panel .cmds-choice-input[type='radio']:focus + .cmds-choice-label:not(.is-checked) {
-    background-color: $cmds-choice-background-highlight-color;
-}
-
-.cmds-choice--base-panel .cmds-choice-input:focus + .cmds-choice-label {
-    box-shadow: none;
-}
-
-.cmds-choice--base-panel .cmds-choice-input:focus + .cmds-choice-label:not(.is-checked) {
-    border-color: transparent;
-}
-
-.cmds-choice--base-panel .cmds-choice-input[checked]:focus + .cmds-choice-label {
-    border-color: $cmds-choice-panel-label-border-color;
 }
 
 /**
