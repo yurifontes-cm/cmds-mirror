@@ -44,10 +44,9 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
     visibility: visible;
 }
 
-.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel
-    .cmds-choice-input.is-disabled:checked
-    ~ .cmds-choice-icon {
-    color: $cmds-choice-next-icon-color;
+.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-input:disabled:checked ~ .cmds-choice-icon,
+.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
+    opacity: $cmds-g-opacity-disabled;
 }
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-input:checked ~ .cmds-choice-icon {
@@ -106,7 +105,9 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 }
 
 .cmds-choice-input:disabled ~ .cmds-choice-label,
-.cmds-choice-input.is-disabled ~ .cmds-choice-label {
+.cmds-choice-input.is-disabled ~ .cmds-choice-label,
+.cmds-choice-input:disabled ~ .cmds-choice-icon,
+.cmds-choice-input.is-disabled ~ .cmds-choice-icon {
     cursor: default;
     opacity: $cmds-g-opacity-disabled;
 }
@@ -374,8 +375,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 
 .cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label,
 .cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label .cmds-choice-heading,
-.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label .cmds-choice-description,
-.cmds-choice--panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
+.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label .cmds-choice-description {
     border-color: $cmds-choice-next-icon-color;
     color: $cmds-g-color-text-inactive;
     cursor: default;
@@ -418,7 +418,7 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
  * Panel state: Checked.
  */
 
-.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) + .cmds-choice-label,
+.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label,
 .cmds-choice--panel .cmds-choice-input.is-checkbox-visible:checked ~ .cmds-choice-label {
     border-color: $cmds-choice-next-panel-label-checked-border-color;
     box-shadow: $cmds-choice-next-panel-label-checked-box-shadow;
@@ -443,8 +443,11 @@ $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-
 }
 
 .cmds-choice--panel .cmds-choice-input:checked ~ .cmds-choice-icon {
-    opacity: 1;
     visibility: visible;
+}
+
+.cmds-choice--panel .cmds-choice-input:checked:not(.is-disabled) ~ .cmds-choice-icon {
+    opacity: 1;
 }
 
 /**
