@@ -29,8 +29,12 @@
     visibility: visible;
 }
 
-.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-input:disabled:checked ~ .cmds-choice-icon,
-.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-input.is-disabled:checked ~ .cmds-choice-icon {
+.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel
+    .cmds-choice-input:disabled:checked
+    ~ .cmds-choice-icon,
+.cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel
+    .cmds-choice-input.is-disabled:checked
+    ~ .cmds-choice-icon {
     opacity: $cmds-g-opacity-disabled;
 }
 
