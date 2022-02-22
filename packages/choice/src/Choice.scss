@@ -18,14 +18,14 @@ $cmds-choice-next-icon-color: $cmds-g-color-border-primary;
 $cmds-choice-next-icon-color-selected: $cmds-g-color-blue-600;
 $cmds-choice-next-panel-label-color: $cmds-g-color-text-secondary-dark;
 $cmds-choice-next-panel-label-border-color-hover: $cmds-g-color-border-primary-light;
-$cmds-choice-next-panel-label-box-shadow-hover: 0 0 0 6px $cmds-g-color-bg-light;
+$cmds-choice-next-panel-label-box-shadow-hover: 0 0 0 4px $cmds-g-color-bg-light;
 $cmds-choice-next-panel-label-box-shadow-focus: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
 $cmds-choice-next-panel-label-checked-border-color: $cmds-g-color-blue-600;
 $cmds-choice-next-panel-label-checked-box-shadow: inset 0 0 0 1px $cmds-g-color-blue-400;
 $cmds-choice-next-panel-label-checked-box-shadow-focus: inset 0 0 0 1px $cmds-g-color-blue-400,
     0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
 $cmds-choice-next-panel-label-checked-box-shadow-hover: inset 0 0 0 1px $cmds-g-color-blue-400,
-    0 0 0 6px $cmds-g-color-bg-light;
+    0 0 0 4px $cmds-g-color-bg-light;
 
 
 .cmds-choice.cmds-choice--version-next.cmds-choice--compact-panel .cmds-choice-label {
