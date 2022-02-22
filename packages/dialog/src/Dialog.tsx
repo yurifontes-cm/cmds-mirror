@@ -39,7 +39,7 @@ interface DialogProps {
     /**
      * Signals if the close button is present or not.
      */
-    hasCloseButton: boolean;
+    hasCloseButton?: boolean;
     /**
      * Signals if dividers are present between the dialog header and content, and the content and actions. If `footerSlot` is used, the divider will also appear above the footer, but the slot will remain flexible.
      */
@@ -85,7 +85,7 @@ interface DialogProps {
     /**
      * A hook to fire when the close button is clicked. To be set in the parent component.
      */
-    onClose: () => void;
+    onClose?: () => void;
     /**
      * A function that is triggered when the Dialog is open.
      */

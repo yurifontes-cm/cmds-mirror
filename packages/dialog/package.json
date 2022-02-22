@@ -1,6 +1,6 @@
 {
   "name": "@cmds/dialog",
-  "version": "3.11.5-1",
+  "version": "3.11.5-2",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
