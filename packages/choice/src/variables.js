@@ -90,7 +90,7 @@ const variables = [
     },
     {
         id: '$cmds-choice-styled-box-shadow-focus',
-        value: '$cmds-g-color-white 0 0 0 2px, $cmds-choice-styled-checked-background-color 0 0 0 4px',
+        value: '$cmds-g-color-white 0 0 0 2px, $cmds-g-color-blue-400 0 0 0 4px',
         category: categories.shadow,
         displayProperty: 'box-shadow',
     },
