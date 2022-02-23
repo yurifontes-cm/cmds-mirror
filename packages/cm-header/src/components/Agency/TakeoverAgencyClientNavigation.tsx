@@ -4,8 +4,8 @@ import {SearchInput, Input} from '@cmds/input';
 import {getFilteredClients} from '../../CmHeaderUtils';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import {CollapsedMenuList} from '../CollapsedMenu';
-import './TakeoverAgencyClientNavigation.scss';
 import {ActiveLayerContext} from '../../ActiveLayerContext';
+import './TakeoverAgencyClientNavigation.scss';
 
 const CLIENT_FILTER_THRESHOLD = 10;
 
@@ -19,10 +19,6 @@ const TakeoverAgencyClientNavigation = () => {
     const [searchFilter, setSearchFilter] = useState('');
 
     const {admin} = permissions as any;
-
-    const isOnlyClient = clients.length === 1 || clients!.length === 0;
-
-    const shouldShowClientSwitcher = admin || clients!.length > 1;
 
     useEffect(() => {
         setHeaderLayer(isActive);
@@ -53,6 +49,9 @@ const TakeoverAgencyClientNavigation = () => {
     };
 
     const clientAmount = clients.length;
+    const isOnlyClient = clientAmount === 1 || clientAmount === 0;
+
+    const shouldShowClientSwitcher = admin || clientAmount > 1;
     const clientFilterEnabled = clientAmount > CLIENT_FILTER_THRESHOLD;
 
     const filteredClientLinks = getFilteredClients(clients, searchFilter).map(({name, id}) => {
@@ -66,7 +65,7 @@ const TakeoverAgencyClientNavigation = () => {
             ) : (
                 <React.Fragment>
                     <button
-                        className="cmds-takeover-agency-client-navigation__trigger"
+                        className="cmds-takeover-agency-client-navigation__trigger qa-takeover-agency-client-navigation-trigger"
                         onClick={() => setIsActive(!isActive)}>
                         {clientName}
                         <OpenDropdownIcon size="small" isInlineBlock={true} />
