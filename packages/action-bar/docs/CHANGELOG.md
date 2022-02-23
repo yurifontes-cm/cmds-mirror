@@ -1,3 +1,7 @@
+#### 1.4.1 (23 Feb 2022)
+* Fix: Make `onClick` optional.
+* Fix: Remove built-in padding between action items.
+
 #### 1.4.0 (11 Feb 2022)
 * Add: Improved focus states to `ActionBarButton`.
 

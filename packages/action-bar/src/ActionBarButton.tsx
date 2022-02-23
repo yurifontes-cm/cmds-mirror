@@ -34,7 +34,7 @@ interface ActionBarButonProps {
     /**
      * Callback for click on the button.
      */
-    onClick: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
 }
 
 const ActionBarButton = ({id, className, disabled, icon, isActive, text, onKeyDown, onClick}: ActionBarButonProps) => {

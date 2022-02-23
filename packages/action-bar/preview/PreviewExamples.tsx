@@ -42,6 +42,10 @@ const controls = [
                 name: 'With dialog (click Delete button)',
                 id: 'dialog',
             },
+            {
+                name: 'With another div',
+                id: 'actionDiv',
+            },
         ],
     },
 ];
@@ -193,6 +197,22 @@ const InteractiveExample = ({controlState: exampleState}) => {
         </React.Fragment>,
     ];
 
+    const actionDiv = [
+        <ActionBarButton
+            icon={<CopyIcon size="base" />}
+            text="Copy"
+            onClick={() => {
+                console.log('Copy button clicked');
+            }}
+        />,
+        <div>
+            <button>div with button 😊</button>
+        </div>,
+        <div>
+            <ActionBarButton text="div w/ ActionBarButton 😊" />
+        </div>,
+    ];
+
     return (
         <div style={{width: '100%'}}>
             <ActionBar
@@ -214,7 +234,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 actionSlot={
                     exampleState.actionType === 'button' && actionSlotButtons ||
                     exampleState.actionType === 'inlineDialog' && actionSlotInlineDialog ||
-                    exampleState.actionType === 'dialog' && actionSlotDialog
+                    exampleState.actionType === 'dialog' && actionSlotDialog ||
+                    exampleState.actionType === 'actionDiv' && actionDiv
                 }
             />
         </div>
