@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {CheckIcon as CMDSCheckIcon} from '@cmds/icon';
 import './Choice.scss';
 import {CheckIcon, CheckboxIcon, CheckboxSelectedIcon, RadioIcon, RadioSelectedIcon} from './Icons';
 
@@ -149,18 +148,22 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         const showStyledCheckbox = version === 'current' && isCheckboxVisible && type === 'checkbox' && appearance === 'compact-panel';
 
         const showPanelIcon = (choiceVersion: string | undefined, panelAppearance: string, panelType: string, panelChecked: boolean | undefined) => {
-            const currentVersionIcon = <CMDSCheckIcon size="16" />;
 
             const showRadioIcon = checked ? <RadioSelectedIcon /> : <RadioIcon />;
             const showCheckboxIcon = checked ? <CheckboxSelectedIcon /> : <CheckboxIcon />;
 
             const showCompactPanelIcon = (type === 'radio') ? showRadioIcon : showCheckboxIcon;
 
-            const nextVersionIcon = (appearance === 'compact-panel') ? showCompactPanelIcon : <CheckIcon />;
+            const panelIcon = (appearance === 'compact-panel') ? showCompactPanelIcon : <CheckIcon />;
 
             return (
                 <span className="cmds-choice-icon">
-                    {choiceVersion === 'next' ? nextVersionIcon : currentVersionIcon}
+                    {/*
+                      * Doing this check to exclude compact-panel from 2.12.0 changes. Condition will be
+                      * removed in a future update when new icons for compact-panel are brought in,
+                      * upon which we will use `panelIcon`.
+                    */}
+                    {appearance === 'compact-panel' ? <CheckIcon /> : panelIcon}
                 </span>
             );
         }
