@@ -1,8 +1,11 @@
 @import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
-
+/**
+* [1] 2px smaller than $cmds-cm-header-collapsed-menu-list-padding + $cmds-g-space--small
+*     as the transparent border on inputs is causing the search to be misaligned with the list
+*/
 $cmds-cm-header-collapsed-menu-list-padding: 40;
-$cmds-cm-header-collapsed-menu-slot-padding: 56;
+$cmds-cm-header-collapsed-menu-slot-padding: 54; // [1]
 $cmds-cm-header-collapsed-menu-transition-delay-1: 0.1s;
 $cmds-cm-header-collapsed-menu-transition-delay-2: 0.2s;
 $cmds-cm-header-collapsed-menu-transition-delay-3: 0.3s;
