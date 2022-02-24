@@ -46,6 +46,10 @@ const controls = [
                 name: 'With another div',
                 id: 'actionDiv',
             },
+            {
+                name: 'ActionBarButtons within divs',
+                id: 'withinDivs',
+            },
         ],
     },
 ];
@@ -213,6 +217,24 @@ const InteractiveExample = ({controlState: exampleState}) => {
         </div>,
     ];
 
+    const withinDivs = [
+        <div>
+            <ActionBarButton
+                icon={<CopyIcon size="base" />}
+                text="Copy"
+                onClick={() => {
+                    console.log('Copy button clicked');
+                }}
+            />
+        </div>,
+        <div>
+            <ActionBarButton text="ellooo" />
+        </div>,
+        <div>
+            <ActionBarButton text="The 1975" />
+        </div>,
+    ];
+
     return (
         <div style={{width: '100%'}}>
             <ActionBar
@@ -235,7 +257,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     exampleState.actionType === 'button' && actionSlotButtons ||
                     exampleState.actionType === 'inlineDialog' && actionSlotInlineDialog ||
                     exampleState.actionType === 'dialog' && actionSlotDialog ||
-                    exampleState.actionType === 'actionDiv' && actionDiv
+                    exampleState.actionType === 'actionDiv' && actionDiv ||
+                    exampleState.actionType === 'withinDivs' && withinDivs
                 }
             />
         </div>
