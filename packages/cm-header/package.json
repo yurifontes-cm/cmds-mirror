@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "15.2.1-3",
+  "version": "15.2.1-4",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "module": "dist/esm/index.js",
