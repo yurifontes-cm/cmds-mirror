@@ -1,115 +1,162 @@
+#### 4.0.0 (22 Feb 2022)
+-   Update: Add forwardRef in Dialog component.
+-   Add: new content dialog
+
+#### 3.11.4 (18 Feb 2022)
+* Fix: Increase Dialog `z-index` layer to `10` to address issue in Campaigns with toasts obscuring dialog actions.
+
+#### 3.11.3 (17 Feb 2022)
+* Fix: Close button tooltip getting overlapped by content.
+
 #### 3.11.1 (14 Jan 2022)
-* Fix: Small screen responsive `ChoiceDialog` footer buffer to handle the scrollable content.
+
+-   Fix: Small screen responsive `ChoiceDialog` footer buffer to handle the scrollable content.
 
 #### 3.11.0 (14 Jan 2022)
-* Add: Small screen responsive optimization to `ChoiceDialog` for sub `550px` sizes, matching the behaviour of `CreateDialog`.
+
+-   Add: Small screen responsive optimization to `ChoiceDialog` for sub `550px` sizes, matching the behaviour of `CreateDialog`.
 
 #### 3.10.4 (14 Sep 2021)
-* Fix: Elevation on create dialog to be elevation level 2 in line with the other dialogs.
+
+-   Fix: Elevation on create dialog to be elevation level 2 in line with the other dialogs.
 
 #### 3.10.3 (26 Jul 2021)
-* Change: Minimum spacing around dialogs is changed from `$cmds-g-space-large` to `$cmds-g-space-small`.
+
+-   Change: Minimum spacing around dialogs is changed from `$cmds-g-space-large` to `$cmds-g-space-small`.
 
 #### 3.10.2 (7 Jul 2021)
-* Fix: Make close button icon in `CreateDialog` `display: block` to avoid whitespace issue.
-* Change: Hover state of panels in `CreateDialog` to differentiate it from focus state.
-* Change: Spacing between panels in `CreateDialog`.
+
+-   Fix: Make close button icon in `CreateDialog` `display: block` to avoid whitespace issue.
+-   Change: Hover state of panels in `CreateDialog` to differentiate it from focus state.
+-   Change: Spacing between panels in `CreateDialog`.
 
 #### 3.10.1 (6 Jul 2021)
-* Fix: z-index issue with tooltip in `CreateDialog`
+
+-   Fix: z-index issue with tooltip in `CreateDialog`
 
 #### 3.10.0 (6 Jul 2021)
-* Add: Close button hover and focus state made consistent with `DrinksMenu`
+
+-   Add: Close button hover and focus state made consistent with `DrinksMenu`
 
 #### 3.9.2 (6 Jul 2021)
-* Fix: visual fixes to better align with design.
+
+-   Fix: visual fixes to better align with design.
 
 #### 3.9.0 (5 Jul 2021)
-* Add: `ChoiceDialog` to make it easier to implement the choice dialog pattern.
+
+-   Add: `ChoiceDialog` to make it easier to implement the choice dialog pattern.
 
 #### 3.8.0 (5 Jul 2021)
-* Add: `CreateDialog` export. This is a wrapper for the `Dialog` which will enable developers to more consistently implement creation dialogs.
+
+-   Add: `CreateDialog` export. This is a wrapper for the `Dialog` which will enable developers to more consistently implement creation dialogs.
 
 #### 3.7.0 (1 Jul 2021)
-* Add: `AlertDialog` to make it easier to implement the alert dialog pattern.
+
+-   Add: `AlertDialog` to make it easier to implement the alert dialog pattern.
 
 #### 3.6.3 (18 May 2021)
-* Fix: Set font size for buttons to avoid font size inheritance.
+
+-   Fix: Set font size for buttons to avoid font size inheritance.
 
 #### 3.6.2 (7 May 2021)
-* Fix: Override for `<Button>` `link` appearance, is now also applied for `link-secondary` in the footer.
+
+-   Fix: Override for `<Button>` `link` appearance, is now also applied for `link-secondary` in the footer.
 
 #### 3.6.1 (4 May 2021)
-* Fix: when `isHtmlBodyScrollable` is true, we no longer change the style of the body.
+
+-   Fix: when `isHtmlBodyScrollable` is true, we no longer change the style of the body.
 
 #### 3.6.0 (27 Apr 2021)
-* Add: Infotip for close button.
-* Fix: Remove box shadow on takeover appearance.
+
+-   Add: Infotip for close button.
+-   Fix: Remove box shadow on takeover appearance.
 
 #### 3.5.0 (20 Apr 2021)
-* Add: `version` prop to manage visual breaking changes.
+
+-   Add: `version` prop to manage visual breaking changes.
 
 #### 3.4.0 (6 Apr 2021)
-* Change: Update positioning of close button.
+
+-   Change: Update positioning of close button.
 
 #### 3.3.0 (30 Mar 2021)
-* Add: `maxHeight` to Dialog to give users the ability to override the `maxHeight` provided by our dialog configurations. This will only have a meaningful effect on the `isFullScreenHeight`.
+
+-   Add: `maxHeight` to Dialog to give users the ability to override the `maxHeight` provided by our dialog configurations. This will only have a meaningful effect on the `isFullScreenHeight`.
 
 #### 3.2.0 (29 Mar 2021)
-* Change: border-radius from `4px` to `8px`.
+
+-   Change: border-radius from `4px` to `8px`.
 
 #### 3.1.0 (26 Mar 2021)
-* Add: Elevation level 2 to `Dialog` visual appearance.
+
+-   Add: Elevation level 2 to `Dialog` visual appearance.
 
 #### 3.0.0 (22 Mar 2021)
-* Change: `Dialog` overlay now using a darker Envelope colour at opacity 25%.
+
+-   Change: `Dialog` overlay now using a darker Envelope colour at opacity 25%.
 
 #### 2.3.0 (29 Jan 2021)
-* Add: `isScrollable` to enable the entire Dialog to be scrollable. May be desired if `isContentScrollable={false}` or if `hasDividers={false}`, or if dialog has a large amount of content.
+
+-   Add: `isScrollable` to enable the entire Dialog to be scrollable. May be desired if `isContentScrollable={false}` or if `hasDividers={false}`, or if dialog has a large amount of content.
 
 #### 2.2.0 (10 Nov 2020)
-* Add: `isContentScrollable` to allow the ability to stop overflowing items from increasing dialog contents, which usually results in scrolling.
+
+-   Add: `isContentScrollable` to allow the ability to stop overflowing items from increasing dialog contents, which usually results in scrolling.
 
 #### 2.1.1 (15 Sep 2020)
-* Remove: the in-built exclusion for inputs while we investigate why it wasn't working as expected.
+
+-   Remove: the in-built exclusion for inputs while we investigate why it wasn't working as expected.
 
 #### 2.1.0 (11 Sep 2020)
-* Add: in-built exclusions to escape key interaction in the modal to reduce the need for writing the same code over and over. If an overflow-menu or an inline-dialog is focused we prevent escape key triggering. If a CMDS Input is focused and it has text in it, we prevent the escape key triggering. This is to prevent scenarios where we have search fields inside of Dialogs that need to be cleared by escape key and scenarios where we have menus or inline-dialogs inside of a dialog that need the escape key to stay local to those elements.
+
+-   Add: in-built exclusions to escape key interaction in the modal to reduce the need for writing the same code over and over. If an overflow-menu or an inline-dialog is focused we prevent escape key triggering. If a CMDS Input is focused and it has text in it, we prevent the escape key triggering. This is to prevent scenarios where we have search fields inside of Dialogs that need to be cleared by escape key and scenarios where we have menus or inline-dialogs inside of a dialog that need the escape key to stay local to those elements.
 
 #### 2.0.0 (11 Sep 2020)
-* Change: `hasCloseButton: false` now no longer prevents the escape key from triggering the `onClose` function, as newer Dialogs now don't have close buttons.
-* Change: The id's on Button actions has changed as this was carried over from our older Modal components, the pattern is now always `dialog-button-${id}-${index}`
+
+-   Change: `hasCloseButton: false` now no longer prevents the escape key from triggering the `onClose` function, as newer Dialogs now don't have close buttons.
+-   Change: The id's on Button actions has changed as this was carried over from our older Modal components, the pattern is now always `dialog-button-${id}-${index}`
 
 #### 1.0.1 (26 Aug 2020)
-* Fix: issue where click outside triggered inside.
+
+-   Fix: issue where click outside triggered inside.
 
 #### 1.0.0 (19 Aug 2020)
-* 🚀 First stable release.
+
+-   🚀 First stable release.
 
 #### 0.2.4 (13 Aug 2020)
-* Remove: onCloseExclusions, recommendation is to manage this behaviour via the onClose function.
+
+-   Remove: onCloseExclusions, recommendation is to manage this behaviour via the onClose function.
 
 #### 0.2.3 (7 Aug 2020)
-* Fix: Linting errors.
+
+-   Fix: Linting errors.
 
 #### 0.2.2 (6 Aug 2020)
-* Fix: Make all dividers available when `footerSlot` is used over `actionSlot`.
+
+-   Fix: Make all dividers available when `footerSlot` is used over `actionSlot`.
 
 #### 0.2.1 (24 Jul 2020)
-* Fix: onCloseExclusions are lower cased so that even if they're passed in as a non lower cased string, it will compare with a lower cased version of `document.activeElement.tagName` as expected.
+
+-   Fix: onCloseExclusions are lower cased so that even if they're passed in as a non lower cased string, it will compare with a lower cased version of `document.activeElement.tagName` as expected.
 
 #### 0.1.0 (8 Jul 2020)
-* Add: CSS Custom properties.
+
+-   Add: CSS Custom properties.
 
 #### 0.0.4 (3 Jul 2020)
-* Fix: Update package.json component category.
+
+-   Fix: Update package.json component category.
 
 #### 0.0.3 (3 Jul 2020)
-* Change: Make `id` required.
-* Fix: Export for variables file.
+
+-   Change: Make `id` required.
+-   Fix: Export for variables file.
 
 #### 0.0.2 (3 Jul 2020)
-* Fix: Make `footerSlot` optional.
+
+-   Fix: Make `footerSlot` optional.
 
 #### 0.0.1 (3 Jul 2020)
-* 🧪 Experimental release.
+
+-   🧪 Experimental release.

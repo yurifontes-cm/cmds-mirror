@@ -82,6 +82,10 @@ const controls = [
                 name: 'Horizontal',
                 id: 'isHorizontal',
             },
+            {
+                name: 'Checkbox visible (to be deprecated – for testing only)',
+                id: 'isCheckboxVisible',
+            },
         ],
     },
 ];
@@ -307,6 +311,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             appearance: exampleState.appearance,
                             type: exampleState.type,
                             version: exampleState.version,
+                            isCheckboxVisible: exampleState.isCheckboxVisible,
                         }}
                         checked={isChecked('1')}
                         onChange={() => {
@@ -324,6 +329,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             appearance: exampleState.appearance,
                             type: exampleState.type,
                             version: exampleState.version,
+                            isCheckboxVisible: exampleState.isCheckboxVisible,
                         }}
                         checked={isChecked('2')}
                         onChange={() => {
@@ -341,6 +347,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             appearance: exampleState.appearance,
                             type: exampleState.type,
                             version: exampleState.version,
+                            isCheckboxVisible: exampleState.isCheckboxVisible,
                         }}
                         checked={isChecked('3')}
                         onChange={() => {
@@ -357,6 +364,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             appearance: exampleState.appearance,
                             type: exampleState.type,
                             version: exampleState.version,
+                            isCheckboxVisible: exampleState.isCheckboxVisible,
                         }}
                         checked={isChecked('4')}
                         onChange={() => {
@@ -375,6 +383,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             appearance: exampleState.appearance,
                             type: exampleState.type,
                             version: exampleState.version,
+                            isCheckboxVisible: exampleState.isCheckboxVisible,
                         }}
                         name="edibles"
                         heading="Avocados"

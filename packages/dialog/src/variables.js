@@ -42,7 +42,7 @@ const variables = [
     },
     {
         'id': '$cmds-dialog-overlay-zindex-layer',
-        'value': '$cmds-g-layer-8',
+        'value': '10',
         category: categories.layer,
         displayProperty: 'z-index',
     },
@@ -99,6 +99,13 @@ const variables = [
         'value': '10',
         category: categories.spacing,
         displayProperty: 'padding',
+    },
+    {
+        id: '$cmds-dialog-close-button-zindex-layer',
+        value: '$cmds-g-layer-3',
+        actualValue: '3',
+        category: categories.layer,
+        displayProperty: 'z-index',
     },
 ];
 

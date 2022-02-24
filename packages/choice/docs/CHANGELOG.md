@@ -1,3 +1,6 @@
+#### 2.12.0 (23 Feb 2022)
+* Update: Add clearer focus states.
+
 #### 2.11.0 (2 Feb 2022)
 * Add: Custom CSS properties for added flexibility for `panel` and `base-panel` appearances
 

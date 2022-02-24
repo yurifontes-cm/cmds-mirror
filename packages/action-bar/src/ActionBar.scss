@@ -18,6 +18,10 @@
     padding-left: rem($cmds-g-space-regular);
 }
 
+.cmds-action-bar__actions {
+    display: flex;
+}
+
 .cmds-action-bar__button {
     color: $cmds-actionbar-text-color;
     margin: 0;
