@@ -88,24 +88,23 @@ const AgencyClientNavigation = () => {
     };
 
     return (
-        <ul className="cmds-header__agency-client-navigation" id="main-nav">
+        <ul className="cmds-agency-client-navigation" id="main-nav">
             <li>
                 <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
             </li>
             {shouldShowClientSwitcher && (
                 <React.Fragment>
-                    <li>
+                    <li className="cmds-agency-client-navigation__large-screen">
                         <a
-                            className="cmds-header__agency-link  qa-nav-main-link-clients"
+                            className="cmds-agency-client-navigation__agency-link  qa-nav-main-link-clients"
                             href="/admin/clients/"
                             rel="home">
                             <span>Clients</span>
                             <BreadCrumbArrowIcon />
                         </a>
                     </li>
-
-                    <li>
-                        <div className="cmds-header__drop-down-menu-container" id="client-list-menu">
+                    <li className="cmds-agency-client-navigation__large-screen">
+                        <div className="cmds-agency-client-navigation__drop-down-menu-container" id="client-list-menu">
                             <HotKeys
                                 keyMap={{
                                     OPEN: ['ArrowDown', 'Space', 'Enter'],
@@ -118,8 +117,8 @@ const AgencyClientNavigation = () => {
                                     aria-expanded="false"
                                     aria-haspopup="true"
                                     className={classNames({
-                                        'cmds-header__agency-link': true,
-                                        'cmds-header__client-name': true,
+                                        'cmds-agency-client-navigation__agency-link': true,
+                                        'cmds-agency-client-navigation__client-name': true,
                                         'qa-client-drop-down': true,
                                         'is-visible': isActive,
                                     })}

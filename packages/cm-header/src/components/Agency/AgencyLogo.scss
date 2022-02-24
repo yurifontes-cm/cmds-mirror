@@ -1,4 +1,3 @@
-
 @import '../tokens.scss';
 
 .cmds-header__site-name {
@@ -7,9 +6,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 22px;
+    font-size: 16px;
     font-weight: 400;
-    margin-top: -5.008px;
     max-width: 100%;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
     &:hover,
@@ -21,29 +19,47 @@
 .cmds-header__agency-logo {
     align-items: center;
     display: flex;
-    height: 53.008px;
-    margin-left: -16px;
+    height: $cm-header-height-small;
+    margin-left: -14px;
+    margin-right: 1px;
     max-width: 512px;
+    min-width: 64px;
     overflow: hidden;
     padding-left: 16px;
     padding-right: 16px;
+    padding-top: 6px;
+    padding-bottom: 6px;
     text-decoration: none;
 }
 
-.cmds-header__agency-logo {
-    height: 80px;
-    margin-right: 1px;
-    padding-top: 6px;
-}
-
-
 .cmds-header__agency-logo-image {
-    height: 48px;
+    height: 32px;
     max-width: 100%;
     width: auto;
 }
 
-.t-light-header .cmds-header__site-name  {
+.t-light-header .cmds-header__site-name {
     color: #333c4e;
     text-shadow: none;
+}
+
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-header__site-name {
+        font-size: 22px;
+        margin-top: -5.008px;
+    }
+
+    .cmds-header__agency-logo {
+        margin-left: -16px;
+        height: 80px;
+        margin-right: 1px;
+        padding-top: 6px;
+        padding-bottom: 0;
+    }
+
+    .cmds-header__agency-logo-image {
+        height: 48px;
+        max-width: 100%;
+        width: auto;
+    }
 }

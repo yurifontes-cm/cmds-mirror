@@ -3,6 +3,7 @@
 $cm-brand-purple: #7856ff;
 $cm-brand-purple-highlight: #886aff;
 $cm-brand-navigation-background: #111324;
+$cm-brand-purple-lighter: #ccc0ff;
 
 $cm-brand-font-family: Open Sans, Helvetica Neue, sans-serif;
 
@@ -23,8 +24,15 @@ $cm-header-logo-height: 53.0008px;
 
 $cm-header-small-screen-breakpoint: 1132px;
 $cm-header-large-screen-breakpoint: 1280px;
+$cm-header-height-small: 48px;
+$cm-header-agency-height-large: 80px;
 
 /**
  * What are the layers here?
 
  */
+
+/** Agency  */
+:root {
+    --agency-background-color: #fff;
+}

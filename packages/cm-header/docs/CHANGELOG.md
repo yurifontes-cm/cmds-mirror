@@ -1,3 +1,8 @@
+### 16.0.0 (24 Feb 2022)
+* Change: Add small-screen-friendly menu to agency account type.
+* Change: Add focus states to agency avatar.
+* Fix: Align the client caret and dropdown icons with text in large screen mode.
+
 ### 15.2.0 (16 Feb 2022)
 * Add: better breakpoint handling between 1024px and 1280px.
 

@@ -212,7 +212,7 @@ export const createAgencyAdminLinks = (accountId: string, clientId: string): Age
     ];
 };
 
-interface AgencySecondaryLink {
+export interface AgencySecondaryLink {
     link: string;
     name: string;
     permissions: string[];

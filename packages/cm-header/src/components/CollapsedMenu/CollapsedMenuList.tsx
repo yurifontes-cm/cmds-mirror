@@ -1,4 +1,4 @@
-import React, {useRef, useLayoutEffect, useContext} from 'react';
+import React, {useLayoutEffect, useContext, useState} from 'react';
 import FocusLock from 'react-focus-lock';
 import classNames from 'classnames';
 import {CloseIcon} from '@cmds/icon';
@@ -6,21 +6,33 @@ import {ActivePageContext} from '../../ActivePageContext';
 
 import './CollapsedMenuList.scss';
 
+export type BaseLink = {
+    link: string;
+    id: string;
+    name: string;
+    qaHook?: string;
+    isActive?: boolean;
+};
+
 interface CollapsedMenuProps {
-    links: any[];
+    links: BaseLink[];
+    secondaryLinks?: any[];
+    title?: string;
     onClose: () => void;
     bannerSlot?: React.ReactNode;
+    topSlot?: React.ReactNode;
 }
-const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => {
+const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title, topSlot}: CollapsedMenuProps) => {
     const {activePage} = useContext(ActivePageContext);
-    const collapsedMenu = useRef<HTMLDivElement>(null);
+    const [isMenuActive, setMenuIsActive] = useState(false);
 
     useLayoutEffect(() => {
         function handleStyles() {
             setTimeout(() => {
-                if (collapsedMenu.current !== null) {
-                    collapsedMenu.current.classList.add('cmds-collapsed-menu-list--is-active');
-                }
+                // Need to trigger the active in the timeout so the animation triggers
+                // We are using state instead of adding to the div through .classList.add()
+                // so it keeps active whilst link items change/on re-render
+                setMenuIsActive(true);
 
                 const body = document.querySelector('body');
 
@@ -45,25 +57,57 @@ const CollapsedMenuList = ({links, onClose, bannerSlot}: CollapsedMenuProps) => 
         };
     }, []);
 
+    const hasSecondaryLinks = secondaryLinks !== undefined && secondaryLinks.length > 0;
+
     return (
         <FocusLock>
-            <div ref={collapsedMenu} className="cmds-collapsed-menu-list">
-                <ul>
-                    {links.map(({name, link, id, qaOverride}: any) => (
-                        <li key={`collapsed-site-navigation-${id}`} className="cmds-collapsed-menu-list__item">
-                            <a
-                                className={classNames({
-                                    'cmds-collapsed-menu-list__item-link': true,
-                                    [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
-                                    'is-active': id === activePage,
-                                })}
-                                href={link}
-                                title={name}>
-                                <span>{name}</span>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
+            <div
+                className={classNames({
+                    'cmds-collapsed-menu-list': true,
+                    'cmds-collapsed-menu-list--is-active': isMenuActive,
+                })}>
+                <div>
+                    {title ? <h1 className="cmds-collapsed-menu-list__title cmds-g-truncate">{title}</h1> : null}
+                    {topSlot ? <div className="cmds-collapsed-menu-list__top-slot">{topSlot}</div> : null}
+                    <ul className="cmds-collapsed-menu-list__primary-links">
+                        {links.map(({name, link, id, qaOverride, isActive}: any) => (
+                            <li
+                                key={`collapsed-site-navigation-primary-${id}`}
+                                className="cmds-collapsed-menu-list__item">
+                                <a
+                                    className={classNames({
+                                        'cmds-collapsed-menu-list__item-link': true,
+                                        [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
+                                        'is-active': id === activePage || isActive,
+                                    })}
+                                    href={link}
+                                    title={name}>
+                                    <span>{name}</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    {hasSecondaryLinks ? (
+                        <ul className="cmds-collapsed-menu-list__secondary-links">
+                            {secondaryLinks.map(({name, link, id, qaOverride}: any) => (
+                                <li
+                                    key={`collapsed-site-navigation-secondary-${id}`}
+                                    className="cmds-collapsed-menu-list__item">
+                                    <a
+                                        className={classNames({
+                                            'cmds-collapsed-menu-list__item-link': true,
+                                            [`qa-collapsed-nav-secondary-link-${qaOverride ?? name}`]: true,
+                                            'is-active': id === activePage,
+                                        })}
+                                        href={link}
+                                        title={name}>
+                                        <span>{name}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : null}
+                </div>
                 <div className="cmds-collapsed-menu-list__banner-slot cmds-g-layout-horizontal-center">
                     {bannerSlot}
                 </div>

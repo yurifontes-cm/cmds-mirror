@@ -25,9 +25,9 @@ interface AgencyHeaderProps {
 
 const AgencyHeader = ({backgroundColor}: AgencyHeaderProps) => {
     const {isHeaderLayerActive} = useContext(ActiveLayerContext);
-    const {clientId, permissions, name, isTabsMode} = useContext(HeaderUserDataContext);
+    const {isTabsMode} = useContext(HeaderUserDataContext);
 
-    const {isAgencyAdminPageActive, activePage} = useContext(ActivePageContext);
+    const {isAgencyAdminPageActive} = useContext(ActivePageContext);
 
     return (
         <header
@@ -43,40 +43,6 @@ const AgencyHeader = ({backgroundColor}: AgencyHeaderProps) => {
             {!isAgencyAdminPageActive && (
                 <SiteNavigationPanel isAgencyClient={true}>
                     <SiteNavigation />
-                    <nav aria-label="Sub navigation" className="qa-agency-secondary-links" role="navigation">
-                        <ul className="cmds-header__site-navigation-secondary">
-                            {createAgencySiteNavigationSecondaryLinks(clientId!)
-                                .filter((item) => {
-                                    const hasNoPermissionRequirement = item.permissions.length === 0;
-
-                                    if (hasNoPermissionRequirement) {
-                                        return true;
-                                    }
-
-                                    return (
-                                        permissions!.admin ||
-                                        (item.permissions.every((permission) => permissions![permission] as boolean) &&
-                                            !isTabsMode)
-                                    );
-                                })
-                                .map(({name: linkName, link, qaHook, id}, index) => {
-                                    return (
-                                        <li key={`agencySiteNavigation-${index}`}>
-                                            <a
-                                                className={classNames({
-                                                    'cmds-header__site-navigation-secondary-link': true,
-                                                    'cmds-header__site-navigation-link--agency': true,
-                                                    'is-active': activePage === id,
-                                                    [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
-                                                })}
-                                                href={link}>
-                                                <span>{linkName}</span>
-                                            </a>
-                                        </li>
-                                    );
-                                })}
-                        </ul>
-                    </nav>
                 </SiteNavigationPanel>
             )}
         </header>

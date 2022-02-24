@@ -7,12 +7,9 @@
     height: 49.008px;
     outline: 0;
 }
-.cmds-cm-header--agency .cmds-header__avatar-menu {
-    margin-right: -16px;
-}
 
 @media (min-width: $cm-header-small-screen-breakpoint) {
-    .cmds-cm-header--direct .cmds-header__avatar-menu {
+    .cmds-header__avatar-menu {
         margin-right: -16px;
     }
 }
@@ -33,12 +30,8 @@
     transition: color 0.11s;
 }
 
-.cmds-cm-header--agency .cmds-header__avatar-name {
-    display: block;
-}
-
 @media (min-width: $cm-header-large-screen-breakpoint) {
-    .cmds-cm-header--direct .cmds-header__avatar-name {
+    .cmds-header__avatar-name {
         display: block;
     }
 }
@@ -54,7 +47,13 @@
 }
 
 .cmds-header__avatar-menu.cmds-header__avatar-menu--agency {
-    height: 80px;
+    height: $cm-header-height-small;
+}
+
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-header__avatar-menu.cmds-header__avatar-menu--agency {
+        height: $cm-header-agency-height-large;
+    }
 }
 
 .cmds-header__avatar-menu--agency .cmds-header__avatar-name {

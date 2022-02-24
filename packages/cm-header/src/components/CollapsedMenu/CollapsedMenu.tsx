@@ -1,14 +1,16 @@
 import React, {useEffect, useState, useContext} from 'react';
 import {HamburgerIcon} from '../Icons';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {CollapsedMenuList} from './CollapsedMenuList';
+import {BaseLink, CollapsedMenuList} from './CollapsedMenuList';
 import {ActiveLayerContext} from '../../ActiveLayerContext';
 import './CollapsedMenu.scss';
 
 interface CollapsedMenuProps {
-    links: any[];
+    links: BaseLink[];
+    secondaryLinks?: any[];
+    title?: string;
 }
-const CollapsedMenu = ({links}: CollapsedMenuProps) => {
+const CollapsedMenu = ({links, secondaryLinks, title}: CollapsedMenuProps) => {
     const [isMenuActive, setMenuActive] = useState(false);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
 
@@ -34,7 +36,12 @@ const CollapsedMenu = ({links}: CollapsedMenuProps) => {
                     }}
                     id="collapsed-navigation-panel"
                     excludeIds={['cmds-collapsed-menu-trigger']}>
-                    <CollapsedMenuList links={links} onClose={() => setMenuActive(false)} />
+                    <CollapsedMenuList
+                        title={title}
+                        links={links}
+                        secondaryLinks={secondaryLinks}
+                        onClose={() => setMenuActive(false)}
+                    />
                 </ReactClickOutside>
             ) : null}
         </div>

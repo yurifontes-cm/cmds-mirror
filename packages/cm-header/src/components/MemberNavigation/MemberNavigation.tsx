@@ -51,7 +51,7 @@ const getMemberLinks = (clientId: string, permissions: Permissions, accountType?
 const MemberNavigation = () => {
     const {notifications, notificationsActions} = useContext(NotificationsContext);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
-    const {permissions, billingPlanSelected, billingPlanSource, accountType, clientId} = useContext(
+    const {permissions, billingPlanSelected, billingPlanSource, accountType, clientId, siteName} = useContext(
         HeaderUserDataContext
     );
 
@@ -117,10 +117,12 @@ const MemberNavigation = () => {
         focusPreviousElementInList(menu!);
     };
 
+    const isDirect = accountType === ACCOUNT_TYPES.direct;
+
     return (
         <nav aria-label="My Account navigation">
             <ul className="cmds-member-navigation">
-                {!billingPlanSelected && accountType === ACCOUNT_TYPES.direct && (
+                {!billingPlanSelected && isDirect && (
                     <li className="cmds-member-navigation__large-screen-wrapper">
                         <Pill link={`/account/billing/plan?s=${billingPlanSource}`} text="View Plans" />
                     </li>
@@ -199,10 +201,11 @@ const MemberNavigation = () => {
                                         callback={toggleActive}
                                         excludeIds={[MEMBER_MENU_ID[accountType!]]}>
                                         <CollapsedMenuList
+                                            title={isDirect ? undefined : siteName}
                                             links={links}
                                             onClose={() => setActive(false)}
                                             bannerSlot={
-                                                !billingPlanSelected && accountType === ACCOUNT_TYPES.direct ? (
+                                                !billingPlanSelected && isDirect ? (
                                                     <CollapsedViewPlans
                                                         link={`/account/billing/plan?s=${billingPlanSource}`}
                                                     />

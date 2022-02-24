@@ -1,0 +1,16 @@
+@import '@cmds/css-internal/index.scss';
+@import '../tokens.scss';
+
+.cmds-takeover-agency-client-navigation__client-name,
+.cmds-takeover-agency-client-navigation__trigger {
+    color: $cmds-g-color-white;
+    font-size: rem($cmds-g-font-size--base);
+    font-weight: $cmds-g-font-weight--medium;
+    padding: rem($cmds-g-space-tiny);
+}
+
+.cmds-takeover-agency-client-navigation__trigger {
+    align-items: center;
+    column-gap: rem(4);
+    display: flex;
+}

@@ -1,8 +1,13 @@
+@import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
 .cmds-header__agency-panel {
     background-color: $cm-brand-header-default-agency-background;
     position: relative;
+}
+
+.cmds-header__agency-panel:focus-within {
+    z-index: $cmds-g-layer-2;
 }
 
 .cmds-header__agency-panel.is-white {

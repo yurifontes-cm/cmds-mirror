@@ -13,38 +13,38 @@
 
 // Agency (no small screen handling)
 
-.cmds-cm-header--agency .cmds-member-navigation__small-screen-wrapper {
-    display: none;
-}
+// .cmds-cm-header--agency .cmds-member-navigation__small-screen-wrapper {
+//     display: none;
+// }
 
-.cmds-cm-header--agency .cmds-member-navigation__large-screen-wrapper {
-    display: block;
-}
+// .cmds-cm-header--agency .cmds-member-navigation__large-screen-wrapper {
+//     display: block;
+// }
 
 // Direct with small screen handling
 
-.cmds-cm-header--direct .cmds-member-navigation__member-link {
+ .cmds-member-navigation__member-link {
     display: none;
 }
 
-.cmds-cm-header--direct .cmds-member-navigation__small-screen-wrapper {
+.cmds-member-navigation__small-screen-wrapper {
     display: block;
 }
 
-.cmds-cm-header--direct .cmds-member-navigation__large-screen-wrapper {
+.cmds-member-navigation__large-screen-wrapper {
     display: none;
 }
 
 @media (min-width: $cm-header-small-screen-breakpoint) {
-    .cmds-cm-header--direct .cmds-member-navigation__member-link {
+    .cmds-member-navigation__member-link {
         display: flex;
     }
 
-    .cmds-cm-header--direct .cmds-member-navigation__small-screen-wrapper {
+    .cmds-member-navigation__small-screen-wrapper {
         display: none;
     }
 
-    .cmds-cm-header--direct .cmds-member-navigation__large-screen-wrapper {
+    .cmds-member-navigation__large-screen-wrapper {
         display: inherit;
     }
 }
