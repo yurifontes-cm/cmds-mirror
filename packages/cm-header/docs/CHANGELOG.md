@@ -1,3 +1,5 @@
+### 16.0.1 (24 Feb 2022)
+* Fix: Rename root variable to `--cmds-agency-background-color`
 ### 16.0.0 (24 Feb 2022)
 * Change: Add small-screen-friendly menu to agency account type.
 * Change: Add focus states to agency avatar.
