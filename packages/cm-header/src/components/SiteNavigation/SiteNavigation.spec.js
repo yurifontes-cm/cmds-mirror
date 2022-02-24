@@ -17,7 +17,32 @@ describe('Navigation', () => {
                         campaigns: true,
                         automation: true,
                         transactional: true,
-                        isAdmin: false,
+                        admin: false,
+                        subscribers: true,
+                        insights: true,
+                        integrations: true,
+                    },
+                }}>
+                <SiteNavigation />
+            </HeaderUserDataProvider>
+        );
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render agency correctly', () => {
+        const {container} = render(
+            <HeaderUserDataProvider
+                headerUserData={{
+                    accountType: 'Agency',
+                    clientId: '123',
+                    name: 'Chris',
+                    permissions: {
+                        overview: true,
+                        campaigns: true,
+                        automation: true,
+                        transactional: true,
+                        admin: true,
                         subscribers: true,
                         insights: true,
                         integrations: true,
@@ -40,7 +65,7 @@ describe('Navigation', () => {
                     permissions: {
                         overview: false,
                         campaigns: true,
-                        isAdmin: false,
+                        admin: false,
                         automation: true,
                         transactional: false,
                         subscribers: true,
