@@ -1,6 +1,8 @@
+#### 1.4.3 (24 Feb 2022)
+* Fix: Add `display: block` to `svg` elements inside of `ActionBarButton` to remove unwanted whitespace.
+
 #### 1.4.2 (24 Feb 2022)
 * Fix: Apply more generic margin to action slot items.
-* Fix: Add `display: block` to `svg` elements inside of `ActionBarButton` to remove unwanted whitespace.
 * Fix: Make `text` property ReactNode.
 * Fix: Remove redundant cursor CSS on disabled button.
 * Fix: Add `qaOverride` prop for QA hook.
