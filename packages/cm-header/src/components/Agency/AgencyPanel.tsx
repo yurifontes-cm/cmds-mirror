@@ -22,7 +22,7 @@ const AgencyPanel = ({backgroundColor}: AgencyPanelProps) => {
     const isAgencyPanelActive = permissions!.admin === true && isAgencyAdminPageActive;
     const agencyStyles = {
         backgroundColor: hexBackground,
-        '--agency-background-color': hexBackground,
+        '--cmds-agency-background-color': hexBackground,
     } as React.CSSProperties;
 
     return (

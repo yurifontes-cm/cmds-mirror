@@ -17,9 +17,9 @@ $cmds-header-avatar-size: 30px;
 }
 
 .cmds-cm-header--agency .cmds-header__avatar-menu:focus .cmds-header-avatar {
-    box-shadow: 0 0 0 3px var(--agency-background-color), 0 0 0 4px $cmds-g-color-white;
+    box-shadow: 0 0 0 3px var(--cmds-agency-background-color), 0 0 0 4px $cmds-g-color-white;
 }
 
 .cmds-cm-header--agency.t-light-header .cmds-header__avatar-menu:focus .cmds-header-avatar {
-    box-shadow: 0 0 0 3px var(--agency-background-color), 0 0 0 4px $cmds-g-color-grey;
+    box-shadow: 0 0 0 3px var(--cmds-agency-background-color), 0 0 0 4px $cmds-g-color-grey;
 }
