@@ -357,7 +357,7 @@ const DialogExamples = () => {
 
 
 
-    const dialogFormOverrideOutput = `<form>
+    const dialogFormOverrideOutput = `<form onSubmit={(e) => {e.preventDefault();}}>
                     <Dialog
                         ariaLabel="Delete list?"
                         id="example-dialog" ${
