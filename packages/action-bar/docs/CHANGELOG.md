@@ -1,3 +1,10 @@
+#### 1.4.2 (24 Feb 2022)
+* Fix: Apply more generic margin to action slot items.
+* Fix: Add `display: block` to `svg` elements inside of `ActionBarButton` to remove unwanted whitespace.
+* Fix: Make `text` property ReactNode.
+* Fix: Remove redundant cursor CSS on disabled button.
+* Fix: Add `qaOverride` prop for QA hook.
+
 #### 1.4.1 (23 Feb 2022)
 * Fix: Make `onClick` optional.
 * Fix: Remove built-in padding between action items.
@@ -6,10 +13,10 @@
 * Add: Improved focus states to `ActionBarButton`.
 
 #### 1.3.8 (17 Jan 2022)
-* Fix: Remove unnecessary icon import from ActionBarButton.
+* Fix: Remove unnecessary icon import from `ActionBarButton`.
 
 #### 1.3.1 (16 Jun 2021)
-* Fix: key warning when using ActionBar
+* Fix: key warning when using `ActionBar`.
 
 #### 1.3.0 (20 Apr 2021)
 * Add: `version` to manage visual breaking changes.
