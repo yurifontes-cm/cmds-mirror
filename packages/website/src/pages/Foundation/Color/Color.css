@@ -3,7 +3,13 @@
     --cmds-docs-dimensions-color-swatch-size-large: 11rem;
 }
 
-.cmds-docs-color-swatch {
+.c-color-swatch {
+    padding: 0.5rem 0 1.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.c-color-swatch__swatch {
     border-radius: 50%;
     width: var(--cmds-docs-dimensions-color-swatch-size);
     height: var(--cmds-docs-dimensions-color-swatch-size);
@@ -14,11 +20,11 @@
     font-size: var(--cmds-docs-font-size-12);
 }
 
-.cmds-docs-color-swatch:focus {
+.c-color-swatch__swatch:focus {
     outline: 0;
 }
 
-.cmds-docs-color-swatch.cmds-docs-color-swatch--large {
+.c-color-swatch__swatch.c-color-swatch__swatch--large {
     width: var(--cmds-docs-dimensions-color-swatch-size-large);
     height: var(--cmds-docs-dimensions-color-swatch-size-large);
     font-size: var(--cmds-docs-font-size-14);
@@ -29,10 +35,25 @@
     margin-top: 0;
 }
 
-.cmds-docs-color-column {
+/* .cmds-docs-color-column {
     display: grid;
     grid-template-columns: 1fr;
     grid-gap: 1rem;
     padding: 0.5rem 0 1.5rem;
     display: 'grid';
+} */
+
+.c-color-swatch .c-color-swatch__names {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.c-color-swatch .c-color-swatch__names .c-color-swatch__title {
+    margin: 0;
+    padding: 0;
+}
+
+.c-color-swatch .c-color-swatch__names .c-color-swatch__property-name {
+    text-align: left;
+    font-size: 14px;
 }

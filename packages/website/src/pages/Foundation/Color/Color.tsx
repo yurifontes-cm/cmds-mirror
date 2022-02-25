@@ -65,7 +65,6 @@ const Color = () => {
                     <ColorGroup colors={greyColoursEnvelope} />
                     <ColorGroup colors={purpleColours} />
                     <ColorGroup colors={tealColours} />
-
                 </ColorLayout>
 
                 <ColorLayout columns={4} title="Envelope secondary palette">
@@ -79,7 +78,6 @@ const Color = () => {
                     <ColorGroup colors={yellowColours} />
                     <ColorGroup colors={redColoursEnvelope} />
                 </ColorLayout>
-
 
                 <ColorLayout columns={4} title="CMDS palette">
                     <ColorGroup colors={greyColours} />

@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {InfoTip} from '../../../components/InfoTip';
 import copy from 'clipboard-copy';
+import {CopyButton} from '../../../components/CopyButton';
 
 interface ColorSwatch {
     id: string;
@@ -10,6 +11,7 @@ interface ColorSwatch {
     color?: string;
     style?: any;
     title?: string;
+    propertyName?: string;
 }
 const ColorSwatch = ({
     id,
@@ -19,6 +21,7 @@ const ColorSwatch = ({
     color = 'rgba(0, 0, 0, 0.9)',
     style = {},
     title,
+    propertyName,
 }: ColorSwatch) => {
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
         const {currentTarget} = event;
@@ -29,25 +32,29 @@ const ColorSwatch = ({
     };
 
     return (
-        <div style={{display: 'flex', gap: '1rem'}}>
+        <div className="c-color-swatch">
             <InfoTip
                 id={id}
                 infoTipSlot={<span>{description}</span>}
                 infoTipTrigger={
                     <button
                         onClick={copyCode}
-                        className={`cmds-docs-color-swatch cmds-docs-color-swatch--${size}`}
+                        className={`c-color-swatch__swatch c-color-swatch__swatch--${size}`}
                         style={{backgroundColor, ...style}}>
-                        <span className="cmds-docs-color-swatch__name">
+                        <span className="c-color-swatch__color">
                             <code style={{color}}>{backgroundColor}</code>
                         </span>
                     </button>
                 }
             />
-            {title
-            ? <p>
-                {title}
-            </p> : null}
+            <div className="c-color-swatch__names">
+                {title ? <p className="c-color-swatch__title">{title}</p> : null}
+                {propertyName ? (
+                    <CopyButton className="c-color-swatch__property-name">
+                        <code>{propertyName}</code>
+                    </CopyButton>
+                ) : null}
+            </div>
         </div>
     );
 };
