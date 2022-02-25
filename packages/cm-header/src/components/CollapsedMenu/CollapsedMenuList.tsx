@@ -70,14 +70,15 @@ const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title, t
                     {title ? <h1 className="cmds-collapsed-menu-list__title cmds-g-truncate">{title}</h1> : null}
                     {topSlot ? <div className="cmds-collapsed-menu-list__top-slot">{topSlot}</div> : null}
                     <ul className="cmds-collapsed-menu-list__primary-links">
-                        {links.map(({name, link, id, qaOverride, isActive}: any) => (
+                        {links.map(({name, link, id, qaOverride, qaHook, isActive}: any) => (
                             <li
                                 key={`collapsed-site-navigation-primary-${id}`}
                                 className="cmds-collapsed-menu-list__item">
                                 <a
                                     className={classNames({
                                         'cmds-collapsed-menu-list__item-link': true,
-                                        [`qa-collapsed-nav-main-link-${qaOverride ?? name}`]: true,
+                                        [`qa-collapsed-nav-main-link-${qaOverride ?? qaHook}`]: true,
+                                        [`qa-drop-down-menu-list-link-${qaHook}`]: true,
                                         'is-active': id === activePage || isActive,
                                     })}
                                     href={link}
