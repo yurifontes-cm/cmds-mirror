@@ -25,7 +25,7 @@
     "@cm-utils/polyfills": "^3.4.3",
     "@cm-utils/react-click-outside": "^3.0.1",
     "@cm-utils/react-toggle-active": "^2.2.0",
-    "@cmds/action-bar": "^1.4.2",
+    "@cmds/action-bar": "^1.4.3",
     "@cmds/activity-gauge": "^5.1.8",
     "@cmds/avatar": "^0.1.0",
     "@cmds/banner": "^11.3.0",
