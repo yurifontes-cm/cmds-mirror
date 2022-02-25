@@ -26,7 +26,7 @@ exports[`CollapsedMenuList should render as expected 1`] = `
             class="cmds-collapsed-menu-list__item"
           >
             <a
-              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-undefined qa-drop-down-menu-list-link-undefined is-active"
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-overview qa-drop-down-menu-list-link-overview is-active"
               href="/overview/7A9C2FC7378FE3A5"
               title="Overview"
             >
@@ -52,7 +52,7 @@ exports[`CollapsedMenuList should render as expected 1`] = `
             class="cmds-collapsed-menu-list__item"
           >
             <a
-              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-undefined qa-drop-down-menu-list-link-undefined"
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-automation qa-drop-down-menu-list-link-automation"
               href="/automation/7A9C2FC7378FE3A5"
               title="Automation"
             >
@@ -78,7 +78,7 @@ exports[`CollapsedMenuList should render as expected 1`] = `
             class="cmds-collapsed-menu-list__item"
           >
             <a
-              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-lists-and-subscriber qa-drop-down-menu-list-link-undefined"
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-lists-and-subscriber qa-drop-down-menu-list-link-lists-and-subscriber"
               href="/audience/7A9C2FC7378FE3A5"
               title="Lists & subscribers"
             >
@@ -188,7 +188,7 @@ exports[`CollapsedMenuList should render as expected with secondary links 1`] = 
             class="cmds-collapsed-menu-list__item"
           >
             <a
-              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-undefined qa-drop-down-menu-list-link-undefined is-active"
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-overview qa-drop-down-menu-list-link-overview is-active"
               href="/overview/7A9C2FC7378FE3A5"
               title="Overview"
             >
@@ -214,7 +214,7 @@ exports[`CollapsedMenuList should render as expected with secondary links 1`] = 
             class="cmds-collapsed-menu-list__item"
           >
             <a
-              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-undefined qa-drop-down-menu-list-link-undefined"
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-automation qa-drop-down-menu-list-link-automation"
               href="/automation/7A9C2FC7378FE3A5"
               title="Automation"
             >
@@ -240,7 +240,7 @@ exports[`CollapsedMenuList should render as expected with secondary links 1`] = 
             class="cmds-collapsed-menu-list__item"
           >
             <a
-              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-lists-and-subscriber qa-drop-down-menu-list-link-undefined"
+              class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-main-link-lists-and-subscriber qa-drop-down-menu-list-link-lists-and-subscriber"
               href="/audience/7A9C2FC7378FE3A5"
               title="Lists & subscribers"
             >
