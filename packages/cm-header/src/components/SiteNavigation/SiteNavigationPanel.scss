@@ -33,12 +33,18 @@
         margin-left: -16px;
     }
 
-    .cmds-site-navigation-panel__inner > * {
+    .cmds-site-navigation-panel__inner > :first-child {
         padding-left: 15px;
     }
 
     .cmds-header__inner-agency-offset {
         margin-left: -21px;
         margin-right: 0;
+    }
+}
+
+@media (min-width: $cm-header-medium-screen-breakpoint) {
+    .cmds-site-navigation-panel__inner > * {
+        padding-left: 15px;
     }
 }

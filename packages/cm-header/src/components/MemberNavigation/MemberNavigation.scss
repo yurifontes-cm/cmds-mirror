@@ -11,19 +11,7 @@
     margin-left: 12px;
 }
 
-// Agency (no small screen handling)
-
-// .cmds-cm-header--agency .cmds-member-navigation__small-screen-wrapper {
-//     display: none;
-// }
-
-// .cmds-cm-header--agency .cmds-member-navigation__large-screen-wrapper {
-//     display: block;
-// }
-
-// Direct with small screen handling
-
- .cmds-member-navigation__member-link {
+.cmds-member-navigation__member-link {
     display: none;
 }
 
@@ -46,6 +34,22 @@
 
     .cmds-member-navigation__large-screen-wrapper {
         display: inherit;
+    }
+
+    .cmds-member-navigation > li,
+    .cmds-member-navigation__member-link {
+        margin-left: 8px;
+    }
+
+    .cmds-member-navigation > :first-child {
+        margin-left: 0;
+    }
+}
+
+@media (min-width: $cm-header-medium-screen-breakpoint) {
+    .cmds-member-navigation > li,
+    .cmds-member-navigation__member-link {
+        margin-left: 12px;
     }
 }
 
