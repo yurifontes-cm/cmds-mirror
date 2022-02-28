@@ -2,12 +2,6 @@ const path = require('path');
 const {getIfUtils} = require('webpack-config-utils');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const autoprefixer = require('autoprefixer');
-const precss = require('precss');
-const postcssImport = require('postcss-import');
-const postcssFunction = require('postcss-functions');
-const postcssVars = require('postcss-advanced-variables');
-const postcssRgba = require('postcss-hexrgba');
 
 const cwd = process.cwd();
 
@@ -45,7 +39,7 @@ const defaultPluginSet = ['@babel/plugin-proposal-class-properties', '@babel/plu
 
 const configuredPlugins = [...defaultPluginSet, ...getPlugins(preset), 'react-hot-loader/babel'];
 
-const legacyBrowserList = ['ie >= 11', 'last 2 versions'];
+const legacyBrowserList = ['last 2 versions'];
 
 const configureBabel = ({browsers = [], presets = [], plugins = []}) => {
     return {
@@ -127,6 +121,8 @@ const baseConfiguration = {
         hot: true,
         inline: true,
         open: true,
+        disableHostCheck: true,
+        host: '0.0.0.0',
         overlay: true,
         stats: {
             assets: false,
