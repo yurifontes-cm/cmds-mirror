@@ -1,3 +1,6 @@
+### 16.0.3 (28 Feb 2022)
+* Change: Update breakpoints to collapse below 1024px, and have spacing changes between 1024px and 1132px
+
 ### 16.0.2 (25 Feb 2022)
 * Fix: Ensure qahooks in dropdown menu match the ones in the menu list on desktop.
 
