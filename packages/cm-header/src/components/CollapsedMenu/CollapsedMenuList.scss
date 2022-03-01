@@ -202,7 +202,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 .cmds-collapsed-menu-list__close-button {
     border-radius: rem($cmds-g-border-radius-small);
     line-height: 1;
-    padding: rem(4);
+    padding: rem($cmds-g-space-micro);
     position: fixed;
     right: rem($cmds-g-space-small);
     top: rem($cmds-g-space-small);

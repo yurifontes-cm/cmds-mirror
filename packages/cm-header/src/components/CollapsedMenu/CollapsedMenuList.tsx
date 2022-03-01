@@ -70,6 +70,7 @@ const CollapsedMenuList = ({
     }, []);
 
     const hasSecondaryLinks = secondaryLinks !== undefined && secondaryLinks.length > 0;
+    const shouldFancyAnimate = links.length + (secondaryLinks?.length ?? 0) < 11;
 
     return (
         <FocusLock>
@@ -78,7 +79,7 @@ const CollapsedMenuList = ({
                     'cmds-collapsed-menu-list': true,
                     'cmds-collapsed-menu-list--is-active': isMenuActive,
                     [`cmds-collapsed-menu-list--${appearance}`]: !!appearance,
-                    'cmds-collapsed-menu-list--fancy-animate': links.length + (secondaryLinks?.length ?? 0) < 11,
+                    'cmds-collapsed-menu-list--fancy-animate': shouldFancyAnimate,
                 })}>
                 <div>
                     {title ? <h1 className="cmds-collapsed-menu-list__title cmds-g-truncate">{title}</h1> : null}
