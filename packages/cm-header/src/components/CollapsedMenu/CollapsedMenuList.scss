@@ -179,11 +179,11 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 }
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__item-link.is-active {
-    color: $cmds-g-color-blue-800;
+    color: $cmds-g-color-link;
     font-weight: $cmds-g-font-weight--medium;
 
     ::after {
-        background-color: $cmds-g-color-blue-800;
+        background-color: $cmds-g-color-link;
         content: '';
         height: 28px;
         left: rem(8);
