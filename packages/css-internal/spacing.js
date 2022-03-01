@@ -10,6 +10,14 @@ export const spacing = [
            },
            {
                aliasIds: [],
+               id: '$cmds-g-space-micro',
+               value: '4px',
+               type: 'spacing',
+               category: 'Spacing',
+               keywords: ['spacing', 'space', 'padding', '0.25rem'],
+           },
+           {
+               aliasIds: [],
                id: '$cmds-g-space-tiny',
                value: '8px',
                type: 'spacing',
