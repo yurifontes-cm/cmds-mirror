@@ -55,6 +55,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list__item {
     opacity: 0;
+    padding: 0 rem($cmds-cm-header-collapsed-menu-list-padding) 0 rem($cmds-cm-header-collapsed-menu-list-padding);
     transform: translateX(-20px);
     transition: all $cmds-g-transition-fast ease;
 }
@@ -68,37 +69,45 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 * If you are updating transition-delays for cmds-collapsed-menu-list__item, also update cmds-collapsed-menu-list__banner-slot
 */
 
-.cmds-cm-header--direct .cmds-collapsed-menu-list__item {
-    &:nth-child(1) {
+.cmds-collapsed-menu-list--fancy-animate .cmds-collapsed-menu-list__links .cmds-collapsed-menu-list__item {
+    &:nth-of-type(1) {
         transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-1;
     }
 
-    &:nth-child(2) {
+    &:nth-of-type(2) {
         transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-2;
     }
 
-    &:nth-child(3) {
+    &:nth-of-type(3) {
         transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-3;
     }
 
-    &:nth-child(4) {
+    &:nth-of-type(4) {
         transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-4;
     }
 
-    &:nth-child(5) {
+    &:nth-of-type(5) {
         transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-5;
     }
 
-    &:nth-child(6) {
+    &:nth-of-type(6) {
         transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-6;
     }
 
-    &:nth-child(7) {
+    &:nth-of-type(7) {
         transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-7;
     }
 
-    &:nth-child(8) {
+    &:nth-of-type(8) {
         transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-8;
+    }
+
+    &:nth-of-type(9) {
+        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-9;
+    }
+
+    &:nth-of-type(10) {
+        transition-delay: $cmds-cm-header-collapsed-menu-transition-delay-10;
     }
 }
 
@@ -126,7 +135,6 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__item-link:focus {
     background-color: $cmds-g-color-grey-200;
-    // color: #fff;
     outline: 0;
 }
 
@@ -185,14 +193,6 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
     &:focus {
         background-color: $cmds-g-color-grey-200;
     }
-}
-
-.cmds-cm-header--agency .cmds-collapsed-menu-list__secondary-links {
-    border-top: 1px solid $cmds-g-color-grey;
-}
-
-.cmds-cm-header--direct .cmds-collapsed-menu-list__secondary-links {
-    border-top: 1px solid $cmds-g-color-white;
 }
 
 /**
@@ -262,14 +262,8 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 * Spacing of slots and links
 */
 
-.cmds-collapsed-menu-list__primary-links {
-    padding: rem($cmds-g-space-regular) rem($cmds-cm-header-collapsed-menu-list-padding) rem($cmds-g-space-small)
-        rem($cmds-cm-header-collapsed-menu-list-padding);
-}
-
-.cmds-collapsed-menu-list__secondary-links {
-    padding: rem($cmds-g-space-small) rem($cmds-cm-header-collapsed-menu-list-padding)
-        rem($cmds-cm-header-collapsed-menu-list-padding) rem($cmds-cm-header-collapsed-menu-list-padding);
+.cmds-collapsed-menu-list__links {
+    padding: rem($cmds-g-space-regular) 0 rem($cmds-g-space-small) 0;
 }
 
 .cmds-collapsed-menu-list__top-slot {
@@ -277,10 +271,10 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
         rem($cmds-cm-header-collapsed-menu-slot-padding);
 }
 
-.cmds-collapsed-menu-list__top-slot + .cmds-collapsed-menu-list__primary-links {
+.cmds-collapsed-menu-list__top-slot + .cmds-collapsed-menu-list__links {
     padding-top: rem($cmds-g-space-small);
 }
 
-.cmds-collapsed-menu-list__title + .cmds-collapsed-menu-list__primary-links {
+.cmds-collapsed-menu-list__title + .cmds-collapsed-menu-list__links {
     padding-top: rem($cmds-g-space-small);
 }
