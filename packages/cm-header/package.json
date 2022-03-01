@@ -61,7 +61,7 @@
   "devDependencies": {
     "@cm-tools/proxyrep": "^1.2.1",
     "@cmds/css-global": "^15.1.2",
-    "@cmds/css-internal": "^6.3.2",
+    "@cmds/css-internal": "^6.4.0",
     "@cmds/icon": "^12.5.0",
     "cross-env": "^7.0.2",
     "fetch-mock": "^9.10.3",

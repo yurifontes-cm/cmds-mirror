@@ -169,7 +169,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
         background-color: $cmds-g-color-white;
         content: '';
         height: 28px;
-        left: rem(4);
+        left: rem($cmds-g-space-micro);
         position: absolute;
         top: 0;
         transform: translateY(50%);
