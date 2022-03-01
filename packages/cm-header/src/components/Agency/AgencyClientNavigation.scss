@@ -63,12 +63,12 @@
     text-shadow: none;
     &:hover,
     &:focus {
-        color: #333c4e !important;
+        color: $cm-brand-legacy-navigation-background !important;
     }
 }
 
 .t-light-header .cmds-agency-client-navigation__client-name {
-    color: #333c4e;
+    color: $cm-brand-legacy-navigation-background;
     text-shadow: none;
 }
 

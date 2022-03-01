@@ -24,7 +24,7 @@
 }
 
 .cmds-agency-admin-navigation__link {
-    color: #d8dee3;
+    color: $cm-header-agency-link-color;
     font-size: 14px;
     height: $cm-header-height-small;
     letter-spacing: 0.41px;
@@ -78,7 +78,7 @@
 .t-light-header .cmds-agency-admin-navigation__link.is-active,
 .t-light-header .cmds-agency-admin-navigation__link:focus,
 .t-light-header .cmds-agency-admin-navigation__link:hover {
-    color: #333c4e;
+    color: $cm-brand-legacy-navigation-background;
 }
 
 .cmds-agency-admin-navigation__link.is-active::after {
@@ -94,5 +94,5 @@
 .t-light-header .cmds-agency-admin-navigation__link.is-active,
 .t-light-header .cmds-agency-admin-navigation__link:focus,
 .t-light-header .cmds-agency-admin-navigation__link:hover {
-    color: #333c4e;
+    color: $cm-brand-legacy-navigation-background;
 }

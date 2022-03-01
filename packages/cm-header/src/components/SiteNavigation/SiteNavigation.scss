@@ -1,7 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
-$cmds-site-navigation-link-color: #d8dee3;
+$cmds-site-navigation-link-color: $cm-header-agency-link-color;
 
 // menu below 1024px
 .cmds-site-navigation__large-screen-wrapper {
@@ -49,7 +49,7 @@ $cmds-site-navigation-link-color: #d8dee3;
 }
 
 .cmds-header__site-navigation-secondary-link {
-    color: #d8dee3;
+    color: $cmds-site-navigation-link-color;
     display: block;
     font-size: 12px;
     letter-spacing: 0.672px;

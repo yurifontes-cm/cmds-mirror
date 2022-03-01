@@ -72,6 +72,7 @@ const TakeoverAgencyClientNavigation = () => {
                     </button>
                     {isActive ? (
                         <CollapsedMenuList
+                            appearance="light"
                             title="Clients"
                             topSlot={
                                 clientFilterEnabled ? (

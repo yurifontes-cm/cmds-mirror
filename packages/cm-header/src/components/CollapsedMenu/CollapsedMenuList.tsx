@@ -21,8 +21,19 @@ interface CollapsedMenuProps {
     onClose: () => void;
     bannerSlot?: React.ReactNode;
     topSlot?: React.ReactNode;
+    // Only affects agency menus
+    appearance?: 'light' | 'dark';
 }
-const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title, topSlot}: CollapsedMenuProps) => {
+
+const CollapsedMenuList = ({
+    links,
+    onClose,
+    bannerSlot,
+    secondaryLinks,
+    title,
+    topSlot,
+    appearance = 'dark',
+}: CollapsedMenuProps) => {
     const {activePage} = useContext(ActivePageContext);
     const [isMenuActive, setMenuIsActive] = useState(false);
 
@@ -65,6 +76,7 @@ const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title, t
                 className={classNames({
                     'cmds-collapsed-menu-list': true,
                     'cmds-collapsed-menu-list--is-active': isMenuActive,
+                    [`cmds-collapsed-menu-list--${appearance}`]: !!appearance,
                 })}>
                 <div>
                     {title ? <h1 className="cmds-collapsed-menu-list__title cmds-g-truncate">{title}</h1> : null}

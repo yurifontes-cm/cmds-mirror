@@ -40,8 +40,13 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 }
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list {
+    background: $cm-brand-legacy-navigation-background;
+    color: $cmds-g-color-white;
+}
+
+.cmds-cm-header--agency .cmds-collapsed-menu-list.cmds-collapsed-menu-list--light {
     background: $cmds-g-color-white;
-    color: $cmds-g-color-black;
+    color: $cmds-g-color-text-primary;
 }
 
 .cmds-collapsed-menu-list.cmds-collapsed-menu-list--is-active {
@@ -114,15 +119,22 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 }
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list__item-link:focus {
-    background-color: $cmds-g-color-blue-500;
+    background-color: $cmds-g-color-blue-300;
+    color: $cmds-g-color-text-primary;
     outline: 0;
 }
 
-.cmds-cm-header--direct .cmds-collapsed-menu-list__item-link {
-    color: $cmds-g-color-white;
+.cmds-cm-header--agency .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__item-link:focus {
+    background-color: $cmds-g-color-grey-200;
+    // color: #fff;
+    outline: 0;
 }
 
-.cmds-cm-header--agency .cmds-collapsed-menu-list__item-link {
+.cmds-collapsed-menu-list__item-link {
+    color: $cm-header-agency-link-color;
+}
+
+.cmds-cm-header--agency .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__item-link {
     color: $cmds-g-color-text-primary;
 }
 
@@ -141,17 +153,53 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 }
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list__item-link.is-active {
-    color: $cmds-g-color-blue-500;
+    color: $cmds-g-color-white;
     font-weight: $cmds-g-font-weight--medium;
+    position: relative;
+
+    ::after {
+        background-color: $cmds-g-color-white;
+        content: '';
+        height: 28px;
+        left: rem(8);
+        position: absolute;
+        top: 0;
+        transform: translateY(50%);
+        width: 2px;
+    }
 
     &:focus {
-        color: $cmds-g-color-white;
-        background-color: $cmds-g-color-blue-500;
+        background-color: $cmds-g-color-blue-300;
+        color: $cmds-g-color-text-primary;
+
+        ::after {
+            background-color: $cmds-g-color-text-primary;
+        }
+    }
+}
+
+.cmds-cm-header--agency .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__item-link.is-active {
+    color: $cmds-g-color-blue-800;
+    font-weight: $cmds-g-font-weight--medium;
+
+    ::after {
+        background-color: $cmds-g-color-blue-800;
+        content: '';
+        height: 28px;
+        left: rem(8);
+        position: absolute;
+        top: 0;
+        transform: translateY(50%);
+        width: 2px;
+    }
+
+    &:focus {
+        background-color: $cmds-g-color-grey-200;
     }
 }
 
 .cmds-cm-header--agency .cmds-collapsed-menu-list__secondary-links {
-    border-top: 2px solid $cmds-g-color-grey-light;
+    border-top: 2px solid $cmds-g-color-grey;
 }
 
 .cmds-cm-header--direct .cmds-collapsed-menu-list__secondary-links {
@@ -172,14 +220,20 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
     transition: background $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
-.cmds-cm-header--direct .cmds-collapsed-menu-list__close-button:focus {
-    background-color: $cmds-g-color-purple;
+.cmds-collapsed-menu-list__close-button:focus {
     outline: 0;
 }
 
+.cmds-cm-header--direct .cmds-collapsed-menu-list__close-button:focus {
+    background-color: $cmds-g-color-purple;
+}
+
 .cmds-cm-header--agency .cmds-collapsed-menu-list__close-button:focus {
-    background-color: $cmds-g-color-blue-500;
-    outline: 0;
+    background-color: $cmds-g-color-blue-300;
+}
+
+.cmds-cm-header--agency .cmds-collapsed-menu-list--dark .cmds-collapsed-menu-list__close-button:focus {
+    color: $cmds-g-color-text-primary;
 }
 
 /**
@@ -206,6 +260,11 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 */
 
 .cmds-collapsed-menu-list__title {
+    color: $cmds-g-color-grey-600;
+    padding: 0 rem(56);
+}
+
+.cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__title {
     color: $cmds-g-color-text-secondary-dark;
     padding: 0 rem(56);
 }
