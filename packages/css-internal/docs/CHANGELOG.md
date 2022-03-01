@@ -1,3 +1,6 @@
+#### 6.4.0 (1 Mar 2022)
+* Add: `$cmds-g-space-micro` for 4px spacing value.
+
 #### 6.3.2 (23 Dec 2021)
 * Add: Categories for variables where it was missing.
 * Update: Categories for existing variables to be more generic.
