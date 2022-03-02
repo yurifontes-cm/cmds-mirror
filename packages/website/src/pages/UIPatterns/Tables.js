@@ -503,7 +503,7 @@ const Tables = () => {
                 </div>
             </div>
             <Spacing top="32" bottom="32">
-                <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows-hover" style={{
+                <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows--hover" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '24px 24px 24px 56px',
                     pointerEvents: 'none',
@@ -691,7 +691,6 @@ const Tables = () => {
                         component={<h3>Select and deselect</h3>}
                         id="select-deselect"
                     />
-                    <p>Individual checkboxes appear to the left of the row (outside of the table) when you hover a row.</p>
                     <p>When <strong>1 checkbox is selected</strong>, all checkboxes become visible and the row is selected.</p>
                     <p>When a row is selected, the actions menu in the row is no longer visible. The action bar appears, and the copy indicates the number of items selected with the action <strong>Select all</strong>. This action will select only what is visible in the current rendered view (including during a search result or when filters are applied).</p>
                 </div>
