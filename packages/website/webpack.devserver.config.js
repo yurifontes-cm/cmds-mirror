@@ -60,6 +60,8 @@ module.exports = function() {
     return {
         devServer: {
             compress: true,
+            disableHostCheck: true,
+            host: '0.0.0.0',
             contentBase: path.join(__dirname, 'dist'),
             // Fallback to '/index.html' for SPA's
             historyApiFallback: true,
