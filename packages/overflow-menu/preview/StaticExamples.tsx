@@ -57,20 +57,6 @@ const CustomOverflowMenuItem = (overflowItemProps) => {
 
 export const staticExamples = [
     {
-        name: 'Custom button',
-        category: 'Trigger',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu buttonSlot={<button>Hi</button>} id="yup">
-                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                    <OverflowMenuItem>Move</OverflowMenuItem>
-                    <OverflowMenuItem>Click me</OverflowMenuItem>
-                    <OverflowMenuItem>Delete</OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        ),
-    },
-    {
         name: 'Focus trigger/Do not focus trigger',
         category: 'Trigger',
         component: () => (
@@ -109,31 +95,6 @@ export const staticExamples = [
                         <OverflowMenuItem>Delete</OverflowMenuItem>
                     </OverflowMenu>
                 </div>
-            </div>
-        ),
-    },
-    {
-        name: 'Fully custom trigger',
-        category: 'Trigger',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu
-                    buttonSlot={
-                        <button>
-                            <span style={{display: 'flex'}}>
-                                <span>
-                                    <SearchIcon />
-                                </span>{' '}
-                                <span style={{marginLeft: '8px'}}>Show me stuff</span>
-                            </span>
-                        </button>
-                    }
-                    id="yup">
-                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                    <OverflowMenuItem>Move</OverflowMenuItem>
-                    <OverflowMenuItem>Click me</OverflowMenuItem>
-                    <OverflowMenuItem>Delete</OverflowMenuItem>
-                </OverflowMenu>
             </div>
         ),
     },
@@ -182,69 +143,6 @@ export const staticExamples = [
         ),
     },
     {
-        name: 'Passing `isActive` prop',
-        component: () => (
-            <div style={{padding: '0 15rem'}}>
-                <OverflowMenu isActive={true} id="stuff">
-                    <OverflowMenuItem href="https://campaignmonitor.com/">help! I am a link to CM</OverflowMenuItem>
-                    <OverflowMenuItem href="https://cmds.campmon.com/">CMDS docs</OverflowMenuItem>
-                    <OverflowMenuItem onClick={() => console.log('Ooooo HELLLo')}>
-                        button will console log ⚡️
-                    </OverflowMenuItem>
-                    <OverflowMenuItem href="https://cmds.campmon.com/" onClick={() => console.log('Ooooo HELLLo')}>
-                        should be button if I add link and onClick
-                    </OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        ),
-    },
-    {
-        name: 'With offsets',
-        component: () => (
-            <div style={{display: 'flex', padding: '5rem 10rem'}}>
-                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                    <OverflowMenu id="menu-1" position="bottom-left" offsetHorizontal={10} offsetVertical={10}>
-                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                        <OverflowMenuItem>Delete</OverflowMenuItem>
-                    </OverflowMenu>
-                    <div style={{paddingTop: '1rem'}}>(bottom left)</div>
-                </div>
-                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                    <OverflowMenu id="menu-2" position="bottom-right" offsetHorizontal={10} offsetVertical={10}>
-                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                        <OverflowMenuItem>Delete</OverflowMenuItem>
-                    </OverflowMenu>
-                    <div style={{paddingTop: '1rem'}}>(bottom right)</div>
-                </div>
-                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                    <OverflowMenu id="menu-3" position="top-left" offsetHorizontal={10} offsetVertical={10}>
-                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                        <OverflowMenuItem>Delete</OverflowMenuItem>
-                    </OverflowMenu>
-                    <div style={{paddingTop: '1rem'}}>(top left)</div>
-                </div>
-                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                    <OverflowMenu id="menu-4" position="top-right" offsetHorizontal={10} offsetVertical={10}>
-                        <OverflowMenuItem>Delete</OverflowMenuItem>
-                    </OverflowMenu>
-                    <div style={{paddingTop: '1rem'}}>(top right)</div>
-                </div>
-                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                    <OverflowMenu id="menu-5" position="top-center" offsetVertical={20}>
-                        <OverflowMenuItem>Delete</OverflowMenuItem>
-                    </OverflowMenu>
-                    <div style={{paddingTop: '1rem'}}>(top center)</div>
-                </div>
-                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                    <OverflowMenu id="menu-6" position="bottom-center" offsetHorizontal={20} offsetVertical={-5}>
-                        <OverflowMenuItem>Delete</OverflowMenuItem>
-                    </OverflowMenu>
-                    <div style={{paddingTop: '1rem'}}>(bottom center)</div>
-                </div>
-            </div>
-        ),
-    },
-    {
         name: 'Multiple',
         component: () => {
             return (
@@ -264,22 +162,6 @@ export const staticExamples = [
                 </div>
             );
         },
-    },
-    {
-        name: 'Default',
-        category: 'With icons',
-        component: () => (
-            <div style={{padding: '0 25rem'}}>
-                <OverflowMenu id="icons">
-                    <OverflowMenuItem iconSlot={<StarIcon size="24" />}>Favorite</OverflowMenuItem>
-                    <OverflowMenuItem iconSlot={<SearchIcon size="24" />}>Magnify that shit</OverflowMenuItem>
-                    <OverflowMenuItem iconSlot={<DownloadIcon size="24" />}>Download that shit</OverflowMenuItem>
-                    <OverflowMenuItem isDestructiveAction={true} iconSlot={<CloseIcon size="24" />}>
-                        Cancel and move to drafts
-                    </OverflowMenuItem>
-                </OverflowMenu>
-            </div>
-        ),
     },
     {
         name: 'Focus keyboard test',
