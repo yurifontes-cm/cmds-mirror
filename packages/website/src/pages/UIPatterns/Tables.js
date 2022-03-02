@@ -354,7 +354,7 @@ const Tables = () => {
                 </div>
             </div>
             <Spacing top="32" bottom="32">
-                <div style={{
+                <div className="cmds-docs-table-patterns-rows" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '32px 24px',
                     pointerEvents: 'none',
@@ -516,7 +516,7 @@ const Tables = () => {
                         </TooltipPopover>
                     </div>
                     <div style={{
-                        right: '93px',
+                        right: '106px',
                         position: 'absolute',
                         top: '3px',
                     }}>
@@ -530,18 +530,18 @@ const Tables = () => {
                         </TooltipPopover>
                     </div>
                     <div style={{
-                        right: '-55px',
+                        right: '12px',
                         position: 'absolute',
                         top: '-22px',
                     }}>
                         <TooltipPopover
                             type="infotip"
                             id="table-docs-rows-hover-menu-popover"
-                            width="8rem"
-                            arrowPosition="bottom-left"
+                            width="5.5rem"
+                            arrowPosition="bottom-center"
                             textAlign="center"
                         >
-                            Actions menu outlined
+                            Icon outlined
                         </TooltipPopover>
                     </div>
                     <div style={{
@@ -685,8 +685,233 @@ const Tables = () => {
                     <p>Individual checkboxes appear to the left of the row (outside of the table) when you hover a row.</p>
                     <p>When <strong>1 checkbox is selected</strong>, all checkboxes become visible and the row is selected.</p>
                     <p>When a row is selected, the actions menu in the row is no longer visible. The action bar appears, and the copy indicates the number of items selected with the action <strong>Select all</strong>. This action will select only what is visible in the current rendered view (including during a search result or when filters are applied).</p>
-                    <p>When <strong>more than 1 checkbox is selected</strong>, the action in the action bar is <strong>Deselect all</strong>.</p>
-                    <p>The action bar copy updates depending on how many rows are selected.</p>
+                </div>
+            </div>
+            <Spacing top="0" bottom="0">
+                <div style={{
+                    border: '1px solid var(--cmds-docs-color-border)',
+                    padding: '32px 32px 32px 56px',
+                    pointerEvents: 'none',
+                    position: 'relative',
+                }}>
+                    <div style={{marginBottom: '36px'}}>
+                        <ActionBar
+                            descriptionSlot={
+                                <React.Fragment>
+                                    <div>1 campaign selected</div>
+                                    <div>
+                                        <Button
+                                            appearance="link"
+                                            onClick={() => {
+                                                console.log('Clicked the action');
+                                            }}>
+                                            Select all
+                                        </Button>
+                                    </div>
+                                </React.Fragment>
+                            }
+                            actionSlot={[
+                                <ActionBarButton
+                                    icon={<CopyIcon size="base" />}
+                                    text="Copy"
+                                    onClick={() => {
+                                        console.log('Copy button clicked');
+                                    }}
+                                />,
+                                <ActionBarButton
+                                    icon={<DeleteIcon size="base" />}
+                                    text="Delete"
+                                    onClick={() => {
+                                        console.log('Delete button clicked');
+                                    }}
+                                />
+                            ]}
+                        />
+                    </div>
+                    <Table id="table-docs-action-bar" density="x-compact">
+                        <thead>
+                            <tr>
+                                <Th width="16px">
+                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                </Th>
+                                <Th
+                                    textAlign="left"
+                                    cellSpacing="none">
+                                    Campaign
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Opened
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Clicked
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Recipients
+                                </Th>
+                                <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                    Sent
+                                </Th>
+                                <Th width="72px">
+                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                </Th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {tableData.slice(3, 6).map((item, i) => (
+                                <Tr
+                                    onSelect={() => onSelectChange(item.id)}
+                                    isSelectable={true}
+                                    isSelectableVisible={true}
+                                    isActionsHidden={true}
+                                    isSelected={i === 1 ? true : false}
+                                    id={item.id}
+                                    actions={tableActionsData}
+                                    href={item.href}
+                                    label={item.campaignName}>
+                                    <Td verticalAlign="middle">{item.campaignName}</Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.opens}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.clicks}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.recipients}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right"
+                                        className="c-campaigns-table-sent">
+                                        {item.sent}
+                                    </Td>
+                                </Tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </div>
+            </Spacing>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
+                    <p>When <strong>more than 1 checkbox is selected</strong>, the action in the action bar is <strong>Deselect all</strong>. The action bar copy updates depending on how many rows are selected.</p>
+                </div>
+            </div>
+            <Spacing top="0" bottom="0">
+                <div style={{
+                    border: '1px solid var(--cmds-docs-color-border)',
+                    padding: '32px 32px 32px 56px',
+                    pointerEvents: 'none',
+                    position: 'relative',
+                }}>
+                    <div style={{marginBottom: '36px'}}>
+                        <ActionBar
+                            descriptionSlot={
+                                <React.Fragment>
+                                    <div>2 campaigns selected</div>
+                                    <div>
+                                        <Button
+                                            appearance="link"
+                                            onClick={() => {
+                                                console.log('Clicked the action');
+                                            }}>
+                                            Deselect all
+                                        </Button>
+                                    </div>
+                                </React.Fragment>
+                            }
+                            actionSlot={[
+                                <ActionBarButton
+                                    icon={<CopyIcon size="base" />}
+                                    text="Copy"
+                                    onClick={() => {
+                                        console.log('Copy button clicked');
+                                    }}
+                                />,
+                                <ActionBarButton
+                                    icon={<DeleteIcon size="base" />}
+                                    text="Delete"
+                                    onClick={() => {
+                                        console.log('Delete button clicked');
+                                    }}
+                                />
+                            ]}
+                        />
+                    </div>
+                    <Table id="table-docs-action-bar" density="x-compact">
+                        <thead>
+                            <tr>
+                                <Th width="16px">
+                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                </Th>
+                                <Th
+                                    textAlign="left"
+                                    cellSpacing="none">
+                                    Campaign
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Opened
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Clicked
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Recipients
+                                </Th>
+                                <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                    Sent
+                                </Th>
+                                <Th width="72px">
+                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                </Th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {tableData.slice(3, 6).map((item, i) => (
+                                <Tr
+                                    onSelect={() => onSelectChange(item.id)}
+                                    isSelectable={true}
+                                    isSelectableVisible={true}
+                                    isActionsHidden={true}
+                                    isSelected={i >= 1 ? true : false}
+                                    id={item.id}
+                                    actions={tableActionsData}
+                                    href={item.href}
+                                    label={item.campaignName}>
+                                    <Td verticalAlign="middle">{item.campaignName}</Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.opens}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.clicks}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.recipients}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right"
+                                        className="c-campaigns-table-sent">
+                                        {item.sent}
+                                    </Td>
+                                </Tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </div>
+            </Spacing>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
                     <HeadingWithLink
                         component={<h3>Multiple row select</h3>}
                         id="row-selection"
