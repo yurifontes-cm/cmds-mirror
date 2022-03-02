@@ -39,6 +39,9 @@ const ComponentStatus = () => {
                         .filter((component: any) => {
                             return !component.isChildComponent;
                         })
+                        .filter((component: any) => {
+                            return component.displayName !== 'NoOpComponent';
+                        })
                         .map((component: any) => {
                             const getStatusDescription = (status: string) => {
                                 let statusDescription = '';
