@@ -10,10 +10,19 @@ import {Select} from '@cmds/select';
 
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Button} from '@cmds/button';
-import {CopyIcon, DeleteIcon, ListIcon, SearchIcon, TagIcon, ThumbnailIcon} from '@cmds/icon';
+import {Icon, CopyIcon, DeleteIcon, ListIcon, SearchIcon, TagIcon, ThumbnailIcon} from '@cmds/icon';
 import {Tooltip, TooltipPopover} from '@cmds/tooltip';
 
 import './Tables.scss';
+
+const CompareIcon =
+    <Icon viewBox="0 0 512 512" size="base">
+        <path
+            d="M346 111c80.081 0 145 64.919 145 145s-64.919 145-145 145c-33.45 0-64.254-11.326-88.787-30.353l-.709.353h-.01l-1.313-.66C230.584 389.552 199.63 401 166 401c-80.081 0-145-64.919-145-145s64.919-145 145-145c34.005 0 65.276 11.705 90.003 31.307C280.725 122.705 311.996 111 346 111zm-.383 35.5c-21.169 0-40.934 6.007-57.686 16.41C322.871 188.283 344 221.344 344 257.5c0 35.377-20.229 67.79-53.828 92.94 16.26 9.572 35.212 15.06 55.445 15.06 60.475 0 109.5-49.025 109.5-109.5s-49.025-109.5-109.5-109.5zm-179.734-.383c-60.475 0-109.5 49.025-109.5 109.5s49.025 109.5 109.5 109.5c20.465 0 39.618-5.614 56.005-15.386C188.85 324.681 169 292.544 169 257.5c0-36.012 20.962-68.954 55.652-94.289-16.979-10.824-37.142-17.094-58.77-17.094z"
+            fill="currentColor"
+            fillRule="evenodd"
+        />
+    </Icon>;
 
 const Tables = () => {
 
@@ -494,7 +503,7 @@ const Tables = () => {
                 </div>
             </div>
             <Spacing top="32" bottom="32">
-                <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows--hover" style={{
+                <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows-hover" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '24px 24px 24px 56px',
                     pointerEvents: 'none',
@@ -998,6 +1007,145 @@ const Tables = () => {
                     <p>When no bulk actions are selected, no checkboxes are visible in the table.</p>
                 </div>
             </div>
+            <Spacing top="32" bottom="0">
+                <div style={{
+                    border: '1px solid var(--cmds-docs-color-border)',
+                    padding: '32px 32px 32px 56px',
+                    pointerEvents: 'none',
+                    position: 'relative',
+                }}>
+                    <div style={{
+                        right: '86px',
+                        position: 'absolute',
+                        top: '-40px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-action-bar-bulk-actions-popover"
+                            width="16rem"
+                            arrowPosition="bottom-center"
+                            textAlign="center"
+                        >
+                            Compare action disabled when only 1 campaign is selected
+                        </TooltipPopover>
+                    </div>
+                    <div style={{marginBottom: '36px'}}>
+                        <ActionBar
+                            descriptionSlot={
+                                <React.Fragment>
+                                    <div>1 campaign selected</div>
+                                    <div>
+                                        <Button
+                                            appearance="link"
+                                            onClick={() => {
+                                                console.log('Clicked the action');
+                                            }}>
+                                            Select all
+                                        </Button>
+                                    </div>
+                                </React.Fragment>
+                            }
+                            actionSlot={[
+                                <ActionBarButton
+                                    icon={<CopyIcon size="base" />}
+                                    text="Copy"
+                                    onClick={() => {
+                                        console.log('Copy button clicked');
+                                    }}
+                                />,
+                                <ActionBarButton
+                                    icon={<DeleteIcon size="base" />}
+                                    text="Delete"
+                                    onClick={() => {
+                                        console.log('Delete button clicked');
+                                    }}
+                                />,
+                                <ActionBarButton
+                                    icon={CompareIcon}
+                                    text="Compare"
+                                    onClick={() => {
+                                        console.log('Compare button clicked');
+                                    }}
+                                    disabled={true}
+                                />,
+                                <ActionBarButton
+                                    icon={<TagIcon size="base" />}
+                                    text="Tag"
+                                    onClick={() => {
+                                        console.log('Tag button clicked');
+                                    }}
+                                />
+                            ]}
+                        />
+                    </div>
+                    <Table id="table-docs-action-bar" density="x-compact">
+                        <thead>
+                            <tr>
+                                <Th width="16px">
+                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                </Th>
+                                <Th
+                                    textAlign="left"
+                                    cellSpacing="none">
+                                    Campaign
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Opened
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Clicked
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Recipients
+                                </Th>
+                                <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                    Sent
+                                </Th>
+                                <Th width="72px">
+                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                </Th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {tableData.slice(3, 6).map((item, i) => (
+                                <Tr
+                                    onSelect={() => onSelectChange(item.id)}
+                                    isSelectable={true}
+                                    isSelectableVisible={true}
+                                    isActionsHidden={true}
+                                    isSelected={i === 1 ? true : false}
+                                    id={item.id}
+                                    actions={tableActionsData}
+                                    href={item.href}
+                                    label={item.campaignName}>
+                                    <Td verticalAlign="middle">{item.campaignName}</Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.opens}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.clicks}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.recipients}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right"
+                                        className="c-campaigns-table-sent">
+                                        {item.sent}
+                                    </Td>
+                                </Tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </div>
+            </Spacing>
         </div>
     );
 };
