@@ -2,6 +2,7 @@ import React, {useLayoutEffect, useContext, useState} from 'react';
 import FocusLock from 'react-focus-lock';
 import classNames from 'classnames';
 import {CloseIcon} from '@cmds/icon';
+import {Divider} from '@cmds/divider';
 import {ActivePageContext} from '../../ActivePageContext';
 
 import './CollapsedMenuList.scss';
@@ -21,8 +22,19 @@ interface CollapsedMenuProps {
     onClose: () => void;
     bannerSlot?: React.ReactNode;
     topSlot?: React.ReactNode;
+    // Only affects agency menus
+    appearance?: 'light' | 'dark';
 }
-const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title, topSlot}: CollapsedMenuProps) => {
+
+const CollapsedMenuList = ({
+    links,
+    onClose,
+    bannerSlot,
+    secondaryLinks,
+    title,
+    topSlot,
+    appearance = 'dark',
+}: CollapsedMenuProps) => {
     const {activePage} = useContext(ActivePageContext);
     const [isMenuActive, setMenuIsActive] = useState(false);
 
@@ -58,6 +70,7 @@ const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title, t
     }, []);
 
     const hasSecondaryLinks = secondaryLinks !== undefined && secondaryLinks.length > 0;
+    const shouldFancyAnimate = links.length + (secondaryLinks?.length ?? 0) < 11;
 
     return (
         <FocusLock>
@@ -65,11 +78,13 @@ const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title, t
                 className={classNames({
                     'cmds-collapsed-menu-list': true,
                     'cmds-collapsed-menu-list--is-active': isMenuActive,
+                    [`cmds-collapsed-menu-list--${appearance}`]: !!appearance,
+                    'cmds-collapsed-menu-list--fancy-animate': shouldFancyAnimate,
                 })}>
                 <div>
                     {title ? <h1 className="cmds-collapsed-menu-list__title cmds-g-truncate">{title}</h1> : null}
                     {topSlot ? <div className="cmds-collapsed-menu-list__top-slot">{topSlot}</div> : null}
-                    <ul className="cmds-collapsed-menu-list__primary-links">
+                    <ul className="cmds-collapsed-menu-list__links">
                         {links.map(({name, link, id, qaOverride, qaHook, isActive}: any) => (
                             <li
                                 key={`collapsed-site-navigation-primary-${id}`}
@@ -87,27 +102,28 @@ const CollapsedMenuList = ({links, onClose, bannerSlot, secondaryLinks, title, t
                                 </a>
                             </li>
                         ))}
+                        {hasSecondaryLinks ? (
+                            <React.Fragment>
+                                <Divider />
+                                {secondaryLinks.map(({name, link, id, qaOverride}: any) => (
+                                    <li
+                                        key={`collapsed-site-navigation-secondary-${id}`}
+                                        className="cmds-collapsed-menu-list__item">
+                                        <a
+                                            className={classNames({
+                                                'cmds-collapsed-menu-list__item-link': true,
+                                                [`qa-collapsed-nav-secondary-link-${qaOverride ?? name}`]: true,
+                                                'is-active': id === activePage,
+                                            })}
+                                            href={link}
+                                            title={name}>
+                                            <span>{name}</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </React.Fragment>
+                        ) : null}
                     </ul>
-                    {hasSecondaryLinks ? (
-                        <ul className="cmds-collapsed-menu-list__secondary-links">
-                            {secondaryLinks.map(({name, link, id, qaOverride}: any) => (
-                                <li
-                                    key={`collapsed-site-navigation-secondary-${id}`}
-                                    className="cmds-collapsed-menu-list__item">
-                                    <a
-                                        className={classNames({
-                                            'cmds-collapsed-menu-list__item-link': true,
-                                            [`qa-collapsed-nav-secondary-link-${qaOverride ?? name}`]: true,
-                                            'is-active': id === activePage,
-                                        })}
-                                        href={link}
-                                        title={name}>
-                                        <span>{name}</span>
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    ) : null}
                 </div>
                 <div className="cmds-collapsed-menu-list__banner-slot cmds-g-layout-horizontal-center">
                     {bannerSlot}

@@ -21,7 +21,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: #d8dee3;
+    color: $cm-header-agency-link-color;
     font-size: 12px;
     font-weight: 400;
     margin-right: 6px;
@@ -37,7 +37,7 @@
 }
 
 .cmds-icon.cmds-header__avatar-arrow {
-    fill: #d8dee3;
+    fill: $cm-header-agency-link-color;
     height: 4px;
     margin-top: 4px;
     margin-left: 8px;
@@ -103,7 +103,7 @@
 .t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-name,
 .t-light-header .cmds-header__avatar-menu:focus .cmds-header__avatar-name,
 .t-light-header .cmds-header__avatar-menu:hover .cmds-header__avatar-name {
-    color: #333c4e;
+    color: $cm-brand-legacy-navigation-background;
 }
 
 .t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
@@ -119,7 +119,7 @@
 .t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-arrow,
 .t-light-header .cmds-header__avatar-menu:focus .cmds-header__avatar-arrow,
 .t-light-header .cmds-header__avatar-menu:hover .cmds-header__avatar-arrow {
-    fill: #333c4e;
+    fill: $cm-brand-legacy-navigation-background;
 }
 
 .cmds-header--theme-purple .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,

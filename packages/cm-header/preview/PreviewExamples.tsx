@@ -249,13 +249,13 @@ const SITE_NAME = {
     long: 'This is a long site name wow so long very long long long',
 };
 
-const InteractiveExample = ({controlState: exampleState}) => {
-    const backgroundSettings: {[key: string]: string} = {
-        default: '4967de',
-        light: 'ffffff',
-        dark: '111111',
-    };
+const backgroundSettings: {[key: string]: string | undefined} = {
+    default: undefined,
+    light: 'ffffff',
+    dark: '111111',
+};
 
+const InteractiveExample = ({controlState: exampleState}) => {
     const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
 
     const clients = clientSetups[exampleState.clients];
@@ -325,13 +325,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
         </div>
     );
 };
-const InteractiveExampleResponsive = ({controlState: exampleState}) => {
-    const backgroundSettings: {[key: string]: string} = {
-        default: '4967de',
-        light: 'ffffff',
-        dark: '111111',
-    };
 
+const InteractiveExampleResponsive = ({controlState: exampleState}) => {
     const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
 
     const clients = clientSetups[exampleState.clients];

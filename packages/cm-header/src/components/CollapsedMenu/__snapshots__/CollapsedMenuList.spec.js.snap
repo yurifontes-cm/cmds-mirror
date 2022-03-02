@@ -16,11 +16,11 @@ exports[`CollapsedMenuList should render as expected 1`] = `
     data-focus-lock-disabled="false"
   >
     <div
-      class="cmds-collapsed-menu-list"
+      class="cmds-collapsed-menu-list cmds-collapsed-menu-list--dark cmds-collapsed-menu-list--fancy-animate"
     >
       <div>
         <ul
-          class="cmds-collapsed-menu-list__primary-links"
+          class="cmds-collapsed-menu-list__links"
         >
           <li
             class="cmds-collapsed-menu-list__item"
@@ -178,11 +178,11 @@ exports[`CollapsedMenuList should render as expected with secondary links 1`] = 
     data-focus-lock-disabled="false"
   >
     <div
-      class="cmds-collapsed-menu-list"
+      class="cmds-collapsed-menu-list cmds-collapsed-menu-list--dark cmds-collapsed-menu-list--fancy-animate"
     >
       <div>
         <ul
-          class="cmds-collapsed-menu-list__primary-links"
+          class="cmds-collapsed-menu-list__links"
         >
           <li
             class="cmds-collapsed-menu-list__item"
@@ -288,10 +288,9 @@ exports[`CollapsedMenuList should render as expected with secondary links 1`] = 
               </span>
             </a>
           </li>
-        </ul>
-        <ul
-          class="cmds-collapsed-menu-list__secondary-links"
-        >
+          <div
+            class="cmds-divider cmds-divider--version-current cmds-divider--spacing-none"
+          />
           <li
             class="cmds-collapsed-menu-list__item"
           >

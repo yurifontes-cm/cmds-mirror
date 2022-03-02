@@ -28,6 +28,14 @@
     bottom: 0;
     top: auto;
     z-index: -1;
+    overflow: auto;
+    height: 250px;
+}
+
+@media (min-height: 800px) {
+    .preview-app-controls {
+        height: auto;
+    }
 }
 
 @media (min-width: 1024px) {

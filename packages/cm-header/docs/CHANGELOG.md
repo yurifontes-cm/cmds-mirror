@@ -1,3 +1,8 @@
+### 16.0.4 (1 Mar 2022)
+* Change: Update agency CollapsedMenuList to have dark/light versions of the navigation
+* Change: Update cascade animation to include agency, and have limit of 10 or below links for the cascade
+* Change: Update CollapsedMenuList focus and active link states
+
 ### 16.0.3 (28 Feb 2022)
 * Change: Update breakpoints to collapse below 1024px, and have spacing changes between 1024px and 1132px
 
