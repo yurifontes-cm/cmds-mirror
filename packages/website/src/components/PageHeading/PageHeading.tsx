@@ -46,7 +46,7 @@ const PageHeading = ({title, introduction, status}: PageHeadingProps) => {
                     />
                 </div>
             )}
-            {introduction && <p className="cmds-docs-page-heading__introduction">{introduction}</p>}
+            {introduction && <div className="cmds-docs-page-heading__introduction">{introduction}</div>}
         </div>
     );
 };
