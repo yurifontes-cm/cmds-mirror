@@ -494,7 +494,7 @@ const Tables = () => {
                 </div>
             </div>
             <Spacing top="32" bottom="32">
-                <div className="cmds-docs-table-patterns-rows" style={{
+                <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows--hover" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '24px 24px 24px 56px',
                     pointerEvents: 'none',
