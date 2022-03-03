@@ -104,14 +104,17 @@ const CollapsedMenuList = ({
                         ))}
                         {hasSecondaryLinks ? (
                             <React.Fragment>
-                                <Divider />
-                                {secondaryLinks.map(({name, link, id, qaOverride}: any) => (
+                                {secondaryLinks.map(({name, link, id, qaOverride}: any, secondaryIndex: number) => (
                                     <li
                                         key={`collapsed-site-navigation-secondary-${id}`}
-                                        className="cmds-collapsed-menu-list__item">
+                                        className={classNames({
+                                            'cmds-collapsed-menu-list__item': true,
+                                            [`cmds-collapsed-menu-list__item-first-item`]: secondaryIndex === 0,
+                                        })}>
                                         <a
                                             className={classNames({
                                                 'cmds-collapsed-menu-list__item-link': true,
+                                                [`cmds-collapsed-menu-list__item-link-secondary-index-${secondaryIndex}`]: true,
                                                 [`qa-collapsed-nav-secondary-link-${qaOverride ?? name}`]: true,
                                                 'is-active': id === activePage,
                                             })}

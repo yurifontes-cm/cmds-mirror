@@ -1,3 +1,6 @@
+### 16.0.6 (3 Mar 2022)
+* Change: replace `<Divider />` component with `::before` pseudo element so that the list items are valid html.
+
 ### 16.0.5 (3 Mar 2022)
 * Add: defensive width on menu for agency due to long client names.
 

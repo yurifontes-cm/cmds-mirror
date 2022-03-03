@@ -56,9 +56,20 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 .cmds-collapsed-menu-list__item {
     opacity: 0;
     padding: 0 rem($cmds-cm-header-collapsed-menu-list-padding) 0 rem($cmds-cm-header-collapsed-menu-list-padding);
+    position: relative;
     transform: translateX(-20px);
     transition: all $cmds-g-transition-fast ease;
 }
+
+.cmds-collapsed-menu-list__item.cmds-collapsed-menu-list__item-first-item::before {
+    border-top: 1px solid $cmds-g-color-border-primary-dark;
+    content: '';
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
 
 .cmds-collapsed-menu-list--is-active .cmds-collapsed-menu-list__item {
     opacity: 1;
