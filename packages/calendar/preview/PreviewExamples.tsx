@@ -53,6 +53,10 @@ const controls = [
                 id: 'disabledCustom',
             },
             {
+                name: 'Show sibling months',
+                id: 'isSiblingMonthsVisible',
+            },
+            {
                 name: 'Within popup',
                 id: 'isWithinPopup',
             },
@@ -66,13 +70,13 @@ const controlSetup = {
         type: 'single-date',
         numberOfMonths: 'one',
         disabledCustom: false,
+        isSiblingMonthsVisible: false,
         isWithinPopup: false,
     },
 }
 
 
 const InteractiveExample = ({controlState}) => {
-
 
     const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(true);
 
@@ -127,6 +131,7 @@ const InteractiveExample = ({controlState}) => {
         numberOfMonths: controlState.numberOfMonths,
         type: controlState.type,
         id: 'calendar-example',
+        isSiblingMonthsVisible: controlState.isSiblingMonthsVisible,
     };
 
 
