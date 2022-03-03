@@ -1,6 +1,5 @@
 import React, {Component, useState, useEffect, Fragment} from 'react';
 import {Datepicker} from '../src/Datepicker';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
@@ -45,8 +44,6 @@ const controlSetup = {
 const InteractiveExample = ({controlState: exampleState}) => {
 
     const [inputChangePicker, setInputChangePicker] = useState(undefined);
-
-
 
     const disabledDateProps = exampleState.hasDisabledDates
         ? {
@@ -99,7 +96,6 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
     },
-   ...staticExamples,
 ];
 
 export {examples};
