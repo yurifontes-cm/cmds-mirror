@@ -7,6 +7,7 @@
     font-size: rem($cmds-g-font-size--base);
     font-weight: $cmds-g-font-weight--medium;
     padding: rem($cmds-g-space-tiny);
+    max-width: 80vw;
 }
 
 .cmds-takeover-agency-client-navigation__trigger {

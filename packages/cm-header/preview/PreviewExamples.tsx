@@ -224,6 +224,10 @@ const controls = [
                 name: 'Has Logo',
                 id: 'hasLogo',
             },
+            {
+                name: 'Long client name',
+                id: 'hasLongName',
+            },
         ],
     },
 ];
@@ -231,6 +235,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        hasLongName: false,
         accountType: 'Direct',
         clients: 'none',
         active: 'automation',
@@ -309,7 +314,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         backgroundColor,
                         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
                         billingPlanSelected: !exampleState.hasViewPlans,
-                        clientName: 'chrisw',
+                        clientName: exampleState.hasLongName ? 'chrisw+agencytest@campaignmonitor.com' : 'chrisw',
                         clientId: '7A9C2FC7378FE3A5',
                         email: 'chrisw@campaignmonitor.com',
                         logoUrl: exampleState.hasLogo
@@ -380,7 +385,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                         backgroundColor,
                         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
                         billingPlanSelected: !exampleState.hasViewPlans,
-                        clientName: 'chrisw',
+                        clientName: exampleState.hasLongName ? 'chrisw+agencytest@campaignmonitor.com' : 'chrisw',
                         clientId: '7A9C2FC7378FE3A5',
                         email: 'chrisw@campaignmonitor.com',
                         logoUrl: exampleState.hasLogo

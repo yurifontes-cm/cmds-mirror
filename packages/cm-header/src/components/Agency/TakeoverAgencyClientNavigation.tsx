@@ -61,14 +61,14 @@ const TakeoverAgencyClientNavigation = () => {
     return shouldShowClientSwitcher ? (
         <div className="cmds-takeover-agency-client-navigation">
             {isOnlyClient ? (
-                <h1 className="cmds-takeover-agency-client-navigation__client-name">{clientName}</h1>
+                <h1 className="cmds-takeover-agency-client-navigation__client-name cmds-g-truncate">{clientName}</h1>
             ) : (
                 <React.Fragment>
                     <button
                         className="cmds-takeover-agency-client-navigation__trigger qa-takeover-agency-client-navigation-trigger"
                         onClick={() => setIsActive(!isActive)}>
-                        {clientName}
-                        <OpenDropdownIcon size="small" isInlineBlock={true} />
+                            <span className="cmds-g-truncate">{clientName}</span>
+                            <OpenDropdownIcon size="small" isInlineBlock={true} />
                     </button>
                     {isActive ? (
                         <CollapsedMenuList

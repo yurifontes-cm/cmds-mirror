@@ -1,3 +1,6 @@
+### 16.0.5 (3 Mar 2022)
+* Add: defensive width on menu for agency due to long client names.
+
 ### 16.0.4 (1 Mar 2022)
 * Change: Update agency CollapsedMenuList to have dark/light versions of the navigation
 * Change: Update cascade animation to include agency, and have limit of 10 or below links for the cascade
