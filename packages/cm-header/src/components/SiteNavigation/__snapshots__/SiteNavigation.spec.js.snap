@@ -54,7 +54,7 @@ exports[`Navigation should render agency correctly 1`] = `
         class="cmds-takeover-agency-client-navigation"
       >
         <h1
-          class="cmds-takeover-agency-client-navigation__client-name"
+          class="cmds-takeover-agency-client-navigation__client-name cmds-g-truncate"
         />
       </div>
     </div>

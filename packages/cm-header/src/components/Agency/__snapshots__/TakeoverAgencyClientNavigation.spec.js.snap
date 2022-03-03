@@ -8,6 +8,9 @@ exports[`TakeoverAgencyClientNavigation should render the takeover 1`] = `
     <button
       class="cmds-takeover-agency-client-navigation__trigger qa-takeover-agency-client-navigation-trigger"
     >
+      <span
+        class="cmds-g-truncate"
+      />
       <svg
         aria-hidden="true"
         class="cmds-icon cmds-icon--size-small"
