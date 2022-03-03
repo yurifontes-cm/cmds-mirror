@@ -1,3 +1,6 @@
+### 16.0.7 (3 Mar 2022)
+* Fix: Change hiding of person name to small breakpoint to avoid breaking regression tests
+
 ### 16.0.6 (3 Mar 2022)
 * Change: replace `<Divider />` component with `::before` pseudo element so that the list items are valid html.
 

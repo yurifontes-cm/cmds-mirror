@@ -30,7 +30,7 @@
     transition: color 0.11s;
 }
 
-@media (min-width: $cm-header-large-screen-breakpoint) {
+@media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-header__avatar-name {
         display: block;
     }
