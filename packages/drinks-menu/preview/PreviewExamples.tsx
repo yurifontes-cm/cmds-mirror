@@ -26,6 +26,21 @@ const CogIcon = () => {
 
 const controls = [
     {
+        name: 'Button',
+        id: 'button',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Custom',
+                id: 'custom',
+            },
+        ],
+    },
+    {
         name: 'Number of panels',
         id: 'panels',
         type: 'union',
@@ -47,46 +62,55 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        button: 'default',
         panels: 'one',
     },
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    return (<React.Fragment>
-                <DrinksMenu
-                    id="drinks-menu-example"
-                    onDrinksMenuChange={(openState) => {
-                        console.log('Drinks menu example opened');
-                    }}
-                    buttonSlot={
-                        <Button id="assistant" appearance="secondary">🛎 Open Assistant example</Button>
-                    }
+    const showButton = {
+        'default': <Button id="assistant" appearance="secondary">🛎 Open Assistant example</Button>,
+        'custom':
+            <button style={{border: '1px solid #ddd', padding: '1rem'}} type="button">
+                Wat
+            </button>,
+    }
+
+    return (
+        <React.Fragment>
+            <DrinksMenu
+                id="drinks-menu-example"
+                onDrinksMenuChange={(openState) => {
+                    console.log('Drinks menu example opened');
+                }}
+                buttonSlot={showButton[exampleState.button]}
+            >
+                <DrinksMenuPanel
+                    type="primary"
+                    heading="Assistant"
+                    actions={exampleState.panels === 'two' && [{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}
                 >
-                    <DrinksMenuPanel
-                        type="primary"
-                        heading="Assistant"
-                        actions={exampleState.panels === 'two' && [{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}
-                    >
-                        <Spacing bottom="small">
-                            <h3 className="cmds-typography-subtitle">1 issue</h3>
-                        </Spacing>
-                        <div className="c-suggestion-item c-suggestion-item--issue">
-                            <div className="c-suggestion-item__inner">
-                                <div className="c-suggestion-item__indicator"></div>
-                                <div className="c-suggestion-item__content">
-                                    <div className="c-suggestion-item__label cmds-typography-mini">Design</div>
-                                    <h3 className="c-suggestion-item__title">The countdown timer has expired</h3>
-                                </div>
+                    <Spacing bottom="small">
+                        <h3 className="cmds-typography-subtitle">1 issue</h3>
+                    </Spacing>
+                    <div className="c-suggestion-item c-suggestion-item--issue">
+                        <div className="c-suggestion-item__inner">
+                            <div className="c-suggestion-item__indicator"></div>
+                            <div className="c-suggestion-item__content">
+                                <div className="c-suggestion-item__label cmds-typography-mini">Design</div>
+                                <h3 className="c-suggestion-item__title">The countdown timer has expired</h3>
                             </div>
                         </div>
+                    </div>
+                </DrinksMenuPanel>
+                {exampleState.panels === 'two' && (
+                    <DrinksMenuPanel panelKey="settings" type="secondary" heading="Assistant settings">
+                        <p>Choose what aspects you want help reviewing in all your campaigns.</p>
                     </DrinksMenuPanel>
-                    {exampleState.panels === 'two' && (
-                        <DrinksMenuPanel panelKey="settings" type="secondary" heading="Assistant settings">
-                            <p>Choose what aspects you want help reviewing in all your campaigns.</p>
-                        </DrinksMenuPanel>
-                    )}
-                </DrinksMenu>
-            </React.Fragment>);
+                )}
+            </DrinksMenu>
+        </React.Fragment>
+    );
 }
 
 const examples = [
