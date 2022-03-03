@@ -288,11 +288,8 @@ exports[`CollapsedMenuList should render as expected with secondary links 1`] = 
               </span>
             </a>
           </li>
-          <div
-            class="cmds-divider cmds-divider--version-current cmds-divider--spacing-none"
-          />
           <li
-            class="cmds-collapsed-menu-list__item"
+            class="cmds-collapsed-menu-list__item cmds-collapsed-menu-list__item-first-item"
           >
             <a
               class="cmds-collapsed-menu-list__item-link qa-collapsed-nav-secondary-link-Hello"
