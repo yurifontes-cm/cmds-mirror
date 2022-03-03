@@ -3,6 +3,9 @@ import {Typeahead} from '../src/Typeahead';
 import {components} from 'react-select';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
+import {Input} from '@cmds/input';
+import {Select} from '@cmds/select';
+import {multiInteractiveExamples} from './MultiInteractiveExamples';
 import {staticExamples} from './StaticExamples';
 
 const associatedWords: {[key: string]: string} = {
@@ -65,6 +68,14 @@ const controls = [
                 name: 'Button',
                 id: 'button',
             },
+            {
+                name: 'Input',
+                id: 'input',
+            },
+            {
+                name: 'Select',
+                id: 'select',
+            },
         ],
     },
     {
@@ -125,13 +136,18 @@ const filterDataset: {value: string; label: string}[] = [
 ];
 
 
-const CustomOption = (props) => {
-    return (<components.Option className="cmds-typeahead__choice-option" {...props}>
-        <Choice
-            name="names" onChange={() => {
-            console.log('clicked!');
-        }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />
-    </components.Option>);
+const CustomOption = (props, selected) => {
+    return (
+        <components.Option className="cmds-typeahead__choice-option" {...props}>
+            <Choice
+                name="names"
+                id={props.value}
+                checked={props.isSelected}
+                type="checkbox"
+                label={props.label}
+            />
+        </components.Option>
+    );
 };
 
 const CustomMenuList = (props) => {
@@ -140,9 +156,12 @@ const CustomMenuList = (props) => {
             <Button
                 id="groupbutton" onClick={() => {
                 console.log('you clicked the button');
-            }}>Click me</Button>
-                <components.MenuList className="wat" {...props} />
-            </div>)
+            }}>
+                Click me
+            </Button>
+            <components.MenuList className="wat" {...props} />
+        </div>
+    );
 }
 
 const controlSetup = {
@@ -166,13 +185,17 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const customFilter = exampleState.variant === 'custom-filter' ? customFilterLocation : undefined;
 
-    const connectRightType: {[key: string]: any} = {
-        button: `<Button id="click">Click me</Button>`,
-    };
-
     const connectRightOption: {[key: string]: any} = {
         button: <Button id="click">Click me</Button>,
+        input: <Input label="Name" id="connectright-input" hideLabel={true} />,
+        select:
+            <Select id="connectright-select" hideLabel={true} label="Select a song" name="select-song">
+                <option>The End of the World</option>
+                <option>Ruler of My Heart</option>
+                <option>This Would Make Me Happy</option>
+            </Select>,
     };
+
     const renderedOptionsByVariant: {[key: string]: any} = {
         group: [
             {
@@ -181,15 +204,17 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {value: 'ryan', label: 'Ryan'},
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
+                    {value: 'sam', label: 'Sam'},
                 ],
             },
             {
-                label: 'UX2',
+                label: 'Design',
                 options: [
-                    {value: 'sam', label: 'Sam'},
-                    {value: 'heini', label: 'Heini'},
-                    {value: 'leo', label: 'Leo'},
-                    {value: 'amogh', label: 'Amogh'},
+                    {value: 'krystalyn', label: 'Krystalyn'},
+                    {value: 'dan', label: 'Dan'},
+                    {value: 'erika', label: 'Erika'},
+                    {value: 'jocelyn', label: 'Jocelyn'},
+                    {value: 'emma', label: 'Emma'},
                 ],
             },
         ],
@@ -198,6 +223,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
+            {value: 'sam', label: 'Sam'},
         ],
     };
 
@@ -250,11 +276,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 const examples = [
     {
-        name: 'Interactive',
+        name: 'Default',
         component: InteractiveExample,
         category: 'Interactive',
         controlSetup,
     },
+    ...multiInteractiveExamples,
     ...staticExamples,
 ];
 
