@@ -15,6 +15,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         'button': <button className="c-preview-button" onClick={() => {console.log('Clicked the star button')}}>
             <StarIcon size="base" />
         </button>,
+        'link': <a href="https://cssguide.campmon.com/#/">CSS Guide</a>,
     }
 
     const infotipTrigger = {
@@ -48,6 +49,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         textAlign: exampleState.textAlign,
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
+                        offset: exampleState.offset,
                     }}
                 />
                 {exampleState.trigger === 'inline' && ` to your page`}
@@ -109,6 +111,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const exampleTooltipControlled = (
         <TooltipControlled
             id="default"
+            type={exampleState.type}
             tooltipSlot={<React.Fragment>This is tooltip content</React.Fragment>}
             buttonSlot={<IconButton
                 id="tooltip-trigger"
@@ -210,6 +213,13 @@ const controls = [
         ],
     },
     {
+        viewCategories: ['component-tooltip'],
+        viewSubCategories: ['inline', 'button', 'link'],
+        name: 'Offset',
+        id: 'offset',
+        type: 'input',
+    },
+    {
         viewCategories: ['component-popover'],
         name: 'Arrow position',
         id: 'arrowPosition',
@@ -262,10 +272,19 @@ const controls = [
             {
                 name: 'Icon',
                 id: 'icon',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        offset: 0,
+                    }
+                },
             },
             {
                 name: 'Button',
                 id: 'button',
+            },
+            {
+                name: 'Link',
+                id: 'link',
             },
         ],
     },
@@ -340,6 +359,7 @@ const controlSetup = {
     controls,
     defaultState: {
         position: 'bottom-right',
+        offset: 0,
         trigger: 'inline',
         width: 'default',
         type: 'tooltip',

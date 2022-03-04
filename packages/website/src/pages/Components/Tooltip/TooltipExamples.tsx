@@ -165,6 +165,7 @@ const controls = [
     },
     {
         viewCategories: ['component-tooltip'],
+        viewSubCategories: ['inline', 'button', 'link'],
         name: 'Offset',
         id: 'offset',
         type: 'input',
@@ -182,6 +183,11 @@ const controls = [
             {
                 name: 'Icon',
                 id: 'icon',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        offset: 0,
+                    }
+                },
             },
             {
                 name: 'Button',
