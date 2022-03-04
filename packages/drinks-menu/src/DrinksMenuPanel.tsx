@@ -19,6 +19,7 @@ interface PanelProps {
         PanelIcon: React.ReactNode;
         controlsPanelKey: string;
         ariaLabel?: string;
+        infotipText?: string;
     }>;
     /**
      * A unique identifier for the panel.
@@ -135,10 +136,10 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                              * I'm defaulting these to what is used in Campaign creation until we
                                              * actually pass them in.
                                              */
-                                            //
-                                            const {controlsPanelKey, PanelIcon, ariaLabel = 'control button'} = action;
 
-                                            return (
+                                            const {controlsPanelKey, PanelIcon, ariaLabel = 'control button', infotipText} = action;
+
+                                            const showButton =
                                                 <button
                                                     key={index}
                                                     aria-label={ariaLabel}
@@ -148,14 +149,26 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                         setActivePanelKey(controlsPanelKey);
                                                     }}>
                                                     {PanelIcon}
-                                                </button>
-                                            );
+                                                </button>;
+
+                                            const showButtonWithInfotip =
+                                                <Tooltip
+                                                    id={`drinks-menu-panel-icon-${index}-tip`}
+                                                    type="infotip"
+                                                    width="auto"
+                                                    isTriggerFocusableElement={true}
+                                                    tooltipTriggerSlot={showButton}
+                                                    tooltipSlot={infotipText}
+                                                />;
+
+                                            return infotipText ? showButtonWithInfotip : showButton;
                                         })}
 
                                     <Tooltip
                                         id="drinks-menu-close-button-tooltip"
                                         type="infotip"
                                         width="auto"
+                                        isTriggerFocusableElement={true}
                                         tooltipTriggerSlot={
                                             <button
                                                 type="button"
