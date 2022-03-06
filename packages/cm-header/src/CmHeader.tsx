@@ -44,6 +44,8 @@ export interface CmHeaderProps {
     permissions: Permissions;
     /** client siteName - handled by the request */
     siteName: string;
+    /** a custom override for the templates/settings area */
+    settingsSlot?: React.ReactNode;
     /** hasErrors - handled by the request */
     hasErrors?: boolean;
 }
@@ -85,10 +87,12 @@ const CmHeader = ({
         commerce: false,
         isCommerceInNewTab: false,
         setupguide: false,
+        clientsettingsrefresh: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
     },
     siteName = 'Site',
+    settingsSlot,
     hasErrors,
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
@@ -113,6 +117,7 @@ const CmHeader = ({
             isAdmin,
             nonadmin: !admin,
             isCommerceInNewTab,
+            clientsettingsrefresh: true,
         },
         email,
         name,
@@ -140,7 +145,7 @@ const CmHeader = ({
                                     {accountType === ACCOUNT_TYPES.direct ? (
                                         <DirectHeader {...headerProps} />
                                     ) : (
-                                        <AgencyHeader {...headerProps} />
+                                        <AgencyHeader {...headerProps} settingsSlot={settingsSlot} />
                                     )}
                                 </div>
                             )}

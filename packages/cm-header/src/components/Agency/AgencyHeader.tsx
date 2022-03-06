@@ -21,9 +21,10 @@ const isLightHeader = (backgroundColor: string) => {
 
 interface AgencyHeaderProps {
     backgroundColor: string;
+    settingsSlot?: React.ReactNode;
 }
 
-const AgencyHeader = ({backgroundColor}: AgencyHeaderProps) => {
+const AgencyHeader = ({backgroundColor, settingsSlot}: AgencyHeaderProps) => {
     const {isHeaderLayerActive} = useContext(ActiveLayerContext);
     const {isTabsMode} = useContext(HeaderUserDataContext);
 
@@ -42,7 +43,7 @@ const AgencyHeader = ({backgroundColor}: AgencyHeaderProps) => {
             {!isTabsMode && <AgencyPanel backgroundColor={backgroundColor} />}
             {!isAgencyAdminPageActive && (
                 <SiteNavigationPanel isAgencyClient={true}>
-                    <SiteNavigation />
+                    <SiteNavigation settingsSlot={settingsSlot} />
                 </SiteNavigationPanel>
             )}
         </header>

@@ -18,8 +18,13 @@ const shouldShowIndicator = (permissions: Permissions, pageId: string, active: A
 const shouldOpenInNewTab = (permissions: Permissions, id: string): boolean =>
     id === NAVIGATION_PAGE.commerce && permissions?.isCommerceInNewTab;
 
+const shouldDisplayAlternativeSettings = (permissions: Permissions) => {
+    return permissions.clientsettingsrefresh;
+}
+
 interface SiteNavigationProps {
     hasErrors?: boolean;
+    settingsSlot?: React.ReactNode;
 }
 
 type NavigationLink = {
@@ -50,7 +55,7 @@ const getAgencyClientSubNavigationLinks = (clientId: string, permissions: Permis
     });
 };
 
-const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
+const SiteNavigation = ({hasErrors, settingsSlot}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
     const {permissions, isDirectAccount, clientId, isTabsMode, clientName} = useContext(HeaderUserDataContext);
 
@@ -102,29 +107,35 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                 </ul>
             </nav>
             {!isDirectAccount ? (
-                <nav
-                    aria-label="Sub navigation"
-                    className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"
-                    role="navigation">
-                    <ul className="cmds-header__site-navigation-secondary">
-                        {agencyClientSubNavigation!.map(({name: linkName, link, qaHook, id}, index) => {
-                            return (
-                                <li key={`agencySiteNavigation-${index}`}>
-                                    <a
-                                        className={classNames({
-                                            'cmds-header__site-navigation-secondary-link': true,
-                                            'cmds-header__site-navigation-link--agency': true,
-                                            'is-active': activePage === id,
-                                            [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
-                                        })}
-                                        href={link}>
-                                        <span>{linkName}</span>
-                                    </a>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </nav>
+                <React.Fragment>
+                    {shouldDisplayAlternativeSettings(permissions!)
+                    ? <React.Fragment>{settingsSlot}</React.Fragment>
+
+                    : <nav
+                            aria-label="Sub navigation"
+                            className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"
+                            role="navigation">
+                        <ul className="cmds-header__site-navigation-secondary">
+                            {agencyClientSubNavigation!.map(({name: linkName, link, qaHook, id}, index) => {
+                                return (
+                                    <li key={`agencySiteNavigation-${index}`}>
+                                        <a
+                                            className={classNames({
+                                                'cmds-header__site-navigation-secondary-link': true,
+                                                'cmds-header__site-navigation-link--agency': true,
+                                                'is-active': activePage === id,
+                                                [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
+                                            })}
+                                            href={link}>
+                                            <span>{linkName}</span>
+                                        </a>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </nav>
+}
+                </React.Fragment>
             ) : null}
         </React.Fragment>
     );
