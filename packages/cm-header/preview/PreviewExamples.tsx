@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React from 'react';
 import './Preview.css';
 import {CmHeader} from '../src';
 import '../src/CmHeader.scss';

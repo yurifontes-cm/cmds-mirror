@@ -8,6 +8,7 @@ import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
 import {CollapsedMenu} from '../CollapsedMenu';
+import {SettingsMenu} from '../SettingsMenu';
 
 import './SiteNavigation.scss';
 import {TakeoverAgencyClientNavigation} from '../Agency/TakeoverAgencyClientNavigation';
@@ -110,7 +111,7 @@ const SiteNavigation = ({hasErrors, settingsSlot}: SiteNavigationProps) => {
                 <React.Fragment>
                     {shouldDisplayAlternativeSettings(permissions!)
                     ? <React.Fragment>
-                        {settingsSlot ? settingsSlot : <div>yep</div>}
+                        {settingsSlot ? settingsSlot : <SettingsMenu permissions={permissions!} />}
                     </React.Fragment>
 
                     : <nav
