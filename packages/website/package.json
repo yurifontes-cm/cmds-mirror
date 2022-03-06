@@ -49,7 +49,7 @@
     "@cmds/datepicker": "^2.8.2",
     "@cmds/dialog": "^3.11.1",
     "@cmds/divider": "^3.4.4",
-    "@cmds/drinks-menu": "^0.3.3-0",
+    "@cmds/drinks-menu": "^0.4.0",
     "@cmds/drop-menu": "^1.0.3",
     "@cmds/edit-inline": "^10.0.3",
     "@cmds/form-hint": "^4.0.0",
