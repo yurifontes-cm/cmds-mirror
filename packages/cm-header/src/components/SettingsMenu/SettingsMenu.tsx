@@ -138,12 +138,14 @@ const SettingsMenu = ({permissions}: SettingsMenuProps) => {
             <div ref={menuPanel}>
                 <div style={{position: 'relative'}}>
                     <DropDownMenu
-                        id="menu-button-target-2"
-                        offsetTop={0}
+                        id="menu-button-target-3"
+                        offsetTop={8}
                         position="right">
                         <ul>
-                            <li><a href="#">yep</a></li>
-                            <li><a href="#">nope</a></li>
+                            <li><a href="#">Client details</a></li>
+                            <li><a href="#">Users</a></li>
+                            <li><a href="#">Email setup</a></li>
+                            <li><a href="#">Analytics &amp; API</a></li>
                         </ul>
                     </DropDownMenu>
                 </div>
