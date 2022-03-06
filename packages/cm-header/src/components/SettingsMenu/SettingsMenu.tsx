@@ -2,6 +2,7 @@ import React, {useState, useEffect, useRef, useContext} from 'react';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {DropDownMenu} from '../DropDownMenu/DropDownMenu';
+import {DropDownMenuItem} from '../DropDownMenu/DropDownMenuItem';
 import {usePrevious} from '@cm-utils/use-previous';
 import {ActiveLayerContext} from '../../ActiveLayerContext';
 
@@ -20,6 +21,8 @@ interface SettingsMenuProps {
 const SettingsMenu = ({permissions}: SettingsMenuProps) => {
 
     const {setHeaderLayer} = useContext(ActiveLayerContext);
+
+    // todo close on tab/ shift tab from button
 
     const menuPanel = useRef(null);
     const trigger = useRef(null);
@@ -83,7 +86,10 @@ const SettingsMenu = ({permissions}: SettingsMenuProps) => {
 
     return (
         <div>
-            <HotKeys keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space']}} handlers={{OPEN: enterMenu}}>
+            <HotKeys
+                keyMap={{CLOSE: ['Tab', 'Shift+Tab'], OPEN: ['ArrowDown', 'Enter', 'Space']}} handlers={{OPEN: enterMenu, CLOSE: () => {
+ setActive(false);
+}}}>
                 <button id="cm-header-settings-menu-trigger" style={{color: 'white'}} type="button" ref={trigger} onClick={toggleActive}>toggle</button>
             </HotKeys>
             {isActive
@@ -142,10 +148,46 @@ const SettingsMenu = ({permissions}: SettingsMenuProps) => {
                         offsetTop={8}
                         position="right">
                         <ul>
-                            <li><a href="#">Client details</a></li>
-                            <li><a href="#">Users</a></li>
-                            <li><a href="#">Email setup</a></li>
-                            <li><a href="#">Analytics &amp; API</a></li>
+                            <DropDownMenuItem
+                                id={`settings-menu-client-details`}
+                                key={`settings-menu-0`}
+                                keyName={`settings-menu-0`}
+                                activeItem={''}
+                                link={`/client-details`}
+                                hasDivider={false}
+                                name={`Client deatils`}
+                                qaHook={`qa-drop-down-menu-list-link-client-details`}
+                            />
+                            <DropDownMenuItem
+                                id={`settings-menu-users`}
+                                key={`settings-menu-1`}
+                                keyName={`settings-menu-1`}
+                                activeItem={''}
+                                link={`/users`}
+                                hasDivider={false}
+                                name={`Users`}
+                                qaHook={`qa-drop-down-menu-list-link-users`}
+                            />
+                            <DropDownMenuItem
+                                id={`settings-menu-email-setup`}
+                                key={`settings-menu-2`}
+                                keyName={`settings-menu-2`}
+                                activeItem={''}
+                                link={`/email-setup`}
+                                hasDivider={false}
+                                name={`Email setup`}
+                                qaHook={`qa-drop-down-menu-list-link-email-setup`}
+                            />
+                            <DropDownMenuItem
+                                id={`settings-menu-analytics-api`}
+                                key={`settings-menu-2`}
+                                keyName={`settings-menu-2`}
+                                activeItem={''}
+                                link={`/analytics-api`}
+                                hasDivider={false}
+                                name={`Analytics & API`}
+                                qaHook={`qa-drop-down-menu-list-link-analytics-api`}
+                            />
                         </ul>
                     </DropDownMenu>
                 </div>
