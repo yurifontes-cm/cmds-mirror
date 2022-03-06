@@ -212,6 +212,65 @@ const controls = [
         ],
     },
     {
+        name: 'Permissions',
+        id: 'permissions',
+        type: 'options',
+        values: [
+            {
+                id: 'admin',
+                name: 'Admin',
+            },
+            {
+                id: 'automation',
+                name: 'Automation',
+            },
+            {
+                id: 'campaigns',
+                name: 'Campaigns',
+            },
+            {
+                id: 'insights',
+                name: 'insights',
+            },
+            {
+                id: 'integrations',
+                name: 'integrations',
+            },
+            {
+                id: 'overview',
+                name: 'Overview',
+            },
+            {
+                id: 'subscribers',
+                name: 'Subscribers',
+            },
+            {
+                id: 'templates',
+                name: 'Templates',
+            },
+            {
+                id: 'transactional',
+                name: 'Transactiona',
+            },
+            {
+                id: 'commerce',
+                name: 'Commerce',
+            },
+            {
+                id: 'setupguide',
+                name: 'Setupguide',
+            },
+            {
+                id: 'notificationCenter',
+                name: 'NotificationCenter',
+            },
+            {
+                id: 'clientsettingsrefresh',
+                name: 'ClientSettingsRefresh',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -245,6 +304,19 @@ const controlSetup = {
         hasViewPlans: false,
         hasLogo: false,
         siteName: 'medium',
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: true,
+        overview: true,
+        subscribers: true,
+        transactional: true,
+        commerce: false,
+        notificationCenter: true,
+        setupguide: false,
+        templates: true,
+        clientsettingsrefresh: false,
+        admin: false,
     },
 };
 
@@ -265,21 +337,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const clients = clientSetups[exampleState.clients];
 
-    const renderedClientString =
-        exampleState.accountType !== 'Direct' && exampleState.clients !== 'none'
-            ? `\n\tclients={${JSON.stringify(clients)}}`
-            : '';
-
-    const renderedBackgroundColor =
-        exampleState.accountType !== 'Direct' ? `\n\tbackgroundColor="${backgroundColor}"` : '';
-
-    const renderedPermissions = `\n\tpermissions={
-        chromeOptions: "${exampleState.chromeOptions}",
-    }`;
-
     const notification = notificationSettings[exampleState.notificationOption];
-
-    const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
 
     return (
         <div style={{maxWidth: '770px', overflowX: 'scroll'}}>
@@ -287,20 +345,21 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <CmHeader
                     {...{
                         permissions: {
-                            automation: true,
-                            campaigns: true,
-                            insights: true,
-                            integrations: true,
-                            overview: true,
-                            subscribers: true,
-                            transactional: true,
-                            commerce: true,
-                            isCommerceInNewTab: true,
-                            notificationCenter: true,
-                            setupguide: false,
-                            admin: true,
-                            templates: true,
+                            automation: exampleState.automation,
+                            campaigns: exampleState.campaigns,
+                            insights: exampleState.insights,
+                            integrations: exampleState.insights,
+                            overview: exampleState.overview,
+                            subscribers: exampleState.subscribers,
+                            transactional: exampleState.transactional,
+                            commerce: exampleState.commerce,
+                            notificationCenter: exampleState.notificationCenter,
+                            setupguide: exampleState.setupguide,
+                            templates: exampleState.templates,
+                            clientsettingsrefresh: exampleState.clientsettingsrefresh,
                             chromeOptions: exampleState.chromeOptions,
+                            isCommerceInNewTab: true,
+                            admin: exampleState.admin,
                         },
                         actions: {
                             actionOnNotification: () => {},
@@ -336,21 +395,10 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
 
     const clients = clientSetups[exampleState.clients];
 
-    const renderedClientString =
-        exampleState.accountType !== 'Direct' && exampleState.clients !== 'none'
-            ? `\n\tclients={${JSON.stringify(clients)}}`
-            : '';
 
-    const renderedBackgroundColor =
-        exampleState.accountType !== 'Direct' ? `\n\tbackgroundColor="${backgroundColor}"` : '';
-
-    const renderedPermissions = `\n\tpermissions={
-        chromeOptions: "${exampleState.chromeOptions}",
-    }`;
-
+    console.log(exampleState);
     const notification = notificationSettings[exampleState.notificationOption];
 
-    const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
 
     return (
         <div style={{position: 'fixed', top: '0', left: '0'}}>
@@ -358,20 +406,21 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                 <CmHeader
                     {...{
                         permissions: {
-                            automation: true,
-                            campaigns: true,
-                            insights: true,
-                            integrations: true,
-                            overview: true,
-                            subscribers: true,
-                            transactional: true,
-                            commerce: true,
-                            isCommerceInNewTab: true,
-                            notificationCenter: true,
-                            setupguide: false,
-                            admin: true,
-                            templates: true,
+                            automation: exampleState.automation,
+                            campaigns: exampleState.campaigns,
+                            insights: exampleState.insights,
+                            integrations: exampleState.insights,
+                            overview: exampleState.overview,
+                            subscribers: exampleState.subscribers,
+                            transactional: exampleState.transactional,
+                            commerce: exampleState.commerce,
+                            notificationCenter: exampleState.notificationCenter,
+                            setupguide: exampleState.setupguide,
+                            templates: exampleState.templates,
+                            clientsettingsrefresh: exampleState.clientsettingsrefresh,
                             chromeOptions: exampleState.chromeOptions,
+                            isCommerceInNewTab: true,
+                            admin: exampleState.admin,
                         },
                         actions: {
                             actionOnNotification: () => {},

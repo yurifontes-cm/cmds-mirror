@@ -109,7 +109,9 @@ const SiteNavigation = ({hasErrors, settingsSlot}: SiteNavigationProps) => {
             {!isDirectAccount ? (
                 <React.Fragment>
                     {shouldDisplayAlternativeSettings(permissions!)
-                    ? <React.Fragment>{settingsSlot}</React.Fragment>
+                    ? <React.Fragment>
+                        {settingsSlot ? settingsSlot : <div>yep</div>}
+                    </React.Fragment>
 
                     : <nav
                             aria-label="Sub navigation"

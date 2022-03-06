@@ -117,7 +117,6 @@ const CmHeader = ({
             isAdmin,
             nonadmin: !admin,
             isCommerceInNewTab,
-            clientsettingsrefresh: true,
         },
         email,
         name,
