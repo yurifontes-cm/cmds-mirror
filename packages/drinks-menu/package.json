@@ -1,6 +1,6 @@
 {
   "name": "@cmds/drinks-menu",
-  "version": "0.3.2",
+  "version": "0.3.3-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -11,6 +11,9 @@
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
+    "lint:css": "cd ../.. && yarn run lint:css",
+    "lint:js": "cd ../.. && yarn run lint:js",
+    "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "prepublishOnly": "cd ../.. && npm run prepub @cmds/drinks-menu",
     "preview": "cd ../.. && npm run preview @cmds/drinks-menu react",
     "tagreset": "node ../../build/tagreset.js --tagversion",

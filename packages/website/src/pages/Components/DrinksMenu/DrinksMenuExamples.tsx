@@ -101,7 +101,7 @@ const DrinksMenuExamples = () => {
                                         heading="Assistant"
                                         actions={
                                             exampleState.panels === 'two' && [
-                                                {controlsPanelKey: 'settings', PanelIcon: <CogIcon stroke="currentColor" size="base" />},
+                                                {controlsPanelKey: 'settings', PanelIcon: <CogIcon stroke="currentColor" size="base" />, infotipText: 'Settings'},
                                             ]
                                         }>
                                         <Spacing bottom="small">
@@ -171,7 +171,7 @@ const Example = () => {
                 heading="Assistant" ${
                     exampleState.panels === 'two'
                         ? `
-                actions={[{controlsPanelKey: 'settings', PanelIcon: <CogIcon size="base" />}]}`
+                actions={[{controlsPanelKey: 'settings', PanelIcon: <CogIcon size="base" />, infotipText: 'Settings'}]}`
                         : ''
                 }
             >

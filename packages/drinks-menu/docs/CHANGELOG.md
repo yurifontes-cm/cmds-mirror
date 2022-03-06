@@ -1,3 +1,7 @@
+#### 0.4.0 (4 Mar 2022)
+* Fix: Double focus on close button.
+* Add: `infotipText` value to `DrinksMenuPanel` actions object.
+
 #### 0.3.0 (20 May 2021)
 
 -   Add: tooltip for the close button.

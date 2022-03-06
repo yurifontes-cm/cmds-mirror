@@ -3,6 +3,8 @@ import {Button} from '@cmds/button';
 import {DrinksMenu} from '../src/DrinksMenu';
 import {DrinksMenuPanel} from '../src/DrinksMenuPanel';
 import {Spacing} from '@cmds/spacing';
+import {Tooltip} from '@cmds/tooltip';
+import {InfoIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
 const CogIcon = () => {
@@ -22,7 +24,6 @@ const CogIcon = () => {
         </svg>
     );
 }
-
 
 const controls = [
     {
@@ -54,6 +55,10 @@ const controls = [
                 name: '2',
                 id: 'two',
             },
+            {
+                name: '3',
+                id: 'three',
+            },
         ],
     },
 ];
@@ -64,6 +69,7 @@ const controlSetup = {
     defaultState: {
         button: 'default',
         panels: 'one',
+        hasInfotip: false,
     },
 }
 
@@ -74,6 +80,18 @@ const InteractiveExample = ({controlState: exampleState}) => {
             <button style={{border: '1px solid #ddd', padding: '1rem'}} type="button">
                 Wat
             </button>,
+    }
+
+    const showActions = () => {
+        if (exampleState.panels === 'two') {
+            return [{controlsPanelKey: 'settings', PanelIcon: <CogIcon />, infotipText: 'Settings'}]
+        }
+        if (exampleState.panels === 'three') {
+            return [
+                {controlsPanelKey: 'info', PanelIcon: <InfoIcon size="base" />, ariaLabel: 'Information', infotipText: 'Have fun'},
+                {controlsPanelKey: 'settings', PanelIcon: <CogIcon />, ariaLabel: 'Assistant settings', infotipText: 'Settings'},
+            ]
+        }
     }
 
     return (
@@ -88,7 +106,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <DrinksMenuPanel
                     type="primary"
                     heading="Assistant"
-                    actions={exampleState.panels === 'two' && [{controlsPanelKey: 'settings', PanelIcon: <CogIcon />}]}
+                    actions={showActions()}
                 >
                     <Spacing bottom="small">
                         <h3 className="cmds-typography-subtitle">1 issue</h3>
@@ -103,9 +121,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         </div>
                     </div>
                 </DrinksMenuPanel>
-                {exampleState.panels === 'two' && (
+                {(exampleState.panels === 'two' || exampleState.panels === 'three') && (
                     <DrinksMenuPanel panelKey="settings" type="secondary" heading="Assistant settings">
                         <p>Choose what aspects you want help reviewing in all your campaigns.</p>
+                    </DrinksMenuPanel>
+                )}
+                {exampleState.panels === 'three' && (
+                    <DrinksMenuPanel panelKey="info" type="secondary" heading="Information">
+                        <p>💺 hello</p>
                     </DrinksMenuPanel>
                 )}
             </DrinksMenu>
