@@ -99,7 +99,7 @@ function NotificationInbox({
                 {isInboxVisible && (
                     <ReactClickOutside excludeIds={['notification-button']} id="notification-inbox" callback={onClickOutside}>
                         <HotKeys keyMap={{DOWN: ['ArrowDown'], UP: ['ArrowUp'], CLOSE: ['tab', 'Escape', 'shift+tab'], SPACE: ['Space']}} handlers={{CLOSE: onClickOutside, DOWN: downMenu, UP: upMenu, SPACE: preventScroll}}>
-                            <NotificationPopup ref={menuPanel} notifications={notifications} actionOnNotification={actionOnNotification} />
+                            <NotificationPopup onClose={onClickOutside} ref={menuPanel} notifications={notifications} actionOnNotification={actionOnNotification} />
                         </HotKeys>
                     </ReactClickOutside>
                 )}
