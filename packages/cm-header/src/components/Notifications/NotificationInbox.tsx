@@ -59,7 +59,9 @@ function NotificationInbox({
         event!.preventDefault();
         const menu = menuPanel.current!;
 
-        focusNextElementInList(menu);
+        if (menu) {
+            focusNextElementInList(menu);
+        }
 
     }
 
@@ -70,7 +72,9 @@ function NotificationInbox({
 
         const menu = menuPanel!.current!;
 
-        focusFirstElement(menu);
+        if (menu) {
+            focusFirstElement(menu);
+        }
 
     };
 
@@ -78,7 +82,9 @@ function NotificationInbox({
         event!.preventDefault();
         const menu = menuPanel.current!;
 
-        focusPreviousElementInList(menu);
+        if (menu) {
+            focusPreviousElementInList(menu);
+        }
 
     }
 
