@@ -109,17 +109,24 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     const exampleTooltipControlled = (
-        <TooltipControlled
-            id="default"
-            type={exampleState.type}
-            tooltipSlot={<React.Fragment>This is tooltip content</React.Fragment>}
-            buttonSlot={<IconButton
-                id="tooltip-trigger"
-                iconTitle="Close this thing"
-            >
-                <InfoIcon size="16" />
-            </IconButton>}
-        />
+        <div style={{position: 'relative'}}>
+            <div style={{position: 'absolute', left: '50px', top: '24px'}}>
+                <TooltipControlled
+                    id="default"
+                    type={exampleState.type}
+                    position={exampleState.position}
+                    tooltipSlot={<React.Fragment>This is tooltip content</React.Fragment>}
+                    buttonSlot={
+                        <IconButton
+                            id="tooltip-trigger"
+                            iconTitle="Close this thing"
+                        >
+                            <InfoIcon size="16" />
+                        </IconButton>
+                    }
+                />
+            </div>
+        </div>
     );
 
     const showTooltip = {
@@ -174,7 +181,7 @@ const controls = [
         ],
     },
     {
-        viewCategories: ['component-tooltip'],
+        viewCategories: ['component-tooltip', 'component-tooltipcontrolled'],
         hideGroup: (exampleState: any) => {
             return exampleState.viewCategory === 'component-popover'
         },
@@ -201,6 +208,10 @@ const controls = [
             {
                 name: 'Right middle',
                 id: 'right-middle',
+            },
+            {
+                name: 'Top left',
+                id: 'top-left',
             },
             {
                 name: 'Top center',
