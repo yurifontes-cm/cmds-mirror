@@ -1,6 +1,16 @@
 @import '@cmds/css-internal/index.scss';
 @import '../tokens.scss';
 
+.cmds-settings-menu {
+    display: none;
+}
+
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-settings-menu {
+        display: block;
+    }
+}
+
 .cmds-settings-menu__trigger {
     align-items: center;
     color: #fff;
