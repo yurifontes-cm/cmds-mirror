@@ -72,9 +72,7 @@ function NotificationInbox({
 
         const menu = menuPanel!.current!;
 
-        if (menu) {
-            focusFirstElement(menu);
-        }
+        focusFirstElement(menu);
 
     };
 
@@ -105,7 +103,9 @@ function NotificationInbox({
                 {isInboxVisible && (
                     <ReactClickOutside excludeIds={['notification-button']} id="notification-inbox" callback={closeInbox}>
                         <HotKeys keyMap={{DOWN: ['ArrowDown'], UP: ['ArrowUp'], CLOSE: ['Tab', 'Escape', 'shift+tab'], SPACE: ['Space']}} handlers={{CLOSE: closeInbox, DOWN: downMenu, UP: upMenu, SPACE: preventScroll}}>
-                            <NotificationPopup onClose={closeInbox} ref={menuPanel} notifications={notifications} actionOnNotification={actionOnNotification} />
+                            <div ref={menuPanel}>
+                                <NotificationPopup onClose={closeInbox} notifications={notifications} actionOnNotification={actionOnNotification} />
+                            </div>
                         </HotKeys>
                     </ReactClickOutside>
                 )}

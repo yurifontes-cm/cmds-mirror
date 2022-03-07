@@ -152,6 +152,9 @@ export const getFilteredClients = (clients: ClientListItem[], searchFilter?: str
  * @param domNode HTML Element
  */
 export const getFocusableElements = (domNode: HTMLElement) => {
+    if (!domNode) {
+        return null;
+    }
     return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled])'));
 };
 
@@ -161,6 +164,10 @@ export const getFocusableElements = (domNode: HTMLElement) => {
  */
 export const focusFirstElement = (domNode: HTMLElement) => {
     const focusableElements = getFocusableElements(domNode);
+
+    if (!focusableElements) {
+        return;
+    }
 
     const [firstFocusableEl] = focusableElements;
 
@@ -173,6 +180,10 @@ export const focusFirstElement = (domNode: HTMLElement) => {
  */
 export const focusLastElement = (domNode: HTMLElement) => {
     const focusableElements = getFocusableElements(domNode);
+
+    if (!focusableElements) {
+        return;
+    }
 
     const [lastFocusableEl] = focusableElements.slice(-1);
 
@@ -188,6 +199,10 @@ export const focusFirstLetterElement = (domNode: HTMLElement, key: string) => {
     const {activeElement} = document;
 
     const focusableElements = getFocusableElements(domNode);
+
+    if (!focusableElements) {
+        return;
+    }
 
     const currentIndex = focusableElements.findIndex((el) => el === activeElement);
 
@@ -233,6 +248,10 @@ export const focusNextElementInList = (domNode: HTMLElement) => {
  */
 export const focusPreviousElementInList = (domNode: HTMLElement) => {
     const focusableElements = getFocusableElements(domNode);
+
+    if (!focusableElements) {
+        return;
+    }
 
     const {activeElement} = document;
 
