@@ -51,7 +51,7 @@ function NotificationInbox({
         setHasOpened(true);
     };
 
-    const onClickOutside = () => {
+    const closeInbox = () => {
         setInboxVisible(false);
     };
 
@@ -97,13 +97,13 @@ function NotificationInbox({
                     <NotificationCounter notifications={notifications} />
                 )}
                 {isInboxVisible && (
-                    <ReactClickOutside excludeIds={['notification-button']} id="notification-inbox" callback={onClickOutside}>
-                        <HotKeys keyMap={{DOWN: ['ArrowDown'], UP: ['ArrowUp'], CLOSE: ['tab', 'Escape', 'shift+tab'], SPACE: ['Space']}} handlers={{CLOSE: onClickOutside, DOWN: downMenu, UP: upMenu, SPACE: preventScroll}}>
-                            <NotificationPopup onClose={onClickOutside} ref={menuPanel} notifications={notifications} actionOnNotification={actionOnNotification} />
+                    <ReactClickOutside excludeIds={['notification-button']} id="notification-inbox" callback={closeInbox}>
+                        <HotKeys keyMap={{DOWN: ['ArrowDown'], UP: ['ArrowUp'], CLOSE: ['Tab', 'Escape', 'shift+tab'], SPACE: ['Space']}} handlers={{CLOSE: closeInbox, DOWN: downMenu, UP: upMenu, SPACE: preventScroll}}>
+                            <NotificationPopup onClose={closeInbox} ref={menuPanel} notifications={notifications} actionOnNotification={actionOnNotification} />
                         </HotKeys>
                     </ReactClickOutside>
                 )}
-                <HotKeys keyMap={{ENTER: ['Enter', 'Space', 'ArrowDown']}} handlers={{ENTER: enterMenu}}>
+                <HotKeys keyMap={{ENTER: ['Enter', 'Space', 'ArrowDown'], CLOSE: ['Tab', 'Shift+Tab', 'Escape']}} handlers={{ENTER: enterMenu, CLOSE: closeInbox}}>
                     <NotificationButton ref={trigger} isActive={(isInboxVisible || hasNotifications)} onNotificationButtonClick={onNotificationButtonClick} />
                 </HotKeys>
             </div>
