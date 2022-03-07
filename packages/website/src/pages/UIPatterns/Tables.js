@@ -7,13 +7,23 @@ import {tableActionsData, tableData} from './TableData';
 
 import {Input} from '@cmds/input';
 import {Select} from '@cmds/select';
+import {SkeletonLoader, SkeletonLoaderItem} from '@cmds/skeleton-loader';
 
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Button} from '@cmds/button';
-import {CopyIcon, DeleteIcon, ListIcon, SearchIcon, TagIcon, ThumbnailIcon} from '@cmds/icon';
+import {Icon, CopyIcon, DeleteIcon, ListIcon, SearchIcon, TagIcon, ThumbnailIcon} from '@cmds/icon';
 import {Tooltip, TooltipPopover} from '@cmds/tooltip';
 
 import './Tables.scss';
+
+const CompareIcon =
+    <Icon viewBox="0 0 512 512" size="base">
+        <path
+            d="M346 111c80.081 0 145 64.919 145 145s-64.919 145-145 145c-33.45 0-64.254-11.326-88.787-30.353l-.709.353h-.01l-1.313-.66C230.584 389.552 199.63 401 166 401c-80.081 0-145-64.919-145-145s64.919-145 145-145c34.005 0 65.276 11.705 90.003 31.307C280.725 122.705 311.996 111 346 111zm-.383 35.5c-21.169 0-40.934 6.007-57.686 16.41C322.871 188.283 344 221.344 344 257.5c0 35.377-20.229 67.79-53.828 92.94 16.26 9.572 35.212 15.06 55.445 15.06 60.475 0 109.5-49.025 109.5-109.5s-49.025-109.5-109.5-109.5zm-179.734-.383c-60.475 0-109.5 49.025-109.5 109.5s49.025 109.5 109.5 109.5c20.465 0 39.618-5.614 56.005-15.386C188.85 324.681 169 292.544 169 257.5c0-36.012 20.962-68.954 55.652-94.289-16.979-10.824-37.142-17.094-58.77-17.094z"
+            fill="currentColor"
+            fillRule="evenodd"
+        />
+    </Icon>;
 
 const Tables = () => {
 
@@ -59,7 +69,7 @@ const Tables = () => {
                     </ul>
                 </div>
             </div>
-            <Spacing top="32" bottom="32">
+            <Spacing top="32" bottom="16">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '32px',
@@ -193,7 +203,7 @@ const Tables = () => {
                     </ul>
                 </div>
             </div>
-            <Spacing top="32" bottom="32">
+            <Spacing top="32" bottom="16">
                 <div style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '32px 32px 32px 56px',
@@ -353,8 +363,8 @@ const Tables = () => {
                     </ul>
                 </div>
             </div>
-            <Spacing top="32" bottom="32">
-                <div style={{
+            <Spacing top="32" bottom="16">
+                <div className="cmds-docs-table-patterns-rows" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '32px 24px',
                     pointerEvents: 'none',
@@ -494,7 +504,7 @@ const Tables = () => {
                 </div>
             </div>
             <Spacing top="32" bottom="32">
-                <div className="cmds-docs-table-patterns-rows" style={{
+                <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows--hover" style={{
                     border: '1px solid var(--cmds-docs-color-border)',
                     padding: '24px 24px 24px 56px',
                     pointerEvents: 'none',
@@ -516,7 +526,7 @@ const Tables = () => {
                         </TooltipPopover>
                     </div>
                     <div style={{
-                        right: '93px',
+                        right: '106px',
                         position: 'absolute',
                         top: '3px',
                     }}>
@@ -530,18 +540,18 @@ const Tables = () => {
                         </TooltipPopover>
                     </div>
                     <div style={{
-                        right: '-55px',
+                        right: '12px',
                         position: 'absolute',
                         top: '-22px',
                     }}>
                         <TooltipPopover
                             type="infotip"
                             id="table-docs-rows-hover-menu-popover"
-                            width="8rem"
-                            arrowPosition="bottom-left"
+                            width="5.5rem"
+                            arrowPosition="bottom-center"
                             textAlign="center"
                         >
-                            Actions menu outlined
+                            Icon outlined
                         </TooltipPopover>
                     </div>
                     <div style={{
@@ -666,14 +676,216 @@ const Tables = () => {
                         id="empty-states"
                     />
                     <p>The search and filters stay in place in the empty state. The message for the empty state is displayed in the area that normally houses the table.</p>
+                </div>
+            </div>
+            <Spacing top="0" bottom="8">
+                <div style={{
+                    border: '1px solid var(--cmds-docs-color-border)',
+                    padding: '32px',
+                    pointerEvents: 'none',
+                    position: 'relative',
+                }}>
+                    <div className="cmds-g-layout-pinned" style={{marginBottom: '16px', marginTop: '8px'}}>
+                        <div style={{width: '50%'}}>
+                            <Input
+                                value=""
+                                id="table-docs-search"
+                                label="Search"
+                                hideLabel={true}
+                                placeholder="Search"
+                                onChange={() => {}}
+                                onBlur={() => {}}
+                                iconSlotRight={<SearchIcon size="16" />}
+                                connectRight={
+                                    <Select
+                                        defaultValue="All campaigns"
+                                        label="Campaign type"
+                                        hideLabel={true}
+                                        id="table-docs-search-select"
+                                    >
+                                        <option>All campaigns</option>
+                                        <option>Draft campaigns</option>
+                                        <option>Sent campaigns</option>
+                                        <option>Deleted campaigns</option>
+                                    </Select>
+                                }
+                            />
+                        </div>
+                        <div style={{display: 'flex'}}>
+                            <div style={{
+                                alignItems: 'center',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                padding: '8px'
+                            }}>
+                                <ThumbnailIcon size="base" />
+                            </div>
+                            <div style={{
+                                alignItems: 'center',
+                                backgroundColor: 'rgba(233, 235, 239, 0.6)',
+                                borderRadius: '3px',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                padding: '8px'
+                            }}>
+                                <ListIcon size="base" />
+                            </div>
+                        </div>
+                    </div>
+                    <div style={{border: '1px solid #d2d7df', borderRadius: '3px', padding: '6rem', textAlign: 'center'}}>
+                        <p style={{fontWeight: 700, marginBottom: '16px'}}>You haven’t created any campaigns</p>
+                        <p style={{fontSize: '14px'}}>Once you create campaigns they will appear here</p>
+                    </div>
+                </div>
+            </Spacing>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
                     <HeadingWithLink
                         component={<h3>Loading states</h3>}
                         id="loading-states"
                     />
                     <p>For the table’s loading state, we load the search, filters, and headers of the table, since we already know about the table structure prior to data being loaded.</p>
-                    <Spacing bottom="32">
+                    <Spacing bottom="8">
                         <p>While data in the table is loading, we show the approximate shape of the data with <a href="/#/components/skeleton-loader">Skeleton loaders</a> to indicate to the customer that something is happening – it does not need to be exact.</p>
                     </Spacing>
+                </div>
+            </div>
+            <Spacing top="0" bottom="32">
+                <div style={{
+                    border: '1px solid var(--cmds-docs-color-border)',
+                    padding: '32px',
+                    pointerEvents: 'none',
+                    position: 'relative',
+                }}>
+                    <div className="cmds-g-layout-pinned" style={{marginBottom: '48px', marginTop: '8px'}}>
+                        <div style={{width: '50%'}}>
+                            <Input
+                                value=""
+                                id="table-docs-search"
+                                label="Search"
+                                hideLabel={true}
+                                placeholder="Search"
+                                onChange={() => {}}
+                                onBlur={() => {}}
+                                iconSlotRight={<SearchIcon size="16" />}
+                                connectRight={
+                                    <Select
+                                        defaultValue="Draft campaigns"
+                                        label="Campaign type"
+                                        hideLabel={true}
+                                        id="table-docs-search-select"
+                                    >
+                                        <option>All campaigns</option>
+                                        <option>Draft campaigns</option>
+                                        <option>Sent campaigns</option>
+                                        <option>Deleted campaigns</option>
+                                    </Select>
+                                }
+                            />
+                        </div>
+                        <div style={{display: 'flex'}}>
+                            <div style={{
+                                alignItems: 'center',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                padding: '8px'
+                            }}>
+                                <ThumbnailIcon size="base" />
+                            </div>
+                            <div style={{
+                                alignItems: 'center',
+                                backgroundColor: 'rgba(233, 235, 239, 0.6)',
+                                borderRadius: '3px',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                padding: '8px'
+                            }}>
+                                <ListIcon size="base" />
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <Table id="table-docs" density="x-compact">
+                            <thead>
+                                <tr>
+                                    <Th width="16px">
+                                        <span className="cmds-g-visuallyhidden">Select</span>
+                                    </Th>
+                                    <Th
+                                        textAlign="left"
+                                        cellSpacing="none">
+                                        Campaign
+                                    </Th>
+                                    <Th width="13%" textAlign="right">
+                                        Opened
+                                    </Th>
+                                    <Th width="13%" textAlign="right">
+                                        Clicked
+                                    </Th>
+                                    <Th width="13%" textAlign="right">
+                                        Recipients
+                                    </Th>
+                                    <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                        Sent
+                                    </Th>
+                                    <Th width="72px">
+                                        <span className="cmds-g-visuallyhidden">Other actions</span>
+                                    </Th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {tableData.slice(0, 4).map((item, i) => (
+                                    <Tr
+                                        onSelect={() => onSelectChange(item.id)}
+                                        isSelectable={true}
+                                        isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
+                                        isSelected={selectedTableRows.includes(item.id) ? true : false}
+                                        isActionsHidden={selectedTableRows.length > 0}
+                                        id={item.id}
+                                        actions={tableActionsData}
+                                        href={item.href}
+                                        label={item.campaignName}>
+                                        <Td verticalAlign="middle">
+                                            <SkeletonLoaderItem width="80%" />
+                                        </Td>
+                                        <Td
+                                            verticalAlign="middle"
+                                            textAlign="right">
+                                            <div style={{display: 'flex', justifyContent: 'flex-end'}}>
+                                                <SkeletonLoaderItem width="80%" />
+                                            </div>
+                                        </Td>
+                                        <Td
+                                            verticalAlign="middle"
+                                            textAlign="right">
+                                            <div style={{display: 'flex', justifyContent: 'flex-end'}}>
+                                                <SkeletonLoaderItem width="80%" />
+                                            </div>
+                                        </Td>
+                                        <Td
+                                            verticalAlign="middle"
+                                            textAlign="right">
+                                            <div style={{display: 'flex', justifyContent: 'flex-end'}}>
+                                                <SkeletonLoaderItem width="80%" />
+                                            </div>
+                                        </Td>
+                                        <Td
+                                            verticalAlign="middle"
+                                            textAlign="right"
+                                            className="c-campaigns-table-sent">
+                                            <div style={{display: 'flex', justifyContent: 'flex-end'}}>
+                                                <SkeletonLoaderItem width="80%" />
+                                            </div>
+                                        </Td>
+                                    </Tr>
+                                ))}
+                            </tbody>
+                        </Table>
+                    </div>
+                </div>
+            </Spacing>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Behaviour</h2>}
                         id="states"
@@ -682,11 +894,235 @@ const Tables = () => {
                         component={<h3>Select and deselect</h3>}
                         id="select-deselect"
                     />
-                    <p>Individual checkboxes appear to the left of the row (outside of the table) when you hover a row.</p>
                     <p>When <strong>1 checkbox is selected</strong>, all checkboxes become visible and the row is selected.</p>
                     <p>When a row is selected, the actions menu in the row is no longer visible. The action bar appears, and the copy indicates the number of items selected with the action <strong>Select all</strong>. This action will select only what is visible in the current rendered view (including during a search result or when filters are applied).</p>
-                    <p>When <strong>more than 1 checkbox is selected</strong>, the action in the action bar is <strong>Deselect all</strong>.</p>
-                    <p>The action bar copy updates depending on how many rows are selected.</p>
+                </div>
+            </div>
+            <Spacing top="0" bottom="0">
+                <div style={{
+                    border: '1px solid var(--cmds-docs-color-border)',
+                    padding: '32px 32px 32px 56px',
+                    pointerEvents: 'none',
+                    position: 'relative',
+                }}>
+                    <div style={{marginBottom: '36px'}}>
+                        <ActionBar
+                            descriptionSlot={
+                                <React.Fragment>
+                                    <div>1 campaign selected</div>
+                                    <div>
+                                        <Button
+                                            appearance="link"
+                                            onClick={() => {
+                                                console.log('Clicked the action');
+                                            }}>
+                                            Select all
+                                        </Button>
+                                    </div>
+                                </React.Fragment>
+                            }
+                            actionSlot={[
+                                <ActionBarButton
+                                    icon={<CopyIcon size="base" />}
+                                    text="Copy"
+                                    onClick={() => {
+                                        console.log('Copy button clicked');
+                                    }}
+                                />,
+                                <ActionBarButton
+                                    icon={<DeleteIcon size="base" />}
+                                    text="Delete"
+                                    onClick={() => {
+                                        console.log('Delete button clicked');
+                                    }}
+                                />
+                            ]}
+                        />
+                    </div>
+                    <Table id="table-docs-action-bar" density="x-compact">
+                        <thead>
+                            <tr>
+                                <Th width="16px">
+                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                </Th>
+                                <Th
+                                    textAlign="left"
+                                    cellSpacing="none">
+                                    Campaign
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Opened
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Clicked
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Recipients
+                                </Th>
+                                <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                    Sent
+                                </Th>
+                                <Th width="72px">
+                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                </Th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {tableData.slice(3, 6).map((item, i) => (
+                                <Tr
+                                    onSelect={() => onSelectChange(item.id)}
+                                    isSelectable={true}
+                                    isSelectableVisible={true}
+                                    isActionsHidden={true}
+                                    isSelected={i === 1 ? true : false}
+                                    id={item.id}
+                                    actions={tableActionsData}
+                                    href={item.href}
+                                    label={item.campaignName}>
+                                    <Td verticalAlign="middle">{item.campaignName}</Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.opens}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.clicks}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.recipients}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right"
+                                        className="c-campaigns-table-sent">
+                                        {item.sent}
+                                    </Td>
+                                </Tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </div>
+            </Spacing>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
+                    <p>When <strong>more than 1 checkbox is selected</strong>, the action in the action bar is <strong>Deselect all</strong>. The action bar copy updates depending on how many rows are selected.</p>
+                </div>
+            </div>
+            <Spacing top="0" bottom="8">
+                <div style={{
+                    border: '1px solid var(--cmds-docs-color-border)',
+                    padding: '32px 32px 32px 56px',
+                    pointerEvents: 'none',
+                    position: 'relative',
+                }}>
+                    <div style={{marginBottom: '36px'}}>
+                        <ActionBar
+                            descriptionSlot={
+                                <React.Fragment>
+                                    <div>2 campaigns selected</div>
+                                    <div>
+                                        <Button
+                                            appearance="link"
+                                            onClick={() => {
+                                                console.log('Clicked the action');
+                                            }}>
+                                            Deselect all
+                                        </Button>
+                                    </div>
+                                </React.Fragment>
+                            }
+                            actionSlot={[
+                                <ActionBarButton
+                                    icon={<CopyIcon size="base" />}
+                                    text="Copy"
+                                    onClick={() => {
+                                        console.log('Copy button clicked');
+                                    }}
+                                />,
+                                <ActionBarButton
+                                    icon={<DeleteIcon size="base" />}
+                                    text="Delete"
+                                    onClick={() => {
+                                        console.log('Delete button clicked');
+                                    }}
+                                />
+                            ]}
+                        />
+                    </div>
+                    <Table id="table-docs-action-bar" density="x-compact">
+                        <thead>
+                            <tr>
+                                <Th width="16px">
+                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                </Th>
+                                <Th
+                                    textAlign="left"
+                                    cellSpacing="none">
+                                    Campaign
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Opened
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Clicked
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Recipients
+                                </Th>
+                                <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                    Sent
+                                </Th>
+                                <Th width="72px">
+                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                </Th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {tableData.slice(3, 6).map((item, i) => (
+                                <Tr
+                                    onSelect={() => onSelectChange(item.id)}
+                                    isSelectable={true}
+                                    isSelectableVisible={true}
+                                    isActionsHidden={true}
+                                    isSelected={i >= 1 ? true : false}
+                                    id={item.id}
+                                    actions={tableActionsData}
+                                    href={item.href}
+                                    label={item.campaignName}>
+                                    <Td verticalAlign="middle">{item.campaignName}</Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.opens}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.clicks}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.recipients}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right"
+                                        className="c-campaigns-table-sent">
+                                        {item.sent}
+                                    </Td>
+                                </Tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </div>
+            </Spacing>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
                     <HeadingWithLink
                         component={<h3>Multiple row select</h3>}
                         id="row-selection"
@@ -734,14 +1170,13 @@ const Tables = () => {
                         component={<h3>Data formats</h3>}
                         id="data-formats"
                     />
-                    <Spacing bottom="32">
+                    <Spacing bottom="16">
                         <p>Dates in tables are relative. Dates follow <a href="/#/writing/dates-and-times#date-formats">Date formats</a> unless there is a good reason not to. For example, exact dates and times hold extreme importance in scheduling a campaign.</p>
                     </Spacing>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Actions</h2>}
                         id="actions"
                     />
-                    <p></p>
                     <HeadingWithLink
                         component={<h3>Action confirmation</h3>}
                         id="action-confirmation"
@@ -773,6 +1208,145 @@ const Tables = () => {
                     <p>When no bulk actions are selected, no checkboxes are visible in the table.</p>
                 </div>
             </div>
+            <Spacing top="32" bottom="0">
+                <div style={{
+                    border: '1px solid var(--cmds-docs-color-border)',
+                    padding: '32px 32px 32px 56px',
+                    pointerEvents: 'none',
+                    position: 'relative',
+                }}>
+                    <div style={{
+                        right: '86px',
+                        position: 'absolute',
+                        top: '-40px',
+                    }}>
+                        <TooltipPopover
+                            type="infotip"
+                            id="table-docs-action-bar-bulk-actions-popover"
+                            width="16rem"
+                            arrowPosition="bottom-center"
+                            textAlign="center"
+                        >
+                            Compare action disabled when only 1 campaign is selected
+                        </TooltipPopover>
+                    </div>
+                    <div style={{marginBottom: '36px'}}>
+                        <ActionBar
+                            descriptionSlot={
+                                <React.Fragment>
+                                    <div>1 campaign selected</div>
+                                    <div>
+                                        <Button
+                                            appearance="link"
+                                            onClick={() => {
+                                                console.log('Clicked the action');
+                                            }}>
+                                            Select all
+                                        </Button>
+                                    </div>
+                                </React.Fragment>
+                            }
+                            actionSlot={[
+                                <ActionBarButton
+                                    icon={<CopyIcon size="base" />}
+                                    text="Copy"
+                                    onClick={() => {
+                                        console.log('Copy button clicked');
+                                    }}
+                                />,
+                                <ActionBarButton
+                                    icon={<DeleteIcon size="base" />}
+                                    text="Delete"
+                                    onClick={() => {
+                                        console.log('Delete button clicked');
+                                    }}
+                                />,
+                                <ActionBarButton
+                                    icon={CompareIcon}
+                                    text="Compare"
+                                    onClick={() => {
+                                        console.log('Compare button clicked');
+                                    }}
+                                    disabled={true}
+                                />,
+                                <ActionBarButton
+                                    icon={<TagIcon size="base" />}
+                                    text="Tag"
+                                    onClick={() => {
+                                        console.log('Tag button clicked');
+                                    }}
+                                />
+                            ]}
+                        />
+                    </div>
+                    <Table id="table-docs-action-bar" density="x-compact">
+                        <thead>
+                            <tr>
+                                <Th width="16px">
+                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                </Th>
+                                <Th
+                                    textAlign="left"
+                                    cellSpacing="none">
+                                    Campaign
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Opened
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Clicked
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Recipients
+                                </Th>
+                                <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                    Sent
+                                </Th>
+                                <Th width="72px">
+                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                </Th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {tableData.slice(3, 6).map((item, i) => (
+                                <Tr
+                                    onSelect={() => onSelectChange(item.id)}
+                                    isSelectable={true}
+                                    isSelectableVisible={true}
+                                    isActionsHidden={true}
+                                    isSelected={i === 1 ? true : false}
+                                    id={item.id}
+                                    actions={tableActionsData}
+                                    href={item.href}
+                                    label={item.campaignName}>
+                                    <Td verticalAlign="middle">{item.campaignName}</Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.opens}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.clicks}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.recipients}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right"
+                                        className="c-campaigns-table-sent">
+                                        {item.sent}
+                                    </Td>
+                                </Tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </div>
+            </Spacing>
         </div>
     );
 };

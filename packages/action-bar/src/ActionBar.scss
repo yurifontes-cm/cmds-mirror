@@ -2,7 +2,10 @@
 @import './ComponentVariables.scss';
 
 /**
- *  ActionBar
+ * ActionBar
+ *
+ * 1. Forces SVG elements used in the ActionBarButton to be display block, removing
+ *    unwanted whitespace.
  */
 
 .cmds-action-bar {
@@ -16,6 +19,10 @@
 
 .cmds-action-bar__description {
     padding-left: rem($cmds-g-space-regular);
+}
+
+.cmds-action-bar__actions {
+    display: flex;
 }
 
 .cmds-action-bar__button {
@@ -49,8 +56,11 @@
 
 .cmds-action-bar__button:disabled,
 .cmds-action-bar__button.is-disabled {
-    cursor: not-allowed;
     opacity: $cmds-g-opacity-disabled;
+}
+
+.cmds-action-bar__button-icon > svg {
+    display: block; // [1]
 }
 
 /**
@@ -67,7 +77,8 @@
  */
 
 .cmds-action-bar__button + .cmds-action-bar__button,
-.cmds-action-bar__button + .cmds-inline-dialog > .cmds-action-bar__button {
+.cmds-action-bar__button + .cmds-inline-dialog > .cmds-action-bar__button,
+.cmds-action-bar__actions > * + * {
     margin-left: 2px; // [1]
 }
 

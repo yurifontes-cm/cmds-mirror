@@ -80,7 +80,6 @@ const ComponentDoc = ({
         const targetElement = document.querySelector(targetId);
 
         if (!subtopic && targetElement && location.hash === '') {
-            console.log(targetId, targetElement);
             window.setTimeout(() => {
                 targetElement.scrollIntoView({
                     behavior: 'smooth',

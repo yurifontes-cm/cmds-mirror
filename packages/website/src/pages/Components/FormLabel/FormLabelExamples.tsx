@@ -5,6 +5,7 @@ import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
+import {Input} from '@cmds/input';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
@@ -90,10 +91,25 @@ const FormLabelExamples = () => {
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         componentSlot={
-                            <FormLabel type={exampleState.type} htmlFor="input-id">
-                                {exampleState.type === 'single' && `Campaign name`}
-                                {exampleState.type === 'multi' && `Campaign details`}
-                            </FormLabel>
+                            <React.Fragment>
+                                {exampleState.type === 'single' ? (
+                                    <div>
+                                        <FormLabel type="single" htmlFor="input-id">
+                                            Campaign name
+                                        </FormLabel>
+                                        <textarea id="input-id" placeholder="this is a non-cmds textarea" />
+                                    </div>
+                                ) : null}
+                                {exampleState.type === 'multi' ? (
+                                    <fieldset>
+                                        <FormLabel type="multi">Campaign details</FormLabel>
+                                        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                                            <Input label="Campaign Name" hideLabel={true} id="campaign-name" />
+                                            <Input label="Campaign Ttype" hideLabel={true} id="campaign-type" />
+                                        </div>
+                                    </fieldset>
+                                ) : null}
+                            </React.Fragment>
                         }
                     />
                     <ExampleControls
@@ -117,17 +133,31 @@ import {FormLabel} from '@cmds/form-label';
 
 const Example = () => {
     return (
-        <FormLabel
-            type="${exampleState.type}"${
+        ${exampleState.type === 'single' ? `<React.Fragment>` : `<fieldset>`}
+            <FormLabel
+                type="${exampleState.type}"${
                     exampleState.type === 'single'
                         ? `
-            htmlFor="input-id"`
+                htmlFor="input-id"`
                         : ''
                 }>
-            ${exampleState.type === 'single' ? `Campaign name` : ''}${
+                ${exampleState.type === 'single' ? `Campaign name` : ''}${
                     exampleState.type === 'multi' ? `Campaign details` : ''
                 }
-        </FormLabel>
+            </FormLabel>
+            ${
+                exampleState.type === 'single'
+                    ? `<textarea id="input-id" placeholder="this is a non-cmds textarea" />`
+                    : ''
+            }${
+                    exampleState.type === 'multi'
+                        ? `<div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                <Input label="Campaign Name" hideLabel={true} id="campaign-name" />
+                <Input label="Campaign Ttype" hideLabel={true} id="campaign-type" />
+            </div>`
+                        : ''
+                }
+        ${exampleState.type === 'single' ? `</React.Fragment>` : `</fieldset>`}
     );
 }
 

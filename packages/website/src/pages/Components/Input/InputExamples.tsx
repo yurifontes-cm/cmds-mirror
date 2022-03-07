@@ -9,14 +9,31 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {Input, SearchInput} from '@cmds/input';
 import {Select} from '@cmds/select';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
+import {FormLabel} from '@cmds/form-label';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
 const controls = [
     {
-        name: 'Component',
+        name: 'Composition',
         id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Single',
+                id: 'single',
+            },
+            {
+                name: 'Multi',
+                id: 'multi',
+            },
+        ],
+    },
+    {
+        name: 'Component',
+        id: 'component',
+        viewCategories: ['single'],
         type: 'union',
         values: [
             {
@@ -31,7 +48,7 @@ const controls = [
     },
     {
         name: 'Connect right',
-        viewCategories: ['input'],
+        viewCategories: ['single'],
         id: 'connectRight',
         type: 'union',
         values: [
@@ -51,7 +68,7 @@ const controls = [
     },
     {
         name: 'Attributes',
-        viewCategories: ['input'],
+        viewCategories: ['single'],
         id: 'attributes',
         type: 'options',
         values: [
@@ -87,7 +104,8 @@ const controls = [
     },
     {
         name: 'Icon',
-        viewCategories: ['input'],
+        viewCategories: ['single'],
+        viewSubCategories: ['input'],
         id: 'icon',
         type: 'options',
         values: [
@@ -103,7 +121,8 @@ const controls = [
     },
     {
         name: 'Attributes',
-        viewCategories: ['search-input'],
+        viewCategories: ['single'],
+        viewSubCategories: ['search-input'],
         id: 'attributes',
         type: 'options',
         values: [
@@ -127,7 +146,8 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const InputExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        viewCategory: 'input',
+        viewCategory: 'single',
+        component: 'input',
         connectRight: 'none',
         hasLabel: true,
         required: false,
@@ -178,6 +198,8 @@ const InputExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const [searchTerm, setSearchTerm] = useState('');
+
     const displayConnectRight: {[key: string]: any} = {
         select: (
             <Select
@@ -200,9 +222,110 @@ const InputExamples = () => {
         button: <Button id="example-input-connect-right">Submit</Button>,
     };
 
-    const [searchTerm, setSearchTerm] = useState('');
+    const displayComponent = {
+        'single':
+            <div style={{width: '100%'}}>
+                {exampleState.component === 'input' ?
+                    <Input
+                        id="example-input"
+                        label="Full name"
+                        onChange={() => {}}
+                        {...{
+                            connectRight: displayConnectRight[exampleState.connectRight],
+                            required: exampleState.required,
+                            hideLabel: !exampleState.hasLabel,
+                            placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
+                            description:
+                                exampleState.hasDescription && 'Supplying all given names is optional',
+                            errorMessage: exampleState.isInvalid && 'Please fill in this field',
+                            disabled: exampleState.disabled,
+                            isInvalid: exampleState.isInvalid,
+                            isCounterVisible: exampleState.isCounterVisible,
+                            maxLength: exampleState.isCounterVisible && 80,
+                            iconSlotLeft: exampleState.iconSlotLeft && <SearchIcon size="16" />,
+                            iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
+                        }}
+                    />
+                :
+                    <SearchInput
+                        id="example-search-input"
+                        label="Search lists"
+                        onChange={(event: React.FormEvent<HTMLInputElement>) => {
+                            const {value} = event.currentTarget;
+
+                            setSearchTerm(value);
+                        }}
+                        onClear={() => setSearchTerm('')}
+                        value={searchTerm}
+                        {...{
+                            hideLabel: !exampleState.showLabel,
+                        }}
+                    />
+                }
+            </div>
+        ,
+        'multi':
+            <form>
+                <fieldset>
+                    <FormLabel type="multi">Expiry date</FormLabel>
+                    <div style={{display: 'flex'}}>
+                        <div>
+                            <Input
+                                id="example-input-multi-month"
+                                label="Month"
+                                placeholder="MM"
+                                hideLabel={true}
+                                errorMessage="Please fill in this field"
+                                isInvalid={true}
+                            />
+                        </div>
+                        <div style={{marginLeft: '8px'}}>
+                            <Input
+                                id="example-input-multi-year"
+                                label="Year"
+                                placeholder="YYYY"
+                                hideLabel={true}
+                                value="2024"
+                            />
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+        ,
+    }
 
     const codeSample = {
+        'multi': `import React from 'react';
+import {Input} from '@cmds/input';
+import {FormLabel} from '@cmds/form-label';
+
+const Example = () => {
+    <form>
+        <fieldset>
+            <FormLabel type="multi">Expiry date</FormLabel>
+            <div className="c-form-row">
+                <div>
+                    <Input
+                        id="example-input-multi-month"
+                        label="Month"
+                        placeholder="MM"
+                        hideLabel={true}
+                        errorMessage="Please fill in this field"
+                        isInvalid={true}
+                    />
+                </div>
+                <div>
+                    <Input
+                        id="example-input-multi-year"
+                        label="Year"
+                        placeholder="YYYY"
+                        hideLabel={true}
+                    />
+                </div>
+            </div>
+        </fieldset>
+    </form>
+}`,
         'input': `import React, {useState} from 'react';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
@@ -343,47 +466,7 @@ export {Example};`,
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 250px'}}>
                     <ExampleRender
                         isResizable={true}
-                        componentSlot={
-                            <div style={{width: '100%'}}>
-                            {exampleState.viewCategory === 'input' ?
-                                <Input
-                                    id="example-input"
-                                    label="Full name"
-                                    onChange={() => {}}
-                                    {...{
-                                        connectRight: displayConnectRight[exampleState.connectRight],
-                                        required: exampleState.required,
-                                        hideLabel: !exampleState.hasLabel,
-                                        placeholder: exampleState.hasPlaceholder && 'Philip J. Fry',
-                                        description:
-                                            exampleState.hasDescription && 'Supplying all given names is optional',
-                                        errorMessage: exampleState.isInvalid && 'Please fill in this field',
-                                        disabled: exampleState.disabled,
-                                        isInvalid: exampleState.isInvalid,
-                                        isCounterVisible: exampleState.isCounterVisible,
-                                        maxLength: exampleState.isCounterVisible && 80,
-                                        iconSlotLeft: exampleState.iconSlotLeft && <SearchIcon size="16" />,
-                                        iconSlotRight: exampleState.iconSlotRight && <CloseIcon size="16" />,
-                                    }}
-                                />
-                            :
-                                <SearchInput
-                                    id="example-search-input"
-                                    label="Search lists"
-                                    onChange={(event: React.FormEvent<HTMLInputElement>) => {
-                                        const {value} = event.currentTarget;
-
-                                        setSearchTerm(value);
-                                    }}
-                                    onClear={() => setSearchTerm('')}
-                                    value={searchTerm}
-                                    {...{
-                                        hideLabel: !exampleState.showLabel,
-                                    }}
-                                />
-                            }
-                            </div>
-                        }
+                        componentSlot={displayComponent[exampleState.viewCategory]}
                     />
                     <ExampleControls
                         exampleState={exampleState}
@@ -401,7 +484,15 @@ export {Example};`,
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={codeSample[exampleState.viewCategory]}
+                overrideOutput={exampleState.viewCategory === 'multi' ? codeSample['multi'] : codeSample[exampleState.component]}
+                cssCode={exampleState.viewCategory === 'multi' && `.c-form-row {
+    display: flex;
+}
+
+.c-form-row > * + * {
+    margin-left: 8px;
+}
+`}
             />
         </div>
     );

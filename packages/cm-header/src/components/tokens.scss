@@ -3,14 +3,17 @@
 $cm-brand-purple: #7856ff;
 $cm-brand-purple-highlight: #886aff;
 $cm-brand-navigation-background: #111324;
+$cm-brand-purple-lighter: #ccc0ff;
 
 $cm-brand-font-family: Open Sans, Helvetica Neue, sans-serif;
 
 $cm-brand-header-base-font-size: 12px;
 
+// Could probably rename to just "legacy" as it is used in agency too
 $cm-brand-legacy-navigation-background: #333c4e;
 
 $cm-brand-header-default-agency-background: #19a9e5;
+$cm-header-agency-link-color: #d8dee3;
 
 $cm-brand-indicator-color: #e85244;
 
@@ -21,10 +24,18 @@ $cm-header-breadcrumb-color-dark: rgba(51, 60, 78, 0.5);
 
 $cm-header-logo-height: 53.0008px;
 
-$cm-header-small-screen-breakpoint: 1132px;
+$cm-header-small-screen-breakpoint: 1024px;
+$cm-header-medium-screen-breakpoint: 1132px;
 $cm-header-large-screen-breakpoint: 1280px;
+$cm-header-height-small: 48px;
+$cm-header-agency-height-large: 80px;
 
 /**
  * What are the layers here?
 
  */
+
+/** Agency  */
+:root {
+    --cmds-agency-background-color: #fff;
+}

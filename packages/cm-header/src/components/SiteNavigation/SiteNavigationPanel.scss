@@ -15,39 +15,36 @@
     margin-left: -16px;
 }
 
-.cmds-site-navigation-panel__inner > * {
-    padding-left: 15px;
-}
-
-.cmds-header__inner-agency-offset {
-    margin-left: -21px;
-    margin-right: 0;
-}
-
-.cmds-cm-header--direct .cmds-site-navigation-panel__inner {
+.cmds-site-navigation-panel__inner {
     margin-left: 0;
 }
 
-.cmds-cm-header--direct .cmds-site-navigation-panel__inner > * {
+.cmds-site-navigation-panel__inner > * {
     padding-left: 0;
 }
 
-.cmds-cm-header--direct .cmds-header__inner-agency-offset {
+.cmds-header__inner-agency-offset {
     margin-left: 0;
     margin-right: auto;
 }
 
 @media (min-width: $cm-header-small-screen-breakpoint) {
-    .cmds-cm-header--direct .cmds-site-navigation-panel__inner {
+    .cmds-site-navigation-panel__inner {
         margin-left: -16px;
     }
 
-    .cmds-cm-header--direct .cmds-header__inner-agency-offset {
+    .cmds-site-navigation-panel__inner > :first-child {
+        padding-left: 15px;
+    }
+
+    .cmds-header__inner-agency-offset {
         margin-left: -21px;
         margin-right: 0;
     }
+}
 
-    .cmds-cm-header--direct .cmds-site-navigation-panel__inner > * {
+@media (min-width: $cm-header-medium-screen-breakpoint) {
+    .cmds-site-navigation-panel__inner > * {
         padding-left: 15px;
     }
 }

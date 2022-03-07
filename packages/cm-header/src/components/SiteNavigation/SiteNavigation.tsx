@@ -3,13 +3,14 @@ import {DirectLogo} from '../Direct/DirectLogo';
 import {Indicator} from '../Indicator/Indicator';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import classNames from 'classnames';
-import {createSiteNavigationLinks} from '../../CmHeader.paths';
+import {createAgencySiteNavigationSecondaryLinks, createSiteNavigationLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
 import {CollapsedMenu} from '../CollapsedMenu';
 
 import './SiteNavigation.scss';
+import {TakeoverAgencyClientNavigation} from '../Agency/TakeoverAgencyClientNavigation';
 
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
     Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');
@@ -34,46 +35,99 @@ const getNavigationLinks = (clientId: string, permissions: Permissions) => {
     });
 };
 
+const getAgencyClientSubNavigationLinks = (clientId: string, permissions: Permissions, isTabsMode: boolean) => {
+    return createAgencySiteNavigationSecondaryLinks(clientId!).filter((item) => {
+        const hasNoPermissionRequirement = item.permissions.length === 0;
+
+        if (hasNoPermissionRequirement) {
+            return true;
+        }
+
+        return (
+            permissions!.admin ||
+            (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
+        );
+    });
+};
+
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
-    const {permissions, isDirectAccount, clientId} = useContext(HeaderUserDataContext);
+    const {permissions, isDirectAccount, clientId, isTabsMode, clientName} = useContext(HeaderUserDataContext);
 
     const siteLinksWithPermissions = getNavigationLinks(clientId!, permissions!);
 
-    return (
-        <nav aria-label="Main navigation" className="cmds-site-navigation">
-            <div className="cmds-site-navigation__small-screen-wrapper">
-                {isDirectAccount && !hasErrors && <DirectLogo />}
-                <CollapsedMenu links={siteLinksWithPermissions} />
-            </div>
+    const agencyClientSubNavigation = !isDirectAccount
+        ? getAgencyClientSubNavigationLinks(clientId!, permissions!, isTabsMode!)
+        : undefined;
 
-            <ul className="cmds-site-navigation__large-screen-wrapper" id="main-nav">
-                {isDirectAccount && !hasErrors && (
-                    <li>
-                        <DirectLogo />
-                    </li>
-                )}
-                {siteLinksWithPermissions.map(({name, link, id, qaOverride}: NavigationLink) => (
-                    <li key={`site-navigation-${id}`}>
-                        <a
-                            className={classNames({
-                                'cmds-site-navigation__link': true,
-                                'cmds-site-navigation__link--direct': isDirectAccount,
-                                'cmds-site-navigation__link--agency': !isDirectAccount,
-                                [`qa-nav-main-link-${qaOverride ?? name}`]: true,
-                                'is-active': activePage === id,
-                            })}
-                            href={link}
-                            title={name}
-                            {...(shouldOpenInNewTab(permissions!, id) && {target: '_blank'})}>
-                            <span>{name}</span>
-                            {shouldShowIndicator(permissions!, id, activePage) && <Indicator />}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        </nav>
+    return (
+        <React.Fragment>
+            <nav aria-label="Main navigation" className="cmds-site-navigation">
+                <div className="cmds-site-navigation__small-screen-wrapper">
+                    {isDirectAccount && !hasErrors ? <DirectLogo /> : null}
+                    <CollapsedMenu
+                        links={siteLinksWithPermissions.map((linkWithPermisions) => {
+                            return {...linkWithPermisions, qaHook: linkWithPermisions.qaOverride};
+                        })}
+                        secondaryLinks={agencyClientSubNavigation}
+                        title={isDirectAccount ? undefined : clientName}
+                    />
+                    {!isDirectAccount && !isTabsMode ? <TakeoverAgencyClientNavigation /> : null}
+                </div>
+
+                <ul className="cmds-site-navigation__large-screen-wrapper" id="main-nav">
+                    {isDirectAccount && !hasErrors && (
+                        <li>
+                            <DirectLogo />
+                        </li>
+                    )}
+                    {siteLinksWithPermissions.map(({name, link, id, qaOverride}: NavigationLink) => (
+                        <li key={`site-navigation-${id}`}>
+                            <a
+                                className={classNames({
+                                    'cmds-site-navigation__link': true,
+                                    'cmds-site-navigation__link--direct': isDirectAccount,
+                                    'cmds-site-navigation__link--agency': !isDirectAccount,
+                                    [`qa-nav-main-link-${qaOverride ?? name}`]: true,
+                                    'is-active': activePage === id,
+                                })}
+                                href={link}
+                                title={name}
+                                {...(shouldOpenInNewTab(permissions!, id) && {target: '_blank'})}>
+                                <span>{name}</span>
+                                {shouldShowIndicator(permissions!, id, activePage) && <Indicator />}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+            {!isDirectAccount ? (
+                <nav
+                    aria-label="Sub navigation"
+                    className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"
+                    role="navigation">
+                    <ul className="cmds-header__site-navigation-secondary">
+                        {agencyClientSubNavigation!.map(({name: linkName, link, qaHook, id}, index) => {
+                            return (
+                                <li key={`agencySiteNavigation-${index}`}>
+                                    <a
+                                        className={classNames({
+                                            'cmds-header__site-navigation-secondary-link': true,
+                                            'cmds-header__site-navigation-link--agency': true,
+                                            'is-active': activePage === id,
+                                            [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
+                                        })}
+                                        href={link}>
+                                        <span>{linkName}</span>
+                                    </a>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </nav>
+            ) : null}
+        </React.Fragment>
     );
 };
 
-export {SiteNavigation, getNavigationLinks};
+export {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks};

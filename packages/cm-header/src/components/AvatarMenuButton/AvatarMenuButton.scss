@@ -7,12 +7,9 @@
     height: 49.008px;
     outline: 0;
 }
-.cmds-cm-header--agency .cmds-header__avatar-menu {
-    margin-right: -16px;
-}
 
 @media (min-width: $cm-header-small-screen-breakpoint) {
-    .cmds-cm-header--direct .cmds-header__avatar-menu {
+    .cmds-header__avatar-menu {
         margin-right: -16px;
     }
 }
@@ -24,7 +21,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: #d8dee3;
+    color: $cm-header-agency-link-color;
     font-size: 12px;
     font-weight: 400;
     margin-right: 6px;
@@ -33,18 +30,14 @@
     transition: color 0.11s;
 }
 
-.cmds-cm-header--agency .cmds-header__avatar-name {
-    display: block;
-}
-
-@media (min-width: $cm-header-large-screen-breakpoint) {
-    .cmds-cm-header--direct .cmds-header__avatar-name {
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-header__avatar-name {
         display: block;
     }
 }
 
 .cmds-icon.cmds-header__avatar-arrow {
-    fill: #d8dee3;
+    fill: $cm-header-agency-link-color;
     height: 4px;
     margin-top: 4px;
     margin-left: 8px;
@@ -54,7 +47,13 @@
 }
 
 .cmds-header__avatar-menu.cmds-header__avatar-menu--agency {
-    height: 80px;
+    height: $cm-header-height-small;
+}
+
+@media (min-width: $cm-header-small-screen-breakpoint) {
+    .cmds-header__avatar-menu.cmds-header__avatar-menu--agency {
+        height: $cm-header-agency-height-large;
+    }
 }
 
 .cmds-header__avatar-menu--agency .cmds-header__avatar-name {
@@ -104,7 +103,7 @@
 .t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-name,
 .t-light-header .cmds-header__avatar-menu:focus .cmds-header__avatar-name,
 .t-light-header .cmds-header__avatar-menu:hover .cmds-header__avatar-name {
-    color: #333c4e;
+    color: $cm-brand-legacy-navigation-background;
 }
 
 .t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
@@ -120,7 +119,7 @@
 .t-light-header .cmds-header__avatar-menu.is-visible .cmds-header__avatar-arrow,
 .t-light-header .cmds-header__avatar-menu:focus .cmds-header__avatar-arrow,
 .t-light-header .cmds-header__avatar-menu:hover .cmds-header__avatar-arrow {
-    fill: #333c4e;
+    fill: $cm-brand-legacy-navigation-background;
 }
 
 .cmds-header--theme-purple .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,

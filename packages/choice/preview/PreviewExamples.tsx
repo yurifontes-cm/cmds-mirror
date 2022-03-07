@@ -381,7 +381,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         label="Are totally green and stuff"
                         id="example-choice-5"
                         disabled={true}
-                        defaultChecked={true}
                         checked={exampleState.type === 'checkbox' ? true : undefined}
                     />
                 </div>

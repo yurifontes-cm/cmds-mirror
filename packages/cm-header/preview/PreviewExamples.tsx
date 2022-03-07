@@ -193,6 +193,25 @@ const controls = [
         ],
     },
     {
+        name: 'Site Name',
+        type: 'select',
+        id: 'siteName',
+        values: [
+            {
+                name: 'Short',
+                id: 'short',
+            },
+            {
+                name: 'Medium',
+                id: 'medium',
+            },
+            {
+                name: 'Long',
+                id: 'long',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -201,6 +220,14 @@ const controls = [
                 name: 'Has View Plans',
                 id: 'hasViewPlans',
             },
+            {
+                name: 'Has Logo',
+                id: 'hasLogo',
+            },
+            {
+                name: 'Long client name',
+                id: 'hasLongName',
+            },
         ],
     },
 ];
@@ -208,6 +235,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        hasLongName: false,
         accountType: 'Direct',
         clients: 'none',
         active: 'automation',
@@ -215,16 +243,24 @@ const controlSetup = {
         chromeOptions: 'all',
         notificationOption: 'none',
         hasViewPlans: false,
+        hasLogo: false,
+        siteName: 'medium',
     },
 };
 
-const InteractiveExample = ({controlState: exampleState}) => {
-    const backgroundSettings: {[key: string]: string} = {
-        default: '4967de',
-        light: 'ffffff',
-        dark: '111111',
-    };
+const SITE_NAME = {
+    short: 'CM',
+    medium: 'Campaign Monitor',
+    long: 'This is a long site name wow so long very long long long',
+};
 
+const backgroundSettings: {[key: string]: string | undefined} = {
+    default: undefined,
+    light: 'ffffff',
+    dark: '111111',
+};
+
+const InteractiveExample = ({controlState: exampleState}) => {
     const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
 
     const clients = clientSetups[exampleState.clients];
@@ -278,26 +314,24 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         backgroundColor,
                         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
                         billingPlanSelected: !exampleState.hasViewPlans,
-                        clientName: 'chrisw',
+                        clientName: exampleState.hasLongName ? 'chrisw+agencytest@campaignmonitor.com' : 'chrisw',
                         clientId: '7A9C2FC7378FE3A5',
                         email: 'chrisw@campaignmonitor.com',
-                        logoUrl: '',
+                        logoUrl: exampleState.hasLogo
+                            ? 'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60'
+                            : '',
                         name: 'Christopher Wright',
-
-                        siteName: 'Campaign Monitor',
+                        siteName: SITE_NAME[exampleState.siteName]
+                            ? SITE_NAME[exampleState.siteName]
+                            : 'Campaign Monitor',
                     }}
                 />
             </div>
         </div>
     );
 };
-const InteractiveExampleResponsive = ({controlState: exampleState}) => {
-    const backgroundSettings: {[key: string]: string} = {
-        default: '4967de',
-        light: 'ffffff',
-        dark: '111111',
-    };
 
+const InteractiveExampleResponsive = ({controlState: exampleState}) => {
     const backgroundColor = backgroundSettings[exampleState.backgroundSetting];
 
     const clients = clientSetups[exampleState.clients];
@@ -351,13 +385,16 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                         backgroundColor,
                         billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
                         billingPlanSelected: !exampleState.hasViewPlans,
-                        clientName: 'chrisw',
+                        clientName: exampleState.hasLongName ? 'chrisw+agencytest@campaignmonitor.com' : 'chrisw',
                         clientId: '7A9C2FC7378FE3A5',
                         email: 'chrisw@campaignmonitor.com',
-                        logoUrl: '',
+                        logoUrl: exampleState.hasLogo
+                            ? 'https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60'
+                            : '',
                         name: 'Christopher Wright',
-
-                        siteName: 'Campaign Monitor',
+                        siteName: SITE_NAME[exampleState.siteName]
+                            ? SITE_NAME[exampleState.siteName]
+                            : 'Campaign Monitor',
                     }}
                 />
             </div>

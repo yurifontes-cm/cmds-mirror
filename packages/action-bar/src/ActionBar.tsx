@@ -21,7 +21,7 @@ const ActionBar = ({descriptionSlot, actionSlot, version = 'current'}: ActionBar
             <div className="cmds-g-layout-pinned">
                 <div className="cmds-action-bar__description cmds-g-layout-grouping">{descriptionSlot}</div>
                 {actionSlot &&
-                    <div className="cmds-action-bar__actions cmds-g-layout-grouping">
+                    <div className="cmds-action-bar__actions">
                         {actionSlot.map((button, index) => {
                             return <React.Fragment key={index}>{button}</React.Fragment>
                         })}

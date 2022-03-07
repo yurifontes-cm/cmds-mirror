@@ -1,3 +1,31 @@
+### 16.0.7 (3 Mar 2022)
+* Fix: Change hiding of person name to small breakpoint to avoid breaking regression tests
+
+### 16.0.6 (3 Mar 2022)
+* Change: replace `<Divider />` component with `::before` pseudo element so that the list items are valid html.
+
+### 16.0.5 (3 Mar 2022)
+* Add: defensive width on menu for agency due to long client names.
+
+### 16.0.4 (1 Mar 2022)
+* Change: Update agency CollapsedMenuList to have dark/light versions of the navigation
+* Change: Update cascade animation to include agency, and have limit of 10 or below links for the cascade
+* Change: Update CollapsedMenuList focus and active link states
+
+### 16.0.3 (28 Feb 2022)
+* Change: Update breakpoints to collapse below 1024px, and have spacing changes between 1024px and 1132px
+
+### 16.0.2 (25 Feb 2022)
+* Fix: Ensure qahooks in dropdown menu match the ones in the menu list on desktop.
+
+### 16.0.1 (24 Feb 2022)
+* Fix: Rename root variable to `--cmds-agency-background-color`
+
+### 16.0.0 (24 Feb 2022)
+* Change: Add small-screen-friendly menu to agency account type.
+* Change: Add focus states to agency avatar.
+* Fix: Align the client caret and dropdown icons with text in large screen mode.
+
 ### 15.2.0 (16 Feb 2022)
 * Add: better breakpoint handling between 1024px and 1280px.
 

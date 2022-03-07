@@ -1,5 +1,179 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Navigation should render agency correctly 1`] = `
+<div>
+  <nav
+    aria-label="Main navigation"
+    class="cmds-site-navigation"
+  >
+    <div
+      class="cmds-site-navigation__small-screen-wrapper"
+    >
+      <div
+        class="cmds-collapsed-menu"
+      >
+        <button
+          class="cmds-collapsed-menu__trigger"
+          id="cmds-collapsed-menu__trigger"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="cmds-icon cmds-icon--size-20 cmds-icon--block"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line
+              x1="3"
+              x2="21"
+              y1="12"
+              y2="12"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="6"
+              y2="6"
+            />
+            <line
+              x1="3"
+              x2="21"
+              y1="18"
+              y2="18"
+            />
+          </svg>
+        </button>
+      </div>
+      <div
+        class="cmds-takeover-agency-client-navigation"
+      >
+        <h1
+          class="cmds-takeover-agency-client-navigation__client-name cmds-g-truncate"
+        />
+      </div>
+    </div>
+    <ul
+      class="cmds-site-navigation__large-screen-wrapper"
+      id="main-nav"
+    >
+      <li>
+        <a
+          class="cmds-site-navigation__link cmds-site-navigation__link--agency qa-nav-main-link-Overview is-active"
+          href="/overview/123"
+          title="Overview"
+        >
+          <span>
+            Overview
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-site-navigation__link cmds-site-navigation__link--agency qa-nav-main-link-Campaigns"
+          href="/campaigns/123"
+          title="Campaigns"
+        >
+          <span>
+            Campaigns
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-site-navigation__link cmds-site-navigation__link--agency qa-nav-main-link-Automation"
+          href="/automation/123"
+          title="Automation"
+        >
+          <span>
+            Automation
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-site-navigation__link cmds-site-navigation__link--agency qa-nav-main-link-Transactional"
+          href="/triggered/campaigns/123"
+          title="Transactional"
+        >
+          <span>
+            Transactional
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-site-navigation__link cmds-site-navigation__link--agency qa-nav-main-link-lists-and-subscriber"
+          href="/audience/123"
+          title="Lists & subscribers"
+        >
+          <span>
+            Lists & subscribers
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-site-navigation__link cmds-site-navigation__link--agency qa-nav-main-link-Insights"
+          href="/insights/123/"
+          title="Insights"
+        >
+          <span>
+            Insights
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-site-navigation__link cmds-site-navigation__link--agency qa-nav-main-link-Integrations"
+          href="/integrations/"
+          title="Integrations"
+        >
+          <span>
+            Integrations
+          </span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <nav
+    aria-label="Sub navigation"
+    class="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"
+    role="navigation"
+  >
+    <ul
+      class="cmds-header__site-navigation-secondary"
+    >
+      <li>
+        <a
+          class="cmds-header__site-navigation-secondary-link cmds-header__site-navigation-link--agency qa-drop-down-menu-list-link-templates"
+          href="/templates/"
+        >
+          <span>
+            My templates
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="cmds-header__site-navigation-secondary-link cmds-header__site-navigation-link--agency qa-drop-down-menu-list-link-client-settings"
+          href="/admin/client/settings/123"
+        >
+          <span>
+            Client settings
+          </span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+`;
+
 exports[`Navigation should render direct correctly 1`] = `
 <div>
   <nav

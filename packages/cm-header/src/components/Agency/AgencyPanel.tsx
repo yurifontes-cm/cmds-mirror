@@ -13,16 +13,17 @@ interface AgencyPanelProps {
     backgroundColor: string;
 }
 
-const AgencyPanel = ({
-    backgroundColor,
-}: AgencyPanelProps) => {
-
+const AgencyPanel = ({backgroundColor}: AgencyPanelProps) => {
     const {permissions} = useContext(HeaderUserDataContext);
     const {isAgencyAdminPageActive} = useContext(ActivePageContext);
 
     const hexBackground = appendHashToHex(backgroundColor);
 
     const isAgencyPanelActive = permissions!.admin === true && isAgencyAdminPageActive;
+    const agencyStyles = {
+        backgroundColor: hexBackground,
+        '--cmds-agency-background-color': hexBackground,
+    } as React.CSSProperties;
 
     return (
         <div
@@ -32,16 +33,10 @@ const AgencyPanel = ({
                 },
                 'cmds-header__agency-panel qa-agency-panel'
             )}
-            style={{backgroundColor: hexBackground}}>
+            style={agencyStyles}>
             <div className="cmds-header__inner">
                 <div className="cmds-header__agency-panel-inner">
-                    <nav>
-                        {isAgencyPanelActive ? (
-                            <AgencyAdminNavigation />
-                        ) : (
-                            <AgencyClientNavigation />
-                        )}
-                    </nav>
+                    <nav>{isAgencyPanelActive ? <AgencyAdminNavigation /> : <AgencyClientNavigation />}</nav>
                     <MemberNavigation />
                 </div>
             </div>

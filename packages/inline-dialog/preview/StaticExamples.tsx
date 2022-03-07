@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {InlineDialog, ViewportData} from '../src/InlineDialog';
 import {TagIcon} from '@cmds/icon';
+import {Input} from '@cmds/input';
 import {InlineDialogButton} from '../src/InlineDialogButton';
 
 const PropsControlledInlineDialogWithoutFocusableElements = () => {
@@ -32,48 +33,6 @@ const PropsControlledInlineDialogWithoutFocusableElements = () => {
                contentSlot={
                <div style={{padding: '2rem'}}>
                   Hokay
-               </div>
-            }
-           />
-        </div>
-    )
-}
-
-const PropsControlledInlineDialogWithFocusableElements = () => {
-
-    const [isDialogOpen, setDialogOpen] = useState(false);
-
-    return (
-        <div>
-           <InlineDialog
-               onTriggerClick={(openState) => {
-                setDialogOpen(openState)
-            }}
-               onClose={() => {
-                setDialogOpen(false);
-            }}
-               isDialogControlledOpen={isDialogOpen}
-               id="props-controlled"
-               buttonSlot={
-                <button
-                    style={{
-                    padding: '2px 8px',
-                    border: '1px solid #ddd',
-                    background: isDialogOpen ? '#ddd' : '#fff',
-                }}>Toggle dialog</button>
-               }
-               offset={{
-                   top: '38px',
-               }}
-               contentSlot={
-               <div style={{padding: '2rem'}}>
-                    Hokay
-                   <input type="text" />
-
-                   <button
-                       onClick={() => {
-                       setDialogOpen(false);
-                    }} type="button">Close</button>
                </div>
             }
            />
@@ -204,41 +163,6 @@ const refTest = () => {
     )
 }
 
-
-
-
-const UnstyledButton = () => {
-    const [isDialogOpen, setDialogOpen] = useState(false);
-
-    return (
-        <div>
-           <InlineDialog
-               onTriggerClick={(isActive) => {
-                setDialogOpen(isActive)
-            }}
-               onClose={() => {
-                setDialogOpen(false);
-            }}
-               isDialogControlledOpen={isDialogOpen}
-               id="props-controlled"
-               buttonSlot={
-                <button>
-                    <span>
-                        <TagIcon size="16" />
-                        Toggle dialog
-                    </span>
-                </button>
-               }
-               contentSlot={
-                <div style={{padding: '2rem'}}>
-                    Hokay
-                </div>
-              }
-           />
-        </div>
-    )
-}
-
 const InlineDialogButtonExample = () => {
     const [isDialogOpen, setDialogOpen] = useState(false);
 
@@ -261,34 +185,6 @@ const InlineDialogButtonExample = () => {
                contentSlot={
                 <div style={{padding: '2rem'}}>
                     <input />
-                </div>
-              }
-           />
-        </div>
-    )
-}
-
-
-const InlineDialogButtonIconOnlyExample = () => {
-    const [isDialogOpen, setDialogOpen] = useState(false);
-
-    return (
-        <div>
-           <InlineDialog
-               onTriggerClick={(isActive) => {
-                setDialogOpen(isActive)
-            }}
-               onClose={() => {
-                setDialogOpen(false);
-            }}
-               isDialogControlledOpen={isDialogOpen}
-               id="props-controlled"
-               buttonSlot={
-                <InlineDialogButton assistiveText="Add a tag to this campaign" iconSlot={<TagIcon size="16" />} />
-               }
-               contentSlot={
-                <div style={{padding: '2rem'}}>
-                    <Input label="Your name" id="inline-dialog-input" onChange={() => {}} value="wat" />
                 </div>
               }
            />
@@ -343,39 +239,14 @@ const InlineDialogButtonExampleDismissible = () => {
 
 export const staticExamples = [
     {
-        name: 'Default',
-        category: 'Props controlled',
-        component: PropsControlledInlineDialogWithFocusableElements,
-    },
-    {
-        name: 'Unstyled',
-        category: 'Unstyled button',
-        component: UnstyledButton,
-    },
-    {
-        name: 'Inline dialog button',
-        category: 'Inline dialog button',
-        component: InlineDialogButtonExample,
-    },
-    {
         name: 'Dismissible',
         category: 'Inline dialog button',
         component: InlineDialogButtonExampleDismissible,
     },
     {
-        name: 'Icon only',
-        category: 'Inline dialog button',
-        component: InlineDialogButtonIconOnlyExample,
-    },
-    {
         name: 'w/out focusable elements',
         category: 'Props controlled',
         component: PropsControlledInlineDialogWithoutFocusableElements,
-    },
-    {
-        name: 'Calendar',
-        category: 'Calendar',
-        component: CalendarInlineDialogExample,
     },
     {
         name: 'Default',

@@ -26,7 +26,7 @@ interface ActionBarButonProps {
     /**
      * The text content of the button.
      */
-    text: string;
+    text: React.ReactNode | React.ReactNode[];
     /**
      * Callback for key press on the button.
      */
@@ -34,10 +34,14 @@ interface ActionBarButonProps {
     /**
      * Callback for click on the button.
      */
-    onClick: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
+    qaOverride?: string;
 }
 
-const ActionBarButton = ({id, className, disabled, icon, isActive, text, onKeyDown, onClick}: ActionBarButonProps) => {
+const ActionBarButton = ({id, className, disabled, icon, isActive, text, onKeyDown, onClick, qaOverride}: ActionBarButonProps) => {
     return (
         <button
             id={id}
@@ -47,6 +51,7 @@ const ActionBarButton = ({id, className, disabled, icon, isActive, text, onKeyDo
                 'cmds-g-layout-grouping--tiny': true,
                 'is-active': isActive,
                 'is-disabled': disabled,
+                [`qa-${qaOverride}`]: qaOverride,
             }, className)}
             disabled={disabled}
             onClick={onClick}

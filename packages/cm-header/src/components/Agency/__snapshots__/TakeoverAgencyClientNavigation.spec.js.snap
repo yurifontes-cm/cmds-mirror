@@ -1,0 +1,33 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`TakeoverAgencyClientNavigation should render the takeover 1`] = `
+<div>
+  <div
+    class="cmds-takeover-agency-client-navigation"
+  >
+    <button
+      class="cmds-takeover-agency-client-navigation__trigger qa-takeover-agency-client-navigation-trigger"
+    >
+      <span
+        class="cmds-g-truncate"
+      />
+      <svg
+        aria-hidden="true"
+        class="cmds-icon cmds-icon--size-small"
+        fill="none"
+        focusable="false"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M6 9l6 6 6-6"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;

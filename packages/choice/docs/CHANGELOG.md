@@ -1,3 +1,10 @@
+#### 3.0.0 (25 Feb 2022)
+* Update: Add improved resting and selected states for `compact-panel` appearance.
+* Remove: `isCheckboxVisible` functionality as checkboxes in compact panels show at all times.
+
+#### 2.12.0 (23 Feb 2022)
+* Update: Add clearer focus states.
+
 #### 2.11.0 (2 Feb 2022)
 * Add: Custom CSS properties for added flexibility for `panel` and `base-panel` appearances
 

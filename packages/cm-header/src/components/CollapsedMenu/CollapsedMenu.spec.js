@@ -6,7 +6,7 @@ import userEvent from '@testing-library/user-event';
 import {CollapsedMenu} from './CollapsedMenu';
 
 const NAV_LINKS = [
-    {id: 'overview', link: '/overview/7A9C2FC7378FE3A5', name: 'Overview'},
+    {id: 'overview', link: '/overview/7A9C2FC7378FE3A5', qaHook: 'overview', name: 'Overview'},
     {id: 'campaigns', link: '/campaigns/7A9C2FC7378FE3A5', name: 'Campaigns'},
     {id: 'automation', link: '/automation/7A9C2FC7378FE3A5', name: 'Automation'},
     {id: 'transactional', link: '/triggered/campaigns/7A9C2FC7378FE3A5', name: 'Transactional'},
@@ -14,6 +14,7 @@ const NAV_LINKS = [
         id: 'subscribers',
         link: '/audience/7A9C2FC7378FE3A5',
         name: 'Lists & subscribers',
+        qaHook: 'lists-and-subscriber',
         qaOverride: 'lists-and-subscriber',
     },
     {id: 'insights', link: '/insights/7A9C2FC7378FE3A5/', name: 'Insights'},
