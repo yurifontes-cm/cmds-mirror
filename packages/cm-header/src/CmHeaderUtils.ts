@@ -226,6 +226,10 @@ export const focusFirstLetterElement = (domNode: HTMLElement, key: string) => {
 export const focusNextElementInList = (domNode: HTMLElement) => {
     const focusableElements = getFocusableElements(domNode);
 
+    if (!focusableElements) {
+        return;
+    }
+
     const {activeElement} = document;
 
     const [firstFocusableEl] = focusableElements;
