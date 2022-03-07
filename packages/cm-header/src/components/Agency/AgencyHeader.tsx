@@ -3,7 +3,6 @@ import classNames from 'classnames';
 import {AgencyPanel} from './AgencyPanel';
 import {hexToRgb} from '@cm-utils/hex-to-rgb';
 import {SiteNavigation, SiteNavigationPanel} from '../SiteNavigation';
-import {createAgencySiteNavigationSecondaryLinks} from '../../CmHeader.paths';
 import {ActiveLayerContext} from '../../ActiveLayerContext';
 import {ActivePageContext} from '../../ActivePageContext';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
@@ -43,7 +42,7 @@ const AgencyHeader = ({backgroundColor, settingsSlot}: AgencyHeaderProps) => {
             {!isTabsMode && <AgencyPanel backgroundColor={backgroundColor} />}
             {!isAgencyAdminPageActive && (
                 <SiteNavigationPanel isAgencyClient={true}>
-                    <SiteNavigation settingsSlot={settingsSlot} />
+                    <SiteNavigation />
                 </SiteNavigationPanel>
             )}
         </header>

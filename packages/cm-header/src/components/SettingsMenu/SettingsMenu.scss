@@ -1,0 +1,12 @@
+@import '@cmds/css-internal/index.scss';
+@import '../tokens.scss';
+
+.cmds-settings-menu__trigger {
+    align-items: center;
+    color: #fff;
+    display: grid;
+    grid-gap: rem(8);
+    grid-template-columns: max-content max-content;
+    height: rem(48);
+    text-shadow: 0 0 2px rgb(0 0 0 / 90%);
+}

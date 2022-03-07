@@ -230,11 +230,11 @@ const controls = [
             },
             {
                 id: 'insights',
-                name: 'insights',
+                name: 'Insights',
             },
             {
                 id: 'integrations',
-                name: 'integrations',
+                name: 'Integrations',
             },
             {
                 id: 'overview',

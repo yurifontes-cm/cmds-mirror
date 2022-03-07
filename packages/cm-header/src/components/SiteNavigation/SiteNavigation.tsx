@@ -3,7 +3,7 @@ import {DirectLogo} from '../Direct/DirectLogo';
 import {Indicator} from '../Indicator/Indicator';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import classNames from 'classnames';
-import {createAgencySiteNavigationSecondaryLinks, createSiteNavigationLinks} from '../../CmHeader.paths';
+import {createAgencySiteNavigationSecondaryLinks, createSiteNavigationLinks, createRefreshedAgencySiteNavigationSecondaryLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
@@ -56,7 +56,22 @@ const getAgencyClientSubNavigationLinks = (clientId: string, permissions: Permis
     });
 };
 
-const SiteNavigation = ({hasErrors, settingsSlot}: SiteNavigationProps) => {
+const getAgencyRefreshedSubNavigationLinks = (clientId: string, permissions: Permissions, isTabsMode: boolean) => {
+    return createRefreshedAgencySiteNavigationSecondaryLinks(clientId!).filter((item) => {
+        const hasNoPermissionRequirement = item.permissions.length === 0;
+
+        if (hasNoPermissionRequirement) {
+            return true;
+        }
+
+        return (
+            permissions!.admin ||
+            (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
+        );
+    });
+}
+
+const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
     const {permissions, isDirectAccount, clientId, isTabsMode, clientName} = useContext(HeaderUserDataContext);
 
@@ -110,10 +125,7 @@ const SiteNavigation = ({hasErrors, settingsSlot}: SiteNavigationProps) => {
             {!isDirectAccount ? (
                 <React.Fragment>
                     {shouldDisplayAlternativeSettings(permissions!)
-                    ? <React.Fragment>
-                        {settingsSlot ? settingsSlot : <SettingsMenu permissions={permissions!} />}
-                    </React.Fragment>
-
+                    ? <SettingsMenu links={getAgencyRefreshedSubNavigationLinks(clientId!, permissions!, isTabsMode!)} />
                     : <nav
                             aria-label="Sub navigation"
                             className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"

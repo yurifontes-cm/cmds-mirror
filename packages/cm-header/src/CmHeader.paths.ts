@@ -219,6 +219,7 @@ export interface AgencySecondaryLink {
     chromeOptions: string[];
     qaHook: string;
     id: string;
+    divider?: boolean;
 }
 
 export const createAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
@@ -237,5 +238,41 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
         permissions: ['admin'],
         chromeOptions: ['all'],
         qaHook: 'client-settings',
+    },
+];
+
+export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
+    {
+        link: `/admin/client/settings/${clientId}/clientsetup`,
+        name: 'Client details',
+        id: 'client-details',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'client-setup',
+    },
+    {
+        link: `/admin/client/settings/${clientId}/users`,
+        name: 'Users',
+        id: 'users',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'users',
+    },
+    {
+        link: `/admin/client/settings/${clientId}/analytics-api`,
+        name: `Analytics & API`,
+        id: 'analytics-api',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'analytics-api',
+        divider: true,
+    },
+    {
+        link: '/templates/',
+        name: 'Templates',
+        id: 'templates',
+        permissions: ['templates'],
+        chromeOptions: ['all'],
+        qaHook: 'templates',
     },
 ];

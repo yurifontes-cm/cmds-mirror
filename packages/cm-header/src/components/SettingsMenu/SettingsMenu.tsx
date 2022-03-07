@@ -5,7 +5,10 @@ import {DropDownMenu} from '../DropDownMenu/DropDownMenu';
 import {DropDownMenuItem} from '../DropDownMenu/DropDownMenuItem';
 import {usePrevious} from '@cm-utils/use-previous';
 import {ActiveLayerContext} from '../../ActiveLayerContext';
+import {ActivePageContext} from '../../ActivePageContext';
+import {AgencySecondaryLink} from '../../CmHeader.paths';
 import {CogIcon} from './CogIcon';
+import './SettingsMenu.scss';
 
 import {
     focusFirstLetterElement,
@@ -15,15 +18,11 @@ import {
 } from '../../CmHeaderUtils';
 
 interface SettingsMenuProps {
-    permissions: {
-        [key: string]: any;
-    }
+    links: AgencySecondaryLink[];
 }
-const SettingsMenu = ({permissions}: SettingsMenuProps) => {
-
+const SettingsMenu = ({links}: SettingsMenuProps) => {
+    const {activePage} = useContext(ActivePageContext);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
-
-    // todo close on tab/ shift tab from button
 
     const menuPanel = useRef(null);
     const trigger = useRef(null);
@@ -85,13 +84,24 @@ const SettingsMenu = ({permissions}: SettingsMenuProps) => {
         focusPreviousElementInList(menu!);
     };
 
+    const closeMenu = () => {
+        setActive(false);
+    }
+
     return (
-        <div>
+        <div className="cmds-settings-menu">
             <HotKeys
-                keyMap={{CLOSE: ['Tab', 'Shift+Tab'], OPEN: ['ArrowDown', 'Enter', 'Space']}} handlers={{OPEN: enterMenu, CLOSE: () => {
- setActive(false);
-}}}>
-                <button id="cm-header-settings-menu-trigger" style={{display: 'flex', alignItems: 'center', gap: '8px', color: 'white', height: '20px', textShadow: '0 0 2px rgb(0 0 0 / 90%)'}} type="button" ref={trigger} onClick={toggleActive}><CogIcon /> Settings</button>
+                keyMap={{CLOSE: ['Tab', 'Shift+Tab'],
+                OPEN: ['ArrowDown', 'Enter', 'Space']}}
+                handlers={{OPEN: enterMenu, CLOSE: closeMenu}}>
+                    <button
+                        className="cmds-settings-menu__trigger"
+                        id="cm-header-settings-menu-trigger"
+                        type="button"
+                        ref={trigger}
+                        onClick={toggleActive}>
+                        <CogIcon /> Settings
+                    </button>
             </HotKeys>
             {isActive
         ? <ReactClickOutside
@@ -146,58 +156,23 @@ const SettingsMenu = ({permissions}: SettingsMenuProps) => {
                 <div style={{position: 'relative'}}>
                     <DropDownMenu
                         id="menu-button-target-3"
-                        offsetTop={16}
+                        offsetTop={0}
                         position="right">
                         <ul>
-                            <DropDownMenuItem
-                                id={`settings-menu-client-details`}
-                                key={`settings-menu-0`}
-                                keyName={`settings-menu-0`}
-                                activeItem={''}
-                                link={`/client-details`}
-                                hasDivider={false}
-                                name={`Client deatils`}
-                                qaHook={`qa-drop-down-menu-list-link-client-details`}
-                            />
-                            <DropDownMenuItem
-                                id={`settings-menu-users`}
-                                key={`settings-menu-1`}
-                                keyName={`settings-menu-1`}
-                                activeItem={''}
-                                link={`/users`}
-                                hasDivider={false}
-                                name={`Users`}
-                                qaHook={`qa-drop-down-menu-list-link-users`}
-                            />
-                            <DropDownMenuItem
-                                id={`settings-menu-email-setup`}
-                                key={`settings-menu-2`}
-                                keyName={`settings-menu-2`}
-                                activeItem={''}
-                                link={`/email-setup`}
-                                hasDivider={false}
-                                name={`Email setup`}
-                                qaHook={`qa-drop-down-menu-list-link-email-setup`}
-                            />
-                            <DropDownMenuItem
-                                id={`settings-menu-analytics-api`}
-                                key={`settings-menu-3`}
-                                keyName={`settings-menu-3`}
-                                activeItem={''}
-                                link={`/analytics-api`}
-                                hasDivider={true}
-                                name={`Analytics & API`}
-                                qaHook={`qa-drop-down-menu-list-link-analytics-api`}
-                            />
-                            <DropDownMenuItem
-                                id={`settings-menu-templates`}
-                                key={`settings-menu-4`}
-                                keyName={`settings-menu-4`}
-                                activeItem={''}
-                                link={`/templates`}
-                                name={`Templates`}
-                                qaHook={`qa-drop-down-menu-list-link-my-templates`}
-                            />
+                            {links.map((settingsLink, settingsLinkIndex) => {
+                                return (
+                                    <DropDownMenuItem
+                                        id={`settings-menu-${settingsLink.id}`}
+                                        key={`settings-menu-${settingsLinkIndex}`}
+                                        keyName={`settings-menu-${settingsLinkIndex}`}
+                                        activeItem={activePage}
+                                        link={settingsLink.link}
+                                        hasDivider={settingsLink.divider && settingsLinkIndex !== links.length - 1}
+                                        name={settingsLink.name}
+                                        qaHook={`qa-drop-down-menu-list-link-${settingsLink.qaHook}`}
+                                    />
+                                )
+                            })}
                         </ul>
                     </DropDownMenu>
                 </div>
