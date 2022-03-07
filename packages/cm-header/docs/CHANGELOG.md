@@ -1,3 +1,10 @@
+### 16.1.0 (7 Mar 2022)
+* Add: SettingsMenu under `clientsettingsrefresh` flag as an alternate display option for 'My templates / client settings' tied to Elevate team's Client settings / admin overview refresh work.
+* Add: responsive mode for the notification inbox. Previously it would jump outside the screen when opened.
+* Fix: Notification inbox button would re-open the popup when clicked again.
+* Add: `Mark as read` now closes the notification inbox automatically, also added `Close` button to assist with smaller screens.
+* Add: Quality of life improvement for preview app now shows all the different permissions permutations.
+
 ### 16.0.7 (3 Mar 2022)
 * Fix: Change hiding of person name to small breakpoint to avoid breaking regression tests
 
