@@ -1,5 +1,4 @@
-
-@import '@cmds/css-global/dist/cmds.css';
+/*@import '@cmds/css-global/dist/cmds.css';*/
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
@@ -24,35 +23,5 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
-}
-
-
-.c-tooltip-popover-wrapper {
-    background-color: teal;
-    color: #fff;
-    margin: 5rem 18rem;
-    padding: 1rem;
-    position: relative;
-    width: 350px;
-}
-
-.c-tooltip-popover {
-    display: none;
-    left: rem(-30);
-    top: rem(70);
-    position: absolute;
-}
-
-.c-tooltip-popover-trigger {
-    font-size: 1.5rem;
-}
-
-.c-tooltip-popover-trigger:hover + .c-tooltip-popover,
-.c-tooltip-popover-trigger:focus + .c-tooltip-popover {
-    display: block;
-}
-
-.c-preview-button:focus {
-    background-color: peachpuff;
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }

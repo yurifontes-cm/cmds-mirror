@@ -25,11 +25,11 @@
     z-index: $cmds-tooltip-inner-zindex-layer;
 }
 
-.cmds-tooltip-controlled.cmds-tooltip-controlled--is-above .cmds-tooltip-controlled__popover {
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-above:not([class*='-middle']) .cmds-tooltip-controlled__popover {
     bottom: calc(100% + var(--cmds-interface-tooltip-controlled-vertical-offset));
 }
 
-.cmds-tooltip-controlled.cmds-tooltip-controlled--is-below .cmds-tooltip-controlled__popover {
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-below:not([class*='-middle']) .cmds-tooltip-controlled__popover {
     top: calc(100% + var(--cmds-interface-tooltip-controlled-vertical-offset));
 }
 

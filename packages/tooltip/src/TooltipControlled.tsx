@@ -14,6 +14,11 @@ export type Position =
     | 'top-left'
     | 'top-right';
 
+interface TooltipOffsetStyle {
+    offset?: number;
+    position: Position;
+}
+
 interface DirectionDictionary {
     [key: string]: string;
 }
@@ -36,6 +41,10 @@ interface ControlledTooltipProps {
      */
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
     /**
+     * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply along the x or y axis depending on `position`. `top-right` and `bottom-right` will calculate the offset from the right hand side.
+     */
+    offset?: number;
+    /**
      * Specifies the position of the tooltip relative to the button.
      */
     position: Position;
@@ -57,7 +66,18 @@ interface ControlledTooltipProps {
     qaOverride?: string;
 }
 
-const TooltipControlled = ({id, tooltipSlot, buttonSlot, onClick = () => {}, position = 'top-center', type = 'tooltip', width = 'auto', textAlign = 'left', qaOverride}: ControlledTooltipProps) => {
+const TooltipControlled = ({
+    id,
+    tooltipSlot,
+    buttonSlot,
+    onClick = () => {},
+    offset,
+    position = 'top-center',
+    type = 'tooltip',
+    width = 'auto',
+    textAlign = 'left',
+    qaOverride
+}: ControlledTooltipProps) => {
 
     const tooltipPopoverRef = useRef<HTMLDivElement>(null);
     const [isTooltipBelow, setIsTooltipBelow] = useState(false);
@@ -82,27 +102,33 @@ const TooltipControlled = ({id, tooltipSlot, buttonSlot, onClick = () => {}, pos
 
     useLayoutEffect(() => {
         const boundingRect = tooltipPopoverRef?.current?.getBoundingClientRect();
-        const isNotVerticalPosition = !isAboveTrigger && !isBelowTrigger;
+
+        // this needs to be checked as we are only handling one axis at a time,
+        // either the horizontal or the vertical
+
+        const isVerticalPosition = isAboveTrigger || isBelowTrigger;
 
         // handles if there is no space above
-        if (boundingRect !== undefined && boundingRect.y <= 0) {
-            setIsTooltipBelow(true);
-            return;
-        }
-        setIsTooltipBelow(false);
 
-        // handles if there is no space to the left
-        if (isNotVerticalPosition && boundingRect !== undefined && boundingRect.x <= 0) {
+        if (isVerticalPosition && boundingRect !== undefined && boundingRect.y <= 0) {
+            setIsTooltipBelow(true);
+        } else {
+            setIsTooltipBelow(false);
+        }
+
+        // handles if there is no space to the right,
+        // then no space to the left.
+        // we need two useStates here to handle left and right, because just because
+        // one is true, does not mean the opposite should apply
+
+        if (!isVerticalPosition && boundingRect !== undefined && boundingRect.right > window.innerWidth) {
+            console.log('no space to right');
+            console.log(boundingRect);
+            setIsTooltipToLeft(true);
+        } else if (!isVerticalPosition && boundingRect !== undefined && boundingRect.x <= 0) {
+            console.log('no space to left')
             setIsTooltipToRight(true);
             setIsTooltipToLeft(false);
-            return;
-        }
-
-        // handles if there is no space to the right
-        if (isNotVerticalPosition && boundingRect !== undefined && boundingRect.x >= 0) {
-            setIsTooltipToLeft(true);
-            setIsTooltipToRight(false);
-            return;
         }
     }, [isTooltipActive]);
 
@@ -135,12 +161,42 @@ const TooltipControlled = ({id, tooltipSlot, buttonSlot, onClick = () => {}, pos
         if (
             (isTooltipBelow && isAboveTrigger) ||
             (isTooltipToLeft && isToRightOfTrigger) ||
-            (isTooltipToRight && isToLeftOfTrigger)) {
+            (isTooltipToRight && isToLeftOfTrigger)
+        ) {
             return opposingArrowDirection[position];
         }
 
         return arrowDirection[position];
     }
+
+    const generateTooltipOffset = ({offset, position}: TooltipOffsetStyle) => {
+        const getPositionDirection = () => {
+            if (!offset) {
+                return {};
+            }
+
+            const tooltipDirection: DirectionDictionary = {
+                'bottom-center': {left: [`${offset}px`]},
+                'top-center': {left: [`${offset}px`]},
+                'top-left': {right: [`${offset}px`]},
+                'bottom-left': {right: [`${offset}px`]},
+                'bottom-right': {left: [`${offset}px`]},
+                'top-right': {left: [`${offset}px`]},
+                'left-middle': {top: [`calc(50% + ${offset}px)`]},
+                'right-middle': {top: [`calc(50% + ${offset}px)`]},
+            };
+
+            return tooltipDirection[position] || {};
+        };
+
+        const offsetStyleMap = getPositionDirection();
+
+        const tooltipStyles = {...offsetStyleMap};
+
+        return Object.keys(tooltipStyles).length > 0 ? tooltipStyles : {};
+    };
+
+    const tooltipPopoverStyle = generateTooltipOffset({offset, position});
 
     return (
         <div
@@ -157,7 +213,11 @@ const TooltipControlled = ({id, tooltipSlot, buttonSlot, onClick = () => {}, pos
                 >
                 {isTooltipActive && (
                     <ReactClickOutside className="cmds-tooltip-controlled__click-outside" id={id} excludeIds={[`cmds-tooltip-controlled-trigger-${id}`]} callback={() => setTooltipActive(false)}>
-                        <div ref={tooltipPopoverRef} className="cmds-tooltip-controlled__popover">
+                        <div
+                            ref={tooltipPopoverRef}
+                            className="cmds-tooltip-controlled__popover"
+                            style={tooltipPopoverStyle}
+                        >
                             <TooltipPopover
                                 qaOverride={qaOverride}
                                 textAlign={textAlign}

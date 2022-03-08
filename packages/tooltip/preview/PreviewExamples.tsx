@@ -108,9 +108,40 @@ const InteractiveExample = ({controlState: exampleState}) => {
         );
     }
 
+    const viewportTestWrapperStyle = {
+        'none': {},
+        'left-edge': {},
+        'right-edge': {},
+        'bottom-edge': {
+            height: '100vh',
+        },
+        'top-edge': {},
+    }
+
+    const viewportTestStyle = {
+        'none': {
+            left: '50%',
+            marginLeft: 'transformX(-50%)',
+        },
+        'left-edge': {
+            left: '-10px',
+            top: '0',
+        },
+        'right-edge': {
+            right: '-20px',
+            top: '0',
+        },
+        'bottom-edge': {
+            bottom: '-40px',
+        },
+        'top-edge': {
+            top: '-140px',
+        },
+    };
+
     const exampleTooltipControlled = (
-        <div style={{position: 'relative'}}>
-            <div style={{position: 'absolute', left: '50px', top: '24px'}}>
+        <div style={{position: 'relative', ...viewportTestWrapperStyle[exampleState.viewportTest]}}>
+            <div style={{position: 'absolute', ...viewportTestStyle[exampleState.viewportTest]}}>
                 <TooltipControlled
                     id="default"
                     type={exampleState.type}
@@ -124,6 +155,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             <InfoIcon size="16" />
                         </IconButton>
                     }
+                    offset={exampleState.offset}
                 />
             </div>
         </div>
@@ -224,7 +256,7 @@ const controls = [
         ],
     },
     {
-        viewCategories: ['component-tooltip'],
+        viewCategories: ['component-tooltip', 'component-tooltipcontrolled'],
         viewSubCategories: ['inline', 'button', 'link'],
         name: 'Offset',
         id: 'offset',
@@ -364,6 +396,34 @@ const controls = [
             },
         ],
     },
+    {
+        viewCategories: ['component-tooltipcontrolled'],
+        name: 'Viewport test',
+        id: 'viewportTest',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Left edge',
+                id: 'left-edge',
+            },
+            {
+                name: 'Right edge (make window smaller)',
+                id: 'right-edge',
+            },
+            {
+                name: 'Bottom edge',
+                id: 'bottom-edge',
+            },
+            {
+                name: 'Top edge',
+                id: 'top-edge',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -377,6 +437,7 @@ const controlSetup = {
         textAlign: 'center',
         viewCategory: 'component-tooltip',
         arrowPosition: 'bottom-center',
+        viewportTest: 'none',
     },
 }
 
