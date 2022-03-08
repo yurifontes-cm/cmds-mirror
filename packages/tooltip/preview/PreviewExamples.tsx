@@ -398,7 +398,7 @@ const controls = [
     },
     {
         viewCategories: ['component-tooltipcontrolled'],
-        name: 'Viewport test',
+        name: 'Viewport test (refresh between changes)',
         id: 'viewportTest',
         type: 'union',
         values: [

@@ -122,11 +122,10 @@ const TooltipControlled = ({
         // one is true, does not mean the opposite should apply
 
         if (!isVerticalPosition && boundingRect !== undefined && boundingRect.right > window.innerWidth) {
-            console.log('no space to right');
-            console.log(boundingRect);
+            console.log('no room right')
             setIsTooltipToLeft(true);
         } else if (!isVerticalPosition && boundingRect !== undefined && boundingRect.x <= 0) {
-            console.log('no space to left')
+            console.log('no room left')
             setIsTooltipToRight(true);
             setIsTooltipToLeft(false);
         }
@@ -165,6 +164,8 @@ const TooltipControlled = ({
         ) {
             return opposingArrowDirection[position];
         }
+        console.log(
+            'return a normal non opposing pos')
 
         return arrowDirection[position];
     }
