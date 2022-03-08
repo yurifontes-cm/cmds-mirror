@@ -1,9 +1,5 @@
-/*@import '@cmds/css-global/dist/cmds.css';*/
+
 @import '@cmds/icon/dist/component.css';
-@import '@cmds/spinner/dist/component.css';
-@import '@cmds/tooltip/dist/component.css';
-@import '@cmds/divider/dist/component.css';
-@import '@cmds/status-badge/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/input/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
