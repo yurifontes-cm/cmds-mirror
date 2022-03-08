@@ -45,7 +45,7 @@
   "dependencies": {
     "@cm-utils/hex-to-rgb": "^3.2.0",
     "@cm-utils/is-color-dark": "^3.2.0",
-    "@cm-utils/react-click-outside": "^2.3.0",
+    "@cm-utils/react-click-outside": "^3.0.2",
     "@cm-utils/react-key-controls": "^2.2.0",
     "@cm-utils/react-toggle-active": "^2.2.0",
     "@cm-utils/use-previous": "^1.0.1",
