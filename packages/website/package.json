@@ -46,7 +46,7 @@
     "@cmds/css-global": "^15.1.2",
     "@cmds/css-internal": "^6.4.0",
     "@cmds/date-picker": "^2.0.2",
-    "@cmds/datepicker": "^2.8.2",
+    "@cmds/datepicker": "^2.8.3",
     "@cmds/dialog": "^3.11.1",
     "@cmds/divider": "^3.4.4",
     "@cmds/drinks-menu": "^0.4.0",
