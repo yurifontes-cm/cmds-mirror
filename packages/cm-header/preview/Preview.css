@@ -23,7 +23,7 @@
     font-weight: 600;
     src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }
-
+/* 
 .preview-app-controls {
     bottom: 0;
     top: auto;
@@ -46,4 +46,4 @@
 
 .cmds-preview-stage {
     z-index: 2;
-}
+} */
