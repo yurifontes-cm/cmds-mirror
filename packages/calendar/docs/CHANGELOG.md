@@ -1,3 +1,6 @@
+#### 2.1.2 (9 March 2022)
+* Fix: bug where disabled dates did not have styling
+
 #### 2.1.1 (7 May 2021)
 * Fix: bug where setting the date outside of the calendar wouldn't update the keyboard selected date to the newly selected date.
 
