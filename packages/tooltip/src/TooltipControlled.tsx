@@ -19,8 +19,12 @@ interface TooltipOffsetStyle {
     position: Position;
 }
 
-interface DirectionDictionary {
-    [key: string]: string;
+interface ArrowDirectionDictionary {
+    [key: string]: Position;
+}
+
+interface TooltipDirectionDictionary {
+    [key: string]: object;
 }
 
 interface ControlledTooltipProps {
@@ -81,7 +85,7 @@ const TooltipControlled = ({
 
     const tooltipPopoverRef = useRef<HTMLDivElement>(null);
     const [isTooltipBelow, setIsTooltipBelow] = useState(false);
-    const [isTooltipToLeft, setIsTooltipToLeft] = useState(false);
+    // const [isTooltipToLeft, setIsTooltipToLeft] = useState(false);
     const [isTooltipToRight, setIsTooltipToRight] = useState(false);
     const [isTooltipActive, setTooltipActive] = useState(false);
 
@@ -103,36 +107,46 @@ const TooltipControlled = ({
     useLayoutEffect(() => {
         const boundingRect = tooltipPopoverRef?.current?.getBoundingClientRect();
 
-        // this needs to be checked as we are only handling one axis at a time,
-        // either the horizontal or the vertical
-
         const isVerticalPosition = isAboveTrigger || isBelowTrigger;
 
-        // handles if there is no space above
+        const isTooltipWiderThanWindow =
+            boundingRect !== undefined &&
+            ((boundingRect.x + boundingRect.width) > window.innerWidth);
 
-        if (isVerticalPosition && boundingRect !== undefined && boundingRect.y <= 0) {
+        const isTooltipTallerThanWindow =
+            boundingRect !== undefined &&
+            (boundingRect.y > window.innerHeight);
+
+        const hasNoSpaceAbove = isVerticalPosition && boundingRect !== undefined && boundingRect.y <= 0;
+        const hasNoSpaceToLeft = !isVerticalPosition && boundingRect !== undefined && boundingRect.x <= 0;
+
+        // handles if there is no space above or no space to the sides
+
+        if (boundingRect !== undefined) {
+            console.log(boundingRect, 'window height', window.innerHeight)
+        }
+
+        if (hasNoSpaceAbove || isTooltipTallerThanWindow) {
+            console.log('no space above or no space top/bottom')
             setIsTooltipBelow(true);
         } else {
+            console.log('had space above...')
             setIsTooltipBelow(false);
         }
 
-        // handles if there is no space to the right,
-        // then no space to the left.
-        // we need two useStates here to handle left and right, because just because
-        // one is true, does not mean the opposite should apply
+        // if there is no room to the left, or on both sides, then go to the right
 
-        if (!isVerticalPosition && boundingRect !== undefined && boundingRect.right > window.innerWidth) {
-            console.log('no room right')
-            setIsTooltipToLeft(true);
-        } else if (!isVerticalPosition && boundingRect !== undefined && boundingRect.x <= 0) {
-            console.log('no room left')
+        if (hasNoSpaceToLeft || isTooltipWiderThanWindow) {
+            console.log('no room left or is wider than window');
+            console.log(boundingRect, window.innerWidth)
             setIsTooltipToRight(true);
-            setIsTooltipToLeft(false);
+        } else {
+            setIsTooltipToRight(false);
         }
     }, [isTooltipActive]);
 
     const getArrowPosition = () => {
-        const arrowDirection: DirectionDictionary = {
+        const arrowDirection: ArrowDirectionDictionary = {
             'top-left': 'bottom-right',
             'top-center': 'bottom-center',
             'top-right': 'bottom-left',
@@ -143,7 +157,7 @@ const TooltipControlled = ({
             'right-middle': 'left-middle',
         }
 
-        const opposingArrowDirection = {
+        const opposingArrowDirection: ArrowDirectionDictionary = {
             'top-left': 'top-right',
             'top-center': 'top-center',
             'top-right': 'top-left',
@@ -154,18 +168,16 @@ const TooltipControlled = ({
             'right-middle': 'right-middle',
         }
 
-        const isToRightOfTrigger = 'right-middle'.includes(position);
+        // const isToRightOfTrigger = 'right-middle'.includes(position);
         const isToLeftOfTrigger = 'left-middle'.includes(position);
 
         if (
             (isTooltipBelow && isAboveTrigger) ||
-            (isTooltipToLeft && isToRightOfTrigger) ||
+            // (isTooltipToLeft && isToRightOfTrigger) ||
             (isTooltipToRight && isToLeftOfTrigger)
         ) {
             return opposingArrowDirection[position];
         }
-        console.log(
-            'return a normal non opposing pos')
 
         return arrowDirection[position];
     }
@@ -176,7 +188,7 @@ const TooltipControlled = ({
                 return {};
             }
 
-            const tooltipDirection: DirectionDictionary = {
+            const tooltipDirection: TooltipDirectionDictionary = {
                 'bottom-center': {left: [`${offset}px`]},
                 'top-center': {left: [`${offset}px`]},
                 'top-left': {right: [`${offset}px`]},
@@ -205,7 +217,7 @@ const TooltipControlled = ({
             'cmds-tooltip-controlled': true,
             'cmds-tooltip-controlled--is-below': isTooltipBelow || (!isTooltipBelow && isBelowTrigger),
             'cmds-tooltip-controlled--is-above': !isTooltipBelow,
-            'cmds-tooltip-controlled--is-left': isTooltipToLeft,
+            // 'cmds-tooltip-controlled--is-left': isTooltipToLeft,
             'cmds-tooltip-controlled--is-right': isTooltipToRight,
             [`cmds-tooltip-controlled--position-${position}`]: position,
         })}>
