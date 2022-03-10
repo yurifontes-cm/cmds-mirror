@@ -74,9 +74,13 @@ const MemberNavigation = () => {
         }
     }, [isActive]);
 
-    const toggleActive = (event: any) => {
+    const toggleActive = () => {
         setActive(!isActive);
     };
+
+    const closeMenu = () => {
+        setActive(false);
+    }
 
     const seekItem = (event: KeyboardEvent) => {
         event!.preventDefault();
@@ -134,7 +138,7 @@ const MemberNavigation = () => {
                 )}
                 <li>
                     <div className="cmds-member-navigation__drop-down-menu-container" id={MEMBER_MENU_ID[accountType!]}>
-                        <HotKeys keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space']}} handlers={{OPEN: enterMenu}}>
+                        <HotKeys keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space'], CLOSE: ['Tab', 'Shift+Tab', 'Escape']}} handlers={{OPEN: enterMenu, CLOSE: closeMenu}}>
                             <AvatarMenuButton isActive={isActive} ref={trigger} onClick={toggleActive} />
                         </HotKeys>
 
@@ -143,12 +147,12 @@ const MemberNavigation = () => {
                                 <div className="cmds-member-navigation__large-screen-wrapper">
                                     <ReactClickOutside
                                         id="member-navigation"
-                                        callback={toggleActive}
+                                        callback={closeMenu}
                                         excludeIds={[MEMBER_MENU_ID[accountType!]]}>
                                         <HotKeys
                                             handlers={
                                                 {
-                                                    CLOSE: toggleActive,
+                                                    CLOSE: closeMenu,
                                                     UP: upMenu,
                                                     DOWN: downMenu,
                                                     SEEK: seekItem,

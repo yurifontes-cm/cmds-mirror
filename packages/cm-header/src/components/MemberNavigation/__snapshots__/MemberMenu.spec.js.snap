@@ -3,7 +3,7 @@
 exports[`SecondaryMenu should render correctly for agency 1`] = `
 <div>
   <div
-    style="position: relative;"
+    class="cmds-member-menu"
   >
     <div
       class="cmds-drop-down-menu cmds-drop-down-menu--position-right qa-menu-target"
@@ -15,7 +15,7 @@ exports[`SecondaryMenu should render correctly for agency 1`] = `
       >
         <ul>
           <li
-            class="cmds-drop-down-menu-item"
+            class="cmds-drop-down-menu-item qa-drop-down-menu-item"
           >
             <a
               class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-manage-account"
@@ -26,7 +26,7 @@ exports[`SecondaryMenu should render correctly for agency 1`] = `
             </a>
           </li>
           <li
-            class="cmds-drop-down-menu-item"
+            class="cmds-drop-down-menu-item qa-drop-down-menu-item"
           >
             <a
               class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-help"
@@ -37,7 +37,7 @@ exports[`SecondaryMenu should render correctly for agency 1`] = `
             </a>
           </li>
           <li
-            class="cmds-drop-down-menu-item"
+            class="cmds-drop-down-menu-item qa-drop-down-menu-item"
           >
             <a
               class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-logout"
@@ -75,7 +75,7 @@ exports[`SecondaryMenu should render correctly for agency 1`] = `
 exports[`SecondaryMenu should render correctly for direct 1`] = `
 <div>
   <div
-    style="position: relative;"
+    class="cmds-member-menu"
   >
     <div
       class="cmds-drop-down-menu cmds-drop-down-menu--position-right qa-menu-target"
@@ -86,7 +86,7 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
       >
         <ul>
           <li
-            class="cmds-drop-down-menu-item"
+            class="cmds-drop-down-menu-item qa-drop-down-menu-item"
           >
             <a
               class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-manage-account"
@@ -97,7 +97,7 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
             </a>
           </li>
           <li
-            class="cmds-drop-down-menu-item"
+            class="cmds-drop-down-menu-item qa-drop-down-menu-item"
           >
             <a
               class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-integrationstore"
@@ -108,7 +108,7 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
             </a>
           </li>
           <li
-            class="cmds-drop-down-menu-item"
+            class="cmds-drop-down-menu-item qa-drop-down-menu-item"
           >
             <a
               class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-help"
@@ -119,7 +119,7 @@ exports[`SecondaryMenu should render correctly for direct 1`] = `
             </a>
           </li>
           <li
-            class="cmds-drop-down-menu-item"
+            class="cmds-drop-down-menu-item qa-drop-down-menu-item"
           >
             <a
               class="cmds-drop-down-menu-item__link qa-drop-down-menu-list-link-logout"

@@ -18,7 +18,7 @@ exports[`AgencyClientMenu should render the clients 1`] = `
             class="cmds-header__client-filter qa-filter-results"
           >
             <li
-              class="cmds-drop-down-menu-item"
+              class="cmds-drop-down-menu-item qa-drop-down-menu-item"
               role="presentation"
             >
               <a
@@ -30,7 +30,7 @@ exports[`AgencyClientMenu should render the clients 1`] = `
               </a>
             </li>
             <li
-              class="cmds-drop-down-menu-item"
+              class="cmds-drop-down-menu-item qa-drop-down-menu-item"
               role="presentation"
             >
               <a

@@ -1,0 +1,54 @@
+import React, {useState, useEffect, useRef, useContext} from 'react';
+import {DropDownMenu} from '../DropDownMenu/DropDownMenu';
+import {DropDownMenuItem} from '../DropDownMenu/DropDownMenuItem';
+import {ActiveLayerContext} from '../../ActiveLayerContext';
+import {ActivePageContext} from '../../ActivePageContext';
+import {AgencySecondaryLink} from '../../CmHeader.paths';
+import './SettingsMenu.scss';
+import {MenuButton} from '../MenuButton';
+import {SettingsMenuTrigger} from './SettingsMenuTrigger';
+
+
+interface SettingsMenuProps {
+    links: AgencySecondaryLink[];
+}
+
+const SettingsMenu = ({links}: SettingsMenuProps) => {
+    const {activePage} = useContext(ActivePageContext);
+    const {setHeaderLayer} = useContext(ActiveLayerContext);
+
+    return (
+        <MenuButton
+            className="qa-settings-menu"
+            id="settings-menu"
+            onToggleMenu={(isOpen) => {
+                setHeaderLayer(isOpen);
+            }}
+            triggerSlot={<SettingsMenuTrigger />}>
+            <DropDownMenu
+                id="dropdown-menu-settings"
+                offsetTop={0}
+                position="right">
+                <ul>
+                    {links.map((settingsLink, settingsLinkIndex) => {
+                        return (
+                            <DropDownMenuItem
+                                id={settingsLink.id}
+                                key={`settings-menu-${settingsLinkIndex}`}
+                                keyName={`settings-menu-${settingsLinkIndex}`}
+                                activeItem={activePage}
+                                link={settingsLink.link}
+                                hasDivider={settingsLink.divider && settingsLinkIndex !== links.length - 1}
+                                name={settingsLink.name}
+                                qaHook={`qa-drop-down-menu-list-link-${settingsLink.qaHook}`}
+                            />
+                        )
+                    })}
+                </ul>
+            </DropDownMenu>
+        </MenuButton>
+
+    )
+}
+
+export {SettingsMenu};

@@ -5,23 +5,41 @@ import {NotificationInboxAction, Notification} from '../../CmHeader.types';
 interface NotificationPopupProps {
     notifications: Notification[];
     actionOnNotification: any;
+    onClose?: () => void;
 }
 
-const NotificationPopup = React.forwardRef<HTMLDivElement, NotificationPopupProps>(({notifications, actionOnNotification}: NotificationPopupProps, ref) => {
+const NotificationPopup = React.forwardRef<HTMLDivElement, NotificationPopupProps>(({notifications, actionOnNotification, onClose = () => {}}: NotificationPopupProps, ref) => {
     return (
-        <div className="cmds-notification-inbox__message-box" aria-hidden="true" ref={ref}>
+        <div className="cmds-notification-inbox__message-box" aria-hidden="true">
             <ul className="cmds-notification-inbox__list">
                 <li className="cmds-notification-inbox__item cmds-notification-inbox__heading">
                     <span className="cmds-notification-inbox__title">Notifications</span>
-                    {notifications.length > 0 && (
+                    {notifications.length > 0 ? (
                         <button
-                            onClick={() => actionOnNotification(NotificationInboxAction.READ)}
-                            disabled={notifications.every((x) => x.read)}
+                            onClick={() => {
+                                actionOnNotification(NotificationInboxAction.READ);
+                                onClose();
+                            }}
                             aria-live="polite" className="cmds-button cmds-button--link-secondary qa-button-mark-all cmds-notification-inbox__markall"
                             id="mark-all">
                             <span className="cmds-button__inner">
                                 <span className="cmds-button__text-wrapper">
                                     <span className="cmds-button__text">Mark all as read</span>
+                                </span>
+                            </span>
+                        </button>
+                    ) : (
+                        <button
+                            onClick={() => {
+                                onClose();
+                            }}
+                            aria-live="polite"
+                            disabled={false}
+                            className="cmds-button cmds-button--link-secondary qa-button-mark-all cmds-notification-inbox__markall"
+                            id="mark-all">
+                            <span className="cmds-button__inner">
+                                <span className="cmds-button__text-wrapper">
+                                    <span className="cmds-button__text">Close</span>
                                 </span>
                             </span>
                         </button>

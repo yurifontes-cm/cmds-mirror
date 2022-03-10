@@ -195,16 +195,61 @@ const controls = [
         ],
     },
     {
-        name: 'Admin section',
-        id: 'hasAdmin',
+        name: 'Permissions',
+        id: 'permissions',
         type: 'options',
         values: [
             {
-                name: 'Admin section',
-                id: 'isAdmin',
-                hideOption: (exampleState: any) => {
-                    return exampleState.accountType === 'Direct'
-                },
+                id: 'admin',
+                name: 'Admin',
+            },
+            {
+                id: 'automation',
+                name: 'Automation',
+            },
+            {
+                id: 'campaigns',
+                name: 'Campaigns',
+            },
+            {
+                id: 'insights',
+                name: 'Insights',
+            },
+            {
+                id: 'integrations',
+                name: 'Integrations',
+            },
+            {
+                id: 'overview',
+                name: 'Overview',
+            },
+            {
+                id: 'subscribers',
+                name: 'Subscribers',
+            },
+            {
+                id: 'templates',
+                name: 'Templates',
+            },
+            {
+                id: 'transactional',
+                name: 'Transactiona',
+            },
+            {
+                id: 'commerce',
+                name: 'Commerce',
+            },
+            {
+                id: 'setupguide',
+                name: 'Setupguide',
+            },
+            {
+                id: 'notificationCenter',
+                name: 'NotificationCenter',
+            },
+            {
+                id: 'clientsettingsrefresh',
+                name: 'ClientSettingsRefresh',
             },
         ],
     },
@@ -271,6 +316,19 @@ const CmHeaderExamples = () => {
         chromeOptions: 'all',
         notificationOption: 'none',
         hasBillingPlanDirect: true,
+        admin: true,
+        transactional: true,
+        clientsettingsrefresh: false,
+        commerce: false,
+        campaigns: true,
+        automation: true,
+        insights: true,
+        templates: true,
+        integrations: true,
+        subscribers: true,
+        setupguide: false,
+        overview: true,
+        notificationCenter: true,
     });
 
     useEffect(() => {
@@ -345,17 +403,20 @@ const CmHeaderExamples = () => {
         <CmHeader
             {...{
                 permissions: {
-                    automation: true,
-                    campaigns: true,
-                    insights: true,
-                    integrations: true,
-                    overview: true,
-                    subscribers: true,
-                    transactional: true,
-                    notificationCenter: true,
-                    setupguide: false,
-                    admin: true,
-                    templates: true,
+                    automation: exampleState.automation,
+                    campaigns: exampleState.campaigns,
+                    insights: exampleState.insights,
+                    integrations: exampleState.integrations,
+                    overview: exampleState.overview,
+                    subscribers: exampleState.subscribers,
+                    transactional: exampleState.transactional,
+                    notificationCenter: exampleState.notificationCenter,
+                    setupguide: exampleState.setupguide,
+                    admin: exampleState.admin,
+                    isCommerceInNewTab: false,
+                    commerce: exampleState.commerce,
+                    templates: exampleState.templates,
+                    clientsettingsrefresh: exampleState.clientsettingsrefresh,
                     chromeOptions: exampleState.chromeOptions,
                 },
                 actions: {

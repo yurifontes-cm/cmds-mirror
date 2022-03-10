@@ -62,7 +62,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 }
 
 .cmds-collapsed-menu-list__item.cmds-collapsed-menu-list__item-first-item::before {
-    border-top: 1px solid $cmds-g-color-border-primary-dark;
+    border-top: 1px solid $cmds-g-color-grey-dark;
     content: '';
     left: 0;
     position: absolute;
@@ -261,11 +261,12 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list__title {
     color: $cmds-g-color-grey-600;
-    padding: 0 rem(56);
+    padding: 0 rem(56) 0 rem(44);
+    font-weight: 700;
 }
 
 .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__title {
-    color: $cmds-g-color-text-secondary-dark;
+    color: $cmds-g-color-almost-black;
     padding: 0 rem(56);
 }
 
