@@ -122,20 +122,21 @@ const InteractiveExample = ({controlState: exampleState}) => {
         'none': {
             left: '50%',
             marginLeft: 'transformX(-50%)',
+            marginTop: '30px',
         },
         'left-edge': {
             left: '-10px',
             top: '0',
         },
         'right-edge': {
-            right: '-20px',
+            right: '-40px',
             top: '0',
         },
         'bottom-edge': {
             bottom: '-40px',
         },
         'top-edge': {
-            top: '-140px',
+            top: '-40px',
         },
     };
 
@@ -411,7 +412,7 @@ const controls = [
                 id: 'left-edge',
             },
             {
-                name: 'Right edge (make window smaller)',
+                name: 'Right edge',
                 id: 'right-edge',
             },
             {
