@@ -91,37 +91,28 @@ const TooltipControlled = ({
 
         const isVerticalPosition = isPositionAboveTrigger || isPositionBelowTrigger;
 
-        const isTooltipTallerThanWindow =
-            boundingRect !== undefined &&
-            (boundingRect.y > window.innerHeight);
-
         const hasNoSpaceAbove = isVerticalPosition && boundingRect !== undefined && boundingRect.y <= 0;
-        const hasNoSpaceLeftSide = !isVerticalPosition && boundingRect !== undefined && boundingRect.x <= 0;
+
+        const hasNoSpaceLeftSide =
+            !isVerticalPosition &&
+            boundingRect !== undefined &&
+            boundingRect.x <= 0;
 
         const hasNoSpaceRightSide =
+            !isVerticalPosition &&
             boundingRect !== undefined &&
             ((boundingRect.x + boundingRect.width) > window.innerWidth);
 
-        // handles if there is no space above or no space to the sides
-
-        if (hasNoSpaceAbove || isTooltipTallerThanWindow) {
-            console.log('no space above or no space top/bottom')
+        if (hasNoSpaceAbove) {
             setIsTooltipBelow(true);
         } else {
-            console.log('had space above...')
             setIsTooltipBelow(false);
         }
 
-        // if there is no room to the left, or on both sides, then go to the right
-
         if (hasNoSpaceLeftSide) {
-            console.log('no room left');
-            console.log(boundingRect, window.innerWidth)
             setIsTooltipToRight(true);
         } else if (hasNoSpaceRightSide) {
             setIsTooltipToLeft(true);
-            setIsTooltipToRight(false);
-        } else {
             setIsTooltipToRight(false);
         }
     }, [isTooltipActive]);
@@ -148,7 +139,12 @@ const TooltipControlled = ({
                 className="cmds-tooltip-controlled__inner"
                 >
                 {isTooltipActive && (
-                    <ReactClickOutside className="cmds-tooltip-controlled__click-outside" id={id} excludeIds={[`cmds-tooltip-controlled-trigger-${id}`]} callback={() => setTooltipActive(false)}>
+                    <ReactClickOutside
+                        className="cmds-tooltip-controlled__click-outside"
+                        id={id}
+                        excludeIds={[`cmds-tooltip-controlled-trigger-${id}`]}
+                        callback={() => setTooltipActive(false)}
+                    >
                         <div
                             ref={tooltipPopoverRef}
                             className="cmds-tooltip-controlled__popover"
