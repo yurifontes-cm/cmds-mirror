@@ -46,7 +46,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cm-utils/react-click-outside": "^3.0.1",
+    "@cm-utils/react-click-outside": "^3.0.2",
     "@cmds/css-internal": "^6.1.0",
     "prop-types": "^15.7.2"
   },
