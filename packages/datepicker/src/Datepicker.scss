@@ -104,6 +104,10 @@
     width: rem($cmds-datepicker-day-button-size);
 }
 
+.cmds-datepicker__day--btn:disabled {
+    opacity: $cmds-g-opacity-disabled;
+}
+
 .cmds-datepicker__day--btn:hover {
     border: 1px solid $cmds-datepicker-day-button-hover-border-color;
     border-radius: rem($cmds-datepicker-day-button-border-radius);

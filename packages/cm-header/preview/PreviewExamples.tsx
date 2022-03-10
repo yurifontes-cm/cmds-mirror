@@ -353,7 +353,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
     const renderedNotifications = `\n\tnotifications={${JSON.stringify(notification)}}`;
 
     return (
-        <div style={{position: 'fixed', top: '0', left: '0'}}>
+        <div style={{position: 'fixed', top: '0', left: '0', zIndex: 1}}>
             <div style={{width: '100vw'}}>
                 <CmHeader
                     {...{
