@@ -135,9 +135,7 @@ const TooltipControlled = ({
             'cmds-tooltip-controlled--is-right': isTooltipRightSide,
             [`cmds-tooltip-controlled--position-${position}`]: position,
         })}>
-            <div
-                className="cmds-tooltip-controlled__inner"
-                >
+            <div className="cmds-tooltip-controlled__inner">
                 {isTooltipActive && (
                     <ReactClickOutside
                         className="cmds-tooltip-controlled__click-outside"

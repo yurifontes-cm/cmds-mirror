@@ -223,7 +223,11 @@ const controls = [
         type: 'select',
         values: [
             {
-                name: 'Bottom center (default)',
+                name: 'Top center (default)',
+                id: 'top-center',
+            },
+            {
+                name: 'Bottom center',
                 id: 'bottom-center',
             },
             {
@@ -245,10 +249,6 @@ const controls = [
             {
                 name: 'Top left',
                 id: 'top-left',
-            },
-            {
-                name: 'Top center',
-                id: 'top-center',
             },
             {
                 name: 'Top right',
