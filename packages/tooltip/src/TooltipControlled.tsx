@@ -64,8 +64,8 @@ const TooltipControlled = ({
 
     const tooltipPopoverRef = useRef<HTMLDivElement>(null);
     const [isTooltipBelow, setIsTooltipBelow] = useState(false);
-    const [isTooltipToLeft, setIsTooltipToLeft] = useState(false);
-    const [isTooltipToRight, setIsTooltipToRight] = useState(false);
+    const [isTooltipLeftSide, setIsTooltipLeftSide] = useState(false);
+    const [isTooltipRightSide, setIsTooltipRightSide] = useState(false);
     const [isTooltipActive, setTooltipActive] = useState(false);
 
     const abovePositions = [
@@ -85,11 +85,10 @@ const TooltipControlled = ({
     const isPositionToRightOfTrigger = 'right-middle'.includes(position);
     const isPositionToLeftOfTrigger = 'left-middle'.includes(position);
 
+    const isVerticalPosition = isPositionAboveTrigger || isPositionBelowTrigger;
 
     useLayoutEffect(() => {
         const boundingRect = tooltipPopoverRef?.current?.getBoundingClientRect();
-
-        const isVerticalPosition = isPositionAboveTrigger || isPositionBelowTrigger;
 
         const hasNoSpaceAbove = isVerticalPosition && boundingRect !== undefined && boundingRect.y <= 0;
 
@@ -110,10 +109,11 @@ const TooltipControlled = ({
         }
 
         if (hasNoSpaceLeftSide) {
-            setIsTooltipToRight(true);
+            setIsTooltipRightSide(true);
+            setIsTooltipLeftSide(false);
         } else if (hasNoSpaceRightSide) {
-            setIsTooltipToLeft(true);
-            setIsTooltipToRight(false);
+            setIsTooltipLeftSide(true);
+            setIsTooltipRightSide(false);
         }
     }, [isTooltipActive]);
 
@@ -122,17 +122,17 @@ const TooltipControlled = ({
     const shouldShowOpposingArrow =
         (isTooltipBelow && isPositionAboveTrigger) ||
         (!isTooltipBelow && isPositionBelowTrigger) ||
-        (isTooltipToLeft && isPositionToRightOfTrigger) ||
-        (isTooltipToRight && isPositionToLeftOfTrigger);
+        (isTooltipLeftSide && isPositionToRightOfTrigger) ||
+        (isTooltipRightSide && isPositionToLeftOfTrigger);
 
     return (
         <div
             className={classNames({
             'cmds-tooltip-controlled': true,
-            'cmds-tooltip-controlled--is-below': isTooltipBelow,
-            'cmds-tooltip-controlled--is-above': !isTooltipBelow,
-            'cmds-tooltip-controlled--is-left': isTooltipToLeft,
-            'cmds-tooltip-controlled--is-right': isTooltipToRight,
+            'cmds-tooltip-controlled--is-below': isTooltipBelow && isVerticalPosition,
+            'cmds-tooltip-controlled--is-above': !isTooltipBelow && isVerticalPosition,
+            'cmds-tooltip-controlled--is-left': isTooltipLeftSide,
+            'cmds-tooltip-controlled--is-right': isTooltipRightSide,
             [`cmds-tooltip-controlled--position-${position}`]: position,
         })}>
             <div
