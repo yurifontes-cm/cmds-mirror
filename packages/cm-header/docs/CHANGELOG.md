@@ -1,3 +1,6 @@
+### 16.1.1 (11 Mar 2022)
+* Fix: view plans hides on small screens
+
 ### 16.1.0 (7 Mar 2022)
 * Add: SettingsMenu under `clientsettingsrefresh` flag as an alternate display option for 'My templates / client settings' tied to Elevate team's Client settings / admin overview refresh work.
 * Add: responsive mode for the notification inbox. Previously it would jump outside the screen when opened.
