@@ -17,6 +17,7 @@ export type Permissions = {
     chromeOptions: ChromeOptions;
     templates: boolean;
     admin: boolean;
+    clientsettingsrefresh: boolean;
     [key: string]: string | boolean | ChromeOptions;
 };
 

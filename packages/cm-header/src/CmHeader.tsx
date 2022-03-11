@@ -85,6 +85,7 @@ const CmHeader = ({
         commerce: false,
         isCommerceInNewTab: false,
         setupguide: false,
+        clientsettingsrefresh: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
     },

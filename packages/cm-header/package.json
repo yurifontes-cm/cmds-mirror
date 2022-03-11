@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "16.0.7",
+  "version": "16.1.0",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -47,7 +47,7 @@
     "@cm-utils/is-color-dark": "^3.2.0",
     "@cm-utils/react-click-outside": "^3.0.2",
     "@cm-utils/react-key-controls": "^2.2.0",
-    "@cm-utils/react-preview-app": "^8.0.0",
+    "@cm-utils/react-preview-app": "^8.1.4",
     "@cm-utils/react-toggle-active": "^2.2.0",
     "@cm-utils/use-previous": "^1.0.1",
     "@cmds/divider": "^3.4.4",

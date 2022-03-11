@@ -18,7 +18,7 @@ describe('NotificationInbox', () => {
     });
 
     describe('new notifications', () => {
- 
+
         it('shows count from new notifications', () => {
 
             const {container} = render(
@@ -30,6 +30,7 @@ describe('NotificationInbox', () => {
                 ]}
             />
         );
+
             expect(container.querySelector('.cmds-notification-inbox__count').textContent).toContain('2');
         });
 
@@ -43,6 +44,7 @@ describe('NotificationInbox', () => {
                 ]}
             />
         );
+
             expect(container.querySelector('.cmds-notification-inbox__svg.is-active')).toBeTruthy();
         });
     });
@@ -58,28 +60,30 @@ describe('NotificationInbox', () => {
             expect(container.querySelector('.cmds-notification-inbox__count').textContent).toContain('1');
 
             const button = container.querySelector('.qa-button-notification-button');
+
             fireEvent.click(button);
 
             expect(container.querySelector('.cmds-notification-inbox__count')).toBeFalsy();
         });
 
         it('should show default message when notification box is opened with no notifications', () => {
-            const {container} = render(<NotificationInbox />);
+            const {container, debug} = render(<NotificationInbox />);
 
             const button = container.querySelector('.qa-button-notification-button');
+
             fireEvent.click(button);
 
             expect(container.querySelector('.cmds-notification-inbox__init')).toBeTruthy();
             expect(container.querySelector('.cmds-notification-inbox__message')).toBeFalsy();
-            expect(container.querySelector('.cmds-notification-inbox__markall')).toBeFalsy();
         });
 
         it('should show notification messages with notifications', () => {
-            const {container} = render(
+            const {container, debug} = render(
                 <NotificationInbox notifications={[{title: '', message: '', timestamp: '', read: false}]} />
             );
 
             const button = container.querySelector('.qa-button-notification-button');
+
             fireEvent.click(button);
 
             expect(container.querySelector('.cmds-notification-inbox__init')).toBeFalsy();
@@ -90,8 +94,9 @@ describe('NotificationInbox', () => {
         it('should have an is-active class on the notification icon', () => {
             const {container} = render(<NotificationInbox />);
 
-           
+
             const button = container.querySelector('.qa-button-notification-button');
+
             fireEvent.click(button);
 
             expect(container.querySelector('.cmds-notification-inbox__svg.is-active')).toBeTruthy();
