@@ -63,6 +63,7 @@ const TooltipControlled = ({
 }: ControlledTooltipProps) => {
 
     const tooltipPopoverRef = useRef<HTMLDivElement>(null);
+    const [isTooltipAbove, setIsTooltipAbove] = useState(false);
     const [isTooltipBelow, setIsTooltipBelow] = useState(false);
     const [isTooltipLeftSide, setIsTooltipLeftSide] = useState(false);
     const [isTooltipRightSide, setIsTooltipRightSide] = useState(false);
@@ -92,6 +93,11 @@ const TooltipControlled = ({
 
         const hasNoSpaceAbove = isVerticalPosition && boundingRect !== undefined && boundingRect.y <= 0;
 
+        const hasNoSpaceBelow =
+            isVerticalPosition &&
+            boundingRect !== undefined &&
+            ((boundingRect.y + boundingRect.height) > window.innerHeight);
+
         const hasNoSpaceLeftSide =
             !isVerticalPosition &&
             boundingRect !== undefined &&
@@ -104,8 +110,10 @@ const TooltipControlled = ({
 
         if (hasNoSpaceAbove) {
             setIsTooltipBelow(true);
-        } else {
+            setIsTooltipAbove(false);
+        } else if (hasNoSpaceBelow) {
             setIsTooltipBelow(false);
+            setIsTooltipAbove(true);
         }
 
         if (hasNoSpaceLeftSide) {
@@ -121,7 +129,7 @@ const TooltipControlled = ({
 
     const shouldShowOpposingArrow =
         (isTooltipBelow && isPositionAboveTrigger) ||
-        (!isTooltipBelow && isPositionBelowTrigger) ||
+        (isTooltipAbove && isPositionBelowTrigger) ||
         (isTooltipLeftSide && isPositionToRightOfTrigger) ||
         (isTooltipRightSide && isPositionToLeftOfTrigger);
 
@@ -130,7 +138,7 @@ const TooltipControlled = ({
             className={classNames({
             'cmds-tooltip-controlled': true,
             'cmds-tooltip-controlled--is-below': isTooltipBelow && isVerticalPosition,
-            'cmds-tooltip-controlled--is-above': !isTooltipBelow && isVerticalPosition,
+            'cmds-tooltip-controlled--is-above': isTooltipAbove && isVerticalPosition,
             'cmds-tooltip-controlled--is-left': isTooltipLeftSide,
             'cmds-tooltip-controlled--is-right': isTooltipRightSide,
             [`cmds-tooltip-controlled--position-${position}`]: position,
