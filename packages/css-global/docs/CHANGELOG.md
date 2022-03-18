@@ -1,3 +1,6 @@
+#### 15.1.1 (17 March 2022)
+* Fix: `target-ios` which isn't used, potentially causes some problems with Avast
+
 #### 15.1.0 (25 May 2021)
 * Change: Revert `cmds-g-single-line-clamp` to use modern multi line clamp version.
 * Add: `cmds-g-truncate` to truncate a single line of text with ellipsis method.
