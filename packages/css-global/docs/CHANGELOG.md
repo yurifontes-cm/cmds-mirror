@@ -1,4 +1,4 @@
-#### 15.1.1 (17 March 2022)
+#### 15.1.4 (17 March 2022)
 * Fix: `target-ios` which isn't used, potentially causes some problems with Avast
 
 #### 15.1.0 (25 May 2021)
