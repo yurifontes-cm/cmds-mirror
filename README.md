@@ -1,5 +1,5 @@
 # CMDS - Component library
-Last updated: 24 Nov 2021 💫
+Last updated: 20 Mar 2022 💫
 
 ## Prerequisite
  * Install [node/npm](https://nodejs.org/en/)
