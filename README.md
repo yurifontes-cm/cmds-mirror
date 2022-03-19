@@ -122,7 +122,7 @@ package-lock=false
 registry=http://nexus.dev.engr.cm/nexus/content/groups/npm-all
 ```
 - Replace anything with my name or email prefix to yours
-- Ensure you've installed np@3.0.4 globally
+- Ensure you've installed np@3.0.4 globally (make sure you use npm and not yarn for this global install as it appears to matter, and also ensure you're on the LTS version of Node)
 
 
 ### Performing the publish
