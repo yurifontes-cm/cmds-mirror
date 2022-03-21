@@ -1,6 +1,6 @@
 {
   "name": "@cmds/form-hint",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "An additional piece of text to help describe form elements, or their error states",
   "main": "dist",
   "module": "dist/esm/index.js",
