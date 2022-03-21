@@ -1,6 +1,6 @@
 {
   "name": "@cmds/form-label",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
