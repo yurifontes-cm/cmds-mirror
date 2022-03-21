@@ -53,12 +53,12 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/choice": "^2.9.0",
     "@cmds/css-internal": "^6.1.0",
     "es7-object-polyfill": "^1.0.1"
   },
   "peerDependencies": {
-    "react": "^16.13.1"
+    "react": "^16.13.1",
+    "@cmds/choice": "^2.9.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
