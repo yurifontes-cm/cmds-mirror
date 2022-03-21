@@ -30,7 +30,7 @@ interface ControlledTooltipProps {
     /**
      * Specifies the position of the tooltip relative to the button.
      */
-    position: Position;
+    position?: Position;
     /**
      * Align the text in the tooltip.
      */

@@ -1,3 +1,6 @@
+#### 6.5.3 (22 Mar 2022)
+* Fix: Make `position` property optional.
+
 #### 6.5.0 (16 Mar 2022)
 * Add: `position` property to TooltipControlled to specify position of tooltip relative to trigger.
 * Add: `offset` property to TooltipControlled. Works the same way Tooltip does.
