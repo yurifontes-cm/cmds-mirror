@@ -1,6 +1,6 @@
 {
   "name": "@cmds/lozenge",
-  "version": "3.4.2",
+  "version": "3.4.3",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
