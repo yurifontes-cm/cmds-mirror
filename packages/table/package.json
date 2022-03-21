@@ -1,6 +1,6 @@
 {
   "name": "@cmds/table",
-  "version": "14.0.2",
+  "version": "14.0.3",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -57,8 +57,8 @@
     "es7-object-polyfill": "^1.0.1"
   },
   "peerDependencies": {
-    "react": "^16.13.1",
-    "@cmds/choice": "^2.9.0"
+    "@cmds/choice": "^2.9.0",
+    "react": "^16.13.1"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
