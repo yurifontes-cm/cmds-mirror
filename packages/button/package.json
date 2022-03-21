@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "18.4.0",
+  "version": "18.4.1-0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -14,7 +14,7 @@
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
-    "prepublishOnly": "cd ../.. && npm run prepub @cmds/button",
+    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/button",
     "preview": "cd ../.. && npm run preview @cmds/button react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
@@ -66,7 +66,7 @@
     "cross-env": "^7.0.2"
   },
   "dependencies": {
-    "@cmds/css-internal": "^6.1.0",
+    "@cmds/css-internal": "^6.4.1",
     "prop-types": "^15.7.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

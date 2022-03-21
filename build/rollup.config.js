@@ -1,40 +1,45 @@
-import resolve from 'rollup-plugin-node-resolve';
-import commonjs from 'rollup-plugin-commonjs';
-import babel from 'rollup-plugin-babel';
-import minify from 'rollup-plugin-minify-es';
-import postcss from 'rollup-plugin-postcss';
-import bundleSize from 'rollup-plugin-bundle-size';
-import path from 'path';
+const {nodeResolve} = require('@rollup/plugin-node-resolve');
+const commonjs = require('@rollup/plugin-commonjs');
+const {terser} = require('rollup-plugin-terser');
+const babel = require('rollup-plugin-babel');
+const ignoreImport = require('rollup-plugin-ignore-import');
+const path = require('path');
 const cwd = process.cwd();
-
-const ENV = process.env.NODE_ENV;
 
 const pkg = require(path.join(process.cwd(), 'package.json'));
 
 const output = path.join(cwd, pkg.module);
-const input = path.join(cwd, 'src');
+const input = path.join(cwd, 'src/index.ts');
 
 // entry: path.join(paths.src, 'index.ts'),
 const extensions = ['.ts', '.tsx', '.mjs', '.js', '.jsx', '.json'];
 
-export default [
-    {
+module.exports = {
         input,
         // externalise cm utils for size benefit
         external: [
             'prismjs',
-            'react-select',
-            'react',
             'react-dom',
-            'preact',
             'moment',
-            'react-router-dom',
-            '@cm-utils/curry',
-            '@cm-utils/prop',
-            '@cm-utils/uniq',
-            '@cm-utils/keys',
-            '@cm-utils/is-nil',
-            '@cm-utils/insert',
+            'react-select',
+            'idb',
+            'md5',
+            'react-spring',
+            'date-fns',
+            'react-hotkeys',
+            'react-focus-lock',
+            'es7-object-polyfill',
+            '@cmds/datepicker',
+            '@cmds/close-button',
+            '@cmds/overflow-menu',
+            '@cmds/divider',
+            '@cmds/lozenge',
+            '@cmds/spacing',
+            '@cmds/spinner',
+            '@cmds/card',
+            '@cmds/box',
+            '@cmds/choice',
+            '@cmds/codeblock',
             '@cmds/button',
             '@cmds/form-hint',
             '@cmds/divider',
@@ -43,41 +48,29 @@ export default [
             '@cmds/input',
             '@cmds/select',
             '@cmds/tooltip',
-            '@cmds/close-button',
+            'react-router',
+            'react-router-dom',
+            '@cm-utils/dom-focus',
             '@cm-utils/hex-to-rgb',
             '@cm-utils/is-color-dark',
             '@cm-utils/react-click-outside',
             '@cm-utils/react-key-controls',
             '@cm-utils/react-toggle-active',
-            '@cm-utils/dom-focus',
-            'react-router',
-            'react-router-dom',
         ],
         plugins: [
+            nodeResolve({
+                extensions,
+            }),
+            ignoreImport({
+                // Ignore all .scss and .css file imports while building the bundle
+                extensions: ['.scss', '.css'],
+                body: 'export default undefined;'
+            }),
+            commonjs(),
             babel({
                 extensions,
             }),
-
-            // only used for extraction
-            postcss({
-                extract: true,
-                plugins: [],
-                parser: 'postcss-scss',
-            }),
-
-            resolve({
-                extensions,
-            }),
-
-            commonjs({
-                include: '/node_modules/**',
-                namedExports: {
-                    'node_modules/@cm-utils/dom-click-outside/index.js': ['domClickOutside']
-                }
-            }),
-
-            minify(),
-            bundleSize(),
+            terser(),
         ],
         output: [
             {
@@ -85,5 +78,4 @@ export default [
                 format: 'esm',
             },
         ],
-    },
-];
+    };
