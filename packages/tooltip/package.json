@@ -3,7 +3,6 @@
   "version": "6.5.1",
   "description": "",
   "main": "dist",
-  "module": "dist/esm/index.js",
   "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
@@ -13,7 +12,7 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
-    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/tooltip",
+    "prepublishOnly": "cd ../.. && npm run prepub @cmds/tooltip",
     "preview": "cd ../.. && npm run preview @cmds/tooltip react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
