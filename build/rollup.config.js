@@ -14,6 +14,7 @@ const {terser} = require('rollup-plugin-terser');
 const babel = require('rollup-plugin-babel');
 const postcss = require('rollup-plugin-postcss');
 const path = require('path');
+const ignoreImport = require('rollup-plugin-ignore-import');
 
 const cwd = process.cwd();
 
@@ -63,22 +64,20 @@ module.exports = {
             'react-router-dom',
         ],
         plugins: [
+            
             nodeResolve({
                 extensions,
+            }),
+            ignoreImport({
+                // Ignore all .scss and .css file imports while building the bundle
+                extensions: ['.scss', '.css'],
+                // Optional: replace body for ignored files. Default value is "export default undefined;"
+                body: 'export default undefined;'
             }),
             commonjs(),
             babel({
                 extensions,
             }),
-
-            // only used for extraction
-            postcss({
-                inject: false,
-                plugins: [],
-                extensions: ['.scss', '.css', '.pcss'],
-                parser: 'postcss-scss',
-            }),
-
             
             terser(),
         ],
