@@ -40,11 +40,11 @@
   },
   "devDependencies": {
     "@cmds/calendar": "^2.0.1",
-    "@cmds/icon": "^12.5.0",
+    "@cmds/icon": "^12.5.2",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/icon": "^12.5.0",
+    "@cmds/icon": "^12.5.2",
     "react": "^16.13.1"
   }
 }
