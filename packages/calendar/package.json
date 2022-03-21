@@ -1,6 +1,6 @@
 {
   "name": "@cmds/calendar",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "description": "A component primitive to build calendars and date-based and time pickers from, designed for you to build around with no added popup or input",
   "main": "dist",
   "module": "dist/esm/index.js",
