@@ -6,6 +6,7 @@ const {visualizer} = require('rollup-plugin-visualizer');
 const ignoreImport = require('rollup-plugin-ignore-import');
 const path = require('path');
 const cwd = process.cwd();
+const peerDepsExternal = require('rollup-plugin-peer-deps-external');
 
 const pkg = require(path.join(process.cwd(), 'package.json'));
 
@@ -15,52 +16,56 @@ const input = path.join(cwd, 'src/index.ts');
 // entry: path.join(paths.src, 'index.ts'),
 const extensions = ['.ts', '.tsx', '.mjs', '.js', '.jsx', '.json'];
 
+const externalPlugins = [
+    'prismjs',
+    'react-dom',
+    'moment',
+    'react-select',
+    'idb',
+    'md5',
+    'react-spring',
+    'date-fns',
+    'react-hotkeys',
+    'react-focus-lock',
+    'es7-object-polyfill',
+    '@cmds/datepicker',
+    '@cmds/close-button',
+    '@cmds/overflow-menu',
+    '@cmds/divider',
+    '@cmds/lozenge',
+    '@cmds/spacing',
+    '@cmds/spinner',
+    '@cmds/card',
+    '@cmds/box',
+    '@cmds/choice',
+    '@cmds/codeblock',
+    '@cmds/button',
+    '@cmds/form-hint',
+    '@cmds/divider',
+    '@cmds/status-badge',
+    '@cmds/icon',
+    '@cmds/input',
+    '@cmds/select',
+    '@cmds/tooltip',
+    'react-router',
+    'react-router-dom',
+    '@cm-utils/dom-focus',
+    '@cm-utils/hex-to-rgb',
+    '@cm-utils/is-color-dark',
+    '@cm-utils/react-click-outside',
+    '@cm-utils/react-key-controls',
+    '@cm-utils/react-toggle-active',
+];
+
 module.exports = {
         input,
         // externalise cm utils for size benefit
-        external: [
-            'prismjs',
-            'react-dom',
-            'moment',
-            'react-select',
-            'idb',
-            'md5',
-            'react-spring',
-            'date-fns',
-            'react-hotkeys',
-            'react-focus-lock',
-            'es7-object-polyfill',
-            '@cmds/datepicker',
-            '@cmds/close-button',
-            '@cmds/overflow-menu',
-            '@cmds/divider',
-            '@cmds/lozenge',
-            '@cmds/spacing',
-            '@cmds/spinner',
-            '@cmds/card',
-            '@cmds/box',
-            '@cmds/choice',
-            '@cmds/codeblock',
-            '@cmds/button',
-            '@cmds/form-hint',
-            '@cmds/divider',
-            '@cmds/status-badge',
-            '@cmds/icon',
-            '@cmds/input',
-            '@cmds/select',
-            '@cmds/tooltip',
-            'react-router',
-            'react-router-dom',
-            '@cm-utils/dom-focus',
-            '@cm-utils/hex-to-rgb',
-            '@cm-utils/is-color-dark',
-            '@cm-utils/react-click-outside',
-            '@cm-utils/react-key-controls',
-            '@cm-utils/react-toggle-active',
-        ],
+        external: externalPlugins,
         plugins: [
+            peerDepsExternal(),
             nodeResolve({
                 extensions,
+                skip: externalPlugins,
             }),
             ignoreImport({
                 // Ignore all .scss and .css file imports while building the bundle
@@ -72,6 +77,7 @@ module.exports = {
                 extensions,
             }),
             terser(),
+           
             visualizer({
                 filename: 'dist/stats.html',
             }),
