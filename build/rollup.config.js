@@ -73,8 +73,9 @@ module.exports = {
 
             // only used for extraction
             postcss({
-                extract: true,
+                inject: false,
                 plugins: [],
+                extensions: ['.scss', '.css', '.pcss'],
                 parser: 'postcss-scss',
             }),
 
