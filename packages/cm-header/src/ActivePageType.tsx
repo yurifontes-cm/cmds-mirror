@@ -1,6 +1,6 @@
 import React from 'react';
 
-type ActivePage =
+export type ActivePage =
     | 'getstarted'
     | 'account'
     | 'admin'
@@ -25,4 +25,4 @@ const NoOpComponent = (props: Active) => {
     return <div />
 }
 
-export {NoOpComponent, ActivePage};
+export {NoOpComponent};
