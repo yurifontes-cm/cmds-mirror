@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toggle",
-  "version": "6.7.3",
+  "version": "6.7.4",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
