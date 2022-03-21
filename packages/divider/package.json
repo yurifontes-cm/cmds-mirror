@@ -1,6 +1,6 @@
 {
   "name": "@cmds/divider",
-  "version": "3.4.5",
+  "version": "3.4.6",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
