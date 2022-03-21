@@ -1,6 +1,6 @@
 {
   "name": "@cmds/chart-legend",
-  "version": "3.3.2",
+  "version": "3.3.3",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
