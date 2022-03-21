@@ -3,7 +3,6 @@
   "version": "16.1.4",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
-  "module": "dist/esm/index.js",
   "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
@@ -13,7 +12,7 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --env=jsdom --testURL=\"http://localhost\"",
-    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/cm-header",
+    "prepublishOnly": "cd ../.. && npm run prepub @cmds/cm-header",
     "preview": "cd ../.. && npm run preview @cmds/cm-header react",
     "start": "npm run preview",
     "proxy": "proxyrep",
