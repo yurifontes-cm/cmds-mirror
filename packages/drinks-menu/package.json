@@ -14,7 +14,7 @@
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
-    "prepublishOnly": "cd ../.. && npm run prepub @cmds/drinks-menu",
+    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/drinks-menu",
     "preview": "cd ../.. && npm run preview @cmds/drinks-menu react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "revars": "node -r esm ../../scripts/createjsvariables.js",

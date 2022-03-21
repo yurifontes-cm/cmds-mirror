@@ -14,7 +14,7 @@
         "lint": "cd ../.. && yarn run lint && yarn run typecheck",
         "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
         "test:watch": "yarn run test -- --watch",
-        "prepublishOnly": "cd ../.. && npm run prepub @cmds/avatar",
+        "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/avatar",
         "preview": "cd ../.. && npm run preview @cmds/avatar react",
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "revars": "node -r esm ../../scripts/createjsvariables.js",

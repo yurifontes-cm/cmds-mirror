@@ -14,7 +14,7 @@
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublishOnly": "cd ../.. && npm run prepub @cmds/calendar",
+    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/calendar",
     "preview": "cd ../.. && npm run preview @cmds/calendar react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",

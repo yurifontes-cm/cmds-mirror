@@ -14,7 +14,7 @@
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "tagreset": "node ../../build/tagreset.js --tagversion",
-    "prepublishOnly": "cd ../.. && npm run prepub @cmds/steps",
+    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/steps",
     "preview": "cd ../.. && npm run preview @cmds/steps react",
     "start": "npm run preview",
     "vars": "node -r esm ../../scripts/createvariables.js"
