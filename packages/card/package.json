@@ -1,6 +1,6 @@
 {
   "name": "@cmds/card",
-  "version": "6.0.3",
+  "version": "6.0.4",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
