@@ -1,6 +1,6 @@
 {
   "name": "@cmds/table",
-  "version": "14.0.3",
+  "version": "14.0.4",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
