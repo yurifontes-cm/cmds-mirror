@@ -1,6 +1,6 @@
 {
   "name": "@cmds/spinner",
-  "version": "5.1.2",
+  "version": "5.1.3-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -13,7 +13,7 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
-    "prepublishOnly": "cd ../.. && npm run prepub @cmds/spinner",
+    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/spinner",
     "preview": "cd ../.. && npm run preview @cmds/spinner react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
