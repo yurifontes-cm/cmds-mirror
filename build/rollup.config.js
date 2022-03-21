@@ -1,34 +1,41 @@
-import resolve from 'rollup-plugin-node-resolve';
-import commonjs from 'rollup-plugin-commonjs';
-import babel from 'rollup-plugin-babel';
-import minify from 'rollup-plugin-minify-es';
-import postcss from 'rollup-plugin-postcss';
-import bundleSize from 'rollup-plugin-bundle-size';
-import path from 'path';
-const cwd = process.cwd();
 
-const ENV = process.env.NODE_ENV;
+   
+// import resolve from '@rollup/plugin-node-resolve';
+// import commonjs from '@rollup/plugin-commonjs';
+// import { terser } from 'rollup-plugin-terser';
+
+// import babel from 'rollup-plugin-babel';
+// import postcss from 'rollup-plugin-postcss';
+// import path from 'path';
+
+const {nodeResolve} = require('@rollup/plugin-node-resolve');
+const commonjs = require('@rollup/plugin-commonjs');
+const {terser} = require('rollup-plugin-terser');
+const babel = require('rollup-plugin-babel');
+const postcss = require('rollup-plugin-postcss');
+const path = require('path');
+
+const cwd = process.cwd();
 
 const pkg = require(path.join(process.cwd(), 'package.json'));
 
 const output = path.join(cwd, pkg.module);
-const input = path.join(cwd, 'src');
+const input = path.join(cwd, 'src/index.ts');
+
+console.log('INPUT IS: ', input);
 
 // entry: path.join(paths.src, 'index.ts'),
 const extensions = ['.ts', '.tsx', '.mjs', '.js', '.jsx', '.json'];
 
-export default [
-    {
+
+module.exports = {
         input,
         // externalise cm utils for size benefit
         external: [
             'prismjs',
             'react-select',
-            'react',
-            'react-dom',
             'preact',
             'moment',
-            'react-router-dom',
             '@cm-utils/curry',
             '@cm-utils/prop',
             '@cm-utils/uniq',
@@ -50,10 +57,16 @@ export default [
             '@cm-utils/react-key-controls',
             '@cm-utils/react-toggle-active',
             '@cm-utils/dom-focus',
+            'react',
+            'react-dom',
             'react-router',
             'react-router-dom',
         ],
         plugins: [
+            nodeResolve({
+                extensions,
+            }),
+            commonjs(),
             babel({
                 extensions,
             }),
@@ -65,19 +78,8 @@ export default [
                 parser: 'postcss-scss',
             }),
 
-            resolve({
-                extensions,
-            }),
-
-            commonjs({
-                include: '/node_modules/**',
-                namedExports: {
-                    'node_modules/@cm-utils/dom-click-outside/index.js': ['domClickOutside']
-                }
-            }),
-
-            minify(),
-            bundleSize(),
+            
+            terser(),
         ],
         output: [
             {
@@ -85,5 +87,4 @@ export default [
                 format: 'esm',
             },
         ],
-    },
-];
+    };

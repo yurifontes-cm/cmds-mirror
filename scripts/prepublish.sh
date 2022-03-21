@@ -5,6 +5,6 @@ WEBPACK_CONFIG="$BASEDIR/build/base.js"
 ROLLUP_CONFIG="$BASEDIR/build/rollup.config.js"
 PKG="$1"
 LERNA="`npm bin`/lerna"
-COMMAND="rimraf ./dist && npm run define && cross-env rollup --config $ROLLUP_CONFIG && webpack -p --config $WEBPACK_CONFIG ."
+COMMAND="rimraf ./dist && npm run define && cross-env rollup --config $ROLLUP_CONFIG -w && webpack -p --config $WEBPACK_CONFIG ."
 
 NODE_ENV=production $LERNA exec --scope $PKG -- $COMMAND
