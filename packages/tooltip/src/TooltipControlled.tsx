@@ -3,6 +3,8 @@ import {TooltipPopover} from './TooltipPopover';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import classNames from 'classnames';
 import './TooltipControlled.scss';
+import {generateTooltipOffset, getArrowPosition} from './tooltipControlledUtils';
+import {Position} from './TooltipControlled.types';
 
 interface ControlledTooltipProps {
     /**
@@ -22,6 +24,14 @@ interface ControlledTooltipProps {
      */
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
     /**
+     * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply along the x or y axis depending on `position`. `top-right` and `bottom-right` will calculate the offset from the right hand side.
+     */
+    offset?: number;
+    /**
+     * Specifies the position of the tooltip relative to the button.
+     */
+    position: Position;
+    /**
      * Align the text in the tooltip.
      */
     textAlign?: 'left' | 'center';
@@ -39,37 +49,121 @@ interface ControlledTooltipProps {
     qaOverride?: string;
 }
 
-const TooltipControlled = ({id, tooltipSlot, buttonSlot, onClick = () => {}, type = 'tooltip', width = 'auto', textAlign = 'left', qaOverride}: ControlledTooltipProps) => {
+const TooltipControlled = ({
+    id,
+    tooltipSlot,
+    buttonSlot,
+    onClick = () => {},
+    offset,
+    position = 'top-center',
+    type = 'tooltip',
+    width = 'auto',
+    textAlign = 'left',
+    qaOverride,
+}: ControlledTooltipProps) => {
 
     const tooltipPopoverRef = useRef<HTMLDivElement>(null);
+    const [isTooltipAbove, setIsTooltipAbove] = useState(false);
     const [isTooltipBelow, setIsTooltipBelow] = useState(false);
+    const [isTooltipLeftSide, setIsTooltipLeftSide] = useState(false);
+    const [isTooltipRightSide, setIsTooltipRightSide] = useState(false);
     const [isTooltipActive, setTooltipActive] = useState(false);
 
-    // handles if there's no space above
+    const abovePositions = [
+        'top-left',
+        'top-center',
+        'top-right',
+    ];
+
+    const belowPositions = [
+        'bottom-left',
+        'bottom-center',
+        'bottom-right',
+    ];
+
+    const isPositionAboveTrigger = abovePositions.includes(position);
+    const isPositionBelowTrigger = belowPositions.includes(position);
+    const isPositionToRightOfTrigger = 'right-middle'.includes(position);
+    const isPositionToLeftOfTrigger = 'left-middle'.includes(position);
+
+    const isVerticalPosition = isPositionAboveTrigger || isPositionBelowTrigger;
+
     useLayoutEffect(() => {
         const boundingRect = tooltipPopoverRef?.current?.getBoundingClientRect();
 
-        if (boundingRect !== undefined && boundingRect.y <= 0) {
+        const hasNoSpaceAbove = isVerticalPosition && boundingRect !== undefined && boundingRect.y <= 0;
+
+        const hasNoSpaceBelow =
+            isVerticalPosition &&
+            boundingRect !== undefined &&
+            ((boundingRect.y + boundingRect.height) > window.innerHeight);
+
+        const hasNoSpaceLeftSide =
+            !isVerticalPosition &&
+            boundingRect !== undefined &&
+            boundingRect.x <= 0;
+
+        const hasNoSpaceRightSide =
+            !isVerticalPosition &&
+            boundingRect !== undefined &&
+            ((boundingRect.x + boundingRect.width) > window.innerWidth);
+
+        if (hasNoSpaceAbove) {
             setIsTooltipBelow(true);
-            return;
+            setIsTooltipAbove(false);
+        } else if (hasNoSpaceBelow) {
+            setIsTooltipBelow(false);
+            setIsTooltipAbove(true);
         }
-        setIsTooltipBelow(false);
+
+        if (hasNoSpaceLeftSide) {
+            setIsTooltipRightSide(true);
+            setIsTooltipLeftSide(false);
+        } else if (hasNoSpaceRightSide) {
+            setIsTooltipLeftSide(true);
+            setIsTooltipRightSide(false);
+        }
     }, [isTooltipActive]);
+
+    const tooltipPopoverStyle = generateTooltipOffset({offset, position});
+
+    const shouldShowOpposingArrow =
+        (isTooltipBelow && isPositionAboveTrigger) ||
+        (isTooltipAbove && isPositionBelowTrigger) ||
+        (isTooltipLeftSide && isPositionToRightOfTrigger) ||
+        (isTooltipRightSide && isPositionToLeftOfTrigger);
 
     return (
         <div
             className={classNames({
             'cmds-tooltip-controlled': true,
-            'cmds-tooltip-controlled--is-below': isTooltipBelow,
-            'cmds-tooltip-controlled--is-above': !isTooltipBelow,
+            'cmds-tooltip-controlled--is-below': isTooltipBelow && isVerticalPosition,
+            'cmds-tooltip-controlled--is-above': isTooltipAbove && isVerticalPosition,
+            'cmds-tooltip-controlled--is-left': isTooltipLeftSide,
+            'cmds-tooltip-controlled--is-right': isTooltipRightSide,
+            [`cmds-tooltip-controlled--position-${position}`]: position,
         })}>
-            <div
-                className="cmds-tooltip-controlled__inner"
-                >
+            <div className="cmds-tooltip-controlled__inner">
                 {isTooltipActive && (
-                    <ReactClickOutside className="cmds-tooltip-controlled__click-outside" id={id} excludeIds={[`cmds-tooltip-controlled-trigger-${id}`]} callback={() => setTooltipActive(false)}>
-                        <div ref={tooltipPopoverRef} className="cmds-tooltip-controlled__popover">
-                            <TooltipPopover qaOverride={qaOverride} textAlign={textAlign} type={type} width={width} id={`${id}`} arrowPosition={isTooltipBelow ? 'top-center' : 'bottom-center'}>
+                    <ReactClickOutside
+                        className="cmds-tooltip-controlled__click-outside"
+                        id={id}
+                        excludeIds={[`cmds-tooltip-controlled-trigger-${id}`]}
+                        callback={() => setTooltipActive(false)}
+                    >
+                        <div
+                            ref={tooltipPopoverRef}
+                            className="cmds-tooltip-controlled__popover"
+                            style={tooltipPopoverStyle}
+                        >
+                            <TooltipPopover
+                                qaOverride={qaOverride}
+                                textAlign={textAlign}
+                                type={type}
+                                width={width}
+                                id={`${id}`}
+                                arrowPosition={getArrowPosition(position, shouldShowOpposingArrow)}
+                            >
                                 {tooltipSlot}
                             </TooltipPopover>
                         </div>

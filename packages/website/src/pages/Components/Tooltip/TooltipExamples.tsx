@@ -92,6 +92,46 @@ const controls = [
         ],
     },
     {
+        viewCategories: ['component-tooltipcontrolled'],
+        name: 'Tooltip position',
+        id: 'positionTooltipControlled',
+        type: 'select',
+        values: [
+            {
+                name: 'Top center (default)',
+                id: 'top-center',
+            },
+            {
+                name: 'Bottom center',
+                id: 'bottom-center',
+            },
+            {
+                name: 'Bottom left',
+                id: 'bottom-left',
+            },
+            {
+                name: 'Bottom right',
+                id: 'bottom-right',
+            },
+            {
+                name: 'Left middle',
+                id: 'left-middle',
+            },
+            {
+                name: 'Right middle',
+                id: 'right-middle',
+            },
+            {
+                name: 'Top left',
+                id: 'top-left',
+            },
+            {
+                name: 'Top right',
+                id: 'top-right',
+            },
+        ],
+    },
+    {
         viewCategories: ['component-popover', 'component-tooltip'],
         name: 'Arrow position',
         id: 'arrowPosition',
@@ -164,7 +204,8 @@ const controls = [
         ],
     },
     {
-        viewCategories: ['component-tooltip'],
+        viewCategories: ['component-tooltip', 'component-tooltipcontrolled'],
+        viewSubCategories: ['inline', 'button', 'link'],
         name: 'Offset',
         id: 'offset',
         type: 'input',
@@ -182,6 +223,11 @@ const controls = [
             {
                 name: 'Icon',
                 id: 'icon',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        offset: 0,
+                    }
+                },
             },
             {
                 name: 'Button',
@@ -465,17 +511,26 @@ console.log('Clicked the segment button')
                                             {exampleState.trigger === 'inline' && ` to your page`}
                                         </React.Fragment>
                                     ) : null}
-                                    {exampleState.viewCategory === 'component-tooltipcontrolled' ? <React.Fragment><TooltipControlled
-                                        id="default-tooltipcontrolled"
-                                        type={exampleState.type}
-                                        tooltipSlot={<p>Out of the box</p>}
-                                        buttonSlot={<IconButton
-                                            id="tooltip-trigger"
-                                            iconTitle="Close this thing"
-                                            >
-                                                <InfoIcon size="16" />
-                                            </IconButton>}
-                /></React.Fragment> : null}
+                                    {exampleState.viewCategory === 'component-tooltipcontrolled' ?
+                                        <React.Fragment>
+                                            <TooltipControlled
+                                                id="default-tooltipcontrolled"
+                                                type={exampleState.type}
+                                                tooltipSlot={<p>Out of the box</p>}
+                                                buttonSlot={
+                                                    <IconButton
+                                                        id="tooltip-trigger"
+                                                        iconTitle="Close this thing"
+                                                    >
+                                                        <InfoIcon size="16" />
+                                                    </IconButton>
+                                                }
+                                                {...{
+                                                    position: exampleState.positionTooltipControlled,
+                                                    offset: exampleState.offset,
+                                                }}
+                                            />
+                                        </React.Fragment> : null}
                                 </Spacing>
                             </Spacing>
                         }
@@ -590,11 +645,19 @@ ${exampleState.viewCategory === 'component-popover' && exampleState.type === 'to
                 <IconButton id="tooltip-trigger" iconTitle="More information">
                     <InfoIcon size="16" />
                 </IconButton>
-            } 
+            }${
+                (exampleState.offset !== undefined &&
+                exampleState.offset !== 0 &&
+                exampleState.offset !== '') ? `
+            offset={${exampleState.offset}}` : ``}${
+                exampleState.positionTooltipControlled !== 'top-center' ? `
+            position="${exampleState.positionTooltipControlled}"` : ''}
         />` : ''} ${exampleState.viewCategory === 'component-tooltip' ? `
         <Tooltip
             id="example-tooltip" ${
-                exampleState.offset !== '0' ? `
+                (exampleState.offset !== undefined &&
+                exampleState.offset !== 0 &&
+                exampleState.offset !== '') ? `
             offset={${exampleState.offset}}` : ``
             } ${
                 exampleState.position !== 'bottom-center'

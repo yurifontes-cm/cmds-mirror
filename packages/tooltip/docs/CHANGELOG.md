@@ -1,3 +1,8 @@
+#### 6.5.0 (16 Mar 2022)
+* Add: `position` property to TooltipControlled to specify position of tooltip relative to trigger.
+* Add: `offset` property to TooltipControlled. Works the same way Tooltip does.
+* Add: Viewport detection to TooltipControlled to point tooltip in opposite direction when there is no space.
+
 #### 6.4.3 (18 Jan 2022)
 * Add: ReactClickOutside as a dependency to package file.
 
