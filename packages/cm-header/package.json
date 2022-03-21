@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "16.1.4",
+  "version": "16.1.5",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "typings": "dist/index.d.ts",
