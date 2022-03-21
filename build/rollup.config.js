@@ -2,6 +2,7 @@ const {nodeResolve} = require('@rollup/plugin-node-resolve');
 const commonjs = require('@rollup/plugin-commonjs');
 const {terser} = require('rollup-plugin-terser');
 const babel = require('rollup-plugin-babel');
+const {visualizer} = require('rollup-plugin-visualizer');
 const ignoreImport = require('rollup-plugin-ignore-import');
 const path = require('path');
 const cwd = process.cwd();
@@ -71,6 +72,9 @@ module.exports = {
                 extensions,
             }),
             terser(),
+            visualizer({
+                filename: 'dist/stats.html',
+            }),
         ],
         output: [
             {
