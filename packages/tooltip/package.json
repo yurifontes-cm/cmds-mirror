@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tooltip",
-  "version": "6.5.1",
+  "version": "6.5.2-0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
