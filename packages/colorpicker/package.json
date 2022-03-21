@@ -1,6 +1,6 @@
 {
   "name": "@cmds/colorpicker",
-  "version": "2.5.3",
+  "version": "2.5.4",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
