@@ -57,11 +57,12 @@
     "es7-object-polyfill": "^1.0.1"
   },
   "peerDependencies": {
-    "@cmds/choice": "^2.9.0",
+    "@cmds/choice": "^3.0.2",
     "react": "^16.13.1"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
+    "@cmds/choice": "^3.0.2",
     "@cmds/icon": "^12.5.0",
     "@cmds/overflow-menu": "^8.2.1",
     "cross-env": "^7.0.2"
