@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "18.4.1",
+  "version": "18.4.2-0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -68,7 +68,6 @@
   },
   "dependencies": {
     "@cmds/css-internal": "^6.4.1"
-    
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
