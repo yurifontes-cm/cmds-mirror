@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "16.1.6",
+  "version": "16.1.7",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -55,14 +55,14 @@
   },
   "peerDependencies": {
     "@cmds/divider": "^3.4.6",
-    "@cmds/input": "^14.2.4",
-    "@cmds/icon": "^12.5.2"
+    "@cmds/icon": "^12.5.2",
+    "@cmds/input": "^14.2.4"
   },
   "devDependencies": {
     "@cmds/css-global": "^15.1.2",
     "@cmds/css-internal": "^6.4.1",
-    "@cmds/icon": "^12.5.2",
     "@cmds/divider": "^3.4.6",
+    "@cmds/icon": "^12.5.2",
     "@cmds/input": "^14.2.4",
     "cross-env": "^7.0.2",
     "fetch-mock": "^9.10.3",
