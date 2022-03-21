@@ -286,6 +286,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const TooltipExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         position: 'bottom-right',
+        positionTooltipControlled: 'top-center',
         trigger: 'inline',
         type: 'tooltip',
         width: 'default',
