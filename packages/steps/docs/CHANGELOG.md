@@ -1,3 +1,6 @@
+#### 1.9.1 (22 Mar 2022)
+* Fix: internal type issues, and correctly export ES module package.
+
 #### 1.9.0 (2 Jul 2021)
 * Add: `spacing` property to turn spacing off or supply custom spacing. The default spacing remains the same (value is `large`).
 
