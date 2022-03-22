@@ -421,7 +421,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
         <ComponentThumbnail href={href} scale="0.8">
             <Toast id="toastymctoast" appearance="success">
                 <p>
-                    Successfully deleted ‘21 places to visit in 2021 (copy)’ and moved to <a href="#">Deleted</a>
+                    Successfully deleted ‘21 places to visit in 2021 (copy)’ and moved to Deleted
                 </p>
             </Toast>
         </ComponentThumbnail>
@@ -866,11 +866,10 @@ export const componentThumbnails: ComponentThumbnailMap = {
                 ]}
                 id="card"
                 href="#"
-                title="Living in Another World"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1"
-                label="Living in Another World">
-                There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part
-                that won’t let go
+                title="Girl we got a good thing, you know where this is heading, just a couple lovebirds"
+                thumbnailUrl="https://i.iheart.com/v3/re/new_assets/5c9118c1f65d2316aa129ff4?ops=contain(740,0)"
+                label="Girl we got a good thing">
+                Girl we got a good thing, you know where this is heading, just a couple lovebirds
             </Card>
         </ComponentThumbnail>
     ),

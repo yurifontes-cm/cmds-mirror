@@ -32,6 +32,7 @@ const GetStarted = () => {
                         </p>
 
                         <ContentList
+                            id="Setup"
                             items={[
                                 <li>
                                     <Link to="/overview/setup-frontend">Set up monolith front-end</Link>
@@ -52,6 +53,7 @@ const GetStarted = () => {
                         <p>For building Front-End at Campaign Monitor.</p>
 
                         <ContentList
+                            id="Building"
                             items={[
                                 <li>
                                     <Link to="/overview/hooks-in-practice">Hooks in practice</Link>
