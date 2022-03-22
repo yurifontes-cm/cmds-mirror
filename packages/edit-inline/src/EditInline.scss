@@ -150,9 +150,10 @@
 }
 
 .cmds-edit-inline__cancel-action {
-    display: grid;
+    // display: grid;
     grid-gap: rem(4);
-    grid-template-columns: min-content min-content;
+    // grid-template-columns: min-content min-content;
+    display: flex;
 }
 
 .cmds-edit-inline__cancel-button {
