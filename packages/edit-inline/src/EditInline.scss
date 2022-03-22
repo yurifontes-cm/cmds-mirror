@@ -11,7 +11,7 @@
 .cmds-edit-inline__editable-field {
     display: grid;
     grid-gap: rem(8);
-    grid-template-columns: 1fr min-content;
+    grid-template-columns: 1fr max-content;
     position: relative;
     width: 100%;
 }
