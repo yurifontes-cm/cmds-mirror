@@ -1,5 +1,4 @@
 import React, {forwardRef} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {TickIcon, StepsIcon} from '@cmds/icon';
 import './Steps.scss';
@@ -26,13 +25,13 @@ const stepIcon = (status: string, step: number) => {
     if (status === Statuses.Completed) {
         return <TickIcon isActive={true} size="28" />;
     } else if (status === Statuses.Active) {
-        return <StepsIcon step={step} isActive={true} />;
+        return <StepsIcon size="28" step={step} isActive={true} />;
     }
 
-    return <StepsIcon step={step} />;
+    return <StepsIcon size="28" step={step} />;
 };
 
-const Steps = forwardRef<HTMLDivElement, StepsProps>(
+const Steps = forwardRef<HTMLElement, StepsProps>(
     ({step, spacing = 'large', status = 'inactive', title, children}: StepsProps, ref) => {
         const stepsClassList = classNames({
             'cmds-steps': true,
