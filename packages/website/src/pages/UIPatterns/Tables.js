@@ -155,6 +155,7 @@ const Tables = () => {
                             <tbody>
                                 {tableData.map((item, i) => (
                                     <Tr
+                                        key={`example-initial-${i}`}
                                         onSelect={() => onSelectChange(item.id)}
                                         isSelectable={true}
                                         isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
@@ -317,6 +318,7 @@ const Tables = () => {
                         <tbody>
                             {tableData.map((item, i) => (
                                 <Tr
+                                    key={`example-action-bar-${i}`}
                                     onSelect={() => onSelectChange(item.id)}
                                     isSelectable={true}
                                     isSelectableVisible={true}
@@ -430,6 +432,7 @@ const Tables = () => {
                         <tbody>
                             {tableData.slice(2, 4).map((item, i) => (
                                 <Tr
+                                    key={`example-row-resting-state-${i}`}
                                     onSelect={() => onSelectChange(item.id)}
                                     isSelectable={true}
                                     isSelectableVisible={false}
@@ -600,6 +603,7 @@ const Tables = () => {
                         <tbody>
                             {tableData.slice(4, 6).map((item, i) => (
                                 <Tr
+                                    key={`example-row-hover-focus-state-${i}`}
                                     onSelect={() => onSelectChange(item.id)}
                                     isSelectable={true}
                                     isSelectableVisible={i === 0 ? true : undefined}
@@ -836,6 +840,7 @@ const Tables = () => {
                             <tbody>
                                 {tableData.slice(0, 4).map((item, i) => (
                                     <Tr
+                                        key={`example-loading-${i}`}
                                         onSelect={() => onSelectChange(item.id)}
                                         isSelectable={true}
                                         isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
@@ -970,6 +975,7 @@ const Tables = () => {
                         <tbody>
                             {tableData.slice(3, 6).map((item, i) => (
                                 <Tr
+                                    key={`example-select-${i}`}
                                     onSelect={() => onSelectChange(item.id)}
                                     isSelectable={true}
                                     isSelectableVisible={true}
@@ -1084,6 +1090,7 @@ const Tables = () => {
                         <tbody>
                             {tableData.slice(3, 6).map((item, i) => (
                                 <Tr
+                                    key={`example-deselect-${i}`}
                                     onSelect={() => onSelectChange(item.id)}
                                     isSelectable={true}
                                     isSelectableVisible={true}
@@ -1310,6 +1317,7 @@ const Tables = () => {
                         <tbody>
                             {tableData.slice(3, 6).map((item, i) => (
                                 <Tr
+                                    key={`example-bulk-actions-${i}`}
                                     onSelect={() => onSelectChange(item.id)}
                                     isSelectable={true}
                                     isSelectableVisible={true}
