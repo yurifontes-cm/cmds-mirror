@@ -195,7 +195,7 @@ const CalendarExamples = () => {
             type="single-date"
             onSelectDate={({day, month, year}) => {
                 setSingleDate({day, month, year});
-            }`
+            }}`
             : ''
     }${
         exampleState.type === 'multi-date'
@@ -205,10 +205,10 @@ const CalendarExamples = () => {
             type="multi-date"
             onSelectStartDate={({day, month, year}) => { 
                 setStartDate({day, month, year});
-            }
+            }}
             onSelectEndDate={({day, month, year}) => { 
                 setEndDate({day, month, year});
-            }`
+            }}`
             : ''
     }${
         exampleState.disabledAfter
