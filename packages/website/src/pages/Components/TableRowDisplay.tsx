@@ -27,7 +27,7 @@ const TableRowDisplay = ({componentData, componentTypeDefinitions}: TableRowDisp
             tsType &&
             tsType.elements &&
             tsType.elements.length > 0 &&
-            Object.values(tsType.elements)[0].name === 'literal';
+            Object.values(tsType.elements)[0]['name'] === 'literal';
 
         const hasPropTypesWithShape = type && type.name === 'shape';
 
@@ -37,6 +37,7 @@ const TableRowDisplay = ({componentData, componentTypeDefinitions}: TableRowDisp
 
         return (
             <PropSpec
+                key={index}
                 dictionary={componentTypeDefinitions}
                 tsType={declaredType}
                 name={
