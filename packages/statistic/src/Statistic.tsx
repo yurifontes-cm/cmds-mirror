@@ -19,7 +19,7 @@ interface Props {
     /**
      * Signals if the state is empty (will display no numeric value).
      */
-    isEmpty: boolean;
+    isEmpty?: boolean;
     /**
      * A title slot above the value.
      */
