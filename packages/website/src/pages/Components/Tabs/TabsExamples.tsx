@@ -239,7 +239,7 @@ const Example = () => {
             appearance="${exampleState.appearance}"
             onSelect={(index, tabId) => {
 
-                setSelectedTab(index);
+                setSelectedTab(tabId);
 
                 console.log('you selected number: ', index);
                 console.log('it has an id of: ', tabId);

@@ -235,7 +235,7 @@ const TableExamples = () => {
             </tr>
         </thead>;
 
-    const showTableContents = (data: []) =>
+    const showTableContents = (data: {[key: string]: any}) =>
         data.map((item, i) => (
             <Tr
                 key={item.id}
@@ -356,7 +356,6 @@ const TableExamples = () => {
                                     width="240px"
                                 />
                             </div>
-                        </div>
                         </Th>
                         <Th className="c-campaigns-table-clicked" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Clicked</Th>
                         <Th className="c-campaigns-table-recipients" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Recipients</Th>

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/form-hint",
-  "version": "4.0.0",
+  "version": "4.0.2",
   "description": "An additional piece of text to help describe form elements, or their error states",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -13,7 +13,7 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
-    "prepublishOnly": "cd ../.. && npm run prepub @cmds/form-hint",
+    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/form-hint",
     "preview": "cd ../.. && npm run preview @cmds/form-hint react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",

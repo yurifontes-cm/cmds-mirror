@@ -3,11 +3,12 @@ import {DirectLogo} from '../Direct/DirectLogo';
 import {Indicator} from '../Indicator/Indicator';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import classNames from 'classnames';
-import {createAgencySiteNavigationSecondaryLinks, createSiteNavigationLinks} from '../../CmHeader.paths';
+import {createAgencySiteNavigationSecondaryLinks, createSiteNavigationLinks, createRefreshedAgencySiteNavigationSecondaryLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
 import {CollapsedMenu} from '../CollapsedMenu';
+import {SettingsMenu} from '../SettingsMenu';
 
 import './SiteNavigation.scss';
 import {TakeoverAgencyClientNavigation} from '../Agency/TakeoverAgencyClientNavigation';
@@ -17,6 +18,10 @@ const shouldShowIndicator = (permissions: Permissions, pageId: string, active: A
 
 const shouldOpenInNewTab = (permissions: Permissions, id: string): boolean =>
     id === NAVIGATION_PAGE.commerce && permissions?.isCommerceInNewTab;
+
+const shouldDisplayAlternativeSettings = (permissions: Permissions) => {
+    return permissions.clientsettingsrefresh;
+}
 
 interface SiteNavigationProps {
     hasErrors?: boolean;
@@ -49,6 +54,21 @@ const getAgencyClientSubNavigationLinks = (clientId: string, permissions: Permis
         );
     });
 };
+
+const getAgencyRefreshedSubNavigationLinks = (clientId: string, permissions: Permissions, isTabsMode: boolean) => {
+    return createRefreshedAgencySiteNavigationSecondaryLinks(clientId!).filter((item) => {
+        const hasNoPermissionRequirement = item.permissions.length === 0;
+
+        if (hasNoPermissionRequirement) {
+            return true;
+        }
+
+        return (
+            permissions!.admin ||
+            (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
+        );
+    });
+}
 
 const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const {activePage} = useContext(ActivePageContext);
@@ -102,29 +122,34 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                 </ul>
             </nav>
             {!isDirectAccount ? (
-                <nav
-                    aria-label="Sub navigation"
-                    className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"
-                    role="navigation">
-                    <ul className="cmds-header__site-navigation-secondary">
-                        {agencyClientSubNavigation!.map(({name: linkName, link, qaHook, id}, index) => {
-                            return (
-                                <li key={`agencySiteNavigation-${index}`}>
-                                    <a
-                                        className={classNames({
-                                            'cmds-header__site-navigation-secondary-link': true,
-                                            'cmds-header__site-navigation-link--agency': true,
-                                            'is-active': activePage === id,
-                                            [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
-                                        })}
-                                        href={link}>
-                                        <span>{linkName}</span>
-                                    </a>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </nav>
+                <React.Fragment>
+                    {shouldDisplayAlternativeSettings(permissions!)
+                    ? <SettingsMenu links={getAgencyRefreshedSubNavigationLinks(clientId!, permissions!, isTabsMode!)} />
+                    : <nav
+                            aria-label="Sub navigation"
+                            className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"
+                            role="navigation">
+                        <ul className="cmds-header__site-navigation-secondary">
+                            {agencyClientSubNavigation!.map(({name: linkName, link, qaHook, id}, index) => {
+                                return (
+                                    <li key={`agencySiteNavigation-${index}`}>
+                                        <a
+                                            className={classNames({
+                                                'cmds-header__site-navigation-secondary-link': true,
+                                                'cmds-header__site-navigation-link--agency': true,
+                                                'is-active': activePage === id,
+                                                [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
+                                            })}
+                                            href={link}>
+                                            <span>{linkName}</span>
+                                        </a>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </nav>
+}
+                </React.Fragment>
             ) : null}
         </React.Fragment>
     );

@@ -1,9 +1,8 @@
 {
   "name": "@cmds/cm-header",
-  "version": "16.0.7",
+  "version": "16.1.7",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
-  "module": "dist/esm/index.js",
   "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
@@ -45,24 +44,26 @@
   "dependencies": {
     "@cm-utils/hex-to-rgb": "^3.2.0",
     "@cm-utils/is-color-dark": "^3.2.0",
-    "@cm-utils/react-click-outside": "^2.3.0",
+    "@cm-utils/react-click-outside": "^3.0.2",
     "@cm-utils/react-key-controls": "^2.2.0",
+    "@cm-utils/react-preview-app": "^8.2.2",
     "@cm-utils/react-toggle-active": "^2.2.0",
     "@cm-utils/use-previous": "^1.0.1",
-    "@cmds/divider": "^3.4.4",
-    "@cmds/input": "^14.2.2",
     "idb": "^2.1.3",
     "md5": "^2.2.1",
     "react-hotkeys": "^2.0.0"
   },
   "peerDependencies": {
-    "@cmds/icon": "^10.0.0"
+    "@cmds/divider": "^3.4.6",
+    "@cmds/icon": "^12.5.2",
+    "@cmds/input": "^14.2.4"
   },
   "devDependencies": {
-    "@cm-tools/proxyrep": "^1.2.1",
     "@cmds/css-global": "^15.1.2",
-    "@cmds/css-internal": "^6.4.0",
-    "@cmds/icon": "^12.5.0",
+    "@cmds/css-internal": "^6.4.1",
+    "@cmds/divider": "^3.4.6",
+    "@cmds/icon": "^12.5.2",
+    "@cmds/input": "^14.2.4",
     "cross-env": "^7.0.2",
     "fetch-mock": "^9.10.3",
     "idb": "^2.1.3",

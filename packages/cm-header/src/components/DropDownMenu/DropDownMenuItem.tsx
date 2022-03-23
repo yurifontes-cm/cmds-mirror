@@ -15,11 +15,13 @@ interface DropDownMenuItemProps {
 }
 
 const DropDownMenuItem = ({id, keyName, hasDivider, qaHook, link, name, activeItem, role}: DropDownMenuItemProps) => {
+
     return (
         <li
             className={classNames({
                 'cmds-drop-down-menu-item--has-divider': hasDivider,
                 'cmds-drop-down-menu-item': true,
+                'qa-drop-down-menu-item': true,
             })}
             key={keyName}
             role={role}>

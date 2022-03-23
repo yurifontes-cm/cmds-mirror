@@ -144,6 +144,7 @@ const customProperties = getCustomProperties(allTokens);
 
 const constructedCssFile = `${introPrefix}\n${variables}\n${mixinsFunctionSuffix}`;
 
+const simplifiedConstructedCssFile = `${introPrefix}\n${variables}\n`;
 const constructedCustomPropertiesFile = `${introPrefix}
 :root {
 ${customProperties}
@@ -169,6 +170,11 @@ const createTokenFile = () => {
     console.log('Token file created!');
 }
 
+const createPostCSSTokenFile = () => {
+  fs.writeFileSync('./index.pcss', simplifiedConstructedCssFile);
+    console.log('Postcss token file created!');
+}
+
 const createCustomProperties = () => {
     fs.writeFileSync('./customproperties.scss', constructedCustomPropertiesFile);
     console.log('Custom properties file created!');
@@ -176,4 +182,5 @@ const createCustomProperties = () => {
 
 createCustomProperties();
 createTokenFile();
+createPostCSSTokenFile();
 createTokenMap();

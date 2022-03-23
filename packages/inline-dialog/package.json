@@ -1,6 +1,6 @@
 {
   "name": "@cmds/inline-dialog",
-  "version": "1.1.4",
+  "version": "1.1.8",
   "description": "A component for popover style behaviour which includes keyboard and focus behaviour",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -11,7 +11,7 @@
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublishOnly": "cd ../.. && npm run prepub @cmds/inline-dialog",
+    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/inline-dialog",
     "preview": "cd ../.. && npm run preview @cmds/inline-dialog react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "vars": "node -r esm ../../scripts/createvariables.js",
@@ -36,14 +36,15 @@
     "@cm-utils/dom-focus": "^1.0.0",
     "@cm-utils/react-click-outside": "^3.0.1",
     "@cm-utils/use-previous": "^1.0.1",
-    "@cmds/css-internal": "^6.1.0",
-    "@cmds/icon": "^12.5.0"
+    "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {
     "@cmds/calendar": "^2.0.1",
+    "@cmds/icon": "^12.5.2",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
+    "@cmds/icon": "^12.5.2",
     "react": "^16.13.1"
   }
 }

@@ -55,7 +55,7 @@ export const PropSpec = ({name, defaultValue, type, tsType, description, diction
 
         const pipeSeparatedName = index > 0 ? `| ${parsedElementName}` : parsedElementName;
 
-        return <p>{pipeSeparatedName}</p>;
+        return <p key={index}>{pipeSeparatedName}</p>;
     });
 
     return (

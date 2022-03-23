@@ -1,6 +1,6 @@
 {
     "name": "@cmds/browser-support",
-    "version": "2.1.1-0",
+    "version": "2.1.2",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -11,7 +11,7 @@
         "typescript:watch": "tsc --watch --noEmit",
         "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
         "test:watch": "yarn run test -- --watch",
-        "prepublishOnly": "cd ../.. && npm run prepub @cmds/browser-support",
+        "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/browser-support",
         "preview": "cd ../.. && npm run preview @cmds/browser-support react",
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "revars": "node -r esm ../../scripts/createjsvariables.js",

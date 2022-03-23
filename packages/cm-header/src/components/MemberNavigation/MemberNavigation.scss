@@ -15,11 +15,11 @@
     display: none;
 }
 
-.cmds-member-navigation__small-screen-wrapper {
+.cmds-member-navigation .cmds-member-navigation__small-screen-wrapper {
     display: block;
 }
 
-.cmds-member-navigation__large-screen-wrapper {
+.cmds-member-navigation .cmds-member-navigation__large-screen-wrapper {
     display: none;
 }
 
@@ -28,11 +28,11 @@
         display: flex;
     }
 
-    .cmds-member-navigation__small-screen-wrapper {
+    .cmds-member-navigation .cmds-member-navigation__small-screen-wrapper {
         display: none;
     }
 
-    .cmds-member-navigation__large-screen-wrapper {
+    .cmds-member-navigation .cmds-member-navigation__large-screen-wrapper {
         display: inherit;
     }
 

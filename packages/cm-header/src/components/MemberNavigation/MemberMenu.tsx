@@ -1,17 +1,17 @@
 import React, {useContext} from 'react';
 import {DropDownMenu} from '../DropDownMenu/DropDownMenu';
-import classNames from 'classnames';
-import {MemberNavigationLink, memberNavigationLinks} from '../../CmHeader.paths';
+import {MemberNavigationLink} from '../../CmHeader.paths';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import {ActivePageContext} from '../../ActivePageContext';
 import {DropDownMenuItem} from '../DropDownMenu/DropDownMenuItem';
+import './MemberMenu.scss';
 
 const MemberMenu = ({links}: {links: MemberNavigationLink[]}) => {
     const {activePage} = useContext(ActivePageContext);
     const {accountType} = useContext(HeaderUserDataContext);
 
     return (
-        <div style={{position: 'relative'}}>
+        <div className="cmds-member-menu">
             <DropDownMenu
                 id="menu-button-target-2"
                 offsetTop={accountType !== 'Direct' ? -14 : undefined}

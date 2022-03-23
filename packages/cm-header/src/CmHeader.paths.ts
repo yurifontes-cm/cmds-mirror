@@ -219,6 +219,7 @@ export interface AgencySecondaryLink {
     chromeOptions: string[];
     qaHook: string;
     id: string;
+    divider?: boolean;
 }
 
 export const createAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
@@ -237,5 +238,49 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
         permissions: ['admin'],
         chromeOptions: ['all'],
         qaHook: 'client-settings',
+    },
+];
+
+export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
+    {
+        link: `/admin/client/settings/${clientId}/clientdetails`,
+        name: 'Client details',
+        id: 'client-details',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'client-setup',
+    },
+    {
+        link: `/admin/client/settings/${clientId}/people`,
+        name: 'Users',
+        id: 'people',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'people',
+    },
+    {
+        link: `/admin/client/settings/${clientId}/emailsetup`,
+        name: 'Email setup',
+        id: 'emailsetup',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'emailsetup',
+    },
+    {
+        link: `/admin/client/settings/${clientId}/analyticsandapi`,
+        name: `Analytics & API`,
+        id: 'analytics-api',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'analyticsandapi',
+        divider: true,
+    },
+    {
+        link: '/templates/',
+        name: 'Templates',
+        id: 'templates',
+        permissions: ['templates'],
+        chromeOptions: ['all'],
+        qaHook: 'templates',
     },
 ];

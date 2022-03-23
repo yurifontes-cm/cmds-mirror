@@ -299,7 +299,7 @@ const Variables = () => {
                         const categoryHeading = categoryHeadings[categoryName.toLowerCase()] || categoryHeadings.default;
 
                         return (
-                            <Table>
+                            <Table key={`${categoryName}-${catIndex}`}>
                                 <thead>
                                     <tr>
                                         <Th scope="col" width="65%">

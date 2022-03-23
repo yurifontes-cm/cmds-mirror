@@ -1,5 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 
+$cm-header-notifications-breakpoint: 600px;
+
 /**
  *  NotificationInbox
  */
@@ -80,6 +82,20 @@
     top: 16px;
     width: 480px;
     z-index: $cmds-g-layer-2;
+}
+
+
+@media (max-width: $cm-header-notifications-breakpoint) {
+    .cmds-notification-inbox__message-box {
+        border-radius: none;
+        bottom: 0;
+        left: 0;
+        margin-top: 0;
+        position: fixed;
+        right: 0;
+        top: 0;
+        width: 100%;
+    }
 }
 
 .cmds-notification-inbox .cmds-notification-inbox__markall {

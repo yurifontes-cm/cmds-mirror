@@ -15,6 +15,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         'button': <button className="c-preview-button" onClick={() => {console.log('Clicked the star button')}}>
             <StarIcon size="base" />
         </button>,
+        'link': <a href="https://cssguide.campmon.com/#/">CSS Guide</a>,
     }
 
     const infotipTrigger = {
@@ -48,6 +49,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         textAlign: exampleState.textAlign,
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
+                        offset: exampleState.offset,
                     }}
                 />
                 {exampleState.trigger === 'inline' && ` to your page`}
@@ -106,17 +108,58 @@ const InteractiveExample = ({controlState: exampleState}) => {
         );
     }
 
+    const viewportTestWrapperStyle = {
+        'none': {},
+        'left-edge': {},
+        'right-edge': {},
+        'bottom-edge': {
+            height: '100vh',
+        },
+        'top-edge': {},
+    }
+
+    const viewportTestStyle = {
+        'none': {
+            left: '50%',
+            marginLeft: 'transformX(-50%)',
+            marginTop: '30px',
+        },
+        'left-edge': {
+            left: '-10px',
+            top: '0',
+        },
+        'right-edge': {
+            right: '-40px',
+            top: '0',
+        },
+        'bottom-edge': {
+            bottom: '-40px',
+        },
+        'top-edge': {
+            top: '-40px',
+        },
+    };
+
     const exampleTooltipControlled = (
-        <TooltipControlled
-            id="default"
-            tooltipSlot={<React.Fragment>This is tooltip content</React.Fragment>}
-            buttonSlot={<IconButton
-                id="tooltip-trigger"
-                iconTitle="Close this thing"
-            >
-                <InfoIcon size="16" />
-            </IconButton>}
-        />
+        <div style={{position: 'relative', ...viewportTestWrapperStyle[exampleState.viewportTest]}}>
+            <div style={{position: 'absolute', ...viewportTestStyle[exampleState.viewportTest]}}>
+                <TooltipControlled
+                    id="default"
+                    type={exampleState.type}
+                    position={exampleState.position}
+                    tooltipSlot={<React.Fragment>This is tooltip content</React.Fragment>}
+                    buttonSlot={
+                        <IconButton
+                            id="tooltip-trigger"
+                            iconTitle="Close this thing"
+                        >
+                            <InfoIcon size="16" />
+                        </IconButton>
+                    }
+                    offset={exampleState.offset}
+                />
+            </div>
+        </div>
     );
 
     const showTooltip = {
@@ -171,7 +214,7 @@ const controls = [
         ],
     },
     {
-        viewCategories: ['component-tooltip'],
+        viewCategories: ['component-tooltip', 'component-tooltipcontrolled'],
         hideGroup: (exampleState: any) => {
             return exampleState.viewCategory === 'component-popover'
         },
@@ -180,7 +223,11 @@ const controls = [
         type: 'select',
         values: [
             {
-                name: 'Bottom center (default)',
+                name: 'Top center (default)',
+                id: 'top-center',
+            },
+            {
+                name: 'Bottom center',
                 id: 'bottom-center',
             },
             {
@@ -200,14 +247,21 @@ const controls = [
                 id: 'right-middle',
             },
             {
-                name: 'Top center',
-                id: 'top-center',
+                name: 'Top left',
+                id: 'top-left',
             },
             {
                 name: 'Top right',
                 id: 'top-right',
             },
         ],
+    },
+    {
+        viewCategories: ['component-tooltip', 'component-tooltipcontrolled'],
+        viewSubCategories: ['inline', 'button', 'link'],
+        name: 'Offset',
+        id: 'offset',
+        type: 'input',
     },
     {
         viewCategories: ['component-popover'],
@@ -262,10 +316,19 @@ const controls = [
             {
                 name: 'Icon',
                 id: 'icon',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        offset: 0,
+                    }
+                },
             },
             {
                 name: 'Button',
                 id: 'button',
+            },
+            {
+                name: 'Link',
+                id: 'link',
             },
         ],
     },
@@ -334,18 +397,48 @@ const controls = [
             },
         ],
     },
+    {
+        viewCategories: ['component-tooltipcontrolled'],
+        name: 'Viewport test (refresh between changes)',
+        id: 'viewportTest',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'Left edge',
+                id: 'left-edge',
+            },
+            {
+                name: 'Right edge',
+                id: 'right-edge',
+            },
+            {
+                name: 'Bottom edge',
+                id: 'bottom-edge',
+            },
+            {
+                name: 'Top edge',
+                id: 'top-edge',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
     controls,
     defaultState: {
         position: 'bottom-right',
+        offset: 0,
         trigger: 'inline',
         width: 'default',
         type: 'tooltip',
         textAlign: 'center',
         viewCategory: 'component-tooltip',
         arrowPosition: 'bottom-center',
+        viewportTest: 'none',
     },
 }
 

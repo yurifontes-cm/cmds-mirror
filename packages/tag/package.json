@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tag",
-  "version": "0.2.2",
+  "version": "0.2.4",
   "description": "A component that allows us to categorize pieces of content.",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -11,7 +11,7 @@
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest --env=jsdom -c ../../test/jest.config.js",
     "test:watch": "yarn run test -- --watch",
-    "prepublishOnly": "cd ../.. && npm run prepub @cmds/tag",
+    "prepublishOnly": "cd ../.. && npm run prepublishpackage @cmds/tag",
     "preview": "cd ../.. && npm run preview @cmds/tag react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "revars": "node -r esm ../../scripts/createjsvariables.js",

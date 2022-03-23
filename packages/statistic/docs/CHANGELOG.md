@@ -1,3 +1,6 @@
+#### 7.0.3 (22 Mar 2022)
+* Fix: Make `isEmpty` property optional.
+
 #### 7.0.0 (15 Dec 2021)
 * Change: Update component to function component.
 * Add: `indicatorColor` for an indicator next to the component. Will not display if not supplied.

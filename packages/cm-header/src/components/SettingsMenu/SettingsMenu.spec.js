@@ -1,0 +1,120 @@
+import React from 'react';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
+import userEvent from '@testing-library/user-event';
+import {ActivePageContextProvider} from '../../ActivePageContext';
+import {ActiveLayerContextProvider} from '../../ActiveLayerContext';
+import {SettingsMenu} from './SettingsMenu';
+
+const AGENCY_LINKS = [
+    {
+        link: `/admin/client/settings/123/clientsetup`,
+        name: 'Client details',
+        id: 'client-details',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'client-setup',
+    },
+    {
+        link: `/admin/client/settings/123/users`,
+        name: 'Users',
+        id: 'users',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'users',
+    },
+    {
+        link: `/admin/client/settings/123/analytics-api`,
+        name: `Analytics & API`,
+        id: 'analytics-api',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'analytics-api',
+        divider: true,
+    },
+    {
+        link: '/templates/',
+        name: 'Templates',
+        id: 'templates',
+        permissions: ['templates'],
+        chromeOptions: ['all'],
+        qaHook: 'templates',
+    },
+]
+
+describe('SettingsMenu', () => {
+    it('should render the component correctly', () => {
+        const {container} = render(
+            <ActiveLayerContextProvider>
+                <ActivePageContextProvider activePage="campaigns">
+                    <SettingsMenu links={AGENCY_LINKS} />
+                </ActivePageContextProvider>
+            </ActiveLayerContextProvider>
+        );
+
+        expect(container.querySelector('.qa-settings-menu')).toBeInTheDocument();
+    });
+
+    it('should render the menu correctly', () => {
+        const {container} = render(
+            <ActiveLayerContextProvider>
+                <ActivePageContextProvider activePage="campaigns">
+                    <SettingsMenu links={AGENCY_LINKS} />
+                </ActivePageContextProvider>
+            </ActiveLayerContextProvider>
+        );
+
+        const triggerButton = container.querySelector('.qa-settings-menu-button button');
+
+        fireEvent.click(triggerButton);
+
+        expect(container.querySelector('.qa-menu-button-popup')).toBeInTheDocument();
+    });
+
+    it('should render the menu links', () => {
+        const {container, debug} = render(
+            <ActiveLayerContextProvider>
+                <ActivePageContextProvider activePage="campaigns">
+                    <SettingsMenu links={AGENCY_LINKS} />
+                </ActivePageContextProvider>
+            </ActiveLayerContextProvider>
+        );
+
+        const triggerButton = container.querySelector('.qa-settings-menu-button button');
+
+        fireEvent.click(triggerButton);
+
+        const menu = container.querySelector('.qa-menu-button-popup');
+
+        const menuItems = menu.querySelectorAll('.qa-drop-down-menu-item');
+
+        expect(menuItems.length).toEqual(AGENCY_LINKS.length);
+
+    });
+
+    it('should render an active menu links', () => {
+
+        const activeId = 'templates';
+
+        const {container} = render(
+            <ActiveLayerContextProvider>
+                <ActivePageContextProvider activePage={activeId}>
+                    <SettingsMenu links={AGENCY_LINKS} />
+                </ActivePageContextProvider>
+            </ActiveLayerContextProvider>
+        );
+
+        const triggerButton = container.querySelector('.qa-settings-menu-button button');
+
+        fireEvent.click(triggerButton);
+
+        const menu = container.querySelector('.qa-menu-button-popup');
+
+        const activeLink = menu.querySelector('.qa-drop-down-menu-list-link-templates.is-active');
+
+
+        expect(activeLink).toBeInTheDocument();
+
+
+    });
+});

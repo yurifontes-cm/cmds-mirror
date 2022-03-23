@@ -25,10 +25,84 @@
     z-index: $cmds-tooltip-inner-zindex-layer;
 }
 
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-top-center .cmds-tooltip-controlled__popover,
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-top-left .cmds-tooltip-controlled__popover,
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-top-right .cmds-tooltip-controlled__popover,
 .cmds-tooltip-controlled.cmds-tooltip-controlled--is-above .cmds-tooltip-controlled__popover {
     bottom: calc(100% + var(--cmds-interface-tooltip-controlled-vertical-offset));
 }
 
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-bottom-center .cmds-tooltip-controlled__popover,
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-bottom-left .cmds-tooltip-controlled__popover,
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-bottom-right .cmds-tooltip-controlled__popover,
 .cmds-tooltip-controlled.cmds-tooltip-controlled--is-below .cmds-tooltip-controlled__popover {
     top: calc(100% + var(--cmds-interface-tooltip-controlled-vertical-offset));
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-left .cmds-tooltip-controlled__popover {
+    right: 100%;
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-left.cmds-tooltip-controlled--position-right-middle
+    .cmds-tooltip-controlled__popover {
+    margin-right: rem($cmds-g-space-small);
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-right .cmds-tooltip-controlled__popover {
+    left: 100%;
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-right.cmds-tooltip-controlled--position-left-middle
+    .cmds-tooltip-controlled__popover {
+    margin-left: rem($cmds-g-space-small);
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-above.cmds-tooltip-controlled--position-bottom-center
+    .cmds-tooltip-controlled__popover,
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-above.cmds-tooltip-controlled--position-bottom-left
+    .cmds-tooltip-controlled__popover,
+.cmds-tooltip-controlled.cmds-tooltip-controlled--is-above.cmds-tooltip-controlled--position-bottom-right
+    .cmds-tooltip-controlled__popover {
+    top: auto;
+}
+
+/**
+ * Position of tooltip.
+ *
+ * Remove the transform and reset positioning of the automatically centred popover.
+ */
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-top-right .cmds-tooltip-controlled__popover,
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-bottom-right .cmds-tooltip-controlled__popover {
+    margin-left: 0;
+    transform: none;
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-top-left .cmds-tooltip-controlled__popover,
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-bottom-left .cmds-tooltip-controlled__popover {
+    margin-left: 0;
+    right: 0;
+    transform: none;
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-right-middle .cmds-tooltip-controlled__popover {
+    margin-left: rem($cmds-g-space-small);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-right-middle:not(.cmds-tooltip-controlled--is-left)
+    .cmds-tooltip-controlled__popover {
+    left: 100%;
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-left-middle .cmds-tooltip-controlled__popover {
+    margin-right: rem($cmds-g-space-small);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cmds-tooltip-controlled.cmds-tooltip-controlled--position-left-middle:not(.cmds-tooltip-controlled--is-right)
+    .cmds-tooltip-controlled__popover {
+    right: 100%;
 }
