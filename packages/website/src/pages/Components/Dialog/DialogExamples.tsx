@@ -246,7 +246,7 @@ const controls = [
         values: [
             {
                 name: 'Dividers',
-                id: 'hasDiviers',
+                id: 'hasDividers',
             },
         ],
     },
