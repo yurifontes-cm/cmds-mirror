@@ -1,16 +1,18 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button} from '@cmds/button';
-import {Dialog, AlertDialog, CreateDialog, ChoiceDialog} from '@cmds/dialog';
+import {Dialog, AlertDialog, CreateDialog, ChoiceDialog, ContentDialog} from '@cmds/dialog';
 import {Input} from '@cmds/input';
 import {Spacing} from '@cmds/spacing';
 import {Choice} from '@cmds/choice';
+import {Calendar} from '@cmds/calendar';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
 import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
 import {DialogTypeaheadExample} from './DialogTypeaheadExample';
 import {CreateDialogPanel} from '@cmds/dialog/dist/CreateDialog';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {NewCampaignIllustration, NewSubscriberListIllustration, NewJourneyIllustration} from './Illustration';
 
 const DialogForm = ({children, isForm, onClose}) => {
@@ -51,6 +53,10 @@ const controls = [
             {
                 name: 'ChoiceDialog',
                 id: 'choicedialog',
+            },
+            {
+                name: 'ContentDialog',
+                id: 'contentdialog',
             },
         ],
     },
@@ -186,11 +192,11 @@ const controls = [
                     if (exampleState.isDismissibleOutside === true) {
                         return {
                             hasCloseButton: false,
-                        }
+                        };
                     } else {
                         return {
                             hasCloseButton: true,
-                        }
+                        };
                     }
                 },
             },
@@ -212,10 +218,75 @@ const controls = [
             },
         ],
     },
+    {
+        viewCategories: ['contentdialog'],
+        name: 'Appearance',
+        id: 'contentSize',
+        type: 'union',
+        values: [
+            {
+                name: 'Small',
+                id: 'small',
+            },
+            {
+                name: 'Medium',
+                id: 'medium',
+            },
+            {
+                name: 'Full',
+                id: 'full',
+            },
+        ],
+    },
+    {
+        viewCategories: ['contentdialog'],
+        name: 'Dialog contents',
+        id: 'content-contents',
+        type: 'options',
+        values: [
+            {
+                name: 'Dividers',
+                id: 'hasDiviers',
+            },
+        ],
+    },
+    {
+        viewCategories: ['contentdialog'],
+        name: 'Dialog footer',
+        id: 'content-footer',
+        type: 'options',
+        values: [
+            {
+                name: 'Footer slot',
+                id: 'hasFooterSlot',
+            },
+            {
+                name: 'Footer hidden',
+                id: 'isFooterHidden',
+            },
+            {
+                name: 'Footer sticky',
+                id: 'isFooterSticky',
+            },
+        ],
+    },
+    {
+        viewCategories: ['contentdialog'],
+        name: 'Attributes',
+        id: 'content-attributes',
+        type: 'options',
+        values: [
+            {
+                name: 'Dismissible',
+                id: 'hasCloseButton',
+            },
+            {
+                name: 'Dismissible outside',
+                id: 'isDismissibleOutside',
+            },
+        ],
+    },
 ];
-
-
-
 
 /**
  * 2. Conditional rules used only for code generation, choose what options cause what overrides.
@@ -242,6 +313,11 @@ const DialogExamples = () => {
         panels: 'three-panels',
         hasTooltip: false,
         hasDisabled: false,
+        hasFooterSlot: true,
+        isDismissibleOutside: true,
+        isFooterHidden: false,
+        isFooterSticky: true,
+        contentSize: 'medium',
     });
 
     useEffect(() => {
@@ -289,73 +365,68 @@ const DialogExamples = () => {
 
     const [isDialogActive, setDialogActive] = useState(false);
 
-
-
-
     const createDialogItems: CreateDialogPanel[] = [
-                {
-                    id: 'create-campaign',
-                    title: 'Campaign',
-                    description: 'Design your email and choose to send immediately or schedule to send later.',
-                    icon: <NewCampaignIllustration customerType={'Direct' as any} />,
-                    onClick: () => {
-                        setDialogActive(false);
-                    },
-                    tooltipText: exampleState.hasTooltip ? 'well, this is exciting' : undefined,
-                    isDisabled: exampleState.hasDisabled ? true : undefined,
-                },
-                {
-                    id: 'create-list',
-                    title: 'List of subscribers',
-                    description: 'Grow your audience by uploading a file or adding new subscribers manually.',
-                    icon: <NewSubscriberListIllustration customerType={'Direct' as any} />,
-                    onClick: () => {
-                        setDialogActive(false);
-                    },
-                },
-                {
-                    id: 'create-automation',
-                    title: 'Automated journey',
-                    description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
-                    icon: <NewJourneyIllustration customerType={'Direct' as any} />,
-                    onClick: () => {
-                        setDialogActive(false);
-                    },
-                },
-                {
-                    id: 'extra-automation',
-                    title: 'Extra journey',
-                    description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
-                    icon: <NewJourneyIllustration customerType={'Direct' as any} />,
-                    onClick: () => {
-                        setDialogActive(false);
-                    },
-                },
-                {
-                    id: 'extra-automation2',
-                    title: 'Extra journey2',
-                    description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
-                    icon: <NewJourneyIllustration customerType={'Direct' as any} />,
-                    onClick: () => {
-                        setDialogActive(false);
-                    },
-                },
-            ];
+        {
+            id: 'create-campaign',
+            title: 'Campaign',
+            description: 'Design your email and choose to send immediately or schedule to send later.',
+            icon: <NewCampaignIllustration customerType={'Direct' as any} />,
+            onClick: () => {
+                setDialogActive(false);
+            },
+            tooltipText: exampleState.hasTooltip ? 'well, this is exciting' : undefined,
+            isDisabled: exampleState.hasDisabled ? true : undefined,
+        },
+        {
+            id: 'create-list',
+            title: 'List of subscribers',
+            description: 'Grow your audience by uploading a file or adding new subscribers manually.',
+            icon: <NewSubscriberListIllustration customerType={'Direct' as any} />,
+            onClick: () => {
+                setDialogActive(false);
+            },
+        },
+        {
+            id: 'create-automation',
+            title: 'Automated journey',
+            description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
+            icon: <NewJourneyIllustration customerType={'Direct' as any} />,
+            onClick: () => {
+                setDialogActive(false);
+            },
+        },
+        {
+            id: 'extra-automation',
+            title: 'Extra journey',
+            description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
+            icon: <NewJourneyIllustration customerType={'Direct' as any} />,
+            onClick: () => {
+                setDialogActive(false);
+            },
+        },
+        {
+            id: 'extra-automation2',
+            title: 'Extra journey2',
+            description: 'Set up automated emails based on a trigger such as an event, date or subscriber activity.',
+            icon: <NewJourneyIllustration customerType={'Direct' as any} />,
+            onClick: () => {
+                setDialogActive(false);
+            },
+        },
+    ];
 
     const panelsToNumber = {
         'two-panels': 2,
         'three-panels': 3,
         'four-panels': 4,
         'five-panels': 5,
-    }
+    };
 
     const numberOfPanels = panelsToNumber[exampleState.panels];
 
     const panelItems = createDialogItems.filter((panel, index) => {
         return index < numberOfPanels;
-    })
-
-
+    });
 
     const dialogFormOverrideOutput = `<form onSubmit={(e) => {e.preventDefault();}}>
                     <Dialog
@@ -606,7 +677,7 @@ const DialogExamples = () => {
                 />`;
 
     const showContentScrollableExample = () =>
-        (exampleState.hasDividers ? (
+        exampleState.hasDividers ? (
             <Spacing inside="medium" between="medium">
                 <div>
                     You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
@@ -627,7 +698,7 @@ const DialogExamples = () => {
             <Spacing inside="medium">
                 The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
             </Spacing>
-        ));
+        );
 
     const dialogExampleCode = `
 import React, {useState} from 'react';
@@ -654,7 +725,7 @@ const Example = () => {
 
 export {Example};`;
 
-const alertDialogExampleCode = `
+    const alertDialogExampleCode = `
 import React, {useState} from 'react';
 import {AlertDialog} from '@cmds/dialog';
 import {Button} from '@cmds/button';
@@ -674,10 +745,14 @@ const Example = () => {
                     message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
                     primaryButtonSlot={
                         <Button id="yes-cancel" onClick={() => {setDialogActive(false);}}>Yes, cancel</Button>
-                    }${exampleState.hasSecondaryButton ? `
+                    }${
+                        exampleState.hasSecondaryButton
+                            ? `
                     secondaryButtonSlot={
                         <Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button>
-                    }` : ''}
+                    }`
+                            : ''
+                    }
                 />
             )}
         </React.Fragment>
@@ -686,7 +761,7 @@ const Example = () => {
 
 export {Example};`;
 
-const createDialogExampleCode = `
+    const createDialogExampleCode = `
 import React, {useState} from 'react';
 import {CreateDialog} from '@cmds/dialog';
 // type definition
@@ -706,9 +781,17 @@ const Example = () => {
             icon: <NewCampaignIllustration customerType="Direct" />,
             onClick: () => {
                 setDialogActive(false);
-            },${exampleState.hasTooltip ? `
-            tooltipText: 'well, this is exciting',` : ''}${exampleState.hasDisabled ? `
-            isDisabled: false,` : ''}
+            },${
+                exampleState.hasTooltip
+                    ? `
+            tooltipText: 'well, this is exciting',`
+                    : ''
+            }${
+        exampleState.hasDisabled
+            ? `
+            isDisabled: false,`
+            : ''
+    }
         },
         {
             id: 'create-list',
@@ -738,7 +821,7 @@ const Example = () => {
 
 export {Example};`;
 
-const choiceDialogExampleCode = `
+    const choiceDialogExampleCode = `
 import React, {useState} from 'react';
 import {ChoiceDialog} from '@cmds/dialog';
 import {Button} from '@cmds/button';
@@ -763,12 +846,16 @@ const Example = () => {
                         <Button
                             id="save" onClick={() => {
                                 setDialogActive(false);
-                            }}>Save</Button>}${exampleState.hasSecondaryButton ? `
+                            }}>Save</Button>}${
+                                exampleState.hasSecondaryButton
+                                    ? `
                     secondaryButtonSlot={
                         <Button appearance="link-secondary" id="cancel" onClick={() => {
                                 setDialogActive(false);
                             }}>Cancel</Button>
-                    }` : ''}
+                    }`
+                                    : ''
+                            }
                 >
                     <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
                 </ChoiceDialog>
@@ -779,12 +866,94 @@ const Example = () => {
 
 export {Example};`;
 
+    const contentDialogExampleCode = `
+import React, {useState} from 'react';
+import {ContentDialog} from '@cmds/dialog';
+import {Button} from '@cmds/button';
+
+const Example = () => {
+    const [isDialogActive, setDialogActive] = useState(false);
+
+    return (
+        <React.Fragment>
+            <Button id="content-dialog" onClick={() => setDialogActive(true)}>
+                Open dialog example
+            </Button>
+            {isDialogActive && (
+                <ContentDialog
+                    footerSlot={
+                        exampleState.hasFooterSlot && (
+                            <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
+                        )
+                    }
+                    hasCloseButton=${exampleState.hasCloseButton ? '{true}' : '{false}'}
+                    hasDividers=${exampleState.hasDividers ? '{true}' : '{false}'}
+                    isDismissibleOutside=${exampleState.isDismissibleOutside ? '{true}' : '{false}'}
+                    isFooterHidden=${exampleState.isFooterHidden ? '{true}' : '{false}'}
+                    id="content-dialog-example"
+                    title="Cancel ‘My campaign 202058’?"
+                    isFooterSticky=${exampleState.isFooterSticky ? '{true}' : '{false}'}
+                    size=${exampleState.contentSize ? '{true}' : '{false}'}
+                    isFocusLockDisabled={true}
+                    onClose={() => {
+                        setDialogActive(false);
+                        console.log('closed');
+                    }}
+                    primaryButton={
+                        <Button
+                            onClick={() => {
+                                setDialogActive(false);
+                            }}
+                            type="submit"
+                            id="next-id">
+                            Next
+                        </Button>
+                    }
+                    secondaryButton={
+                        <Button
+                            appearance="link-secondary"
+                            onClick={() => {
+                                setDialogActive(false);
+                            }}
+                            id="cancel-id">
+                            Cancel
+                        </Button>
+                    }
+                    contentSlot="Dialog content goes here"
+                />
+            )}
+        </React.Fragment>
+    )
+}
+
+export {Example};
+`;
+
     const viewCategoryCode = {
         dialog: dialogExampleCode,
         alertdialog: alertDialogExampleCode,
         createdialog: createDialogExampleCode,
         choicedialog: choiceDialogExampleCode,
-    }
+        contentdialog: contentDialogExampleCode,
+    };
+
+    const [checkedItems, setCheckedItems] = useState([]);
+    const [isSendStatus, setSendStatus] = useState(false);
+    const [inputValue, setInputValue] = useState('');
+    const [singleDate, setSingleDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    });
+    const [isCalActive, setCalActive] = useState(false);
+
+    const onToggleCheckbox = (id: string) => {
+        const newCheckedItems = checkedItems.includes(id)
+            ? checkedItems.concat(id)
+            : checkedItems.filter((checkedItem) => checkedItem !== id);
+
+        setCheckedItems(newCheckedItems);
+    };
 
     return (
         <div>
@@ -798,125 +967,670 @@ export {Example};`;
                                 </Button>
                                 {isDialogActive && (
                                     <React.Fragment>
-                                        {exampleState.viewCategory === 'dialog'
-                                    ? <DialogForm
-                                            onClose={() => setDialogActive(false)}
-                                            isForm={exampleState.isFormSubmit}>
-                                        <Dialog
-                                            id="example-dialog"
-                                            ariaLabel="CMDS example Dialog"
-                                            headingSlot={
-                                                <h1 className="cmds-typography-subtitle">
-                                                    {exampleState.isContentScrollable
-                                                        ? 'Delete this list?'
-                                                        : 'Export list'}
-                                                </h1>
-                                            }
-                                            contentSlot={
-                                                exampleState.isContentScrollable ? (
-                                                    showContentScrollableExample()
-                                                ) : (
+                                        {exampleState.viewCategory === 'dialog' ? (
+                                            <DialogForm
+                                                onClose={() => setDialogActive(false)}
+                                                isForm={exampleState.isFormSubmit}>
+                                                <Dialog
+                                                    id="example-dialog"
+                                                    ariaLabel="CMDS example Dialog"
+                                                    headingSlot={
+                                                        <h1 className="cmds-typography-subtitle">
+                                                            {exampleState.isContentScrollable
+                                                                ? 'Delete this list?'
+                                                                : 'Export list'}
+                                                        </h1>
+                                                    }
+                                                    contentSlot={
+                                                        exampleState.isContentScrollable ? (
+                                                            showContentScrollableExample()
+                                                        ) : (
+                                                            <Spacing inside="medium">
+                                                                <DialogTypeaheadExample />
+                                                            </Spacing>
+                                                        )
+                                                    }
+                                                    width="666px"
+                                                    onClose={() => setDialogActive(false)}
+                                                    actionSlot={
+                                                        exampleState.footer === 'hasActions'
+                                                            ? [
+                                                                  {
+                                                                      appearance: 'primary',
+                                                                      text: exampleState.isContentScrollable
+                                                                          ? 'Delete list'
+                                                                          : 'Export subscribers',
+                                                                      onClick: () => {
+                                                                          setDialogActive(false);
+                                                                      },
+                                                                      type: 'submit',
+                                                                  },
+                                                                  {
+                                                                      appearance: 'link-secondary',
+                                                                      text: exampleState.isContentScrollable
+                                                                          ? 'No, cancel'
+                                                                          : 'Cancel',
+                                                                      onClick: () => {
+                                                                          setDialogActive(false);
+                                                                      },
+                                                                  },
+                                                              ]
+                                                            : undefined
+                                                    }
+                                                    footerSlot={
+                                                        exampleState.footer === 'hasFooterSlot' ? (
+                                                            <Spacing vertical="base" horizontal="medium">
+                                                                <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                                                    <div className="cmds-g-layout-grouping">
+                                                                        <Button
+                                                                            id="next-export"
+                                                                            onClick={() => {
+                                                                                setDialogActive(false);
+                                                                            }}>
+                                                                            {exampleState.isContentScrollable
+                                                                                ? 'Next'
+                                                                                : 'Export subscribers'}
+                                                                        </Button>
+                                                                        <Button
+                                                                            id="cancel"
+                                                                            appearance="link-secondary"
+                                                                            onClick={() => {
+                                                                                setDialogActive(false);
+                                                                            }}>
+                                                                            Cancel
+                                                                        </Button>
+                                                                    </div>
+                                                                    <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
+                                                                </div>
+                                                            </Spacing>
+                                                        ) : (
+                                                            undefined
+                                                        )
+                                                    }
+                                                    {...{
+                                                        appearance: exampleState.appearance,
+                                                        hasCloseButton: exampleState.hasCloseButton,
+                                                        hasDividers: exampleState.hasDividers,
+                                                        isContentScrollable: exampleState.isContentScrollable,
+                                                        isDismissibleOutside: exampleState.isDismissibleOutside,
+                                                        isFullScreenHeight: exampleState.isFullScreenHeight,
+                                                    }}
+                                                />
+                                            </DialogForm>
+                                        ) : null}
+                                        {exampleState.viewCategory === 'choicedialog' ? (
+                                            <ChoiceDialog
+                                                onClose={() => {
+                                                    setDialogActive(false);
+                                                }}
+                                                title="Edit campaign name"
+                                                primaryButtonSlot={
+                                                    <Button
+                                                        id="save"
+                                                        onClick={() => {
+                                                            setDialogActive(false);
+                                                        }}>
+                                                        Save
+                                                    </Button>
+                                                }
+                                                secondaryButtonSlot={
+                                                    exampleState.hasSecondaryButton ? (
+                                                        <Button appearance="link-secondary" id="cancel">
+                                                            Cancel
+                                                        </Button>
+                                                    ) : (
+                                                        undefined
+                                                    )
+                                                }>
+                                                <Input
+                                                    id="campaign-name"
+                                                    label="Name your campaign"
+                                                    onChange={() => {}}
+                                                />
+                                            </ChoiceDialog>
+                                        ) : null}
+                                        {exampleState.viewCategory === 'alertdialog' ? (
+                                            <AlertDialog
+                                                title="Cancel ‘My campaign 202058’?"
+                                                message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
+                                                primaryButtonSlot={
+                                                    <Button
+                                                        id="yes-cancel"
+                                                        onClick={() => {
+                                                            setDialogActive(false);
+                                                        }}>
+                                                        Yes, cancel
+                                                    </Button>
+                                                }
+                                                secondaryButtonSlot={
+                                                    exampleState.hasSecondaryButton ? (
+                                                        <Button appearance="link-secondary" id="no-remain">
+                                                            No, remain scheduled
+                                                        </Button>
+                                                    ) : (
+                                                        undefined
+                                                    )
+                                                }
+                                            />
+                                        ) : null}
+                                        {exampleState.viewCategory === 'createdialog' ? (
+                                            <CreateDialog
+                                                onClose={() => {
+                                                    setDialogActive(false);
+                                                }}
+                                                panels={panelItems}
+                                            />
+                                        ) : null}
+
+                                        {exampleState.viewCategory === 'contentdialog' ? (
+                                            <ContentDialog
+                                                footerSlot={
+                                                    exampleState.hasFooterSlot && (
+                                                        <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
+                                                    )
+                                                }
+                                                hasCloseButton={exampleState.hasCloseButton}
+                                                hasDividers={exampleState.hasDividers}
+                                                isDismissibleOutside={exampleState.isDismissibleOutside}
+                                                isFooterHidden={exampleState.isFooterHidden}
+                                                id="content-dialog-example"
+                                                title="Cancel ‘My campaign 202058’?"
+                                                isFocusLockDisabled={true}
+                                                isFooterSticky={exampleState.isFooterSticky}
+                                                size={exampleState.contentSize}
+                                                onClose={() => {
+                                                    setDialogActive(false);
+                                                    console.log('closed');
+                                                }}
+                                                primaryButton={
+                                                    <Button
+                                                        onClick={() => {
+                                                            setDialogActive(false);
+                                                        }}
+                                                        type="submit"
+                                                        id="next-id">
+                                                        Next
+                                                    </Button>
+                                                }
+                                                secondaryButton={
+                                                    <Button
+                                                        appearance="link-secondary"
+                                                        onClick={() => {
+                                                            setDialogActive(false);
+                                                        }}
+                                                        id="cancel-id">
+                                                        Cancel
+                                                    </Button>
+                                                }
+                                                contentSlot={
                                                     <Spacing inside="medium">
-                                                        <DialogTypeaheadExample />
-                                                    </Spacing>
-                                                )
-                                            }
-                                            width="666px"
-                                            onClose={() => setDialogActive(false)}
-                                            actionSlot={
-                                                exampleState.footer === 'hasActions'
-                                                    ? [
-                                                          {
-                                                              appearance: 'primary',
-                                                              text: exampleState.isContentScrollable
-                                                                  ? 'Delete list'
-                                                                  : 'Export subscribers',
-                                                              onClick: () => {
-                                                                  setDialogActive(false);
-                                                              },
-                                                              type: 'submit',
-                                                          },
-                                                          {
-                                                              appearance: 'link-secondary',
-                                                              text: exampleState.isContentScrollable
-                                                                  ? 'No, cancel'
-                                                                  : 'Cancel',
-                                                              onClick: () => {
-                                                                  setDialogActive(false);
-                                                              },
-                                                          },
-                                                      ]
-                                                    : undefined
-                                            }
-                                            footerSlot={
-                                                exampleState.footer === 'hasFooterSlot' ? (
-                                                    <Spacing vertical="base" horizontal="medium">
-                                                        <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                                                            <div className="cmds-g-layout-grouping">
-                                                                <Button
-                                                                    id="next-export"
-                                                                    onClick={() => {
-                                                                        setDialogActive(false);
-                                                                    }}>
-                                                                    {exampleState.isContentScrollable
-                                                                        ? 'Next'
-                                                                        : 'Export subscribers'}
-                                                                </Button>
-                                                                <Button
-                                                                    id="cancel"
-                                                                    appearance="link-secondary"
-                                                                    onClick={() => {
-                                                                        setDialogActive(false);
-                                                                    }}>
-                                                                    Cancel
-                                                                </Button>
+                                                        <div className="cmds-g-layout-grouping">
+                                                            <div>
+                                                                <Choice
+                                                                    checked={checkedItems.includes('1')}
+                                                                    name="choice-examples"
+                                                                    id="example-choice1"
+                                                                    onChange={(event) => {
+                                                                        onToggleCheckbox('1');
+                                                                        setSendStatus(false);
+                                                                    }}
+                                                                    type="checkbox"
+                                                                    appearance="panel"
+                                                                    heading="Immediately"
+                                                                />
                                                             </div>
-                                                            <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
+                                                            <div>
+                                                                <Choice
+                                                                    checked={checkedItems.includes('2')}
+                                                                    name="choice-examples"
+                                                                    id="example-choice2"
+                                                                    onChange={(event) => {
+                                                                        onToggleCheckbox('2');
+                                                                        setSendStatus(true);
+                                                                    }}
+                                                                    type="checkbox"
+                                                                    appearance="panel"
+                                                                    heading="Schedule for later"
+                                                                />
+                                                            </div>
                                                         </div>
+                                                        <Spacing vertical="x-large">
+                                                            {isSendStatus ? (
+                                                                <div>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+
+                                                                    <ReactClickOutside
+                                                                        id="tooltip-click-outside"
+                                                                        excludeSelectors={[
+                                                                            '#snapshot-list-details-trigger',
+                                                                        ]}
+                                                                        callback={() => {
+                                                                            if (!ref.current.scrollStatus) {
+                                                                                setCalActive(false);
+                                                                            }
+                                                                        }}>
+                                                                        <Input
+                                                                            value={inputValue}
+                                                                            id="full-name"
+                                                                            label="Full name"
+                                                                            hideLabel={true}
+                                                                            placeholder="Date"
+                                                                            onChange={(event) => {
+                                                                                const {currentTarget} = event;
+
+                                                                                const {value} = currentTarget;
+
+                                                                                setInputValue(value);
+                                                                            }}
+                                                                            onBlur={(event) => {
+                                                                                // can also handle blur events and anything an input can use
+                                                                                console.log(
+                                                                                    'event:',
+                                                                                    event.currentTarget.value
+                                                                                );
+                                                                                // setCalActive(false);
+                                                                            }}
+                                                                            onFocus={() => {
+                                                                                setCalActive(true);
+                                                                            }}
+                                                                        />
+
+                                                                        <div className="c-cal">
+                                                                            <div className="c-cal__inner">
+                                                                                {isCalActive && (
+                                                                                    <Calendar
+                                                                                        id="example"
+                                                                                        numberOfMonths="one"
+                                                                                        date={{
+                                                                                            day: 2,
+                                                                                            month: 2,
+                                                                                            year: 2020,
+                                                                                        }}
+                                                                                        type="single-date"
+                                                                                        onSelectDate={({
+                                                                                            day,
+                                                                                            month,
+                                                                                            year,
+                                                                                        }) => {
+                                                                                            setSingleDate({
+                                                                                                day,
+                                                                                                month,
+                                                                                                year,
+                                                                                            });
+                                                                                        }}
+                                                                                    />
+                                                                                )}
+                                                                            </div>
+                                                                        </div>
+                                                                    </ReactClickOutside>
+
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                    <p>
+                                                                        Lorem ipsum dolor sit amet consectetur,
+                                                                        adipisicing elit. Incidunt quo unde quod porro
+                                                                        odio repellat sed aut qui asperiores inventore
+                                                                        quisquam corporis eveniet quas ipsam aliquam
+                                                                        laborum sint, quidem est.
+                                                                    </p>
+                                                                </div>
+                                                            ) : (
+                                                                <div>
+                                                                    <p>This is a immediate send</p>
+                                                                </div>
+                                                            )}
+                                                        </Spacing>
                                                     </Spacing>
-                                                ) : (
-                                                    undefined
-                                                )
-                                            }
-                                            {...{
-                                                appearance: exampleState.appearance,
-                                                hasCloseButton: exampleState.hasCloseButton,
-                                                hasDividers: exampleState.hasDividers,
-                                                isContentScrollable: exampleState.isContentScrollable,
-                                                isDismissibleOutside: exampleState.isDismissibleOutside,
-                                                isFullScreenHeight: exampleState.isFullScreenHeight,
-                                            }}
-                                        />
-                                    </DialogForm>
-                    : null }
-                    {exampleState.viewCategory === 'choicedialog' ? <ChoiceDialog
-                        onClose={() => {
-                        setDialogActive(false);
-                    }}
-                        title="Edit campaign name"
-                        primaryButtonSlot={
-                        <Button
-                            id="save" onClick={() => {
-                                setDialogActive(false);
-                            }}>Save</Button>}
-                        secondaryButtonSlot={exampleState.hasSecondaryButton ? <Button appearance="link-secondary" id="cancel">Cancel</Button> : undefined}
-                >
-                    <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
-                </ChoiceDialog> : null}
-                    {exampleState.viewCategory === 'alertdialog' ? <AlertDialog
-                        title="Cancel ‘My campaign 202058’?"
-                        message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
-                        primaryButtonSlot={
-                        <Button
-                            id="yes-cancel" onClick={() => {
-                                setDialogActive(false);
-                            }}>Yes, cancel</Button>}
-                        secondaryButtonSlot={exampleState.hasSecondaryButton ? <Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button> : undefined}
-                /> : null}
-                {exampleState.viewCategory === 'createdialog' ? <CreateDialog
-                    onClose={() => {
-                    setDialogActive(false);
-                }} panels={panelItems} /> : null}
+                                                }
+                                            />
+                                        ) : null}
                                     </React.Fragment>
                                 )}
                             </div>
