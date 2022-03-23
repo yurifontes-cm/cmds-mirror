@@ -212,6 +212,43 @@ export const SnackbarExamples = () => {
         </div>
     );
 
+    const snackbarFadeOutput = {
+        'snackbar':
+            `<div className={classNames({
+            'c-snackbar-wrapper': true,
+            'c-snackbar-wrapper--is-fading': isFading,
+        })}>
+            <Snackbar
+                id="example-error"${exampleState.hasIcon ? `
+                iconSlot={<WarningIcon />}` : ''} ${exampleState.hasAction ? `
+                action={{
+                    onClick: () => {},
+                    buttonText: 'Retry',
+                }}` : ''}
+            >
+                An error occurred while saving changes
+            </Snackbar>
+        </div>`,
+        'snackbar-wrapper':
+            `<div className={classNames({
+            'c-snackbar-wrapper': true,
+            'c-snackbar-wrapper--is-fading': isFading,
+        })}>
+            <SnackbarWrapper>
+                <Snackbar
+                    id="example-error"${exampleState.hasIcon ? `
+                    iconSlot={<WarningIcon />}` : ''} ${exampleState.hasAction ? `
+                    action={{
+                        onClick: () => {},
+                        buttonText: 'Retry',
+                    }}` : ''}
+                >
+                    An error occurred while saving changes
+                </Snackbar>
+            </SnackbarWrapper>
+        </div>`,
+    }
+
     const snackbarCodeOutput = {
         'snackbar': `<Snackbar
             id="example-error"${exampleState.hasIcon ? `
@@ -295,16 +332,61 @@ export const SnackbarExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
-                overrideOutput={`import React, {useState} from 'react';
-import {Snackbar${exampleState.composition === 'snackbar-wrapper' ? `, SnackbarWrapper` : ''}} from '@cmds/snackbar';
+                overrideOutput={`import React${exampleState.type === 'fade' ? `, {useState, useEffect}` : ''} from 'react';
+import {Snackbar${exampleState.composition === 'snackbar-wrapper' ? `, SnackbarWrapper` : ''}} from '@cmds/snackbar';${exampleState.hasIcon ? `
+import {WarningIcon} from '@cmds/icon';` : ''}
 
-const Example = () => {
+const Example = () => {${exampleState.type === 'fade' ? `
+
+    // This is only an example of how fading might work with useState.
+    // There can be other approaches.
+    const [isSnackbarActive, setSnackbarActive] = useState(true);
+    const [isFading, setFading] = useState(false);
+
+    const resetSnackbar = () => {
+        setSnackbarActive(true);
+        setFading(false);
+    }
+
+    useEffect(() => {
+        resetSnackbar(); // reset state on page load
+        const fadeSnackbar = setTimeout(() => {
+            setFading(true);
+        }, 2000); // this value may need to be adjusted for your use case
+        const removeSnackbar = setTimeout(() => {
+            setSnackbarActive(false);
+        }, 2500);
+        return () => {
+            clearTimeout(fadeSnackbar);
+            clearTimeout(removeSnackbar);
+        };
+    });` :''}
+
     return (
-        ${snackbarCodeOutput[exampleState.composition]}
+        ${exampleState.type === 'fade'
+            ? snackbarFadeOutput[exampleState.composition]
+            : snackbarCodeOutput[exampleState.composition]
+        }
     );
 }
 
 export {Example};`}
+                cssCode={exampleState.type === 'fade' && `// This CSS is just an example. May need to be adjusted for your use case.
+
+.c-snackbar-wrapper.c-snackbar-wrapper--is-fading {
+    animation: c-snackbar-wrapper-fade 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes c-snackbar-wrapper-fade {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}`}
             />
         </div>
     );
