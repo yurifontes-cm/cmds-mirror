@@ -243,7 +243,7 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
 
 export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
     {
-        link: `/admin/client/settings/${clientId}/clientdetails`,
+        link: `/admin/settings/${clientId}/clientdetails`,
         name: 'Client details',
         id: 'client-details',
         permissions: ['admin'],
@@ -251,7 +251,7 @@ export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: stri
         qaHook: 'client-setup',
     },
     {
-        link: `/admin/client/settings/${clientId}/people`,
+        link: `/admin/settings/${clientId}/people`,
         name: 'Users',
         id: 'people',
         permissions: ['admin'],
@@ -259,7 +259,7 @@ export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: stri
         qaHook: 'people',
     },
     {
-        link: `/admin/client/settings/${clientId}/emailsetup`,
+        link: `/admin/settings/${clientId}/emailsetup`,
         name: 'Email setup',
         id: 'emailsetup',
         permissions: ['admin'],
@@ -267,7 +267,7 @@ export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: stri
         qaHook: 'emailsetup',
     },
     {
-        link: `/admin/client/settings/${clientId}/analyticsandapi`,
+        link: `/admin/settings/${clientId}/analyticsandapi`,
         name: `Analytics & API`,
         id: 'analytics-api',
         permissions: ['admin'],

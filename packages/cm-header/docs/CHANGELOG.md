@@ -1,3 +1,6 @@
+### 16.1.8 (24 Mar 2022)
+* Change: `/client/` was removed from SettingMenu url because we support a new url format in the backend
+
 ### 16.1.1 (11 Mar 2022)
 * Fix: view plans hides on small screens
 
