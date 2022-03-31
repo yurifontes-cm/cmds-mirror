@@ -252,7 +252,7 @@ export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: stri
     },
     {
         link: `/admin/settings/${clientId}/people`,
-        name: 'Users',
+        name: 'People',
         id: 'people',
         permissions: ['admin'],
         chromeOptions: ['all'],
