@@ -2,6 +2,9 @@
  * Links for Site Navigation
  */
 
+import React from 'react';
+import {CogIcon} from '@cmds/icon';
+
 export const createSiteNavigationLinks = (clientId: string) => [
     {
         id: 'overview',
@@ -220,6 +223,7 @@ export interface AgencySecondaryLink {
     qaHook: string;
     id: string;
     divider?: boolean;
+    icon?: React.ReactNode;
 }
 
 export const createAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
@@ -241,14 +245,26 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
     },
 ];
 
+export const createRefreshAgencySiteSmallScreenNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
+    {
+        link: `/admin/settings/${clientId}/clientdetails/clientdetails`,
+        name: 'Settings',
+        id: 'client-details',
+        permissions: ['admin'],
+        chromeOptions: ['all'],
+        qaHook: 'client-settings',
+        icon: <CogIcon size="16" color="#fff" />,
+    },
+];
+
 export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
     {
-        link: `/admin/settings/${clientId}/clientdetails`,
+        link: `/admin/settings/${clientId}/clientdetails/clientdetails`,
         name: 'Client details',
         id: 'client-details',
         permissions: ['admin'],
         chromeOptions: ['all'],
-        qaHook: 'client-setup',
+        qaHook: 'client-details',
     },
     {
         link: `/admin/settings/${clientId}/people`,
