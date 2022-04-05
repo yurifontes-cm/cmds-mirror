@@ -665,7 +665,7 @@ const Example = () => {
     const onToggleCheckbox = (id: string) => {
 
         const newCheckedItems = checkedItems.includes(id) ?
-            checkedItems.concat(id) : checkedItems.filter((checkedItem) => checkedItem !== id);
+            checkedItems.filter((checkedItem) => checkedItem !== id) : checkedItems.concat(id);
 
         setCheckedItems(newCheckedItems);
     }`

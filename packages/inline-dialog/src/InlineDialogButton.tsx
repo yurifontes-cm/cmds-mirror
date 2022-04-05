@@ -4,14 +4,41 @@ import {CloseIcon} from '@cmds/icon';
 import './InlineDialogButton.scss';
 
 export interface InlineDialogButtonProps {
+    /**
+     * Text used to describe button action.
+     */
     assistiveText: string;
+    /**
+     * Allows a CSS class to be applied to the component.
+     */
     className?: string;
+    /**
+     * A unique identifier for the component.
+     */
     id?: string;
+    /**
+     * Contents of the button.
+     */
     children?: React.ReactNode;
+    /**
+     * Callback for key press on the button.
+     */
     onKeyDown?: (event?: React.KeyboardEvent) => void;
+    /**
+     * Callback for click on the button.
+     */
     onClick?: (event?: React.FormEvent<HTMLButtonElement>) => void;
+    /**
+     * Allows you to add an icon to the button.
+     */
     iconSlot?: React.ReactNode;
+    /**
+     * Signals if the button is dismissible (with a close icon).
+     */
     isDismissible?: boolean;
+    /**
+     * Callback for when the dismiss button is fired.
+     */
     onDismiss?: () => void;
 }
 
