@@ -308,10 +308,6 @@ const controls = [
                 name: 'UserCrossIcon',
                 id: 'UserCrossIcon',
             },
-            {
-                name: 'FilterIcon',
-                id: 'FilterIcon',
-            },
         ]
             .concat()
             .sort((a: any, b: any) => {
@@ -464,9 +460,11 @@ const IconExamples = () => {
         OpenDropdownIcon,
         CalendarIcon,
         CloseIcon,
+        CogIcon,
         CopyIcon,
         DeleteIcon,
         EditIcon,
+        ExternalLinkIcon,
         HideIcon,
         PreviewIcon,
         TagIcon,
@@ -486,6 +484,7 @@ const IconExamples = () => {
         ResetIcon,
         RemoveIcon,
         StepsIcon,
+        UserIcon,
         UserCheckIcon,
         UserCrossIcon,
         FilterIcon,
