@@ -10,7 +10,7 @@ interface Props extends BaseIconProps {
 class UserIcon extends PureComponent<Props, {}> {
     render() {
         return (
-            <Icon color="none" viewBox="0 0 23 23" {...this.props}>
+            <Icon color="none" viewBox="0 0 23 23" fill="none" {...this.props}>
                 <path
                     d="M20 20v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 10a4 4 0 100-8 4 4 0 000 8z"
                     stroke="currentColor"

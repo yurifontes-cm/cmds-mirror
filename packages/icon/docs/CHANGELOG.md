@@ -1,3 +1,6 @@
+#### 12.5.5 (6 Apr 2022)
+* Fix: Set `fill="none"` for `UserIcon`.
+
 #### 12.5.4 (6 Apr 2022)
 * Fix: Remove inline style for `FilterIcon`.
 
