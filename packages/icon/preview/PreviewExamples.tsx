@@ -24,6 +24,7 @@ import {
     StarIcon,
     StepsIcon,
     TickIcon,
+    UserIcon,
     UserCheckIcon,
     UserCrossIcon,
     CloseIcon,
@@ -278,6 +279,10 @@ const controls = [
                 id: 'RemoveIcon',
             },
             {
+                name: 'UserIcon',
+                id: 'UserIcon',
+            },
+            {
                 name: 'UserCheckIcon',
                 id: 'UserCheckIcon',
             },
@@ -430,6 +435,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         ResetIcon,
         RemoveIcon,
         StepsIcon,
+        UserIcon,
         UserCheckIcon,
         UserCrossIcon,
         CogIcon,

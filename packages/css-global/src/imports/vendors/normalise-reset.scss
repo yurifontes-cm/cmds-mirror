@@ -525,19 +525,6 @@ fieldset {
 
 
 /**
- * 1. Correct the text wrapping in Edge and IE.
- * 2. Correct the colour inheritance from `<fieldset>` elements in IE.
- */
-
-legend {
-    color: inherit; // [2]
-    display: table; // [1]
-    max-width: 100%; // [1]
-    white-space: normal; // [1]
-}
-
-
-/**
  * Add the correct vertical alignment in Chrome, Firefox, and Opera.
  */
 

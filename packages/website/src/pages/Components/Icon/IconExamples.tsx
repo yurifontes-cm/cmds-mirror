@@ -12,10 +12,12 @@ import IconSet, {
     CautionIcon,
     CheckIcon,
     CloseIcon,
+    CogIcon,
     CopyIcon,
     DeleteIcon,
     DownloadIcon,
     EditIcon,
+    ExternalLinkIcon,
     HorizontalArrowIcon,
     HideIcon,
     InfoIcon,
@@ -31,6 +33,7 @@ import IconSet, {
     TagIcon,
     ThumbnailIcon,
     TickIcon,
+    UserIcon,
     UserCheckIcon,
     UserCrossIcon,
     FilterIcon,
@@ -122,6 +125,10 @@ const controls = [
                 id: 'ArrowRightCircleIcon',
              },
              {
+                 name: 'CogIcon',
+                 id: 'CogIcon',
+             },
+             {
                  name: 'ClockIcon',
                  id: 'ClockIcon',
              },
@@ -129,11 +136,19 @@ const controls = [
                  name: 'EmailIcon',
                  id: 'EmailIcon',
              },
-                 {
+             {
+                 name: 'ExternalLinkIcon',
+                 id: 'ExternalLinkIcon',
+             },
+             {
+                 name: 'FilterIcon',
+                 id: 'FilterIcon',
+             },
+             {
                  name: 'GlobeIcon',
                  id: 'GlobeIcon',
              },
-                 {
+             {
                  name: 'HomeIcon',
                  id: 'HomeIcon',
              },
@@ -164,6 +179,10 @@ const controls = [
              {
                name: 'SendIcon',
                id: 'SendIcon',
+             },
+             {
+               name: 'UserIcon',
+               id: 'UserIcon',
              },
              {
                  name: 'VisibleIcon',
@@ -288,10 +307,6 @@ const controls = [
             {
                 name: 'UserCrossIcon',
                 id: 'UserCrossIcon',
-            },
-            {
-                name: 'FilterIcon',
-                id: 'FilterIcon',
             },
         ]
             .concat()
@@ -445,9 +460,11 @@ const IconExamples = () => {
         OpenDropdownIcon,
         CalendarIcon,
         CloseIcon,
+        CogIcon,
         CopyIcon,
         DeleteIcon,
         EditIcon,
+        ExternalLinkIcon,
         HideIcon,
         PreviewIcon,
         TagIcon,
@@ -467,6 +484,7 @@ const IconExamples = () => {
         ResetIcon,
         RemoveIcon,
         StepsIcon,
+        UserIcon,
         UserCheckIcon,
         UserCrossIcon,
         FilterIcon,

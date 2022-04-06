@@ -6,7 +6,10 @@ interface Props extends BaseIconProps {
     size: IconSize;
 }
 
-const CogIcon = ({color, ...props}: Props) => {
+const CogIcon = ({
+    color = 'currentColor',
+    ...props
+}: Props) => {
     return (
         <Icon
             fill="none"

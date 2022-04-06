@@ -1,3 +1,6 @@
+#### 18.4.3 (5 April 2022)
+* Fix: Missing hover state on primary button due to CSS specificity issue.
+
 #### 18.4.0 (14 Feb 2022)
 * Add: `onKeyDown` to button types to enable menu button style patterns.
 

@@ -1,3 +1,12 @@
+#### 12.5.5 (6 Apr 2022)
+* Fix: Set `fill="none"` for `UserIcon`.
+
+#### 12.5.4 (6 Apr 2022)
+* Fix: Remove inline style for `FilterIcon`.
+
+#### 12.5.3 (6 Apr 2022)
+* Fix: Apply default `currentColor` for `CogIcon` color.
+
 #### 12.5.0 (7 Dec 2021)
 * Add: New `MultiStateIcon` export for icons with multiple states.
 

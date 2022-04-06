@@ -11,10 +11,13 @@ import {
     CautionIcon,
     CheckIcon,
     CloseIcon,
+    CogIcon,
     CopyIcon,
     DownloadIcon,
     DeleteIcon,
     EditIcon,
+    ExternalLinkIcon,
+    FilterIcon,
     HideIcon,
     HorizontalArrowIcon,
     InfoIcon,
@@ -30,6 +33,7 @@ import {
     TagIcon,
     ThumbnailIcon,
     TickIcon,
+    UserIcon,
     UserCheckIcon,
     UserCrossIcon,
     ArrowRightCircleIcon,
@@ -67,53 +71,54 @@ const IconPreview = () => {
                 <HorizontalArrowIcon size={SIZE} isInlineBlock={true} />
                 <p>HorizontalArrow</p>
             </div>
-            
             <div className="cmds-docs-icon-preview__icon">
                 <ArrowRightCircleIcon size={SIZE} isInlineBlock={true} />
                 <p>ArrowRightCircle</p>
             </div>
 
+            {/* Row 2 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <CalendarIcon size={SIZE} isInlineBlock={true} />
                 <p>Calendar</p>
             </div>
-
-            {/* Row 2 */}
-
             <div className="cmds-docs-icon-preview__icon">
                 <CautionIcon size={SIZE} isInlineBlock={true} />
                 <p>Caution</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <CheckIcon size={SIZE} isInlineBlock={true} />
                 <p>Check</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <CloseCircleIcon size={SIZE} isInlineBlock={true} />
                 <p>CloseCircle</p>
-            </div>
-            <div className="cmds-docs-icon-preview__icon">
-                <CloseDropdownIcon size={SIZE} isInlineBlock={true} />
-                <p>CloseDropdown</p>
-            </div>
-
-            <div className="cmds-docs-icon-preview__icon">
-                <CMLogoIcon size={SIZE} isInlineBlock={true} />
-                <p>CMLogo</p>
             </div>
 
             {/* Row 3 */}
 
             <div className="cmds-docs-icon-preview__icon">
+                <CloseDropdownIcon size={SIZE} isInlineBlock={true} />
+                <p>CloseDropdown</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
+                <CMLogoIcon size={SIZE} isInlineBlock={true} />
+                <p>CMLogo</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
                 <ClockIcon size={SIZE} isInlineBlock={true} />
                 <p>Clock</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <CloseIcon size={SIZE} isInlineBlock={true} />
                 <p>Close</p>
+            </div>
+
+            {/* Row 4 */}
+
+            <div className="cmds-docs-icon-preview__icon">
+                <CogIcon size={SIZE} isInlineBlock={true} />
+                <p>Cog</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
                 <CopyIcon size={SIZE} isInlineBlock={true} />
@@ -128,22 +133,31 @@ const IconPreview = () => {
                 <p>Download</p>
             </div>
 
-            {/* Row 4 */}
+            {/* Row 5 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <EditIcon size={SIZE} isInlineBlock={true} />
                 <p>Edit</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <EmailIcon size={SIZE} isInlineBlock={true} />
                 <p>Email</p>
             </div>
-
+            <div className="cmds-docs-icon-preview__icon">
+                <ExternalLinkIcon size={SIZE} isInlineBlock={true} />
+                <p>ExternalLink</p>
+            </div>
             <div className="cmds-docs-icon-preview__icon">
                 <FileTextIcon size={SIZE} isInlineBlock={true} />
                 <p>FileText</p>
             </div>
 
+            {/* Row 6 */}
+
+            <div className="cmds-docs-icon-preview__icon">
+                <FilterIcon size={SIZE} isInlineBlock={true} />
+                <p>Filter</p>
+            </div>
             <div className="cmds-docs-icon-preview__icon">
                 <GlobeIcon size={SIZE} isInlineBlock={true} />
                 <p>Globe</p>
@@ -152,37 +166,36 @@ const IconPreview = () => {
                 <HideIcon size={SIZE} isInlineBlock={true} />
                 <p>Hide</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <HomeIcon size={SIZE} isInlineBlock={true} />
                 <p>Home</p>
             </div>
+
+            {/* Row 7 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <InfoIcon size={SIZE} isInlineBlock={true} />
                 <p>Info</p>
             </div>
-
-            {/* Row 5 */}
             <div className="cmds-docs-icon-preview__icon">
                 <ListIcon size={SIZE} isInlineBlock={true} />
                 <p>List</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <LineTickIcon size={SIZE} isInlineBlock={true} />
                 <p>LineTick</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <LoaderIcon size={SIZE} isInlineBlock={true} />
                 <p>Loader</p>
             </div>
 
+            {/* Row 8 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <MobileIcon size={SIZE} isInlineBlock={true} />
                 <p>Mobile</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <OpenDropdownIcon size={SIZE} isInlineBlock={true} />
                 <p>OpenDropdown</p>
@@ -196,7 +209,8 @@ const IconPreview = () => {
                 <p>Preview</p>
             </div>
 
-            {/* Row 6 */}
+            {/* Row 9 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <RemoveIcon size={SIZE} isInlineBlock={true} />
                 <p>Remove</p>
@@ -205,37 +219,36 @@ const IconPreview = () => {
                 <ResetIcon size={SIZE} isInlineBlock={true} />
                 <p>Reset</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <RotateIcon size={SIZE} isInlineBlock={true} />
                 <p>Rotate</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <SearchIcon size={SIZE} isInlineBlock={true} />
                 <p>Search</p>
             </div>
 
+            {/* Row 10 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <SegmentIcon size={SIZE} isInlineBlock={true} />
                 <p>Segment</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <SendIcon size={SIZE} isInlineBlock={true} />
                 <p>Send</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <StarIcon size={SIZE} isInlineBlock={true} />
                 <p>Star</p>
             </div>
-
-            {/* Row 7 */}
             <div className="cmds-docs-icon-preview__icon">
                 <TagIcon size={SIZE} isInlineBlock={true} />
                 <p>Tag</p>
             </div>
+
+            {/* Row 11 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <ThumbnailIcon size={SIZE} isInlineBlock={true} />
                 <p>Thumbnail</p>
@@ -245,21 +258,24 @@ const IconPreview = () => {
                 <p>Tick</p>
             </div>
             <div className="cmds-docs-icon-preview__icon">
+                <UserIcon size={SIZE} isInlineBlock={true} />
+                <p>User</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
                 <UserCheckIcon size={SIZE} isInlineBlock={true} />
                 <p>UserCheck</p>
             </div>
 
-            {/* Row 8 */}
+            {/* Row 12 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <UserCrossIcon size={SIZE} isInlineBlock={true} />
                 <p>UserCross</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <VisibleIcon size={SIZE} isInlineBlock={true} />
                 <p>Visible</p>
             </div>
-
             <div className="cmds-docs-icon-preview__icon">
                 <WarningIcon size={SIZE} isInlineBlock={true} />
                 <p>Warning</p>

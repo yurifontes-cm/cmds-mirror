@@ -86,7 +86,7 @@
 
 .cmds-button.cmds-button--primary:hover,
 .cmds-button.cmds-button--danger:hover {
-    background-color: var(--cmds-interface-button-primary-background-hover);
+    background: var(--cmds-interface-button-primary-background-hover);
     color: var(--cmds-interface-button-primary-text-color-hover); // [3]
 }
 

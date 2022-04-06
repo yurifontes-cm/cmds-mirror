@@ -1,9 +1,10 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {InlineDialog} from '@cmds/inline-dialog';
+import {InlineDialog, InlineDialogButton} from '@cmds/inline-dialog';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Choice} from '@cmds/choice';
+import {TagIcon} from '@cmds/icon';
 
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
@@ -15,6 +16,21 @@ import {ViewportData} from '@cmds/inline-dialog/dist/InlineDialog';
  * 1. The rules for controls, code generation also uses these to figure out what to do.
  */
 const controls = [
+    {
+        name: 'Button',
+        id: 'button',
+        type: 'union',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'InlineDialogButton',
+                id: 'inline-dialog-button',
+            },
+        ],
+    },
     {
         name: 'Offsets',
         id: 'offset',
@@ -83,6 +99,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const InlineDialogExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
+        button: 'default',
         offset: 'top-viewport',
         width: 'auto',
     });
@@ -218,9 +235,7 @@ const InlineDialogExamples = () => {
 
             return;
         }
-
-       
-    }\n`,
+    }`,
         default: '',
     };
 
@@ -252,6 +267,35 @@ const InlineDialogExamples = () => {
         ${leftString[offset] || leftString.default}
     }`;
 
+    const showButton = {
+        'default':
+            <Button id="search-filter" appearance="secondary" onClick={() => {}}>
+                All types
+            </Button>,
+        'inline-dialog-button':
+            <InlineDialogButton assistiveText={`Tag selected All types`} iconSlot={<TagIcon size="16" />}>
+                All types
+            </InlineDialogButton>,
+    }
+
+    const showExampleButtonCode = {
+        'default':
+            `<button
+                    id="search-filter"
+                    className="c-button-base"
+                    onClick={() => {console.log('button clicked')}} // your own function
+                >
+                    All types
+                </button>`,
+        'inline-dialog-button':
+            `<InlineDialogButton
+                    assistiveText="Tag selected All types"
+                    iconSlot={<TagIcon size="16" />}
+                >
+                    All types
+                </InlineDialogButton>`,
+    }
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -270,11 +314,7 @@ const InlineDialogExamples = () => {
                                     onOpenViewportCheck={offset === 'top-viewport' ? viewportCheck : undefined}
                                     isDialogControlledOpen={isDialogOpen}
                                     id="dialog-preview"
-                                    buttonSlot={
-                                        <Button id="search-filter" appearance="secondary" onClick={() => {}}>
-                                            All types
-                                        </Button>
-                                    }
+                                    buttonSlot={showButton[exampleState.button]}
                                     offset={dialogOffset}
                                     contentSlot={
                                         <Spacing inside="base">
@@ -349,13 +389,7 @@ const Example = () => {
                 setDialogOpen(isActive);
             }}
             buttonSlot={
-                <button
-                    id="search-filter"
-                    className="c-button-base"
-                    onClick={() => {console.log('button clicked')}} // your own function
-                >
-                    All types
-                </button>
+                ${showExampleButtonCode[exampleState.button]}
             }
             contentSlot={
                 <Spacing inside="base">
@@ -384,8 +418,8 @@ const Example = () => {
             }
             offset={dialogOffset}
             isDialogControlledOpen={isDialogOpen}${
-                exampleState.offset === 'top-viewport' ? `\n\t\t\tonOpenViewportCheck={viewportCheck}` : ''
-            }
+                exampleState.offset === 'top-viewport' ? `
+            onOpenViewportCheck={viewportCheck}` : ''}
             id="dialog-examplepreview"
         />
     );
