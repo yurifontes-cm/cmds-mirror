@@ -149,7 +149,7 @@ describe('Navigation', () => {
             commerce: true,
         };
 
-        const expected = [`/admin/settings/${clientId}/clientdetails/clientdetails`];
+        const expected = [`/admin/settings/${clientId}/clientdetails`];
         const results = getAgencyRefreshSiteSmallSubNavigationLinks(clientId, permissions, false);
 
         expect(results.length).toBe(1);

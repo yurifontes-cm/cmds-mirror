@@ -247,7 +247,7 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
 
 export const createRefreshAgencySiteSmallScreenNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
     {
-        link: `/admin/settings/${clientId}/clientdetails/clientdetails`,
+        link: `/admin/settings/${clientId}/clientdetails`,
         name: 'Settings',
         id: 'client-details',
         permissions: ['admin'],
@@ -259,7 +259,7 @@ export const createRefreshAgencySiteSmallScreenNavigationSecondaryLinks = (clien
 
 export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
     {
-        link: `/admin/settings/${clientId}/clientdetails/clientdetails`,
+        link: `/admin/settings/${clientId}/clientdetails`,
         name: 'Client details',
         id: 'client-details',
         permissions: ['admin'],
