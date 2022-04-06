@@ -146,7 +146,7 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
 
 .cmds-collapsed-menu-list__item-icon {
     display: inline-block;
-    margin-right: $cmds-g-form-connect-right-spacing;
+    margin-right: rem($cmds-g-space-tiny);
     margin-bottom: -2px;
 }
 
