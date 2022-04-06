@@ -40,3 +40,5 @@
     --cmds-interface-multi-state-icon-transition-speed: 1.3s;
     --cmds-interface-multi-state-icon-tick-delay: 0.6s;
 }
+
+.c-preview {color: lime}
