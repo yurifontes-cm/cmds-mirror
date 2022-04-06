@@ -1,3 +1,6 @@
+#### 12.5.4 (6 Apr 2022)
+* Fix: Remove inline style for `FilterIcon`.
+
 #### 12.5.3 (6 Apr 2022)
 * Fix: Apply default `currentColor` for `CogIcon` color.
 
