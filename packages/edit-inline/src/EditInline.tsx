@@ -15,6 +15,10 @@ interface EditInlineProps {
      */
     buttonText?: string;
     /**
+     * A function that is called when the component is exited out of the editable state.
+     */
+    onExit: () => void;
+    /**
      * A function that is called when the component is saved in the editable state.
      */
     onSave: (value: string) => void;
@@ -58,6 +62,7 @@ const EditInline = ({
     isInvalid,
     isFocusLockDisabled,
     id,
+    onExit = () => {},
     onSave = () => {},
     onTempChange = () => {},
     required,
@@ -91,6 +96,7 @@ const EditInline = ({
 
     const onBasicCancel = () => {
         setIsEditable(false);
+        onExit();
     }
 
     const onConfirmCommit = () => {
@@ -103,6 +109,7 @@ const EditInline = ({
     const onConfirmCancel = () => {
         setTemporarySavedValue(savedValue);
         setIsEditable(false);
+        // onExit();
     }
 
     const onCommit = type === 'confirm' ? onConfirmCommit : onBasicCommit;

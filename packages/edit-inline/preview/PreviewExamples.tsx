@@ -9,20 +9,24 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const [inputState, setInputState] = useState('My first campaign');
 
+    const onExampleExit = (input) => {
+        console.log('you typed in', input, 'when you escaped')
+    }
 
     return (
         <div style={{}}>
-        <EditInline
-            buttonText={hasButtonText ? 'Rename' : undefined}
-            id="default"
-            ariaLabel="Name your campaign"
-            onSave={(text: string) => {
-                setInputState(text);
-            }}
-            type={type}
-            value={inputState}
-            isInvalid={exampleState.isInvalid}
-        />
+            <EditInline
+                buttonText={hasButtonText ? 'Rename' : undefined}
+                id="default"
+                ariaLabel="Name your campaign"
+                onSave={(text: string) => {
+                    setInputState(text);
+                }}
+                onExit={() => onExampleExit(inputState)}
+                type={type}
+                value={inputState}
+                isInvalid={exampleState.isInvalid}
+            />
         </div>
     )
 }
