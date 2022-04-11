@@ -8,18 +8,27 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const {type, hasButtonText} = exampleState;
 
     const [inputState, setInputState] = useState('My first campaign');
+    const [isTextPrinted, setTextPrinted] = useState(false);
 
     const onExampleExit = (input) => {
-        console.log('you typed in', input, 'when you escaped')
+        setTextPrinted(true);
+    }
+
+    const showMessage = {
+        'basic': <p>Before exiting, you typed: <span style={{color: 'dodgerblue'}}>
+                {inputState}
+            </span></p>,
+        'confirm': <p>You edited the field, but then escaped. 🏰 Your change was not saved.</p>
     }
 
     return (
-        <div style={{}}>
+        <div>
             <EditInline
                 buttonText={hasButtonText ? 'Rename' : undefined}
                 id="default"
                 ariaLabel="Name your campaign"
                 onSave={(text: string) => {
+                    setTextPrinted(false);
                     setInputState(text);
                 }}
                 onExit={() => onExampleExit(inputState)}
@@ -27,6 +36,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 value={inputState}
                 isInvalid={exampleState.isInvalid}
             />
+            {(exampleState.shouldPrintOnExit && isTextPrinted) && (
+                <div style={{paddingTop: '16px'}}>
+                    {showMessage[type]}
+                </div>
+            )}
         </div>
     )
 }
@@ -58,7 +72,11 @@ const controls = [
             },
             {
                 name: 'Rename button',
-                id: 'hasButtonText'
+                id: 'hasButtonText',
+            },
+            {
+                name: 'Action on exit (click out or Esc)',
+                id: 'shouldPrintOnExit',
             }
         ],
     },
