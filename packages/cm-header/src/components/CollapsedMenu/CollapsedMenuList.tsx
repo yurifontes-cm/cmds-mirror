@@ -115,6 +115,7 @@ const CollapsedMenuList = ({
                                             className={classNames({
                                                 'cmds-collapsed-menu-list__item-link': true,
                                                 [`qa-collapsed-nav-secondary-link-${qaOverride ?? name}`]: true,
+                                                'cmds-collapsed-menu-list__item-with-icon': icon ? true : false,
                                                 'is-active': id === activePage,
                                             })}
                                             href={link}
