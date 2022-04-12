@@ -38,6 +38,10 @@ const controls = [
                 name: 'Invalid state',
                 id: 'isInvalid',
             },
+            {
+                name: 'Action on exit (click out or Esc)',
+                id: 'shouldPrintOnExit',
+            }
         ],
     },
 ];
@@ -60,6 +64,7 @@ const EditInlineExamples = () => {
     });
 
     const [inputState, setInputState] = useState('My first campaign');
+    const [isTextPrinted, setTextPrinted] = useState(false);
 
     useEffect(() => {
         const queryProps = getPropsFromQueryString();
@@ -103,6 +108,11 @@ const EditInlineExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+
+    const onExampleExit = () => {
+        setTextPrinted(true);
+    }
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -110,17 +120,26 @@ const EditInlineExamples = () => {
                     <ExampleRender
                         isResizable={true}
                         componentSlot={
-                            <EditInline
-                                buttonText={exampleState.hasButtonText ? `Rename` : undefined}
-                                id="default"
-                                ariaLabel="Name your campaign"
-                                onSave={(textValue) => {
-                                    setInputState(textValue);
-                                }}
-                                type={exampleState.type}
-                                value={inputState}
-                                isInvalid={exampleState.isInvalid}
-                            />
+                            <div style={{justifyContent: 'flex-start', display: 'flex', flexDirection: 'column', width: '100%'}}>
+                                <EditInline
+                                    buttonText={exampleState.hasButtonText ? `Rename` : undefined}
+                                    id="default"
+                                    ariaLabel="Name your campaign"
+                                    onSave={(textValue) => {
+                                        setTextPrinted(false);
+                                        setInputState(textValue);
+                                    }}
+                                    onExit={exampleState.shouldPrintOnExit ? onExampleExit : undefined}
+                                    type={exampleState.type}
+                                    value={inputState}
+                                    isInvalid={exampleState.isInvalid}
+                                />
+                                {(exampleState.shouldPrintOnExit && isTextPrinted) && (
+                                    <div style={{paddingTop: '32px'}}>
+                                        <p>You edited the field, but then escaped. 🏰</p>
+                                    </div>
+                                )}
+                            </div>
                         }
                     />
                     <ExampleControls
@@ -144,7 +163,11 @@ import {EditInline} from '@cmds/edit-inline';
 
 const Example = () => {
 
-    const [textValue, setTextValue] = useState('');
+    const [textValue, setTextValue] = useState(''); ${exampleState.shouldPrintOnExit ? `
+
+    const onExampleExit = () => {
+        console.log('You exited from the editing state.');
+    }` : ''}
 
     return (
         <EditInline${
@@ -159,7 +182,8 @@ const Example = () => {
             ariaLabel="Name your campaign"
             onSave={(text) => {
                 setTextValue(text);
-            }}
+            }} ${exampleState.shouldPrintOnExit ? `
+            onExit={onExampleExit}` : ''}
             value={textValue} 
         />
     );

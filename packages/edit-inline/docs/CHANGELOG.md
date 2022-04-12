@@ -1,3 +1,6 @@
+#### 10.1.0 (11 Apr 2022)
+* Add: `onExit` prop to be called when exiting the editable state via either mouse or keyboard. Will also apply to the “Cancel” action in the `confirm` type.
+
 #### 10.0.1 (23 Apr 2021)
 * Fix: Make it so `EditInline` is less sensitive to layouts it lives in when it opens, making it so it doesn't shift vertically when it opens.
 
