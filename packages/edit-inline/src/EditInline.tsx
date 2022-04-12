@@ -15,6 +15,10 @@ interface EditInlineProps {
      */
     buttonText?: string;
     /**
+     * A function that is called when the component is exited out of the editable state, by either mouse or keyboard. In the `confirm` type, this will also be called when “Cancel” is clicked.
+     */
+    onExit?: () => void;
+    /**
      * A function that is called when the component is saved in the editable state.
      */
     onSave: (value: string) => void;
@@ -58,6 +62,7 @@ const EditInline = ({
     isInvalid,
     isFocusLockDisabled,
     id,
+    onExit = () => {},
     onSave = () => {},
     onTempChange = () => {},
     required,
@@ -91,6 +96,7 @@ const EditInline = ({
 
     const onBasicCancel = () => {
         setIsEditable(false);
+        onExit();
     }
 
     const onConfirmCommit = () => {
@@ -103,6 +109,7 @@ const EditInline = ({
     const onConfirmCancel = () => {
         setTemporarySavedValue(savedValue);
         setIsEditable(false);
+        onExit();
     }
 
     const onCommit = type === 'confirm' ? onConfirmCommit : onBasicCommit;
@@ -200,21 +207,27 @@ const EditInline = ({
                                     <div className="cmds-edit-inline__cancel-action">
                                         <div>or {` `}</div>
                                         <button
-                                            className="cmds-edit-inline__cancel-button" type="button" onKeyDown={(event) => {
+                                            className="cmds-edit-inline__cancel-button qa-edit-inline-cancel-button"
+                                            type="button"
+                                            onKeyDown={(event) => {
 
-                                            const {key} = event;
+                                                const {key} = event;
 
-                                            switch (key) {
-                                                case 'Escape': {
-                                                    onCancel();
-                                                    break;
+                                                switch (key) {
+                                                    case 'Escape': {
+                                                        onCancel();
+                                                        break;
+                                                    }
+                                                    default: {
+                                                        return;
+                                                    }
                                                 }
-                                                default: {
-                                                    return;
-                                                }
-                                            }
 
-                                        }} onClick={onCancel}>cancel</button>
+                                            }}
+                                            onClick={onCancel}
+                                        >
+                                            cancel
+                                        </button>
                                     </div>
                                 </div> : null }
                         </div>
