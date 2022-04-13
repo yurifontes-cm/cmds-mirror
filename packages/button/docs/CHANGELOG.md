@@ -1,3 +1,6 @@
+#### 18.5.0 (14 April 2022)
+* Add: `--cmds-interface-button-font-size` custom property.
+
 #### 18.4.3 (5 April 2022)
 * Fix: Missing hover state on primary button due to CSS specificity issue.
 
