@@ -6,6 +6,7 @@
         $cmds-button-primary-border-bottom-color $cmds-button-primary-border-color;
     --cmds-interface-button-text-shadow: $cmds-button-text-shadow-props $cmds-button-primary-text-shadow-color;
     --cmds-interface-button-box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color;
+    --cmds-interface-button-font-size: medium;
     --cmds-interface-button-font-weight: $cmds-g-font-weight-bold;
     --cmds-interface-button-border-radius: rem($cmds-button-border-radius);
     --cmds-interface-button-padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
@@ -43,6 +44,7 @@
     border-radius: var(--cmds-interface-button-border-radius);
     box-shadow: none;
     display: inline-block;
+    font-size: var(--cmds-interface-button-font-size);
     font-weight: var(--cmds-interface-button-font-weight);
     line-height: 1; // [1]
     outline: 0;
