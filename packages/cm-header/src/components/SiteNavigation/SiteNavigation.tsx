@@ -3,7 +3,7 @@ import {DirectLogo} from '../Direct/DirectLogo';
 import {Indicator} from '../Indicator/Indicator';
 import {HeaderUserDataContext} from '../../HeaderUserDataContext';
 import classNames from 'classnames';
-import {createAgencySiteNavigationSecondaryLinks, createSiteNavigationLinks, createRefreshedAgencySiteNavigationSecondaryLinks} from '../../CmHeader.paths';
+import {createAgencySiteNavigationSecondaryLinks, createSiteNavigationLinks, createRefreshAgencySiteSmallScreenNavigationSecondaryLinks, createRefreshedAgencySiteNavigationSecondaryLinks} from '../../CmHeader.paths';
 import {Permissions, ActivePage} from '../../CmHeader.types';
 import {ActivePageContext} from '../../ActivePageContext';
 import {NAVIGATION_PAGE} from '../../CmHeader.constants';
@@ -55,6 +55,21 @@ const getAgencyClientSubNavigationLinks = (clientId: string, permissions: Permis
     });
 };
 
+const getAgencyRefreshSiteSmallSubNavigationLinks = (clientId: string, permissions: Permissions, isTabsMode: boolean) => {
+    return createRefreshAgencySiteSmallScreenNavigationSecondaryLinks(clientId!).filter((item) => {
+        const hasNoPermissionRequirement = item.permissions.length === 0;
+
+        if (hasNoPermissionRequirement) {
+            return true;
+        }
+
+        return (
+            permissions!.admin ||
+            (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
+        );
+    });
+};
+
 const getAgencyRefreshedSubNavigationLinks = (clientId: string, permissions: Permissions, isTabsMode: boolean) => {
     return createRefreshedAgencySiteNavigationSecondaryLinks(clientId!).filter((item) => {
         const hasNoPermissionRequirement = item.permissions.length === 0;
@@ -80,6 +95,10 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
         ? getAgencyClientSubNavigationLinks(clientId!, permissions!, isTabsMode!)
         : undefined;
 
+    const agencyClientSmallScreenSubNavigation = shouldDisplayAlternativeSettings(permissions!)
+        ? getAgencyRefreshSiteSmallSubNavigationLinks(clientId!, permissions!, isTabsMode!)
+        : agencyClientSubNavigation;
+
     return (
         <React.Fragment>
             <nav aria-label="Main navigation" className="cmds-site-navigation">
@@ -89,7 +108,7 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
                         links={siteLinksWithPermissions.map((linkWithPermisions) => {
                             return {...linkWithPermisions, qaHook: linkWithPermisions.qaOverride};
                         })}
-                        secondaryLinks={agencyClientSubNavigation}
+                        secondaryLinks={agencyClientSmallScreenSubNavigation}
                         title={isDirectAccount ? undefined : clientName}
                     />
                     {!isDirectAccount && !isTabsMode ? <TakeoverAgencyClientNavigation /> : null}
@@ -155,4 +174,4 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     );
 };
 
-export {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks};
+export {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks, getAgencyRefreshSiteSmallSubNavigationLinks};

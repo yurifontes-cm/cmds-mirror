@@ -1,3 +1,7 @@
+### 16.1.10 (31 Mar 2022)
+* Change: `Users` link was renamed to `People` in our cm-header SettingMenu
+* Change: `Settings` replaces `My Templates` and `Client settings` in the Small Screen responsive menu when `clientsettingsrefresh` flag is enabled
+
 ### 16.1.8 (24 Mar 2022)
 * Change: `/client/` was removed from SettingMenu url because we support a new url format in the backend
 

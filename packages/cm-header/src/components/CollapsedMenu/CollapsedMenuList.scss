@@ -144,6 +144,16 @@ $cmds-cm-header-collapsed-menu-transition-delay-10: 1s;
     outline: 0;
 }
 
+.cmds-collapsed-menu-list__item-with-icon {
+    display: flex;
+    align-items: center;
+}
+
+.cmds-collapsed-menu-list__item-icon {
+    display: inline-block;
+    margin-right: rem($cmds-g-space-tiny);
+}
+
 .cmds-cm-header--agency .cmds-collapsed-menu-list--light .cmds-collapsed-menu-list__item-link:focus {
     background-color: $cmds-g-color-grey-200;
     outline: 0;

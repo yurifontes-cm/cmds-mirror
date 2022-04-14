@@ -1,6 +1,6 @@
 import React from 'react';
 import {HeaderUserDataProvider} from '../../HeaderUserDataContext';
-import {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks} from './SiteNavigation';
+import {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks, getAgencyRefreshSiteSmallSubNavigationLinks} from './SiteNavigation';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 
@@ -131,6 +131,28 @@ describe('Navigation', () => {
         const results = getAgencyClientSubNavigationLinks(clientId, permissions, false);
 
         expect(results.length).toBe(2);
+        expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
+    });
+
+    it('should get secondary links for agency admin displayed correctly', () => {
+        const clientId = '123';
+        const permissions = {
+            overview: true,
+            campaigns: true,
+            automation: true,
+            transactional: true,
+            admin: true,
+            subscribers: true,
+            insights: true,
+            integrations: true,
+            templates: true,
+            commerce: true,
+        };
+
+        const expected = [`/admin/settings/${clientId}/clientdetails`];
+        const results = getAgencyRefreshSiteSmallSubNavigationLinks(clientId, permissions, false);
+
+        expect(results.length).toBe(1);
         expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
     });
 
