@@ -15,4 +15,12 @@ export const UIPatternSearchTerms = [
         displayText: 'Tables',
         identifier: '/ui-patterns/tables',
     },
+    {
+        searchType: 'patterns',
+        name: 'Searching and filtering',
+        id: 'Search',
+        keywords: ['search', 'filter', 'find'],
+        displayText: 'Searching and filtering',
+        identifier: '/ui-patterns/search',
+    },
 ];

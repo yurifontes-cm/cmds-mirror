@@ -8,6 +8,10 @@ const customProps = [
         description: 'Access to the text-shadow',
     },
     {
+        name: '--cmds-interface-button-font-size',
+        description: 'Access to the font-size',
+    },
+    {
         name: '--cmds-interface-button-font-weight',
         description: 'Access to the font-weight',
     },
