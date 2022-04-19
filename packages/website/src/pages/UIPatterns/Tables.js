@@ -12,7 +12,7 @@ import {SkeletonLoader, SkeletonLoaderItem} from '@cmds/skeleton-loader';
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Button} from '@cmds/button';
 import {Icon, CopyIcon, DeleteIcon, ListIcon, SearchIcon, TagIcon, ThumbnailIcon} from '@cmds/icon';
-import {Tooltip, TooltipPopover} from '@cmds/tooltip';
+import {TooltipPopover} from '@cmds/tooltip';
 
 import './Tables.scss';
 
