@@ -1,0 +1,31 @@
+/**
+* Button focus
+*/
+
+:root {
+    --cmds-interface-focus-button-parent-background-color: $cmds-g-color-white;
+    --cmds-interface-focus-button-box-shadow-border: inset 0 0 0 0 transparent;
+}
+
+.cmds-focus-button {
+    outline: 0;
+    transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+.cmds-focus-button:focus {
+    box-shadow: var(--cmds-interface-focus-button-box-shadow-border),
+        0 0 0 2px var(--cmds-interface-focus-button-parent-background-color), 0 0 0 4px $cmds-g-color-blue-400;
+}
+
+/**
+* Anchor focus
+*/
+
+.cmds-focus-anchor {
+    transition: outline $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+.cmds-focus-anchor:focus {
+    outline: 2px solid $cmds-g-color-blue-400;
+    outline-offset: 2px;
+}

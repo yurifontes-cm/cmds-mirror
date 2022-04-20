@@ -1,5 +1,5 @@
-import React, { Component } from 'react';
-import { ReactPreviewApp } from '@cm-utils/react-preview-app';
+import React, {Component} from 'react';
+import {ReactPreviewApp} from '@cm-utils/react-preview-app';
 import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
 import '../src/index.scss';
@@ -26,7 +26,9 @@ const EnvelopeTypographyExample = () => (
 
 const LabelExample = () => (
     <div>
-        <label className="cmds-label" htmlFor="something">How does html work?</label>
+        <label className="cmds-label" htmlFor="something">
+            How does html work?
+        </label>
         <input type="text" value="hi" />
     </div>
 );
@@ -60,10 +62,11 @@ const gridLayoutCardGrid = () => (
         <div className="cmds-grid-3">
             3 columns
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
-                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-                proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+                ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+                deserunt mollit anim id est laborum.
             </p>
         </div>
         <div className="cmds-grid-3">3 columns</div>
@@ -74,17 +77,19 @@ const gridLayoutCardGrid = () => (
         <div className="cmds-grid-3">
             3 columns
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+                ex ea commodo consequat.
             </p>
         </div>
         <div className="cmds-grid-3">3 columns</div>
         <div className="cmds-grid-3">
             3 columns
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
-                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+                ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                fugiat nulla pariatur.
             </p>
         </div>
         <div className="cmds-grid-3">3 columns</div>
@@ -96,16 +101,19 @@ const gridLayoutCardGridSegment = () => (
         <div className="cmds-grid-4">
             4 columns
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.
             </p>
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.
             </p>
         </div>
         <div className="cmds-grid-4">
             4 columns
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.
             </p>
         </div>
     </div>
@@ -336,25 +344,39 @@ const spacingAutoLarge = () => (
 const spacingUtilVertical = () => (
     <div>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">
+                cmds-spacing--inner-large cmds-spacing--vertical-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">
+                cmds-spacing--inner-large cmds-spacing--vertical-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">
+                cmds-spacing--inner-large cmds-spacing--vertical-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">
+                cmds-spacing--inner-large cmds-spacing--vertical-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">
+                cmds-spacing--inner-large cmds-spacing--vertical-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">
+                cmds-spacing--inner-large cmds-spacing--vertical-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">
+                cmds-spacing--inner-large cmds-spacing--vertical-only
+            </div>
         </BackgroundElement>
     </div>
 );
@@ -362,25 +384,39 @@ const spacingUtilVertical = () => (
 const spacingUtilHorizontal = () => (
     <div>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">
+                cmds-spacing--inner-large cmds-spacing--horizontal-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">
+                cmds-spacing--inner-large cmds-spacing--horizontal-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">
+                cmds-spacing--inner-large cmds-spacing--horizontal-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">
+                cmds-spacing--inner-large cmds-spacing--horizontal-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">
+                cmds-spacing--inner-large cmds-spacing--horizontal-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">
+                cmds-spacing--inner-large cmds-spacing--horizontal-only
+            </div>
         </BackgroundElement>
         <BackgroundElement>
-            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">
+                cmds-spacing--inner-large cmds-spacing--horizontal-only
+            </div>
         </BackgroundElement>
     </div>
 );
@@ -768,7 +804,12 @@ const gridVerticallyAligned = () => (
         <div className="cmds-grid cmds-grid--gutter-h-small cmds-grid--v-center">
             <div className="cmds-grid__item">
                 <BorderElement>
-                    <div className="cmds-spacing--inner-2x-large">Veggies es bonus vobis, proinde vos postulo essum magis kohlrabi welsh onion daikon amaranth tatsoi tomatillo melon azuki bean garlic. Gumbo beet greens corn soko endive gumbo gourd. Parsley shallot courgette tatsoi pea sprouts fava bean collard greens dandelion okra wakame tomato. Dandelion cucumber earthnut pea peanut soko zucchini.</div>
+                    <div className="cmds-spacing--inner-2x-large">
+                        Veggies es bonus vobis, proinde vos postulo essum magis kohlrabi welsh onion daikon amaranth
+                        tatsoi tomatillo melon azuki bean garlic. Gumbo beet greens corn soko endive gumbo gourd.
+                        Parsley shallot courgette tatsoi pea sprouts fava bean collard greens dandelion okra wakame
+                        tomato. Dandelion cucumber earthnut pea peanut soko zucchini.
+                    </div>
                 </BorderElement>
             </div>
             <div className="cmds-grid__item">
@@ -778,7 +819,17 @@ const gridVerticallyAligned = () => (
             </div>
             <div className="cmds-grid__item">
                 <BorderElement>
-                    <div className="cmds-spacing--inner-2x-large">Jerky prosciutto picanha buffalo. Bresaola ground round strip steak pork capicola. Capicola rump pork chop pancetta sausage, ball tip fatback boudin sirloin chuck burgdoggen. Bresaola capicola pig shankle, chicken turkey corned beef. Chicken ham pancetta capicola spare ribs prosciutto. Chuck frankfurter ribeye, shoulder picanha turducken biltong burgdoggen shankle doner. Tenderloin pork loin short loin bresaola boudin pork. Biltong kevin bresaola capicola beef ribs leberkas sirloin landjaeger tri-tip short loin strip steak picanha pig meatloaf corned beef. Beef ribs bacon short ribs salami pork. Shankle prosciutto capicola, drumstick spare ribs turducken jowl ham bresaola cow. Short ribs pork loin leberkas shoulder ball tip venison meatloaf shank biltong hamburger jerky cupim bacon. Pancetta biltong turducken prosciutto, beef ribs jowl beef pastrami spare ribs.
+                    <div className="cmds-spacing--inner-2x-large">
+                        Jerky prosciutto picanha buffalo. Bresaola ground round strip steak pork capicola. Capicola rump
+                        pork chop pancetta sausage, ball tip fatback boudin sirloin chuck burgdoggen. Bresaola capicola
+                        pig shankle, chicken turkey corned beef. Chicken ham pancetta capicola spare ribs prosciutto.
+                        Chuck frankfurter ribeye, shoulder picanha turducken biltong burgdoggen shankle doner.
+                        Tenderloin pork loin short loin bresaola boudin pork. Biltong kevin bresaola capicola beef ribs
+                        leberkas sirloin landjaeger tri-tip short loin strip steak picanha pig meatloaf corned beef.
+                        Beef ribs bacon short ribs salami pork. Shankle prosciutto capicola, drumstick spare ribs
+                        turducken jowl ham bresaola cow. Short ribs pork loin leberkas shoulder ball tip venison
+                        meatloaf shank biltong hamburger jerky cupim bacon. Pancetta biltong turducken prosciutto, beef
+                        ribs jowl beef pastrami spare ribs.
                     </div>
                 </BorderElement>
             </div>
@@ -791,7 +842,12 @@ const gridHorizontallyAligned = () => (
         <div className="cmds-grid cmds-grid--h-center">
             <div className="cmds-grid__item">
                 <BorderElement>
-                    <div className="cmds-spacing--inner-2x-large">Veggies es bonus vobis, proinde vos postulo essum magis kohlrabi welsh onion daikon amaranth tatsoi tomatillo melon azuki bean garlic. Gumbo beet greens corn soko endive gumbo gourd. Parsley shallot courgette tatsoi pea sprouts fava bean collard greens dandelion okra wakame tomato. Dandelion cucumber earthnut pea peanut soko zucchini.</div>
+                    <div className="cmds-spacing--inner-2x-large">
+                        Veggies es bonus vobis, proinde vos postulo essum magis kohlrabi welsh onion daikon amaranth
+                        tatsoi tomatillo melon azuki bean garlic. Gumbo beet greens corn soko endive gumbo gourd.
+                        Parsley shallot courgette tatsoi pea sprouts fava bean collard greens dandelion okra wakame
+                        tomato. Dandelion cucumber earthnut pea peanut soko zucchini.
+                    </div>
                 </BorderElement>
             </div>
             <div className="cmds-grid__item">
@@ -801,7 +857,17 @@ const gridHorizontallyAligned = () => (
             </div>
             <div className="cmds-grid__item">
                 <BorderElement>
-                    <div className="cmds-spacing--inner-2x-large">Jerky prosciutto picanha buffalo. Bresaola ground round strip steak pork capicola. Capicola rump pork chop pancetta sausage, ball tip fatback boudin sirloin chuck burgdoggen. Bresaola capicola pig shankle, chicken turkey corned beef. Chicken ham pancetta capicola spare ribs prosciutto. Chuck frankfurter ribeye, shoulder picanha turducken biltong burgdoggen shankle doner. Tenderloin pork loin short loin bresaola boudin pork. Biltong kevin bresaola capicola beef ribs leberkas sirloin landjaeger tri-tip short loin strip steak picanha pig meatloaf corned beef. Beef ribs bacon short ribs salami pork. Shankle prosciutto capicola, drumstick spare ribs turducken jowl ham bresaola cow. Short ribs pork loin leberkas shoulder ball tip venison meatloaf shank biltong hamburger jerky cupim bacon. Pancetta biltong turducken prosciutto, beef ribs jowl beef pastrami spare ribs.
+                    <div className="cmds-spacing--inner-2x-large">
+                        Jerky prosciutto picanha buffalo. Bresaola ground round strip steak pork capicola. Capicola rump
+                        pork chop pancetta sausage, ball tip fatback boudin sirloin chuck burgdoggen. Bresaola capicola
+                        pig shankle, chicken turkey corned beef. Chicken ham pancetta capicola spare ribs prosciutto.
+                        Chuck frankfurter ribeye, shoulder picanha turducken biltong burgdoggen shankle doner.
+                        Tenderloin pork loin short loin bresaola boudin pork. Biltong kevin bresaola capicola beef ribs
+                        leberkas sirloin landjaeger tri-tip short loin strip steak picanha pig meatloaf corned beef.
+                        Beef ribs bacon short ribs salami pork. Shankle prosciutto capicola, drumstick spare ribs
+                        turducken jowl ham bresaola cow. Short ribs pork loin leberkas shoulder ball tip venison
+                        meatloaf shank biltong hamburger jerky cupim bacon. Pancetta biltong turducken prosciutto, beef
+                        ribs jowl beef pastrami spare ribs.
                     </div>
                 </BorderElement>
             </div>
@@ -840,7 +906,7 @@ const headingHeadlineLarge = () => (
     </div>
 );
 
-const headingTitle= () => (
+const headingTitle = () => (
     <div>
         <h1 className="cmds-heading-title">Heading with class cmds-heading-title</h1>
     </div>
@@ -861,19 +927,22 @@ const headingSuppText = () => (
 
 const lineClamp = () => (
     <div className="cmds-g-line-clamp" style={{backgroundColor: 'peachpuff', width: '250px'}}>
-        Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
+        Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people
+        get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
     </div>
 );
 
 const singleLineClamp = () => (
     <div className="cmds-g-single-line-clamp" style={{backgroundColor: 'peachpuff', width: '250px'}}>
-        Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
+        Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people
+        get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
     </div>
 );
 
 const truncate = () => (
     <div className="cmds-g-truncate" style={{backgroundColor: 'peachpuff', width: '250px'}}>
-        Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
+        Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people
+        get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
     </div>
 );
 
@@ -885,10 +954,7 @@ const link = () => (
 
 const linkSecondary = () => (
     <div>
-        <a
-            className="cmds-link--secondary"
-            href="https://www.campaignmonitor.com"
-        >
+        <a className="cmds-link--secondary" href="https://www.campaignmonitor.com">
             This is a link
         </a>
     </div>
@@ -926,32 +992,38 @@ const listBulletedNested = () => (
     <div>
         <ul className="cmds-list">
             <li>Red</li>
-            <li>Orange
+            <li>
+                Orange
                 <ul className="cmds-list">
                     <li>Tangerine</li>
                     <li>Peach</li>
                 </ul>
             </li>
-            <li>Yellow
+            <li>
+                Yellow
                 <ul className="cmds-list">
                     <li>Lemon</li>
                 </ul>
             </li>
-            <li>Green
+            <li>
+                Green
                 <ul className="cmds-list">
                     <li>Chartreuse</li>
                     <li>Emerald</li>
                     <li>Lime</li>
                 </ul>
             </li>
-            <li>Blue
+            <li>
+                Blue
                 <ul className="cmds-list">
                     <li>Azure</li>
                     <li>Cobalt</li>
                     <li>Cerulean</li>
-                </ul></li>
+                </ul>
+            </li>
             <li>Indigo</li>
-            <li>Violet
+            <li>
+                Violet
                 <ul className="cmds-list">
                     <li>Lavender</li>
                     <li>Mauve</li>
@@ -966,12 +1038,14 @@ const listBulletedNestedNumberedAndBulleted = () => (
     <div>
         <ul className="cmds-list">
             <li>Red</li>
-            <li>Orange
+            <li>
+                Orange
                 <ol className="cmds-numbered-list">
                     <li>Amber</li>
                     <li>Apricot</li>
                     <li>Champagne</li>
-                    <li>Coral
+                    <li>
+                        Coral
                         <ul className="cmds-list">
                             <li>Hex: #FF7F50</li>
                             <li>RGB: (255, 127, 80)</li>
@@ -984,7 +1058,8 @@ const listBulletedNestedNumberedAndBulleted = () => (
                     <li>Peach</li>
                     <li>Pumpkin</li>
                     <li>Rust</li>
-                    <li>Salmon
+                    <li>
+                        Salmon
                         <ul className="cmds-list">
                             <li>Hex: #FA8072</li>
                             <li>RGB: (250, 128, 114)</li>
@@ -994,7 +1069,8 @@ const listBulletedNestedNumberedAndBulleted = () => (
                     <li>Tangerine</li>
                 </ol>
             </li>
-            <li>Yellow
+            <li>
+                Yellow
                 <ul className="cmds-list">
                     <li>Lemon</li>
                 </ul>
@@ -1006,15 +1082,23 @@ const listBulletedNestedNumberedAndBulleted = () => (
 const listNumberedNestedBulleted = () => (
     <div>
         <ol className="cmds-numbered-list">
-            <li>Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken, salami tri-tip tenderloin short ribs short loin jowl.
+            <li>
+                Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken,
+                salami tri-tip tenderloin short ribs short loin jowl.
                 <ul className="cmds-list">
                     <li>turkey</li>
                     <li>sausage</li>
                     <li>short ribs</li>
                 </ul>
             </li>
-            <li>Shank landjaeger kevin biltong tri-tip drumstick chicken pork t-bone pork chop leberkas. Jerky porchetta landjaeger, cow corned beef strip steak frankfurter pork loin jowl tri-tip shoulder meatloaf sausage pastrami.</li>
-            <li>Rump prosciutto bresaola meatball porchetta. Ribeye turducken porchetta, boudin landjaeger frankfurter spare ribs kielbasa fatback rump shoulder meatball biltong.
+            <li>
+                Shank landjaeger kevin biltong tri-tip drumstick chicken pork t-bone pork chop leberkas. Jerky porchetta
+                landjaeger, cow corned beef strip steak frankfurter pork loin jowl tri-tip shoulder meatloaf sausage
+                pastrami.
+            </li>
+            <li>
+                Rump prosciutto bresaola meatball porchetta. Ribeye turducken porchetta, boudin landjaeger frankfurter
+                spare ribs kielbasa fatback rump shoulder meatball biltong.
                 <ul className="cmds-list">
                     <li>prosciutto</li>
                     <li>porchetta</li>
@@ -1029,7 +1113,8 @@ const listNumberedNestedBulleted = () => (
 const listNumberedNestedNumbered = () => (
     <div>
         <ol className="cmds-numbered-list">
-            <li>Alfa
+            <li>
+                Alfa
                 <ol className="cmds-numbered-list">
                     <li>One</li>
                     <li>Two</li>
@@ -1039,7 +1124,8 @@ const listNumberedNestedNumbered = () => (
             <li>Bravo</li>
             <li>Charlie</li>
             <li>Delta</li>
-            <li>Echo
+            <li>
+                Echo
                 <ol className="cmds-numbered-list">
                     <li>Four</li>
                     <li>Five</li>
@@ -1049,7 +1135,8 @@ const listNumberedNestedNumbered = () => (
             <li>Foxtrot</li>
             <li>Golf</li>
             <li>Hotel</li>
-            <li>India
+            <li>
+                India
                 <ol className="cmds-numbered-list">
                     <li>Seven</li>
                     <li>Eight</li>
@@ -1062,267 +1149,306 @@ const listNumberedNestedNumbered = () => (
     </div>
 );
 
+const InteractionClasses = () => (
+    <div>
+        <div>
+            Light
+            <div style={{display: 'flex', gap: '12px', padding: '12px'}}>
+                <button className="cmds-focus-button">Testing Button</button>
+                <a href="/#/default/interaction-classes" className="cmds-focus-button">
+                    Testing Anchor as button
+                </a>
+            </div>
+            <div style={{display: 'flex', gap: '12px', padding: '12px'}}>
+                <a href="/#/default/interaction-classes" className="cmds-focus-anchor">
+                    Testing Anchor
+                </a>
+                <button className="cmds-focus-anchor">Testing Button as anchor</button>
+            </div>
+        </div>
+        <div class="l-dark">
+            Dark
+            <div style={{display: 'flex', gap: '12px', padding: '12px'}}>
+                <button className="cmds-focus-button">Testing Button</button>
+                <a href="/#/default/interaction-classes" className="cmds-focus-button">
+                    Testing Anchor as button
+                </a>
+            </div>
+            <div style={{display: 'flex', gap: '12px', padding: '12px'}}>
+                <a href="/#/default/interaction-classes" className="cmds-focus-anchor">
+                    Testing Anchor
+                </a>
+                <button className="cmds-focus-anchor">Testing Button as anchor</button>
+            </div>
+        </div>
+    </div>
+);
+
 const examples = [
     {
         name: 'Envelope typography',
-        component: EnvelopeTypographyExample
+        component: EnvelopeTypographyExample,
     },
     {
         name: 'Grid layout: 2 column',
-        component: gridLayout2col
+        component: gridLayout2col,
     },
     {
         name: 'Grid layout: 2 column split',
-        component: gridLayout2colSplit
+        component: gridLayout2colSplit,
     },
     {
         name: 'Grid layout: Card grid',
-        component: gridLayoutCardGrid
+        component: gridLayoutCardGrid,
     },
     {
         name: 'Grid layout: Card grid for segment',
-        component: gridLayoutCardGridSegment
+        component: gridLayoutCardGridSegment,
     },
     {
         name: 'Inner spacing: X Small',
-        component: spacingInnerXSmall
+        component: spacingInnerXSmall,
     },
     {
         name: 'Inner spacing: Small',
-        component: spacingInnerSmall
+        component: spacingInnerSmall,
     },
     {
         name: 'Inner spacing: Base',
-        component: spacingInnerBase
+        component: spacingInnerBase,
     },
     {
         name: 'Inner spacing: Large',
-        component: spacingInnerLarge
+        component: spacingInnerLarge,
     },
     {
         name: 'Inner spacing: X Large',
-        component: spacingInnerXLarge
+        component: spacingInnerXLarge,
     },
     {
         name: 'Inner spacing: 2X Large',
-        component: spacingInner2XLarge
+        component: spacingInner2XLarge,
     },
     {
         name: 'Inner spacing: 3X Large',
-        component: spacingInner3XLarge
+        component: spacingInner3XLarge,
     },
     {
         name: 'Inner spacing: 4X Large',
-        component: spacingInner4XLarge
+        component: spacingInner4XLarge,
     },
     {
         name: 'Inner spacing: 5X Large',
-        component: spacingInner5XLarge
+        component: spacingInner5XLarge,
     },
     {
         name: 'Outer spacing: X Small',
-        component: spacingOuterXSmall
+        component: spacingOuterXSmall,
     },
     {
         name: 'Outer spacing: Small',
-        component: spacingOuterSmall
+        component: spacingOuterSmall,
     },
     {
         name: 'Outer spacing: Base',
-        component: spacingOuterBase
+        component: spacingOuterBase,
     },
     {
         name: 'Outer spacing: Large',
-        component: spacingOuterLarge
+        component: spacingOuterLarge,
     },
     {
         name: 'Outer spacing: X Large',
-        component: spacingOuterXLarge
+        component: spacingOuterXLarge,
     },
     {
         name: 'Outer spacing: 2X Large',
-        component: spacingOuter2XLarge
+        component: spacingOuter2XLarge,
     },
     {
         name: 'Outer spacing: 3X Large',
-        component: spacingOuter3XLarge
+        component: spacingOuter3XLarge,
     },
     {
         name: 'Outer spacing: 4X Large',
-        component: spacingOuter4XLarge
+        component: spacingOuter4XLarge,
     },
     {
         name: 'Outer spacing: 5X Large',
-        component: spacingOuter5XLarge
+        component: spacingOuter5XLarge,
     },
     {
         name: 'Auto spacing',
-        component: spacingAuto
+        component: spacingAuto,
     },
     {
         name: 'Auto spacing: Large',
-        component: spacingAutoLarge
+        component: spacingAutoLarge,
     },
     {
         name: 'Spacing util: Vertical only',
-        component: spacingUtilVertical
+        component: spacingUtilVertical,
     },
     {
         name: 'Spacing util: Horizontal only',
-        component: spacingUtilHorizontal
+        component: spacingUtilHorizontal,
     },
     {
         name: 'Grid gutter: Horizontal X Small',
-        component: gridGutterHorizontalXSmall
+        component: gridGutterHorizontalXSmall,
     },
     {
         name: 'Grid gutter: Horizontal Small',
-        component: gridGutterHorizontalSmall
+        component: gridGutterHorizontalSmall,
     },
     {
         name: 'Grid gutter: Horizontal Base',
-        component: gridGutterHorizontalBase
+        component: gridGutterHorizontalBase,
     },
     {
         name: 'Grid gutter: Horizontal Large',
-        component: gridGutterHorizontalLarge
+        component: gridGutterHorizontalLarge,
     },
     {
         name: 'Grid gutter: Horizontal X Large',
-        component: gridGutterHorizontalXLarge
+        component: gridGutterHorizontalXLarge,
     },
     {
         name: 'Grid gutter: Horizontal 2X Large',
-        component: gridGutterHorizontal2XLarge
+        component: gridGutterHorizontal2XLarge,
     },
     {
         name: 'Grid gutter: Horizontal 3X Large',
-        component: gridGutterHorizontal3XLarge
+        component: gridGutterHorizontal3XLarge,
     },
     {
         name: 'Grid gutter: Horizontal 4X Large',
-        component: gridGutterHorizontal4XLarge
+        component: gridGutterHorizontal4XLarge,
     },
     {
         name: 'Grid gutter: Horizontal 5X Large',
-        component: gridGutterHorizontal5XLarge
+        component: gridGutterHorizontal5XLarge,
     },
     {
         name: 'Grid gutter: Vertical X Small',
-        component: gridGutterVerticalXSmall
+        component: gridGutterVerticalXSmall,
     },
     {
         name: 'Grid gutter: Vertical Small',
-        component: gridGutterVerticalSmall
+        component: gridGutterVerticalSmall,
     },
     {
         name: 'Grid gutter: Vertical Base',
-        component: gridGutterVerticalBase
+        component: gridGutterVerticalBase,
     },
     {
         name: 'Grid gutter: Vertical Large',
-        component: gridGutterVerticalLarge
+        component: gridGutterVerticalLarge,
     },
     {
         name: 'Grid gutter: Vertical X Large',
-        component: gridGutterVerticalXLarge
+        component: gridGutterVerticalXLarge,
     },
     {
         name: 'Grid gutter: Vertical 2X Large',
-        component: gridGutterVertical2XLarge
+        component: gridGutterVertical2XLarge,
     },
     {
         name: 'Grid gutter: Vertical 3X Large',
-        component: gridGutterVertical3XLarge
+        component: gridGutterVertical3XLarge,
     },
     {
         name: 'Grid gutter: Vertical 4X Large',
-        component: gridGutterVertical4XLarge
+        component: gridGutterVertical4XLarge,
     },
     {
         name: 'Grid gutter: Vertical 5X Large',
-        component: gridGutterVertical5XLarge
+        component: gridGutterVertical5XLarge,
     },
     {
         name: 'Grid: Vertically aligned',
-        component: gridVerticallyAligned
+        component: gridVerticallyAligned,
     },
     {
         name: 'Grid: Horizontally aligned',
-        component: gridHorizontallyAligned
+        component: gridHorizontallyAligned,
     },
     {
         name: 'Heading',
-        component: heading
+        component: heading,
     },
     {
         name: 'Titles',
-        component: titleGroup
+        component: titleGroup,
     },
     {
         name: 'Heading: Headline',
-        component: headingHeadline
+        component: headingHeadline,
     },
     {
         name: 'Heading: Headline large',
-        component: headingHeadlineLarge
+        component: headingHeadlineLarge,
     },
     {
         name: 'Heading: Title',
-        component: headingTitle
+        component: headingTitle,
     },
     {
         name: 'Heading: Subtitle',
-        component: headingSubtitle
+        component: headingSubtitle,
     },
     {
         name: 'Heading: Supplementary text',
-        component: headingSuppText
+        component: headingSuppText,
     },
     {
         name: 'Line clamp: 2 lines',
-        component: lineClamp
+        component: lineClamp,
     },
     {
         name: 'Line clamp: Single line',
-        component: singleLineClamp
+        component: singleLineClamp,
     },
     {
         name: 'Truncate',
-        component: truncate
+        component: truncate,
     },
     {
         name: 'Link secondary',
-        component: linkSecondary
+        component: linkSecondary,
     },
     {
         name: 'List: Bulleted',
-        component: listBulleted
+        component: listBulleted,
     },
     {
         name: 'List: Numbered',
-        component: listNumbered
+        component: listNumbered,
     },
     {
         name: 'List: Bulleted nested',
-        component: listBulletedNested
+        component: listBulletedNested,
     },
     {
         name: 'List: Bulleted nested numbered and bulleted',
-        component: listBulletedNestedNumberedAndBulleted
+        component: listBulletedNestedNumberedAndBulleted,
     },
     {
         name: 'List: Numbered nested bulleted',
-        component: listNumberedNestedBulleted
+        component: listNumberedNestedBulleted,
     },
     {
         name: 'List: Numbered nested numbered',
-        component: listNumberedNestedNumbered
+        component: listNumberedNestedNumbered,
     },
     {
         name: 'Label for inputs',
         component: LabelExample,
-    }
+    },
+    {
+        name: 'Interaction classes',
+        component: InteractionClasses,
+    },
 ];
 
-export { Preview };
+export {Preview};
