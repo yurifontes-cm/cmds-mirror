@@ -38,14 +38,14 @@ const Numbers = () => {
                         <ul>
                             <li>39.1%</li>
                             <li>25.1</li>
-                            <li>429.57</li>
+                            <li>429.6</li>
                         </ul>
                     </UsagePanel>
                     <UsagePanel type="incorrect">
                         <ul>
                             <li>39.10%</li>
                             <li>25.132</li>
-                            <li>429.6</li>
+                            <li>429.57</li>
                         </ul>
                     </UsagePanel>
                 </div>
