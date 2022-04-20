@@ -82,11 +82,12 @@ const Navigation = () => {
                 isActive={activeCategory === 'ui-patterns'}
                 categoryItems={[
                     // {to: '/ui-patterns/forms', title: 'Forms'},
+                    {to: '/ui-patterns/states', title: 'Interactive states'},
                     {to: '/ui-patterns/dialogs', title: 'Dialogs'},
+                    {to: '/ui-patterns/search', title: 'Searching and filtering'},
                     {to: '/ui-patterns/tables', title: 'Tables'},
                     // {to: '/ui-patterns/loading', title: 'Loading'},
                     // {to: '/ui-patterns/notifications', title: 'Notifications'},
-                    {to: '/ui-patterns/search', title: 'Searching and filtering'},
                     // {to: '/ui-patterns/scrolling', title: 'Scrolling'},
                 ]}
             />
