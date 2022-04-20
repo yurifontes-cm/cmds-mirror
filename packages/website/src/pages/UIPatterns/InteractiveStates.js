@@ -3,6 +3,16 @@ import {Spacing} from '../../components/Spacing';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
 
+import {HoverStateButtonExample} from './InteractiveStatesExamples/HoverStateButtonExample';
+import {HoverStateExample} from './InteractiveStatesExamples/HoverStateExample';
+import {FocusStateExample} from './InteractiveStatesExamples/FocusStateExample';
+import {FocusStateButtonExample} from './InteractiveStatesExamples/FocusStateButtonExample';
+import {SelectedStateExample} from './InteractiveStatesExamples/SelectedStateExample';
+
+import {CombinedFocusHoverStateExample} from './InteractiveStatesExamples/CombinedFocusHoverStateExample';
+import {CombinedActiveFocusStateExample} from './InteractiveStatesExamples/CombinedActiveFocusStateExample';
+import {SelectedHoverStateExample} from './InteractiveStatesExamples/SelectedHoverStateExample';
+
 import './InteractiveStates.scss';
 
 const InteractiveStates = () => {
@@ -43,13 +53,17 @@ const InteractiveStates = () => {
                     <ul>
                         <li>A subtle change, such as a change in background color</li>
                         <li>The change should be enough to indicate that the element is interactive</li>
-                        <li>Colors should not be too dark – darker colors are a better option for active states (see
-                        below)</li>
+                        <li>Colors should not be too dark – darker colors are a better option
+                        for <a href="/#/ui-patterns/states/#selected">selected states</a></li>
                         <li>Corners are generally rounded if the element is not enclosed in something else,
-                        e.g. <a href="/#/components/dialog/">Dialog</a> close button</li>
+                        e.g. <a href="/#/components/drinks-menu/">DrinksMenu</a> close button</li>
                         <li>Corners are sharp when they are contained in another piece of UI, e.g. buttons
                         in <a href="/#/components/action-bar/">ActionBar</a></li>
                     </ul>
+                    <Spacing top="32" between="48" bottom="16">
+                        <HoverStateButtonExample />
+                        <HoverStateExample />
+                    </Spacing>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Focus state</h2>}
                         id="focus"
@@ -59,6 +73,10 @@ const InteractiveStates = () => {
                         <li>If the element has sufficient whitespace around it and is not too close to other UI, a 2px
                         gap matching the background color can be added</li>
                     </ul>
+                    <Spacing top="32" between="48" bottom="16">
+                        <FocusStateExample />
+                        <FocusStateButtonExample />
+                    </Spacing>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Active or selected state</h2>}
                         id="active"
@@ -98,13 +116,16 @@ const InteractiveStates = () => {
                     <p>The selected state is used for elements that need to visually indicate that they are:</p>
                     <ul>
                         <li>the selected option out of a group of options, such as toggling between list and card view
-                        in Campaigns, or</li>
-                        <li>are associated with a feature that may be in an active state, such as
+                        in Campaigns</li>
+                        <li>associated with a feature that may be in an active state, such as
                         an <a href="/#/components/button/examples?viewCategory=filterButton">FilterButton</a></li>
-                        <li>are associated with an item that may be open and can be dismissed, such as
+                        <li>associated with an item that may be open and can be dismissed, such as
                         an <a href="/#/components/inline-dialog?button=inline-dialog-button">InlineDialog</a> (only
                         when using InlineDialogButton)</li>
                     </ul>
+                    <Spacing top="32">
+                        <SelectedStateExample />
+                    </Spacing>
                     <p>The selected state should clearly show the element’s relationship with other elements on the
                     page. For this reason, we choose a dark shade of grey (compared to the hover state).</p>
                     <p>Although blue is often avoided, components such
@@ -125,6 +146,10 @@ const InteractiveStates = () => {
                     they apply when the two states are present. For example – applying some of the guidelines on this
                     page – an element with focus and hover states will have the blue focus ring as well as a darkened
                     background.</p>
+                    <Spacing top="24" between="48" bottom="16">
+                        <CombinedFocusHoverStateExample />
+                        <CombinedActiveFocusStateExample />
+                    </Spacing>
                     <HeadingWithLink
                         component={<h3>Selected &amp; hover</h3>}
                         id="selected-hover"
@@ -134,6 +159,9 @@ const InteractiveStates = () => {
                     elements in close proximity. The element will usually have its dark background and we rely on the
                     pointer cursor as feedback for a mouse, and the focus ring will still be present for keyboard users.
                     </p>
+                    <Spacing top="24">
+                        <SelectedHoverStateExample />
+                    </Spacing>
                 </div>
             </div>
         </div>
