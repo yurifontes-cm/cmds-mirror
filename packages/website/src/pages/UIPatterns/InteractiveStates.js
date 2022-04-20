@@ -33,7 +33,7 @@ const InteractiveStates = () => {
                         <li>Avoid blue for states that are not the focus state</li>
                         <li>Only apply rounded corners if the element itself has rouned corners</li>
                         <li>Treat all states differently and understand that they can also combine
-                        (two of them present at the same time, e.g. hover &amp; focus; hover &amp; active)</li>
+                        (two of them present at the same time, e.g. focus &amp; hover; hover &amp; active)</li>
                     </ul>
                     <p>Continue reading for more details on each of the different states.</p>
                     <HeadingWithLink
@@ -55,7 +55,7 @@ const InteractiveStates = () => {
                         id="focus"
                     />
                     <ul>
-                        <li>The preferred appearance is a 2px blue focus ring</li>
+                        <li>The preferred appearance is a <code>2px</code> blue focus ring</li>
                         <li>If the element has sufficient whitespace around it and is not too close to other UI, a 2px
                         gap matching the background color can be added</li>
                     </ul>
@@ -99,8 +99,11 @@ const InteractiveStates = () => {
                     <ul>
                         <li>the selected option out of a group of options, such as toggling between list and card view
                         in Campaigns, or</li>
-                        <li>are associated with an item that may be in an active state or are open, such as
-                        an <a href="/#/components/inline-dialog/">InlineDialog</a></li>
+                        <li>are associated with a feature that may be in an active state, such as
+                        an <a href="/#/components/button/examples?viewCategory=filterButton">FilterButton</a></li>
+                        <li>are associated with an item that may be open and can be dismissed, such as
+                        an <a href="/#/components/inline-dialog?button=inline-dialog-button">InlineDialog</a> (only
+                        when using InlineDialogButton)</li>
                     </ul>
                     <p>The selected state should clearly show the element’s relationship with other elements on the
                     page. For this reason, we choose a dark shade of grey (compared to the hover state).</p>
@@ -108,6 +111,29 @@ const InteractiveStates = () => {
                     as <a href="/#/components/choice/">Choice</a> use the color blue. The current pattern for blue is
                     that it is used when there are a very large amount of options for the user, and the selected
                     options need to stand out more than the color grey.</p>
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Combined or mulitple states</h2>}
+                        id="combined"
+                    />
+                    <p>There are some common combinations of states that can occur as a result of mulitple interactions
+                    from the user:</p>
+                    <ul>
+                        <li>focus &amp; hover</li>
+                        <li>selected &amp; focus</li>
+                    </ul>
+                    <p>For these combinations, the recommendation is to define the individual states and ensure that
+                    they apply when the two states are present. For example – applying some of the guidelines on this
+                    page – an element with focus and hover states will have the blue focus ring as well as a darkened
+                    background.</p>
+                    <HeadingWithLink
+                        component={<h3>Selected &amp; hover</h3>}
+                        id="selected-hover"
+                    />
+                    <p>In the case of a selected element, a hover state is rarely applied. The selected state is
+                    important for the context it is in, and a hover state can cause confusion when hovering other
+                    elements in close proximity. The element will usually have its dark background and we rely on the
+                    pointer cursor as feedback for a mouse, and the focus ring will still be present for keyboard users.
+                    </p>
                 </div>
             </div>
         </div>
