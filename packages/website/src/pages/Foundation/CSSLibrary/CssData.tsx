@@ -1,4 +1,12 @@
-export const cssLibData = [
+import React from 'react';
+
+export const cssLibData: {
+    id: string;
+    category: string;
+    name: string;
+    keywords: string[];
+    items: {name: string; description: React.ReactNode | string}[];
+}[] = [
     {
         id: 'layout-grouping',
         category: 'CSS Library',
@@ -69,7 +77,8 @@ export const cssLibData = [
             },
             {
                 name: 'cmds-g-truncate',
-                description: 'Truncates a piece of text to one line and appends an ellipsis. A width or max width may need to be specified on the parent.',
+                description:
+                    'Truncates a piece of text to one line and appends an ellipsis. A width or max width may need to be specified on the parent.',
             },
         ],
     },
@@ -146,6 +155,29 @@ export const cssLibData = [
             {
                 name: 'cmds-g-invisible',
                 description: 'Hides an element visually and from screenreaders, but maintain layout.',
+            },
+        ],
+    },
+    {
+        id: 'focus',
+        category: 'CSS Library',
+        name: 'Focus',
+        keywords: ['accessible', 'ring', 'interactive', 'state'],
+        items: [
+            {
+                name: 'cmds-focus-button',
+                description: (
+                    <React.Fragment>
+                        Adds a box-shadow focus ring to the button. In order for the inner ring to be the background
+                        colour, update the variable <code>--cmds-interface-focus-button-parent-background-color</code>.
+                        In order to add box-shadow border, update{' '}
+                        <code>--cmds-interface-focus-button-box-shadow-border</code>.
+                    </React.Fragment>
+                ),
+            },
+            {
+                name: 'cmds-focus-anchor',
+                description: 'Adds a outline focus ring to the anchor.',
             },
         ],
     },
