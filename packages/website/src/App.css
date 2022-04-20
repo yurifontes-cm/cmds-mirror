@@ -75,6 +75,8 @@
     --cmds-docs-color-code: #216a9b;
     --cmds-docs-color-code-highlight: #d4eafb;
 
+    --cmds-docs-mark-color: #216a9b;
+    --cmds-docs-mark-background: #e4f4ff;
     --cmds-docs-color-library-icon: #e1e1e4;
 
     /** alert boxes etc */
@@ -97,7 +99,7 @@
     --cmds-docs-letter-spacing-reduced: -0.25px;
 
     /** font size for headings */
-    --cmds-docs-font-size-heading-app-intro: 6rem;
+    --cmds-docs-font-size-heading-app-intro: 5.25rem;
     --cmds-docs-font-size-display-font-weight: 5rem;
     --cmds-docs-font-size-heading-page: 4rem;
     --cmds-docs-font-size-heading-large: 1.5rem;
@@ -299,4 +301,10 @@ kbd {
     padding: 0.35rem 0.45rem;
     margin-left: 0.1rem;
     margin-right: 0.1rem;
+}
+
+mark {
+    background-color: var(--cmds-docs-mark-background);
+    color: var(--cmds-docs-mark-color);
+    padding: 0.25em;
 }
