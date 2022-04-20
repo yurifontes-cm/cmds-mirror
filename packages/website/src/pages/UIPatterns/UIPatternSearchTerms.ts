@@ -3,7 +3,7 @@ export const UIPatternSearchTerms = [
         searchType: 'patterns',
         name: 'Interactive states',
         id: 'States',
-        keywords: ['states', 'hover', 'focus', 'interactive', 'click', 'mouse', 'keyboard', 'accessibility'],
+        keywords: ['states', 'hover', 'focus', 'active', 'pressed', 'interactive', 'click', 'mouse', 'keyboard', 'accessibility'],
         displayText: 'Interactive states',
         identifier: '/ui-patterns/states',
     },
