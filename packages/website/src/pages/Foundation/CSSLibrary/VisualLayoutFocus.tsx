@@ -42,12 +42,12 @@ const VisualLayoutFocus = () => {
                 </div>
 
                 <div className="cmds-docs-css-library-example-wrapper">
-                    <h3>Interactive dark mode</h3>
+                    <h3>Interactive different background</h3>
                     <LayoutExample>
                         <div
                             style={{
-                                background: '#303',
-                                '--cmds-interface-focus-button-parent-background-color': '#303',
+                                background: '#e9ebef',
+                                '--cmds-interface-focus-button-parent-background-color': '#e9ebef',
                             }}>
                             <Spacing inside="24">
                                 <div className="cmds-g-layout-grouping">
