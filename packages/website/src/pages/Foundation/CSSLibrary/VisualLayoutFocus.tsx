@@ -10,19 +10,15 @@ import './VisualLayoutFocus.scss';
 const VisualLayoutFocus = () => {
     return (
         <React.Fragment>
-            <h3>Focus</h3>
+            <h3>Focus visual</h3>
             <LayoutExample>
                 <Spacing inside="24">
-                    <img
-                        className="c-focus-example-image"
-                        src={buttonExample}
-                        alt="Button is focused with a blue rectangle around it"
-                    />
-                    <img
-                        className="c-focus-example-image"
-                        src={anchorExample}
-                        alt="Anchor is focused with a blue rectangle around it"
-                    />
+                    <div className="cmds-g-layout-grouping">
+                        <button style={{boxShadow: '0 0 0 2px #fff, 0 0 0 4px #63b1f9'}}>Example button</button>
+                        <a style={{outline: `2px solid #63b1f9`, outlineOffset: '2px'}} href="">
+                            Example anchor
+                        </a>
+                    </div>
                 </Spacing>
             </LayoutExample>
 

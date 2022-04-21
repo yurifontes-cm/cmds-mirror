@@ -1,5 +1,5 @@
 #### 16.1.0 (21 April 2022)
-* Add: Focus classes that can be added `button` and `anchor` elements.
+* Add: Focus classes that can be added `button` and `a` elements.
 
 #### 16.0.0 (5 April 2022)
 * Remove: IE-specific resets for `legend` element.
