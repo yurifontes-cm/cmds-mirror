@@ -39,6 +39,7 @@ import {
     ThumbnailIcon,
     CogIcon,
     FilterIcon,
+    LightbulbIcon,
     ArrowRightCircleIcon,
     ClockIcon,
     EmailIcon,
@@ -298,6 +299,10 @@ const controls = [
                 name :'FilterIcon',
                 id: 'FilterIcon',
             },
+            {
+                name :'LightbulbIcon',
+                id: 'LightbulbIcon',
+            },
         ]
             .concat()
             .sort((a: any, b: any) => {
@@ -440,6 +445,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         UserCrossIcon,
         CogIcon,
         FilterIcon,
+        LightbulbIcon,
         ArrowRightCircleIcon,
         ClockIcon,
         EmailIcon,
