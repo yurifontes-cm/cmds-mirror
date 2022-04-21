@@ -100,9 +100,7 @@ const InteractiveStates = () => {
                     a <a href="/#/ui-patterns/states/#selected">selected</a> state.</p>
                     <p>Common visual changes for pressed state:</p>
                     <ul>
-                        <li>A slightly different color to the hover state,
-                        e.g. <a href="/#/components/action-bar/">ActionBar</a>’s button is grey on hover but a very
-                        light blue when pressed</li>
+                        <li>A slightly different and darker color to the hover state</li>
                         <li>Using the CSS <code>transform</code> property to shift the element slightly so that it
                         visually looks “pressed”, e.g. <a href="/#/components/button/">Button</a></li>
                     </ul>
