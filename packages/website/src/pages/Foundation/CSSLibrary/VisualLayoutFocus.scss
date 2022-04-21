@@ -1,0 +1,11 @@
+.c-border-button-focus-example {
+    --cmds-interface-focus-button-box-shadow-border: inset 0 0 0 1px #d2d7df;
+
+    border-radius: 5px;
+    box-shadow: var(--cmds-interface-focus-button-box-shadow-border);
+    padding: 12px;
+}
+
+.c-focus-example-image {
+    height: 50px;
+}
