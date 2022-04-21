@@ -263,6 +263,12 @@ describe('Icon', () => {
 
         expect(container).toMatchSnapshot();
     });
+
+    it('should render LightbulbIcon', () => {
+        const {container} = render(<LightbulbIcon size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
 });
 
 describe('Icon with custom size', () => {
