@@ -54,6 +54,7 @@ import {
     UserCheckIcon,
     UserCrossIcon,
     UserIcon,
+    LightbulbIcon,
 } from './index';
 
 import {render, fireEvent} from '@testing-library/react';
