@@ -28,7 +28,7 @@ const InputExample = () => {
                         Cross button will clear the input
                     </TooltipPopover>
                 </div>
-                <div style={{width: '50%'}}>
+                <div style={{width: '522px'}}>
                     <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                         <div style={{flexGrow: '1'}}>
                             <SearchInput
