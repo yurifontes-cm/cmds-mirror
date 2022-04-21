@@ -12,6 +12,10 @@
     transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
+.cmds-focus-button:-moz-focusring {
+    outline: 0;
+}
+
 .cmds-focus-button:focus {
     box-shadow: var(--cmds-interface-focus-button-box-shadow-border),
         0 0 0 2px var(--cmds-interface-focus-button-parent-background-color), 0 0 0 4px $cmds-g-color-blue-400;
