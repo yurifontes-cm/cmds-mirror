@@ -101,6 +101,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 arrowPosition={exampleState.arrowPosition}
                                 type={exampleState.type}
                                 textAlign={exampleState.textAlign}
+                                offsetArrow={exampleState.offsetArrow}
                             >
                                 Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside. Write your own CSS to position the tooltip.
                             </TooltipPopover>
@@ -267,7 +268,7 @@ const controls = [
         type: 'input',
     },
     {
-        viewCategories: ['component-tooltip'],
+        viewCategories: ['component-tooltip', 'component-popover'],
         viewSubCategories: ['inline', 'button', 'link'],
         name: 'Arrow offset',
         id: 'offsetArrow',

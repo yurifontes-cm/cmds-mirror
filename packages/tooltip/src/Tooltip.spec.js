@@ -306,7 +306,7 @@ describe('Tooltip Slot', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--top-center').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__arrow')).toHaveStyle(`left: 5px`);
+        expect(container.querySelector('.cmds-tooltip__arrow')).toHaveStyle(`left: calc(50% + 5px)`);
     });
 
     it('should output correct arrow offset (bottom center)', () => {
@@ -321,7 +321,7 @@ describe('Tooltip Slot', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--bottom-center').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__arrow')).toHaveStyle(`left: 5px`);
+        expect(container.querySelector('.cmds-tooltip__arrow')).toHaveStyle(`left: calc(50% + 5px)`);
     });
 
     it('should output correct arrow offset (top left)', () => {
