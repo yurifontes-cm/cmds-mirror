@@ -15,3 +15,12 @@
     font-weight: 600;
     src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
 }
+
+.l-dark {
+    background: #202;
+    --cmds-interface-focus-button-parent-background-color: #202;
+}
+
+.l-dark a {
+    border-radius: 5px;
+}

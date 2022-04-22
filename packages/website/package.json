@@ -43,7 +43,7 @@
     "@cmds/cm-header": "^16.1.8-0",
     "@cmds/codeblock": "^2.0.4",
     "@cmds/colorpicker": "^2.5.5",
-    "@cmds/css-global": "^16.0.0",
+    "@cmds/css-global": "^16.0.1-1",
     "@cmds/css-internal": "^6.4.0",
     "@cmds/date-picker": "^2.0.2",
     "@cmds/datepicker": "^2.8.5",
