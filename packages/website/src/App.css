@@ -79,6 +79,8 @@
     --cmds-docs-mark-background: #e4f4ff;
     --cmds-docs-color-library-icon: #e1e1e4;
 
+    --cmds-docs-caption-color: #5a6979;
+
     /** alert boxes etc */
     --cmds-docs-border-radius: 0px;
     --cmds-docs-border-radius-not-quite-square: 2px;
@@ -307,4 +309,14 @@ mark {
     background-color: var(--cmds-docs-mark-background);
     color: var(--cmds-docs-mark-color);
     padding: 0.25em;
+}
+
+figure > div {
+    border: 1px solid var(--cmds-docs-color-border);
+}
+
+figcaption {
+    color: var(--cmds-docs-caption-color);
+    font-size: var(--cmds-docs-font-size-14);
+    margin-top: var(--cmds-docs-spacing-8);
 }
