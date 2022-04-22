@@ -54,7 +54,7 @@
     "@cmds/edit-inline": "^10.1.0",
     "@cmds/form-hint": "^4.0.2",
     "@cmds/form-label": "^1.0.4",
-    "@cmds/icon": "^12.5.5",
+    "@cmds/icon": "^12.5.6-1",
     "@cmds/inline-dialog": "^1.1.6",
     "@cmds/input": "^14.2.4",
     "@cmds/lozenge": "^3.4.4",

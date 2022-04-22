@@ -36,6 +36,7 @@ export {UserCrossIcon} from './UserCrossIcon';
 export {UserIcon} from './UserIcon';
 export {CogIcon} from './CogIcon';
 export {FilterIcon} from './FilterIcon';
+export {LightbulbIcon} from './LightbulbIcon';
 export {ArrowRightCircleIcon} from './ArrowRightCircleIcon';
 export {ClockIcon} from './ClockIcon';
 export {EmailIcon} from './EmailIcon';

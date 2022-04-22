@@ -1,3 +1,6 @@
+#### 12.5.6 (21 Apr 2022)
+* Add: `LightbulbIcon`.
+
 #### 12.5.5 (6 Apr 2022)
 * Fix: Set `fill="none"` for `UserIcon`.
 
