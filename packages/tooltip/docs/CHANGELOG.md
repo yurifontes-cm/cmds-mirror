@@ -1,3 +1,6 @@
+#### 7.0.0 (22 Apr 2022)
+* Change: Swap `top-left` and `top-right`, and `bottom-left` and `bottom-right` styling, as these property descriptions were incorrectly reversed.
+
 #### 6.5.3 (22 Mar 2022)
 * Fix: Make `position` property optional.
 

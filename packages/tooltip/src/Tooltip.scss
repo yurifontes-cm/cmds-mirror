@@ -127,45 +127,45 @@
     transform: translate(-50%, -50%);
 }
 
-.cmds-tooltip--bottom-right .cmds-tooltip__inner {
+.cmds-tooltip--bottom-left .cmds-tooltip__inner {
     left: auto;
     right: 0;
 }
 
-.cmds-tooltip--bottom-right .cmds-tooltip__arrow {
+.cmds-tooltip--bottom-left .cmds-tooltip__arrow {
     margin-right: rem(4);
     right: 0;
     transform: translateY(50%);
 }
 
-.cmds-tooltip--top-right .cmds-tooltip__inner {
+.cmds-tooltip--top-left .cmds-tooltip__inner {
     left: auto;
     right: 0;
 }
 
-.cmds-tooltip--top-right .cmds-tooltip__arrow {
+.cmds-tooltip--top-left .cmds-tooltip__arrow {
     margin-right: rem(4);
     right: 0;
     transform: translateY(-50%);
 }
 
-.cmds-tooltip--top-left .cmds-tooltip__inner {
+.cmds-tooltip--top-right .cmds-tooltip__inner {
     left: 0;
     right: auto;
 }
 
-.cmds-tooltip--top-left .cmds-tooltip__arrow {
+.cmds-tooltip--top-right .cmds-tooltip__arrow {
     left: 0;
     margin-left: rem(4);
     transform: translateY(-50%);
 }
 
-.cmds-tooltip--bottom-left .cmds-tooltip__inner {
+.cmds-tooltip--bottom-right .cmds-tooltip__inner {
     left: 0;
     right: auto;
 }
 
-.cmds-tooltip--bottom-left .cmds-tooltip__arrow {
+.cmds-tooltip--bottom-right .cmds-tooltip__arrow {
     left: 0;
     margin-left: rem(4);
     transform: translateY(50%);

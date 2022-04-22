@@ -216,7 +216,7 @@ describe('Tooltip Slot', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--top-left').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('left: 2px');
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('right: 2px');
     });
 
     it('should output correct offset (bottom left)', () => {
@@ -231,7 +231,7 @@ describe('Tooltip Slot', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--bottom-left').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`left: 2px`);
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`right: 2px`);
     });
 
     it('should output correct offset (bottom right)', () => {
@@ -246,7 +246,7 @@ describe('Tooltip Slot', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--bottom-right').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`right: 2px`);
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`left: 2px`);
     });
 
     it('should output correct offset (top right)', () => {
@@ -261,7 +261,7 @@ describe('Tooltip Slot', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tooltip--top-right').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`right: 2px`);
+        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`left: 2px`);
     });
 
     it('should output correct offset (left middle)', () => {

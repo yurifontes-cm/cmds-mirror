@@ -38,10 +38,10 @@ const generateTooltipVisibilityStyle = ({isCssControlled, isActive, offset, posi
         const directions: DirectionDictionary = {
             'bottom-center': {left: [`${offset}px`]},
             'top-center': {left: [`${offset}px`]},
-            'top-left': {left: [`${offset}px`]},
-            'bottom-left': {left: [`${offset}px`]},
-            'bottom-right': {right: [`${offset}px`]},
-            'top-right': {right: [`${offset}px`]},
+            'top-right': {left: [`${offset}px`]},
+            'bottom-right': {left: [`${offset}px`]},
+            'bottom-left': {right: [`${offset}px`]},
+            'top-left': {right: [`${offset}px`]},
             'left-middle': {top: [`calc(50% + ${offset}px)`]},
             'right-middle': {top: [`calc(50% + ${offset}px)`]},
         };
@@ -81,10 +81,10 @@ const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
     const directions: DirectionDictionary = {
         'bottom-center': {left: [`${offsetArrow}px`]},
         'top-center': {left: [`${offsetArrow}px`]},
-        'top-left': {left: [`${offsetArrow}px`]},
-        'bottom-left': {left: [`${offsetArrow}px`]},
-        'bottom-right': {right: [`${offsetArrow}px`]},
-        'top-right': {right: [`${offsetArrow}px`]},
+        'top-right': {left: [`${offsetArrow}px`]},
+        'bottom-right': {left: [`${offsetArrow}px`]},
+        'bottom-left': {right: [`${offsetArrow}px`]},
+        'top-left': {right: [`${offsetArrow}px`]},
         'left-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
         'right-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
     };
