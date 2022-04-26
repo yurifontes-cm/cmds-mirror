@@ -1,6 +1,7 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import classNames from 'classnames';
 import {NavLink} from 'react-router-dom';
+import {SubNavigationContext} from './SubNavigationContext';
 
 import './SubNavigationItem.scss';
 
@@ -41,6 +42,14 @@ interface SubNavigationItemProps {
      * Only shows active if it is the exact link, same as NavLink `exact`
      */
     exact?: boolean;
+    /**
+     * Function that gets called on navigation of item
+     */
+    onNavigate?: () => void;
+    /**
+     * When true the responsive menu will close on navigate. True by default
+     */
+    autoClose?: boolean;
 }
 
 const SubNavigationItem = ({
@@ -53,7 +62,11 @@ const SubNavigationItem = ({
     disabled,
     exact,
     appearance,
+    onNavigate = () => {},
+    autoClose = true,
 }: SubNavigationItemProps) => {
+    const {setMenuOpen} = useContext(SubNavigationContext);
+
     const componentClassNames = classNames({
         'cmds-sub-navigation-item': true,
         'cmds-sub-navigation-item--disabled': disabled,
@@ -70,7 +83,15 @@ const SubNavigationItem = ({
     return (
         <li className={componentClassNames}>
             {linkType === 'external' ? (
-                <a className={linkClassNames} href={to}>
+                <a
+                    className={linkClassNames}
+                    href={to}
+                    onClick={onNavigate}
+                    onKeyUp={(event) => {
+                        if (event.key === 'Enter') {
+                            onNavigate();
+                        }
+                    }}>
                     {name}
                     {statSlot}
                 </a>
@@ -80,7 +101,21 @@ const SubNavigationItem = ({
                     activeClassName="cmds-sub-navigation-item__href--active"
                     className={linkClassNames}
                     to={to}
-                    exact={exact}>
+                    exact={exact}
+                    onClick={() => {
+                        if (autoClose) {
+                            setMenuOpen(false);
+                        }
+                        onNavigate();
+                    }}
+                    onKeyUp={(event) => {
+                        if (event.key === 'Enter') {
+                            if (autoClose) {
+                                setMenuOpen(false);
+                            }
+                            onNavigate();
+                        }
+                    }}>
                     {name}
                     {statSlot}
                 </NavLink>
