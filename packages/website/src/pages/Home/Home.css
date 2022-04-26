@@ -3,15 +3,31 @@
 }
 
 .cmds-docs-home__title {
-    padding-top: 158px;
     font-size: var(--cmds-docs-font-size-heading-app-intro);
     font-weight: var(--cmds-docs-font-weight-heavy);
     max-width: var(--cmds-docs-dimensions-column-max-width);
     line-height: 1.15;
     letter-spacing: -1.35px;
     color: var(--cmds-docs-color-text-heavy);
+    padding-bottom: 30px;
+    padding-top: 148px;
 }
 
 .cmds-docs-home__title-highlight {
     color: var(--cmds-docs-color-text-light);
+}
+
+/**
+ * Same style as `kbd`
+ */
+
+.cmds-docs-home__highlight {
+    background-color: var(--cmds-docs-color-link-hover-background);
+    border: 1px solid var(--cmds-docs-color-border-link-sidebar-active);
+    border-radius: var(--cmds-docs-border-radius-round);
+    color: var(--cmds-docs-color-link);
+    font-family: inherit;
+    padding: 0.35rem 0.45rem;
+    margin-left: 0.1rem;
+    margin-right: 0.1rem;
 }

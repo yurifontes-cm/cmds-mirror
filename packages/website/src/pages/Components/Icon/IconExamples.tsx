@@ -52,6 +52,7 @@ import IconSet, {
     VisibleIcon,
     WarningIcon,
     CMLogoIcon,
+    LightbulbIcon,
 } from '@cmds/icon';
 
 import {Button} from '@cmds/button';
@@ -275,6 +276,10 @@ const controls = [
             {
                 name: 'InfoIcon',
                 id: 'InfoIcon',
+            },
+            {
+                name: 'LightbulbIcon',
+                id: 'LightbulbIcon',
             },
             {
                 name: 'TickIcon',
@@ -503,6 +508,7 @@ const IconExamples = () => {
         VisibleIcon,
         WarningIcon,
         CMLogoIcon,
+        LightbulbIcon,
     };
 
     const Tag = IconByType[exampleState.icon];
