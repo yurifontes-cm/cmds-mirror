@@ -35,15 +35,15 @@
  * Normally this would be scoped to `.cmds-toggle--orientation-default` and the .tsx file updated.
  */
 
-.cmds-toggle:not(.cmds-toggle--orientation-reversed) .cmds-toggle__box {
-    margin-left: rem(10); //
+.cmds-toggle:not(.cmds-toggle--orientation-reversed) .cmds-toggle__box, {
+    margin-left: rem(10);
 }
 
 .cmds-toggle.cmds-toggle--orientation-reversed .cmds-toggle__box {
     order: -1;
 }
 
-.cmds-g-visuallyhidden + .cmds-toggle__box {
+.cmds-g-visuallyhidden:not(.cmds-toggle--orientation-reversed) + .cmds-toggle__box {
     margin-left: 0;
 }
 
