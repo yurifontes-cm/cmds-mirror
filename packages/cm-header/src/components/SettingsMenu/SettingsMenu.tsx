@@ -17,6 +17,8 @@ const SettingsMenu = ({links}: SettingsMenuProps) => {
     const {activePage} = useContext(ActivePageContext);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
 
+    const isActive = ['templates', 'client-settings'].includes(activePage);
+
     return (
         <MenuButton
             className="qa-settings-menu"
@@ -24,7 +26,7 @@ const SettingsMenu = ({links}: SettingsMenuProps) => {
             onToggleMenu={(isOpen) => {
                 setHeaderLayer(isOpen);
             }}
-            triggerSlot={<SettingsMenuTrigger />}>
+            triggerSlot={<SettingsMenuTrigger isActive={isActive}/>}>
             <DropDownMenu
                 id="dropdown-menu-settings"
                 offsetTop={0}

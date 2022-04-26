@@ -133,6 +133,10 @@ const controls = [
                 name: 'Templates',
                 id: 'templates',
             },
+            {
+                name: 'Client settings',
+                id: 'client-settings',
+            },
         ],
     },
     {
