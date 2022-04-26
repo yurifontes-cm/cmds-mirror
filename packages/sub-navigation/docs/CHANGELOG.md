@@ -1,6 +1,8 @@
 #### 1.0.0 (27 April 2022)
 * Major version release. Add `SubNavigationContext` to manage opening and closing menu. Menu name changes based on active route. AutoClose menu on navigate by default.
-#### 0.0.9 (14 Feb 2022)
+#### 0.0.10 (15 Feb 2021)
+* 🧪 Experimental release. Change font size and line height
+#### 0.0.9 (14 Feb 2021)
 * 🧪 Experimental release. Update short description for website.
 #### 0.0.8 (14 Feb 2022)
 * 🧪 Experimental release. Fix non-responsive spacing for secondary SubNavigationItem appearance.
