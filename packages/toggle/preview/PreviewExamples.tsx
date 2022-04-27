@@ -62,6 +62,11 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Wrapper width',
+        id: 'wrapperWidth',
+        type: 'input',
+    },
 ];
 
 const controlSetup = {
@@ -129,7 +134,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
             />,
     }
 
-    return showToggle[exampleState.type];
+    const getWrapperStyle = (exampleState.wrapperWidth !== undefined || exampleState.wrapperWidth !== '') ? {width: exampleState.wrapperWidth} : {};
+
+    return (
+        <div style={getWrapperStyle}>
+            {showToggle[exampleState.type]}
+        </div>
+    );
 }
 
 
