@@ -4,6 +4,7 @@ const tokenMap = {
 	"$cmds-g-spacing-2x-small": "4px",
 	"$cmds-g-space-micro": "4px",
 	"$cmds-g-space-tiny": "8px",
+	"$cmds-g-space-mini": "12px",
 	"$cmds-g-spacing-x-small": "8px",
 	"$cmds-g-spacing-small": "12px",
 	"$cmds-g-space-small": "16px",
