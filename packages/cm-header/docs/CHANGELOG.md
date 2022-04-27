@@ -1,3 +1,6 @@
+### 16.1.11 (26 Apr 2022)
+* Change: SettingMenu now displays an underscore when active page is `client-settings` or `templates`
+
 ### 16.1.10 (31 Mar 2022)
 * Change: `Users` link was renamed to `People` in our cm-header SettingMenu
 * Change: `Settings` replaces `My Templates` and `Client settings` in the Small Screen responsive menu when `clientsettingsrefresh` flag is enabled
