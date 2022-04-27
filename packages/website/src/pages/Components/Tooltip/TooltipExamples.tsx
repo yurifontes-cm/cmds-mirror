@@ -132,7 +132,7 @@ const controls = [
         ],
     },
     {
-        viewCategories: ['component-popover', 'component-tooltip'],
+        viewCategories: ['component-popover'],
         name: 'Arrow position',
         id: 'arrowPosition',
         type: 'select',
@@ -211,6 +211,13 @@ const controls = [
         type: 'input',
     },
     {
+        viewCategories: ['component-tooltip', 'component-popover'],
+        viewSubCategories: ['inline', 'button', 'link'],
+        name: 'Arrow offset',
+        id: 'offsetArrow',
+        type: 'input',
+    },
+    {
         viewCategories: ['component-tooltip'],
         name: 'Tooltip trigger',
         id: 'trigger',
@@ -225,7 +232,7 @@ const controls = [
                 id: 'icon',
                 enableRule: (event: any, exampleState: any) => {
                     return {
-                        offset: 0,
+                        offset: undefined,
                     }
                 },
             },
@@ -294,6 +301,7 @@ const TooltipExamples = () => {
         viewCategory: 'component-tooltip',
         arrowPosition: 'bottom-center',
         offset: 0,
+        offsetArrow: 0,
     });
 
     const [isPopoverActive, setPopoverActive] = useState(true);
@@ -358,6 +366,7 @@ const TooltipExamples = () => {
                                     <TooltipPopover
                                         id="example-tooltip-click-outside"
                                         arrowPosition={exampleState.arrowPosition}
+                                        offsetArrow={exampleState.offsetArrow}
                                         textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                         type={exampleState.type}
                                         width={exampleState.width !== 'default' ? exampleState.width : undefined}>
@@ -378,6 +387,7 @@ const TooltipExamples = () => {
                         <div className="c-tooltip-example__infotip">
                             <TooltipPopover
                                 id="example-tooltip-click-outside"
+                                offsetArrow={exampleState.offsetArrow}
                                 arrowPosition={exampleState.arrowPosition}
                                 textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                 type={exampleState.type}
@@ -437,8 +447,9 @@ console.log('Clicked the star button')
         'button': {
             trigger: <button
                 className="c-preview-button" onClick={() => {
-console.log('Clicked the segment button')
-}}>
+                    console.log('Clicked the segment button')
+                }}
+            >
                 <Icon size="base">
                     <path
                         d="M18.465 10.835l3.707-3.3.07-.07.074-.1.042-.07.04-.09.023-.067.026-.122.008-.116-.003-.08-.023-.13-.036-.108-.034-.075-.074-.115-.049-.063-.026-.025-.037-.038-3.708-3.3a.85.85 0 00-1.415.634l.008.12c.028.196.124.378.277.515l2.039 1.815h-5.43c-1.441 0-2.33.733-3.298 2.316l-.386.66c-.944 1.65-1.401 2.124-2.215 2.124H2.6a.85.85 0 100 1.7h5.445c.777 0 1.23.431 2.089 1.906l.373.646.139.232c.968 1.583 1.857 2.316 3.298 2.316h5.429l-2.038 1.815a.848.848 0 00-.07 1.2.85.85 0 001.2.07l3.758-3.35.041-.049.078-.113.04-.078.028-.073.024-.085.013-.072.008-.115-.003-.08-.023-.13-.026-.083-.03-.072-.042-.077-.075-.106-.02-.023-.066-.066-3.705-3.298a.85.85 0 00-1.415.635l.008.119c.028.197.124.38.277.516l2.039 1.815h-5.43c-.773 0-1.224-.43-2.083-1.903l-.266-.462c-.547-.942-.91-1.46-1.388-1.885.479-.426.84-.943 1.388-1.885l.266-.462c.859-1.472 1.31-1.903 2.083-1.903h5.429l-2.038 1.815a.848.848 0 00-.07 1.2.85.85 0 001.2.07z"
@@ -480,6 +491,137 @@ console.log('Clicked the segment button')
         'right-middle': -3,
     }
 
+    const isValueDefined = (value: number | string) => value !== undefined && value !== 0 && value !== '';
+
+    const showPopoverTooltipCode = `
+        <div>
+            <button onClick={() => setPopoverActive(true)}><InfoIcon size="small" /></button>
+            {isPopoverActive &&
+                <ReactClickOutside
+                    id="tooltip-click-outside"
+                    callback={onClose}
+                >
+                    // wrap the TooltipPopover in a div and apply z-index
+                    // if you need it to appear above other elements
+                    <TooltipPopover ${
+                        exampleState.type === 'infotip'
+                            ? `
+                        type="infotip"`
+                            : ''
+                    } ${exampleState.width !== 'default'
+                            ? `
+                        width="${exampleState.width}"`
+                            : ''
+                    } ${isValueDefined(exampleState.offsetArrow)
+                            ? `
+                        offsetArrow={${exampleState.offsetArrow}}`
+                            : ''
+                    } ${exampleState.textAlign !== 'undefined'
+                            ? `
+                        textAlign="${exampleState.textAlign}"`
+                            : ''
+                    }
+                        id="example-tooltip-click-outside"
+                        arrowPosition="${exampleState.arrowPosition}"
+                    >
+                        <p>
+                            Click rate: 33.33% (9)<br />
+                            Click-to-open rate: 47.37%
+                        </p>
+                        <p><a href="#">What’s the difference?</a></p>
+                    </TooltipPopover>
+                </ReactClickOutside>
+            }
+        </div>`;
+
+    const showPopoverInfotipCode = `
+        <div className="c-tooltip-example">
+            <div className="c-tooltip-example__trigger"><Illustration /></div>
+            <div className="c-tooltip-example__infotip">
+                <TooltipPopover
+                    id="example-infotip"
+                    arrowPosition="${exampleState.arrowPosition}"
+                    type="${exampleState.type}" ${exampleState.width !== 'default'
+                        ? `
+                    width="${exampleState.width}"`
+                        : ''
+                    } ${isValueDefined(exampleState.offsetArrow)
+                        ? `
+                    offsetArrow={${exampleState.offsetArrow}}`
+                        : ''
+                    }
+                >
+                    <p>We are still working on this feature</p>
+                </TooltipPopover>
+            </div>
+        </div>`;
+
+    const showControlledCode = `
+        <TooltipControlled
+            id="info-tooltip"
+            type="${exampleState.type}"
+            tooltipSlot={<p>Out of the box</p>}
+            buttonSlot={
+                <IconButton id="tooltip-trigger" iconTitle="More information">
+                    <InfoIcon size="16" />
+                </IconButton>
+            } ${exampleState.positionTooltipControlled !== 'top-center'
+                ? `
+            position="${exampleState.positionTooltipControlled}"`
+                : ''
+            } ${isValueDefined(exampleState.offset)
+                ? `
+            offset={${exampleState.offset}}`
+                : ''}
+        />`;
+
+    const showTooltipCode = `
+        <Tooltip
+            id="example-tooltip" ${
+                exampleState.position !== 'bottom-center'
+                    ? `
+            position="${exampleState.position}"`
+                    : ''
+            } ${exampleState.type === 'infotip'
+                    ? `
+            type="infotip"`
+                    : ''
+            } ${exampleState.width !== 'default'
+                    ? `
+            width="${exampleState.width}"`
+                    : ''
+            } ${exampleState.textAlign !== 'undefined'
+                    ? `
+            textAlign="${exampleState.textAlign}"`
+                    : ''
+            } ${exampleState.type === 'tooltip' ? `
+            tooltipTriggerSlot={${tooltipData[exampleState.trigger].code}}
+            tooltipSlot={${tooltipData.tooltipSlot.code}}`
+                    : `
+            tooltipTriggerSlot={${infotipData[exampleState.trigger].code}}
+            tooltipSlot={${infotipData.tooltipSlot.code}}`
+            } ${exampleState.trigger === 'button' || exampleState.trigger === 'link'
+                    ? `
+            isTriggerFocusableElement={true}`
+                    : ''
+            } ${exampleState.trigger === 'icon' && exampleState.position !== 'bottom-center' && exampleState !== 'top-center'
+                    ? `
+            offset={${getIconOffset[exampleState.position]}}`
+                    : ''
+            } ${(exampleState.trigger !== 'icon' && isValueDefined(exampleState.offset))
+                    ? `
+            offset={${exampleState.offset}}`
+                    : ''
+            } ${(exampleState.trigger !== 'icon' && isValueDefined(exampleState.offsetArrow)) ? `
+            offsetArrow={${exampleState.offsetArrow}}`
+                    : ''
+            } ${exampleState.alwaysVisible
+                    ? `
+            isActive={true}`
+                    : ''
+            }
+        />`;
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -499,6 +641,7 @@ console.log('Clicked the segment button')
                                                 width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                                 textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                                 offset={exampleState.trigger === 'icon' ? getIconOffset[exampleState.position] : exampleState.offset}
+                                                offsetArrow={exampleState.trigger === 'icon' ? undefined : exampleState.offsetArrow}
                                                 tooltipTriggerSlot={getExampleData(exampleState.type)[exampleState.trigger].trigger}
                                                 tooltipSlot={getExampleData(exampleState.type).tooltipSlot.contents}
                                                 isTriggerFocusableElement={exampleState.trigger === 'button' || exampleState.trigger === 'link'}
@@ -566,140 +709,41 @@ console.log('Clicked the segment button')
 }` : ''}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {Tooltip, TooltipPopover, TooltipControlled} from '@cmds/tooltip'; ${exampleState.viewCategory === 'component-tooltipcontrolled' ? `
+import {Tooltip, TooltipPopover, TooltipControlled} from '@cmds/tooltip'; ${exampleState.viewCategory === 'component-tooltipcontrolled'
+    ? `
 import {IconButton} from '@cmds/button';
-import {InfoIcon} from '@cmds/icon';` : ''}
-${exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip'
-? `// ReactClickOutside allows the TooltipPopover to be dismissed when clicked outside
+import {InfoIcon} from '@cmds/icon';`
+    : ''
+} ${exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip'
+    ? `// ReactClickOutside allows the TooltipPopover to be dismissed when clicked outside
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-` : ''}
+`
+    : ''
+}
 const Example = () => {
 ${exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip'
-        ? `
+    ? `
     const [isPopoverActive, setPopoverActive] = useState(true);
 
     const onClose = () => {
         setPopoverActive(false);
     }
-` : ``}
-    return (${
-        exampleState.viewCategory === 'component-popover' && exampleState.type === 'infotip'
-            ? `
-        <div className="c-tooltip-example">
-            <div className="c-tooltip-example__trigger"><Illustration /></div>
-            <div className="c-tooltip-example__infotip">
-                <TooltipPopover
-                    id="example-infotip"
-                    arrowPosition="${exampleState.arrowPosition}"
-                    type="${exampleState.type}" ${exampleState.width !== 'default' ? `
-                    width="${exampleState.width}"` : ''}
-                >
-                    <p>We are still working on this feature</p>
-                </TooltipPopover>
-            </div>
-        </div>` : ''} ${
-        exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip'
-            ? `
-        <div>
-            <button onClick={() => setPopoverActive(true)}><InfoIcon size="small" /></button>
-            {isPopoverActive &&
-                <ReactClickOutside
-                    id="tooltip-click-outside"
-                    callback={onClose}
-                >
-                    // wrap the TooltipPopover in a div and apply z-index
-                    // if you need it to appear above other elements
-                    <TooltipPopover ${
-                        exampleState.type === 'infotip'
-                            ? `
-                        type="infotip"`
-                            : ''
-                    } ${
-                      exampleState.width !== 'default'
-                      ? `
-                        width="${exampleState.width}"`
-                      : ''
-                  } ${
-                      exampleState.textAlign !== 'undefined'
-                          ? `
-                        textAlign="${exampleState.textAlign}"`
-                          : ''
-                  }
-                        id="example-tooltip-click-outside"
-                        arrowPosition="${exampleState.arrowPosition}"
-                    >
-                        <p>
-                            Click rate: 33.33% (9)<br />
-                            Click-to-open rate: 47.37%
-                        </p>
-                        <p><a href="#">What’s the difference?</a></p>
-                    </TooltipPopover>
-                </ReactClickOutside>
-            }
-        </div>`
-            : ''}${exampleState.viewCategory === 'component-tooltipcontrolled' ? `
-        <TooltipControlled
-            id="info-tooltip"
-            type="${exampleState.type}"
-            tooltipSlot={<p>Out of the box</p>}
-            buttonSlot={
-                <IconButton id="tooltip-trigger" iconTitle="More information">
-                    <InfoIcon size="16" />
-                </IconButton>
-            }${
-                (exampleState.offset !== undefined &&
-                exampleState.offset !== 0 &&
-                exampleState.offset !== '') ? `
-            offset={${exampleState.offset}}` : ``}${
-                exampleState.positionTooltipControlled !== 'top-center' ? `
-            position="${exampleState.positionTooltipControlled}"` : ''}
-        />` : ''} ${exampleState.viewCategory === 'component-tooltip' ? `
-        <Tooltip
-            id="example-tooltip" ${
-                (exampleState.offset !== undefined &&
-                exampleState.offset !== 0 &&
-                exampleState.offset !== '') ? `
-            offset={${exampleState.offset}}` : ``
-            } ${
-                exampleState.position !== 'bottom-center'
-                    ? `
-            position="${exampleState.position}"`
-                    : ''
-            } ${
-                exampleState.type === 'infotip'
-                    ? `
-            type="infotip"`
-                    : ''
-            } ${
-                exampleState.width !== 'default'
-                    ? `
-            width="${exampleState.width}"`
-                    : ''
-            } ${
-                exampleState.textAlign !== 'undefined'
-                    ? `
-            textAlign="${exampleState.textAlign}"`
-                    : ''
-            } ${
-                exampleState.type === 'tooltip' ? `
-            tooltipTriggerSlot={${tooltipData[exampleState.trigger].code}}
-            tooltipSlot={${tooltipData.tooltipSlot.code}}`
-                    : `
-            tooltipTriggerSlot={${infotipData[exampleState.trigger].code}}
-            tooltipSlot={${infotipData.tooltipSlot.code}}`
-            } ${
-                exampleState.trigger === 'button' || exampleState.trigger === 'link'
-                    ? `
-            isTriggerFocusableElement={true}`
-                    : ''
-            } ${exampleState.trigger === 'icon' && exampleState.position !== 'bottom-center' && exampleState !== 'top-center' ? `
-            offset={${getIconOffset[exampleState.position]}}` : ''} ${
-                exampleState.alwaysVisible
-                    ? `
-            isActive={true}`
-                    : ''
-            }
-        />` : ''}
+`
+    : ''
+}
+    return (${exampleState.viewCategory === 'component-popover' && exampleState.type === 'infotip'
+            ? showPopoverInfotipCode
+            : ''
+        } ${exampleState.viewCategory === 'component-popover' && exampleState.type === 'tooltip'
+            ? showPopoverTooltipCode
+            : ''
+        } ${exampleState.viewCategory === 'component-tooltipcontrolled'
+            ? showControlledCode
+            : ''
+        } ${exampleState.viewCategory === 'component-tooltip'
+            ? showTooltipCode
+            : ''
+        }
     );
 }
 
