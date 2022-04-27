@@ -21,7 +21,7 @@ const SettingsMenu = ({links}: SettingsMenuProps) => {
 
     return (
         <MenuButton
-            className="qa-settings-menu"
+            className="qa-settings-menu cmds-settings-menu-button"
             id="settings-menu"
             onToggleMenu={(isOpen) => {
                 setHeaderLayer(isOpen);
@@ -29,7 +29,8 @@ const SettingsMenu = ({links}: SettingsMenuProps) => {
             triggerSlot={<SettingsMenuTrigger isActive={isActive}/>}>
             <DropDownMenu
                 id="dropdown-menu-settings"
-                offsetTop={0}
+                offsetTop={-3}
+                offsetRight={-10}
                 position="right">
                 <ul>
                     {links.map((settingsLink, settingsLinkIndex) => {

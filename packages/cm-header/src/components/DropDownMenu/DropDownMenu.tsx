@@ -9,16 +9,20 @@ interface DropDownMenuProps {
     id: string;
     offsetTop?: number;
     offsetLeft?: number;
+    offsetRight?: number;
 }
 
-const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft}: DropDownMenuProps) => {
+const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft, offsetRight}: DropDownMenuProps) => {
     const marginTop = offsetTop ? {marginTop: `${offsetTop}px`} : {};
 
     const marginLeft = offsetLeft ? {marginLeft: `${offsetLeft}px`} : {};
 
+    const marginRight = offsetRight ? {marginRight: `${offsetRight}px`} : {};
+
     const offsetStyles = {
         ...marginTop,
         ...marginLeft,
+        ...marginRight,
     };
 
     return (

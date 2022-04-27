@@ -5,6 +5,12 @@
     display: none;
 }
 
+.cmds-settings-menu-button {
+    .cmds-drop-down-menu__tip {
+        right: 14px;
+    }
+}
+
 @media (min-width: $cm-header-small-screen-breakpoint) {
     .cmds-settings-menu {
         display: block;
