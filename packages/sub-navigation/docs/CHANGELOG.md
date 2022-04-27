@@ -1,3 +1,5 @@
+#### 0.0.10 (15 Feb 2021)
+* 🧪 Experimental release. Change font size and line height
 #### 0.0.9 (14 Feb 2021)
 * 🧪 Experimental release. Update short description for website.
 #### 0.0.8 (14 Feb 2021)

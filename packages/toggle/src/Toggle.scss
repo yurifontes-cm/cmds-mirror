@@ -30,9 +30,12 @@
 
 /**
  * The Toggle “checkbox”.
+ *
+ * This rule uses `:not` to avoid breaking any associated snapshot tests (in implementation) in 6.7.6.
+ * Normally this would be scoped to `.cmds-toggle--orientation-default` and the .tsx file updated.
  */
 
-.cmds-toggle.cmds-toggle--orientation-default .cmds-toggle__box {
+.cmds-toggle:not(.cmds-toggle--orientation-reversed) .cmds-toggle__box {
     margin-left: rem(10);
 }
 
@@ -40,7 +43,7 @@
     order: -1;
 }
 
-.cmds-g-visuallyhidden + .cmds-toggle__box {
+.cmds-g-visuallyhidden:not(.cmds-toggle--orientation-reversed) + .cmds-toggle__box {
     margin-left: 0;
 }
 
