@@ -1,3 +1,6 @@
+#### 6.5.0 (27 Apr 2022)
+* Add: `$cmds-g-space-mini` for 12px spacing value.
+
 #### 6.4.0 (1 Mar 2022)
 * Add: `$cmds-g-space-micro` for 4px spacing value.
 
