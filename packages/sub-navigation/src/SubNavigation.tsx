@@ -48,7 +48,7 @@ const SubNavigation = ({children, qaClass, responsive, links}: SubNavigationProp
         const getActiveItem = (navigationItems: SubNavigationLinkType[]): SubNavigationLinkType | null => {
             return navigationItems.reduce((acc, item) => {
                 if (location.pathname.includes(item.to)) {
-                    return acc !== null && acc.to.length < item.to.length ? acc : item;
+                    return acc !== null && acc.to.length > item.to.length ? acc : item;
                 }
 
                 return acc;
