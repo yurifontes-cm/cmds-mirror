@@ -1,5 +1,7 @@
 ### 16.1.11 (26 Apr 2022)
 * Change: SettingMenu now displays an underscore when active page is `client-settings` or `templates`
+* Change: Letter spacing for Settings button text
+* Change: Settings menu is displayed a little bit up and right
 
 ### 16.1.10 (31 Mar 2022)
 * Change: `Users` link was renamed to `People` in our cm-header SettingMenu
