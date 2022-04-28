@@ -44,7 +44,6 @@
     border-radius: var(--cmds-interface-button-border-radius);
     box-shadow: none;
     display: inline-block;
-    font-size: var(--cmds-interface-button-font-size);
     font-weight: var(--cmds-interface-button-font-weight);
     line-height: 1; // [1]
     outline: 0;
@@ -82,6 +81,7 @@
     // stylelint-disable-next-line max-line-length
     box-shadow: var(--cmds-interface-button-box-shadow);
     color: var(--cmds-interface-button-primary-text-color);
+    font-size: var(--cmds-interface-button-font-size);
     // stylelint-disable-next-line max-line-length
     text-shadow: var(--cmds-interface-button-text-shadow);
 }

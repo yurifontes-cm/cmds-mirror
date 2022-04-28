@@ -1,7 +1,7 @@
 import React, {useEffect, useRef} from 'react';
 import {HashRouter as Router, Route, useParams} from 'react-router-dom';
 import {Spacing} from '@cmds/spacing';
-import {SubNavigation, SubNavigationItem, SubNavigationGroup} from '../src';
+import {SubNavigation, SubNavigationItem, SubNavigationGroup, SubNavigationProvider} from '../src';
 
 const controls = [
     {
@@ -105,7 +105,22 @@ const SubItems = ({base, hasStats}: {base: string; hasStats?: boolean}) => {
 const InteractiveExample = ({controlState}) => {
     const subNav =
         controlState.appearance === 'items' ? (
-            <SubNavigation responsive={controlState.responsive}>
+            <SubNavigation
+                responsive={controlState.responsive}
+                links={[
+                    {
+                        name: 'Snapshot',
+                        to: '/interactive/interactive/snapshot',
+                    },
+                    {
+                        name: 'Recipient activity',
+                        to: '/interactive/interactive/recipientactivity',
+                    },
+                    {
+                        name: 'Bounce summary',
+                        to: '/interactive/interactive/bouncesummary',
+                    },
+                ]}>
                 <SubNavigationItem
                     appearance="primary"
                     name="Snapshot"
@@ -214,7 +229,7 @@ const InteractiveExample = ({controlState}) => {
             <Router>
                 <Spacing vertical="large" horizontal="large">
                     <Spacing bottom="medium" between="small">
-                        {subNav}
+                        <SubNavigationProvider>{subNav}</SubNavigationProvider>
                     </Spacing>
                     <Route path="/interactive/interactive/:test/:hello?" component={Test} />
                 </Spacing>
@@ -257,32 +272,53 @@ const ScrollToTest = () => {
             <Router>
                 <Spacing below="x-large" horizontal="large">
                     <Spacing bottom="medium" between="small">
-                        <SubNavigation responsive={true}>
-                            <SubNavigationItem
-                                appearance="primary"
-                                name="iPhone X"
-                                to="/static/scroll-to-test/iphonex"
-                                linkType="internal"
-                            />
-                            <SubNavigationItem
-                                appearance="primary"
-                                name="Samsung Note"
-                                to="/static/scroll-to-test/samsungnote"
-                                linkType="internal"
-                            />
-                            <SubNavigationItem
-                                appearance="primary"
-                                name="Pixel"
-                                to="/static/scroll-to-test/pixel"
-                                linkType="internal"
-                            />
-                            <SubNavigationItem
-                                appearance="primary"
-                                name="Samsung s21"
-                                to="/static/scroll-to-test/samsungs21"
-                                linkType="internal"
-                            />
-                        </SubNavigation>
+                        <SubNavigationProvider>
+                            <SubNavigation
+                                responsive={true}
+                                links={[
+                                    {
+                                        name: 'iPhone X',
+                                        to: '/static/scroll-to-test/iphonex',
+                                    },
+                                    {
+                                        name: 'Samsung Note',
+                                        to: '/static/scroll-to-test/samsungnote',
+                                    },
+                                    {
+                                        name: 'Pixel',
+                                        to: '/static/scroll-to-test/pixel',
+                                    },
+                                    {
+                                        name: 'Samsung s21',
+                                        to: '/static/scroll-to-test/samsungs21',
+                                    },
+                                ]}>
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="iPhone X"
+                                    to="/static/scroll-to-test/iphonex"
+                                    linkType="internal"
+                                />
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="Samsung Note"
+                                    to="/static/scroll-to-test/samsungnote"
+                                    linkType="internal"
+                                />
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="Pixel"
+                                    to="/static/scroll-to-test/pixel"
+                                    linkType="internal"
+                                />
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="Samsung s21"
+                                    to="/static/scroll-to-test/samsungs21"
+                                    linkType="internal"
+                                />
+                            </SubNavigation>
+                        </SubNavigationProvider>
                     </Spacing>
                     <Route path="/static/scroll-to-test/:test" component={LongPage} />
                 </Spacing>

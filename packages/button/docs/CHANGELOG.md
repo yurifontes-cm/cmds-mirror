@@ -1,5 +1,8 @@
-#### 18.5.1 (29 Apr 2022)
+#### 18.5.2 (28 Apr 2022)
 * Fix: Make focus state of `link-destructive` appearance match text color.
+
+#### 18.5.1 (28 April 2022)
+* Fix: issue where font-size was applied to link style, moving variable to affect primary only.
 
 #### 18.5.0 (14 April 2022)
 * Add: `--cmds-interface-button-font-size` custom property.
