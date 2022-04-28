@@ -74,7 +74,7 @@
     "@cmds/status-badge": "^5.0.4",
     "@cmds/status-bar": "^2.0.2",
     "@cmds/steps": "^1.9.2",
-    "@cmds/sub-navigation": "^1.0.0",
+    "@cmds/sub-navigation": "^1.0.1",
     "@cmds/table": "^14.0.2",
     "@cmds/tabs": "^5.3.5",
     "@cmds/tag": "^0.2.4",
