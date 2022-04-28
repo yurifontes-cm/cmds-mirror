@@ -245,6 +245,7 @@
 }
 
 .cmds-button.cmds-button--link-destructive {
+    border-radius: 0; // [1]
     color: $cmds-button-link-destructive-color;
     font-weight: $cmds-button-link-destructive-font-weight;
     padding: 0;
@@ -254,10 +255,15 @@
         transform: translateY(0);
     }
 
-    &:focus,
     &:hover {
         text-decoration: none;
     }
+}
+
+.cmds-button.cmds-button--link-destructive:focus {
+    box-shadow: none;
+    outline: 2px solid $cmds-button-link-destructive-color;
+    outline-offset: 2px;
 }
 
 /**
