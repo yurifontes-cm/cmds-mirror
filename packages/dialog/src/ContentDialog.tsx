@@ -183,7 +183,7 @@ const ContentDialog = ({
                 footerSlot={
                     showFooter && (
                         <div className={footerClassNames}>
-                            <Spacing vertical="base" horizontal="medium">
+                            <Spacing vertical="small" horizontal="base">
                                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                     {showFooter && (
                                         <React.Fragment>

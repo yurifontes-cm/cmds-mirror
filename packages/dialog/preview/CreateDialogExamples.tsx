@@ -65,17 +65,6 @@ const InteractiveCreateDialogExample = ({controlState: exampleState}) => {
 
     const [isDialogActive, setDialogActive] = useState(false);
 
-    useEffect(() => {
-        const sidebar = document.querySelector('.cmds-preview-sidebar');
-
-        // bloody zindex of preview sidebar
-        if (isDialogActive) {
-            sidebar.style.zIndex = '-1';
-        } else {
-             sidebar.style.zIndex = '1';
-        }
-    }, [isDialogActive]);
-
     const {panels} = exampleState;
 
     const panelsToNumber = {
