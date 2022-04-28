@@ -1,3 +1,6 @@
+#### 6.7.6 (26 Apr 2022)
+* Fix: Increase specificity of CSS to ensure space between toggle control and label.
+
 #### 6.7.1 (10 Nov 2021)
 * Fix: `label` (which is actually a legend) to be clickable.
 

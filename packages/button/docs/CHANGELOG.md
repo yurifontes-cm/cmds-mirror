@@ -1,3 +1,6 @@
+#### 18.5.1 (28 April 2022)
+* Fix: issue where font-size was applied to link style, moving variable to affect primary only.
+
 #### 18.5.0 (14 April 2022)
 * Add: `--cmds-interface-button-font-size` custom property.
 
