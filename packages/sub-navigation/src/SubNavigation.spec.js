@@ -97,7 +97,7 @@ describe('SubNavigation', () => {
 
     it('should have menu button default name if no matches ', () => {
         const {container} = render(
-            <Router initialEntries={['/blah']} initialIndex={0}>
+            <Router initialEntries={['/BLAH']} initialIndex={0}>
                 <SubNavigationProvider>
                     <SubNavigation
                         responsive={true}

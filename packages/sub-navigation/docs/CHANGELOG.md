@@ -1,3 +1,5 @@
+#### 1.0.1 (28 April 2022)
+* Fix: Case-insenstive location pathname to button name mapping
 #### 1.0.0 (27 April 2022)
 * Major version release. Add `SubNavigationContext` to manage opening and closing menu. Menu name changes based on active route. AutoClose menu on navigate by default.
 #### 0.0.10 (15 Feb 2021)
