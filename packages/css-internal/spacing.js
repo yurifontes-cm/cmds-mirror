@@ -26,6 +26,14 @@ export const spacing = [
            },
            {
                aliasIds: [],
+               id: '$cmds-g-space-mini',
+               value: '12px',
+               type: 'spacing',
+               category: 'Spacing',
+               keywords: ['spacing', 'space', 'padding', '0.75rem'],
+           },
+           {
+               aliasIds: [],
                id: '$cmds-g-spacing-x-small',
                value: '8px',
                type: 'spacing',
