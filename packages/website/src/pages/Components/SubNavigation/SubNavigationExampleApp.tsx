@@ -1,11 +1,10 @@
 import React, {useEffect, useMemo, useRef} from 'react';
 import {Route, useParams} from 'react-router-dom';
-import {SubNavigation, SubNavigationGroup, SubNavigationItem} from '@cmds/sub-navigation';
+import {SubNavigation, SubNavigationGroup, SubNavigationItem, SubNavigationProvider} from '@cmds/sub-navigation';
 import {generateQueryFromState} from '../../../utils';
 import {FILTER_KEYS, NAME_MAP} from './data';
 import {Box} from '@cmds/box';
 import './SubNavigationExamples.scss';
-import {Spacing} from '@cmds/spacing';
 
 const generateLink = (path: string, queryString: string) => `${path}?${queryString}`;
 
@@ -93,64 +92,207 @@ const SubNavigationExampleApp = ({exampleState}: {exampleState: any}) => {
     return (
         <div className="c-mini-nav">
             <div className="l-sidebar">
-                {exampleState.viewCategory === 'items' ? (
-                    <SubNavigation responsive={exampleState.responsive}>
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Snapshot"
-                            to={generateLink('/components/sub-navigation/examples/snapshot', queryString)}
-                            linkType="internal"
-                        />
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Recipient activity"
-                            to={generateLink('/components/sub-navigation/examples/recipientactivity', queryString)}
-                            linkType="internal"
-                            statSlot={exampleState.stats === 'stats' ? <p>5,000</p> : null}>
-                            {exampleState.hasCustomSubItems ? (
-                                <SubItems
-                                    base="recipientactivity"
-                                    queryString={queryString}
-                                    hasStats={exampleState.stats === 'stats'}
+                <SubNavigationProvider>
+                    {exampleState.viewCategory === 'items' ? (
+                        <SubNavigation
+                            responsive={exampleState.responsive}
+                            links={
+                                exampleState.nameButton
+                                    ? [
+                                          {
+                                              name: 'Snapshot',
+                                              to: '/components/sub-navigation/examples/snapshot',
+                                          },
+                                          {
+                                              name: 'Recipient activity',
+                                              to: '/components/sub-navigation/examples/recipientactivity',
+                                          },
+                                          {
+                                              name: 'Bounce summary',
+                                              to: '/components/sub-navigation/examples/bouncesummary',
+                                          },
+                                      ]
+                                    : undefined
+                            }>
+                            <SubNavigationItem
+                                appearance="primary"
+                                name="Snapshot"
+                                to={generateLink('/components/sub-navigation/examples/snapshot', queryString)}
+                                linkType="internal"
+                            />
+                            <SubNavigationItem
+                                appearance="primary"
+                                name="Recipient activity"
+                                to={generateLink('/components/sub-navigation/examples/recipientactivity', queryString)}
+                                linkType="internal"
+                                statSlot={exampleState.stats === 'stats' ? <p>5,000</p> : null}>
+                                {exampleState.hasCustomSubItems ? (
+                                    <SubItems
+                                        base="recipientactivity"
+                                        queryString={queryString}
+                                        hasStats={exampleState.stats === 'stats'}
+                                    />
+                                ) : null}
+                            </SubNavigationItem>
+                            <SubNavigationItem
+                                appearance="primary"
+                                name="Link activity & overlay"
+                                to="https://www.google.com"
+                                linkType="external"
+                            />
+                            <SubNavigationItem
+                                appearance="primary"
+                                name="Worldview"
+                                to="https://www.google.com"
+                                linkType="external"
+                            />
+                            <SubNavigationItem
+                                appearance="primary"
+                                name="Bounce summary"
+                                to={generateLink('/components/sub-navigation/examples/bouncesummary', queryString)}
+                                linkType="internal"
+                                statSlot={exampleState.stats === 'stats' ? <p>100</p> : null}
+                            />
+                            <SubNavigationItem
+                                appearance="primary"
+                                name="Opens & clicks"
+                                to="https://www.google.com"
+                                linkType="external"
+                            />
+                            <SubNavigationItem
+                                appearance="primary"
+                                name="Email client usage"
+                                to="https://www.google.com"
+                                linkType="external"
+                            />
+                        </SubNavigation>
+                    ) : null}
+                    {exampleState.viewCategory === 'groups' ? (
+                        <SubNavigation
+                            responsive={exampleState.responsive}
+                            links={
+                                exampleState.nameButton
+                                    ? [
+                                          {
+                                              name: 'iPhone X',
+                                              to: '/components/sub-navigation/examples/iphonex',
+                                          },
+                                          {
+                                              name: 'Samsung Note',
+                                              to: '/components/sub-navigation/examples/samsungnote',
+                                          },
+                                          {
+                                              name: 'Pixel',
+                                              to: '/components/sub-navigation/examples/pixel',
+                                          },
+                                          {
+                                              name: 'Samsung s21',
+                                              to: '/components/sub-navigation/examples/samsungs21',
+                                          },
+                                          {
+                                              name: 'Gmail',
+                                              to: '/components/sub-navigation/examples/gmail',
+                                          },
+                                          {
+                                              name: 'Yahoo',
+                                              to: '/components/sub-navigation/examples/yahoo',
+                                          },
+                                          {
+                                              name: 'Outlook',
+                                              to: '/components/sub-navigation/examples/Outlook',
+                                          },
+                                      ]
+                                    : undefined
+                            }>
+                            <SubNavigationGroup name="Mobile" groupType={exampleState.appearance}>
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="iPhone X"
+                                    to={generateLink('/components/sub-navigation/examples/iphonex', queryString)}
+                                    linkType="internal"
                                 />
-                            ) : null}
-                        </SubNavigationItem>
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Link activity & overlay"
-                            to="https://www.google.com"
-                            linkType="external"
-                        />
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Worldview"
-                            to="https://www.google.com"
-                            linkType="external"
-                        />
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Bounce summary"
-                            to={generateLink('/components/sub-navigation/examples/bouncesummary', queryString)}
-                            linkType="internal"
-                            statSlot={exampleState.stats === 'stats' ? <p>100</p> : null}
-                        />
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Opens & clicks"
-                            to="https://www.google.com"
-                            linkType="external"
-                        />
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Email client usage"
-                            to="https://www.google.com"
-                            linkType="external"
-                        />
-                    </SubNavigation>
-                ) : null}
-                {exampleState.viewCategory === 'groups' ? (
-                    <SubNavigation responsive={exampleState.responsive}>
-                        <SubNavigationGroup name="Mobile" groupType={exampleState.appearance}>
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="Samsung Note"
+                                    to={generateLink('/components/sub-navigation/examples/samsungnote', queryString)}
+                                    linkType="internal">
+                                    {exampleState.hasCustomSubItems ? (
+                                        <SubItems
+                                            base="samsungnote"
+                                            queryString={queryString}
+                                            hasStats={exampleState.stats === 'stats'}
+                                        />
+                                    ) : null}
+                                </SubNavigationItem>
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="Pixel"
+                                    to={generateLink('/components/sub-navigation/examples/pixel', queryString)}
+                                    linkType="internal"
+                                    statSlot={exampleState.stats === 'stats' ? <p>10</p> : null}
+                                />
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="Samsung s21"
+                                    to={generateLink('/components/sub-navigation/examples/samsungs21', queryString)}
+                                    linkType="internal"
+                                    statSlot={exampleState.stats === 'stats' ? <p>100</p> : null}
+                                />
+                            </SubNavigationGroup>
+                            <SubNavigationGroup name="Web" groupType={exampleState.appearance}>
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="Gmail"
+                                    to={generateLink('/components/sub-navigation/examples/gmail', queryString)}
+                                    linkType="internal"
+                                />
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="Yahoo"
+                                    to={generateLink('/components/sub-navigation/examples/yahoo', queryString)}
+                                    linkType="internal"
+                                    statSlot={exampleState.stats === 'stats' ? <p>53</p> : null}
+                                />
+                                <SubNavigationItem
+                                    appearance="primary"
+                                    name="Outlook"
+                                    to={generateLink('/components/sub-navigation/examples/Outlook', queryString)}
+                                    linkType="internal"
+                                />
+                            </SubNavigationGroup>
+                        </SubNavigation>
+                    ) : null}
+                    {exampleState.viewCategory === 'scroll' ? (
+                        <SubNavigation
+                            responsive={exampleState.responsive}
+                            links={
+                                exampleState.nameButton
+                                    ? [
+                                          {
+                                              name: 'iPhone X',
+                                              to: '/components/sub-navigation/examples/iphonex',
+                                          },
+                                          {
+                                              name: 'Samsung Note',
+                                              to: '/components/sub-navigation/examples/samsungnote',
+                                          },
+                                          {
+                                              name: 'Pixel',
+                                              to: '/components/sub-navigation/examples/pixel',
+                                          },
+                                          {
+                                              name: 'Samsung s21',
+                                              to: '/components/sub-navigation/examples/samsungs21',
+                                          },
+                                      ]
+                                    : undefined
+                            }>
+                            <SubNavigationItem
+                                appearance="primary"
+                                name="No scroll match"
+                                to={generateLink('/components/sub-navigation/examples/noscrollmatch', queryString)}
+                                linkType="internal"
+                            />
                             <SubNavigationItem
                                 appearance="primary"
                                 name="iPhone X"
@@ -161,87 +303,23 @@ const SubNavigationExampleApp = ({exampleState}: {exampleState: any}) => {
                                 appearance="primary"
                                 name="Samsung Note"
                                 to={generateLink('/components/sub-navigation/examples/samsungnote', queryString)}
-                                linkType="internal">
-                                {exampleState.hasCustomSubItems ? (
-                                    <SubItems
-                                        base="samsungnote"
-                                        queryString={queryString}
-                                        hasStats={exampleState.stats === 'stats'}
-                                    />
-                                ) : null}
-                            </SubNavigationItem>
+                                linkType="internal"
+                            />
                             <SubNavigationItem
                                 appearance="primary"
                                 name="Pixel"
                                 to={generateLink('/components/sub-navigation/examples/pixel', queryString)}
                                 linkType="internal"
-                                statSlot={exampleState.stats === 'stats' ? <p>10</p> : null}
                             />
                             <SubNavigationItem
                                 appearance="primary"
                                 name="Samsung s21"
                                 to={generateLink('/components/sub-navigation/examples/samsungs21', queryString)}
                                 linkType="internal"
-                                statSlot={exampleState.stats === 'stats' ? <p>100</p> : null}
                             />
-                        </SubNavigationGroup>
-                        <SubNavigationGroup name="Web" groupType={exampleState.appearance}>
-                            <SubNavigationItem
-                                appearance="primary"
-                                name="Gmail"
-                                to={generateLink('/components/sub-navigation/examples/gmail', queryString)}
-                                linkType="internal"
-                            />
-                            <SubNavigationItem
-                                appearance="primary"
-                                name="Yahoo"
-                                to={generateLink('/components/sub-navigation/examples/yahoo', queryString)}
-                                linkType="internal"
-                                statSlot={exampleState.stats === 'stats' ? <p>53</p> : null}
-                            />
-                            <SubNavigationItem
-                                appearance="primary"
-                                name="Outlook"
-                                to={generateLink('/components/sub-navigation/examples/Outlook', queryString)}
-                                linkType="internal"
-                            />
-                        </SubNavigationGroup>
-                    </SubNavigation>
-                ) : null}
-                {exampleState.viewCategory === 'scroll' ? (
-                    <SubNavigation responsive={exampleState.responsive}>
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="No scroll match"
-                            to={generateLink('/components/sub-navigation/examples/noscrollmatch', queryString)}
-                            linkType="internal"
-                        />
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="iPhone X"
-                            to={generateLink('/components/sub-navigation/examples/iphonex', queryString)}
-                            linkType="internal"
-                        />
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Samsung Note"
-                            to={generateLink('/components/sub-navigation/examples/samsungnote', queryString)}
-                            linkType="internal"
-                        />
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Pixel"
-                            to={generateLink('/components/sub-navigation/examples/pixel', queryString)}
-                            linkType="internal"
-                        />
-                        <SubNavigationItem
-                            appearance="primary"
-                            name="Samsung s21"
-                            to={generateLink('/components/sub-navigation/examples/samsungs21', queryString)}
-                            linkType="internal"
-                        />
-                    </SubNavigation>
-                ) : null}
+                        </SubNavigation>
+                    ) : null}
+                </SubNavigationProvider>
             </div>
             <div className="l-content">
                 {exampleState.viewCategory === 'scroll' ? (

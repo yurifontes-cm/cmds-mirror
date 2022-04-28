@@ -80,6 +80,10 @@ const controls = [
                 },
                 id: 'hasCustomSubItems',
             },
+            {
+                name: 'Link name in button',
+                id: 'nameButton',
+            },
         ],
     },
 ];
@@ -90,6 +94,7 @@ export const SubNavigationExamples = () => {
         stats: 'noStats',
         responsive: true,
         hasCustomSubItems: false,
+        nameButton: true,
         viewCategory: 'items',
     });
 
@@ -144,7 +149,9 @@ export const SubNavigationExamples = () => {
 
     const mappedOptions = {};
 
-    const basicSubNav = `<SubNavigation${exampleState.responsive ? ' responsive={true}' : ''}>
+    const basicSubNav = `<SubNavigation${exampleState.responsive ? ' responsive={true}' : ''}${
+        exampleState.nameButton ? ' links={links}' : ''
+    }>
                     <SubNavigationItem
                         appearance="primary"
                         name="Snapshot"
@@ -377,6 +384,78 @@ const TestPage = () => {
 
 // SubNavigation components`;
 
+    const exampleLinkGeneration = exampleState.nameButton
+        ? `
+const links = [
+    ${
+        exampleState.viewCategory === 'items'
+            ? `{
+    name: 'Snapshot',
+    to: '/components/sub-navigation/examples/snapshot',
+},
+{
+    name: 'Recipient activity',
+    to: '/components/sub-navigation/examples/recipientactivity',
+},
+{
+    name: 'Bounce summary',
+    to: '/components/sub-navigation/examples/bouncesummary',
+}`
+            : ''
+    }${
+              exampleState.viewCategory === 'groups'
+                  ? `{
+        name: 'iPhone X',
+        to: '/components/sub-navigation/examples/iphonex',
+    },
+    {
+        name: 'Samsung Note',
+        to: '/components/sub-navigation/examples/samsungnote',
+    },
+    {
+        name: 'Pixel',
+        to: '/components/sub-navigation/examples/pixel',
+    },
+    {
+        name: 'Samsung s21',
+        to: '/components/sub-navigation/examples/samsungs21',
+    },
+    {
+        name: 'Gmail',
+        to: '/components/sub-navigation/examples/gmail',
+    },
+    {
+        name: 'Yahoo',
+        to: '/components/sub-navigation/examples/yahoo',
+    },
+    {
+        name: 'Outlook',
+        to: '/components/sub-navigation/examples/Outlook',
+    }`
+                  : ''
+          }${
+              exampleState.viewCategory === 'scroll'
+                  ? `{
+    name: 'iPhone X',
+    to: '/components/sub-navigation/examples/iphonex',
+},
+{
+    name: 'Samsung Note',
+    to: '/components/sub-navigation/examples/samsungnote',
+},
+{
+    name: 'Pixel',
+    to: '/components/sub-navigation/examples/pixel',
+},
+{
+    name: 'Samsung s21',
+    to: '/components/sub-navigation/examples/samsungs21',
+}`
+                  : ''
+          }
+];`
+        : '';
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -413,15 +492,18 @@ const TestPage = () => {
                 }
 import {BrowserRouter as Router, Route, useParams} from 'react-router-dom';
 import {SubNavigation, SubNavigationGroup, SubNavigationItem} from '@cmds/sub-navigation';
+${exampleLinkGeneration}
 ${exampleState.viewCategory === 'scroll' ? scrollSetupExample : ''}
 
 const Example = () => {
     return (
         <Router>
             <div className="l-sidebar">
-                ${exampleState.viewCategory === 'items' ? basicSubNav : ''}${
+                <SubNavigationProvider>
+                    ${exampleState.viewCategory === 'items' ? basicSubNav : ''}${
                     exampleState.viewCategory === 'groups' ? groupingSubNav : ''
-                }${exampleState.viewCategory === 'scroll' ? scrollExample : ''}    
+                }${exampleState.viewCategory === 'scroll' ? scrollExample : ''}
+                </SubNavigationProvider>
             </div>
             <div className="l-content">
                 <Route path="/components/sub-navigation/examples/:test/:secondary?" component={TestPage} />
