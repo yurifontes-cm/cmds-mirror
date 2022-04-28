@@ -390,17 +390,17 @@ const links = [
     ${
         exampleState.viewCategory === 'items'
             ? `{
-    name: 'Snapshot',
-    to: '/components/sub-navigation/examples/snapshot',
-},
-{
-    name: 'Recipient activity',
-    to: '/components/sub-navigation/examples/recipientactivity',
-},
-{
-    name: 'Bounce summary',
-    to: '/components/sub-navigation/examples/bouncesummary',
-}`
+        name: 'Snapshot',
+        to: '/components/sub-navigation/examples/snapshot',
+    },
+    {
+        name: 'Recipient activity',
+        to: '/components/sub-navigation/examples/recipientactivity',
+    },
+    {
+        name: 'Bounce summary',
+        to: '/components/sub-navigation/examples/bouncesummary',
+    }`
             : ''
     }${
               exampleState.viewCategory === 'groups'
@@ -436,21 +436,21 @@ const links = [
           }${
               exampleState.viewCategory === 'scroll'
                   ? `{
-    name: 'iPhone X',
-    to: '/components/sub-navigation/examples/iphonex',
-},
-{
-    name: 'Samsung Note',
-    to: '/components/sub-navigation/examples/samsungnote',
-},
-{
-    name: 'Pixel',
-    to: '/components/sub-navigation/examples/pixel',
-},
-{
-    name: 'Samsung s21',
-    to: '/components/sub-navigation/examples/samsungs21',
-}`
+        name: 'iPhone X',
+        to: '/components/sub-navigation/examples/iphonex',
+    },
+    {
+        name: 'Samsung Note',
+        to: '/components/sub-navigation/examples/samsungnote',
+    },
+    {
+        name: 'Pixel',
+        to: '/components/sub-navigation/examples/pixel',
+    },
+    {
+        name: 'Samsung s21',
+        to: '/components/sub-navigation/examples/samsungs21',
+    }`
                   : ''
           }
 ];`
