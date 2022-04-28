@@ -292,3 +292,10 @@
 .cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__trigger:focus-within + .cmds-tooltip__inner {
     opacity: 1;
 }
+
+/*
+ * [1] Hide the tooltip arrow behind the tooltip content for the infotip to provent covering
+ */
+.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__arrow {
+    z-index: -1; // [1]
+}
