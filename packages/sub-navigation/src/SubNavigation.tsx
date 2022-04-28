@@ -1,9 +1,22 @@
-import React, {useState} from 'react';
+import React, {useMemo, useContext} from 'react';
+import {useLocation} from 'react-router-dom';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {ArrowDownIcon} from '@cmds/icon';
+import {SubNavigationContext} from './SubNavigationContext';
 
 import './SubNavigation.scss';
+
+type SubNavigationLinkType = {
+    /**
+     * The link name
+     */
+    name: string;
+    /**
+     * The link path
+     */
+    to: string;
+};
 
 interface SubNavigationProps {
     children: React.ReactNode | React.ReactNode[];
@@ -16,18 +29,40 @@ interface SubNavigationProps {
      * Needs to be surrounded by SubNavigation component
      */
     responsive?: boolean;
+    /**
+     * Array of all potential navigation links to identify menu button
+     */
+    links?: SubNavigationLinkType[];
 }
 
 /**
  * SubNavigation - sidebar navigation with react-router and external links.
  * If this is used the react-router-dom version needs to be kept in sync
  */
-const SubNavigation = ({children, qaClass, responsive}: SubNavigationProps) => {
-    const [isOpen, setIsOpen] = useState(false);
+const SubNavigation = ({children, qaClass, responsive, links}: SubNavigationProps) => {
+    const {isMenuOpen, setMenuOpen} = useContext(SubNavigationContext);
+
+    const location = useLocation();
+
+    const menuName = useMemo(() => {
+        const getActiveItem = (navigationItems: SubNavigationLinkType[]): SubNavigationLinkType | null => {
+            return navigationItems.reduce((acc, item) => {
+                if (location.pathname.includes(item.to)) {
+                    return acc !== null && acc.to.length > item.to.length ? acc : item;
+                }
+
+                return acc;
+            }, null as SubNavigationLinkType | null);
+        };
+
+        const activeItem = getActiveItem(links ?? []);
+
+        return activeItem === null ? 'Menu' : activeItem.name;
+    }, [location, links]);
 
     const componentClassNames = classNames({
         'cmds-sub-navigation': true,
-        'cmds-sub-navigation--is-open': isOpen,
+        'cmds-sub-navigation--is-open': isMenuOpen,
         'envelope-font-graphik': true,
         [`qa-${qaClass}`]: qaClass !== undefined,
         'cmds-sub-navigation--responsive': responsive,
@@ -46,9 +81,9 @@ const SubNavigation = ({children, qaClass, responsive}: SubNavigationProps) => {
                     size="full"
                     appearance="secondary"
                     onClick={() => {
-                        setIsOpen(!isOpen);
+                        setMenuOpen(!isMenuOpen);
                     }}>
-                    Menu
+                    {menuName}
                 </Button>
             </div>
             <ul className="cmds-sub-navigation__subnavigation-list">{children}</ul>
