@@ -24,7 +24,7 @@ const variables = [
     },
     {
         'id': '$cmds-dialog-horizontal-spacing',
-        'value': '$cmds-g-space-medium',
+        'value': '$cmds-g-space-base',
         category: categories.spacing,
         displayProperty: 'padding',
     },

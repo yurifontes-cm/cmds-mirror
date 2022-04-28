@@ -60,10 +60,10 @@ const ChoiceDialog = ({title, onClose, id = 'choice', children, isDismissibleOut
                 id={id}
                 isFocusLockDisabled={isFocusLockDisabled}
                 width={width}
-                contentSlot={<Spacing inside="medium">
+                contentSlot={<Spacing inside="base">
                     {children}
                 </Spacing>}
-                footerSlot={<Spacing horizontal="medium" vertical="base">
+                footerSlot={<Spacing horizontal="base" vertical="small">
                     <div className="cmds-choice-dialog__actions">
                         {primaryButtonSlot}
                         {secondaryButtonSlot}
