@@ -31,6 +31,7 @@ const SettingsMenu = ({links}: SettingsMenuProps) => {
                 id="dropdown-menu-settings"
                 offsetTop={-3}
                 offsetRight={-11}
+                arrowOffsetRight={15}
                 position="right">
                 <ul>
                     {links.map((settingsLink, settingsLinkIndex) => {

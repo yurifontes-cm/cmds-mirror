@@ -10,9 +10,10 @@ interface DropDownMenuProps {
     offsetTop?: number;
     offsetLeft?: number;
     offsetRight?: number;
+    arrowOffsetRight?: number;
 }
 
-const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft, offsetRight}: DropDownMenuProps) => {
+const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft, offsetRight, arrowOffsetRight}: DropDownMenuProps) => {
     const marginTop = offsetTop ? {marginTop: `${offsetTop}px`} : {};
 
     const marginLeft = offsetLeft ? {marginLeft: `${offsetLeft}px`} : {};
@@ -24,6 +25,8 @@ const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft,
         ...marginLeft,
         ...marginRight,
     };
+
+    const arrowStyle = arrowOffsetRight ? {right: `${arrowOffsetRight}px`} : {};
 
     return (
         <div
@@ -45,7 +48,9 @@ const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft,
                 style={offsetStyles}
                 id={id}>
                 {children}
-                <span className="cmds-drop-down-menu__tip">
+                <span
+                    className="cmds-drop-down-menu__tip"
+                    style={arrowStyle}>
                     <svg
                         aria-hidden="true"
                         className="cmds-icon cmds-icon--size-16 cmds-drop-down-menu__arrow-icon"
