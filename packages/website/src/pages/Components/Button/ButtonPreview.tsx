@@ -3,7 +3,7 @@ import {Button} from '@cmds/button';
 
 const ButtonPreview = () => (
     <React.Fragment>
-        <div style={{display: 'flex', gap: '0.5rem'}}>
+        <div style={{alignItems: 'center', display: 'flex', gap: '0.5rem'}}>
         <Button
             id="preview-primary"
         >
