@@ -85,6 +85,16 @@ const controls = [
                 },
             },
             {
+                name: 'Link destructive',
+                id: 'link-destructive',
+                hideOption: (controlState: any) => {
+                    return (
+                        controlState.size === 'small' ||
+                        controlState.size === 'full'
+                    );
+                },
+            },
+            {
                 name: 'Outline',
                 id: 'outline',
                 enableRule: (event: any, exampleState: any) => {
