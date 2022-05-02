@@ -4,6 +4,10 @@ import './IconButton.scss';
 
 export interface Props {
     /**
+     * Adds base styling to the IconButton.
+     */
+    appearance?: 'primary' | 'secondary' | 'none' | 'simple';
+    /**
      * Allows the button to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
     autoFocus?: boolean;
@@ -49,28 +53,33 @@ export interface Props {
     qaOverride?: string;
 }
 
-const IconButton = forwardRef<HTMLButtonElement, Props>(({
-    autoFocus = false,
-    children,
-    disabled = false,
-    href,
-    form,
-    id,
-    iconTitle,
-    target,
-    type = 'button',
-    qaOverride,
-    ...props
-}: Props, ref) => {
-
+const IconButton = forwardRef<HTMLButtonElement, Props>(
+    (
+        {
+            appearance = 'none',
+            autoFocus = false,
+            children,
+            disabled = false,
+            href,
+            form,
+            id,
+            iconTitle,
+            target,
+            type = 'button',
+            qaOverride,
+            ...props
+        }: Props,
+        ref
+    ) => {
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';
 
         const classList = classNames({
             'cmds-icon-button': true,
-            'is-disabled': (disabled && href),
+            'is-disabled': disabled && href,
             [`qa-button-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
+            [`cmds-icon-button--${appearance}`]: appearance,
         });
 
         return React.createElement(
@@ -82,7 +91,7 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(({
                 'aria-live': 'polite',
                 autoFocus,
                 className: classList,
-                disabled: (disabled && !href),
+                disabled: disabled && !href,
                 href: href && !disabled ? href : undefined,
                 form: !href && form ? form : undefined,
                 id,
@@ -97,6 +106,7 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(({
                 {children}
             </span>
         );
-});
+    }
+);
 
-export {IconButton}
+export {IconButton};
