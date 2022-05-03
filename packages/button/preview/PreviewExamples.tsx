@@ -92,7 +92,8 @@ const controls = [
                 hideOption: (controlState: any) => {
                     return (
                         controlState.size === 'small' ||
-                        controlState.size === 'full'
+                        controlState.size === 'full' ||
+                        controlState.viewCategory === 'iconButton'
                     );
                 },
             },
