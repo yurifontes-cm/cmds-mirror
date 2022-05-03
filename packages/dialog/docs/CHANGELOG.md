@@ -1,3 +1,8 @@
+#### 5.0.0 (4 May 2022)
+* Change: Reduce horizontal spacing to 24px.
+* Change: Darken focus color of header action button.
+* Change: Increase font size of footer secondary actions.
+
 #### 4.0.0 (23 Mar 2022)
 -   Update: Add forwardRef in Dialog component.
 -   Add: new content dialog
