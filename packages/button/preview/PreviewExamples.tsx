@@ -244,7 +244,7 @@ const controls = [
     {
         name: 'CustomProps',
         id: 'customprops',
-        viewCategories: ['button'],
+        viewCategories: ['button', 'iconButton'],
         type: 'options',
         values: [
             {
