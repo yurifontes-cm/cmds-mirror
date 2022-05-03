@@ -43,6 +43,16 @@
     --cmds-interface-button-font-size:  24px;
 }
 
+/** responsive **/
+@media screen and (max-width: 650px) {
+    .c-responsive {
+        --cmds-interface-button-font-size: 13px;
+        --cmds-interface-button-padding: 10px 12px;
+        --cmds-interface-button-icon-size: 12px;
+        --cmds-interface-button-icon-spacing: 8px;
+    }
+}
+
 /**
     Marketing site white button
 */
