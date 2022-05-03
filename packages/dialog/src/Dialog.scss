@@ -214,7 +214,7 @@
     }
 }
 
-$cmds-dialog-header-action-offset: 16;
+$cmds-dialog-header-action-offset: 18;
 
 .cmds-dialog-header__actions {
     align-items: center;
@@ -227,16 +227,20 @@ $cmds-dialog-header-action-offset: 16;
 }
 
 .cmds-dialog-header__actions button {
+    border-radius: rem($cmds-g-border-radius-small);
+    border: none;
     color: $cmds-g-color-text-primary;
     padding: rem($cmds-g-space-tiny);
     transition: background $cmds-g-transition-instant linear;
 }
 
-.cmds-dialog-header__actions button:hover,
-.cmds-dialog-header__actions button:focus {
+.cmds-dialog-header__actions button:hover {
     background: $cmds-g-color-bg-light;
-    border-color: $cmds-g-color-bg-light;
-    border-radius: $cmds-g-border-radius-small;
+    outline: 0;
+}
+
+.cmds-dialog-header__actions button:focus {
+    background: $cmds-g-color-grey-200;
     outline: 0;
 }
 
