@@ -9,4 +9,16 @@
     grid-template-columns: max-content max-content;
     height: rem(48);
     text-shadow: 0 0 2px rgb(0 0 0 / 90%);
+    letter-spacing: 0.41px;
+    position: relative;
+}
+
+.cmds-settings-menu-trigger.is-active::after {
+    background-color: #b7bbc1;
+    content: '';
+    position: absolute;
+    height: 4px;
+    left: -10px;
+    bottom: -1px;
+    right: -10px;
 }
