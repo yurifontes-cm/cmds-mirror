@@ -227,8 +227,8 @@ $cmds-dialog-header-action-offset: 18;
 }
 
 .cmds-dialog-header__actions button {
-    border-radius: rem($cmds-g-border-radius-small);
     border: none;
+    border-radius: rem($cmds-g-border-radius-small);
     color: $cmds-g-color-text-primary;
     padding: rem($cmds-g-space-tiny);
     transition: background $cmds-g-transition-instant linear;
