@@ -254,6 +254,18 @@ const controls = [
                     return controlState.isInlineText === true;
                 },
             },
+            {
+                name: 'Responsive',
+                id: 'isResponsive',
+                hideOption: (controlState: any) => {
+                    return controlState.isInlineText === true
+                },
+                enableRule: (event: any, controlState: any) => {
+                    if (controlState.icon === 'none' && !controlState.isResponsive) {
+                        return {icon: 'left'}
+                    }
+                },
+            },
         ],
     },
 ];
@@ -391,8 +403,17 @@ const interactiveExample = ({controlState}) => {
             })}>
             {showButton[controlState.viewCategory]}
         </div>
-    );
-};
+        ) : (
+            <div
+                className={classNames({
+                    'c-branded': controlState.hasCustomProps,
+                    'c-responsive': controlState.isResponsive,
+                })}
+            >
+                {showButton[controlState.viewCategory]}
+            </div>
+        );
+}
 
 const examples = [
     {
