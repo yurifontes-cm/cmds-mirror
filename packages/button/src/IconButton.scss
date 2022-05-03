@@ -8,8 +8,8 @@
     --cmds-interface-icon-button-focus-ring-color: $cmds-g-color-blue-400;
     --cmds-interface-icon-button-focus-ring-weight: 4px;
 
-    --cmds-interface-icon-button-none-color: $cmds-button-none-color;
-    --cmds-interface-icon-button-none-hover-color: $cmds-button-none-hover-color;
+    --cmds-interface-icon-button-none-icon-color: $cmds-button-none-color;
+    --cmds-interface-icon-button-none-hover-icon-color: $cmds-button-none-hover-color;
 
     --cmds-interface-icon-button-primary-border-color: $cmds-button-primary-border-color $cmds-button-primary-border-color
         $cmds-button-primary-border-bottom-color $cmds-button-primary-border-color;
@@ -33,9 +33,9 @@
     --cmds-interface-icon-button-secondary-padding: rem(12);
 
     --cmds-interface-icon-button-simple-padding: rem(8);
-    --cmds-interface-icon-button-simple-color: $cmds-g-color-text-primary;
-    --cmds-interface-icon-button-simple-hover-color: $cmds-g-color-text-primary;
-    --cmds-interface-icon-button-simple-focus-color: $cmds-g-color-text-primary;
+    --cmds-interface-icon-button-simple-icon-color: $cmds-g-color-text-primary;
+    --cmds-interface-icon-button-simple-hover-icon-color: $cmds-g-color-text-primary;
+    --cmds-interface-icon-button-simple-focus-icon-color: $cmds-g-color-text-primary;
     --cmds-interface-icon-button-simple-hover-background-color: $cmds-g-color-bg-light;
     --cmds-interface-icon-button-simple-focus-background-color: $cmds-g-color-bg-medium;
 }
@@ -50,7 +50,7 @@
     border: 1px solid transparent;
     border-radius: var(--cmds-interface-icon-button-border-radius);
     box-shadow: none;
-    color: var(--cmds-interface-icon-button-none-color);
+    color: var(--cmds-interface-icon-button-none-icon-color);
     display: inline-block;
     line-height: 1;
     outline: 0;
@@ -60,7 +60,7 @@
 }
 
 .cmds-icon-button:hover {
-    color: var(--cmds-interface-icon-button-none-hover-color);
+    color: var(--cmds-interface-icon-button-none-hover-icon-color);
 }
 
 .cmds-icon-button:focus {
@@ -168,21 +168,21 @@
  */
 
 .cmds-icon-button.cmds-icon-button--simple {
-    color: var(--cmds-interface-icon-button-simple-color);
+    color: var(--cmds-interface-icon-button-simple-icon-color);
     padding: var(--cmds-interface-icon-button-simple-padding);
     transition: color $cmds-g-transition-fast, border-color .1s $cmds-g-transition-ease-in, box-shadow .1s $cmds-g-transition-ease-in;
 }
 
 .cmds-icon-button.cmds-icon-button--simple:hover {
     background-color: var(--cmds-interface-icon-button-simple-hover-background-color);
-    color: var(--cmds-interface-icon-button-simple-hover-color);
+    color: var(--cmds-interface-icon-button-simple-hover-icon-color);
 }
 
 .cmds-icon-button.cmds-icon-button--simple:focus,
 .cmds-icon-button.cmds-icon-button--simple:active {
     background-color: var(--cmds-interface-icon-button-simple-focus-background-color);
     box-shadow: none;
-    color: var(--cmds-interface-icon-button-simple-focus-color);
+    color: var(--cmds-interface-icon-button-simple-focus-icon-color);
 }
 
 .cmds-icon-button.cmds-icon-button--simple:disabled,

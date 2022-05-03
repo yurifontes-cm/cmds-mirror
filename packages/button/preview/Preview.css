@@ -55,11 +55,14 @@
     --cmds-interface-icon-button-primary-box-shadow-active: none;
     --cmds-interface-icon-button-primary-focus-inset-shadow-color: #886aff;
 
-    --cmds-interface-icon-button-simple-color: #7856FF;
-    --cmds-interface-icon-button-simple-hover-color: #7856ff;
-    --cmds-interface-icon-button-simple-focus-color: #7856ff;
+    --cmds-interface-icon-button-simple-icon-color: #7856FF;
+    --cmds-interface-icon-button-simple-icon-hover-color: #7856ff;
+    --cmds-interface-icon-button-simple-icon-focus-color: #7856ff;
     --cmds-interface-icon-button-simple-hover-background-color: #eeeaff;
-    --cmds-interface-icon-button-simple-focus-background-color: #ccc0ff
+    --cmds-interface-icon-button-simple-focus-background-color: #ccc0ff;
+
+    --cmds-interface-icon-button-none-icon-color: #7856ff;
+    --cmds-interface-icon-button-none-hover-icon-color: #ccc0ff;
 }
 
 /** responsive **/

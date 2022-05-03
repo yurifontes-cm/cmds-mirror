@@ -258,11 +258,11 @@ const controls = [
                 name: 'Responsive',
                 id: 'isResponsive',
                 hideOption: (controlState: any) => {
-                    return controlState.isInlineText === true
+                    return controlState.isInlineText === true;
                 },
                 enableRule: (event: any, controlState: any) => {
                     if (controlState.icon === 'none' && !controlState.isResponsive) {
-                        return {icon: 'left'}
+                        return {icon: 'left'};
                     }
                 },
             },
@@ -400,20 +400,12 @@ const interactiveExample = ({controlState}) => {
         <div
             className={classNames({
                 'c-branded': controlState.hasCustomProps,
+                'c-responsive': controlState.isResponsive,
             })}>
             {showButton[controlState.viewCategory]}
         </div>
-        ) : (
-            <div
-                className={classNames({
-                    'c-branded': controlState.hasCustomProps,
-                    'c-responsive': controlState.isResponsive,
-                })}
-            >
-                {showButton[controlState.viewCategory]}
-            </div>
-        );
-}
+    );
+};
 
 const examples = [
     {
