@@ -1,3 +1,9 @@
+#### 18.6.0 (2 May 2022)
+* Add: `--cmds-interface-button-icon-size`, `--cmds-interface-button-icon-spacing`, and `--cmds-interface-button-icon-link-spacing` custom properties to assist in creating responsive buttons.
+
+#### 18.5.2 (28 Apr 2022)
+* Fix: Make focus state of `link-destructive` appearance match text color.
+
 #### 18.5.1 (28 April 2022)
 * Fix: issue where font-size was applied to link style, moving variable to affect primary only.
 

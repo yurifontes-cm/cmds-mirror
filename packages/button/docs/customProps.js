@@ -24,6 +24,18 @@ const customProps = [
         description: 'Access to the padding shorthand for the button',
     },
     {
+        name: '--cmds-interface-button-icon-size',
+        description: 'Button icon width and height',
+    },
+    {
+        name: '--cmds-interface-button-icon-spacing',
+        description: 'Spacing between the icon and text',
+    },
+    {
+        name: '--cmds-interface-button-link-icon-spacing',
+        description: 'Spacing between the icon and text for a link appearance button',
+    },
+    {
         name: '--cmds-interface-button-primary-background',
         description: 'Button primary appearance background shorthand',
     },

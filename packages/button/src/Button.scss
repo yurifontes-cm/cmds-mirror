@@ -8,6 +8,9 @@
     --cmds-interface-button-box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color;
     --cmds-interface-button-font-size: medium;
     --cmds-interface-button-font-weight: $cmds-g-font-weight-bold;
+    --cmds-interface-button-icon-size: auto;
+    --cmds-interface-button-icon-spacing: rem(12);
+    --cmds-interface-button-link-icon-spacing: rem($cmds-g-space-tiny);
     --cmds-interface-button-border-radius: rem($cmds-button-border-radius);
     --cmds-interface-button-padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
     --cmds-interface-button-primary-background: $cmds-button-primary-background-color
@@ -245,6 +248,7 @@
 }
 
 .cmds-button.cmds-button--link-destructive {
+    border-radius: 0; // [1]
     color: $cmds-button-link-destructive-color;
     font-weight: $cmds-button-link-destructive-font-weight;
     padding: 0;
@@ -253,11 +257,12 @@
     &:active {
         transform: translateY(0);
     }
+}
 
-    &:focus,
-    &:hover {
-        text-decoration: none;
-    }
+.cmds-button.cmds-button--link-destructive:focus {
+    box-shadow: none;
+    outline: 2px solid $cmds-button-link-destructive-color;
+    outline-offset: 2px;
 }
 
 /**
@@ -272,7 +277,7 @@
 
 .cmds-button.cmds-button--has-icon.cmds-button--link .cmds-button__inner > * + *,
 .cmds-button.cmds-button--has-icon.cmds-button--link-secondary .cmds-button__inner > * + * {
-    margin-left: rem($cmds-g-space-tiny); // [2]
+    margin-left: var(--cmds-interface-button-link-icon-spacing); // [2]
 }
 
 // Disabled.
@@ -362,7 +367,12 @@
 }
 
 .cmds-button.cmds-button--has-icon .cmds-button__inner > * + * {
-    margin-left: rem(12);
+    margin-left: var(--cmds-interface-button-icon-spacing);
+}
+
+.cmds-button__icon-slot .cmds-icon-wrapper {
+    height: var(--cmds-interface-button-icon-size);
+    width: var(--cmds-interface-button-icon-size);
 }
 
 /**
