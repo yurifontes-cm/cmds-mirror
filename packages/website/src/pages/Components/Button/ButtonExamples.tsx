@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {Button, IconButton, FilterButton} from '@cmds/button';
-import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
+import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon, OverflowIcon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -27,17 +27,17 @@ const controls = [
             {
                 name: 'FilterButton',
                 id: 'filterButton',
-            }
-        ]
+            },
+        ],
     },
     {
         name: 'Appearance',
         id: 'appearance',
-        viewCategories: ['button'],
+        viewCategories: ['button', 'iconButton'],
         type: 'union',
         values: [
             {
-                name: 'Primary (default)',
+                name: 'Primary (Button default)',
                 id: 'primary',
                 default: true,
             },
@@ -51,7 +51,8 @@ const controls = [
                 hideOption: (controlState: any) => {
                     return (
                         controlState.size === 'small' ||
-                        controlState.size === 'full'
+                        controlState.size === 'full' ||
+                        controlState.viewCategory === 'iconButton'
                     );
                 },
             },
@@ -61,8 +62,23 @@ const controls = [
                 hideOption: (controlState: any) => {
                     return (
                         controlState.size === 'small' ||
-                        controlState.size === 'full'
+                        controlState.size === 'full' ||
+                        controlState.viewCategory === 'iconButton'
                     );
+                },
+            },
+            {
+                name: 'None (IconButton default)',
+                id: 'none',
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory === 'button';
+                },
+            },
+            {
+                name: 'Simple',
+                id: 'simple',
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory === 'button';
                 },
             },
         ],
@@ -73,7 +89,7 @@ const controls = [
         viewCategories: ['button'],
         viewSubCategories: ['primary', 'secondary'],
         hideGroup: (controlState: any) => {
-            return controlState.icon !== 'none'
+            return controlState.icon !== 'none';
         },
         type: 'union',
         values: [
@@ -97,9 +113,7 @@ const controls = [
         id: 'icon',
         viewCategories: ['button'],
         hideGroup: (controlState: any) => {
-            return (
-                controlState.size === 'small'
-            );
+            return controlState.size === 'small';
         },
         type: 'union',
         values: [
@@ -121,15 +135,15 @@ const controls = [
         name: 'Disabled',
         id: 'disabled',
         viewCategories: ['button', 'iconButton'],
-        viewSubCategories: ['primary', 'secondary'],
+        viewSubCategories: ['primary', 'secondary', 'none', 'simple'],
         type: 'options',
         values: [
             {
                 name: 'Disabled',
                 id: 'disabled',
                 hideOption: (exampleState: any) => {
-                    return exampleState.isLoading === true
-                }
+                    return exampleState.isLoading === true;
+                },
             },
         ],
     },
@@ -144,8 +158,8 @@ const controls = [
                 name: 'Loading',
                 id: 'isLoading',
                 hideOption: (exampleState: any) => {
-                    return exampleState.size === 'small'
-                }
+                    return exampleState.size === 'small';
+                },
             },
         ],
     },
@@ -231,7 +245,7 @@ const ButtonExamples = () => {
     };
 
     const showButton = {
-        'button':
+        button: (
             <Button
                 {...{
                     appearance: exampleState.appearance,
@@ -241,55 +255,56 @@ const ButtonExamples = () => {
                 }}
                 id="example"
                 iconSlotLeft={exampleState.icon === 'left' && <HorizontalArrowIcon size="16" />}
-                iconSlotRight={exampleState.icon === 'right' && <ExternalLinkIcon size="16" />}
-            >
+                iconSlotRight={exampleState.icon === 'right' && <ExternalLinkIcon size="16" />}>
                 {buttonText(exampleState.appearance)}
-            </Button>,
-        'iconButton':
+            </Button>
+        ),
+        iconButton: (
             <IconButton
+                appearance={exampleState.appearance}
                 disabled={exampleState.disabled}
                 id="example-icon-button"
                 onClick={() => {}}
-                iconTitle="Close this thing"
-            >
-                <CloseCircleIcon size="32" />
-            </IconButton>,
-        'filterButton':
+                iconTitle="Close this thing">
+                {exampleState.appearance === 'none' ? <CloseCircleIcon size="32" /> : <OverflowIcon size="16" />}
+            </IconButton>
+        ),
+        filterButton: (
             <FilterButton
                 id="example-button"
-                iconSlot={
-                    <FilterIcon size="20" />
-                }
+                iconSlot={<FilterIcon size="20" />}
                 isFilterActive={isFiltered}
-                onClick={() => [
-                    setFilterButtonText('Ordered!'),
-                    setIsFiltered(true),
-                ]}
-                onClear={() => [
-                    setFilterButtonText('Filter coffee'),
-                    setIsFiltered(false),
-                ]}
-            >
+                onClick={() => [setFilterButtonText('Ordered!'), setIsFiltered(true)]}
+                onClear={() => [setFilterButtonText('Filter coffee'), setIsFiltered(false)]}>
                 {filterButtonText}
             </FilterButton>
+        ),
     };
 
     const codeSample = {
-        'button': `import React from 'react';
-import {Button} from '@cmds/button'; ${exampleState.icon === 'left' ? `
-import {HorizontalArrowIcon} from '@cmds/icon';` : ''} ${exampleState.icon === 'right' ? `
-import {ExternalLinkIcon} from '@cmds/icon';` : ''}
+        button: `import React from 'react';
+import {Button} from '@cmds/button'; ${
+            exampleState.icon === 'left'
+                ? `
+import {HorizontalArrowIcon} from '@cmds/icon';`
+                : ''
+        } ${
+            exampleState.icon === 'right'
+                ? `
+import {ExternalLinkIcon} from '@cmds/icon';`
+                : ''
+        }
 
 const Example = () => {
     return (
         <Button
             id="example-button"
             appearance="${exampleState.appearance}"${
-                    exampleState.disabled
-                        ? `
+            exampleState.disabled
+                ? `
             disabled={${exampleState.disabled}}`
-                        : ''
-                }
+                : ''
+        }
             onClick={() => { console.log('do something')}}${
                 exampleState.isLoading
                     ? `
@@ -297,34 +312,43 @@ const Example = () => {
                     : ''
             }
             size="${exampleState.size}" ${
-                exampleState.icon === 'left' ? `
-            iconSlotLeft={<HorizontalArrowIcon size="16" />}` : ''
-            } ${
-                exampleState.icon === 'right' ? `
-            iconSlotRight={<ExternalLinkIcon size="16" />}` : ''
-            }
+            exampleState.icon === 'left'
+                ? `
+            iconSlotLeft={<HorizontalArrowIcon size="16" />}`
+                : ''
+        } ${
+            exampleState.icon === 'right'
+                ? `
+            iconSlotRight={<ExternalLinkIcon size="16" />}`
+                : ''
+        }
         >
             ${buttonText(exampleState.appearance)}
         </Button>
     );
 }`,
-        'iconButton': `import React from 'react';
+        iconButton: `import React from 'react';
 import {IconButton} from '@cmds/button';
 import {CloseCircleIcon} from '@cmds/icon';
 
 const Example = () => {
     return (
         <IconButton
+            appearance="${exampleState.appearance}"
             id="example-icon-button"
             onClick={() => { console.log('icon clicked') }}
-            iconTitle="Close this thing" ${exampleState.disabled ? `
-            disabled={true}` : ''}
+            iconTitle="Close this thing" ${
+                exampleState.disabled
+                    ? `
+            disabled={true}`
+                    : ''
+            }
         >
-            <CloseCircleIcon size="32" />
+            ${exampleState.appearance === 'none' ? `<CloseCircleIcon size="32" />` : `<OverflowIcon size="16" />`}
         </IconButton>
     );
 }`,
-        'filterButton': `import React from 'react';
+        filterButton: `import React from 'react';
 import {FilterButton} from '@cmds/button';
 import {FilterIcon} from '@cmds/icon';
 
@@ -353,7 +377,7 @@ const Example = () => {
         </FilterButton>
     );
 }`,
-    }
+    };
 
     return (
         <div>
