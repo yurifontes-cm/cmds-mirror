@@ -276,7 +276,7 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
                                                 })}
                                                 type="button"
                                                 onClick={onClose}>
-                                                <CloseIcon size="base" />
+                                                <CloseIcon size="20" />
                                             </button>
                                             <div className="cmds-dialog__close-popover">
                                                 <TooltipPopover

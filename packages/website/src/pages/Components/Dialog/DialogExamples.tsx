@@ -471,7 +471,7 @@ const DialogExamples = () => {
                             ${
                                 exampleState.isContentScrollable
                                     ? exampleState.hasDividers
-                                        ? `<Spacing inside="medium" between="medium">
+                                        ? `<Spacing inside="base" between="medium">
                                 <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
                                 <Choice
                                     label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
@@ -481,10 +481,10 @@ const DialogExamples = () => {
                                     onChange={() => {console.log('Choice clicked')}}
                                 />
                             </Spacing>`
-                                        : `<Spacing inside="medium">
+                                        : `<Spacing inside="base">
                                 The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
                             </Spacing>`
-                                    : `<Spacing inside="medium">
+                                    : `<Spacing inside="base">
                                 <Typeahead
                                     label="Select the custom fields you want to export"
                                     id="custom-fields-export"
@@ -531,7 +531,7 @@ const DialogExamples = () => {
                         }${
         exampleState.footer === 'hasFooterSlot'
             ? `footerSlot={
-                            <Spacing vertical="base" horizontal="medium">
+                            <Spacing inside="base">
                                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                     <div className="cmds-g-layout-grouping">
                                         <Button
@@ -599,7 +599,7 @@ const DialogExamples = () => {
                         ${
                             exampleState.isContentScrollable
                                 ? exampleState.hasDividers
-                                    ? `<Spacing inside="medium" between="medium">
+                                    ? `<Spacing inside="base" between="medium">
                             <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
                             <Choice
                                 label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
@@ -609,10 +609,10 @@ const DialogExamples = () => {
                                 onChange={() => {console.log('Choice clicked')}}
                             />
                         </Spacing>`
-                                    : `<Spacing inside="medium">
+                                    : `<Spacing inside="base">
                             The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
                         </Spacing>`
-                                : `<Spacing inside="medium">
+                                : `<Spacing inside="base">
                             <Typeahead
                                 label="Select the custom fields you want to export"
                                 id="custom-fields-export"
@@ -658,7 +658,7 @@ const DialogExamples = () => {
                     }${
         exampleState.footer === 'hasFooterSlot'
             ? `footerSlot={
-                        <Spacing vertical="base" horizontal="medium">
+                        <Spacing inside="base">
                             <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                 <div className="cmds-g-layout-grouping">
                                     <Button onClick={() => {setDialogActive(false)}}>${
@@ -678,7 +678,7 @@ const DialogExamples = () => {
 
     const showContentScrollableExample = () =>
         exampleState.hasDividers ? (
-            <Spacing inside="medium" between="medium">
+            <Spacing inside="base" between="medium">
                 <div>
                     You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
                     This will not affect the same subscribers in any other lists, even if they use the same email. This
@@ -695,7 +695,7 @@ const DialogExamples = () => {
                 />
             </Spacing>
         ) : (
-            <Spacing inside="medium">
+            <Spacing inside="base">
                 The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
             </Spacing>
         );
@@ -985,7 +985,7 @@ export {Example};
                                                         exampleState.isContentScrollable ? (
                                                             showContentScrollableExample()
                                                         ) : (
-                                                            <Spacing inside="medium">
+                                                            <Spacing inside="base">
                                                                 <DialogTypeaheadExample />
                                                             </Spacing>
                                                         )
@@ -1019,7 +1019,7 @@ export {Example};
                                                     }
                                                     footerSlot={
                                                         exampleState.footer === 'hasFooterSlot' ? (
-                                                            <Spacing vertical="base" horizontal="medium">
+                                                            <Spacing inside="base">
                                                                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                                                     <div className="cmds-g-layout-grouping">
                                                                         <Button
@@ -1163,7 +1163,7 @@ export {Example};
                                                     </Button>
                                                 }
                                                 contentSlot={
-                                                    <Spacing inside="medium">
+                                                    <Spacing inside="base">
                                                         <div className="cmds-g-layout-grouping">
                                                             <div>
                                                                 <Choice

@@ -126,17 +126,6 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
         setCheckedItems(newCheckedItems);
     };
 
-    useEffect(() => {
-        const sidebar = document.querySelector('.cmds-preview-sidebar');
-
-        // bloody zindex of preview sidebar
-        if (isDialogActive) {
-            sidebar.style.zIndex = '-1';
-        } else {
-            sidebar.style.zIndex = '1';
-        }
-    }, [isDialogActive]);
-
     return (
         <div>
             <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
@@ -186,7 +175,7 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
                         )
                     }
                     contentSlot={
-                        <Spacing inside="medium">
+                        <Spacing inside="base">
                             <div className="cmds-g-layout-grouping">
                                 <div>
                                     <Choice
