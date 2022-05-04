@@ -1,3 +1,6 @@
+#### 18.7.0 (4 May 2022)
+* Add: `simple`, `primary`, and `secondary` appearances to IconButton with additional custom props;
+
 #### 18.6.0 (2 May 2022)
 * Add: `--cmds-interface-button-icon-size`, `--cmds-interface-button-icon-spacing`, and `--cmds-interface-button-icon-link-spacing` custom properties to assist in creating responsive buttons.
 
