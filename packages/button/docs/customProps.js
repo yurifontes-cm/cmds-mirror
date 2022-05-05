@@ -86,7 +86,7 @@ const customProps = [
     {
         name: '--cmds-interface-icon-button-focus-ring-gap-color',
         description:
-            'Access to change the weight of the area between the edge of the button and the focus ring for IconButton',
+            'Access to change the color of the area between the edge of the button and the focus ring for IconButton',
     },
     {
         name: '--cmds-interface-icon-button-focus-ring-gap-weight',
@@ -95,11 +95,11 @@ const customProps = [
     },
     {
         name: '--cmds-interface-icon-button-focus-ring-color',
-        description: 'Access to change the colour of the blue focus ring for IconButton',
+        description: 'Access to change the colour of the focus ring for IconButton',
     },
     {
         name: '--cmds-interface-icon-button-focus-ring-weight',
-        description: 'Access to change the weight of the blue focus ring for IconButton',
+        description: 'Access to change the weight of the focus ring for IconButton',
     },
     {
         name: '--cmds-interface-icon-button-none-icon-color',

@@ -11,9 +11,10 @@
     --cmds-interface-icon-button-none-icon-color: $cmds-button-none-color;
     --cmds-interface-icon-button-none-hover-icon-color: $cmds-button-none-hover-color;
 
-    --cmds-interface-icon-button-primary-border-color: $cmds-button-primary-border-color $cmds-button-primary-border-color
-        $cmds-button-primary-border-bottom-color $cmds-button-primary-border-color;
-    --cmds-interface-icon-button-primary-box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color;
+    --cmds-interface-icon-button-primary-border-color: $cmds-button-primary-border-color
+        $cmds-button-primary-border-color $cmds-button-primary-border-bottom-color $cmds-button-primary-border-color;
+    --cmds-interface-icon-button-primary-box-shadow: inset $cmds-button-box-shadow-props
+        $cmds-button-primary-box-shadow-color;
     --cmds-interface-icon-button-primary-padding: rem(12);
     --cmds-interface-icon-button-primary-background: $cmds-button-primary-background-color
         linear-gradient(to bottom, $cmds-button-primary-gradient-top-color, $cmds-button-primary-gradient-bottom-color);
@@ -64,7 +65,8 @@
 }
 
 .cmds-icon-button:focus {
-    box-shadow: 0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight) var(--cmds-interface-icon-button-focus-ring-gap-color),
+    box-shadow: 0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
+            var(--cmds-interface-icon-button-focus-ring-gap-color),
         0 0 0 var(--cmds-interface-icon-button-focus-ring-weight) var(--cmds-interface-icon-button-focus-ring-color);
     outline: 0;
 }
@@ -93,8 +95,7 @@
  * Primary.
  */
 
-.cmds-icon-button.cmds-icon-button--primary
-{
+.cmds-icon-button.cmds-icon-button--primary {
     background: var(--cmds-interface-icon-button-primary-background);
     border-color: var(--cmds-interface-icon-button-primary-border-color);
     box-shadow: var(--cmds-interface-icon-button-primary-box-shadow);
@@ -113,8 +114,7 @@
     box-shadow: inset $cmds-button-box-shadow-props var(--cmds-interface-icon-button-primary-focus-inset-shadow-color),
         0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
             var(--cmds-interface-icon-button-focus-ring-gap-color),
-        0 0 0 var(--cmds-interface-icon-button-focus-ring-weight)
-            var(--cmds-interface-icon-button-focus-ring-color);
+        0 0 0 var(--cmds-interface-icon-button-focus-ring-weight) var(--cmds-interface-icon-button-focus-ring-color);
 }
 
 .cmds-icon-button.cmds-icon-button--primary:active {
@@ -128,7 +128,6 @@
     box-shadow: none;
     color: $cmds-button-primary-disabled-color;
 }
-
 
 /**
  * Secondary.
@@ -151,7 +150,8 @@
 .cmds-icon-button.cmds-icon-button--secondary:focus {
     background-color: $cmds-button-secondary-background-focus-color;
     box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color,
-        0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight) var(--cmds-interface-icon-button-focus-ring-gap-color),
+        0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
+            var(--cmds-interface-icon-button-focus-ring-gap-color),
         0 0 0 var(--cmds-interface-icon-button-focus-ring-weight) var(--cmds-interface-icon-button-focus-ring-color);
 }
 
@@ -170,7 +170,8 @@
 .cmds-icon-button.cmds-icon-button--simple {
     color: var(--cmds-interface-icon-button-simple-icon-color);
     padding: var(--cmds-interface-icon-button-simple-padding);
-    transition: color $cmds-g-transition-fast, border-color .1s $cmds-g-transition-ease-in, box-shadow .1s $cmds-g-transition-ease-in;
+    transition: color $cmds-g-transition-fast, border-color 0.1s $cmds-g-transition-ease-in,
+        box-shadow 0.1s $cmds-g-transition-ease-in;
 }
 
 .cmds-icon-button.cmds-icon-button--simple:hover {
