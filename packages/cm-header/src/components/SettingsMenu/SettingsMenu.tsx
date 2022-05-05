@@ -17,17 +17,21 @@ const SettingsMenu = ({links}: SettingsMenuProps) => {
     const {activePage} = useContext(ActivePageContext);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
 
+    const isActive = ['templates', 'client-settings'].includes(activePage);
+
     return (
         <MenuButton
-            className="qa-settings-menu"
+            className="qa-settings-menu cmds-settings-menu-button"
             id="settings-menu"
             onToggleMenu={(isOpen) => {
                 setHeaderLayer(isOpen);
             }}
-            triggerSlot={<SettingsMenuTrigger />}>
+            triggerSlot={<SettingsMenuTrigger isActive={isActive}/>}>
             <DropDownMenu
                 id="dropdown-menu-settings"
-                offsetTop={0}
+                offsetTop={-3}
+                offsetRight={-11}
+                arrowOffsetRight={15}
                 position="right">
                 <ul>
                     {links.map((settingsLink, settingsLinkIndex) => {

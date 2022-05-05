@@ -175,7 +175,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const showContentScrollableExample = () =>
         exampleState.hasDividers ? (
-            <Spacing inside="medium" between="medium">
+            <Spacing inside="base" between="medium">
                 <div>
                     You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
                     This will not affect the same subscribers in any other lists, even if they use the same email. This
@@ -310,7 +310,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         id="example-dialog"
                         ariaLabel="CMDS example Dialog"
                         headingSlot={
-                            <h1 className="cmds-font-size--large">
+                            <h1 className="cmds-typography-subtitle">
                                 {exampleState.isContentScrollable ? 'Delete list?' : 'Export list'}
                             </h1>
                         }

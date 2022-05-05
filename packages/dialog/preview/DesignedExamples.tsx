@@ -16,7 +16,7 @@ const AlertDialog = () => {
                     <p>Configuration:</p>
                     <ul className="c-list">
                         <li>
-                            <code>width="666px"</code>
+                            <code>width="646px"</code>
                         </li>
                         <li>
                             contains <code>headingSlot</code>, <code>contentSlot</code>, <code>actionSlot</code>
@@ -43,8 +43,8 @@ const AlertDialog = () => {
                 <Dialog
                     id="alert"
                     ariaLabel="Delete segment"
-                    headingSlot={<h1 className="cmds-font-size--large">Delete segment</h1>}
-                    contentSlot={<Spacing inside="medium">Are you sure you want to do this?</Spacing>}
+                    headingSlot={<h1 className="cmds-typography-subtitle">Delete segment</h1>}
+                    contentSlot={<Spacing vertical="small" horizontal="base">Are you sure you want to do this?</Spacing>}
                     actionSlot={[
                         {
                             appearance: 'primary',
@@ -61,7 +61,7 @@ const AlertDialog = () => {
                             },
                         },
                     ]}
-                    width="666px"
+                    width="640px"
                     onClose={() => setDialogActive(false)}
                 />
             )}

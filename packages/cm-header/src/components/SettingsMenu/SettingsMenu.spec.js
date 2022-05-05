@@ -126,4 +126,21 @@ describe('SettingsMenu', () => {
 
 
     });
+
+    it('should render an active settings menu when active page is client-settings', () => {
+
+        const activeId = 'client-settings';
+
+        const {container} = render(
+            <ActiveLayerContextProvider>
+                <ActivePageContextProvider activePage={activeId}>
+                    <SettingsMenu links={AGENCY_LINKS} />
+                </ActivePageContextProvider>
+            </ActiveLayerContextProvider>
+        );
+
+        const activeSettingsMenu = container.querySelector('.qa-settings-menu-button button.is-active');
+
+        expect(activeSettingsMenu).toBeInTheDocument();
+    });
 });

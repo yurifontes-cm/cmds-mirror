@@ -14,7 +14,7 @@ const DialogPreview = () => {
                     <h3 className="cmds-typography-subtitle">Delete this list?</h3>
                 </div>
                 <div className="cmds-dialog__content" style={{borderTop: `1px solid #e9ebef`}}>
-                    <Spacing inside="medium" between="medium">
+                    <Spacing inside="base" between="medium">
                         <div>
                             You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its
                             subscribers. This will not affect the same subscribers in any other lists, even if they use

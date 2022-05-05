@@ -32,18 +32,16 @@ const AlertDialog = ({title, message, id = 'alert', primaryButtonSlot, secondary
                 ariaLabel={title}
                 id={id}
                 hasCloseButton={false}
-                width="652px"
+                width="640px"
                 headingSlot={
-                <Spacing top="small">
                     <h1 className="cmds-typography-subtitle">{title}</h1>
-                </Spacing>
             }
                 contentSlot={
-                <Spacing horizontal="medium" vertical="medium" top="base">
+                <Spacing horizontal="base" vertical="small">
                     <div>{message}</div>
                 </Spacing>
             }
-                footerSlot={<Spacing horizontal="medium" bottom="medium">
+                footerSlot={<Spacing horizontal="base" bottom="base">
                     <div className="cmds-g-layout-grouping">
                         {primaryButtonSlot}
                         {secondaryButtonSlot}
