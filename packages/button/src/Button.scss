@@ -33,6 +33,8 @@
     --cmds-interface-button-primary-focus-ring-gap-weight: 2px;
     --cmds-interface-button-primary-focus-ring-color: $cmds-g-color-blue-400;
     --cmds-interface-button-primary-focus-ring-weight: 4px;
+    --cmds-interface-button-text-padding: rem($cmds-g-space-mini);
+    --cmds-interface-button-outline-padding: rem($cmds-g-space-mini);
 }
 
 /**
@@ -295,7 +297,7 @@
     border-color: $cmds-button-envelope-outline-border-color;
     color: $cmds-button-envelope-outline-color;
     font-weight: $cmds-g-font-weight-normal;
-    padding: var(--cmds-interface-button-padding);
+    padding: var(--cmds-interface-button-outline-padding);
 
     &:active {
         transform: none;
@@ -331,7 +333,7 @@
 .cmds-button.cmds-button--text {
     color: $cmds-button-envelope-text-color;
     font-weight: $cmds-g-font-weight-normal;
-    padding: var(--cmds-interface-button-padding);
+    padding: var(--cmds-interface-button-text-padding);
 
     &:hover {
         background-color: $cmds-button-envelope-text-background-color;
