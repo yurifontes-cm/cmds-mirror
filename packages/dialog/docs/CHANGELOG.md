@@ -1,3 +1,6 @@
+#### 5.0.1 (6 May 2022)
+* Fix: Reduce CreateDialog content spacing to 24px.
+
 #### 5.0.0 (4 May 2022)
 * Change: Reduce horizontal spacing to 24px.
 * Change: Darken focus color of header action button.
