@@ -344,6 +344,11 @@
     }
 }
 
+.cmds-button.cmds-button--text:disabled,
+.cmds-button.cmds-button--text.is-disabled {
+    color: $cmds-button-envelope-text-disabled-color;
+}
+
 .cmds-button.cmds-button--text.cmds-button--small {
     font-size: rem($cmds-g-font-size--base);
     padding: rem($cmds-button-small-envelope-padding-ends) rem($cmds-button-small-envelope-padding-sides);
