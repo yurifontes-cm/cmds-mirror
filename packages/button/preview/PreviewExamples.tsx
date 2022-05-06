@@ -6,7 +6,7 @@ import {FilterButton} from '../src/FilterButton';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
 import {Choice} from '@cmds/choice';
-import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
+import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon, OverflowIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
 const controls = [
@@ -25,7 +25,7 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isInlineText: false,
-                    }
+                    };
                 },
             },
             {
@@ -34,7 +34,7 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isInlineText: false,
-                    }
+                    };
                 },
             },
         ],
@@ -42,17 +42,17 @@ const controls = [
     {
         name: 'Appearance',
         id: 'appearance',
-        viewCategories: ['button'],
+        viewCategories: ['button', 'iconButton'],
         type: 'union',
         values: [
             {
-                name: 'Primary (default)',
+                name: 'Primary (default for Button)',
                 id: 'primary',
                 default: true,
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isInlineText: false,
-                    }
+                    };
                 },
             },
             {
@@ -61,7 +61,7 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isInlineText: false,
-                    }
+                    };
                 },
             },
             {
@@ -70,7 +70,8 @@ const controls = [
                 hideOption: (controlState: any) => {
                     return (
                         controlState.size === 'small' ||
-                        controlState.size === 'full'
+                        controlState.size === 'full' ||
+                        controlState.viewCategory === 'iconButton'
                     );
                 },
             },
@@ -80,7 +81,8 @@ const controls = [
                 hideOption: (controlState: any) => {
                     return (
                         controlState.size === 'small' ||
-                        controlState.size === 'full'
+                        controlState.size === 'full' ||
+                        controlState.viewCategory === 'iconButton'
                     );
                 },
             },
@@ -90,7 +92,8 @@ const controls = [
                 hideOption: (controlState: any) => {
                     return (
                         controlState.size === 'small' ||
-                        controlState.size === 'full'
+                        controlState.size === 'full' ||
+                        controlState.viewCategory === 'iconButton'
                     );
                 },
             },
@@ -100,7 +103,10 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isInlineText: false,
-                    }
+                    };
+                },
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory === 'iconButton';
                 },
             },
             {
@@ -109,7 +115,24 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         isInlineText: false,
-                    }
+                    };
+                },
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory === 'iconButton';
+                },
+            },
+            {
+                name: 'None (default for IconButton)',
+                id: 'none',
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory === 'button';
+                },
+            },
+            {
+                name: 'Simple',
+                id: 'simple',
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory === 'button';
                 },
             },
         ],
@@ -160,15 +183,15 @@ const controls = [
         name: 'Disabled',
         id: 'disabled',
         viewCategories: ['button', 'iconButton'],
-        viewSubCategories: ['primary', 'secondary'],
+        viewSubCategories: ['primary', 'secondary', 'simple', 'none'],
         type: 'options',
         values: [
             {
                 name: 'Disabled',
                 id: 'disabled',
                 hideOption: (controlState: any) => {
-                    return controlState.isLoading === true
-                }
+                    return controlState.isLoading === true;
+                },
             },
         ],
     },
@@ -183,8 +206,8 @@ const controls = [
                 name: 'Loading',
                 id: 'isLoading',
                 hideOption: (controlState: any) => {
-                    return controlState.size === 'small'
-                }
+                    return controlState.size === 'small';
+                },
             },
         ],
     },
@@ -197,8 +220,8 @@ const controls = [
                 name: 'In inline dialog',
                 id: 'inInlineDialog',
                 hideOption: (controlState: any) => {
-                    return controlState.viewCategory !== 'filterButton'
-                }
+                    return controlState.viewCategory !== 'filterButton';
+                },
             },
         ],
     },
@@ -213,33 +236,33 @@ const controls = [
                 name: 'Inline with text',
                 id: 'isInlineText',
                 hideOption: (controlState: any) => {
-                    return controlState.hasCustomProps === true
-                }
+                    return controlState.hasCustomProps === true;
+                },
             },
         ],
     },
     {
         name: 'CustomProps',
         id: 'customprops',
-        viewCategories: ['button'],
+        viewCategories: ['button', 'iconButton'],
         type: 'options',
         values: [
             {
                 name: 'Custom props',
                 id: 'hasCustomProps',
                 hideOption: (controlState: any) => {
-                    return controlState.isInlineText === true
-                }
+                    return controlState.isInlineText === true;
+                },
             },
             {
                 name: 'Responsive',
                 id: 'isResponsive',
                 hideOption: (controlState: any) => {
-                    return controlState.isInlineText === true
+                    return controlState.isInlineText === true;
                 },
                 enableRule: (event: any, controlState: any) => {
                     if (controlState.icon === 'none' && !controlState.isResponsive) {
-                        return {icon: 'left'}
+                        return {icon: 'left'};
                     }
                 },
             },
@@ -256,10 +279,9 @@ const controlSetup = {
         viewCategory: 'button',
         isInlineText: false,
     },
-}
+};
 
 const interactiveExample = ({controlState}) => {
-
     const buttonText = (appearance: string) => {
         let btnText = '';
 
@@ -290,7 +312,7 @@ const interactiveExample = ({controlState}) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
 
     const showButton = {
-        'button':
+        button: (
             <Button
                 {...{
                     appearance: controlState.appearance,
@@ -300,56 +322,50 @@ const interactiveExample = ({controlState}) => {
                 }}
                 id="example-button"
                 iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}
-                iconSlotRight={controlState.icon === 'right' && <ExternalLinkIcon size="16" />}
-                >
+                iconSlotRight={controlState.icon === 'right' && <ExternalLinkIcon size="16" />}>
                 {buttonText(controlState.appearance)}
-            </Button>,
-        'iconButton':
+            </Button>
+        ),
+        iconButton: (
             <IconButton
+                appearance={controlState.appearance}
                 disabled={controlState.disabled}
                 id="example-icon-button"
                 onClick={() => {}}
-                iconTitle="Close this thing"
-            >
-                <CloseCircleIcon size="32" />
-            </IconButton>,
-        'filterButton':
+                iconTitle="Close this thing">
+                {controlState.appearance === 'none' ? <CloseCircleIcon size="32" /> : <OverflowIcon size="16" />}
+            </IconButton>
+        ),
+        filterButton: (
             <div>
-            {controlState.inInlineDialog
-                ? <InlineDialog
+                {controlState.inInlineDialog ? (
+                    <InlineDialog
                         width={300}
                         onTriggerClick={(openState) => {
-                        setDialogOpen(openState as any);
-                    }}
+                            setDialogOpen(openState as any);
+                        }}
                         onClose={() => {
-                        setDialogOpen(false);
-                    }}
+                            setDialogOpen(false);
+                        }}
                         isDialogControlledOpen={isDialogOpen}
                         id="dialog-preview"
                         buttonSlot={
-                        <FilterButton
-                            id="example-button"
-                            iconSlot={
-                                <FilterIcon size="20" />
-                            }
-                            isFilterActive={isFiltered}
-                            onClear={() => [
-                                setFilterButtonText('Filter me please'),
-                                setIsFiltered(false),
-                            ]}
-                        >
-                            {filterButtonText}
-                        </FilterButton>
-                    }
+                            <FilterButton
+                                id="example-button"
+                                iconSlot={<FilterIcon size="20" />}
+                                isFilterActive={isFiltered}
+                                onClear={() => [setFilterButtonText('Filter me please'), setIsFiltered(false)]}>
+                                {filterButtonText}
+                            </FilterButton>
+                        }
                         offset={dialogOffset}
                         contentSlot={
-                        <Spacing inside="base">
-                            <Choice
-                                id="lists-inline-dialog"
-                                name="recipient-type"
-                                checked={isFiltered}
-                                onChange={
-                                    () => {
+                            <Spacing inside="base">
+                                <Choice
+                                    id="lists-inline-dialog"
+                                    name="recipient-type"
+                                    checked={isFiltered}
+                                    onChange={() => {
                                         if (filterButtonText === 'Lists') {
                                             setFilterButtonText('Filter me please');
                                             setIsFiltered(!isFiltered);
@@ -357,50 +373,39 @@ const interactiveExample = ({controlState}) => {
                                             setFilterButtonText('Lists');
                                             setIsFiltered(!isFiltered);
                                         }
-                                    }
-                                }
-                                type="checkbox"
-                                label="Lists"
-                            />
-                        </Spacing>
-                    }
-                />
-                : <FilterButton
+                                    }}
+                                    type="checkbox"
+                                    label="Lists"
+                                />
+                            </Spacing>
+                        }
+                    />
+                ) : (
+                    <FilterButton
                         id="example-button"
-                        iconSlot={
-                        <FilterIcon size="20" />
-                    }
+                        iconSlot={<FilterIcon size="20" />}
                         isFilterActive={isFiltered}
-                        onClick={() => [
-                        setFilterButtonText('G’day'),
-                        setIsFiltered(true),
-                    ]}
-                        onClear={() => [
-                        setFilterButtonText('Filter me please'),
-                        setIsFiltered(false),
-                    ]}
-                >
-                    {filterButtonText}
-                </FilterButton>
-            }
-            </div>,
-    }
+                        onClick={() => [setFilterButtonText('G’day'), setIsFiltered(true)]}
+                        onClear={() => [setFilterButtonText('Filter me please'), setIsFiltered(false)]}>
+                        {filterButtonText}
+                    </FilterButton>
+                )}
+            </div>
+        ),
+    };
 
     return controlState.isInlineText ? (
-        <div>
-            If you ever leave, {showButton[controlState.viewCategory]} I’m coming with you
+        <div>If you ever leave, {showButton[controlState.viewCategory]} I’m coming with you</div>
+    ) : (
+        <div
+            className={classNames({
+                'c-branded': controlState.hasCustomProps,
+                'c-responsive': controlState.isResponsive,
+            })}>
+            {showButton[controlState.viewCategory]}
         </div>
-        ) : (
-            <div
-                className={classNames({
-                    'c-branded': controlState.hasCustomProps,
-                    'c-responsive': controlState.isResponsive,
-                })}
-            >
-                {showButton[controlState.viewCategory]}
-            </div>
-        );
-}
+    );
+};
 
 const examples = [
     {
@@ -410,7 +415,6 @@ const examples = [
         controlSetup,
         description: <p>The main button that is used as Call to Actions (CTAs) or form submit buttons.</p>,
         codeSample: ({controlState}) => `wat`,
-
     },
     ...staticExamples,
 ];

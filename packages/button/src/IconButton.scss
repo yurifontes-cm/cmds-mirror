@@ -1,6 +1,46 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-icon-button-border-radius: rem($cmds-button-border-radius);
+    --cmds-interface-icon-button-focus-ring-gap-color: $cmds-g-color-white;
+    --cmds-interface-icon-button-focus-ring-gap-weight: 2px;
+    --cmds-interface-icon-button-focus-ring-color: $cmds-g-color-blue-400;
+    --cmds-interface-icon-button-focus-ring-weight: 4px;
+
+    --cmds-interface-icon-button-none-icon-color: $cmds-button-none-color;
+    --cmds-interface-icon-button-none-hover-icon-color: $cmds-button-none-hover-color;
+
+    --cmds-interface-icon-button-primary-border-color: $cmds-button-primary-border-color
+        $cmds-button-primary-border-color $cmds-button-primary-border-bottom-color $cmds-button-primary-border-color;
+    --cmds-interface-icon-button-primary-box-shadow: inset $cmds-button-box-shadow-props
+        $cmds-button-primary-box-shadow-color;
+    --cmds-interface-icon-button-primary-padding: rem(12);
+    --cmds-interface-icon-button-primary-background: $cmds-button-primary-background-color
+        linear-gradient(to bottom, $cmds-button-primary-gradient-top-color, $cmds-button-primary-gradient-bottom-color);
+    --cmds-interface-icon-button-primary-icon-color: $cmds-button-primary-foreground-color;
+    --cmds-interface-icon-button-primary-icon-color-hover: $cmds-button-primary-foreground-color;
+    --cmds-interface-icon-button-primary-background-hover: $cmds-button-primary-background-color-hover
+        linear-gradient(
+            to bottom,
+            $cmds-button-primary-gradient-top-color-hover,
+            rgba($cmds-button-primary-gradient-top-color-hover, 0)
+        );
+    --cmds-interface-icon-button-primary-box-shadow-active: inset 0 1px 0
+            rgba($cmds-button-primary-box-shadow-color-active, 0.08),
+        inset -2px 0 0 rgba($cmds-button-primary-box-shadow-color-active, 0.03);
+    --cmds-interface-icon-button-primary-focus-inset-shadow-color: $cmds-button-primary-box-shadow-color;
+
+    --cmds-interface-icon-button-secondary-padding: rem(12);
+
+    --cmds-interface-icon-button-simple-padding: rem(8);
+    --cmds-interface-icon-button-simple-icon-color: $cmds-g-color-text-primary;
+    --cmds-interface-icon-button-simple-hover-icon-color: $cmds-g-color-text-primary;
+    --cmds-interface-icon-button-simple-focus-icon-color: $cmds-g-color-text-primary;
+    --cmds-interface-icon-button-simple-hover-background-color: $cmds-g-color-bg-light;
+    --cmds-interface-icon-button-simple-focus-background-color: $cmds-g-color-bg-medium;
+}
+
 /**
  * Icon Button.
  *
@@ -9,9 +49,9 @@
 
 .cmds-icon-button {
     border: 1px solid transparent;
-    border-radius: rem($cmds-button-border-radius);
+    border-radius: var(--cmds-interface-icon-button-border-radius);
     box-shadow: none;
-    color: $cmds-button-none-color;
+    color: var(--cmds-interface-icon-button-none-icon-color);
     display: inline-block;
     line-height: 1;
     outline: 0;
@@ -21,11 +61,13 @@
 }
 
 .cmds-icon-button:hover {
-    color: $cmds-button-none-hover-color;
+    color: var(--cmds-interface-icon-button-none-hover-icon-color);
 }
 
 .cmds-icon-button:focus {
-    box-shadow: $cmds-button-box-shadow-focus;
+    box-shadow: 0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
+            var(--cmds-interface-icon-button-focus-ring-gap-color),
+        0 0 0 var(--cmds-interface-icon-button-focus-ring-weight) var(--cmds-interface-icon-button-focus-ring-color);
     outline: 0;
 }
 
@@ -47,4 +89,104 @@
     padding: 0;
     position: absolute;
     width: 1px;
+}
+
+/**
+ * Primary.
+ */
+
+.cmds-icon-button.cmds-icon-button--primary {
+    background: var(--cmds-interface-icon-button-primary-background);
+    border-color: var(--cmds-interface-icon-button-primary-border-color);
+    box-shadow: var(--cmds-interface-icon-button-primary-box-shadow);
+    color: var(--cmds-interface-icon-button-primary-icon-color);
+    padding: var(--cmds-interface-icon-button-primary-padding);
+    transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+.cmds-icon-button.cmds-icon-button--primary:hover {
+    background: var(--cmds-interface-icon-button-primary-background-hover);
+    color: var(--cmds-interface-icon-button-primary-icon-color-hover);
+}
+
+.cmds-icon-button.cmds-icon-button--primary:focus {
+    box-shadow: inset $cmds-button-box-shadow-props var(--cmds-interface-icon-button-primary-focus-inset-shadow-color),
+        0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
+            var(--cmds-interface-icon-button-focus-ring-gap-color),
+        0 0 0 var(--cmds-interface-icon-button-focus-ring-weight) var(--cmds-interface-icon-button-focus-ring-color);
+}
+
+.cmds-icon-button.cmds-icon-button--primary:active {
+    box-shadow: var(--cmds-interface-icon-button-primary-box-shadow-active);
+}
+
+.cmds-icon-button.cmds-icon-button--primary:disabled,
+.cmds-icon-button.cmds-icon-button--primary.is-disabled {
+    background: $cmds-button-primary-disabled-background-color none;
+    border-color: $cmds-button-primary-disabled-border-color;
+    box-shadow: none;
+    color: $cmds-button-primary-disabled-color;
+}
+
+/**
+ * Secondary.
+ */
+
+.cmds-icon-button.cmds-icon-button--secondary {
+    background-color: $cmds-button-secondary-background-color;
+    border-color: $cmds-button-secondary-border-color;
+    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color;
+    color: $cmds-button-secondary-foreground-color;
+    padding: var(--cmds-interface-icon-button-secondary-padding);
+    transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+.cmds-icon-button.cmds-icon-button--secondary:hover {
+    background-color: $cmds-button-secondary-background-hover-color;
+}
+
+.cmds-icon-button.cmds-icon-button--secondary:focus {
+    background-color: $cmds-button-secondary-background-focus-color;
+    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color,
+        0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
+            var(--cmds-interface-icon-button-focus-ring-gap-color),
+        0 0 0 var(--cmds-interface-icon-button-focus-ring-weight) var(--cmds-interface-icon-button-focus-ring-color);
+}
+
+.cmds-icon-button.cmds-icon-button--secondary:disabled,
+.cmds-icon-button.cmds-icon-button--secondary.is-disabled {
+    background-color: $cmds-button-secondary-disabled-background-color;
+    border-color: $cmds-button-secondary-disabled-border-color;
+    box-shadow: none;
+    color: $cmds-button-secondary-disabled-color;
+}
+
+/**
+ * Simple.
+ */
+
+.cmds-icon-button.cmds-icon-button--simple {
+    color: var(--cmds-interface-icon-button-simple-icon-color);
+    padding: var(--cmds-interface-icon-button-simple-padding);
+    transition: color $cmds-g-transition-fast, border-color 0.1s $cmds-g-transition-ease-in,
+        box-shadow 0.1s $cmds-g-transition-ease-in;
+}
+
+.cmds-icon-button.cmds-icon-button--simple:hover {
+    background-color: var(--cmds-interface-icon-button-simple-hover-background-color);
+    color: var(--cmds-interface-icon-button-simple-hover-icon-color);
+}
+
+.cmds-icon-button.cmds-icon-button--simple:focus,
+.cmds-icon-button.cmds-icon-button--simple:active {
+    background-color: var(--cmds-interface-icon-button-simple-focus-background-color);
+    box-shadow: none;
+    color: var(--cmds-interface-icon-button-simple-focus-icon-color);
+}
+
+.cmds-icon-button.cmds-icon-button--simple:disabled,
+.cmds-icon-button.cmds-icon-button--simple.is-disabled {
+    color: $cmds-button-secondary-disabled-border-color;
 }

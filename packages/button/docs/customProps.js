@@ -79,7 +79,100 @@ const customProps = [
         name: '--cmds-interface-button-primary-focus-ring-weight',
         description: 'Access to change the weight of the blue focus ring',
     },
-
+    {
+        name: '--cmds-interface-icon-button-border-radius',
+        description: 'Access to the border-radius of IconButton',
+    },
+    {
+        name: '--cmds-interface-icon-button-focus-ring-gap-color',
+        description:
+            'Access to change the color of the area between the edge of the button and the focus ring for IconButton',
+    },
+    {
+        name: '--cmds-interface-icon-button-focus-ring-gap-weight',
+        description:
+            'Access to change the weight of the area between the edge of the button and the focus ring for IconButton',
+    },
+    {
+        name: '--cmds-interface-icon-button-focus-ring-color',
+        description: 'Access to change the colour of the focus ring for IconButton',
+    },
+    {
+        name: '--cmds-interface-icon-button-focus-ring-weight',
+        description: 'Access to change the weight of the focus ring for IconButton',
+    },
+    {
+        name: '--cmds-interface-icon-button-none-icon-color',
+        description: 'Access to change the color of the icon for IconButton appearance none',
+    },
+    {
+        name: '--cmds-interface-icon-button-none-hover-icon-color',
+        description: 'Access to change the hover color of the icon for IconButton appearance none',
+    },
+    {
+        name: '--cmds-interface-icon-button-primary-border-color',
+        description: 'Access to change the border color for IconButton appearance primary',
+    },
+    {
+        name: '--cmds-interface-icon-button-primary-box-shadow',
+        description: 'Access to change the box-shadow for IconButton appearance primary',
+    },
+    {
+        name: '--cmds-interface-icon-button-primary-padding',
+        description: 'Access to change the padding for IconButton appearance primary',
+    },
+    {
+        name: '--cmds-interface-icon-button-primary-background',
+        description: 'Access to change the background for IconButton appearance primary',
+    },
+    {
+        name: '--cmds-interface-icon-button-primary-icon-color',
+        description: 'Access to change the icon color for IconButton appearance primary',
+    },
+    {
+        name: '--cmds-interface-icon-button-primary-icon-color-hover',
+        description: 'Access to change the hover icon color for IconButton appearance primary',
+    },
+    {
+        name: '--cmds-interface-icon-button-primary-background-hover',
+        description: 'Access to change the hover background for IconButton appearance primary',
+    },
+    {
+        name: '--cmds-interface-icon-button-primary-box-shadow-active',
+        description: 'Access to change the active box-shadow for IconButton appearance primary',
+    },
+    {
+        name: '--cmds-interface-icon-button-primary-focus-inset-shadow-color',
+        description: 'Access to change the focus inset shadow color for IconButton appearance primary',
+    },
+    {
+        name: '--cmds-interface-icon-button-secondary-padding',
+        description: 'Access to change the padding for IconButton appearance secondary',
+    },
+    {
+        name: '--cmds-interface-icon-button-simple-padding',
+        description: 'Access to change the padding for IconButton appearance simple',
+    },
+    {
+        name: '--cmds-interface-icon-button-simple-icon-color',
+        description: 'Access to change the icon color for IconButton appearance simple',
+    },
+    {
+        name: '--cmds-interface-icon-button-simple-hover-icon-color',
+        description: 'Access to change the hover icon color for IconButton appearance simple',
+    },
+    {
+        name: '--cmds-interface-icon-button-simple-focus-icon-color',
+        description: 'Access to change the focus icon color for IconButton appearance simple',
+    },
+    {
+        name: '--cmds-interface-icon-button-simple-hover-background-color',
+        description: 'Access to change the hover background color for IconButton appearance simple',
+    },
+    {
+        name: '--cmds-interface-icon-button-simple-focus-background-color',
+        description: 'Access to change the focus background color for IconButton appearance simple',
+    },
 ];
 
 module.exports = customProps;
