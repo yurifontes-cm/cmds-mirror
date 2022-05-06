@@ -142,7 +142,7 @@
  * Small button.
  */
 
-.cmds-button--small {
+.cmds-button.cmds-button--small {
     font-size: rem($cmds-button-small-font-size);
     // stylelint-disable-next-line max-line-length
     padding: rem($cmds-button-small-padding-ends) rem($cmds-button-small-padding-sides);
@@ -295,7 +295,7 @@
     border-color: $cmds-button-envelope-outline-border-color;
     color: $cmds-button-envelope-outline-color;
     font-weight: $cmds-g-font-weight-normal;
-    padding: rem($cmds-button-envelope-padding-ends) rem($cmds-button-envelope-padding-sides);
+    padding: var(--cmds-interface-button-padding);
 
     &:active {
         transform: none;
@@ -331,7 +331,7 @@
 .cmds-button.cmds-button--text {
     color: $cmds-button-envelope-text-color;
     font-weight: $cmds-g-font-weight-normal;
-    padding: rem($cmds-button-envelope-padding-ends) rem($cmds-button-envelope-padding-sides);
+    padding: var(--cmds-interface-button-padding);
 
     &:hover {
         background-color: $cmds-button-envelope-text-background-color;

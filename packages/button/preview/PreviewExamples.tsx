@@ -141,7 +141,7 @@ const controls = [
         name: 'Size',
         id: 'size',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'secondary'],
+        viewSubCategories: ['primary', 'secondary', 'text', 'outline'],
         type: 'union',
         values: [
             {
@@ -156,6 +156,9 @@ const controls = [
             {
                 name: 'Full',
                 id: 'full',
+                hideOption: (controlState: any) => {
+                    return controlState.appearance === 'text' || controlState.appearance === 'outline';
+                },
             },
         ],
     },
