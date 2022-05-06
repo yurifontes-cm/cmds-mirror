@@ -26,7 +26,7 @@ const OverflowMenuDocument = ({routeProps}: any) => {
                         <p>
                             The Delete action should always be displayed as a destructive action and have a divider above
                             it, unless it is the only item in the menu. Other items may be placed between the divider and
-                            the Delete action.
+                            the Delete action, and the divider can be used to establish hierarchy.
                         </p>
                     </Guideline>
                 }
