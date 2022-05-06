@@ -375,6 +375,10 @@
     margin-left: var(--cmds-interface-button-icon-spacing);
 }
 
+.cmds-button__icon-slot {
+    flex-shrink: 0;
+}
+
 .cmds-button__icon-slot .cmds-icon-wrapper {
     height: var(--cmds-interface-button-icon-size);
     width: var(--cmds-interface-button-icon-size);

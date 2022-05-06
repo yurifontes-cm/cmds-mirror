@@ -1,6 +1,7 @@
 #### 18.8.0 (6 May 2022)
 * Change: Update padding of `text` and `outline` buttons for easy migration path.
 * Fix: Bug introduced in 18.5.1 that caused incorrect `font-size` on small primary button.
+* Fix: Bug where icon shrinks at smaller sizes in Button.
 
 #### 18.7.0 (4 May 2022)
 * Add: `simple`, `primary`, and `secondary` appearances to IconButton with additional custom props.
