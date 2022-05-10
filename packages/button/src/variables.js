@@ -341,6 +341,12 @@ const variables = [
 		displayProperty: 'background',
 	},
 	{
+		'id': '$cmds-button-envelope-text-disabled-color',
+		'value': '$cmds-g-color-grey',
+		category: categories.color,
+		displayProperty: 'background',
+	},
+	{
 		'id': '$cmds-button-envelope-text-background-color',
 		'value': '$cmds-g-color-bg-light',
 		category: categories.color,

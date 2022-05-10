@@ -33,6 +33,8 @@
     --cmds-interface-button-primary-focus-ring-gap-weight: 2px;
     --cmds-interface-button-primary-focus-ring-color: $cmds-g-color-blue-400;
     --cmds-interface-button-primary-focus-ring-weight: 4px;
+    --cmds-interface-button-text-padding: rem($cmds-g-space-mini);
+    --cmds-interface-button-outline-padding: rem($cmds-g-space-mini);
 }
 
 /**
@@ -142,7 +144,7 @@
  * Small button.
  */
 
-.cmds-button--small {
+.cmds-button.cmds-button--small {
     font-size: rem($cmds-button-small-font-size);
     // stylelint-disable-next-line max-line-length
     padding: rem($cmds-button-small-padding-ends) rem($cmds-button-small-padding-sides);
@@ -295,7 +297,7 @@
     border-color: $cmds-button-envelope-outline-border-color;
     color: $cmds-button-envelope-outline-color;
     font-weight: $cmds-g-font-weight-normal;
-    padding: rem($cmds-button-envelope-padding-ends) rem($cmds-button-envelope-padding-sides);
+    padding: var(--cmds-interface-button-outline-padding);
 
     &:active {
         transform: none;
@@ -331,7 +333,7 @@
 .cmds-button.cmds-button--text {
     color: $cmds-button-envelope-text-color;
     font-weight: $cmds-g-font-weight-normal;
-    padding: rem($cmds-button-envelope-padding-ends) rem($cmds-button-envelope-padding-sides);
+    padding: var(--cmds-interface-button-text-padding);
 
     &:hover {
         background-color: $cmds-button-envelope-text-background-color;
@@ -342,6 +344,11 @@
     &:active {
         background-color: $cmds-button-envelope-text-background-color-focus;
     }
+}
+
+.cmds-button.cmds-button--text:disabled,
+.cmds-button.cmds-button--text.is-disabled {
+    color: $cmds-button-envelope-text-disabled-color;
 }
 
 .cmds-button.cmds-button--text.cmds-button--small {
@@ -368,6 +375,10 @@
 
 .cmds-button.cmds-button--has-icon .cmds-button__inner > * + * {
     margin-left: var(--cmds-interface-button-icon-spacing);
+}
+
+.cmds-button__icon-slot {
+    flex-shrink: 0;
 }
 
 .cmds-button__icon-slot .cmds-icon-wrapper {

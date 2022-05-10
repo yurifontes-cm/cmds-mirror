@@ -68,6 +68,20 @@ const controls = [
                 },
             },
             {
+                name: 'Outline',
+                id: 'outline',
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory === 'iconButton';
+                },
+            },
+            {
+                name: 'Text',
+                id: 'text',
+                hideOption: (controlState: any) => {
+                    return controlState.viewCategory === 'iconButton';
+                },
+            },
+            {
                 name: 'None (IconButton default)',
                 id: 'none',
                 hideOption: (controlState: any) => {
@@ -87,7 +101,7 @@ const controls = [
         name: 'Size',
         id: 'size',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'secondary'],
+        viewSubCategories: ['primary', 'secondary', 'text', 'outline'],
         hideGroup: (controlState: any) => {
             return controlState.icon !== 'none';
         },
@@ -105,6 +119,9 @@ const controls = [
             {
                 name: 'Full',
                 id: 'full',
+                hideOption: (controlState: any) => {
+                    return controlState.appearance === 'text' || controlState.appearance === 'outline';
+                },
             },
         ],
     },
