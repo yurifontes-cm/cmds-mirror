@@ -560,3 +560,17 @@ $cmds-choice-list-label-font-size: $cmds-g-font-size;
 .cmds-theme-envelope-bridge .cmds-choice-input--radio:focus + .cmds-choice-styled.cmds-choice-styled--radio {
     box-shadow: $cmds-choice-styled-checked-background-color 0 0 0 rem(2);
 }
+
+/**
+* Lozenge
+*/
+.cmds-choice__lozenge {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    left: rem(12);
+    position: absolute;
+    top: 0;
+    transform: translateY(-50%);
+    z-index: $cmds-g-layer-3;
+}

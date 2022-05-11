@@ -22,6 +22,7 @@ interface ChoiceProps {
     type: 'radio' | 'checkbox';
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
+    lozengeSlot?: React.ReactNode;
 }
 
 class Choice extends PureComponent<ChoiceProps, {}> {
@@ -95,6 +96,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          * Provides a way to manage visual breaking changes.
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
+        /**
+         * Adds lozenge to the top of the choice panel. Recommended to only pass lozenge
+         */
+        lozengeSlot: PropTypes.node,
     };
 
     static defaultProps = {
@@ -123,6 +128,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             qaOverride,
             checked,
             version,
+            lozengeSlot,
             ...inputProps
         } = this.props;
 
@@ -141,9 +147,9 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         const isBasePanel = appearance === 'base-panel';
 
         const compactPanelIcon = {
-            'radio': checked ? <RadioSelectedIcon /> : <RadioIcon />,
-            'checkbox': checked ? <CheckboxSelectedIcon /> : <CheckboxIcon />,
-        }
+            radio: checked ? <RadioSelectedIcon /> : <RadioIcon />,
+            checkbox: checked ? <CheckboxSelectedIcon /> : <CheckboxIcon />,
+        };
 
         return (
             <div
@@ -152,9 +158,11 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                     [`cmds-choice--version-${version}`]: true,
                     [`cmds-choice--panel`]: hasPanelAppearance,
                     [`cmds-choice--${appearanceType}`]: appearanceType,
+                    [`cmds-choice--has-lozenge`]: hasPanelAppearance && Boolean(lozengeSlot),
                 })}>
                 {hasPanelAppearance ? (
                     <React.Fragment>
+                        {lozengeSlot ? <div className="cmds-choice__lozenge">{lozengeSlot}</div> : undefined}
                         <input
                             {...inputProps}
                             checked={checked}
@@ -181,31 +189,32 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                                 [`qa-${qaOverride}`]: qaOverride,
                             })}
                             htmlFor={id}>
-                                {appearance === 'base-panel' ? <React.Fragment>{label}</React.Fragment>
-                                : <React.Fragment>
-                            <h2
-                                className={classNames({
-                                    'cmds-g-visuallyhidden': label && !heading && hideLabel,
-                                    'cmds-choice-heading': true,
-                                })}
-                            >
-                                {heading ? heading : label}
-                            </h2>
-                            {heading && label &&
-                                <p
-                                    className={classNames({
-                                        'cmds-g-visuallyhidden': hideLabel,
-                                        'cmds-choice-description': true,
-                                    })}
-                                >
-                                    {label}
-                                </p>
-                            }
-                            </React.Fragment> }
+                            {appearance === 'base-panel' ? (
+                                <React.Fragment>{label}</React.Fragment>
+                            ) : (
+                                <React.Fragment>
+                                    <h2
+                                        className={classNames({
+                                            'cmds-g-visuallyhidden': label && !heading && hideLabel,
+                                            'cmds-choice-heading': true,
+                                        })}>
+                                        {heading ? heading : label}
+                                    </h2>
+                                    {heading && label && (
+                                        <p
+                                            className={classNames({
+                                                'cmds-g-visuallyhidden': hideLabel,
+                                                'cmds-choice-description': true,
+                                            })}>
+                                            {label}
+                                        </p>
+                                    )}
+                                </React.Fragment>
+                            )}
                         </label>
                         {!isBasePanel && (
                             <span className="cmds-choice-icon">
-                                {(appearance === 'compact-panel') ? compactPanelIcon[type] : <CheckIcon />}
+                                {appearance === 'compact-panel' ? compactPanelIcon[type] : <CheckIcon />}
                             </span>
                         )}
                     </React.Fragment>
