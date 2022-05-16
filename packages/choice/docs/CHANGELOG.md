@@ -1,3 +1,6 @@
+#### 3.1.0 (17 Mar 2022)
+* Add: Lozenge slot for `panel`, `base-panel`, and `compact-panel` appearances.
+
 #### 3.0.0 (25 Feb 2022)
 * Update: Add improved resting and selected states for `compact-panel` appearance.
 * Remove: `isCheckboxVisible` functionality as checkboxes in compact panels show at all times.
