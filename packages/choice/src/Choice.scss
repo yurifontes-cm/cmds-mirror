@@ -24,8 +24,11 @@
     }
 }
 
-.cmds-choice--none + .cmds-choice--none {
+.cmds-choice--none {
     margin-bottom: 0;
+}
+
+.cmds-choice--none + .cmds-choice--none {
     margin-top: rem($cmds-g-space-small);
 }
 
