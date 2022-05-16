@@ -347,7 +347,7 @@ const ChoiceExamples = () => {
 
     const parentStyles = exampleState.isHorizontal
         ? horizontalParentStyles
-        : {display: 'grid', gridGap: '8px', width: '350px'};
+        : {display: 'grid', gridGap: exampleState.hasLozenge ? '16px' : '8px', width: '350px'};
 
     const bannerLabelCode1 = exampleState.hasBanner
         ? `{
