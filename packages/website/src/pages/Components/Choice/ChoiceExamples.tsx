@@ -10,7 +10,6 @@ import {CopyIcon} from '@cmds/icon';
 import {Banner} from '@cmds/banner';
 import {Input} from '@cmds/input';
 import {Lozenge} from '@cmds/lozenge';
-import classNames from 'classnames';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.

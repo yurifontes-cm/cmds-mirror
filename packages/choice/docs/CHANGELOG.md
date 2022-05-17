@@ -1,4 +1,4 @@
-#### 3.1.0 (17 Mar 2022)
+#### 3.1.0 (17 May 2022)
 * Add: Badge slot for `panel`, `base-panel`, and `compact-panel` appearances.
 
 #### 3.0.0 (25 Feb 2022)
