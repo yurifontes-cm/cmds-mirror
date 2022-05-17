@@ -517,7 +517,7 @@ const ChoiceExamples = () => {
                         {...{
                             type: exampleState.type,
                         }}
-                        lozengeSlot={badge}
+                        badgeSlot={badge}
                         checked={isChecked('2')}
                         appearance="base-panel"
                         onChange={() => {
@@ -599,7 +599,7 @@ const ChoiceExamples = () => {
                             type: exampleState.type,
                             hasBanner: exampleState.hasBanner,
                         }}
-                        lozengeSlot={badge}
+                        badgeSlot={badge}
                         checked={isChecked('2')}
                         onChange={() => {
                             toggleChecked('2');
