@@ -8,8 +8,8 @@ import {Choice} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';
 import {CopyIcon} from '@cmds/icon';
 import {Banner} from '@cmds/banner';
-import classNames from 'classnames';
 import {Input} from '@cmds/input';
+import {Lozenge} from '@cmds/lozenge';
 
 /**
  * 1. The rules for controls, code generation also uses these to figure out what to do.
@@ -122,6 +122,13 @@ const controls = [
                     return exampleState.appearance !== 'none' || exampleState.isHorizontal === true;
                 },
             },
+            {
+                name: 'Badge',
+                id: 'hasBadge',
+                hideOption: (exampleState: any) => {
+                    return exampleState.appearance === 'none';
+                },
+            },
         ],
     },
 ];
@@ -136,9 +143,7 @@ const conditionalProperties: ConditionalProperty[] = [];
  */
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
-
 const ChoiceNested = () => {
-
     const [topCategory, setTopCategory] = useState('1');
 
     const [inputText, setInputText] = useState('Lunchtime ramen');
@@ -162,13 +167,19 @@ const ChoiceNested = () => {
                     appearance="none"
                 />
 
-                {topCategory === '1'
-                ? <div style={{display: 'grid', paddingLeft: '1.5rem', paddingBottom: '1rem'}}>
-                    <Input
-                        label="Some label" hideLabel={true} id="topCategoryDetail" onChange={(e) => {
-                        setInputText(e.currentTarget.value);
-                    }} value={inputText} />
-                </div> : null}
+                {topCategory === '1' ? (
+                    <div style={{display: 'grid', paddingLeft: '1.5rem', paddingBottom: '1rem'}}>
+                        <Input
+                            label="Some label"
+                            hideLabel={true}
+                            id="topCategoryDetail"
+                            onChange={(e) => {
+                                setInputText(e.currentTarget.value);
+                            }}
+                            value={inputText}
+                        />
+                    </div>
+                ) : null}
             </div>
             <div>
                 <Choice
@@ -185,7 +196,7 @@ const ChoiceNested = () => {
             </div>
         </div>
     );
-}
+};
 
 const NestedChoiceCSS = `.l-nested-choice-example {
     display: grid;
@@ -259,6 +270,7 @@ const ChoiceExamples = () => {
         viewCategory: 'choice',
         compositionType: 'nested',
         hasBanner: false,
+        hasBadge: false,
     });
 
     const [checkedItems, setCheckedItems] = useState([]);
@@ -334,7 +346,7 @@ const ChoiceExamples = () => {
 
     const parentStyles = exampleState.isHorizontal
         ? horizontalParentStyles
-        : {display: 'grid', gridGap: '8px', width: '350px'};
+        : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '350px'};
 
     const bannerLabelCode1 = exampleState.hasBanner
         ? `{
@@ -355,7 +367,7 @@ const ChoiceExamples = () => {
                 }`
         : `${exampleState.appearance === 'panel' ? `"Established 2017"` : `"UI Services"`}`;
 
-        const bannerLabelCode2 = exampleState.hasBanner
+    const bannerLabelCode2 = exampleState.hasBanner
         ? `{
                     <div>
                         <p>HTML/CSS Crew</p>
@@ -374,7 +386,7 @@ const ChoiceExamples = () => {
                 }`
         : `${exampleState.appearance === 'panel' ? `"We’re not scary, we promise"` : `"HTML/CSS Crew"`}`;
 
-        const bannerLabelCode3 = exampleState.hasBanner
+    const bannerLabelCode3 = exampleState.hasBanner
         ? `{
                     <div>
                         <p>Team Content</p>
@@ -392,6 +404,25 @@ const ChoiceExamples = () => {
                     </div>
                 }`
         : `${exampleState.appearance === 'panel' ? `"Affectionately known as Mega UX"` : `"Team Content"`}`;
+
+    const shouldHaveBadge =
+        exampleState.hasBadge && exampleState.appearance !== 'none' && exampleState.appearance !== 'list';
+    const badgeExample = shouldHaveBadge
+        ? `
+                    badgeSlot={
+                        <Lozenge isUppercase={true} theme={{backgroundColor: '#b6f0df', color: '#434d5d'}}>
+                            New
+                        </Lozenge>
+                    }`
+        : '';
+
+    const badge = shouldHaveBadge ? (
+        <Lozenge isUppercase={true} theme={{backgroundColor: '#b6f0df', color: '#434d5d'}}>
+            New
+        </Lozenge>
+    ) : (
+        undefined
+    );
 
     const showListAppearanceExample = () => (
         <React.Fragment>
@@ -485,6 +516,7 @@ const ChoiceExamples = () => {
                         {...{
                             type: exampleState.type,
                         }}
+                        badgeSlot={badge}
                         checked={isChecked('2')}
                         appearance="base-panel"
                         onChange={() => {
@@ -566,6 +598,7 @@ const ChoiceExamples = () => {
                             type: exampleState.type,
                             hasBanner: exampleState.hasBanner,
                         }}
+                        badgeSlot={badge}
                         checked={isChecked('2')}
                         onChange={() => {
                             toggleChecked('2');
@@ -623,15 +656,20 @@ const ChoiceExamples = () => {
                         isResizable={true}
                         minWidth={400}
                         componentSlot={
-                            <React.Fragment>{exampleState.viewCategory === 'choice'
-                            ? <div style={parentStyles}>
-                                {exampleState.appearance === 'list'
-                                    ? showListAppearanceExample()
-                                    : showNonListAppearanceExample()}
-                            </div> : <div>
-                                <ChoiceNested />
-                                </div>
-                        }</React.Fragment>}
+                            <React.Fragment>
+                                {exampleState.viewCategory === 'choice' ? (
+                                    <div style={parentStyles}>
+                                        {exampleState.appearance === 'list'
+                                            ? showListAppearanceExample()
+                                            : showNonListAppearanceExample()}
+                                    </div>
+                                ) : (
+                                    <div>
+                                        <ChoiceNested />
+                                    </div>
+                                )}
+                            </React.Fragment>
+                        }
                     />
                     <ExampleControls
                         exampleState={exampleState}
@@ -650,7 +688,10 @@ const ChoiceExamples = () => {
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
                 cssCode={exampleState.viewCategory === 'compositions' ? NestedChoiceCSS : undefined}
-                overrideOutput={exampleState.viewCategory === 'compositions' ? NestedChoiceCode : `
+                overrideOutput={
+                    exampleState.viewCategory === 'compositions'
+                        ? NestedChoiceCode
+                        : `
 import React, {useState} from 'react';
 import {Choice} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';
@@ -702,11 +743,11 @@ const Example = () => {
                     }
                     type="${exampleState.type}"
                     appearance="${exampleState.appearance}" ${
-                        exampleState.appearance === 'panel'
-                            ? `
+                              exampleState.appearance === 'panel'
+                                  ? `
                     heading="UI Services"`
-                            : ``
-                    }
+                                  : ``
+                          }
                 />
             </div>
             <div>
@@ -736,11 +777,11 @@ const Example = () => {
                     }
                     type="${exampleState.type}"
                     appearance="${exampleState.appearance}" ${
-                        exampleState.appearance === 'panel'
-                            ? `
+                              exampleState.appearance === 'panel'
+                                  ? `
                     heading="HTML/CSS Crew"`
-                            : ``
-                    }
+                                  : ``
+                          }${exampleState.hasBadge ? badgeExample : ''}
                 />
             </div>
             <div>
@@ -770,18 +811,19 @@ const Example = () => {
                     }
                     type="${exampleState.type}"
                     appearance="${exampleState.appearance}" ${
-                        exampleState.appearance === 'panel'
-                            ? `
+                              exampleState.appearance === 'panel'
+                                  ? `
                     heading="Team Content"`
-                            : ``
-                    }
+                                  : ``
+                          }
                 />
             </div>
         </React.Fragment>
     );
 }
 
-export {Example};`}
+export {Example};`
+                }
             />
         </div>
     );

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/choice",
-  "version": "3.0.2",
+  "version": "3.0.3-3",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -49,6 +49,7 @@
   },
   "devDependencies": {
     "@cmds/icon": "^12.5.0",
+    "@cmds/lozenge": "^3.4.4",
     "@cmds/theme-switcher": "^0.1.1",
     "@testing-library/react": "^10.4.4",
     "cross-env": "^7.0.2"

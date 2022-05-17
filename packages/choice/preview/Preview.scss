@@ -1,6 +1,7 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
+@import '@cmds/lozenge/dist/component.css';
 @import '@cmds/css-internal/index.scss';
 
 @font-face {
@@ -33,6 +34,10 @@
 .checkbox-outer {
     margin: 50px auto;
     width: 50%;
+}
+
+.l-has-lozenge {
+    --cmds-interface-choice-margin-bottom: rem(12);
 }
 
 /**
@@ -215,4 +220,3 @@
 .c-branded-templates-color__label:hover .c-branded-templates-color__label-color {
     display: block;
 }
-
