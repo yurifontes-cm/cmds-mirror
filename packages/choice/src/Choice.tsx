@@ -22,7 +22,7 @@ interface ChoiceProps {
     type: 'radio' | 'checkbox';
     qaOverride?: string;
     version?: 'legacy' | 'current' | 'next';
-    lozengeSlot?: React.ReactNode;
+    badgeSlot?: React.ReactNode;
 }
 
 class Choice extends PureComponent<ChoiceProps, {}> {
@@ -97,9 +97,9 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          */
         version: PropTypes.oneOf(['legacy', 'current', 'next']),
         /**
-         * Adds lozenge to the top of the choice panel. Recommended to only pass lozenge
+         * Adds badge to the top of the choice panel.
          */
-        lozengeSlot: PropTypes.node,
+        badgeSlot: PropTypes.node,
     };
 
     static defaultProps = {
@@ -128,7 +128,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             qaOverride,
             checked,
             version,
-            lozengeSlot,
+            badgeSlot,
             ...inputProps
         } = this.props;
 
@@ -158,11 +158,11 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                     [`cmds-choice--version-${version}`]: true,
                     [`cmds-choice--panel`]: hasPanelAppearance,
                     [`cmds-choice--${appearanceType}`]: appearanceType,
-                    [`cmds-choice--has-lozenge`]: hasPanelAppearance && Boolean(lozengeSlot),
+                    [`cmds-choice--has-badge`]: hasPanelAppearance && Boolean(badgeSlot),
                 })}>
                 {hasPanelAppearance ? (
                     <React.Fragment>
-                        {lozengeSlot ? <div className="cmds-choice__lozenge">{lozengeSlot}</div> : undefined}
+                        {badgeSlot ? <div className="cmds-choice__badge">{badgeSlot}</div> : undefined}
                         <input
                             {...inputProps}
                             checked={checked}

@@ -83,7 +83,7 @@ const controls = [
                 name: 'Horizontal',
                 id: 'isHorizontal',
             },
-            {name: 'Has Lozenge', id: 'hasLozenge'},
+            {name: 'Has Badge', id: 'hasBadge'},
         ],
     },
 ];
@@ -94,7 +94,7 @@ const controlSetup = {
         appearance: 'none',
         type: 'checkbox',
         isHorizontal: false,
-        hasLozenge: false,
+        hasBadge: false,
         version: 'current',
     },
 };
@@ -121,7 +121,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             : setCheckedItems(checkedItems.concat(id));
     };
 
-    const lozenge = exampleState.hasLozenge ? (
+    const badge = exampleState.hasBadge ? (
         <Lozenge isUppercase={true} theme={{backgroundColor: '#b6f0df', color: '#434d5d'}}>
             New
         </Lozenge>
@@ -132,13 +132,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const horizontalParentStyles = {
         width: '700px',
         display: 'grid',
-        gridGap: exampleState.hasLozenge ? '16px' : '8px',
+        gridGap: exampleState.hasBadge ? '16px' : '8px',
         gridTemplateColumns: '1fr 1fr 1fr',
     };
 
     const parentStyles = exampleState.isHorizontal
         ? horizontalParentStyles
-        : {display: 'grid', gridGap: exampleState.hasLozenge ? '16px' : '8px', width: '350px'};
+        : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '350px'};
 
     const showListAppearanceExample = () => (
         <React.Fragment>
@@ -218,7 +218,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     onChange={() => {
                         toggleChecked('1');
                     }}
-                    lozengeSlot={lozenge}
+                    badgeSlot={badge}
                     name="campaign-creation"
                     label={
                         <div
@@ -249,7 +249,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         toggleChecked('2');
                     }}
                     name="campaign-creation"
-                    lozengeSlot={lozenge}
+                    badgeSlot={badge}
                     label={
                         <div
                             style={{
@@ -279,7 +279,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         toggleChecked('3');
                     }}
                     name="campaign-creation"
-                    lozengeSlot={lozenge}
+                    badgeSlot={badge}
                     label={
                         <div
                             style={{
@@ -313,7 +313,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     }}
                     name="edibles"
                     label="Apples"
-                    lozengeSlot={lozenge}
+                    badgeSlot={badge}
                     heading={
                         exampleState.appearance !== 'compact-panel'
                             ? `Apples are a delicious sources of vitamins yes dudey dooooo wonderful`
@@ -347,7 +347,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         version: exampleState.version,
                     }}
                     checked={isChecked('3')}
-                    lozengeSlot={lozenge}
+                    badgeSlot={badge}
                     onChange={() => {
                         toggleChecked('3');
                     }}

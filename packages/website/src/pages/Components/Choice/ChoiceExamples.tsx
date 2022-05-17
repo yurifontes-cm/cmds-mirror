@@ -124,8 +124,8 @@ const controls = [
                 },
             },
             {
-                name: 'Lozenge',
-                id: 'hasLozenge',
+                name: 'Badge',
+                id: 'hasBadge',
                 hideOption: (exampleState: any) => {
                     return exampleState.appearance === 'none';
                 },
@@ -271,7 +271,7 @@ const ChoiceExamples = () => {
         viewCategory: 'choice',
         compositionType: 'nested',
         hasBanner: false,
-        hasLozenge: false,
+        hasBadge: false,
     });
 
     const [checkedItems, setCheckedItems] = useState([]);
@@ -347,7 +347,7 @@ const ChoiceExamples = () => {
 
     const parentStyles = exampleState.isHorizontal
         ? horizontalParentStyles
-        : {display: 'grid', gridGap: exampleState.hasLozenge ? '16px' : '8px', width: '350px'};
+        : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '350px'};
 
     const bannerLabelCode1 = exampleState.hasBanner
         ? `{
@@ -406,18 +406,18 @@ const ChoiceExamples = () => {
                 }`
         : `${exampleState.appearance === 'panel' ? `"Affectionately known as Mega UX"` : `"Team Content"`}`;
 
-    const shouldHaveLozenge =
-        exampleState.hasLozenge && exampleState.appearance !== 'none' && exampleState.appearance !== 'list';
-    const lozengeExample = shouldHaveLozenge
+    const shouldHaveBadge =
+        exampleState.hasBadge && exampleState.appearance !== 'none' && exampleState.appearance !== 'list';
+    const badgeExample = shouldHaveBadge
         ? `
-                    lozengeSlot={
+                    badgeSlot={
                         <Lozenge isUppercase={true} theme={{backgroundColor: '#b6f0df', color: '#434d5d'}}>
                             New
                         </Lozenge>
                     }`
         : '';
 
-    const lozenge = shouldHaveLozenge ? (
+    const badge = shouldHaveBadge ? (
         <Lozenge isUppercase={true} theme={{backgroundColor: '#b6f0df', color: '#434d5d'}}>
             New
         </Lozenge>
@@ -517,7 +517,7 @@ const ChoiceExamples = () => {
                         {...{
                             type: exampleState.type,
                         }}
-                        lozengeSlot={lozenge}
+                        lozengeSlot={badge}
                         checked={isChecked('2')}
                         appearance="base-panel"
                         onChange={() => {
@@ -599,7 +599,7 @@ const ChoiceExamples = () => {
                             type: exampleState.type,
                             hasBanner: exampleState.hasBanner,
                         }}
-                        lozengeSlot={lozenge}
+                        lozengeSlot={badge}
                         checked={isChecked('2')}
                         onChange={() => {
                             toggleChecked('2');
@@ -782,7 +782,7 @@ const Example = () => {
                                   ? `
                     heading="HTML/CSS Crew"`
                                   : ``
-                          }${exampleState.hasLozenge ? lozengeExample : ''}
+                          }${exampleState.hasBadge ? badgeExample : ''}
                 />
             </div>
             <div>
