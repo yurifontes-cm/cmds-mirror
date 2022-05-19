@@ -40,7 +40,8 @@
   "cmds:childcomponents": [
     "alert-dialog",
     "create-dialog",
-    "choice-dialog"
+    "choice-dialog",
+    "content-dialog"
   ],
   "publishConfig": {
     "access": "public",
