@@ -880,12 +880,8 @@ const Example = () => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                <ContentDialog
-                    footerSlot={
-                        exampleState.hasFooterSlot && (
-                            <div style={{color: '#8e9aad'}}>Step 1 of 2</div>
-                        )
-                    }
+                <ContentDialog ${exampleState.hasFooterSlot ? `
+                    footerSlot={<div style={{color: '#8e9aad'}}>Step 1 of 2</div>}` : ''}
                     hasCloseButton=${exampleState.hasCloseButton ? '{true}' : '{false}'}
                     hasDividers=${exampleState.hasDividers ? '{true}' : '{false}'}
                     isDismissibleOutside=${exampleState.isDismissibleOutside ? '{true}' : '{false}'}
