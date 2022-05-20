@@ -175,7 +175,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const showContentScrollableExample = () =>
         exampleState.hasDividers ? (
-            <Spacing inside="base" between="medium">
+            <Spacing inside="base" between="base">
                 <div>
                     You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers.
                     This will not affect the same subscribers in any other lists, even if they use the same email. This
@@ -193,14 +193,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 />
             </Spacing>
         ) : (
-            <Spacing inside="medium">
+            <Spacing inside="base">
                 The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
             </Spacing>
         );
 
     const showContentNotScrollableExample = (isDialogScrollable: boolean) =>
         isDialogScrollable ? (
-            <Spacing inside="medium">
+            <Spacing inside="base">
                 <Spacing between="base" bottom="base">
                     <div>
                         <strong>👋 Hello.</strong>
@@ -293,7 +293,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 </Spacing>
             </Spacing>
         ) : (
-            <Spacing inside="medium">
+            <Spacing inside="base">
                 <DialogTypeaheadExample />
             </Spacing>
         );
@@ -344,7 +344,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         }
                         footerSlot={
                             exampleState.footer === 'hasFooterSlot' ? (
-                                <Spacing vertical="base" horizontal="medium">
+                                <Spacing vertical="base" horizontal="base">
                                     <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                         <div className="cmds-g-layout-grouping">
                                             <Button

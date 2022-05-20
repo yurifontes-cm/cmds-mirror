@@ -5,13 +5,13 @@
 $cmds-content-dialog-small-size-breakpoint: 684px;
 $cmds-content-dialog-medium-size-breakpoint: 1010px;
 
+/**
+ * 1. Adds the extra 22px on the right to give enough room for the close button so the title won’t go over the close button.
+ */
+
 .cmds-content-dialog .cmds-dialog__inner {
     padding-bottom: 0;
 }
-
-/**
- * 1. Added the extra 22px on the right to give enough room for the close button so the title won't go over the close button.
- */
 
 .cmds-content-dialog .cmds-dialog__header {
     padding: rem($cmds-dialog-vertical-spacing) calc(rem($cmds-dialog-horizontal-spacing) + 22px) 0
