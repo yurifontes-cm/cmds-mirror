@@ -1,3 +1,6 @@
+#### 5.0.2 (20 May 2022)
+* Fix: Hide horizontal scrollbar in scrollable dialogs when horizontal scrolling is not needed.
+
 #### 5.0.1 (6 May 2022)
 * Fix: Reduce CreateDialog content spacing to 24px.
 

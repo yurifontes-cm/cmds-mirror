@@ -202,7 +202,8 @@
 .cmds-dialog.cmds-dialog--is-scrollable {
     .cmds-dialog__position {
         align-items: flex-start; // [1]
-        overflow: scroll; // [2]
+        overflow-x: auto; // [2]
+        overflow-y: scroll; // [2]
     }
 
     .cmds-dialog__position--center {
