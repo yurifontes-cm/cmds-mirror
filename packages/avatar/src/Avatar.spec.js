@@ -2,6 +2,7 @@ import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Avatar} from './';
+import {CopyIcon} from '@cmds/icon';
 
 describe('Avatar', () => {
     it('should render correctly with Gravatar', () => {
@@ -345,6 +346,31 @@ describe('Avatar initials: Fallback', () => {
             <Avatar
                 id="example"
                 name="98 8 8 8 8"
+            />
+        );
+
+        expect(container.querySelector('.cmds-avatar').textContent).toBeFalsy();
+        expect(container.querySelector('.cmds-avatar .cmds-icon')).toBeTruthy();
+    });
+
+    it('should fall back to custom text if custom fallback is specified', () => {
+        const {container} = render(
+            <Avatar
+                id="example"
+                name="98 8 8 8 8"
+                customFallback="lol"
+            />
+        );
+
+        expect(container.querySelector('.cmds-avatar').textContent).toContain('lol');
+    });
+
+    it('should fall back to custom Icon if custom fallback is specified', () => {
+        const {container} = render(
+            <Avatar
+                id="example"
+                name="98 8 8 8 8"
+                customFallback={<CopyIcon />}
             />
         );
 

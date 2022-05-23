@@ -1,6 +1,23 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {Avatar} from '../src/Avatar';
+import {Icon} from '@cmds/icon';
 import classNames from 'classnames';
+
+const HelpIcon = (
+    <Icon
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        size="medium"
+    >
+        <path
+            d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+    </Icon>
+);
 
 const controls = [
     {
@@ -170,6 +187,25 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Custom fallback',
+        id: 'customFallback',
+        type: 'union',
+        values: [
+            {
+                name: 'Text',
+                id: 'text',
+            },
+            {
+                name: 'Icon',
+                id: 'icon',
+            },
+            {
+                name: 'None',
+                id: 'none',
+            },
+        ],
+    },
 ];
 
 const controlSetup = {
@@ -181,13 +217,17 @@ const controlSetup = {
         hasValidAvatarUrl: true,
         isActive: true,
         hasCustomProps: false,
+        customFallback: 'none',
     },
 }
 
 const InteractiveExample = ({controlState}) => {
     const gravatarUrl = `https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70`;
 
-    const shouldShowName = controlState.name !== 'none' || controlState.hasValidAvatarUrl === false;
+    const shouldShowName =
+        controlState.name !== 'none' ||
+        controlState.hasValidAvatarUrl === false ||
+        controlState.hasQuestionMark === false;
 
     const getExampleName = {
         'none': undefined,
@@ -217,8 +257,14 @@ const InteractiveExample = ({controlState}) => {
         'emoji2': '🥛 milk it',
     }
 
+    const getCustomFallback = {
+        'text': `lol`,
+        'icon': HelpIcon,
+    }
+
     const showAvatarExample = <Avatar
         id="avatar-example"
+        customFallback={controlState.customFallback !== 'none' ? getCustomFallback[controlState.customFallback] : undefined}
         size={controlState.size}
         name={shouldShowName ? getExampleName[controlState.name] : undefined}
         avatarUrl={gravatarUrl}
