@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import { Avatar } from '@cmds/avatar';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {Icon} from '@cmds/icon';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -57,7 +57,7 @@ const controls = [
         values: [
             {
                 name: 'None/empty',
-                id: 'none',
+                id: 'empty',
                 enableRule: (event: any, exampleState: any) => {
                     return {
                         customName: '',
@@ -102,6 +102,37 @@ const controls = [
         },
     },
     {
+        name: 'Custom fallback',
+        id: 'customFallback',
+        type: 'union',
+        values: [
+            {
+                name: 'Text',
+                id: 'text',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasGravatar: false,
+                        name: 'empty',
+                    };
+                },
+            },
+            {
+                name: 'Icon',
+                id: 'icon',
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        hasGravatar: false,
+                        name: 'empty',
+                    };
+                },
+            },
+            {
+                name: 'None',
+                id: 'none',
+            },
+        ],
+    },
+    {
         viewCategories: ['default'],
         name: 'Attributes',
         id: 'attributes',
@@ -126,10 +157,11 @@ export const AvatarExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         viewCategory: 'default',
         size: 'base',
-        name: 'none',
+        name: 'empty',
         hasGravatar: true,
         isActive: true,
         customName: '',
+        customFallback: 'none',
     });
 
     useEffect(() => {
@@ -176,6 +208,22 @@ export const AvatarExamples = () => {
         // any time exampleState changes, change the url
     }, [exampleState]);
 
+    const HelpIcon = (
+        <Icon
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            size="medium"
+        >
+            <path
+                d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </Icon>
+    );
+
     const panelLayoutStyle = {
         display: 'grid', 
         gridTemplateColumns: '1fr 250px'
@@ -190,10 +238,20 @@ export const AvatarExamples = () => {
     const getCustomName = exampleState.customName;
 
     const getExampleName = {
-        'none': '',
+        'empty': '',
         'custom': getCustomName,
         'two-names': 'Ryan Yu',
         'three-names': 'Krystalyn De Mesa',
+    }
+
+    const getCustomFallback = {
+        'text': `N/A`,
+        'icon': HelpIcon,
+    }
+
+    const getCustomFallbackCode = {
+        'text': `"N/A"`,
+        'icon': `{<HelpIcon />}`,
     }
 
     return (
@@ -212,6 +270,7 @@ export const AvatarExamples = () => {
                                     avatarUrl={gravatarUrl}
                                     hasValidAvatarUrl={exampleState.hasGravatar}
                                     isActive={exampleState.isActive}
+                                    customFallback={exampleState.customFallback !== 'none' ? getCustomFallback[exampleState.customFallback] : undefined}
                                 />
                             </div>
                         }
@@ -258,7 +317,9 @@ const Example = (${exampleState.viewCategory === 'gravatar' ? `{gravatarUrl}` : 
                 } ${exampleState.isActive !== true ? `
             isActive={false}` : ''
                 } ${exampleState.viewCategory === 'gravatar' ? `
-            hasValidAvatarUrl={isUsingGravatar}` : ''}
+            hasValidAvatarUrl={isUsingGravatar}` : ''
+                } ${exampleState.customFallback !== 'none' ? `
+            customFallback=${getCustomFallbackCode[exampleState.customFallback]}` : ''}
         />
     );
 }

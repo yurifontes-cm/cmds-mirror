@@ -18,6 +18,10 @@ interface AvatarProps {
      */
     avatarUrl: string;
     /**
+     * A custom fallback for the component when the `avatarUrl` is empty and the `name` does not show initials. By default shows a [UserIcon](/#/components/icon/examples?viewCategory=component-icon&size=x-large&icon=UserIcon).
+     */
+    customFallback?: React.ReactNode;
+    /**
      * Signals if the `avatarUrl` returns a valid URL.
      */
     hasValidAvatarUrl: boolean;
@@ -50,6 +54,7 @@ type IconSize = 'small' | 'base';
  */
 const Avatar = ({
     avatarUrl,
+    customFallback,
     hasValidAvatarUrl = false,
     id,
     isActive = true,
@@ -72,6 +77,8 @@ const Avatar = ({
         'large': 'base',
     }
 
+    const showFallback = customFallback ? customFallback : <UserIcon size={iconSize[size] as IconSize} />;
+
     return (
         <div
             className={classNames({
@@ -89,7 +96,7 @@ const Avatar = ({
                 <React.Fragment>
                     {initials
                         ? <div className="cmds-avatar__initials">{showInitials[size]}</div>
-                        : <UserIcon size={iconSize[size] as IconSize} />
+                        : showFallback
                     }
                 </React.Fragment>
             )}
