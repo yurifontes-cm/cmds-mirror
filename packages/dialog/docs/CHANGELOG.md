@@ -1,3 +1,6 @@
+#### 5.1.0 (24 May 2022)
+* Add: Focus ring to close button.
+
 #### 5.0.2 (20 May 2022)
 * Fix: Hide horizontal scrollbar in scrollable dialogs when horizontal scrolling is not needed.
 

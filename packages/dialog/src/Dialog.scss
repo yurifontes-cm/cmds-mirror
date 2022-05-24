@@ -242,6 +242,7 @@ $cmds-dialog-header-action-offset: 18;
 
 .cmds-dialog-header__actions button:focus {
     background: $cmds-g-color-grey-200;
+    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
     outline: 0;
 }
 
