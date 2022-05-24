@@ -31,7 +31,7 @@ const DialogPreview = () => {
                         />
                     </Spacing>
                 </div>
-                <div className="cmds-dialog__footer" style={{borderTop: `1px solid #e9ebef`, paddingTop: `24px`}}>
+                <div style={{borderTop: `1px solid #e9ebef`, padding: `16px 24px`}}>
                     <span className="cmds-dialog__action">
                         <Button id="example-dialog-action-1" onClick={() => {}}>
                             Delete list

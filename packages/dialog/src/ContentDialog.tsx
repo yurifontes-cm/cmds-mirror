@@ -5,21 +5,69 @@ import {Dialog, DialogHandle} from './Dialog';
 import './ContentDialog.scss';
 
 interface ContentDialogProps {
+    /**
+     * Main content for the ContentDialog.
+     */
     contentSlot: React.ReactNode;
+    /**
+     * Custom footer slot for the ContentDialog. Displays in the bottom right of the ContentDialog.
+     */
     footerSlot?: React.ReactNode;
+    /**
+     * Signals if the close button is present or not.
+     */
     hasCloseButton?: boolean;
+    /**
+     * Signals if dividers are present between the ContentDialog header and content, and the content and actions.
+     */
     hasDividers?: boolean;
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
+    /**
+     * Allows the ContentDialog to be dismissed by clicking the area outside of it.
+     */
     isDismissibleOutside?: boolean;
+    /**
+     * Allows focus locking to be disabled.
+     */
     isFocusLockDisabled?: boolean;
+    /**
+     * Signals if the footer is hidden.
+     */
     isFooterHidden?: boolean;
+    /**
+     * Signals if the footer remains fixed at the bottom of the ContentDialog while scrolling.
+     */
     isFooterSticky: boolean;
+    /**
+     * Primary action at the bottom of the ContentDialog.
+     */
     primaryButton?: React.ReactNode;
+    /**
+     * Secondary action at the bottom of the ContentDialog.
+     */
     secondaryButton?: React.ReactNode;
+    /**
+     * Size of the component.
+     */
     size?: 'small' | 'medium' | 'full';
+    /**
+     * Title that displays at the top of the ContentDialog.
+     */
     title: string;
+    /**
+     * A hook to fire when the close button is clicked. To be set in the parent component.
+     */
     onClose: () => void;
+    /**
+     * A function that is triggered when the ContentDialog is open.
+     */
     onOpen?: () => void;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
 }
 
