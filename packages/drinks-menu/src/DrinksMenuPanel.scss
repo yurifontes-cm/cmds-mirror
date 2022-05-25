@@ -103,10 +103,6 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
     padding-bottom: rem($cmds-g-space-base);
 }
 
-.cmds-drinks-menu-panel__controls {
-    margin-right: rem(-$cmds-g-space-tiny);
-}
-
 .cmds-drinks-menu-panel__control-button {
     border: none;
     border-radius: rem($cmds-g-border-radius-small);
