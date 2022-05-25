@@ -108,7 +108,7 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
 }
 
 .cmds-drinks-menu-panel__control-button {
-    border: 1px solid transparent;
+    border: none;
     border-radius: rem($cmds-g-border-radius-small);
     color: $cmds-drinks-menu-panel-button-color;
     padding: rem($cmds-g-space-tiny);
@@ -122,10 +122,15 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
 
 .cmds-drinks-menu-panel__control-button:focus {
     background-color: $cmds-drinks-menu-panel-button-background-color-focus;
+    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
     outline: 0;
     outline-color: transparent;
 }
 
 .cmds-drinks-menu-panel__control-button svg {
     display: block;
+}
+
+.cmds-drinks-menu-panel__controls > * + * {
+    margin-left: rem($cmds-g-space-micro);
 }

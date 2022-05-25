@@ -122,7 +122,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                 setActivePanelKey('');
                                             }}
                                             type="button">
-                                            <BackIcon size="base" />
+                                            <BackIcon size="20" />
                                         </button>
                                     </div>
                                 )}
@@ -190,7 +190,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                         (triggerButton as HTMLButtonElement).focus();
                                                     }
                                                 }}>
-                                                <CloseIcon size="base" />
+                                                <CloseIcon size="20" />
                                             </button>
                                         }
                                         tooltipSlot="Close"

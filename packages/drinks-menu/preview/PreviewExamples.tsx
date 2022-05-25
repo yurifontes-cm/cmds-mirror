@@ -11,8 +11,8 @@ const CogIcon = () => {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -88,7 +88,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         }
         if (exampleState.panels === 'three') {
             return [
-                {controlsPanelKey: 'info', PanelIcon: <InfoIcon size="base" />, ariaLabel: 'Information', infotipText: 'Have fun'},
+                {controlsPanelKey: 'info', PanelIcon: <InfoIcon size="20" />, ariaLabel: 'Information', infotipText: 'Have fun'},
                 {controlsPanelKey: 'settings', PanelIcon: <CogIcon />, ariaLabel: 'Assistant settings', infotipText: 'Settings'},
             ]
         }
