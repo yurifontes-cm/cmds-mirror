@@ -1,3 +1,6 @@
+#### 18.8.1 (25 May 2022)
+* Fix: Add `display: block` to `svg` elements inside of `IconButton` to remove unwanted whitespace.
+
 #### 18.8.0 (6 May 2022)
 * Change: Update padding of `text` and `outline` buttons for easy migration path.
 * Fix: Bug introduced in 18.5.1 that caused incorrect `font-size` on small primary button.

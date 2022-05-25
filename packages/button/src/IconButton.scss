@@ -76,7 +76,8 @@
     color: $cmds-button-secondary-disabled-border-color;
 }
 
-.cmds-icon-button .cmds-icon {
+.cmds-icon-button .cmds-icon,
+.cmds-icon-button svg {
     display: block; // [1]
 }
 
