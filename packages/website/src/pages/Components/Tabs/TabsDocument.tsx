@@ -32,7 +32,7 @@ const TabsDocument = ({routeProps}: any) => {
                         <h1 className="cmds-docs-heading-size-large">Tabs interactions</h1>
                         <p className="cmds-docs-styled-links">
                             Interactions follow the{' '}
-                            <a href="https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html">
+                            <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabpanel/">
                                 WAI-ARIA Authoring practices
                             </a>{' '}
                             for Tabs with automatic activation.

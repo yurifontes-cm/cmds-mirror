@@ -34,7 +34,7 @@ const DialogDocument = ({routeProps}: any) => {
                         <h1 className="cmds-docs-heading-size-large">Dialog interactions</h1>
                         <p className="cmds-docs-styled-links">
                             Interactions follow the{' '}
-                            <a href="https://www.w3.org/TR/wai-aria-practices-1.1/#dialog_modal">
+                            <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/">
                                 WAI-ARIA Authoring practices
                             </a>{' '}
                             for Dialog modals.
