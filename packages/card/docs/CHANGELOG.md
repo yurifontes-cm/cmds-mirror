@@ -1,6 +1,8 @@
 #### 6.0.0 (4 Nov 2021)
 * Update: Remove `layout` and `thumbnailSize` properties.
 * Update: Update `titleContent` type to be ReactNode.
+* Add: `isThumbnailLinked` to turn the thumbnail link on or off.
+* Add: `isTitleLinked` to turn the title link on or off.
 * Add: Custom property interface. Following the pattern `--cmds-interface-card-<property>` this is intended for use in media queries where we need to override a size at a specific screen size. Some spacing and border width is determined by the values you set. The available properties are:
     - `--cmds-interface-card-spacing` (complete value with units; spacing for content area)
     - `--cmds-interface-card-bottom-spacing` (complete value with units; does not apply when favorite or actions menu is present)
