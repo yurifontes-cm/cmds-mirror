@@ -1,3 +1,7 @@
+### 16.1.12 (01 Jul 2022)
+* Change: SettingMenu removed `API` from `Analytics & API` to `Analytics`
+* Change: SettingMenu add new menu item `API & Integrations`
+
 ### 16.1.11 (26 Apr 2022)
 * Change: SettingMenu now displays an underscore when active page is `client-settings` or `templates`
 * Change: Letter spacing for Settings button text
