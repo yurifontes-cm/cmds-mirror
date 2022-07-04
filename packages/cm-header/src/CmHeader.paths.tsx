@@ -292,7 +292,7 @@ export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: stri
     },
     {
         link: `/admin/settings/${clientId}/apiandintegrations`,
-        name: `API & Integrations`,
+        name: `API & integrations`,
         id: 'api-integrations',
         permissions: ['admin'],
         chromeOptions: ['all'],

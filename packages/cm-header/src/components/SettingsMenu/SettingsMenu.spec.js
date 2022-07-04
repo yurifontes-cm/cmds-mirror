@@ -42,7 +42,7 @@ const AGENCY_LINKS = [
     },
     {
         link: `/admin/settings/123/apiandintegrations`,
-        name: `API & Integrations`,
+        name: `API & integrations`,
         id: 'api-integrations',
         permissions: ['admin'],
         chromeOptions: ['all'],
