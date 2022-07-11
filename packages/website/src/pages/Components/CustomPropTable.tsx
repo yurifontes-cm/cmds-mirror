@@ -1,4 +1,5 @@
 import React from 'react';
+import {MarkdownParser} from './MarkdownParser';
 import {Spacing} from '../../components/Spacing';
 import {Table, Tr, Th, Td} from '../../components/Table';
 import {CopyButton} from '../../components/CopyButton';
@@ -25,7 +26,9 @@ const CustomPropTable = ({rows}: any) => {
                         <Td>
                             <CopyButton><code>{row.name}</code></CopyButton>
                         </Td>
-                        <Td>{row.description}</Td>
+                        <Td>
+                            <MarkdownParser data={row.description} />
+                        </Td>
                     </Tr>
                 )
             })}</tbody>

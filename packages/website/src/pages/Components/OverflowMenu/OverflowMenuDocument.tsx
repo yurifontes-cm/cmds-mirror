@@ -36,7 +36,7 @@ const OverflowMenuDocument = ({routeProps}: any) => {
                         <h1 className="cmds-docs-heading-size-large">OverflowMenu interactions</h1>
                         <p className="cmds-docs-styled-links">
                             Interactions follow the{' '}
-                            <a href="https://www.w3.org/TR/wai-aria-practices-1.1/examples/menu-button/menu-button-actions.html">
+                            <a href="https://www.w3.org/WAI/ARIA/apg/patterns/menubutton/">
                                 WAI-ARIA Authoring practices
                             </a>{' '}
                             for Menu button actions.
