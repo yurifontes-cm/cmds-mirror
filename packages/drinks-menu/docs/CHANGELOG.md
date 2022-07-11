@@ -1,3 +1,7 @@
+#### 0.5.0 (12 Jul 2022)
+* Add: Focus ring to close button and control buttons.
+* Add: Custom properties to adjust infotip width and position.
+
 #### 0.4.0 (4 Mar 2022)
 * Fix: Double focus on close button.
 * Add: `infotipText` value to `DrinksMenuPanel` actions object.
