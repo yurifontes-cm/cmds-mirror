@@ -176,7 +176,10 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             );
 
                                             const showButtonWithInfotip = (
-                                                <div className="cmds-drinks-menu-panel__control-button-wrapper">
+                                                <div
+                                                    key={index}
+                                                    className="cmds-drinks-menu-panel__control-button-wrapper"
+                                                >
                                                     {showButton}
                                                     <div className="cmds-drinks-menu-panel__control-button-infotip">
                                                         <TooltipPopover
@@ -193,7 +196,6 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
 
                                             return infotipText ? showButtonWithInfotip : showButton;
                                         })}
-
 
                                     <div className="cmds-drinks-menu-panel__close">
                                         <DrinksMenuCloseButton />
