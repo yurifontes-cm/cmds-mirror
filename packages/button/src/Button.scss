@@ -64,7 +64,17 @@
     transform: $cmds-button-transform-pressed;
 }
 
-.cmds-button:focus {
+/**
+ * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
+ */
+
+.cmds-button.cmds-button--has-focus-visible-only:focus {
+    box-shadow: none;
+    outline: 0;
+}
+
+.cmds-button:focus,
+.cmds-button.cmds-button--has-focus-visible-only:focus-visible {
     box-shadow: $cmds-button-box-shadow-focus;
     outline: 0;
 }
@@ -97,8 +107,19 @@
     color: var(--cmds-interface-button-primary-text-color-hover); // [3]
 }
 
+/**
+ * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
+ */
+
+.cmds-button.cmds-button--primary.cmds-button--has-focus-visible-only:focus,
+.cmds-button.cmds-button--danger.cmds-button--has-focus-visible-only:focus {
+    box-shadow: none;
+}
+
 .cmds-button.cmds-button--primary:focus,
-.cmds-button.cmds-button--danger:focus {
+.cmds-button.cmds-button--danger:focus,
+.cmds-button.cmds-button--primary.cmds-button--has-focus-visible-only:focus-visible,
+.cmds-button.cmds-button--danger.cmds-button--has-focus-visible-only:focus-visible {
     box-shadow: inset $cmds-button-box-shadow-props var(--cmds-interface-button-primary-focus-inset-shadow-color),
         0 0 0 var(--cmds-interface-button-primary-focus-ring-gap-weight)
             var(--cmds-interface-button-primary-focus-ring-gap-color),
@@ -130,7 +151,16 @@
     background-color: $cmds-button-secondary-background-hover-color;
 }
 
-.cmds-button.cmds-button--secondary:focus {
+/**
+ * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
+ */
+
+.cmds-button.cmds-button--secondary.cmds-button--has-focus-visible-only:focus {
+    box-shadow: none;
+}
+
+.cmds-button.cmds-button--secondary:focus,
+.cmds-button.cmds-button--secondary.cmds-button--has-focus-visible-only:focus-visible {
     background-color: $cmds-button-secondary-background-focus-color;
     box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color,
         $cmds-button-box-shadow-focus;
@@ -228,13 +258,24 @@
     color: $cmds-g-color-text-primary;
 }
 
-.cmds-button.cmds-button--link:focus {
+/**
+ * The order of the following three rules are important; we are using the cascade to avoid unwanted overriding.
+ */
+
+.cmds-button.cmds-button--link.cmds-button--has-focus-visible-only:focus,
+.cmds-button.cmds-button--link-secondary.cmds-button--has-focus-visible-only:focus {
+    outline: 0;
+}
+
+.cmds-button.cmds-button--link:focus,
+.cmds-button.cmds-button--link.cmds-button--has-focus-visible-only:focus-visible {
     box-shadow: none; // [2]
     outline: 2px solid $cmds-button-link-outline-color-focus;
     outline-offset: 2px;
 }
 
-.cmds-button.cmds-button--link-secondary:focus {
+.cmds-button.cmds-button--link-secondary:focus,
+.cmds-button.cmds-button--link-secondary.cmds-button--has-focus-visible-only:focus-visible {
     box-shadow: none; // [2]
     outline: 2px solid $cmds-button-link-secondary-outline-color-focus;
     outline-offset: 2px;

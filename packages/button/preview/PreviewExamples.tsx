@@ -245,6 +245,17 @@ const controls = [
         ],
     },
     {
+        name: 'Focus',
+        id: 'focus',
+        type: 'options',
+        values: [
+            {
+                name: 'Has focus visible only',
+                id: 'hasFocusVisibleOnly',
+            },
+        ],
+    },
+    {
         name: 'CustomProps',
         id: 'customprops',
         viewCategories: ['button', 'iconButton'],
@@ -322,6 +333,7 @@ const interactiveExample = ({controlState}) => {
                     size: controlState.size,
                     disabled: controlState.disabled,
                     isLoading: controlState.isLoading,
+                    hasFocusVisibleOnly: controlState.hasFocusVisibleOnly,
                 }}
                 id="example-button"
                 iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}
@@ -331,6 +343,7 @@ const interactiveExample = ({controlState}) => {
         ),
         iconButton: (
             <IconButton
+                hasFocusVisibleOnly={controlState.hasFocusVisibleOnly}
                 appearance={controlState.appearance}
                 disabled={controlState.disabled}
                 id="example-icon-button"
@@ -354,6 +367,7 @@ const interactiveExample = ({controlState}) => {
                         id="dialog-preview"
                         buttonSlot={
                             <FilterButton
+                                hasFocusVisibleOnly={controlState.hasFocusVisibleOnly}
                                 id="example-button"
                                 iconSlot={<FilterIcon size="20" />}
                                 isFilterActive={isFiltered}
@@ -385,6 +399,7 @@ const interactiveExample = ({controlState}) => {
                     />
                 ) : (
                     <FilterButton
+                        hasFocusVisibleOnly={controlState.hasFocusVisibleOnly}
                         id="example-button"
                         iconSlot={<FilterIcon size="20" />}
                         isFilterActive={isFiltered}

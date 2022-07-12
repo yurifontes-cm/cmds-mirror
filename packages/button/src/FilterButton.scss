@@ -30,7 +30,12 @@
     background-color: $cmds-button-secondary-background-hover-color;
 }
 
-.cmds-filter-button__text-btn:focus {
+.cmds-filter-button.cmds-filter-button--has-focus-visible-only .cmds-filter-button__text-btn:focus {
+    box-shadow: none;
+}
+
+.cmds-filter-button__text-btn:focus,
+.cmds-filter-button.cmds-filter-button--has-focus-visible-only .cmds-filter-button__text-btn:focus-visible {
     background-color: $cmds-button-secondary-background-focus-color;
     box-shadow: $cmds-button-box-shadow-focus;
     outline: 0;

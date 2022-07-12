@@ -64,7 +64,16 @@
     color: var(--cmds-interface-icon-button-none-hover-icon-color);
 }
 
-.cmds-icon-button:focus {
+/**
+ * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
+ */
+
+.cmds-icon-button.cmds-icon-button--has-focus-visible-only:focus {
+    box-shadow: none;
+}
+
+.cmds-icon-button:focus,
+.cmds-icon-button.cmds-icon-button--has-focus-visible-only:focus-visible {
     box-shadow: 0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
             var(--cmds-interface-icon-button-focus-ring-gap-color),
         0 0 0 var(--cmds-interface-icon-button-focus-ring-weight) var(--cmds-interface-icon-button-focus-ring-color);
@@ -111,7 +120,16 @@
     color: var(--cmds-interface-icon-button-primary-icon-color-hover);
 }
 
-.cmds-icon-button.cmds-icon-button--primary:focus {
+/**
+ * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
+ */
+
+.cmds-icon-button.cmds-icon-button--primary.cmds-icon-button--has-focus-visible-only:focus {
+    box-shadow: none;
+}
+
+.cmds-icon-button.cmds-icon-button--primary:focus,
+.cmds-icon-button.cmds-icon-button--primary.cmds-icon-button--has-focus-visible-only:focus-visible {
     box-shadow: inset $cmds-button-box-shadow-props var(--cmds-interface-icon-button-primary-focus-inset-shadow-color),
         0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
             var(--cmds-interface-icon-button-focus-ring-gap-color),
@@ -148,7 +166,16 @@
     background-color: $cmds-button-secondary-background-hover-color;
 }
 
-.cmds-icon-button.cmds-icon-button--secondary:focus {
+/**
+ * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
+ */
+
+.cmds-icon-button.cmds-icon-button--secondary.cmds-icon-button--has-focus-visible-only:focus {
+    box-shadow: none;
+}
+
+.cmds-icon-button.cmds-icon-button--secondary:focus,
+.cmds-icon-button.cmds-icon-button--secondary.cmds-icon-button--has-focus-visible-only:focus-visible {
     background-color: $cmds-button-secondary-background-focus-color;
     box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color,
         0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
@@ -180,8 +207,17 @@
     color: var(--cmds-interface-icon-button-simple-hover-icon-color);
 }
 
+/**
+ * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
+ */
+
+.cmds-icon-button.cmds-icon-button--simple.cmds-icon-button--has-focus-visible-only:focus {
+    background-color: initial;
+}
+
 .cmds-icon-button.cmds-icon-button--simple:focus,
-.cmds-icon-button.cmds-icon-button--simple:active {
+.cmds-icon-button.cmds-icon-button--simple:active,
+.cmds-icon-button.cmds-icon-button--simple.cmds-icon-button--has-focus-visible-only:focus-visible {
     background-color: var(--cmds-interface-icon-button-simple-focus-background-color);
     box-shadow: none;
     color: var(--cmds-interface-icon-button-simple-focus-icon-color);

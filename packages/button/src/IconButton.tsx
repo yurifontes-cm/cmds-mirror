@@ -24,6 +24,11 @@ export interface Props {
      */
     form?: string;
     /**
+     * Determines whether the focus state determined depending on the user’s input device.
+     * Turning this on will only persist focus state when the keyboard input is used.
+     */
+    hasFocusVisibleOnly?: boolean;
+    /**
      * Makes the icon button a link and the provided string should be a URL.
      */
     href?: string;
@@ -60,6 +65,7 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(
             autoFocus = false,
             children,
             disabled = false,
+            hasFocusVisibleOnly = false,
             href,
             form,
             id,
@@ -80,6 +86,7 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(
             [`qa-button-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             [`cmds-icon-button--${appearance}`]: appearance,
+            'cmds-icon-button--has-focus-visible-only': hasFocusVisibleOnly,
         });
 
         return React.createElement(

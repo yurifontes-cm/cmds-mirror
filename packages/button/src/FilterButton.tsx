@@ -10,6 +10,11 @@ export interface Props {
      */
     children: React.ReactNode | React.ReactNode[];
     /**
+     * Determines whether the focus state determined depending on the user’s input device.
+     * Turning this on will only persist focus state when the keyboard input is used.
+     */
+    hasFocusVisibleOnly?: boolean;
+    /**
      * An optional icon for the component.
      */
     iconSlot?: React.ReactNode | React.ReactNode[];
@@ -45,6 +50,7 @@ export interface Props {
 
 const FilterButton = forwardRef<HTMLButtonElement, Props>(({
     children,
+    hasFocusVisibleOnly = false,
     iconSlot,
     id,
     isFilterActive = false,
@@ -73,6 +79,7 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(({
                 'cmds-filter-button': true,
                 'is-active': isFilterActive,
                 [`qa-filter-button-${id}`]: id && !qaOverride,
+                'cmds-filter-button--has-focus-visible-only': hasFocusVisibleOnly,
             })}
             ref={filterButtonRef}
         >
