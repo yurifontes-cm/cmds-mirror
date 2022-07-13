@@ -302,7 +302,16 @@
     }
 }
 
-.cmds-button.cmds-button--link-destructive:focus {
+/**
+ * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
+ */
+
+.cmds-button.cmds-button--link-destructive.cmds-button--has-focus-visible-only:focus {
+    outline: none;
+}
+
+.cmds-button.cmds-button--link-destructive:focus,
+.cmds-button.cmds-button--link-destructive.cmds-button--has-focus-visible-only:focus-visible {
     box-shadow: none;
     outline: 2px solid $cmds-button-link-destructive-color;
     outline-offset: 2px;
