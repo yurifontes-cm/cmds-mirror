@@ -107,6 +107,7 @@ const FilterButton = forwardRef<HTMLButtonElement, Props>(({
                             focusButton();
                             onClear();
                         }}
+                        hasFocusVisibleOnly={hasFocusVisibleOnly}
                     >
                         <CloseIcon size="16" />
                     </IconButton>
