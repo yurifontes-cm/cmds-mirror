@@ -212,7 +212,7 @@
  */
 
 .cmds-icon-button.cmds-icon-button--simple.cmds-icon-button--has-focus-visible-only:focus {
-    background-color: initial;
+    background-color: var(--cmds-interface-icon-button-simple-focus-background-color);
 }
 
 .cmds-icon-button.cmds-icon-button--simple:focus,
