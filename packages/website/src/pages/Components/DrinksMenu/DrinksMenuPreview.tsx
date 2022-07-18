@@ -61,7 +61,7 @@ const DrinksMenuPreview = () => (
                             }}
                             type="button"
                             className="cmds-drinks-menu-panel__control-button">
-                            <CogIcon size="base" />
+                            <CogIcon size="20" />
                         </button>
                         <button
                             onClick={() => {
@@ -69,7 +69,7 @@ const DrinksMenuPreview = () => (
                             }}
                             type="button"
                             className="cmds-drinks-menu-panel__control-button">
-                            <CloseIcon size="base" />
+                            <CloseIcon size="20" />
                         </button>
                     </div>
                 </div>

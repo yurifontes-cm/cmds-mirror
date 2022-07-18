@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import {ActiveDrinksPanelContext} from './DrinksMenu';
 import {BackIcon, CloseIcon} from '@cmds/icon';
 import {focusTrap} from '@cm-utils/dom-focus';
-import {Tooltip} from '@cmds/tooltip';
+import {TooltipPopover} from '@cmds/tooltip';
 import './DrinksMenuPanel.scss';
 
 interface ActivePanelProps {
@@ -84,6 +84,29 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
             }
         }, [isActivePanel]);
 
+        const DrinksMenuCloseButton = () => (
+            <button
+                type="button"
+                aria-label="Close panel"
+                className="cmds-drinks-menu-panel__control-button qa-drinks-menu-close-button"
+                onClick={() => {
+                    setActivePanelKey('');
+                    setPanelOpen(false);
+
+                    // SELECT the trigger (probably should do this as a ref)
+                    const triggerButton = document.querySelector(
+                        '.js-drinks-menu button'
+                    );
+
+                    // FOCUS the trigger
+                    if (triggerButton) {
+                        (triggerButton as HTMLButtonElement).focus();
+                    }
+                }}>
+                <CloseIcon size="20" />
+            </button>
+        );
+
         // the fieldset technique will work but is potentially a bit clunky
         return (
             <div
@@ -122,7 +145,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                 setActivePanelKey('');
                                             }}
                                             type="button">
-                                            <BackIcon size="base" />
+                                            <BackIcon size="20" />
                                         </button>
                                     </div>
                                 )}
@@ -144,7 +167,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                     key={index}
                                                     aria-label={ariaLabel}
                                                     type="button"
-                                                    className="cmds-drinks-menu-panel__control-button"
+                                                    className={`cmds-drinks-menu-panel__control-button qa-drinks-menu-control-button-${index}`}
                                                     onClick={() => {
                                                         setActivePanelKey(controlsPanelKey);
                                                     }}>
@@ -153,48 +176,43 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                             );
 
                                             const showButtonWithInfotip = (
-                                                <Tooltip
-                                                    id={`drinks-menu-panel-icon-${index}-tip`}
-                                                    type="infotip"
-                                                    width="auto"
-                                                    isTriggerFocusableElement={true}
-                                                    tooltipTriggerSlot={showButton}
-                                                    tooltipSlot={infotipText}
-                                                />
+                                                <div
+                                                    key={index}
+                                                    className="cmds-drinks-menu-panel__control-button-wrapper"
+                                                >
+                                                    {showButton}
+                                                    <div className="cmds-drinks-menu-panel__control-button-infotip">
+                                                        <TooltipPopover
+                                                            id={`drinks-menu-panel-icon-${index}-tip`}
+                                                            arrowPosition="top-center"
+                                                            type="infotip"
+                                                            textAlign="center"
+                                                        >
+                                                            {infotipText}
+                                                        </TooltipPopover>
+                                                    </div>
+                                                </div>
                                             );
 
                                             return infotipText ? showButtonWithInfotip : showButton;
                                         })}
 
-                                    <Tooltip
-                                        id="drinks-menu-close-button-tooltip"
-                                        type="infotip"
-                                        width="auto"
-                                        isTriggerFocusableElement={true}
-                                        tooltipTriggerSlot={
-                                            <button
-                                                type="button"
-                                                aria-label="Close panel"
-                                                className="cmds-drinks-menu-panel__control-button qa-drinks-menu-close-button"
-                                                onClick={() => {
-                                                    setActivePanelKey('');
-                                                    setPanelOpen(false);
+                                    <div className="cmds-drinks-menu-panel__close">
+                                        <DrinksMenuCloseButton />
+                                        <div className="cmds-drinks-menu-panel__control-button-infotip">
+                                            <TooltipPopover
+                                                id={`drinks-menu-panel-icon-close-tip`}
+                                                arrowPosition="top-center"
+                                                offsetArrow={16}
+                                                type="infotip"
+                                                textAlign="center"
+                                                width="auto"
+                                            >
+                                                Close
+                                            </TooltipPopover>
+                                        </div>
+                                    </div>
 
-                                                    // SELECT the trigger (probably should do this as a ref)
-                                                    const triggerButton = document.querySelector(
-                                                        '.js-drinks-menu button'
-                                                    );
-
-                                                    // FOCUS the trigger
-                                                    if (triggerButton) {
-                                                        (triggerButton as HTMLButtonElement).focus();
-                                                    }
-                                                }}>
-                                                <CloseIcon size="base" />
-                                            </button>
-                                        }
-                                        tooltipSlot="Close"
-                                    />
                                 </div>
                             </div>
                             <div className="cmds-drinks-menu-panel__contents">

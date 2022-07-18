@@ -4,26 +4,8 @@ import {DrinksMenu} from '../src/DrinksMenu';
 import {DrinksMenuPanel} from '../src/DrinksMenuPanel';
 import {Spacing} from '@cmds/spacing';
 import {Tooltip} from '@cmds/tooltip';
-import {InfoIcon} from '@cmds/icon';
+import {CogIcon, InfoIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
-
-const CogIcon = () => {
-    return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-        </svg>
-    );
-}
 
 const controls = [
     {
@@ -84,12 +66,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const showActions = () => {
         if (exampleState.panels === 'two') {
-            return [{controlsPanelKey: 'settings', PanelIcon: <CogIcon />, infotipText: 'Settings'}]
+            return [{controlsPanelKey: 'settings', PanelIcon: <CogIcon size="20" />, infotipText: 'Settings'}]
         }
         if (exampleState.panels === 'three') {
             return [
-                {controlsPanelKey: 'info', PanelIcon: <InfoIcon size="base" />, ariaLabel: 'Information', infotipText: 'Have fun'},
-                {controlsPanelKey: 'settings', PanelIcon: <CogIcon />, ariaLabel: 'Assistant settings', infotipText: 'Settings'},
+                {controlsPanelKey: 'info', PanelIcon: <InfoIcon size="20" />, ariaLabel: 'Information', infotipText: 'Have fun'},
+                {controlsPanelKey: 'settings', PanelIcon: <CogIcon size="20" />, ariaLabel: 'Assistant settings', infotipText: 'Settings'},
             ]
         }
     }

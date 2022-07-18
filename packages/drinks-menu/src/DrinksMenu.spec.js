@@ -129,7 +129,7 @@ describe('DrinksMenu', () => {
         expect(container.querySelector('.qa-panel-icon')).toBeTruthy();
     });
 
-    it('should render the actions with infotips into the panel.', () => {
+    it('should render the actions into the panel.', () => {
         const menuCallback = jest.fn();
 
         const {container} = render(
@@ -157,10 +157,6 @@ describe('DrinksMenu', () => {
 
         expect(container.querySelector('.qa-panel-icon')).toBeTruthy();
         expect(container.querySelectorAll('.qa-panel-icon').length).toEqual(2);
-        expect(container.querySelector('.qa-tooltip-drinks-menu-panel-icon-0-tip')).toBeTruthy();
-        expect(container.querySelector('.qa-tooltip-drinks-menu-panel-icon-0-tip')).toHaveTextContent('Settings');
-        expect(container.querySelector('.qa-tooltip-drinks-menu-panel-icon-1-tip')).toBeTruthy();
-        expect(container.querySelector('.qa-tooltip-drinks-menu-panel-icon-1-tip')).toHaveTextContent('Information');
     });
 
         // secondary panel

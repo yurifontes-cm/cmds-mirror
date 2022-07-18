@@ -1,5 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 
+:root {
+    --cmds-interface-drinks-menu-control-button-infotip-width: 80px;
+    --cmds-interface-drinks-menu-control-button-infotip-position-left: calc(-40px + 18px);
+}
+
 /**
  * The $cmds-drinks-menu-panel-shadow is elevation level 1.
  */
@@ -64,24 +69,6 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
     }
 }
 
-.cmds-drinks-menu-panel__button {
-    color: $cmds-g-color-text-primary;
-    padding: rem($cmds-g-space-tiny);
-    transition: color $cmds-g-transition-fast linear;
-}
-
-.cmds-drinks-menu-panel__button:hover {
-    color: $cmds-g-color-text-secondary-dark;
-}
-
-/**
- * Drinks menu panel button.
- */
-
-.cmds-drinks-menu-panel__button svg {
-    display: block;
-}
-
 .cmds-drinks-menu-panel__contents {
     height: calc(100vh - 80px);
     overflow-y: auto;
@@ -103,12 +90,8 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
     padding-bottom: rem($cmds-g-space-base);
 }
 
-.cmds-drinks-menu-panel__controls {
-    margin-right: rem(-$cmds-g-space-tiny);
-}
-
 .cmds-drinks-menu-panel__control-button {
-    border: 1px solid transparent;
+    border: none;
     border-radius: rem($cmds-g-border-radius-small);
     color: $cmds-drinks-menu-panel-button-color;
     padding: rem($cmds-g-space-tiny);
@@ -122,10 +105,56 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
 
 .cmds-drinks-menu-panel__control-button:focus {
     background-color: $cmds-drinks-menu-panel-button-background-color-focus;
+    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
     outline: 0;
     outline-color: transparent;
 }
 
+.cmds-drinks-menu-panel__control-button-wrapper,
+.cmds-drinks-menu-panel__close {
+    position: relative;
+}
+
+.cmds-drinks-menu-panel__control-button-wrapper:hover {
+    z-index: 1;
+}
+
+/**
+ * Overriding CMDS TooltipPopover to give access to adjusting width of the tooltip via CSS custom prop.
+ * This is the alternative to adding more customisation via the API.
+ */
+:not(.cmds-drinks-menu-panel__close) .cmds-drinks-menu-panel__control-button-wrapper .cmds-tooltip-popover {
+    width: var(--cmds-interface-drinks-menu-control-button-infotip-width);
+}
+
+.cmds-drinks-menu-panel__close .cmds-drinks-menu-panel__control-button-infotip {
+    display: none;
+    left: -32px;
+    position: absolute;
+    top: calc(100% + 22px);
+}
+
+.cmds-drinks-menu-panel__control-button-infotip {
+    display: none;
+    left: var(--cmds-interface-drinks-menu-control-button-infotip-position-left);
+    position: absolute;
+    top: calc(100% + 22px);
+}
+
+.cmds-drinks-menu-panel__control-button:hover + .cmds-drinks-menu-panel__control-button-infotip,
+.cmds-drinks-menu-panel__control-button:focus + .cmds-drinks-menu-panel__control-button-infotip {
+    display: block;
+}
+
 .cmds-drinks-menu-panel__control-button svg {
     display: block;
+}
+
+.cmds-drinks-menu-panel__controls {
+    display: flex;
+    margin-right: rem(-$cmds-g-space-tiny);
+}
+
+.cmds-drinks-menu-panel__controls > * + * {
+    margin-left: rem($cmds-g-space-micro);
 }
