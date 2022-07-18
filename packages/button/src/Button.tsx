@@ -49,6 +49,11 @@ export interface Props {
      */
     disabled?: boolean;
     /**
+     * Determines whether the focus state determined depending on the user’s input device.
+     * Turning this on will only persist focus state when the keyboard input is used.
+     */
+    hasFocusVisible?: boolean;
+    /**
      * Signals if the Button is an icon only.
      */
     isIconOnly?: boolean;
@@ -88,6 +93,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
     autoFocus = false,
     children,
     disabled = false,
+    hasFocusVisible = false,
     href,
     form,
     iconSlotLeft,
@@ -117,6 +123,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
             'cmds-button--none': isIconOnly,
             'cmds-button--has-icon': iconSlotLeft || iconSlotRight,
             'cmds-button--icon-only': isIconOnly,
+            'cmds-button--has-focus-visible': hasFocusVisible,
             [`qa-button-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         });

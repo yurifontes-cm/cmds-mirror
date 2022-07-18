@@ -149,6 +149,17 @@ const controls = [
         ],
     },
     {
+        name: 'Focus',
+        id: 'focus',
+        type: 'options',
+        values: [
+            {
+                name: 'Has focus visible',
+                id: 'hasFocusVisible',
+            },
+        ],
+    },
+    {
         name: 'Disabled',
         id: 'disabled',
         viewCategories: ['button', 'iconButton'],
@@ -269,6 +280,7 @@ const ButtonExamples = () => {
                     size: exampleState.size,
                     disabled: exampleState.disabled,
                     isLoading: exampleState.isLoading,
+                    hasFocusVisible: exampleState.hasFocusVisible,
                 }}
                 id="example"
                 iconSlotLeft={exampleState.icon === 'left' && <HorizontalArrowIcon size="16" />}
@@ -282,7 +294,8 @@ const ButtonExamples = () => {
                 disabled={exampleState.disabled}
                 id="example-icon-button"
                 onClick={() => {}}
-                iconTitle="Close this thing">
+                iconTitle="Close this thing"
+                hasFocusVisible={exampleState.hasFocusVisible}>
                 {exampleState.appearance === 'none' ? <CloseCircleIcon size="32" /> : <OverflowIcon size="16" />}
             </IconButton>
         ),
@@ -292,7 +305,8 @@ const ButtonExamples = () => {
                 iconSlot={<FilterIcon size="20" />}
                 isFilterActive={isFiltered}
                 onClick={() => [setFilterButtonText('Ordered!'), setIsFiltered(true)]}
-                onClear={() => [setFilterButtonText('Filter coffee'), setIsFiltered(false)]}>
+                onClear={() => [setFilterButtonText('Filter coffee'), setIsFiltered(false)]}
+                hasFocusVisible={exampleState.hasFocusVisible}>
                 {filterButtonText}
             </FilterButton>
         ),
@@ -321,7 +335,11 @@ const Example = () => {
                 ? `
             disabled={${exampleState.disabled}}`
                 : ''
-        }
+            }${exampleState.hasFocusVisible
+                ? `
+            hasFocusVisible={true}`
+                : ''
+            }
             onClick={() => { console.log('do something')}}${
                 exampleState.isLoading
                     ? `
@@ -359,6 +377,10 @@ const Example = () => {
                     ? `
             disabled={true}`
                     : ''
+            }${exampleState.hasFocusVisible
+                ? `
+            hasFocusVisible={true}`
+                : ''
             }
         >
             ${exampleState.appearance === 'none' ? `<CloseCircleIcon size="32" />` : `<OverflowIcon size="16" />`}
@@ -388,7 +410,11 @@ const Example = () => {
             onClear={() => [
                 setFilterButtonText('Filter coffee'),
                 setIsFiltered(false),
-            ]}
+            ]}${exampleState.hasFocusVisible
+                ? `
+            hasFocusVisible={true}`
+                : ''
+            }
         >
             {filterButtonText}
         </FilterButton>

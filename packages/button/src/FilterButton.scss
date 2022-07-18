@@ -30,10 +30,25 @@
     background-color: $cmds-button-secondary-background-hover-color;
 }
 
+.cmds-filter-button.cmds-filter-button--has-focus-visible .cmds-filter-button__text-btn:focus {
+    box-shadow: none;
+}
+
 .cmds-filter-button__text-btn:focus {
     background-color: $cmds-button-secondary-background-focus-color;
     box-shadow: $cmds-button-box-shadow-focus;
     outline: 0;
+}
+
+.cmds-filter-button.cmds-filter-button--has-focus-visible .cmds-filter-button__text-btn:focus-visible {
+    box-shadow: $cmds-button-box-shadow-focus;
+    outline: 0;
+}
+
+.cmds-filter-button.cmds-filter-button--has-focus-visible
+    .cmds-filter-button.is-active
+    .cmds-filter-button__text-btn:focus {
+    background-color: $cmds-g-color-light-grey;
 }
 
 .cmds-filter-button__clear-btn {

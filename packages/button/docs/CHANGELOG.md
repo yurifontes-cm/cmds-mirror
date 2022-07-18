@@ -1,3 +1,6 @@
+#### 18.9.0 (15 Jul 2022)
+* Add: Optional `hasFocusVisible` property to turn on focus depending on the user’s input device. Turning this on will only persist focus state when the keyboard input is used.
+
 #### 18.8.1 (25 May 2022)
 * Fix: Add `display: block` to `svg` elements inside of `IconButton` to remove unwanted whitespace.
 
