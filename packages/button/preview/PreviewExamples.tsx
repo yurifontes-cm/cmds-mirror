@@ -56,6 +56,16 @@ const controls = [
                 },
             },
             {
+                name: 'Flat Primary',
+                id: 'flat-primary',
+                default: true,
+                enableRule: (event: any, exampleState: any) => {
+                    return {
+                        isInlineText: false,
+                    };
+                },
+            },
+            {
                 name: 'Secondary',
                 id: 'secondary',
                 enableRule: (event: any, exampleState: any) => {
@@ -141,7 +151,7 @@ const controls = [
         name: 'Size',
         id: 'size',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'secondary', 'text', 'outline'],
+        viewSubCategories: ['primary', 'flat-primary', 'secondary', 'text', 'outline'],
         type: 'union',
         values: [
             {
