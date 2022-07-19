@@ -1,3 +1,7 @@
+#### 19.0.0 (19 Jul 2022)
+* Update: Line height of `text` and `outline` appearances.
+* Update: Padding of `text` and `outline` appearances for `small` size.
+
 #### 18.9.0 (15 Jul 2022)
 * Add: Optional `hasFocusVisible` property to turn on focus depending on the user’s input device. Turning this on will only persist focus state when the keyboard input is used.
 
