@@ -75,7 +75,6 @@ module.exports = function(env = 'dev') {
             prismjs: 'prismjs',
             'react-dom': 'react-dom',
             moment: 'moment',
-            'react-select': 'react-select',
             idb: 'idb',
             md5: 'md5',
             'react-spring':'react-spring',
