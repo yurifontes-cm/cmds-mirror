@@ -170,7 +170,7 @@
 .cmds-icon-button.cmds-icon-button--flat-primary {
     background: var(--cmds-interface-icon-button-flat-primary-background);
     border-color: var(--cmds-interface-icon-button-flat-primary-background);
-    box-shadow: 0px 2px 8px rgba(17, 19, 36, 0.18);
+    box-shadow: $cmds-g-elevation-1;
     color: var(--cmds-interface-icon-button-flat-primary-text-color);
     font-size: var(--cmds-interface-button-font-size);
     font-weight: $cmds-g-font-weight--medium;
@@ -178,7 +178,7 @@
 }
 
 .cmds-icon-button.cmds-icon-button--flat-primary:hover {
-    box-shadow: 0px 4px 16px rgba(17, 19, 36, 0.18);
+    box-shadow: $cmds-g-elevation-2;
 }
 
 /**
