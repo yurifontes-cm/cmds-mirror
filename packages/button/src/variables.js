@@ -282,7 +282,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-button-small-envelope-padding-ends',
-		'value': '$cmds-g-space-tiny',
+		'value': '$cmds-g-space-micro',
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},

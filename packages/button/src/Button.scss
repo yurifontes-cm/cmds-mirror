@@ -33,8 +33,8 @@
     --cmds-interface-button-primary-focus-ring-gap-weight: 2px;
     --cmds-interface-button-primary-focus-ring-color: $cmds-g-color-blue-400;
     --cmds-interface-button-primary-focus-ring-weight: 4px;
-    --cmds-interface-button-text-padding: rem($cmds-g-space-mini);
-    --cmds-interface-button-outline-padding: rem($cmds-g-space-mini);
+    --cmds-interface-button-text-padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
+    --cmds-interface-button-outline-padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
 }
 
 /**
@@ -347,6 +347,7 @@
     border-color: $cmds-button-envelope-outline-border-color;
     color: $cmds-button-envelope-outline-color;
     font-weight: $cmds-g-font-weight-normal;
+    line-height: rem(24);
     padding: var(--cmds-interface-button-outline-padding);
 
     &:active {
@@ -363,7 +364,8 @@
 }
 
 .cmds-button.cmds-button--outline.cmds-button--small {
-    font-size: rem($cmds-g-font-size--base);
+    font-size: rem($cmds-g-font-size--small);
+    line-height: rem(22);
     padding: rem($cmds-button-small-envelope-padding-ends) rem($cmds-button-small-envelope-padding-sides);
 }
 
@@ -383,6 +385,7 @@
 .cmds-button.cmds-button--text {
     color: $cmds-button-envelope-text-color;
     font-weight: $cmds-g-font-weight-normal;
+    line-height: rem(24);
     padding: var(--cmds-interface-button-text-padding);
 
     &:hover {
@@ -402,7 +405,8 @@
 }
 
 .cmds-button.cmds-button--text.cmds-button--small {
-    font-size: rem($cmds-g-font-size--base);
+    font-size: rem($cmds-g-font-size--small);
+    line-height: rem(22);
     padding: rem($cmds-button-small-envelope-padding-ends) rem($cmds-button-small-envelope-padding-sides);
 }
 
