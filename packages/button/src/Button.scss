@@ -46,11 +46,9 @@
     --cmds-interface-button-flat-primary-focus-ring-weight: 4px;
 
     /** Button text */
-    --cmds-interface-button-text-padding: rem($cmds-g-space-mini);
+    --cmds-interface-button-text-padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
 
     /** Button outline */
-    --cmds-interface-button-outline-padding: rem($cmds-g-space-mini);
-    --cmds-interface-button-text-padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
     --cmds-interface-button-outline-padding: rem($cmds-g-space-tiny) rem($cmds-g-space-small);
 }
 
