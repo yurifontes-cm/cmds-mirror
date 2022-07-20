@@ -39,12 +39,7 @@
     /** Flat Primary */
     --cmds-interface-button-flat-primary-background: $cmds-button-primary-background-color;
     --cmds-interface-button-flat-primary-text-color: $cmds-button-primary-foreground-color;
-    --cmds-interface-button-flat-primary-font-weight: $cmds-g-font-weight--medium;
     --cmds-interface-button-flat-primary-border-radius: rem(4);
-    --cmds-interface-button-flat-primary-padding: rem(8) rem(16);
-    --cmds-interface-button-flat-primary-box-shadow: 0px 2px 8px rgba(17, 19, 36, 0.18);
-    --cmds-interface-button-flat-primary-box-shadow-hover: 0px 4px 16px rgba(17, 19, 36, 0.18);
-    --cmds-interface-button-flat-primary-box-shadow-active: inset 0px 4px 16px rgba(17, 19, 36, 0.18);
     --cmds-interface-button-flat-primary-focus-ring-gap-color: $cmds-g-color-white;
     --cmds-interface-button-flat-primary-focus-ring-gap-weight: 2px;
     --cmds-interface-button-flat-primary-focus-ring-color: $cmds-g-color-blue-400;
@@ -53,7 +48,7 @@
     /** Button text */
     --cmds-interface-button-text-padding: rem($cmds-g-space-mini);
 
-    /** Button text */
+    /** Button outline */
     --cmds-interface-button-outline-padding: rem($cmds-g-space-mini);
 }
 
@@ -161,16 +156,15 @@
 .cmds-button.cmds-button--flat-primary {
     background: var(--cmds-interface-button-flat-primary-background);
     border-color: var(--cmds-interface-button-flat-primary-background);
-    box-shadow: var(--cmds-interface-button-flat-primary-box-shadow);
+    box-shadow: 0px 2px 8px rgba(17, 19, 36, 0.18);
     color: var(--cmds-interface-button-flat-primary-text-color);
     font-size: var(--cmds-interface-button-font-size);
-    font-weight: var(--cmds-interface-button-flat-primary-font-weight);
+    font-weight: $cmds-g-font-weight--medium;
     transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
-    // padding: var(--cmds-interface-button-flat-primary-padding);
 }
 
 .cmds-button.cmds-button--flat-primary:hover {
-    box-shadow: var(--cmds-interface-button-flat-primary-box-shadow-hover);
+    box-shadow: 0px 4px 16px rgba(17, 19, 36, 0.18);
 }
 
 /**
@@ -191,7 +185,7 @@
 
 .cmds-button.cmds-button--flat-primary:active,
 .cmds-button.cmds-button--flat-primary.cmds-button--has-focus-visible:active {
-    box-shadow: var(--cmds-interface-button-flat-primary-box-shadow-active);
+    box-shadow: inset 0px 4px 16px rgba(17, 19, 36, 0.18);
 }
 
 /**

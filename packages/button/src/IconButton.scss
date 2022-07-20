@@ -43,7 +43,6 @@
     /** Flat Primary */
     --cmds-interface-icon-button-flat-primary-background: $cmds-button-primary-background-color;
     --cmds-interface-icon-button-flat-primary-text-color: $cmds-button-primary-foreground-color;
-    --cmds-interface-icon-button-flat-primary-font-weight: $cmds-g-font-weight--medium;
     --cmds-interface-icon-button-flat-primary-border-radius: rem(4);
     --cmds-interface-icon-button-flat-primary-padding: rem(12);
     --cmds-interface-icon-button-flat-primary-box-shadow: 0px 2px 8px rgba(17, 19, 36, 0.18);
@@ -173,7 +172,7 @@
     box-shadow: var(--cmds-interface-icon-button-flat-primary-box-shadow);
     color: var(--cmds-interface-icon-button-flat-primary-text-color);
     font-size: var(--cmds-interface-button-font-size);
-    font-weight: var(--cmds-interface-icon-button-flat-primary-font-weight);
+    font-weight: $cmds-g-font-weight--medium;
     padding: var(--cmds-interface-icon-button-flat-primary-padding);
 }
 
