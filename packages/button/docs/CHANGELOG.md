@@ -1,3 +1,6 @@
+#### 19.1.0 (20 Jul 2022)
+* Add: `flat-primary` appearance.
+
 #### 19.0.0 (19 Jul 2022)
 * Update: Line height of `text` and `outline` appearances.
 * Update: Padding of `text` and `outline` appearances for `small` size.

@@ -42,6 +42,10 @@ const controls = [
                 default: true,
             },
             {
+                name: 'Flat Primary',
+                id: 'flat-primary',
+            },
+            {
                 name: 'Secondary',
                 id: 'secondary',
             },
@@ -101,7 +105,7 @@ const controls = [
         name: 'Size',
         id: 'size',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'secondary', 'text', 'outline'],
+        viewSubCategories: ['primary', 'flat-primary', 'secondary', 'text', 'outline'],
         hideGroup: (controlState: any) => {
             return controlState.icon !== 'none';
         },
@@ -163,7 +167,7 @@ const controls = [
         name: 'Disabled',
         id: 'disabled',
         viewCategories: ['button', 'iconButton'],
-        viewSubCategories: ['primary', 'secondary', 'none', 'simple'],
+        viewSubCategories: ['primary', 'flat-primary', 'secondary', 'none', 'simple'],
         type: 'options',
         values: [
             {
@@ -179,7 +183,7 @@ const controls = [
         name: 'Loading',
         id: 'loading',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'secondary', 'small'],
+        viewSubCategories: ['primary', 'flat-primary', 'secondary', 'small'],
         type: 'options',
         values: [
             {
@@ -335,11 +339,12 @@ const Example = () => {
                 ? `
             disabled={${exampleState.disabled}}`
                 : ''
-            }${exampleState.hasFocusVisible
+        }${
+            exampleState.hasFocusVisible
                 ? `
             hasFocusVisible={true}`
                 : ''
-            }
+        }
             onClick={() => { console.log('do something')}}${
                 exampleState.isLoading
                     ? `
@@ -377,11 +382,12 @@ const Example = () => {
                     ? `
             disabled={true}`
                     : ''
-            }${exampleState.hasFocusVisible
+            }${
+            exampleState.hasFocusVisible
                 ? `
             hasFocusVisible={true}`
                 : ''
-            }
+        }
         >
             ${exampleState.appearance === 'none' ? `<CloseCircleIcon size="32" />` : `<OverflowIcon size="16" />`}
         </IconButton>
@@ -410,10 +416,11 @@ const Example = () => {
             onClear={() => [
                 setFilterButtonText('Filter coffee'),
                 setIsFiltered(false),
-            ]}${exampleState.hasFocusVisible
-                ? `
+            ]}${
+                exampleState.hasFocusVisible
+                    ? `
             hasFocusVisible={true}`
-                : ''
+                    : ''
             }
         >
             {filterButtonText}
