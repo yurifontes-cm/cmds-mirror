@@ -7,7 +7,16 @@ export interface Props {
     /**
      * Adds base styling to the Button.
      */
-    appearance?: 'primary' | 'secondary' | 'link' | 'link-secondary' | 'link-destructive' | 'none' | 'outline' | 'text';
+    appearance?:
+        | 'primary'
+        | 'secondary'
+        | 'link'
+        | 'link-secondary'
+        | 'link-destructive'
+        | 'none'
+        | 'outline'
+        | 'text'
+        | 'flat-primary';
     /**
      * Allows the button to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
@@ -75,7 +84,7 @@ export interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-     /**
+    /**
      * Provides a way to manage visual breaking changes.
      */
     version?: 'legacy' | 'current' | 'next';
@@ -88,28 +97,31 @@ export interface Props {
  * The icon button should provide the accessible name through the `ariaLabel` prop.
  */
 
-const Button = forwardRef<HTMLButtonElement, Props>(({
-    appearance = 'primary',
-    autoFocus = false,
-    children,
-    disabled = false,
-    hasFocusVisible = false,
-    href,
-    form,
-    iconSlotLeft,
-    iconSlotRight,
-    id,
-    iconTitle,
-    isIconOnly = false,
-    isLoading = false,
-    size,
-    target,
-    type = 'button',
-    qaOverride,
-    version = 'current',
-    ...props
-}: Props, ref) => {
-
+const Button = forwardRef<HTMLButtonElement, Props>(
+    (
+        {
+            appearance = 'primary',
+            autoFocus = false,
+            children,
+            disabled = false,
+            hasFocusVisible = false,
+            href,
+            form,
+            iconSlotLeft,
+            iconSlotRight,
+            id,
+            iconTitle,
+            isIconOnly = false,
+            isLoading = false,
+            size,
+            target,
+            type = 'button',
+            qaOverride,
+            version = 'current',
+            ...props
+        }: Props,
+        ref
+    ) => {
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';
 
@@ -155,13 +167,11 @@ const Button = forwardRef<HTMLButtonElement, Props>(({
                     </span>
                 )}
                 {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
-                <span className="cmds-button__text">
-                    {children}
-                </span>
+                <span className="cmds-button__text">{children}</span>
                 {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
             </span>
         );
-});
+    }
+);
 
-export {Button}
-
+export {Button};

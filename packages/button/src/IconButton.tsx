@@ -6,7 +6,7 @@ export interface Props {
     /**
      * Adds base styling to the IconButton.
      */
-    appearance?: 'primary' | 'secondary' | 'none' | 'simple';
+    appearance?: 'primary' | 'secondary' | 'none' | 'simple' | 'flat-primary';
     /**
      * Allows the button to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
