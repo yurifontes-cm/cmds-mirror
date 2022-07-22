@@ -1,11 +1,14 @@
 import React from 'react';
 import classNames from 'classnames';
 import Select, {
+    ActionMeta,
     InputActionMeta,
     Props,
     SingleValue,
     MultiValue,
     Options,
+    GetOptionLabel,
+    OnChangeValue,
 } from 'react-select';
 
 import CreatableSelect from 'react-select/creatable';
@@ -33,8 +36,10 @@ export interface TypeaheadProps extends Props {
     description?: React.ReactNode;
     /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
+    /** Gets the label for the "create new ..." option in the menu */
     formatCreateLabel?: (labelValue: string) => string;
-    getOptionLabel?: any;
+    /** Resolves option data to a string to be displayed as the label by components */
+    getOptionLabel?: GetOptionLabel<any>;
     /** Visually hides the label. */
     hideLabel?: boolean;
     /** A unique identifier for the component. Adds a qa hook and attaches the label to the input. */
@@ -58,7 +63,7 @@ export interface TypeaheadProps extends Props {
     /** Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
     /** Handle change event on the control */
-    onChange?: (newValue: any, actionMeta?: any) => void;
+    onChange?: (newValue: OnChangeValue<any, boolean>, actionMeta: ActionMeta<any>) => void;
     /** Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
     /** Handle change events on the input field. */
@@ -75,7 +80,7 @@ export interface TypeaheadProps extends Props {
     options?: Options<any>;
     /** An array of custom styles supplied to the Typeahead. */
     styles?: StyleObject;
-    /* no op */
+    /* no op - this property exists for backward compatibility */
     usePreselectedOptions?: boolean;
     /** Controlled way of setting what is selected in the Typeahead. */
     value?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
