@@ -6,7 +6,7 @@ export interface Props {
     /**
      * Adds base styling to the IconButton.
      */
-    appearance?: 'primary' | 'secondary' | 'none' | 'simple' | 'flat-primary';
+    appearance: 'primary' | 'secondary' | 'none' | 'simple' | 'flat-primary';
     /**
      * Allows the button to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
@@ -61,6 +61,7 @@ export interface Props {
 const IconButton = forwardRef<HTMLButtonElement, Props>(
     (
         {
+            // Keeping default value just in case of non-typescript pages
             appearance = 'none',
             autoFocus = false,
             children,

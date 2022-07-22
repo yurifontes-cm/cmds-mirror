@@ -7,7 +7,7 @@ export interface Props {
     /**
      * Adds base styling to the Button.
      */
-    appearance?:
+    appearance:
         | 'primary'
         | 'secondary'
         | 'link'
@@ -100,7 +100,8 @@ export interface Props {
 const Button = forwardRef<HTMLButtonElement, Props>(
     (
         {
-            appearance = 'primary',
+            // Keeping default value just in case of non-typescript pages
+            appearance = 'flat-primary',
             autoFocus = false,
             children,
             disabled = false,

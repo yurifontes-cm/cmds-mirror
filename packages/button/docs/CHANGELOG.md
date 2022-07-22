@@ -1,3 +1,7 @@
+#### 20.0.0 (22 Jul 2022)
+* Update: make `appearance` a required property.
+* Update: make Button `appearance` default `flat-primary`.
+
 #### 19.1.0 (20 Jul 2022)
 * Add: `flat-primary` appearance.
 
