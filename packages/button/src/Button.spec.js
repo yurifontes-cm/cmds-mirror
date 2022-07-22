@@ -26,7 +26,7 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(container.querySelector('.cmds-button--primary')).toBeTruthy();
+        expect(container.querySelector('.cmds-button--flat-primary')).toBeTruthy();
         expect(containerLink.querySelector('.is-disabled')).toBeFalsy();
         expect(container.querySelector('.cmds-button--icon-only')).toBeFalsy();
     });
@@ -39,6 +39,16 @@ describe('Button component', () => {
         );
 
         expect(container.querySelector('.cmds-button--primary')).toBeTruthy();
+    });
+
+    it('should render `cmds-button--flat-primary` class', () => {
+        const {container} = render(
+            <Button appearance="flat-primary" id="button">
+                Button
+            </Button>
+        );
+
+        expect(container.querySelector('.cmds-button--flat-primary')).toBeTruthy();
     });
 
     it('should render Spinner and be disabled if `isLoading`', () => {
