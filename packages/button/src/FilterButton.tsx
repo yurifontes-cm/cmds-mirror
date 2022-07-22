@@ -48,74 +48,71 @@ export interface Props {
     ref?: string;
 }
 
-const FilterButton = forwardRef<HTMLButtonElement, Props>(({
-    children,
-    hasFocusVisible = false,
-    iconSlot,
-    id,
-    isFilterActive = false,
-    onClear,
-    onClick,
-    onKeyDown,
-    qaOverride,
-    ...props
-}: Props, ref) => {
+const FilterButton = forwardRef<HTMLButtonElement, Props>(
+    (
+        {
+            children,
+            hasFocusVisible = false,
+            iconSlot,
+            id,
+            isFilterActive = false,
+            onClear,
+            onClick,
+            onKeyDown,
+            qaOverride,
+            ...props
+        }: Props,
+        ref
+    ) => {
+        const filterButtonRef = useRef<HTMLDivElement>(null);
 
-    const filterButtonRef = useRef<HTMLDivElement>(null);
+        const focusButton = () => {
+            if (filterButtonRef && filterButtonRef.current) {
+                const filterButtonWrapper = filterButtonRef.current;
 
-    const focusButton = () => {
-        if (filterButtonRef && filterButtonRef.current) {
-            const filterButtonWrapper = filterButtonRef.current;
+                const filterButton = filterButtonWrapper.querySelector('.js-cmds-filter-button');
 
-            const filterButton = filterButtonWrapper.querySelector('.js-cmds-filter-button');
+                (filterButton as HTMLButtonElement).focus();
+            }
+        };
 
-            (filterButton as HTMLButtonElement).focus();
-        }
+        return (
+            <div
+                className={classNames({
+                    'cmds-filter-button': true,
+                    'is-active': isFilterActive,
+                    [`qa-filter-button-${id}`]: id && !qaOverride,
+                    'cmds-filter-button--has-focus-visible': hasFocusVisible,
+                })}
+                ref={filterButtonRef}>
+                <button
+                    className="cmds-filter-button__text-btn js-cmds-filter-button"
+                    onClick={onClick}
+                    onKeyDown={onKeyDown}
+                    ref={ref}>
+                    <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
+                        {iconSlot && <div className="cmds-filter-button__icon">{iconSlot}</div>}
+                        <span>{children}</span>
+                    </div>
+                </button>
+                {isFilterActive && (
+                    <div className="cmds-filter-button__clear-btn">
+                        <IconButton
+                            appearance="none"
+                            id={`clear-btn-${id}`}
+                            iconTitle="Clear filter"
+                            onClick={() => {
+                                focusButton();
+                                onClear();
+                            }}
+                            hasFocusVisible={hasFocusVisible}>
+                            <CloseIcon size="16" />
+                        </IconButton>
+                    </div>
+                )}
+            </div>
+        );
     }
-
-    return (
-        <div
-            className={classNames({
-                'cmds-filter-button': true,
-                'is-active': isFilterActive,
-                [`qa-filter-button-${id}`]: id && !qaOverride,
-                'cmds-filter-button--has-focus-visible': hasFocusVisible,
-            })}
-            ref={filterButtonRef}
-        >
-            <button
-                className="cmds-filter-button__text-btn js-cmds-filter-button"
-                onClick={onClick}
-                onKeyDown={onKeyDown}
-                ref={ref}
-            >
-                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-                    {iconSlot && (
-                        <div className="cmds-filter-button__icon">
-                            {iconSlot}
-                        </div>
-                    )}
-                    <span>{children}</span>
-                </div>
-            </button>
-            {isFilterActive && (
-                <div className="cmds-filter-button__clear-btn">
-                    <IconButton
-                        id={`clear-btn-${id}`}
-                        iconTitle="Clear filter"
-                        onClick={() => {
-                            focusButton();
-                            onClear();
-                        }}
-                        hasFocusVisible={hasFocusVisible}
-                    >
-                        <CloseIcon size="16" />
-                    </IconButton>
-                </div>
-            )}
-        </div>
-    );
-
-});
+);
 
 export {FilterButton};
