@@ -34,6 +34,8 @@ export interface TypeaheadProps extends Props {
     description?: React.ReactNode;
     /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
+    formatCreateLabel: any;
+    getOptionLabel: any;
     /** Visually hides the label. */
     hideLabel?: boolean;
     /** A unique identifier for the component. Adds a qa hook and attaches the label to the input. */
@@ -74,6 +76,7 @@ export interface TypeaheadProps extends Props {
     options?: Options<any>;
     /** An array of custom styles supplied to the Typeahead. */
     styles?: StyleObject;
+    /* no op */
     usePreselectedOptions?: boolean;
     /** Controlled way of setting what is selected in the Typeahead. */
     value?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
@@ -102,6 +105,7 @@ const Typeahead = ({
     prefixText = '',
     qaOverride,
     usePreselectedOptions,
+    getOptionLabel,
     styles,
     version = 'current',
     ...reactSelectProps
