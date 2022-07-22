@@ -33,7 +33,7 @@ export interface TypeaheadProps extends Props {
     description?: React.ReactNode;
     /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
-    formatCreateLabel?: any;
+    formatCreateLabel?: (labelValue: string) => string;
     getOptionLabel?: any;
     /** Visually hides the label. */
     hideLabel?: boolean;
