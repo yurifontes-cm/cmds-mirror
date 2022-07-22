@@ -8,7 +8,6 @@ import Select, {
     Options,
 } from 'react-select';
 
-
 import CreatableSelect from 'react-select/creatable';
 import {FormHint} from '@cmds/form-hint';
 import './Typeahead.scss';
@@ -159,6 +158,7 @@ const Typeahead = ({
                     'cmds-typeahead__select': true,
                     'is-invalid': isInvalid,
                 })}
+                getOptionLabel={getOptionLabel}
                 classNamePrefix="cmds-typeahead"
                 components={components}
                 isDisabled={isDisabled}
@@ -184,6 +184,7 @@ const Typeahead = ({
                 createOptionPosition={createOptionPosition}
                 components={components}
                 formatCreateLabel={formatCreateLabel}
+                getOptionLabel={getOptionLabel}
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}
