@@ -71,9 +71,10 @@ export interface TypeaheadProps extends Props {
     /** Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook. */
     qaOverride?: string;
     /** An array of options supplied to the Typeahead. */
-    options?: Options<OptionTypeBase>;
+    options?: Options<any>;
     /** An array of custom styles supplied to the Typeahead. */
     styles?: StyleObject;
+    usePreselectedOptions?: boolean;
     /** Controlled way of setting what is selected in the Typeahead. */
     value?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
@@ -100,6 +101,7 @@ const Typeahead = ({
     noOptionsMessage = () => 'No options',
     prefixText = '',
     qaOverride,
+    usePreselectedOptions,
     styles,
     version = 'current',
     ...reactSelectProps
