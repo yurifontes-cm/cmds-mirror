@@ -80,8 +80,6 @@ export interface TypeaheadProps extends Props {
     options?: Options<any>;
     /** An array of custom styles supplied to the Typeahead. */
     styles?: StyleObject;
-    /* no op - this property exists for backward compatibility */
-    usePreselectedOptions?: boolean;
     /** Controlled way of setting what is selected in the Typeahead. */
     value?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
@@ -108,7 +106,6 @@ const Typeahead = ({
     noOptionsMessage = () => 'No options',
     prefixText = '',
     qaOverride,
-    usePreselectedOptions,
     getOptionLabel,
     styles,
     version = 'current',
