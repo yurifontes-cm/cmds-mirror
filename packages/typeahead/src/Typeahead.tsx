@@ -18,7 +18,7 @@ type StyleObject = {
     [key: string]: any;
 }
 
-type OptionTypeBase = {
+export type OptionTypeBase = {
    label: string;
    value: string;
 }
@@ -56,6 +56,8 @@ export interface TypeaheadProps extends Props {
     noOptionsMessage?: (obj: {inputValue: string}) => string | null;
     /** Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
+    /** Handle change event on the control */
+    onChange?: (newValue: any, actionMeta?: any) => void;
     /** Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
     /** Handle change events on the input field. */
@@ -94,7 +96,8 @@ const Typeahead = ({
     label,
     isDisabled,
     isInvalid,
-    noOptionsMessage = ({inputValue: string}) => 'No options',
+    onChange,
+    noOptionsMessage = () => 'No options',
     prefixText = '',
     qaOverride,
     styles,
@@ -143,6 +146,7 @@ const Typeahead = ({
         return (
             <Select
                 {...reactSelectProps}
+                onChange={onChange}
                 hideSelectedOptions={hideSelectedOptions}
                 closeMenuOnSelect={closeMenuOnSelect}
                 className={classNames({
@@ -163,6 +167,7 @@ const Typeahead = ({
         return (
             <CreatableSelect
                 {...reactSelectProps}
+                onChange={onChange}
                 blurInputOnSelect={blurInputOnSelect}
                 className={classNames({
                     'cmds-typeahead__select': true,
