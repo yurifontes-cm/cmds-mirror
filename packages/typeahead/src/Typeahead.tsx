@@ -45,7 +45,7 @@ export interface TypeaheadProps extends Props {
     /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
     /** Gets the label for the "create new ..." option in the menu */
-    formatCreateLabel?: (labelValue: string | OptionTypeBase) => string;
+    formatCreateLabel?: (labelValue: string | OptionTypeBase) => string | OptionTypeBase;
     /** Resolves option data to a string to be displayed as the label by components */
     getOptionLabel?: GetOptionLabel<any>;
     /** Visually hides the label. */
