@@ -4,7 +4,10 @@ import {Props as SelectProps} from 'react-select';
  * Types extracted from React-select 3.x
  */
 
-import {OptionTypeBase} from './Typeahead';
+ export type OptionTypeBase = {
+  label: string;
+  value: string;
+}
 
 export type OptionsType<OptionType extends OptionTypeBase> = ReadonlyArray<OptionType>;
 
