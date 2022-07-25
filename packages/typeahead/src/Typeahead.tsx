@@ -9,6 +9,7 @@ import Select, {
     Options,
     GetOptionLabel,
     OnChangeValue,
+    SelectComponentsConfig,
 } from 'react-select';
 
 import CreatableSelect from 'react-select/creatable';
@@ -25,11 +26,19 @@ export type OptionTypeBase = {
    value: string;
 }
 
+export type MultiValueType = MultiValue<OptionTypeBase>;
+
+export type SingleValueType = SingleValue<OptionTypeBase>;
+
 export interface TypeaheadProps extends Props {
     /**
      * Allows you to add a component or element that appears to the right of the Typeahead.
      */
     connectRight?: React.ReactNode;
+    /**
+     * Customizable react-select components
+     */
+    components?: SelectComponentsConfig<any, any, any>;
     /**
      * Allows you to add descriptive text below the Typeahead.
      */
@@ -81,9 +90,9 @@ export interface TypeaheadProps extends Props {
     /** An array of custom styles supplied to the Typeahead. */
     styles?: StyleObject;
     /** Controlled way of setting what is selected in the Typeahead. */
-    value?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
+    value?: SingleValueType | MultiValueType;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
-    defaultValue?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
+    defaultValue?: SingleValueType | MultiValueType;
     /**
      * Provides a way to manage visual breaking changes.
      */
