@@ -37,12 +37,12 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Primary (Button default)',
+                name: 'Primary',
                 id: 'primary',
                 default: true,
             },
             {
-                name: 'Flat Primary',
+                name: 'Flat Primary (Button default)',
                 id: 'flat-primary',
             },
             {

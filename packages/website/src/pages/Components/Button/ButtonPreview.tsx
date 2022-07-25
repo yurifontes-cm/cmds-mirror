@@ -4,7 +4,9 @@ import {Button} from '@cmds/button';
 const ButtonPreview = () => (
     <React.Fragment>
         <div style={{alignItems: 'center', display: 'flex', gap: '0.5rem'}}>
-            <Button id="preview-primary">Primary</Button>
+            <Button id="preview-primary" appearance="primary">
+                Primary
+            </Button>
 
             <Button id="preview-flat-primary" appearance="flat-primary">
                 Flat primary
