@@ -1,5 +1,5 @@
 import React from 'react';
-import {Props as SelectProps} from 'react-select';
+import {Props as SelectProps, MenuProps as ReactSelectMenuProps, ValueContainerProps as ReactSelectValueContainerProps} from 'react-select';
 /**
  * Types extracted from React-select 3.x
  */
@@ -7,6 +7,10 @@ import {Props as SelectProps} from 'react-select';
  export type OptionTypeBase = {
   [key: string]: any;
 }
+
+export interface MenuProps extends ReactSelectMenuProps {}
+
+export interface ValueContainerProps extends ReactSelectValueContainerProps {}
 
 export type OptionsType<OptionType extends OptionTypeBase> = ReadonlyArray<OptionType>;
 
@@ -49,7 +53,7 @@ export interface InputActionMeta {
 export type ClassNameList = string[];
 export type ClassNamesState = { [key: string]: boolean } | undefined;
 
-export type ValueContainerProps<OptionType extends OptionTypeBase, IsMulti extends boolean> = CommonProps<OptionType, IsMulti> & {
+export type LegacyValueContainerProps<OptionType extends OptionTypeBase, IsMulti extends boolean> = CommonProps<OptionType, IsMulti> & {
     /** Set when the value container should hold multiple values */
     isMulti: boolean,
     /** Whether the value container currently holds a value. */
@@ -77,49 +81,4 @@ export type ValueContainerProps<OptionType extends OptionTypeBase, IsMulti exten
     setValue: (value: ValueType<OptionType, IsMulti>, action: ActionTypes) => void;
   }
 
-export interface MenuState { placement: 'bottom' | 'top' | null; maxHeight: number; }
-
 export type InnerRef = React.Ref<any>;
-
-export type MenuPlacement = 'auto' | 'bottom' | 'top';
-
-export type MenuPosition = 'absolute' | 'fixed';
-
-
-export interface ThemeSpacing {
-  baseUnit: number;
-  controlHeight: number;
-  menuGutter: number;
-}
-
-export interface Theme {
-  borderRadius: number;
-  colors: { [key: string]: string };
-  spacing: ThemeSpacing;
-}
-
-export type MenuProps<OptionType extends OptionTypeBase, IsMulti extends boolean> = CommonProps<OptionType, IsMulti> & {
-    /** The children to be rendered. */
-    children: React.ReactElement,
-    /** Callback to update the portal after possible flip. */
-    getPortalPlacement: (state: MenuState) => void,
-    /** Props to be passed to the menu wrapper. */
-    innerProps: object,
-    /** Reference to the internal element, consumed by the MenuPlacer component */
-    innerRef: InnerRef,
-    /** Set the maximum height of the menu. */
-    maxMenuHeight: number,
-    /** Set whether the menu should be at the top, at the bottom. The auto options sets it to bottom. */
-    menuPlacement: MenuPlacement,
-    /* The CSS position value of the menu, when "fixed" extra layout management is required */
-    menuPosition: MenuPosition,
-    /** Set the minimum height of the menu. */
-    minMenuHeight: number,
-    /** Set whether the page should scroll to show the menu. */
-    menuShouldScrollIntoView: boolean,
-    isRtl?: boolean;
-    placement?: MenuPlacement;
-    theme?: Theme;
-    isLoading?: boolean;
-};
-
