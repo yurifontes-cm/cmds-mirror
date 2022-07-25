@@ -8,9 +8,9 @@ import {Props as SelectProps, MenuProps as ReactSelectMenuProps, ValueContainerP
   [key: string]: any;
 }
 
-export interface MenuProps extends ReactSelectMenuProps {}
+export interface MenuProps<T, U> extends ReactSelectMenuProps {}
 
-export interface ValueContainerProps extends ReactSelectValueContainerProps {}
+export interface ValueContainerProps<T, U> extends ReactSelectValueContainerProps {}
 
 export type OptionsType<OptionType extends OptionTypeBase> = ReadonlyArray<OptionType>;
 
