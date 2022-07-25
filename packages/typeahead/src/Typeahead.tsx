@@ -16,8 +16,6 @@ import CreatableSelect from 'react-select/creatable';
 import {FormHint} from '@cmds/form-hint';
 import './Typeahead.scss';
 
-export {components} from 'react-select';
-
 type StyleObject = {
     [key: string]: any;
 }
