@@ -16,6 +16,7 @@ import CreatableSelect from 'react-select/creatable';
 import {FormHint} from '@cmds/form-hint';
 import './Typeahead.scss';
 
+export {components} from 'react-select';
 
 type StyleObject = {
     [key: string]: any;
@@ -46,7 +47,7 @@ export interface TypeaheadProps extends Props {
     /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
     /** Gets the label for the "create new ..." option in the menu */
-    formatCreateLabel?: (labelValue: string) => string;
+    formatCreateLabel?: (labelValue: string | OptionTypeBase) => string;
     /** Resolves option data to a string to be displayed as the label by components */
     getOptionLabel?: GetOptionLabel<any>;
     /** Visually hides the label. */
