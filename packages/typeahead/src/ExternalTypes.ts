@@ -5,8 +5,7 @@ import {Props as SelectProps} from 'react-select';
  */
 
  export type OptionTypeBase = {
-  label: string;
-  value: string;
+  [key: string]: any;
 }
 
 export type OptionsType<OptionType extends OptionTypeBase> = ReadonlyArray<OptionType>;
