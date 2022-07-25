@@ -85,6 +85,19 @@ export type MenuPlacement = 'auto' | 'bottom' | 'top';
 
 export type MenuPosition = 'absolute' | 'fixed';
 
+
+export interface ThemeSpacing {
+  baseUnit: number;
+  controlHeight: number;
+  menuGutter: number;
+}
+
+export interface Theme {
+  borderRadius: number;
+  colors: { [key: string]: string };
+  spacing: ThemeSpacing;
+}
+
 export type MenuProps<OptionType extends OptionTypeBase, IsMulti extends boolean> = CommonProps<OptionType, IsMulti> & {
     /** The children to be rendered. */
     children: React.ReactElement,
@@ -104,4 +117,9 @@ export type MenuProps<OptionType extends OptionTypeBase, IsMulti extends boolean
     minMenuHeight: number,
     /** Set whether the page should scroll to show the menu. */
     menuShouldScrollIntoView: boolean,
+    isRtl?: boolean;
+    placement?: MenuPlacement;
+    theme?: Theme;
+    isLoading?: boolean;
 };
+
