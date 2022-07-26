@@ -3,7 +3,6 @@ import {Typeahead, TypeaheadProps} from './Typeahead';
 
 interface AutoSuggestTypeaheadProps extends TypeaheadProps {
     defaultValue: any;
-    isCreatable?: boolean;
 }
 
 interface AutoSuggestTypeaheadState {
@@ -122,7 +121,6 @@ class AutoSuggestTypeahead extends PureComponent<AutoSuggestTypeaheadProps, Auto
 
         const {
             noOptionsMessage = (inputObj: {inputValue: string}) => null,
-            isCreatable,
             ...reactSelectProps
         } = this.props;
 
