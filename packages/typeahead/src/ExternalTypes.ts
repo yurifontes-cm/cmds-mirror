@@ -1,16 +1,38 @@
 import React from 'react';
-import {Props as SelectProps, MenuProps as ReactSelectMenuProps, ValueContainerProps as ReactSelectValueContainerProps} from 'react-select';
+import {Props as SelectProps,
+  MenuProps as ReactSelectMenuProps,
+  ValueContainerProps as ReactSelectValueContainerProps,
+  CommonProps as ReactSelectCommonProps,
+  GroupProps as ReactSelectGroupProps,
+  InputAction as ReactSelectInputAction,
+  InputActionMeta as ReactSelectInputActionMeta,
+ActionMeta as ReactSelectActionMetaProps} from 'react-select';
+
+
+/* Latest version React select Props, made a little looser for compatibility */
+
+export interface MenuProps<T, U> extends ReactSelectMenuProps {}
+
+export interface ValueContainerProps<T, U> extends ReactSelectValueContainerProps {}
+
+export interface CommonProps extends ReactSelectCommonProps<any, any, any> {}
+
+/* New version of GroupType */
+export interface GroupProps extends ReactSelectGroupProps<any, any> {}
+
+export type ActionMeta = ReactSelectActionMetaProps<any>;
+
+export type InputAction = ReactSelectInputAction;
+
+export interface InputActionMeta extends ReactSelectInputActionMeta {}
+
 /**
- * Types extracted from React-select 3.x
+ * Types extracted from React-select 3.x: OptionTypeBase, OptionsType, ValueType, GroupType, GroupedOptionsType
  */
 
  export type OptionTypeBase = {
   [key: string]: any;
 }
-
-export interface MenuProps<T, U> extends ReactSelectMenuProps {}
-
-export interface ValueContainerProps<T, U> extends ReactSelectValueContainerProps {}
 
 export type OptionsType<OptionType extends OptionTypeBase> = ReadonlyArray<OptionType>;
 
@@ -23,7 +45,7 @@ export interface GroupType<OptionType extends OptionTypeBase> {
 
 export type GroupedOptionsType<OptionType extends OptionTypeBase> = ReadonlyArray<GroupType<OptionType>>;
 
-export type ActionTypes =
+type ActionTypes =
   | 'select-option'
   | 'deselect-option'
   | 'remove-value'
@@ -32,28 +54,27 @@ export type ActionTypes =
   | 'clear'
   | 'create-option';
 
-export interface ActionMeta<OptionType extends OptionTypeBase> {
+export interface LegacyActionMeta<OptionType extends OptionTypeBase> {
   action: ActionTypes;
   name?: string;
   option?: OptionType;
   removedValue?: OptionType;
 }
 
-export type InputActionTypes =
+type LegacyInputActionTypes =
   | 'set-value'
   | 'input-change'
   | 'input-blur'
   | 'menu-close';
 
-export interface InputActionMeta {
-  action: InputActionTypes;
+export interface LegacyInputActionMeta {
+  action: LegacyInputActionTypes;
 }
 
+type ClassNamesState = { [key: string]: boolean } | undefined;
 
-export type ClassNameList = string[];
-export type ClassNamesState = { [key: string]: boolean } | undefined;
-
-export type LegacyValueContainerProps<OptionType extends OptionTypeBase, IsMulti extends boolean> = CommonProps<OptionType, IsMulti> & {
+// deprecated
+export type LegacyValueContainerProps<OptionType extends OptionTypeBase, IsMulti extends boolean> = LegacyCommonProps<OptionType, IsMulti> & {
     /** Set when the value container should hold multiple values */
     isMulti: boolean,
     /** Whether the value container currently holds a value. */
@@ -62,7 +83,8 @@ export type LegacyValueContainerProps<OptionType extends OptionTypeBase, IsMulti
     children: React.ReactNode,
   };
 
-  export interface CommonProps<OptionType extends OptionTypeBase, IsMulti extends boolean> {
+// deprecated
+export interface LegacyCommonProps<OptionType extends OptionTypeBase, IsMulti extends boolean> {
     clearValue: () => void;
     className?: string;
     cx: (state: ClassNamesState | undefined, className: string | undefined) => string;
@@ -79,6 +101,4 @@ export type LegacyValueContainerProps<OptionType extends OptionTypeBase, IsMulti
     selectOption: (option: OptionType) => void;
     selectProps: SelectProps<OptionType>;
     setValue: (value: ValueType<OptionType, IsMulti>, action: ActionTypes) => void;
-  }
-
-export type InnerRef = React.Ref<any>;
+}
