@@ -6,8 +6,9 @@ import {FilterButton} from '../src/FilterButton';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
 import {Choice} from '@cmds/choice';
-import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon, OverflowIcon} from '@cmds/icon';
+import {FilterIcon, CloseCircleIcon, HorizontalArrowIcon, ExternalLinkIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
+import {InboxIcon} from './InboxIcon';
 
 const controls = [
     {
@@ -359,7 +360,7 @@ const interactiveExample = ({controlState}) => {
                 id="example-icon-button"
                 onClick={() => {}}
                 iconTitle="Close this thing">
-                {controlState.appearance === 'none' ? <CloseCircleIcon size="32" /> : <OverflowIcon size="16" />}
+                {controlState.appearance === 'none' ? <CloseCircleIcon size="32" /> : <InboxIcon />}
             </IconButton>
         ),
         filterButton: (

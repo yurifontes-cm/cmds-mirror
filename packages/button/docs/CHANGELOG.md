@@ -1,3 +1,6 @@
+#### 20.1.0 (29 Jul 2022)
+* Update: Add focus ring to IconButton with `simple` appearance.
+
 #### 20.0.0 (22 Jul 2022)
 * Update: make `appearance` a required property.
 * Update: make Button `appearance` default `flat-primary`.
