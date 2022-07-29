@@ -1,3 +1,6 @@
+#### 15.0.0 (20 Jul 2022)
+* Change: `react-select@5.4.0` is now included in the package. This will take the burden of upgrade away from the implementation and will now be absorbed by the library.
+
 #### 14.1.1 (25 Nov 2021)
 * Change: update dependency for `react-select@5.2.0` this library is external to the module, but defensively published as a breaking change.
 

@@ -1,27 +1,33 @@
 import React from 'react';
 import classNames from 'classnames';
 import Select, {
+    ActionMeta,
     InputActionMeta,
     Props,
     SingleValue,
     MultiValue,
     Options,
+    GetOptionLabel,
+    OnChangeValue,
+    SelectComponentsConfig,
 } from 'react-select';
-
 
 import CreatableSelect from 'react-select/creatable';
 import {FormHint} from '@cmds/form-hint';
 import './Typeahead.scss';
 
-
 type StyleObject = {
     [key: string]: any;
 }
 
-type OptionTypeBase = {
+export type OptionTypeBase = {
    label: string;
    value: string;
 }
+
+export type MultiValueType = MultiValue<OptionTypeBase>;
+
+export type SingleValueType = SingleValue<OptionTypeBase>;
 
 export interface TypeaheadProps extends Props {
     /**
@@ -29,11 +35,19 @@ export interface TypeaheadProps extends Props {
      */
     connectRight?: React.ReactNode;
     /**
+     * Customizable react-select components
+     */
+    components?: SelectComponentsConfig<any, any, any>;
+    /**
      * Allows you to add descriptive text below the Typeahead.
      */
     description?: React.ReactNode;
     /** Sets the error message, dependant on `isInvalid`. */
     errorMessage?: string;
+    /** Gets the label for the "create new ..." option in the menu */
+    formatCreateLabel?: (labelValue: string | OptionTypeBase) => string | OptionTypeBase;
+    /** Resolves option data to a string to be displayed as the label by components */
+    getOptionLabel?: GetOptionLabel<any>;
     /** Visually hides the label. */
     hideLabel?: boolean;
     /** A unique identifier for the component. Adds a qa hook and attaches the label to the input. */
@@ -56,6 +70,8 @@ export interface TypeaheadProps extends Props {
     noOptionsMessage?: (obj: {inputValue: string}) => string | null;
     /** Handle blur events on the control. */
     onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
+    /** Handle change event on the control */
+    onChange?: (newValue: OnChangeValue<any, boolean>, actionMeta: ActionMeta<any>) => void;
     /** Handle focus events on the control. */
     onFocus?: (event?: React.FocusEvent<HTMLElement>) => void;
     /** Handle change events on the input field. */
@@ -69,13 +85,13 @@ export interface TypeaheadProps extends Props {
     /** Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook. */
     qaOverride?: string;
     /** An array of options supplied to the Typeahead. */
-    options?: Options<OptionTypeBase>;
+    options?: Options<any>;
     /** An array of custom styles supplied to the Typeahead. */
     styles?: StyleObject;
     /** Controlled way of setting what is selected in the Typeahead. */
-    value?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
+    value?: SingleValueType | MultiValueType;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
-    defaultValue?: SingleValue<OptionTypeBase> | MultiValue<OptionTypeBase>;
+    defaultValue?: SingleValueType | MultiValueType;
     /**
      * Provides a way to manage visual breaking changes.
      */
@@ -94,9 +110,11 @@ const Typeahead = ({
     label,
     isDisabled,
     isInvalid,
-    noOptionsMessage = ({inputValue: string}) => 'No options',
+    onChange,
+    noOptionsMessage = () => 'No options',
     prefixText = '',
     qaOverride,
+    getOptionLabel,
     styles,
     version = 'current',
     ...reactSelectProps
@@ -143,12 +161,14 @@ const Typeahead = ({
         return (
             <Select
                 {...reactSelectProps}
+                onChange={onChange}
                 hideSelectedOptions={hideSelectedOptions}
                 closeMenuOnSelect={closeMenuOnSelect}
                 className={classNames({
                     'cmds-typeahead__select': true,
                     'is-invalid': isInvalid,
                 })}
+                getOptionLabel={getOptionLabel}
                 classNamePrefix="cmds-typeahead"
                 components={components}
                 isDisabled={isDisabled}
@@ -163,6 +183,7 @@ const Typeahead = ({
         return (
             <CreatableSelect
                 {...reactSelectProps}
+                onChange={onChange}
                 blurInputOnSelect={blurInputOnSelect}
                 className={classNames({
                     'cmds-typeahead__select': true,
@@ -173,6 +194,7 @@ const Typeahead = ({
                 createOptionPosition={createOptionPosition}
                 components={components}
                 formatCreateLabel={formatCreateLabel}
+                getOptionLabel={getOptionLabel}
                 isDisabled={isDisabled}
                 instanceId={id}
                 noOptionsMessage={noOptionsMessage}

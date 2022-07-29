@@ -20,7 +20,6 @@ const externalPlugins = [
     'prismjs',
     'react-dom',
     'moment',
-    'react-select',
     'idb',
     'md5',
     'react-spring',
