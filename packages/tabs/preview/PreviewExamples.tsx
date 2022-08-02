@@ -1,5 +1,5 @@
-import React, {Component} from 'react';
-import {Tabs, Tab} from '../src';
+import React, {Component, useState} from 'react';
+import {Tabs, Tab, TabFilters} from '../src';
 
 const controls = [
     {
@@ -61,6 +61,65 @@ const controls = [
     },
 ];
 
+const tabFiltersControls = [
+    {
+        name: 'Active tab',
+        id: 'activeTab',
+        type: 'union',
+        values: [
+            {
+                name: 'Default (undefined)',
+                id: 'default',
+            },
+            {
+                name: 'Using number: activeTab={1}',
+                id: 'number',
+            },
+            {
+                name: 'Using id: activeTab="example-georgie"',
+                id: 'id',
+            },
+        ],
+    },
+]
+
+
+const TabFiltersExample = () => {
+
+    const [someState, changeSomeState] = useState('georgie');
+
+    const tabs = [
+        {
+            label: 'Chris',
+            id: 'chris',
+        },
+        {
+            label: 'Georgie',
+            id: 'georgie',
+        },
+        {
+            label: 'Sam',
+            id: 'sam',
+        },
+        {
+            label: 'Ryan',
+            id: 'ryan',
+        },
+    ];
+
+    return (
+        <TabFilters
+            id="heygeorgie" tabs={tabs} activeTabId={someState} onSelect={((selectedTabId) => {
+            changeSomeState(selectedTabId);
+        })}>
+            <div>
+                {someState === 'georgie' ? 'hi Georgie' : 'shit that gets filtered'}
+            </div>
+        </TabFilters>
+    )
+}
+
+
 const controlSetup = {
     controls,
     defaultState: {
@@ -69,6 +128,11 @@ const controlSetup = {
         noTopSpacing: false,
         activeTab: 'default',
     },
+}
+
+const tabFiltersControlSetup = {
+    controls: tabFiltersControls,
+    defaultState: {},
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
@@ -125,6 +189,12 @@ const examples = [
         component: InteractiveExample,
         category: 'Interactive',
         controlSetup,
+    },
+    {
+        name: 'TabFilters',
+        component: TabFiltersExample,
+        category: 'Interactive',
+        controlSetup: tabFiltersControlSetup,
     },
 ];
 

@@ -30,27 +30,29 @@ const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: Tab
     return (
         <div
             className={classNames({
-            'cmds-tabfilters': true,
-            [`qa-tabfilters-${id}`]: !qaOverride,
+            'cmds-tab-filters': true,
+            [`qa-tab-filters-${id}`]: !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         })}>
-             <ul className="cmds-tabfilters__button-list">
+             <ul className="cmds-tab-filters__button-list">
                 {tabs.map(({id: tabId, label, supplementaryText}, index) => {
                     return (
                         <li key={tabId}>
                             <button
                                 className={classNames({
-                                    'cmds-tabfilters__button': true,
+                                    'cmds-tab-filters__button': true,
                                     // either there isn't one set, so its the first, or you've explicitly called this id
                                     'is-active': index === 0 && currentlySelectedTab === '' || currentlySelectedTab === tabId,
-                                    [`qa-cmds-tabfilters-${id}-${tabId}`]: true,
-                                    [`qa-cmds-tabfilters-button`]: true,
+                                    [`qa-tab-filters-${id}-${tabId}`]: true,
+                                    [`qa-tab-filters-button`]: true,
                                 })}
                                 type="button"
                                 onClick={() => {
-                                setSelectedTab(tabId);
-                                // emit
-                                onSelect(tabId);
+                                    if (!activeTabId) {
+                                        setSelectedTab(tabId);
+                                    }
+                                    // emit
+                                    onSelect(tabId);
                             }}>
                                 <span>{label}</span> {supplementaryText && <span>{supplementaryText}</span>}
                             </button>
