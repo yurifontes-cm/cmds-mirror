@@ -33,7 +33,6 @@
 }
 
 .cmds-tab-filters__button:focus {
-    background-color: $cmds-g-color-blue-100;
     box-shadow: 0 0 2px $cmds-g-color-blue-400, 
     0 2px 0 rgba($cmds-g-color-grey-400, 0.3), 
     0 0 2px rgba($cmds-g-color-blue-500, 0.5);
@@ -52,4 +51,8 @@
 .cmds-tab-filters__button.is-active {
     background-color: $cmds-g-color-blue-100;
     font-weight: $cmds-g-font-weight-bold;
+}
+
+.cmds-tabs-filters__button:focus:not(.is-active) {
+    background-color: $cmds-g-color-blue-100;
 }
