@@ -1,0 +1,55 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+// TODO: pull common colours and styles from component variables
+
+.cmds-tab-filters {
+    display: flex;
+    flex-direction: column;
+    color: $cmds-tabs-appearance-lozenge-color;
+    font-size: rem($cmds-g-font-size--base);
+}
+
+.cmds-tab-filters__button-list {
+    align-items: flex-end;
+    display: flex;
+    padding-bottom: rem($cmds-g-space-base);
+}
+
+.cmds-tab-filters__button {
+    border: none;
+    border-radius: rem($cmds-g-border-radius-small);
+    cursor: pointer;
+    display: flex;
+    font-size: rem($cmds-g-font-size);
+    outline: 0;
+    padding: rem($cmds-tabs-tab-label-spacing-vertical) rem($cmds-tabs-tab-label-spacing-horizontal);
+    transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease;
+    user-select: none;
+}
+
+.cmds-tab-filters__button:hover {
+    background-color: $cmds-g-color-bg-light;
+}
+
+.cmds-tab-filters__button:focus {
+    background-color: $cmds-g-color-blue-100;
+    box-shadow: 0 0 2px $cmds-g-color-blue-400, 
+    0 2px 0 rgba($cmds-g-color-grey-400, 0.3), 
+    0 0 2px rgba($cmds-g-color-blue-500, 0.5);
+}
+
+.cmds-tab-filters__supplementary-text {
+    color: $cmds-g-color-grey-900;
+    margin-left: rem($cmds-g-space-tiny);
+}
+
+.cmds-tab-filters__title {
+    color: $cmds-g-color-grey-900;
+    font-weight: $cmds-g-font-weight-bold;
+}
+
+.cmds-tab-filters__button.is-active {
+    background-color: $cmds-g-color-blue-100;
+    font-weight: $cmds-g-font-weight-bold;
+}

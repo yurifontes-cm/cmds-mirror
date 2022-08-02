@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import classNames from 'classnames';
-import './Tabs.scss';
+import './TabFilters.scss';
 
 export interface TabFilterItem {
     label: string;
@@ -51,16 +51,16 @@ const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: Tab
                                     if (!activeTabId) {
                                         setSelectedTab(tabId);
                                     }
-                                    // emit
+                                    // emit selected tab
                                     onSelect(tabId);
                             }}>
-                                <span>{label}</span> {supplementaryText && <span>{supplementaryText}</span>}
+                                <span className="cmds-tab-filters__title">{label}</span> {supplementaryText && <span className="cmds-tab-filters__supplementary-text">{supplementaryText}</span>}
                             </button>
                         </li>
                     )
                 })}
              </ul>
-             <div className="cmds-tabfilters__content" aria-live="polite">
+             <div className="cmds-tab-filters__content" aria-live="polite">
                 {children}
              </div>
 
