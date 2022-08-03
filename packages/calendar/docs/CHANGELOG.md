@@ -1,3 +1,6 @@
+#### 2.1.6 (2 Aug 2022)
+* Fix: Reduce opacity of disabled dates for greater contrast between selectable and disabled dates.
+
 #### 2.1.2 (9 March 2022)
 * Fix: bug where disabled dates did not have styling
 
