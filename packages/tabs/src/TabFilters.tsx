@@ -38,24 +38,25 @@ const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: Tab
                 {tabs.map(({id: tabId, label, supplementaryText}, index) => {
                     return (
                         <li key={tabId}>
-                            <button
+                            <input
+                                className="cmds-tab-filter__input cmds-g-visuallyhidden"
+                                id={`input-${tabId}`}
+                                name={`cmds-tab-filters-${id}`}
+                                type="radio"
+                                onClick={() => {
+                                        onSelect(tabId);
+                                   }}
+                                />
+                            <label
                                 className={classNames({
                                     'cmds-tab-filters__button': true,
                                     // either there isn't one set, so its the first, or you've explicitly called this id
                                     'is-active': index === 0 && currentlySelectedTab === '' || currentlySelectedTab === tabId,
                                     [`qa-tab-filters-${id}-${tabId}`]: true,
                                     [`qa-tab-filters-button`]: true,
-                                })}
-                                type="button"
-                                onClick={() => {
-                                    if (!activeTabId) {
-                                        setSelectedTab(tabId);
-                                    }
-                                    // emit selected tab
-                                    onSelect(tabId);
-                            }}>
+                                })} htmlFor={`input-${tabId}`}>
                                 <span className="cmds-tab-filters__title">{label}</span> {supplementaryText && <span className="cmds-tab-filters__supplementary-text">{supplementaryText}</span>}
-                            </button>
+                            </label>
                         </li>
                     )
                 })}
