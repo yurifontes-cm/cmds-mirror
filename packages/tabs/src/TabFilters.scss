@@ -46,6 +46,9 @@
 
 .cmds-tab-filters__button.is-active {
     background-color: $cmds-g-color-blue-100;
+}
+
+.cmds-tab-filters__button.is-active .cmds-tab-filters__title {
     font-weight: $cmds-g-font-weight-bold;
 }
 

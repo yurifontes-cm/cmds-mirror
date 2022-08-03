@@ -90,22 +90,27 @@ const TabFiltersExample = () => {
 
     const tabs = [
         {
-            label: 'Chris',
+            label: 'Ryan Yu',
+            supplementaryText: '2017',
+            id: 'ryan',
+        },
+        {
+            label: 'Chris Wright',
+            supplementaryText: '2015',
             id: 'chris',
         },
         {
-            label: 'Georgie',
+            label: 'Georgie Cooke',
             id: 'georgie',
-        },
-        {
-            label: 'Sam',
-            id: 'sam',
-        },
-        {
-            label: 'Ryan',
-            id: 'ryan',
+            supplementaryText: '2015',
         },
     ];
+
+    const textTypes = {
+        ryan: 'Ryan likes basketball',
+        chris: 'Chris likes avocado',
+        georgie: 'Georgie likes blue',
+    }
 
     return (
         <TabFilters
@@ -113,7 +118,7 @@ const TabFiltersExample = () => {
             changeSomeState(selectedTabId);
         })}>
             <div>
-                {someState === 'georgie' ? 'hi Georgie' : 'shit that gets filtered'}
+                {textTypes[someState]}
             </div>
         </TabFilters>
     )
