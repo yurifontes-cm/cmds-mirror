@@ -259,8 +259,7 @@
 .cmds-icon-button.cmds-icon-button--simple {
     color: var(--cmds-interface-icon-button-simple-icon-color);
     padding: var(--cmds-interface-icon-button-simple-padding);
-    transition: color $cmds-g-transition-fast, border-color 0.1s $cmds-g-transition-ease-in,
-        box-shadow 0.1s $cmds-g-transition-ease-in;
+    transition: color $cmds-g-transition-fast, box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
 }
 
 .cmds-icon-button.cmds-icon-button--simple:hover {
@@ -274,13 +273,16 @@
 
 .cmds-icon-button.cmds-icon-button--simple.cmds-icon-button--has-focus-visible:focus {
     background-color: var(--cmds-interface-icon-button-simple-focus-background-color);
+    box-shadow: none;
 }
 
 .cmds-icon-button.cmds-icon-button--simple:focus,
 .cmds-icon-button.cmds-icon-button--simple:active,
 .cmds-icon-button.cmds-icon-button--simple.cmds-icon-button--has-focus-visible:focus-visible {
     background-color: var(--cmds-interface-icon-button-simple-focus-background-color);
-    box-shadow: none;
+    box-shadow: 0 0 0 var(--cmds-interface-icon-button-focus-ring-gap-weight)
+            var(--cmds-interface-icon-button-focus-ring-gap-color),
+        0 0 0 var(--cmds-interface-icon-button-focus-ring-weight) var(--cmds-interface-icon-button-focus-ring-color);
     color: var(--cmds-interface-icon-button-simple-focus-icon-color);
 }
 
