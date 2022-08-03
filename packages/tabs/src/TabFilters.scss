@@ -1,12 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-// TODO: pull common colours and styles from component variables
-
 .cmds-tab-filters {
+    color: $cmds-tabs-appearance-lozenge-color;
     display: flex;
     flex-direction: column;
-    color: $cmds-tabs-appearance-lozenge-color;
     font-size: rem($cmds-g-font-size--base);
 }
 
@@ -33,9 +31,7 @@
 }
 
 .cmds-tab-filters__input:focus + .cmds-tab-filters__button {
-    box-shadow: 0 0 2px $cmds-g-color-blue-400, 
-    0 2px 0 rgba($cmds-g-color-grey-400, 0.3), 
-    0 0 2px rgba($cmds-g-color-blue-500, 0.5);
+    box-shadow: $cmds-tabs-tab-label-focus-shadow;
 }
 
 .cmds-tab-filters__supplementary-text {
