@@ -39,7 +39,7 @@ const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: Tab
                     return (
                         <li key={tabId}>
                             <input
-                                className="cmds-tab-filter__input cmds-g-visuallyhidden"
+                                className="cmds-tab-filters__input cmds-g-visuallyhidden"
                                 id={`input-${tabId}`}
                                 name={`cmds-tab-filters-${id}`}
                                 type="radio"
