@@ -512,7 +512,7 @@ const DialogExamples = () => {
                             exampleState.footer === 'hasActions'
                                 ? `actionSlot={[
                             {
-                                appearance: 'primary',
+                                appearance: 'flat-primary',
                                 text: '${exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers'}',
                                 onClick: () => {
                                     setDialogActive(false);
@@ -640,7 +640,7 @@ const DialogExamples = () => {
                         exampleState.footer === 'hasActions'
                             ? `actionSlot={[
                         {
-                            appearance: 'primary',
+                            appearance: 'flat-primary',
                             text: '${exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers'}',
                             onClick: () => {
                                 setDialogActive(false);
@@ -992,7 +992,7 @@ export {Example};
                                                         exampleState.footer === 'hasActions'
                                                             ? [
                                                                   {
-                                                                      appearance: 'primary',
+                                                                      appearance: 'flat-primary',
                                                                       text: exampleState.isContentScrollable
                                                                           ? 'Delete list'
                                                                           : 'Export subscribers',
