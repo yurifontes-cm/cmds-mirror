@@ -130,7 +130,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                         </div>
                         <div className="cmds-dialog__footer">
                             <span className="cmds-dialog__action">
-                                <Button id="example-dialog-action-1" onClick={() => {}}>
+                                <Button appearance="flat-primary" id="example-dialog-action-1" onClick={() => {}}>
                                     Delete list
                                 </Button>
                             </span>
@@ -272,7 +272,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Button: (href) => (
         <ComponentThumbnail href={href} scale="0.8">
             <div className="cmds-g-layout-grouping" style={{justifyContent: 'center'}}>
-                <Button id="wat" appearance="primary">
+                <Button id="wat" appearance="flat-primary">
                     Button
                 </Button>
 
@@ -480,7 +480,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                             <Spacing horizontal="small" bottom="base">
                                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                                     <Spacing right="small">
-                                        <Button id="example-modal-action-1" onClick={() => {}}>
+                                        <Button appearance="flat-primary" id="example-modal-action-1" onClick={() => {}}>
                                             Skip
                                         </Button>
                                     </Spacing>
@@ -880,7 +880,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     <Spacing between="base" horizontal="medium" vertical="medium">
                         <h2 className="cmds-heading-sub-title">Send your first email</h2>
                         <p>Try our drag-and-drop email builder</p>
-                        <Button id="box-thumb-button" appearance="primary">
+                        <Button id="box-thumb-button" appearance="flat-primary">
                             Create
                         </Button>
                     </Spacing>

@@ -33,10 +33,10 @@ const LogInSignUp = () => {
             </div>
             <div className="cmds-docs-usage-panel-wrapper" style={{fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'}}>
                 <UsagePanel type="correct">
-                    <Button id="example-1">Log in</Button>
+                    <Button appearance="flat-primary" id="example-1">Log in</Button>
                 </UsagePanel>
                 <UsagePanel type="incorrect">
-                    <Button id="example-2">Login</Button>
+                    <Button appearance="flat-primary" id="example-2">Login</Button>
                 </UsagePanel>
             </div>
             <div className="cmds-docs-typography">

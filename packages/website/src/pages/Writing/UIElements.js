@@ -33,7 +33,7 @@ const UIElements = () => {
                             Copy the <strong>new business</strong> template to <strong>this client</strong>?
                         </div>
                         <div className="cmds-g-layout-grouping cmds-g-layout-horizontal-center">
-                            <Button id="example-1">Copy Template</Button>
+                            <Button id="example-1" appearance="flat-primary">Copy Template</Button>
                             <Button id="example-1-secondary" appearance="link-secondary">
                                 Cancel
                             </Button>

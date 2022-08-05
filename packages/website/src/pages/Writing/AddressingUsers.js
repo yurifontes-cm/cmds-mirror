@@ -32,7 +32,7 @@ const AddressingUsers = () => {
             <div className="cmds-docs-usage-panel-wrapper" style={{fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'}}>
                 <UsagePanel type="correct">
                     <div className="cmds-g-layout-grouping">
-                        <Button id="example-1">Sign up</Button>
+                        <Button appearance="flat-primary" id="example-1">Sign up</Button>
                         <Button id="example-1-secondary" appearance="link-secondary">
                             Skip
                         </Button>
@@ -40,7 +40,7 @@ const AddressingUsers = () => {
                 </UsagePanel>
                 <UsagePanel type="incorrect">
                     <div className="cmds-g-layout-grouping">
-                        <Button id="example-2">Sign up</Button>
+                        <Button appearance="flat-primary" id="example-2">Sign up</Button>
                         <Button id="example-2-secondary" appearance="link-secondary">
                             Nope, I don’t wanna be cool
                         </Button>
