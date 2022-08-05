@@ -186,7 +186,7 @@ const ModalExamples = () => {
                     <ExampleRender
                         componentSlot={
                             <div>
-                                <Button id="example-modal-button" onClick={() => setModalActive(true)}>
+                                <Button appearance="flat-primary" id="example-modal-button" onClick={() => setModalActive(true)}>
                                     Open modal example
                                 </Button>
                                 {isModalActive && (

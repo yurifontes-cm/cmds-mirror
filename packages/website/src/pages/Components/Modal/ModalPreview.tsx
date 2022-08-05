@@ -26,7 +26,7 @@ const ModalPreview = () => (
                     <Spacing horizontal="small" bottom="base">
                         <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
                             <Spacing right="small">
-                                <Button id="example-modal-action-1" onClick={() => {}}>
+                                <Button appearance="flat-primary" id="example-modal-action-1" onClick={() => {}}>
                                     Skip
                                 </Button>
                             </Spacing>
