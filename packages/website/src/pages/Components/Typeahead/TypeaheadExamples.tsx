@@ -161,6 +161,7 @@ const CustomMenuList = (props) => {
     return (
         <div>
             <Button
+                appearance="flat-primary"
                 id="groupbutton"
                 onClick={() => {
                     console.log('you clicked the button');
@@ -231,11 +232,11 @@ const TypeaheadExamples = () => {
     const customFilter = exampleState.variant === 'custom-filter' ? customFilterLocation : undefined;
 
     const connectRightType: {[key: string]: any} = {
-        button: `<Button id="click">Click me</Button>`,
+        button: `<Button appearance="flat-primary" id="click">Click me</Button>`,
     };
 
     const connectRightOption: {[key: string]: any} = {
-        button: <Button id="click">Click me</Button>,
+        button: <Button appearance="flat-primary" id="click">Click me</Button>,
     };
     const renderedOptionsByVariant: {[key: string]: any} = {
         group: [
@@ -362,6 +363,7 @@ const CustomMenuList = (props) => {
     return (
         <div>
             <Button
+                appearance="flat-primary"
                 id="groupbutton" onClick={() => {
                 console.log('you clicked the button');
             }}>Click me</Button>
