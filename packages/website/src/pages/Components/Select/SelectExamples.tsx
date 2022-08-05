@@ -187,7 +187,7 @@ const SelectExamples = () => {
                                     }
                                     {...{
                                         connectRight: exampleState.connectRight === 'button' && (
-                                            <Button id="select-connect-right">Order</Button>
+                                            <Button appearance="flat-primary" id="select-connect-right">Order</Button>
                                         ),
                                         required: exampleState.required,
                                         hideLabel: !exampleState.hasLabel,
@@ -282,7 +282,7 @@ const Example = () => {
                 }${
                     exampleState.connectRight === 'button'
                         ? `
-            connectRight={<Button id="select-connect-right">Order</Button>}`
+            connectRight={<Button appearance="flat-primary" id="select-connect-right">Order</Button>}`
                         : ''
                 }
             label="What beverage would you like to order?"
