@@ -219,7 +219,7 @@ const InputExamples = () => {
                 <option>D.Phil.</option>
             </Select>
         ),
-        button: <Button id="example-input-connect-right">Submit</Button>,
+        button: <Button appearance="flat-primary" id="example-input-connect-right">Submit</Button>,
     };
 
     const displayComponent = {
@@ -424,7 +424,7 @@ const Example = () => {
                 } ${
                     exampleState.connectRight === 'button'
                         ? `
-            connectRight={<Button id="example-input-connect-right">Submit</Button>}`
+            connectRight={<Button appearance="flat-primary" id="example-input-connect-right">Submit</Button>}`
                         : ''
                 }
         />
