@@ -287,7 +287,7 @@ const SpacingExamples = () => {
                                                             <option>Other</option>
                                                         </Select>
                                                         <div>
-                                                            <Button id="example-submit">Submit form</Button>
+                                                            <Button appearance="flat-primary" id="example-submit">Submit form</Button>
                                                         </div>
                                                     </Spacing>
                                                 </div>
