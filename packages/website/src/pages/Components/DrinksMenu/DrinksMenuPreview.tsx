@@ -21,7 +21,7 @@ const DrinksMenuPreview = () => (
                 <Spacing between="base">
                     <h2 className="cmds-heading-sub-title">Send your first email</h2>
                     <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
-                    <Button id="create" onClick={() => {}} appearance="primary">
+                    <Button id="create" onClick={() => {}} appearance="flat-primary">
                         Create campaign
                     </Button>
                 </Spacing>

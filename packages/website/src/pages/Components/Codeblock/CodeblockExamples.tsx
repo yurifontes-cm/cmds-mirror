@@ -124,7 +124,7 @@ const codeSample: {[key: string]: string} = {
 export const examples = [{
     name: 'Primary with text',
     category: 'Buttons',
-    component: () => <Button appearance="primary">Click me</Button>
+    component: () => <Button appearance="flat-primary">Click me</Button>
     displayProps: () => <Button>Choose to show different props here</Button>
 }];
 
