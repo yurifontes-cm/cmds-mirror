@@ -512,7 +512,7 @@ const DialogExamples = () => {
                             exampleState.footer === 'hasActions'
                                 ? `actionSlot={[
                             {
-                                appearance: 'primary',
+                                appearance: 'flat-primary',
                                 text: '${exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers'}',
                                 onClick: () => {
                                     setDialogActive(false);
@@ -535,6 +535,7 @@ const DialogExamples = () => {
                                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                     <div className="cmds-g-layout-grouping">
                                         <Button
+                                            appearance="flat-primary"
                                             onClick={() => {setDialogActive(false)}}${
                                                 exampleState.isFormSubmit
                                                     ? `
@@ -640,7 +641,7 @@ const DialogExamples = () => {
                         exampleState.footer === 'hasActions'
                             ? `actionSlot={[
                         {
-                            appearance: 'primary',
+                            appearance: 'flat-primary',
                             text: '${exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers'}',
                             onClick: () => {
                                 setDialogActive(false);
@@ -661,7 +662,7 @@ const DialogExamples = () => {
                         <Spacing inside="base">
                             <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                 <div className="cmds-g-layout-grouping">
-                                    <Button onClick={() => {setDialogActive(false)}}>${
+                                    <Button appearance="flat-primary" onClick={() => {setDialogActive(false)}}>${
                                         exampleState.isContentScrollable ? 'Next' : 'Export subscribers'
                                     }</Button>
                                     <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
@@ -713,7 +714,7 @@ const Example = () => {
 
     return (
         <React.Fragment>
-            <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
+            <Button appearance="flat-primary" id="alert-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
             {isDialogActive && (
@@ -736,7 +737,7 @@ const Example = () => {
 
     return (
         <React.Fragment>
-            <Button id="alert-dialog" onClick={() => setDialogActive(true)}>
+            <Button appearance="flat-primary" id="alert-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
             {isDialogActive && (
@@ -744,7 +745,7 @@ const Example = () => {
                     title="Cancel ‘My campaign 202058’?"
                     message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
                     primaryButtonSlot={
-                        <Button id="yes-cancel" onClick={() => {setDialogActive(false);}}>Yes, cancel</Button>
+                        <Button appearance="flat-primary" id="yes-cancel" onClick={() => {setDialogActive(false);}}>Yes, cancel</Button>
                     }${
                         exampleState.hasSecondaryButton
                             ? `
@@ -806,7 +807,7 @@ const Example = () => {
 
     return (
         <React.Fragment>
-            <Button id="create-dialog" onClick={() => setDialogActive(true)}>
+            <Button appearance="flat-primary" id="create-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
             {isDialogActive && (
@@ -833,7 +834,7 @@ const Example = () => {
 
     return (
         <React.Fragment>
-            <Button id="choice-dialog" onClick={() => setDialogActive(true)}>
+            <Button appearance="flat-primary" id="choice-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
             {isDialogActive && (
@@ -844,6 +845,7 @@ const Example = () => {
                     title="Edit campaign name"
                     primaryButtonSlot={
                         <Button
+                            appearance="flat-primary"
                             id="save" onClick={() => {
                                 setDialogActive(false);
                             }}>Save</Button>}${
@@ -876,7 +878,7 @@ const Example = () => {
 
     return (
         <React.Fragment>
-            <Button id="content-dialog" onClick={() => setDialogActive(true)}>
+            <Button appearance="flat-primary" id="content-dialog" onClick={() => setDialogActive(true)}>
                 Open dialog example
             </Button>
             {isDialogActive && (
@@ -897,6 +899,7 @@ const Example = () => {
                     }}
                     primaryButton={
                         <Button
+                            appearance="flat-primary"
                             onClick={() => {
                                 setDialogActive(false);
                             }}
@@ -958,7 +961,7 @@ export {Example};
                     <ExampleRender
                         componentSlot={
                             <div>
-                                <Button id="open-dialog" onClick={() => setDialogActive(true)}>
+                                <Button appearance="flat-primary" id="open-dialog" onClick={() => setDialogActive(true)}>
                                     Open dialog example
                                 </Button>
                                 {isDialogActive && (
@@ -992,7 +995,7 @@ export {Example};
                                                         exampleState.footer === 'hasActions'
                                                             ? [
                                                                   {
-                                                                      appearance: 'primary',
+                                                                      appearance: 'flat-primary',
                                                                       text: exampleState.isContentScrollable
                                                                           ? 'Delete list'
                                                                           : 'Export subscribers',
@@ -1019,6 +1022,7 @@ export {Example};
                                                                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                                                     <div className="cmds-g-layout-grouping">
                                                                         <Button
+                                                                            appearance="flat-primary"
                                                                             id="next-export"
                                                                             onClick={() => {
                                                                                 setDialogActive(false);
@@ -1062,6 +1066,7 @@ export {Example};
                                                 title="Edit campaign name"
                                                 primaryButtonSlot={
                                                     <Button
+                                                        appearance="flat-primary"
                                                         id="save"
                                                         onClick={() => {
                                                             setDialogActive(false);
@@ -1091,6 +1096,7 @@ export {Example};
                                                 message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
                                                 primaryButtonSlot={
                                                     <Button
+                                                        appearance="flat-primary"
                                                         id="yes-cancel"
                                                         onClick={() => {
                                                             setDialogActive(false);
@@ -1140,6 +1146,7 @@ export {Example};
                                                 }}
                                                 primaryButton={
                                                     <Button
+                                                        appearance="flat-primary"
                                                         onClick={() => {
                                                             setDialogActive(false);
                                                         }}
