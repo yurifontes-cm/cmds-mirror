@@ -209,7 +209,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const ButtonExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'primary',
+        appearance: 'flat-primary',
         size: 'large',
         icon: 'none',
         viewCategory: 'button',

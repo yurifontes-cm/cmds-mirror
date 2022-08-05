@@ -266,7 +266,7 @@ const ActionBarExamples = () => {
                     }
                     actionSlot={[
                         {
-                            appearance: 'primary',
+                            appearance: 'flat-primary',
                             text: 'Yes, delete',
                             onClick: () => {
                                 setDialogActive(false);

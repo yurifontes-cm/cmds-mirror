@@ -202,7 +202,7 @@ const ModalExamples = () => {
                                             exampleState.hasActions
                                                 ? [
                                                       {
-                                                          appearance: 'primary',
+                                                          appearance: 'flat-primary',
                                                           text: 'Skip',
                                                           onClick: () => {
                                                               setModalActive(false);
@@ -321,7 +321,7 @@ const ModalExamples = () => {
                     exampleState.hasActions
                         ? `\n\tactions={[
         {
-            appearance: 'primary',
+            appearance: 'flat-primary',
             text: 'Skip',
             onClick: () => {
                 setModalActive(false);

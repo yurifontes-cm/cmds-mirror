@@ -69,7 +69,7 @@ const ActionBarPreview = () => {
                                 }
                                 actionSlot={[
                                     {
-                                        appearance: 'primary',
+                                        appearance: 'flat-primary',
                                         text: 'Yes, delete',
                                         onClick: () => {
                                             setDialogActive(false);
