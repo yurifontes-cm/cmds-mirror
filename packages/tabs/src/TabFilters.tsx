@@ -25,7 +25,7 @@ const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: Tab
         if (activeTabId) {
             setSelectedTab(activeTabId);
         }
-    }, [activeTabId])
+    }, [activeTabId]);
 
     return (
         <div
