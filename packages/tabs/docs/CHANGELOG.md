@@ -1,3 +1,6 @@
+### 5.4.0 (9 Aug 2022)
+* Add: new `<TabFilters>` component to capture the cases where Tabs are used as filters, such as on our infinite scrolling tables.
+
 ### 5.3.2 (26 Nov 2021)
 * Fix: Introduce `pointer-events: none` to prevent the label capturing the event.
 
