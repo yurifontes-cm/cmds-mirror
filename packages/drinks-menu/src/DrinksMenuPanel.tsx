@@ -1,6 +1,7 @@
 import React, {forwardRef, useContext, useEffect, useRef} from 'react';
 import classNames from 'classnames';
 import {ActiveDrinksPanelContext} from './DrinksMenu';
+import {IconButton} from '@cmds/button';
 import {BackIcon, CloseIcon} from '@cmds/icon';
 import {focusTrap} from '@cm-utils/dom-focus';
 import {TooltipPopover} from '@cmds/tooltip';
@@ -85,10 +86,9 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
         }, [isActivePanel]);
 
         const DrinksMenuCloseButton = () => (
-            <button
-                type="button"
-                aria-label="Close panel"
-                className="cmds-drinks-menu-panel__control-button qa-drinks-menu-close-button"
+            <IconButton
+                appearance="simple"
+                id="drinks-menu-close"
                 onClick={() => {
                     setActivePanelKey('');
                     setPanelOpen(false);
@@ -102,9 +102,32 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                     if (triggerButton) {
                         (triggerButton as HTMLButtonElement).focus();
                     }
-                }}>
+                }}
+                iconTitle="Close panel"
+            >
                 <CloseIcon size="20" />
-            </button>
+            </IconButton>
+
+            // <button
+            //     type="button"
+            //     aria-label="Close panel"
+            //     className="cmds-drinks-menu-panel__control-button qa-drinks-menu-close-button"
+            //     onClick={() => {
+            //         setActivePanelKey('');
+            //         setPanelOpen(false);
+
+            //         // SELECT the trigger (probably should do this as a ref)
+            //         const triggerButton = document.querySelector(
+            //             '.js-drinks-menu button'
+            //         );
+
+            //         // FOCUS the trigger
+            //         if (triggerButton) {
+            //             (triggerButton as HTMLButtonElement).focus();
+            //         }
+            //     }}>
+            //     <CloseIcon size="20" />
+            // </button>
         );
 
         // the fieldset technique will work but is potentially a bit clunky
@@ -198,7 +221,9 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                         })}
 
                                     <div className="cmds-drinks-menu-panel__close">
-                                        <DrinksMenuCloseButton />
+                                        <div className="cmds-drinks-menu-panel__close-button">
+                                            <DrinksMenuCloseButton />
+                                        </div>
                                         <div className="cmds-drinks-menu-panel__control-button-infotip">
                                             <TooltipPopover
                                                 id={`drinks-menu-panel-icon-close-tip`}

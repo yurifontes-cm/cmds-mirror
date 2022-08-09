@@ -142,7 +142,9 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
 }
 
 .cmds-drinks-menu-panel__control-button:hover + .cmds-drinks-menu-panel__control-button-infotip,
-.cmds-drinks-menu-panel__control-button:focus + .cmds-drinks-menu-panel__control-button-infotip {
+.cmds-drinks-menu-panel__control-button:focus + .cmds-drinks-menu-panel__control-button-infotip,
+.cmds-drinks-menu-panel__close-button:hover + .cmds-drinks-menu-panel__control-button-infotip,
+.cmds-drinks-menu-panel__close-button:focus-within + .cmds-drinks-menu-panel__control-button-infotip {
     display: block;
 }
 
