@@ -9,23 +9,33 @@ export interface TabFilterItem {
 }
 
 interface TabFiltersProps {
-    activeTabId?: string;
+    /**
+     * The id of the currently activeTab.
+     */
+    activeTabId: string;
+    /**
+     * The id the TabFilters, used for qa-hooks and grouping the tabs.
+     */
     id: string;
+    /**
+     * Conents of the Tabs. TabFilters expects this to be something dynamic. Like a table with differing data.
+     */
     children: React.ReactNode;
+    /**
+     * Handler for changing tabs.
+     */
     onSelect: (tabId: string) => void;
+    /**
+     * List of tabs to display.
+     */
     tabs: TabFilterItem[];
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
 }
 
 const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: TabFiltersProps) => {
-
-    const [currentlySelectedTab, setSelectedTab] = useState('');
-
-    useEffect(() => {
-        if (activeTabId) {
-            setSelectedTab(activeTabId);
-        }
-    }, [activeTabId]);
 
     return (
         <div
@@ -44,14 +54,13 @@ const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: Tab
                                 name={`cmds-tab-filters-${id}`}
                                 type="radio"
                                 onClick={() => {
-                                        onSelect(tabId);
-                                   }}
+                                    onSelect(tabId);
+                                }}
                                 />
                             <label
                                 className={classNames({
                                     'cmds-tab-filters__button': true,
-                                    // either there isn't one set, so its the first, or you've explicitly called this id
-                                    'is-active': index === 0 && currentlySelectedTab === '' || currentlySelectedTab === tabId,
+                                    'is-active': activeTabId === tabId,
                                     [`qa-tab-filters-${id}-${tabId}`]: true,
                                     [`qa-tab-filters-button`]: true,
                                 })} htmlFor={`input-${tabId}`}>
