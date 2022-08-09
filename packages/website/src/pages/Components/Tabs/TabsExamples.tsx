@@ -1,8 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Tabs, Tab} from '@cmds/tabs';
-import {Button} from '@cmds/button';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {Tabs, Tab, TabFilters} from '@cmds/tabs';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -13,9 +11,25 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'Tabs',
+                id: 'tabs',
+            },
+            {
+                name: 'TabFilters',
+                id: 'tabFilters',
+            },
+        ],
+    },
+    {
         name: 'Appearance',
         id: 'appearance',
         type: 'union',
+        viewCategories: ['tabs'],
         values: [
             {
                 name: 'Dark',
@@ -39,6 +53,7 @@ const controls = [
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
+        viewCategories: ['tabs'],
         values: [
             {
                 name: 'Supplementary text',
@@ -72,6 +87,7 @@ const TabsExamples = () => {
         supplementaryText: false,
         noTopSpacing: false,
         hasExtendedTab: false,
+        viewCategory: 'tabs',
     });
 
     useEffect(() => {
@@ -92,6 +108,7 @@ const TabsExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -140,6 +157,140 @@ const TabsExamples = () => {
                 <span>🕺🏻</span>
             </TemplatesTab>`;
 
+    const [activeTabFilterId, setActiveTabFilterId] = useState('ryan');
+
+    const tabFilterContent = {
+        'ryan': 'Ryan likes basketball',
+        'chris': 'Chris likes avocado',
+        'georgie': 'Georgie likes blue',
+    }
+
+
+    const tabsExampleCode = `
+    import React, {useState} from 'react';
+    import {Tabs, Tab} from '@cmds/tabs'; ${exampleState.hasExtendedTab
+        ? `
+    
+    const TemplatesTab = ({id, title, topSpacing, supplementaryText, children}) => {
+        return (
+            <Tab
+                key={id}
+                id={id}
+                title={title}
+                topSpacing={topSpacing}
+                supplementaryText={supplementaryText}
+            >
+                {children}
+            </Tab>
+        );
+    }` : ''}
+    
+    const Example = () => {
+    
+        const [selectedTab, setSelectedTab] = useState('');
+    
+        return (
+            <Tabs
+                activeTab={selectedTab}
+                id="example-tabs"
+                appearance="${exampleState.appearance}"
+                onSelect={(index, tabId) => {
+    
+                    setSelectedTab(tabId);
+    
+                    console.log('you selected number: ', index);
+                    console.log('it has an id of: ', tabId);
+                }}
+                label="UI Services">
+                <Tab
+                    id="example-tabs-ryan"
+                    title="Ryan Yu"${
+                        exampleState.supplementaryText
+                            ? `
+                    supplementaryText="2017"`
+                            : ''
+                    } ${
+                        exampleState.noTopSpacing
+                            ? `
+                    topSpacing="none"`
+                            : ''
+                    }
+                >
+                    Ryan likes basketball
+                </Tab>
+                <Tab
+                    id="example-tabs-chris"
+                    title="Chris Wright"${
+                        exampleState.supplementaryText
+                            ? `
+                    supplementaryText="2015"`
+                            : ''
+                    } ${
+                        exampleState.noTopSpacing
+                            ? `
+                    topSpacing="none"`
+                            : ''
+                    }
+                >
+                    Chris likes avocado
+                </Tab>
+                <Tab
+                    id="example-tabs-georgie"
+                    title="Georgie Cooke"${
+                        exampleState.supplementaryText
+                            ? `
+                    supplementaryText="2015"`
+                            : ''
+                    } ${
+                        exampleState.noTopSpacing
+                            ? `
+                    topSpacing="none"`
+                            : ''
+                    }
+                >
+                    Georgie likes blue
+                </Tab> ${exampleState.hasExtendedTab
+                    ? codeSampleTemplatesTab : ''}
+            </Tabs>
+        );
+    }
+    
+    export {Example};`;
+
+    const tabFiltersExampleCode = `
+    import React, {useState} from 'react';
+    import {TabFilters} from '@cmds/tabs';
+
+    const Example = () => {
+
+        const [activeTabFilterId, setActiveTabFilterId] = useState('ryan');
+
+        const tabLabels = [
+            {id: 'ryan', label: 'Ryan Yu'},
+            {id: 'chris', label: 'Chris Wright'}, 
+            {id: 'georgie', label: 'Georgie Cooke', supplementaryText: '2015'}
+        ];
+
+        const tabFilterContent = {
+            'ryan': 'Ryan likes basketball',
+            'chris': 'Chris likes avocado',
+            'georgie': 'Georgie likes blue',
+        }
+
+        return (<TabFilters
+             id="example-tab-filter" 
+             activeTabId={activeTabFilterId}
+             onSelect={(tabId) => {
+                setActiveTabFilterId(tabId);
+             }} 
+             tabs={tabLabels}>
+                {tabFilterContent[activeTabFilterId]}
+        </TabFilters>);
+    }
+
+    export {Example};
+    `
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -149,14 +300,15 @@ const TabsExamples = () => {
                         minWidth={400}
                         componentSlot={
                             <div style={{width: '100%'}}>
-                                <Tabs
-                                    id="example-tabs"
-                                    label="UI Services"
-                                    onSelect={(index, tabId) => {
+                                {exampleState.viewCategory === 'tabs'
+                                ? <Tabs
+                                        id="example-tabs"
+                                        label="UI Services"
+                                        onSelect={(index, tabId) => {
                                         console.log('you selected number: ', index);
                                         console.log('it has an id of: ', tabId);
                                     }}
-                                    {...{
+                                        {...{
                                         appearance: exampleState.appearance,
                                     }}>
                                     <Tab
@@ -189,7 +341,16 @@ const TabsExamples = () => {
                                             <span style={{fontSize: '200px'}}>🕺🏻</span>
                                         </TemplatesTab>
                                     )}
-                                </Tabs>
+                                </Tabs> : null }
+                                {exampleState.viewCategory === 'tabFilters' ? <TabFilters
+                                    activeTabId={activeTabFilterId}
+                                    id="example-tabfilter"
+                                    onSelect={(tabId) => {
+                                        setActiveTabFilterId(tabId);
+                                    }}
+                                    tabs={[{id: 'ryan', label: 'Ryan Yu'}, {id: 'chris', label: 'Chris Wright'}, {id: 'georgie', label: 'Georgie Cooke', supplementaryText: '2015'}]}>
+                                        {tabFilterContent[activeTabFilterId]}
+                                </TabFilters> : null}
                             </div>
                         }
                     />
@@ -209,96 +370,7 @@ const TabsExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                overrideOutput={`
-import React, {useState} from 'react';
-import {Tabs, Tab} from '@cmds/tabs'; ${exampleState.hasExtendedTab
-    ? `
-
-const TemplatesTab = ({id, title, topSpacing, supplementaryText, children}) => {
-    return (
-        <Tab
-            key={id}
-            id={id}
-            title={title}
-            topSpacing={topSpacing}
-            supplementaryText={supplementaryText}
-        >
-            {children}
-        </Tab>
-    );
-}` : ''}
-
-const Example = () => {
-
-    const [selectedTab, setSelectedTab] = useState('');
-
-    return (
-        <Tabs
-            activeTab={selectedTab}
-            id="example-tabs"
-            appearance="${exampleState.appearance}"
-            onSelect={(index, tabId) => {
-
-                setSelectedTab(tabId);
-
-                console.log('you selected number: ', index);
-                console.log('it has an id of: ', tabId);
-            }}
-            label="UI Services">
-            <Tab
-                id="example-tabs-ryan"
-                title="Ryan Yu"${
-                    exampleState.supplementaryText
-                        ? `
-                supplementaryText="2017"`
-                        : ''
-                } ${
-                    exampleState.noTopSpacing
-                        ? `
-                topSpacing="none"`
-                        : ''
-                }
-            >
-                Ryan likes basketball
-            </Tab>
-            <Tab
-                id="example-tabs-chris"
-                title="Chris Wright"${
-                    exampleState.supplementaryText
-                        ? `
-                supplementaryText="2015"`
-                        : ''
-                } ${
-                    exampleState.noTopSpacing
-                        ? `
-                topSpacing="none"`
-                        : ''
-                }
-            >
-                Chris likes avocado
-            </Tab>
-            <Tab
-                id="example-tabs-georgie"
-                title="Georgie Cooke"${
-                    exampleState.supplementaryText
-                        ? `
-                supplementaryText="2015"`
-                        : ''
-                } ${
-                    exampleState.noTopSpacing
-                        ? `
-                topSpacing="none"`
-                        : ''
-                }
-            >
-                Georgie likes blue
-            </Tab> ${exampleState.hasExtendedTab
-                ? codeSampleTemplatesTab : ''}
-        </Tabs>
-    );
-}
-
-export {Example};`}
+                overrideOutput={exampleState.viewCategory === 'tabs' ? tabsExampleCode : tabFiltersExampleCode}
             />
         </div>
     );

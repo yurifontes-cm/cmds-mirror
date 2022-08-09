@@ -76,7 +76,7 @@
     "@cmds/steps": "^1.9.2",
     "@cmds/sub-navigation": "^1.0.1",
     "@cmds/table": "^14.0.2",
-    "@cmds/tabs": "^5.3.5",
+    "@cmds/tabs": "^5.4.0-1",
     "@cmds/tag": "^0.2.4",
     "@cmds/textarea": "^12.3.2",
     "@cmds/toast": "^9.3.4",

@@ -1,0 +1,57 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+.cmds-tab-filters {
+    color: $cmds-tabs-appearance-lozenge-color;
+    display: flex;
+    flex-direction: column;
+    font-size: rem($cmds-g-font-size--base);
+}
+
+.cmds-tab-filters__button-list {
+    align-items: flex-end;
+    display: flex;
+    padding-bottom: rem($cmds-g-space-base);
+}
+
+.cmds-tab-filters__button {
+    border: none;
+    border-radius: rem($cmds-g-border-radius-small);
+    cursor: pointer;
+    display: flex;
+    font-size: rem($cmds-g-font-size);
+    outline: 0;
+    padding: rem($cmds-tabs-tab-label-spacing-vertical) rem($cmds-tabs-tab-label-spacing-horizontal);
+    transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease;
+    user-select: none;
+}
+
+.cmds-tab-filters__button:hover {
+    background-color: $cmds-g-color-bg-light;
+}
+
+.cmds-tab-filters__input:focus + .cmds-tab-filters__button {
+    box-shadow: $cmds-tabs-tab-label-focus-shadow;
+}
+
+.cmds-tab-filters__supplementary-text {
+    color: $cmds-g-color-grey-900;
+    margin-left: rem($cmds-g-space-tiny);
+}
+
+.cmds-tab-filters__title {
+    color: $cmds-g-color-grey-900;
+    font-weight: $cmds-g-font-weight-bold;
+}
+
+.cmds-tab-filters__button.is-active {
+    background-color: $cmds-g-color-blue-100;
+}
+
+.cmds-tab-filters__button.is-active .cmds-tab-filters__title {
+    font-weight: $cmds-g-font-weight-bold;
+}
+
+.cmds-tabs-filters__button:focus:not(.is-active) {
+    background-color: $cmds-g-color-blue-100;
+}
