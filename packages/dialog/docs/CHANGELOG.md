@@ -1,3 +1,6 @@
+#### 6.0.0 (10 Aug 2022)
+* Change: Replace close button to use CMDS IconButton.
+
 #### 5.1.0 (24 May 2022)
 * Add: Focus ring to close button.
 

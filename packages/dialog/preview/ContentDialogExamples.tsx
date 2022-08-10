@@ -139,7 +139,6 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
                     hasDividers={hasDividers}
                     id="content-dialog-example"
                     isDismissibleOutside={isDismissibleOutside}
-                    isFocusLockDisabled={true}
                     isFooterHidden={isFooterHidden}
                     isFooterSticky={isFooterSticky}
                     size={sizes}
