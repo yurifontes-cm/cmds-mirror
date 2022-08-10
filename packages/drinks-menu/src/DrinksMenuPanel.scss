@@ -90,26 +90,6 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
     padding-bottom: rem($cmds-g-space-base);
 }
 
-.cmds-drinks-menu-panel__control-button {
-    border: none;
-    border-radius: rem($cmds-g-border-radius-small);
-    color: $cmds-drinks-menu-panel-button-color;
-    padding: rem($cmds-g-space-tiny);
-    transition: color $cmds-g-transition-fast linear;
-}
-
-.cmds-drinks-menu-panel__control-button:hover {
-    background-color: $cmds-drinks-menu-panel-button-background-color-hover;
-    color: $cmds-drinks-menu-panel-button-color-hover;
-}
-
-.cmds-drinks-menu-panel__control-button:focus {
-    background-color: $cmds-drinks-menu-panel-button-background-color-focus;
-    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
-    outline: 0;
-    outline-color: transparent;
-}
-
 .cmds-drinks-menu-panel__control-button-wrapper,
 .cmds-drinks-menu-panel__close {
     position: relative;
@@ -142,11 +122,9 @@ $cmds-drinks-menu-panel-button-background-color-focus: $cmds-g-color-bg-medium;
 }
 
 .cmds-drinks-menu-panel__control-button:hover + .cmds-drinks-menu-panel__control-button-infotip,
-.cmds-drinks-menu-panel__control-button:focus + .cmds-drinks-menu-panel__control-button-infotip {
-    display: block;
-}
-
-.cmds-drinks-menu-panel__control-button svg {
+.cmds-drinks-menu-panel__control-button:focus-within + .cmds-drinks-menu-panel__control-button-infotip,
+.cmds-drinks-menu-panel__close-button:hover + .cmds-drinks-menu-panel__control-button-infotip,
+.cmds-drinks-menu-panel__close-button:focus-within + .cmds-drinks-menu-panel__control-button-infotip {
     display: block;
 }
 

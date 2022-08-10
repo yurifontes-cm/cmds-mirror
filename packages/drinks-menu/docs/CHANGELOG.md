@@ -1,3 +1,6 @@
+#### 0.6.0 (9 Aug 2022)
+* Change: Replace buttons to use CMDS IconButton.
+
 #### 0.5.0 (12 Jul 2022)
 * Add: Focus ring to close button and control buttons.
 * Add: Custom properties to adjust infotip width and position.

@@ -3,7 +3,7 @@ import {DrinksMenu, DrinksMenuPanel} from '@cmds/drinks-menu';
 import {CloseIcon} from '@cmds/icon';
 import {Box} from '@cmds/box';
 import {Spacing} from '@cmds/spacing';
-import {Button} from '@cmds/button';
+import {Button, IconButton} from '@cmds/button';
 import './DrinksMenuPreview.scss';
 import {CogIcon} from '@cmds/icon';
 
@@ -55,22 +55,26 @@ const DrinksMenuPreview = () => (
                 <div className="cmds-drinks-menu-panel__header">
                     <h2 className="cmds-typography-subtitle">Assistant</h2>
                     <div className="cmds-drinks-menu-panel__controls">
-                        <button
+                        <IconButton
+                            appearance="simple"
+                            id="drinks-menu-example-1"
                             onClick={() => {
                                 console.log('clicked DrinksMenu button');
                             }}
-                            type="button"
-                            className="cmds-drinks-menu-panel__control-button">
+                            iconTitle="Settings"
+                        >
                             <CogIcon size="20" />
-                        </button>
-                        <button
+                        </IconButton>
+                        <IconButton
+                            appearance="simple"
+                            id="drinks-menu-example-2"
                             onClick={() => {
                                 console.log('clicked DrinksMenu button');
                             }}
-                            type="button"
-                            className="cmds-drinks-menu-panel__control-button">
+                            iconTitle="Close"
+                        >
                             <CloseIcon size="20" />
-                        </button>
+                        </IconButton>
                     </div>
                 </div>
                 <div className="cmds-drinks-menu-panel__contents">

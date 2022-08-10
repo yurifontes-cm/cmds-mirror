@@ -101,7 +101,7 @@ describe('DrinksMenu', () => {
 
         const openPanel = container.querySelector('.qa-drinks-menu-test-panel-primary');
 
-        const closeButton = openPanel.querySelector('.qa-drinks-menu-close-button');
+        const closeButton = openPanel.querySelector('.qa-button-drinks-menu-close');
 
         userEvent.click(closeButton);
 
@@ -232,7 +232,7 @@ describe('DrinksMenu', () => {
 
         const activeSecondaryPanel = container.querySelector('.qa-drinks-menu-panel-secondary.is-active');
 
-        const secondaryClose = activeSecondaryPanel.querySelector('.qa-drinks-menu-close-button');
+        const secondaryClose = activeSecondaryPanel.querySelector('.qa-button-drinks-menu-close');
 
         userEvent.click(secondaryClose);
 
@@ -280,7 +280,7 @@ describe('DrinksMenu', () => {
 
         expect(activeSecondaryPanel).toBeTruthy();
 
-        const secondaryBack = activeSecondaryPanel.querySelector('.qa-drinks-menu-back-button');
+        const secondaryBack = activeSecondaryPanel.querySelector('.qa-button-drinks-menu-back');
 
         userEvent.click(secondaryBack);
 

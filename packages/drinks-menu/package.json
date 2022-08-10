@@ -1,6 +1,6 @@
 {
   "name": "@cmds/drinks-menu",
-  "version": "0.5.0",
+  "version": "0.5.1-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -48,6 +48,7 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/dom-focus": "^1.0.0",
+    "@cmds/button": "20.1.0",
     "@cmds/css-internal": "^6.5.0"
   },
   "devDependencies": {
