@@ -272,7 +272,7 @@ describe('Dialog', () => {
             />
         );
 
-        fireEvent.click(container.querySelector('.qa-dialog-test-close-button'));
+        fireEvent.click(container.querySelector('.qa-button-dialog-test-close'));
 
         expect(testFn).toHaveBeenCalled();
 

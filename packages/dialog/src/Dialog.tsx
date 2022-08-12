@@ -2,7 +2,7 @@ import React, {useLayoutEffect, forwardRef, useImperativeHandle, useRef} from 'r
 import classNames from 'classnames';
 import FocusLock from 'react-focus-lock';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {Button} from '@cmds/button';
+import {Button, IconButton} from '@cmds/button';
 import {TooltipPopover} from '@cmds/tooltip';
 import {CloseIcon} from '@cmds/icon';
 import './Dialog.scss';
@@ -269,15 +269,16 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
                                     )}
                                     {hasCloseButton && (
                                         <div className="cmds-dialog-header__actions">
-                                            <button
-                                                className={classNames({
-                                                    'cmds-dialog__close-button': true,
-                                                    [`qa-dialog-${id}-close-button`]: true,
-                                                })}
-                                                type="button"
-                                                onClick={onClose}>
-                                                <CloseIcon size="20" />
-                                            </button>
+                                            <div className="cmds-dialog__close-button">
+                                                <IconButton
+                                                    appearance="simple"
+                                                    id={`dialog-${id}-close`}
+                                                    iconTitle="Close dialog"
+                                                    onClick={onClose}
+                                                >
+                                                    <CloseIcon size="20" />
+                                                </IconButton>
+                                            </div>
                                             <div className="cmds-dialog__close-popover">
                                                 <TooltipPopover
                                                     id={`dialog-close-${id}`}

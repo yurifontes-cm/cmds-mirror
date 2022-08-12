@@ -325,7 +325,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             exampleState.footer === 'hasActions'
                                 ? [
                                       {
-                                          appearance: 'primary',
+                                          appearance: 'flat-primary',
                                           text: exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers',
                                           onClick: () => {
                                               setDialogActive(false);

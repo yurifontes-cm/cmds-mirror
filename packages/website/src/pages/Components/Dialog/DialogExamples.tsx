@@ -1137,7 +1137,6 @@ export {Example};
                                                 isFooterHidden={exampleState.isFooterHidden}
                                                 id="content-dialog-example"
                                                 title="Cancel ‘My campaign 202058’?"
-                                                isFocusLockDisabled={true}
                                                 isFooterSticky={exampleState.isFooterSticky}
                                                 size={exampleState.contentSize}
                                                 onClose={() => {
