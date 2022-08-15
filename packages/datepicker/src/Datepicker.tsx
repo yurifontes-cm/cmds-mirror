@@ -108,6 +108,9 @@ const Datepicker = ({
         day: displayDate(parseInt(rawDate.day, 10)),
     };
 
+    const datepickerPopupRef = useRef<HTMLDivElement>(null!);
+    const datePickerRef = useRef<HTMLDivElement>(null!);
+
     // declare const
     const calId = `${date.year}${date.month}${date.day}-${id}`;
 
@@ -580,6 +583,7 @@ const Datepicker = ({
     return (
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
             <div
+                ref={datePickerRef}
                 className={datepickerClassNames} onKeyDown={(event) => {
                 onKeyChange(event);
             }}>
@@ -602,7 +606,7 @@ const Datepicker = ({
                     />
                     {isClearable && dateValue !== '' && (
                         <div className="cmds-datepicker__clear">
-                            <Button id="clear" isIconOnly={true} onClick={handleClearClick}>
+                            <Button appearance="none" id="clear" isIconOnly={true} onClick={handleClearClick}>
                                 <CloseIcon color="#717a8a" size="small" />
                             </Button>
                         </div>
@@ -611,7 +615,7 @@ const Datepicker = ({
                 {showCal && (
                     <Fragment>
                         <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
-                        <div style={curCalSize} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
+                        <div ref={datepickerPopupRef} style={curCalSize} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
                             <div ref={calendars} className="cmds-datepicker__calendars">
                                 <div ref={prevCal} className="cmds-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />
