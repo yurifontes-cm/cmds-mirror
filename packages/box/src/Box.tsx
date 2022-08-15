@@ -1,7 +1,8 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {CloseButton} from '@cmds/close-button';
+import {CloseIcon} from '@cmds/icon';
+import {IconButton} from '@cmds/button';
 import './Box.scss';
 
 type Appearance = 'dark' | 'light';
@@ -97,13 +98,16 @@ class Box extends PureComponent<Props, {}> {
             <div className={classList}>
                 {children}
                 {onClose && (
-                    <CloseButton
-                        ariaLabel="Close box"
-                        size="small"
-                        spacing="even"
-                        onClick={onClose}
-                        className="cmds-box__close"
-                    />
+                    <div className="cmds-box__close">
+                        <IconButton
+                            id="banner-close"
+                            appearance="simple"
+                            onClick={onClose}
+                            iconTitle="Close box"
+                        >
+                            <CloseIcon size="small"/>
+                        </IconButton>
+                    </div>
                 )}
             </div>
         );

@@ -140,13 +140,12 @@
 }
 
 .cmds-banner__close {
-    padding-bottom: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
-    padding-left: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
-    padding-right: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
-    padding-top: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
-}
-
-.cmds-banner__close svg {
-    height: var(--cmds-interface-banner-close-icon-dimensions);
-    width: var(--cmds-interface-banner-close-icon-dimensions);
+    position: absolute;
+    right: calc(0.625 * (var(--cmds-interface-banner-spacing-horizontal) - 5px));
+    top: calc(2 / 3 * (var(--cmds-interface-banner-spacing-vertical) - 5px));
+    --cmds-interface-icon-button-simple-padding: 4px;
+    // padding-bottom: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
+    // padding-left: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
+    // padding-right: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
+    // padding-top: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
 }

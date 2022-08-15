@@ -41,16 +41,21 @@
  */
 
 .cmds-box__close {
-    padding-bottom: var(--cmds-interface-box-close-icon-spacing-vertical);
-    padding-left: var(--cmds-interface-box-close-icon-spacing-horizontal);
-    padding-right: var(--cmds-interface-box-close-icon-spacing-horizontal);
-    padding-top: var(--cmds-interface-box-close-icon-spacing-vertical);
+    --cmds-interface-icon-button-simple-padding: 4px;
+    position: absolute;
+    right: calc(var(--cmds-interface-box-close-icon-spacing-horizontal) - 5px);
+    top: calc(var(--cmds-interface-box-close-icon-spacing-vertical) - 5px);
+
+    // padding-bottom: var(--cmds-interface-box-close-icon-spacing-vertical);
+    // padding-left: var(--cmds-interface-box-close-icon-spacing-horizontal);
+    // padding-right: var(--cmds-interface-box-close-icon-spacing-horizontal);
+    // padding-top: var(--cmds-interface-box-close-icon-spacing-vertical);
 }
 
-.cmds-box__close svg {
-    height: var(--cmds-interface-box-close-icon-dimensions);
-    width: var(--cmds-interface-box-close-icon-dimensions);
-}
+// .cmds-box__close svg {
+//     height: var(--cmds-interface-box-close-icon-dimensions);
+//     width: var(--cmds-interface-box-close-icon-dimensions);
+// }
 
 /**
  * Spacing.
