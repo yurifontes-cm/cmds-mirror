@@ -533,6 +533,44 @@ const Datepicker = ({
         focusableElement.focus();
     });
 
+    const manageViewport = () => {
+        const popupElement = datepickerPopupRef.current;
+
+        const datepickerElement = datePickerRef.current;
+
+        if (!popupElement || !datepickerElement) {
+            return;
+        }
+
+        const boundingClientRect = popupElement.getBoundingClientRect();
+
+        const datepickerDimensions = datepickerElement.getBoundingClientRect();
+
+        const {height, bottom, right, left, width} = boundingClientRect;
+
+        const {top: datePickerTop} = datepickerDimensions;
+
+        const COLLISION_BUFFER = 48;
+
+        const viewportBottom = window.innerHeight;
+
+        const availableSpaceTop = datePickerTop - height + COLLISION_BUFFER;
+
+        const availableSpaceBottom = (datePickerTop + height + COLLISION_BUFFER);
+
+        const isOutOfBoundsTop = availableSpaceTop < 0;
+
+        const isOutOfBoundsBottom = viewportBottom < availableSpaceBottom;
+
+        console.log({
+            isOutOfBoundsBottom,
+            isOutOfBoundsTop,
+        })
+
+        // if it's out of bounds - push it the other way
+
+    }
+
     // set the initial height of the calendar
     // mark the current date in the calendar
     useEffect(() => {
@@ -550,6 +588,11 @@ const Datepicker = ({
             currentMonth: parseInt(curCal.month as any, 10) - 1,
             currentYear: parseInt(curCal.year as any, 10),
         });
+
+        if (showCal === true) {
+            manageViewport();
+            // detect viewport, check if it needs to change
+        }
     }, [showCal]);
 
     // Update the calendar height when moved to prev/next calendar
