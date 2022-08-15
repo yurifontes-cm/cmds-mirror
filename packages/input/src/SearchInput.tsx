@@ -122,6 +122,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                     <div className="cmds-search-input__icon">
                         {value ? (
                             <IconButton
+                                appearance="none"
                                 onClick={
                                     () => {
                                         onClear();
