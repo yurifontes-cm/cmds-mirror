@@ -1,3 +1,6 @@
+### 14.2.5 (15 Aug 2022)
+* Fix: Use correct casing for `autoComplete` prop (was `autocomplete`)
+
 #### 14.2.0 (15 Nov 2021)
 * Add: New `SearchInput` export, to create a search bar with the ability to clear the input.
 

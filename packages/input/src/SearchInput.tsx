@@ -8,7 +8,7 @@ interface Props {
     /**
      * Specifies if the SearchInput should have autocomplete functionality or explicitly turned off. See [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for more information.
      */
-    autocomplete?: string;
+    autoComplete?: string;
     /**
      * Allows the SearchInput to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
