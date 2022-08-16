@@ -30,12 +30,16 @@ interface DatepickerProps {
     label: string;
     /** Sets the error message when the Datepicker is in an invalid state. */
     validateErrorMessage: string;
+    /** Callback when the Datepicker closes */
+    onClose?: () => void;
     /** Callback function to receive the date selected. */
     onDateChange: (dateObj: CallbackTypes) => void;
     /** Add optional keyboard functionality */
     onKeyChange?: (event: React.KeyboardEvent) => void;
     /** Allows tracking of the value of the date input */
     onInputChange?: (inputValue: string) => void;
+    /** Callback when the Datepicker opens */
+    onOpen?: () => void;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -99,6 +103,8 @@ const Datepicker = ({
     onDateChange,
     onKeyChange = () => {},
     onInputChange = () => {},
+    onOpen = () => {},
+    onClose = () => {},
     qaOverride,
     version = 'current',
 }: DatepickerProps) => {
@@ -173,6 +179,7 @@ const Datepicker = ({
         }
 
         document.querySelector<HTMLDivElement>(`#${id}`)!.focus();
+        onClose();
         setShowCal(false);
         setIsActive(false);
     };
@@ -580,10 +587,12 @@ const Datepicker = ({
             currentYear: parseInt(curCal.year as any, 10),
         });
 
+        // trigger callback if the calendar opens
         if (showCal === true) {
             manageViewport();
-            // detect viewport, check if it needs to change
+           onOpen();
         }
+
     }, [showCal]);
 
     // Update the error message

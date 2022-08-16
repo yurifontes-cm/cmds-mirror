@@ -89,6 +89,28 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (<div>
                 <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
+            <Datepicker
+                isDateError={exampleState.isDateError}
+                date={{year: '2018', month: '11', day: '18'}}
+                disableDates={disabledDateProps}
+                isDateBlank={true}
+                hideLabel={!exampleState.label}
+                validateErrorMessage="Formatting error"
+                label="Start Date"
+                onOpen={() => {
+                    console.log('calendar opened!');
+                }}
+                onClose={() => {
+                    console.log('calendar closed');
+                }}
+                onDateChange={(dateObj) => {}}
+                isClearable={exampleState.isClearable}
+                onInputChange={(value) => {
+                    setInputChangePicker(value);
+                }}
+                id="start-date-example"
+            />
+            {exampleState.isRanged ? (
                 <Datepicker
                     isDateError={exampleState.isDateError}
                     date={{year: '2018', month: '11', day: '18'}}
@@ -103,18 +125,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         setInputChangePicker(value);
                     }}
                     id="start-date-example"
-                />
-                {exampleState.isRanged ? (
-                    <Datepicker
-                        isDateError={false}
-                        date={{year: '2018', month: '12', day: '11'}}
-                        validateErrorMessage="Formatting error"
-                        isClearable={exampleState.isClearable}
-                        label="End Date"
-                        id="end-date-example"
-                        onDateChange={() => {}}
-                    />
-                ) : null}
+                />) : null}
             </div>
         </div>);
 }

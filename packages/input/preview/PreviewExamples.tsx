@@ -96,6 +96,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     exampleState.hasDescription && 'Supplying all given names is optional',
                 descriptionAction:
                     exampleState.hasDescriptionAction && <Button appearance="link-secondary">Insert personalization</Button>,
+                autoComplete: exampleState.hasAutoComplete ? "on" : undefined,
                 errorMessage: exampleState.isInvalid && 'Please fill in this field',
                 disabled: exampleState.disabled,
                 isInvalid: exampleState.isInvalid,
@@ -119,6 +120,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     exampleState.hasDescription && 'Supplying all given names is optional',
                 descriptionAction:
                     exampleState.hasDescriptionAction && <Button appearance="link-secondary">Insert personalization</Button>,
+                autoComplete: exampleState.hasAutoComplete ? "on" : undefined,
                 errorMessage: exampleState.isInvalid && 'Please fill in this field',
                 disabled: exampleState.disabled,
                 isInvalid: exampleState.isInvalid,
@@ -296,6 +298,10 @@ const controls = [
                 id: 'hasDescription',
             },
             {
+                name: 'Autocomplete',
+                id: 'hasAutoComplete',
+            },
+            {
                 name: 'Error state',
                 id: 'isInvalid',
             },
@@ -369,6 +375,7 @@ const controlSetup = {
         hasPlaceholder: true,
         hasDescription: true,
         hasDescriptionAction: false,
+        hasAutoComplete: false,
         hasCustomRef: false,
     }
 }

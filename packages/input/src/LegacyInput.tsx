@@ -5,7 +5,7 @@ import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
 
 interface Props {
-    autocomplete?: string;
+    autoComplete?: string;
     /**
      * Allows you to add a component or element that appears to the right of the Input.
      */
