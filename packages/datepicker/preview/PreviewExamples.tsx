@@ -41,6 +41,36 @@ const controlSetup = {
     },
 }
 
+const ViewportExample = ({controlState: exampleState}) => {
+
+    const [inputChangePicker, setInputChangePicker] = useState(undefined);
+
+    const disabledDateProps = exampleState.hasDisabledDates
+        ? {
+              past: {year: '2018', month: '11', day: '15'},
+              future: {year: '2018', month: '12', day: '10'},
+          }
+        : {};
+
+    return (<div style={{height: '200vh', display: 'flex', 'align-items': 'center'}}>
+        <Datepicker
+            isDateError={exampleState.isDateError}
+            date={{year: '2018', month: '11', day: '18'}}
+            disableDates={disabledDateProps}
+            isDateBlank={true}
+            hideLabel={!exampleState.label}
+            validateErrorMessage="Formatting error"
+            label="Start Date"
+            onDateChange={(dateObj) => {}}
+            isClearable={exampleState.isClearable}
+            onInputChange={(value) => {
+                        setInputChangePicker(value);
+                    }}
+            id="start-date-example-viewport"
+                />
+    </div>);
+}
+
 const InteractiveExample = ({controlState: exampleState}) => {
 
     const [inputChangePicker, setInputChangePicker] = useState(undefined);
@@ -58,34 +88,34 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 
     return (<div>
-            <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
-            <Datepicker
-                isDateError={exampleState.isDateError}
-                date={{year: '2018', month: '11', day: '18'}}
-                disableDates={disabledDateProps}
-                isDateBlank={true}
-                hideLabel={!exampleState.label}
-                validateErrorMessage="Formatting error"
-                label="Start Date"
-                onDateChange={(dateObj) => {}}
-                isClearable={exampleState.isClearable}
-                onInputChange={(value) => {
-                    setInputChangePicker(value);
-                }}
-                id="start-date-example"
-            />
-            {exampleState.isRanged ? (
+                <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
                 <Datepicker
-                    isDateError={false}
-                    date={{year: '2018', month: '12', day: '11'}}
+                    isDateError={exampleState.isDateError}
+                    date={{year: '2018', month: '11', day: '18'}}
+                    disableDates={disabledDateProps}
+                    isDateBlank={true}
+                    hideLabel={!exampleState.label}
                     validateErrorMessage="Formatting error"
+                    label="Start Date"
+                    onDateChange={(dateObj) => {}}
                     isClearable={exampleState.isClearable}
-                    label="End Date"
-                    id="end-date-example"
-                    onDateChange={() => {}}
+                    onInputChange={(value) => {
+                        setInputChangePicker(value);
+                    }}
+                    id="start-date-example"
                 />
-            ) : null}
-        </div>
+                {exampleState.isRanged ? (
+                    <Datepicker
+                        isDateError={false}
+                        date={{year: '2018', month: '12', day: '11'}}
+                        validateErrorMessage="Formatting error"
+                        isClearable={exampleState.isClearable}
+                        label="End Date"
+                        id="end-date-example"
+                        onDateChange={() => {}}
+                    />
+                ) : null}
+            </div>
         </div>);
 }
 
@@ -94,6 +124,12 @@ const examples = [
         name: 'Interactive',
         category: 'Interactive',
         component: InteractiveExample,
+        controlSetup,
+    },
+    {
+        name: 'Viewport',
+        category: 'Interactive',
+        component: ViewportExample,
         controlSetup,
     },
 ];

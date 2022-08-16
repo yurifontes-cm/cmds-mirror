@@ -111,6 +111,8 @@ const Datepicker = ({
     const datepickerPopupRef = useRef<HTMLDivElement>(null!);
     const datePickerRef = useRef<HTMLDivElement>(null!);
 
+    const [popupDirection, setPopupDirection] = useState('below');
+
     // declare const
     const calId = `${date.year}${date.month}${date.day}-${id}`;
 
@@ -550,7 +552,9 @@ const Datepicker = ({
 
         const {top: datePickerTop} = datepickerDimensions;
 
-        const COLLISION_BUFFER = 48;
+        const CALENDAR_HEIGHT_BUFFER = 32;
+
+        const COLLISION_BUFFER = 48 + CALENDAR_HEIGHT_BUFFER;
 
         const viewportBottom = window.innerHeight;
 
@@ -562,12 +566,11 @@ const Datepicker = ({
 
         const isOutOfBoundsBottom = viewportBottom < availableSpaceBottom;
 
-        console.log({
-            isOutOfBoundsBottom,
-            isOutOfBoundsTop,
-        })
+        const shouldOpenBottom = (isOutOfBoundsTop && isOutOfBoundsBottom) || !isOutOfBoundsBottom;
 
-        // if it's out of bounds - push it the other way
+        const direction = shouldOpenBottom ? 'bottom' : 'top';
+
+        setPopupDirection(direction);
 
     }
 
@@ -619,6 +622,7 @@ const Datepicker = ({
     const datepickerClassNames = classNames({
         'cmds-datepicker': true,
         [`cmds-datepicker--version-${version}`]: true,
+        [`cmds-date-picker--direction-${popupDirection}`]: popupDirection,
         [`qa-datepicker-${qaOverride}`]: qaOverride,
         'has-no-label': hideLabel,
     });
@@ -657,8 +661,8 @@ const Datepicker = ({
                 </div>
                 {showCal && (
                     <Fragment>
-                        <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
                         <div ref={datepickerPopupRef} style={curCalSize} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
+                        <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
                             <div ref={calendars} className="cmds-datepicker__calendars">
                                 <div ref={prevCal} className="cmds-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />
