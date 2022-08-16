@@ -67,6 +67,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 hideLabel={!exampleState.label}
                 validateErrorMessage="Formatting error"
                 label="Start Date"
+                onOpen={() => {
+                    console.log('calendar opened!');
+                }}
+                onClose={() => {
+                    console.log('calendar closed');
+                }}
                 onDateChange={(dateObj) => {}}
                 isClearable={exampleState.isClearable}
                 onInputChange={(value) => {

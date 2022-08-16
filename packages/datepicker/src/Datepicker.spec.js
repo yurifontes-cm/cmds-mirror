@@ -27,6 +27,36 @@ describe('Datepicker', () => {
         expect(container.querySelector('input')).toBeTruthy();
     });
 
+    it('should fire the open/close callbacks', () => {
+
+        const mockOpenCallback = jest.fn();
+        const mockCloseCallback = jest.fn();
+
+        const {container} = render(
+            <div>
+                <Datepicker
+                    date={{year: '2018', month: '12', day: '5'}}
+                    label="Select Date"
+                    id="date"
+                    onDateChange={() => {}}
+                    onOpen={mockOpenCallback}
+                    onClose={mockCloseCallback}
+                />
+            </div>
+        );
+
+        const dateInput = container.querySelector('input');
+
+        fireEvent.keyDown(dateInput, {key: 'ArrowDown', code: 'ArrowDown'})
+
+        expect(mockOpenCallback).toHaveBeenCalled();
+
+        fireEvent.keyDown(dateInput, {key: 'Escape', code: 'Escape'})
+
+        expect(mockCloseCallback).toHaveBeenCalled();
+
+    });
+
     it('should render with error', () => {
          const {container, debug} = render(
             <div>

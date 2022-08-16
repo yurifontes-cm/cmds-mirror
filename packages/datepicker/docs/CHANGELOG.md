@@ -1,3 +1,6 @@
+## 2.9.0 (15 Aug 2022)
+* Add: `onOpen` and `onClose` callbacks to track the `Datepicker` opening and closing.
+
 ## 2.8.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
