@@ -15,8 +15,8 @@
     --cmds-interface-box-spacing-x-large: rem($cmds-g-space-x-large);
     --cmds-interface-box-spacing-xx-large: rem($cmds-g-space-xx-large);
     --cmds-interface-box-close-icon-dimensions: rem(16);
-    --cmds-interface-box-close-icon-spacing-horizontal: rem(20);
-    --cmds-interface-box-close-icon-spacing-vertical: rem($cmds-g-space-small);
+    --cmds-interface-box-close-icon-position-right: 16px;
+    --cmds-interface-box-close-icon-position-top: 16px;
 }
 
 /**
@@ -43,8 +43,8 @@
 .cmds-box__close {
     --cmds-interface-icon-button-simple-padding: 4px;
     position: absolute;
-    right: calc(var(--cmds-interface-box-close-icon-spacing-horizontal) - 5px);
-    top: calc(var(--cmds-interface-box-close-icon-spacing-vertical) - 5px);
+    right: calc(var(--cmds-interface-box-close-icon-position-right) - 9px);
+    top: calc(var(--cmds-interface-box-close-icon-position-top) - 9px);
 
     // padding-bottom: var(--cmds-interface-box-close-icon-spacing-vertical);
     // padding-left: var(--cmds-interface-box-close-icon-spacing-horizontal);

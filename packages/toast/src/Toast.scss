@@ -61,15 +61,15 @@
 }
 
 /**
- * 1. 16px — 5px (5px being the amount of spacing of the IconButton), as we still want the
+ * 1. 16px — 9px (9px being the amount of spacing of the IconButton), as we still want the
  *    cross icon to visually appear 16px from the corner.
  */
 
 .cmds-toast__close {
     --cmds-interface-icon-button-simple-padding: 4px;
     position: absolute;
-    right: 11px; // [1]
-    top: 11px; // [1]
+    right: 7px; // [1]
+    top: 7px; // [1]
 }
 
 /**

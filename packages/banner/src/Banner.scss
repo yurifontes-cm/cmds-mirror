@@ -10,7 +10,9 @@
     --cmds-interface-banner-font-size: rem($cmds-g-font-size--base);
     --cmds-interface-banner-line-height: $cmds-g-line-height;
     --cmds-interface-banner-icon-dimensions: rem($cmds-banner-icon-min-width);
-    --cmds-interface-banner-close-icon-dimensions: rem(16);
+
+    --cmds-interface-banner-close-icon-position-right: 16px;
+    --cmds-interface-banner-close-icon-position-top: 16px;
 }
 
 .cmds-banner {
@@ -139,13 +141,13 @@
     }
 }
 
+/**
+ * 1. The calculation removes 9px due to the spacing of the area around the close icon that is part of the close button.
+ */
+
 .cmds-banner__close {
-    position: absolute;
-    right: calc(0.625 * (var(--cmds-interface-banner-spacing-horizontal) - 5px));
-    top: calc(2 / 3 * (var(--cmds-interface-banner-spacing-vertical) - 5px));
     --cmds-interface-icon-button-simple-padding: 4px;
-    // padding-bottom: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
-    // padding-left: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
-    // padding-right: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
-    // padding-top: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
+    position: absolute;
+    right: calc(var(--cmds-interface-banner-close-icon-position-right) - 9px); // [1]
+    top: calc(var(--cmds-interface-banner-close-icon-position-top) - 9px); // [1]
 }
