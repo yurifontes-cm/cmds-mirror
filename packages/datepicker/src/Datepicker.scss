@@ -71,8 +71,8 @@
     border: 1px solid $cmds-datepicker-calendar-background;
     border-radius: rem($cmds-datepicker-calendar-border-radius);
     box-shadow: $cmds-datepicker-calendar-shadow;
-    margin-top: rem($cmds-datepicker-calendar-top-offset);
     height: rem($cmds-datepicker-calendar-height);
+    margin-top: rem($cmds-datepicker-calendar-top-offset);
     min-height: rem($cmds-datepicker-calendar-min-height);
     overflow: hidden;
     padding: rem($cmds-datepicker-calendar-inside-spacing);
@@ -82,11 +82,11 @@
 }
 
 .cmds-datepicker__calendars {
+    bottom: auto;
     display: flex;
     left: -50%;
     position: absolute;
     top: 0;
-    bottom: auto;
     transform: translateX(-178px); // 135, -494
     transition: transform 0.3s ease;
 }
