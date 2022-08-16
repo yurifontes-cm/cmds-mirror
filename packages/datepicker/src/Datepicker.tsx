@@ -545,9 +545,7 @@ const Datepicker = ({
 
         const {top: datePickerTop} = datepickerDimensions;
 
-        const CALENDAR_HEIGHT_BUFFER = 32;
-
-        const COLLISION_BUFFER = 48 + CALENDAR_HEIGHT_BUFFER;
+        const COLLISION_BUFFER = 48;
 
         const viewportBottom = window.innerHeight;
 
