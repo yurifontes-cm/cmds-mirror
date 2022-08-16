@@ -134,7 +134,6 @@ const Datepicker = ({
     const [curCal, setCurCal] = useState(date);
     const [focusFlag, setFocusFlat] = useState(true);
     const [showCal, setShowCal] = useState(false);
-    const [curCalSize, setCurCalSize] = useState({});
     const [cal, setCal] = useState(dateObjectToState(initialCalendar, curCal as any));
     const [dateValue, setDateValue] = useState(isDateBlank ? '' : `${date.year}-${date.month}-${date.day}`);
     const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
@@ -317,12 +316,6 @@ const Datepicker = ({
                 closeCal(true);
             }
         }, 100);
-    };
-
-    const updateCalHeight = (ele: HTMLTableElement) => {
-        setCurCalSize({
-            height: ele.clientHeight + 80,
-        });
     };
 
     // when choosing the date and update the focus on the date in the calendar
@@ -581,9 +574,6 @@ const Datepicker = ({
             return;
         }
 
-        // update height
-        updateCalHeight(currentCal.current.querySelector('.cmds-datepicker__calendar-table') as any);
-
         // mark the current date
         setCal({
             ...cal,
@@ -597,15 +587,6 @@ const Datepicker = ({
             // detect viewport, check if it needs to change
         }
     }, [showCal]);
-
-    // Update the calendar height when moved to prev/next calendar
-    useEffect(() => {
-        if (!currentCal.current) {
-            return;
-        }
-
-        updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.cmds-datepicker__calendar-table') as any);
-    }, [cal]);
 
     // Update the error message
     useEffect(() => {
@@ -661,7 +642,7 @@ const Datepicker = ({
                 </div>
                 {showCal && (
                     <Fragment>
-                        <div ref={datepickerPopupRef} style={curCalSize} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
+                        <div ref={datepickerPopupRef} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
                         <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
                             <div ref={calendars} className="cmds-datepicker__calendars">
                                 <div ref={prevCal} className="cmds-datepicker__calendar">

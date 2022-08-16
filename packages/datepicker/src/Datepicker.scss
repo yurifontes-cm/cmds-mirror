@@ -56,8 +56,7 @@
  */
 
 .cmds-date-picker--direction-top .cmds-datepicker__calendars-view {
-    bottom: 55px;
-    top: auto;
+    top: calc((374 - 10) * -1px);
 }
 
 .cmds-datepicker__nav {
@@ -73,6 +72,7 @@
     border-radius: rem($cmds-datepicker-calendar-border-radius);
     box-shadow: $cmds-datepicker-calendar-shadow;
     margin-top: rem($cmds-datepicker-calendar-top-offset);
+    height: rem($cmds-datepicker-calendar-height);
     min-height: rem($cmds-datepicker-calendar-min-height);
     overflow: hidden;
     padding: rem($cmds-datepicker-calendar-inside-spacing);
