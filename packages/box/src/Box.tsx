@@ -105,7 +105,7 @@ class Box extends PureComponent<Props, {}> {
                             onClick={onClose}
                             iconTitle="Close box"
                         >
-                            <CloseIcon size="small"/>
+                            <CloseIcon size="small" />
                         </IconButton>
                     </div>
                 )}

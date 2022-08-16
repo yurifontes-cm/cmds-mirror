@@ -2,8 +2,8 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {CautionIcon, CloseCircleIcon, CloseIcon, InfoIcon, TickIcon} from '@cmds/icon';
-import './Banner.scss';
 import {IconButton} from '@cmds/button';
+import './Banner.scss';
 
 export interface Props {
     appearance: 'error' | 'info' | 'caution' | 'success';
@@ -118,7 +118,7 @@ class Banner extends PureComponent<Props, {}> {
                             onClick={callBackFn}
                             iconTitle="Close the banner"
                         >
-                            <CloseIcon size="small"/>
+                            <CloseIcon size="small" />
                         </IconButton>
                     </div>
                 )}

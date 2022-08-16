@@ -31,10 +31,6 @@ const customProps = [
         name: '--cmds-interface-banner-icon-dimensions',
         description: 'Determines width and height of Banner status icon.'
     },
-    {
-        name: '--cmds-interface-banner-close-icon-dimensions',
-        description: 'Determines width and height of close icon in close button.'
-    },
 ];
 
 module.exports = customProps;

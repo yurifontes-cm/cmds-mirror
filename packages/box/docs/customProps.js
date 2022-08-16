@@ -16,18 +16,6 @@ const customProps = [
         description: 'Box shadow, including size and color values.'
     },
     {
-        name: '--cmds-interface-box-close-icon-dimensions',
-        description: 'Determines width and height of close icon in close button.'
-    },
-    {
-        name: '--cmds-interface-box-close-icon-spacing-horizontal',
-        description: 'Horizontal spacing of close button. Determines distance from right edge.'
-    },
-    {
-        name: '--cmds-interface-box-close-icon-spacing-vertical',
-        description: 'Vertical spacing of close button. Determines distance from top edge.'
-    },
-    {
         name: '--cmds-interface-box-spacing-none',
         description: 'Default spacing value for none.'
     },

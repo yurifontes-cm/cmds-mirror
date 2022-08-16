@@ -14,9 +14,6 @@
     --cmds-interface-box-spacing-large: rem($cmds-g-space-large);
     --cmds-interface-box-spacing-x-large: rem($cmds-g-space-x-large);
     --cmds-interface-box-spacing-xx-large: rem($cmds-g-space-xx-large);
-    --cmds-interface-box-close-icon-dimensions: rem(16);
-    --cmds-interface-box-close-icon-position-right: 16px;
-    --cmds-interface-box-close-icon-position-top: 16px;
 }
 
 /**
@@ -38,24 +35,17 @@
 
 /**
  * Close button.
+ *
+ * 1. The spacing of the area around the close icon that is part of the close button,
+ *    plus 7px, totals to the desired 16px.
  */
 
 .cmds-box__close {
     --cmds-interface-icon-button-simple-padding: 4px;
     position: absolute;
-    right: calc(var(--cmds-interface-box-close-icon-position-right) - 9px);
-    top: calc(var(--cmds-interface-box-close-icon-position-top) - 9px);
-
-    // padding-bottom: var(--cmds-interface-box-close-icon-spacing-vertical);
-    // padding-left: var(--cmds-interface-box-close-icon-spacing-horizontal);
-    // padding-right: var(--cmds-interface-box-close-icon-spacing-horizontal);
-    // padding-top: var(--cmds-interface-box-close-icon-spacing-vertical);
+    right: 7px; // [1]
+    top: 7px; // [1]
 }
-
-// .cmds-box__close svg {
-//     height: var(--cmds-interface-box-close-icon-dimensions);
-//     width: var(--cmds-interface-box-close-icon-dimensions);
-// }
 
 /**
  * Spacing.

@@ -61,8 +61,10 @@
 }
 
 /**
- * 1. 16px — 9px (9px being the amount of spacing of the IconButton), as we still want the
- *    cross icon to visually appear 16px from the corner.
+ * Close button.
+ *
+ * 1. The spacing of the area around the close icon that is part of the close button,
+ *    plus 7px, totals to the desired 16px.
  */
 
 .cmds-toast__close {
