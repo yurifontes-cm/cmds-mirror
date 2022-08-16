@@ -56,7 +56,7 @@
  */
 
 .cmds-date-picker--direction-top .cmds-datepicker__calendars-view {
-    top: calc(($cmds-datepicker-calendar-height - 10) * -1px);
+    top: calc(-1px * ($cmds-datepicker-calendar-height - 10));
 }
 
 .cmds-datepicker__nav {
