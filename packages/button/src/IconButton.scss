@@ -97,6 +97,7 @@
 .cmds-icon-button:disabled,
 .cmds-icon-button.is-disabled {
     color: $cmds-button-secondary-disabled-border-color;
+    user-select: none;
 }
 
 .cmds-icon-button .cmds-icon,

@@ -256,6 +256,7 @@
 .cmds-button.is-disabled {
     background-image: none;
     pointer-events: none; // [1]
+    user-select: none;
 }
 
 .cmds-button.cmds-button--primary:disabled,

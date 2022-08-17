@@ -30,12 +30,16 @@ interface DatepickerProps {
     label: string;
     /** Sets the error message when the Datepicker is in an invalid state. */
     validateErrorMessage: string;
+    /** Callback when the Datepicker closes */
+    onClose?: () => void;
     /** Callback function to receive the date selected. */
     onDateChange: (dateObj: CallbackTypes) => void;
     /** Add optional keyboard functionality */
     onKeyChange?: (event: React.KeyboardEvent) => void;
     /** Allows tracking of the value of the date input */
     onInputChange?: (inputValue: string) => void;
+    /** Callback when the Datepicker opens */
+    onOpen?: () => void;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -99,6 +103,8 @@ const Datepicker = ({
     onDateChange,
     onKeyChange = () => {},
     onInputChange = () => {},
+    onOpen = () => {},
+    onClose = () => {},
     qaOverride,
     version = 'current',
 }: DatepickerProps) => {
@@ -107,6 +113,11 @@ const Datepicker = ({
         month: displayDate(parseInt(rawDate.month, 10)),
         day: displayDate(parseInt(rawDate.day, 10)),
     };
+
+    const datepickerPopupRef = useRef<HTMLDivElement>(null!);
+    const datePickerRef = useRef<HTMLDivElement>(null!);
+
+    const [popupDirection, setPopupDirection] = useState('below');
 
     // declare const
     const calId = `${date.year}${date.month}${date.day}-${id}`;
@@ -129,7 +140,6 @@ const Datepicker = ({
     const [curCal, setCurCal] = useState(date);
     const [focusFlag, setFocusFlat] = useState(true);
     const [showCal, setShowCal] = useState(false);
-    const [curCalSize, setCurCalSize] = useState({});
     const [cal, setCal] = useState(dateObjectToState(initialCalendar, curCal as any));
     const [dateValue, setDateValue] = useState(isDateBlank ? '' : `${date.year}-${date.month}-${date.day}`);
     const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
@@ -169,6 +179,7 @@ const Datepicker = ({
         }
 
         document.querySelector<HTMLDivElement>(`#${id}`)!.focus();
+        onClose();
         setShowCal(false);
         setIsActive(false);
     };
@@ -312,12 +323,6 @@ const Datepicker = ({
                 closeCal(true);
             }
         }, 100);
-    };
-
-    const updateCalHeight = (ele: HTMLTableElement) => {
-        setCurCalSize({
-            height: ele.clientHeight + 80,
-        });
     };
 
     // when choosing the date and update the focus on the date in the calendar
@@ -530,15 +535,49 @@ const Datepicker = ({
         focusableElement.focus();
     });
 
+    const manageViewport = () => {
+        const popupElement = datepickerPopupRef.current;
+
+        const datepickerElement = datePickerRef.current;
+
+        if (!popupElement || !datepickerElement) {
+            return;
+        }
+
+        const boundingClientRect = popupElement.getBoundingClientRect();
+
+        const datepickerDimensions = datepickerElement.getBoundingClientRect();
+
+        const {height, bottom, right, left, width} = boundingClientRect;
+
+        const {top: datePickerTop} = datepickerDimensions;
+
+        const COLLISION_BUFFER = 48;
+
+        const viewportBottom = window.innerHeight;
+
+        const availableSpaceTop = datePickerTop - height + COLLISION_BUFFER;
+
+        const availableSpaceBottom = (datePickerTop + height + COLLISION_BUFFER);
+
+        const isOutOfBoundsTop = availableSpaceTop < 0;
+
+        const isOutOfBoundsBottom = viewportBottom < availableSpaceBottom;
+
+        const shouldOpenBottom = (isOutOfBoundsTop && isOutOfBoundsBottom) || !isOutOfBoundsBottom;
+
+        const direction = shouldOpenBottom ? 'bottom' : 'top';
+
+        setPopupDirection(direction);
+
+    }
+
     // set the initial height of the calendar
     // mark the current date in the calendar
     useEffect(() => {
         if (!currentCal.current) {
             return;
         }
-
-        // update height
-        updateCalHeight(currentCal.current.querySelector('.cmds-datepicker__calendar-table') as any);
 
         // mark the current date
         setCal({
@@ -547,16 +586,14 @@ const Datepicker = ({
             currentMonth: parseInt(curCal.month as any, 10) - 1,
             currentYear: parseInt(curCal.year as any, 10),
         });
-    }, [showCal]);
 
-    // Update the calendar height when moved to prev/next calendar
-    useEffect(() => {
-        if (!currentCal.current) {
-            return;
+        // trigger callback if the calendar opens
+        if (showCal === true) {
+            manageViewport();
+           onOpen();
         }
 
-        updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.cmds-datepicker__calendar-table') as any);
-    }, [cal]);
+    }, [showCal]);
 
     // Update the error message
     useEffect(() => {
@@ -573,6 +610,7 @@ const Datepicker = ({
     const datepickerClassNames = classNames({
         'cmds-datepicker': true,
         [`cmds-datepicker--version-${version}`]: true,
+        [`cmds-date-picker--direction-${popupDirection}`]: popupDirection,
         [`qa-datepicker-${qaOverride}`]: qaOverride,
         'has-no-label': hideLabel,
     });
@@ -580,6 +618,7 @@ const Datepicker = ({
     return (
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
             <div
+                ref={datePickerRef}
                 className={datepickerClassNames} onKeyDown={(event) => {
                 onKeyChange(event);
             }}>
@@ -602,7 +641,7 @@ const Datepicker = ({
                     />
                     {isClearable && dateValue !== '' && (
                         <div className="cmds-datepicker__clear">
-                            <Button id="clear" isIconOnly={true} onClick={handleClearClick}>
+                            <Button appearance="none" id="clear" isIconOnly={true} onClick={handleClearClick}>
                                 <CloseIcon color="#717a8a" size="small" />
                             </Button>
                         </div>
@@ -610,8 +649,8 @@ const Datepicker = ({
                 </div>
                 {showCal && (
                     <Fragment>
+                        <div ref={datepickerPopupRef} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
                         <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
-                        <div style={curCalSize} className={`qa-cmds-datepicker-calendar-view-${id} cmds-datepicker__calendars-view`}>
                             <div ref={calendars} className="cmds-datepicker__calendars">
                                 <div ref={prevCal} className="cmds-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />

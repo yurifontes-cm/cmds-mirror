@@ -37,6 +37,10 @@ const controls = [
                 name: 'Disable dates (only for Start date)',
                 id: 'hasDisabledDates',
             },
+            {
+                name: 'Open/close callbacks',
+                id: 'hasOpenClose',
+            },
         ],
     },
 ];
@@ -57,6 +61,7 @@ const DatepickerExamples = () => {
         hasDisabledDates: false,
         label: true,
         isClearable: false,
+        hasOpenClose: false,
     });
 
     useEffect(() => {
@@ -77,6 +82,7 @@ const DatepickerExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -114,6 +120,15 @@ const DatepickerExamples = () => {
 
     const [endDate, setEndDate] = useState({year: '2018', month: '12', day: '11'});
 
+    const openCloseCallbacks = exampleState.hasOpenClose ? {
+        onOpen: () => {
+            console.log('Datepicker opened!');
+        },
+        onClose: () => {
+            console.log('Datepicker closed!');
+        },
+    } : {};
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -134,8 +149,9 @@ const DatepickerExamples = () => {
                                     onDateChange={({year, month, day}) => {
                                         console.log('dateObj: ', {day, month, year});
                                         setSingleDate({year, month, day});
-                                        
+
                                     }}
+                                    {...openCloseCallbacks}
                                 />
                                 {exampleState.isRanged ? (
                                     <Datepicker
@@ -149,6 +165,7 @@ const DatepickerExamples = () => {
                                             console.log('dateObj: ', {day, month, year});
                                             setEndDate({day, month, year});
                                         }}
+                                        {...openCloseCallbacks}
                                     />
                                 ) : null}
                             </div>
@@ -206,7 +223,9 @@ const Example = () => {
                     future: {year: '2018', month: '12', day: '10'},
                 }}`
                         : ''
-                }
+                }${exampleState.hasOpenClose ? `
+                onOpen={() => { console.log('Datepicker opened!') }}
+                onClose={() => { console.log('Datepicker closed!') }}`: ``}
             />${
                 exampleState.isRanged
                     ? `
@@ -220,7 +239,9 @@ const Example = () => {
                 onDateChange={({day, month, year}) => {
                     setEndDate({day, month, year});
                     console.log('dateObj: ', dateObj);
-                }}
+                }}${exampleState.hasOpenClose ? `
+                onOpen={() => { console.log('Datepicker opened!') }}
+                onClose={() => { console.log('Datepicker closed!') }}`: ``}
             />
     `
                     : ''
