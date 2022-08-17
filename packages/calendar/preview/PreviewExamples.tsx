@@ -1,5 +1,6 @@
 import React, {useState, useRef} from 'react';
 import {Calendar} from '../src/Calendar';
+import {CalendarPopup} from '../src/CalendarPopup';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {staticExamples} from './StaticExamples';
 
@@ -73,6 +74,94 @@ const controlSetup = {
         isSiblingMonthsVisible: false,
         isWithinPopup: false,
     },
+}
+
+const PopupCalendarExample = ({controlState}) => {
+    const [isCalendarPopupOpen, setCalendarPopupOpen] = useState(true);
+
+    const [startDate, setStartDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [endDate, setEndDate] = useState({
+        day: undefined,
+        month: undefined,
+        year: undefined,
+    });
+
+    const [singleDate, setSingleDate] = useState({
+        day: 2,
+        month: 2,
+        year: 2020,
+    });
+
+    const disabledDate = {
+        day: 3,
+        month: 2,
+        year: 2020,
+    };
+
+    const calendarProps = {
+        date: singleDate,
+        onSelectStartDate: (dateObj) => {
+            setStartDate(dateObj as any);
+        },
+        onSelectEndDate: (dateObj) => {
+            setEndDate(dateObj as any);
+        },
+        disabledDatesBy: controlState.disabledCustom
+            ? (dateObj) => {
+                  const {day, month, year} = dateObj;
+
+                  if (day > 5 && day < 10) {
+                      return true;
+                  }
+
+                  return false;
+              }
+            : () => false,
+        startDate,
+        endDate,
+        disabledDatesAfter: controlState.disabledAfter ? disabledDate : undefined,
+        disabledDatesBefore: controlState.disabledBefore ? disabledDate : undefined,
+        onSelectDate: setSingleDate,
+        numberOfMonths: controlState.numberOfMonths,
+        type: controlState.type,
+        id: 'calendar-example',
+        isSiblingMonthsVisible: controlState.isSiblingMonthsVisible,
+    };
+
+
+    return (<div>
+        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '16px'}}>
+        <button
+            type="button"
+            onClick={() => {
+            setSingleDate({day: 3, month: 2, year: 2022});
+        }}>Set a date to Feb 3 2022</button>
+            <button
+            type="button"
+            onClick={() => {
+            setSingleDate({day: undefined, month: undefined, year: undefined});
+        }}>Clear single date</button>
+        </div>
+        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridGap: '16px'}}>
+        <button type="button" onClick={() => {
+            setStartDate({day: 8, month: 2, year: 2022});
+        }}>Set range start to Feb 8 2022</button>
+        <button type="button" onClick={() => {
+            setEndDate({day: 15, month: 2, year: 2022});
+        }}>Set range end to Feb 15 2022</button>
+        <button type="button" onClick={() => {
+            setStartDate({day: undefined, month: undefined, year: undefined});
+            setEndDate({day: undefined, month: undefined, year: undefined});
+        }}>Clear range</button>
+        </div>
+        
+        <CalendarPopup {...calendarProps} />
+    </div>);
 }
 
 
@@ -280,6 +369,12 @@ const examples = [
 
 return calendarCodeOutput;
         },
+    },
+    {
+        name: 'CalendarPopup',
+        category: 'CalendarPopup',
+        component: PopupCalendarExample,
+        controlSetup,
     },
    ...staticExamples,
 ];
