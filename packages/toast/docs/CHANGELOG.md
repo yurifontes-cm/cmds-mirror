@@ -1,3 +1,6 @@
+#### 6.0.0 (19 Aug 2022)
+* Change: Replace close icon with IconButton.
+
 #### 9.3.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
