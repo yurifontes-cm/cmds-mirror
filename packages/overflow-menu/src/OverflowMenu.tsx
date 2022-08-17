@@ -101,6 +101,8 @@ interface Props {
     menuTitle?: string;
     offsetHorizontal?: number;
     offsetVertical?: number;
+    onOpen?: () => void;
+    onClose?: () => void;
     position: Position;
     qaOverride?: string;
     buttonSlot?: React.ReactElement<HTMLButtonElement>;
@@ -155,6 +157,14 @@ class OverflowMenu extends PureComponent<Props, State> {
          * Applies a vertical offset (in pixels) for the open menu. Will apply relative to the menu trigger.
          */
         offsetVertical: PropTypes.number,
+        /**
+         * Callback for when the OverflowMenu opens.
+         */
+        onOpen: PropTypes.func,
+        /**
+         * Callback for when the OverflowMenu closes.
+         */
+        onClose: PropTypes.func,
         /**
          * Specifies the position of the overflow menu relative to the menu trigger.
          */
@@ -250,16 +260,23 @@ class OverflowMenu extends PureComponent<Props, State> {
 
     clickOutside = (e: MouseEvent): void => {
         const {id} = this.props;
+        const {isActive} = this.state;
 
         const prependedId = prependId(id);
 
-        domClickOutside(
-            id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'],
-            this.closeWithoutFocus
-        )(e);
+        if (isActive) {
+            domClickOutside(
+                id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'],
+                this.closeWithoutFocus
+            )(e);
+        }
     };
 
     closeWithoutFocus = () => {
+        const {onClose = () => {}} = this.props;
+
+        onClose();
+
         if (this.isComponentMounted) {
             this.setState(() => {
                 return {
@@ -270,6 +287,11 @@ class OverflowMenu extends PureComponent<Props, State> {
     };
 
     closeMenu = (shouldFocusTriggerOnMenuItemSelect: Boolean) => (): void => {
+
+        const {onClose = () => {}} = this.props;
+
+        onClose();
+
         if (!shouldFocusTriggerOnMenuItemSelect) {
             this.closeWithoutFocus();
             return;
@@ -297,6 +319,11 @@ class OverflowMenu extends PureComponent<Props, State> {
     // HITTING DOWN NOW OPENS BOTH
 
     openMenu = (): void => {
+
+        const {onOpen = () => {}} = this.props;
+
+        onOpen();
+
         this.setState(
             () => {
                 return {
@@ -329,6 +356,9 @@ class OverflowMenu extends PureComponent<Props, State> {
 
     openMenuKeys = (event: KeyboardEvent): void => {
         event!.preventDefault();
+        const {onOpen = () => {}} = this.props;
+
+        onOpen();
         document.addEventListener('click', this.clickOutside);
 
         this.setState(
