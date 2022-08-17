@@ -81,6 +81,7 @@ class Banner extends PureComponent<Props, {}> {
 
         const classList = classNames({
             'cmds-banner': true,
+            'cmds-banner--has-close-button': callBackFn,
             [`cmds-banner--${appearance}`]: appearance,
             [`cmds-banner--${type}`]: type,
             [`qa-banner--${id}`]: id && !qaOverride,

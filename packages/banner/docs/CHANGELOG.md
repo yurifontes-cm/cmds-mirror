@@ -1,3 +1,8 @@
+#### 12.0.0 (19 Aug 2022)
+* Change: Replace close icon with IconButton.
+* Remove: Deprecate `--cmds-interface-banner-close-icon-dimensions` as IconButton has been introduced to enforce consistency.
+* Remove: Smarts around close button sizing.
+
 #### 11.3.0 (6 Dec 2021)
 * Add: Custom property for heading `margin-top`: `--cmds-interface-banner-heading-margin-top`. Move the margin-top from the `.cmds-banner__content` to the `.cmds-banner__heading` since it was relevant to the heading, not the content and provides more flexibility if the header is not present.
 
