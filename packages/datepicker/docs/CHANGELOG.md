@@ -1,3 +1,7 @@
+
+### 2.10.0 (16 Aug 2022)
+* Add: internal viewport detection to `Datepicker` so when it is near the bottom edge of the screen it will open upward. If there is no space top or bottom, it will open downward.
+
 ## 2.9.0 (15 Aug 2022)
 * Add: `onOpen` and `onClose` callbacks to track the `Datepicker` opening and closing.
 

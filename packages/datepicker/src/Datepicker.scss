@@ -1,24 +1,19 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+.cmds-datepicker {
+    position: relative;
+}
+
 .cmds-datepicker .cmds-form-hint {
     position: absolute;
 }
 
 .cmds-datepicker__nav-wrapper {
+    left: 0;
     position: absolute;
+    top: -12px;
     width: $cmds-datepicker-width;
-}
-
-.cmds-datepicker__nav {
-    opacity: 0.6;
-    position: absolute;
-    top: rem(36);
-    z-index: 10;
-}
-
-.cmds-datepicker__nav > svg {
-    display: block;
 }
 
 .cmds-datepicker__nav-prev {
@@ -28,6 +23,10 @@
 
 .cmds-datepicker__nav-next {
     right: rem(32);
+}
+
+.cmds-datepicker__nav > svg {
+    display: block;
 }
 
 .cmds-datepicker__input-wrapper {
@@ -56,11 +55,23 @@
  * [1]: to stack the calendar above the sticky header (z-index: 6), it should be at least 7
  */
 
+.cmds-date-picker--direction-top .cmds-datepicker__calendars-view {
+    top: calc(-1px * ($cmds-datepicker-calendar-height - 10));
+}
+
+.cmds-datepicker__nav {
+    opacity: 0.6;
+    position: absolute;
+    top: rem(36);
+    z-index: 10;
+}
+
 .cmds-datepicker__calendars-view {
     background: $cmds-datepicker-calendar-background;
     border: 1px solid $cmds-datepicker-calendar-background;
     border-radius: rem($cmds-datepicker-calendar-border-radius);
     box-shadow: $cmds-datepicker-calendar-shadow;
+    height: rem($cmds-datepicker-calendar-height);
     margin-top: rem($cmds-datepicker-calendar-top-offset);
     min-height: rem($cmds-datepicker-calendar-min-height);
     overflow: hidden;
@@ -71,6 +82,7 @@
 }
 
 .cmds-datepicker__calendars {
+    bottom: auto;
     display: flex;
     left: -50%;
     position: absolute;
