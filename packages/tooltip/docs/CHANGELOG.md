@@ -1,3 +1,6 @@
+#### 7.1.0 (17 Aug 2022)
+* Add: `forwardRef` to `<TooltipPopover>` to make it easier for cases where you need to detect the height of the tooltip.
+
 #### 7.0.0 (26 Apr 2022)
 * Change: Swap `top-left` and `top-right`, and `bottom-left` and `bottom-right` styling, as these property descriptions were incorrectly reversed.
 * Fix: Incorrectly applied `offsetArrow` on `top-center` and `bottom-center` Tooltip positions.
