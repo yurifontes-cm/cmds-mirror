@@ -1,12 +1,13 @@
 import React, {useState, useEffect} from 'react';
 import {Calendar} from './Calendar';
+import {CalendarProps} from './Calendar';
 
-interface CalendarPopupProps {
+type CalendarPopupProps = CalendarProps & {
     onOpen?: () => void;
     onClose?: () => void;
 }
 
-const CalendarPopup = () => {
+const CalendarPopup = ({onOpen, onClose,...restCalendarProps}: CalendarPopupProps) => {
 
     const [isActive, setIsActive] = useState(false);
 
@@ -15,16 +16,16 @@ const CalendarPopup = () => {
     }, [isActive]);
 
     return (
-        <div>
+        <div className="cmds-calendar-popup">
             <button
                 onClick={() => {
                 setIsActive(!isActive);
             }}>trigger</button>
 
             {isActive
-            ? <React.Fragment>
-                <Calendar />
-            </React.Fragment>
+            ? <div className="cmds-calendar-popup__content">
+                <Calendar {...restCalendarProps} />
+            </div>
             : null}
         </div>
     )

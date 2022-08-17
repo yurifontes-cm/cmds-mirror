@@ -107,7 +107,7 @@ type RangedCalendar = {
     version?: 'legacy' | 'current' | 'next';
 };
 
-type CalendarProps = SingleCalendar | RangedCalendar;
+export type CalendarProps = SingleCalendar | RangedCalendar;
 
 export interface KeyDown extends DateType {
     key?: string;
