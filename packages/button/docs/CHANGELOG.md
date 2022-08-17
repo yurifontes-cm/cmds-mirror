@@ -1,3 +1,7 @@
+
+#### 20.2.0 (17 Aug 2022)
+* Update: Disabled buttons no longer have selectable text.
+
 #### 20.1.0 (3 Aug 2022)
 * Update: Add focus ring to IconButton with `simple` appearance.
 
