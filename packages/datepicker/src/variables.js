@@ -12,7 +12,7 @@ const categories = {
 const variables = [
 	{
 		id: '$cmds-datepicker-calendar-height',
-		value: '364',
+		value: '368',
 		category: categories.size,
 		displayProperty: 'padding',
 	},
