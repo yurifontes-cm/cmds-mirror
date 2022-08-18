@@ -1,4 +1,4 @@
-#### 6.0.0 (19 Aug 2022)
+#### 10.0.0 (19 Aug 2022)
 * Change: Replace close icon with IconButton.
 
 #### 9.3.0 (20 Apr 2021)
