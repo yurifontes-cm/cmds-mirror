@@ -1,9 +1,9 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
+import {CautionIcon, CloseCircleIcon, CloseIcon, InfoIcon, TickIcon} from '@cmds/icon';
+import {IconButton} from '@cmds/button';
 import './Banner.scss';
-import {CloseButton} from '@cmds/close-button';
 
 export interface Props {
     appearance: 'error' | 'info' | 'caution' | 'success';
@@ -81,6 +81,7 @@ class Banner extends PureComponent<Props, {}> {
 
         const classList = classNames({
             'cmds-banner': true,
+            'cmds-banner--has-close-button': callBackFn,
             [`cmds-banner--${appearance}`]: appearance,
             [`cmds-banner--${type}`]: type,
             [`qa-banner--${id}`]: id && !qaOverride,
@@ -111,13 +112,16 @@ class Banner extends PureComponent<Props, {}> {
                     </div>
                 </div>
                 {callBackFn && (
-                    <CloseButton
-                        className="cmds-banner__close"
-                        ariaLabel="Close the banner"
-                        onClick={callBackFn}
-                        size="small"
-                        spacing="even"
-                    />
+                    <div className="cmds-banner__close">
+                        <IconButton
+                            id="banner-close"
+                            appearance="simple"
+                            onClick={callBackFn}
+                            iconTitle="Close the banner"
+                        >
+                            <CloseIcon size="small" />
+                        </IconButton>
+                    </div>
                 )}
             </div>
         );

@@ -1,3 +1,7 @@
+#### 5.0.0 (19 Aug 2022)
+* Change: Replace close icon with IconButton.
+* Remove: Deprecate `--cmds-interface-box-close-icon-dimensions`, `--cmds-interface-box-close-icon-spacing-horizontal`, and `--cmds-interface-box-close-icon-spacing-vertical` as IconButton has been introduced to enforce consistency.
+
 #### 4.4.0 (9 Nov 2021)
 * Add: New properties to custom property interface to customise positioning and size of close icon:
     - `--cmds-interface-box-close-icon-dimensions`

@@ -212,7 +212,7 @@ const Example = () => {
                 }${
                     exampleState.isDismissible
                         ? `
-            onClose={() => closeMe()} //write your own function`
+            onClose={() => closeMe()} // write your own function`
                         : ''
                 }
             appearance="${exampleState.appearance}" 

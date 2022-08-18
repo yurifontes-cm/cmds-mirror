@@ -10,7 +10,6 @@
     --cmds-interface-banner-font-size: rem($cmds-g-font-size--base);
     --cmds-interface-banner-line-height: $cmds-g-line-height;
     --cmds-interface-banner-icon-dimensions: rem($cmds-banner-icon-min-width);
-    --cmds-interface-banner-close-icon-dimensions: rem(16);
 }
 
 .cmds-banner {
@@ -34,6 +33,14 @@
     svg {
         display: block;
     }
+}
+
+/**
+ * 1. Adding small amount of clearance to right padding to avoid close button butting into content.
+ */
+
+.cmds-banner.cmds-banner--has-close-button {
+    padding-right: calc(var(--cmds-interface-banner-spacing-horizontal) + 4px); // [1]
 }
 
 .cmds-banner--success {
@@ -139,14 +146,14 @@
     }
 }
 
-.cmds-banner__close {
-    padding-bottom: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
-    padding-left: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
-    padding-right: calc(0.625 * var(--cmds-interface-banner-spacing-horizontal));
-    padding-top: calc(2 / 3 * var(--cmds-interface-banner-spacing-vertical));
-}
+/**
+ * 1. The spacing of the area around the close icon that is part of the close button,
+ *    plus 7px, totals to the desired 16px.
+ */
 
-.cmds-banner__close svg {
-    height: var(--cmds-interface-banner-close-icon-dimensions);
-    width: var(--cmds-interface-banner-close-icon-dimensions);
+.cmds-banner__close {
+    --cmds-interface-icon-button-simple-padding: 4px;
+    position: absolute;
+    right: 7px; // [1]
+    top: 7px; // [1]
 }
