@@ -100,7 +100,7 @@ class Box extends PureComponent<Props, {}> {
                 {onClose && (
                     <div className="cmds-box__close">
                         <IconButton
-                            id="banner-close"
+                            id={`box-close-${id}`}
                             appearance="simple"
                             onClick={onClose}
                             iconTitle="Close box"

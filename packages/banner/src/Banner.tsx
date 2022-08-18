@@ -114,7 +114,7 @@ class Banner extends PureComponent<Props, {}> {
                 {callBackFn && (
                     <div className="cmds-banner__close">
                         <IconButton
-                            id="banner-close"
+                            id={`banner-close-${id}`}
                             appearance="simple"
                             onClick={callBackFn}
                             iconTitle="Close the banner"

@@ -81,7 +81,7 @@ class Toast extends PureComponent<Props> {
                     {onClose && (
                         <div className={toastCloseClassList}>
                             <IconButton
-                                id="banner-close"
+                                id={`toast-close-${id}`}
                                 appearance="simple"
                                 onClick={onClose}
                                 iconTitle="Close box"
