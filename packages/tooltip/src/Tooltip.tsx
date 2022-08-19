@@ -205,15 +205,15 @@ class Tooltip extends PureComponent<Props> {
 
         const Tag = isInline ? 'span' : 'div';
 
-        // const tooltipVisibilityStyle = generateTooltipVisibilityStyle({
-        //     isCssControlled,
-        //     isActive,
-        //     offset,
-        //     offsetArrow,
-        //     position,
-        // });
+        const tooltipVisibilityStyle = generateTooltipVisibilityStyle({
+            isCssControlled,
+            isActive,
+            offset,
+            offsetArrow,
+            position,
+        });
 
-        // const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
+        const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
 
         const displayTooltipTrigger = (trigger: React.ReactNode) => {
             return (
@@ -226,25 +226,25 @@ class Tooltip extends PureComponent<Props> {
             );
         };
 
-        // const displayTooltipBubble = (content: React.ReactNode) => {
-        //     return (
-        //         <Tag className="cmds-tooltip__inner" style={tooltipVisibilityStyle}>
-        //             <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipWidth}>
-        //                 <span aria-hidden={true} className="cmds-tooltip__arrow" style={tooltipArrowOffset} />
-        //                 {content}
-        //             </Tag>
-        //         </Tag>
-        //     );
-        // };
+        const displayTooltipBubble = (content: React.ReactNode) => {
+            return (
+                <Tag className="cmds-tooltip__inner" style={tooltipVisibilityStyle}>
+                    <SolarTooltip id={id}>
+                        {content}
+                    </SolarTooltip>
+                    {/* <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipWidth}>
+                        <span aria-hidden={true} className="cmds-tooltip__arrow" style={tooltipArrowOffset} />
+                        {content}
+                    </Tag> */}
+                </Tag>
+            );
+        };
 
 
         const displayTooltipSlot = (
             <div className={classList}>
                 {displayTooltipTrigger(tooltipTriggerSlot)}
-                <SolarTooltip id={id}>
-                    {tooltipSlot}
-                </SolarTooltip>
-                {/* {displayTooltipBubble(tooltipSlot)} */}
+                {displayTooltipBubble(tooltipSlot)}
             </div>
         );
 
