@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React from 'react';
 import {Avatar as SolarAvatar} from '@solar/react-avatar';
 import classNames from 'classnames';
 import './Avatar.scss';
@@ -77,6 +77,7 @@ const Avatar = ({
 
     return (
         <SolarAvatar
+            avatarUrl={hasValidAvatarUrl ? avatarUrl : undefined}
             initials={showInitials[size]}
             fallbackIcon={showFallback}
             className={classNames({
@@ -87,27 +88,6 @@ const Avatar = ({
             [`qa-avatar-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         })} />
-        // <div
-            // className={classNames({
-            //     'cmds-avatar': true,
-            //     [`cmds-avatar--size-${size}`]: size,
-            //     'cmds-avatar--is-inactive': !isActive,
-            //     'cmds-avatar--is-gravatar-active': hasValidAvatarUrl,
-            //     [`qa-avatar-${id}`]: id && !qaOverride,
-            //     [`qa-${qaOverride}`]: qaOverride,
-            // })}
-        // >
-        //     {hasValidAvatarUrl ? (
-        //         <img className="cmds-avatar__gravatar" src={avatarUrl} alt={`${name ? `Avatar for ${name}` : 'User avatar'}`} />
-        //     ) : (
-        //         <React.Fragment>
-        //             {initials
-        //                 ? <div className="cmds-avatar__initials">{showInitials[size]}</div>
-        //                 : showFallback
-        //             }
-        //         </React.Fragment>
-        //     )}
-        // </div>
     )
 }
 
