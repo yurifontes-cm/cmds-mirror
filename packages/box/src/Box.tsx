@@ -19,6 +19,10 @@ interface Props {
      */
     children: React.ReactNode | React.ReactNode[];
     /**
+     * A unique identifier for the component.
+     */
+    id: string;
+    /**
      * A hook to fire when the close button is clicked. To be set in the parent component.
      * The close button will only appear if this is specified.
      */
@@ -63,6 +67,7 @@ class Box extends PureComponent<Props, {}> {
         const {
             appearance,
             children,
+            id,
             onClose,
             spacing,
             bottomSpacing,
@@ -100,7 +105,7 @@ class Box extends PureComponent<Props, {}> {
                 {onClose && (
                     <div className="cmds-box__close">
                         <IconButton
-                            id="box-close"
+                            id={`box-close-${id}`}
                             appearance="simple"
                             onClick={onClose}
                             iconTitle="Close box"
