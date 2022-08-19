@@ -1,5 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
+@import '@solar/react-avatar/dist/style.css';
 
 :root {
     --cmds-interface-avatar-background-color: $cmds-avatar-background-color;

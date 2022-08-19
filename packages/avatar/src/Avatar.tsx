@@ -1,14 +1,10 @@
 import React, {useState, useEffect, useRef} from 'react';
+import {Avatar as SolarAvatar} from '@solar/react-avatar';
 import classNames from 'classnames';
 import './Avatar.scss';
 import {UserIcon} from '@cmds/icon';
 
 import {
-    isAlpha,
-    isLowerCase,
-    valueIncludes,
-    splitValueByCharacter,
-    getFirstLetters,
     getNameInitials,
 } from './avatarUtils';
 
