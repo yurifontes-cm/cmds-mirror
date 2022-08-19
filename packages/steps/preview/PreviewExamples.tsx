@@ -59,7 +59,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     You (or someone else) will need access to your domain's DNS host to complete this.
                 </Spacing>
                 <div>
-                    <Box spacing="medium">
+                    <Box id="steps-preview-box" spacing="medium">
                         <Spacing bottom="base">
                             <h2 className="cmds-typography-subtitle">
                                 <em>No menu no taco 🌮</em> is ready to send to 82,675 recipients
@@ -210,7 +210,7 @@ const examples = [
         You (or someone else) will need access to your domain's DNS host to complete this.
     </Spacing>
     <div>
-        <Box spacing="medium">
+        <Box id="steps-preview-box" spacing="medium">
             <Spacing bottom="base">
                 <h2 className="cmds-typography-subtitle">
                     <em>No menu no taco 🌮</em> is ready to send to 82,675 recipients

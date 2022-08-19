@@ -360,7 +360,7 @@ const ASection = ({name, id}: {name: string; id: string}) => {
     }, [test]);
 
     return (
-        <Box spacing="medium">
+        <Box id="subnavigation-section-box" spacing="medium">
             <h1 ref={h1Ref} className="cmds-typography-subtitle">
                 // Section header here
             </h1>

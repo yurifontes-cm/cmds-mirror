@@ -12,7 +12,7 @@ const Test = () => {
     let {test, secondary} = useParams();
 
     return (
-        <Box spacing="medium">
+        <Box id="subnavigation-example-box" spacing="medium">
             <h1 className="cmds-typography-subtitle">{NAME_MAP[test] ? NAME_MAP[test] : test}</h1>
             {secondary ? (
                 <p className="c-test__secondary-result">
@@ -61,7 +61,7 @@ const ASection = ({name, id}: {name: string; id: string}) => {
     }, [test]);
 
     return (
-        <Box spacing="medium">
+        <Box id="subnavigation-section-example-box" spacing="medium">
             <h1 ref={h1Ref} className="cmds-typography-subtitle">
                 {name}
             </h1>

@@ -876,7 +876,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Box: (href) => (
         <ComponentThumbnail href={href} scale="0.6">
             <div style={{marginLeft: '-4rem', marginRight: '-4rem'}}>
-                <Box appearance="light">
+                <Box id="thumbnail-example" appearance="light">
                     <Spacing between="base" horizontal="medium" vertical="medium">
                         <h2 className="cmds-heading-sub-title">Send your first email</h2>
                         <p>Try our drag-and-drop email builder</p>
