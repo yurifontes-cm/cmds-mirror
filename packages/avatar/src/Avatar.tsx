@@ -76,27 +76,38 @@ const Avatar = ({
     const showFallback = customFallback ? customFallback : <UserIcon size={iconSize[size] as IconSize} />;
 
     return (
-        <div
+        <SolarAvatar
+            initials={showInitials[size]}
+            fallbackIcon={showFallback}
             className={classNames({
-                'cmds-avatar': true,
-                [`cmds-avatar--size-${size}`]: size,
-                'cmds-avatar--is-inactive': !isActive,
-                'cmds-avatar--is-gravatar-active': hasValidAvatarUrl,
-                [`qa-avatar-${id}`]: id && !qaOverride,
-                [`qa-${qaOverride}`]: qaOverride,
-            })}
-        >
-            {hasValidAvatarUrl ? (
-                <img className="cmds-avatar__gravatar" src={avatarUrl} alt={`${name ? `Avatar for ${name}` : 'User avatar'}`} />
-            ) : (
-                <React.Fragment>
-                    {initials
-                        ? <div className="cmds-avatar__initials">{showInitials[size]}</div>
-                        : showFallback
-                    }
-                </React.Fragment>
-            )}
-        </div>
+            'cmds-avatar': true,
+            [`cmds-avatar--size-${size}`]: size,
+            'cmds-avatar--is-inactive': !isActive,
+            'cmds-avatar--is-gravatar-active': hasValidAvatarUrl,
+            [`qa-avatar-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        })} />
+        // <div
+            // className={classNames({
+            //     'cmds-avatar': true,
+            //     [`cmds-avatar--size-${size}`]: size,
+            //     'cmds-avatar--is-inactive': !isActive,
+            //     'cmds-avatar--is-gravatar-active': hasValidAvatarUrl,
+            //     [`qa-avatar-${id}`]: id && !qaOverride,
+            //     [`qa-${qaOverride}`]: qaOverride,
+            // })}
+        // >
+        //     {hasValidAvatarUrl ? (
+        //         <img className="cmds-avatar__gravatar" src={avatarUrl} alt={`${name ? `Avatar for ${name}` : 'User avatar'}`} />
+        //     ) : (
+        //         <React.Fragment>
+        //             {initials
+        //                 ? <div className="cmds-avatar__initials">{showInitials[size]}</div>
+        //                 : showFallback
+        //             }
+        //         </React.Fragment>
+        //     )}
+        // </div>
     )
 }
 

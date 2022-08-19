@@ -11,29 +11,29 @@
  *  Avatar
  */
 
-.cmds-avatar {
-    align-items: center;
-    background-color: var(--cmds-interface-avatar-background-color);
-    border-radius: 50%;
-    color: var(--cmds-interface-avatar-text-color);
-    display: flex;
-    justify-content: center;
-}
+// .cmds-avatar {
+//     align-items: center;
+//     background-color: var(--cmds-interface-avatar-background-color);
+//     border-radius: 50%;
+//     color: var(--cmds-interface-avatar-text-color);
+//     display: flex;
+//     justify-content: center;
+// }
 
-.cmds-avatar.cmds-avatar--is-gravatar-active {
-    background-color: none;
-}
+// .cmds-avatar.cmds-avatar--is-gravatar-active {
+//     background-color: none;
+// }
 
-.cmds-avatar__gravatar {
-    border-radius: 50%;
-}
+// .cmds-avatar__gravatar {
+//     border-radius: 50%;
+// }
 
-.cmds-avatar__initials {
-    font-family: $cmds-g-font-family-graphik;
-    font-size: rem($cmds-avatar-size-base-font-size);
-    font-weight: $cmds-avatar-font-weight;
-    text-align: center;
-}
+// .cmds-avatar__initials {
+//     font-family: $cmds-g-font-family-graphik;
+//     font-size: rem($cmds-avatar-size-base-font-size);
+//     font-weight: $cmds-avatar-font-weight;
+//     text-align: center;
+// }
 
 .cmds-avatar.cmds-avatar--size-small,
 .cmds-avatar.cmds-avatar--size-small .cmds-avatar__gravatar {
@@ -41,9 +41,9 @@
     width: rem($cmds-avatar-size-small-dimensions);
 }
 
-.cmds-avatar.cmds-avatar--size-small .cmds-avatar__gravatar {
-    min-width: rem($cmds-avatar-size-small-dimensions);
-}
+// .cmds-avatar.cmds-avatar--size-small .cmds-avatar__gravatar {
+//     min-width: rem($cmds-avatar-size-small-dimensions);
+// }
 
 .cmds-avatar.cmds-avatar--size-base,
 .cmds-avatar.cmds-avatar--size-base .cmds-avatar__gravatar {
@@ -69,6 +69,6 @@
     font-size: rem($cmds-avatar-size-small-font-size);
 }
 
-.cmds-avatar.cmds-avatar--is-inactive .cmds-avatar__gravatar {
-    filter: grayscale(100%);
-}
+// .cmds-avatar.cmds-avatar--is-inactive .cmds-avatar__gravatar {
+//     filter: grayscale(100%);
+// }
