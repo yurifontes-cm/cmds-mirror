@@ -1,5 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
+@import '@solar/react-tooltip/dist/style.css';
 
 .cmds-tooltip {
     display: inline-block;

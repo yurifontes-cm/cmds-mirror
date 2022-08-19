@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
+import {Tooltip as SolarTooltip} from '@solar/react-tooltip';
 import './Tooltip.scss';
 
 export type Position =
