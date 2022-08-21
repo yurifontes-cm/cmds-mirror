@@ -213,6 +213,10 @@ class Tooltip extends PureComponent<Props> {
             position,
         });
 
+        const customProps = {
+            '--solar-interface-tooltip-width': width,
+        }
+
         const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
 
         const displayTooltipTrigger = (trigger: React.ReactNode) => {
@@ -228,7 +232,7 @@ class Tooltip extends PureComponent<Props> {
 
         const displayTooltipBubble = (content: React.ReactNode) => {
             return (
-                <Tag className="cmds-tooltip__inner" style={tooltipVisibilityStyle}>
+                <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customProps}}>
                     <SolarTooltip id={id}>
                         {content}
                     </SolarTooltip>
