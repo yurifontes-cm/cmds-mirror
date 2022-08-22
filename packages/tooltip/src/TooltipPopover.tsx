@@ -1,4 +1,5 @@
 import React, {forwardRef} from 'react';
+import {Tooltip as SolarTooltip} from '@solar/react-tooltip';
 import classNames from 'classnames';
 import './TooltipPopover.scss';
 
@@ -12,33 +13,38 @@ type ArrowPosition =
     | 'top-left'
     | 'top-right';
 
-interface tooltipPopoverArrowOffset {
+interface TooltipPopoverArrowOffset {
     offsetArrow?: number;
-    arrowPosition: ArrowPosition;
+    position: ArrowPosition;
 }
 
 interface DirectionDictionary {
     [key: string]: object;
 }
 
-const gettooltipPopoverArrowOffset = ({offsetArrow, arrowPosition}: tooltipPopoverArrowOffset) => {
+type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center';
+
+const getTooltipPopoverArrowOffset = ({offsetArrow, position}: TooltipPopoverArrowOffset) => {
     if (!offsetArrow) {
         return {};
     }
 
     const directions: DirectionDictionary = {
-        'bottom-center': {left: [`calc(50% + ${offsetArrow}px)`]},
-        'top-center': {left: [`calc(50% + ${offsetArrow}px)`]},
-        'top-left': {left: [`${offsetArrow}px`]},
-        'bottom-left': {left: [`${offsetArrow}px`]},
-        'bottom-right': {right: [`${offsetArrow}px`]},
-        'top-right': {right: [`${offsetArrow}px`]},
-        'left-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
-        'right-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
+        'bottom-center': {'--solar-interface-tooltip-arrow-position-left': [`calc(50% + ${offsetArrow}px)`]},
+        'top-center': {'--solar-interface-tooltip-arrow-position-left': [`calc(50% + ${offsetArrow}px)`]},
+        'top-right': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
+        'bottom-right': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
+        'bottom-left': {'--solar-interface-tooltip-arrow-position-left': [`calc(20px + ${offsetArrow}px)`]},
+        'top-left': {'--solar-interface-tooltip-arrow-position-left': [`calc(20px + ${offsetArrow}px)`]},
+        'left-middle': {
+            '--cmds-tooltip-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`],
+        },
+        'right-middle': {'--cmds-tooltip-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`]},
     };
 
-    return directions[arrowPosition] || {};
+    return directions[position] || {};
 };
+
 
 interface Props {
     /**
@@ -79,7 +85,7 @@ interface Props {
     version?: 'legacy' | 'current' | 'next';
 }
 
-const TooltipPopover = forwardRef<HTMLDivElement, Props>(({
+const TooltipPopover = forwardRef<HTMLSpanElement, Props>(({
         arrowPosition = 'top-center',
         children,
         id,
@@ -101,19 +107,27 @@ const TooltipPopover = forwardRef<HTMLDivElement, Props>(({
         [`qa-${qaOverride}`]: qaOverride,
     });
 
-    const tooltipPopoverStyle = {width};
+    const tooltipPopoverArrowOffset = getTooltipPopoverArrowOffset({offsetArrow, position: arrowPosition});
 
-    const tooltipPopoverArrowOffset = gettooltipPopoverArrowOffset({offsetArrow, arrowPosition});
+    const tooltipPopoverStyle = {width, '--solar-interface-tooltip-width': width, ...tooltipPopoverArrowOffset};
+
+    const arrowPositions: {[key: string]: SolarTooltipPosition} = {
+        'bottom-center': 'bottom-center',
+        'top-center': 'top-center',
+        'top-right': 'top-center',
+        'bottom-right': 'bottom-center',
+        'bottom-left': 'bottom-center',
+        'top-left': 'top-center',
+        'left-middle': 'left-middle',
+        'right-middle': 'right-middle',
+    }
 
     return (
-        <div ref={ref} className={classList} id={id} role="tooltip" style={tooltipPopoverStyle}>
-            <span
-                aria-hidden={false}
-                className="cmds-tooltip-popover__arrow"
-                style={tooltipPopoverArrowOffset}
-            />
-            {children}
-        </div>
+        <span ref={ref} className={classList} id={id} style={tooltipPopoverStyle}>
+            <SolarTooltip arrowPosition={arrowPositions[arrowPosition]} id={`tooltip-popover-${id}`}>
+                {children}
+            </SolarTooltip>
+        </span>
     );
 });
 
