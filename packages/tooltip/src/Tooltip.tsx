@@ -13,6 +13,8 @@ export type Position =
     | 'top-left'
     | 'top-right';
 
+type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center';
+
 interface ToolTipVisibilityStyle {
     isCssControlled: boolean;
     isActive?: boolean;
@@ -166,12 +168,13 @@ const Tooltip = ({
     offsetArrow,
     position = 'bottom-center',
     type = 'tooltip',
-    width,
+    width = '268px',
     qaOverride,
     tooltipSlot,
     tooltipTriggerSlot,
     textAlign,
-    version = 'current'}: Props) => {
+    version = 'current',
+}: Props) => {
 
     const classList = classNames({
         'cmds-tooltip': true,
@@ -195,7 +198,7 @@ const Tooltip = ({
         position,
     });
 
-    const customProps = {
+    const customPropsWidth = {
         '--solar-interface-tooltip-width': width,
     }
 
@@ -212,12 +215,26 @@ const Tooltip = ({
         );
     };
 
+    const arrowPositions: {[key: string]: SolarTooltipPosition} = {
+        'bottom-center': 'top-center',
+        'top-center': 'bottom-center',
+        'top-right': 'bottom-center',
+        'bottom-right': 'top-center',
+        'bottom-left': 'top-center',
+        'top-left': 'bottom-center',
+        'left-middle': 'right-middle',
+        'right-middle': 'left-middle',
+    }
+
+    // const arrowOffsetStyles = arrowOffsetProps[position];
+
+
     // TODO: make offset work
 
     const displayTooltipBubble = (content: React.ReactNode) => {
         return (
-            <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customProps}}>
-                <SolarTooltip arrowPosition={position} id={id}>
+            <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customPropsWidth}}>
+                <SolarTooltip arrowPosition={arrowPositions[position]} id={id}>
                     {content}
                 </SolarTooltip>
                 {/* <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipWidth}>

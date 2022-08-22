@@ -49,7 +49,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         textAlign: exampleState.textAlign,
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
-                        offset: exampleState.offset,
+                        offset: exampleState.offset === undefined ? undefined : exampleState.offset,
                         offsetArrow: exampleState.offsetArrow,
                     }}
                 />
@@ -72,7 +72,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         textAlign: exampleState.textAlign,
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
-                        offset: exampleState.offset,
+                        offset: exampleState.offset === undefined ? undefined : exampleState.offset,
                         offsetArrow: exampleState.offsetArrow,
                     }}
                 />
@@ -440,7 +440,7 @@ const controlSetup = {
     controls,
     defaultState: {
         position: 'bottom-right',
-        offset: 0,
+        offset: undefined,
         offsetArrow: 0,
         trigger: 'inline',
         width: 'default',
