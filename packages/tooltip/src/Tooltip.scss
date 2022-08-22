@@ -321,7 +321,23 @@
     --solar-interface-tooltip-font-size: rem($cmds-tooltip-font-size);
     --solar-interface-tooltip-padding: rem($cmds-tooltip-spacing-inside);
     --solar-interface-tooltip-shadow: $cmds-tooltip-shadow;
-    --solar-interface-tooltip-text-align: left;
     --solar-interface-tooltip-text-color: $cmds-tooltip-text-color;
     --solar-interface-tooltip-width: rem($cmds-tooltip-width);
+}
+
+/**
+ * Text align
+ */
+
+.cmds-tooltip__inner {
+    --solar-interface-tooltip-text-align: left;
+}
+
+.cmds-tooltip.cmds-tooltip--text-align-left .cmds-tooltip__inner {
+    --solar-interface-tooltip-text-align: left;
+}
+
+
+.cmds-tooltip.cmds-tooltip--text-align-center .cmds-tooltip__inner {
+    --solar-interface-tooltip-text-align: center;
 }
