@@ -1,5 +1,4 @@
 import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './TooltipPopover.scss';
 
@@ -80,57 +79,42 @@ interface Props {
     version?: 'legacy' | 'current' | 'next';
 }
 
-class TooltipPopover extends PureComponent<Props> {
-    static defaultProps = {
-        arrowPosition: 'top-center',
-        version: 'current',
-    };
+const TooltipPopover = ({
+    arrowPosition = 'top-center',
+    children,
+    id,
+    offsetArrow,
+    width,
+    qaOverride,
+    textAlign,
+    type,
+    version = 'current'}: Props) => {
 
-    convertPxToRem = (pxVal: number): string => {
-        return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
-    };
+    const classList = classNames({
+        'cmds-tooltip-popover': true,
+        [`cmds-tooltip-popover--version-${version}`]: true,
+        'cmds-tooltip-popover--nowrap': width === 'auto',
+        [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
+        [`cmds-tooltip-popover--text-align-${textAlign}`]: textAlign,
+        [`cmds-tooltip-popover--${type}`]: type,
+        [`qa-tooltip-popover-${id}`]: id && !qaOverride,
+        [`qa-${qaOverride}`]: qaOverride,
+    });
 
-    render() {
-        const {
-            arrowPosition = 'top-center',
-            children,
-            id,
-            offsetArrow,
-            width,
-            qaOverride,
-            textAlign,
-            type,
-            version,
-        } = this.props;
+    const tooltipPopoverStyle = {width};
 
-        const childrenArray = React.Children.toArray(this.props.children);
+    const tooltipPopoverArrowOffset = gettooltipPopoverArrowOffset({offsetArrow, arrowPosition});
 
-        const classList = classNames({
-            'cmds-tooltip-popover': true,
-            [`cmds-tooltip-popover--version-${version}`]: true,
-            'cmds-tooltip-popover--nowrap': width === 'auto',
-            [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
-            [`cmds-tooltip-popover--text-align-${textAlign}`]: textAlign,
-            [`cmds-tooltip-popover--${type}`]: type,
-            [`qa-tooltip-popover-${id}`]: id && !qaOverride,
-            [`qa-${qaOverride}`]: qaOverride,
-        });
-
-        const tooltipPopoverStyle = {width};
-
-        const tooltipPopoverArrowOffset = gettooltipPopoverArrowOffset({offsetArrow, arrowPosition});
-
-        return (
-            <div className={classList} id={id} role="tooltip" style={tooltipPopoverStyle}>
-                <span
-                    aria-hidden={false}
-                    className="cmds-tooltip-popover__arrow"
-                    style={tooltipPopoverArrowOffset}
-                />
-                {children}
-            </div>
-        );
-    }
-}
+    return (
+        <div className={classList} id={id} role="tooltip" style={tooltipPopoverStyle}>
+            <span
+                aria-hidden={false}
+                className="cmds-tooltip-popover__arrow"
+                style={tooltipPopoverArrowOffset}
+            />
+            {children}
+        </div>
+    );
+};
 
 export {TooltipPopover};
