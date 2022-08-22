@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import './TooltipPopover.scss';
 
@@ -79,16 +79,16 @@ interface Props {
     version?: 'legacy' | 'current' | 'next';
 }
 
-const TooltipPopover = ({
-    arrowPosition = 'top-center',
-    children,
-    id,
-    offsetArrow,
-    width,
-    qaOverride,
-    textAlign,
-    type,
-    version = 'current'}: Props) => {
+const TooltipPopover = forwardRef<HTMLDivElement, Props>(({
+        arrowPosition = 'top-center',
+        children,
+        id,
+        offsetArrow,
+        width,
+        qaOverride,
+        textAlign,
+        type,
+        version = 'current'}: Props, ref) => {
 
     const classList = classNames({
         'cmds-tooltip-popover': true,
@@ -106,7 +106,7 @@ const TooltipPopover = ({
     const tooltipPopoverArrowOffset = gettooltipPopoverArrowOffset({offsetArrow, arrowPosition});
 
     return (
-        <div className={classList} id={id} role="tooltip" style={tooltipPopoverStyle}>
+        <div ref={ref} className={classList} id={id} role="tooltip" style={tooltipPopoverStyle}>
             <span
                 aria-hidden={false}
                 className="cmds-tooltip-popover__arrow"
@@ -115,6 +115,6 @@ const TooltipPopover = ({
             {children}
         </div>
     );
-};
+});
 
 export {TooltipPopover};
