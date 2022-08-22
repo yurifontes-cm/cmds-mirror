@@ -88,8 +88,10 @@ const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
         'bottom-right': {'--solar-interface-tooltip-arrow-position-left': [`${offsetArrow}px`]},
         'bottom-left': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
         'top-left': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
-        'left-middle': {'--solar-interface-tooltip-arrow-position-bottom': [`calc(50% - ${offsetArrow}px)`]},
-        'right-middle': {'--solar-interface-tooltip-arrow-position-bottom': [`calc(50% - ${offsetArrow}px)`]},
+        'left-middle': {
+            '--cmds-tooltip-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`],
+        },
+        'right-middle': {'--cmds-tooltip-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`]},
     };
 
     return directions[position] || {};

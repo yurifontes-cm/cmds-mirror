@@ -5,6 +5,7 @@
 .cmds-tooltip {
     display: inline-block;
     position: relative;
+    --cmds-tooltip-vertical-arrow-position-top: 50%;
 }
 
 .cmds-tooltip.cmds-tooltip--block {
@@ -96,6 +97,12 @@
     transform: translateY(-50%);
     --solar-interface-tooltip-arrow-position-right: auto;
     --solar-interface-tooltip-arrow-position-left: 0;
+}
+
+/* Required to be able to override tooltip arrow positioning */
+.cmds-tooltip--right-middle .solar-tooltip__arrow,
+.cmds-tooltip--left-middle .solar-tooltip__arrow {
+    --solar-interface-tooltip-arrow-position-top: var(--cmds-tooltip-vertical-arrow-position-top);
 }
 
 .cmds-tooltip--left-middle .cmds-tooltip__inner {
