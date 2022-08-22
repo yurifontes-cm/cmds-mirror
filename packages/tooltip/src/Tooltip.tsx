@@ -76,24 +76,24 @@ const generateTooltipVisibilityStyle = ({isCssControlled, isActive, offset, posi
     return Object.keys(tooltipStyles).length > 0 ? tooltipStyles : {};
 };
 
-// const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
-//     if (!offsetArrow) {
-//         return {};
-//     }
+const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
+    if (!offsetArrow) {
+        return {};
+    }
 
-//     const directions: DirectionDictionary = {
-//         'bottom-center': {left: [`calc(50% + ${offsetArrow}px)`]},
-//         'top-center': {left: [`calc(50% + ${offsetArrow}px)`]},
-//         'top-right': {left: [`${offsetArrow}px`]},
-//         'bottom-right': {left: [`${offsetArrow}px`]},
-//         'bottom-left': {right: [`${offsetArrow}px`]},
-//         'top-left': {right: [`${offsetArrow}px`]},
-//         'left-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
-//         'right-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
-//     };
+    const directions: DirectionDictionary = {
+        'bottom-center': {'--solar-interface-tooltip-arrow-position-left': [`calc(50% + ${offsetArrow}px)`]},
+        'top-center': {'--solar-interface-tooltip-arrow-position-left': [`calc(50% + ${offsetArrow}px)`]},
+        'top-right': {'--solar-interface-tooltip-arrow-position-left': [`${offsetArrow}px`]},
+        'bottom-right': {'--solar-interface-tooltip-arrow-position-left': [`${offsetArrow}px`]},
+        'bottom-left': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
+        'top-left': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
+        'left-middle': {'--solar-interface-tooltip-arrow-position-bottom': [`calc(50% - ${offsetArrow}px)`]},
+        'right-middle': {'--solar-interface-tooltip-arrow-position-bottom': [`calc(50% - ${offsetArrow}px)`]},
+    };
 
-//     return directions[position] || {};
-// };
+    return directions[position] || {};
+};
 
 interface Props {
     /**
@@ -202,8 +202,6 @@ const Tooltip = ({
         '--solar-interface-tooltip-width': width,
     }
 
-    // const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
-
     const displayTooltipTrigger = (trigger: React.ReactNode) => {
         return (
             <Tag
@@ -226,16 +224,15 @@ const Tooltip = ({
         'right-middle': 'left-middle',
     }
 
+    const arrowStyles = getTooltipArrowOffset({offsetArrow, position});
+
+
     const displayTooltipBubble = (content: React.ReactNode) => {
         return (
-            <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customPropsWidth}}>
+            <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customPropsWidth, ...arrowStyles}}>
                 <SolarTooltip arrowPosition={arrowPositions[position]} id={id}>
                     {content}
                 </SolarTooltip>
-                {/* <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipWidth}>
-                    <span aria-hidden={true} className="cmds-tooltip__arrow" style={tooltipArrowOffset} />
-                    {content}
-                </Tag> */}
             </Tag>
         );
     };
