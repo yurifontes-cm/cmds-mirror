@@ -226,11 +226,6 @@ const Tooltip = ({
         'right-middle': 'left-middle',
     }
 
-    // const arrowOffsetStyles = arrowOffsetProps[position];
-
-
-    // TODO: make offset work
-
     const displayTooltipBubble = (content: React.ReactNode) => {
         return (
             <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customPropsWidth}}>

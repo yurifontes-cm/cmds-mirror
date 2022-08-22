@@ -78,20 +78,8 @@
 //  * No-wrap for automatic width.
 //  */
 
-// .cmds-tooltip.cmds-tooltip--nowrap .cmds-tooltip__box {
-//     white-space: nowrap;
-// }
-
-// /**
-//  * An area that covers up the part of the tooltip arrow that should not be visible.
-//  */
-
-.cmds-tooltip--left-middle .cmds-tooltip__arrow::after,
-.cmds-tooltip--right-middle .cmds-tooltip__arrow::after {
-    height: rem($cmds-tooltip-arrow-width); // inverted
-    top: 50%;
-    transform: translateY(-50%);
-    width: rem($cmds-tooltip-arrow-height); // inverted
+.cmds-tooltip.cmds-tooltip--nowrap .cmds-tooltip__inner {
+    white-space: nowrap;
 }
 
 // /**
@@ -104,68 +92,42 @@
     --solar-interface-tooltip-arrow-position-left: 50%;
 }
 
+.cmds-tooltip--top-left .cmds-tooltip__inner {
+    left: auto;
+    right: 0;
+    --solar-interface-tooltip-arrow-position-right: -10px;
+    --solar-interface-tooltip-arrow-position-left: auto;
+}
+
+.cmds-tooltip--top-right .cmds-tooltip__inner {
+    left: 0;
+    right: auto;
+    --solar-interface-tooltip-arrow-position-right: auto;
+    --solar-interface-tooltip-arrow-position-left: 20px;
+}
+
 .cmds-tooltip[class*='bottom-'] .cmds-tooltip__inner {
     margin-top: rem($cmds-g-spacing);
     top: 100%;
 }
-
-// .cmds-tooltip--bottom-center .cmds-tooltip__arrow {
-//     left: 50%;
-//     transform: translate(-50%, 50%);
-// }
 
 .cmds-tooltip--top-center .cmds-tooltip__inner {
     left: 50%;
     transform: translateX(-50%);
 }
 
-// .cmds-tooltip--top-center .cmds-tooltip__arrow {
-//     left: 50%;
-//     transform: translate(-50%, -50%);
-// }
-
 .cmds-tooltip--bottom-left .cmds-tooltip__inner {
     left: auto;
     right: 0;
-}
-
-// .cmds-tooltip--bottom-left .cmds-tooltip__arrow {
-//     margin-right: rem(4);
-//     right: 0;
-//     transform: translateY(50%);
-// }
-
-.cmds-tooltip--top-left .cmds-tooltip__inner {
-    left: auto;
-    right: 0;
-}
-
-// .cmds-tooltip--top-left .cmds-tooltip__arrow {
-//     margin-right: rem(4);
-//     right: 0;
-//     transform: translateY(-50%);
-// }
-
-.cmds-tooltip--top-right .cmds-tooltip__inner {
-    left: 0;
-    right: auto;
-}
-
-.cmds-tooltip--top-right .cmds-tooltip__arrow {
-    left: 0;
-    margin-left: rem(4);
-    transform: translateY(-50%);
+    --solar-interface-tooltip-arrow-position-right: -10px;
+    --solar-interface-tooltip-arrow-position-left: auto;
 }
 
 .cmds-tooltip--bottom-right .cmds-tooltip__inner {
     left: 0;
     right: auto;
-}
-
-.cmds-tooltip--bottom-right .cmds-tooltip__arrow {
-    left: 0;
-    margin-left: rem(4);
-    transform: translateY(50%);
+    --solar-interface-tooltip-arrow-position-right: auto;
+    --solar-interface-tooltip-arrow-position-left: 20px;
 }
 
 .cmds-tooltip--right-middle .cmds-tooltip__inner {
@@ -182,51 +144,9 @@
     transform: translateY(-50%);
 }
 
-.cmds-tooltip--left-middle .cmds-tooltip__arrow {
-    bottom: 50%;
-    right: 0;
-    transform: translate(50%, 50%);
-}
-
-.cmds-tooltip--right-middle .cmds-tooltip__arrow {
-    bottom: 50%;
-    left: 0;
-    transform: translate(-50%, 50%);
-}
-
-.cmds-tooltip--right-middle .cmds-tooltip__arrow::after {
-    left: auto;
-    right: 0;
-}
-
-.cmds-tooltip--left-middle .cmds-tooltip__arrow::after {
-    left: 0;
-}
-
-
-.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow {
-    bottom: 100%;
-}
-
-.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow::before {
-    box-shadow: none;
-}
-
-.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow::after {
-    bottom: rem(-3);
-}
-
 .cmds-tooltip[class*='top-'] .cmds-tooltip__inner {
     bottom: 100%;
     margin-bottom: rem($cmds-g-spacing);
-}
-
-.cmds-tooltip[class*='top-'] .cmds-tooltip__arrow {
-    top: 100%;
-}
-
-.cmds-tooltip[class*='top-'] .cmds-tooltip__arrow::after {
-    top: rem(-3);
 }
 
 /**
