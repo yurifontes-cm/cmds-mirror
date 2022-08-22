@@ -306,3 +306,22 @@
 //     content: '';
 //     position: absolute;
 // }
+
+/**
+ * Re-creating CMDS original Tooltip
+ */
+
+.cmds-tooltip.cmds-tooltip--tooltip .cmds-tooltip__inner {
+    font-weight: normal;
+    text-transform: none;
+    --solar-interface-tooltip-background-color: $cmds-tooltip-background-color;
+    --solar-interface-tooltip-border-radius: rem($cmds-tooltip-border-radius);
+    --solar-interface-tooltip-border-thickness: 1px;
+    --solar-interface-tooltip-border-color: $cmds-tooltip-border-color;
+    --solar-interface-tooltip-font-size: rem($cmds-tooltip-font-size);
+    --solar-interface-tooltip-padding: rem($cmds-tooltip-spacing-inside);
+    --solar-interface-tooltip-shadow: $cmds-tooltip-shadow;
+    --solar-interface-tooltip-text-align: left;
+    --solar-interface-tooltip-text-color: $cmds-tooltip-text-color;
+    --solar-interface-tooltip-width: rem($cmds-tooltip-width);
+}
