@@ -37,9 +37,9 @@ const getTooltipPopoverArrowOffset = ({offsetArrow, position}: TooltipPopoverArr
         'bottom-left': {'--solar-interface-tooltip-arrow-position-left': [`calc(20px + ${offsetArrow}px)`]},
         'top-left': {'--solar-interface-tooltip-arrow-position-left': [`calc(20px + ${offsetArrow}px)`]},
         'left-middle': {
-            '--cmds-tooltip-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`],
+            '--cmds-tooltip-popover-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`],
         },
-        'right-middle': {'--cmds-tooltip-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`]},
+        'right-middle': {'--cmds-tooltip-popover-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`]},
     };
 
     return directions[position] || {};
