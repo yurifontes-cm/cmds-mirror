@@ -211,7 +211,7 @@ const controls = [
         type: 'input',
     },
     {
-        viewCategories: ['component-tooltip', 'component-popover'],
+        viewCategories: ['component-popover'],
         viewSubCategories: ['inline', 'button', 'link'],
         name: 'Arrow offset',
         id: 'offsetArrow',
@@ -612,9 +612,6 @@ console.log('Clicked the star button')
                     ? `
             offset={${exampleState.offset}}`
                     : ''
-            } ${(exampleState.trigger !== 'icon' && isValueDefined(exampleState.offsetArrow)) ? `
-            offsetArrow={${exampleState.offsetArrow}}`
-                    : ''
             } ${exampleState.alwaysVisible
                     ? `
             isActive={true}`
@@ -641,7 +638,6 @@ console.log('Clicked the star button')
                                                 width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                                 textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                                 offset={exampleState.trigger === 'icon' ? getIconOffset[exampleState.position] : exampleState.offset}
-                                                offsetArrow={exampleState.trigger === 'icon' ? undefined : exampleState.offsetArrow}
                                                 tooltipTriggerSlot={getExampleData(exampleState.type)[exampleState.trigger].trigger}
                                                 tooltipSlot={getExampleData(exampleState.type).tooltipSlot.contents}
                                                 isTriggerFocusableElement={exampleState.trigger === 'button' || exampleState.trigger === 'link'}

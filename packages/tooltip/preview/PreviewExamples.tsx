@@ -50,7 +50,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
                         offset: exampleState.offset,
-                        offsetArrow: exampleState.offsetArrow,
                     }}
                 />
                 {exampleState.trigger === 'inline' && ` to your page`}
@@ -73,7 +72,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
                         offset: exampleState.offset,
-                        offsetArrow: exampleState.offsetArrow,
                     }}
                 />
             </React.Fragment>
@@ -267,7 +265,7 @@ const controls = [
         type: 'input',
     },
     {
-        viewCategories: ['component-tooltip', 'component-popover'],
+        viewCategories: ['component-popover'],
         name: 'Arrow offset',
         id: 'offsetArrow',
         type: 'input',

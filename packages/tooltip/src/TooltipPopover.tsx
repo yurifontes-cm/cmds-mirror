@@ -121,14 +121,14 @@ class TooltipPopover extends PureComponent<Props> {
         const tooltipPopoverArrowOffset = gettooltipPopoverArrowOffset({offsetArrow, arrowPosition});
 
         return (
-            <div className={classList} id={id} role="tooltip" style={tooltipPopoverStyle}>
+            <span className={classList} id={id} role="tooltip" style={tooltipPopoverStyle}>
                 <span
                     aria-hidden={false}
                     className="cmds-tooltip-popover__arrow"
                     style={tooltipPopoverArrowOffset}
                 />
                 {children}
-            </div>
+            </span>
         );
     }
 }
