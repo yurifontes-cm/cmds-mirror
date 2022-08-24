@@ -1,3 +1,6 @@
+#### 8.0.0 (24 Aug 2022)
+* Remove: `offsetArrow` property from Tooltip. This is now deprecated. Use `offset` to offset the entire tooltip to position the arrow where needed.
+
 #### 7.0.0 (26 Apr 2022)
 * Change: Swap `top-left` and `top-right`, and `bottom-left` and `bottom-right` styling, as these property descriptions were incorrectly reversed.
 * Fix: Incorrectly applied `offsetArrow` on `top-center` and `bottom-center` Tooltip positions.

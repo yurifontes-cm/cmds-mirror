@@ -16,12 +16,10 @@ interface ToolTipVisibilityStyle {
     isCssControlled: boolean;
     isActive?: boolean;
     offset?: number;
-    offsetArrow?: number;
     position: Position;
 }
 
 interface TooltipArrowOffset {
-    offsetArrow?: number;
     position: Position;
 }
 
@@ -73,25 +71,6 @@ const generateTooltipVisibilityStyle = ({isCssControlled, isActive, offset, posi
     return Object.keys(tooltipStyles).length > 0 ? tooltipStyles : {};
 };
 
-const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
-    if (!offsetArrow) {
-        return {};
-    }
-
-    const directions: DirectionDictionary = {
-        'bottom-center': {left: [`calc(50% + ${offsetArrow}px)`]},
-        'top-center': {left: [`calc(50% + ${offsetArrow}px)`]},
-        'top-right': {left: [`${offsetArrow}px`]},
-        'bottom-right': {left: [`${offsetArrow}px`]},
-        'bottom-left': {right: [`${offsetArrow}px`]},
-        'top-left': {right: [`${offsetArrow}px`]},
-        'left-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
-        'right-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
-    };
-
-    return directions[position] || {};
-};
-
 interface Props {
     /**
      * A unique identifier for the component. It is recommended to suffix the `id` with `-tip`.
@@ -117,10 +96,6 @@ interface Props {
      * Applies a pixel value offset for the tooltip. Useful for positioning a tooltip with an icon. Can be a negative or positive integer. Will apply along the x or y axis depending on `position`. `top-right` and `bottom-right` will calculate the offset from the right hand side.
      */
     offset?: number;
-    /**
-     * Applies a pixel value offset for the tooltip arrow.
-     */
-    offsetArrow?: number;
     /**
      * Specifies the position of the tooltip relative to the target element.
      */
@@ -177,7 +152,6 @@ class Tooltip extends PureComponent<Props> {
             isInline,
             isTriggerFocusableElement,
             offset,
-            offsetArrow,
             position,
             type,
             width,
@@ -208,11 +182,8 @@ class Tooltip extends PureComponent<Props> {
             isCssControlled,
             isActive,
             offset,
-            offsetArrow,
             position,
         });
-
-        const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
 
         const displayTooltipTrigger = (trigger: React.ReactNode) => {
             return (
@@ -229,7 +200,7 @@ class Tooltip extends PureComponent<Props> {
             return (
                 <Tag className="cmds-tooltip__inner" style={tooltipVisibilityStyle}>
                     <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipWidth}>
-                        <span aria-hidden={true} className="cmds-tooltip__arrow" style={tooltipArrowOffset} />
+                        <span aria-hidden={true} className="cmds-tooltip__arrow" />
                         {content}
                     </Tag>
                 </Tag>
