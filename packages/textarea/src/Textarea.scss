@@ -1,5 +1,26 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
+@import '@solar/react-textarea/dist/style.css';
+
+.cmds-textarea {
+    --solar-interface-textarea-border-size: 0;
+    --solar-interface-textarea-hover-shadow-size: 0;
+    --solar-interface-textarea-focus-border-size: 0;
+    // --solar-interface-textarea-border-color: $cmds-textarea-border-color;
+    // --solar-interface-textarea-hover-border-color: $cmds-textarea-border-color;
+    // --solar-interface-textarea-focus-border-color: rgba(80,156,246, 0.25);
+}
+
+.cmds-textarea__inner-wrapper {
+    border-radius: rem($cmds-textarea-border-radius);
+    box-shadow: 0 0 0 1px $cmds-textarea-border-color;
+    margin: 1px;
+}
+
+.cmds-textarea__inner-wrapper:focus-within {
+    border-radius: rem($cmds-textarea-border-radius);
+    box-shadow: 0 0 0 1px #509cf6, 0 0 0 4px rgba(80,156,246, 0.25);
+}
 
 /**
  * 1: there is a gap underneath the textarea to reserve for the descenders. To remove it, we could use `vertical-align`:

@@ -1,4 +1,5 @@
 import React, {forwardRef, PureComponent} from 'react';
+import {Textarea as SolarTextarea} from '@solar/react-textarea';
 import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
 import './Textarea.scss';
@@ -16,6 +17,10 @@ interface Props {
      * Allows you to add descriptive text below the Textarea.
      */
     description?: React.ReactNode | React.ReactNode[];
+    /**
+     * Signals if the component is disabled.
+     */
+    disabled?: boolean;
     /**
      * Sets the error message, dependant on `isInvalid`.
      */
@@ -65,6 +70,10 @@ interface Props {
      */
     onBlur?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
     /**
+     * Placeholder text for the component.
+     */
+    placeholder?: string;
+    /**
      * Sets the component to require user input for successful form submission.
      */
     required?: boolean;
@@ -93,6 +102,7 @@ interface Props {
 const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
             counterSlot,
             description,
+            disabled,
             errorMessage,
             height,
             hideLabel = false,
@@ -106,6 +116,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
             onMouseDown = () => {},
             onMouseUp = () => {},
             onBlur = () => {},
+            placeholder,
             required = false,
             resize,
             qaOverride,
@@ -137,7 +148,28 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                     htmlFor={id}>
                     {label}
                 </label>
-                <div className="cmds-textarea__inner-focus">
+                <div className="cmds-textarea__inner-wrapper">
+                    <SolarTextarea
+                        aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                        aria-invalid={isInvalid || undefined}
+                        autoFocus={autoFocus}
+                        disabled={disabled}
+                        id={id}
+                        onMouseDown={onMouseDown}
+                        onMouseUp={onMouseUp}
+                        onBlur={onBlur}
+                        maxLength={maxLength}
+                        onChange={onChange}
+                        placeholder={placeholder}
+                        ref={ref}
+                        required={required}
+                        value={textareaValue}
+                    />
+                    {toolbarSlot && (
+                        <div className="cmds-textarea__toolbar">{toolbarSlot}</div>
+                    )}
+                </div>
+{/*                <div className="cmds-textarea__inner-focus">
                     <textarea
                         {...props}
                         aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
@@ -161,7 +193,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                     {toolbarSlot && (
                         <div className="cmds-textarea__toolbar">{toolbarSlot}</div>
                     )}
-                </div>
+                </div>*/}
                 {showHints && (
                     <div className="cmds-textarea__hints">
                         <div>
