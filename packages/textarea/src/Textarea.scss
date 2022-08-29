@@ -19,57 +19,16 @@
 }
 
 .cmds-textarea:focus-within {
-    --solar-interface-textarea-border-size: 1px;
-    --solar-interface-textarea-border-color: #509cf6;
+    --solar-interface-textarea-border-color: $cmds-g-form-focus-border-color;
 }
 
 .cmds-textarea.is-invalid {
-    --solar-interface-textarea-border-color: #dd362a;
-    --solar-interface-textarea-hover-border-color: #dd362a;
-    --solar-interface-textarea-focus-inner-ring-size: 0;
-}
-
-.cmds-textarea.is-invalid .cmds-textarea__inner-wrapper {
-    border-radius: rem($cmds-textarea-border-radius);
-    box-shadow: 0 0 4px 0 #e85244, 0 0 2px -2px #e85244;
-    transition: box-shadow $cmds-g-transition-instant ease;
-}
-
-.cmds-textarea.is-invalid:focus-within .cmds-textarea__inner-wrapper {
-    box-shadow: 0 0 4px 0 #e85244, 0 0 11px -2px #e85244;
-}
-
-/**
- * 1: there is a gap underneath the textarea to reserve for the descenders. To remove it, we could use `vertical-align`:
- *    https://developer.mozilla.org/en-US/docs/Web/CSS/vertical-align#Parent-relative_values
- * 2. The text field needs layering set so that the hover state of any toolbar buttons doesn’t overlay the box shadow
- *    focus.
- */
-
-.cmds-textarea__inner {
-    background-color: $cmds-textarea-background-color;
-    border: 0;
-    border-radius: rem($cmds-textarea-border-radius);
-    box-shadow: $cmds-textarea-box-shadow;
-    color: $cmds-textarea-text-color;
-    font-size: rem($cmds-textarea-font-size);
-    outline: 0;
-    padding: rem($cmds-textarea-padding-vertical) rem($cmds-textarea-padding-horizontal);
-    transition: box-shadow $cmds-g-transition-instant ease;
-    vertical-align: top; // [1]
-    width: 100%;
-}
-
-.cmds-textarea__inner:focus {
-    box-shadow: $cmds-textarea-focus-shadow;
-}
-
-.cmds-textarea__inner:disabled {
-    opacity: $cmds-g-opacity-disabled;
+    --solar-interface-textarea-border-color: $cmds-g-form-invalid-focus-border-color;
 }
 
 .cmds-textarea.is-invalid .cmds-textarea__inner {
     box-shadow: $cmds-textarea-invalid-shadow;
+    transition: box-shadow $cmds-g-transition-instant ease;
 }
 
 .cmds-textarea.is-invalid .cmds-textarea__inner:focus,
@@ -77,9 +36,14 @@
     box-shadow: $cmds-textarea-invalid-focus-shadow;
 }
 
+/**
+ * 1. The text field needs layering set so that the hover state of any toolbar buttons doesn’t overlay the box shadow
+ *    focus.
+ */
+
 .cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner {
-    position: relative; // [2]
-    z-index: 1; // [2]
+    position: relative; // [1]
+    z-index: 1; // [1]
 }
 
 /**

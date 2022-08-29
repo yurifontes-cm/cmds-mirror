@@ -148,38 +148,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                     htmlFor={id}>
                     {label}
                 </label>
-                <div className="cmds-textarea__inner-wrapper">
-                    <SolarTextarea
-                        aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                        aria-invalid={isInvalid || undefined}
-                        autoFocus={autoFocus}
-                        disabled={disabled}
-                        id={id}
-                        onMouseDown={onMouseDown}
-                        onMouseUp={onMouseUp}
-                        onBlur={onBlur}
-                        maxLength={maxLength}
-                        onChange={onChange}
-                        placeholder={placeholder}
-                        ref={ref}
-                        required={required}
-                        value={textareaValue}
-                    />
-                    {toolbarSlot && (
-                        <div className="cmds-textarea__toolbar">{toolbarSlot}</div>
-                    )}
-                </div>
                 <div className="cmds-textarea__inner-focus">
-                    <textarea
-                        {...props}
+                    <SolarTextarea
+                        className="cmds-textarea__inner"
                         aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                         aria-invalid={isInvalid || undefined}
                         autoFocus={autoFocus}
-                        className={classNames({
-                            'cmds-textarea__inner': true,
-                            [`qa-textarea-${id}`]: id && !qaOverride,
-                            [`qa-${qaOverride}`]: qaOverride,
-                        })}
                         disabled={disabled}
                         id={id}
                         onMouseDown={onMouseDown}
