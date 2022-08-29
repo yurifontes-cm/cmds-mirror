@@ -258,11 +258,3 @@ $cmds-g-layer-context-menu: $cmds-g-layer-5;
 $cmds-g-layer-page-progress: $cmds-g-layer-7; 
 $cmds-g-layer-overlay: $cmds-g-layer-8; 
 $cmds-g-layer-notification: $cmds-g-layer-9;
-
-
-/**
- * CMDS global utilities (mixins, and placeholders).
- */
-
-@import 'imports/utilities/mixins.scss';
-@import 'imports/utilities/placeholders.scss';
