@@ -12,7 +12,7 @@
     --solar-interface-textarea-border-color: $cmds-textarea-border-color;
     --solar-interface-textarea-hover-border-color: $cmds-textarea-border-color;
 
-    --solar-interface-textarea-focus-inner-ring-size: 4px;
+    --solar-interface-textarea-focus-inner-ring-size: 3px;
     --solar-interface-textarea-focus-inner-ring-color: rgba(80, 156, 246, 0.25);
 
     --solar-interface-textarea-focus-outer-ring-size: 0;
@@ -24,23 +24,19 @@
 }
 
 .cmds-textarea.is-invalid {
-    // --solar-interface-textarea-border-color: #dd362a;
-}
-
-.cmds-textarea.is-invalid:hover { // needs to be scoped to this pseudo since all other things .cmds-textarea
-    // --solar-interface-textarea-hover-border-color: #dd362a; // need to override this custom prop or it will go grey
+    --solar-interface-textarea-border-color: #dd362a;
+    --solar-interface-textarea-hover-border-color: #dd362a;
+    --solar-interface-textarea-focus-inner-ring-size: 0;
 }
 
 .cmds-textarea.is-invalid .cmds-textarea__inner-wrapper {
-    // box-shadow: 0 0 4px 0 #e85244, 0 0 2px -2px #e85244;
-}
-
-.cmds-textarea.is-invalid:focus-within {
-    // --solar-interface-textarea-focus-border-color: #dd362a;
+    border-radius: rem($cmds-textarea-border-radius);
+    box-shadow: 0 0 4px 0 #e85244, 0 0 2px -2px #e85244;
+    transition: box-shadow $cmds-g-transition-instant ease;
 }
 
 .cmds-textarea.is-invalid:focus-within .cmds-textarea__inner-wrapper {
-    // box-shadow: 0 0 4px 0 #e85244, 0 0 11px -2px #e85244;
+    box-shadow: 0 0 4px 0 #e85244, 0 0 11px -2px #e85244;
 }
 
 /**
