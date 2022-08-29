@@ -169,7 +169,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                         <div className="cmds-textarea__toolbar">{toolbarSlot}</div>
                     )}
                 </div>
-{/*                <div className="cmds-textarea__inner-focus">
+                <div className="cmds-textarea__inner-focus">
                     <textarea
                         {...props}
                         aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
@@ -180,12 +180,14 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                             [`qa-textarea-${id}`]: id && !qaOverride,
                             [`qa-${qaOverride}`]: qaOverride,
                         })}
+                        disabled={disabled}
                         id={id}
                         onMouseDown={onMouseDown}
                         onMouseUp={onMouseUp}
                         onBlur={onBlur}
                         maxLength={maxLength}
                         onChange={onChange}
+                        placeholder={placeholder}
                         ref={ref}
                         required={required}
                         value={textareaValue}
@@ -193,7 +195,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                     {toolbarSlot && (
                         <div className="cmds-textarea__toolbar">{toolbarSlot}</div>
                     )}
-                </div>*/}
+                </div>
                 {showHints && (
                     <div className="cmds-textarea__hints">
                         <div>
