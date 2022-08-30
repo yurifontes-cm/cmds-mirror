@@ -13,7 +13,7 @@ export type Position =
     | 'top-left'
     | 'top-right';
 
-type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center';
+type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
 
 interface ToolTipVisibilityStyle {
     isCssControlled: boolean;
@@ -74,27 +74,6 @@ const generateTooltipVisibilityStyle = ({isCssControlled, isActive, offset, posi
     const tooltipStyles = {...offsetStyleMap, ...javaScriptControlledStyleMap};
 
     return Object.keys(tooltipStyles).length > 0 ? tooltipStyles : {};
-};
-
-const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
-    if (!offsetArrow) {
-        return {};
-    }
-
-    const directions: DirectionDictionary = {
-        'bottom-center': {'--solar-interface-tooltip-arrow-position-left': [`calc(50% + ${offsetArrow}px)`]},
-        'top-center': {'--solar-interface-tooltip-arrow-position-left': [`calc(50% + ${offsetArrow}px)`]},
-        'top-right': {'--solar-interface-tooltip-arrow-position-left': [`${offsetArrow}px`]},
-        'bottom-right': {'--solar-interface-tooltip-arrow-position-left': [`${offsetArrow}px`]},
-        'bottom-left': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
-        'top-left': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
-        'left-middle': {
-            '--cmds-tooltip-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`],
-        },
-        'right-middle': {'--cmds-tooltip-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`]},
-    };
-
-    return directions[position] || {};
 };
 
 interface Props {
@@ -218,20 +197,18 @@ const Tooltip = ({
     const arrowPositions: {[key: string]: SolarTooltipPosition} = {
         'bottom-center': 'top-center',
         'top-center': 'bottom-center',
-        'top-right': 'bottom-center',
-        'bottom-right': 'top-center',
-        'bottom-left': 'top-center',
-        'top-left': 'bottom-center',
+        'top-right': 'bottom-left',
+        'bottom-right': 'top-left',
+        'bottom-left': 'top-right',
+        'top-left': 'bottom-right',
         'left-middle': 'right-middle',
         'right-middle': 'left-middle',
     }
 
-    const arrowStyles = getTooltipArrowOffset({offsetArrow, position});
-
 
     const displayTooltipBubble = (content: React.ReactNode) => {
         return (
-            <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customPropsWidth, ...arrowStyles}}>
+            <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customPropsWidth}}>
                 <SolarTooltip arrowPosition={arrowPositions[position]} id={id}>
                     {content}
                 </SolarTooltip>
