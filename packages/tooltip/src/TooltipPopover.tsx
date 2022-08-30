@@ -13,38 +13,8 @@ type ArrowPosition =
     | 'top-left'
     | 'top-right';
 
-interface TooltipPopoverArrowOffset {
-    offsetArrow?: number;
-    position: ArrowPosition;
-}
 
-interface DirectionDictionary {
-    [key: string]: object;
-}
-
-type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center';
-
-const getTooltipPopoverArrowOffset = ({offsetArrow, position}: TooltipPopoverArrowOffset) => {
-    if (!offsetArrow) {
-        return {};
-    }
-
-    const directions: DirectionDictionary = {
-        'bottom-center': {'--solar-interface-tooltip-arrow-position-left': [`calc(50% + ${offsetArrow}px)`]},
-        'top-center': {'--solar-interface-tooltip-arrow-position-left': [`calc(50% + ${offsetArrow}px)`]},
-        'top-right': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
-        'bottom-right': {'--solar-interface-tooltip-arrow-position-right': [`${offsetArrow}px`]},
-        'bottom-left': {'--solar-interface-tooltip-arrow-position-left': [`calc(20px + ${offsetArrow}px)`]},
-        'top-left': {'--solar-interface-tooltip-arrow-position-left': [`calc(20px + ${offsetArrow}px)`]},
-        'left-middle': {
-            '--cmds-tooltip-popover-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`],
-        },
-        'right-middle': {'--cmds-tooltip-popover-vertical-arrow-position-top': [`calc(50% + ${offsetArrow}px)`]},
-    };
-
-    return directions[position] || {};
-};
-
+type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
 
 interface Props {
     /**
@@ -59,10 +29,6 @@ interface Props {
      * A unique identifier for the component. It is recommended to suffix the `id` with `-tip`.
      */
     id: string;
-    /**
-     * Applies a pixel value offset for the tooltip arrow.
-     */
-    offsetArrow?: number;
     /**
      * Sets the width of the tooltip. The default size is 268 pixels. `auto` will allow the tooltip popover to grow to the width required for a single line of text.
      */
@@ -89,7 +55,6 @@ const TooltipPopover = forwardRef<HTMLSpanElement, Props>(({
         arrowPosition = 'top-center',
         children,
         id,
-        offsetArrow,
         width,
         qaOverride,
         textAlign,
@@ -107,14 +72,12 @@ const TooltipPopover = forwardRef<HTMLSpanElement, Props>(({
         [`qa-${qaOverride}`]: qaOverride,
     });
 
-    const tooltipPopoverArrowOffset = getTooltipPopoverArrowOffset({offsetArrow, position: arrowPosition});
-
-    const tooltipPopoverStyle = {width, '--solar-interface-tooltip-width': width, ...tooltipPopoverArrowOffset};
+    const tooltipPopoverStyle = {width, '--solar-interface-tooltip-width': width};
 
     const arrowPositions: {[key: string]: SolarTooltipPosition} = {
         'bottom-center': 'bottom-center',
         'top-center': 'top-center',
-        'top-right': 'top-center',
+        'top-right': 'top-right',
         'bottom-right': 'bottom-center',
         'bottom-left': 'bottom-center',
         'top-left': 'top-center',
