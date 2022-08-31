@@ -54,6 +54,10 @@ interface Props {
      */
     maxLength?: number;
     /**
+     * Unique identifier for the input for form submission.
+     */
+    name?: string;
+    /**
      * A function that is called when a change in the component is detected.
      */
     onChange: (event: React.FormEvent<HTMLTextAreaElement>) => void;
@@ -112,6 +116,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
             isInvalid = false,
             label,
             maxLength,
+            name,
             onChange,
             onMouseDown = () => {},
             onMouseUp = () => {},
@@ -160,6 +165,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                         onMouseUp={onMouseUp}
                         onBlur={onBlur}
                         maxLength={maxLength}
+                        name={name}
                         onChange={onChange}
                         placeholder={placeholder}
                         ref={ref}
