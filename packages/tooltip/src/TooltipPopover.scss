@@ -25,13 +25,8 @@
     --solar-interface-tooltip-width: rem($cmds-tooltip-width);
 }
 
-.cmds-tooltip-popover.cmds-tooltip-popover--left-middle .solar-tooltip__arrow {
+.cmds-tooltip-popover.cmds-tooltip-popover--left-middle .cmds-tooltip-popover__solar-tooltip {
     --solar-interface-tooltip-arrow-cover-position-left: 50%;
-}
-
-.cmds-tooltip-popover.cmds-tooltip-popover--right-middle .solar-tooltip__arrow,
-.cmds-tooltip-popover.cmds-tooltip-popover--left-middle .solar-tooltip__arrow {
-    --solar-interface-tooltip-arrow-position-top: var(--cmds-tooltip-popover-vertical-arrow-position-top);
 }
 
 /**
@@ -40,26 +35,6 @@
 
 .cmds-tooltip-popover.cmds-tooltip-popover--nowrap {
     white-space: nowrap;
-}
-
-.cmds-tooltip-popover.cmds-tooltip-popover--top-right {
-    --solar-interface-tooltip-arrow-position-right: -10px;
-    --solar-interface-tooltip-arrow-position-left: auto;
-}
-
-.cmds-tooltip-popover.cmds-tooltip-popover--bottom-right {
-    --solar-interface-tooltip-arrow-position-right: -10px;
-    --solar-interface-tooltip-arrow-position-left: auto;
-}
-
-.cmds-tooltip-popover.cmds-tooltip-popover--top-left {
-    --solar-interface-tooltip-arrow-position-right: auto;
-    --solar-interface-tooltip-arrow-position-left: 20px;
-}
-
-.cmds-tooltip-popover.cmds-tooltip-popover--bottom-left {
-    --solar-interface-tooltip-arrow-position-right: auto;
-    --solar-interface-tooltip-arrow-position-left: 20px;
 }
 
 /**

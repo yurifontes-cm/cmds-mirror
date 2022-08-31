@@ -78,16 +78,16 @@ const TooltipPopover = forwardRef<HTMLSpanElement, Props>(({
         'bottom-center': 'bottom-center',
         'top-center': 'top-center',
         'top-right': 'top-right',
-        'bottom-right': 'bottom-center',
-        'bottom-left': 'bottom-center',
-        'top-left': 'top-center',
+        'bottom-right': 'bottom-right',
+        'bottom-left': 'bottom-left',
+        'top-left': 'top-left',
         'left-middle': 'left-middle',
         'right-middle': 'right-middle',
     }
 
     return (
         <span ref={ref} className={classList} id={id} style={tooltipPopoverStyle}>
-            <SolarTooltip arrowPosition={arrowPositions[arrowPosition]} id={`tooltip-popover-${id}`}>
+            <SolarTooltip className="cmds-tooltip-popover__solar-tooltip" arrowPosition={arrowPositions[arrowPosition]} id={`tooltip-popover-${id}`}>
                 {children}
             </SolarTooltip>
         </span>

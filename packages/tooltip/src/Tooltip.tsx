@@ -209,7 +209,7 @@ const Tooltip = ({
     const displayTooltipBubble = (content: React.ReactNode) => {
         return (
             <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customPropsWidth}}>
-                <SolarTooltip arrowPosition={arrowPositions[position]} id={id}>
+                <SolarTooltip className="cmds-tooltip__solar-tooltip" arrowPosition={arrowPositions[position]} id={id}>
                     {content}
                 </SolarTooltip>
             </Tag>
