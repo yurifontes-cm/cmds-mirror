@@ -43,7 +43,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@solar/react-textarea": "^0.0.18"
+    "@solar/react-textarea": "^0.0.19"
   },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
