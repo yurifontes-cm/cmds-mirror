@@ -1,4 +1,5 @@
 import React, {useRef, forwardRef, useEffect} from 'react';
+import {Input as SolarInput} from '@solar/react-input';
 import classNames from 'classnames';
 import {IconButton} from '@cmds/button';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
@@ -96,7 +97,29 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                     className="cmds-search-input__inner"
                     ref={inputRef}
                 >
-                    <input
+                    <SolarInput
+                        aria-label={label}
+                        autoFocus={autoFocus}
+                        onChange={onChange}
+                        // onKeyPress={onKeyPress}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Escape') {
+                                onClear();
+                            }
+                        }}
+                        placeholder={label}
+                        className={classNames({
+                            'cmds-search-input__field': true,
+                            [`qa-search-input-${id}`]: id && !qaOverride,
+                            [`qa-${qaOverride}`]: qaOverride,
+                        })}
+                        id={id}
+                        // role="search"
+                        type="search"
+                        value={value}
+                        ref={ref}
+                    />
+                    {/*<input
                         {...props}
                         aria-label={label}
                         autoFocus={autoFocus}
@@ -118,7 +141,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                         type="search"
                         value={value}
                         ref={ref}
-                    />
+                    />*/}
                     <div className="cmds-search-input__icon">
                         {value ? (
                             <IconButton

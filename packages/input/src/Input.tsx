@@ -70,6 +70,14 @@ interface Props {
      */
     maxLength?: number;
     /**
+     * A function that is called when a change in the component is detected.
+     */
+    onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
+     * Placeholder text for the component.
+     */
+    placeholder?: string;
+    /**
      * Sets the component to require user input for successful form submission.
      */
     required?: boolean;
@@ -109,7 +117,10 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     type = 'text',
     label,
     maxLength = 255,
+    onChange,
+    placeholder,
     qaOverride,
+    value,
     version = 'current',
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref) => {
@@ -152,7 +163,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                             <SolarInput
                                 className={classNames({
                                     'cmds-input': true,
-                                    // [`cmds-input--version-${version}`]: true,
+                                    [`cmds-input--version-${version}`]: true,
                                     [`qa-input-${id}`]: id && !qaOverride,
                                     [`qa-${qaOverride}`]: qaOverride,
                                     'is-invalid': isInvalid,
@@ -163,10 +174,12 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 disabled={disabled}
                                 id={id}
                                 maxLength={maxLength}
-                                // placeholder={placeholder}
+                                onChange={onChange}
+                                placeholder={placeholder}
                                 required={required}
                                 type={type}
                                 ref={ref}
+                                value={value}
                             />
                             {/*<input
                                 {...props}
@@ -201,7 +214,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                     )}
                                     {isCounterVisible && (
                                         <div className="cmds-input__counter">
-                                            {props.value ? props.value.length : 0} / {maxLength}
+                                            {value ? value.length : 0} / {maxLength}
                                         </div>
                                     )}
                                 </div>

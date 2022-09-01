@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 @import '@solar/react-input/dist/style.css';
 
-.solar-input {
+.cmds-input {
     --solar-interface-input-border-color: $cmds-g-color-border-primary;
     --solar-interface-input-hover-border-color: $cmds-g-color-border-primary;
     --solar-interface-input-hover-inner-ring-size: 0;
@@ -15,18 +15,19 @@
     min-height: rem($cmds-input-min-height);
 }
 
-.solar-input:focus {
+.cmds-input:focus {
     --solar-interface-input-border-color: $cmds-g-form-focus-border-color;
 }
 
-.solar-input.is-invalid {
+.cmds-input.is-invalid {
     // --solar-interface-input-border-color: $cmds-g-form-invalid-focus-border-color;
     // --solar-interface-input-hover-border-color: $cmds-g-form-invalid-focus-border-color;
 
-    box-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color;
+    box-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color,
+        0 0 2px -2px $cmds-g-form-invalid-glow-color;
 }
 
-.solar-input.is-invalid:focus {
+.cmds-input.is-invalid:focus {
     box-shadow: $cmds-g-form-invalid-focus-shadow;
 }
 
