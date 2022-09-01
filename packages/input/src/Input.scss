@@ -1,42 +1,71 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
+@import '@solar/react-input/dist/style.css';
+
+.solar-input {
+    --solar-interface-input-border-color: $cmds-g-color-border-primary;
+    --solar-interface-input-hover-border-color: $cmds-g-color-border-primary;
+    --solar-interface-input-hover-inner-ring-size: 0;
+
+    --solar-interface-input-focus-inner-ring-size: 3px;
+    --solar-interface-input-focus-inner-ring-color: $cmds-g-form-focus-glow-color;
+
+    --solar-interface-input-focus-outer-ring-size: 0;
+
+    min-height: rem($cmds-input-min-height);
+}
+
+.solar-input:focus {
+    --solar-interface-input-border-color: $cmds-g-form-focus-border-color;
+}
+
+.solar-input.is-invalid {
+    // --solar-interface-input-border-color: $cmds-g-form-invalid-focus-border-color;
+    // --solar-interface-input-hover-border-color: $cmds-g-form-invalid-focus-border-color;
+
+    box-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color;
+}
+
+.solar-input.is-invalid:focus {
+    box-shadow: $cmds-g-form-invalid-focus-shadow;
+}
 
 /**
  * Styles
  */
 
-.cmds-input {
-    -webkit-appearance: none;
-    background-color: $cmds-input-background-color;
-    border: 0;
-    border-radius: rem($cmds-input-border-radius);
-    box-shadow: $cmds-input-box-shadow;
-    box-sizing: border-box;
-    color: $cmds-input-text-color;
-    font-size: rem($cmds-input-font-size);
-    line-height: $cmds-input-line-height;
-    min-height: rem($cmds-input-min-height);
-    outline: 0;
-    padding: rem($cmds-input-padding-vertical) rem($cmds-input-padding-horizontal);
-    transition: $cmds-input-transition;
-    width: 100%;
+// .cmds-input {
+//     -webkit-appearance: none;
+//     background-color: $cmds-input-background-color;
+//     border: 0;
+//     border-radius: rem($cmds-input-border-radius);
+//     box-shadow: $cmds-input-box-shadow;
+//     box-sizing: border-box;
+//     color: $cmds-input-text-color;
+//     font-size: rem($cmds-input-font-size);
+//     line-height: $cmds-input-line-height;
+//     min-height: rem($cmds-input-min-height);
+//     outline: 0;
+//     padding: rem($cmds-input-padding-vertical) rem($cmds-input-padding-horizontal);
+//     transition: $cmds-input-transition;
+//     width: 100%;
 
-    &:focus {
-        box-shadow: $cmds-input-focus-shadow;
-    }
+//     &:focus {
+//         box-shadow: $cmds-input-focus-shadow;
+//     }
 
-    &:disabled {
-        opacity: $cmds-g-opacity-disabled;
-    }
+//     &:disabled {
+//         opacity: $cmds-g-opacity-disabled;
+//     }
 
-    &.is-invalid {
-        box-shadow: $cmds-input-invalid-shadow;
-    }
+//     &.is-invalid {
+//         box-shadow: $cmds-input-invalid-shadow;
+//     }
 
-    &.is-invalid:focus {
-        box-shadow: $cmds-input-invalid-focus-shadow;
-    }
-}
+//     &.is-invalid:focus {
+//         box-shadow: $cmds-input-invalid-focus-shadow;
+//     }
+// }
 
 /**
  * Support for adding icon.

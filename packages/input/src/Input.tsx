@@ -1,4 +1,5 @@
 import React, {forwardRef} from 'react';
+import {Input as SolarInput} from '@solar/react-input';
 import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
@@ -148,7 +149,26 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                             {iconSlotLeft && (
                                 <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft}</div>
                             )}
-                            <input
+                            <SolarInput
+                                className={classNames({
+                                    'cmds-input': true,
+                                    // [`cmds-input--version-${version}`]: true,
+                                    [`qa-input-${id}`]: id && !qaOverride,
+                                    [`qa-${qaOverride}`]: qaOverride,
+                                    'is-invalid': isInvalid,
+                                })}
+                                aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                                aria-invalid={isInvalid || undefined}
+                                autoFocus={autoFocus}
+                                disabled={disabled}
+                                id={id}
+                                maxLength={maxLength}
+                                // placeholder={placeholder}
+                                required={required}
+                                type={type}
+                                ref={ref}
+                            />
+                            {/*<input
                                 {...props}
                                 aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                                 aria-invalid={isInvalid || undefined}
@@ -166,7 +186,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 required={required}
                                 type={type}
                                 ref={ref}
-                            />
+                            />*/}
                             {iconSlotRight && (
                                 <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
                             )}
