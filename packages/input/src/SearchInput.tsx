@@ -98,10 +98,11 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                     ref={inputRef}
                 >
                     <SolarInput
+                        {...props}
                         aria-label={label}
                         autoFocus={autoFocus}
                         onChange={onChange}
-                        // onKeyPress={onKeyPress}
+                        onKeyPress={onKeyPress}
                         onKeyDown={(event) => {
                             if (event.key === 'Escape') {
                                 onClear();
@@ -114,7 +115,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                             [`qa-${qaOverride}`]: qaOverride,
                         })}
                         id={id}
-                        // role="search"
+                        role="search"
                         type="search"
                         value={value}
                         ref={ref}

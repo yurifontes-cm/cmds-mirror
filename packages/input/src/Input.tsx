@@ -70,10 +70,6 @@ interface Props {
      */
     maxLength?: number;
     /**
-     * A function that is called when a change in the component is detected.
-     */
-    onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
-    /**
      * Placeholder text for the component.
      */
     placeholder?: string;
@@ -161,6 +157,7 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft}</div>
                             )}
                             <SolarInput
+                                {...props}
                                 className={classNames({
                                     'cmds-input': true,
                                     [`cmds-input--version-${version}`]: true,
@@ -171,15 +168,18 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                                 aria-invalid={isInvalid || undefined}
                                 autoFocus={autoFocus}
+                                // defaultValue="hi"
+                                // max={0}
+                                // min={0}
+                                // onClick={() => {}}
+                                // onBlur={() => {}}
                                 disabled={disabled}
                                 id={id}
                                 maxLength={maxLength}
-                                onChange={onChange}
                                 placeholder={placeholder}
                                 required={required}
                                 type={type}
                                 ref={ref}
-                                value={value}
                             />
                             {/*<input
                                 {...props}
