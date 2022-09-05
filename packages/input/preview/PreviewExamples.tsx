@@ -81,20 +81,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
         return isHidden ? 30 : 80;
     }
 
-    const [someValue, setSomeValue] = useState('');
-
     const DefaultInput = () => (
         <div style={{display: 'grid', gridTemplateColumns: 'repeat(1fr, 2)', gridGap: '1rem'}}>
         <Input
             id="example-input"
             label="Full name"
-            onChange={(e) => {
-                setSomeValue(e.currentTarget.value);
-                console.log('the value is:', someValue)
-            }}
-            onKeyPress={console.log('what the fuck')}
-            onBlur={console.log('why the fuck are you blurring')}
-            // value={someValue}
+            onChange={() => {}}
             {...{
                 connectRight: displayConnectRight[exampleState.connectRight],
                 required: exampleState.required,
@@ -112,7 +104,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 maxLength: (exampleState.isCounterVisible || exampleState.isCounterPreFilled) && getMaxLength(exampleState.isCounterHidden),
                 iconSlotLeft: exampleState.iconSlotLeft && getIcon(exampleState.isIconButton, <SearchIcon size="16" />),
                 iconSlotRight: exampleState.iconSlotRight && getIcon(exampleState.isIconButton, <CloseIcon size="16" />),
-                // value: exampleState.isCounterPreFilled ? 'Give yourself a try' : undefined,
+                value: exampleState.isCounterPreFilled ? 'Give yourself a try' : undefined,
             }}
         />
         {exampleState.hasTwoInputs ? <Input
