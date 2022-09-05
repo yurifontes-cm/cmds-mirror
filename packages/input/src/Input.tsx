@@ -94,6 +94,10 @@ interface Props {
      */
     onKeyDown?: (event: React.KeyboardEvent) => void;
     /**
+     * A function that is called when paste in the component is detected.
+     */
+    onPaste?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
      * Specifies the pattern for the `inputMode`.
      */
     pattern?: string;
@@ -146,6 +150,7 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     onChange,
     onFocus,
     onKeyDown,
+    onPaste,
     pattern,
     placeholder,
     qaOverride,
@@ -210,6 +215,7 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             onChange={onChange}
                             onFocus={onFocus}
                             onKeyDown={onKeyDown}
+                            onPaste={onPaste}
                             pattern={pattern}
                             placeholder={placeholder}
                             required={required}
