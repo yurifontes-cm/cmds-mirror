@@ -96,7 +96,7 @@ interface Props {
 
 }
 
-const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
+const Input = forwardRef<HTMLInputElement, Props>(({
     autoFocus,
     connectRight,
     description,
@@ -113,13 +113,12 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     type = 'text',
     label,
     maxLength = 255,
-    onChange,
     placeholder,
     qaOverride,
     value,
     version = 'current',
     ...props
-}: Props & React.HTMLProps<HTMLInputElement>, ref) => {
+}: Props, ref) => {
 
     const formHint = (
         <FormHint
@@ -168,11 +167,6 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                                 aria-invalid={isInvalid || undefined}
                                 autoFocus={autoFocus}
-                                // defaultValue="hi"
-                                // max={0}
-                                // min={0}
-                                // onClick={() => {}}
-                                // onBlur={() => {}}
                                 disabled={disabled}
                                 id={id}
                                 maxLength={maxLength}
@@ -181,25 +175,6 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                                 type={type}
                                 ref={ref}
                             />
-                            {/*<input
-                                {...props}
-                                aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                                aria-invalid={isInvalid || undefined}
-                                autoFocus={autoFocus}
-                                className={classNames({
-                                    'cmds-input': true,
-                                    [`cmds-input--version-${version}`]: true,
-                                    [`qa-input-${id}`]: id && !qaOverride,
-                                    [`qa-${qaOverride}`]: qaOverride,
-                                    'is-invalid': isInvalid,
-                                })}
-                                disabled={disabled}
-                                id={id}
-                                maxLength={maxLength}
-                                required={required}
-                                type={type}
-                                ref={ref}
-                            />*/}
                             {iconSlotRight && (
                                 <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
                             )}
