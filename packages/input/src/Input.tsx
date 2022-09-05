@@ -92,7 +92,7 @@ interface Props {
     /**
      * Callback for key press on the button.
      */
-    onKeyDown?: (event: React.KeyboardEvent) => void;
+    onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     /**
      * A function that is called when paste in the component is detected.
      */
