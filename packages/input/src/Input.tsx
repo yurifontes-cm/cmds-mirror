@@ -54,6 +54,10 @@ interface Props {
      */
     id: string;
     /**
+     * Specifies the input mode of the component.
+     */
+    inputMode?: 'none' | 'text' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal' | 'search' | undefined;
+    /**
      * Signals if the counter for maximum character length is visible. `maxLength` must be specified.
      */
     isCounterVisible?: boolean;
@@ -70,9 +74,21 @@ interface Props {
      */
     maxLength?: number;
     /**
+     * Unique identifier for the input for form submission.
+     */
+    name?: string;
+    /**
+     * Callback for the blur event.
+     */
+    onBlur?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
      * A function that is called when a change in the component is detected.
      */
     onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
+     * Callback for key press on the button.
+     */
+    onKeyDown?: (event: React.KeyboardEvent) => void;
     /**
      * Placeholder text for the component.
      */
@@ -111,12 +127,16 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     iconSlotLeft,
     iconSlotRight,
     id,
+    inputMode,
     isCounterVisible,
     isInvalid,
     type = 'text',
     label,
     maxLength = 255,
+    name,
+    onBlur,
     onChange,
+    onKeyDown,
     placeholder,
     qaOverride,
     value,
@@ -173,8 +193,12 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             autoFocus={autoFocus}
                             disabled={disabled}
                             id={id}
+                            inputMode={inputMode}
                             maxLength={maxLength}
+                            name={name}
+                            onBlur={onBlur}
                             onChange={onChange}
+                            onKeyDown={onKeyDown}
                             placeholder={placeholder}
                             required={required}
                             type={type}
