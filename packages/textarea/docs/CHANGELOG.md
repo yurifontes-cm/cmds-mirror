@@ -1,3 +1,7 @@
+#### 13.0.0 (2022)
+* Change: Update internals to use Solar (universal component library).
+* Change: Remove HTML Textarea props extension of type.
+
 #### 12.3.0 (11 Jan 2022)
 * Add: `counterSlot` for the ability to provide a customised counter.
 

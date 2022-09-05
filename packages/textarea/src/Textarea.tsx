@@ -107,110 +107,111 @@ interface Props {
     version?: 'legacy' | 'current' | 'next';
 }
 
-const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
-            counterSlot,
-            description,
-            disabled,
-            errorMessage,
-            height,
-            hideLabel = false,
-            id,
-            isCounterVisible,
-            autoFocus = false,
-            isInvalid = false,
-            label,
-            maxLength,
-            name,
-            onChange,
-            onFocus,
-            onMouseDown = () => {},
-            onMouseUp = () => {},
-            onBlur = () => {},
-            placeholder,
-            required = false,
-            resize,
-            qaOverride,
-            toolbarSlot,
-            value,
-            version = 'current',
-            ...props
-        }: Props & React.HTMLProps<HTMLTextAreaElement>, ref) => {
+const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
+    counterSlot,
+    description,
+    disabled,
+    errorMessage,
+    height,
+    hideLabel = false,
+    id,
+    isCounterVisible,
+    autoFocus = false,
+    isInvalid = false,
+    label,
+    maxLength,
+    name,
+    onChange,
+    onFocus,
+    onMouseDown = () => {},
+    onMouseUp = () => {},
+    onBlur = () => {},
+    placeholder,
+    required = false,
+    resize,
+    qaOverride,
+    toolbarSlot,
+    value,
+    version = 'current',
+    ...props
+}: Props, ref) => {
 
-        const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
+    const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 
-        const showHints = Boolean(description || isInvalid || isCounterVisible);
+    const showHints = Boolean(description || isInvalid || isCounterVisible);
 
-        return (
-            <div
+    return (
+        <div
+            className={classNames({
+                'cmds-textarea': true,
+                'is-invalid': isInvalid,
+                'cmds-textarea--has-toolbar': toolbarSlot,
+                [`cmds-textarea--resize-${resize}`]: resize,
+                [`cmds-textarea--${height}`]: height,
+                [`cmds-textarea--version-${version}`]: true,
+            })}>
+            <label
                 className={classNames({
-                    'cmds-textarea': true,
-                    'is-invalid': isInvalid,
-                    'cmds-textarea--has-toolbar': toolbarSlot,
-                    [`cmds-textarea--resize-${resize}`]: resize,
-                    [`cmds-textarea--${height}`]: height,
-                    [`cmds-textarea--version-${version}`]: true,
-                })}>
-                <label
-                    className={classNames({
-                        'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true,
-                    })}
-                    htmlFor={id}>
-                    {label}
-                </label>
-                <div className="cmds-textarea__inner-focus">
-                    <SolarTextarea
-                        className={`cmds-textarea__inner qa-textarea-${id}`}
-                        aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                        aria-invalid={isInvalid || undefined}
-                        autoFocus={autoFocus}
-                        disabled={disabled}
-                        id={id}
-                        onFocus={onFocus}
-                        onMouseDown={onMouseDown}
-                        onMouseUp={onMouseUp}
-                        onBlur={onBlur}
-                        maxLength={maxLength}
-                        name={name}
-                        onChange={onChange}
-                        placeholder={placeholder}
-                        ref={ref}
-                        required={required}
-                        value={textareaValue}
-                    />
-                    {toolbarSlot && (
-                        <div className="cmds-textarea__toolbar">{toolbarSlot}</div>
-                    )}
-                </div>
-                {showHints && (
-                    <div className="cmds-textarea__hints">
-                        <div>
-                            {Boolean(description || isInvalid) && (
-                                <FormHint
-                                    block={true}
-                                    description={description}
-                                    errorMessage={errorMessage}
-                                    id={`${id}-hint`}
-                                    isInvalid={isInvalid}
-                                />
-                            )}
-                        </div>
-                        {(isCounterVisible || counterSlot) && (
-                                <div className="cmds-textarea__counter">
-                                    {counterSlot
-                                        ? <span className="cmds-textarea__counter-custom-value">
-                                            {counterSlot}
-                                        </span>
-                                        : <span className="cmds-textarea__counter-preset-value">
-                                            {value ? (value as string).length : 0} / {maxLength}
-                                        </span>
-                                    }
-                                </div>
-                        )}
-                    </div>
+                    'cmds-g-visuallyhidden': hideLabel,
+                    'cmds-label': true,
+                })}
+                htmlFor={id}>
+                {label}
+            </label>
+            <div className="cmds-textarea__inner-focus">
+                <SolarTextarea
+                    {...props}
+                    className={`cmds-textarea__inner qa-textarea-${id}`}
+                    aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                    aria-invalid={isInvalid || undefined}
+                    autoFocus={autoFocus}
+                    disabled={disabled}
+                    id={id}
+                    onFocus={onFocus}
+                    onMouseDown={onMouseDown}
+                    onMouseUp={onMouseUp}
+                    onBlur={onBlur}
+                    maxLength={maxLength}
+                    name={name}
+                    onChange={onChange}
+                    placeholder={placeholder}
+                    ref={ref}
+                    required={required}
+                    value={textareaValue}
+                />
+                {toolbarSlot && (
+                    <div className="cmds-textarea__toolbar">{toolbarSlot}</div>
                 )}
             </div>
-        );
+            {showHints && (
+                <div className="cmds-textarea__hints">
+                    <div>
+                        {Boolean(description || isInvalid) && (
+                            <FormHint
+                                block={true}
+                                description={description}
+                                errorMessage={errorMessage}
+                                id={`${id}-hint`}
+                                isInvalid={isInvalid}
+                            />
+                        )}
+                    </div>
+                    {(isCounterVisible || counterSlot) && (
+                            <div className="cmds-textarea__counter">
+                                {counterSlot
+                                    ? <span className="cmds-textarea__counter-custom-value">
+                                        {counterSlot}
+                                    </span>
+                                    : <span className="cmds-textarea__counter-preset-value">
+                                        {value ? (value as string).length : 0} / {maxLength}
+                                    </span>
+                                }
+                            </div>
+                    )}
+                </div>
+            )}
+        </div>
+    );
 
 });
 
