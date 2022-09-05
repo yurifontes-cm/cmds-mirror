@@ -86,9 +86,17 @@ interface Props {
      */
     onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
     /**
+     * A function that is called when focus in the component is detected.
+     */
+    onFocus?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
      * Callback for key press on the button.
      */
     onKeyDown?: (event: React.KeyboardEvent) => void;
+    /**
+     * Specifies the pattern for the `inputMode`.
+     */
+    pattern?: string;
     /**
      * Placeholder text for the component.
      */
@@ -136,7 +144,9 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     name,
     onBlur,
     onChange,
+    onFocus,
     onKeyDown,
+    pattern,
     placeholder,
     qaOverride,
     value,
@@ -198,7 +208,9 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             name={name}
                             onBlur={onBlur}
                             onChange={onChange}
+                            onFocus={onFocus}
                             onKeyDown={onKeyDown}
+                            pattern={pattern}
                             placeholder={placeholder}
                             required={required}
                             type={type}
