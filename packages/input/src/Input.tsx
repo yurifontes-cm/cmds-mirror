@@ -139,73 +139,73 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     }
 
     return (
-            <div>
-                <label
-                    className={classNames({
-                        'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true,
-                    })}
-                    htmlFor={id}>
-                    {label}
-                </label>
-                <div className={classNames({'cmds-input__connect-right': connectRight})}>
-                    <div className={classNames({'cmds-input__connect-right-inner': connectRight})}>
-                        <div
+        <div>
+            <label
+                className={classNames({
+                    'cmds-g-visuallyhidden': hideLabel,
+                    'cmds-label': true,
+                })}
+                htmlFor={id}>
+                {label}
+            </label>
+            <div className={classNames({'cmds-input__connect-right': connectRight})}>
+                <div className={classNames({'cmds-input__connect-right-inner': connectRight})}>
+                    <div
+                        className={classNames({
+                            'cmds-input-icon-wrapper': iconSlotLeft || iconSlotRight,
+                            'cmds-input-icon-wrapper--position-left': iconSlotLeft,
+                            'cmds-input-icon-wrapper--position-right': iconSlotRight,
+                        })}>
+                        {iconSlotLeft && (
+                            <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft}</div>
+                        )}
+                        <SolarInput
+                            {...props}
                             className={classNames({
-                                'cmds-input-icon-wrapper': iconSlotLeft || iconSlotRight,
-                                'cmds-input-icon-wrapper--position-left': iconSlotLeft,
-                                'cmds-input-icon-wrapper--position-right': iconSlotRight,
-                            })}>
-                            {iconSlotLeft && (
-                                <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft}</div>
-                            )}
-                            <SolarInput
-                                {...props}
-                                className={classNames({
-                                    'cmds-input': true,
-                                    [`cmds-input--version-${version}`]: true,
-                                    [`qa-input-${id}`]: id && !qaOverride,
-                                    [`qa-${qaOverride}`]: qaOverride,
-                                    'is-invalid': isInvalid,
-                                })}
-                                aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                                aria-invalid={isInvalid || undefined}
-                                autoFocus={autoFocus}
-                                disabled={disabled}
-                                id={id}
-                                maxLength={maxLength}
-                                onChange={onChange}
-                                placeholder={placeholder}
-                                required={required}
-                                type={type}
-                                ref={ref}
-                                value={value}
-                            />
-                            {iconSlotRight && (
-                                <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
-                            )}
-                        </div>
-
-                        <div className="cmds-input__below">
-                            <div>{Boolean(description || isInvalid) && formHint}</div>
-                            {(descriptionAction || isCounterVisible) && (
-                                <div className="cmds-input__below-actions">
-                                    {descriptionAction && (
-                                        <div>{descriptionAction}</div>
-                                    )}
-                                    {isCounterVisible && (
-                                        <div className="cmds-input__counter">
-                                            {value ? value.length : 0} / {maxLength}
-                                        </div>
-                                    )}
-                                </div>
-                            )}
-                        </div>
+                                'cmds-input': true,
+                                [`cmds-input--version-${version}`]: true,
+                                [`qa-input-${id}`]: id && !qaOverride,
+                                [`qa-${qaOverride}`]: qaOverride,
+                                'is-invalid': isInvalid,
+                            })}
+                            aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                            aria-invalid={isInvalid || undefined}
+                            autoFocus={autoFocus}
+                            disabled={disabled}
+                            id={id}
+                            maxLength={maxLength}
+                            onChange={onChange}
+                            placeholder={placeholder}
+                            required={required}
+                            type={type}
+                            ref={ref}
+                            value={value}
+                        />
+                        {iconSlotRight && (
+                            <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
+                        )}
                     </div>
-                    {connectRight}
+
+                    <div className="cmds-input__below">
+                        <div>{Boolean(description || isInvalid) && formHint}</div>
+                        {(descriptionAction || isCounterVisible) && (
+                            <div className="cmds-input__below-actions">
+                                {descriptionAction && (
+                                    <div>{descriptionAction}</div>
+                                )}
+                                {isCounterVisible && (
+                                    <div className="cmds-input__counter">
+                                        {value ? value.length : 0} / {maxLength}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
                 </div>
+                {connectRight}
             </div>
-        );
+        </div>
+    );
 
 });
 
