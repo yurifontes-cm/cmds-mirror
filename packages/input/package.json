@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "14.2.7-4",
+  "version": "14.2.7-5",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
