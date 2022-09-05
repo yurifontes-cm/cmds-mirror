@@ -1,3 +1,7 @@
+#### 15.0.0 (2022)
+* Change: Update internals to use Solar (universal component library).
+* Change: Remove HTML Input props extension of type.
+
 ### 14.2.6 (15 Aug 2022)
 * Fix: Use correct casing for `autoComplete` prop (was `autocomplete`).
 * Fix: Add required appearance property to IconButton in SearchInput.
