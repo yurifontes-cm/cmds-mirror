@@ -96,7 +96,7 @@ interface Props {
     /**
      * A function that is called when paste in the component is detected.
      */
-    onPaste?: (event: React.ClipboardEvent) => void;
+    onPaste?: (event: React.ClipboardEvent<HTMLInputElement>) => void;
     /**
      * Specifies the pattern for the `inputMode`.
      */
