@@ -17,7 +17,7 @@ exports[`SearchInput should render correctly with icon 1`] = `
       >
         <input
           aria-label="Search!"
-          class="solar-input cmds-search-input__field qa-search-input-test"
+          class="cmds-search-input__field qa-search-input-test"
           id="test"
           placeholder="Search!"
           role="search"

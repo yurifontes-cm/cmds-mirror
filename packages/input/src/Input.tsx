@@ -94,6 +94,15 @@ interface Props {
      */
     version?: 'legacy' | 'current' | 'next';
 
+    onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /** Callback function to trigger on a click event. */
+    onClick?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /** Callback for the blur event. */
+    onBlur?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /** Callback function to trigger on a keydown event. */
+    onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /** Callback function to trigger on a keypress event. */
+    onKeyPress?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
 const Input = forwardRef<HTMLInputElement, Props>(({
@@ -113,6 +122,11 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     type = 'text',
     label,
     maxLength = 255,
+    onChange,
+    onBlur,
+    onClick,
+    onKeyDown,
+    onKeyPress,
     placeholder,
     qaOverride,
     value,
@@ -174,6 +188,12 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                                 required={required}
                                 type={type}
                                 ref={ref}
+                                value={value}
+                                onChange={onChange}
+                                // onBlur={onBlur}
+                                // onClick={onClick}
+                                // onKeyDown={onKeyDown}
+                                // onKeyPress={onKeyPress}
                             />
                             {iconSlotRight && (
                                 <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>

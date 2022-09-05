@@ -81,18 +81,20 @@ const InteractiveExample = ({controlState: exampleState}) => {
         return isHidden ? 30 : 80;
     }
 
-
     const [someValue, setSomeValue] = useState('');
 
     const DefaultInput = () => (
         <div style={{display: 'grid', gridTemplateColumns: 'repeat(1fr, 2)', gridGap: '1rem'}}>
         <Input
-            value={someValue}
             id="example-input"
             label="Full name"
-            onChange={(event) => {
-                setSomeValue(event.currentTarget.value);
+            onChange={(e) => {
+                setSomeValue(e.currentTarget.value);
+                console.log('the value is:', someValue)
             }}
+            onKeyPress={console.log('what the fuck')}
+            onBlur={console.log('why the fuck are you blurring')}
+            // value={someValue}
             {...{
                 connectRight: displayConnectRight[exampleState.connectRight],
                 required: exampleState.required,
@@ -184,14 +186,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
             />,
         'input-ref': <RefInput />,
     }
+
     return (
         <div style={{width: '100%'}}>
             {showInput[exampleState.viewCategory]}
-
-                <button type="button" onClick={() => {
-                    console.log('what is the value', someValue)
-                    setSomeValue('bob');
-                }}>se sdffsfsebob</button>
         </div>
     )
 }
