@@ -48,7 +48,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@solar/react-input": "^0.0.31"
+    "@solar/react-input": "^0.0.32"
   },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",

@@ -96,7 +96,7 @@ interface Props {
     /**
      * Callback for the blur event.
      */
-    onBlur?: (event: React.FormEvent<HTMLInputElement>) => void;
+    onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
     /**
      * A function that is called when a change in the component is detected.
      */
