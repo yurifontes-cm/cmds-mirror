@@ -6,6 +6,10 @@ import './Input.scss';
 
 interface Props {
     /**
+     * Specifies the autocapitalize behaviour.
+     */
+    autoCapitalize?: 'on' | 'off' | 'none' | 'sentences' | 'words' | 'characters';
+    /**
      * Specifies if the Input should have autocomplete functionality or explicitly turned off. See [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for more information.
      */
     autoComplete?: string;
@@ -156,6 +160,7 @@ interface Props {
 }
 
 const Input = forwardRef<HTMLInputElement, Props>(({
+    autoCapitalize,
     autoCorrect,
     autoFocus,
     connectRight,
@@ -240,6 +245,7 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             })}
                             aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                             aria-invalid={isInvalid || undefined}
+                            autoCapitalize={autoCapitalize}
                             autoCorrect={autoCorrect}
                             autoFocus={autoFocus}
                             disabled={disabled}
