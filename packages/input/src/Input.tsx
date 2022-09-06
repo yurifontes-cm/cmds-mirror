@@ -26,6 +26,10 @@ interface Props {
      */
     connectRight?: React.ReactNode | React.ReactNode[];
     /**
+     * Default value of the input.
+     */
+    defaultValue?: string | undefined;
+    /**
      * Allows you to add descriptive text below the Input.
      */
     description?: React.ReactNode;
@@ -164,6 +168,7 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     autoCorrect,
     autoFocus,
     connectRight,
+    defaultValue,
     description,
     descriptionAction,
     disabled,
@@ -248,6 +253,7 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             autoCapitalize={autoCapitalize}
                             autoCorrect={autoCorrect}
                             autoFocus={autoFocus}
+                            defaultValue={defaultValue}
                             disabled={disabled}
                             id={id}
                             inputMode={inputMode}
