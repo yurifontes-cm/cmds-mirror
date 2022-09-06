@@ -10,6 +10,10 @@ interface Props {
      */
     autoComplete?: string;
     /**
+     * Specifies if autocorrect is on or off.
+     */
+    autoCorrect?: 'on' | 'off';
+    /**
      * Allows the input to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
     autoFocus?: boolean;
@@ -88,11 +92,19 @@ interface Props {
     /**
      * A function that is called when focus in the component is detected.
      */
-    onFocus?: (event: React.FormEvent<HTMLInputElement>) => void;
+    onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
     /**
-     * Callback for key press on the button.
+     * Callback function to trigger on an input event.
+     */
+    onInput?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
+     * Callback function to trigger on a keydown event.
      */
     onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /**
+     * Callback function to trigger on a keyup event.
+     */
+    onKeyUp?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     /**
      * A function that is called when paste in the component is detected.
      */
@@ -105,6 +117,10 @@ interface Props {
      * Placeholder text for the component.
      */
     placeholder?: string;
+    /**
+     * Specifies if the input is read-only.
+     */
+    readOnly?: boolean;
     /**
      * Sets the component to require user input for successful form submission.
      */
@@ -128,6 +144,7 @@ interface Props {
 }
 
 const Input = forwardRef<HTMLInputElement, Props>(({
+    autoCorrect,
     autoFocus,
     connectRight,
     description,
@@ -149,10 +166,13 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     onBlur,
     onChange,
     onFocus,
+    onInput,
     onKeyDown,
+    onKeyUp,
     onPaste,
     pattern,
     placeholder,
+    readOnly,
     qaOverride,
     value,
     version = 'current',
@@ -205,6 +225,7 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             })}
                             aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                             aria-invalid={isInvalid || undefined}
+                            autoCorrect={autoCorrect}
                             autoFocus={autoFocus}
                             disabled={disabled}
                             id={id}
@@ -214,10 +235,13 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             onBlur={onBlur}
                             onChange={onChange}
                             onFocus={onFocus}
+                            onInput={onInput}
                             onKeyDown={onKeyDown}
+                            onKeyUp={onKeyUp}
                             onPaste={onPaste}
                             pattern={pattern}
                             placeholder={placeholder}
+                            readOnly={readOnly}
                             required={required}
                             type={type}
                             ref={ref}
