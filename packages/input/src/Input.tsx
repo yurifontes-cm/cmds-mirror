@@ -74,6 +74,14 @@ interface Props {
      */
     label: string;
     /**
+     * Maximum value for numeric type inputs.
+     */
+    max?: number;
+    /**
+     * Minimum value for numeric type inputs.
+     */
+    min?: number;
+    /**
      * Specifies the maximum number of characters allowed in the Input.
      */
     maxLength?: number;
@@ -101,6 +109,10 @@ interface Props {
      * Callback function to trigger on a keydown event.
      */
     onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /**
+     * Callback function to trigger on a keypress event.
+     */
+    onKeyPress?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     /**
      * Callback function to trigger on a keyup event.
      */
@@ -161,6 +173,8 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     isInvalid,
     type = 'text',
     label,
+    min,
+    max,
     maxLength = 255,
     name,
     onBlur,
@@ -168,6 +182,7 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     onFocus,
     onInput,
     onKeyDown,
+    onKeyPress,
     onKeyUp,
     onPaste,
     pattern,
@@ -230,6 +245,8 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             disabled={disabled}
                             id={id}
                             inputMode={inputMode}
+                            min={min}
+                            max={max}
                             maxLength={maxLength}
                             name={name}
                             onBlur={onBlur}
@@ -238,6 +255,7 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             onInput={onInput}
                             onKeyDown={onKeyDown}
                             onKeyUp={onKeyUp}
+                            onKeyPress={onKeyPress}
                             onPaste={onPaste}
                             pattern={pattern}
                             placeholder={placeholder}
