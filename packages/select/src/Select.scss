@@ -3,6 +3,8 @@
 @import './ComponentVariables.scss';
 
 .cmds-select {
+    --solar-interface-select-focus-border-color: #d2d7df;
+    --solar-interface-select-focus-outer-ring-color: #509cf6;
     line-height: $cmds-select-line-height;
 }
 
@@ -10,6 +12,7 @@
     display: block;
     position: relative;
 }
+
 
 /**
  * The `<select>` element.
