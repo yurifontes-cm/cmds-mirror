@@ -41,7 +41,9 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {},
+  "dependencies": {
+    "@solar/react-select": "^0.0.22"
+  },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
     "@cmds/icon": "^10.0.0",
