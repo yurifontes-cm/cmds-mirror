@@ -6,18 +6,6 @@ import './Input.scss';
 
 interface Props {
     /**
-     * Specifies the autocapitalize behaviour.
-     */
-    autoCapitalize?: 'on' | 'off' | 'none' | 'sentences' | 'words' | 'characters';
-    /**
-     * Specifies if the Input should have autocomplete functionality or explicitly turned off. See [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for more information.
-     */
-    autoComplete?: string;
-    /**
-     * Specifies if autocorrect is on or off.
-     */
-    autoCorrect?: 'on' | 'off';
-    /**
      * Allows the input to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
     autoFocus?: boolean;
@@ -66,10 +54,6 @@ interface Props {
      */
     id: string;
     /**
-     * Specifies the input mode of the component.
-     */
-    inputMode?: 'none' | 'text' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal' | 'search' | undefined;
-    /**
      * Signals if the counter for maximum character length is visible. `maxLength` must be specified.
      */
     isCounterVisible?: boolean;
@@ -82,21 +66,9 @@ interface Props {
      */
     label: string;
     /**
-     * Maximum value for numeric type inputs.
-     */
-    max?: number;
-    /**
-     * Minimum value for numeric type inputs.
-     */
-    min?: number;
-    /**
      * Specifies the maximum number of characters allowed in the Input.
      */
     maxLength?: number;
-    /**
-     * Unique identifier for the input for form submission.
-     */
-    name?: string;
     /**
      * Callback for the blur event.
      */
@@ -110,37 +82,13 @@ interface Props {
      */
     onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
     /**
-     * Callback function to trigger on an input event.
-     */
-    onInput?: (event: React.FormEvent<HTMLInputElement>) => void;
-    /**
-     * Callback function to trigger on a keydown event.
-     */
-    onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-    /**
-     * Callback function to trigger on a keypress event.
-     */
-    onKeyPress?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-    /**
-     * Callback function to trigger on a keyup event.
-     */
-    onKeyUp?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-    /**
      * A function that is called when paste in the component is detected.
      */
     onPaste?: (event: React.ClipboardEvent<HTMLInputElement>) => void;
     /**
-     * Specifies the pattern for the `inputMode`.
-     */
-    pattern?: string;
-    /**
      * Placeholder text for the component.
      */
     placeholder?: string;
-    /**
-     * Specifies if the input is read-only.
-     */
-    readOnly?: boolean;
     /**
      * Sets the component to require user input for successful form submission.
      */
@@ -163,9 +111,7 @@ interface Props {
     version?: 'legacy' | 'current' | 'next';
 }
 
-const Input = forwardRef<HTMLInputElement, Props>(({
-    autoCapitalize,
-    autoCorrect,
+const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
     autoFocus,
     connectRight,
     defaultValue,
@@ -178,31 +124,21 @@ const Input = forwardRef<HTMLInputElement, Props>(({
     iconSlotLeft,
     iconSlotRight,
     id,
-    inputMode,
     isCounterVisible,
     isInvalid,
     type = 'text',
     label,
-    min,
-    max,
     maxLength = 255,
-    name,
     onBlur,
     onChange,
     onFocus,
-    onInput,
-    onKeyDown,
-    onKeyPress,
-    onKeyUp,
     onPaste,
-    pattern,
     placeholder,
-    readOnly,
     qaOverride,
     value,
     version = 'current',
     ...props
-}: Props, ref) => {
+}: Props & React.HTMLProps<HTMLInputElement>, ref) => {
 
     const formHint = (
         <FormHint
@@ -250,28 +186,16 @@ const Input = forwardRef<HTMLInputElement, Props>(({
                             })}
                             aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
                             aria-invalid={isInvalid || undefined}
-                            autoCapitalize={autoCapitalize}
-                            autoCorrect={autoCorrect}
                             autoFocus={autoFocus}
                             defaultValue={defaultValue}
                             disabled={disabled}
                             id={id}
-                            inputMode={inputMode}
-                            min={min}
-                            max={max}
                             maxLength={maxLength}
-                            name={name}
                             onBlur={onBlur}
                             onChange={onChange}
                             onFocus={onFocus}
-                            onInput={onInput}
-                            onKeyDown={onKeyDown}
-                            onKeyUp={onKeyUp}
-                            onKeyPress={onKeyPress}
                             onPaste={onPaste}
-                            pattern={pattern}
                             placeholder={placeholder}
-                            readOnly={readOnly}
                             required={required}
                             type={type}
                             ref={ref}
