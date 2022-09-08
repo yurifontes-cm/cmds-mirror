@@ -54,10 +54,6 @@ interface Props {
      */
     maxLength?: number;
     /**
-     * Unique identifier for the input for form submission.
-     */
-    name?: string;
-    /**
      * A function that is called when a change in the component is detected.
      */
     onChange: (event: React.FormEvent<HTMLTextAreaElement>) => void;
@@ -65,14 +61,6 @@ interface Props {
      * A function that is called when focusing the component is detected.
      */
     onFocus?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
-    /**
-     * A function that is called when your mouse releases on the Textarea.
-     */
-    onMouseUp?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
-    /**
-     * A function that is called when your mouse is pressed down on the Textarea.
-     */
-    onMouseDown?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
     /**
      * A function that is called when the Textarea loses focus.
      */
@@ -107,7 +95,7 @@ interface Props {
     version?: 'legacy' | 'current' | 'next';
 }
 
-const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
+const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
     counterSlot,
     description,
     disabled,
@@ -120,11 +108,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
     isInvalid = false,
     label,
     maxLength,
-    name,
     onChange,
     onFocus,
-    onMouseDown = () => {},
-    onMouseUp = () => {},
     onBlur = () => {},
     placeholder,
     required = false,
@@ -134,7 +119,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
     value,
     version = 'current',
     ...props
-}: Props, ref) => {
+}: Props & React.HTMLProps<HTMLTextAreaElement>, ref) => {
 
     const textareaValue = maxLength && value ? (value as string).substring(0, maxLength) : value;
 
@@ -168,11 +153,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
                     disabled={disabled}
                     id={id}
                     onFocus={onFocus}
-                    onMouseDown={onMouseDown}
-                    onMouseUp={onMouseUp}
                     onBlur={onBlur}
                     maxLength={maxLength}
-                    name={name}
                     onChange={onChange}
                     placeholder={placeholder}
                     ref={ref}
