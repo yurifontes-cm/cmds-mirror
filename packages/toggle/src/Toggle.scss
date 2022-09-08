@@ -2,6 +2,25 @@
 @import '@solar/react-toggle/dist/style.css';
 @import './ComponentVariables.scss';
 
+/**
+ * Solar things
+ */
+
+.cmds-toggle {
+    --solar-interface-toggle-font-size: 16px;
+}
+
+.cmds-toggle.cmds-toggle--orientation-default {
+    --solar-interface-toggle-label-order: -1;
+}
+
+.cmds-toggle .solar-toggle {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+
 .cmds-toggle.is-disabled .cmds-toggle__box {
     opacity: $cmds-g-opacity-disabled;
 }

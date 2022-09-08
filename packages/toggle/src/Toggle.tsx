@@ -1,8 +1,7 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React, {forwardRef} from 'react';
 import './Toggle.scss';
 import {isNil} from '@cm-utils/is-nil';
-import {Toggle as SolarToggle} from '@cmds/toggle';
+import {Toggle as SolarToggle} from '@solar/react-toggle';
 import classNames from 'classnames';
 
 interface Props {
@@ -10,23 +9,37 @@ interface Props {
      * Specifies the appearance of the component.
      */
     appearance?: 'slider';
-    /** Signals that the Toggle is on or off. */
+    /**
+     * Signals that the Toggle is on or off.
+     */
     checked?: boolean;
-    /** Signals that the component is disabled. */
+    /**
+     * Signals that the component is disabled.
+     */
     disabled?: boolean;
-     /** A unique identifier for the component. */
+    /**
+     * A unique identifier for the component.
+     */
     id: string;
     /**
      * A name for the Toggle pertaining to its role in a HTML form. All form elements must have a name.
      */
     name: string;
-    /** A function that is called when the component is clicked. */
+    /**
+     * A function that is called when the component is clicked.
+     */
     onClick?: (event?: React.FormEvent<HTMLInputElement | HTMLLegendElement>) => void;
-    /** A function that is called when a change in the component is detected. */
+    /**
+     * A function that is called when a change in the component is detected.
+     */
     onChange?: (event?: React.FormEvent<HTMLInputElement>) => void;
-    /** Provides a label for the component. Hide with `hideLabel`. */
+    /**
+     * Provides a label for the component. Hide with `hideLabel`.
+     */
     label: string;
-    /** Visually hides the label. */
+    /**
+     * Visually hides the label.
+     */
     hideLabel?: boolean;
     /**
      * Sets the orientation of the toggle and its label.
@@ -36,6 +49,10 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Specifies the value of the Toggle.
+     */
+    value?: string;
     /**
      * Provides a way to manage visual breaking changes.
      */
@@ -47,7 +64,21 @@ const inputStates = {
     Off: 'Off',
 };
 
-const Toggle = ({appearance, onClick = () => {}, onChange = () => {}, checked, disabled, id, label, hideLabel, orientation, qaOverride, version = 'current', ...props}: Props) => {
+const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
+    appearance,
+    onClick = () => {},
+    onChange = () => {},
+    checked,
+    disabled,
+    id,
+    label,
+    hideLabel,
+    orientation,
+    qaOverride,
+    value,
+    version = 'current',
+    ...props
+}: Props & React.HTMLProps<HTMLInputElement>, ref) => {
 
     const conditionalProps = {
         ...(!isNil(checked) ? {checked} : {}),
@@ -65,6 +96,36 @@ const Toggle = ({appearance, onClick = () => {}, onChange = () => {}, checked, d
                 }
             )}>
             <fieldset>
+                <SolarToggle
+                    {...props}
+                    {...conditionalProps}
+                    aria-label={checked ? inputStates.On : inputStates.Off}
+                    // className={classNames({
+                    //     'cmds-g-visuallyhidden': true,
+                    //     'cmds-toggle__checkbox': true,
+                    //     [`qa-input-${id}`]: id && !qaOverride,
+                    // })}
+                    disabled={disabled}
+                    id={id && !qaOverride ? `qa-${id}` : id}
+                    name={id}
+                    onChange={onChange}
+                    onClick={onClick}
+                    ref={ref}
+                    value={value}
+                    labelSlot={
+                        <span
+                            onClick={onClick}
+                            className={classNames(
+                                {
+                                    'cmds-g-visuallyhidden': hideLabel,
+                                },
+                                'qa-toggle-legend cmds-toggle__legend'
+                            )}
+                        >
+                            {label}
+                        </span>
+                    }
+                />
                 <div className="cmds-toggle__inner">
                     <legend
                         onClick={onClick}
@@ -128,6 +189,6 @@ const Toggle = ({appearance, onClick = () => {}, onChange = () => {}, checked, d
             </fieldset>
         </div>
     );
-}
+});
 
 export {Toggle};
