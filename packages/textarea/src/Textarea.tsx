@@ -54,6 +54,10 @@ interface Props {
      */
     maxLength?: number;
     /**
+     * A function that is called when the Textarea loses focus.
+     */
+    onBlur?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
+    /**
      * A function that is called when a change in the component is detected.
      */
     onChange: (event: React.FormEvent<HTMLTextAreaElement>) => void;
@@ -62,9 +66,13 @@ interface Props {
      */
     onFocus?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
     /**
-     * A function that is called when the Textarea loses focus.
+     * A function that is called when your mouse is pressed down on the Textarea.
      */
-    onBlur?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
+    onMouseDown?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
+    /**
+     * A function that is called when your mouse releases on the Textarea.
+     */
+    onMouseUp?: (event: React.FormEvent<HTMLTextAreaElement>) => void;
     /**
      * Placeholder text for the component.
      */
@@ -111,6 +119,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
     onChange,
     onFocus,
     onBlur = () => {},
+    onMouseDown = () => {},
+    onMouseUp = () => {},
     placeholder,
     required = false,
     resize,
@@ -152,8 +162,10 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                     autoFocus={autoFocus}
                     disabled={disabled}
                     id={id}
-                    onFocus={onFocus}
                     onBlur={onBlur}
+                    onFocus={onFocus}
+                    onMouseDown={onMouseDown}
+                    onMouseUp={onMouseUp}
                     maxLength={maxLength}
                     onChange={onChange}
                     placeholder={placeholder}
