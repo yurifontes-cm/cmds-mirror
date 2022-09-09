@@ -60,9 +60,11 @@
     &.is-invalid {
         --solar-interface-select-border-color: #e85244;
     }
-
+    
     &.is-invalid:hover {
-        --solar-interface-select-focus-outer-ring-color: #e85244;
+        --solar-interface-select-hover-border-color: #e85244;
+        // --solar-interface-select-hover-shadow-color: purple;
+        // we need to handle this case now
     }
 
     &.is-invalid:focus {
