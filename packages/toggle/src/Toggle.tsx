@@ -6,10 +6,6 @@ import classNames from 'classnames';
 
 interface Props {
     /**
-     * Specifies the appearance of the component.
-     */
-    appearance?: 'slider';
-    /**
      * Signals that the Toggle is on or off.
      */
     checked?: boolean;
@@ -65,7 +61,6 @@ const inputStates = {
 };
 
 const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
-    appearance,
     onClick = () => {},
     onChange = () => {},
     checked,
@@ -91,7 +86,6 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                     'cmds-toggle': true,
                     [`cmds-toggle--version-${version}`]: true,
                     'is-disabled': disabled,
-                    [`cmds-toggle--${appearance}`]: appearance,
                     [`cmds-toggle--orientation-${orientation}`]: orientation,
                 }
             )}>
@@ -161,26 +155,10 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                             [`qa-${qaOverride}`]: qaOverride,
 
                         })} htmlFor={id}>
-                            <span
-                                className={classNames(
-                                    {
-                                        'cmds-toggle__text': true,
-                                        'cmds-toggle__on': true,
-                                        'cmds-g-visuallyhidden': appearance === 'slider',
-                                    }
-                                )}
-                            >
+                            <span className="cmds-g-visuallyhidden">
                                 {inputStates.On}
                             </span>
-                            <span
-                                className={classNames(
-                                    {
-                                        'cmds-toggle__text': true,
-                                        'cmds-toggle__off': true,
-                                        'cmds-g-visuallyhidden': appearance === 'slider',
-                                    }
-                                )}
-                            >
+                            <span className="cmds-g-visuallyhidden">
                                 {inputStates.Off}
                             </span>
                         </label>
