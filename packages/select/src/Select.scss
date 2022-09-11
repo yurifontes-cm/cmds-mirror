@@ -23,48 +23,12 @@
  */
 
 .cmds-select__control {
-//     appearance: none; // [1]
-//     background: none; // [1]
-//     background-color: $cmds-select-control-background-color; // [2]
-//     border: 0; // [1]
-//     border-radius: rem($cmds-select-control-border-radius);
-//     box-shadow: inset 0 0 0 1px $cmds-select-control-border-color;
-//     box-sizing: border-box;
-//     color: $cmds-select-control-text-color;
-//     cursor: pointer;
-//     display: block;
-//     font-size: rem($cmds-select-control-font-size);
-//     min-height: rem($cmds-select-control-min-height);
-//     outline: 0; // [1]
-//     padding-bottom: rem($cmds-select-control-spacing-bottom);
-//     padding-left: rem($cmds-select-control-spacing-left);
-//     padding-right: rem($cmds-select-control-spacing-right);
-//     padding-top: rem($cmds-select-control-spacing-top);
-//     text-align: left;
-//     transition: box-shadow $cmds-g-transition-instant ease;
-//     width: 100%;
-
-//     // [2]
-//     &::-ms-expand {
-//         display: none;
-//     }
-
-//     &:disabled {
-//         opacity: $cmds-g-opacity-disabled;
-//     }
-
-//     &:focus {
-//         box-shadow: $cmds-select-control-focus-shadow;
-//     }
-
     &.is-invalid {
         --solar-interface-select-border-color: #e85244;
     }
     
     &.is-invalid:hover {
         --solar-interface-select-hover-border-color: #e85244;
-        // --solar-interface-select-hover-shadow-color: purple;
-        // we need to handle this case now
     }
 
     &.is-invalid:focus {
@@ -72,23 +36,9 @@
     }
 }
 
-// .cmds-select__icon {
-//     color: $cmds-select-caret-color;
-//     display: block;
-//     pointer-events: none;
-//     position: absolute;
-//     right: rem($cmds-select-caret-spacing-right);
-//     top: 50%;
-//     transform: translateY(-50%);
-// }
-
-// .cmds-select__icon svg {
-//     display: block;
-// }
-
-// .cmds-select.is-disabled .cmds-select__icon {
-//     opacity: $cmds-g-opacity-disabled;
-// }
+.cmds-select .cmds-select__control.is-invalid:focus-within {
+    --solar-interface-select-focus-border-color: #e85244;
+}
 
 /**
  * Connecting with Button
