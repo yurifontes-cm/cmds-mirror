@@ -80,91 +80,88 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
     };
 
     return (
-        <div
-            className={classNames(
-                {
-                    'cmds-toggle': true,
-                    [`cmds-toggle--version-${version}`]: true,
-                    'is-disabled': disabled,
-                    [`cmds-toggle--orientation-${orientation}`]: orientation,
-                }
-            )}>
-            <fieldset>
-                <SolarToggle
-                    {...props}
-                    {...conditionalProps}
-                    aria-label={checked ? inputStates.On : inputStates.Off}
-                    // className={classNames({
-                    //     'cmds-g-visuallyhidden': true,
-                    //     'cmds-toggle__checkbox': true,
-                    //     [`qa-input-${id}`]: id && !qaOverride,
-                    // })}
-                    disabled={disabled}
-                    id={id && !qaOverride ? `qa-${id}` : id}
-                    name={id}
-                    onChange={onChange}
-                    onClick={onClick}
-                    ref={ref}
-                    value={value}
-                    labelSlot={
-                        <span
-                            onClick={onClick}
-                            className={classNames(
-                                {
-                                    'cmds-g-visuallyhidden': hideLabel,
-                                },
-                                'qa-toggle-legend cmds-toggle__legend'
-                            )}
-                        >
-                            {label}
-                        </span>
-                    }
-                />
-                <div className="cmds-toggle__inner">
-                    <legend
+        <div className={classNames(
+            {
+                'cmds-toggle': true,
+                [`cmds-toggle--version-${version}`]: true,
+                'is-disabled': disabled,
+                [`cmds-toggle--orientation-${orientation}`]: orientation,
+            }
+        )}>
+            <SolarToggle
+                {...props}
+                {...conditionalProps}
+                aria-label={checked ? inputStates.On : inputStates.Off}
+                // className={classNames({
+                //     'cmds-g-visuallyhidden': true,
+                //     'cmds-toggle__checkbox': true,
+                //     [`qa-input-${id}`]: id && !qaOverride,
+                // })}
+                disabled={disabled}
+                id={id && !qaOverride ? `qa-${id}` : id}
+                name={id}
+                onChange={onChange}
+                onClick={onClick}
+                ref={ref}
+                value={value}
+                labelSlot={
+                    <span
                         onClick={onClick}
                         className={classNames(
                             {
                                 'cmds-g-visuallyhidden': hideLabel,
                             },
                             'qa-toggle-legend cmds-toggle__legend'
-                        )}>
+                        )}
+                    >
                         {label}
-                    </legend>
-                    <div className="cmds-toggle__box">
-                        <input
-                            {...props}
-                            {...conditionalProps}
-                            aria-label={checked ? inputStates.On : inputStates.Off}
-                            className={classNames({
-                                'cmds-g-visuallyhidden': true,
-                                'cmds-toggle__checkbox': true,
-                                [`qa-input-${id}`]: id && !qaOverride,
-                            })}
-                            disabled={disabled}
-                            id={id}
-                            name={id}
-                            onChange={onChange}
-                            onClick={onClick}
-                            type="checkbox"
-                        />
-                        <label
-                            className={classNames({
-                            'cmds-toggle__label': true,
-                            [`qa-toggle-label-${id}`]: id && !qaOverride,
-                            [`qa-${qaOverride}`]: qaOverride,
+                    </span>
+                }
+            />
+            <div className="cmds-toggle__inner">
+                <legend
+                    onClick={onClick}
+                    className={classNames(
+                        {
+                            'cmds-g-visuallyhidden': hideLabel,
+                        },
+                        'qa-toggle-legend cmds-toggle__legend'
+                    )}>
+                    {label}
+                </legend>
+                <div className="cmds-toggle__box">
+                    <input
+                        {...props}
+                        {...conditionalProps}
+                        aria-label={checked ? inputStates.On : inputStates.Off}
+                        className={classNames({
+                            'cmds-g-visuallyhidden': true,
+                            'cmds-toggle__checkbox': true,
+                            [`qa-input-${id}`]: id && !qaOverride,
+                        })}
+                        disabled={disabled}
+                        id={id}
+                        name={id}
+                        onChange={onChange}
+                        onClick={onClick}
+                        type="checkbox"
+                    />
+                    <label
+                        className={classNames({
+                        'cmds-toggle__label': true,
+                        [`qa-toggle-label-${id}`]: id && !qaOverride,
+                        [`qa-${qaOverride}`]: qaOverride,
 
-                        })} htmlFor={id}>
-                            <span className="cmds-g-visuallyhidden">
-                                {inputStates.On}
-                            </span>
-                            <span className="cmds-g-visuallyhidden">
-                                {inputStates.Off}
-                            </span>
-                        </label>
-                    </div>
+                    })} htmlFor={id}>
+                        <span className="cmds-g-visuallyhidden">
+                            {inputStates.On}
+                        </span>
+                        <span className="cmds-g-visuallyhidden">
+                            {inputStates.Off}
+                        </span>
+                    </label>
                 </div>
-            </fieldset>
+            </div>
         </div>
     );
 });
