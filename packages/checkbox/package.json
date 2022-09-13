@@ -1,0 +1,50 @@
+{
+    "name": "@cmds/checkbox",
+    "version": "10.0.0",
+    "description": "",
+    "main": "dist",
+    "module": "dist/esm/index.js",
+    "typings": "dist/index.d.ts",
+    "scripts": {
+        "define": "tsc",
+        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+        "typescript:watch": "tsc --watch --noEmit",
+        "lint:css": "cd ../.. && yarn run lint:css",
+        "lint:js": "cd ../.. && yarn run lint:js",
+        "lint": "cd ../.. && yarn run lint && yarn run typecheck",
+        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "test:watch": "yarn run test -- --watch",
+        "prepublishOnly": "cd ../.. && npm run prepub @cmds/checkbox",
+        "preview": "cd ../.. && npm run preview @cmds/checkbox react",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
+        "revars": "node -r esm ../../scripts/createjsvariables.js",
+        "vars": "node -r esm ../../scripts/createvariables.js",
+        "start": "npm run preview"
+    },
+    "keywords": [
+        "checkbox"
+    ],
+    "files": ["dist"],
+    "cmds:qahook": "qa-choice-label-${id}",
+    "cmds:status": "stable",
+    "cmds:component": "checkbox",
+    "cmds:menuname": "Checkbox",
+    "cmds:shortdesc": "A checkbox form element",
+    "category": "forms",
+    "webpack:entry": "src/index.ts",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cmds/css-internal": "6.3.2"
+    },
+    "devDependencies": {
+        "cross-env": "^5.2.0"
+    },
+    "peerDependencies": {
+        "react": ">=16.0.0"
+    }
+}
