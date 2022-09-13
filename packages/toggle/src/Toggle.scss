@@ -42,12 +42,6 @@
     --solar-interface-toggle-label-order: -1;
 }
 
-.cmds-toggle .solar-toggle {
-    display: flex;
-    justify-content: space-between;
-}
-
-
 
 .cmds-toggle.is-disabled .cmds-toggle__box {
     opacity: $cmds-g-opacity-disabled;
@@ -60,7 +54,6 @@
 .cmds-toggle__inner {
     align-items: center;
     display: flex;
-    justify-content: space-between;
 }
 
 /**

@@ -49,10 +49,6 @@ interface Props {
      * Specifies the value of the Toggle.
      */
     value?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const inputStates = {
@@ -71,7 +67,6 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
     orientation,
     qaOverride,
     value,
-    version = 'current',
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref) => {
 
@@ -83,7 +78,6 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
         <div className={classNames(
             {
                 'cmds-toggle': true,
-                [`cmds-toggle--version-${version}`]: true,
                 'is-disabled': disabled,
                 [`cmds-toggle--orientation-${orientation}`]: orientation,
             }
@@ -92,11 +86,9 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                 {...props}
                 {...conditionalProps}
                 aria-label={checked ? inputStates.On : inputStates.Off}
-                // className={classNames({
-                //     'cmds-g-visuallyhidden': true,
-                //     'cmds-toggle__checkbox': true,
-                //     [`qa-input-${id}`]: id && !qaOverride,
-                // })}
+                className={classNames({
+                    [`qa-input-${id}`]: id && !qaOverride,
+                })}
                 disabled={disabled}
                 id={id && !qaOverride ? `qa-${id}` : id}
                 name={id}
@@ -111,14 +103,15 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                             {
                                 'cmds-g-visuallyhidden': hideLabel,
                             },
-                            'qa-toggle-legend cmds-toggle__legend'
+                            [`qa-toggle-label-${id}`],
+                            'qa-toggle-legend'
                         )}
                     >
                         {label}
                     </span>
                 }
             />
-            <div className="cmds-toggle__inner">
+{/*            <div className="cmds-toggle__inner">
                 <legend
                     onClick={onClick}
                     className={classNames(
@@ -161,7 +154,7 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                         </span>
                     </label>
                 </div>
-            </div>
+            </div>*/}
         </div>
     );
 });
