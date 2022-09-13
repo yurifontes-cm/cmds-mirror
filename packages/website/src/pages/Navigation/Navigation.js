@@ -57,7 +57,6 @@ const Navigation = () => {
                 categoryItems={[
                     {to: '/foundation/typography', title: 'Typography'},
                     {to: '/foundation/color', title: 'Color'},
-                    {to: '/foundation/layout', title: 'Layout'},
                     {to: '/foundation/variables', title: 'Variables'},
                     {to: '/foundation/css-library', title: 'CSS Library'},
                 ]}
@@ -86,6 +85,8 @@ const Navigation = () => {
                     {to: '/ui-patterns/states', title: 'Interactive states'},
                     {to: '/ui-patterns/search', title: 'Searching and filtering'},
                     {to: '/ui-patterns/tables', title: 'Tables'},
+                    {to: '/ui-patterns/layout', title: 'Layout'},
+                    {to: '/ui-patterns/mobile', title: 'Mobile Responsive Layouts'},
                     // {to: '/ui-patterns/loading', title: 'Loading'},
                     // {to: '/ui-patterns/notifications', title: 'Notifications'},
                     // {to: '/ui-patterns/scrolling', title: 'Scrolling'},

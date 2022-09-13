@@ -1,24 +1,21 @@
 import React, {useState, useEffect} from 'react';
 import './Layout.css';
-import {Spacing} from '../../../components/Spacing';
-import {PageHeading} from '../../../components/PageHeading';
-import {LayoutExample} from './LayoutExample';
-import {LayoutCmNavigation} from './LayoutCmNavigation';
-import {LayoutPageWrapper} from './LayoutPageWrapper';
-import {LayoutPageHeader} from './LayoutPageHeader';
-import {LayoutPageContent} from './LayoutPageContent';
-import {LayoutSidebar} from './LayoutSidebar';
-import {LayoutContent} from './LayoutContent';
-import {LayoutPagePrimaryButton} from './LayoutPagePrimaryButton';
-import {LayoutPageTitle} from './LayoutPageTitle';
-import {LayoutSpacing} from './LayoutSpacing';
-import {LayoutCardItem} from './LayoutCardItem';
-import {LayoutFocusHeader} from './LayoutFocusHeader';
-import {LayoutCenterColumn} from './LayoutCenterColumn';
-import {ActionButton, ActionButtonLayout} from '../../../components/ActionButton';
-import {EyeIcon, EyeOffIcon} from '../../../components/Icon';
-import {HeadingWithLink} from '../../../components/HeadingLink';
-import {LayoutCards} from './LayoutCards';
+import {Spacing} from '../../components/Spacing';
+import {PageHeading} from '../../components/PageHeading';
+import {LayoutCmNavigation} from './Layout/LayoutCmNavigation';
+import {LayoutPageWrapper} from './Layout/LayoutPageWrapper';
+import {LayoutPageHeader} from './Layout/LayoutPageHeader';
+import {LayoutPageContent} from './Layout/LayoutPageContent';
+import {LayoutSidebar} from './Layout/LayoutSidebar';
+import {LayoutContent} from './Layout/LayoutContent';
+import {LayoutSpacing} from './Layout/LayoutSpacing';
+import {LayoutFocusHeader} from './Layout/LayoutFocusHeader';
+import {LayoutCenterColumn} from './Layout/LayoutCenterColumn';
+import {LayoutCards} from './Layout/LayoutCards';
+import {LayoutPagePrimaryButton, LayoutPageTitle, LayoutCardItem, LayoutExample} from '../../components/LayoutExample';
+import {ActionButton, ActionButtonLayout} from '../../components/ActionButton';
+import {EyeIcon, EyeOffIcon} from '../../components/Icon';
+import {HeadingWithLink} from '../../components/HeadingLink';
 
 const Layout = () => {
     useEffect(() => {
