@@ -1,11 +1,79 @@
 import React, {useState, useEffect} from 'react';
 
-import {Checkbox} from '../src';
+import {Choice} from '../src';
 import {Spacing} from '@cmds/spacing';
 import {CopyIcon} from '@cmds/icon';
 import {Lozenge} from '@cmds/lozenge';
+import {staticExamples} from './StaticExamples';
 
 const controls = [
+    {
+        name: 'Version',
+        id: 'version',
+        type: 'union',
+        values: [
+            {
+                name: 'Current',
+                id: 'current',
+            },
+            {
+                name: 'Next',
+                id: 'next',
+            },
+        ],
+    },
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'union',
+        values: [
+            {
+                name: 'Radio',
+                id: 'radio',
+                disableRule: (exampleState: any) => {
+                    return exampleState.appearance === 'list';
+                },
+            },
+            {
+                name: 'Checkbox',
+                id: 'checkbox',
+            },
+        ],
+    },
+    {
+        name: 'Appearance',
+        id: 'appearance',
+        type: 'union',
+        values: [
+            {
+                name: 'None',
+                id: 'none',
+            },
+            {
+                name: 'List',
+                id: 'list',
+                disableRule: (exampleState: any) => {
+                    return exampleState.type === 'radio';
+                },
+                enableRule: (event: any, exampleState: any) => {
+                    return {type: 'checkbox'};
+                },
+            },
+            {
+                name: 'Panel',
+                id: 'panel',
+            },
+            {
+                name: 'Compact panel',
+                id: 'compact-panel',
+            },
+            {
+                name: 'Base panel',
+                id: 'base-panel',
+            },
+        ],
+    },
+
     {
         name: 'Attributes',
         id: 'attributes',
@@ -15,6 +83,7 @@ const controls = [
                 name: 'Horizontal',
                 id: 'isHorizontal',
             },
+            {name: 'Has Badge', id: 'hasBadge'},
         ],
     },
 ];
@@ -22,12 +91,16 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        appearance: 'none',
+        type: 'checkbox',
         isHorizontal: false,
+        hasBadge: false,
+        version: 'current',
     },
 };
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    const [checkedItems, setCheckedItems] = useState<string[]>([]);
+    const [checkedItems, setCheckedItems] = useState([]);
 
     const [checkedRadio, setCheckedRadio] = useState('');
 
@@ -69,7 +142,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const showListAppearanceExample = () => (
         <React.Fragment>
-            <Checkbox
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
                 checked={isChecked('1')}
                 onChange={() => {
                     toggleChecked('1');
@@ -78,7 +154,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 label="Apples"
                 id="example-choice-1"
             />
-            <Checkbox
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
                 checked={isChecked('2')}
                 onChange={() => {
                     toggleChecked('2');
@@ -87,7 +166,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 label="Pears"
                 id="example-choice-2"
             />
-            <Checkbox
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
                 checked={isChecked('3')}
                 onChange={() => {
                     toggleChecked('3');
@@ -96,7 +178,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 label="Bananas"
                 id="example-choice-3"
             />
-            <Checkbox
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
                 checked={isChecked('4')}
                 onChange={() => {
                     toggleChecked('4');
@@ -106,7 +191,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="example-choice-4"
                 disabled={true}
             />
-            <Checkbox
+            <Choice
+                version={exampleState.version}
+                type="checkbox"
+                appearance="list"
                 name="edibles"
                 label="Avocados"
                 id="example-choice-5"
@@ -120,11 +208,17 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const showNonListAppearanceExamples = () => {
         return exampleState.appearance === 'base-panel' ? (
             <React.Fragment>
-                <Checkbox
+                <Choice
+                    {...{
+                        type: exampleState.type,
+                        version: exampleState.version,
+                    }}
+                    appearance="base-panel"
                     checked={isChecked('1')}
                     onChange={() => {
                         toggleChecked('1');
                     }}
+                    badgeSlot={badge}
                     name="campaign-creation"
                     label={
                         <div
@@ -144,12 +238,18 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     }
                     id="example-choice-1"
                 />
-                <Checkbox
+                <Choice
+                    {...{
+                        type: exampleState.type,
+                        version: exampleState.version,
+                    }}
                     checked={isChecked('2')}
+                    appearance="base-panel"
                     onChange={() => {
                         toggleChecked('2');
                     }}
                     name="campaign-creation"
+                    badgeSlot={badge}
                     label={
                         <div
                             style={{
@@ -168,12 +268,18 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     }
                     id="example-choice-2"
                 />
-                <Checkbox
+                <Choice
+                    {...{
+                        type: exampleState.type,
+                        version: exampleState.version,
+                    }}
                     checked={isChecked('3')}
+                    appearance="base-panel"
                     onChange={() => {
                         toggleChecked('3');
                     }}
                     name="campaign-creation"
+                    badgeSlot={badge}
                     label={
                         <div
                             style={{
@@ -195,26 +301,53 @@ const InteractiveExample = ({controlState: exampleState}) => {
             </React.Fragment>
         ) : (
             <React.Fragment>
-                <Checkbox
+                <Choice
+                    {...{
+                        appearance: exampleState.appearance,
+                        type: exampleState.type,
+                        version: exampleState.version,
+                    }}
                     checked={isChecked('1')}
                     onChange={() => {
                         toggleChecked('1');
                     }}
                     name="edibles"
                     label="Apples"
+                    badgeSlot={badge}
+                    heading={
+                        exampleState.appearance !== 'compact-panel'
+                            ? `Apples are a delicious sources of vitamins yes dudey dooooo wonderful`
+                            : ''
+                    }
                     id="example-choice-1"
                 />
-                <Checkbox
+                <Choice
+                    {...{
+                        appearance: exampleState.appearance,
+                        type: exampleState.type,
+                        version: exampleState.version,
+                    }}
                     checked={isChecked('2')}
                     onChange={() => {
                         toggleChecked('2');
                     }}
                     name="edibles"
                     label="Pears are a delicious sources of vitamins"
+                    heading={
+                        exampleState.appearance !== 'compact-panel'
+                            ? `Apples are a delicious sources of yay vitamins yes dudey dooooo wonderful`
+                            : ''
+                    }
                     id="example-choice-2"
                 />
-                <Checkbox
+                <Choice
+                    {...{
+                        appearance: exampleState.appearance,
+                        type: exampleState.type,
+                        version: exampleState.version,
+                    }}
                     checked={isChecked('3')}
+                    badgeSlot={badge}
                     onChange={() => {
                         toggleChecked('3');
                     }}
@@ -222,21 +355,30 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     label="Bananas"
                     id="example-choice-3"
                 />
-                <Checkbox
+                <Choice
+                    {...{
+                        appearance: exampleState.appearance,
+                        type: exampleState.type,
+                        version: exampleState.version,
+                    }}
                     checked={isChecked('4')}
                     onChange={() => {
                         toggleChecked('4');
                     }}
                     name="edibles"
+                    heading="Avocados"
                     label="Are green and stuff"
                     id="example-choice-4"
                     disabled={true}
                 />
-                <Checkbox
-                    onChange={() => {
-                        toggleChecked('5');
+                <Choice
+                    {...{
+                        appearance: exampleState.appearance,
+                        type: exampleState.type,
+                        version: exampleState.version,
                     }}
                     name="edibles"
+                    heading="Avocados"
                     label="Are totally green and stuff"
                     id="example-choice-5"
                     disabled={true}
@@ -260,6 +402,7 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
     },
+    ...staticExamples,
 ];
 
 export {examples};
