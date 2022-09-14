@@ -88,7 +88,6 @@ const Checkbox = ({
                         checked={checked}
                         className={classNames({
                             'cmds-checkbox-input': true,
-                            [`cmds-checkbox-input--checkbox`]: true,
                             'is-disabled': disabled,
                             [`qa-input-${id}`]: true,
                         })}
@@ -100,7 +99,6 @@ const Checkbox = ({
                     <div
                         className={classNames({
                             'cmds-checkbox-styled': true,
-                            [`cmds-checkbox-styled--checkbox`]: true,
                             'is-indeterminate': isIndeterminate,
                         })}>
                         <div className="cmds-checkbox-styled__inner" />

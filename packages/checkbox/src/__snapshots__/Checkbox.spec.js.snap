@@ -1,0 +1,218 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ChoiceGroup should render 1`] = `
+<div>
+  <ul
+    class="cmds-checkbox-group-list"
+  >
+    <li>
+      <div
+        class="cmds-checkbox cmds-checkbox--none"
+      >
+        <div
+          class="cmds-checkbox__inner"
+        >
+          <input
+            class="cmds-checkbox-input cmds-checkbox-input--checkbox"
+            id="test-1-tip"
+            type="checkbox"
+          />
+          <div
+            class="is-indeterminate cmds-checkbox-styled cmds-checkbox-styled--checkbox"
+          >
+            <div
+              class="cmds-checkbox-styled__inner cmds-checkbox-styled-checkbox__inner"
+            />
+          </div>
+          <label
+            class="cmds-checkbox-label cmds-g-break-word"
+            for="test-1-tip"
+          />
+        </div>
+      </div>
+      <ul
+        class="cmds-checkbox-group-child-list"
+      >
+        <li>
+          <div
+            class="cmds-checkbox cmds-checkbox--none"
+          >
+            <div
+              class="cmds-checkbox__inner"
+            >
+              <input
+                checked=""
+                class="cmds-checkbox-input qa-input-child1"
+                id="child1"
+                name="child1-list"
+                type="checkbox"
+              />
+              <div
+                class="cmds-checkbox-styled"
+              >
+                <div
+                  class="cmds-checkbox-styled__inner"
+                />
+              </div>
+              <label
+                class="qa-choice-label-child1 cmds-checkbox-label cmds-g-break-word"
+                for="child1"
+              >
+                food
+              </label>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div
+            class="cmds-checkbox cmds-checkbox--none"
+          >
+            <div
+              class="cmds-checkbox__inner"
+            >
+              <input
+                checked=""
+                class="cmds-checkbox-input qa-input-child2"
+                id="child2"
+                name="child2-list"
+                type="checkbox"
+              />
+              <div
+                class="cmds-checkbox-styled"
+              >
+                <div
+                  class="cmds-checkbox-styled__inner"
+                />
+              </div>
+              <label
+                class="qa-choice-label-child2 cmds-checkbox-label cmds-g-break-word"
+                for="child2"
+              >
+                drinks
+              </label>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div
+            class="cmds-checkbox cmds-checkbox--none"
+          >
+            <div
+              class="cmds-checkbox__inner"
+            >
+              <input
+                class="cmds-checkbox-input qa-input-child3"
+                id="child3"
+                name="child3-list"
+                type="checkbox"
+              />
+              <div
+                class="cmds-checkbox-styled"
+              >
+                <div
+                  class="cmds-checkbox-styled__inner"
+                />
+              </div>
+              <label
+                class="qa-choice-label-child3 cmds-checkbox-label cmds-g-break-word"
+                for="child3"
+              >
+                dessert
+              </label>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div
+            class="cmds-checkbox cmds-checkbox--none"
+          >
+            <div
+              class="cmds-checkbox__inner"
+            >
+              <input
+                checked=""
+                class="cmds-checkbox-input qa-input-child4"
+                id="child4"
+                name="child4-list"
+                type="checkbox"
+              />
+              <div
+                class="cmds-checkbox-styled"
+              >
+                <div
+                  class="cmds-checkbox-styled__inner"
+                />
+              </div>
+              <label
+                class="qa-choice-label-child4 cmds-checkbox-label cmds-g-break-word"
+                for="child4"
+              >
+                food
+              </label>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div
+            class="cmds-checkbox cmds-checkbox--none"
+          >
+            <div
+              class="cmds-checkbox__inner"
+            >
+              <input
+                checked=""
+                class="cmds-checkbox-input qa-input-child5"
+                id="child5"
+                name="child5-list"
+                type="checkbox"
+              />
+              <div
+                class="cmds-checkbox-styled"
+              >
+                <div
+                  class="cmds-checkbox-styled__inner"
+                />
+              </div>
+              <label
+                class="qa-choice-label-child5 cmds-checkbox-label cmds-g-break-word"
+                for="child5"
+              >
+                drinks
+              </label>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div
+            class="cmds-checkbox cmds-checkbox--none"
+          >
+            <div
+              class="cmds-checkbox__inner"
+            >
+              <input
+                class="cmds-checkbox-input qa-input-child6"
+                id="child6"
+                name="child6-list"
+                type="checkbox"
+              />
+              <div
+                class="cmds-checkbox-styled"
+              >
+                <div
+                  class="cmds-checkbox-styled__inner"
+                />
+              </div>
+              <label
+                class="qa-choice-label-child6 cmds-checkbox-label cmds-g-break-word"
+                for="child6"
+              >
+                dessert
+              </label>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+`;

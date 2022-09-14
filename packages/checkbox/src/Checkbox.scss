@@ -16,7 +16,7 @@
     }
 }
 
-.cmds-checkbox--none + .cmds-checkbox--none {
+.cmds-checkbox + .cmds-checkbox {
     margin-bottom: 0;
     margin-top: rem($cmds-g-space-small);
 }
@@ -36,26 +36,24 @@
 
 .cmds-checkbox-input {
     flex: 0 0 auto;
-    height: rem($cmds-choice-input-size);
-    width: rem($cmds-choice-input-size);
+    height: rem($cmds-checkbox-input-size);
+    width: rem($cmds-checkbox-input-size);
 }
 
-.cmds-checkbox--none .cmds-checkbox-input {
+.cmds-checkbox .cmds-checkbox-input {
     position: relative; // [1]
     top: rem(3); // [1]
 }
 
 .cmds-checkbox-label {
-    color: $cmds-choice-label-color;
+    color: $cmds-checkbox-label-color;
     flex: 1 1 auto;
-    font-size: rem($cmds-choice-label-font-size);
+    font-size: rem($cmds-checkbox-label-font-size);
     padding-left: rem($cmds-g-space-tiny);
 }
 
 .cmds-checkbox-input:disabled ~ .cmds-checkbox-label,
-.cmds-checkbox-input.is-disabled ~ .cmds-checkbox-label,
-.cmds-checkbox-input:disabled ~ .cmds-checkbox-icon,
-.cmds-checkbox-input.is-disabled ~ .cmds-checkbox-icon {
+.cmds-checkbox-input.is-disabled ~ .cmds-checkbox-label {
     cursor: default;
     opacity: $cmds-g-opacity-disabled;
 }
@@ -78,13 +76,13 @@
 
     .cmds-checkbox-styled {
         align-items: center;
-        border: 1px solid $cmds-choice-styled-border-color;
+        border: 1px solid $cmds-checkbox-styled-border-color;
         display: flex;
-        height: rem($cmds-choice-styled-size);
+        height: rem($cmds-checkbox-styled-size);
         justify-content: center;
         position: absolute;
         transition: background 200ms ease 0s, box-shadow 150ms ease-out 0s;
-        width: rem($cmds-choice-styled-size);
+        width: rem($cmds-checkbox-styled-size);
     }
 
     .cmds-checkbox-styled__inner {
@@ -94,8 +92,8 @@
 
     .cmds-checkbox-input:checked {
         & + .cmds-checkbox-styled {
-            background: $cmds-choice-styled-checked-background-color;
-            border-color: $cmds-choice-styled-checked-background-color;
+            background: $cmds-checkbox-styled-checked-background-color;
+            border-color: $cmds-checkbox-styled-checked-background-color;
         }
 
         & + .cmds-checkbox-styled .cmds-checkbox-styled__inner {
@@ -107,7 +105,7 @@
     .cmds-checkbox-input:checked {
         & + .cmds-checkbox-styled.is-indeterminate {
             background: none;
-            border-color: $cmds-choice-styled-indeterminate-border-color;
+            border-color: $cmds-checkbox-styled-indeterminate-border-color;
         }
 
         & + .cmds-checkbox-styled.is-indeterminate .cmds-checkbox-styled__inner {
@@ -118,8 +116,8 @@
     // Indeterminate visually on
     .cmds-checkbox-input:not(:checked) {
         & + .cmds-checkbox-styled.is-indeterminate {
-            background: $cmds-choice-styled-checked-background-color;
-            border-color: $cmds-choice-styled-checked-background-color;
+            background: $cmds-checkbox-styled-checked-background-color;
+            border-color: $cmds-checkbox-styled-checked-background-color;
         }
 
         & + .cmds-checkbox-styled.is-indeterminate .cmds-checkbox-styled__inner {
@@ -129,7 +127,7 @@
 
     .cmds-checkbox-input:not(:checked):focus {
         & + .cmds-checkbox-styled.is-indeterminate {
-            box-shadow: $cmds-choice-styled-box-shadow-focus;
+            box-shadow: $cmds-checkbox-styled-box-shadow-focus;
         }
 
         & + .cmds-checkbox-styled.is-indeterminate .cmds-checkbox-styled__inner {
@@ -150,19 +148,15 @@
  */
 
 @supports (-webkit-appearance: none) {
-    .cmds-checkbox-styled--checkbox {
+    .cmds-checkbox-styled {
         border-radius: rem(2);
     }
 
-    .cmds-checkbox--none .cmds-checkbox-styled--checkbox {
+    .cmds-checkbox .cmds-checkbox-styled {
         top: rem(3);
     }
 
-    .cmds-checkbox--list .cmds-checkbox-styled--checkbox {
-        top: rem(19);
-    }
-
-    .cmds-checkbox-styled--checkbox .cmds-checkbox-styled__inner {
+    .cmds-checkbox-styled .cmds-checkbox-styled__inner {
         border: 2px solid $cmds-g-color-white;
         border-right: none;
         border-top: none;
@@ -173,31 +167,31 @@
         width: rem(10);
     }
 
-    .cmds-checkbox-styled--checkbox.is-indeterminate .cmds-checkbox-styled__inner {
+    .cmds-checkbox-styled.is-indeterminate .cmds-checkbox-styled__inner {
         border-bottom: 2px solid $cmds-g-color-white;
         border-left: none;
         top: rem(2);
         transform: rotate(0deg);
     }
 
-    .cmds-checkbox--none .cmds-checkbox-input--checkbox:focus + .cmds-checkbox-styled {
-        border-color: $cmds-choice-styled-checked-background-color;
+    .cmds-checkbox .cmds-checkbox-input:focus + .cmds-checkbox-styled {
+        border-color: $cmds-checkbox-styled-checked-background-color;
         border-width: 2px;
     }
 
-    .cmds-checkbox--none .cmds-checkbox-input--checkbox:focus + .cmds-checkbox-styled--checkbox .cmds-checkbox-styled__inner {
+    .cmds-checkbox .cmds-checkbox-input:focus + .cmds-checkbox-styled .cmds-checkbox-styled__inner {
         top: rem(2);
     }
 
-    .cmds-checkbox--none
-        .cmds-checkbox-input--checkbox:checked:focus
-        + .cmds-checkbox-styled--checkbox:not(.is-indeterminate) {
-        box-shadow: $cmds-choice-styled-box-shadow-focus;
+    .cmds-checkbox
+        .cmds-checkbox-input:checked:focus
+        + .cmds-checkbox-styled:not(.is-indeterminate) {
+        box-shadow: $cmds-checkbox-styled-box-shadow-focus;
     }
 
-    .cmds-checkbox--none .cmds-checkbox-input--checkbox:not(:disabled):hover + .cmds-checkbox-styled,
-    .cmds-checkbox--none .cmds-checkbox-input--checkbox:not(:disabled):checked:focus:hover + .cmds-checkbox-styled {
-        box-shadow: $cmds-choice-styled-box-shadow-hover;
+    .cmds-checkbox .cmds-checkbox-input:not(:disabled):hover + .cmds-checkbox-styled,
+    .cmds-checkbox .cmds-checkbox-input:not(:disabled):checked:focus:hover + .cmds-checkbox-styled {
+        box-shadow: $cmds-checkbox-styled-box-shadow-hover;
     }
 }
 
@@ -207,10 +201,10 @@
  *
  * 1. Don’t let the checkbox change size because of flex, particularly if the label
  *    is multi-line.
- * 2. Value of `$cmds-g-space-small` + 3 (`.cmds-checkbox--none .cmds-checkbox-input` rule).
+ * 2. Value of `$cmds-g-space-small` + 3 (`.cmds-checkbox .cmds-checkbox-input` rule).
  */
 
-.cmds-checkbox-input--checkbox {
+.cmds-checkbox-input {
     align-self: flex-start;
     flex-shrink: 0; // [1]
     position: relative;
@@ -240,22 +234,22 @@ $cmds-checkbox-list-label-font-size: $cmds-g-font-size;
     padding: rem($cmds-g-space-small) 0 rem($cmds-g-space-small) rem($cmds-g-space-regular);
 }
 
-.cmds-checkbox--list .cmds-checkbox-input--checkbox:not(:disabled):hover + .cmds-checkbox-styled,
-.cmds-checkbox--list .cmds-checkbox-input--checkbox:checked:not(:disabled):hover + .cmds-checkbox-styled {
-    box-shadow: $cmds-choice-styled-box-shadow-hover;
+.cmds-checkbox--list .cmds-checkbox-input:not(:disabled):hover + .cmds-checkbox-styled,
+.cmds-checkbox--list .cmds-checkbox-input:checked:not(:disabled):hover + .cmds-checkbox-styled {
+    box-shadow: $cmds-checkbox-styled-box-shadow-hover;
 }
 
-.cmds-checkbox--list .cmds-checkbox-input--checkbox:focus + .cmds-checkbox-styled {
-    border-color: $cmds-choice-styled-checked-background-color;
+.cmds-checkbox--list .cmds-checkbox-input:focus + .cmds-checkbox-styled {
+    border-color: $cmds-checkbox-styled-checked-background-color;
     border-width: 2px;
 }
 
-.cmds-checkbox--list .cmds-checkbox-input--checkbox:focus + .cmds-checkbox-styled--checkbox .cmds-checkbox-styled__inner {
+.cmds-checkbox--list .cmds-checkbox-input:focus + .cmds-checkbox-styled .cmds-checkbox-styled__inner {
     top: rem(2);
 }
 
-.cmds-checkbox--list .cmds-checkbox-input--checkbox:checked:focus + .cmds-checkbox-styled--checkbox {
-    box-shadow: $cmds-choice-styled-box-shadow-focus;
+.cmds-checkbox--list .cmds-checkbox-input:checked:focus + .cmds-checkbox-styled {
+    box-shadow: $cmds-checkbox-styled-box-shadow-focus;
 }
 
 /**
