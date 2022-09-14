@@ -75,13 +75,15 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
     };
 
     return (
-        <div className={classNames(
-            {
-                'cmds-toggle': true,
-                'is-disabled': disabled,
-                [`cmds-toggle--orientation-${orientation}`]: orientation,
-            }
-        )}>
+        <div
+            className={classNames(
+                {
+                    'cmds-toggle': true,
+                    'is-disabled': disabled,
+                    [`cmds-toggle--orientation-${orientation}`]: orientation,
+                }
+            )}
+        >
             <SolarToggle
                 {...props}
                 {...conditionalProps}

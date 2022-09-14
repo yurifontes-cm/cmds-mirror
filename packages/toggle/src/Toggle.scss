@@ -9,32 +9,32 @@
 .cmds-toggle {
     --solar-interface-toggle-font-size: 16px;
 
-    --solar-interface-toggle-track-background-color: $cmds-toggle-appearance-slider-background-color;
-    --solar-interface-toggle-height: rem($cmds-toggle-appearance-slider-height);
-    --solar-interface-toggle-width: rem($cmds-toggle-appearance-slider-width);
+    --solar-interface-toggle-track-background-color: $cmds-toggle-background-color;
+    --solar-interface-toggle-height: rem($cmds-toggle-height);
+    --solar-interface-toggle-width: rem($cmds-toggle-width);
 
     --solar-interface-toggle-gap: 10px;
 
     --solar-interface-toggle-thumb-background-color: $cmds-toggle-nib-background-color;
-    --solar-interface-toggle-thumb-size: rem($cmds-toggle-appearance-slider-nib-size);
-    --solar-interface-toggle-thumb-box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
+    --solar-interface-toggle-thumb-size: rem($cmds-toggle-nib-size);
+    --solar-interface-toggle-thumb-box-shadow: $cmds-toggle-nib-shadow;
     --solar-interface-toggle-thumb-transform: translateX(-9px);
 
-    --solar-interface-toggle-hover-track-background-color: $cmds-toggle-appearance-slider-hover-background-color;
-    --solar-interface-toggle-hover-thumb-box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
+    --solar-interface-toggle-hover-track-background-color: $cmds-toggle-hover-background-color;
+    --solar-interface-toggle-hover-thumb-box-shadow: $cmds-toggle-nib-shadow;
 
-    --solar-interface-toggle-focus-thumb-box-shadow: $cmds-toggle-appearance-slider-focus-shadow;
+    --solar-interface-toggle-focus-thumb-box-shadow: $cmds-toggle-focus-shadow;
 
-    --solar-interface-toggle-checked-track-background-color: $cmds-toggle-appearance-slider-checked-background-color;
-    --solar-interface-toggle-checked-thumb-box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
+    --solar-interface-toggle-checked-track-background-color: $cmds-toggle-checked-background-color;
+    --solar-interface-toggle-checked-thumb-box-shadow: $cmds-toggle-nib-shadow;
     --solar-interface-toggle-checked-thumb-transform: translateX(10px);
 
-    --solar-interface-toggle-checked-hover-track-background-color: $cmds-toggle-appearance-slider-checked-hover-background-color;
-    --solar-interface-toggle-checked-hover-thumb-box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
+    --solar-interface-toggle-checked-hover-track-background-color: $cmds-toggle-checked-hover-background-color;
+    --solar-interface-toggle-checked-hover-thumb-box-shadow: $cmds-toggle-nib-shadow;
 
-    --solar-interface-toggle-checked-focus-track-background-color: $cmds-toggle-appearance-slider-checked-background-color;
+    --solar-interface-toggle-checked-focus-track-background-color: $cmds-toggle-checked-background-color;
     --solar-interface-toggle-checked-focus-thumb-background-color: $cmds-toggle-nib-background-color;
-    --solar-interface-toggle-checked-focus-thumb-box-shadow: $cmds-toggle-appearance-slider-focus-shadow;
+    --solar-interface-toggle-checked-focus-thumb-box-shadow: $cmds-toggle-focus-shadow;
 
     position: relative;
     transition: background-color $cmds-g-transition-base $cmds-g-transition-ease;
@@ -50,5 +50,5 @@
 }
 
 .cmds-toggle__label {
-    color: $cmds-g-color-dark-grey;
+    color: $cmds-toggle-label-text-color;
 }
