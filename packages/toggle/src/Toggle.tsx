@@ -98,7 +98,6 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                 value={value}
                 labelSlot={
                     <span
-                        onClick={onClick}
                         className={classNames(
                             {
                                 'cmds-g-visuallyhidden': hideLabel,
