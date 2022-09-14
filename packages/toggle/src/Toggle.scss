@@ -45,96 +45,10 @@
     --solar-interface-toggle-gap: 0;
 }
 
-.cmds-toggle.cmds-toggle--orientation-default .cmds-toggle__text {
+.cmds-toggle.cmds-toggle--orientation-default .cmds-toggle__label {
     margin-right: rem(10);
 }
 
-
-.cmds-toggle.is-disabled .cmds-toggle__box {
-    opacity: $cmds-g-opacity-disabled;
-}
-
-.cmds-toggle.is-disabled .cmds-toggle__label {
-    cursor: auto;
-}
-
-.cmds-toggle__inner {
-    align-items: center;
-    display: flex;
-}
-
-/**
- * Text-only label for the toggle.
- */
-
-.cmds-toggle__legend {
-    color: $cmds-g-color-dark-grey;
-    cursor: pointer;
-}
-
-.cmds-toggle.cmds-toggle--orientation-reversed .cmds-toggle__legend {
-    margin-left: rem(10);
-}
-
-/**
- * The Toggle “checkbox”.
- *
- * This rule uses `:not` to avoid breaking any associated snapshot tests (in implementation) in 6.7.6.
- * Normally this would be scoped to `.cmds-toggle--orientation-default` and the .tsx file updated.
- */
-
-.cmds-toggle:not(.cmds-toggle--orientation-reversed) .cmds-toggle__box {
-    margin-left: rem(10);
-}
-
-.cmds-toggle.cmds-toggle--orientation-reversed .cmds-toggle__box {
-    order: -1;
-}
-
-.cmds-g-visuallyhidden:not(.cmds-toggle--orientation-reversed) + .cmds-toggle__box {
-    margin-left: 0;
-}
-
 .cmds-toggle__label {
-    background-color: $cmds-toggle-appearance-slider-background-color;
-    border-radius: rem($cmds-toggle-border-radius);
-    display: block;
-    height: rem($cmds-toggle-appearance-slider-height);
-    position: relative;
-    transition: background-color $cmds-g-transition-base $cmds-g-transition-ease;
-    width: rem($cmds-toggle-appearance-slider-width);
-}
-
-.cmds-toggle__label::after {
-    background-color: $cmds-toggle-nib-background-color;
-    border-radius: 50%;
-    box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
-    content: '';
-    height: rem($cmds-toggle-appearance-slider-nib-size);
-    left: 0;
-    position: absolute;
-    top: rem($cmds-toggle-appearance-slider-nib-inset);
-    transition: transform $cmds-g-transition-fast, box-shadow $cmds-g-transition-instant;
-    width: rem($cmds-toggle-appearance-slider-nib-size);
-}
-
-.cmds-toggle__checkbox:checked + .cmds-toggle__label {
-    background-color: $cmds-toggle-appearance-slider-checked-background-color;
-}
-
-.cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
-    transform: translateX(19px);
-}
-
-.cmds-toggle__checkbox:hover + .cmds-toggle__label {
-    background-color: $cmds-toggle-appearance-slider-hover-background-color;
-}
-
-.cmds-toggle__checkbox:checked:hover + .cmds-toggle__label {
-    background-color: $cmds-toggle-appearance-slider-checked-hover-background-color;
-}
-
-.cmds-toggle__checkbox:focus + .cmds-toggle__label::after {
-    box-shadow: $cmds-toggle-appearance-slider-focus-shadow;
-    outline: 0;
+    color: $cmds-g-color-dark-grey;
 }

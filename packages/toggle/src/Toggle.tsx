@@ -104,8 +104,7 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                                 'cmds-g-visuallyhidden': hideLabel,
                             },
                             [`qa-toggle-label-${id}`],
-                            'qa-toggle-legend',
-                            'cmds-toggle__text'
+                            'cmds-toggle__label',
                         )}
                     >
                         {label}

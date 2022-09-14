@@ -12,11 +12,12 @@ describe('Toggle', () => {
 
         expect(container.querySelector('.qa-toggle-label-testymctest')).toBeTruthy();
     });
+
     it('should accept a label for the toggle', () => {
         const {container} = render(<Toggle label="hokay" id="yep"
             name="bob" />);
 
-        expect(container.querySelector('.qa-toggle-legend').textContent).toEqual('hokay');
+        expect(container.querySelector('.qa-toggle-label-yep').textContent).toEqual('hokay');
     });
 
     it('should accept the checked attribute', () => {
