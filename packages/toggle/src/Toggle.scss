@@ -13,6 +13,8 @@
     --solar-interface-toggle-height: rem($cmds-toggle-appearance-slider-height);
     --solar-interface-toggle-width: rem($cmds-toggle-appearance-slider-width);
 
+    --solar-interface-toggle-gap: 10px;
+
     --solar-interface-toggle-thumb-background-color: $cmds-toggle-nib-background-color;
     --solar-interface-toggle-thumb-size: rem($cmds-toggle-appearance-slider-nib-size);
     --solar-interface-toggle-thumb-box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
@@ -40,6 +42,11 @@
 
 .cmds-toggle.cmds-toggle--orientation-default {
     --solar-interface-toggle-label-order: -1;
+    --solar-interface-toggle-gap: 0;
+}
+
+.cmds-toggle.cmds-toggle--orientation-default .cmds-toggle__text {
+    margin-right: rem(10);
 }
 
 
