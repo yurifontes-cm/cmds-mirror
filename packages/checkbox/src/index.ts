@@ -1,4 +1,4 @@
-import {Choice} from './Choice';
+import {Checkbox} from './Checkbox';
 import {ChoiceGroup} from './ChoiceGroup';
 
-export {Choice, ChoiceGroup};
+export {Checkbox, ChoiceGroup};

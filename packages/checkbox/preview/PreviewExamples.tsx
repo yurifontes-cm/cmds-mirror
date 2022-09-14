@@ -1,79 +1,11 @@
 import React, {useState, useEffect} from 'react';
 
-import {Choice} from '../src';
+import {Checkbox} from '../src';
 import {Spacing} from '@cmds/spacing';
 import {CopyIcon} from '@cmds/icon';
 import {Lozenge} from '@cmds/lozenge';
-import {staticExamples} from './StaticExamples';
 
 const controls = [
-    {
-        name: 'Version',
-        id: 'version',
-        type: 'union',
-        values: [
-            {
-                name: 'Current',
-                id: 'current',
-            },
-            {
-                name: 'Next',
-                id: 'next',
-            },
-        ],
-    },
-    {
-        name: 'Type',
-        id: 'type',
-        type: 'union',
-        values: [
-            {
-                name: 'Radio',
-                id: 'radio',
-                disableRule: (exampleState: any) => {
-                    return exampleState.appearance === 'list';
-                },
-            },
-            {
-                name: 'Checkbox',
-                id: 'checkbox',
-            },
-        ],
-    },
-    {
-        name: 'Appearance',
-        id: 'appearance',
-        type: 'union',
-        values: [
-            {
-                name: 'None',
-                id: 'none',
-            },
-            {
-                name: 'List',
-                id: 'list',
-                disableRule: (exampleState: any) => {
-                    return exampleState.type === 'radio';
-                },
-                enableRule: (event: any, exampleState: any) => {
-                    return {type: 'checkbox'};
-                },
-            },
-            {
-                name: 'Panel',
-                id: 'panel',
-            },
-            {
-                name: 'Compact panel',
-                id: 'compact-panel',
-            },
-            {
-                name: 'Base panel',
-                id: 'base-panel',
-            },
-        ],
-    },
-
     {
         name: 'Attributes',
         id: 'attributes',
@@ -83,7 +15,6 @@ const controls = [
                 name: 'Horizontal',
                 id: 'isHorizontal',
             },
-            {name: 'Has Badge', id: 'hasBadge'},
         ],
     },
 ];
@@ -94,8 +25,6 @@ const controlSetup = {
         appearance: 'none',
         type: 'checkbox',
         isHorizontal: false,
-        hasBadge: false,
-        version: 'current',
     },
 };
 
@@ -142,7 +71,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const showListAppearanceExample = () => (
         <React.Fragment>
-            <Choice
+            <Checkbox
                 version={exampleState.version}
                 type="checkbox"
                 appearance="list"
@@ -154,7 +83,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 label="Apples"
                 id="example-choice-1"
             />
-            <Choice
+            <Checkbox
                 version={exampleState.version}
                 type="checkbox"
                 appearance="list"
@@ -166,7 +95,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 label="Pears"
                 id="example-choice-2"
             />
-            <Choice
+            <Checkbox
                 version={exampleState.version}
                 type="checkbox"
                 appearance="list"
@@ -178,7 +107,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 label="Bananas"
                 id="example-choice-3"
             />
-            <Choice
+            <Checkbox
                 version={exampleState.version}
                 type="checkbox"
                 appearance="list"
@@ -191,7 +120,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 id="example-choice-4"
                 disabled={true}
             />
-            <Choice
+            <Checkbox
                 version={exampleState.version}
                 type="checkbox"
                 appearance="list"
@@ -208,7 +137,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const showNonListAppearanceExamples = () => {
         return exampleState.appearance === 'base-panel' ? (
             <React.Fragment>
-                <Choice
+                <Checkbox
                     {...{
                         type: exampleState.type,
                         version: exampleState.version,
@@ -238,7 +167,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     }
                     id="example-choice-1"
                 />
-                <Choice
+                <Checkbox
                     {...{
                         type: exampleState.type,
                         version: exampleState.version,
@@ -268,7 +197,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     }
                     id="example-choice-2"
                 />
-                <Choice
+                <Checkbox
                     {...{
                         type: exampleState.type,
                         version: exampleState.version,
@@ -301,7 +230,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             </React.Fragment>
         ) : (
             <React.Fragment>
-                <Choice
+                <Checkbox
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
@@ -321,7 +250,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     }
                     id="example-choice-1"
                 />
-                <Choice
+                <Checkbox
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
@@ -340,7 +269,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     }
                     id="example-choice-2"
                 />
-                <Choice
+                <Checkbox
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
@@ -355,7 +284,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     label="Bananas"
                     id="example-choice-3"
                 />
-                <Choice
+                <Checkbox
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
@@ -371,7 +300,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     id="example-choice-4"
                     disabled={true}
                 />
-                <Choice
+                <Checkbox
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
@@ -402,7 +331,7 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
     },
-    ...staticExamples,
+    // ...staticExamples,
 ];
 
 export {examples};

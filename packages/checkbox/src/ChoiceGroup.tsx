@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {Choice} from './Choice';
 
 interface ChoiceGroupProps {
     children: React.ReactNode;

@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import './Choice.scss';
+import './Checkbox.scss';
 import {CheckIcon, CheckboxIcon, CheckboxSelectedIcon, RadioIcon, RadioSelectedIcon} from './Icons';
 
 interface ChoiceProps {
@@ -25,7 +25,7 @@ interface ChoiceProps {
     badgeSlot?: React.ReactNode;
 }
 
-class Choice extends PureComponent<ChoiceProps, {}> {
+class Checkbox extends PureComponent<ChoiceProps, {}> {
     static propTypes = {
         /**
          * Sets the appearance of the component.
@@ -262,4 +262,4 @@ class Choice extends PureComponent<ChoiceProps, {}> {
     }
 }
 
-export {Choice};
+export {Checkbox};
