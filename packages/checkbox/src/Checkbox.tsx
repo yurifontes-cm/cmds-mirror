@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {forwardRef} from 'react';
 import classNames from 'classnames';
 import './Checkbox.scss';
 
@@ -58,7 +58,7 @@ interface CheckboxProps {
     qaOverride?: string;
 }
 
-const Checkbox = ({
+const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
     ariaLabel,
     autoFocus,
     disabled = false,
@@ -71,7 +71,7 @@ const Checkbox = ({
     qaOverride,
     checked,
     ...inputProps
-}: CheckboxProps) => {
+}: CheckboxProps, ref) => {
 
     return (
         <div
@@ -118,6 +118,6 @@ const Checkbox = ({
             )}
         </div>
     );
-}
+});
 
 export {Checkbox};
