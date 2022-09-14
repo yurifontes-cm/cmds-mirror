@@ -1,8 +1,9 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import {Checkbox} from './Checkbox';
 
-interface ChoiceGroupProps {
+interface CheckboxGroupProps {
     children: React.ReactNode;
     id: string;
     label: string;
@@ -45,7 +46,7 @@ const updateIndeterminate = (
 /**
  * A wrapper component for a group of Checkbox components, with a parent Checkbox.
  */
-class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
+class CheckboxGroup extends PureComponent<CheckboxGroupProps, State> {
     parentInput: any;
     childrenCount: number = 0;
 
@@ -207,13 +208,12 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
 
                             return (
                                 <li key={childId}>
-                                    <Choice
+                                    <Checkbox
                                         checked={isChecked}
                                         id={childId}
                                         label={childLabel}
                                         name={`${childId}-list`}
                                         onChange={this.onChange(childId)}
-                                        type="checkbox"
                                     />
                                 </li>
                             );
@@ -225,4 +225,4 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
     }
 }
 
-export {ChoiceGroup};
+export {CheckboxGroup};
