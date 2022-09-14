@@ -65,7 +65,7 @@ class CheckboxGroup extends PureComponent<CheckboxGroupProps, State> {
         label: PropTypes.string.isRequired,
     };
 
-    constructor(props: ChoiceGroupProps) {
+    constructor(props: CheckboxGroupProps) {
         super(props);
 
         const {children} = props;
@@ -167,12 +167,12 @@ class CheckboxGroup extends PureComponent<CheckboxGroupProps, State> {
         const {checkedItems} = this.state;
 
         return (
-            <ul className="cmds-choice-group-list">
+            <ul className="cmds-checkbox-group-list">
                 <li>
-                    <div className="cmds-choice cmds-choice--none">
-                        <div className="cmds-choice__inner">
+                    <div className="cmds-checkbox cmds-checkbox--none">
+                        <div className="cmds-checkbox__inner">
                             <input
-                                className="cmds-choice-input cmds-choice-input--checkbox"
+                                className="cmds-checkbox-input cmds-checkbox-input--checkbox"
                                 ref={(input) => {
                                     this.parentInput = input;
                                 }}
@@ -187,19 +187,19 @@ class CheckboxGroup extends PureComponent<CheckboxGroupProps, State> {
                                     {
                                         'is-indeterminate': isIndeterminate(checkedItems, this.childrenCount),
                                     },
-                                    'cmds-choice-styled cmds-choice-styled--checkbox'
+                                    'cmds-checkbox-styled cmds-checkbox-styled--checkbox'
                                 )}
                                 ref={(input) => {
                                     this.parentInput = input;
                                 }}>
-                                <div className="cmds-choice-styled__inner cmds-choice-styled-checkbox__inner" />
+                                <div className="cmds-checkbox-styled__inner cmds-checkbox-styled-checkbox__inner" />
                             </div>
-                            <label className="cmds-choice-label cmds-g-break-word" htmlFor={id}>
+                            <label className="cmds-checkbox-label cmds-g-break-word" htmlFor={id}>
                                 {label}
                             </label>
                         </div>
                     </div>
-                    <ul className="cmds-choice-group-child-list">
+                    <ul className="cmds-checkbox-group-child-list">
                         {React.Children.toArray(children).map((child: any, index: number) => {
                             const isChecked = checkedItems[child.props.id];
                             const childId = child.props.id;

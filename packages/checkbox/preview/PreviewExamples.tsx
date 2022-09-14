@@ -269,7 +269,6 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
     },
-    // ...staticExamples,
 ];
 
 export {examples};
