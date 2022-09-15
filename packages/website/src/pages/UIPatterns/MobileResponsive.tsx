@@ -25,10 +25,7 @@ const MobileResponsive = () => {
 
     return (
         <div className="cmds-docs-styled-links">
-            <PageHeading
-                title="Mobile Layouts"
-                introduction="A collection of common mobile layout patterns in the app"
-            />
+            <PageHeading title="Mobile Layouts" introduction="Common patterns for mobile pages" />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <Spacing below="16">
