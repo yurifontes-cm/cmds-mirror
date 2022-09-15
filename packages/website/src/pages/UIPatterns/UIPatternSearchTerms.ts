@@ -57,7 +57,7 @@ export const UIPatternSearchTerms = [
     },
     {
         searchType: 'patterns',
-        name: 'Mobile Responsive Layouts',
+        name: 'Mobile Layouts',
         id: 'Mobile',
         keywords: ['mobile', 'responsive', 'layout', 'tablet'],
         displayText: 'Mobile responsive layout',

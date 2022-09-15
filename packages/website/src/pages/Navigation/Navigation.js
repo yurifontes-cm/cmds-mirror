@@ -86,7 +86,7 @@ const Navigation = () => {
                     {to: '/ui-patterns/search', title: 'Searching and filtering'},
                     {to: '/ui-patterns/tables', title: 'Tables'},
                     {to: '/ui-patterns/layout', title: 'Layout'},
-                    {to: '/ui-patterns/mobile', title: 'Mobile Responsive Layouts'},
+                    {to: '/ui-patterns/mobile', title: 'Mobile Layouts'},
                     // {to: '/ui-patterns/loading', title: 'Loading'},
                     // {to: '/ui-patterns/notifications', title: 'Notifications'},
                     // {to: '/ui-patterns/scrolling', title: 'Scrolling'},
