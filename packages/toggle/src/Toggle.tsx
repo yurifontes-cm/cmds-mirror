@@ -24,7 +24,7 @@ interface Props {
     /**
      * A function that is called when the component is clicked.
      */
-    onClick?: (event?: React.FormEvent<HTMLInputElement | HTMLLegendElement>) => void;
+    onClick?: (event?: React.FormEvent<HTMLInputElement>) => void;
     /**
      * A function that is called when a change in the component is detected.
      */
