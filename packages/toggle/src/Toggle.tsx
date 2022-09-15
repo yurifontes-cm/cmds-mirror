@@ -88,9 +88,6 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                 {...props}
                 {...conditionalProps}
                 aria-label={checked ? inputStates.On : inputStates.Off}
-                className={classNames({
-                    [`qa-input-${id}`]: id && !qaOverride,
-                })}
                 disabled={disabled}
                 id={id && !qaOverride ? `qa-${id}` : id}
                 name={id}
