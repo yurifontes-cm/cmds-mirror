@@ -30,6 +30,7 @@
     "cmds:component": "radio",
     "cmds:menuname": "Radio",
     "cmds:shortdesc": "A radio form element",
+    "cmds:qahook": "qa-radio-${id}",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",

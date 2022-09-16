@@ -21,10 +21,6 @@ interface RadioProps {
 class Radio extends PureComponent<RadioProps, {}> {
     static propTypes = {
         /**
-         * Supplies an accessible label for the Choice. Should be supplied if `label` is not a string.
-         */
-        ariaLabel: PropTypes.string,
-        /**
          * Allows the Choice to become automatically focused. Only one element in a form is permitted to have this set to `true`.
          */
         autoFocus: PropTypes.bool,
@@ -78,7 +74,6 @@ class Radio extends PureComponent<RadioProps, {}> {
 
     render() {
         const {
-            ariaLabel,
             autoFocus,
             disabled,
             hideLabel,
@@ -86,7 +81,6 @@ class Radio extends PureComponent<RadioProps, {}> {
             label,
             name,
             required,
-            type,
             qaOverride,
             checked,
             ...inputProps
@@ -101,7 +95,6 @@ class Radio extends PureComponent<RadioProps, {}> {
                     <div className="cmds-choice__inner">
                         <input
                             {...inputProps}
-                            aria-label={ariaLabel || (label as string)}
                             autoFocus={autoFocus}
                             checked={checked}
                             className={classNames({
