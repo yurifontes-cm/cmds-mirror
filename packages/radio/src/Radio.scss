@@ -1,14 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-:root {
-    --cmds-interface-choice-panel-spacing-vertical: rem($cmds-choice-panel-spacing-vertical);
-    --cmds-interface-choice-panel-spacing-horizontal: rem($cmds-choice-panel-spacing-horizontal);
-    --cmds-interface-choice-panel-width: 100%;
-    --cmds-interface-choice-panel-height: 100%;
-    --cmds-interface-choice-panel-display: flex;
-}
-
 .cmds-radio {
     display: flex;
     margin-bottom: rem($cmds-g-space-tiny);
@@ -31,8 +23,8 @@
 
 .cmds-radio-input {
     flex: 0 0 auto;
-    height: rem($cmds-choice-input-size);
-    width: rem($cmds-choice-input-size);
+    height: rem($cmds-radio-input-size);
+    width: rem($cmds-radio-input-size);
 }
 
 .cmds-radio--none .cmds-radio-input {
@@ -41,35 +33,16 @@
 }
 
 .cmds-radio-label {
-    color: $cmds-choice-label-color;
+    color: $cmds-radio-label-color;
     flex: 1 1 auto;
-    font-size: rem($cmds-choice-label-font-size);
+    font-size: rem($cmds-radio-label-font-size);
     padding-left: rem($cmds-g-space-tiny);
 }
 
 .cmds-radio-input:disabled ~ .cmds-radio-label,
-.cmds-radio-input.is-disabled ~ .cmds-radio-label,
-.cmds-radio-input:disabled ~ .cmds-radio-icon,
-.cmds-radio-input.is-disabled ~ .cmds-radio-icon {
+.cmds-radio-input.is-disabled ~ .cmds-radio-label {
     cursor: default;
     opacity: $cmds-g-opacity-disabled;
-}
-
-.cmds-radio-heading {
-    color: $cmds-choice-heading-color;
-    font-size: rem($cmds-choice-heading-font-size);
-    font-weight: $cmds-choice-heading-font-weight;
-    transition: color $cmds-g-transition-base $cmds-g-transition-ease;
-}
-
-.cmds-radio-description {
-    color: inherit;
-    font-size: rem($cmds-choice-description-font-size);
-    transition: color $cmds-g-transition-base $cmds-g-transition-ease;
-}
-
-.cmds-radio-heading + .cmds-radio-description {
-    margin-top: rem(8);
 }
 
 /**
@@ -90,13 +63,13 @@
 
     .cmds-radio-styled {
         align-items: center;
-        border: 1px solid $cmds-choice-styled-border-color;
+        border: 1px solid $cmds-radio-styled-border-color;
         display: flex;
-        height: rem($cmds-choice-styled-size);
+        height: rem($cmds-radio-styled-size);
         justify-content: center;
         position: absolute;
         transition: background 200ms ease 0s, box-shadow 150ms ease-out 0s;
-        width: rem($cmds-choice-styled-size);
+        width: rem($cmds-radio-styled-size);
     }
 
     .cmds-radio-styled__inner {
@@ -106,8 +79,8 @@
 
     .cmds-radio-input:checked {
         & + .cmds-radio-styled {
-            background: $cmds-choice-styled-checked-background-color;
-            border-color: $cmds-choice-styled-checked-background-color;
+            background: $cmds-radio-styled-checked-background-color;
+            border-color: $cmds-radio-styled-checked-background-color;
         }
 
         & + .cmds-radio-styled .cmds-radio-styled__inner {
@@ -134,23 +107,23 @@
     }
 
     .cmds-radio-styled--radio .cmds-radio-styled__inner {
-        background-color: $cmds-choice-styled-radio-background;
+        background-color: $cmds-radio-styled-radio-background;
         border-radius: 50%;
-        height: rem($cmds-choice-styled-radio-size);
-        width: rem($cmds-choice-styled-radio-size);
+        height: rem($cmds-radio-styled-radio-size);
+        width: rem($cmds-radio-styled-radio-size);
     }
 
     .cmds-radio--none .cmds-radio-input--radio:focus + .cmds-radio-styled {
-        border-color: $cmds-choice-styled-checked-background-color;
+        border-color: $cmds-radio-styled-checked-background-color;
         border-width: 2px;
     }
 
     .cmds-radio--none .cmds-radio-input--radio:checked:focus + .cmds-radio-styled--radio {
-        box-shadow: $cmds-choice-styled-box-shadow-focus;
+        box-shadow: $cmds-radio-styled-box-shadow-focus;
     }
 
     .cmds-radio--none .cmds-radio-input--radio:not(:disabled):hover + .cmds-radio-styled--radio,
     .cmds-radio--none .cmds-radio-input--radio:not(:disabled):checked:focus:hover + .cmds-radio-styled--radio {
-        box-shadow: $cmds-choice-styled-box-shadow-hover;
+        box-shadow: $cmds-radio-styled-box-shadow-hover;
     }
 }
