@@ -1,6 +1,6 @@
 {
     "name": "@cmds/radio",
-    "version": "0.0.0",
+    "version": "4.0.0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -25,11 +25,11 @@
         "radio"
     ],
     "files": ["dist"],
-    "cmds:status": "experimental", 
+    "cmds:status": "stable", 
     "category": "structure",
     "cmds:component": "radio",
     "cmds:menuname": "Radio",
-    "cmds:shortdesc": "A short description goes here",
+    "cmds:shortdesc": "A radio form element",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",

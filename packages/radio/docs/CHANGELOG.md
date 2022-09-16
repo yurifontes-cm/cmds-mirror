@@ -1,2 +1,26 @@
-#### 0.0.1 (DD Month Year)
-* 🧪 Experimental release. This component will be rapidly changing up until the first major release.
+#### 5.0.0 (16 Sep 2022)
+* Change: Extract `<Radio>` out of `<Choice>` component
+
+#### 4.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
+#### 3.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
+#### 3.0.0
+* Change: props extension is now before controlled props so we don't sledgehammer intentional props
+* Add: qa hook by default
+* Add: className extension at top level of component
+
+#### 2.1.0
+* Add: css `break-word` to all labels
+
+#### 2.0.0
+* Replace the defaultChecked prop with checked, checked will only apply if it is true
+
+#### 1.0.0 (23 Feb 2018)
+* Remove functionality for error message.
+* Update documentation.
+
+#### 0.2.0 (23 Feb 2018)
+* 🎉 Initial Release
