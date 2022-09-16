@@ -1,6 +1,6 @@
 {
     "name": "@cmds/radio",
-    "version": "4.0.0",
+    "version": "5.0.0-0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -24,8 +24,10 @@
     "keywords": [
         "radio"
     ],
-    "files": ["dist"],
-    "cmds:status": "stable", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "category": "structure",
     "cmds:component": "radio",
     "cmds:menuname": "Radio",
