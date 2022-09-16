@@ -64,10 +64,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
 }: RadioProps, ref) => {
     return (
         <div
-            className={classNames({
-                [`cmds-radio`]: true,
-                [`cmds-radio--none`]: true,
-            })}>
+            className="cmds-radio">
                 <div className="cmds-radio__inner">
                     <input
                         {...inputProps}
@@ -75,7 +72,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
                         checked={checked}
                         className={classNames({
                             'cmds-radio-input': true,
-                            [`cmds-radio-input--radio`]: true,
                             'is-disabled': disabled,
                             [`qa-input-${id}`]: true,
                         })}
@@ -86,10 +82,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
                         type="radio"
                     />
                     <div
-                        className={classNames({
-                            'cmds-radio-styled': true,
-                            [`cmds-radio-styled--radio`]: true,
-                        })}>
+                        className="cmds-radio-styled">
                         <div className="cmds-radio-styled__inner" />
                     </div>
                     <label

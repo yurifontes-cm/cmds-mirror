@@ -10,7 +10,7 @@
     }
 }
 
-.cmds-radio--none + .cmds-radio--none {
+.cmds-radio + .cmds-radio {
     margin-bottom: 0;
     margin-top: rem($cmds-g-space-small);
 }
@@ -27,7 +27,7 @@
     width: rem($cmds-radio-input-size);
 }
 
-.cmds-radio--none .cmds-radio-input {
+.cmds-radio .cmds-radio-input {
     position: relative; // [1]
     top: rem(3); // [1]
 }
@@ -101,29 +101,29 @@
  */
 
 @supports (-webkit-appearance: none) {
-    .cmds-radio-styled--radio {
+    .cmds-radio-styled {
         border-radius: 50%;
         top: rem(3);
     }
 
-    .cmds-radio-styled--radio .cmds-radio-styled__inner {
+    .cmds-radio-styled .cmds-radio-styled__inner {
         background-color: $cmds-radio-styled-radio-background;
         border-radius: 50%;
         height: rem($cmds-radio-styled-radio-size);
         width: rem($cmds-radio-styled-radio-size);
     }
 
-    .cmds-radio--none .cmds-radio-input--radio:focus + .cmds-radio-styled {
+    .cmds-radio .cmds-radio-input:focus + .cmds-radio-styled {
         border-color: $cmds-radio-styled-checked-background-color;
         border-width: 2px;
     }
 
-    .cmds-radio--none .cmds-radio-input--radio:checked:focus + .cmds-radio-styled--radio {
+    .cmds-radio .cmds-radio-input:checked:focus + .cmds-radio-styled {
         box-shadow: $cmds-radio-styled-box-shadow-focus;
     }
 
-    .cmds-radio--none .cmds-radio-input--radio:not(:disabled):hover + .cmds-radio-styled--radio,
-    .cmds-radio--none .cmds-radio-input--radio:not(:disabled):checked:focus:hover + .cmds-radio-styled--radio {
+    .cmds-radio .cmds-radio-input:not(:disabled):hover + .cmds-radio-styled,
+    .cmds-radio .cmds-radio-input:not(:disabled):checked:focus:hover + .cmds-radio-styled {
         box-shadow: $cmds-radio-styled-box-shadow-hover;
     }
 }
