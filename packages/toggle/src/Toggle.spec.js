@@ -35,7 +35,7 @@ describe('Toggle', () => {
             name="bob"
             onChange={testFn} />);
 
-        fireEvent.click(container.querySelector('.qa-input-yep'));
+        fireEvent.click(container.querySelector('.qa-toggle-yep input'));
 
         expect(testFn).toHaveBeenCalled();
     });
@@ -48,17 +48,9 @@ describe('Toggle', () => {
             onClick={testFn} />);
 
 
-        fireEvent.click(container.querySelector('.qa-input-yep'));
+        fireEvent.click(container.querySelector('.qa-toggle-yep input'));
 
         expect(testFn).toHaveBeenCalled();
-    });
-
-    it('should not have extensible class name', () => {
-        const {container} = render(<Toggle className="hi"
-            id="yep"
-            name="bob" />);
-
-        expect(container.querySelectorAll('.hi').length).toEqual(0);
     });
 
     it('should apply disabled class', () => {

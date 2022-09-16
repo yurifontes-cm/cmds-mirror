@@ -64,6 +64,7 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
     id,
     label,
     hideLabel,
+    name,
     orientation,
     qaOverride,
     value,
@@ -81,6 +82,8 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                     'cmds-toggle': true,
                     'is-disabled': disabled,
                     [`cmds-toggle--orientation-${orientation}`]: orientation,
+                    [`qa-toggle-${id}`]: id && !qaOverride,
+                    [`qa-${qaOverride}`]: qaOverride,
                 }
             )}
         >
@@ -89,8 +92,8 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
                 {...conditionalProps}
                 aria-label={checked ? inputStates.On : inputStates.Off}
                 disabled={disabled}
-                id={id && !qaOverride ? `qa-${id}` : id}
-                name={id}
+                id={id}
+                name={name}
                 onChange={onChange}
                 onClick={onClick}
                 ref={ref}
