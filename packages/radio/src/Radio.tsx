@@ -65,17 +65,17 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
     return (
         <div
             className={classNames({
-                [`cmds-choice`]: true,
-                [`cmds-choice--none`]: true,
+                [`cmds-radio`]: true,
+                [`cmds-radio--none`]: true,
             })}>
-                <div className="cmds-choice__inner">
+                <div className="cmds-radio__inner">
                     <input
                         {...inputProps}
                         autoFocus={autoFocus}
                         checked={checked}
                         className={classNames({
-                            'cmds-choice-input': true,
-                            [`cmds-choice-input--radio`]: true,
+                            'cmds-radio-input': true,
+                            [`cmds-radio-input--radio`]: true,
                             'is-disabled': disabled,
                             [`qa-input-${id}`]: true,
                         })}
@@ -87,18 +87,18 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
                     />
                     <div
                         className={classNames({
-                            'cmds-choice-styled': true,
-                            [`cmds-choice-styled--radio`]: true,
+                            'cmds-radio-styled': true,
+                            [`cmds-radio-styled--radio`]: true,
                         })}>
-                        <div className="cmds-choice-styled__inner" />
+                        <div className="cmds-radio-styled__inner" />
                     </div>
                     <label
                         className={classNames(
                             {
                                 'cmds-g-visuallyhidden': hideLabel,
-                                [`qa-choice-label-${id}`]: true,
+                                [`qa-radio-label-${id}`]: true,
                             },
-                            'cmds-choice-label cmds-g-break-word'
+                            'cmds-radio-label cmds-g-break-word'
                         )}
                         htmlFor={id}>
                         {label}
