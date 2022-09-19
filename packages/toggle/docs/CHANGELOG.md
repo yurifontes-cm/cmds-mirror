@@ -1,3 +1,6 @@
+#### 7.0.0 (20 Sep 2022)
+* Remove: `space-between` behaviour for toggle and label.
+
 #### 6.7.6 (26 Apr 2022)
 * Fix: Increase specificity of CSS to ensure space between toggle control and label.
 
