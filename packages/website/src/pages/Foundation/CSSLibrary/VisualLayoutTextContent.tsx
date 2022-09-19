@@ -1,9 +1,5 @@
 import React from 'react';
 import {Spacing} from '../../../components/Spacing';
-import {LayoutExample} from '../Layout/LayoutExample';
-import {LayoutPageTitle} from '../Layout/LayoutPageTitle';
-import {LayoutPagePrimaryButton} from '../Layout/LayoutPagePrimaryButton';
-import {LayoutCardItem} from '../Layout/LayoutCardItem';
 
 const VisualLayoutTextContent = () => {
     return (
@@ -24,7 +20,9 @@ const VisualLayoutTextContent = () => {
                     <div className="cmds-docs-css-library-example">
                         <Spacing inside="24">
                             <div className="cmds-g-line-clamp">
-                                Campaign Monitor is approachable, professional, and friendly, with a can-do attitude. We’re here to help people get the job done quickly, make tricky jobs easy, and make sure they’re never stuck at a dead end.
+                                Campaign Monitor is approachable, professional, and friendly, with a can-do attitude.
+                                We’re here to help people get the job done quickly, make tricky jobs easy, and make sure
+                                they’re never stuck at a dead end.
                             </div>
                         </Spacing>
                     </div>
@@ -34,7 +32,8 @@ const VisualLayoutTextContent = () => {
                     <div className="cmds-docs-css-library-example">
                         <Spacing inside="24">
                             <div className="cmds-g-single-line-clamp">
-                                The Dialog is designed to be a fully flexible modal implementation giving you control over anything that is used within the content area, and the size of the Dialog itself.
+                                The Dialog is designed to be a fully flexible modal implementation giving you control
+                                over anything that is used within the content area, and the size of the Dialog itself.
                             </div>
                         </Spacing>
                     </div>
@@ -44,7 +43,8 @@ const VisualLayoutTextContent = () => {
                     <div className="cmds-docs-css-library-example">
                         <Spacing inside="24">
                             <div className="cmds-g-truncate">
-                                The Dialog is designed to be a fully flexible modal implementation giving you control over anything that is used within the content area, and the size of the Dialog itself.
+                                The Dialog is designed to be a fully flexible modal implementation giving you control
+                                over anything that is used within the content area, and the size of the Dialog itself.
                             </div>
                         </Spacing>
                     </div>
@@ -58,9 +58,7 @@ const VisualLayoutTextContent = () => {
                                 <div className="cmds-g-truncate">
                                     userinterfaceengineers+chrisryangeorgiesam@campaignmonitor.com
                                 </div>
-                                it’s a great day to be visiting
-                                the CSS library in our Campaign
-                                Monitor design system 🌞
+                                it’s a great day to be visiting the CSS library in our Campaign Monitor design system 🌞
                             </div>
                         </Spacing>
                     </div>

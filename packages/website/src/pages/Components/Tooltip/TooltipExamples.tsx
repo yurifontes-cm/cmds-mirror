@@ -211,13 +211,6 @@ const controls = [
         type: 'input',
     },
     {
-        viewCategories: ['component-tooltip', 'component-popover'],
-        viewSubCategories: ['inline', 'button', 'link'],
-        name: 'Arrow offset',
-        id: 'offsetArrow',
-        type: 'input',
-    },
-    {
         viewCategories: ['component-tooltip'],
         name: 'Tooltip trigger',
         id: 'trigger',
@@ -301,7 +294,6 @@ const TooltipExamples = () => {
         viewCategory: 'component-tooltip',
         arrowPosition: 'bottom-center',
         offset: 0,
-        offsetArrow: 0,
     });
 
     const [isPopoverActive, setPopoverActive] = useState(true);
@@ -366,7 +358,6 @@ const TooltipExamples = () => {
                                     <TooltipPopover
                                         id="example-tooltip-click-outside"
                                         arrowPosition={exampleState.arrowPosition}
-                                        offsetArrow={exampleState.offsetArrow}
                                         textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                         type={exampleState.type}
                                         width={exampleState.width !== 'default' ? exampleState.width : undefined}>
@@ -387,7 +378,6 @@ const TooltipExamples = () => {
                         <div className="c-tooltip-example__infotip">
                             <TooltipPopover
                                 id="example-tooltip-click-outside"
-                                offsetArrow={exampleState.offsetArrow}
                                 arrowPosition={exampleState.arrowPosition}
                                 textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                 type={exampleState.type}
@@ -512,10 +502,6 @@ console.log('Clicked the star button')
                             ? `
                         width="${exampleState.width}"`
                             : ''
-                    } ${isValueDefined(exampleState.offsetArrow)
-                            ? `
-                        offsetArrow={${exampleState.offsetArrow}}`
-                            : ''
                     } ${exampleState.textAlign !== 'undefined'
                             ? `
                         textAlign="${exampleState.textAlign}"`
@@ -544,10 +530,6 @@ console.log('Clicked the star button')
                     type="${exampleState.type}" ${exampleState.width !== 'default'
                         ? `
                     width="${exampleState.width}"`
-                        : ''
-                    } ${isValueDefined(exampleState.offsetArrow)
-                        ? `
-                    offsetArrow={${exampleState.offsetArrow}}`
                         : ''
                     }
                 >
@@ -612,9 +594,6 @@ console.log('Clicked the star button')
                     ? `
             offset={${exampleState.offset}}`
                     : ''
-            } ${(exampleState.trigger !== 'icon' && isValueDefined(exampleState.offsetArrow)) ? `
-            offsetArrow={${exampleState.offsetArrow}}`
-                    : ''
             } ${exampleState.alwaysVisible
                     ? `
             isActive={true}`
@@ -641,7 +620,6 @@ console.log('Clicked the star button')
                                                 width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                                 textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                                 offset={exampleState.trigger === 'icon' ? getIconOffset[exampleState.position] : exampleState.offset}
-                                                offsetArrow={exampleState.trigger === 'icon' ? undefined : exampleState.offsetArrow}
                                                 tooltipTriggerSlot={getExampleData(exampleState.type)[exampleState.trigger].trigger}
                                                 tooltipSlot={getExampleData(exampleState.type).tooltipSlot.contents}
                                                 isTriggerFocusableElement={exampleState.trigger === 'button' || exampleState.trigger === 'link'}
