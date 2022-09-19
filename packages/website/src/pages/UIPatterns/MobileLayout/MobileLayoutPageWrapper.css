@@ -1,0 +1,10 @@
+.cmds-docs--mobile-layout-page-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.cmds-docs--mobile-layout-page-wrapper__inner {
+    padding-left: var(--cmds-docs-layout-scaled-24);
+    padding-right: var(--cmds-docs-layout-scaled-24);
+    padding-bottom: 0;
+}
