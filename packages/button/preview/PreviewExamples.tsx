@@ -291,6 +291,10 @@ const controls = [
                     }
                 },
             },
+            {
+                name: 'Link',
+                id: 'isLink',
+            },
         ],
     },
 ];
@@ -303,6 +307,7 @@ const controlSetup = {
         icon: 'none',
         viewCategory: 'button',
         isInlineText: false,
+        isLink: false,
     },
 };
 
@@ -346,6 +351,8 @@ const interactiveExample = ({controlState}) => {
                     isLoading: controlState.isLoading,
                     hasFocusVisible: controlState.hasFocusVisible,
                 }}
+                href={controlState.isLink ? 'https://cmds.campmon.com/' : undefined}
+                target={controlState.isLink ? '_blank' : undefined}
                 id="example-button"
                 iconSlotLeft={controlState.icon === 'left' && <HorizontalArrowIcon size="16" />}
                 iconSlotRight={controlState.icon === 'right' && <ExternalLinkIcon size="16" />}>
@@ -357,6 +364,8 @@ const interactiveExample = ({controlState}) => {
                 hasFocusVisible={controlState.hasFocusVisible}
                 appearance={controlState.appearance}
                 disabled={controlState.disabled}
+                href={controlState.isLink ? 'https://cmds.campmon.com/' : undefined}
+                target={controlState.isLink ? '_blank' : undefined}
                 id="example-icon-button"
                 onClick={() => {}}
                 iconTitle="Close this thing">

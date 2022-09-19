@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import './Spacing.scss';
 
-type Sizes = '8' | '16' | '24' | '36' | '48' | '64' | '96' | 'none';
+type Sizes = '8' | '16' | '24' | '32' | '36' | '48' | '64' | '96' | 'none';
 
 interface SpacingProps {
     bottom?: Sizes;
@@ -27,15 +27,14 @@ const Spacing = ({
     top,
     right,
     bottom,
-    left
+    left,
 }: SpacingProps) => {
-
     const classList = classNames({
         'cmds-docs-spacing': true,
-        [`cmds-docs-spacing--inside-top-${top || vertical || inside}`]: (top || vertical || inside),
-        [`cmds-docs-spacing--inside-right-${right || horizontal || inside}`]: (top || horizontal || inside),
-        [`cmds-docs-spacing--inside-bottom-${bottom || vertical || inside}`]: (top || vertical || inside),
-        [`cmds-docs-spacing--inside-left-${left || horizontal || inside}`]: (top || horizontal || inside),
+        [`cmds-docs-spacing--inside-top-${top || vertical || inside}`]: top || vertical || inside,
+        [`cmds-docs-spacing--inside-right-${right || horizontal || inside}`]: top || horizontal || inside,
+        [`cmds-docs-spacing--inside-bottom-${bottom || vertical || inside}`]: top || vertical || inside,
+        [`cmds-docs-spacing--inside-left-${left || horizontal || inside}`]: top || horizontal || inside,
         [`cmds-docs-spacing--outside-${below}`]: below,
         [`cmds-docs-spacing--children`]: between,
         [`cmds-docs-spacing--children-${between}`]: between,
@@ -46,6 +45,6 @@ const Spacing = ({
             <div className="cmds-docs-spacing__inner">{children}</div>
         </div>
     );
-}
+};
 
 export {Spacing};
