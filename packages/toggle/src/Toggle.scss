@@ -49,7 +49,6 @@
 .cmds-toggle__label {
     background-color: $cmds-toggle-background-color;
     border-radius: rem($cmds-toggle-border-radius);
-    box-shadow: $cmds-toggle-shadow;
     display: block;
     height: rem($cmds-toggle-height);
     position: relative;
@@ -60,12 +59,13 @@
 .cmds-toggle__label::after {
     background-color: $cmds-toggle-nib-background-color;
     border-radius: 50%;
+    box-shadow: $cmds-toggle-nib-shadow;
     content: '';
     height: rem($cmds-toggle-nib-size);
-    left: rem($cmds-toggle-nib-inset);
+    left: 0;
     position: absolute;
     top: rem($cmds-toggle-nib-inset);
-    transition: transform $cmds-g-transition-fast;
+    transition: transform $cmds-g-transition-fast, box-shadow $cmds-g-transition-instant;
     width: rem($cmds-toggle-nib-size);
 }
 
@@ -74,87 +74,18 @@
 }
 
 .cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
-    transform: translateX(36px);
-}
-
-.cmds-toggle__text {
-    color: $cmds-toggle-text-indicator-text-color;
-    font-size: rem($cmds-toggle-text-indicator-font-size);
-    line-height: rem($cmds-toggle-text-indicator-line-height);
-    position: absolute;
-    text-transform: uppercase;
-    top: rem(1);
-    transition: all $cmds-g-transition-instant $cmds-g-transition-ease;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-}
-
-.cmds-toggle__on {
-    left: rem(10);
-    opacity: 0;
-    visibility: hidden;
-}
-
-.cmds-toggle__checkbox:checked + .cmds-toggle__label .cmds-toggle__on {
-    opacity: 1;
-    visibility: visible;
-}
-
-.cmds-toggle__off {
-    opacity: 1;
-    right: rem(10);
-    visibility: visible;
-}
-
-.cmds-toggle__checkbox:checked + .cmds-toggle__label .cmds-toggle__off {
-    opacity: 0;
-    visibility: hidden;
-}
-
-.cmds-toggle__checkbox:focus + .cmds-toggle__label {
-    box-shadow: $cmds-toggle-focus-shadow;
-}
-
-/**
- * Slider appearance.
- * 1. Definitely won’t give Phil the heebies
- */
-
-.cmds-toggle.cmds-toggle--slider .cmds-toggle__label {
-    background-color: $cmds-toggle-appearance-slider-background-color;
-    box-shadow: none;
-    height: rem($cmds-toggle-appearance-slider-height);
-    width: rem($cmds-toggle-appearance-slider-width);
-}
-
-.cmds-toggle.cmds-toggle--slider .cmds-toggle__label::after {
-    box-shadow: $cmds-toggle-appearance-slider-nib-shadow;
-    height: rem($cmds-toggle-appearance-slider-nib-size);
-    left: 0;
-    top: rem($cmds-toggle-appearance-slider-nib-inset);
-    transition: transform $cmds-g-transition-fast, box-shadow $cmds-g-transition-instant;
-    width: rem($cmds-toggle-appearance-slider-nib-size);
-}
-
-.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked + .cmds-toggle__label {
-    background-color: $cmds-toggle-appearance-slider-checked-background-color; // [1]
-}
-
-.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
     transform: translateX(19px);
 }
 
-.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:hover + .cmds-toggle__label {
-    background-color: $cmds-toggle-appearance-slider-hover-background-color;
+.cmds-toggle__checkbox:hover + .cmds-toggle__label {
+    background-color: $cmds-toggle-hover-background-color;
 }
 
-.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:checked:hover + .cmds-toggle__label {
-    background-color: $cmds-toggle-appearance-slider-checked-hover-background-color;
+.cmds-toggle__checkbox:checked:hover + .cmds-toggle__label {
+    background-color: $cmds-toggle-checked-hover-background-color;
 }
 
-.cmds-toggle.cmds-toggle--slider .cmds-toggle__checkbox:focus + .cmds-toggle__label::after {
-    box-shadow: $cmds-toggle-appearance-slider-focus-shadow;
+.cmds-toggle__checkbox:focus + .cmds-toggle__label::after {
+    box-shadow: $cmds-toggle-focus-shadow;
     outline: 0;
 }

@@ -18,21 +18,6 @@ const controls = [
         ],
     },
     {
-        name: 'Appearance',
-        id: 'appearance',
-        type: 'union',
-        values: [
-            {
-                name: 'Default',
-                id: 'default',
-            },
-            {
-                name: 'Slider',
-                id: 'slider',
-            },
-        ],
-    },
-    {
         name: 'Orientation',
         id: 'orientation',
         type: 'union',
@@ -75,7 +60,6 @@ const controlSetup = {
         type: 'type-default',
         hideLabel: false,
         isDisabled: false,
-        appearance: 'default',
         orientation: 'orientation-default',
     },
 }
@@ -100,7 +84,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 {...{
                     hideLabel: exampleState.hideLabel,
                     disabled: exampleState.isDisabled,
-                    appearance: exampleState.appearance,
                     ...exampleState,
                 }}
                 orientation={exampleState.orientation === 'orientation-default' ? 'default' : exampleState.orientation}
@@ -121,7 +104,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 {...{
                     hideLabel: exampleState.hideLabel,
                     disabled: exampleState.isDisabled,
-                    appearance: exampleState.appearance,
                     ...exampleState,
                 }}
                 orientation={exampleState.orientation === 'orientation-default' ? 'default' : exampleState.orientation}
