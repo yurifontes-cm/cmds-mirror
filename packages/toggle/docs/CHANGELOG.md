@@ -3,6 +3,7 @@
 * Remove: `appearance` property.
 * Change: Deprecate default appearance.
 * Change: The default appearance is what was previously the `slider` appearance.
+* Change: Reduce opacity of label when disabled.
 
 #### 6.7.6 (26 Apr 2022)
 * Fix: Increase specificity of CSS to ensure space between toggle control and label.

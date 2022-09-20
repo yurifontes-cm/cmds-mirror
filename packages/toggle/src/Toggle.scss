@@ -1,7 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-.cmds-toggle.is-disabled .cmds-toggle__box {
+.cmds-toggle.is-disabled .cmds-toggle__inner {
     opacity: $cmds-g-opacity-disabled;
 }
 
