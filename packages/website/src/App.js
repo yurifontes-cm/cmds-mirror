@@ -62,6 +62,7 @@ import '@cmds/drinks-menu/dist/component.css';
 import '@cmds/snackbar/dist/component.css';
 import '@cmds/avatar/dist/component.css';
 import '@cmds/sub-navigation/dist/component.css';
+import '@cmds/radio/dist/component.css';
 import '@cmds/checkbox/dist/component.css';
 
 import './App.css';
