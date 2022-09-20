@@ -48,10 +48,15 @@ interface RadioProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Controls size of radio
+     */
+    size?: '16' | '20';
 }
 
 const Radio = forwardRef<HTMLInputElement, RadioProps>(({
     autoFocus,
+    checked,
     disabled = false,
     hideLabel = false,
     id,
@@ -59,12 +64,15 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
     name,
     required,
     qaOverride,
-    checked,
+    size = '16',
     ...inputProps
 }: RadioProps, ref) => {
     return (
         <div
-            className="cmds-radio">
+            className={classNames({
+            'cmds-radio': true,
+            [`cmds-radio--size-${size}`]: true,
+        })}>
                 <div className="cmds-radio__inner">
                     <input
                         {...inputProps}
