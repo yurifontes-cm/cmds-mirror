@@ -32,15 +32,15 @@
     top: rem(3);
 }
 
-.cmds-radio-label {
+.cmds-radio__label {
     color: $cmds-radio-label-color;
     flex: 1 1 auto;
     font-size: rem($cmds-radio-label-font-size);
     padding-left: rem($cmds-g-space-tiny);
 }
 
-.cmds-radio-input:disabled ~ .cmds-radio-label,
-.cmds-radio-input.is-disabled ~ .cmds-radio-label {
+.cmds-radio-input:disabled ~ .cmds-radio__label,
+.cmds-radio-input.is-disabled ~ .cmds-radio__label {
     cursor: default;
     opacity: $cmds-g-opacity-disabled;
 }
