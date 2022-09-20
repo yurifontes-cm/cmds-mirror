@@ -11,7 +11,7 @@ describe('Checkbox', () => {
             </form>
         );
 
-        expect(container.querySelector('.qa-choice-label-songs_1')).toBeTruthy();
+        expect(container.querySelector('.qa-checkbox-label-songs_1')).toBeTruthy();
         expect(container.querySelector('.qa-input-songs_1')).toBeTruthy();
     });
 
