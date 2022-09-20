@@ -56,20 +56,25 @@ interface CheckboxProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
+    /**
+     * Size of the checkbox.
+     */
+    size?: '16' | '20';
 }
 
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
     ariaLabel,
     autoFocus,
+    checked,
     disabled = false,
     hideLabel = false,
     id,
     isIndeterminate = false,
     label,
     name,
-    required,
     qaOverride,
-    checked,
+    size = '16',
+    required,
     ...inputProps
 }: CheckboxProps, ref) => {
 
@@ -77,7 +82,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
         <div
             className={classNames({
                 [`cmds-checkbox`]: true,
-                [`cmds-checkbox--none`]: true,
+                [`cmds-checkbox--size-${size}`]: true,
             })}>
             {(
                 <div className="cmds-checkbox__inner">
