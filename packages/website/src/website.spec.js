@@ -27,8 +27,8 @@ describe('Variable search', () => {
 });
 
 describe('Browse explorer', () => {
-    it('should be able to run Browse explorer', () => {
-        const NUM_COMPONENTS = 45;
+    it('should be able to run Browse explorer, check you have added the thumbnail', () => {
+        const NUM_COMPONENTS = 46;
 
         const history = createMemoryHistory();
 

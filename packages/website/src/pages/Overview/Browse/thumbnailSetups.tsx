@@ -14,6 +14,7 @@ import {Datepicker} from '@cmds/datepicker';
 import {FormLabel} from '@cmds/form-label';
 import {StatusBar} from '@cmds/status-bar';
 import {Tag, TagGroup} from '@cmds/tag';
+import {Checkbox} from '@cmds/checkbox';
 
 // structure
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
@@ -288,6 +289,19 @@ export const componentThumbnails: ComponentThumbnailMap = {
                 <Choice checked={true} onChange={() => {}} id="songs-pre-selected_1" label="Radio" name="choices" />
                 <Choice
                     type="checkbox"
+                    checked={true}
+                    onChange={() => {}}
+                    id="songs-pre-selected_1"
+                    label="Checkbox"
+                    name="choices"
+                />
+            </div>
+        </ComponentThumbnail>
+    ),
+    Checkbox: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <div style={{marginLeft: '5rem'}}>
+                <Checkbox
                     checked={true}
                     onChange={() => {}}
                     id="songs-pre-selected_1"
