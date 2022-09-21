@@ -40,6 +40,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Size',
+        id: 'size',
+        type: 'union',
+        values: [
+            {
+                id: '16',
+                name: '16',
+            },
+            {
+                id: '20',
+                name: '20',
+            },
+        ],
+    },
 
     {
         name: 'Attributes',
@@ -186,13 +201,10 @@ export {Example};
 
 const CheckboxExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'none',
-        type: 'checkbox',
+        size: '16',
         isHorizontal: false,
         viewCategory: 'choice',
         compositionType: 'nested',
-        hasBanner: false,
-        hasBadge: false,
     });
 
     const [checkedItems, setCheckedItems] = useState([]);
@@ -353,57 +365,37 @@ const CheckboxExamples = () => {
                                         <React.Fragment>
                 <div>
                     <Checkbox
-                        {...{
-                            appearance: exampleState.appearance,
-                            type: exampleState.type,
-                        }}
+                        size={exampleState.size}
                         checked={isChecked('1')}
                         onChange={() => {
                             toggleChecked('1');
                         }}
                         name="campaign-monitor"
-                        label={exampleState.appearance === 'panel' ? `Established 2017` : `UI Services`}
+                        label={`UI Services`}
                         id="example-choice-1"
                     />
                 </div>
                 <div>
                     <Checkbox
+                        size={exampleState.size}
                         checked={isChecked('2')}
                         onChange={() => {
                             toggleChecked('2');
                         }}
                         name="campaign-monitor"
-                        label={
-                            <div>
-                                <p>
-                                    {exampleState.appearance === 'panel'
-                                        ? `We’re not scary, we promise`
-                                        : `HTML/CSS Crew`}
-                                </p>
-                                {isChecked('2') && exampleState.hasBanner ? (
-                                    <div role="alert">
-                                        <Spacing vertical="tiny">
-                                            <Banner
-                                                id="choice-banner"
-                                                type="simple"
-                                                appearance="info"
-                                                heading="We will review your PR within 24 hours"></Banner>
-                                        </Spacing>
-                                    </div>
-                                ) : null}
-                            </div>
-                        }
+                        label={`HTML/CSS Crew`}
                         id="example-choice-2"
                     />
                 </div>
                 <div>
                     <Checkbox
+                        size={exampleState.size}
                         checked={isChecked('3')}
                         onChange={() => {
                             toggleChecked('3');
                         }}
                         name="campaign-monitor"
-                        label={exampleState.appearance === 'panel' ? `Affectionately known as Mega UX` : `Team Content`}
+                        label={`Team Content`}
                         id="example-choice-3"
                     />
                 </div>
@@ -457,35 +449,38 @@ const Example = () => {
         <React.Fragment>
             <div>
                 <Checkbox
-                    checked={checkedItems.includes('1')}
+                    checked={checkedItems.includes('1')}${exampleState.size !== '16' ?`
+                    size="${exampleState.size}"`: ``}
                     name="choice-examples"
                     id="example-choice1"
                     onChange={(event) => {
                         onToggleCheckbox('1');
                     }}
-                    label="bannerLabelCode1" 
+                    label="UI Services" 
                 />
             </div>
             <div>
                 <Checkbox
-                    checked={checkedItems.includes('2')}
+                    checked={checkedItems.includes('2')}${exampleState.size !== '16' ?`
+                    size="${exampleState.size}"`: ``}
                     name="choice-examples"
                     id="example-choice2"
                     onChange={(event) => {
                         onToggleCheckbox('2');
                     }}
-                    label="bannerLabelCode2" 
+                    label="HTML/CSS Crew" 
                 />
             </div>
             <div>
                 <Checkbox
-                    checked={checkedItems.includes('3')}
+                    checked={checkedItems.includes('3')}${exampleState.size !== '16' ?`
+                    size="${exampleState.size}"`: ``}
                     name="choice-examples"
                     id="example-choice3"
                     onChange={(event) => {
                         onToggleCheckbox('3');
                     }}
-                    label="bannerLabelCode3" 
+                    label="Team Content" 
                 />
             </div>
         </React.Fragment>

@@ -1,3 +1,6 @@
+#### 10.1.0 (21 Sep 2022)
+* Add: `size` property - defaults to `16` with option for larger checkbox `20` in rarer cases.
+
 #### 10.0.0 (14 Sep 2022)
 * Change: Recreate `<Checkbox>` from `<Choice>`.
 
