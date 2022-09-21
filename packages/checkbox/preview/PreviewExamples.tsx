@@ -4,6 +4,21 @@ import {Checkbox} from '../src';
 
 const controls = [
     {
+        name: 'Size',
+        id: 'size',
+        type: 'select',
+        values: [
+            {
+                name: '20',
+                id: '20',
+            },
+            {
+                name: '16',
+                id: '16',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -23,8 +38,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
-        appearance: 'none',
-        type: 'checkbox',
+        size: '16',
         isHorizontal: false,
         disabled: false,
     },
@@ -56,10 +70,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
         ? horizontalParentStyles
         : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '350px'};
 
+    const {size} = exampleState;
+
     return (
         <div style={parentStyles}>
            <React.Fragment>
                 <Checkbox
+                    size={size}
                     checked={isChecked('1')}
                     onChange={() => {
                         toggleChecked('1');
@@ -69,6 +86,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     id="example-choice-1"
                 />
                 <Checkbox
+                    size={size}
                     checked={isChecked('2')}
                     onChange={() => {
                         toggleChecked('2');
@@ -78,11 +96,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     id="example-choice-2"
                 />
                 <Checkbox
-                    {...{
-                        appearance: exampleState.appearance,
-                        type: exampleState.type,
-                        version: exampleState.version,
-                    }}
+                    size={size}
                     checked={isChecked('3')}
                     onChange={() => {
                         toggleChecked('3');
@@ -92,6 +106,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     id="example-choice-3"
                 />
                 <Checkbox
+                    size={size}
                     checked={isChecked('4')}
                     onChange={() => {
                         toggleChecked('4');
@@ -102,6 +117,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     disabled={true}
                 />
                 <Checkbox
+                    size={size}
                     name="edibles"
                     label="Are totally green and stuff"
                     onChange={()=>{}}

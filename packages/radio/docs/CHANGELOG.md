@@ -1,3 +1,6 @@
+#### 5.1.0 (21 Sep 2022)
+* Add: `size` property - defaults to `16` with option for larger checkbox `20` in rarer cases.
+
 #### 5.0.0 (16 Sep 2022)
 * Change: Extract `<Radio>` out of `<Choice>` component
 
