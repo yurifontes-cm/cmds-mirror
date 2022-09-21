@@ -70,6 +70,12 @@ const variables = [
         category: categories.size,
         displayProperty: 'padding',
     },
+    {
+        id: '$cmds-radio-size-20',
+        value: '20',
+        category: categories.size,
+        displayProperty: 'padding',
+    },
 ];
 
 module.exports = variables;

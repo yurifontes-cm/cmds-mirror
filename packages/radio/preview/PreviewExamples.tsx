@@ -4,6 +4,21 @@ import {Radio} from '../src';
 
 const controls = [
     {
+        name: 'Size',
+        id: 'size',
+        type: 'union',
+        values: [
+            {
+                id: '16',
+                name: '16',
+            },
+            {
+                id: '20',
+                name: '20',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -20,10 +35,13 @@ const controlSetup = {
     controls,
     defaultState: {
         isHorizontal: false,
+        size: '16',
     },
 };
 
 const InteractiveExample = ({controlState: exampleState}) => {
+
+    const {size} = exampleState;
 
     const [checkedRadio, setCheckedRadio] = useState('');
 
@@ -51,6 +69,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         <div style={parentStyles}>
            <React.Fragment>
                 <Radio
+                    size={size}
                     checked={isChecked('1')}
                     onChange={() => {
                         toggleChecked('1');
@@ -60,6 +79,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     id="example-choice-1"
                 />
                 <Radio
+                    size={size}
                     checked={isChecked('2')}
                     onChange={() => {
                         toggleChecked('2');
@@ -69,11 +89,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     id="example-choice-2"
                 />
                 <Radio
-                    {...{
-                        appearance: exampleState.appearance,
-                        type: exampleState.type,
-                        version: exampleState.version,
-                    }}
+                    size={size}
                     checked={isChecked('3')}
                     onChange={() => {
                         toggleChecked('3');
@@ -83,11 +99,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     id="example-choice-3"
                 />
                 <Radio
-                    {...{
-                        appearance: exampleState.appearance,
-                        type: exampleState.type,
-                        version: exampleState.version,
-                    }}
+                    size={size}
                     checked={isChecked('4')}
                     onChange={() => {
                         toggleChecked('4');
@@ -98,6 +110,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     disabled={true}
                 />
                 <Radio
+                    size={size}
                     name="edibles"
                     onChange={() => {
                         toggleChecked('5');

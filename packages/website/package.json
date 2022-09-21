@@ -64,7 +64,7 @@
     "@cmds/modal": "^16.2.1",
     "@cmds/overflow-menu": "^8.3.9",
     "@cmds/progress": "^5.4.5",
-    "@cmds/radio": "^5.0.0-0",
+    "@cmds/radio": "^5.1.0-0",
     "@cmds/radio-panel": "^5.0.2",
     "@cmds/select": "^12.2.4",
     "@cmds/skeleton-loader": "^3.2.4",

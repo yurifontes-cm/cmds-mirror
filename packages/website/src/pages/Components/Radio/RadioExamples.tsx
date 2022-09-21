@@ -11,6 +11,21 @@ import {Radio} from '@cmds/radio';
  */
 const controls = [
     {
+        name: 'Size',
+        id: 'size',
+        type: 'union',
+        values: [
+            {
+                name: '16',
+                id: '16',
+            },
+            {
+                name: '20',
+                id: '20',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -35,34 +50,19 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const RadioExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'none',
-        type: 'checkbox',
+        size: '16',
         isHorizontal: false,
-        viewCategory: 'choice',
-        compositionType: 'nested',
-        hasBanner: false,
-        hasBadge: false,
     });
-
-    const [checkedItems, setCheckedItems] = useState([]);
 
     const [checkedRadio, setCheckedRadio] = useState('');
 
     const isChecked = (id: string) => {
-        return exampleState.type === 'radio' ? checkedRadio === id : checkedItems.includes(id);
+        return checkedRadio === id;
     };
 
     const toggleChecked = (id: string) => {
-        if (exampleState.type === 'radio') {
-            setCheckedRadio(id);
-            return undefined;
-        }
-
-        const hasChecked = checkedItems.includes(id);
-
-        return hasChecked
-            ? setCheckedItems(checkedItems.filter((item) => item !== id))
-            : setCheckedItems(checkedItems.concat(id));
+        setCheckedRadio(id);
+        return undefined;
     };
 
     useEffect(() => {
@@ -119,6 +119,8 @@ const RadioExamples = () => {
         ? horizontalParentStyles
         : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '350px'};
 
+    const {size} = exampleState;
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -132,6 +134,7 @@ const RadioExamples = () => {
                                         <React.Fragment>
                                             <div>
                                                 <Radio
+                                                    size={size}
                                                     checked={isChecked('1')}
                                                     onChange={() => {
                                                         toggleChecked('1');
@@ -143,6 +146,7 @@ const RadioExamples = () => {
                                             </div>
                                             <div>
                                                 <Radio
+                                                    size={size}
                                                     checked={isChecked('2')}
                                                     onChange={() => {
                                                         toggleChecked('2');
@@ -158,6 +162,7 @@ const RadioExamples = () => {
                                             </div>
                                             <div>
                                                 <Radio
+                                                    size={size}
                                                     checked={isChecked('3')}
                                                     onChange={() => {
                                                         toggleChecked('3');
@@ -202,7 +207,8 @@ const Example = () => {
         <React.Fragment>
             <div>
                 <Radio
-                    checked={${`checkedRadio === '1'`}}
+                    checked={${`checkedRadio === '1'`}}${exampleState.size !== '16' ? `
+                    size="${size}"` : ``}
                     name="radio-examples"
                     id="example-radio1"
                     onChange={(event) => {
@@ -213,7 +219,8 @@ const Example = () => {
             </div>
             <div>
                 <Radio
-                    checked={${`checkedRadio === '2'`}}
+                    checked={${`checkedRadio === '2'`}}${exampleState.size !== '16' ? `
+                    size="${size}"` : ``}
                     name="radio-examples"
                     id="example-radio2"
                     onChange={(event) => {
@@ -224,7 +231,8 @@ const Example = () => {
             </div>
             <div>
                 <Radio
-                    checked={${`checkedRadio === '3'`}}
+                    checked={${`checkedRadio === '3'`}}${exampleState.size !== '16' ? `
+                    size="${size}"` : ``}
                     name="radio-examples"
                     id="example-radio3"
                     onChange={(event) => {
