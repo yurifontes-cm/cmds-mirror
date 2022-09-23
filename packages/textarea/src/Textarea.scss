@@ -12,10 +12,11 @@
     --solar-interface-textarea-border-color: $cmds-textarea-border-color;
     --solar-interface-textarea-hover-border-color: $cmds-textarea-border-color;
 
-    --solar-interface-textarea-focus-inner-ring-size: 3px;
-    --solar-interface-textarea-focus-inner-ring-color: rgba(80, 156, 246, 0.25);
+    --solar-interface-textarea-focus-inner-ring-size: 2px;
+    --solar-interface-textarea-focus-inner-ring-color: $cmds-g-color-white;
 
-    --solar-interface-textarea-focus-outer-ring-size: 0;
+    --solar-interface-textarea-focus-outer-ring-size: 4px;
+    --solar-interface-textarea-focus-outer-ring-color: $cmds-g-color-blue-400;
 }
 
 .cmds-textarea:focus-within {
