@@ -15,6 +15,11 @@ html {
     line-height: $cmds-g-line-height;
 }
 
+body {
+    --moz-osx-font-smoothing: antialiased !important;
+    --webkit-font-smoothing: antialiased !important;
+}
+
 /* Envelope typography
    ========================================================================= */
 .cmds-typography-title-xl {
@@ -72,7 +77,6 @@ html {
     font-weight: $cmds-g-font-weight--normal;
     line-height: 1.5;
 }
-
 
 /* Font sizes
    ========================================================================= */
