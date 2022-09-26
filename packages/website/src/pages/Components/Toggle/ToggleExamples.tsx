@@ -47,6 +47,8 @@ const conditionalProperties: ConditionalProperty[] = [];
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
 const ToggleExamples = () => {
+    const [toggleState, setToggleState] = useState(false);
+
     const [exampleState, setExampleState] = useState<any>({
         hideLabel: false,
         isDisabled: false,
@@ -114,8 +116,10 @@ const ToggleExamples = () => {
                                 name="email-notifications"
                                 label="Email notifications for updates"
                                 onChange={(event) => {
-                                    console.log('Toggle clicked', event.currentTarget.checked);
+                                    console.log('Toggle checked', event.currentTarget.checked);
+                                    setToggleState(event.currentTarget.checked);
                                 }}
+                                checked={toggleState}
                             />
                         }
                     />
