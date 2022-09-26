@@ -11,9 +11,9 @@
 --cmds-textarea-border-radius: $cmds-g-border-radius-small;
 --cmds-textarea-text-color: $cmds-g-color-text;
 --cmds-textarea-font-size: $cmds-g-font-size-small;
---cmds-textarea-focus-shadow: $cmds-g-form-focus-shadow;
---cmds-textarea-invalid-shadow: $cmds-g-form-invalid-shadow;
---cmds-textarea-invalid-focus-shadow: $cmds-g-form-invalid-focus-shadow;
+--cmds-textarea-focus-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+--cmds-textarea-invalid-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color;
+--cmds-textarea-invalid-focus-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
 --cmds-textarea-counter-text-color: $cmds-g-color-text-secondary-medium;
 --cmds-textarea-counter-font-size: 12;
 --cmds-textarea-counter-left-spacing: 20;

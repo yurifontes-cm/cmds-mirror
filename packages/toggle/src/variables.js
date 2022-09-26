@@ -30,7 +30,7 @@ const variables = [
     },
     {
         'id': '$cmds-toggle-nib-size',
-        'value': '16',
+        'value': '24',
         category: categories.size,
         displayProperty: 'padding',
     },

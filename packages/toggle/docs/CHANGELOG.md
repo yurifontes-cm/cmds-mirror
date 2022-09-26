@@ -1,8 +1,13 @@
-#### 7.0.0 (2022)
+#### 8.0.0 (2022)
 * Change: Update internals to use Solar (universal component library).
+* Remove: `version` property.
+
+#### 7.0.0 (20 Sep 2022)
+* Remove: `space-between` behaviour for toggle and label.
 * Remove: `appearance` property.
 * Change: Deprecate default appearance.
 * Change: The default appearance is what was previously the `slider` appearance.
+* Change: Reduce opacity of label when disabled.
 
 #### 6.7.6 (26 Apr 2022)
 * Fix: Increase specificity of CSS to ensure space between toggle control and label.
