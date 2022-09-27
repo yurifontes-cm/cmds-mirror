@@ -60,10 +60,6 @@ type SingleCalendar = {
     onSelectEndDate?: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 };
 
 type RangedCalendar = {
@@ -101,10 +97,6 @@ type RangedCalendar = {
     onSelectEndDate: (date: Partial<DateType>) => void;
     /** Explicitly creates a qa hook with qa- instead of using the auto-generated qa hook. */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 };
 
 type CalendarProps = SingleCalendar | RangedCalendar;
@@ -133,7 +125,6 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
     startDate = {month: undefined, year: undefined, day: undefined},
     type = 'single-date',
     qaOverride,
-    version = 'current',
 }: CalendarProps, ref) => {
 
     const {month, day, year} = date;
@@ -267,7 +258,6 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(({
         <div
             className={classNames({
             'cmds-calendar': true,
-            [`cmds-calendar--version-${version}`]: true,
             [`cmds-calendar--months-${numberOfMonths}`]: true,
             [`qa-calendar-${id}`]: !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,

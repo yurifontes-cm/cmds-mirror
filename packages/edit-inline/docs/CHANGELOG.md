@@ -1,3 +1,6 @@
+#### 11.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 10.1.0 (11 Apr 2022)
 * Add: `onExit` prop to be called when exiting the editable state via either mouse or keyboard. Will also apply to the “Cancel” action in the `confirm` type.
 

@@ -36,7 +36,6 @@ interface Props {
     stepMax: number;
     stepNow?: number;
     theme?: ProgressTheme;
-    version?: 'legacy' | 'current' | 'next';
     qaOverride?: string;
 }
 
@@ -86,10 +85,6 @@ class Progress extends PureComponent<Props> {
             strokeWidth: PropTypes.string,
             borderRadius: PropTypes.string,
         }),
-        /**
-         * Provides a way to manage visual breaking changes.
-         */
-        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
@@ -117,7 +112,6 @@ class Progress extends PureComponent<Props> {
             stepMax,
             stepNow,
             theme = {},
-            version = 'current',
             ...props
         } = this.props;
 
@@ -139,7 +133,6 @@ class Progress extends PureComponent<Props> {
 
         const classList = classNames({
             'cmds-progress': true,
-            [`cmds-progress--version-${version}`]: true,
             [`cmds-progress--speed-${speed}`]: true,
             [`cmds-progress--${appearanceType}`]: appearanceType,
             [`cmds-progress--${color}`]: colorType && !showPulsingBar,

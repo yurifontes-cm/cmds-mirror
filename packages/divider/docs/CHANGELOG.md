@@ -1,3 +1,6 @@
+#### 4.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 3.4.4 (19 Jan 2022)
 * Fix: Custom property for `--cmds-interface-divider-spacing-base` was named as `--cmds-interface-divider-spacing-regular` causing that divider spacing level to not apply any spacing. 
 

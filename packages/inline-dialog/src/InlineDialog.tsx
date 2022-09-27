@@ -82,10 +82,6 @@ interface InlineDialogProps {
      * Sets the width of the contentSlot box.
      */
     width?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     isDialogControlledOpen,
@@ -103,7 +99,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     checkViewportOnPropChange,
     isFocusTrapEnabled = true,
     width: boxWidth = 'auto',
-    version = 'current',
 }: InlineDialogProps, ref) => {
     const [isDialogOpen, setDialogOpen] = useState(false);
     const prevDialogOpen = usePrevious(isDialogOpen);
@@ -231,7 +226,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         <div
             className={classNames({
             'cmds-inline-dialog': true,
-            [`cmds-inline-dialog--version-${version}`]: true,
         })} ref={inlineDialogRef}>
             {Boolean(buttonSlot) &&
             <React.Fragment>

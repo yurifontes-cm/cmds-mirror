@@ -44,10 +44,6 @@ interface CodeblockProps {
      * Alters how the code is displayed. `single-line` will scroll horizontally automatically.
      */
     type?: 'multi-line' | 'single-line';
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const Codeblock = ({
@@ -60,7 +56,6 @@ const Codeblock = ({
     qaOverride,
     suffixText,
     type = 'multi-line',
-    version,
 }: CodeblockProps) => {
     const copyCodeButtonRef = useRef<HTMLButtonElement>(null);
     const codeSnippetRef = useRef<HTMLElement>(null);
@@ -116,7 +111,6 @@ const Codeblock = ({
             className={classNames({
                 'cmds-codeblock': true,
                 [`cmds-codeblock--density-${density}`]: density,
-                [`cmds-codeblock--version-${version}`]: true,
                 'cmds-codeblock--is-button-visible': isButtonVisible,
                 'cmds-codeblock--is-single-line': type === 'single-line' || suffixText,
                 'cmds-codeblock--is-scrollable': type === 'single-line' || isScrollable,
