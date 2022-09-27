@@ -1,12 +1,9 @@
 import React, {forwardRef} from 'react';
 import classNames from 'classnames';
+import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
 import './Checkbox.scss';
 
 interface CheckboxProps {
-    /**
-     * Supplies an accessible label for the Checkbox. Should be supplied if `label` is not a string.
-     */
-    ariaLabel?: string;
      /**
      * Allows the Checkbox to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
@@ -38,7 +35,7 @@ interface CheckboxProps {
     /**
      * Provides a label for the component. Hide with `hideLabel`.
      */
-    label: React.ReactNode;
+    label: string;
     /**
      * Sets the component to require user input for successful form submission.
      */
@@ -63,7 +60,6 @@ interface CheckboxProps {
 }
 
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
-    ariaLabel,
     autoFocus,
     checked,
     disabled = false,
@@ -79,49 +75,23 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
 }: CheckboxProps, ref) => {
 
     return (
-        <div
+        <SolarCheckbox
+            autoFocus={autoFocus}
+            ref={ref}
+            label={label}
+            id={id}
+            checked={checked}
+            required={required}
+            disabled={disabled}
             className={classNames({
-                [`cmds-checkbox`]: true,
-                [`cmds-checkbox--size-${size}`]: true,
-            })}>
-            {(
-                <div className="cmds-checkbox__inner">
-                    <input
-                        {...inputProps}
-                        aria-label={ariaLabel}
-                        autoFocus={autoFocus}
-                        checked={checked}
-                        className={classNames({
-                            'cmds-checkbox-input': true,
-                            'is-disabled': disabled,
-                            [`qa-input-${id}`]: true,
-                        })}
-                        disabled={disabled}
-                        id={id}
-                        name={name}
-                        type="checkbox"
-                    />
-                    <div
-                        className={classNames({
-                            'cmds-checkbox-styled': true,
-                            'is-indeterminate': isIndeterminate,
-                        })}>
-                        <div className="cmds-checkbox-styled__inner" />
-                    </div>
-                    <label
-                        className={classNames(
-                            {
-                                'cmds-g-visuallyhidden': hideLabel,
-                                [`qa-checkbox-label-${id}`]: true,
-                            },
-                            'cmds-checkbox-label cmds-g-break-word'
-                        )}
-                        htmlFor={id}>
-                        {label}
-                    </label>
-                </div>
-            )}
-        </div>
+            [`cmds-checkbox`]: true,
+            [`cmds-checkbox--is-disabled`]: disabled,
+            [`cmds-checkbox--size-${size}`]: true,
+            [`cmds-checkbox--hide-label`]: hideLabel,
+            [`qa-${qaOverride}`]: qaOverride,
+            [`qa-checkbox-${id}`]: !qaOverride,
+            ...inputProps,
+        })} />
     );
 });
 
