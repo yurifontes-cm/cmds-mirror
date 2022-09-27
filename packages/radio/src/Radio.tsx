@@ -1,6 +1,8 @@
 import React, {forwardRef} from 'react';
 import classNames from 'classnames';
+import {Radio as SolarRadio} from '@solar/react-radio';
 import './Radio.scss';
+
 
 interface RadioProps {
     /**
@@ -30,7 +32,7 @@ interface RadioProps {
     /**
      * Provides a label for the component. Hide with `hideLabel`.
      */
-    label: React.ReactNode;
+    label: string;
     /**
      * Sets the component to require user input for successful form submission.
      */
@@ -68,44 +70,23 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
     ...inputProps
 }: RadioProps, ref) => {
     return (
-        <div
+        <SolarRadio
             className={classNames({
-            'cmds-radio': true,
-            [`cmds-radio--size-${size}`]: true,
-        })}>
-                <div className="cmds-radio__inner">
-                    <input
-                        {...inputProps}
-                        autoFocus={autoFocus}
-                        checked={checked}
-                        className={classNames({
-                            'cmds-radio-input': true,
-                            'is-disabled': disabled,
-                            [`qa-input-${id}`]: true,
-                        })}
-                        disabled={disabled}
-                        id={id}
-                        name={name}
-                        ref={ref}
-                        type="radio"
-                    />
-                    <div
-                        className="cmds-radio-styled">
-                        <div className="cmds-radio-styled__inner" />
-                    </div>
-                    <label
-                        className={classNames(
-                            {
-                                'cmds-g-visuallyhidden': hideLabel,
-                                [`qa-radio-label-${id}`]: true,
-                            },
-                            'cmds-radio__label cmds-g-break-word'
-                        )}
-                        htmlFor={id}>
-                        {label}
-                    </label>
-                </div>
-        </div>
+                'cmds-radio': true,
+                [`cmds-radio--size-${size}`]: true,
+                [`cmds-radio--hide-label`]: hideLabel,
+                [`qa-radio-${id}`]: !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
+                [`cmds-radio--is-disabled`]: disabled,
+            })}
+            autoFocus={autoFocus}
+            checked={checked}
+            id={id}
+            name={name}
+            ref={ref}
+            label={label}
+            {...inputProps}
+        />
     );
 });
 
