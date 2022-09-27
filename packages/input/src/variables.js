@@ -72,19 +72,19 @@ const variables = [
     },
     {
         id: '$cmds-input-focus-shadow',
-        value: '$cmds-g-form-focus-shadow',
+        value: 'inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
         category: categories.shadow,
         displayProperty: 'box-shadow',
     },
     {
         id: '$cmds-input-invalid-shadow',
-        value: '$cmds-g-form-invalid-shadow',
+        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color',
         category: categories.shadow,
         displayProperty: 'box-shadow',
     },
     {
         id: '$cmds-input-invalid-focus-shadow',
-        value: '$cmds-g-form-invalid-focus-shadow',
+        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
         category: categories.shadow,
         displayProperty: 'box-shadow',
     },
