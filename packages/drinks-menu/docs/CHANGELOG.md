@@ -1,3 +1,6 @@
+#### 1.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 0.6.0 (9 Aug 2022)
 * Change: Replace buttons to use CMDS IconButton.
 
