@@ -14,9 +14,9 @@
 --cmds-select-control-spacing-left: $cmds-g-spacing;
 --cmds-select-control-spacing-right: $cmds-g-spacing-2x-large;
 --cmds-select-control-spacing-top: $cmds-g-spacing-small;
---cmds-select-control-focus-shadow: $cmds-g-form-focus-shadow;
---cmds-select-control-invalid-shadow: $cmds-g-form-invalid-shadow;
---cmds-select-control-invalid-focus-shadow: $cmds-g-form-invalid-focus-shadow;
+--cmds-select-control-focus-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+--cmds-select-control-invalid-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color;
+--cmds-select-control-invalid-focus-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
 --cmds-select-caret-color: $cmds-g-color-grey-700;
 --cmds-select-caret-spacing-right: $cmds-g-spacing;
 --cmds-select-connect-right-spacing: $cmds-g-form-connect-right-spacing;
