@@ -498,7 +498,6 @@ const Dialogs = () => {
                     </p>
                     <ul>
                         <li>a user renames a campaign</li>
-                        <li>a user prepares to send a campaign</li>
                     </ul>
                 </div>
             </div>
