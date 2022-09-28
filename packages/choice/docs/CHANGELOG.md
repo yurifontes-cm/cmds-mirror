@@ -1,3 +1,6 @@
+#### 4.0.0 (21 Sep 2022)
+* Remove: `none` and `list` from `<Choice>` these are now handled by `<Checkbox>` and `<Radio>`
+
 #### 3.1.0 (17 May 2022)
 * Add: Badge slot for `panel`, `base-panel`, and `compact-panel` appearances.
 
