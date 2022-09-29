@@ -45,10 +45,6 @@ interface Props {
      * Specifies the type of TooltipPopover.
      */
     type?: 'tooltip' | 'infotip';
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const TooltipPopover = forwardRef<HTMLSpanElement, Props>(({
@@ -59,11 +55,10 @@ const TooltipPopover = forwardRef<HTMLSpanElement, Props>(({
         qaOverride,
         textAlign,
         type,
-        version = 'current'}: Props, ref) => {
+}: Props, ref) => {
 
     const classList = classNames({
         'cmds-tooltip-popover': true,
-        [`cmds-tooltip-popover--version-${version}`]: true,
         'cmds-tooltip-popover--nowrap': width === 'auto',
         [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
         [`cmds-tooltip-popover--text-align-${textAlign}`]: textAlign,

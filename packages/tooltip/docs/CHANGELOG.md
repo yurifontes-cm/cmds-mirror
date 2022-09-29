@@ -1,3 +1,8 @@
+#### 10.0.0 ()
+* Change: Update internals to use Solar (universal component library).
+* Change: Rewrite component in Typescript with Type definitions.
+* Remove: `version` property.
+
 #### 7.0.0 (26 Apr 2022)
 * Change: Swap `top-left` and `top-right`, and `bottom-left` and `bottom-right` styling, as these property descriptions were incorrectly reversed.
 * Fix: Incorrectly applied `offsetArrow` on `top-center` and `bottom-center` Tooltip positions.

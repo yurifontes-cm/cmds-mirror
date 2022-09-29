@@ -1,7 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-
 .cmds-tooltip-popover {
     --cmds-tooltip-popover-vertical-arrow-position-top: 50%;
     --solar-interface-tooltip-text-align: left;
@@ -12,8 +11,6 @@
 }
 
 .cmds-tooltip-popover.cmds-tooltip-popover--tooltip {
-    font-weight: normal;
-    text-transform: none;
     --solar-interface-tooltip-background-color: $cmds-tooltip-background-color;
     --solar-interface-tooltip-border-radius: rem($cmds-tooltip-border-radius);
     --solar-interface-tooltip-border-thickness: 1px;
@@ -23,6 +20,8 @@
     --solar-interface-tooltip-shadow: $cmds-tooltip-shadow;
     --solar-interface-tooltip-text-color: $cmds-tooltip-text-color;
     --solar-interface-tooltip-width: rem($cmds-tooltip-width);
+    font-weight: normal;
+    text-transform: none;
 }
 
 .cmds-tooltip-popover.cmds-tooltip-popover--left-middle .cmds-tooltip-popover__solar-tooltip {

@@ -133,10 +133,6 @@ interface Props {
      * Specifies the type of Tooltip.
      */
     type: 'tooltip' | 'infotip';
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const Tooltip = ({
@@ -154,12 +150,10 @@ const Tooltip = ({
     tooltipSlot,
     tooltipTriggerSlot,
     textAlign,
-    version = 'current',
 }: Props) => {
 
     const classList = classNames({
         'cmds-tooltip': true,
-        [`cmds-tooltip--version-${version}`]: true,
         'cmds-tooltip--nowrap': width === 'auto',
         [`cmds-tooltip--${type}`]: type,
         [`cmds-tooltip--${position}`]: position,
