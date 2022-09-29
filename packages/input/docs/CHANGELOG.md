@@ -1,4 +1,9 @@
-### 14.2.6 (15 Aug 2022)
+#### 15.0.0 (29 Sep 2022)
+* Update: Focus state with existing CMDS focus ring style for consistency.
+* Add: Hover state to introduce consistency.
+* Remove: `version` property.
+
+#### 14.2.6 (15 Aug 2022)
 * Fix: Use correct casing for `autoComplete` prop (was `autocomplete`).
 * Fix: Add required appearance property to IconButton in SearchInput.
 
