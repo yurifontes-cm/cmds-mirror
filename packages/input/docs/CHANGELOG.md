@@ -1,3 +1,6 @@
+#### 15.0.1 (29 Sep 2022)
+* Fix: Add hover state to SearchInput import.
+
 #### 15.0.0 (29 Sep 2022)
 * Update: Focus state with existing CMDS focus ring style for consistency.
 * Add: Hover state to introduce consistency.
