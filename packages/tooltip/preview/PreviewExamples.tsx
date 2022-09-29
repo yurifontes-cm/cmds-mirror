@@ -49,8 +49,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         textAlign: exampleState.textAlign,
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
-                        offset: exampleState.offset === undefined ? undefined : exampleState.offset,
-                        offsetArrow: exampleState.offsetArrow,
+                        offset: exampleState.offset,
                     }}
                 />
                 {exampleState.trigger === 'inline' && ` to your page`}
@@ -72,8 +71,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         textAlign: exampleState.textAlign,
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
-                        offset: exampleState.offset === undefined ? undefined : exampleState.offset,
-                        offsetArrow: exampleState.offsetArrow,
+                        offset: exampleState.offset,
                     }}
                 />
             </React.Fragment>
@@ -101,7 +99,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 arrowPosition={exampleState.arrowPosition}
                                 type={exampleState.type}
                                 textAlign={exampleState.textAlign}
-                                offsetArrow={exampleState.offsetArrow}
                             >
                                 Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside. Write your own CSS to position the tooltip.
                             </TooltipPopover>
@@ -264,12 +261,6 @@ const controls = [
         viewCategories: ['component-tooltip', 'component-tooltipcontrolled'],
         name: 'Offset',
         id: 'offset',
-        type: 'input',
-    },
-    {
-        viewCategories: ['component-tooltip', 'component-popover'],
-        name: 'Arrow offset',
-        id: 'offsetArrow',
         type: 'input',
     },
     {
@@ -440,8 +431,7 @@ const controlSetup = {
     controls,
     defaultState: {
         position: 'bottom-right',
-        offset: undefined,
-        offsetArrow: 0,
+        offset: 0,
         trigger: 'inline',
         width: 'default',
         type: 'tooltip',

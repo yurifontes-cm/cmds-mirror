@@ -19,12 +19,10 @@ interface ToolTipVisibilityStyle {
     isCssControlled: boolean;
     isActive?: boolean;
     offset?: number;
-    offsetArrow?: number;
     position: Position;
 }
 
 interface TooltipArrowOffset {
-    offsetArrow?: number;
     position: Position;
 }
 
@@ -102,10 +100,6 @@ interface Props {
      */
     offset?: number;
     /**
-     * Applies a pixel value offset for the tooltip arrow.
-     */
-    offsetArrow?: number;
-    /**
      * Specifies the position of the tooltip relative to the target element.
      */
     position: Position;
@@ -142,7 +136,6 @@ const Tooltip = ({
     isInline = true,
     isTriggerFocusableElement = false,
     offset,
-    offsetArrow,
     position = 'bottom-center',
     type = 'tooltip',
     width = '268px',
@@ -169,7 +162,6 @@ const Tooltip = ({
         isCssControlled,
         isActive,
         offset,
-        offsetArrow,
         position,
     });
 
@@ -198,7 +190,6 @@ const Tooltip = ({
         'left-middle': 'right-middle',
         'right-middle': 'left-middle',
     }
-
 
     const displayTooltipBubble = (content: React.ReactNode) => {
         return (

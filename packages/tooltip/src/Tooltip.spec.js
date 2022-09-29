@@ -146,7 +146,6 @@ describe('Tooltip Slot', () => {
 
         expect(container.querySelectorAll('.cmds-tooltip--left-middle').length).toEqual(1);
     });
-
 });
 
 describe('Tooltip Popover', () => {
@@ -229,7 +228,6 @@ describe('Tooltip Popover', () => {
 
         expect(container.querySelectorAll('.cmds-tooltip-popover--left-middle').length).toEqual(1);
     });
-
 });
 
 describe('Tooltip Infotip', () => {

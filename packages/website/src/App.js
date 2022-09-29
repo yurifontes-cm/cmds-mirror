@@ -62,6 +62,8 @@ import '@cmds/drinks-menu/dist/component.css';
 import '@cmds/snackbar/dist/component.css';
 import '@cmds/avatar/dist/component.css';
 import '@cmds/sub-navigation/dist/component.css';
+import '@cmds/radio/dist/component.css';
+import '@cmds/checkbox/dist/component.css';
 
 import './App.css';
 
@@ -86,9 +88,9 @@ import {
     Versioning,
 } from './pages/Overview';
 
-import {Color, Typography, LegacyTypography, CSSLibrary, Layout, Variables, Accessibility} from './pages/Foundation';
+import {Color, Typography, LegacyTypography, CSSLibrary, Variables, Accessibility} from './pages/Foundation';
 
-import {Dialogs, Tables, SearchAndFilter, InteractiveStates} from './pages/UIPatterns';
+import {Dialogs, Tables, SearchAndFilter, InteractiveStates, MobileResponsive, Layout} from './pages/UIPatterns';
 
 import {
     VoiceAndTone,
@@ -144,7 +146,6 @@ function Transitions() {
                     <Route exact={true} path="/foundation/color" render={() => <Color />} />
                     <Route exact={true} path="/foundation/legacy-typography" render={() => <LegacyTypography />} />
                     <Route exact={true} path="/foundation/typography" render={() => <Typography />} />
-                    <Route exact={true} path="/foundation/layout" render={() => <Layout />} />
                     <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
                     <Route exact={true} path="/foundation/css-library" render={(routeProps) => <CSSLibrary />} />
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
@@ -154,6 +155,8 @@ function Transitions() {
                     <Route exact={true} path="/ui-patterns/search" render={() => <SearchAndFilter />} />
                     <Route exact={true} path="/ui-patterns/tables" render={() => <Tables />} />
                     <Route exact={true} path="/ui-patterns/states" render={() => <InteractiveStates />} />
+                    <Route exact={true} path="/ui-patterns/layout" render={() => <Layout />} />
+                    <Route exact={true} path="/ui-patterns/mobile" render={() => <MobileResponsive />} />
 
                     {/* Writing */}
                     <Route exact={true} path="/writing/voice-and-tone" render={() => <VoiceAndTone />} />

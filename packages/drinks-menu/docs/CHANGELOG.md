@@ -1,3 +1,7 @@
+#### 1.0.1 (26 Sep 2022)
+* Remove: `version` property.
+* Fix: Adjust positioning of Close button infotip.
+
 #### 0.6.0 (9 Aug 2022)
 * Change: Replace buttons to use CMDS IconButton.
 

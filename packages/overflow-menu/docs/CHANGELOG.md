@@ -1,3 +1,6 @@
+#### 9.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 8.3.6 (13 Dec 2021)
 * Fix: Unmounted component warning in component tests.
 

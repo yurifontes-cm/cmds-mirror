@@ -3,6 +3,13 @@
 * Change: Rewrite component in Typescript with Type definitions.
 * Remove: `version` property.
 
+#### 9.0.0 (26 Aug 2022)
+* Remove: `offsetArrow` property from TooltipPopover. This is now deprecated. Available `arrowPosition` values should provide sufficient options, or the position of the component should be adjusted in the implementation.
+
+#### 8.0.0 (24 Aug 2022)
+* Remove: `offsetArrow` property from Tooltip. This is now deprecated. Use `offset` to offset the entire tooltip to position the arrow where needed.
+* Change: Update TooltipPopover `div` to `span` to avoid invalid HTML structure when used in elements such as buttons.
+
 #### 7.0.0 (26 Apr 2022)
 * Change: Swap `top-left` and `top-right`, and `bottom-left` and `bottom-right` styling, as these property descriptions were incorrectly reversed.
 * Fix: Incorrectly applied `offsetArrow` on `top-center` and `bottom-center` Tooltip positions.

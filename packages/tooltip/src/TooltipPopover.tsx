@@ -13,7 +13,6 @@ type ArrowPosition =
     | 'top-left'
     | 'top-right';
 
-
 type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
 
 interface Props {

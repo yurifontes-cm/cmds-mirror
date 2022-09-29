@@ -1,9 +1,6 @@
 import React from 'react';
 import {Spacing} from '../../../components/Spacing';
-import {LayoutExample} from '../Layout/LayoutExample';
-
-import buttonExample from './images/FocusButtonExample.png';
-import anchorExample from './images/FocusAnchorExample.png';
+import {LayoutExample} from '../../../components/LayoutExample';
 
 import './VisualLayoutFocus.scss';
 

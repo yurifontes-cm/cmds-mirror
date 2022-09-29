@@ -21,26 +21,20 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 class ChartLegend extends PureComponent<Props, {}> {
     static defaultProps = {
         isHidden: true,
         isStacked: false,
-        version: 'current',
     };
 
     render() {
-        const {data, isHidden, isStacked, qaOverride, version} = this.props;
+        const {data, isHidden, isStacked, qaOverride} = this.props;
 
         const classList = classNames(
             {
                 'cmds-chart-legend': true,
-                [`cmds-chart-legend--version-${version}`]: true,
                 'cmds-chart-legend--stacked': isStacked,
                 [`qa-${qaOverride}`]: qaOverride,
             }

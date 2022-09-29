@@ -1,9 +1,6 @@
 import React from 'react';
 import {Spacing} from '../../../components/Spacing';
-import {LayoutExample} from '../Layout/LayoutExample';
-import {LayoutPageTitle} from '../Layout/LayoutPageTitle';
-import {LayoutPagePrimaryButton} from '../Layout/LayoutPagePrimaryButton';
-import {LayoutCardItem} from '../Layout/LayoutCardItem';
+import {LayoutExample, LayoutPageTitle, LayoutPagePrimaryButton} from '../../../components/LayoutExample';
 
 const VisualLayoutPinned = () => {
     return (
