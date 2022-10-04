@@ -70,7 +70,7 @@ const Tooltips = () => {
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
-                        Examples of <Link to="/components/tooltip?appearance=light">tooltips</Link>:
+                        Examples of <Link to="/components/tooltip?type=tooltip">tooltips</Link>:
                     </p>
                     <ul>
                         <li>a user clicks on an info icon button to get more information</li>
@@ -126,7 +126,7 @@ const Tooltips = () => {
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
-                        Examples of <Link to="/components/tooltip?appearance=dark">infotips</Link>:
+                        Examples of <Link to="/components/tooltip?type=infotip">infotips</Link>:
                     </p>
                     <ul>
                         <li>a user hovers over a custom dialog icon button to determine what it is</li>
