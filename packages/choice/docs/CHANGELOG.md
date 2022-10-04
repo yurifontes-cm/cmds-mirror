@@ -1,3 +1,6 @@
+#### 4.0.1 (4 Oct 2022)
+* Remove: `none` and `list` from appearance types.
+
 #### 4.0.0 (21 Sep 2022)
 * Remove: `none` and `list` from `<Choice>` these are now handled by `<Checkbox>` and `<Radio>`
 
