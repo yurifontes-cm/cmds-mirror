@@ -30,7 +30,7 @@ const Tooltips = () => {
                     <p>Tooltips that are activated on hover should also be activated on focus for keyboard users.</p>
                     <p>
                         Tooltips are not designed for touch devices, so avoid relying on them for mobile focused
-                        screens.{' '}
+                        screens.
                     </p>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Tooltip (light tooltip)</h2>}
@@ -93,7 +93,7 @@ const Tooltips = () => {
                         id="dark-tooltip"
                     />
                     <p>Infotips are used for hinting, and helping the user identify a button.</p>
-                    <p>Infotips are usually for hover and focus interaction modes</p>
+                    <p>Infotips are usually for hover and focus interaction modes.</p>
                 </div>
                 <div
                     style={{

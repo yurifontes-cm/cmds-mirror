@@ -99,8 +99,8 @@ export const UIPatternSearchTerms = [
         searchType: 'patterns',
         name: 'Tooltips',
         id: 'Tooltips',
-        keywords: ['tooltip', 'information', 'popover', 'infotip'],
-        displayText: 'Tooltip',
+        keywords: ['tooltips', 'information', 'popover', 'infotip'],
+        displayText: 'Tooltips',
         identifier: '/ui-patterns/tooltip',
     },
 ];
