@@ -19,13 +19,13 @@ const Tooltips = () => {
                 <div className="cmds-docs-typography">
                     <p>
                         All tooltips appear after the user has taken an action. Tooltips remain on screen until it
-                        looses hover, focus, or on blur.
+                        looses hover, focus, or is clicked again depending on the action to activate.
                     </p>
                     <p>
                         All tooltips should go up unless there is not enough space due to overflow or browser height. In
-                        those cases down or to the side is fine. For click based tooltips in relation to window size you
-                        can calculate the most appropriate direction. Hover/focus based tooltips should not use
-                        calculation to determine position as it would affect performance.
+                        those case the tooltip should go down or to the side. For click based tooltips, you can
+                        calculate the most appropriate direction. Hover/focus based tooltips should not use calculation
+                        to determine position as it would affect performance.
                     </p>
                     <p>Tooltips that are activated on hover should also be activated on focus for keyboard users.</p>
                     <p>
@@ -92,7 +92,7 @@ const Tooltips = () => {
                         component={<h2 className="cmds-docs-heading-size-large">Infotip (dark tooltip)</h2>}
                         id="dark-tooltip"
                     />
-                    <p>Infotips are used for hinting and helping the user identify a button.</p>
+                    <p>Infotips are used for hinting, and helping the user identify a button.</p>
                     <p>Infotips are usually for hover and focus interaction modes</p>
                 </div>
                 <div
