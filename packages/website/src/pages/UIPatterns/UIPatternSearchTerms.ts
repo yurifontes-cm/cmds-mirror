@@ -95,4 +95,12 @@ export const UIPatternSearchTerms = [
         displayText: 'Tube layout',
         identifier: '/ui-patterns/layout#tube-layout',
     },
+    {
+        searchType: 'patterns',
+        name: 'Tooltips',
+        id: 'Tooltips',
+        keywords: ['tooltip', 'information', 'popover', 'infotip'],
+        displayText: 'Tooltip',
+        identifier: '/ui-patterns/tooltip',
+    },
 ];

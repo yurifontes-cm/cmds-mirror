@@ -90,7 +90,15 @@ import {
 
 import {Color, Typography, LegacyTypography, CSSLibrary, Variables, Accessibility} from './pages/Foundation';
 
-import {Dialogs, Tables, SearchAndFilter, InteractiveStates, MobileResponsive, Layout} from './pages/UIPatterns';
+import {
+    Dialogs,
+    Tables,
+    SearchAndFilter,
+    InteractiveStates,
+    MobileResponsive,
+    Layout,
+    Tooltips,
+} from './pages/UIPatterns';
 
 import {
     VoiceAndTone,
@@ -152,6 +160,7 @@ function Transitions() {
 
                     {/* UI Patterns */}
                     <Route exact={true} path="/ui-patterns/dialogs" render={() => <Dialogs />} />
+                    <Route exact={true} path="/ui-patterns/tooltips" render={() => <Tooltips />} />
                     <Route exact={true} path="/ui-patterns/search" render={() => <SearchAndFilter />} />
                     <Route exact={true} path="/ui-patterns/tables" render={() => <Tables />} />
                     <Route exact={true} path="/ui-patterns/states" render={() => <InteractiveStates />} />
