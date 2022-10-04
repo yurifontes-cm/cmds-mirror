@@ -39,7 +39,7 @@
     "@cmds/card-layout": "^0.3.0",
     "@cmds/chart-legend": "^4.0.0",
     "@cmds/checkbox": "^10.1.0",
-    "@cmds/choice": "^4.0.0-0",
+    "@cmds/choice": "^4.0.1",
     "@cmds/close-button": "^1.0.3",
     "@cmds/cm-header": "^17.0.0",
     "@cmds/codeblock": "^3.0.0",
