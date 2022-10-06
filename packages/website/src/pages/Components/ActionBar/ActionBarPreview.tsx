@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {CopyIcon, DeleteIcon, TagIcon} from '@cmds/icon';
 import {Dialog} from '@cmds/dialog';
 import {InlineDialog} from '@cmds/inline-dialog';
@@ -106,31 +106,28 @@ const ActionBarPreview = () => {
                         }
                         contentSlot={
                             <Spacing inside="base">
-                                <Choice
+                                <Checkbox
                                     id="shopping"
                                     name="tag-name"
                                     onChange={() => {
                                         console.log('Option clicked');
                                     }}
-                                    type="checkbox"
                                     label="🛍 Shopping"
                                 />
-                                <Choice
+                                <Checkbox
                                     id="newsletters"
                                     name="tag-name"
                                     onChange={() => {
                                         console.log('Option clicked');
                                     }}
-                                    type="checkbox"
                                     label="🗞 Newsletters"
                                 />
-                                <Choice
+                                <Checkbox
                                     id="cooking"
                                     name="tag-name"
                                     onChange={() => {
                                         console.log('Option clicked');
                                     }}
-                                    type="checkbox"
                                     label="🥘 Cooking"
                                 />
                             </Spacing>

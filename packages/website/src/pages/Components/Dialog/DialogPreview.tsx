@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {Button} from '@cmds/button';
 import {Dialog} from '@cmds/dialog';
 import {Spacing} from '@cmds/spacing';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 
 const DialogPreview = () => {
     return (
@@ -20,11 +20,10 @@ const DialogPreview = () => {
                             subscribers. This will not affect the same subscribers in any other lists, even if they use
                             the same email. This action cannot be undone.
                         </div>
-                        <Choice
+                        <Checkbox
                             label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
-                            id="remove"
+                            id="preview-dialog-delete"
                             name="example-dialog-delete"
-                            type="checkbox"
                             onChange={() => {
                                 console.log('Choice clicked');
                             }}

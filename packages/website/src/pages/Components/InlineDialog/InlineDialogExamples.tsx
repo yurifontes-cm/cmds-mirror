@@ -3,7 +3,7 @@ import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {InlineDialog, InlineDialogButton} from '@cmds/inline-dialog';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {TagIcon} from '@cmds/icon';
 
 import {ExampleControls} from '../../../components/ExampleControls';
@@ -318,25 +318,22 @@ const InlineDialogExamples = () => {
                                     offset={dialogOffset}
                                     contentSlot={
                                         <Spacing inside="base">
-                                            <Choice
+                                            <Checkbox
                                                 id="lists-inline-dialog"
                                                 name="recipient-type"
                                                 onChange={() => {}}
-                                                type="checkbox"
                                                 label="Lists"
                                             />
-                                            <Choice
+                                            <Checkbox
                                                 id="segments"
                                                 name="lists-inline-dialog"
                                                 onChange={() => {}}
-                                                type="checkbox"
                                                 label="Segments"
                                             />
-                                            <Choice
+                                            <Checkbox
                                                 id="engagement-segments"
                                                 name="lists-inline-dialog"
                                                 onChange={() => {}}
-                                                type="checkbox"
                                                 label="Engagement segments"
                                             />
                                         </Spacing>
@@ -364,7 +361,7 @@ const InlineDialogExamples = () => {
                 overrideOutput={`
 import React, {useState} from 'react';
 import {InlineDialog} from '@cmds/inline-dialog';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {Spacing} from '@cmds/spacing';
 
 const Example = () => {
@@ -393,25 +390,22 @@ const Example = () => {
             }
             contentSlot={
                 <Spacing inside="base">
-                    <Choice
+                    <Checkbox
                         id="lists"
                         name="recipient-type"
                         onChange={() => {onCheckboxChange()}} // your own function
-                        type="checkbox"
                         label="Lists"
                     />
-                    <Choice
+                    <Checkbox
                         id="segments"
                         name="recipient-type"
                         onChange={() => {onCheckboxChange()}} // your own function
-                        type="checkbox"
                         label="Segments"
                     />
-                    <Choice
+                    <Checkbox
                         id="engagement-segments"
                         name="recipient-type"
                         onChange={() => {onCheckboxChange()}} // your own function
-                        type="checkbox"
                         label="Engagement segments"
                     />
               </Spacing>
