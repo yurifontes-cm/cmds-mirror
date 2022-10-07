@@ -282,7 +282,7 @@
     display: flex;
     left: rem(-$cmds-g-space-medium);
     position: absolute;
-    top: 0;
+    top: -4px;
 }
 
 .cmds-card.is-selectable > .cmds-checkbox {
@@ -359,35 +359,6 @@
     .cmds-checkbox-input:focus + .cmds-checkbox-styled,
     .cmds-checkbox-styled {
         opacity: 0;
-    }
-}
-
-/**
- * Total annihilation of checkbox styles.
- */
-
-.cmds-card.is-selectable > .cmds-checkbox {
-    .cmds-checkbox-styled--checkbox {
-        top: 0;
-    }
-
-    .cmds-checkbox-input.cmds-checkbox-input--checkbox {
-        height: rem($cmds-card-choice-checkbox-size);
-        width: rem($cmds-card-choice-checkbox-size);
-    }
-
-    .cmds-checkbox-styled.cmds-checkbox-styled--checkbox {
-        border-radius: rem($cmds-card-choice-border-radius);
-        border-width: $cmds-card-choice-checkbox-border-width;
-        height: rem($cmds-card-choice-checkbox-size);
-        width: rem($cmds-card-choice-checkbox-size);
-    }
-
-    .cmds-checkbox-styled.cmds-checkbox-styled--checkbox .cmds-checkbox-styled__inner {
-        border-width: $cmds-card-choice-checkbox-inner-border-width;
-        height: rem($cmds-card-choice-checkbox-inner-height);
-        top: rem(4);
-        width: rem($cmds-card-choice-checkbox-inner-width);
     }
 }
 

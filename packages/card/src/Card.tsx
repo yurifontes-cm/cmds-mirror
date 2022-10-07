@@ -250,6 +250,7 @@ class Card extends PureComponent<CardProps> {
             <div className={classList}>
                 {isSelectable && onSelect && (
                     <Checkbox
+                        size="20"
                         id={`card-choice-${id}`}
                         checked={isSelected}
                         disabled={isSelectableVisible === false} // disallow keyboard access to component
