@@ -1,4 +1,4 @@
-#### 10.1.1 (7 Oct 2022)
+#### 10.1.2 (7 Oct 2022)
 * Fix: hit area for checkbox when the checkbox is at size `20`
 
 #### 10.1.0 (21 Sep 2022)

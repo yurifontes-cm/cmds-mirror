@@ -171,6 +171,7 @@
 
 /**
  * Size 20
+ 1. Needs to be taller to capture the box-shadow part of the checkbox
  **/
 
 .cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-styled {
@@ -181,7 +182,7 @@
 }
 
 .cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-input {
-    height: rem(20);
+    height: rem(24); // [1]
     width: rem(20);
 }
 
