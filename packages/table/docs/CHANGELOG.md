@@ -1,3 +1,6 @@
+#### 16.0.0 (7 Oct 2022)
+* Change: remove Choice internally and replace with Checkbox. This is a breaking change because the monolith might not yet have Checkbox.
+
 #### 15.0.0 (26 Sep 2022)
 * Remove: `version` property.
 
