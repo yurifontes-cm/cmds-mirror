@@ -157,6 +157,7 @@ const Tr = ({
                         <div className="cmds-td__choice-wrapper">
                             <div className="cmds-td-choice__inner">
                                 <Checkbox
+                                    size="20"
                                     id={`tr-choice-${id}`}
                                     checked={isSelected}
                                     disabled={isSelectableVisible === false} // disallow keyboard access to component
