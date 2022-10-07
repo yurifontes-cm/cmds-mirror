@@ -1,3 +1,6 @@
+#### 10.1.1 (7 Oct 2022)
+* Fix: hit area for checkbox when the checkbox is at size `20`
+
 #### 10.1.0 (21 Sep 2022)
 * Add: `size` property - defaults to `16` with option for larger checkbox `20` in rarer cases.
 
