@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import {RowActionsData} from './RowActionsDataType';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {MultiStateIcon} from '@cmds/icon';
 import './Tr.scss';
 import './RowSelectable.scss';
@@ -156,9 +156,8 @@ const Tr = ({
                     <div className="cmds-td__variable-height-wrapper">
                         <div className="cmds-td__choice-wrapper">
                             <div className="cmds-td-choice__inner">
-                                <Choice
+                                <Checkbox
                                     id={`tr-choice-${id}`}
-                                    type="checkbox"
                                     checked={isSelected}
                                     disabled={isSelectableVisible === false} // disallow keyboard access to component
                                     hideLabel={true}
