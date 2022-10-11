@@ -36,7 +36,7 @@ const MobileResponsive = () => {
                     </Spacing>
                     <Spacing between="16">
                         <p style={{maxWidth: '736px'}}>
-                            The main mobile layout is used as a mobile version of the sidebar layout. It consists of a
+                            The main mobile layout used is the mobile version of the sidebar layout. It consists of a
                             heading, a primary or secondary action button, a sub-navigation menu button, and a main
                             content area.
                         </p>

@@ -75,9 +75,9 @@ const ErrorPatterns = () => {
                         Examples of <Link to="/components/tooltip?type=tooltip">inline errors</Link>:
                     </p>
                     <ul>
-                        <li>a user leaves a required input empty and we inform them it is required</li>
-                        <li>a user enters an invalid email address in an email field</li>
-                        <li>a user has selected an invalid date to schedule a campaign</li>
+                        <li>a user leaves a required input empty and we inform them it is required.</li>
+                        <li>a user enters an invalid email address in an email field.</li>
+                        <li>a user has selected an invalid date to schedule a campaign.</li>
                     </ul>
                 </div>
             </div>
@@ -189,7 +189,7 @@ const ErrorPatterns = () => {
                         </li>
                         <li>
                             a user attempts to submit the feedback form and there is a network error, a banner appears
-                            above the feedback letting the user know there was a problem submitting
+                            above the feedback letting the user know there was a problem submitting.
                         </li>
                     </ul>
                 </div>
