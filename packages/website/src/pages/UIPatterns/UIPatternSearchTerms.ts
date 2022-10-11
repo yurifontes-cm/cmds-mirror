@@ -103,4 +103,12 @@ export const UIPatternSearchTerms = [
         displayText: 'Tooltips',
         identifier: '/ui-patterns/tooltip',
     },
+    {
+        searchType: 'patterns',
+        name: 'Errors',
+        id: 'Errors',
+        keywords: ['errors', 'toast', 'banner', 'snackbar', 'page', 'inline'],
+        displayText: 'Errors',
+        identifier: '/ui-patterns/errors',
+    },
 ];
