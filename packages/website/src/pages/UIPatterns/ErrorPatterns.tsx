@@ -14,7 +14,7 @@ const ErrorPatterns = () => {
         <div className="cmds-docs-styled-links">
             <PageHeading
                 title="Error Patterns"
-                introduction="When errors occur we may need to communicate to the user that there is a problem, or an action needs to be taken."
+                introduction="When errors occur we may need to communicate to the user that there is a problem, or that an action needs to be taken."
             />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -27,7 +27,7 @@ const ErrorPatterns = () => {
                         they can do.
                     </p>
                     <p>
-                        Proper error handling reduces the stress and confusion with the user when things go wrong,
+                        Proper error handling reduces stress and confusion with the user when things go wrong,
                         meaning they'll have a more positive outlook on a negative experience.
                     </p>
                     <p>
@@ -44,8 +44,8 @@ const ErrorPatterns = () => {
                     />
                     <p>
                         Inline errors are usually used for validation errors so the user can recieve feedback directly
-                        in the location of the page they need to change. This preventst the user from having to hunt
-                        through the form to find the problem, making them be able to correct problems faster.
+                        in the location of the page they need to change. This prevents the user from having to hunt
+                        through the form to find the problem, enabling them to correct problems faster.
                     </p>
                 </div>
                 <div
@@ -75,9 +75,9 @@ const ErrorPatterns = () => {
                         Examples of <Link to="/components/tooltip?type=tooltip">inline errors</Link>:
                     </p>
                     <ul>
-                        <li>a user leaves a required input empty and we inform them it is required.</li>
-                        <li>a user enters an invalid email address in an email field.</li>
-                        <li>a user has selected an invalid date to schedule a campaign.</li>
+                        <li>A user leaves a required input empty and we inform them it is required.</li>
+                        <li>A user enters an invalid email address in an email field.</li>
+                        <li>A user has selected an invalid date to schedule a campaign.</li>
                     </ul>
                 </div>
             </div>
@@ -93,7 +93,7 @@ const ErrorPatterns = () => {
                     </p>
                     <p>
                         They are usually placed above the form or the section of the page that had the issue. It should
-                        be as close as possible to where error occured to the user has context.
+                        be as close as possible to where the error occured so that the user has context.
                     </p>
                 </div>
                 <div
@@ -184,11 +184,11 @@ const ErrorPatterns = () => {
                     </p>
                     <ul>
                         <li>
-                            a user inputs a wrong email address or password, a banner will appear above a login form
+                            A user inputs a wrong email address or password, a banner will appear above a login form
                             with instructions.
                         </li>
                         <li>
-                            a user attempts to submit the feedback form and there is a network error, a banner appears
+                            A user attempts to submit the feedback form and there is a network error, a banner appears
                             above the feedback letting the user know there was a problem submitting.
                         </li>
                     </ul>
@@ -236,11 +236,11 @@ const ErrorPatterns = () => {
                     </p>
                     <ul>
                         <li>
-                            there was an internal error with copying a campaign and the user needs to be notified the
+                            There was an internal error with copying a campaign and the user needs to be notified the
                             copy failed.
                         </li>
                         <li>
-                            there was invalid subscriber data on a list import and the toast appears to direct the user
+                            There was invalid subscriber data on a list import and the toast appears to direct the user
                             to fix the data.
                         </li>
                     </ul>
@@ -287,7 +287,7 @@ const ErrorPatterns = () => {
                         Examples of <Link to="/components/tooltip?type=infotip">snackbar for errors</Link>:
                     </p>
                     <ul>
-                        <li>a user attempts to save a campaign checklist section but the network errors.</li>
+                        <li>A user attempts to save a campaign checklist section but the network errors.</li>
                     </ul>
                 </div>
             </div>
@@ -302,11 +302,11 @@ const ErrorPatterns = () => {
                         recoverable outside of a refresh or going back to a previous page.
                     </p>
                     <p>
-                        It is recommended that a recommended action is given to the user to have a way forward. This
+                        It is recommended that a suggested action is given to the user to have a way forward. This
                         could be instructions to refresh or go to a previous page.
                     </p>
                     <p>
-                        If the error is an authorisation or permission errors then redirecting is preferred over an
+                        If the error is an authorisation or permission error then redirecting is preferred over an
                         error page.
                     </p>
                 </div>
@@ -351,8 +351,8 @@ const ErrorPatterns = () => {
                         Examples of <Link to="/components/tooltip?type=infotip">page errors</Link>:
                     </p>
                     <ul>
-                        <li>a user attempts to open a page and a internal server error occurs.</li>
-                        <li>a user attempts to open a page and network failure happens on a necessary early call.</li>
+                        <li>A user attempts to open a page and a internal server error occurs.</li>
+                        <li>A user attempts to open a page and network failure happens on a necessary early call.</li>
                     </ul>
                 </div>
             </div>
