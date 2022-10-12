@@ -21,10 +21,13 @@ const ButtonsLinks = () => {
             />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography cmds-docs-styled-links">
-                    <p></p>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Buttons</h2>}
                         id="buttons"
+                    />
+                    <HeadingWithLink
+                        component={<h3>One primary button per page</h3>}
+                        id="one-primary-button"
                     />
                     <p>
                         Buttons are used as a call to action (CTA), an action, or to submit a form. There should only be
@@ -36,10 +39,39 @@ const ButtonsLinks = () => {
                         appearance. It can be possible for a page to not have any primary actions if:
                     </p>
                     <ul>
-                        <li>The user needs to make a choice in order to proceed to the next step or to load another page.</li>
+                        <li>The user needs to make a choice in order to proceed to the next step or to load another
+                        page.</li>
                         <li>There are many actions the user can take, but no clear primary action for the page.</li>
                         <li>The primary action is disabled until the user inputs data.</li>
                     </ul>
+                    <HeadingWithLink
+                        component={<h3>Multiple primary buttons on a page</h3>}
+                        id="multiple-primary-buttons"
+                    />
+                    <p>
+                        In some situations, multiple primary buttons are used if they are associated with a primary
+                        action but have the same level of importance or require the user to make a choice:
+                    </p>
+                    <ul>
+                        <li>In the campaign creation checklist, multiple primary buttons show for “Add subject”,
+                        “Select recipients”, and “Design email” when the steps are not completed, since the user must
+                        interact with and fill in all of this data.</li>
+                        <li>When choosing a plan, “Choose this plan” is shown as a primary button under each plan as
+                        the user is invited to make a choice. (In other scenarios, making a choice can use the{' '}
+                        <a href="/#/components/choice">Choice</a> component where a greater area is able to be
+                        clicked.)</li>
+                    </ul>
+                    <HeadingWithLink
+                        component={<h3>Buttons and React router</h3>}
+                        id="react-router"
+                    />
+                    <p>
+                        In some cases, a button is needed to trigger a certain action, such as triggering a dialog
+                        on the same page. However, regardless of technical approach, the these user experience rules
+                        still apply. If text triggering a dialog is <strong>not</strong> the primary action of the
+                        page, then it should visually look like a link. A button can have the appearance of a link
+                        through the <a href="/#/components/button/">Button</a> component.
+                    </p>
                     <HeadingWithLink
                         component={<h3>Multi-action buttons</h3>}
                         id="buttons-multi-action"
@@ -88,15 +120,19 @@ const ButtonsLinks = () => {
                         negating action should always appear like a link, and inherit the body text colour.
                     </p>
                     <HeadingWithLink
-                        component={<h2 className="cmds-docs-heading-size-large">Links and React router</h2>}
-                        id="react-router"
+                        component={<h3>Destructive style links</h3>}
+                        id="destructive-link"
                     />
                     <p>
-                        In some cases, a button is needed to trigger a certain action, such as triggering a dialog
-                        on the same page. However, the above user experience rules still apply. If text triggering a
-                        dialog is <strong>not</strong> the primary action of the page, then it should be shown as a
-                        link with a primary appearance. A button can have the appearance of a link through the{' '}
-                        <a href="/#/components/button/">Button</a> component.
+                        Destructive style links should be used sparingly to avoid alarming the user. They are only used
+                        in contexts where the user is about to make a decision to delete or remove data, for example,
+                        deleting a saved credit card or closing their account.
+                    </p>
+                    <p>
+                        Please note that we never use red buttons or buttons that are styled in the same colour as the
+                        destructive link. The pattern we follow is that the action is a destructive style link, then
+                        the user is asked to confirm their decision using a primary appearance button (or a secondary
+                        link to cancel or go back).
                     </p>
                 </div>
             </div>
