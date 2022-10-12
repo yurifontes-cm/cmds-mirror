@@ -68,7 +68,7 @@ const ButtonsLinks = () => {
                         <a href="/#/components/choice">Choice</a> component where a greater area is able to be
                         clicked.)</li>
                     </ul>
-                    <HeadingWithLink
+                    {/*<HeadingWithLink
                         component={<h3>Buttons and React router</h3>}
                         id="react-router"
                     />
@@ -81,7 +81,7 @@ const ButtonsLinks = () => {
                     </p>
                     <Spacing top="24" bottom="16">
                         <ButtonAsLinkExample />
-                    </Spacing>
+                    </Spacing>*/}
                     <HeadingWithLink
                         component={<h3>Multi-action buttons</h3>}
                         id="buttons-multi-action"
