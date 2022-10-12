@@ -111,4 +111,12 @@ export const UIPatternSearchTerms = [
         displayText: 'Errors',
         identifier: '/ui-patterns/errors',
     },
+    {
+        searchType: 'patterns',
+        name: 'Buttons and links',
+        id: 'buttons-links',
+        keywords: ['button', 'link', 'interaction', 'navigation'],
+        displayText: 'Buttons and links',
+        identifier: '/ui-patterns/buttons-links',
+    },
 ];

@@ -81,6 +81,7 @@ const Navigation = () => {
                 isActive={activeCategory === 'ui-patterns'}
                 categoryItems={[
                     // {to: '/ui-patterns/forms', title: 'Forms'},
+                    {to: '/ui-patterns/buttons-links', title: 'Buttons and links'},
                     {to: '/ui-patterns/dialogs', title: 'Dialogs'},
                     {to: '/ui-patterns/tables', title: 'Tables'},
                     {to: '/ui-patterns/tooltips', title: 'Tooltips'},
