@@ -3,6 +3,13 @@ import {Spacing} from '../../components/Spacing';
 import {PageHeading} from '../../components/PageHeading';
 import {HeadingWithLink} from '../../components/HeadingLink';
 
+import {ButtonAsLinkExample} from './ButtonsLinksExamples/ButtonAsLinkExample';
+import {MultiActionExample} from './ButtonsLinksExamples/MultiActionExample';
+import {PageLinkExample} from './ButtonsLinksExamples/PageLinkExample';
+import {LinkStyleHoverExample} from './ButtonsLinksExamples/LinkStyleHoverExample';
+import {SecondaryLinkExample} from './ButtonsLinksExamples/SecondaryLinkExample';
+import {DestructiveLinkExample} from './ButtonsLinksExamples/DestructiveLinkExample';
+
 const ButtonsLinks = () => {
     useEffect(() => {
         document.title = `CMDS Website | UI Patterns – Buttons and links`;
@@ -72,6 +79,9 @@ const ButtonsLinks = () => {
                         page, then it should visually look like a link. A button can have the appearance of a link
                         through the <a href="/#/components/button/">Button</a> component.
                     </p>
+                    <Spacing top="24" bottom="16">
+                        <ButtonAsLinkExample />
+                    </Spacing>
                     <HeadingWithLink
                         component={<h3>Multi-action buttons</h3>}
                         id="buttons-multi-action"
@@ -82,6 +92,9 @@ const ButtonsLinks = () => {
                         can appear on its own or next to another button. Regardless of the style of that button, the
                         multi-action button should always have a secondary button appearance.
                     </p>
+                    <Spacing top="24" bottom="16">
+                        <MultiActionExample />
+                    </Spacing>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Links</h2>}
                         id="links"
@@ -104,12 +117,24 @@ const ButtonsLinks = () => {
                     <p>
                         Links in a page should be in the primary link colour.
                     </p>
+                    <Spacing top="24" bottom="16">
+                        <PageLinkExample />
+                    </Spacing>
                     <p>
                         Along with text, full areas of a page can be a link to another page. An example of this is on
                         the Overview page or when navigating list view of existing Campaigns. These links should
                         inherit the body text colour, and change to the primary link colour when the actionable area is
                         hovered.
                     </p>
+                </div>
+            </div>
+            <div>
+                <Spacing top="24" bottom="16">
+                    <LinkStyleHoverExample />
+                </Spacing>
+            </div>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
                     <HeadingWithLink
                         component={<h3>Links alongside buttons: Secondary link appearance</h3>}
                         id="secondary-link"
@@ -119,14 +144,17 @@ const ButtonsLinks = () => {
                         the action. For example, a button with the text and action “Save”, and text to “cancel”. The
                         negating action should always appear like a link, and inherit the body text colour.
                     </p>
+                    <Spacing top="24" bottom="16">
+                        <SecondaryLinkExample />
+                    </Spacing>
                     <HeadingWithLink
                         component={<h3>Destructive style links</h3>}
                         id="destructive-link"
                     />
                     <p>
                         Destructive style links should be used sparingly to avoid alarming the user. They are only used
-                        in contexts where the user is about to make a decision to delete or remove data, for example,
-                        deleting a saved credit card or closing their account.
+                        in contexts where the user is about to make an irreversible action, for example, deleting a
+                        saved credit card or closing their account.
                     </p>
                     <p>
                         Please note that we never use red buttons or buttons that are styled in the same colour as the
@@ -134,6 +162,9 @@ const ButtonsLinks = () => {
                         the user is asked to confirm their decision using a primary appearance button (or a secondary
                         link to cancel or go back).
                     </p>
+                    <Spacing top="24" bottom="16">
+                        <DestructiveLinkExample />
+                    </Spacing>
                 </div>
             </div>
         </div>
