@@ -170,6 +170,9 @@ const InteractiveStates = () => {
                     elements in close proximity. The element will usually have its dark background and we rely on the
                     pointer cursor as feedback for a mouse, and the focus ring will still be present for keyboard users.
                     </p>
+                    <Spacing top="24">
+                        <SelectedHoverStateExample />
+                    </Spacing>
                 </div>
             </div>
         </div>
