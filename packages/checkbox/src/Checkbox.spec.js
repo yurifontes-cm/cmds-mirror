@@ -11,8 +11,8 @@ describe('Checkbox', () => {
             </form>
         );
 
-        expect(container.querySelector('.qa-checkbox-label-songs_1')).toBeTruthy();
-        expect(container.querySelector('.qa-input-songs_1')).toBeTruthy();
+        expect(container.querySelector('.qa-solar-checkbox-input-songs_1')).toBeTruthy();
+        expect(container.querySelector('.qa-solar-checkbox-label-songs_1')).toBeTruthy();
     });
 
     it('should accept the disabled attribute', () => {
@@ -23,8 +23,7 @@ describe('Checkbox', () => {
             </form>
         );
 
-        expect(container.querySelector('.qa-input-songs_1[disabled]')).toBeTruthy();
-        expect(container.querySelector('.qa-input-songs_2[disabled]')).toBeFalsy();
+        expect(container.querySelector('input[disabled]')).toBeTruthy();
     });
 
     it('should accept the checked attribute', () => {
@@ -34,38 +33,9 @@ describe('Checkbox', () => {
             </form>
         );
 
-        expect(container.querySelector('.qa-input-songs_1[checked]')).toBeTruthy();
+        expect(container.querySelector('input[checked]')).toBeTruthy();
     });
 
-    it('should not render checked if it is not set', () => {
-        const {container} = render(
-            <form>
-                <Checkbox id="songs_1" label="Island in the Sun 🌴" name="songs" />
-                <Checkbox id="songs_2" label="Video Killed the Radio Star 📼" name="songs" />
-            </form>
-        );
-
-        expect(container.querySelector('.qa-input-songs_1')).toBeTruthy();
-        expect(container.querySelector('.qa-input-songs_2[checked]')).toBeFalsy();
-    });
-
-    it('should render a group of radio buttons with a pre-selected option', () => {
-        const {container} = render(
-            <form>
-                <Checkbox id="songs_1" label="Island in the Sun 🌴" name="songs-pre-selected" />
-                <Checkbox
-                    defaultChecked={true}
-                    id="songs_2"
-                    label="Video Killed the Radio Star 📼"
-                    name="songs-pre-selected"
-                />
-                <Checkbox id="songs_3" label="Lightning Crashes 🌩" name="songs-pre-selected" />
-                <Checkbox id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs-pre-selected" />
-            </form>
-        );
-
-        expect(container.querySelector('.qa-input-songs_2[checked]')).toBeTruthy();
-    });
 
     it('should render indeterminate', () => {
         const {container} = render(
@@ -74,6 +44,6 @@ describe('Checkbox', () => {
             </form>
         );
 
-        expect(container.querySelector('.is-indeterminate')).toBeTruthy();
+        expect(container.querySelector('.cmds-checkbox--is-indeterminate')).toBeTruthy();
     });
 });

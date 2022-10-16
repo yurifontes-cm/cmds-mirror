@@ -90,6 +90,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
             [`cmds-checkbox--is-disabled`]: disabled,
             [`cmds-checkbox--size-${size}`]: true,
             [`cmds-checkbox--hide-label`]: hideLabel,
+            [`cmds-checkbox--is-indeterminate`]: isIndeterminate,
             [`qa-${qaOverride}`]: qaOverride,
             [`qa-checkbox-${id}`]: !qaOverride,
             ...inputProps,
