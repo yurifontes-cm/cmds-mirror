@@ -71,6 +71,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
     qaOverride,
     size = '16',
     required,
+    onChange,
     ...inputProps
 }: CheckboxProps, ref) => {
 
@@ -80,6 +81,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
             ref={ref}
             label={label}
             id={id}
+            onChange={onChange}
             checked={checked}
             required={required}
             disabled={disabled}
