@@ -23,7 +23,8 @@
     box-shadow: $cmds-typeahead-control-hover-shadow;
 }
 
-.cmds-typeahead .cmds-typeahead__control--is-focused {
+.cmds-typeahead .cmds-typeahead__control--is-focused,
+.cmds-typeahead .cmds-typeahead__control--is-focused:hover {
     box-shadow: $cmds-typeahead-control-focus-shadow;
 }
 
@@ -44,24 +45,24 @@
     padding: rem($cmds-typeahead-menu-inside-spacing);
 }
 
-.cmds-typeahead.is-invalid:not(.cmds-typeahead--is-disabled) .cmds-typeahead__control,
-.cmds-typeahead.is-invalid:not(.cmds-typeahead--is-disabled) .cmds-typeahead__control:hover {
-    box-shadow: $cmds-typeahead-invalid-control-shadow;
-}
-
-.cmds-typeahead.is-invalid:not(.cmds-typeahead--is-disabled) .cmds-typeahead__control--is-focused {
-    box-shadow: $cmds-typeahead-invalid-control-focused-shadow;
-}
-
-.cmds-typeahead.cmds-typeahead--is-disabled {
+.cmds-typeahead__select.is-disabled {
     opacity: $cmds-g-opacity-disabled;
+}
+
+.cmds-typeahead__select.is-disabled .cmds-typeahead__control {
+    user-select: none;
 }
 
 .cmds-typeahead__select.is-invalid .cmds-typeahead__control {
     box-shadow: $cmds-typeahead-select-invalid-control-shadow;
 }
 
-.cmds-typeahead__select.is-invalid:focus .cmds-typeahead__control {
+.cmds-typeahead__select.is-invalid .cmds-typeahead__control:hover {
+    box-shadow: $cmds-typeahead-select-invalid-control-hover-shadow;
+}
+
+.cmds-typeahead__select.is-invalid .cmds-typeahead__control--is-focused,
+.cmds-typeahead__select.is-invalid .cmds-typeahead__control--is-focused:hover {
     box-shadow: $cmds-typeahead-select-invalid-control-focus-shadow;
 }
 

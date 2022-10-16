@@ -21,6 +21,10 @@
     transition: $cmds-input-transition;
     width: 100%;
 
+    &:hover {
+        box-shadow: $cmds-input-hover-shadow;
+    }
+
     &:focus {
         box-shadow: $cmds-input-focus-shadow;
     }
@@ -33,7 +37,12 @@
         box-shadow: $cmds-input-invalid-shadow;
     }
 
-    &.is-invalid:focus {
+    &.is-invalid:hover {
+        box-shadow: $cmds-input-invalid-hover-shadow;
+    }
+
+    &.is-invalid:focus,
+    &.is-invalid:focus:hover {
         box-shadow: $cmds-input-invalid-focus-shadow;
     }
 }

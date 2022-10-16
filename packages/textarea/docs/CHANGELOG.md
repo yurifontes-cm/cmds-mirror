@@ -1,3 +1,7 @@
+#### 14.0.0 (29 Sep 2022)
+* Add: Hover state to introduce consistency.
+* Remove: `version` property.
+
 #### 13.0.0 (23 Sep 2022)
 * Update: Focus state with existing CMDS focus ring style for consistency.
 

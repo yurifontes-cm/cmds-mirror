@@ -56,10 +56,6 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Required',
-                id: 'required',
-            },
-            {
                 name: 'Label',
                 id: 'hasLabel',
             },
@@ -106,7 +102,6 @@ const SelectExamples = () => {
         menu: 'default',
         connectRight: 'none',
         hasLabel: true,
-        required: false,
         isInvalid: false,
         hasPlaceholder: true,
         hasCustomPlaceholder: false,
@@ -189,7 +184,6 @@ const SelectExamples = () => {
                                         connectRight: exampleState.connectRight === 'button' && (
                                             <Button appearance="flat-primary" id="select-connect-right">Order</Button>
                                         ),
-                                        required: exampleState.required,
                                         hideLabel: !exampleState.hasLabel,
                                         hasPlaceholder: exampleState.hasPlaceholder,
                                         errorMessage: exampleState.isInvalid && 'Please select an option',
@@ -268,11 +262,6 @@ const Example = () => {
                     !exampleState.hasLabel
                         ? `
             hideLabel={true}`
-                        : ``
-                }${
-                    exampleState.required
-                        ? `
-            required={true}`
                         : ``
                 }${
                     !exampleState.hasPlaceholder

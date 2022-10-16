@@ -22,7 +22,12 @@
     width: 100%;
 }
 
-.cmds-textarea__inner:focus {
+.cmds-textarea__inner:hover {
+    box-shadow: $cmds-textarea-hover-shadow;
+}
+
+.cmds-textarea__inner:focus,
+.cmds-textarea__inner:focus:hover {
     box-shadow: $cmds-textarea-focus-shadow;
 }
 
@@ -32,6 +37,10 @@
 
 .cmds-textarea.is-invalid .cmds-textarea__inner {
     box-shadow: $cmds-textarea-invalid-shadow;
+}
+
+.cmds-textarea.is-invalid .cmds-textarea__inner:hover {
+    box-shadow: $cmds-textarea-invalid-hover-shadow;
 }
 
 .cmds-textarea.is-invalid .cmds-textarea__inner:focus,

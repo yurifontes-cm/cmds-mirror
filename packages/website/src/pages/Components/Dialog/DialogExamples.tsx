@@ -4,7 +4,7 @@ import {Button} from '@cmds/button';
 import {Dialog, AlertDialog, CreateDialog, ChoiceDialog, ContentDialog} from '@cmds/dialog';
 import {Input} from '@cmds/input';
 import {Spacing} from '@cmds/spacing';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {Calendar} from '@cmds/calendar';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
@@ -473,12 +473,11 @@ const DialogExamples = () => {
                                     ? exampleState.hasDividers
                                         ? `<Spacing inside="base" between="medium">
                                 <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
-                                <Choice
+                                <Checkbox
                                     label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
                                     id="remove"
                                     name="example-dialog-delete"
-                                    type="checkbox"
-                                    onChange={() => {console.log('Choice clicked')}}
+                                    onChange={() => {console.log('Checkbox clicked')}}
                                 />
                             </Spacing>`
                                         : `<Spacing inside="base">
@@ -602,12 +601,11 @@ const DialogExamples = () => {
                                 ? exampleState.hasDividers
                                     ? `<Spacing inside="base" between="medium">
                             <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
-                            <Choice
+                            <Checkbox
                                 label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
                                 id="remove"
                                 name="example-dialog-delete"
-                                type="checkbox"
-                                onChange={() => {console.log('Choice clicked')}}
+                                onChange={() => {console.log('Checkbox clicked')}}
                             />
                         </Spacing>`
                                     : `<Spacing inside="base">
@@ -685,13 +683,12 @@ const DialogExamples = () => {
                     This will not affect the same subscribers in any other lists, even if they use the same email. This
                     action cannot be undone.
                 </div>
-                <Choice
+                <Checkbox
                     label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
-                    id="remove"
+                    id="delete-list"
                     name="example-dialog-delete"
-                    type="checkbox"
                     onChange={() => {
-                        console.log('Choice clicked');
+                        console.log('Checkbox clicked');
                     }}
                 />
             </Spacing>
@@ -704,7 +701,7 @@ const DialogExamples = () => {
     const dialogExampleCode = `
 import React, {useState} from 'react';
 import {Dialog} from '@cmds/dialog';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 
@@ -838,7 +835,7 @@ const Example = () => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                <ChoiceDialog
+                <CheckboxDialog
                     onClose={() => {
                         setDialogActive(false);
                     }}
@@ -1168,29 +1165,27 @@ export {Example};
                                                     <Spacing inside="base">
                                                         <div className="cmds-g-layout-grouping">
                                                             <div>
-                                                                <Choice
+                                                                <Checkbox
                                                                     checked={checkedItems.includes('1')}
-                                                                    name="choice-examples"
-                                                                    id="example-choice1"
+                                                                    name="checkbox-examples"
+                                                                    id="example-checkbox1"
                                                                     onChange={(event) => {
                                                                         onToggleCheckbox('1');
                                                                         setSendStatus(false);
                                                                     }}
-                                                                    type="checkbox"
                                                                     appearance="panel"
                                                                     heading="Immediately"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <Choice
+                                                                <Checkbox
                                                                     checked={checkedItems.includes('2')}
-                                                                    name="choice-examples"
-                                                                    id="example-choice2"
+                                                                    name="checkbox-examples"
+                                                                    id="example-checkbox2"
                                                                     onChange={(event) => {
                                                                         onToggleCheckbox('2');
                                                                         setSendStatus(true);
                                                                     }}
-                                                                    type="checkbox"
                                                                     appearance="panel"
                                                                     heading="Schedule for later"
                                                                 />
