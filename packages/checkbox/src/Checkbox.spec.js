@@ -5,14 +5,14 @@ import {Checkbox} from './Checkbox';
 
 describe('Checkbox', () => {
     it('should have the correct qa hook', () => {
-        const {container} = render(
+        const {container, debug} = render(
             <form>
                 <Checkbox id="songs_1" label="Island in the Sun 🌴" name="songs" />
             </form>
         );
 
-        expect(container.querySelector('.qa-solar-checkbox-input-songs_1')).toBeTruthy();
-        expect(container.querySelector('.qa-solar-checkbox-label-songs_1')).toBeTruthy();
+        expect(container.querySelector('.qa-input-songs_1')).toBeTruthy();
+        expect(container.querySelector('.qa-label-songs_1')).toBeTruthy();
     });
 
     it('should accept the disabled attribute', () => {

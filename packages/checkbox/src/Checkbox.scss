@@ -3,6 +3,27 @@
 @import './ComponentVariables.scss';
 
 .cmds-checkbox {
+    --cmds-light-blue: #63b1f9;
+
+    --solar-interface-checkbox-tick-weight: 2px;
+    --solar-interface-checkbox-box-border-color: #bebec2;
+
+    --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
+    --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
+    --solar-interface-checkbox-hover-box-outer-ring-size: 0px;
+
+    --solar-interface-checkbox-focus-box-border-color: var(--cmds-light-blue);
+
+    --solar-interface-checkbox-checked-box-background: var(--cmds-light-blue);
+    --solar-interface-checkbox-checked-box-border-color: var(--cmds-light-blue);
+
+    --solar-interface-checkbox-checked-hover-box-border-color: var(--cmds-light-blue);
+
+    --solar-interface-checkbox-checked-focus-box-inner-ring-size: 2px;
+    --solar-interface-checkbox-checked-focus-box-inner-ring-color: #fff;
+    --solar-interface-checkbox-checked-focus-box-outer-ring-size: 4px;
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(--cmds-light-blue);
+    
     display: flex;
     margin-bottom: rem($cmds-g-space-tiny);
 
