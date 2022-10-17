@@ -4,13 +4,18 @@
 
 .cmds-input {
     --solar-interface-input-border-color: $cmds-g-color-border-primary;
-    --solar-interface-input-hover-border-color: $cmds-g-color-border-primary;
-    --solar-interface-input-hover-inner-ring-size: 0;
+    --solar-interface-input-hover-border-color: $cmds-g-color-grey-200;
 
-    --solar-interface-input-focus-inner-ring-size: 3px;
-    --solar-interface-input-focus-inner-ring-color: $cmds-g-form-focus-glow-color;
+    --solar-interface-input-hover-inner-ring-size: 6px;
+    --solar-interface-input-hover-inner-ring-color: $cmds-g-color-grey-100;
 
-    --solar-interface-input-focus-outer-ring-size: 0;
+    --solar-interface-input-hover-outer-ring-size: 0;
+
+    --solar-interface-input-focus-inner-ring-size: 2px;
+    --solar-interface-input-focus-inner-ring-color: $cmds-g-color-white;
+
+    --solar-interface-input-focus-outer-ring-size: 4px;
+    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
 
     min-height: rem($cmds-input-min-height);
 }
@@ -20,15 +25,19 @@
 }
 
 .cmds-input.is-invalid {
-    // --solar-interface-input-border-color: $cmds-g-form-invalid-focus-border-color;
-    // --solar-interface-input-hover-border-color: $cmds-g-form-invalid-focus-border-color;
+    --solar-interface-input-border-color: $cmds-g-form-invalid-focus-border-color;
+    --solar-interface-input-hover-border-color: $cmds-g-form-invalid-focus-border-color;
 
-    box-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color,
-        0 0 2px -2px $cmds-g-form-invalid-glow-color;
-}
+    --solar-interface-input-hover-inner-ring-size: 6px;
+    --solar-interface-input-hover-inner-ring-color: $cmds-g-color-grey-100;
 
-.cmds-input.is-invalid:focus {
-    box-shadow: $cmds-g-form-invalid-focus-shadow;
+    --solar-interface-input-hover-outer-ring-size: 0;
+
+    --solar-interface-input-focus-inner-ring-size: 2px;
+    --solar-interface-input-focus-inner-ring-color: $cmds-g-color-white;
+
+    --solar-interface-input-focus-outer-ring-size: 4px;
+    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
 }
 
 /**
