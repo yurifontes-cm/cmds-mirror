@@ -1,5 +1,7 @@
 import React, {useEffect} from 'react';
 import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
+import {Radio} from '@cmds/radio';
 import {Select} from '@cmds/select';
 import {Input} from '@cmds/input';
 import './ExampleControls.css';
@@ -198,10 +200,9 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
 
                                             return (!shouldHideOption) && (
                                                 <div key={value.id}>
-                                                    <Choice
+                                                    <Radio
                                                         label={value.name}
                                                         disabled={isDisabled}
-                                                        type="radio"
                                                         checked={exampleState[id] === value.id}
                                                         onChange={onSetProperty(type, id, enableRule)}
                                                         id={value.id}
@@ -221,10 +222,9 @@ const ExampleControls = ({controls, exampleState, onChangeExampleState = () => {
 
                                             return (!shouldHideOption) && (
                                                 <div key={value.id}>
-                                                    <Choice
+                                                    <Checkbox
                                                         label={value.name}
                                                         disabled={isDisabled}
-                                                        type="checkbox"
                                                         checked={exampleState[value.id]}
                                                         onChange={onSetProperty(type, id, enableRule)}
                                                         id={value.id}

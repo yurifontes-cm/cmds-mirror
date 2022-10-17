@@ -98,10 +98,6 @@ interface DialogProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 type DialogHandleType = ((instance: DialogHandle | null) => void) | React.MutableRefObject<DialogHandle | null> | null;
@@ -136,7 +132,6 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
             width,
             isFocusLockDisabled,
             qaOverride,
-            version = 'current',
             ...props
         }: DialogProps,
         ref: DialogHandleType
@@ -195,7 +190,6 @@ const Dialog = forwardRef<DialogHandle, DialogProps>(
 
         const dialogClassList = classNames({
             'cmds-dialog': true,
-            [`cmds-dialog--version-${version}`]: true,
             'cmds-dialog--has-dividers': hasDividers,
             'cmds-dialog--full-screen-height': isFullScreenHeight,
             'cmds-dialog--is-overflow-disabled': !isContentScrollable,

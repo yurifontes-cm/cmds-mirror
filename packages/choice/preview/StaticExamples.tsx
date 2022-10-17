@@ -1,6 +1,6 @@
 import React, {Component, PureComponent, useState} from 'react';
 
-import {Choice, ChoiceGroup} from '../src';
+import {Choice} from '../src';
 import uuid from 'uuid';
 import {Spacing} from '@cmds/spacing';
 import {AddIcon} from '@cmds/icon';

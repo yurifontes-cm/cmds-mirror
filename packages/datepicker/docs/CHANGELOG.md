@@ -1,3 +1,5 @@
+#### 3.0.0 (26 Sep 2022)
+* Remove: `version` property.
 
 ### 2.10.0 (16 Aug 2022)
 * Add: internal viewport detection to `Datepicker` so when it is near the bottom edge of the screen it will open upward. If there is no space top or bottom, it will open downward.

@@ -6,7 +6,7 @@ import {CheckIcon, CheckboxIcon, CheckboxSelectedIcon, RadioIcon, RadioSelectedI
 
 interface ChoiceProps {
     ariaLabel?: string;
-    appearance: 'none' | 'list' | 'panel' | 'compact-panel' | 'base-panel';
+    appearance: 'panel' | 'compact-panel' | 'base-panel';
     autoFocus?: boolean;
     checked?: boolean;
     disabled?: boolean;
@@ -30,7 +30,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         /**
          * Sets the appearance of the component.
          */
-        appearance: PropTypes.oneOf(['none', 'list', 'panel', 'compact-panel', 'base-panel']),
+        appearance: PropTypes.oneOf(['panel', 'compact-panel', 'base-panel']),
         /**
          * Supplies an accessible label for the Choice. Should be supplied if `label` is not a string.
          */

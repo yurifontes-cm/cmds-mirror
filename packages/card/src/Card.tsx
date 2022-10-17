@@ -152,10 +152,6 @@ interface CardProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 class Card extends PureComponent<CardProps> {
@@ -190,7 +186,6 @@ class Card extends PureComponent<CardProps> {
             titleContent,
             titleIcon,
             qaOverride,
-            version = 'current',
         } = this.props;
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
@@ -199,7 +194,6 @@ class Card extends PureComponent<CardProps> {
 
         const classList = classNames({
             'cmds-card': true,
-            [`cmds-card--version-${version}`]: true,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
