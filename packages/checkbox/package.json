@@ -42,7 +42,7 @@
     "license": "ISC",
     "dependencies": {
         "@cmds/css-internal": "6.3.2",
-        "@solar/react-checkbox": "^0.0.22"
+        "@solar/react-checkbox": "^0.0.23"
     },
     "devDependencies": {
         "cross-env": "^5.2.0"
