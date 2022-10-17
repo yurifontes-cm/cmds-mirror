@@ -8,21 +8,6 @@ import {staticExamples} from './StaticExamples';
 
 const controls = [
     {
-        name: 'Version',
-        id: 'version',
-        type: 'union',
-        values: [
-            {
-                name: 'Current',
-                id: 'current',
-            },
-            {
-                name: 'Next',
-                id: 'next',
-            },
-        ],
-    },
-    {
         name: 'Type',
         id: 'type',
         type: 'union',
@@ -45,20 +30,6 @@ const controls = [
         id: 'appearance',
         type: 'union',
         values: [
-            {
-                name: 'None',
-                id: 'none',
-            },
-            {
-                name: 'List',
-                id: 'list',
-                disableRule: (exampleState: any) => {
-                    return exampleState.type === 'radio';
-                },
-                enableRule: (event: any, exampleState: any) => {
-                    return {type: 'checkbox'};
-                },
-            },
             {
                 name: 'Panel',
                 id: 'panel',
@@ -91,11 +62,10 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
-        appearance: 'none',
+        appearance: 'panel',
         type: 'checkbox',
         isHorizontal: false,
         hasBadge: false,
-        version: 'current',
     },
 };
 
@@ -140,70 +110,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         ? horizontalParentStyles
         : {display: 'grid', gridGap: exampleState.hasBadge ? '16px' : '8px', width: '350px'};
 
-    const showListAppearanceExample = () => (
-        <React.Fragment>
-            <Choice
-                version={exampleState.version}
-                type="checkbox"
-                appearance="list"
-                checked={isChecked('1')}
-                onChange={() => {
-                    toggleChecked('1');
-                }}
-                name="edibles"
-                label="Apples"
-                id="example-choice-1"
-            />
-            <Choice
-                version={exampleState.version}
-                type="checkbox"
-                appearance="list"
-                checked={isChecked('2')}
-                onChange={() => {
-                    toggleChecked('2');
-                }}
-                name="edibles"
-                label="Pears"
-                id="example-choice-2"
-            />
-            <Choice
-                version={exampleState.version}
-                type="checkbox"
-                appearance="list"
-                checked={isChecked('3')}
-                onChange={() => {
-                    toggleChecked('3');
-                }}
-                name="edibles"
-                label="Bananas"
-                id="example-choice-3"
-            />
-            <Choice
-                version={exampleState.version}
-                type="checkbox"
-                appearance="list"
-                checked={isChecked('4')}
-                onChange={() => {
-                    toggleChecked('4');
-                }}
-                name="edibles"
-                label="Oranges"
-                id="example-choice-4"
-                disabled={true}
-            />
-            <Choice
-                version={exampleState.version}
-                type="checkbox"
-                appearance="list"
-                name="edibles"
-                label="Avocados"
-                id="example-choice-5"
-                disabled={true}
-                checked={true}
-                onChange={() => {}}
-            />
-        </React.Fragment>
-    );
+    
 
     const showNonListAppearanceExamples = () => {
         return exampleState.appearance === 'base-panel' ? (
@@ -305,7 +212,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
-                        version: exampleState.version,
                     }}
                     checked={isChecked('1')}
                     onChange={() => {
@@ -325,7 +231,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
-                        version: exampleState.version,
                     }}
                     checked={isChecked('2')}
                     onChange={() => {
@@ -344,7 +249,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
-                        version: exampleState.version,
                     }}
                     checked={isChecked('3')}
                     badgeSlot={badge}
@@ -359,7 +263,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
-                        version: exampleState.version,
                     }}
                     checked={isChecked('4')}
                     onChange={() => {
@@ -375,7 +278,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {...{
                         appearance: exampleState.appearance,
                         type: exampleState.type,
-                        version: exampleState.version,
+                    }}
+                    onChange={() => {
+                        toggleChecked('5');
                     }}
                     name="edibles"
                     heading="Avocados"
@@ -390,7 +295,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <div style={parentStyles}>
-            {exampleState.appearance === 'list' ? showListAppearanceExample() : showNonListAppearanceExamples()}
+            {showNonListAppearanceExamples()}
         </div>
     );
 };

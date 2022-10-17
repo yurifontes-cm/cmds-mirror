@@ -1,6 +1,6 @@
 import React from 'react';
 import {CopyIcon, TagIcon} from '@cmds/icon';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 
 const SelectedHoverStateExample = () => {
     return (
@@ -37,29 +37,26 @@ const SelectedHoverStateExample = () => {
                                 width: '255px'
                             }}>
                                 <div style={{paddingBottom: '8px'}}>
-                                    <Choice
+                                    <Checkbox
                                         id="2022"
                                         name="filter-tags-options"
                                         onChange={() => {}}
-                                        type="checkbox"
                                         label="2022"
                                         checked={true}
                                     />
                                 </div>
                                 <div style={{paddingBottom: '8px'}}>
-                                    <Choice
+                                    <Checkbox
                                         id="bread-talks"
                                         name="filter-tags-options"
                                         onChange={() => {}}
-                                        type="checkbox"
                                         label="Bread Talks"
                                     />
                                 </div>
-                                <Choice
+                                <Checkbox
                                     id="devcamp"
                                     name="filter-tags-options"
                                     onChange={() => {}}
-                                    type="checkbox"
                                     label="Devcamp"
                                 />
                             </div>

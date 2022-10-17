@@ -92,10 +92,6 @@ export interface TypeaheadProps extends Props {
     value?: SingleValueType | MultiValueType;
     /** Uncontrolled way of setting what is selected in the Typeahead. */
     defaultValue?: SingleValueType | MultiValueType;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 /**
@@ -116,7 +112,6 @@ const Typeahead = ({
     qaOverride,
     getOptionLabel,
     styles,
-    version = 'current',
     ...reactSelectProps
 }: TypeaheadProps) => {
     const {
@@ -167,6 +162,7 @@ const Typeahead = ({
                 className={classNames({
                     'cmds-typeahead__select': true,
                     'is-invalid': isInvalid,
+                    'is-disabled': isDisabled,
                 })}
                 getOptionLabel={getOptionLabel}
                 classNamePrefix="cmds-typeahead"
@@ -189,6 +185,7 @@ const Typeahead = ({
                     'cmds-typeahead__select': true,
                     'cmds-typeahead--creatable': true,
                     'is-invalid': isInvalid,
+                    'is-disabled': isDisabled,
                 })}
                 classNamePrefix="cmds-typeahead"
                 createOptionPosition={createOptionPosition}
@@ -207,7 +204,6 @@ const Typeahead = ({
         <div
             className={classNames({
                 'cmds-typeahead': true,
-                [`cmds-typeahead--version-${version}`]: true,
                 [`qa-typeahead-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>

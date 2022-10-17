@@ -4,3 +4,6 @@ export {SearchAndFilter} from './SearchAndFilter';
 export {Tables} from './Tables';
 export {MobileResponsive} from './MobileResponsive';
 export {Layout} from './Layout';
+export {Tooltips} from './Tooltips';
+export {ErrorPatterns} from './ErrorPatterns';
+export {ButtonsLinks} from './ButtonsLinks';

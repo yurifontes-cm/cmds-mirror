@@ -119,11 +119,10 @@ export const componentThumbnails: ComponentThumbnailMap = {
                                     subscribers. This will not affect the same subscribers in any other lists, even if
                                     they use the same email. This action cannot be undone.
                                 </div>
-                                <Choice
+                                <Checkbox
                                     label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
                                     id="remove"
                                     name="example-dialog-delete"
-                                    type="checkbox"
                                     onChange={() => {
                                         console.log('Choice clicked');
                                     }}
@@ -163,25 +162,22 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     }
                     contentSlot={
                         <Spacing inside="base">
-                            <Choice
+                            <Checkbox
                                 id="lists"
                                 name="recipient-type"
                                 onChange={() => {}}
-                                type="checkbox"
                                 label="Lists"
                             />
-                            <Choice
+                            <Checkbox
                                 id="segments"
                                 name="recipient-type"
                                 onChange={() => {}}
-                                type="checkbox"
                                 label="Segments"
                             />
-                            <Choice
+                            <Checkbox
                                 id="engagement-segments"
                                 name="recipient-type"
                                 onChange={() => {}}
-                                type="checkbox"
                                 label="Engagement segments"
                             />
                         </Spacing>
@@ -287,13 +283,19 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Choice: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
             <div style={{marginLeft: '5rem'}}>
-                <Choice checked={true} onChange={() => {}} id="songs-pre-selected_1" label="Radio" name="choices" />
                 <Choice
-                    type="checkbox"
+                    appearance="panel"
+                    onChange={() => {}}
+                    id="choice_1"
+                    label="Pears"
+                    name="choices"
+                />
+                <Choice
+                    appearance="panel"
                     checked={true}
                     onChange={() => {}}
-                    id="songs-pre-selected_1"
-                    label="Checkbox"
+                    id="choice_2"
+                    label="Grapes"
                     name="choices"
                 />
             </div>

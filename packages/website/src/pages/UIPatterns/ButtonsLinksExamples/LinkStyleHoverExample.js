@@ -1,0 +1,115 @@
+import React from 'react';
+import {Table, Th, Tr, Td} from '@cmds/table';
+import {tableActionsData, tableData} from '../TableData';
+
+const LinkStyleHoverExample = () => {
+    return (
+        <figure id="link-style-hover">
+            <div style={{
+                padding: '48px',
+                pointerEvents: 'none',
+                overflow: 'hidden',
+                position: 'relative',
+            }}>
+                <div className="cmds-docs-table-patterns-rows cmds-docs-table-patterns-rows--hover" style={{
+                    color: '#434d5d',
+                    pointerEvents: 'none',
+                }}>
+                    <Table id="table-docs-rows-hover" density="x-compact">
+                        <thead>
+                            <tr>
+                                <Th width="16px">
+                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                </Th>
+                                <Th
+                                    textAlign="left"
+                                    cellSpacing="none">
+                                    Campaign
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Opened
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Clicked
+                                </Th>
+                                <Th width="13%" textAlign="right">
+                                    Recipients
+                                </Th>
+                                <Th width="19%" textAlign="right" className="c-campaigns-table-sent">
+                                    Sent
+                                </Th>
+                                <Th width="72px">
+                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                </Th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {tableData.slice(4, 6).map((item, i) => (
+                                <Tr
+                                    key={`example-row-hover-focus-state-${i}`}
+                                    onSelect={() => onSelectChange(item.id)}
+                                    isSelectable={true}
+                                    isSelectableVisible={i === 0 ? true : undefined}
+                                    customRowActionSlot={
+                                        <div
+                                            style={{
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                width: '246px',
+                                                justifyContent: 'flex-end',
+                                                height: '100%',
+                                                paddingRight: '8px',
+                                            }}>
+                                            <button
+                                                style={{
+                                                    background: '#fff',
+                                                    border: '1px solid #d2d7df',
+                                                    height: '32px',
+                                                    borderRadius: '3px',
+                                                    padding: '1px 8px',
+                                                }}
+                                                onClick={() => {
+                                                    console.log('you clicked Copy!');
+                                                }}>
+                                                Copy
+                                            </button>
+                                        </div>
+                                    }
+                                    id={item.id}
+                                    actions={tableActionsData}
+                                    href={item.href}
+                                    label={item.campaignName}>
+                                    <Td verticalAlign="middle">{item.campaignName}</Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.opens}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.clicks}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right">
+                                        {item.recipients}
+                                    </Td>
+                                    <Td
+                                        verticalAlign="middle"
+                                        textAlign="right"
+                                        className="c-campaigns-table-sent">
+                                        {item.sent}
+                                    </Td>
+                                </Tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </div>
+            </div>
+            <figcaption>An example of a primary link style in a table when a row is hovered</figcaption>
+        </figure>
+    );
+};
+
+export {LinkStyleHoverExample};
