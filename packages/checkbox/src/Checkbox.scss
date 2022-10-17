@@ -23,7 +23,7 @@
     --solar-interface-checkbox-checked-focus-box-inner-ring-color: #fff;
     --solar-interface-checkbox-checked-focus-box-outer-ring-size: 4px;
     --solar-interface-checkbox-checked-focus-box-outer-ring-color: var(--cmds-light-blue);
-    
+
     display: flex;
     margin-bottom: rem($cmds-g-space-tiny);
 
@@ -100,6 +100,7 @@
         }
     }
 
+    // TODO: Change
     // Indeterminate visually off
     .cmds-checkbox-input:checked {
         & + .cmds-checkbox-styled.is-indeterminate {
@@ -112,6 +113,7 @@
         }
     }
 
+    // TODO: Change
     // Indeterminate visually on
     .cmds-checkbox-input:not(:checked) {
         & + .cmds-checkbox-styled.is-indeterminate {
@@ -196,32 +198,13 @@
  1. Needs to be taller to capture the box-shadow part of the checkbox
  **/
 
-.cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-styled {
-    border-radius: rem($cmds-g-border-radius-small);
-    border-width: 2px;
-    height: rem($cmds-checkbox-size-20);
-    width: rem($cmds-checkbox-size-20);
-}
-
-.cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-input {
-    height: rem(24); // [1]
-    width: rem(20);
-}
-
-.cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-styled .cmds-checkbox-styled__inner {
-    border-width: rem(2);
-    height: rem(6);
-    top: rem(4);
-    width: rem(11);
-}
-
-.cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-input:focus + .cmds-checkbox-styled .cmds-checkbox-styled__inner {
-    top: rem(4);
-}
-
-.cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-styled + .cmds-checkbox-label {
-    font-size: rem($cmds-g-form-font-size);
-    padding-left: rem($cmds-g-space-tiny);
-    position: relative;
-    top: rem(3);
+.cmds-checkbox.cmds-checkbox--size-20 {
+    --solar-interface-checkbox-box-width: rem($cmds-checkbox-size-20);
+    --solar-interface-checkbox-box-height: rem($cmds-checkbox-size-20);
+    --solar-interface-checkbox-box-border-radius: rem($cmds-g-border-radius-small);
+    --solar-interface-checkbox-box-border-weight: 2px;
+    --solar-interface-checkbox-hover-box-border-weight: 2px;
+    --solar-interface-checkbox-tick-long-tail-length: 11px;
+    --solar-interface-checkbox-tick-short-tail-length: 6px;
+    --solar-interface-checkbox-tick-top: 4px;
 }
