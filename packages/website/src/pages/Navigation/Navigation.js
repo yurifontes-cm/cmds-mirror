@@ -43,7 +43,6 @@ const Navigation = () => {
                     {to: '/overview/browse', title: 'Browse components'},
                     {to: '/overview/status', title: 'Component status'},
                     {to: '/overview/adding-to-the-library', title: 'Adding to the library'},
-                    {to: '/overview/versioning', title: 'Versioning'},
                 ]}
             />
 
