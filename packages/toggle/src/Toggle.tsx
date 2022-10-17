@@ -5,7 +5,6 @@ import {isNil} from '@cm-utils/is-nil';
 import classNames from 'classnames';
 
 interface Props {
-    appearance?: 'slider';
     checked?: boolean;
     disabled?: boolean;
     id: string;
@@ -19,17 +18,8 @@ interface Props {
     version?: 'legacy' | 'current' | 'next';
 }
 
-const inputStates = {
-    On: 'On',
-    Off: 'Off',
-};
-
 class Toggle extends PureComponent<Props> {
     static propTypes = {
-        /**
-         * Specifies the appearance of the component.
-         */
-        appearance: PropTypes.oneOf(['slider']),
         /** Signals that the Toggle is on or off. */
         checked: PropTypes.bool,
         /** Signals that the component is disabled. */
@@ -69,7 +59,7 @@ class Toggle extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, onClick, onChange, checked, disabled, id, label, hideLabel, orientation, qaOverride, version, ...props} = this.props;
+        const {onClick, onChange, checked, disabled, id, label, hideLabel, orientation, qaOverride, version, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
@@ -82,7 +72,6 @@ class Toggle extends PureComponent<Props> {
                         'cmds-toggle': true,
                         [`cmds-toggle--version-${version}`]: true,
                         'is-disabled': disabled,
-                        [`cmds-toggle--${appearance}`]: appearance,
                         [`cmds-toggle--orientation-${orientation}`]: orientation,
                     }
                 )}>
@@ -102,7 +91,7 @@ class Toggle extends PureComponent<Props> {
                             <input
                                 {...props}
                                 {...conditionalProps}
-                                aria-label={checked ? inputStates.On : inputStates.Off}
+                                aria-label={checked ? 'On' : 'Off'}
                                 className={classNames({
                                     'cmds-g-visuallyhidden': true,
                                     'cmds-toggle__checkbox': true,
@@ -122,27 +111,8 @@ class Toggle extends PureComponent<Props> {
                                 [`qa-${qaOverride}`]: qaOverride,
 
                             })} htmlFor={id}>
-                                <span
-                                    className={classNames(
-                                        {
-                                            'cmds-toggle__text': true,
-                                            'cmds-toggle__on': true,
-                                            'cmds-g-visuallyhidden': appearance === 'slider',
-                                        }
-                                    )}
-                                >
-                                    {inputStates.On}
-                                </span>
-                                <span
-                                    className={classNames(
-                                        {
-                                            'cmds-toggle__text': true,
-                                            'cmds-toggle__off': true,
-                                            'cmds-g-visuallyhidden': appearance === 'slider',
-                                        }
-                                    )}
-                                >
-                                    {inputStates.Off}
+                                <span className="cmds-g-visuallyhidden">
+                                    {label}
                                 </span>
                             </label>
                         </div>

@@ -105,10 +105,6 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
@@ -136,7 +132,6 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     placeholder,
     qaOverride,
     value,
-    version = 'current',
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref) => {
 
@@ -179,7 +174,6 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                             {...props}
                             className={classNames({
                                 'cmds-input': true,
-                                [`cmds-input--version-${version}`]: true,
                                 [`qa-input-${id}`]: id && !qaOverride,
                                 [`qa-${qaOverride}`]: qaOverride,
                                 'is-invalid': isInvalid,
@@ -205,7 +199,6 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                             <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
                         )}
                     </div>
-
                     <div className="cmds-input__below">
                         <div>{Boolean(description || isInvalid) && formHint}</div>
                         {(descriptionAction || isCounterVisible) && (

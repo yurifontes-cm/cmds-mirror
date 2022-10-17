@@ -44,7 +44,9 @@ import {DrinksMenuDocument} from './DrinksMenu';
 import {BrowserSupportDocument} from './BrowserSupport';
 import {SnackbarDocument} from './Snackbar';
 import {AvatarDocument} from './Avatar';
-import { SubNavigationDocument } from './SubNavigation/SubNavigationDocument';
+import {SubNavigationDocument} from './SubNavigation/SubNavigationDocument';
+import {RadioDocument} from './Radio/RadioDocument';
+import {CheckboxDocument} from './Checkbox';
 
 export const componentDocumentRegister = {
     ActionBar: ActionBarDocument,
@@ -93,6 +95,8 @@ export const componentDocumentRegister = {
     FormLabel: FormLabelDocument,
     Tag: TagDocument,
     SubNavigation: SubNavigationDocument,
+    Radio: RadioDocument,
+    Checkbox: CheckboxDocument,
 };
 
 export const LoadingComponent = ({name, routeProps}) => {

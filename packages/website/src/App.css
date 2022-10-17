@@ -50,6 +50,7 @@
     /** border colours */
     --cmds-docs-color-border: #ebecff;
     --cmds-docs-color-border-other: #e5e9ec;
+    --cmds-docs-color-border-dark: #ddd;
     --cmds-docs-color-border-darker: #c1cbd4;
 
     /** background colours */
@@ -312,7 +313,7 @@ mark {
 }
 
 figure > div {
-    border: 1px solid var(--cmds-docs-color-border);
+    border: 1px solid var(--cmds-docs-color-border-dark);
 }
 
 figcaption {

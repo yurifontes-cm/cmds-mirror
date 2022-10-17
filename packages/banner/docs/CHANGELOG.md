@@ -1,3 +1,6 @@
+#### 13.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 12.0.0 (19 Aug 2022)
 * Change: Replace close icon with IconButton.
 * Remove: Deprecate `--cmds-interface-banner-close-icon-dimensions` as IconButton has been introduced to enforce consistency.
