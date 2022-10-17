@@ -5,7 +5,7 @@ import {Checkbox} from './Checkbox';
 
 describe('Checkbox', () => {
     it('should have the correct qa hook', () => {
-        const {container, debug} = render(
+        const {container} = render(
             <form>
                 <Checkbox id="songs_1" label="Island in the Sun 🌴" name="songs" />
             </form>
