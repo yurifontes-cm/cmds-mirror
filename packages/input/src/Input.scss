@@ -41,43 +41,6 @@
 }
 
 /**
- * Styles
- */
-
-// .cmds-input {
-//     -webkit-appearance: none;
-//     background-color: $cmds-input-background-color;
-//     border: 0;
-//     border-radius: rem($cmds-input-border-radius);
-//     box-shadow: $cmds-input-box-shadow;
-//     box-sizing: border-box;
-//     color: $cmds-input-text-color;
-//     font-size: rem($cmds-input-font-size);
-//     line-height: $cmds-input-line-height;
-//     min-height: rem($cmds-input-min-height);
-//     outline: 0;
-//     padding: rem($cmds-input-padding-vertical) rem($cmds-input-padding-horizontal);
-//     transition: $cmds-input-transition;
-//     width: 100%;
-
-//     &:focus {
-//         box-shadow: $cmds-input-focus-shadow;
-//     }
-
-//     &:disabled {
-//         opacity: $cmds-g-opacity-disabled;
-//     }
-
-//     &.is-invalid {
-//         box-shadow: $cmds-input-invalid-shadow;
-//     }
-
-//     &.is-invalid:focus {
-//         box-shadow: $cmds-input-invalid-focus-shadow;
-//     }
-// }
-
-/**
  * Support for adding icon.
  * 1. Required so that the icon does not disappear when the Input is focused.
  * 2. Removes vertical whitespace around the icon.
