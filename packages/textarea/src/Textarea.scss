@@ -111,16 +111,11 @@
 
 .cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner-focus {
     border-radius: rem($cmds-textarea-border-radius);
-    transition: box-shadow $cmds-g-transition-instant ease;
 }
 
 .cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
-}
-
-.cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__inner:focus {
-    box-shadow: $cmds-textarea-focus-shadow;
 }
 
 .cmds-textarea.cmds-textarea--has-toolbar .cmds-textarea__toolbar {
