@@ -12,7 +12,7 @@ describe('Checkbox', () => {
         );
 
         expect(container.querySelector('.qa-input-songs_1')).toBeTruthy();
-        expect(container.querySelector('.qa-label-songs_1')).toBeTruthy();
+        expect(container.querySelector('.qa-checkbox-label-songs_1')).toBeTruthy();
     });
 
     it('should accept the disabled attribute', () => {
