@@ -1,6 +1,10 @@
-#### 14.0.0 (2022)
+#### 15.0.0 (2022)
 * Change: Update internals to use Solar (universal component library).
 * Change: Remove HTML Textarea props extension of type.
+
+#### 14.0.0 (29 Sep 2022)
+* Add: Hover state to introduce consistency.
+* Remove: `version` property.
 
 #### 13.0.0 (23 Sep 2022)
 * Update: Focus state with existing CMDS focus ring style for consistency.

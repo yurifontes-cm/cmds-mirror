@@ -1,3 +1,6 @@
+#### 2.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 1.1.4 (19 Jan 2022)
 * Fix: `package.json` inconsistencies.
 

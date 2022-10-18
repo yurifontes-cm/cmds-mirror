@@ -112,10 +112,6 @@ interface TrProps {
      * Allow a key to be passed.
      */
     key?: React.Key;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const Tr = ({
@@ -137,7 +133,6 @@ const Tr = ({
     customRowActionSlot,
     onFavorite,
     onSelect,
-    version,
     ...props
 }: TrProps) => {
 
@@ -146,7 +141,6 @@ const Tr = ({
             {...props}
             className={classNames({
                 'cmds-tr': true,
-                [`cmds-tr--version-${version}`]: true,
                 'is-active': isActive,
                 'is-highlighted': isHighlighted,
                 'is-menu-visible': isMenuVisible,
@@ -171,7 +165,6 @@ const Tr = ({
                                     name="selectable-table"
                                     label={label}
                                     onChange={onSelect}
-                                    version={version}
                                 />
                             </div>
                         </div>
@@ -238,7 +231,7 @@ const Tr = ({
                     }
                     {!isActionsHidden && !isDisabled ? (
                         <div className="cmds-td__overflow-actions-menu">
-                            <OverflowMenu version={version} id={`tr-${id}`} position="bottom-left">
+                            <OverflowMenu id={`tr-${id}`} position="bottom-left">
                                 {actions.map((actionItem, index) => (
                                     <OverflowMenuItem
                                         key={`${id}-menu-item-${index}`}

@@ -1,3 +1,6 @@
+#### 6.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 5.4.1 (25 Jan 2021)
 * Remove: import of button css in progress.
 

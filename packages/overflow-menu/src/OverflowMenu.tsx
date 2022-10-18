@@ -106,7 +106,6 @@ interface Props {
     buttonSlot?: React.ReactElement<HTMLButtonElement>;
     isDisabled?: boolean;
     minWidth?: string;
-    version?: 'legacy' | 'current' | 'next';
     shouldFocusTriggerOnMenuItemSelect?: boolean;
 }
 
@@ -172,10 +171,6 @@ class OverflowMenu extends PureComponent<Props, State> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
-        /**
-         * Provides a way to manage visual breaking changes.
-         */
-        version: PropTypes.oneOf(['legacy', 'current', 'next']),
         /**
          * Signals if we should focus on the trigger after clicking menu item. By default true based on W3C guidelines
          */
@@ -436,7 +431,6 @@ class OverflowMenu extends PureComponent<Props, State> {
             offsetVertical,
             position,
             qaOverride,
-            version = 'current',
             shouldFocusTriggerOnMenuItemSelect = true,
         } = this.props;
         const {collisions} = this.state;
@@ -447,7 +441,6 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         const classList = classNames({
             'cmds-overflow-menu': true,
-            [`cmds-overflow-menu--version-${version}`]: true,
             [`cmds-overflow-menu--${position}`]: position,
             [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,

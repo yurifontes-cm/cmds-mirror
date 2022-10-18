@@ -5,18 +5,22 @@
 .cmds-textarea {
     --solar-interface-textarea-text-color: $cmds-textarea-text-color;
     --solar-interface-textarea-border-size: 0;
-    --solar-interface-textarea-hover-shadow-size: 0;
     --solar-interface-textarea-focus-border-size: 0;
 
     --solar-interface-textarea-border-size: 1px;
     --solar-interface-textarea-border-color: $cmds-textarea-border-color;
     --solar-interface-textarea-hover-border-color: $cmds-textarea-border-color;
 
+    --solar-interface-textarea-hover-shadow-size: 6px;
+    --solar-interface-textarea-hover-shadow-color: $cmds-g-color-grey-100;
+
     --solar-interface-textarea-focus-inner-ring-size: 2px;
     --solar-interface-textarea-focus-inner-ring-color: $cmds-g-color-white;
 
     --solar-interface-textarea-focus-outer-ring-size: 4px;
     --solar-interface-textarea-focus-outer-ring-color: $cmds-g-color-blue-400;
+
+    --solar-interface-textarea-transition: box-shadow $cmds-g-transition-instant ease;
 }
 
 .cmds-textarea:focus-within {
@@ -25,16 +29,7 @@
 
 .cmds-textarea.is-invalid {
     --solar-interface-textarea-border-color: $cmds-g-form-invalid-focus-border-color;
-}
-
-.cmds-textarea.is-invalid .cmds-textarea__inner {
-    box-shadow: $cmds-textarea-invalid-shadow;
-    transition: box-shadow $cmds-g-transition-instant ease;
-}
-
-.cmds-textarea.is-invalid .cmds-textarea__inner:focus,
-.cmds-textarea.cmds-textarea--has-toolbar.is-invalid .cmds-textarea__inner:focus {
-    box-shadow: $cmds-textarea-invalid-focus-shadow;
+    --solar-interface-textarea-hover-border-color: $cmds-g-form-invalid-focus-border-color;
 }
 
 /**

@@ -32,13 +32,9 @@ interface TagProps {
      * Ability to override the generated qa hook.
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
-const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ariaLabel, qaOverride, version = 'current'}: TagProps) => {
+const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ariaLabel, qaOverride}: TagProps) => {
 
     const hasChildren = Boolean((children as React.ReactElement).props);
 
@@ -46,7 +42,6 @@ const Tag = ({children, id, isDismissible, isDisabled, onDismiss = () => {}, ari
         <div
             className={classNames({
                 'cmds-tag': true,
-                [`cmds-tag--version-${version}`]: true,
                 'is-hoverable': hasChildren && !isDisabled,
                 'is-dismissible': isDismissible,
                 [`qa-tag-${id}`]: !qaOverride,

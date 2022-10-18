@@ -1,3 +1,8 @@
+#### 16.0.0 (28 Sep 2022)
+* Update: Focus state with existing CMDS focus ring style for consistency.
+* Add: Hover state to introduce consistency.
+* Remove: `version` property.
+
 #### 15.0.0 (20 Jul 2022)
 * Change: `react-select@5.4.0` is now included in the package. This will take the burden of upgrade away from the implementation and will now be absorbed by the library.
 

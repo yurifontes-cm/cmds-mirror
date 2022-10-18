@@ -50,10 +50,6 @@ interface EditInlineProps {
      * The value of the text input.
      */
     value: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const EditInline = ({
@@ -68,7 +64,6 @@ const EditInline = ({
     required,
     type = 'confirm',
     value,
-    version = 'current',
 }: EditInlineProps) => {
 
     const [savedValue, setSavedValue] = useState('');
@@ -145,7 +140,6 @@ const EditInline = ({
             className={classNames({
             'cmds-edit-inline': true,
             [`cmds-edit-inline--${type}`]: type,
-            [`cmds-edit-inline--version-${version}`]: true,
             'is-invalid': isInvalid,
         })}>
             {!isEditable ? <div

@@ -4,7 +4,7 @@ import {Typeahead} from '@cmds/typeahead';
 import {Button} from '@cmds/button';
 import {components} from 'react-select';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
 import {ExampleCode} from '../../../components/ExampleCode';
@@ -142,15 +142,14 @@ const customFilterLocation = (candidate: any, input: any) => {
 
 const CustomOption = (props) => {
     return (
-        <components.Option className="cmds-typeahead__choice-option" {...props}>
-            <Choice
+        <components.Option className="cmds-typeahead__checkbox-option" {...props}>
+            <Checkbox
                 name="names"
                 onChange={() => {
                     console.log('clicked!');
                 }}
                 id={props.value}
                 checked={props.isSelected}
-                type="checkbox"
                 label={props.label}
             />
         </components.Option>
@@ -343,7 +342,8 @@ const TypeaheadExamples = () => {
                 mappedOptions={mappedOptions}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {Typeahead} from '@cmds/typeahead';
+import {Typeahead} from '@cmds/typeahead';${exampleState.variant === 'custom-options' ? `
+import {Checkbox} from '@cmds/checkbox';` : ''}
 ${
     exampleState.variant === 'custom-filter'
         ? `
@@ -379,8 +379,8 @@ import {components} from 'react-select';
 // a full list of custom components can be found here: https://react-select.com/components
 
 const CustomOption = (props) => {
-    return (<components.Option className="cmds-typeahead__choice-option" {...props}>
-        <Choice
+    return (<components.Option className="cmds-typeahead__checkbox-option" {...props}>
+        <Checkbox
             name="names" onChange={() => {
             console.log('clicked!');
         }} id={props.value} checked={props.isSelected} type="checkbox" label={props.label} />

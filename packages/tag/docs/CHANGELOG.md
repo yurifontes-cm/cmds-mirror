@@ -1,3 +1,6 @@
+#### 0.3.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 0.2.0 (20 Apr 2021)
 * Add: `version` prop to manage visual breaking changes.
 
