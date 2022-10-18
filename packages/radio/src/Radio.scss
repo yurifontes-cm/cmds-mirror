@@ -22,24 +22,13 @@
     --solar-interface-radio-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;
 }
 
-// /**
-// * Size 20
-// **/
+/**
+* Size 20
+**/
 
-// .cmds-radio.cmds-radio--size-20 .cmds-radio-styled + .cmds-radio__label {
-//     font-size: rem($cmds-g-form-font-size);
-//     padding-left: rem($cmds-g-space-small);
-//     position: relative;
-//     top: rem(3);
-// }
-
-// .cmds-radio.cmds-radio--size-20 .cmds-radio-styled {
-//     border-width: 2px;
-//     height: rem($cmds-radio-size-20);
-//     width: rem($cmds-radio-size-20);
-// }
-
-// .cmds-radio.cmds-radio--size-20 .cmds-radio-styled .cmds-radio-styled__inner {
-//     height: rem(8);
-//     width: rem(8);
-// }
+.cmds-radio.cmds-radio--size-20 {
+    --solar-interface-radio-box-width: rem(20);
+    --solar-interface-radio-box-height: rem(20);
+    --solar-interface-radio-tick-width: rem(8);
+    --solar-interface-radio-tick-height: rem(8);
+}
