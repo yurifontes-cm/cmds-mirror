@@ -79,6 +79,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
                 [`qa-${qaOverride}`]: qaOverride,
                 [`cmds-radio--is-disabled`]: disabled,
             })}
+            disabled={disabled}
             autoFocus={autoFocus}
             checked={checked}
             id={id}
