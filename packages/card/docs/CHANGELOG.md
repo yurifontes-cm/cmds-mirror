@@ -1,3 +1,6 @@
+#### 7.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 6.0.0 (4 Nov 2021)
 * Update: Remove `layout` and `thumbnailSize` properties.
 * Update: Update `titleContent` type to be ReactNode.

@@ -11,7 +11,6 @@ interface Props {
         backgroundColor: string;
     }
     isUppercase?: boolean;
-    version?: 'legacy' | 'current' | 'next';
 }
 
 class Lozenge extends PureComponent<Props> {
@@ -35,25 +34,19 @@ class Lozenge extends PureComponent<Props> {
          * Specifies if the component’s text is uppercase.
          */
         isUppercase: PropTypes.bool,
-        /**
-         * Provides a way to manage visual breaking changes.
-         */
-        version: PropTypes.oneOf(['legacy', 'current', 'next']),
     };
 
     static defaultProps = {
         appearance: 'light',
         isUppercase: true,
-        version: 'current',
     };
 
     render() {
-        const {appearance, children, theme = {}, isUppercase, version} = this.props;
+        const {appearance, children, theme = {}, isUppercase} = this.props;
 
         const classList = classNames(
             {
                 'cmds-lozenge': true,
-                [`cmds-lozenge--version-${version}`]: true,
                 [`cmds-lozenge--${appearance}`]: appearance,
                 [`cmds-lozenge--uppercase`]: isUppercase,
             },

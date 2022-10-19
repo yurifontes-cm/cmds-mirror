@@ -11,21 +11,6 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
-        name: 'Appearance',
-        id: 'appearance',
-        type: 'union',
-        values: [
-            {
-                name: 'Default',
-                id: 'default',
-            },
-            {
-                name: 'Slider',
-                id: 'slider',
-            },
-        ],
-    },
-    {
         name: 'Orientation',
         id: 'orientation',
         type: 'union',
@@ -65,7 +50,6 @@ const ToggleExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         hideLabel: false,
         isDisabled: false,
-        appearance: 'default',
         orientation: 'orientation-default',
     });
 
@@ -123,7 +107,6 @@ const ToggleExamples = () => {
                                 {...{
                                     hideLabel: exampleState.hideLabel,
                                     disabled: exampleState.isDisabled,
-                                    appearance: exampleState.appearance,
                                     ...exampleState,
                                 }}
                                 orientation={exampleState.orientation === 'orientation-default' ? 'default' : exampleState.orientation}
@@ -160,12 +143,7 @@ const Example = () => {
     const [isChecked, setChecked] = useState(false);
 
     return (
-        <Toggle ${
-            exampleState.appearance === 'slider'
-                ? `
-            appearance="slider"`
-                : ''
-        } ${exampleState.orientation === 'reversed'
+        <Toggle ${exampleState.orientation === 'reversed'
                 ? `
             orientation="reversed"`
                 : ''

@@ -1,3 +1,6 @@
+#### 2.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 1.4.3 (24 Feb 2022)
 * Fix: Add `display: block` to `svg` elements inside of `ActionBarButton` to remove unwanted whitespace.
 

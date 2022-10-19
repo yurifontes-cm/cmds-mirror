@@ -52,14 +52,10 @@ interface DrinksMenuProps {
      * Signals if the menu is open when the component is loaded.
      */
     isOpenOnLoad?: boolean;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 
 }
 
-const DrinksMenu = ({buttonSlot, version = 'current', children, id, isOpenOnLoad, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
+const DrinksMenu = ({buttonSlot, children, id, isOpenOnLoad, onDrinksMenuChange = () => {}}: DrinksMenuProps) => {
     const drinksMenuTrigger = useRef<HTMLButtonElement>(null);
     // the primary panel is always active when open, the secondary panels will open on top of them
 
@@ -189,7 +185,6 @@ const DrinksMenu = ({buttonSlot, version = 'current', children, id, isOpenOnLoad
             <div
                 className={classNames({
                     'cmds-drinks-menu': true,
-                    [`cmds-drinks-menu--version-${version}`]: true,
                     'js-drinks-menu': true,
                     [`qa-drinks-menu-${id}`]: id,
                     [`js-drinks-menu-${id}`]: id,

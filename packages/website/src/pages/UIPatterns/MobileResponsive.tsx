@@ -1,0 +1,154 @@
+import React, {useEffect, useState} from 'react';
+import {Spacing} from '../../components/Spacing';
+import {PageHeading} from '../../components/PageHeading';
+import {HeadingWithLink} from '../../components/HeadingLink';
+import {
+    MobileLayout,
+    MobileLayoutCmNavigation,
+    MobileLayoutPageSubtitle,
+    MobileLayoutPageTitle,
+    MobileLayoutPageWrapper,
+    MobileLayoutSubNavigation,
+    MobileLayoutPageContent,
+    MobileLayoutPageHeader,
+} from './MobileLayout';
+import {LayoutPagePrimaryButton, LayoutPageTitle, LayoutSpacing, LayoutContent} from '../../components/LayoutExample';
+import {ActionButton, ActionButtonLayout} from '../../components/ActionButton';
+import {EyeIcon, EyeOffIcon} from '../../components/Icon';
+
+const MobileResponsive = () => {
+    useEffect(() => {
+        document.title = `CMDS Website | UI Patterns – Mobile Layouts`;
+    }, []);
+
+    const [isMainLayoutSpacingActive, setMainLayoutSpacingActive] = useState(false);
+
+    return (
+        <div className="cmds-docs-styled-links">
+            <PageHeading title="Mobile Layouts" introduction="Common patterns for mobile pages" />
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <Spacing below="16">
+                        <HeadingWithLink
+                            component={<h2 className="cmds-docs-heading-size-large">Main mobile layout</h2>}
+                            id="main-mobile-layout"
+                        />
+                    </Spacing>
+                    <Spacing between="16">
+                        <p style={{maxWidth: '736px'}}>
+                            The main mobile layout used is the mobile version of the sidebar layout. It consists of a
+                            heading, a primary or secondary action button, a sub-navigation menu button, and a main
+                            content area.
+                        </p>
+                    </Spacing>
+                    <Spacing top="8" bottom="16">
+                        <ActionButtonLayout>
+                            Layout guides
+                            <ActionButton
+                                onClick={() => {
+                                    setMainLayoutSpacingActive(!isMainLayoutSpacingActive);
+                                }}>
+                                {isMainLayoutSpacingActive ? (
+                                    <React.Fragment>
+                                        <EyeOffIcon />
+                                    </React.Fragment>
+                                ) : (
+                                    <React.Fragment>
+                                        <EyeIcon />
+                                    </React.Fragment>
+                                )}
+                            </ActionButton>
+                        </ActionButtonLayout>
+                    </Spacing>
+
+                    <MobileLayout>
+                        <MobileLayoutCmNavigation />
+                        <MobileLayoutPageWrapper
+                            guideSlot={
+                                <React.Fragment>
+                                    <LayoutSpacing
+                                        isActive={isMainLayoutSpacingActive}
+                                        height="100%"
+                                        width="var(--cmds-docs-layout-scaled-24)"
+                                        text="24"
+                                    />
+                                    <LayoutSpacing
+                                        isActive={isMainLayoutSpacingActive}
+                                        right="0px"
+                                        left="auto"
+                                        height="100%"
+                                        width="var(--cmds-docs-layout-scaled-24)"
+                                        text="24"
+                                    />
+                                </React.Fragment>
+                            }>
+                            <MobileLayoutPageHeader
+                                guideSlot={
+                                    <React.Fragment>
+                                        <LayoutSpacing
+                                            isActive={isMainLayoutSpacingActive}
+                                            height="var(--cmds-docs-layout-scaled-48)"
+                                            width="100%"
+                                            text="48"
+                                            styles={{borderLeft: '0', borderRight: '0'}}
+                                        />
+                                        <LayoutSpacing
+                                            isActive={isMainLayoutSpacingActive}
+                                            top="auto"
+                                            bottom="0px"
+                                            height="var(--cmds-docs-layout-scaled-48)"
+                                            width="100%"
+                                            text="48"
+                                            styles={{borderLeft: '0', borderRight: '0'}}
+                                        />
+                                    </React.Fragment>
+                                }>
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        gap: '4px',
+                                        justifyContent: 'space-between',
+                                    }}>
+                                    <MobileLayoutPageTitle />
+                                    <LayoutPagePrimaryButton />
+                                </div>
+                                <MobileLayoutPageSubtitle />
+                                <MobileLayoutPageSubtitle />
+                            </MobileLayoutPageHeader>
+                            <MobileLayoutPageContent
+                                guideSlot={
+                                    <React.Fragment>
+                                        <LayoutSpacing
+                                            isActive={isMainLayoutSpacingActive}
+                                            top="auto"
+                                            top="20px"
+                                            height="var(--cmds-docs-layout-scaled-24)"
+                                            width="100%"
+                                            text="24"
+                                            styles={{borderLeft: '0', borderRight: '0'}}
+                                        />
+                                    </React.Fragment>
+                                }>
+                                <MobileLayoutSubNavigation />
+                                <LayoutContent
+                                    guideSlot={
+                                        <LayoutSpacing
+                                            isActive={isMainLayoutSpacingActive}
+                                            height="100%"
+                                            width="100%"
+                                            text="100%"
+                                            right="0"
+                                            left="auto"
+                                            styles={{borderTop: '0', borderRight: '0'}}
+                                        />
+                                    }></LayoutContent>
+                            </MobileLayoutPageContent>
+                        </MobileLayoutPageWrapper>
+                    </MobileLayout>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export {MobileResponsive};
