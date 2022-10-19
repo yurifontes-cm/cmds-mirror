@@ -22,7 +22,6 @@
 
     --solar-interface-choice-panel-checked-icon-color: var(--cmds-interface-choice-checked-color);
     --solar-interface-choice-panel-checked-label-border-color: var(--cmds-interface-choice-checked-color);
-
     position: relative;
 }
 
@@ -35,7 +34,10 @@
 }
 
 .cmds-choice.cmds-choice--panel {
-    --solar-interface-choice-panel-label-padding: rem(24);
+    --solar-interface-choice-panel-label-padding: var(--cmds-interface-choice-panel-spacing-horizontal) var(--cmds-interface-choice-panel-spacing-vertical);
+    display: var(--cmds-interface-choice-panel-display);
+    height: var(--cmds-interface-choice-panel-height);
+    width: var(--cmds-interface-choice-panel-width);
 }
 
 .cmds-choice.cmds-choice--panel .cmds-choice__icon {
@@ -56,6 +58,10 @@
 .cmds-choice__input:checked + .cmds-choice__label .cmds-choice__panel-icon {
     opacity: 1;
     visibility: visible;
+}
+
+.cmds-choice__label > div {
+    width: 100%;
 }
 
 .cmds-choice--panel .cmds-choice-heading {
