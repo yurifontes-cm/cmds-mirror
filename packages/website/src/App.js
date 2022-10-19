@@ -99,6 +99,7 @@ import {
     Tooltips,
     ErrorPatterns,
     ButtonsLinks,
+    TogglesCheckboxes,
 } from './pages/UIPatterns';
 
 import {
@@ -164,7 +165,8 @@ function Transitions() {
                     <Route exact={true} path="/ui-patterns/search" render={() => <SearchAndFilter />} />
                     <Route exact={true} path="/ui-patterns/tables" render={() => <Tables />} />
                     <Route exact={true} path="/ui-patterns/states" render={() => <InteractiveStates />} />
-                    <Route exact={true} path="/ui-patterns/buttons-links" render={() => <ButtonsLinks/>} />
+                    <Route exact={true} path="/ui-patterns/buttons-links" render={() => <ButtonsLinks />} />
+                    <Route exact={true} path="/ui-patterns/toggles-checkboxes" render={() => <TogglesCheckboxes />} />
                     <Route exact={true} path="/ui-patterns/layout" render={() => <Layout />} />
                     <Route exact={true} path="/ui-patterns/mobile" render={() => <MobileResponsive />} />
                     <Route exact={true} path="/ui-patterns/errors" render={() => <ErrorPatterns />} />
