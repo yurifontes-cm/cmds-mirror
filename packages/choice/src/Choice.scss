@@ -24,6 +24,13 @@
     --solar-interface-choice-panel-checked-label-border-color: var(--cmds-interface-choice-checked-color);
 }
 
+.cmds-choice.cmds-choice--base-panel {
+    --solar-interface-choice-panel-label-padding: 24px;
+}
+.cmds-choice.cmds-choice--base-panel .cmds-choice__icon {
+    display: none;
+}
+
 .cmds-choice__label {
     border: 1px solid #d2d7df;
     box-shadow: none;
