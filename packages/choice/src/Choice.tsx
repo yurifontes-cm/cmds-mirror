@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Choice.scss';
 import {CheckIcon, CheckboxIcon, CheckboxSelectedIcon, RadioIcon, RadioSelectedIcon} from './Icons';
+import {ChoicePanel as SolarChoicePanel} from '@solar/react-choice-panel';
 
 interface ChoiceProps {
     ariaLabel?: string;

@@ -46,14 +46,11 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-internal": "^6.1.0",
-    "@solar/react-checkbox": "^0.0.20",
-    "@solar/react-choice-panel": "^0.0.22",
-    "@solar/react-radio": "^0.0.20"
+    "@solar/react-choice-panel": "^0.0.23"
   },
   "devDependencies": {
     "@cmds/icon": "^12.5.0",
     "@cmds/lozenge": "^3.4.4",
-    "@cmds/theme-switcher": "^0.1.1",
     "@testing-library/react": "^10.4.4",
     "cross-env": "^7.0.2"
   },
