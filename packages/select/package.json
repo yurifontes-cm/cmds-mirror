@@ -42,7 +42,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@solar/react-select": "^0.0.22"
+    "@solar/react-select": "^0.0.24"
   },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
