@@ -112,6 +112,7 @@ const Choice = (props: ChoiceProps) => {
             'cmds-choice': true,
             [`cmds-choice--${appearanceType}`]: true,
         })}>
+        {badgeSlot ? <div className="cmds-choice__badge">{badgeSlot}</div> : undefined}
         <SolarChoicePanel
             className="cmds-choice__panel"
             inputClassName="cmds-choice__input"
