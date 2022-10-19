@@ -110,72 +110,88 @@ const Choice = (props: ChoiceProps) => {
     };
 
     return (
-        <div
-            className={classNames({
-                [`cmds-choice`]: true,
-                [`cmds-choice--panel`]: hasPanelAppearance,
-                [`cmds-choice--${appearanceType}`]: appearanceType,
-                [`cmds-choice--has-badge`]: hasPanelAppearance && Boolean(badgeSlot),
-            })}>
-                <React.Fragment>
-                    {badgeSlot ? <div className="cmds-choice__badge">{badgeSlot}</div> : undefined}
-                    <input
-                        {...inputProps}
-                        checked={checked}
-                        aria-label={ariaLabel || (heading ? heading : (label as string))}
-                        autoFocus={autoFocus}
-                        className={classNames(
-                            {
-                                'is-disabled': disabled,
-                                'cmds-g-visuallyhidden': true,
-                                [`qa-input-${id}`]: id && !qaOverride,
-                            },
-                            'cmds-choice-input'
-                        )}
-                        disabled={disabled}
-                        id={id}
-                        name={name}
-                        type={type}
-                    />
-                    <label
-                        className={classNames({
-                            'cmds-choice-label': true,
-                            [`qa-choice-label-${id}`]: id && !qaOverride,
-                            'is-checked': checked,
-                            [`qa-${qaOverride}`]: qaOverride,
-                        })}
-                        htmlFor={id}>
-                        {appearance === 'base-panel' ? (
-                            <React.Fragment>{label}</React.Fragment>
-                        ) : (
-                            <React.Fragment>
-                                <h2
-                                    className={classNames({
-                                        'cmds-g-visuallyhidden': label && !heading && hideLabel,
-                                        'cmds-choice-heading': true,
-                                    })}>
-                                    {heading ? heading : label}
-                                </h2>
-                                {heading && label && (
-                                    <p
-                                        className={classNames({
-                                            'cmds-g-visuallyhidden': hideLabel,
-                                            'cmds-choice-description': true,
-                                        })}>
-                                        {label}
-                                    </p>
-                                )}
-                            </React.Fragment>
-                        )}
-                    </label>
-                    {!isBasePanel && (
-                        <span className="cmds-choice-icon">
-                            {appearance === 'compact-panel' ? compactPanelIcon[type] : <CheckIcon />}
-                        </span>
-                    )}
-                </React.Fragment>
-        </div>
-    );
+        <SolarChoicePanel
+            className="cmds-choice"
+            inputClassName="cmds-choice__input"
+            labelClassName="cmds-choice__label"
+            iconClassName="cmds-choice__icon"
+            id={id}
+            name={name}
+            checked={checked}
+            type={type}
+            label={label}
+            disabled={disabled}
+            {...inputProps}
+        />
+    )
+
+    // return (
+    //     <div
+    //         className={classNames({
+    //             [`cmds-choice`]: true,
+    //             [`cmds-choice--panel`]: hasPanelAppearance,
+    //             [`cmds-choice--${appearanceType}`]: appearanceType,
+    //             [`cmds-choice--has-badge`]: hasPanelAppearance && Boolean(badgeSlot),
+    //         })}>
+    //             <React.Fragment>
+    //                 {badgeSlot ? <div className="cmds-choice__badge">{badgeSlot}</div> : undefined}
+    //                 <input
+    //                     {...inputProps}
+    //                     checked={checked}
+    //                     aria-label={ariaLabel || (heading ? heading : (label as string))}
+    //                     autoFocus={autoFocus}
+    //                     className={classNames(
+    //                         {
+    //                             'is-disabled': disabled,
+    //                             'cmds-g-visuallyhidden': true,
+    //                             [`qa-input-${id}`]: id && !qaOverride,
+    //                         },
+    //                         'cmds-choice-input'
+    //                     )}
+    //                     disabled={disabled}
+    //                     id={id}
+    //                     name={name}
+    //                     type={type}
+    //                 />
+    //                 <label
+    //                     className={classNames({
+    //                         'cmds-choice-label': true,
+    //                         [`qa-choice-label-${id}`]: id && !qaOverride,
+    //                         'is-checked': checked,
+    //                         [`qa-${qaOverride}`]: qaOverride,
+    //                     })}
+    //                     htmlFor={id}>
+    //                     {appearance === 'base-panel' ? (
+    //                         <React.Fragment>{label}</React.Fragment>
+    //                     ) : (
+    //                         <React.Fragment>
+    //                             <h2
+    //                                 className={classNames({
+    //                                     'cmds-g-visuallyhidden': label && !heading && hideLabel,
+    //                                     'cmds-choice-heading': true,
+    //                                 })}>
+    //                                 {heading ? heading : label}
+    //                             </h2>
+    //                             {heading && label && (
+    //                                 <p
+    //                                     className={classNames({
+    //                                         'cmds-g-visuallyhidden': hideLabel,
+    //                                         'cmds-choice-description': true,
+    //                                     })}>
+    //                                     {label}
+    //                                 </p>
+    //                             )}
+    //                         </React.Fragment>
+    //                     )}
+    //                 </label>
+    //                 {!isBasePanel && (
+    //                     <span className="cmds-choice-icon">
+    //                         {appearance === 'compact-panel' ? compactPanelIcon[type] : <CheckIcon />}
+    //                     </span>
+    //                 )}
+    //             </React.Fragment>
+    //     </div>
+    // );
 }
 
 export {Choice};
