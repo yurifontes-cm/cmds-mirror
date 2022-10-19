@@ -25,11 +25,76 @@
 }
 
 .cmds-choice.cmds-choice--base-panel {
-    --solar-interface-choice-panel-label-padding: 24px;
+    --solar-interface-choice-panel-label-padding: rem(24);
 }
+
 .cmds-choice.cmds-choice--base-panel .cmds-choice__icon {
     display: none;
 }
+
+.cmds-choice.cmds-choice--panel {
+    --solar-interface-choice-panel-label-padding: rem(24);
+}
+
+.cmds-choice.cmds-choice--panel .cmds-choice__icon {
+    display: none;
+}
+
+.cmds-choice__panel-icon {
+    color: $cmds-choice-icon-color-selected;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    right: rem($cmds-g-space-base);
+    top: rem($cmds-g-space-base);
+    transition: all $cmds-g-transition-instant $cmds-g-transition-ease;
+    visibility: hidden;
+}
+
+.cmds-choice__input:checked + .cmds-choice__label .cmds-choice__panel-icon {
+    opacity: 1;
+    visibility: visible;
+}
+
+// .cmds-choice-icon > svg {
+//     fill: none;
+// }
+
+
+.cmds-choice--panel .cmds-choice-heading {
+    padding-right: rem($cmds-g-space-base);
+}
+
+.cmds-choice-heading {
+    color: $cmds-choice-heading-color;
+    font-size: rem($cmds-choice-heading-font-size);
+    font-weight: $cmds-choice-heading-font-weight;
+    transition: color $cmds-g-transition-base $cmds-g-transition-ease;
+}
+
+.cmds-choice-description {
+    color: #8e9aad;
+    font-size: rem($cmds-choice-description-font-size);
+    transition: color $cmds-g-transition-base $cmds-g-transition-ease;
+}
+
+.cmds-choice-heading + .cmds-choice-description {
+    margin-top: rem(8);
+}
+
+.cmds-choice--panel .cmds-choice-label {
+    background-color: $cmds-choice-panel-label-background-color;
+    border: 1px solid $cmds-choice-panel-label-border-color;
+    border-radius: rem($cmds-choice-panel-label-border-radius);
+    box-shadow: none;
+    color: $cmds-choice-panel-label-color;
+    display: block;
+    padding: rem($cmds-g-space-base);
+    transition: border $cmds-g-transition-instant $cmds-g-transition-ease,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+    width: var(--cmds-interface-choice-panel-width);
+}
+
 
 .cmds-choice__label {
     border: 1px solid #d2d7df;

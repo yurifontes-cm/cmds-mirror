@@ -218,11 +218,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         toggleChecked('1');
                     }}
                     name="edibles"
-                    label="Apples"
+                    label="Established 2017"
                     badgeSlot={badge}
                     heading={
                         exampleState.appearance !== 'compact-panel'
-                            ? `Apples are a delicious sources of vitamins yes dudey dooooo wonderful`
+                            ? `UI Services`
                             : ''
                     }
                     id="example-choice-1"

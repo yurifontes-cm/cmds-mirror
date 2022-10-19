@@ -107,13 +107,13 @@ const Choice = (props: ChoiceProps) => {
     };
 
     return (
+        <div
+            className={classNames({
+            'cmds-choice': true,
+            [`cmds-choice--${appearanceType}`]: true,
+        })}>
         <SolarChoicePanel
-            className={
-                classNames({
-                    'cmds-choice': true,
-                    [`cmds-choice--${appearanceType}`]: true,
-                })
-            }
+            className="cmds-choice__panel"
             inputClassName="cmds-choice__input"
             labelClassName="cmds-choice__label"
             iconClassName="cmds-choice__icon"
@@ -121,10 +121,34 @@ const Choice = (props: ChoiceProps) => {
             name={name}
             checked={checked}
             type={type}
-            label={label}
+            label={
+                appearanceType !== 'panel' ? label
+                : <span>
+                    <h2
+                        className={classNames({
+                            'cmds-g-visuallyhidden': label && !heading && hideLabel,
+                            'cmds-choice-heading': true,
+                        })}>
+                        {heading ? heading : label}
+                    </h2>
+                    {heading && label && (
+                        <p
+                            className={classNames({
+                                'cmds-g-visuallyhidden': hideLabel,
+                                'cmds-choice-description': true,
+                            })}>
+                            {label}
+                        </p>
+                    )}
+                    <span className="cmds-choice__panel-icon">
+                        <CheckIcon />
+                    </span>
+                </span>
+            }
             disabled={disabled}
             {...inputProps}
         />
+        </div>
     )
 
     // return (
@@ -166,24 +190,24 @@ const Choice = (props: ChoiceProps) => {
     //                     {appearance === 'base-panel' ? (
     //                         <React.Fragment>{label}</React.Fragment>
     //                     ) : (
-    //                         <React.Fragment>
-    //                             <h2
-    //                                 className={classNames({
-    //                                     'cmds-g-visuallyhidden': label && !heading && hideLabel,
-    //                                     'cmds-choice-heading': true,
-    //                                 })}>
-    //                                 {heading ? heading : label}
-    //                             </h2>
-    //                             {heading && label && (
-    //                                 <p
-    //                                     className={classNames({
-    //                                         'cmds-g-visuallyhidden': hideLabel,
-    //                                         'cmds-choice-description': true,
-    //                                     })}>
-    //                                     {label}
-    //                                 </p>
-    //                             )}
-    //                         </React.Fragment>
+                            // <React.Fragment>
+                            //     <h2
+                            //         className={classNames({
+                            //             'cmds-g-visuallyhidden': label && !heading && hideLabel,
+                            //             'cmds-choice-heading': true,
+                            //         })}>
+                            //         {heading ? heading : label}
+                            //     </h2>
+                            //     {heading && label && (
+                            //         <p
+                            //             className={classNames({
+                            //                 'cmds-g-visuallyhidden': hideLabel,
+                            //                 'cmds-choice-description': true,
+                            //             })}>
+                            //             {label}
+                            //         </p>
+                            //     )}
+                            // </React.Fragment>
     //                     )}
     //                 </label>
     //                 {!isBasePanel && (
