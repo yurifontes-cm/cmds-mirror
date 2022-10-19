@@ -15,14 +15,12 @@ interface ChoiceProps {
     heading?: string;
     hideLabel?: boolean;
     id: string;
-    isIndeterminate?: boolean;
     label: React.ReactNode;
     required?: boolean;
     onChange: (event: React.FormEvent<HTMLInputElement>) => void;
     name: string;
     type: 'radio' | 'checkbox';
     qaOverride?: string;
-    version?: 'legacy' | 'current' | 'next';
     badgeSlot?: React.ReactNode;
 }
 
@@ -65,10 +63,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          */
         id: PropTypes.string.isRequired,
         /**
-         * Signals that the component is in an indeterminate state and will apply the appropriate visual styling.
-         */
-        isIndeterminate: PropTypes.bool,
-        /**
          * Provides a label for the component. Hide with `hideLabel`.
          */
         label: PropTypes.string.isRequired,
@@ -93,10 +87,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
-        /**
-         * Provides a way to manage visual breaking changes.
-         */
-        version: PropTypes.oneOf(['legacy', 'current', 'next']),
         /**
          * Adds badge to the top of the choice panel.
          */
@@ -134,8 +124,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         } = this.props;
 
         const appearanceTypes = {
-            none: 'none',
-            list: 'list',
             panel: 'panel',
             'compact-panel': 'compact-panel',
             'base-panel': 'base-panel',
@@ -161,7 +149,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                     [`cmds-choice--${appearanceType}`]: appearanceType,
                     [`cmds-choice--has-badge`]: hasPanelAppearance && Boolean(badgeSlot),
                 })}>
-                {hasPanelAppearance ? (
                     <React.Fragment>
                         {badgeSlot ? <div className="cmds-choice__badge">{badgeSlot}</div> : undefined}
                         <input
@@ -219,45 +206,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             </span>
                         )}
                     </React.Fragment>
-                ) : (
-                    <div className="cmds-choice__inner">
-                        <input
-                            {...inputProps}
-                            aria-label={ariaLabel || (label as string)}
-                            autoFocus={autoFocus}
-                            checked={checked}
-                            className={classNames({
-                                'cmds-choice-input': true,
-                                [`cmds-choice-input--${type}`]: true,
-                                'is-disabled': disabled,
-                                [`qa-input-${id}`]: true,
-                            })}
-                            disabled={disabled}
-                            id={id}
-                            name={name}
-                            type={type}
-                        />
-                        <div
-                            className={classNames({
-                                'cmds-choice-styled': true,
-                                [`cmds-choice-styled--${type}`]: true,
-                                'is-indeterminate': isIndeterminate,
-                            })}>
-                            <div className="cmds-choice-styled__inner" />
-                        </div>
-                        <label
-                            className={classNames(
-                                {
-                                    'cmds-g-visuallyhidden': hideLabel,
-                                    [`qa-choice-label-${id}`]: true,
-                                },
-                                'cmds-choice-label cmds-g-break-word'
-                            )}
-                            htmlFor={id}>
-                            {label}
-                        </label>
-                    </div>
-                )}
             </div>
         );
     }
