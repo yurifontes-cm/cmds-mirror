@@ -1,7 +1,6 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import React from 'react';
 import './Choice.scss';
+import classNames from 'classnames';
 import {CheckIcon, CheckboxIcon, CheckboxSelectedIcon, RadioIcon, RadioSelectedIcon} from './Icons';
 import {ChoicePanel as SolarChoicePanel} from '@solar/react-choice-panel';
 
@@ -100,8 +99,6 @@ const Choice = (props: ChoiceProps) => {
 
     const appearanceType = appearanceTypes[appearance];
 
-    const hasPanelAppearance = ['panel', 'compact-panel', 'base-panel'].includes(appearance);
-
     const isBasePanel = appearance === 'base-panel';
 
     const compactPanelIcon = {
@@ -111,7 +108,12 @@ const Choice = (props: ChoiceProps) => {
 
     return (
         <SolarChoicePanel
-            className="cmds-choice"
+            className={
+                classNames({
+                    'cmds-choice': true,
+                    [`cmds-choice--${appearanceType}`]: true,
+                })
+            }
             inputClassName="cmds-choice__input"
             labelClassName="cmds-choice__label"
             iconClassName="cmds-choice__icon"

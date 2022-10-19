@@ -11,7 +11,7 @@
     --cmds-interface-choice-panel-display: flex;
 }
 
-.c-cmds-choice-panel {
+.cmds-choice {
     --cmds-interface-choice-color: #d2d7df;
     --cmds-interface-choice-checked-color: #428cf4;
 
@@ -24,31 +24,31 @@
     --solar-interface-choice-panel-checked-label-border-color: var(--cmds-interface-choice-checked-color);
 }
 
-.c-cmds-choice-panel__label {
+.cmds-choice__label {
     border: 1px solid #d2d7df;
     box-shadow: none;
     transition: border 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67), box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
 }
 
-.c-cmds-choice-panel__input:hover + .c-cmds-choice-panel__label {
+.cmds-choice__input:hover + .cmds-choice__label {
     box-shadow: 0 0 0 4px #f5f6f8;
 }
 
-.c-cmds-choice-panel__input:focus + .c-cmds-choice-panel__label {
+.cmds-choice__input:focus + .cmds-choice__label {
     box-shadow: 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
 }
 
-.c-cmds-choice-panel__input:checked + .c-cmds-choice-panel__label {
+.cmds-choice__input:checked + .cmds-choice__label {
     border: 1px solid #428cf4;
     box-shadow: inset 0 0 0 1px #63b1f9;
 }
 
-.c-cmds-choice-panel__input:checked:focus + .c-cmds-choice-panel__label {
+.cmds-choice__input:checked:focus + .cmds-choice__label {
     border: 1px solid #d2d7df;
     box-shadow: inset 0 0 0 1px #63b1f9, 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
 }
 
-.c-cmds-choice-panel__input:checked:hover + .c-cmds-choice-panel__label {
+.cmds-choice__input:checked:hover + .cmds-choice__label {
     border: 1px solid #428cf4;
     box-shadow: inset 0 0 0 1px #63b1f9, 0 0 0 4px #f5f6f8;
 }
