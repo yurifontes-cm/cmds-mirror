@@ -1184,7 +1184,31 @@ const InteractionClasses = () => (
     </div>
 );
 
+const ButtonComponent = () => {
+    return (
+        <div>
+            <button>Create campaign</button>
+        </div>
+    )
+}
+
+const IconComponent = () => {
+    return (
+        <div>
+            I'm an svg
+        </div>
+    )
+}
+
 const examples = [
+    {
+        name: 'Button component',
+        component: ButtonComponent,
+    },
+    {
+        name: 'Icon component',
+        component: IconComponent,
+    },
     {
         name: 'Envelope typography',
         component: EnvelopeTypographyExample,
