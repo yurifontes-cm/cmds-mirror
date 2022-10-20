@@ -6,6 +6,62 @@
 
  }
 
- .cmds-g-icon {
-    
- }
+
+/**
+ * Icon component
+ */
+
+.cmds-g-icon {
+    line-height: 0;
+    max-height: 100%;
+    max-width: 100%;
+    pointer-events: none;
+}
+
+.cmds-g-icon--block {
+    display: block;
+}
+
+.cmds-g-icon--size-8,
+.cmds-g-icon--size-tiny {
+    height: var(--cmds-interface-icon-size-tiny);
+    width: var(--cmds-interface-icon-size-tiny);
+}
+
+.cmds-g-icon--size-16,
+.cmds-g-icon--size-small {
+    height: var(--cmds-interface-icon-size-small);
+    width: var(--cmds-interface-icon-size-small);
+}
+
+.cmds-g-icon--size-24,
+.cmds-g-icon--size-base {
+    height: var(--cmds-interface-icon-size-base);
+    width: var(--cmds-interface-icon-size-base);
+}
+
+.cmds-g-icon--size-20 {
+    height: rem(20);
+    width: rem(20);
+}
+
+.cmds-g-icon--size-28 {
+    height: rem(28);
+    width: rem(28);
+}
+
+.cmds-g-icon--size-32,
+.cmds-g-icon--size-medium {
+    height: var(--cmds-interface-icon-size-medium);
+    width: var(--cmds-interface-icon-size-medium);
+}
+
+.cmds-g-icon--size-64,
+.cmds-g-icon--size-x-large {
+    height: var(--cmds-interface-icon-size-x-large);
+    width: var(--cmds-interface-icon-size-x-large);
+}
+
+.cmds-g-icon-wrapper--left {
+    transform: rotate(180deg);
+}
