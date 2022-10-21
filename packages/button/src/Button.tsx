@@ -1,14 +1,15 @@
 import React, {PureComponent, forwardRef} from 'react';
 import classNames from 'classnames';
-import './Button.scss';
 import {Spinner} from '@cmds/spinner';
+import {Button as SolarButton} from '@solar/react-button';
+import {Link as SolarLink} from '@solar/react-link';
+import './Button.scss';
 
 export interface Props {
     /**
      * Adds base styling to the Button.
      */
     appearance:
-        | 'primary'
         | 'secondary'
         | 'link'
         | 'link-secondary'
@@ -49,10 +50,10 @@ export interface Props {
      * A unique identifier for the component.
      */
     id: string;
-    onBlur?: (event: React.FormEvent<HTMLButtonElement>) => void;
-    onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onBlur?: (event: React.FormEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
+    onClick?: (event: React.FormEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
     onKeyDown?: (event: React.KeyboardEvent) => void;
-    onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onFocus?: (event: React.FormEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
     /**
      * Signals if the component is disabled.
      */
@@ -123,9 +124,6 @@ const Button = forwardRef<HTMLButtonElement, Props>(
         }: Props,
         ref
     ) => {
-        // Tag needs to be uppercase to work
-        const Tag = href ? 'a' : 'button';
-
         const classList = classNames({
             'cmds-button': true,
             [`cmds-button--version-${version}`]: true,
@@ -141,25 +139,56 @@ const Button = forwardRef<HTMLButtonElement, Props>(
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        return React.createElement(
-            Tag,
-            {
-                ...props,
-                'aria-disabled': disabled && href ? true : undefined,
-                'aria-live': 'polite',
-                autoFocus,
-                className: classList,
-                disabled: isLoading || (disabled && !href),
-                href: href && !disabled ? href : undefined,
-                form: !href && form ? form : undefined,
-                id,
-                ref,
-                role: href ? 'button' : null,
-                tabIndex: href && disabled ? -1 : undefined,
-                type: href ? undefined : type,
-                target: href && target ? target : undefined,
-            },
-            <span className="cmds-button__inner">
+        const url = href && !disabled ? href : '';
+
+        if (appearance.startsWith('link')) {
+            return (
+                <SolarLink
+                    {...props}
+                    className={classList}
+                    id={id}
+                    aria-disabled={disabled && href ? true : undefined}
+                    aria-live="polite"
+                    autoFocus={autoFocus}
+                    disabled={isLoading || (disabled && !href)}
+                    href={href ? url : undefined}
+                    form={!href && form ? form : undefined}
+                    ref={ref}
+                    // type={href ? undefined : type} need to add this to solar
+                    // tabIndex={href && disabled ? -1 : undefined} need to add this to solar
+                    // role={href ? 'button' : null} not sure about this one
+                    target={href && target ? target : undefined}
+                    useFocusVisible={hasFocusVisible}>
+                    {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
+                    {isLoading && (
+                        <span className="cmds-button__loading-wrapper">
+                            <span className="cmds-g-visuallyhidden">Currently loading...</span>
+                            <Spinner />
+                        </span>
+                    )}
+                    {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
+                    <span className="cmds-button__text">{children}</span>
+                    {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
+                </SolarLink>
+            );
+        }
+        return (
+            <SolarButton
+                {...props}
+                className={classList}
+                id={id}
+                aria-disabled={disabled && href ? true : undefined}
+                aria-live="polite"
+                autoFocus={autoFocus}
+                disabled={isLoading || (disabled && !href)}
+                href={href ? url : undefined}
+                form={!href && form ? form : undefined}
+                ref={ref}
+                // type={href ? undefined : type} need to add this to solar
+                // tabIndex={href && disabled ? -1 : undefined} need to add this to solar
+                // role={href ? 'button' : null} not sure about this one
+                target={href && target ? target : undefined}
+                useFocusVisible={hasFocusVisible}>
                 {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
                 {isLoading && (
                     <span className="cmds-button__loading-wrapper">
@@ -170,7 +199,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(
                 {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
                 <span className="cmds-button__text">{children}</span>
                 {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
-            </span>
+            </SolarButton>
         );
     }
 );

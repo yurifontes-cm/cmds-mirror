@@ -1,11 +1,9 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
+@import '@solar/react-link/dist/style.css';
+@import '@solar/react-button/dist/style.css';
 
 :root {
-    --cmds-interface-button-border-color: $cmds-button-primary-border-color $cmds-button-primary-border-color
-        $cmds-button-primary-border-bottom-color $cmds-button-primary-border-color;
-    --cmds-interface-button-text-shadow: $cmds-button-text-shadow-props $cmds-button-primary-text-shadow-color;
-    --cmds-interface-button-box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color;
     --cmds-interface-button-font-size: medium;
     --cmds-interface-button-font-weight: $cmds-g-font-weight-bold;
     --cmds-interface-button-icon-size: auto;
@@ -13,28 +11,6 @@
     --cmds-interface-button-link-icon-spacing: rem($cmds-g-space-tiny);
     --cmds-interface-button-border-radius: rem($cmds-button-border-radius);
     --cmds-interface-button-padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
-
-    /** Primary */
-    --cmds-interface-button-primary-background: $cmds-button-primary-background-color
-        linear-gradient(to bottom, $cmds-button-primary-gradient-top-color, $cmds-button-primary-gradient-bottom-color);
-    --cmds-interface-button-primary-text-color: $cmds-button-primary-foreground-color;
-    --cmds-interface-button-primary-text-color-hover: $cmds-button-primary-foreground-color;
-    --cmds-interface-button-primary-background-hover: $cmds-button-primary-background-color-hover
-        linear-gradient(
-            to bottom,
-            $cmds-button-primary-gradient-top-color-hover,
-            rgba($cmds-button-primary-gradient-top-color-hover, 0)
-        );
-    --cmds-interface-button-primary-box-shadow-active: inset 0 1px 0
-            rgba($cmds-button-primary-box-shadow-color-active, 0.08),
-        inset -2px 0 0 rgba($cmds-button-primary-box-shadow-color-active, 0.03);
-    --cmds-interface-button-primary-text-shadow-active: $cmds-button-text-shadow-props-active
-        $cmds-button-primary-text-shadow-color;
-    --cmds-interface-button-primary-focus-inset-shadow-color: $cmds-button-primary-box-shadow-color;
-    --cmds-interface-button-primary-focus-ring-gap-color: $cmds-g-color-white;
-    --cmds-interface-button-primary-focus-ring-gap-weight: 2px;
-    --cmds-interface-button-primary-focus-ring-color: $cmds-g-color-blue-400;
-    --cmds-interface-button-primary-focus-ring-weight: 4px;
 
     /** Flat Primary */
     --cmds-interface-button-flat-primary-background: $cmds-button-primary-background-color;
@@ -60,38 +36,20 @@
  */
 
 .cmds-button {
-    border: 1px solid transparent;
-    border-radius: var(--cmds-interface-button-border-radius);
-    box-shadow: none;
-    display: inline-block;
-    font-weight: var(--cmds-interface-button-font-weight);
-    line-height: 1; // [1]
-    outline: 0;
-    padding: var(--cmds-interface-button-padding);
-    text-decoration: none;
+    --solar-interface-button-padding: var(--cmds-interface-button-padding);
     // stylelint-disable-next-line max-line-length
-    transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
+    --solar-interface-button-transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
-    white-space: nowrap;
-}
 
-.cmds-button:active {
-    transform: $cmds-button-transform-pressed;
-}
+    --solar-interface-button-focus-inner-ring-color: var(--cmds-interface-button-flat-primary-focus-ring-gap-color);
+    --solar-interface-button-focus-inner-ring-size: var(--cmds-interface-button-flat-primary-focus-ring-gap-weight);
+    --solar-interface-button-focus-outer-ring-size: var(--cmds-interface-button-flat-primary-focus-ring-weight);
+    --solar-interface-button-focus-outer-ring-color: var(--cmds-interface-button-flat-primary-focus-ring-color);
 
-/**
- * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
- */
+    --solar-interface-button-inner-gap: var(--cmds-interface-button-icon-spacing);
+    --solar-interface-link-inner-gap: var(--cmds-interface-button-link-icon-spacing);
 
-.cmds-button.cmds-button--has-focus-visible:focus {
-    box-shadow: none;
-    outline: 0;
-}
-
-.cmds-button:focus,
-.cmds-button.cmds-button--has-focus-visible:focus-visible {
-    box-shadow: $cmds-button-box-shadow-focus;
-    outline: 0;
+    display: inline-block;
 }
 
 .cmds-button .cmds-spinner__indicator {
@@ -99,93 +57,26 @@
 }
 
 /**
- * Primary.
- */
-
-.cmds-button.cmds-button--primary,
-.cmds-button.cmds-button--danger {
-    background: var(--cmds-interface-button-primary-background);
-    // border width style color
-    // border top right bottom left topstyle rightstyle bottom left //
-    border-color: var(--cmds-interface-button-border-color);
-    // stylelint-disable-next-line max-line-length
-    box-shadow: var(--cmds-interface-button-box-shadow);
-    color: var(--cmds-interface-button-primary-text-color);
-    font-size: var(--cmds-interface-button-font-size);
-    // stylelint-disable-next-line max-line-length
-    text-shadow: var(--cmds-interface-button-text-shadow);
-}
-
-.cmds-button.cmds-button--primary:hover,
-.cmds-button.cmds-button--danger:hover {
-    background: var(--cmds-interface-button-primary-background-hover);
-    color: var(--cmds-interface-button-primary-text-color-hover); // [3]
-}
-
-/**
- * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
- */
-
-.cmds-button.cmds-button--primary.cmds-button--has-focus-visible:focus,
-.cmds-button.cmds-button--danger.cmds-button--has-focus-visible:focus {
-    box-shadow: none;
-}
-
-.cmds-button.cmds-button--primary:focus,
-.cmds-button.cmds-button--danger:focus,
-.cmds-button.cmds-button--primary.cmds-button--has-focus-visible:focus-visible,
-.cmds-button.cmds-button--danger.cmds-button--has-focus-visible:focus-visible {
-    box-shadow: inset $cmds-button-box-shadow-props var(--cmds-interface-button-primary-focus-inset-shadow-color),
-        0 0 0 var(--cmds-interface-button-primary-focus-ring-gap-weight)
-            var(--cmds-interface-button-primary-focus-ring-gap-color),
-        0 0 0 var(--cmds-interface-button-primary-focus-ring-weight)
-            var(--cmds-interface-button-primary-focus-ring-color);
-}
-
-.cmds-button.cmds-button--primary:active,
-.cmds-button.cmds-button--danger:active {
-    // stylelint-disable-next-line max-line-length
-    box-shadow: var(--cmds-interface-button-primary-box-shadow-active);
-    text-shadow: var(--cmds-interface-button-primary-text-shadow-active);
-}
-
-/**
  * Flat primary
  */
 
 .cmds-button.cmds-button--flat-primary {
-    background: var(--cmds-interface-button-flat-primary-background);
+    --solar-interface-button-background: var(--cmds-interface-button-flat-primary-background);
+    --solar-interface-button-text-color: var(--cmds-interface-button-flat-primary-text-color);
+    --solar-interface-button-transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+    --solar-interface-button-box-shadow: $cmds-g-elevation-1;
+    --solar-interface-button-hover-box-shadow: $cmds-g-elevation-2;
+    --solar-interface-button-hover-background: var(--cmds-interface-button-flat-primary-background);
+    --solar-interface-button-focus-background: var(--cmds-interface-button-flat-primary-background);
+    --solar-interface-button-active-box-shadow: inset 0px 4px 16px rgba(17, 19, 36, 0.18);
+    --solar-interface-button-active-background: var(--cmds-interface-button-flat-primary-background);
+    --solar-interface-button-disabled-background: $cmds-button-primary-disabled-background-color none;
+    --solar-interface-button-disabled-text-color: $cmds-button-primary-disabled-color;
+    --solar-interface-button-disabled-opacity: 1;
+
+    border: 1px solid;
     border-color: var(--cmds-interface-button-flat-primary-background);
-    box-shadow: $cmds-g-elevation-1;
-    color: var(--cmds-interface-button-flat-primary-text-color);
     font-size: var(--cmds-interface-button-font-size);
-    font-weight: $cmds-g-font-weight--medium;
-    transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
-}
-
-.cmds-button.cmds-button--flat-primary:hover {
-    box-shadow: $cmds-g-elevation-2;
-}
-
-/**
-  * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
-  */
-
-.cmds-button.cmds-button--flat-primary.cmds-button--has-focus-visible:focus {
-    box-shadow: none;
-}
-
-.cmds-button.cmds-button--flat-primary:focus,
-.cmds-button.cmds-button--flat-primary.cmds-button--has-focus-visible:focus-visible {
-    box-shadow: 0 0 0 var(--cmds-interface-button-flat-primary-focus-ring-gap-weight)
-            var(--cmds-interface-button-flat-primary-focus-ring-gap-color),
-        0 0 0 var(--cmds-interface-button-flat-primary-focus-ring-weight)
-            var(--cmds-interface-button-flat-primary-focus-ring-color);
-}
-
-.cmds-button.cmds-button--flat-primary:active,
-.cmds-button.cmds-button--flat-primary.cmds-button--has-focus-visible:active {
-    box-shadow: inset 0px 4px 16px rgba(17, 19, 36, 0.18);
 }
 
 /**
@@ -193,35 +84,25 @@
  */
 
 .cmds-button.cmds-button--secondary {
-    background-color: $cmds-button-secondary-background-color;
+    --solar-interface-button-background: $cmds-button-secondary-background-color;
+    --solar-interface-button-text-color: $cmds-button-secondary-foreground-color;
+    --solar-interface-button-box-shadow: none;
+    --solar-interface-button-hover-box-shadow: none;
+    --solar-interface-button-hover-background: $cmds-button-secondary-background-hover-color;
+    --solar-interface-button-hover-text-color: $cmds-button-secondary-foreground-color;
+    --solar-interface-button-focus-background: $cmds-button-secondary-background-focus-color;
+    --solar-interface-button-focus-text-color: $cmds-button-secondary-foreground-color;
+    --solar-interface-button-active-background: $cmds-button-secondary-background-color;
+    --solar-interface-button-active-text-color: $cmds-button-secondary-foreground-color;
+    --solar-interface-button-active-box-shadow: none;
+    --solar-interface-button-disabled-background: $cmds-button-secondary-disabled-background-color;
+    --solar-interface-button-disabled-text-color: $cmds-button-secondary-disabled-color;
+    --solar-interface-button-disabled-opacity: 1;
+
+    border: 1px solid;
     border-color: $cmds-button-secondary-border-color;
-    // stylelint-disable-next-line max-line-length
-    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color;
-    color: $cmds-button-secondary-foreground-color;
-    text-shadow: none;
-}
-
-.cmds-button.cmds-button--secondary:hover {
-    background-color: $cmds-button-secondary-background-hover-color;
-}
-
-/**
- * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
- */
-
-.cmds-button.cmds-button--secondary.cmds-button--has-focus-visible:focus {
-    box-shadow: none;
-}
-
-.cmds-button.cmds-button--secondary:focus,
-.cmds-button.cmds-button--secondary.cmds-button--has-focus-visible:focus-visible {
-    background-color: $cmds-button-secondary-background-focus-color;
-    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color,
-        $cmds-button-box-shadow-focus;
-}
-
-.cmds-button.cmds-button--secondary:active {
-    text-shadow: none;
+    font-size: var(--cmds-interface-button-font-size);
+    font-weight: var(--cmds-interface-button-font-weight);
 }
 
 /**
@@ -229,9 +110,9 @@
  */
 
 .cmds-button.cmds-button--small {
+    --solar-interface-button-padding: rem($cmds-button-small-padding-ends) rem($cmds-button-small-padding-sides);
     font-size: rem($cmds-button-small-font-size);
-    // stylelint-disable-next-line max-line-length
-    padding: rem($cmds-button-small-padding-ends) rem($cmds-button-small-padding-sides);
+    font-weight: var(--cmds-interface-button-font-weight);
 }
 
 /**
@@ -239,11 +120,7 @@
  */
 
 .cmds-button--full {
-    width: 100%;
-}
-
-.cmds-button--full .cmds-button__inner {
-    justify-content: center;
+    --solar-interface-button-width: 100%;
 }
 
 /**
@@ -255,148 +132,57 @@
 .cmds-button:disabled,
 .cmds-button.is-disabled {
     background-image: none;
-    pointer-events: none; // [1]
-    user-select: none;
 }
 
-.cmds-button.cmds-button--primary:disabled,
-.cmds-button.cmds-button--primary.is-disabled,
-.cmds-button.cmds-button--danger:disabled,
-.cmds-button.cmds-button--danger.is-disabled,
 .cmds-button.cmds-button--flat-primary:disabled,
 .cmds-button.cmds-button--flat-primary.is-disabled {
-    background: $cmds-button-primary-disabled-background-color none;
     border-color: $cmds-button-primary-disabled-border-color;
     box-shadow: none;
-    color: $cmds-button-primary-disabled-color;
-    text-shadow: none;
 }
 
 .cmds-button.cmds-button--secondary:disabled,
 .cmds-button.cmds-button--secondary.is-disabled {
-    background-color: $cmds-button-secondary-disabled-background-color;
     border-color: $cmds-button-secondary-disabled-border-color;
     box-shadow: none;
-    color: $cmds-button-secondary-disabled-color;
-    text-shadow: none;
 }
 
 /**
  * Link.
- * 1. Explicit reset of `border-radius` due to Firefox inheriting `border-radius` on the focus outline.
- * 2. Remove box shadow on focused state so that we don’t get a transition effect from the base class.
- * 3. We need `!important` to override old components that are importing Button CSS and have exactly the same selector.
+ * 1. Remove box shadow on focused state so that we don’t get a transition effect from the base class.
+ * 2. We need `!important` to override old components that are importing Button CSS and have exactly the same selector.
  */
 
 .cmds-button.cmds-button--link {
-    border-radius: 0; // [1]
-    color: $cmds-button-link-foreground-color;
-    font-weight: $cmds-g-font-weight-normal;
-    padding: 0;
+    --solar-interface-link-text-color: $cmds-button-link-foreground-color;
+    --solar-interface-link-focus-outer-ring-color: $cmds-button-link-outline-color-focus;
+    --solar-interface-link-hover-text-color: $cmds-g-color-blue-800;
+    --solar-interface-link-active-text-color: $cmds-g-color-blue-800;
+    --solar-interface-link-focus-text-color: $cmds-button-link-foreground-color;
+    --solar-interface-link-visited-text-color: $cmds-button-link-foreground-color;
+    --solar-interface-link-disabled-text-color: $cmds-button-link-foreground-color;
+    --solar-interface-link-disabled-opacity: 0.5;
 }
 
 .cmds-button.cmds-button--link-secondary {
-    border-radius: 0; // [1]
-    color: $cmds-g-color-link-secondary;
-    font-weight: $cmds-button-link-secondary-font-weight;
-    padding: 0;
-}
-
-.cmds-button.cmds-button--link:active,
-.cmds-button.cmds-button--link-secondary:active {
-    transform: translateY(0);
-}
-
-.cmds-button.cmds-button--link:hover {
-    color: $cmds-g-color-blue-800;
-}
-
-.cmds-button.cmds-button--link-secondary:hover {
-    color: $cmds-g-color-text-primary;
-}
-
-/**
- * The order of the following three rules are important; we are using the cascade to avoid unwanted overriding.
- */
-
-.cmds-button.cmds-button--link.cmds-button--has-focus-visible:focus,
-.cmds-button.cmds-button--link-secondary.cmds-button--has-focus-visible:focus {
-    outline: 0;
-}
-
-.cmds-button.cmds-button--link:focus,
-.cmds-button.cmds-button--link.cmds-button--has-focus-visible:focus-visible {
-    box-shadow: none; // [2]
-    outline: 2px solid $cmds-button-link-outline-color-focus;
-    outline-offset: 2px;
-}
-
-.cmds-button.cmds-button--link-secondary:focus,
-.cmds-button.cmds-button--link-secondary.cmds-button--has-focus-visible:focus-visible {
-    box-shadow: none; // [2]
-    outline: 2px solid $cmds-button-link-secondary-outline-color-focus;
-    outline-offset: 2px;
-}
-
-.cmds-button.cmds-button--link .cmds-button__text,
-.cmds-button.cmds-button--link:focus .cmds-button__text,
-.cmds-button.cmds-button--link:hover .cmds-button__text,
-.cmds-button.cmds-button--link-secondary .cmds-button__text,
-.cmds-button.cmds-button--link-secondary:focus .cmds-button__text,
-.cmds-button.cmds-button--link-secondary:hover .cmds-button__text {
-    text-decoration: underline !important; // [4]
+    --solar-interface-link-text-color: $cmds-g-color-link-secondary;
+    --solar-interface-link-focus-outer-ring-color: $cmds-button-link-secondary-outline-color-focus;
+    --solar-interface-link-hover-text-color: $cmds-g-color-text-primary;
+    --solar-interface-link-active-text-color: $cmds-g-color-text-primary;
+    --solar-interface-link-focus-text-color: $cmds-g-color-link-secondary;
+    --solar-interface-link-visited-text-color: $cmds-g-color-link-secondary;
+    --solar-interface-link-disabled-text-color: $cmds-g-color-link-secondary;
+    --solar-interface-link-disabled-opacity: 0.5;
 }
 
 .cmds-button.cmds-button--link-destructive {
-    border-radius: 0; // [1]
-    color: $cmds-button-link-destructive-color;
-    font-weight: $cmds-button-link-destructive-font-weight;
-    padding: 0;
-    text-decoration: underline;
-
-    &:active {
-        transform: translateY(0);
-    }
-}
-
-/**
- * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
- */
-
-.cmds-button.cmds-button--link-destructive.cmds-button--has-focus-visible:focus {
-    outline: none;
-}
-
-.cmds-button.cmds-button--link-destructive:focus,
-.cmds-button.cmds-button--link-destructive.cmds-button--has-focus-visible:focus-visible {
-    box-shadow: none;
-    outline: 2px solid $cmds-button-link-destructive-color;
-    outline-offset: 2px;
-}
-
-/**
- * 1. Remove flex from inner part of link appearance so it can be used inline – only if it has no icon.
- * 2. Space between text and icon in link appearances is 8px. (Other appearances is 12px.)
- */
-
-:not(.cmds-button--has-icon).cmds-button--link .cmds-button__inner,
-:not(.cmds-button--has-icon).cmds-button--link-secondary .cmds-button__inner {
-    display: inline; // [1]
-}
-
-.cmds-button.cmds-button--has-icon.cmds-button--link .cmds-button__inner > * + *,
-.cmds-button.cmds-button--has-icon.cmds-button--link-secondary .cmds-button__inner > * + * {
-    margin-left: var(--cmds-interface-button-link-icon-spacing); // [2]
-}
-
-// Disabled.
-.cmds-button--link:disabled,
-.cmds-button--link.is-disabled,
-.cmds-button--link-secondary:disabled,
-.cmds-button--link-secondary.is-disabled,
-.cmds-button--link-destructive:disabled,
-.cmds-button--link-destructive.is-disabled {
-    opacity: 0.5; // $cmds-g-opacity-disabled is 0.6
+    --solar-interface-link-text-color: $cmds-button-link-destructive-color;
+    --solar-interface-link-focus-outer-ring-color: $cmds-button-link-destructive-color;
+    --solar-interface-link-hover-text-color: $cmds-button-link-destructive-color;
+    --solar-interface-link-active-text-color: $cmds-button-link-destructive-color;
+    --solar-interface-link-focus-text-color: $cmds-button-link-destructive-color;
+    --solar-interface-link-visited-text-color: $cmds-button-link-destructive-color;
+    --solar-interface-link-disabled-text-color: $cmds-button-link-destructive-color;
+    --solar-interface-link-disabled-opacity: 0.5;
 }
 
 /**
@@ -404,12 +190,28 @@
  */
 
 .cmds-button.cmds-button--outline {
-    background-color: $cmds-button-envelope-outline-background-color;
+    --solar-interface-button-disabled-opacity: 1;
+    --solar-interface-button-background: $cmds-button-envelope-outline-background-color;
+    --solar-interface-button-text-color: $cmds-button-envelope-outline-color;
+    --solar-interface-button-padding: var(--cmds-interface-button-outline-padding);
+
+    --solar-interface-button-box-shadow: none;
+    --solar-interface-button-hover-box-shadow: none;
+
+    --solar-interface-button-hover-background: $cmds-button-envelope-outline-background-color;
+    --solar-interface-button-hover-text-color: $cmds-button-envelope-outline-color;
+    --solar-interface-button-focus-background: $cmds-button-envelope-outline-background-color;
+    --solar-interface-button-focus-text-color: $cmds-button-envelope-outline-color;
+    --solar-interface-button-active-background: $cmds-button-envelope-outline-background-color;
+    --solar-interface-button-active-text-color: $cmds-button-envelope-outline-color;
+    --solar-interface-button-active-box-shadow: none;
+    --solar-interface-button-disabled-background: $cmds-button-envelope-outline-background-color;
+    --solar-interface-button-disabled-text-color: $cmds-button-envelope-outline-disabled-color;
+    --solar-interface-button-disabled-opacity: 1;
+
+    border: 1px solid;
     border-color: $cmds-button-envelope-outline-border-color;
-    color: $cmds-button-envelope-outline-color;
-    font-weight: $cmds-g-font-weight-normal;
     line-height: rem(24);
-    padding: var(--cmds-interface-button-outline-padding);
 
     &:active {
         transform: none;
@@ -427,16 +229,13 @@
 .cmds-button.cmds-button--outline.cmds-button--small {
     font-size: rem($cmds-g-font-size--small);
     line-height: rem(22);
-    padding: rem($cmds-button-small-envelope-padding-ends) rem($cmds-button-small-envelope-padding-sides);
+    --solar-interface-button-padding: rem($cmds-button-small-envelope-padding-ends)
+        rem($cmds-button-small-envelope-padding-sides);
 }
 
 .cmds-button.cmds-button--outline:disabled,
 .cmds-button.cmds-button--outline.is-disabled {
-    background-color: $cmds-button-envelope-outline-background-color;
     border-color: $cmds-button-envelope-outline-disabled-border-color;
-    box-shadow: none;
-    color: $cmds-button-envelope-outline-disabled-color;
-    text-shadow: none;
 }
 
 /**
@@ -444,53 +243,42 @@
  */
 
 .cmds-button.cmds-button--text {
-    color: $cmds-button-envelope-text-color;
-    font-weight: $cmds-g-font-weight-normal;
+    --solar-interface-button-disabled-opacity: 1;
+    --solar-interface-button-text-color: $cmds-button-envelope-text-color;
+    --solar-interface-button-background: $cmds-g-color-white;
+    --solar-interface-button-hover-background: $cmds-button-envelope-text-background-color;
+    --solar-interface-button-hover-text-color: $cmds-button-envelope-text-color;
+    --solar-interface-button-focus-background: $cmds-button-envelope-text-background-color-focus;
+    --solar-interface-button-focus-text-color: $cmds-button-envelope-text-color;
+    --solar-interface-button-active-background: $cmds-button-envelope-text-background-color-focus;
+    --solar-interface-button-active-text-color: $cmds-button-envelope-text-color;
+    --solar-interface-button-disabled-text-color: $cmds-button-envelope-text-disabled-color;
+    --solar-interface-button-disabled-background: $cmds-g-color-white;
+
+    --solar-interface-button-box-shadow: none;
+    --solar-interface-button-hover-box-shadow: none;
+    --solar-interface-button-active-box-shadow: none;
+    --solar-interface-button-padding: var(--cmds-interface-button-text-padding);
+
     line-height: rem(24);
-    padding: var(--cmds-interface-button-text-padding);
 
     &:hover {
-        background-color: $cmds-button-envelope-text-background-color;
         border-color: $cmds-button-envelope-text-border-color;
     }
-
-    &:focus,
-    &:active {
-        background-color: $cmds-button-envelope-text-background-color-focus;
-    }
-}
-
-.cmds-button.cmds-button--text:disabled,
-.cmds-button.cmds-button--text.is-disabled {
-    color: $cmds-button-envelope-text-disabled-color;
 }
 
 .cmds-button.cmds-button--text.cmds-button--small {
+    --solar-interface-button-padding: rem($cmds-button-small-envelope-padding-ends)
+        rem($cmds-button-small-envelope-padding-sides);
     font-size: rem($cmds-g-font-size--small);
     line-height: rem(22);
-    padding: rem($cmds-button-small-envelope-padding-ends) rem($cmds-button-small-envelope-padding-sides);
 }
 
 /**
- * If the icon is rendered wrap the button text node and the icon in this
- * inner `<span>` container so Flexbox can be used to easily vertically align
- * them both. Cannot put this on the base element due to Flexbox not working on
- * `<button>` elements in some browsers—mainly Firefox—see:
- * https://bugzilla.mozilla.org/show_bug.cgi?id=984869.
+ * Icon.
  *
- * 1. Ensure JavaScript events fire on parent element.
+ * 1. Removes vertical whitespace around the icon in an icon button.
  */
-
-.cmds-button__inner {
-    align-items: center;
-    display: flex;
-    pointer-events: none; // [1]
-    position: relative;
-}
-
-.cmds-button.cmds-button--has-icon .cmds-button__inner > * + * {
-    margin-left: var(--cmds-interface-button-icon-spacing);
-}
 
 .cmds-button__icon-slot {
     flex-shrink: 0;
@@ -500,12 +288,6 @@
     height: var(--cmds-interface-button-icon-size);
     width: var(--cmds-interface-button-icon-size);
 }
-
-/**
- * Icon.
- *
- * 1. Removes vertical whitespace around the icon in an icon button.
- */
 
 .cmds-button--icon-only {
     padding: rem($cmds-button-padding-ends);
