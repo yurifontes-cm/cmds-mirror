@@ -48,8 +48,6 @@
 
     --solar-interface-button-inner-gap: var(--cmds-interface-button-icon-spacing);
     --solar-interface-link-inner-gap: var(--cmds-interface-button-link-icon-spacing);
-
-    display: inline-block;
 }
 
 .cmds-button .cmds-spinner__indicator {
@@ -77,6 +75,7 @@
     border: 1px solid;
     border-color: var(--cmds-interface-button-flat-primary-background);
     font-size: var(--cmds-interface-button-font-size);
+    font-weight: $cmds-g-font-weight--medium;
 }
 
 /**
@@ -112,6 +111,9 @@
 .cmds-button.cmds-button--small {
     --solar-interface-button-padding: rem($cmds-button-small-padding-ends) rem($cmds-button-small-padding-sides);
     font-size: rem($cmds-button-small-font-size);
+}
+
+.cmds-button.cmds-button.cmds-button--secondary.cmds-button--small {
     font-weight: var(--cmds-interface-button-font-weight);
 }
 
