@@ -111,7 +111,7 @@ $cmds-button-text-shadow-props-active: 0 -1px 1px;
 $cmds-button-transform-pressed: translateY(1px);
 $cmds-button-transition: 0.1s;
 
- .cmds-g-button {
+.cmds-g-button {
     border: 1px solid transparent;
     border-radius: px($cmds-button-border-radius);
     box-shadow: none;
@@ -127,7 +127,7 @@ $cmds-button-transition: 0.1s;
     white-space: nowrap;
  }
 
- .cmds-g-button:active {
+.cmds-g-button:active {
     transform: $cmds-button-transform-pressed;
 }
 
@@ -136,7 +136,7 @@ $cmds-button-transition: 0.1s;
  * Flat primary (made primary by default)
  */
 
- .cmds-g-button.cmds-g-button--primary {
+.cmds-g-button.cmds-g-button--primary {
     background: $cmds-button-primary-background-color;
     border-color: $cmds-button-primary-background-color;
     box-shadow: $cmds-g-elevation-1;
@@ -166,7 +166,7 @@ $cmds-button-transition: 0.1s;
  * Secondary.
  */
 
- .cmds-g-button.cmds-g-button--secondary {
+.cmds-g-button.cmds-g-button--secondary {
     background-color: $cmds-button-secondary-background-color;
     border-color: $cmds-button-secondary-border-color;
     // stylelint-disable-next-line max-line-length
@@ -193,7 +193,7 @@ $cmds-button-transition: 0.1s;
  * Small button.
  */
 
- .cmds-g-button.cmds-g-button--small {
+.cmds-g-button.cmds-g-button--small {
     font-size: px($cmds-button-small-font-size);
     // stylelint-disable-next-line max-line-length
     padding: px($cmds-button-small-padding-ends) px($cmds-button-small-padding-sides);
@@ -243,7 +243,6 @@ $cmds-button-transition: 0.1s;
     color: $cmds-button-secondary-disabled-color;
     text-shadow: none;
 }
-
 
 .cmds-g-button__inner {
     align-items: center;
