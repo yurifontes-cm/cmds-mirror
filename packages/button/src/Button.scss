@@ -262,6 +262,7 @@
     --solar-interface-button-active-box-shadow: none;
     --solar-interface-button-padding: var(--cmds-interface-button-text-padding);
 
+    border: 1px solid;
     line-height: rem(24);
 
     &:hover {
