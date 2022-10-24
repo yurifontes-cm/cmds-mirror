@@ -1,3 +1,6 @@
+#### 16.2.0 (24 Oct 2022)
+* Add: Global classes for component shims. `cmds-g-button cmds-g-button--primary` and `cmds-g-button--secondary` as well as `cmds-g-icon` and `cmds-g-icon--size-` classes. For use in older `.aspx` and `.cshtml` pages without react.
+
 #### 16.1.0 (21 April 2022)
 * Add: Focus classes that can be added `button` and `a` elements.
 
