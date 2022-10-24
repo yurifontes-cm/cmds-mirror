@@ -1,5 +1,7 @@
 import React, {PureComponent, forwardRef} from 'react';
 import classNames from 'classnames';
+import {Button as SolarButton} from '@solar/react-button';
+import {Link as SolarLink} from '@solar/react-link';
 import './IconButton.scss';
 
 export interface Props {
@@ -40,10 +42,10 @@ export interface Props {
      * A unique identifier for the component.
      */
     id: string;
-    onBlur?: (event: React.FormEvent<HTMLButtonElement>) => void;
-    onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onBlur?: (event: React.FormEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
+    onClick?: (event: React.FormEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
     onKeyDown?: (event: React.KeyboardEvent) => void;
-    onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onFocus?: (event: React.FormEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
     /**
      * Specifies the target location of a link within the component, if `href` is provided.
      */
@@ -78,9 +80,6 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(
         }: Props,
         ref
     ) => {
-        // Tag needs to be uppercase to work
-        const Tag = href ? 'a' : 'button';
-
         const classList = classNames({
             'cmds-icon-button': true,
             'is-disabled': disabled && href,
@@ -90,30 +89,56 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(
             'cmds-icon-button--has-focus-visible': hasFocusVisible,
         });
 
-        return React.createElement(
-            Tag,
-            {
-                ...props,
-                'aria-disabled': disabled && href ? true : undefined,
-                'aria-label': iconTitle,
-                'aria-live': 'polite',
-                autoFocus,
-                className: classList,
-                disabled: disabled && !href,
-                href: href && !disabled ? href : undefined,
-                form: !href && form ? form : undefined,
-                id,
-                ref,
-                role: href ? 'button' : null,
-                tabIndex: href && disabled ? -1 : undefined,
-                type: href ? undefined : type,
-                target: href && target ? target : undefined,
-            },
-            <span className="cmds-icon-button__inner">
-                <span className="cmds-icon-button__svg-title">{iconTitle}</span>
-                {children}
-            </span>
+        const url = href && !disabled ? href : '';
+
+        return (
+            <SolarButton
+                {...props}
+                className={classList}
+                id={id}
+                aria-disabled={disabled && href ? true : undefined}
+                aria-live="polite"
+                autoFocus={autoFocus}
+                disabled={disabled && !href}
+                href={href ? url : undefined}
+                form={!href && form ? form : undefined}
+                ref={ref}
+                // type={href ? undefined : type} need to add this to solar
+                // tabIndex={href && disabled ? -1 : undefined} need to add this to solar
+                // role={href ? 'button' : null} not sure about this one
+                target={href && target ? target : undefined}
+                useFocusVisible={hasFocusVisible}>
+                <span className="cmds-icon-button__inner">
+                    <span className="cmds-icon-button__svg-title">{iconTitle}</span>
+                    {children}
+                </span>
+            </SolarButton>
         );
+
+        // return React.createElement(
+        //     Tag,
+        //     {
+        //         ...props,
+        //         'aria-disabled': disabled && href ? true : undefined,
+        //         'aria-label': iconTitle,
+        //         'aria-live': 'polite',
+        //         autoFocus,
+        //         className: classList,
+        //         disabled: disabled && !href,
+        //         href: href && !disabled ? href : undefined,
+        //         form: !href && form ? form : undefined,
+        //         id,
+        //         ref,
+        //         role: href ? 'button' : null,
+        //         tabIndex: href && disabled ? -1 : undefined,
+        //         type: href ? undefined : type,
+        //         target: href && target ? target : undefined,
+        //     },
+        //     <span className="cmds-icon-button__inner">
+        //         <span className="cmds-icon-button__svg-title">{iconTitle}</span>
+        //         {children}
+        //     </span>
+        // );
     }
 );
 
