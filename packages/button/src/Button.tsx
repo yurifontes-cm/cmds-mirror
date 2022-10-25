@@ -80,7 +80,7 @@ export interface Props {
      */
     target?: string;
     /** Specifies the button type in HTML. */
-    type?: string;
+    type?: 'button' | 'submit';
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -124,12 +124,14 @@ const Button = forwardRef<HTMLButtonElement, Props>(
         }: Props,
         ref
     ) => {
+        const isDisabled = isLoading || (disabled && !href);
+
         const classList = classNames({
             'cmds-button': true,
             [`cmds-button--version-${version}`]: true,
             [`cmds-button--${appearance}`]: appearance && !isIconOnly,
             [`cmds-button--${size}`]: size,
-            'is-disabled': isLoading || (disabled && href),
+            'is-disabled': isDisabled,
             'is-loading': isLoading,
             'cmds-button--none': isIconOnly,
             'cmds-button--has-icon': iconSlotLeft || iconSlotRight,
@@ -150,20 +152,21 @@ const Button = forwardRef<HTMLButtonElement, Props>(
                     aria-disabled={disabled && href ? true : undefined}
                     aria-live="polite"
                     autoFocus={autoFocus}
-                    disabled={isLoading || (disabled && !href)}
+                    disabled={isDisabled}
                     href={href ? url : undefined}
                     form={!href && form ? form : undefined}
                     ref={ref}
-                    // type={href ? undefined : type} need to add this to solar
-                    // tabIndex={href && disabled ? -1 : undefined} need to add this to solar
-                    // role={href ? 'button' : null} not sure about this one
-                    target={href && target ? target : undefined}
+                    type={type}
+                    tabIndex={href && disabled ? -1 : undefined}
+                    target={target}
                     useFocusVisible={hasFocusVisible}>
                     {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
                     {isLoading && (
                         <span className="cmds-button__loading-wrapper">
                             <span className="cmds-g-visuallyhidden">Currently loading...</span>
-                            <Spinner />
+                            <span className="cmds-button__spinner-wrapper">
+                                <Spinner />
+                            </span>
                         </span>
                     )}
                     {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
@@ -180,14 +183,13 @@ const Button = forwardRef<HTMLButtonElement, Props>(
                 aria-disabled={disabled && href ? true : undefined}
                 aria-live="polite"
                 autoFocus={autoFocus}
-                disabled={isLoading || (disabled && !href)}
+                disabled={isDisabled}
                 href={href ? url : undefined}
                 form={!href && form ? form : undefined}
                 ref={ref}
-                // type={href ? undefined : type} need to add this to solar
-                // tabIndex={href && disabled ? -1 : undefined} need to add this to solar
-                // role={href ? 'button' : null} not sure about this one
-                target={href && target ? target : undefined}
+                type={type}
+                tabIndex={href && disabled ? -1 : undefined}
+                target={target}
                 useFocusVisible={hasFocusVisible}>
                 {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
                 {isLoading && (

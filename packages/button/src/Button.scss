@@ -40,7 +40,7 @@
     // stylelint-disable-next-line max-line-length
     --solar-interface-button-transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
-
+    --solar-interface-button-border-radius: var(--cmds-interface-button-border-radius);
     --solar-interface-button-focus-inner-ring-color: var(--cmds-interface-button-flat-primary-focus-ring-gap-color);
     --solar-interface-button-focus-inner-ring-size: var(--cmds-interface-button-flat-primary-focus-ring-gap-weight);
     --solar-interface-button-focus-outer-ring-size: var(--cmds-interface-button-flat-primary-focus-ring-weight);
@@ -62,6 +62,7 @@
     --solar-interface-button-background: var(--cmds-interface-button-flat-primary-background);
     --solar-interface-button-text-color: var(--cmds-interface-button-flat-primary-text-color);
     --solar-interface-button-transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+    --solar-interface-button-border-radius: var(--cmds-interface-button-flat-primary-border-radius);
     --solar-interface-button-box-shadow: $cmds-g-elevation-1;
     --solar-interface-button-hover-box-shadow: $cmds-g-elevation-2;
     --solar-interface-button-hover-background: var(--cmds-interface-button-flat-primary-background);
@@ -339,14 +340,32 @@
  * 1. Center the spinner during the loading state.
  */
 
-.cmds-button__loading-wrapper {
+.cmds-button:not(.cmds-button--link, .cmds-button--link-secondary, .cmds-button--link-destructive)
+    .cmds-button__loading-wrapper {
     left: 50%; // [1]
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%); // [1]
 }
 
-.cmds-button.is-loading .cmds-button__text,
-.cmds-button.is-loading .cmds-button__icon-slot {
+.cmds-button.is-loading:not(.cmds-button--link, .cmds-button--link-secondary, .cmds-button--link-destructive)
+    .cmds-button__text,
+.cmds-button.is-loading:not(.cmds-button--link, .cmds-button--link-secondary, .cmds-button--link-destructive)
+    .cmds-button__icon-slot {
     opacity: 0;
+}
+
+.cmds-button.cmds-button--link .cmds-button__loading-wrapper,
+.cmds-button.cmds-button--link-secondary .cmds-button__loading-wrapper,
+.cmds-button.cmds-button--link-destructive .cmds-button__loading-wrapper {
+    position: relative;
+    width: 12px;
+    height: 12px;
+}
+
+.cmds-button__spinner-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
 }

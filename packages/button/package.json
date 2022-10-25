@@ -68,8 +68,8 @@
   },
   "dependencies": {
     "@cmds/css-internal": "^6.5.0",
-    "@solar/react-button": "^0.0.20",
-    "@solar/react-link": "^0.0.4"
+    "@solar/react-button": "^0.0.23",
+    "@solar/react-link": "^0.0.7"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

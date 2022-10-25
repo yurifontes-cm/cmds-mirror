@@ -1,14 +1,13 @@
 import React, {PureComponent, forwardRef} from 'react';
 import classNames from 'classnames';
 import {Button as SolarButton} from '@solar/react-button';
-import {Link as SolarLink} from '@solar/react-link';
 import './IconButton.scss';
 
 export interface Props {
     /**
      * Adds base styling to the IconButton.
      */
-    appearance: 'primary' | 'secondary' | 'none' | 'simple' | 'flat-primary';
+    appearance: 'secondary' | 'none' | 'simple' | 'flat-primary';
     /**
      * Allows the button to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
@@ -53,7 +52,7 @@ export interface Props {
     /**
      * Specifies the button type in HTML.
      */
-    type?: string;
+    type?: 'button' | 'submit';
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -96,6 +95,7 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(
                 {...props}
                 className={classList}
                 id={id}
+                aria-label={iconTitle}
                 aria-disabled={disabled && href ? true : undefined}
                 aria-live="polite"
                 autoFocus={autoFocus}
@@ -103,9 +103,8 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(
                 href={href ? url : undefined}
                 form={!href && form ? form : undefined}
                 ref={ref}
-                // type={href ? undefined : type} need to add this to solar
-                // tabIndex={href && disabled ? -1 : undefined} need to add this to solar
-                // role={href ? 'button' : null} not sure about this one
+                type={href ? undefined : type}
+                tabIndex={href && disabled ? -1 : undefined}
                 target={href && target ? target : undefined}
                 useFocusVisible={hasFocusVisible}>
                 <span className="cmds-icon-button__inner">
@@ -114,31 +113,6 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(
                 </span>
             </SolarButton>
         );
-
-        // return React.createElement(
-        //     Tag,
-        //     {
-        //         ...props,
-        //         'aria-disabled': disabled && href ? true : undefined,
-        //         'aria-label': iconTitle,
-        //         'aria-live': 'polite',
-        //         autoFocus,
-        //         className: classList,
-        //         disabled: disabled && !href,
-        //         href: href && !disabled ? href : undefined,
-        //         form: !href && form ? form : undefined,
-        //         id,
-        //         ref,
-        //         role: href ? 'button' : null,
-        //         tabIndex: href && disabled ? -1 : undefined,
-        //         type: href ? undefined : type,
-        //         target: href && target ? target : undefined,
-        //     },
-        //     <span className="cmds-icon-button__inner">
-        //         <span className="cmds-icon-button__svg-title">{iconTitle}</span>
-        //         {children}
-        //     </span>
-        // );
     }
 );
 

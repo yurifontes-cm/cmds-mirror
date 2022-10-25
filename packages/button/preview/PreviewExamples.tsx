@@ -203,7 +203,7 @@ const controls = [
         name: 'Loading',
         id: 'loading',
         viewCategories: ['button'],
-        viewSubCategories: ['flat-primary', 'secondary', 'small'],
+        // viewSubCategories: ['flat-primary', 'secondary', 'small'],
         type: 'options',
         values: [
             {
