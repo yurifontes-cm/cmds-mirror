@@ -1,4 +1,4 @@
-#### 10.1.3 (25 Oct 2022)
+#### 10.1.4 (25 Oct 2022)
 * Fix: add qaHook for `choice-label` as an intermediate upgrade step to prevent regressions.
 
 #### 10.1.2 (7 Oct 2022)
