@@ -98,6 +98,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
                             {
                                 'cmds-g-visuallyhidden': hideLabel,
                                 [`qa-radio-label-${id}`]: true,
+                                [`qa-choice-label-${id}`]: true,
                             },
                             'cmds-radio__label cmds-g-break-word'
                         )}

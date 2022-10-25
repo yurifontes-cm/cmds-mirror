@@ -119,4 +119,12 @@ export const UIPatternSearchTerms = [
         displayText: 'Buttons and links',
         identifier: '/ui-patterns/buttons-links',
     },
+    {
+        searchType: 'patterns',
+        name: 'Toggles vs. checkboxes',
+        id: 'toggles-checkboxes',
+        keywords: ['toggle', 'checkbox', 'choice', 'setting', 'forms'],
+        displayText: 'Toggles vs. checkboxes',
+        identifier: '/ui-patterns/toggles-checkboxes',
+    },
 ];
