@@ -43,7 +43,6 @@ const Navigation = () => {
                     {to: '/overview/browse', title: 'Browse components'},
                     {to: '/overview/status', title: 'Component status'},
                     {to: '/overview/adding-to-the-library', title: 'Adding to the library'},
-                    {to: '/overview/versioning', title: 'Versioning'},
                 ]}
             />
 
@@ -84,6 +83,7 @@ const Navigation = () => {
                     {to: '/ui-patterns/buttons-links', title: 'Buttons and links'},
                     {to: '/ui-patterns/dialogs', title: 'Dialogs'},
                     {to: '/ui-patterns/tables', title: 'Tables'},
+                    {to: '/ui-patterns/toggles-checkboxes', title: 'Toggles vs. checkboxes'},
                     {to: '/ui-patterns/tooltips', title: 'Tooltips'},
                     {to: '/ui-patterns/states', title: 'Interactive states'},
                     {to: '/ui-patterns/search', title: 'Searching and filtering'},

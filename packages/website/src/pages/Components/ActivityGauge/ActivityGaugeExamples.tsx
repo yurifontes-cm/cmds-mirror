@@ -14,7 +14,7 @@ import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
  */
 const controls = [
     {
-        name: 'Variants',
+        name: 'Activity gauge data',
         id: 'variants',
         type: 'union',
         values: [
@@ -32,6 +32,45 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Composition',
+        id: 'composition',
+        type: 'options',
+        values: [{name: 'Status badge', id: 'statusBadge'}],
+    },
+    {
+        name: 'Result',
+        id: 'result',
+        type: 'union',
+        values: [
+            {
+                name: 'Reduction',
+                id: 'reduction',
+            },
+            {
+                name: 'Growth',
+                id: 'growth',
+            },
+        ],
+    },
+    {
+        name: 'Status',
+        id: 'status',
+        type: 'union',
+        hideGroup: (exampleState: any) => {
+            return exampleState.statusBadge === false;
+        },
+        values: [
+            {
+                name: 'Positive (indicates good result)',
+                id: 'positive',
+            },
+            {
+                name: 'Negative (indicates bad result)',
+                id: 'negative',
+            },
+        ],
+    },
 ];
 
 /**
@@ -41,39 +80,36 @@ const conditionalProperties: ConditionalProperty[] = [];
 
 const variants = {
     minimal: {
-        heading: 'New subscribers',
+        heading: 'New Subscribers',
         id: 'new-subscribers',
         periodOfTime: '30 days',
-        comparisonDataA: {value: 140086, percentage: 0.17700655912117125},
+        comparisonDataAGrowth: {value: 140086, percentage: 0.17700655912117125},
+        comparisonDataAReduction: {value: 140086, percentage: 0.17700655912117125},
         comparisonDataB: {value: 0, percentage: 0},
         statusBadgeData: {
             value: 4.99,
-            result: 'reduction',
-            status: 'positive',
         },
     },
     half: {
-        heading: 'New subscribers',
+        heading: 'New Subscribers',
         id: 'new-subscribers',
         periodOfTime: '30 days',
-        comparisonDataA: {value: 156608, percentage: 50},
-        comparisonDataB: {value: 160009, percentage: 40},
+        comparisonDataAReduction: {value: 156608, percentage: 40.01},
+        comparisonDataAGrowth: {value: 156608, percentage: 49.99},
+        comparisonDataB: {value: 160009, percentage: 45},
         statusBadgeData: {
             value: 4.99,
-            result: 'reduction',
-            status: 'positive',
         },
     },
     full: {
         heading: 'Emails opened',
         id: 'emails-opened',
         periodOfTime: '120 days',
-        comparisonDataA: {value: 34567890, percentage: 99},
+        comparisonDataAReduction: {value: 34567890, percentage: 91},
+        comparisonDataAGrowth: {value: 34567890, percentage: 99},
         comparisonDataB: {value: 467, percentage: 95},
         statusBadgeData: {
-            value: 39,
-            result: 'growth',
-            status: 'negative',
+            value: 4,
         },
     },
 };
@@ -86,6 +122,9 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 const ActivityGaugeExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         variants: 'full',
+        status: 'positive',
+        result: 'reduction',
+        statusBadge: true,
     });
 
     const activityGaugeData = variants[exampleState.variants];
@@ -143,10 +182,25 @@ const ActivityGaugeExamples = () => {
                                 heading={activityGaugeData.heading}
                                 id={activityGaugeData.id}
                                 periodOfTime={activityGaugeData.periodOfTime}
-                                comparisonDataA={activityGaugeData.comparisonDataA}
+                                comparisonDataA={
+                                    exampleState.result === 'growth'
+                                        ? activityGaugeData.comparisonDataAGrowth
+                                        : activityGaugeData.comparisonDataAReduction
+                                }
                                 comparisonDataB={activityGaugeData.comparisonDataB}
                                 statusBadgeSlot={
-                                    <StatusBadge id="activity-gauge-example" data={activityGaugeData.statusBadgeData} />
+                                    exampleState.statusBadge ? (
+                                        <StatusBadge
+                                            id="activity-gauge-example"
+                                            data={{
+                                                ...activityGaugeData.statusBadgeData,
+                                                result: exampleState.result,
+                                                status: exampleState.status,
+                                            }}
+                                        />
+                                    ) : (
+                                        undefined
+                                    )
                                 }
                             />
                         }
@@ -178,13 +232,25 @@ const Example = () => {
             heading="${activityGaugeData.heading}" 
             id="${activityGaugeData.id}" 
             periodOfTime="${activityGaugeData.periodOfTime}" 
-            comparisonDataA={${JSON.stringify(activityGaugeData.comparisonDataA)}} 
-            comparisonDataB={${JSON.stringify(activityGaugeData.comparisonDataB)}}  
+            comparisonDataA={${JSON.stringify(
+                exampleState.result === 'growth'
+                    ? activityGaugeData.comparisonDataAGrowth
+                    : activityGaugeData.comparisonDataAReduction
+            )}}
+            comparisonDataB={${JSON.stringify(activityGaugeData.comparisonDataB)}}${
+                    exampleState.statusBadge
+                        ? `
             statusBadgeSlot={
                 <StatusBadge
                     id="activity-gauge-example"
-                    data={${JSON.stringify(activityGaugeData.statusBadgeData)}}
-                />} 
+                    data={${JSON.stringify({
+                        ...activityGaugeData.statusBadgeData,
+                        result: exampleState.result,
+                        status: exampleState.status,
+                    })}}
+                />} `
+                        : ''
+                }
         />);
 }
 

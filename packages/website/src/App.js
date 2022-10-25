@@ -85,7 +85,6 @@ import {
     LocalProxy,
     CreateMonolithApp,
     HooksInPractice,
-    Versioning,
 } from './pages/Overview';
 
 import {Color, Typography, LegacyTypography, CSSLibrary, Variables, Accessibility} from './pages/Foundation';
@@ -100,6 +99,7 @@ import {
     Tooltips,
     ErrorPatterns,
     ButtonsLinks,
+    TogglesCheckboxes,
 } from './pages/UIPatterns';
 
 import {
@@ -144,7 +144,6 @@ function Transitions() {
                     <Route exact={true} path="/overview/status" render={() => <ComponentStatus />} />
                     <Route exact={true} path="/overview/browse" render={() => <Browse />} />
                     <Route exact={true} path="/overview/adding-to-the-library" render={() => <AddingToTheLibrary />} />
-                    <Route exact={true} path="/overview/versioning" render={() => <Versioning />} />
 
                     <Route exact={true} path="/overview/getstarted" render={() => <GetStarted />} />
                     <Route exact={true} path="/overview/setup-frontend" render={() => <SetupFrontend />} />
@@ -166,7 +165,8 @@ function Transitions() {
                     <Route exact={true} path="/ui-patterns/search" render={() => <SearchAndFilter />} />
                     <Route exact={true} path="/ui-patterns/tables" render={() => <Tables />} />
                     <Route exact={true} path="/ui-patterns/states" render={() => <InteractiveStates />} />
-                    <Route exact={true} path="/ui-patterns/buttons-links" render={() => <ButtonsLinks/>} />
+                    <Route exact={true} path="/ui-patterns/buttons-links" render={() => <ButtonsLinks />} />
+                    <Route exact={true} path="/ui-patterns/toggles-checkboxes" render={() => <TogglesCheckboxes />} />
                     <Route exact={true} path="/ui-patterns/layout" render={() => <Layout />} />
                     <Route exact={true} path="/ui-patterns/mobile" render={() => <MobileResponsive />} />
                     <Route exact={true} path="/ui-patterns/errors" render={() => <ErrorPatterns />} />

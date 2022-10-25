@@ -39,10 +39,6 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Dialog',
-                id: 'dialog',
-            },
-            {
                 name: 'AlertDialog',
                 id: 'alertdialog',
             },
@@ -57,6 +53,10 @@ const controls = [
             {
                 name: 'ContentDialog',
                 id: 'contentdialog',
+            },
+            {
+                name: 'Dialog',
+                id: 'dialog',
             },
         ],
     },
@@ -286,6 +286,17 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Non-CMDS helpers',
+        id: 'helpers',
+        type: 'options',
+        values: [
+            {
+                name: 'Modal Portal (recommended)',
+                id: 'hasModalPortal',
+            },
+        ],
+    },
 ];
 
 /**
@@ -301,7 +312,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 // eslint-disable-next-line complexity
 const DialogExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'dialog',
+        appearance: 'alertdialog',
         hasDividers: true,
         hasActions: true,
         hasCloseButton: true,
@@ -318,6 +329,7 @@ const DialogExamples = () => {
         isFooterHidden: false,
         isFooterSticky: true,
         contentSize: 'medium',
+        hasModalPortal: false,
     });
 
     useEffect(() => {
@@ -429,8 +441,136 @@ const DialogExamples = () => {
     });
 
     const dialogFormOverrideOutput = `<form onSubmit={(e) => {e.preventDefault();}}>
-                    <Dialog
-                        ariaLabel="Delete list?"
+                        <Dialog
+                            ariaLabel="Delete list?"
+                            id="example-dialog" ${
+                                exampleState.appearance === 'takeover'
+                                    ? `
+                            appearance="takeover"`
+                                    : ''
+                            } ${
+        exampleState.hasDividers
+            ? `
+                            hasDividers={true}`
+            : ''
+    } ${
+        !exampleState.hasCloseButton
+            ? `
+                            hasCloseButton={false}`
+            : ''
+    } ${
+        !exampleState.isContentScrollable
+            ? `
+                            isContentScrollable={false}`
+            : ''
+    } ${
+        exampleState.isDismissibleOutside
+            ? `
+                            isDismissibleOutside={true}`
+            : ''
+    } ${
+        exampleState.isFullScreenHeight
+            ? `
+                            isFullScreenHeight={true}`
+            : ''
+    }
+                            width="666px"
+                            onClose={() => setDialogActive(false)} // use a hook
+                            headingSlot={<h1 className="cmds-typography-subtitle">${
+                                exampleState.isContentScrollable ? 'Delete list?' : 'Export list'
+                            }</h1>}
+                            contentSlot={
+                                ${
+                                    exampleState.isContentScrollable
+                                        ? exampleState.hasDividers
+                                            ? `<Spacing inside="base" between="medium">
+                                    <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
+                                    <Checkbox
+                                        label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
+                                        id="remove"
+                                        name="example-dialog-delete"
+                                        onChange={() => {console.log('Checkbox clicked')}}
+                                    />
+                                </Spacing>`
+                                            : `<Spacing inside="base">
+                                    The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
+                                </Spacing>`
+                                        : `<Spacing inside="base">
+                                    <Typeahead
+                                        label="Select the custom fields you want to export"
+                                        id="custom-fields-export"
+                                        isMulti={true}
+                                        onChange={(selected) => {
+                                            console.log('you selected', selected);
+                                        }}
+                                        options={[
+                                            {value: '1', label: 'Name'},
+                                            {value: '2', label: 'Email address'},
+                                            {value: '3', label: 'DOB'},
+                                            {value: '4', label: 'Date added'},
+                                            {value: '5', label: 'Favorite food'},
+                                            {value: '6', label: 'City'},
+                                            {value: '7', label: 'Post code'},
+                                            {value: '8', label: 'Country'},
+                                            {value: '9', label: 'Special'},
+                                        ]}
+                                        placeholder="Select or type to search"
+                                    />
+                                </Spacing>`
+                                }
+                            }
+                            ${
+                                exampleState.footer === 'hasActions'
+                                    ? `actionSlot={[
+                                {
+                                    appearance: 'flat-primary',
+                                    text: '${exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers'}',
+                                    onClick: () => {
+                                        setDialogActive(false);
+                                    },
+                                    type: 'submit',
+                                },
+                                {
+                                    appearance: 'link-secondary',
+                                    text: '${exampleState.isContentScrollable ? 'No, cancel' : 'Cancel'}',
+                                    onClick: () => {
+                                        setDialogActive(false);
+                                    },
+                                },
+                            ]}`
+                                    : ''
+                            }${
+        exampleState.footer === 'hasFooterSlot'
+            ? `footerSlot={
+                                <Spacing inside="base">
+                                    <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
+                                        <div className="cmds-g-layout-grouping">
+                                            <Button
+                                                appearance="flat-primary"
+                                                onClick={() => {setDialogActive(false)}}${
+                                                    exampleState.isFormSubmit
+                                                        ? `
+                                                type="submit"`
+                                                        : ''
+                                                }
+                                            >
+                                                ${exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
+                                            </Button>
+                                            <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
+                                        </div>
+                                        <div>
+                                            Step 1 of 2
+                                        </div>
+                                    </div>
+                                </Spacing>
+                            }`
+            : ''
+    }
+                        />
+                    </form>`;
+
+    const dialogOverrideOutput = `<Dialog
+                        ariaLabel="${exampleState.isContentScrollable ? `Delete this list?` : `Export list`}"
                         id="example-dialog" ${
                             exampleState.appearance === 'takeover'
                                 ? `
@@ -462,10 +602,10 @@ const DialogExamples = () => {
                         isFullScreenHeight={true}`
             : ''
     }
-                        width="666px"
+                        width="652px"
                         onClose={() => setDialogActive(false)} // use a hook
                         headingSlot={<h1 className="cmds-typography-subtitle">${
-                            exampleState.isContentScrollable ? 'Delete list?' : 'Export list'
+                            exampleState.isContentScrollable ? 'Delete this list?' : 'Export list'
                         }</h1>}
                         contentSlot={
                             ${
@@ -516,7 +656,6 @@ const DialogExamples = () => {
                                 onClick: () => {
                                     setDialogActive(false);
                                 },
-                                type: 'submit',
                             },
                             {
                                 appearance: 'link-secondary',
@@ -533,17 +672,9 @@ const DialogExamples = () => {
                             <Spacing inside="base">
                                 <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
                                     <div className="cmds-g-layout-grouping">
-                                        <Button
-                                            appearance="flat-primary"
-                                            onClick={() => {setDialogActive(false)}}${
-                                                exampleState.isFormSubmit
-                                                    ? `
-                                            type="submit"`
-                                                    : ''
-                                            }
-                                        >
-                                            ${exampleState.isContentScrollable ? 'Next' : 'Export subscribers'}
-                                        </Button>
+                                        <Button appearance="flat-primary" onClick={() => {setDialogActive(false)}}>${
+                                            exampleState.isContentScrollable ? 'Next' : 'Export subscribers'
+                                        }</Button>
                                         <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
                                     </div>
                                     <div>
@@ -554,126 +685,7 @@ const DialogExamples = () => {
                         }`
             : ''
     }
-                    />
-                </form>`;
-
-    const dialogOverrideOutput = `<Dialog
-                    ariaLabel="${exampleState.isContentScrollable ? `Delete this list?` : `Export list`}"
-                    id="example-dialog" ${
-                        exampleState.appearance === 'takeover'
-                            ? `
-                    appearance="takeover"`
-                            : ''
-                    } ${
-        exampleState.hasDividers
-            ? `
-                    hasDividers={true}`
-            : ''
-    } ${
-        !exampleState.hasCloseButton
-            ? `
-                    hasCloseButton={false}`
-            : ''
-    } ${
-        !exampleState.isContentScrollable
-            ? `
-                    isContentScrollable={false}`
-            : ''
-    } ${
-        exampleState.isDismissibleOutside
-            ? `
-                    isDismissibleOutside={true}`
-            : ''
-    } ${
-        exampleState.isFullScreenHeight
-            ? `
-                    isFullScreenHeight={true}`
-            : ''
-    }
-                    width="652px"
-                    onClose={() => setDialogActive(false)} // use a hook
-                    headingSlot={<h1 className="cmds-typography-subtitle">${
-                        exampleState.isContentScrollable ? 'Delete this list?' : 'Export list'
-                    }</h1>}
-                    contentSlot={
-                        ${
-                            exampleState.isContentScrollable
-                                ? exampleState.hasDividers
-                                    ? `<Spacing inside="base" between="medium">
-                            <div>You are about to delete <strong>1a COVID-19 New South Wales</strong> and all of its subscribers. This will not affect the same subscribers in any other lists, even if they use the same email. This action cannot be undone.</div>
-                            <Checkbox
-                                label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
-                                id="remove"
-                                name="example-dialog-delete"
-                                onChange={() => {console.log('Checkbox clicked')}}
-                            />
-                        </Spacing>`
-                                    : `<Spacing inside="base">
-                            The list <strong>1a COVID-19 New South Wales</strong> will be deleted.
-                        </Spacing>`
-                                : `<Spacing inside="base">
-                            <Typeahead
-                                label="Select the custom fields you want to export"
-                                id="custom-fields-export"
-                                isMulti={true}
-                                onChange={(selected) => {
-                                    console.log('you selected', selected);
-                                }}
-                                options={[
-                                    {value: '1', label: 'Name'},
-                                    {value: '2', label: 'Email address'},
-                                    {value: '3', label: 'DOB'},
-                                    {value: '4', label: 'Date added'},
-                                    {value: '5', label: 'Favorite food'},
-                                    {value: '6', label: 'City'},
-                                    {value: '7', label: 'Post code'},
-                                    {value: '8', label: 'Country'},
-                                    {value: '9', label: 'Special'},
-                                ]}
-                                placeholder="Select or type to search"
-                            />
-                        </Spacing>`
-                        }
-                    }
-                    ${
-                        exampleState.footer === 'hasActions'
-                            ? `actionSlot={[
-                        {
-                            appearance: 'flat-primary',
-                            text: '${exampleState.isContentScrollable ? 'Delete list' : 'Export subscribers'}',
-                            onClick: () => {
-                                setDialogActive(false);
-                            },
-                        },
-                        {
-                            appearance: 'link-secondary',
-                            text: '${exampleState.isContentScrollable ? 'No, cancel' : 'Cancel'}',
-                            onClick: () => {
-                                setDialogActive(false);
-                            },
-                        },
-                    ]}`
-                            : ''
-                    }${
-        exampleState.footer === 'hasFooterSlot'
-            ? `footerSlot={
-                        <Spacing inside="base">
-                            <div className="cmds-g-layout-pinned cmds-g-layout-vertical-center">
-                                <div className="cmds-g-layout-grouping">
-                                    <Button appearance="flat-primary" onClick={() => {setDialogActive(false)}}>${
-                                        exampleState.isContentScrollable ? 'Next' : 'Export subscribers'
-                                    }</Button>
-                                    <Button appearance="link-secondary" onClick={() => {setDialogActive(false)}}>Cancel</Button>
-                                </div>
-                                <div>
-                                    Step 1 of 2
-                                </div>
-                            </div>
-                        </Spacing>
-                    }`
-            : ''
-    }
-                />`;
+                    />`;
 
     const showContentScrollableExample = () =>
         exampleState.hasDividers ? (
@@ -703,7 +715,12 @@ import React, {useState} from 'react';
 import {Dialog} from '@cmds/dialog';
 import {Checkbox} from '@cmds/checkbox';
 import {Spacing} from '@cmds/spacing';
-import {Button} from '@cmds/button';
+import {Button} from '@cmds/button';${
+        exampleState.hasModalPortal
+            ? `
+import {ModalPortal} from '~components/ModalPortal';`
+            : ''
+    }
 
 const Example = () => {
 
@@ -715,7 +732,9 @@ const Example = () => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                ${exampleState.isFormSubmit ? dialogFormOverrideOutput : dialogOverrideOutput}
+                ${exampleState.hasModalPortal ? `<ModalPortal> ` : '<React.Fragment>'}
+                    ${exampleState.isFormSubmit ? dialogFormOverrideOutput : dialogOverrideOutput}
+                ${exampleState.hasModalPortal ? `</ModalPortal> ` : '</React.Fragment>'}
             )}
         </React.Fragment>
     );
@@ -726,7 +745,12 @@ export {Example};`;
     const alertDialogExampleCode = `
 import React, {useState} from 'react';
 import {AlertDialog} from '@cmds/dialog';
-import {Button} from '@cmds/button';
+import {Button} from '@cmds/button';${
+        exampleState.hasModalPortal
+            ? `
+import {ModalPortal} from '~components/ModalPortal';`
+            : ''
+    }
 
 const Example = () => {
 
@@ -738,20 +762,22 @@ const Example = () => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                <AlertDialog
-                    title="Cancel ‘My campaign 202058’?"
-                    message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
-                    primaryButtonSlot={
-                        <Button appearance="flat-primary" id="yes-cancel" onClick={() => {setDialogActive(false);}}>Yes, cancel</Button>
-                    }${
-                        exampleState.hasSecondaryButton
-                            ? `
-                    secondaryButtonSlot={
-                        <Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button>
-                    }`
-                            : ''
-                    }
-                />
+                ${exampleState.hasModalPortal ? `<ModalPortal> ` : '<React.Fragment>'}
+                    <AlertDialog
+                        title="Cancel ‘My campaign 202058’?"
+                        message="Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note that this process cannot be undone."
+                        primaryButtonSlot={
+                            <Button appearance="flat-primary" id="yes-cancel" onClick={() => {setDialogActive(false);}}>Yes, cancel</Button>
+                        }${
+                            exampleState.hasSecondaryButton
+                                ? `
+                        secondaryButtonSlot={
+                            <Button appearance="link-secondary" id="no-remain">No, remain scheduled</Button>
+                        }`
+                                : ''
+                        }
+                    />
+                ${exampleState.hasModalPortal ? `</ModalPortal>` : '</React.Fragment>'}
             )}
         </React.Fragment>
     );
@@ -765,7 +791,12 @@ import {CreateDialog} from '@cmds/dialog';
 // type definition
 import {CreateDialogPanel} from '@cmds/dialog/dist/CreateDialog';
 // import illustrations to be used
-import {NewSubscriberListIllustration, NewCampaignIllustration, NewJourneyIllustration} from './Illustration';
+import {NewSubscriberListIllustration, NewCampaignIllustration, NewJourneyIllustration} from './Illustration';${
+        exampleState.hasModalPortal
+            ? `
+import {ModalPortal} from '~components/ModalPortal';`
+            : ''
+    }
 
 const Example = () => {
 
@@ -808,10 +839,12 @@ const Example = () => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                <CreateDialog
-                    onClose={() => {
-                    setDialogActive(false);
-                }} panels={panelItems} />
+                ${exampleState.hasModalPortal ? `<ModalPortal> ` : '<React.Fragment>'}
+                    <CreateDialog
+                        onClose={() => {
+                            setDialogActive(false);
+                        }} panels={panelItems} />
+                ${exampleState.hasModalPortal ? `</ModalPortal> ` : '</React.Fragment>'}
             )}
         </React.Fragment>
     );
@@ -823,7 +856,12 @@ export {Example};`;
 import React, {useState} from 'react';
 import {ChoiceDialog} from '@cmds/dialog';
 import {Button} from '@cmds/button';
-import {Input} from '@cmds/input';
+import {Input} from '@cmds/input';${
+        exampleState.hasModalPortal
+            ? `
+import {ModalPortal} from '~components/ModalPortal';`
+            : ''
+    }
 
 const Example = () => {
 
@@ -835,29 +873,31 @@ const Example = () => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                <CheckboxDialog
-                    onClose={() => {
-                        setDialogActive(false);
-                    }}
-                    title="Edit campaign name"
-                    primaryButtonSlot={
-                        <Button
-                            appearance="flat-primary"
-                            id="save" onClick={() => {
-                                setDialogActive(false);
-                            }}>Save</Button>}${
-                                exampleState.hasSecondaryButton
-                                    ? `
-                    secondaryButtonSlot={
-                        <Button appearance="link-secondary" id="cancel" onClick={() => {
-                                setDialogActive(false);
-                            }}>Cancel</Button>
-                    }`
-                                    : ''
-                            }
-                >
-                    <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
-                </ChoiceDialog>
+                ${exampleState.hasModalPortal ? `<ModalPortal> ` : '<React.Fragment>'}
+                    <ChoiceDialog
+                        onClose={() => {
+                            setDialogActive(false);
+                        }}
+                        title="Edit campaign name"
+                        primaryButtonSlot={
+                            <Button
+                                appearance="flat-primary"
+                                id="save" onClick={() => {
+                                    setDialogActive(false);
+                                }}>Save</Button>}${
+                                    exampleState.hasSecondaryButton
+                                        ? `
+                        secondaryButtonSlot={
+                            <Button appearance="link-secondary" id="cancel" onClick={() => {
+                                    setDialogActive(false);
+                                }}>Cancel</Button>
+                        }`
+                                        : ''
+                                }
+                    >
+                        <Input id="campaign-name" label="Name your campaign" onChange={() => {}} />
+                    </ChoiceDialog>
+                ${exampleState.hasModalPortal ? `</ModalPortal> ` : '</React.Fragment>'}
             )}
         </React.Fragment>
     );
@@ -868,7 +908,12 @@ export {Example};`;
     const contentDialogExampleCode = `
 import React, {useState} from 'react';
 import {ContentDialog} from '@cmds/dialog';
-import {Button} from '@cmds/button';
+import {Button} from '@cmds/button';${
+        exampleState.hasModalPortal
+            ? `
+import {ModalPortal} from '~components/ModalPortal';`
+            : ''
+    }
 
 const Example = () => {
     const [isDialogActive, setDialogActive] = useState(false);
@@ -879,44 +924,50 @@ const Example = () => {
                 Open dialog example
             </Button>
             {isDialogActive && (
-                <ContentDialog ${exampleState.hasFooterSlot ? `
-                    footerSlot={<div style={{color: '#8e9aad'}}>Step 1 of 2</div>}` : ''}
-                    hasCloseButton=${exampleState.hasCloseButton ? '{true}' : '{false}'}
-                    hasDividers=${exampleState.hasDividers ? '{true}' : '{false}'}
-                    isDismissibleOutside=${exampleState.isDismissibleOutside ? '{true}' : '{false}'}
-                    isFooterHidden=${exampleState.isFooterHidden ? '{true}' : '{false}'}
-                    id="content-dialog-example"
-                    title="Cancel ‘My campaign 202058’?"
-                    isFooterSticky=${exampleState.isFooterSticky ? '{true}' : '{false}'}
-                    size=${exampleState.contentSize ? '{true}' : '{false}'}
-                    isFocusLockDisabled={true}
-                    onClose={() => {
-                        setDialogActive(false);
-                        console.log('closed');
-                    }}
-                    primaryButton={
-                        <Button
-                            appearance="flat-primary"
-                            onClick={() => {
-                                setDialogActive(false);
-                            }}
-                            type="submit"
-                            id="next-id">
-                            Next
-                        </Button>
+                ${exampleState.hasModalPortal ? `<ModalPortal> ` : '<React.Fragment>'}
+                    <ContentDialog ${
+                        exampleState.hasFooterSlot
+                            ? `
+                        footerSlot={<div style={{color: '#8e9aad'}}>Step 1 of 2</div>}`
+                            : ''
                     }
-                    secondaryButton={
-                        <Button
-                            appearance="link-secondary"
-                            onClick={() => {
-                                setDialogActive(false);
-                            }}
-                            id="cancel-id">
-                            Cancel
-                        </Button>
-                    }
-                    contentSlot="Dialog content goes here"
-                />
+                        hasCloseButton=${exampleState.hasCloseButton ? '{true}' : '{false}'}
+                        hasDividers=${exampleState.hasDividers ? '{true}' : '{false}'}
+                        isDismissibleOutside=${exampleState.isDismissibleOutside ? '{true}' : '{false}'}
+                        isFooterHidden=${exampleState.isFooterHidden ? '{true}' : '{false}'}
+                        id="content-dialog-example"
+                        title="Cancel ‘My campaign 202058’?"
+                        isFooterSticky=${exampleState.isFooterSticky ? '{true}' : '{false}'}
+                        size=${exampleState.contentSize ? '{true}' : '{false}'}
+                        isFocusLockDisabled={true}
+                        onClose={() => {
+                            setDialogActive(false);
+                            console.log('closed');
+                        }}
+                        primaryButton={
+                            <Button
+                                appearance="flat-primary"
+                                onClick={() => {
+                                    setDialogActive(false);
+                                }}
+                                type="submit"
+                                id="next-id">
+                                Next
+                            </Button>
+                        }
+                        secondaryButton={
+                            <Button
+                                appearance="link-secondary"
+                                onClick={() => {
+                                    setDialogActive(false);
+                                }}
+                                id="cancel-id">
+                                Cancel
+                            </Button>
+                        }
+                        contentSlot="Dialog content goes here"
+                    />
+                ${exampleState.hasModalPortal ? `</ModalPortal> ` : '</React.Fragment>'}
             )}
         </React.Fragment>
     )
@@ -958,7 +1009,10 @@ export {Example};
                     <ExampleRender
                         componentSlot={
                             <div>
-                                <Button appearance="flat-primary" id="open-dialog" onClick={() => setDialogActive(true)}>
+                                <Button
+                                    appearance="flat-primary"
+                                    id="open-dialog"
+                                    onClick={() => setDialogActive(true)}>
                                     Open dialog example
                                 </Button>
                                 {isDialogActive && (
