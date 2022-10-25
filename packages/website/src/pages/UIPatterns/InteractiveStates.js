@@ -64,8 +64,8 @@ const InteractiveStates = () => {
                     <Spacing top="32" between="48" bottom="16">
                         <HoverStateButtonExample />
                         <HoverStateExample />
-                        <StateInputExample caption="The input is being hovered over" state="hover" />
-                        <StateInputExample caption="The hover state is still applied when the input is in an error state" state="hover-error" />
+                        <StateInputExample id="hover-input" caption="The input is being hovered over" state="hover" />
+                        <StateInputExample id="hover-input-error" caption="The hover state is still applied when the input is in an error state" state="hover-error" />
                     </Spacing>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Focus state</h2>}
@@ -79,8 +79,8 @@ const InteractiveStates = () => {
                     <Spacing top="32" between="48" bottom="16">
                         <FocusStateExample />
                         <FocusStateButtonExample />
-                        <StateInputExample caption="The input is focused" state="focus" />
-                        <StateInputExample caption="The input shows the focus ring even though it is in an invalid state" state="focus-error" />
+                        <StateInputExample id="focus-input" caption="The input is focused" state="focus" />
+                        <StateInputExample id="focus-invalid-input" caption="The input shows the focus ring even though it is in an invalid state" state="focus-error" />
                     </Spacing>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Active or selected state</h2>}
@@ -158,8 +158,8 @@ const InteractiveStates = () => {
                     is not possible to combine the hover shadow colour and the blue focus ring well, so the focus state
                     takes precedence when the element is both focused and hovered.</p>
                     <Spacing top="24" between="48" bottom="16">
-                        <StateInputExample caption="The focus state applies when the input is both focused and
-                        hovered" state="focus" />
+                        <StateInputExample id="input-focus-hover" caption="The focus state applies when the input is
+                        both focused and hovered" state="focus" />
                     </Spacing>
                     <HeadingWithLink
                         component={<h3>Selected &amp; hover</h3>}
@@ -170,6 +170,9 @@ const InteractiveStates = () => {
                     elements in close proximity. The element will usually have its dark background and we rely on the
                     pointer cursor as feedback for a mouse, and the focus ring will still be present for keyboard users.
                     </p>
+                    <Spacing top="24">
+                        <SelectedHoverStateExample />
+                    </Spacing>
                 </div>
             </div>
         </div>

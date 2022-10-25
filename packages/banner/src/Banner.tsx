@@ -78,7 +78,7 @@ class Banner extends PureComponent<Props, {}> {
             'cmds-banner--has-close-button': callBackFn,
             [`cmds-banner--${appearance}`]: appearance,
             [`cmds-banner--${type}`]: type,
-            [`qa-banner--${id}`]: id && !qaOverride,
+            [`qa-banner-${id}`]: !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
         });
 

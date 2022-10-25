@@ -103,4 +103,28 @@ export const UIPatternSearchTerms = [
         displayText: 'Tooltips',
         identifier: '/ui-patterns/tooltip',
     },
+    {
+        searchType: 'patterns',
+        name: 'Errors',
+        id: 'Errors',
+        keywords: ['errors', 'toast', 'banner', 'snackbar', 'page', 'inline'],
+        displayText: 'Errors',
+        identifier: '/ui-patterns/errors',
+    },
+    {
+        searchType: 'patterns',
+        name: 'Buttons and links',
+        id: 'buttons-links',
+        keywords: ['button', 'link', 'interaction', 'navigation'],
+        displayText: 'Buttons and links',
+        identifier: '/ui-patterns/buttons-links',
+    },
+    {
+        searchType: 'patterns',
+        name: 'Toggles vs. checkboxes',
+        id: 'toggles-checkboxes',
+        keywords: ['toggle', 'checkbox', 'choice', 'setting', 'forms'],
+        displayText: 'Toggles vs. checkboxes',
+        identifier: '/ui-patterns/toggles-checkboxes',
+    },
 ];

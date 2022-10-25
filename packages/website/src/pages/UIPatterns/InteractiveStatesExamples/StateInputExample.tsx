@@ -1,11 +1,12 @@
 import React from 'react';
 
 interface Props {
+    id: string;
     caption: string;
     state: 'hover' | 'focus' | 'hover-error' | 'focus-error' ;
 }
 
-const StateInputExample = ({caption, state}: Props) => {
+const StateInputExample = ({id, caption, state}: Props) => {
     const boxShadowHoverStyle = 'inset 0 0 0 1px #e9ebef, 0 0 0 6px #f5f6f8';
     const boxShadowFocusStyle = 'inset 0 0 0 1px #509cf6, 0 0 0 2px #fff, 0 0 0 4px #63b1f9';
     const invalidBoxShadowHoverStyle = 'inset 0 0 0 1px #dd362a, 0 0 0 6px #f5f6f8';
@@ -21,7 +22,7 @@ const StateInputExample = ({caption, state}: Props) => {
     const isInvalid = state === 'hover-error' || state === 'focus-error';
 
     return (
-        <figure id="hover">
+        <figure id={id}>
             <div style={{
                 padding: '48px',
                 pointerEvents: 'none',
