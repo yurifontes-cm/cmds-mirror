@@ -23,7 +23,8 @@
     "data",
     "visualization",
     "visualisation",
-    "reporting"
+    "reporting",
+    "activity"
   ],
   "files": [
     "dist"
