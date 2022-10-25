@@ -206,6 +206,7 @@ $cmds-button-transition: 0.1s;
 .cmds-g-button--full {
     display: flex;
     gap: 8px;
+    justify-content: center;
     width: 100%;
 }
 
