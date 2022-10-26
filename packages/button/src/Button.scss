@@ -48,10 +48,8 @@
 
     --solar-interface-button-inner-gap: var(--cmds-interface-button-icon-spacing);
     --solar-interface-link-inner-gap: var(--cmds-interface-button-link-icon-spacing);
-}
 
-.cmds-button .cmds-spinner__indicator {
-    color: currentColor;
+    --cmds-interface-spinner-color: currentColor;
 }
 
 /**
@@ -359,11 +357,13 @@
 .cmds-button.cmds-button--link-secondary .cmds-button__loading-wrapper,
 .cmds-button.cmds-button--link-destructive .cmds-button__loading-wrapper {
     position: relative;
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
 }
 
 .cmds-button__spinner-wrapper {
+    --cmds-interface-spinner-thickness: 2px;
+    --cmds-interface-spinner-size: 14px;
     position: absolute;
     left: 50%;
     top: 50%;
