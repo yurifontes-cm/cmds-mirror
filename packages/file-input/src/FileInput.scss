@@ -1,0 +1,30 @@
+@import '@cmds/css-internal/index.scss';
+@import '@solar/react-file-input/dist/style.css';
+
+/**
+ *  FileInput
+ */
+
+.cmds-file-input {
+    --solar-interface-file-input-height: 46px;
+    --solar-interface-file-input-border-color: $cmds-g-color-border-primary;
+    --solar-interface-file-input-button-padding: 12px 24px;
+    --solar-interface-file-input-button-background: $cmds-g-color-white;
+    --solar-interface-file-input-button-box-shadow: inset 0 1px 0 0 $cmds-g-color-white;
+    --solar-interface-file-input-button-text-color: $cmds-g-color-text-primary;
+
+    --solar-interface-file-input-hover-border-color: $cmds-g-color-border-primary-light;
+
+    --solar-interface-file-input-hover-button-background: $cmds-g-color-bg-light;
+    --solar-interface-file-input-button-hover-text-color: $cmds-g-color-text-primary;
+
+    --solar-interface-file-input-focus-border-color: $cmds-g-form-focus-border-color;
+    --solar-interface-file-input-focus-outer-ring-color: $cmds-g-color-blue-500;
+
+    --solar-interface-file-input-active-button-background: var(--solar-interface-file-input-button-background);
+}
+
+.cmds-file-input__button {
+    border: 1px solid $cmds-g-color-border-primary;
+    font-weight: bold;
+}
