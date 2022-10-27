@@ -2,7 +2,7 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-spinner-thickness: em($cmds-spinner-thickness);
+    --cmds-interface-spinner-weight: em($cmds-spinner-thickness);
     --cmds-interface-spinner-color: $cmds-spinner-color;
     --cmds-interface-spinner-size: em($cmds-spinner-size);
 }
@@ -27,11 +27,11 @@
 
 .cmds-spinner__indicator {
     animation: spin 1.1s infinite linear;
-    border-bottom: var(--cmds-interface-spinner-thickness) solid currentColor;
-    border-left: var(--cmds-interface-spinner-thickness) solid currentColor;
+    border-bottom: var(--cmds-interface-spinner-weight) solid currentColor;
+    border-left: var(--cmds-interface-spinner-weight) solid currentColor;
     border-radius: 50%;
-    border-right: var(--cmds-interface-spinner-thickness) solid transparent;
-    border-top: var(--cmds-interface-spinner-thickness) solid transparent;
+    border-right: var(--cmds-interface-spinner-weight) solid transparent;
+    border-top: var(--cmds-interface-spinner-weight) solid transparent;
     color: var(--cmds-interface-spinner-color);
     display: inline-block;
     font-size: rem($cmds-spinner-base-font-size);

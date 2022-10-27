@@ -1,7 +1,7 @@
 const customProps = [
     {
-        name: '--cmds-interface-spinner-thickness',
-        description: 'Access to spinner thickness',
+        name: '--cmds-interface-spinner-weight',
+        description: 'Access to spinner circle line weight',
     },
     {
         name: '--cmds-interface-spinner-color',
