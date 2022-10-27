@@ -27,12 +27,24 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Has placeholder',
+                name: 'Placeholder',
                 id: 'hasPlaceholder',
+            },
+            {
+                name: 'Label',
+                id: 'hasLabel',
+            },
+            {
+                name: 'Description',
+                id: 'hasDescription',
             },
             {
                 name: 'Disabled',
                 id: 'disabled',
+            },
+            {
+                name: 'Error state',
+                id: 'isInvalid',
             },
             {
                 name: 'Allow multiple files',
@@ -46,7 +58,10 @@ const controlSetup = {
     controls,
     defaultState: {
         buttonName: 'upload',
+        hasLabel: true,
         hasPlaceholder: false,
+        hasDescription: false,
+        isInvalid: false,
         disabled: true,
         multiple: false,
     },
@@ -66,6 +81,9 @@ const InteractiveExample = ({controlState}) => {
         <FileInput
             buttonName={getButtonText[controlState.buttonName]}
             id="preview"
+            label="Zip file with images"
+            hideLabel={!controlState.hasLabel}
+            description={controlState.hasDescription ? `The maximum file size is 20MB.` : null}
             fileName={fileName}
             onChange={(event) => {
                 const {currentTarget} = event;
@@ -73,6 +91,8 @@ const InteractiveExample = ({controlState}) => {
 
                 setFileName(value);
             }}
+            isInvalid={controlState.isInvalid}
+            errorMessage="This file is too large. Please select a smaller file."
             placeholder={controlState.hasPlaceholder && 'Select file or drop it here'}
             disabled={controlState.disabled}
             multiple={controlState.multiple}
@@ -93,6 +113,10 @@ const examples = [
     buttonName="${controlState.buttonName}"
     id="preview"
     fileName={fileName}
+    label="Zip file with images"${controlState.hasLabel
+        ? ''
+        : `
+    hideLabel={true}`}
     onChange={(event) => {
         const {currentTarget} = event;
         const {value} = currentTarget;
@@ -101,6 +125,18 @@ const examples = [
     }}${controlState.hasPlaceholder
         ? `
     placeholder="Select file or drop it here"`
+        : ''
+    }${controlState.hasDescription
+        ? `
+    description="The maximum file size is 20MB"`
+        : ''
+    }${controlState.isInvalid
+        ? `
+    isInvalid={true}`
+        : ''
+    }${controlState.isInvalid
+        ? `
+    errorMessage="This file is too large. Please select a smaller file."`
         : ''
     }${controlState.disabled
         ? `

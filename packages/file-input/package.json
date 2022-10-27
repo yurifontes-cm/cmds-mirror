@@ -28,10 +28,11 @@
         "dist"
     ],
     "cmds:status": "experimental",
-    "category": "structure",
+    "cmds:qahook": "qa-file-input-${id}",
+    "category": "forms",
     "cmds:component": "file-input",
     "cmds:menuname": "FileInput",
-    "cmds:shortdesc": "A short description goes here",
+    "cmds:shortdesc": "A component that allows the user to select and upload (a) file/s from their device.",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",

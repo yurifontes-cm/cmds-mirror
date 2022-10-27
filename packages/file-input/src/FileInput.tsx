@@ -1,25 +1,50 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {FileInput as SolarFileInput} from '@solar/react-file-input';
+import {FormHint} from '@cmds/form-hint';
 import classNames from 'classnames';
 import './FileInput.scss';
 
 interface FileInputProps {
     /**
-     * Text for the button in the file input.
+     * File types that the input accepts. Default all. File type extensions should be comma separated.
+     */
+    accept?: string;
+    /**
+     * Text for the button in the FileInput.
      */
     buttonName?: string;
     /**
-     * Determines whether the file input is in a disabled, non-interactive state.
+     * Allows you to add descriptive text below the FileInput.
+     */
+    description?: React.ReactNode;
+    /**
+     * Determines whether the FileInput is in a disabled, non-interactive state.
      */
     disabled?: boolean;
+    /**
+     * Sets the error message, dependant on `isInvalid`.
+     */
+    errorMessage?: React.ReactNode;
     /**
      * The name or names of the file.
      */
     fileName?: string;
     /**
-     * A unique identifier for the file input.
+     * Visually hides the label.
+     */
+    hideLabel?: boolean;
+    /**
+     * A unique identifier for the FileInput.
      */
     id: string;
+    /**
+     * Signals that the component is in an invalid state.
+     */
+    isInvalid?: boolean;
+    /**
+     *  Provides a label for the component. Hide with `hideLabel`.
+     */
+    label: string;
     /**
      * Allows multiple files to be selected if true. Default value is false.
      */
@@ -29,7 +54,7 @@ interface FileInputProps {
      */
     onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
     /**
-     * Text to show in the file input when there is no value.
+     * Text to show in the FileInput when there is no value.
      */
     placeholder?: string;
     /**
@@ -46,10 +71,16 @@ interface FileInputProps {
  * Write your component purpose here.
  */
 const FileInput = ({
+    accept,
     buttonName = 'Upload',
+    description,
     disabled,
+    errorMessage,
     fileName,
+    hideLabel,
     id,
+    isInvalid,
+    label,
     multiple = false,
     onChange,
     placeholder,
@@ -57,23 +88,50 @@ const FileInput = ({
     ref,
     ...props
 }: FileInputProps) => {
-    return (
-        <SolarFileInput
-            {...props}
-            className="cmds-file-input"
-            inputBoxClassName="cmds-file-input__box"
-            buttonClassName="cmds-file-input__button"
-            buttonName={buttonName}
-            disabled={disabled}
-            id={id}
-            fileName={fileName}
-            multiple={multiple}
-            onChange={onChange}
-            placeholder={placeholder}
-            qaOverride={qaOverride}
-        />
-    )
-}
 
+    return (
+        <div
+            className={classNames({
+                'cmds-file-input': true,
+                'is-invalid': isInvalid,
+            })}
+        >
+            <label
+                className={classNames({
+                    'cmds-g-visuallyhidden': hideLabel,
+                    'cmds-label': true,
+                })}
+                htmlFor={id}
+            >
+                {label}
+            </label>
+            <SolarFileInput
+                {...props}
+                accept={accept}
+                className="cmds-file-input__input"
+                inputBoxClassName="cmds-file-input__box"
+                buttonClassName="cmds-file-input__button"
+                buttonName={buttonName}
+                disabled={disabled}
+                id={id}
+                fileName={fileName}
+                multiple={multiple}
+                onChange={onChange}
+                placeholder={placeholder}
+                qaOverride={qaOverride}
+                aria-describedby={`${id}-hint`}
+            />
+            {Boolean(description || isInvalid) && (
+                <FormHint
+                    block={true}
+                    description={description}
+                    errorMessage={errorMessage}
+                    id={id}
+                    isInvalid={isInvalid}
+                />
+            )}
+        </div>
+    );
+}
 
 export {FileInput};

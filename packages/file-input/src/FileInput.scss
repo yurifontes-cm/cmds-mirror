@@ -28,3 +28,9 @@
     border: 1px solid $cmds-g-color-border-primary;
     font-weight: bold;
 }
+
+.cmds-file-input.is-invalid {
+    --solar-interface-file-input-border-color: $cmds-g-form-invalid-focus-border-color;
+    --solar-interface-file-input-hover-border-color: $cmds-g-form-invalid-focus-border-color;
+    --solar-interface-file-input-focus-border-color: $cmds-g-form-invalid-focus-border-color;
+}

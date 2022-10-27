@@ -6,6 +6,7 @@
 @import '@cmds/dialog/dist/component.css';
 @import '@cmds/inline-dialog/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
+@import '@cmds/form-hint/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';
