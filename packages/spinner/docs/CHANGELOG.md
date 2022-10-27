@@ -1,4 +1,4 @@
-#### 5.2.0 (26 Oct 20222)
+#### 5.2.0 (26 Oct 2022)
 * Add: Interface css Custom properties.
 
 #### 5.1.0 (8 Jul 2020)
