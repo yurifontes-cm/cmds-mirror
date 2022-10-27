@@ -113,6 +113,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
                             {
                                 'cmds-g-visuallyhidden': hideLabel,
                                 [`qa-checkbox-label-${id}`]: true,
+                                [`qa-choice-label-${id}`]: true,
                             },
                             'cmds-checkbox-label cmds-g-break-word'
                         )}

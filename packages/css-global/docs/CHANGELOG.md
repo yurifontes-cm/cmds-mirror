@@ -1,3 +1,6 @@
+#### 16.1.1 (25 Oct 2022)
+* Fix: Defensive `!important` on `cmds-g-visuallyhidden` to ensure it is always correctly applied.
+
 #### 16.1.0 (21 April 2022)
 * Add: Focus classes that can be added `button` and `a` elements.
 
