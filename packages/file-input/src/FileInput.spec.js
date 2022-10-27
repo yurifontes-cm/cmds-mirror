@@ -17,4 +17,16 @@ describe('FileInput', () => {
         expect(container.querySelector('.qa-file-input-test')).toBeTruthy();
     });
 
+    it('should render qaOverride', () => {
+        const {container} = render(
+            <FileInput
+                id="test"
+                qaOverride="carly-rae-jepsen"
+                onChange={() => {}}
+                placeholder="Select file or drop it here"
+            />
+        );
+
+        expect(container.querySelector('.qa-carly-rae-jepsen')).toBeTruthy();
+    });
 });
