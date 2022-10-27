@@ -22,7 +22,7 @@ const controls = [
         name: 'Button text',
         id: 'buttonName',
         type: 'union',
-        viewCategory: 'file-input',
+        viewCategories: ['file-input'],
         values: [
             {
                 name: '“Upload” (default)',
@@ -42,7 +42,7 @@ const controls = [
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
-        viewCategory: 'file-input',
+        viewCategories: ['file-input'],
         values: [
             {
                 name: 'Placeholder',
