@@ -1,11 +1,28 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {FileInput} from '../src/index';
+import {Button} from '@cmds/button';
 
 const controls = [
+    {
+        name: 'Component',
+        id: 'viewCategory',
+        type: 'union',
+        values: [
+            {
+                name: 'FileInput',
+                id: 'file-input',
+            },
+            {
+                name: 'FileInput with ref test',
+                id: 'file-input-ref',
+            },
+        ],
+    },
     {
         name: 'Button text',
         id: 'buttonName',
         type: 'union',
+        viewCategory: 'file-input',
         values: [
             {
                 name: '“Upload” (default)',
@@ -25,6 +42,7 @@ const controls = [
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
+        viewCategory: 'file-input',
         values: [
             {
                 name: 'Placeholder',
@@ -57,6 +75,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
+        viewCategory: 'file-input',
         buttonName: 'upload',
         hasLabel: true,
         hasPlaceholder: false,
@@ -77,7 +96,15 @@ const InteractiveExample = ({controlState}) => {
         'browse': 'Browse files...',
     }
 
-    return (
+    const inputRef = React.createRef();
+
+    useEffect(() => {
+        if (!inputRef.current) return;
+
+        console.log('ref', inputRef);
+    });
+
+    return controlState.viewCategory === 'file-input' ?
         <FileInput
             buttonName={getButtonText[controlState.buttonName]}
             id="preview"
@@ -97,7 +124,25 @@ const InteractiveExample = ({controlState}) => {
             disabled={controlState.disabled}
             multiple={controlState.multiple}
         />
-    );
+        :
+        <React.Fragment>
+            <FileInput
+                buttonName={getButtonText[controlState.buttonName]}
+                id="preview"
+                label="Zip file with images"
+                onChange={(event) => {
+                    const {currentTarget} = event;
+                    const {value} = currentTarget;
+
+                    setFileName(value);
+                }}
+                ref={inputRef}
+            />
+            <div style={{marginTop: '16px'}}>
+                <Button onClick={() => inputRef.current.focus()}>Focus the file input</Button>
+            </div>
+        </React.Fragment>
+
 }
 
 

@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, {forwardRef} from 'react';
 import {FileInput as SolarFileInput} from '@solar/react-file-input';
 import {FormHint} from '@cmds/form-hint';
 import classNames from 'classnames';
@@ -70,7 +70,7 @@ interface FileInputProps {
 /**
  * Write your component purpose here.
  */
-const FileInput = ({
+const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<HTMLInputElement>>(({
     accept,
     buttonName = 'Upload',
     description,
@@ -85,9 +85,8 @@ const FileInput = ({
     onChange,
     placeholder,
     qaOverride,
-    ref,
     ...props
-}: FileInputProps) => {
+}: FileInputProps & React.HTMLProps<HTMLInputElement>, ref) => {
 
     return (
         <div
@@ -119,6 +118,7 @@ const FileInput = ({
                 onChange={onChange}
                 placeholder={placeholder}
                 qaOverride={qaOverride}
+                ref={ref}
                 aria-describedby={`${id}-hint`}
             />
             {Boolean(description || isInvalid) && (
@@ -132,6 +132,6 @@ const FileInput = ({
             )}
         </div>
     );
-}
+});
 
 export {FileInput};
