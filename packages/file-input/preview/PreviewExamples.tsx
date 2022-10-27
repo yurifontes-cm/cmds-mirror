@@ -60,9 +60,9 @@ const controlSetup = {
         buttonName: 'upload',
         hasLabel: true,
         hasPlaceholder: false,
-        hasDescription: false,
+        hasDescription: true,
         isInvalid: false,
-        disabled: true,
+        disabled: false,
         multiple: false,
     },
 }

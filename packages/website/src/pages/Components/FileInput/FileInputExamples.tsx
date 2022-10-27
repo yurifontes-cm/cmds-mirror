@@ -11,40 +11,21 @@ import {ConditionalProperty} from '../../../components/ExampleCode/ExampleCode';
  */
 const controls = [
     {
-        name: 'Appearance',
-        id: 'appearance',
+        name: 'Button text',
+        id: 'buttonName',
         type: 'union',
         values: [
             {
-                name: 'Info (default)',
-                id: 'info',
+                name: '“Upload” (default)',
+                id: 'upload',
             },
             {
-                name: 'Error',
-                id: 'error',
+                name: '“Select”',
+                id: 'select',
             },
             {
-                name: 'Caution',
-                id: 'caution',
-            },
-            {
-                name: 'Success',
-                id: 'success',
-            },
-        ],
-    },
-    {
-        name: 'Type',
-        id: 'type',
-        type: 'union',
-        values: [
-            {
-                name: 'Default',
-                id: 'default',
-            },
-            {
-                name: 'Simple',
-                id: 'simple',
+                name: '“Browse files...”',
+                id: 'browse',
             },
         ],
     },
@@ -54,23 +35,42 @@ const controls = [
         type: 'options',
         values: [
             {
-                name: 'Dismissible',
-                id: 'isDismissible',
+                name: 'Placeholder',
+                id: 'hasPlaceholder',
             },
             {
-                name: 'Has Icon',
-                id: 'hasIcon',
+                name: 'Label',
+                id: 'hasLabel',
+            },
+            {
+                name: 'Description',
+                id: 'hasDescription',
+            },
+            {
+                name: 'Disabled',
+                id: 'disabled',
+            },
+            {
+                name: 'Error state',
+                id: 'isInvalid',
+            },
+            {
+                name: 'Allow multiple files',
+                id: 'multiple',
             },
         ],
-    },
+    }
 ];
 
 export const FileInputExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'info',
-        type: 'default',
-        hasIcon: true,
-        isDismissible: false,
+        buttonName: 'upload',
+        hasLabel: true,
+        hasPlaceholder: false,
+        hasDescription: false,
+        isInvalid: false,
+        disabled: false,
+        multiple: false,
     });
 
     useEffect(() => {
@@ -124,16 +124,41 @@ export const FileInputExamples = () => {
 
     const mappedOptions = {}
 
+    const [fileName, setFileName] = useState<string | undefined>(undefined);
+
+    const getButtonText = {
+        'upload': 'Upload',
+        'select': 'Select',
+        'browse': 'Browse files...',
+    }
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
                 <div style={panelLayoutStyle}>
                     <ExampleRender
                         isResizable={true}
-                        isFullWidth={true}
                         componentSlot={
-                            <div>
-                                your component goes here
+                            <div style={{width: '100%'}}>
+                                <FileInput
+                                    buttonName={getButtonText[exampleState.buttonName]}
+                                    id="preview"
+                                    label="Zip file with images"
+                                    hideLabel={!exampleState.hasLabel}
+                                    description={exampleState.hasDescription ? `The maximum file size is 20MB.` : null}
+                                    fileName={fileName}
+                                    onChange={(event) => {
+                                        const {currentTarget} = event;
+                                        const {value} = currentTarget;
+
+                                        setFileName(value);
+                                    }}
+                                    isInvalid={exampleState.isInvalid}
+                                    errorMessage="This file is too large. Please select a smaller file."
+                                    placeholder={exampleState.hasPlaceholder && 'Select file or drop it here'}
+                                    disabled={exampleState.disabled}
+                                    multiple={exampleState.multiple}
+                                />
                             </div>
                         }
                     />
@@ -153,7 +178,54 @@ export const FileInputExamples = () => {
                 controls={controls}
                 conditionalProperties={[]}
                 mappedOptions={mappedOptions}
-                overrideOutput={`your code output goes here`}
+                overrideOutput={`import React, {useState} from 'react';
+import {FileInput} from '@cmds/file-input';
+
+const Example = () => {
+    const [fileName, setFileName] = useState<string | undefined>(undefined)
+
+    return (
+        <FileInput
+            buttonName="${exampleState.buttonName}"
+            id="preview"
+            fileName={fileName}
+            label="Zip file with images"${exampleState.hasLabel
+                ? ''
+                : `
+            hideLabel={true}`}
+            onChange={(event) => {
+                const {currentTarget} = event;
+                const {value} = currentTarget;
+
+                setFileName(value);
+            }}${exampleState.hasPlaceholder
+                ? `
+            placeholder="Select file or drop it here"`
+                : ''
+            }${exampleState.hasDescription
+                ? `
+            description="The maximum file size is 20MB"`
+                : ''
+            }${exampleState.isInvalid
+                ? `
+            isInvalid={true}`
+                : ''
+            }${exampleState.isInvalid
+                ? `
+            errorMessage="This file is too large. Please select a smaller file."`
+                : ''
+            }${exampleState.disabled
+                ? `
+            disabled={true}`
+                : ''
+            }${exampleState.multiple
+                ? `
+            multiple={true}`
+                : ''}
+        />
+    );
+}
+                `}
             />
         </div>
     );
