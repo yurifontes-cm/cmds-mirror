@@ -30,10 +30,6 @@
     --cmds-interface-icon-button-flat-primary-text-color: $cmds-button-primary-foreground-color;
     --cmds-interface-icon-button-flat-primary-border-radius: rem(4);
     --cmds-interface-icon-button-flat-primary-padding: rem(12);
-    --cmds-interface-icon-button-flat-primary-focus-ring-gap-color: $cmds-g-color-white;
-    --cmds-interface-icon-button-flat-primary-focus-ring-gap-weight: 2px;
-    --cmds-interface-icon-button-flat-primary-focus-ring-color: $cmds-g-color-blue-400;
-    --cmds-interface-icon-button-flat-primary-focus-ring-weight: 4px;
 }
 
 /**
@@ -113,15 +109,6 @@
     --solar-interface-button-disabled-background: $cmds-button-primary-disabled-background-color none;
     --solar-interface-button-disabled-text-color: $cmds-button-primary-disabled-color;
     --solar-interface-button-disabled-opacity: 1;
-
-    --solar-interface-button-focus-inner-ring-color: var(
-        --cmds-interface-icon-button-flat-primary-focus-ring-gap-color
-    );
-    --solar-interface-button-focus-inner-ring-size: var(
-        --cmds-interface-icon-button-flat-primary-focus-ring-gap-weight
-    );
-    --solar-interface-button-focus-outer-ring-size: var(--cmds-interface-icon-button-flat-primary-focus-ring-weight);
-    --solar-interface-button-focus-outer-ring-color: var(--cmds-interface-icon-button-flat-primary-focus-ring-color);
 
     border-color: var(--cmds-interface-icon-button-flat-primary-background);
     font-size: var(--cmds-interface-icon-button-font-size);
