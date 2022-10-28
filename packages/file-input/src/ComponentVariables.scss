@@ -1,2 +1,11 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-file-input-border-color: $cmds-g-color-border-primary;
+$cmds-file-input-hover-border-color: $cmds-g-color-border-primary-light;
+$cmds-file-input-focus-border-color: $cmds-g-form-focus-border-color;
+$cmds-file-input-focus-outer-ring-color: $cmds-g-color-blue-500;
+$cmds-file-input-button-background-color: $cmds-g-color-white;
+$cmds-file-input-hover-button-background-color: $cmds-g-color-bg-light;
+$cmds-file-input-button-text-color: $cmds-g-color-text-primary;
+$cmds-file-input-button-box-shadow: inset 0 1px 0 0 $cmds-g-color-white;
+$cmds-g-color-bg-light: $cmds-g-color-white;
