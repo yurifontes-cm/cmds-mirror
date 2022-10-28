@@ -54,6 +54,14 @@ interface FileInputProps {
      */
     onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
     /**
+     * Callback function to trigger on a click event.
+     */
+    onClick?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
+     * Callback for the blur event.
+     */
+    onBlur?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
      * Text to show in the FileInput when there is no value.
      */
     placeholder?: string;
@@ -65,6 +73,10 @@ interface FileInputProps {
      * Allows the usage of React refs.
      */
     ref?: string;
+    /**
+     * Specifies the value of the FileInput.
+     */
+    value?: string;
 }
 
 /**
@@ -83,8 +95,11 @@ const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<
     label,
     multiple = false,
     onChange,
+    onClick,
+    onBlur,
     placeholder,
     qaOverride,
+    value,
     ...props
 }: FileInputProps & React.HTMLProps<HTMLInputElement>, ref) => {
 
