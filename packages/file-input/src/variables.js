@@ -53,16 +53,28 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        id: '$cmds-file-input-button-box-shadow',
-        value: 'inset 0 1px 0 0 $cmds-g-color-white',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
         id: '$cmds-g-color-bg-light',
         value: '$cmds-g-color-white',
         category: categories.color,
         displayProperty: 'background',
+    },
+    {
+        id: '$cmds-file-input-padding-vertical',
+        value: '$cmds-g-space-mini',
+        category: categories.spacing,
+        displayProperty: 'padding',
+    },
+    {
+        id: '$cmds-file-input-padding-horizontal',
+        value: '$cmds-g-space-regular',
+        category: categories.spacing,
+        displayProperty: 'padding',
+    },
+    {
+        id: '$cmds-file-input-min-height',
+        value: '$cmds-g-form-min-height',
+        category: categories.size,
+        displayProperty: 'padding',
     },
 ];
 
