@@ -186,22 +186,20 @@ const customProps = [
         description: 'Access to change the border radius for Button appearance flat-primary',
     },
     {
-        name: '--cmds-interface-button-flat-primary-focus-ring-gap-color',
-        description:
-            'Access to change the color of the area between the edge of the button and the focus ring for Button appearance flat-primary',
+        name: '--cmds-interface-button-focus-ring-gap-color',
+        description: 'Access to change the color of the area between the edge of the button and the focus ring',
     },
     {
-        name: '--cmds-interface-button-flat-primary-focus-ring-gap-weight',
-        description:
-            'Access to change the weight of the area between the edge of the button and the focus ring for Button appearance flat-primary',
+        name: '--cmds-interface-button-focus-ring-gap-weight',
+        description: 'Access to change the weight of the area between the edge of the button and the focus ring',
     },
     {
-        name: '--cmds-interface-button-flat-primary-focus-ring-color',
-        description: 'Access to change the colour of the blue focus ring for Button appearance flat-primary',
+        name: '--cmds-interface-button-focus-ring-color',
+        description: 'Access to change the colour of the blue focus ring',
     },
     {
-        name: '--cmds-interface-button-flat-primary-focus-ring-weight',
-        description: 'Access to change the weight of the blue focus ring for Button appearance flat-primary',
+        name: '--cmds-interface-button-focus-ring-weight',
+        description: 'Access to change the weight of the blue focus ring',
     },
     {
         name: '--cmds-interface-icon-button-flat-primary-background',

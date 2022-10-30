@@ -28,10 +28,10 @@
     --cmds-interface-button-flat-primary-background: #7856ff;
     --cmds-interface-button-flat-primary-text-color: white;
     --cmds-interface-button-flat-primary-background-hover: #886aff;
-    --cmds-interface-button-flat-primary-focus-inset-shadow-color: #886aff;
-    --cmds-interface-button-flat-primary-focus-ring-color: #886aff;
-    --cmds-interface-button-flat-primary-focus-ring-gap-weight: 1px;
-    --cmds-interface-button-flat-primary-focus-ring-weight: 2px;
+    --cmds-interface-button-focus-inset-shadow-color: #886aff;
+    --cmds-interface-button-focus-ring-color: #886aff;
+    --cmds-interface-button-focus-ring-gap-weight: 1px;
+    --cmds-interface-button-focus-ring-weight: 2px;
     --cmds-interface-button-font-size: 24px;
 
     --cmds-interface-icon-button-border-radius: 3px;
