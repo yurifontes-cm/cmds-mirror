@@ -53,12 +53,6 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        id: '$cmds-g-color-bg-light',
-        value: '$cmds-g-color-white',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         id: '$cmds-file-input-padding-vertical',
         value: '$cmds-g-space-mini',
         category: categories.spacing,
