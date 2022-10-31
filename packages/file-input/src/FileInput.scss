@@ -7,7 +7,8 @@
  */
 
 .cmds-file-input {
-    --solar-interface-file-input-height: $cmds-file-input-min-height;
+    --solar-interface-file-input-height: rem($cmds-file-input-height);
+    --solar-interface-file-input-min-height: rem($cmds-file-input-min-height);
     --solar-interface-file-input-border-color: $cmds-file-input-border-color;
     --solar-interface-file-input-button-padding: rem($cmds-file-input-padding-vertical)
         rem($cmds-file-input-padding-horizontal);

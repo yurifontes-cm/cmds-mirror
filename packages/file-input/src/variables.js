@@ -65,6 +65,12 @@ const variables = [
         displayProperty: 'padding',
     },
     {
+        id: '$cmds-file-input-height',
+        value: '$cmds-g-form-min-height',
+        category: categories.size,
+        displayProperty: 'padding',
+    },
+    {
         id: '$cmds-file-input-min-height',
         value: '$cmds-g-form-min-height',
         category: categories.size,
