@@ -1,0 +1,260 @@
+@import '@cmds/css-internal/index.scss';
+/**
+ * Global Component CSS - for use with legacy systems that don't benefit from React.
+ */
+
+/**
+ * Icon component
+ */
+
+.cmds-g-icon {
+    line-height: 0;
+    max-height: 100%;
+    max-width: 100%;
+    pointer-events: none;
+}
+
+.cmds-g-icon--block {
+    display: block;
+}
+
+.cmds-g-icon--size-8,
+.cmds-g-icon--size-tiny {
+    height: 8px;
+    width: 8px;
+}
+
+.cmds-g-icon--size-16,
+.cmds-g-icon--size-small {
+    height: 16px;
+    width: 16px;
+}
+
+.cmds-g-icon--size-24,
+.cmds-g-icon--size-base {
+    height: 24px;
+    width: 24px;
+}
+
+.cmds-g-icon--size-20 {
+    height: 20px;
+    width: 20px;
+}
+
+.cmds-g-icon--size-28 {
+    height: 28px;
+    width: 28px;
+}
+
+.cmds-g-icon--size-32,
+.cmds-g-icon--size-medium {
+    height: 32px;
+    width: 32px;
+}
+
+.cmds-g-icon--size-64,
+.cmds-g-icon--size-x-large {
+    height: 64px;
+    width: 64px;
+}
+
+.cmds-g-icon-wrapper--left {
+    transform: rotate(180deg);
+}
+
+/**
+ * Button component
+ * Operating under the assumption we're not going to update this too often, so this is a straight copy from the CMDS Button variables.
+ */
+
+
+$cmds-button-small-font-size: $cmds-g-font-size-x-small;
+$cmds-button-border-radius: $cmds-g-border-radius-small;
+$cmds-button-box-shadow-focus: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+
+$cmds-button-primary-foreground-color: $cmds-g-color-white;
+$cmds-button-primary-background-color: $cmds-g-legacy-color-green-700;
+$cmds-button-primary-background-color-hover: $cmds-g-legacy-color-green-400;
+$cmds-button-primary-gradient-top-color: $cmds-g-legacy-color-green-500;
+$cmds-button-primary-gradient-top-color-hover: $cmds-button-primary-gradient-top-color;
+$cmds-button-primary-gradient-bottom-color: $cmds-button-primary-background-color;
+$cmds-button-primary-gradient-bottom-color-hover: $cmds-button-primary-background-color-hover;
+
+$cmds-button-primary-border-color: $cmds-button-primary-background-color;
+$cmds-button-primary-border-bottom-color: $cmds-g-legacy-color-green-900;
+$cmds-button-primary-box-shadow-color: $cmds-button-primary-background-color-hover;
+$cmds-button-primary-box-shadow-color-active: $cmds-g-color-black;
+$cmds-button-primary-text-shadow-color: $cmds-g-legacy-color-green-800;
+
+$cmds-button-secondary-foreground-color: $cmds-g-color-grey-900;
+$cmds-button-secondary-background-color: $cmds-g-color-white;
+$cmds-button-secondary-background-hover-color: $cmds-g-color-grey-100;
+$cmds-button-secondary-background-focus-color: $cmds-g-color-white;
+$cmds-button-secondary-border-color: $cmds-g-color-grey-300;
+$cmds-button-secondary-box-shadow-color: $cmds-g-color-white;
+
+$cmds-button-primary-disabled-color: $cmds-g-color-medium-grey;
+$cmds-button-primary-disabled-background-color: $cmds-g-color-light-grey;
+$cmds-button-primary-disabled-border-color: $cmds-g-color-light-grey;
+
+$cmds-button-secondary-disabled-color: $cmds-g-color-text-inactive;
+$cmds-button-secondary-disabled-background-color: $cmds-g-color-white;
+$cmds-button-secondary-disabled-border-color: $cmds-g-color-border-primary;
+$cmds-button-padding-ends: $cmds-g-spacing-small;
+$cmds-button-padding-sides: $cmds-g-spacing-large;
+$cmds-button-small-padding-ends: $cmds-g-spacing-x-small;
+$cmds-button-small-padding-sides: $cmds-g-spacing-small;
+
+$cmds-button-box-shadow-props: 0 1px 0 0;
+$cmds-button-text-shadow-props: 0 1px 1px;
+$cmds-button-text-shadow-props-active: 0 -1px 1px;
+$cmds-button-transform-pressed: translateY(1px);
+$cmds-button-transition: 0.1s;
+
+.cmds-g-button {
+    border: 1px solid transparent;
+    border-radius: px($cmds-button-border-radius);
+    box-shadow: none;
+    display: inline-block;
+    font-weight: $cmds-g-font-weight-bold;
+    line-height: 1; // [1]
+    outline: 0;
+    padding: px($cmds-button-padding-ends) px($cmds-button-padding-sides);
+    text-decoration: none;
+    // stylelint-disable-next-line max-line-length
+    transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+    white-space: nowrap;
+ }
+
+.cmds-g-button:active {
+    transform: $cmds-button-transform-pressed;
+}
+
+
+/**
+ * Flat primary (made primary by default)
+ */
+
+.cmds-g-button.cmds-g-button--primary {
+    background: $cmds-button-primary-background-color;
+    border-color: $cmds-button-primary-background-color;
+    box-shadow: $cmds-g-elevation-1;
+    color: $cmds-button-primary-foreground-color;
+    font-size: medium;
+    font-weight: $cmds-g-font-weight--medium;
+    transition: box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
+// hover
+.cmds-g-button.cmds-g-button--primary:hover {
+    box-shadow: $cmds-g-elevation-2;
+}
+
+// focus
+.cmds-g-button.cmds-g-button--primary:focus {
+    box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+}
+
+// active
+.cmds-g-button.cmds-g-button--primary:active {
+    box-shadow: inset 0px 4px 16px rgba(17, 19, 36, 0.18);
+}
+
+
+/**
+ * Secondary.
+ */
+
+.cmds-g-button.cmds-g-button--secondary {
+    background-color: $cmds-button-secondary-background-color;
+    border-color: $cmds-button-secondary-border-color;
+    // stylelint-disable-next-line max-line-length
+    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color;
+    color: $cmds-button-secondary-foreground-color;
+    text-shadow: none;
+}
+
+.cmds-g-button.cmds-g-button--secondary:hover {
+    background-color: $cmds-button-secondary-background-hover-color;
+}
+
+.cmds-g-button.cmds-g-button--secondary:focus {
+    background-color: $cmds-button-secondary-background-focus-color;
+    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-secondary-box-shadow-color,
+        $cmds-button-box-shadow-focus;
+}
+
+.cmds-g-button.cmds-g-button--secondary:active {
+    text-shadow: none;
+}
+
+/**
+ * Small button.
+ */
+
+.cmds-g-button.cmds-g-button--small {
+    font-size: px($cmds-button-small-font-size);
+    // stylelint-disable-next-line max-line-length
+    padding: px($cmds-button-small-padding-ends) px($cmds-button-small-padding-sides);
+}
+
+/**
+ * Full size button.
+ */
+
+.cmds-g-button--full {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+}
+
+.cmds-g-button--full .cmds-g-button__inner {
+    justify-content: center;
+}
+
+/**
+ * Disabled state.
+ * 1. Needed for when a button is a link as a link doesn’t have a `disabled` attribute.
+ * 2. Specific style to override gradient on primary non-disabled state.
+ */
+
+.cmds-g-button:disabled,
+.cmds-g-button.is-disabled {
+    background-image: none;
+    pointer-events: none; // [1]
+    user-select: none;
+}
+
+.cmds-g-button.cmds-g-button--primary:disabled,
+.cmds-g-button.cmds-g-button--primary.is-disabled,
+.cmds-g-button.cmds-g-button--danger:disabled,
+.cmds-g-button.cmds-g-button--danger.is-disabled {
+    background: $cmds-button-primary-disabled-background-color none;
+    border-color: $cmds-button-primary-disabled-border-color;
+    box-shadow: none;
+    color: $cmds-button-primary-disabled-color;
+    text-shadow: none;
+}
+
+.cmds-g-button.cmds-g-button--secondary:disabled,
+.cmds-g-button.cmds-g-button--secondary.is-disabled {
+    background-color: $cmds-button-secondary-disabled-background-color;
+    border-color: $cmds-button-secondary-disabled-border-color;
+    box-shadow: none;
+    color: $cmds-button-secondary-disabled-color;
+    text-shadow: none;
+}
+
+.cmds-g-button__inner {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    pointer-events: none; // [1]
+    position: relative;
+}
+
+.cmds-g-button.cmds-g-button--has-icon .cmds-g-button__inner > * + * {
+    margin-left: 12px;
+}

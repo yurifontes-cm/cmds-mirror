@@ -5,6 +5,7 @@ import {VisualLayoutPinned} from './VisualLayoutPinned';
 import {VisualLayoutTextContent} from './VisualLayoutTextContent';
 import {VisualLayoutPositioning} from './VisualLayoutPositioning';
 import {VisualLayoutFocus} from './VisualLayoutFocus';
+import {VisualComponents} from './VisualComponents';
 
 export const VisualCssExamples = {
     'layout-grouping': VisualLayoutGrouping,
@@ -13,4 +14,5 @@ export const VisualCssExamples = {
     'text-content-utilities': VisualLayoutTextContent,
     positioning: VisualLayoutPositioning,
     focus: VisualLayoutFocus,
+    components: VisualComponents,
 };
