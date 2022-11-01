@@ -16,6 +16,7 @@ import {StatusBar} from '@cmds/status-bar';
 import {Tag, TagGroup} from '@cmds/tag';
 import {Radio} from '@cmds/radio';
 import {Checkbox} from '@cmds/checkbox';
+import {FileInput} from '@cmds/file-input';
 
 // structure
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
@@ -859,6 +860,19 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     id="default"
                     onChange={() => {}}
                     value={'Campaign name'}
+                />
+            </div>
+        </ComponentThumbnail>
+    ),
+    FileInput: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <div style={{marginLeft: '-1rem', marginRight: '-1rem'}}>
+                <FileInput
+                    label="Zip file with images"
+                    description="The maximum file size is 20MB."
+                    id="browse-components"
+                    onChange={() => {}}
+                    placeholder="Select file or drop it here"
                 />
             </div>
         </ComponentThumbnail>
