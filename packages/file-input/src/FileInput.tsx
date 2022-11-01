@@ -100,6 +100,8 @@ const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<
     placeholder,
     qaOverride,
     value,
+    tabIndex,
+    style,
     ...props
 }: FileInputProps & React.HTMLProps<HTMLInputElement>, ref) => {
 
