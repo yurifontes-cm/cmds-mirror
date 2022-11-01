@@ -37,6 +37,8 @@ const externalPlugins = [
     '@cmds/card',
     '@cmds/box',
     '@cmds/choice',
+    '@cmds/checkbox',
+    '@cmds/radio',
     '@cmds/codeblock',
     '@cmds/button',
     '@cmds/form-hint',
