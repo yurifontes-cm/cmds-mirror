@@ -96,7 +96,11 @@
     width: rem($cmds-table-choice-input-size);
 }
 
-.cmds-table .cmds-tr .cmds-checkbox--none .cmds-checkbox-styled.cmds-checkbox-styled--checkbox .cmds-checkbox-styled__inner {
+.cmds-table
+    .cmds-tr
+    .cmds-checkbox--none
+    .cmds-checkbox-styled.cmds-checkbox-styled--checkbox
+    .cmds-checkbox-styled__inner {
     height: rem($cmds-table-choice-input-inner-size);
     top: rem(4);
 }
