@@ -41,6 +41,12 @@ const variables = [
         displayProperty: 'background',
     },
     {
+        id: '$cmds-file-input-transition',
+        value: 'box-shadow $cmds-g-transition-instant ease',
+        category: categories.motion,
+        displayProperty: 'transition',
+    },
+    {
         id: '$cmds-file-input-hover-button-background-color',
         value: '$cmds-g-color-bg-light',
         category: categories.color,

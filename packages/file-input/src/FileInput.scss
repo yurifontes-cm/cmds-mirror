@@ -23,6 +23,8 @@
     --solar-interface-file-input-focus-outer-ring-color: $cmds-file-input-focus-outer-ring-color;
 
     --solar-interface-file-input-active-button-background: var(--solar-interface-file-input-button-background);
+
+    --solar-interface-file-input-transition: $cmds-file-input-transition;
 }
 
 .cmds-file-input__button {
