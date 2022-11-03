@@ -208,7 +208,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             defaultColor,
             qaOverride,
             isColorpickerControlledOpen,
-            type,
+            type = 'default',
             topSlot,
             onClose = () => {},
         } = this.props;
