@@ -17,6 +17,21 @@ const controls = [
             },
         ],
     },
+    {
+        name: 'Type',
+        id: 'type',
+        type: 'select',
+        values: [
+            {
+                name: 'Default',
+                id: 'default',
+            },
+            {
+                name: 'Discrete',
+                id: 'discrete',
+            },
+        ]
+    }
 ];
 
 const controlSetup = {
@@ -24,6 +39,7 @@ const controlSetup = {
     defaultState: {
         label: true,
         isManual: false,
+        type: 'default',
     },
 }
 
@@ -31,8 +47,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const [isPickerActive, setPickerActive] = useState(true);
 
+    const {type} = exampleState;
+
     return (<div>
             <ColorPicker
+                type={type}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 defaultColor="#cc0000"

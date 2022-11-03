@@ -43,6 +43,10 @@ type ColorPickerProps = {
      */
     isColorpickerControlledOpen?: boolean;
     /**
+     * I am so sorry, I can't name things.
+     */
+    type: 'default' | 'discrete';
+    /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
@@ -199,6 +203,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             defaultColor,
             qaOverride,
             isColorpickerControlledOpen,
+            type,
             onClose = () => {},
         } = this.props;
         const {color, isActive, inputValue, initLoading} = this.state;
@@ -213,11 +218,11 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
 
         const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isActive;
 
-
         return (
             <div
                 className={classNames({
                 'cmds-colorpicker-wrapper': true,
+                [`cmds-colorpicker-wrapper--type-${type}`]: type,
                 [`qa-colorpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
@@ -232,7 +237,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                 <div className="cmds-colorpicker-inner">
                     <ColorpickerOutput background={defaultColor} onClick={this.onFocus} />
                     <div className="picker picker-right">
-                        <div id={`colorpicker-${id}`} style={{maxWidth: '202px'}} className={colorClassnames}>
+                        <div id={`colorpicker-${id}`} className={colorClassnames}>
                             <div className="colorpicker__preview">
                                 <button
                                     className="cmds-colorpicker__preview-box"

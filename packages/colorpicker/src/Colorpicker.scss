@@ -6,6 +6,10 @@
     position: relative;
 }
 
+.cmds-colorpicker-wrapper--type-discrete {
+    
+}
+
 .cmds-colorpicker-inner {
     background: $cmds-colorpicker-background;
     border: 1px solid $cmds-colorpicker-inner-border-color;
@@ -16,6 +20,10 @@
     &:focus-within {
         box-shadow: $cmds-colorpicker-inner-focus-within-shadow;
     }
+}
+
+.colorpicker-container {
+    max-width: 202px;
 }
 
 .cmds-colorpicker {
