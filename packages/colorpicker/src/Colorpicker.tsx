@@ -43,9 +43,10 @@ type ColorPickerProps = {
      */
     isColorpickerControlledOpen?: boolean;
     /**
-     * I am so sorry, I can't name things.
+     * I am so sorry, I can't name things. Also discrete needs hideLabel to happen.
      */
     type: 'default' | 'discrete';
+    topSlot?: React.ReactNode;
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -143,7 +144,11 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             this.setState({initLoading: false});
         }
 
-        (this.inputRef as any).current.focus();
+        const input = (this.inputRef as any).current;
+
+        if (input) {
+            (this.inputRef as any).current.focus();
+        }
 
         const {defaultColor} = this.props;
         const hsvColor = parseToHsv(defaultColor);
@@ -204,6 +209,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             qaOverride,
             isColorpickerControlledOpen,
             type,
+            topSlot,
             onClose = () => {},
         } = this.props;
         const {color, isActive, inputValue, initLoading} = this.state;
@@ -244,22 +250,22 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                     style={{backgroundColor: toRgbString(color)}}
                                     onClick={this.onToggleActive}
                                 />
-                                <input
-                                    onFocus={this.onFocus}
-                                    className="cmds-colorpicker__preview-text"
-                                    type="text"
-                                    onKeyDown={(event) => {
+                               {type === 'default' ? <input
+                                   onFocus={this.onFocus}
+                                   className="cmds-colorpicker__preview-text"
+                                   type="text"
+                                   onKeyDown={(event) => {
                                         if (event.key === 'Tab') {
                                             this.onToggleClosed();
                                         }
                                     }}
-                                    spellCheck={false}
-                                    maxLength={7}
-                                    onChange={this.onInputChange}
-                                    value={displayColor}
-                                    ref={this.inputRef}
-                                    id={id}
-                                />
+                                   spellCheck={false}
+                                   maxLength={7}
+                                   onChange={this.onInputChange}
+                                   value={displayColor}
+                                   ref={this.inputRef}
+                                   id={id}
+                                /> : null}
                             </div>
                             {activeProperty && (
                                 <ReactClickOutside
@@ -268,6 +274,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                 }}>
                                     <ColorKeys keyMap={{Escape: this.onToggleClosed}}>
                                         <div className="cmds-colorpicker">
+                                            {topSlot}
                                             <div className="cmds-colorpicker__hue-slider">
                                                 <PureSlider
                                                     vertical={this.state.isSliderVertical}

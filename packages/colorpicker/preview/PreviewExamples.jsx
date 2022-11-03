@@ -15,6 +15,10 @@ const controls = [
                 name: 'Manual control',
                 id: 'isManual',
             },
+            {
+                name: 'Has topSlot',
+                id: 'hasTopSlot',
+            },
         ],
     },
     {
@@ -47,16 +51,20 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const [isPickerActive, setPickerActive] = useState(true);
 
-    const {type} = exampleState;
+    const {type, hasTopSlot} = exampleState;
 
     return (<div>
             <ColorPicker
+                topSlot={
+                    hasTopSlot ? <div style={{marginBottom: '8px', background: '#f0f'}}>Hi Alex</div> : null
+                }
                 type={type}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 defaultColor="#cc0000"
                 id="example"
                 onInputClick={() => {
+                    console.log('input clicked');
                     setPickerActive(true);
                 }}
                 onClose={() => {

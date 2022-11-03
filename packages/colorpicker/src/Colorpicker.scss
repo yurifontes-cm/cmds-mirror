@@ -1,19 +1,33 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+
+:root {
+    --cmds-interface-colorpicker-border: 1px solid $cmds-colorpicker-inner-border-color;
+    --cmds-interface-colorpicker-border-top-left-radius: rem($cmds-colorpicker-inner-border-radius);
+    --cmds-interface-colorpicker-border-top-right-radius: rem($cmds-colorpicker-inner-border-radius);
+    --cmds-interface-colorpicker-border-bottom-left-radius: rem($cmds-colorpicker-inner-border-radius);
+    --cmds-interface-colorpicker-border-bottom-right-radius: rem($cmds-colorpicker-inner-border-radius);
+}
+
 .cmds-colorpicker-wrapper {
     display: inline-block;
     position: relative;
 }
 
-.cmds-colorpicker-wrapper--type-discrete {
-    
+.cmds-colorpicker-wrapper--type-discrete .cmds-colorpicker__output {
+    margin-right: 0;
 }
+
+
 
 .cmds-colorpicker-inner {
     background: $cmds-colorpicker-background;
-    border: 1px solid $cmds-colorpicker-inner-border-color;
-    border-radius: rem($cmds-colorpicker-inner-border-radius);
+    border: var(--cmds-interface-colorpicker-border);
+    border-top-left-radius: var(--cmds-interface-colorpicker-border-top-left-radius);
+    border-top-right-radius: var(--cmds-interface-colorpicker-border-top-right-radius);
+    border-bottom-left-radius: var( --cmds-interface-colorpicker-border-bottom-left-radius);
+    border-bottom-right-radius: var(--cmds-interface-colorpicker-border-bottom-right-radius);
     display: flex;
     padding: rem(6) rem(7);
 
