@@ -19,7 +19,29 @@
     margin-right: 0;
 }
 
+.cmds-colorpicker__saved-colors {
+    margin-bottom: 8px;
+}
 
+.cmds-colorpicker__saved-colors-title {
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+
+.cmds-colorpicker__saved-color {
+    border-radius: 2px;
+    border-color: rgba(0,0,0,.3);
+    border-style: solid inset;
+    border-width: 1px;
+    height: 22px;
+    margin-right: 4px;
+    padding: 2px;
+    width: 22px;
+}
+
+.cmds-colorpicker__saved-colors ~ .cmds-colorpicker__map {
+    height: calc(100% - 110px); 
+}
 
 .cmds-colorpicker-inner {
     background: $cmds-colorpicker-background;
@@ -48,7 +70,8 @@
     height: rem($cmds-colorpicker-height);
     left: 0;
     margin-top: rem(8);
-    padding: rem($cmds-colorpicker-spacing);
+    // padding: rem($cmds-colorpicker-spacing);
+    padding: 1rem 1.25rem;
     position: absolute;
     top: 47px;
     width: rem($cmds-colorpicker-width);

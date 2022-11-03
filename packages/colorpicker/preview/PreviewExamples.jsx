@@ -51,6 +51,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const [isPickerActive, setPickerActive] = useState(true);
 
+    const [currentColor, setColor] = useState('#cc0000');
+
     const {type, hasTopSlot} = exampleState;
 
     return (<div>
@@ -61,7 +63,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 type={type}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
-                defaultColor="#cc0000"
+                defaultColor={currentColor}
                 id="example"
                 onInputClick={() => {
                     console.log('input clicked');
@@ -72,6 +74,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 }}
                 isColorpickerControlledOpen={exampleState.isManual ? isPickerActive : undefined}
                 onChange={(color) => {
+                    setColor(color);
                     console.log('chosen color', color);
                 }}
             />

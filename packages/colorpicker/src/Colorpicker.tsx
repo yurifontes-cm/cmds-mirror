@@ -10,6 +10,7 @@ import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './col
 import './Colorpicker.scss';
 
 type ColorPickerProps = {
+    savedColors?: string[];
     /**
      * Sets a default color for the Colorpicker.
      */
@@ -209,6 +210,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             qaOverride,
             isColorpickerControlledOpen,
             type = 'default',
+            onChange,
             topSlot,
             onClose = () => {},
         } = this.props;
@@ -223,6 +225,8 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         const displayColor = initLoading ? defaultColor : inputValue;
 
         const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isActive;
+
+        const savedColors = ['#b9b9b9', '#307fb0', '#c95454', '#7e9aba', '#256bba', '#f5f7fa', '#60666d', '#44a8c7', '#b9b9b9', '#307fb0']
 
         return (
             <div
@@ -275,6 +279,27 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                     <ColorKeys keyMap={{Escape: this.onToggleClosed}}>
                                         <div className="cmds-colorpicker">
                                             {topSlot}
+                                            <div className="cmds-colorpicker__saved-colors">
+                                                <h4 className="cmds-colorpicker__saved-colors-title">SAVED COLORS</h4>
+                                                {savedColors.map((savedColor, index) => {
+                                                    return (
+                                                        <button
+                                                            key={`${savedColor}-${index}`}
+                                                            aria-label={`Saved color ${color}`}
+                                                            className="cmds-colorpicker__saved-color"
+                                                            type="button"
+                                                            onClick={() => {
+
+                                                                onChange(savedColor);
+
+                                                                this.setState({
+                                                                    color: parseToHsv(savedColor),
+                                                                    inputValue: savedColor,
+                                                                });
+                                                            }}
+                                                            style={{backgroundColor: savedColor}} />);
+                                                })}
+                                            </div>
                                             <div className="cmds-colorpicker__hue-slider">
                                                 <PureSlider
                                                     vertical={this.state.isSliderVertical}
