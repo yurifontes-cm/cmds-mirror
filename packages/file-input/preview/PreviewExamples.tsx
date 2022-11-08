@@ -117,6 +117,8 @@ const MAX_FILE_SIZE = 20000000; // 20MB in bytes;
 
 const InteractiveExample = ({controlState}) => {
 
+    const [fileName, setFileName] = useState<string | undefined>('');
+
     const [isInvalid, setIsInvalid] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
 
@@ -128,6 +130,9 @@ const InteractiveExample = ({controlState}) => {
 
         const [acceptedFile] = acceptedFiles;
 
+        if (acceptedFile) {
+            setFileName(acceptedFile.name);
+        }
         // onFileChanged(acceptedFile);
         setErrorMessage('');
         setIsInvalid(false);
@@ -164,15 +169,16 @@ const InteractiveExample = ({controlState}) => {
     };
 
     const dropzoneOptions: DropzoneOptions = {
-        accept: ['.html', '.htm'],
+        accept: '.html, .htm' as any,
         maxSize: MAX_FILE_SIZE,
         multiple: false,
         onDrop,
         onDropRejected,
+        noClick: true,
+        // useFsAccessApi: false,
     };
 
 
-    const [fileName, setFileName] = useState<string | undefined>(undefined);
 
     const getButtonText = {
         'upload': 'Upload',
@@ -186,19 +192,17 @@ const InteractiveExample = ({controlState}) => {
         if (!inputRef.current) {
 return;
 }
-
         console.log('ref', inputRef);
     });
 
     const {getRootProps, getInputProps} = useDropzone(dropzoneOptions);
 
-    const rootProps = getRootProps();
-
-    const {onChange: removedOnClick, ...inputProps} = getInputProps();
+    const {...rootProps} = getRootProps({
+        onClick: event => console.log(event),
+    });
 
     // console.log('rootProps', rootProps);
 
-    console.log('inputProps', inputProps);
 
     // const placeHolderText = file ? file.name : 'Select file or drop it here';
 
@@ -223,8 +227,8 @@ return;
                 multiple={controlState.multiple}
         />
         : null}
-        {controlState.viewCategory === 'file-input-ref' ?
-        <React.Fragment>
+        {controlState.viewCategory === 'file-input-ref'
+        ? <React.Fragment>
             <FileInput
                 buttonName={getButtonText[controlState.buttonName]}
                 id="preview"
@@ -241,32 +245,29 @@ return;
                 <Button appearance="secondary" id="sup" onClick={() => inputRef.current.focus()}>Focus the file input</Button>
             </div>
         </React.Fragment> : null}
-        {controlState.viewCategory === 'react-dropzone' ?
-        <React.Fragment>
-            <div {...rootProps}>
+        {controlState.viewCategory === 'react-dropzone'
+        ? <React.Fragment>
+            <div {...getRootProps()}>
             <FileInput
-                
                 buttonName={getButtonText[controlState.buttonName]}
-                id="preview"
-                label="Zip file with images"
                 hideLabel={!controlState.hasLabel}
                 description={controlState.hasDescription ? `The maximum file size is 20MB.` : null}
                 fileName={fileName}
+                isInvalid={controlState.isInvalid}
+                errorMessage="This file is too large. Please select a smaller file."
+                placeholder={controlState.hasPlaceholder && 'Select file or drop it here'}
+                disabled={controlState.disabled}
+                multiple={controlState.multiple}
+                {...getInputProps()}
+                id="preview"
+                label="Zip file with images"
             //     onChange={(event) => {
             //         const {currentTarget} = event;
             //         const {value} = currentTarget;
 
             //         setFileName(value);
             // }}
-                isInvalid={controlState.isInvalid}
-                errorMessage="This file is too large. Please select a smaller file."
-                placeholder={controlState.hasPlaceholder && 'Select file or drop it here'}
-                disabled={controlState.disabled}
-                multiple={controlState.multiple}
-                {...inputProps}
-                
-        />
-        </div>
+            /></div>
         </React.Fragment> : null}
     </React.Fragment>)
 
