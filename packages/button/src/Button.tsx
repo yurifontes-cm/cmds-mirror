@@ -50,10 +50,10 @@ export interface Props {
      * A unique identifier for the component.
      */
     id: string;
-    onBlur?: (event: React.FormEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
-    onClick?: (event: React.FormEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
+    onBlur?: (event: React.FormEvent<HTMLButtonElement> | React.FocusEvent<HTMLAnchorElement>) => void;
+    onClick?: (event: React.FormEvent<HTMLButtonElement> | React.MouseEvent<HTMLAnchorElement>) => void;
     onKeyDown?: (event: React.KeyboardEvent) => void;
-    onFocus?: (event: React.FormEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
+    onFocus?: (event: React.FormEvent<HTMLButtonElement> | React.FocusEvent<HTMLAnchorElement>) => void;
     /**
      * Signals if the component is disabled.
      */
