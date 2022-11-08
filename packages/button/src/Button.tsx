@@ -124,14 +124,15 @@ const Button = forwardRef<HTMLButtonElement, Props>(
         }: Props,
         ref
     ) => {
-        const isDisabled = isLoading || (disabled && !href);
+        const hasAttributeDisabled = isLoading || disabled;
+        const hasClassIsDisabled = isLoading || (disabled && href);
 
         const classList = classNames({
             'cmds-button': true,
             [`cmds-button--version-${version}`]: true,
             [`cmds-button--${appearance}`]: appearance && !isIconOnly,
             [`cmds-button--${size}`]: size,
-            'is-disabled': isDisabled,
+            'is-disabled': hasClassIsDisabled,
             'is-loading': isLoading,
             'cmds-button--none': isIconOnly,
             'cmds-button--has-icon': iconSlotLeft || iconSlotRight,
@@ -152,7 +153,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(
                     aria-disabled={disabled && href ? true : undefined}
                     aria-live="polite"
                     autoFocus={autoFocus}
-                    disabled={isDisabled}
+                    disabled={hasAttributeDisabled}
                     href={href ? url : undefined}
                     form={!href && form ? form : undefined}
                     ref={ref}
@@ -183,7 +184,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(
                 aria-disabled={disabled && href ? true : undefined}
                 aria-live="polite"
                 autoFocus={autoFocus}
-                disabled={isDisabled}
+                disabled={hasAttributeDisabled}
                 href={href ? url : undefined}
                 form={!href && form ? form : undefined}
                 ref={ref}
