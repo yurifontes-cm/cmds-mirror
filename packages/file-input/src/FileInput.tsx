@@ -122,6 +122,7 @@ const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<
                 {label}
             </label>
             <SolarFileInput
+                {...props}
                 accept={accept}
                 className="cmds-file-input__input"
                 inputBoxClassName="cmds-file-input__box"
@@ -135,7 +136,6 @@ const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<
                 placeholder={placeholder}
                 qaOverride={qaOverride}
                 aria-describedby={`${id}-hint`}
-                {...props}
                 ref={ref}
             />
             {Boolean(description || isInvalid) && (
