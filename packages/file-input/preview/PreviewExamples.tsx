@@ -130,7 +130,9 @@ const InteractiveExample = ({controlState}) => {
 
         const [acceptedFile] = acceptedFiles;
 
+        console.log('acceptedFile: ', acceptedFile);
         if (acceptedFile) {
+            console.log('accepted: ', acceptedFile.name);
             setFileName(acceptedFile.name);
         }
         // onFileChanged(acceptedFile);
@@ -141,6 +143,7 @@ const InteractiveExample = ({controlState}) => {
 
     const onDropRejected = (rejectedFiles: FileRejection[]) => {
         setIsInvalid(true);
+        console.log('drop rejected');
         // onValidationChange(true);
         // onFileChanged(undefined);
 
