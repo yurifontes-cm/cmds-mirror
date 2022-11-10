@@ -2,7 +2,6 @@ import React from 'react';
 import classNames from 'classnames';
 import {RowActionsData} from './RowActionsDataType';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
-import {Checkbox} from '@cmds/checkbox';
 import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
 import {MultiStateIcon} from '@cmds/icon';
 import './Tr.scss';
