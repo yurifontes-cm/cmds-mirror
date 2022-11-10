@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import {RowActionsData} from './RowActionsDataType';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Checkbox} from '@cmds/checkbox';
+import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
 import {MultiStateIcon} from '@cmds/icon';
 import './Tr.scss';
 import './RowSelectable.scss';
@@ -156,14 +157,14 @@ const Tr = ({
                     <div className="cmds-td__variable-height-wrapper">
                         <div className="cmds-td__choice-wrapper">
                             <div className="cmds-td-choice__inner">
-                                <Checkbox
-                                    size="20"
+                                <SolarCheckbox
+                                    className="cmds-td__checkbox"
                                     id={`tr-choice-${id}`}
                                     checked={isSelected}
                                     disabled={isSelectableVisible === false} // disallow keyboard access to component
                                     hideLabel={true}
                                     name="selectable-table"
-                                    label={label}
+                                    label={label as string}
                                     onChange={onSelect}
                                 />
                             </div>
