@@ -1,3 +1,6 @@
+#### 10.1.5 (30 Oct 2022)
+* Fix: Checkbox now correctly outputs ES Modules.
+
 #### 10.1.4 (25 Oct 2022)
 * Fix: add qaHook for `choice-label` as an intermediate upgrade step to prevent regressions.
 

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/card",
-  "version": "7.0.0",
+  "version": "7.0.1-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -47,6 +47,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
+    "@cmds/checkbox": "^10.1.5",
     "@cmds/css-internal": "^6.1.0"
   },
   "devDependencies": {

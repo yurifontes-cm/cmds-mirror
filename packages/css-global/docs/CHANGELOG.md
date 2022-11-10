@@ -1,3 +1,6 @@
+#### 16.2.0 (28 Oct 2022)
+* Add: Global classes for component shims. `cmds-g-button cmds-g-button--primary` and `cmds-g-button--secondary` as well as `cmds-g-icon` and `cmds-g-icon--size-` classes. For use in older `.aspx` and `.cshtml` pages without react.
+
 #### 16.1.1 (25 Oct 2022)
 * Fix: Defensive `!important` on `cmds-g-visuallyhidden` to ensure it is always correctly applied.
 
