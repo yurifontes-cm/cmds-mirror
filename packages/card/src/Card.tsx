@@ -4,7 +4,6 @@ import classNames from 'classnames';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
-import {Checkbox} from '@cmds/checkbox';
 import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
 import {StarIcon} from '@cmds/icon';
 import './Card.scss';

@@ -1,3 +1,6 @@
+#### 9.0.0 (11 Nov 2022)
+* Change: Replace checkbox in selectable cards with Solar Checkbox.
+
 #### 8.0.0 (7 Oct 2022)
 * Change: replace Choice with Checkbox, this is a breaking change due to the possibility of Checkbox not being present on the monolith.
 

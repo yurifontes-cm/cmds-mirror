@@ -278,11 +278,13 @@
     --solar-interface-checkbox-focus-box-border-color: $cmds-g-color-blue-400;
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
-    --solar-interface-checkbox-box-height: 20;
-    --solar-interface-checkbox-box-width: 20;
+    --solar-interface-checkbox-box-height: 20px;
+    --solar-interface-checkbox-box-width: 20px;
     --solar-interface-checkbox-tick-top: 4px;
     --solar-interface-checkbox-tick-short-tail-length: 6px;
     --solar-interface-checkbox-tick-long-tail-length: 11px;
+    --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
+    --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
     --solar-interface-checkbox-focus-box-inner-ring-size: 4px;
     --solar-interface-checkbox-focus-box-inner-ring-color: rgba(240, 240, 240, 0.5);
     --solar-interface-checkbox-checked-hover-box-border-color: $cmds-g-color-blue-400;
@@ -291,26 +293,15 @@
     --solar-interface-checkbox-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;
 }
 
-.cmds-card__checkbox {
-    --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
-    --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
-}
-
 .cmds-card.is-selectable {
     position: relative;
 }
 
 .cmds-card.is-selectable > .cmds-card__checkbox {
-    // bottom: 0;
-    // display: flex;
     left: rem(-28);
-    position: absolute;
-    // top: -4px;
-}
-
-.cmds-card.is-selectable > .cmds-card__checkbox {
     opacity: 0;
-    transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
+    position: absolute;
+    transition: opacity 0.1s $cmds-g-transition-ease-out;
 }
 
 .cmds-card.is-selectable:hover > .cmds-card__checkbox,
