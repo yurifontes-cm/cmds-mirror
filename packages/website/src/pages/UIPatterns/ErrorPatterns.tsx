@@ -27,15 +27,15 @@ const ErrorPatterns = () => {
                         they can do.
                     </p>
                     <p>
-                        Proper error handling reduces stress and confusion with the user when things go wrong,
-                        meaning they'll have a more positive outlook on a negative experience.
+                        Proper error handling reduces stress and confusion with the user when things go wrong, meaning
+                        they'll have a more positive outlook on a negative experience.
                     </p>
                     <p>
-                        See <Link href="/writing/errors">our error writing guide</Link> for tone and language around
+                        See <Link to="/writing/errors">our error writing guide</Link> for tone and language around
                         errors.
                     </p>
                     <p>
-                        See <Link href="/writing/validation">our validation writing guide</Link> for tone and language
+                        See <Link to="/writing/validation">our validation writing guide</Link> for tone and language
                         around validation errors.
                     </p>
                     <HeadingWithLink
@@ -302,12 +302,12 @@ const ErrorPatterns = () => {
                         recoverable outside of a refresh or going back to a previous page.
                     </p>
                     <p>
-                        It is recommended that a suggested action is given to the user to have a way forward. This
-                        could be instructions to refresh or go to a previous page.
+                        It is recommended that a suggested action is given to the user to have a way forward. This could
+                        be instructions to refresh or go to a previous page.
                     </p>
                     <p>
-                        If the error is an authorisation or permission error then redirecting is preferred over an
-                        error page.
+                        If the error is an authorisation or permission error then redirecting is preferred over an error
+                        page.
                     </p>
                 </div>
                 <div
