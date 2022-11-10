@@ -292,7 +292,7 @@
 }
 
 .cmds-button--icon-only {
-    padding: rem($cmds-button-padding-ends);
+    --solar-interface-button-padding: rem($cmds-button-padding-ends);
 }
 
 .cmds-button--icon-only .cmds-icon {
