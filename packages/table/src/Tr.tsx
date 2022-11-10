@@ -154,21 +154,17 @@ const Tr = ({
             })}>
             {isSelectable && onSelect && (
                 <td className="cmds-td">
-                    <div className="cmds-td__variable-height-wrapper">
-                        <div className="cmds-td__choice-wrapper">
-                            <div className="cmds-td-choice__inner">
-                                <SolarCheckbox
-                                    className="cmds-td__checkbox"
-                                    id={`tr-choice-${id}`}
-                                    checked={isSelected}
-                                    disabled={isSelectableVisible === false} // disallow keyboard access to component
-                                    hideLabel={true}
-                                    name="selectable-table"
-                                    label={label as string}
-                                    onChange={onSelect}
-                                />
-                            </div>
-                        </div>
+                    <div className="cmds-td__checkbox-wrapper">
+                        <SolarCheckbox
+                            className="cmds-td__checkbox"
+                            id={`tr-choice-${id}`}
+                            checked={isSelected}
+                            disabled={isSelectableVisible === false} // disallow keyboard access to component
+                            hideLabel={true}
+                            name="selectable-table"
+                            label={label as string}
+                            onChange={onSelect}
+                        />
                     </div>
                 </td>
             )}
