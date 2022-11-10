@@ -135,8 +135,8 @@ const FileInput = forwardRef<HTMLInputElement, FileInputProps & React.HTMLProps<
                 onChange={onChange}
                 placeholder={placeholder}
                 qaOverride={qaOverride}
-                ref={ref}
                 aria-describedby={`${id}-hint`}
+                ref={ref}
             />
             {Boolean(description || isInvalid) && (
                 <FormHint
