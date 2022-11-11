@@ -1,3 +1,6 @@
+#### 10.2.1 (11 Nov 2022)
+* Fix: Ensure size doesn't override the font size label variable
+
 #### 10.2.0 (11 Nov 2022)
 * Add: CSS variable for font size of lable `--cmds-interface-checkbox-label-font-size`
 
