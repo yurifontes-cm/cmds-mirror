@@ -1,6 +1,9 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-checkbox-label-font-size: rem($cmds-checkbox-label-font-size);
+}
 .cmds-checkbox {
     display: flex;
     margin-bottom: rem($cmds-g-space-tiny);
@@ -35,7 +38,7 @@
 .cmds-checkbox-label {
     color: $cmds-checkbox-label-color;
     flex: 1 1 auto;
-    font-size: rem($cmds-checkbox-label-font-size);
+    font-size: var(--cmds-interface-checkbox-label-font-size);
     padding-left: rem($cmds-g-space-tiny);
 }
 
