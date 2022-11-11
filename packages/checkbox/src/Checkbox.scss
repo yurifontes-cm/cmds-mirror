@@ -201,7 +201,7 @@
 }
 
 .cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-styled + .cmds-checkbox-label {
-    font-size: rem($cmds-g-form-font-size);
+    font-size: var(--cmds-interface-checkbox-label-font-size);
     padding-left: rem($cmds-g-space-tiny);
     position: relative;
     top: rem(3);
