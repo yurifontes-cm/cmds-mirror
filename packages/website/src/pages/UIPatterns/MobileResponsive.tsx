@@ -53,6 +53,38 @@ const MobileResponsive = () => {
                     </Spacing>
                     <Spacing below="16">
                         <HeadingWithLink
+                            component={
+                                <h2 className="cmds-docs-heading-size-large">
+                                    Mobile layout breakpoints
+                                </h2>
+                            }
+                            id="breakpoints"
+                        />
+                    </Spacing>
+                    <Spacing between="16">
+                        <p>
+                            Some of the common horizontal breakpoints we use are:
+                        </p>
+                        <ul>
+                            <li>520px (roughly small or regular smartphone size)</li>
+                            <li>601px (roughly large smartphone size)</li>
+                            <li>768px (roughly tablet size)</li>
+                            <li>1024px</li>
+                        </ul>
+                        <p>
+                            At screen sizes below 1024px, we reduce the header items to a hidden menu accessible by a
+                            hamburger icon.</p>
+                        <p>
+                            At screen sizes below 601px, we reduce the subnavigation items to a menu accessible by a
+                            full width button.
+                        </p>
+                        <p>
+                            Beyond these guidelines, we review pages based on their content, and make adjustments where
+                            necessary. We continue to follow the approach of mobile as a companion app.
+                        </p>
+                    </Spacing>
+                    <Spacing below="16">
+                        <HeadingWithLink
                             component={<h2 className="cmds-docs-heading-size-large">Main mobile layout</h2>}
                             id="main-mobile-layout"
                         />
@@ -143,7 +175,6 @@ const MobileResponsive = () => {
                                     <React.Fragment>
                                         <LayoutSpacing
                                             isActive={isMainLayoutSpacingActive}
-                                            top="auto"
                                             top="20px"
                                             height="var(--cmds-docs-layout-scaled-24)"
                                             width="100%"
