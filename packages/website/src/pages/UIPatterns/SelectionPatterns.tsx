@@ -15,19 +15,19 @@ const SelectionPatterns = () => {
     return (
         <div className="cmds-docs-styled-links">
             <PageHeading
-                title="Selection Patterns"
+                title="Selection patterns"
                 introduction="When the user needs to choose one or more options to submit to the server."
             />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
-                    <p>Depending on the scenario different selection pattern will fit the users need better.</p>
+                    <p>Depending on the scenario different selection patterns will fit the user’s needs better.</p>
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Select</h2>}
-                        id="inline-errors"
+                        id="select"
                     />
                     <p>
-                        Select is used to select 1 option from many options. This is used for unchanging options with
-                        strict text. It can have any number of options but we recommend less than 100.
+                        Select is used to select one option from many options. This is used for static options with
+                        values that don’t change. It can have any number of options but we recommend less than 100.
                     </p>
                 </div>
                 <div
@@ -63,9 +63,9 @@ const SelectionPatterns = () => {
                         Examples of <Link to="/components/select">select</Link>:
                     </p>
                     <ul>
-                        <li>A user chooses a language for the hosted subscribe from.</li>
-                        <li>A user chooses the type of a custom field.</li>
-                        <li>A user chooses the rule type of a segment.</li>
+                        <li>A user chooses a language for the hosted subscribe form.</li>
+                        <li>A user chooses a custom field type.</li>
+                        <li>A user chooses a segment’s rule type.</li>
                     </ul>
                 </div>
             </div>
@@ -74,18 +74,21 @@ const SelectionPatterns = () => {
                 <div className="cmds-docs-typography">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Typeahead</h2>}
-                        id="banner-errors"
+                        id="typeahead"
                     />
-                    <p>Typeahead is used to select from a small range of options and add new options to that range. </p>
                     <p>
-                        It is used when one or few options can be selected the same time. There is limited space in the
-                        input so it should only be used if the max count of options you can select is small (e.g. 5 or
-                        less).
+                        Typeahead is used for two purposes: to select from a small range of options, and to add new
+                        options to that range.
                     </p>
                     <p>
-                        As it is harder to give immediate validation with a typehead because the select box covers the
-                        validation error area. The new inputed options should not have many rules or have difficult to
-                        understand validation.
+                        It is used when one or few options can be selected the same time. There is limited space in the
+                        input so it should only be used if the maximum count of options you can select is small (e.g. 5
+                        or less).
+                    </p>
+                    <p>
+                        As it is harder to give immediate validation with a typehead, because the select box covers the
+                        validation error area, the new inputted options should not have many rules nor have validation
+                        that is difficult to understand.
                     </p>
                 </div>
                 <div
@@ -152,31 +155,34 @@ const SelectionPatterns = () => {
                 <div className="cmds-docs-typography">
                     <HeadingWithLink
                         component={
-                            <h2 className="cmds-docs-heading-size-large">Search and checkbox selection errors</h2>
+                            <h2 className="cmds-docs-heading-size-large">Search and checkbox selection</h2>
                         }
-                        id="toast-errors"
+                        id="search-checkbox"
                     />
                     <p>
                         A combination of search and checkboxes are used to select from a large range of options. In some
                         cases this method can also be used to add new options to that range with the search acting as an
-                        input to add options which are then automatically selected as a checkbox.
+                        input to add options, which are then automatically selected as a checkbox.
                     </p>
                     <p>
                         Search can be hidden if there are not many options to select from, so the user experience
-                        remains the same for the feature.
+                        remains the same for the feature. This is usually when there are about ten or fewer options,
+                        such as in the recipient selection dialog.
                     </p>
                     <p>
                         This method of selection is very flexible and allows other functionality to be added to the
                         experience.
                     </p>
                     <p>
-                        Use Inline Dialogs when each option is unlikely to need a lot of space, and we won't be
-                        selecting more than 10 (although this still does give you the option of selecting more).
+                        Use <Link to="/components/inline-dialog">inline dialogs</Link> when each option is unlikely to
+                        need a lot of space, and more than 10 can’t be selected (although this still does give you the
+                        option of selecting more).
                     </p>
                     <p>
-                        Use Content Dialogs when the option will need to take significant amount of space to be read and
-                        understood, or if you want potentially select more than 10. This method is still good for
-                        selecting 1 option whilst having a speedy search with easy to read results.
+                        Use <Link to="/components/dialog/examples?viewCategory=contentdialog">content
+                        dialogs</Link> when the option will need to take significant amount of space to be read and
+                        understood, or if you want to select more than 10. This method is still good for
+                        selecting one option whilst having a speedy search with easy to read results.
                     </p>
                 </div>
                 <div
@@ -306,10 +312,10 @@ const SelectionPatterns = () => {
                 <div className="cmds-docs-typography">
                     <p>Examples of search and checkbox selection:</p>
                     <ul>
-                        <li>A user wants to add tags to campaign, and create a new tag if the tag doesn't exist.</li>
+                        <li>A user wants to add tags to a campaign, and create a new tag if the tag doesn’t exist.</li>
                         <li>
                             A user wants to select recipients for their campaign by adding lists and/or segments. They
-                            don't have many lists so search isn't required.
+                            don’t have many lists so search isn’t required.
                         </li>
                         <li>
                             A user wants to select recipients for their campaign by adding lists and/or segments. They
