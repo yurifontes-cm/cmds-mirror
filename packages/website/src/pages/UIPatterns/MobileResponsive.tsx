@@ -25,9 +25,32 @@ const MobileResponsive = () => {
 
     return (
         <div className="cmds-docs-styled-links">
-            <PageHeading title="Mobile Layouts" introduction="Common patterns for mobile pages" />
+            <PageHeading
+                title="Mobile layouts"
+                introduction="Our philosophy towards developing for smaller screens, and common patterns for mobile pages."
+            />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
+                    <Spacing below="16">
+                        <HeadingWithLink
+                            component={<h2 className="cmds-docs-heading-size-large">Mobile is treated as the companion app</h2>}
+                            id="companion-app"
+                        />
+                    </Spacing>
+                    <Spacing between="16">
+                        <p>
+                            Our approach to smaller screen sizes and developing for mobile devices is that the app is
+                            treated as a companion app, not the primary app. We expect that Campaign Monitor customers
+                            use a computer or device with a large screen as their primary device, and a mobile device
+                            as a supplement to any actions they would normally perform on a computer.
+                        </p>
+                        <p>
+                            Any decisions made about features available on a mobile device should prioritise critical
+                            actions that a user may need to perform quickly, such as cancelling a scheduled
+                            campaign, or that are important to be able to view, such as recently sent campaigns
+                            and campaign reports.
+                        </p>
+                    </Spacing>
                     <Spacing below="16">
                         <HeadingWithLink
                             component={<h2 className="cmds-docs-heading-size-large">Main mobile layout</h2>}
@@ -35,7 +58,7 @@ const MobileResponsive = () => {
                         />
                     </Spacing>
                     <Spacing between="16">
-                        <p style={{maxWidth: '736px'}}>
+                        <p>
                             The main mobile layout used is the mobile version of the sidebar layout. It consists of a
                             heading, a primary or secondary action button, a sub-navigation menu button, and a main
                             content area.
