@@ -1,5 +1,6 @@
 #### 16.0.1 (16 Nov 2022)
 * Fix: Exclude elements passed into `customRowActionSlot` from inheriting link hover appearance.
+* Fix: Make alignment props for Th and Td optional.
 
 #### 16.0.0 (7 Oct 2022)
 * Change: remove Choice internally and replace with Checkbox. This is a breaking change because the monolith might not yet have Checkbox.
