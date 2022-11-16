@@ -49,3 +49,13 @@
     overflow-x: visible;
     overflow-y: visible;
 }
+
+.c-table-preview .c-table-preview__custom-action-slot {
+    background: #fff;
+    border: 1px solid #d2d7df;
+    height: 32px;
+    border-radius: 3px;
+    color: inherit;
+    padding: 4px 8px;
+    text-decoration: none;
+}
