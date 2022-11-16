@@ -1,4 +1,4 @@
-#### 16.0.1 (16 Nov 2022)
+#### 16.0.2 (16 Nov 2022)
 * Fix: Exclude elements passed into `customRowActionSlot` from inheriting link hover appearance.
 * Fix: Make alignment props for Th and Td optional.
 
