@@ -25,9 +25,64 @@ const MobileResponsive = () => {
 
     return (
         <div className="cmds-docs-styled-links">
-            <PageHeading title="Mobile Layouts" introduction="Common patterns for mobile pages" />
+            <PageHeading
+                title="Mobile layouts"
+                introduction="Our philosophy towards developing for smaller screens, and common patterns for mobile pages."
+            />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
+                    <Spacing below="16">
+                        <HeadingWithLink
+                            component={<h2 className="cmds-docs-heading-size-large">Mobile is treated as the companion app</h2>}
+                            id="companion-app"
+                        />
+                    </Spacing>
+                    <Spacing between="16">
+                        <p>
+                            Our approach to smaller screen sizes and developing for mobile devices is that the app is
+                            treated as a companion app, not the primary app. We expect that Campaign Monitor customers
+                            use a computer or device with a large screen as their primary device, and a mobile device
+                            as a supplement to any actions they would normally perform on a computer.
+                        </p>
+                        <p>
+                            Any decisions made about features available on a mobile device should prioritise critical
+                            actions that a user may need to perform quickly, such as cancelling a scheduled
+                            campaign, or that are important to be able to view, such as recently sent campaigns
+                            and campaign reports.
+                        </p>
+                    </Spacing>
+                    <Spacing below="16">
+                        <HeadingWithLink
+                            component={
+                                <h2 className="cmds-docs-heading-size-large">
+                                    Mobile layout breakpoints
+                                </h2>
+                            }
+                            id="breakpoints"
+                        />
+                    </Spacing>
+                    <Spacing between="16">
+                        <p>
+                            Some of the common horizontal breakpoints we use are:
+                        </p>
+                        <ul>
+                            <li>520px (roughly small or regular smartphone size)</li>
+                            <li>601px (roughly large smartphone size)</li>
+                            <li>768px (roughly tablet size)</li>
+                            <li>1024px</li>
+                        </ul>
+                        <p>
+                            At screen sizes below 1024px, we reduce the header items to a hidden menu accessible by a
+                            hamburger icon.</p>
+                        <p>
+                            At screen sizes below 601px, we reduce the subnavigation items to a menu accessible by a
+                            full width button.
+                        </p>
+                        <p>
+                            Beyond these guidelines, we review pages based on their content, and make adjustments where
+                            necessary. We continue to follow the approach of mobile as a companion app.
+                        </p>
+                    </Spacing>
                     <Spacing below="16">
                         <HeadingWithLink
                             component={<h2 className="cmds-docs-heading-size-large">Main mobile layout</h2>}
@@ -35,7 +90,7 @@ const MobileResponsive = () => {
                         />
                     </Spacing>
                     <Spacing between="16">
-                        <p style={{maxWidth: '736px'}}>
+                        <p>
                             The main mobile layout used is the mobile version of the sidebar layout. It consists of a
                             heading, a primary or secondary action button, a sub-navigation menu button, and a main
                             content area.
@@ -120,7 +175,6 @@ const MobileResponsive = () => {
                                     <React.Fragment>
                                         <LayoutSpacing
                                             isActive={isMainLayoutSpacingActive}
-                                            top="auto"
                                             top="20px"
                                             height="var(--cmds-docs-layout-scaled-24)"
                                             width="100%"

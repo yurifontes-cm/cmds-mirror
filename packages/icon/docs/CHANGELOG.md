@@ -1,3 +1,6 @@
+#### 12.5.7 (16 Nov 2022)
+* Fix: Viewbox of `FilterIcon` so it fills available space.
+
 #### 12.5.6 (21 Apr 2022)
 * Add: `LightbulbIcon`.
 
