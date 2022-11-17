@@ -59,7 +59,7 @@ const controlSetup = {
     defaultState: {
         description: 'hasButton',
         actionType: 'button',
-    }
+    },
 }
 
 
@@ -88,7 +88,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             onClick={() => {
                 console.log('Delete button clicked');
             }}
-        />
+        />,
     ];
 
     const actionSlotInlineDialog = [
@@ -154,15 +154,11 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const actionSlotDialog = [
         <React.Fragment>
-            <button
-                className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
-                onClick={() => {
+            <ActionBarButton
+                icon={<DeleteIcon size="base" />} text="Delete" onClick={() => {
                     setDialogActive(true);
-                }}
-            >
-                <DeleteIcon size="base" />
-                <span>Delete</span>
-            </button>
+                }} />
+
             {dialogActive && (
                 <Dialog
                     appearance="dialog"
