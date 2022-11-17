@@ -18,7 +18,7 @@ interface ActionBarButonProps {
     /**
      * Optional icon that displays on the left side of the button.
      */
-    icon?: React.ReactNode | React.ReactNode[];
+    icon: React.ReactNode;
     /**
      * Signals if the button is in an active state, for example, when an associated menu is open.
      */
@@ -26,7 +26,7 @@ interface ActionBarButonProps {
     /**
      * The text content of the button.
      */
-    text: React.ReactNode | React.ReactNode[];
+    text: React.ReactNode;
     /**
      * Callback for key press on the button.
      */
@@ -40,6 +40,8 @@ interface ActionBarButonProps {
      */
     qaOverride?: string;
 }
+
+// 700 - bring in button text
 
 const ActionBarButton = ({id, className, disabled, icon, isActive, text, onKeyDown, onClick, qaOverride}: ActionBarButonProps) => {
     return (
@@ -59,7 +61,7 @@ const ActionBarButton = ({id, className, disabled, icon, isActive, text, onKeyDo
             type="button"
         >
             {icon && <span className="cmds-action-bar__button-icon">{icon}</span>}
-            <span>{text}</span>
+            <span className="cmds-action-bar__button-text">{text}</span>
         </button>
     );
 };
