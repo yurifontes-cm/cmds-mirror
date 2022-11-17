@@ -1,5 +1,9 @@
-#### 17.0.0 (11 Nov 2022)
+#### 17.0.0 (17 Nov 2022)
 * Change: Replace checkbox in selectable table rows with Solar Checkbox.
+
+#### 16.0.2 (16 Nov 2022)
+* Fix: Exclude elements passed into `customRowActionSlot` from inheriting link hover appearance.
+* Fix: Make alignment props for Th and Td optional.
 
 #### 16.0.0 (7 Oct 2022)
 * Change: remove Choice internally and replace with Checkbox. This is a breaking change because the monolith might not yet have Checkbox.

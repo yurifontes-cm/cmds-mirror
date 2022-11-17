@@ -101,6 +101,7 @@ import {
     ErrorPatterns,
     ButtonsLinks,
     TogglesCheckboxes,
+    SelectionPatterns,
 } from './pages/UIPatterns';
 
 import {
@@ -168,6 +169,7 @@ function Transitions() {
                     <Route exact={true} path="/ui-patterns/states" render={() => <InteractiveStates />} />
                     <Route exact={true} path="/ui-patterns/buttons-links" render={() => <ButtonsLinks />} />
                     <Route exact={true} path="/ui-patterns/toggles-checkboxes" render={() => <TogglesCheckboxes />} />
+                    <Route exact={true} path="/ui-patterns/selection-patterns" render={() => <SelectionPatterns />} />
                     <Route exact={true} path="/ui-patterns/layout" render={() => <Layout />} />
                     <Route exact={true} path="/ui-patterns/mobile" render={() => <MobileResponsive />} />
                     <Route exact={true} path="/ui-patterns/errors" render={() => <ErrorPatterns />} />

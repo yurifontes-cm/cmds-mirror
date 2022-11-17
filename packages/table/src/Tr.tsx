@@ -219,7 +219,15 @@ const Tr = ({
                 );
             })}
             {actions && (
-                <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle cmds-td--min-height">
+                <td
+                    className={classNames({
+                        'cmds-td': true,
+                        'cmds-td--actions': true,
+                        'cmds-td--vertical-align-middle': true,
+                        'cmds-td--min-height': true,
+                        'cmds-td--has-custom-action-slot': customRowActionSlot,
+                    })}
+                >
                     {customRowActionSlot
                         ? <div className="cmds-td__custom-action-slot qa-table-custom-action-slot">
                             {customRowActionSlot}
