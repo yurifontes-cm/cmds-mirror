@@ -1,3 +1,7 @@
+#### 3.0.0 (18 Nov 2022)
+* Update: make ActionBar more responsive
+* Update: `icon` to required property in `ActionBarButton`
+
 #### 2.0.0 (26 Sep 2022)
 * Remove: `version` property.
 
