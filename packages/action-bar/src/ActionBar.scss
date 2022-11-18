@@ -18,7 +18,16 @@
 }
 
 .cmds-action-bar__description {
+    align-items: center;
+    display: flex;
+    gap: 8px;
     padding-left: rem($cmds-g-space-small);
+}
+
+@media (min-width: 700px) {
+    .cmds-action-bar__description {
+        gap: 16px;
+    }
 }
 
 .cmds-action-bar__actions {

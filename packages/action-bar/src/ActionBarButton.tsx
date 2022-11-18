@@ -16,7 +16,7 @@ interface ActionBarButonProps {
      */
     disabled?: boolean;
     /**
-     * Optional icon that displays on the left side of the button.
+     * Icon that displays on the left side of the button. On small screens only the icon shows.
      */
     icon: React.ReactNode;
     /**
@@ -43,24 +43,36 @@ interface ActionBarButonProps {
 
 // 700 - bring in button text
 
-const ActionBarButton = ({id, className, disabled, icon, isActive, text, onKeyDown, onClick, qaOverride}: ActionBarButonProps) => {
+const ActionBarButton = ({
+    id,
+    className,
+    disabled,
+    icon,
+    isActive,
+    text,
+    onKeyDown,
+    onClick,
+    qaOverride,
+}: ActionBarButonProps) => {
     return (
         <button
             id={id}
-            className={classNames({
-                'cmds-action-bar__button': true,
-                'cmds-g-layout-grouping': true,
-                'cmds-g-layout-grouping--tiny': true,
-                'is-active': isActive,
-                'is-disabled': disabled,
-                [`qa-${qaOverride}`]: qaOverride,
-            }, className)}
+            className={classNames(
+                {
+                    'cmds-action-bar__button': true,
+                    'cmds-g-layout-grouping': true,
+                    'cmds-g-layout-grouping--tiny': true,
+                    'is-active': isActive,
+                    'is-disabled': disabled,
+                    [`qa-${qaOverride}`]: qaOverride,
+                },
+                className
+            )}
             disabled={disabled}
             onClick={onClick}
             onKeyDown={onKeyDown}
-            type="button"
-        >
-            {icon && <span className="cmds-action-bar__button-icon">{icon}</span>}
+            type="button">
+            <span className="cmds-action-bar__button-icon">{icon}</span>
             <span className="cmds-action-bar__button-text">{text}</span>
         </button>
     );
