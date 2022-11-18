@@ -24,7 +24,7 @@
     padding-left: rem($cmds-g-space-small);
 }
 
-@media (min-width: 700px) {
+@media (min-width: 750px) {
     .cmds-action-bar__description {
         gap: 16px;
     }
@@ -46,7 +46,7 @@
     display: none;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 740px) {
     .cmds-action-bar__button-text {
         display: block;
     }
