@@ -93,14 +93,13 @@ const ActionBarPreview = () => {
                             setInlineDialogOpen(openState);
                         }}
                         buttonSlot={
-                            <button
-                                className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+                            <ActionBarButton
+                                icon={<TagIcon size="base" />}
+                                text="Tag"
                                 onClick={() => {
                                     console.log('Tag button clicked');
-                                }}>
-                                <TagIcon size="base" />
-                                <span>Tag</span>
-                            </button>
+                                }}
+                            />
                         }
                         contentSlot={
                             <Spacing inside="base">
