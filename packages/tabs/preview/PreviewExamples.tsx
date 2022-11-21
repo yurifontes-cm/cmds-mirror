@@ -81,12 +81,11 @@ const tabFiltersControls = [
             },
         ],
     },
-]
-
+];
 
 const TabFiltersExample = () => {
-
     const [someState, changeSomeState] = useState('georgie');
+    const [manyState, changeManyState] = useState('georgie');
 
     const tabs = [
         {
@@ -106,24 +105,70 @@ const TabFiltersExample = () => {
         },
     ];
 
+    const manyTabs = [
+        {
+            label: 'Ryan Yu',
+            supplementaryText: '2017',
+            id: 'ryan1',
+        },
+        {
+            label: 'Chris Wright',
+            supplementaryText: '2015',
+            id: 'chris1',
+        },
+        {
+            label: 'Georgie Cooke',
+            id: 'georgie1',
+            supplementaryText: '2015',
+        },
+        {
+            label: 'Sam Crome',
+            supplementaryText: '2000',
+            id: 'sam',
+        },
+        {
+            label: 'Hello World',
+            supplementaryText: '1999',
+            id: 'hello',
+        },
+    ];
+
     const textTypes = {
         ryan: 'Ryan likes basketball',
         chris: 'Chris likes avocado',
         georgie: 'Georgie likes blue',
-    }
+        ryan1: 'Ryan likes basketball',
+        chris1: 'Chris likes avocado',
+        georgie1: 'Georgie likes blue',
+        sam: 'Sam likes food',
+        hello: 'Hello world...',
+    };
 
     return (
-        <TabFilters
-            id="heygeorgie" tabs={tabs} activeTabId={someState} onSelect={((selectedTabId) => {
-            changeSomeState(selectedTabId);
-        })}>
-            <div>
-                {textTypes[someState]}
-            </div>
-        </TabFilters>
-    )
-}
-
+        <div>
+            <p>4 or less</p>
+            <TabFilters
+                id="heygeorgie"
+                tabs={tabs}
+                activeTabId={someState}
+                onSelect={(selectedTabId) => {
+                    changeSomeState(selectedTabId);
+                }}>
+                <div>{textTypes[someState]}</div>
+            </TabFilters>
+            <p>More than 4</p>
+            <TabFilters
+                id="heysam"
+                tabs={manyTabs}
+                activeTabId={manyState}
+                onSelect={(selectedTabId) => {
+                    changeManyState(selectedTabId);
+                }}>
+                <div>{textTypes[manyState]}</div>
+            </TabFilters>
+        </div>
+    );
+};
 
 const controlSetup = {
     controls,
@@ -133,19 +178,19 @@ const controlSetup = {
         noTopSpacing: false,
         activeTab: 'default',
     },
-}
+};
 
 const tabFiltersControlSetup = {
     controls: tabFiltersControls,
     defaultState: {},
-}
+};
 
 const InteractiveExample = ({controlState: exampleState}) => {
     const getActiveTab = {
-        'default': undefined,
-        'number': 1,
-        'id': 'example-georgie',
-    }
+        default: undefined,
+        number: 1,
+        id: 'example-georgie',
+    };
 
     return (
         <div style={{width: '100%'}}>
@@ -159,8 +204,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 activeTab={getActiveTab[exampleState.activeTab]}
                 {...{
                     appearance: exampleState.appearance,
-                }}
-            >
+                }}>
                 <Tab
                     topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
                     id="example-ryan"
@@ -172,8 +216,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     topSpacing={exampleState.noTopSpacing ? 'none' : undefined}
                     id="example-chris"
                     title="Chris Wright"
-                    supplementaryText={exampleState.supplementaryText && '2015'}
-                >
+                    supplementaryText={exampleState.supplementaryText && '2015'}>
                     Chris likes avocado
                 </Tab>
                 <Tab
@@ -185,8 +228,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 </Tab>
             </Tabs>
         </div>
-    )
-}
+    );
+};
 
 const examples = [
     {

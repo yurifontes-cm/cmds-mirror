@@ -1,4 +1,5 @@
 @import '@cmds/css-internal/index.scss';
+@import '@solar/react-select/dist/style.css';
 @import './ComponentVariables.scss';
 
 .cmds-tab-filters {
@@ -10,8 +11,28 @@
 
 .cmds-tab-filters__button-list {
     align-items: flex-end;
-    display: flex;
+    display: none;
     padding-bottom: rem($cmds-g-space-base);
+}
+
+@media (min-width: 600px) {
+    .cmds-tab-filters:not(.cmds-tab-filters--many) .cmds-tab-filters__button-list {
+        display: flex;
+    }
+
+    .cmds-tab-filters:not(.cmds-tab-filters--many) .cmds-tab-filters__select {
+        display: none;
+    }
+}
+
+@media (min-width: 1050px) {
+    .cmds-tab-filters__button-list {
+        display: flex;
+    }
+
+    .cmds-tab-filters__select {
+        display: none;
+    }
 }
 
 .cmds-tab-filters__button {
