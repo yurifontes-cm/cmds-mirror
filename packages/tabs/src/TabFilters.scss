@@ -9,10 +9,19 @@
     font-size: rem($cmds-g-font-size--base);
 }
 
+.cmds-tab-filters__tabs {
+    padding-bottom: rem($cmds-g-space-base);
+}
+
+.cmds-tab-filters__select {
+    --solar-interface-select-focus-border-color: $cmds-g-color-border-primary;
+    --solar-interface-select-focus-outer-ring-color: $cmds-g-color-blue-500;
+    line-height: 1.5;
+}
+
 .cmds-tab-filters__button-list {
     align-items: flex-end;
     display: none;
-    padding-bottom: rem($cmds-g-space-base);
 }
 
 @media (min-width: 600px) {

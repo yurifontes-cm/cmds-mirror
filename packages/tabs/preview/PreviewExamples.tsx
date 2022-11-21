@@ -85,8 +85,7 @@ const tabFiltersControls = [
 
 const TabFiltersExample = () => {
     const [someState, changeSomeState] = useState('georgie');
-    const [manyState, changeManyState] = useState('georgie');
-
+    const [manyState, changeManyState] = useState('georgie1');
     const tabs = [
         {
             label: 'Ryan Yu',
