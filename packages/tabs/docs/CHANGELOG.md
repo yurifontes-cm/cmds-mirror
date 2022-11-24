@@ -1,3 +1,6 @@
+#### 7.0.0 (22 Nov 2022)
+* Add: `@solar/react-select` to enable responsive `TabFilter`
+
 #### 6.0.0 (26 Sep 2022)
 * Remove: `version` property.
 
