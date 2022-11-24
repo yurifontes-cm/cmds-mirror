@@ -110,6 +110,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
         'top-viewport': {
             top: '50px',
             bottom: 'auto',
+            right: '0px',
+            left: 'auto',
         },
         top: {
             top: '50px',
@@ -136,13 +138,27 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }, [offset]);
 
     const viewportCheck = (viewportData: ViewportData) => {
-        const {isOutOfBoundsBottom, isOutOfBoundsTop} = viewportData;
+        const {availableSpaceLeft, isOutOfBoundsBottom, isOutOfBoundsTop, isOutOfBoundsLeft, isOutOfBoundsRight} = viewportData;
+
+        console.log(viewportData);
+
+         if (isOutOfBoundsRight) {
+            console.log('is out of bounds right!');
+            console.log('available space Left: ', availableSpaceLeft);
+         }
+
+        //  if (isOutOfBoundsLeft) {
+        //     console.log('is out of bounds left!');
+        // }
+
 
         if (!isOutOfBoundsBottom && !isOutOfBoundsTop) {
+            console.log('not out of bounds top or bottom');
             return;
         }
 
         if (isOutOfBoundsBottom) {
+            console.log('out of bounds bottom');
             setDialogOffset({
                 bottom: '50px',
                 top: 'auto',
@@ -153,13 +169,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
         if (isOutOfBoundsTop) {
 
+            console.log('out of bounds top');
+
             setDialogOffset({
                 top: '50px',
                 bottom: 'auto',
             });
             return;
         }
-        
     };
 
     const showButton = {
@@ -183,7 +200,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     return (
-        <div style={{minHeight: '200px', paddingTop: '2rem'}}>
+        <div style={{minHeight: '200px', maxWidth: '100px', margin: '0 auto', paddingTop: '2rem'}}>
             <InlineDialog
                 width={exampleState.width}
                 onTriggerClick={(openState) => {

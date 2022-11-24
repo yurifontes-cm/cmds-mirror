@@ -6,6 +6,8 @@ import classNames from 'classnames';
 import './InlineDialog.scss';
 
 export interface ViewportData {
+    triggerLeft?: number;
+    triggerRight?: number;
     bottom?: number;
     top?: number;
     right?: number;
@@ -13,9 +15,13 @@ export interface ViewportData {
     height?: number;
     width?: number;
     availableSpaceTop?: number;
+    availableSpaceLeft?: number;
+    availableSpaceRight?: number;
     availableSpaceBottom?: number;
     viewportWidth?: number;
     viewportHeight?: number;
+    isOutOfBoundsLeft: boolean;
+    isOutOfBoundsRight: boolean;
     isOutOfBoundsTop: boolean;
     isOutOfBoundsBottom: boolean;
 }
@@ -129,35 +135,57 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
         const triggerDimensions = triggerButton.getBoundingClientRect();
 
-        const {top: triggerTop} = triggerDimensions;
+        const {top: triggerTop, left: triggerLeft, right: triggerRight} = triggerDimensions;
 
         const {height, bottom, right, left, width} = boundingClientRect;
 
-        const COLLISION_BUFFER = 48;
+        const VERTICAL_COLLISION_BUFFER = 48;
 
         const viewportBottom = window.innerHeight;
 
         const viewportRight = window.innerWidth;
 
-        const availableSpaceTop = triggerTop - height + COLLISION_BUFFER;
+        // the available space needed to render top
+        const availableSpaceTop = triggerTop - height + VERTICAL_COLLISION_BUFFER;
 
-        const availableSpaceBottom = (triggerTop + height + COLLISION_BUFFER);
+        // available space needed to render bottom
+        const availableSpaceBottom = (triggerTop + height + VERTICAL_COLLISION_BUFFER);
+
+        // the available space needed to render right
+        const availableSpaceRight = (width + triggerLeft);
+
+        // the available space needed to render left
+        const availableSpaceLeft = (width - triggerLeft);
+
+        // if the right value is greater than the viewportRight - then it'll be out of bounds
 
         const isOutOfBoundsTop = availableSpaceTop < 0;
 
         const isOutOfBoundsBottom = viewportBottom < availableSpaceBottom;
 
+        const isOutOfBoundsLeft = left < 0;
+
+        const isOutOfBoundsRight = right > viewportRight;
+
         const viewportDetails = {
             height,
             width,
             top: triggerTop,
+            triggerLeft,
+            triggerRight,
             bottom,
             right, // how far is the right most part of it from the left
             left, // how far is the left most part of it from the left
+            // all available space calcuations are how many pixels would be required to render this in a given direction
             availableSpaceTop,
             availableSpaceBottom,
+            availableSpaceLeft,
+            availableSpaceRight,
+            // all out of bounds calculations are based on if when opening this - i'll be outside the boundary
             isOutOfBoundsBottom,
             isOutOfBoundsTop,
+            isOutOfBoundsLeft,
+            isOutOfBoundsRight,
             viewportWidth: viewportRight,
             viewportHeight: viewportBottom,
         };
