@@ -242,12 +242,13 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     }
 
     useLayoutEffect(() => {
+
         if (prevDialogOpen === false) {
             setFocusToDialog();
 
             const viewportDetails = getViewportDetails();
 
-            // console.log(viewportDetails);
+            console.log(viewportDetails);
 
             const {isOutOfBoundsTop, isOutOfBoundsBottom, requiredSpaceLeft, requiredSpaceRight, triggerHeight} = viewportDetails;
 
