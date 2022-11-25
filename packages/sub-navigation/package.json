@@ -46,6 +46,7 @@
     },
     "devDependencies": {
         "@types/react-router-dom": "^5.3.3",
+        "@cmds/icon": "^12.5.7",
         "cross-env": "^5.2.0"
     },
     "peerDependencies": {
