@@ -1,4 +1,4 @@
-#### 1.2.1 (25 Nov 2022)
+#### 1.3.0 (25 Nov 2022)
 * Change: SubNavigationGroup `name` type to ReactNode.
 
 #### 1.1.0 (5 Sep 2022)
