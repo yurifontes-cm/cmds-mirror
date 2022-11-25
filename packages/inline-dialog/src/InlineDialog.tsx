@@ -186,8 +186,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
         const isOutOfBoundsBottom = viewportBottom < requiredSpaceBottom;
 
-        // there is a problem with the bounds of the left
-        const isOutOfBoundsLeft = left < 0;
+        const isOutOfBoundsLeft = requiredSpaceLeft < 0;
 
         const viewportDetails = {
             height,
@@ -231,19 +230,19 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         const triggerPlusWidth = triggerLeft + width;
 
         if (triggerPlusWidth > viewportWidth && requiredSpaceLeft < 0) {
-            // go from the left of the viewport
+            // its out of bounds on both directions, go from the left of the viewport
             return {
                 left: `-${triggerLeft}px`,
                 right: 'auto',
             }
         } else if (requiredSpaceLeft < 0 && !(triggerPlusWidth > viewportWidth)) {
-            // go from the left of the trigger
+            // its out of bounds on the left. go from the left of the trigger and open right
             return {
                 left: '0px',
                 right: 'auto',
             }
         } else if (triggerPlusWidth <= viewportWidth && requiredSpaceLeft < 0) {
-            // go from the right of the trigger
+            // its out of bounds right. go from the right of the trigger and open left
             return {
                 right: '0px',
                 left: 'auto',
