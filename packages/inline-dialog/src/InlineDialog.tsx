@@ -1,27 +1,32 @@
-import React, {useState, useRef, useEffect, forwardRef} from 'react';
+import React, {useState, useRef, useEffect, useLayoutEffect, forwardRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {usePrevious} from '@cm-utils/use-previous';
 import {focusTrap} from '@cm-utils/dom-focus';
 import classNames from 'classnames';
 import './InlineDialog.scss';
 
+const TRIGGER_DIALOG_SPACE = 4;
+
+const VERTICAL_COLLISION_BUFFER = 24;
+
+const HORIZONTAL_COLLISION_BUFFER = 8;
+
 export interface ViewportData {
-    triggerLeft?: number;
-    triggerRight?: number;
-    bottom?: number;
-    top?: number;
-    right?: number;
-    left?: number;
-    height?: number;
-    width?: number;
-    availableSpaceTop?: number;
-    availableSpaceLeft?: number;
-    availableSpaceRight?: number;
-    availableSpaceBottom?: number;
-    viewportWidth?: number;
-    viewportHeight?: number;
-    isOutOfBoundsLeft: boolean;
-    isOutOfBoundsRight: boolean;
+    triggerLeft: number;
+    triggerRight: number;
+    bottom: number;
+    triggerHeight: number;
+    top: number;
+    right: number;
+    left: number;
+    height: number;
+    width: number;
+    requiredSpaceTop: number;
+    requiredSpaceLeft: number;
+    requiredSpaceRight: number;
+    requiredSpaceBottom: number;
+    viewportWidth: number;
+    viewportHeight: number;
     isOutOfBoundsTop: boolean;
     isOutOfBoundsBottom: boolean;
 }
@@ -64,19 +69,6 @@ interface InlineDialogProps {
      */
     ref?: string;
     /**
-     * Offset to manually control where the Inline dialog sits.
-     */
-    offset?: {
-        top?: string;
-        left?: string;
-        bottom?: string;
-        right?: string;
-    };
-    /**
-     * Additional dependency to run the viewport check on changes for dynamic data inside the dialog.
-     */
-    checkViewportOnPropChange?: any;
-    /**
      * Callback to report available space and viewport data when the dialog opens.
      */
     onOpenViewportCheck?: (viewportSafety: ViewportData) => void;
@@ -93,16 +85,11 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     isDialogControlledOpen,
     buttonSlot,
     contentSlot,
-    offset = {
-        top: '47px',
-    },
     onClose = () => {},
     onTriggerClick = () => {},
     onKeyDown = () => {},
     id,
-    onOpenViewportCheck = () => {},
     autofocus = true,
-    checkViewportOnPropChange,
     isFocusTrapEnabled = true,
     width: boxWidth = 'auto',
 }: InlineDialogProps, ref) => {
@@ -110,6 +97,40 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     const prevDialogOpen = usePrevious(isDialogOpen);
     const inlineDialogRef = useRef<HTMLDivElement>(null!);
     const innerDialogRef = useRef<HTMLDivElement>(null!);
+
+    const [offset, setOffset] = useState({});
+
+    const setInitialOffset = () => {
+        const triggerButton = inlineDialogRef.current;
+
+        if (!triggerButton) {
+            return;
+        }
+
+        const triggerDimensions = triggerButton.getBoundingClientRect();
+
+
+
+        // get the trigger height position, then add 4 px
+        const {height} = triggerDimensions;
+
+        const defaultTopPosition = `${height + TRIGGER_DIALOG_SPACE}px`;
+
+        const defaultPosition = {
+            top: defaultTopPosition,
+            bottom: 'auto',
+            right: 'auto',
+            left: '0px',
+        };
+
+        setOffset(defaultPosition);
+
+    }
+
+    useEffect(() => {
+        setInitialOffset();
+    }, [])
+
 
     const setFocusToDialog = () => {
         const dialogElement = innerDialogRef.current;
@@ -123,49 +144,50 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         }
     };
 
-    const getViewportDetails = () => {
+
+    const getViewportDetails = (): ViewportData => {
         const dialogElement = innerDialogRef.current;
         const triggerButton = inlineDialogRef.current;
 
-        if (!dialogElement || !triggerButton) {
-            return {};
-        }
+        // if (!dialogElement || !triggerButton) {
+        //     return {};
+        // }
 
         const boundingClientRect = dialogElement.getBoundingClientRect();
 
         const triggerDimensions = triggerButton.getBoundingClientRect();
 
-        const {top: triggerTop, left: triggerLeft, right: triggerRight} = triggerDimensions;
+        const {top: triggerTop, left: triggerLeft, right: triggerRight, height: triggerHeight} = triggerDimensions;
 
         const {height, bottom, right, left, width} = boundingClientRect;
-
-        const VERTICAL_COLLISION_BUFFER = 48;
 
         const viewportBottom = window.innerHeight;
 
         const viewportRight = window.innerWidth;
 
-        // the available space needed to render top
-        const availableSpaceTop = triggerTop - height + VERTICAL_COLLISION_BUFFER;
+        // the available space needed to render upward
+        const requiredSpaceTop = triggerTop - height + VERTICAL_COLLISION_BUFFER;
 
-        // available space needed to render bottom
-        const availableSpaceBottom = (triggerTop + height + VERTICAL_COLLISION_BUFFER);
+        // available space needed to render downward
+        const requiredSpaceBottom = (triggerTop + height + VERTICAL_COLLISION_BUFFER);
 
-        // the available space needed to render right
-        const availableSpaceRight = (width + triggerLeft);
+        // the available space needed to render in the left direction
+        const requiredSpaceLeft = triggerRight - width;
+        // const requiredSpaceRight = ((width + HORIZONTAL_COLLISION_BUFFER) + triggerRight);
 
-        // the available space needed to render left
-        const availableSpaceLeft = (width - triggerLeft);
+        // the available space needed to render in the right direction
+        const requiredSpaceRight = triggerLeft + width;
+
+        // const requiredSpaceLeft = ((width + HORIZONTAL_COLLISION_BUFFER) - triggerLeft);
 
         // if the right value is greater than the viewportRight - then it'll be out of bounds
 
-        const isOutOfBoundsTop = availableSpaceTop < 0;
+        const isOutOfBoundsTop = requiredSpaceTop < 0;
 
-        const isOutOfBoundsBottom = viewportBottom < availableSpaceBottom;
+        const isOutOfBoundsBottom = viewportBottom < requiredSpaceBottom;
 
+        // there is a problem with the bounds of the left
         const isOutOfBoundsLeft = left < 0;
-
-        const isOutOfBoundsRight = right > viewportRight;
 
         const viewportDetails = {
             height,
@@ -173,19 +195,19 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
             top: triggerTop,
             triggerLeft,
             triggerRight,
+            triggerHeight,
             bottom,
             right, // how far is the right most part of it from the left
             left, // how far is the left most part of it from the left
             // all available space calcuations are how many pixels would be required to render this in a given direction
-            availableSpaceTop,
-            availableSpaceBottom,
-            availableSpaceLeft,
-            availableSpaceRight,
+            requiredSpaceTop,
+            requiredSpaceBottom,
+            requiredSpaceLeft,
+            requiredSpaceRight,
             // all out of bounds calculations are based on if when opening this - i'll be outside the boundary
             isOutOfBoundsBottom,
             isOutOfBoundsTop,
             isOutOfBoundsLeft,
-            isOutOfBoundsRight,
             viewportWidth: viewportRight,
             viewportHeight: viewportBottom,
         };
@@ -200,23 +222,71 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         // any time this changes, make sure our dialog open matches
     }, [isDialogControlledOpen]);
 
-    useEffect(() => {
+    const getHorizontalPosition = () => {
+
+        const viewportDetails = getViewportDetails();
+
+        const {triggerLeft, width, viewportWidth, requiredSpaceLeft} = viewportDetails;
+
+        const triggerPlusWidth = triggerLeft + width;
+
+        if (triggerPlusWidth > viewportWidth && requiredSpaceLeft < 0) {
+            // go from the left of the viewport
+            return {
+                left: `-${triggerLeft}px`,
+                right: 'auto',
+            }
+        } else if (requiredSpaceLeft < 0 && !(triggerPlusWidth > viewportWidth)) {
+            // go from the left of the trigger
+            return {
+                left: '0px',
+                right: 'auto',
+            }
+        } else if (triggerPlusWidth <= viewportWidth && requiredSpaceLeft < 0) {
+            // go from the right of the trigger
+            return {
+                right: '0px',
+                left: 'auto',
+            }
+        }
+
+    }
+
+    useLayoutEffect(() => {
         if (prevDialogOpen === false) {
             setFocusToDialog();
 
             const viewportDetails = getViewportDetails();
 
-            onOpenViewportCheck(viewportDetails as ViewportData);
+            // console.log(viewportDetails);
+
+            const {isOutOfBoundsTop, isOutOfBoundsBottom, requiredSpaceLeft, requiredSpaceRight, triggerHeight} = viewportDetails;
+
+            const defaultTopPosition = `${triggerHeight + TRIGGER_DIALOG_SPACE}px`;
+
+            const horizontalPosition = getHorizontalPosition();
+
+            if (isOutOfBoundsTop && isOutOfBoundsBottom || isOutOfBoundsTop && !isOutOfBoundsBottom) {
+
+                const positionOpeningDown = {
+                    top: defaultTopPosition,
+                    bottom: 'auto',
+                    ...horizontalPosition,
+                }
+
+                setOffset(positionOpeningDown);
+            } else if (isOutOfBoundsBottom) {
+
+                const positionOpeningUp = {
+                    top: 'auto',
+                    bottom: defaultTopPosition,
+                    ...horizontalPosition,
+                }
+
+                setOffset(positionOpeningUp);
+            }
         }
     }, [isDialogOpen]);
-
-    useEffect(() => {
-        if (checkViewportOnPropChange) {
-            const viewportDetails = getViewportDetails();
-
-            onOpenViewportCheck(viewportDetails as ViewportData);
-        }
-    }, [checkViewportOnPropChange]);
 
     const returnFocusToButton = () => {
         const buttonRef = inlineDialogRef.current;
@@ -231,8 +301,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         setDialogOpen(false);
         onClose();
     };
-
-    const {top, left, bottom, right} = offset;
 
     const isDialogControlled = isDialogControlledOpen !== undefined;
 
@@ -301,12 +369,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
                                 onKeyDown(event);
                             }}
-                            style={{
-                                top,
-                                bottom,
-                                left,
-                                right,
-                            }}
+                            style={offset}
                             ref={innerDialogRef}
                             className="cmds-inline-dialog__positioner">
                             <div className="cmds-inline-dialog__box" style={inlineDialogBoxStyles(boxWidth)}>
