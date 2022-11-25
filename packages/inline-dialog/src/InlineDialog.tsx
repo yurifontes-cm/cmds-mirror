@@ -9,8 +9,6 @@ const TRIGGER_DIALOG_SPACE = 4;
 
 const VERTICAL_COLLISION_BUFFER = 24;
 
-const HORIZONTAL_COLLISION_BUFFER = 8;
-
 export interface ViewportData {
     triggerLeft: number;
     triggerRight: number;
@@ -69,10 +67,6 @@ interface InlineDialogProps {
      */
     ref?: string;
     /**
-     * Callback to report available space and viewport data when the dialog opens.
-     */
-    onOpenViewportCheck?: (viewportSafety: ViewportData) => void;
-    /**
      * Not recommended to go against the default, this will turn off focus trap behaviour.
      */
     isFocusTrapEnabled?: boolean;
@@ -108,8 +102,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         }
 
         const triggerDimensions = triggerButton.getBoundingClientRect();
-
-
 
         // get the trigger height position, then add 4 px
         const {height} = triggerDimensions;
@@ -149,6 +141,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         const dialogElement = innerDialogRef.current;
         const triggerButton = inlineDialogRef.current;
 
+        // we will probably need this guard
         // if (!dialogElement || !triggerButton) {
         //     return {};
         // }
@@ -173,12 +166,9 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
         // the available space needed to render in the left direction
         const requiredSpaceLeft = triggerRight - width;
-        // const requiredSpaceRight = ((width + HORIZONTAL_COLLISION_BUFFER) + triggerRight);
 
         // the available space needed to render in the right direction
         const requiredSpaceRight = triggerLeft + width;
-
-        // const requiredSpaceLeft = ((width + HORIZONTAL_COLLISION_BUFFER) - triggerLeft);
 
         // if the right value is greater than the viewportRight - then it'll be out of bounds
 
