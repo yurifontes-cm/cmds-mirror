@@ -41,7 +41,9 @@
     "@cm-utils/dom-focus": "^1.0.0",
     "@cm-utils/react-click-outside": "^3.0.1",
     "@cm-utils/use-previous": "^1.0.1",
-    "@cmds/css-internal": "^6.1.0"
+    "@cmds/css-internal": "^6.1.0",
+    "@react-hook/resize-observer": "^1.2.6",
+    "react-intersection-observer": "^9.4.1"
   },
   "devDependencies": {
     "@cmds/calendar": "^2.0.1",

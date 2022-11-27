@@ -1,5 +1,6 @@
 import React, {useState, useRef, useEffect, useLayoutEffect, forwardRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import useResizeObserver from '@react-hook/resize-observer'
 import {usePrevious} from '@cm-utils/use-previous';
 import {focusTrap} from '@cm-utils/dom-focus';
 import classNames from 'classnames';
@@ -75,6 +76,7 @@ interface InlineDialogProps {
      */
     width?: string;
 }
+
 const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     isDialogControlledOpen,
     buttonSlot,
@@ -92,49 +94,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     const inlineDialogRef = useRef<HTMLDivElement>(null!);
     const innerDialogRef = useRef<HTMLDivElement>(null!);
 
-    const [offset, setOffset] = useState({});
-
-    const setInitialOffset = () => {
-        const triggerButton = inlineDialogRef.current;
-
-        if (!triggerButton) {
-            return;
-        }
-
-        const triggerDimensions = triggerButton.getBoundingClientRect();
-
-        // get the trigger height position, then add 4 px
-        const {height} = triggerDimensions;
-
-        const defaultTopPosition = `${height + TRIGGER_DIALOG_SPACE}px`;
-
-        const defaultPosition = {
-            top: defaultTopPosition,
-            bottom: 'auto',
-            right: 'auto',
-            left: '0px',
-        };
-
-        setOffset(defaultPosition);
-
-    }
-
-    useEffect(() => {
-        setInitialOffset();
-    }, [])
-
-
-    const setFocusToDialog = () => {
-        const dialogElement = innerDialogRef.current;
-
-        if (dialogElement && autofocus) {
-            // this is to manage the jump when it focuses
-            // yeah i hate this too
-            window.setTimeout(() => {
-                dialogElement.focus();
-            }, 0);
-        }
-    };
 
 
     const getViewportDetails = (): ViewportData => {
@@ -142,9 +101,9 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         const triggerButton = inlineDialogRef.current;
 
         // we will probably need this guard
-        // if (!dialogElement || !triggerButton) {
-        //     return {};
-        // }
+        if (!dialogElement || !triggerButton) {
+            return {};
+        }
 
         const boundingClientRect = dialogElement.getBoundingClientRect();
 
@@ -207,12 +166,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         return viewportDetails;
     };
 
-    useEffect(() => {
-        if (isDialogControlledOpen !== undefined) {
-            setDialogOpen(isDialogControlledOpen);
-        }
-        // any time this changes, make sure our dialog open matches
-    }, [isDialogControlledOpen]);
 
     const getHorizontalPosition = () => {
 
@@ -246,6 +199,97 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         }
 
     }
+
+
+    const [offset, setOffset] = useState({});
+
+    const [size, setSize] = useState({});
+
+    useResizeObserver(innerDialogRef, (entry) => setSize(entry.contentRect));
+
+    useEffect(() => {
+
+        const viewportDetails = getViewportDetails();
+
+        const {isOutOfBoundsTop, isOutOfBoundsBottom, requiredSpaceLeft, requiredSpaceRight, triggerHeight} = viewportDetails;
+
+            const defaultTopPosition = `${triggerHeight + TRIGGER_DIALOG_SPACE}px`;
+
+            const horizontalPosition = getHorizontalPosition();
+
+            if (isOutOfBoundsTop && isOutOfBoundsBottom || isOutOfBoundsTop && !isOutOfBoundsBottom) {
+
+                const positionOpeningDown = {
+                    top: defaultTopPosition,
+                    bottom: 'auto',
+                    ...horizontalPosition,
+                }
+
+                setOffset(positionOpeningDown);
+            } else if (isOutOfBoundsBottom) {
+
+                const positionOpeningUp = {
+                    top: 'auto',
+                    bottom: defaultTopPosition,
+                    ...horizontalPosition,
+                }
+
+                setOffset(positionOpeningUp);
+            }
+
+    }, [size])
+
+
+
+    const setInitialOffset = () => {
+        const triggerButton = inlineDialogRef.current;
+
+        if (!triggerButton) {
+            return;
+        }
+
+        const triggerDimensions = triggerButton.getBoundingClientRect();
+
+        // get the trigger height position, then add 4 px
+        const {height} = triggerDimensions;
+
+        const defaultTopPosition = `${height + TRIGGER_DIALOG_SPACE}px`;
+
+        const defaultPosition = {
+            top: defaultTopPosition,
+            bottom: 'auto',
+            right: 'auto',
+            left: '0px',
+        };
+
+        setOffset(defaultPosition);
+
+    }
+
+    useEffect(() => {
+        setInitialOffset();
+    }, [])
+
+
+    const setFocusToDialog = () => {
+        const dialogElement = innerDialogRef.current;
+
+        if (dialogElement && autofocus) {
+            // this is to manage the jump when it focuses
+            // yeah i hate this too
+            window.setTimeout(() => {
+                dialogElement.focus();
+            }, 0);
+        }
+    };
+
+
+    useEffect(() => {
+        if (isDialogControlledOpen !== undefined) {
+            setDialogOpen(isDialogControlledOpen);
+        }
+        // any time this changes, make sure our dialog open matches
+    }, [isDialogControlledOpen]);
 
     useLayoutEffect(() => {
 
