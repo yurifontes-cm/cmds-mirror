@@ -26,11 +26,11 @@ const DataVisualisation = () => {
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
-                        Data can be complex to understand and find patterns in its raw form. Data visualsations in
-                        addition to summarisation in tables helps the user understand and analyse their data.
+                        Data can be complex to understand and find patterns in its raw form. Data visualsation, in
+                        addition to summarisation in tables, helps the user understand and analyse their data.
                     </p>
                     <p>
-                        Visualisations simplify the data through representation. It can also show the data in different
+                        Visualisation simplifies the data through representation. It can also show the data in different
                         ways, making it easier for the user to identify potential patterns.
                     </p>
                     <p>
@@ -59,8 +59,8 @@ const DataVisualisation = () => {
                         to read. Visualisations are meant to make it easier for the user.
                     </p>
                     <p>
-                        Being able to limit the x-axis to focus the comparison or to limit to the most useful
-                        information can help with keeping the graph readable.
+                        Being able to limit the x-axis to focus on the most useful information can help with keeping the
+                        graph readable.
                     </p>
                     <p>
                         For example, limiting the graph of opens to the first 7 days or first 24 hours is useful as the
@@ -100,7 +100,10 @@ const DataVisualisation = () => {
                         component={<h2 className="cmds-docs-heading-size-large">Bar graph</h2>}
                         id="bar-graph"
                     />
-                    <p>Bar graphs help a user compare various categories.</p>
+                    <p>
+                        Bar graphs help a user compare various categories by representing categories as a bar with the
+                        value being compared is the length of the bar.
+                    </p>
                     <p>
                         Good for comparing large amounts of categories if it is ordered asc/desc by the comparitive
                         value.
@@ -126,7 +129,10 @@ const DataVisualisation = () => {
                         component={<h2 className="cmds-docs-heading-size-large">Column graph</h2>}
                         id="column-graph"
                     />
-                    <p>Column graphs help a user compare various categories.</p>
+                    <p>
+                        Column graphs help a user compare various categories by representing categories as a column with
+                        the height of the column being the comparitive value.
+                    </p>
                     <p>
                         Should only be used to compare up 10 categories before it gets difficult to read. However it
                         doesn't need to have asc/desc order the same way a bar graph does for legibility.
@@ -134,7 +140,7 @@ const DataVisualisation = () => {
                     <p>
                         Can also be used in a timeseries graph with more than 10 columsn as the categories don't need to
                         be desinctly labled. This makes the column graph closer to the line graph in terms of use and
-                        behaviour.
+                        behaviour. Datadog uses this type of column graph.
                     </p>
                 </div>
             </div>
