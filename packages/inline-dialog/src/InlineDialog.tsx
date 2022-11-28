@@ -1,6 +1,5 @@
 import React, {useState, useRef, useEffect, useLayoutEffect, forwardRef} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import useResizeObserver from '@react-hook/resize-observer'
 import {usePrevious} from '@cm-utils/use-previous';
 import {focusTrap} from '@cm-utils/dom-focus';
 import classNames from 'classnames';
@@ -202,43 +201,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
 
     const [offset, setOffset] = useState({});
-
-    const [size, setSize] = useState({});
-
-    useResizeObserver(innerDialogRef, (entry) => setSize(entry.contentRect));
-
-    useEffect(() => {
-
-        const viewportDetails = getViewportDetails();
-
-        const {isOutOfBoundsTop, isOutOfBoundsBottom, requiredSpaceLeft, requiredSpaceRight, triggerHeight} = viewportDetails;
-
-            const defaultTopPosition = `${triggerHeight + TRIGGER_DIALOG_SPACE}px`;
-
-            const horizontalPosition = getHorizontalPosition();
-
-            if (isOutOfBoundsTop && isOutOfBoundsBottom || isOutOfBoundsTop && !isOutOfBoundsBottom) {
-
-                const positionOpeningDown = {
-                    top: defaultTopPosition,
-                    bottom: 'auto',
-                    ...horizontalPosition,
-                }
-
-                setOffset(positionOpeningDown);
-            } else if (isOutOfBoundsBottom) {
-
-                const positionOpeningUp = {
-                    top: 'auto',
-                    bottom: defaultTopPosition,
-                    ...horizontalPosition,
-                }
-
-                setOffset(positionOpeningUp);
-            }
-
-    }, [size])
-
 
 
     const setInitialOffset = () => {
