@@ -9,6 +9,8 @@ import {
     ColumnGraphExample,
     StatusBadgeExample,
 } from './DataVisualisationExamples';
+import lineGraphExample from './DataVisualisationExamples/LineGraphExample.png';
+import pieGraphExample from './DataVisualisationExamples/PieGraphExample.png';
 
 const DataVisualisation = () => {
     useEffect(() => {
@@ -34,6 +36,10 @@ const DataVisualisation = () => {
                     <p>
                         This document with focus on how visualisation can be most useful in the context of campaign
                         monitor features.
+                    </p>
+                    <p>
+                        While visualisation is helpful, it is important to present the same or similar information in
+                        text form so it is more accessible.
                     </p>
                 </div>
             </div>
@@ -68,7 +74,13 @@ const DataVisualisation = () => {
                     </p>
                 </div>
             </div>
-            <div>Examples go here</div>
+            <div className="cmds-docs-constrained-column">
+                <img
+                    width="525px"
+                    src={lineGraphExample}
+                    alt="Example line graph showing opens and clicks over 24hr or 7day period"
+                />
+            </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>Examples of line graphs:</p>
@@ -138,8 +150,32 @@ const DataVisualisation = () => {
                         component={<h2 className="cmds-docs-heading-size-large">Pie Chart</h2>}
                         id="pie-graph"
                     />
-                    <p>Bar gr</p>
+                    <p>
+                        Pie graphs are used to compare category proportions within a dataset. They are useful to help
+                        users to understand what how large categories are compared to one another.{' '}
+                    </p>
+                    <p>
+                        Pie charts simiplify the comparing of categoriies by using percentages of the whole. However
+                        they cannot be used to compare very small percentage amounts with large amounts of categories as
+                        it becomes too confusing to read. Pie charts are better at comparing between the larger
+                        proportion categories.
+                    </p>
+                    <p>
+                        For most scenarios, it is recommended that categories at the lower end of the percentage
+                        category are grouped into one general category.
+                    </p>
+                    <p>
+                        For example, types of email clients and the what are the most common when it comes to a user's
+                        open data.
+                    </p>
                 </div>
+            </div>
+            <div className="cmds-docs-constrained-column">
+                <img
+                    width="706px"
+                    src={pieGraphExample}
+                    alt="Example pie graph graph showing email client percentages"
+                />
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -156,25 +192,23 @@ const DataVisualisation = () => {
                         component={<h2 className="cmds-docs-heading-size-large">Activity Gauge</h2>}
                         id="activity-gauge"
                     />
-                    <p>Bar gr</p>
+                    <p>
+                        Activty gauges are used to compare 2 statistics, usually rates, from 2 time periods. It can show
+                        the user if the stat they are measure has increased or decreased compared to the previous time
+                        period. Activity gauges also use colour to show if that increase or descrease was a positive or
+                        negative outcome.
+                    </p>
                 </div>
             </div>
             <ActivityGaugeExample />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
-                    <HeadingWithLink
-                        component={<h2 className="cmds-docs-heading-size-large">Geo/Map graph</h2>}
-                        id="map-graph"
-                    />
-                    <p>Bar gr</p>
+                    <p>Examples of activity gauges:</p>
+                    <ul>
+                        <li>A user wants to compare the bounce rate compared to the previous month.</li>
+                        <li>A user wants to compare the open rate compared to the previous month.</li>
+                    </ul>
                 </div>
-            </div>
-            <div className="cmds-docs-typography">
-                <p>Examples of geo/map graphs:</p>
-                <ul>
-                    <li>A user wants to see click and open locations across a map.</li>
-                    <li>A user wants to see subscriber activity on a map to determine timezone distribution.</li>
-                </ul>
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -207,6 +241,25 @@ const DataVisualisation = () => {
                         <li>A user want to see their bounce rate compared to last month.</li>
                     </ul>
                 </div>
+            </div>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Geo/Map graph</h2>}
+                        id="map-graph"
+                    />
+                    <p>
+                        Geo or map graphs are for visualisation location based data. It is usually a very specific use
+                        case to use these graphs, but they do help simplify location data in relation to one another.
+                    </p>
+                </div>
+            </div>
+            <div className="cmds-docs-typography">
+                <p>Examples of geo/map graphs:</p>
+                <ul>
+                    <li>A user wants to see click and open locations across a map.</li>
+                    <li>A user wants to see subscriber activity on a map to determine timezone distribution.</li>
+                </ul>
             </div>
         </div>
     );
