@@ -1,5 +1,5 @@
-import React, {useState, useEffect, useRef} from 'react';
-import {InlineDialog, ViewportData} from '../src/InlineDialog';
+import React, {useState} from 'react';
+import {InlineDialog} from '../src/InlineDialog';
 import {InlineDialogButton} from '../src/InlineDialogButton';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
@@ -30,6 +30,37 @@ const controls = [
             {
                 name: 'Unstyled',
                 id: 'unstyled',
+            },
+        ],
+    },
+    {
+        name: 'Test position',
+        id: 'testPosition',
+        type: 'select',
+        values: [
+            {
+                name: 'From top middle',
+                id: 'top-middle',
+            },
+            {
+                name: 'From top right',
+                id: 'top-right',
+            },
+            {
+                name: 'From top left',
+                id: 'top-left',
+            },
+            {
+                name: 'From bottom left',
+                id: 'bottom-left',
+            },
+            {
+                name: 'From bottom right',
+                id: 'bottom-right',
+            },
+            {
+                name: 'From bottom middle',
+                id: 'bottom-middle',
             },
         ],
     },
@@ -92,8 +123,38 @@ const InteractiveExample = ({controlState: exampleState}) => {
             </button>,
     }
 
+    const {testPosition} = exampleState;
+
+    const testPositionMap = {
+        'top-middle': {},
+        'top-right': {
+            paddingLeft: '70vw',
+            '--preview-overflow-x': 'auto',
+        },
+        'top-left': {
+            paddingRight: '90vw',
+            '--preview-overflow-x': 'auto',
+        },
+        'bottom-left': {
+            paddingTop: '80vh',
+            paddingRight: '70vw',
+            '--preview-overflow-x': 'auto',
+        },
+        'bottom-right': {
+            paddingTop: '80vh',
+            paddingLeft: '70vw',
+            '--preview-overflow-x': 'auto',
+        },
+        'bottom-middle': {
+            paddingTop: '80vh',
+            '--preview-overflow-x': 'auto',
+        },
+    }
+
+    const testPositionStyle = testPositionMap[testPosition];
+
     return (
-        <div style={{minHeight: '200px', maxWidth: '100px', margin: '0 auto', paddingTop: '2rem'}}>
+        <div style={{minHeight: '200px', maxWidth: '100px', margin: '0 auto', paddingTop: '2rem', ...testPositionStyle}}>
             <InlineDialog
                 width={exampleState.width}
                 onTriggerClick={(openState) => {
