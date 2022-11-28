@@ -34,12 +34,12 @@ const DataVisualisation = () => {
                         ways, making it easier for the user to identify potential patterns.
                     </p>
                     <p>
-                        This document with focus on how visualisation can be most useful in the context of campaign
-                        monitor features.
-                    </p>
-                    <p>
                         While visualisation is helpful, it is important to present the same or similar information in
                         text form so it is more accessible.
+                    </p>
+                    <p>
+                        This document with focus on how visualisation can be most useful in the context of Campaign
+                        Monitor features.
                     </p>
                 </div>
             </div>
@@ -75,11 +75,14 @@ const DataVisualisation = () => {
                 </div>
             </div>
             <div className="cmds-docs-constrained-column">
-                <img
-                    width="525px"
-                    src={lineGraphExample}
-                    alt="Example line graph showing opens and clicks over 24hr or 7day period"
-                />
+                <figure id="line-graph-example">
+                    <img
+                        width="525px"
+                        src={lineGraphExample}
+                        alt="Example line graph showing opens and clicks over 24hr or 7day period"
+                    />
+                    <figcaption>Example line graph showing opens and clicks over 24 hour or 7 day period.</figcaption>
+                </figure>
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -171,11 +174,14 @@ const DataVisualisation = () => {
                 </div>
             </div>
             <div className="cmds-docs-constrained-column">
-                <img
-                    width="706px"
-                    src={pieGraphExample}
-                    alt="Example pie graph graph showing email client percentages"
-                />
+                <figure id="pie-graph-example">
+                    <img
+                        width="706px"
+                        src={pieGraphExample}
+                        alt="Example pie graph graph showing email client percentages"
+                    />
+                    <figcaption>Example pie graph graph showing email client percentages.</figcaption>
+                </figure>
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
