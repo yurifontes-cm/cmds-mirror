@@ -101,9 +101,9 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         const triggerButton = inlineDialogRef.current;
 
         // we will probably need this guard
-        // if (!dialogElement || !triggerButton) {
-        //     return {};
-        // }
+        if (!dialogElement || !triggerButton) {
+            return {} as any;
+        }
 
         const boundingClientRect = dialogElement.getBoundingClientRect();
 
