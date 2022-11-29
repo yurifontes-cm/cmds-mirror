@@ -113,6 +113,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         const pixelsRequiredToOpenRight = triggerLeft + dialogBoxWidth;
 
         const viewportDetails = {
+            triggerTop,
             triggerLeft,
             triggerHeight,
             dialogBoxWidth,
