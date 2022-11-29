@@ -233,7 +233,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
             }
 
             console.log('neither optimal');
-            console.log({viewportDetails});
+            console.log(viewportDetails);
             return {
                 top: defaultTopPosition,
                 bottom: 'auto',
