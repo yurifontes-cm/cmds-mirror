@@ -216,7 +216,12 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
             const isOptimalToOpenAbove = viewportHeight < pixelsRequiredToOpenBottom;
 
-            if (isOptimalToOpenBelow) {
+            // it should open bottom if it has space to open bottom
+            const hasSpaceToOpenBottom = pixelsRequiredToOpenBottom <= viewportHeight;
+            // and if there's no space either side
+            const hasNoSpaceEitherTopOrBottom = pixelsRequiredToOpenBottom > viewportHeight && pixelsRequiredToOpenTop < 0;
+
+            if (hasSpaceToOpenBottom || hasNoSpaceEitherTopOrBottom) {
                 console.log('optimal to open below');
                 return {
                     top: defaultTopPosition,
@@ -225,7 +230,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
                 }
             }
 
-            if (isOptimalToOpenAbove) {
+            if (!hasSpaceToOpenBottom) {
                 console.log('optimal to open above');
                 return {
                     top: 'auto',
