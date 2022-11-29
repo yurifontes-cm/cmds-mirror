@@ -133,6 +133,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
         // we need to open from the right edge of the trigger
         if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft >= 0) {
+            console.log('open from the right');
             return {
                 right: '0px',
                 left: 'auto',
@@ -141,6 +142,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
         // there isn't enough room left or right, so we try and open the dialog box on the left edge of the screen
         if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft < 0) {
+            console.log('open from the edge of the screen');
             return {
                 left: `-${triggerLeft}px`,
                 right: 'auto',
@@ -148,6 +150,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         }
 
         // we need to open from the left edge of the trigger
+        console.log('open from the left of trigger');
         return {
             left: '0px',
             right: 'auto',
@@ -211,6 +214,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
             const isOptimalToOpenAbove = viewportHeight < pixelsRequiredToOpenBottom;
 
             if (isOptimalToOpenBelow) {
+                console.log('optimal to open below');
                 return {
                     top: defaultTopPosition,
                     bottom: 'auto',
@@ -219,6 +223,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
             }
 
             if (isOptimalToOpenAbove) {
+                console.log('optimal to open above');
                 return {
                     top: 'auto',
                     bottom: defaultTopPosition,
@@ -226,7 +231,14 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
                 }
             }
 
-            return offset;
+            console.log('neither optimal');
+            console.log({viewportDetails});
+            return {
+                top: defaultTopPosition,
+                bottom: 'auto',
+                right: 'auto',
+                left: '0px',
+            };
     }
 
 
