@@ -21,12 +21,12 @@ const DataVisualisation = () => {
         <div>
             <PageHeading
                 title="Data Visualisations"
-                introduction="Visualisations are used to help users undersand their data. Below are current UI patterns around visualsation of data."
+                introduction="Visualisations are used to help users undersand their data. Below are current UI patterns around visualisation of data."
             />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
-                        Data can be complex to understand and find patterns in its raw form. Data visualsation, in
+                        Data can be complex to understand and find patterns in its raw form. Data visualisation, in
                         addition to summarisation in tables, helps the user understand and analyse their data.
                     </p>
                     <p>
@@ -38,7 +38,7 @@ const DataVisualisation = () => {
                         text form so it is more accessible.
                     </p>
                     <p>
-                        This document with focus on how visualisation can be most useful in the context of Campaign
+                        This document will focus on how visualisation can be most useful in the context of Campaign
                         Monitor features.
                     </p>
                 </div>
@@ -51,7 +51,7 @@ const DataVisualisation = () => {
                     />
                     <p>
                         Line graphs are useful when showing data over a continuous scale. Line graphs can also be used
-                        to compare 2 or more categories of data. In campaign monitor "time" is the common x-axis with a
+                        to compare 2 or more categories of data. In Campaign Monitor "time" is the common x-axis with a
                         count of some kind being the y-axis.
                     </p>
                     <p>
@@ -64,9 +64,9 @@ const DataVisualisation = () => {
                     </p>
                     <p>
                         For example, limiting the graph of opens to the first 7 days or first 24 hours is useful as the
-                        scale of the x-axis will let you know what day or time your campaign performs best, and their
-                        are very few clicks after 7 days as campaigns are usually timely. If you let the scale go
-                        forever in this case the relevant data and scale gets compressed too much to be useful.
+                        scale of the x-axis will let you know what day or time your campaign performs best, and there
+                        are very few clicks after 7 days as campaigns are usually timely. If you let the scale show all
+                        available data, in this case, the relevant data and scale gets compressed too much to be useful.
                     </p>
                     <p>
                         Line graphs can be a little bit of a comfort graph in the context of Campaign Monitor data. A
@@ -105,7 +105,7 @@ const DataVisualisation = () => {
                         value being compared is the length of the bar.
                     </p>
                     <p>
-                        Good for comparing large amounts of categories if it is ordered asc/desc by the comparitive
+                        Good for comparing large amounts of categories if it is ordered asc/desc by the comparative
                         value.
                     </p>
                 </div>
@@ -131,15 +131,15 @@ const DataVisualisation = () => {
                     />
                     <p>
                         Column graphs help a user compare various categories by representing categories as a column with
-                        the height of the column being the comparitive value.
+                        the height of the column being the comparative value.
                     </p>
                     <p>
                         Should only be used to compare up 10 categories before it gets difficult to read. However it
                         doesn't need to have asc/desc order the same way a bar graph does for legibility.
                     </p>
                     <p>
-                        Can also be used in a timeseries graph with more than 10 columsn as the categories don't need to
-                        be desinctly labled. This makes the column graph closer to the line graph in terms of use and
+                        Can also be used in a timeseries graph with more than 10 columns as the categories don't need to
+                        be distinctly labelled. This makes the column graph closer to the line graph in terms of use and
                         behaviour. Datadog uses this type of column graph.
                     </p>
                 </div>
@@ -164,7 +164,7 @@ const DataVisualisation = () => {
                         users to understand what how large categories are compared to one another.{' '}
                     </p>
                     <p>
-                        Pie charts simiplify the comparing of categoriies by using percentages of the whole. However
+                        Pie charts simiplify the comparing of di categories by using percentages of the whole. However
                         they cannot be used to compare very small percentage amounts with large amounts of categories as
                         it becomes too confusing to read. Pie charts are better at comparing between the larger
                         proportion categories.
@@ -193,7 +193,7 @@ const DataVisualisation = () => {
                 <div className="cmds-docs-typography">
                     <p>Examples of pie graphs:</p>
                     <ul>
-                        <li>A user wants to compare the bounce to deliverability as a percent.</li>
+                        <li>A user wants to compare the bounce to deliverability percentage.</li>
                         <li>A user wants to see the percentage breakdown of email clients.</li>
                     </ul>
                 </div>
@@ -205,10 +205,10 @@ const DataVisualisation = () => {
                         id="activity-gauge"
                     />
                     <p>
-                        Activty gauges are used to compare 2 statistics, usually rates, from 2 time periods. It can show
-                        the user if the stat they are measure has increased or decreased compared to the previous time
-                        period. Activity gauges also use colour to show if that increase or descrease was a positive or
-                        negative outcome.
+                        Activity gauges are used to compare 2 statistics, usually rates, from 2 time periods. It can
+                        show the user if the stat they are measuring has increased or decreased compared to the previous
+                        time period. Activity gauges also use colour to show if that increase or descrease was a
+                        positive or negative outcome.
                     </p>
                 </div>
             </div>
@@ -250,7 +250,7 @@ const DataVisualisation = () => {
                     <ul>
                         <li>A user wants to see their subscriber growth compared to last month.</li>
                         <li>A user wants to see average click rate compared to last month.</li>
-                        <li>A user want to see their bounce rate compared to last month.</li>
+                        <li>A user wants to see their bounce rate compared to last month.</li>
                     </ul>
                 </div>
             </div>

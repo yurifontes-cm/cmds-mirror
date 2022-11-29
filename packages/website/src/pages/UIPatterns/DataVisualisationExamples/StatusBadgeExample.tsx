@@ -51,7 +51,7 @@ const StatusBadgeExample = () => {
                 </div>
             </div>
             <figcaption>
-                StatusBadge components showing postive grown, postive reduction, negative growth, and negative
+                StatusBadge components showing postive growth, postive reduction, negative growth, and negative
                 reduction.
             </figcaption>
         </figure>
