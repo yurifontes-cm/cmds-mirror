@@ -208,17 +208,25 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
             const isOptimalToOpenBelow = ((pixelsRequiredToOpenTop < 0) && (viewportHeight < pixelsRequiredToOpenBottom) || (pixelsRequiredToOpenTop < 0) && viewportHeight >= pixelsRequiredToOpenBottom);
 
-            const positionObject = isOptimalToOpenBelow ? {
-                top: defaultTopPosition,
-                bottom: 'auto',
-                ...horizontalPosition,
-            } : {
-                top: 'auto',
-                bottom: defaultTopPosition,
-                ...horizontalPosition,
-            };
+            const isOptimalToOpenAbove = viewportHeight < pixelsRequiredToOpenBottom;
 
-            return positionObject;
+            if (isOptimalToOpenBelow) {
+                return {
+                    top: defaultTopPosition,
+                    bottom: 'auto',
+                    ...horizontalPosition,
+                }
+            }
+
+            if (isOptimalToOpenAbove) {
+                return {
+                    top: 'auto',
+                    bottom: defaultTopPosition,
+                    ...horizontalPosition,
+                }
+            }
+
+            return offset;
     }
 
 
