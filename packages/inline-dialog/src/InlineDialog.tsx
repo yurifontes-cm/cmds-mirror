@@ -7,7 +7,9 @@ import './InlineDialog.scss';
 
 const TRIGGER_DIALOG_SPACE = 4;
 
-const VERTICAL_COLLISION_BUFFER = 24;
+const TOP_COLLISION_BUFFER = 24;
+
+const BOTTOM_COLLISION_BUFFER = 48;
 
 interface InlineDialogProps {
     /**
@@ -101,10 +103,10 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         const viewportWidth = window.innerWidth;
 
         // the available space needed to render upward
-        const pixelsRequiredToOpenTop = triggerTop - dialogBoxHeight + VERTICAL_COLLISION_BUFFER;
+        const pixelsRequiredToOpenTop = triggerTop - dialogBoxHeight + TOP_COLLISION_BUFFER;
 
         // available space needed to render downward
-        const pixelsRequiredToOpenBottom = (triggerTop + dialogBoxHeight + VERTICAL_COLLISION_BUFFER);
+        const pixelsRequiredToOpenBottom = (triggerTop + dialogBoxHeight + BOTTOM_COLLISION_BUFFER);
 
         // the available space needed to render in the left direction
         const pixelsRequiredToOpenLeft = triggerRight - dialogBoxWidth;
