@@ -212,10 +212,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
             const horizontalPosition = getHorizontalPosition(viewportDetails);
 
-            const isOptimalToOpenBelow = ((pixelsRequiredToOpenTop < 0) && (viewportHeight < pixelsRequiredToOpenBottom) || (pixelsRequiredToOpenTop < 0) && viewportHeight >= pixelsRequiredToOpenBottom);
-
-            const isOptimalToOpenAbove = viewportHeight < pixelsRequiredToOpenBottom;
-
             // it should open bottom if it has space to open bottom
             const hasSpaceToOpenBottom = pixelsRequiredToOpenBottom <= viewportHeight;
             // and if there's no space either side
@@ -244,8 +240,7 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
             return {
                 top: defaultTopPosition,
                 bottom: 'auto',
-                right: 'auto',
-                left: '0px',
+                ...horizontalPosition,
             };
     }
 
