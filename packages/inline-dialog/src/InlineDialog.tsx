@@ -85,11 +85,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         const dialogElement = innerDialogBoxRef.current;
         const triggerButton = buttonContainerRef.current;
 
-        // we will probably need this guard
-        if (!dialogElement || !triggerButton) {
-            return {} as any;
-        }
-
         const dialogBoxDimensions = dialogElement.getBoundingClientRect();
 
         const triggerDimensions = triggerButton.getBoundingClientRect();
@@ -138,7 +133,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
         // we need to open from the right edge of the trigger
         if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft >= 0) {
-            console.log('open from the right');
             return {
                 right: '0px',
                 left: 'auto',
@@ -147,7 +141,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
 
         // there isn't enough room left or right, so we try and open the dialog box on the left edge of the screen
         if (pixelsRequiredToOpenRight >= viewportWidth && pixelsRequiredToOpenLeft < 0) {
-            console.log('open from the edge of the screen');
             return {
                 left: `-${triggerLeft}px`,
                 right: 'auto',
@@ -155,7 +148,6 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
         }
 
         // we need to open from the left edge of the trigger
-        console.log('open from the left of trigger');
         return {
             left: '0px',
             right: 'auto',
@@ -206,44 +198,48 @@ const InlineDialog = forwardRef<HTMLDivElement, InlineDialogProps>(({
     };
 
     const getViewportOffset = () => {
-             const viewportDetails = getViewportDetails();
 
-            const {viewportHeight, pixelsRequiredToOpenBottom, pixelsRequiredToOpenTop, triggerHeight} = viewportDetails;
+        const dialogElement = innerDialogBoxRef.current;
+        const triggerButton = buttonContainerRef.current;
 
-            const defaultTopPosition = `${triggerHeight + TRIGGER_DIALOG_SPACE}px`;
+        if (!dialogElement || !triggerButton) {
+            return {};
+        }
 
-            const horizontalPosition = getHorizontalPosition(viewportDetails);
+        const viewportDetails = getViewportDetails();
 
-            // it should open bottom if it has space to open bottom
-            const hasSpaceToOpenBottom = pixelsRequiredToOpenBottom <= viewportHeight;
-            // and if there's no space either side
-            const hasNoSpaceEitherTopOrBottom = pixelsRequiredToOpenBottom > viewportHeight && pixelsRequiredToOpenTop < 0;
+        const {viewportHeight, pixelsRequiredToOpenBottom, pixelsRequiredToOpenTop, triggerHeight} = viewportDetails;
 
-            if (hasSpaceToOpenBottom || hasNoSpaceEitherTopOrBottom) {
-                console.log('optimal to open below');
-                return {
-                    top: defaultTopPosition,
-                    bottom: 'auto',
-                    ...horizontalPosition,
-                }
-            }
+        const defaultTopPosition = `${triggerHeight + TRIGGER_DIALOG_SPACE}px`;
 
-            if (!hasSpaceToOpenBottom) {
-                console.log('optimal to open above');
-                return {
-                    top: 'auto',
-                    bottom: defaultTopPosition,
-                    ...horizontalPosition,
-                }
-            }
+        const horizontalPosition = getHorizontalPosition(viewportDetails);
 
-            console.log('neither optimal');
-            console.log(viewportDetails);
+        // it should open bottom if it has space to open bottom
+        const hasSpaceToOpenBottom = pixelsRequiredToOpenBottom <= viewportHeight;
+        // and if there's no space either side
+        const hasNoSpaceEitherTopOrBottom = pixelsRequiredToOpenBottom > viewportHeight && pixelsRequiredToOpenTop < 0;
+
+        if (hasSpaceToOpenBottom || hasNoSpaceEitherTopOrBottom) {
             return {
                 top: defaultTopPosition,
                 bottom: 'auto',
                 ...horizontalPosition,
-            };
+            }
+        }
+
+        if (!hasSpaceToOpenBottom) {
+            return {
+                top: 'auto',
+                bottom: defaultTopPosition,
+                ...horizontalPosition,
+            }
+        }
+
+        return {
+            top: defaultTopPosition,
+            bottom: 'auto',
+            ...horizontalPosition,
+        };
     }
 
 
