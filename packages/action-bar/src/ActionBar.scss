@@ -51,9 +51,9 @@
 */
 
 @media (min-width: 740px) {
-    .cmds-action-bar__button:nth-last-child(-n + 3):first-child .cmds-action-bar__button-text, //[1]
-    .cmds-action-bar__button:nth-last-child(-n + 3):first-child
-        ~ .cmds-action-bar__button
+    .cmds-action-bar__actions > *:nth-last-child(-n + 3):first-child .cmds-action-bar__button-text, //[1]
+    .cmds-action-bar__actions > *:nth-last-child(-n + 3):first-child
+        ~ *
         .cmds-action-bar__button-text {
         display: block;
     }

@@ -123,13 +123,15 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 console.log('preview button clicked');
             }}
         />,
-        <ActionBarButton
-            icon={<TagIcon size="base" />}
-            text="tags"
-            onClick={() => {
-                console.log('tag button clicked');
-            }}
-        />,
+        <div>
+            <ActionBarButton
+                icon={<TagIcon size="base" />}
+                text="tags"
+                onClick={() => {
+                    console.log('tag button clicked');
+                }}
+            />
+        </div>,
     ];
 
     const actionSlotInlineDialog = [
