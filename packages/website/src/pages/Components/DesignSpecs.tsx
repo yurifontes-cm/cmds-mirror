@@ -16,8 +16,6 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
         });
     };
 
-    console.log({componentSpecs});
-
     const categoryHeadings: {[key: string]: {heading: string; value: string}} = {
         color: {
             heading: 'Color',
@@ -101,8 +99,6 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                 <tbody>
                                     {variablesByCategory[categoryName].map((variableItem: any, vId: number) => {
                                         const {id, value, displayProperty} = variableItem;
-
-                                        console.log({variableItem});
 
                                         return (
                                             <Tr key={vId}>
