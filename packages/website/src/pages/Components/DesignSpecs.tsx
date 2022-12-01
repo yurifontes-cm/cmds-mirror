@@ -16,6 +16,8 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
         });
     };
 
+    console.log({componentSpecs});
+
     const categoryHeadings: {[key: string]: {heading: string; value: string}} = {
         color: {
             heading: 'Color',
@@ -100,6 +102,8 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                     {variablesByCategory[categoryName].map((variableItem: any, vId: number) => {
                                         const {id, value, displayProperty} = variableItem;
 
+                                        console.log({variableItem});
+
                                         return (
                                             <Tr key={vId}>
                                                 <Th scope="row">
@@ -147,7 +151,6 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                 </div>
                                                                 <div className="">
                                                                     <CopyButton
-                                                                        onClick={() => {}}
                                                                         style={{textAlign: 'left'}}>
                                                                         {value}
                                                                     </CopyButton>
@@ -160,7 +163,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                     <FontSizeVariableDisplay />
                                                                 </div>
                                                                 <div style={{paddingLeft: '8px'}}>
-                                                                    <CopyButton onClick={() => {}}>{value}</CopyButton>
+                                                                    <CopyButton>{value}</CopyButton>
                                                                 </div>
                                                             </div>
                                                         )}
@@ -169,7 +172,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                             displayProperty !== 'box-shadow' &&
                                                             displayProperty !== 'font-size' && (
                                                                 <React.Fragment>
-                                                                    <CopyButton onClick={() => {}}>{value}</CopyButton>
+                                                                    <CopyButton>{value}</CopyButton>
                                                                 </React.Fragment>
                                                             )}
                                                     </React.Fragment>
