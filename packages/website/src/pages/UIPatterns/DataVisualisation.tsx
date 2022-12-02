@@ -238,7 +238,7 @@ const DataVisualisation = () => {
                         For example, bounce rate decreasing is a positive change. So the negative number would have the
                         positive colour pill.
                     </p>
-                    <p>
+                    <p className="cmds-docs-styled-links">
                         We use the <Link to="/components/status-badge">StatusBadge</Link> component in the app.
                     </p>
                 </div>
