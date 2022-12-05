@@ -35,53 +35,58 @@ const Dialogs = () => {
                     </p>
                 </div>
             </div>
-            <div
-                style={{
-                    alignItems: 'center',
-                    background: 'rgb(189, 189, 203)',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    minHeight: '550px',
-                }}>
+            <figure id="alert-dialog">
                 <div
                     style={{
-                        background: '#fff',
-                        borderRadius: '8px',
+                        alignItems: 'center',
+                        background: 'rgb(189, 189, 203)',
                         display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        padding: '1.5rem 2rem',
-                        position: 'relative',
-                        width: 'min(75%, 620px)',
+                        justifyContent: 'center',
+                        minHeight: '550px',
                     }}>
-                    <div>
-                        <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
-                            Cancel ‘My campaign 202058’?
-                        </p>
-                        <div style={{marginBottom: '32px', marginTop: '32px'}}>
-                            <p>
-                                Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note
-                                that this process cannot be undone.
+                    <div
+                        style={{
+                            background: '#fff',
+                            borderRadius: '8px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            padding: '1.5rem 2rem',
+                            position: 'relative',
+                            width: 'min(75%, 620px)',
+                        }}>
+                        <div>
+                            <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
+                                Cancel ‘My campaign 202058’?
                             </p>
-                        </div>
-                    </div>
-                    <div style={{display: 'flex', justifyContent: 'space-between'}}>
-                        <div style={{alignItems: 'center', display: 'flex', flexDirection: 'row'}}>
-                            <div
-                                style={{
-                                    backgroundColor: 'rgb(232, 232, 232)',
-                                    borderRadius: '3px',
-                                    lineHeight: '1.5',
-                                    marginRight: '24px',
-                                    padding: '0.5rem 1rem',
-                                }}>
-                                Yes, cancel
+                            <div style={{marginBottom: '32px', marginTop: '32px'}}>
+                                <p>
+                                    Once the scheduled campaign has been cancelled it will be moved to Drafts. Please note
+                                    that this process cannot be undone.
+                                </p>
                             </div>
-                            <div>No, remain scheduled</div>
+                        </div>
+                        <div style={{display: 'flex', justifyContent: 'space-between'}}>
+                            <div style={{alignItems: 'center', display: 'flex', flexDirection: 'row'}}>
+                                <div
+                                    style={{
+                                        backgroundColor: 'rgb(232, 232, 232)',
+                                        borderRadius: '3px',
+                                        lineHeight: '1.5',
+                                        marginRight: '24px',
+                                        padding: '0.5rem 1rem',
+                                    }}>
+                                    Yes, cancel
+                                </div>
+                                <div>No, remain scheduled</div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+                <figcaption>
+                    Example of an Alert dialog’s appearance and possible copy.
+                </figcaption>
+            </figure>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
@@ -133,92 +138,97 @@ const Dialogs = () => {
                     </p>
                 </div>
             </div>
-            <div
-                style={{
-                    alignItems: 'center',
-                    background: 'rgb(189, 189, 203)',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    minHeight: '550px',
-                }}>
+            <figure id="content-dialog">
                 <div
                     style={{
-                        background: '#fff',
-                        borderRadius: '8px 8px 0 0',
+                        alignItems: 'center',
+                        background: 'rgb(189, 189, 203)',
                         display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        position: 'relative',
-                        width: 'min(75%, 620px)',
-                        marginTop: '12px',
+                        justifyContent: 'center',
+                        minHeight: '550px',
                     }}>
                     <div
                         style={{
-                            borderBottom: '1px solid #e9ebef',
+                            background: '#fff',
+                            borderRadius: '8px 8px 0 0',
                             display: 'flex',
+                            flexDirection: 'column',
                             justifyContent: 'space-between',
-                            padding: '1.5rem 2rem',
+                            position: 'relative',
+                            width: 'min(75%, 620px)',
+                            marginTop: '12px',
                         }}>
-                        <div>
-                            <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
-                                Edit your details
+                        <div
+                            style={{
+                                borderBottom: '1px solid #e9ebef',
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                padding: '1.5rem 2rem',
+                            }}>
+                            <div>
+                                <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
+                                    Edit your details
+                                </p>
+                            </div>
+                            <div style={{alignItems: 'center', display: 'flex'}}>
+                                <CloseIcon size="base" />
+                            </div>
+                        </div>
+                        <div style={{padding: '2rem'}}>
+                            <div style={{fontSize: '16px'}}>Your name</div>
+                            <div
+                                style={{
+                                    border: '1px solid #d2d7df',
+                                    borderRadius: '3px',
+                                    height: '3rem',
+                                    marginTop: '0.5rem',
+                                    width: '100%',
+                                }}></div>
+                            <div style={{fontSize: '16px', paddingTop: '16px'}}>Your address</div>
+                            <div
+                                style={{
+                                    border: '1px solid #d2d7df',
+                                    borderRadius: '3px',
+                                    height: '3rem',
+                                    marginTop: '0.5rem',
+                                    width: '100%',
+                                }}></div>
+                            <p
+                                style={{
+                                    paddingTop: '16px',
+                                }}>
+                                Terms of service: Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo
+                                unde quod porro odio repellat sed aut qui asperiores inventore quisquam corporis eveniet
+                                quas ipsam aliquam laborum sint, quidem est. Lorem ipsum dolor sit amet consectetur,
+                                adipisicing elit.
                             </p>
                         </div>
-                        <div style={{alignItems: 'center', display: 'flex'}}>
-                            <CloseIcon size="base" />
-                        </div>
-                    </div>
-                    <div style={{padding: '2rem'}}>
-                        <div style={{fontSize: '16px'}}>Your name</div>
                         <div
                             style={{
-                                border: '1px solid #d2d7df',
-                                borderRadius: '3px',
-                                height: '3rem',
-                                marginTop: '0.5rem',
-                                width: '100%',
-                            }}></div>
-                        <div style={{fontSize: '16px', paddingTop: '16px'}}>Your address</div>
-                        <div
-                            style={{
-                                border: '1px solid #d2d7df',
-                                borderRadius: '3px',
-                                height: '3rem',
-                                marginTop: '0.5rem',
-                                width: '100%',
-                            }}></div>
-                        <p
-                            style={{
-                                paddingTop: '16px',
+                                alignItems: 'center',
+                                borderTop: '1px solid #e9ebef',
+                                display: 'flex',
+                                flexDirection: 'row',
+                                padding: '1.5rem 2rem',
                             }}>
-                            Terms of service: Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt quo
-                            unde quod porro odio repellat sed aut qui asperiores inventore quisquam corporis eveniet
-                            quas ipsam aliquam laborum sint, quidem est. Lorem ipsum dolor sit amet consectetur,
-                            adipisicing elit.
-                        </p>
-                    </div>
-                    <div
-                        style={{
-                            alignItems: 'center',
-                            borderTop: '1px solid #e9ebef',
-                            display: 'flex',
-                            flexDirection: 'row',
-                            padding: '1.5rem 2rem',
-                        }}>
-                        <div
-                            style={{
-                                backgroundColor: 'rgb(232, 232, 232)',
-                                borderRadius: '3px',
-                                lineHeight: '1.5',
-                                marginRight: '24px',
-                                padding: '0.5rem 1rem',
-                            }}>
-                            Save
+                            <div
+                                style={{
+                                    backgroundColor: 'rgb(232, 232, 232)',
+                                    borderRadius: '3px',
+                                    lineHeight: '1.5',
+                                    marginRight: '24px',
+                                    padding: '0.5rem 1rem',
+                                }}>
+                                Save
+                            </div>
+                            <div>Cancel</div>
                         </div>
-                        <div>Cancel</div>
                     </div>
                 </div>
-            </div>
+                <figcaption>
+                    Example of a Content dialog’s appearance and possible copy.
+                </figcaption>
+            </figure>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
@@ -254,7 +264,8 @@ const Dialogs = () => {
                     <p>The overlay can close the dialog, and a close button should be present.</p>
                 </div>
             </div>
-            <div
+            <figure id="create-dialog">
+                <div
                 style={{
                     alignItems: 'center',
                     background: 'rgb(189, 189, 203)',
@@ -378,8 +389,12 @@ const Dialogs = () => {
                             </div>
                         </div>
                     </div>
+                    </div>
                 </div>
-            </div>
+                <figcaption>
+                    Example of an Create dialog’s appearance and possible copy.
+                </figcaption>
+            </figure>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
@@ -420,73 +435,78 @@ const Dialogs = () => {
                     </p>
                 </div>
             </div>
-            <div
-                style={{
-                    alignItems: 'center',
-                    background: 'rgb(189, 189, 203)',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    minHeight: '550px',
-                }}>
+            <figure id="choice-dialog">
                 <div
                     style={{
-                        background: '#fff',
-                        borderRadius: '8px',
+                        alignItems: 'center',
+                        background: 'rgb(189, 189, 203)',
                         display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        position: 'relative',
-                        width: 'min(75%, 620px)',
+                        justifyContent: 'center',
+                        minHeight: '550px',
                     }}>
                     <div
                         style={{
-                            borderBottom: '1px solid #e9ebef',
+                            background: '#fff',
+                            borderRadius: '8px',
                             display: 'flex',
+                            flexDirection: 'column',
                             justifyContent: 'space-between',
-                            padding: '1.5rem 2rem',
-                        }}>
-                        <div>
-                            <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
-                                Edit campaign name
-                            </p>
-                        </div>
-                        <div style={{alignItems: 'center', display: 'flex'}}>
-                            <CloseIcon size="base" />
-                        </div>
-                    </div>
-                    <div style={{padding: '2rem'}}>
-                        <div style={{fontSize: '16px'}}>Name your campaign</div>
-                        <div
-                            style={{
-                                border: '1px solid #d2d7df',
-                                borderRadius: '3px',
-                                height: '3rem',
-                                marginTop: '0.5rem',
-                                width: '100%',
-                            }}></div>
-                    </div>
-                    <div
-                        style={{
-                            alignItems: 'center',
-                            borderTop: '1px solid #e9ebef',
-                            display: 'flex',
-                            flexDirection: 'row',
-                            padding: '1.5rem 2rem',
+                            position: 'relative',
+                            width: 'min(75%, 620px)',
                         }}>
                         <div
                             style={{
-                                backgroundColor: 'rgb(232, 232, 232)',
-                                borderRadius: '3px',
-                                lineHeight: '1.5',
-                                marginRight: '24px',
-                                padding: '0.5rem 1rem',
+                                borderBottom: '1px solid #e9ebef',
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                padding: '1.5rem 2rem',
                             }}>
-                            Save
+                            <div>
+                                <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
+                                    Edit campaign name
+                                </p>
+                            </div>
+                            <div style={{alignItems: 'center', display: 'flex'}}>
+                                <CloseIcon size="base" />
+                            </div>
                         </div>
-                        <div>Cancel</div>
+                        <div style={{padding: '2rem'}}>
+                            <div style={{fontSize: '16px'}}>Name your campaign</div>
+                            <div
+                                style={{
+                                    border: '1px solid #d2d7df',
+                                    borderRadius: '3px',
+                                    height: '3rem',
+                                    marginTop: '0.5rem',
+                                    width: '100%',
+                                }}></div>
+                        </div>
+                        <div
+                            style={{
+                                alignItems: 'center',
+                                borderTop: '1px solid #e9ebef',
+                                display: 'flex',
+                                flexDirection: 'row',
+                                padding: '1.5rem 2rem',
+                            }}>
+                            <div
+                                style={{
+                                    backgroundColor: 'rgb(232, 232, 232)',
+                                    borderRadius: '3px',
+                                    lineHeight: '1.5',
+                                    marginRight: '24px',
+                                    padding: '0.5rem 1rem',
+                                }}>
+                                Save
+                            </div>
+                            <div>Cancel</div>
+                        </div>
                     </div>
                 </div>
-            </div>
+                <figcaption>
+                    Example of an Choice dialog’s appearance and possible copy.
+                </figcaption>
+            </figure>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>

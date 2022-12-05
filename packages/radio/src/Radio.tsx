@@ -56,6 +56,8 @@ interface RadioProps {
     size?: '16' | '20';
 }
 
+// TODO: investigate radio's last change in master
+
 const Radio = forwardRef<HTMLInputElement, RadioProps>(({
     autoFocus,
     checked,

@@ -23,6 +23,14 @@ module.exports = {
                     }
                     return pixel / 16 + 'rem';
                 },
+                px(pixel) {
+                    if (isNaN(pixel)) {
+                        console.log(chalk.red(pixel));
+                        console.log(chalk.red('Error: Broken px function call'));
+                        process.exit(1);
+                    }
+                    return pixel + 'px';
+                },
                 em(pixel) {
                     if (isNaN(pixel)) {
                         console.log(chalk.red(pixel));

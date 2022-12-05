@@ -280,7 +280,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         fill="#8E9AAD"
                     />
                 </svg>
-            </CardThumbnailIcon>
+            </CardThumbnailIcon>,
     }
 
     return (
