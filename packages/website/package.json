@@ -57,7 +57,7 @@
     "@cmds/form-hint": "^4.0.2",
     "@cmds/form-label": "^1.0.4",
     "@cmds/icon": "^12.5.7",
-    "@cmds/inline-dialog": "^3.0.0-16",
+    "@cmds/inline-dialog": "^3.0.0",
     "@cmds/input": "^15.0.1",
     "@cmds/lozenge": "^4.0.0",
     "@cmds/menu": "^2.0.3",
