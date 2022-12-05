@@ -91,6 +91,7 @@ const Navigation = () => {
                     {to: '/ui-patterns/errors', title: 'Errors'},
                     {to: '/ui-patterns/layout', title: 'Layout'},
                     {to: '/ui-patterns/mobile', title: 'Mobile Layouts'},
+                    {to: '/ui-patterns/data-visualisation', title: 'Data visualisation'},
                     // {to: '/ui-patterns/loading', title: 'Loading'},
                     // {to: '/ui-patterns/notifications', title: 'Notifications'},
                     // {to: '/ui-patterns/scrolling', title: 'Scrolling'},

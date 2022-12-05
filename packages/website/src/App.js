@@ -102,6 +102,7 @@ import {
     ButtonsLinks,
     TogglesCheckboxes,
     SelectionPatterns,
+    DataVisualisation,
 } from './pages/UIPatterns';
 
 import {
@@ -173,6 +174,7 @@ function Transitions() {
                     <Route exact={true} path="/ui-patterns/layout" render={() => <Layout />} />
                     <Route exact={true} path="/ui-patterns/mobile" render={() => <MobileResponsive />} />
                     <Route exact={true} path="/ui-patterns/errors" render={() => <ErrorPatterns />} />
+                    <Route exact={true} path="/ui-patterns/data-visualisation" render={() => <DataVisualisation />} />
 
                     {/* Writing */}
                     <Route exact={true} path="/writing/voice-and-tone" render={() => <VoiceAndTone />} />
