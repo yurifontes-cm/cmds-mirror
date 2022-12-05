@@ -21,11 +21,11 @@ interface Props {
     /**
      * Alignment of text in a table header cell.
      */
-    textAlign: string;
+    textAlign?: string;
     /**
      * Vertical alignment of text in a table header cell.
      */
-    verticalAlign: string;
+    verticalAlign?: string;
     /**
      * A fixed width for the table cell. Will apply to all cells in that column.
      */

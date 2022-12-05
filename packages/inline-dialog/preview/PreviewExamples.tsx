@@ -1,5 +1,5 @@
-import React, {useState, useEffect, useRef} from 'react';
-import {InlineDialog, ViewportData} from '../src/InlineDialog';
+import React, {useState} from 'react';
+import {InlineDialog} from '../src/InlineDialog';
 import {InlineDialogButton} from '../src/InlineDialogButton';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
@@ -34,29 +34,33 @@ const controls = [
         ],
     },
     {
-        name: 'Offsets',
-        id: 'offset',
-        type: 'union',
+        name: 'Test position',
+        id: 'testPosition',
+        type: 'select',
         values: [
             {
-                name: 'Top w/viewport detect',
-                id: 'top-viewport',
+                name: 'From top middle',
+                id: 'top-middle',
             },
             {
-                name: 'Top',
-                id: 'top',
+                name: 'From top right',
+                id: 'top-right',
             },
             {
-                name: 'Bottom',
-                id: 'bottom',
+                name: 'From top left',
+                id: 'top-left',
             },
             {
-                name: 'Left',
-                id: 'left',
+                name: 'From bottom left',
+                id: 'bottom-left',
             },
             {
-                name: 'Right',
-                id: 'right',
+                name: 'From bottom right',
+                id: 'bottom-right',
+            },
+            {
+                name: 'From bottom middle',
+                id: 'bottom-middle',
             },
         ],
     },
@@ -99,69 +103,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const [isDialogOpen, setDialogOpen] = useState(false);
 
-    const [dialogOffset, setDialogOffset] = useState<{[key: string]: string}>({
-        top: '50px',
-        bottom: 'auto',
-    });
-
-    const {offset} = exampleState;
-
-    const baseOffset: {[key: string]: {[key: string]: string}} = {
-        'top-viewport': {
-            top: '50px',
-            bottom: 'auto',
-        },
-        top: {
-            top: '50px',
-            bottom: 'auto',
-        },
-        bottom: {
-            top: 'auto',
-            bottom: '60px',
-        },
-        left: {
-            left: '60px',
-            right: 'auto',
-        },
-        right: {
-            right: '60px',
-            left: 'auto',
-        },
-    };
-
-    useEffect(() => {
-        const offsetProps = baseOffset[exampleState.offset];
-
-        setDialogOffset(offsetProps);
-    }, [offset]);
-
-    const viewportCheck = (viewportData: ViewportData) => {
-        const {isOutOfBoundsBottom, isOutOfBoundsTop} = viewportData;
-
-        if (!isOutOfBoundsBottom && !isOutOfBoundsTop) {
-            return;
-        }
-
-        if (isOutOfBoundsBottom) {
-            setDialogOffset({
-                bottom: '50px',
-                top: 'auto',
-            });
-
-            return;
-        }
-
-        if (isOutOfBoundsTop) {
-
-            setDialogOffset({
-                top: '50px',
-                bottom: 'auto',
-            });
-            return;
-        }
-        
-    };
-
     const showButton = {
         'default':
             <Button id="search-filter" appearance="secondary" onClick={() => {}}>
@@ -182,8 +123,38 @@ const InteractiveExample = ({controlState: exampleState}) => {
             </button>,
     }
 
+    const {testPosition} = exampleState;
+
+    const testPositionMap = {
+        'top-middle': {},
+        'top-right': {
+            paddingLeft: '70vw',
+            '--preview-overflow-x': 'auto',
+        },
+        'top-left': {
+            paddingRight: '90vw',
+            '--preview-overflow-x': 'auto',
+        },
+        'bottom-left': {
+            paddingTop: '80vh',
+            paddingRight: '70vw',
+            '--preview-overflow-x': 'auto',
+        },
+        'bottom-right': {
+            paddingTop: '80vh',
+            paddingLeft: '70vw',
+            '--preview-overflow-x': 'auto',
+        },
+        'bottom-middle': {
+            paddingTop: '80vh',
+            '--preview-overflow-x': 'auto',
+        },
+    }
+
+    const testPositionStyle = testPositionMap[testPosition];
+
     return (
-        <div style={{minHeight: '200px', paddingTop: '2rem'}}>
+        <div style={{minHeight: '200px', maxWidth: '100px', margin: '0 auto', paddingTop: '2rem', ...testPositionStyle}}>
             <InlineDialog
                 width={exampleState.width}
                 onTriggerClick={(openState) => {
@@ -192,12 +163,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 onClose={() => {
                     setDialogOpen(false);
                 }}
-                onOpenViewportCheck={offset === 'top-viewport' ? viewportCheck : undefined}
-
                 isDialogControlledOpen={isDialogOpen}
                 id="dialog-preview"
                 buttonSlot={showButton[exampleState.button]}
-                offset={dialogOffset}
                 contentSlot={
                     <Spacing inside="base">
                         <Choice

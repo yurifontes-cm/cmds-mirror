@@ -1,3 +1,6 @@
+#### 5.1.2 (30 Oct 2022)
+* Fix: Radio now correctly exports Es modules.
+
 #### 5.1.1 (25 Oct 2022)
 * Fix: added in `qa-choice-label` hook to reduce upgrade friction from `<Choice>` with regression tests.
 

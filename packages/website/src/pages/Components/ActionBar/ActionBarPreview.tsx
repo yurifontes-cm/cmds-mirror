@@ -3,6 +3,7 @@ import {ActionBar, ActionBarButton} from '@cmds/action-bar';
 import {Checkbox} from '@cmds/checkbox';
 import {CopyIcon, DeleteIcon, TagIcon} from '@cmds/icon';
 import {Dialog} from '@cmds/dialog';
+import {Button} from '@cmds/button';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
 
@@ -23,12 +24,14 @@ const ActionBarPreview = () => {
                     <React.Fragment>
                         <div>1 campaign selected</div>
                         <div>
-                            <ActionBarButton
-                                text="Select all"
+                            <Button
+                                id="select-all"
+                                appearance="link"
                                 onClick={() => {
                                     console.log('Clicked the action');
-                                }}
-                            />
+                                }}>
+                                Select all
+                            </Button>
                         </div>
                     </React.Fragment>
                 }
@@ -41,29 +44,25 @@ const ActionBarPreview = () => {
                         }}
                     />,
                     <React.Fragment>
-                        <button
-                            className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+                        <ActionBarButton
+                            icon={<DeleteIcon size="base" />}
+                            text="Delete"
                             onClick={() => {
                                 setDialogActive(true);
                             }}
-                        >
-                            <DeleteIcon size="base" />
-                            <span>Delete</span>
-                        </button>
+                        />
                         {dialogActive && (
                             <Dialog
                                 appearance="dialog"
                                 onClose={() => setDialogActive(false)}
                                 headingSlot={
-                                    <h1 className="cmds-font-size--large">
-                                        Delete ‘dancing with a ghost (copy 6)’?
-                                    </h1>
+                                    <h1 className="cmds-font-size--large">Delete ‘dancing with a ghost (copy 6)’?</h1>
                                 }
                                 contentSlot={
                                     <Spacing inside="medium" between="medium">
                                         <div>
-                                            You can restore this campaign from the <strong>Deleted</strong> view
-                                            for 30 days after deletion.
+                                            You can restore this campaign from the <strong>Deleted</strong> view for 30
+                                            days after deletion.
                                         </div>
                                     </Spacing>
                                 }
@@ -94,15 +93,13 @@ const ActionBarPreview = () => {
                             setInlineDialogOpen(openState);
                         }}
                         buttonSlot={
-                            <button
-                                className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+                            <ActionBarButton
+                                icon={<TagIcon size="base" />}
+                                text="Tag"
                                 onClick={() => {
                                     console.log('Tag button clicked');
                                 }}
-                            >
-                                <TagIcon size="base" />
-                                <span>Tag</span>
-                            </button>
+                            />
                         }
                         contentSlot={
                             <Spacing inside="base">
@@ -135,7 +132,7 @@ const ActionBarPreview = () => {
                         offset={inlineDialogOffset}
                         isDialogControlledOpen={isInlineDialogOpen}
                         id="dialog-examplepreview"
-                    />
+                    />,
                 ]}
             />
         </React.Fragment>

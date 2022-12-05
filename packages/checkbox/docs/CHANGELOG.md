@@ -1,3 +1,12 @@
+#### 10.2.1 (11 Nov 2022)
+* Fix: Ensure size doesn't override the font size label variable
+
+#### 10.2.0 (11 Nov 2022)
+* Add: CSS variable for font size of lable `--cmds-interface-checkbox-label-font-size`
+
+#### 10.1.5 (30 Oct 2022)
+* Fix: Checkbox now correctly outputs ES Modules.
+
 #### 10.1.4 (25 Oct 2022)
 * Fix: add qaHook for `choice-label` as an intermediate upgrade step to prevent regressions.
 

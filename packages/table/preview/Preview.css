@@ -4,7 +4,8 @@
 @import '@cmds/spacing/dist/component.css';
 @import '@cmds/close-button/dist/component.css';
 @import '@cmds/banner/dist/component.css';
-@import '@cmds/choice/dist/component.css';
+/* @import '@cmds/choice/dist/component.css'; */
+@import '@cmds/checkbox/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/divider/dist/component.css';
@@ -47,4 +48,14 @@
 .cmds-preview-stage {
     overflow-x: visible;
     overflow-y: visible;
+}
+
+.c-table-preview .c-table-preview__custom-action-slot {
+    background: #fff;
+    border: 1px solid #d2d7df;
+    height: 32px;
+    border-radius: 3px;
+    color: inherit;
+    padding: 4px 8px;
+    text-decoration: none;
 }

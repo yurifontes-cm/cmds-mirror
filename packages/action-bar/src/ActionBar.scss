@@ -18,7 +18,16 @@
 }
 
 .cmds-action-bar__description {
-    padding-left: rem($cmds-g-space-regular);
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    padding-left: rem($cmds-g-space-small);
+}
+
+@media (min-width: 750px) {
+    .cmds-action-bar__description {
+        gap: 16px;
+    }
 }
 
 .cmds-action-bar__actions {
@@ -29,8 +38,31 @@
     color: $cmds-actionbar-text-color;
     margin: 0;
     outline: 0;
-    padding: rem($cmds-g-space-small) rem($cmds-g-space-regular);
+    padding: rem($cmds-g-space-small);
     transition: background-color $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+}
+
+.cmds-action-bar__button-text {
+    display: none;
+}
+
+/**
+* [1] if there are fewer or equal to 3 action buttons then show the text at this screen size
+*/
+
+@media (min-width: 740px) {
+    .cmds-action-bar__actions > *:nth-last-child(-n + 3):first-child .cmds-action-bar__button-text, //[1]
+    .cmds-action-bar__actions > *:nth-last-child(-n + 3):first-child
+        ~ *
+        .cmds-action-bar__button-text {
+        display: block;
+    }
+}
+
+@media (min-width: 900px) {
+    .cmds-action-bar__button-text {
+        display: block;
+    }
 }
 
 .cmds-action-bar__button:hover,

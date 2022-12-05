@@ -2,6 +2,9 @@
 @import '@solar/react-checkbox/dist/style.css';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-checkbox-label-font-size: rem($cmds-checkbox-label-font-size);
+}
 .cmds-checkbox {
 
     --solar-interface-checkbox-tick-weight: 2px;
@@ -22,10 +25,11 @@
     --solar-interface-checkbox-checked-focus-box-inner-ring-color: $cmds-g-color-white;
     --solar-interface-checkbox-checked-focus-box-outer-ring-size: 4px;
     --solar-interface-checkbox-checked-focus-box-outer-ring-color: var($cmds-g-color-blue-400);
-
     --solar-interface-checkbox-sibling-margin: rem($cmds-g-space-small) 0 0 0;
+    --solar-interface-checkbox-label-font-size: var(--cmds-interface-checkbox-label-font-size);   
 }
 
+  
 /**
  * Size 20
  1. Needs to be taller to capture the box-shadow part of the checkbox

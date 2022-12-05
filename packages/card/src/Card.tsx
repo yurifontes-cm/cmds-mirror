@@ -1,11 +1,10 @@
 import React, {PureComponent} from 'react';
 import {CardActionsData} from './CardActionsDataType';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {StarIcon} from '@cmds/icon';
 import './Card.scss';
 
@@ -250,9 +249,9 @@ class Card extends PureComponent<CardProps> {
         return (
             <div className={classList}>
                 {isSelectable && onSelect && (
-                    <Choice
+                    <Checkbox
+                        size="20"
                         id={`card-choice-${id}`}
-                        type="checkbox"
                         checked={isSelected}
                         disabled={isSelectableVisible === false} // disallow keyboard access to component
                         hideLabel={true}
