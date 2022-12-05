@@ -1,3 +1,9 @@
+#### 7.0.0 (22 Nov 2022)
+* Add: `@solar/react-select` to enable responsive `TabFilter`
+
+#### 6.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 ### 5.4.0 (9 Aug 2022)
 * Add: new `<TabFilters>` component to capture the cases where Tabs are used as filters, such as on our infinite scrolling tables.
 

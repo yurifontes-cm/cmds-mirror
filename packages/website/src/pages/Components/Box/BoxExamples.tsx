@@ -213,6 +213,7 @@ const BoxExamples = () => {
                         componentSlot={
                             <div style={{width: '100%'}}>
                                 <Box
+                                    id="example-box"
                                     {...{
                                         appearance: exampleState.appearance,
                                         spacing: exampleState.spacing,
@@ -256,6 +257,7 @@ const Example = () => {
 
     return (
         <Box
+            id="example-box"
             spacing="${exampleState.spacing}" // specific top/left/bottom/right override this ${
                     exampleState.topSpacing !== undefined
                         ? `

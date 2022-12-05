@@ -208,8 +208,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                         <div className="cmds-drinks-menu-panel__control-button-infotip">
                                             <TooltipPopover
                                                 id={`drinks-menu-panel-icon-close-tip`}
-                                                arrowPosition="top-center"
-                                                offsetArrow={16}
+                                                arrowPosition="top-right"
                                                 type="infotip"
                                                 textAlign="center"
                                                 width="auto"

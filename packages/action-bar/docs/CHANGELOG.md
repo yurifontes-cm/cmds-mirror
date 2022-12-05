@@ -1,3 +1,13 @@
+#### 3.1.0 (2 Dec 2022)
+* Update: Action bar responsive triggers earlier when there are 4 or more action bar buttons
+
+#### 3.0.0 (18 Nov 2022)
+* Update: make ActionBar more responsive
+* Update: `icon` to required property in `ActionBarButton`
+
+#### 2.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 1.4.3 (24 Feb 2022)
 * Fix: Add `display: block` to `svg` elements inside of `ActionBarButton` to remove unwanted whitespace.
 

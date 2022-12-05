@@ -19,6 +19,10 @@ interface Props {
      */
     children: React.ReactNode | React.ReactNode[];
     /**
+     * A unique identifier for the component.
+     */
+    id: string;
+    /**
      * A hook to fire when the close button is clicked. To be set in the parent component.
      * The close button will only appear if this is specified.
      */
@@ -47,22 +51,18 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 class Box extends PureComponent<Props, {}> {
     static defaultProps = {
         appearance: 'light',
-        version: 'current',
     };
 
     render() {
         const {
             appearance,
             children,
+            id,
             onClose,
             spacing,
             bottomSpacing,
@@ -70,7 +70,6 @@ class Box extends PureComponent<Props, {}> {
             leftSpacing,
             rightSpacing,
             qaOverride,
-            version,
         } = this.props;
 
         const appearanceTypes = {
@@ -83,7 +82,6 @@ class Box extends PureComponent<Props, {}> {
         const classList = classNames(
             {
                 'cmds-box': true,
-                [`cmds-box--version-${version}`]: true,
                 [`qa-${qaOverride}`]: qaOverride,
                 [`cmds-box--${appearanceType}`]: appearanceType,
                 [`cmds-box--spacing-${spacing}`]: spacing,
@@ -100,7 +98,7 @@ class Box extends PureComponent<Props, {}> {
                 {onClose && (
                     <div className="cmds-box__close">
                         <IconButton
-                            id="box-close"
+                            id={`box-close-${id}`}
                             appearance="simple"
                             onClick={onClose}
                             iconTitle="Close box"

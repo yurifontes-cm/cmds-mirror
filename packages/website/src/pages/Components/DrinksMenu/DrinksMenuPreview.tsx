@@ -17,7 +17,7 @@ const DrinksMenuPreview = () => (
             padding: '2rem',
         }}>
         <Spacing between="medium">
-            <Box spacing="medium">
+            <Box id="drinks-menu-box-1" spacing="medium">
                 <Spacing between="base">
                     <h2 className="cmds-heading-sub-title">Send your first email</h2>
                     <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
@@ -26,7 +26,7 @@ const DrinksMenuPreview = () => (
                     </Button>
                 </Spacing>
             </Box>
-            <Box spacing="medium">
+            <Box id="drinks-menu-box-2" spacing="medium">
                 <Spacing between="base">
                     <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
                     <p>To complete the sign-up process, click the link in the email we sent you.</p>

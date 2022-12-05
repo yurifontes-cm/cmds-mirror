@@ -49,6 +49,10 @@
         opacity: $cmds-g-opacity-disabled;
     }
 
+    &:hover {
+        box-shadow: $cmds-select-control-hover-shadow;
+    }
+
     &:focus {
         box-shadow: $cmds-select-control-focus-shadow;
     }
@@ -57,7 +61,12 @@
         box-shadow: $cmds-select-control-invalid-shadow;
     }
 
-    &.is-invalid:focus {
+    &.is-invalid:hover {
+        box-shadow: $cmds-select-control-invalid-hover-shadow;
+    }
+
+    &.is-invalid:focus,
+    &.is-invalid:focus:hover {
         box-shadow: $cmds-select-control-invalid-focus-shadow;
     }
 }

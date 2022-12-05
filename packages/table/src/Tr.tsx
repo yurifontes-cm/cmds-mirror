@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import {RowActionsData} from './RowActionsDataType';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {MultiStateIcon} from '@cmds/icon';
 import './Tr.scss';
 import './RowSelectable.scss';
@@ -112,10 +112,6 @@ interface TrProps {
      * Allow a key to be passed.
      */
     key?: React.Key;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const Tr = ({
@@ -137,7 +133,6 @@ const Tr = ({
     customRowActionSlot,
     onFavorite,
     onSelect,
-    version,
     ...props
 }: TrProps) => {
 
@@ -146,7 +141,6 @@ const Tr = ({
             {...props}
             className={classNames({
                 'cmds-tr': true,
-                [`cmds-tr--version-${version}`]: true,
                 'is-active': isActive,
                 'is-highlighted': isHighlighted,
                 'is-menu-visible': isMenuVisible,
@@ -162,16 +156,15 @@ const Tr = ({
                     <div className="cmds-td__variable-height-wrapper">
                         <div className="cmds-td__choice-wrapper">
                             <div className="cmds-td-choice__inner">
-                                <Choice
+                                <Checkbox
+                                    size="20"
                                     id={`tr-choice-${id}`}
-                                    type="checkbox"
                                     checked={isSelected}
                                     disabled={isSelectableVisible === false} // disallow keyboard access to component
                                     hideLabel={true}
                                     name="selectable-table"
                                     label={label}
                                     onChange={onSelect}
-                                    version={version}
                                 />
                             </div>
                         </div>
@@ -230,7 +223,15 @@ const Tr = ({
                 );
             })}
             {actions && (
-                <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle cmds-td--min-height">
+                <td
+                    className={classNames({
+                        'cmds-td': true,
+                        'cmds-td--actions': true,
+                        'cmds-td--vertical-align-middle': true,
+                        'cmds-td--min-height': true,
+                        'cmds-td--has-custom-action-slot': customRowActionSlot,
+                    })}
+                >
                     {customRowActionSlot
                         ? <div className="cmds-td__custom-action-slot qa-table-custom-action-slot">
                             {customRowActionSlot}
@@ -238,7 +239,7 @@ const Tr = ({
                     }
                     {!isActionsHidden && !isDisabled ? (
                         <div className="cmds-td__overflow-actions-menu">
-                            <OverflowMenu version={version} id={`tr-${id}`} position="bottom-left">
+                            <OverflowMenu id={`tr-${id}`} position="bottom-left">
                                 {actions.map((actionItem, index) => (
                                     <OverflowMenuItem
                                         key={`${id}-menu-item-${index}`}

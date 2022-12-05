@@ -1,3 +1,6 @@
+#### 7.0.0 (29 Aug 2022)
+* Change: Separate out `scss` utilities from main `index` file. These are now accessible by importing `index-utility.scss`;
+
 #### 6.5.0 (27 Apr 2022)
 * Add: `$cmds-g-space-mini` for 12px spacing value.
 

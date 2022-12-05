@@ -70,10 +70,6 @@ export interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 class ActivityGauge extends PureComponent<Props, {}> {
@@ -86,7 +82,6 @@ class ActivityGauge extends PureComponent<Props, {}> {
             heading,
             id,
             qaOverride,
-            version = 'current',
         } = this.props;
 
         // We want this to be a whole number greater than 0 and not `undefined`
@@ -156,7 +151,6 @@ class ActivityGauge extends PureComponent<Props, {}> {
 
         const classList = classNames({
             'cmds-activity-gauge': true,
-            [`cmds-activity-gauge--version-${version}`]: true,
             [`qa-${qaOverride}`]: qaOverride,
         })
 

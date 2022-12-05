@@ -1,3 +1,6 @@
+#### 11.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 10.0.0 (19 Aug 2022)
 * Change: Replace close icon with IconButton.
 

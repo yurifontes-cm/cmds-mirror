@@ -15,21 +15,16 @@ interface Props {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 class BarChart extends PureComponent<Props, {}> {
     render() {
-        const {data, qaOverride, version = 'current'} = this.props;
+        const {data, qaOverride} = this.props;
 
         const classList = classNames(
             {
                 'cmds-bar-chart': true,
                 [`qa-${qaOverride}`]: qaOverride,
-                [`cmds-bar-chart--version-${version}`]: version,
             }
         );
 

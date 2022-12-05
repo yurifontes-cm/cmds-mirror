@@ -46,10 +46,6 @@ type ColorPickerProps = {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 };
 
 type ColorPickerState = {
@@ -203,7 +199,6 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             defaultColor,
             qaOverride,
             isColorpickerControlledOpen,
-            version = 'current',
             onClose = () => {},
         } = this.props;
         const {color, isActive, inputValue, initLoading} = this.state;
@@ -223,7 +218,6 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             <div
                 className={classNames({
                 'cmds-colorpicker-wrapper': true,
-                [`cmds-colorpicker--version-${version}`]: true,
                 [`qa-colorpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>

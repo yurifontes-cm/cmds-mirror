@@ -1,3 +1,7 @@
+### 17.0.0 (29 Sep 2022)
+* Update: CMDS Input dependency version.
+* Fix: Remove unneeded CSS import.
+
 ### 16.1.12 (01 Jul 2022)
 * Change: SettingMenu removed `API` from `Analytics & API` to `Analytics`
 * Change: SettingMenu add new menu item `API & integrations`

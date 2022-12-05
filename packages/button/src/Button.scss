@@ -391,7 +391,11 @@
 
 // Disabled.
 .cmds-button--link:disabled,
-.cmds-button--link-secondary:disabled {
+.cmds-button--link.is-disabled,
+.cmds-button--link-secondary:disabled,
+.cmds-button--link-secondary.is-disabled,
+.cmds-button--link-destructive:disabled,
+.cmds-button--link-destructive.is-disabled {
     opacity: 0.5; // $cmds-g-opacity-disabled is 0.6
 }
 

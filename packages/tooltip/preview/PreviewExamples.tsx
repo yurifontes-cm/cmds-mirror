@@ -50,7 +50,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
                         offset: exampleState.offset,
-                        offsetArrow: exampleState.offsetArrow,
                     }}
                 />
                 {exampleState.trigger === 'inline' && ` to your page`}
@@ -73,7 +72,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         position: exampleState.position,
                         isActive: exampleState.alwaysVisible || exampleState.trigger === 'none',
                         offset: exampleState.offset,
-                        offsetArrow: exampleState.offsetArrow,
                     }}
                 />
             </React.Fragment>
@@ -101,7 +99,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 arrowPosition={exampleState.arrowPosition}
                                 type={exampleState.type}
                                 textAlign={exampleState.textAlign}
-                                offsetArrow={exampleState.offsetArrow}
                             >
                                 Use ReactClickOutside so that the TooltipPopover can be dismissed by clicking outside. Write your own CSS to position the tooltip.
                             </TooltipPopover>
@@ -264,12 +261,6 @@ const controls = [
         viewCategories: ['component-tooltip', 'component-tooltipcontrolled'],
         name: 'Offset',
         id: 'offset',
-        type: 'input',
-    },
-    {
-        viewCategories: ['component-tooltip', 'component-popover'],
-        name: 'Arrow offset',
-        id: 'offsetArrow',
         type: 'input',
     },
     {
@@ -441,7 +432,6 @@ const controlSetup = {
     defaultState: {
         position: 'bottom-right',
         offset: 0,
-        offsetArrow: 0,
         trigger: 'inline',
         width: 'default',
         type: 'tooltip',

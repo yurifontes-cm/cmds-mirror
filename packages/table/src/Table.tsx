@@ -54,10 +54,6 @@ interface Props {
      * Allows the table's columns to be rigid or fluid. Useful if you want to use `overflow-x`.
      */
     isFlexible?: boolean;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const Table = ({
@@ -72,7 +68,6 @@ const Table = ({
     isSticky,
     stickyOffset,
     qaOverride,
-    version = 'current',
 }: Props) => {
 
     const stickyOffsetStyle = {
@@ -82,7 +77,6 @@ const Table = ({
     const classList = classNames(
         {
             'cmds-table': true,
-            [`cmds-table--version-${version}`]: true,
             [`cmds-table--is-sticky`]: isSticky,
             [`cmds-table--has-sticky-header-cover`]: hasStickyHeaderCover && isSticky,
             [`cmds-table--density-${density}`]: density,

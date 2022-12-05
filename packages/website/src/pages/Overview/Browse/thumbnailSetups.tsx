@@ -14,6 +14,9 @@ import {Datepicker} from '@cmds/datepicker';
 import {FormLabel} from '@cmds/form-label';
 import {StatusBar} from '@cmds/status-bar';
 import {Tag, TagGroup} from '@cmds/tag';
+import {Radio} from '@cmds/radio';
+import {Checkbox} from '@cmds/checkbox';
+import {FileInput} from '@cmds/file-input';
 
 // structure
 import {ActionBar, ActionBarButton} from '@cmds/action-bar';
@@ -117,11 +120,10 @@ export const componentThumbnails: ComponentThumbnailMap = {
                                     subscribers. This will not affect the same subscribers in any other lists, even if
                                     they use the same email. This action cannot be undone.
                                 </div>
-                                <Choice
+                                <Checkbox
                                     label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
                                     id="remove"
                                     name="example-dialog-delete"
-                                    type="checkbox"
                                     onChange={() => {
                                         console.log('Choice clicked');
                                     }}
@@ -161,25 +163,22 @@ export const componentThumbnails: ComponentThumbnailMap = {
                     }
                     contentSlot={
                         <Spacing inside="base">
-                            <Choice
+                            <Checkbox
                                 id="lists"
                                 name="recipient-type"
                                 onChange={() => {}}
-                                type="checkbox"
                                 label="Lists"
                             />
-                            <Choice
+                            <Checkbox
                                 id="segments"
                                 name="recipient-type"
                                 onChange={() => {}}
-                                type="checkbox"
                                 label="Segments"
                             />
-                            <Choice
+                            <Checkbox
                                 id="engagement-segments"
                                 name="recipient-type"
                                 onChange={() => {}}
-                                type="checkbox"
                                 label="Engagement segments"
                             />
                         </Spacing>
@@ -285,15 +284,45 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Choice: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
             <div style={{marginLeft: '5rem'}}>
-                <Choice checked={true} onChange={() => {}} id="songs-pre-selected_1" label="Radio" name="choices" />
                 <Choice
-                    type="checkbox"
+                    appearance="panel"
+                    onChange={() => {}}
+                    id="choice_1"
+                    label="Pears"
+                    name="choices"
+                />
+                <Choice
+                    appearance="panel"
+                    checked={true}
+                    onChange={() => {}}
+                    id="choice_2"
+                    label="Grapes"
+                    name="choices"
+                />
+            </div>
+        </ComponentThumbnail>
+    ),
+    Radio: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <div style={{marginLeft: '5rem'}}>
+                <Radio checked={true} onChange={() => {}} id="songs-pre-selected_1" label="Radio one" name="choices" />
+                <Radio
+                    checked={false}
+                    onChange={() => {}}
+                    id="songs-pre-selected_1"
+                    label="Radio two"
+                />
+            </div>
+        </ComponentThumbnail>
+    ),
+    Checkbox: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <div style={{marginLeft: '5rem'}}>
+                <Checkbox
                     checked={true}
                     onChange={() => {}}
                     id="songs-pre-selected_1"
-                    label="Checkbox"
-                    name="choices"
-                />
+                    label="Checkbox" />
             </div>
         </ComponentThumbnail>
     ),
@@ -835,6 +864,19 @@ export const componentThumbnails: ComponentThumbnailMap = {
             </div>
         </ComponentThumbnail>
     ),
+    FileInput: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <div style={{marginLeft: '-1rem', marginRight: '-1rem'}}>
+                <FileInput
+                    label="Zip file with images"
+                    description="The maximum file size is 20MB."
+                    id="browse-components"
+                    onChange={() => {}}
+                    placeholder="Select file or drop it here"
+                />
+            </div>
+        </ComponentThumbnail>
+    ),
     Tabs: (href) => (
         <ComponentThumbnail href={href} scale="0.85">
             <div style={{width: '600px'}}>
@@ -876,7 +918,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Box: (href) => (
         <ComponentThumbnail href={href} scale="0.6">
             <div style={{marginLeft: '-4rem', marginRight: '-4rem'}}>
-                <Box appearance="light">
+                <Box id="thumbnail-example" appearance="light">
                     <Spacing between="base" horizontal="medium" vertical="medium">
                         <h2 className="cmds-heading-sub-title">Send your first email</h2>
                         <p>Try our drag-and-drop email builder</p>

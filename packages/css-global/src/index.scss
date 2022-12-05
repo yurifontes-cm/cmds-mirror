@@ -15,7 +15,6 @@
  * This helps the CSS specificity:
  * https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity
  *
- * Normally @cmds/tokens and @cmds/css-mixins should be installed above css-core.
  */
 
 /**
@@ -67,6 +66,7 @@
 @import 'imports/elements/form.scss';
 @import 'imports/elements/header.scss';
 @import 'imports/elements/link.scss';
+@import 'imports/elements/components.scss';
 
 /**
  * Print.

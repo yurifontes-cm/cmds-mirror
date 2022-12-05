@@ -94,6 +94,8 @@ module.exports = function(env = 'dev') {
             '@cmds/card': '@cmds/card',
             '@cmds/box': '@cmds/box',
             '@cmds/choice': '@cmds/choice',
+            '@cmds/checkbox': '@cmds/checkbox',
+            '@cmds/radio': '@cmds/radio',
             '@cmds/codeblock': '@cmds/codeblock',
             '@cmds/button': '@cmds/button',
             '@cmds/form-hint': '@cmds/form-hint',

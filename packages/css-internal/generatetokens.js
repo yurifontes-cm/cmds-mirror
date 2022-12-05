@@ -64,16 +64,6 @@ const introPrefix = `
  */
 `
 
-const mixinsFunctionSuffix = `
-
-/**
- * CMDS global utilities (mixins, and placeholders).
- */
-
-@import 'imports/utilities/mixins.scss';
-@import 'imports/utilities/placeholders.scss';
-`;
-
 const stripUnit = value => (value.endsWith('px') ? value.slice(0, -2) : value);
 
 const getTokenKeyValue = (token) => `${token.id}: ${stripUnit(token.value)};`;
@@ -142,7 +132,7 @@ const variables = getTokens(allTokens);
 
 const customProperties = getCustomProperties(allTokens);
 
-const constructedCssFile = `${introPrefix}\n${variables}\n${mixinsFunctionSuffix}`;
+const constructedCssFile = `${introPrefix}\n${variables}`;
 
 const simplifiedConstructedCssFile = `${introPrefix}\n${variables}\n`;
 const constructedCustomPropertiesFile = `${introPrefix}

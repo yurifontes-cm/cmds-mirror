@@ -101,12 +101,13 @@ interface Props {
     menuTitle?: string;
     offsetHorizontal?: number;
     offsetVertical?: number;
+    onOpen?: () => void;
+    onClose?: () => void;
     position: Position;
     qaOverride?: string;
     buttonSlot?: React.ReactElement<HTMLButtonElement>;
     isDisabled?: boolean;
     minWidth?: string;
-    version?: 'legacy' | 'current' | 'next';
     shouldFocusTriggerOnMenuItemSelect?: boolean;
 }
 
@@ -156,6 +157,14 @@ class OverflowMenu extends PureComponent<Props, State> {
          */
         offsetVertical: PropTypes.number,
         /**
+         * Callback for when the OverflowMenu opens.
+         */
+        onOpen: PropTypes.func,
+        /**
+         * Callback for when the OverflowMenu closes.
+         */
+        onClose: PropTypes.func,
+        /**
          * Specifies the position of the overflow menu relative to the menu trigger.
          */
         position: PropTypes.oneOf([
@@ -172,10 +181,6 @@ class OverflowMenu extends PureComponent<Props, State> {
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
          */
         qaOverride: PropTypes.string,
-        /**
-         * Provides a way to manage visual breaking changes.
-         */
-        version: PropTypes.oneOf(['legacy', 'current', 'next']),
         /**
          * Signals if we should focus on the trigger after clicking menu item. By default true based on W3C guidelines
          */
@@ -250,16 +255,23 @@ class OverflowMenu extends PureComponent<Props, State> {
 
     clickOutside = (e: MouseEvent): void => {
         const {id} = this.props;
+        const {isActive} = this.state;
 
         const prependedId = prependId(id);
 
-        domClickOutside(
-            id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'],
-            this.closeWithoutFocus
-        )(e);
+        if (isActive) {
+            domClickOutside(
+                id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'],
+                this.closeWithoutFocus
+            )(e);
+        }
     };
 
     closeWithoutFocus = () => {
+        const {onClose = () => {}} = this.props;
+
+        onClose();
+
         if (this.isComponentMounted) {
             this.setState(() => {
                 return {
@@ -270,6 +282,11 @@ class OverflowMenu extends PureComponent<Props, State> {
     };
 
     closeMenu = (shouldFocusTriggerOnMenuItemSelect: Boolean) => (): void => {
+
+        const {onClose = () => {}} = this.props;
+
+        onClose();
+
         if (!shouldFocusTriggerOnMenuItemSelect) {
             this.closeWithoutFocus();
             return;
@@ -297,6 +314,11 @@ class OverflowMenu extends PureComponent<Props, State> {
     // HITTING DOWN NOW OPENS BOTH
 
     openMenu = (): void => {
+
+        const {onOpen = () => {}} = this.props;
+
+        onOpen();
+
         this.setState(
             () => {
                 return {
@@ -329,6 +351,9 @@ class OverflowMenu extends PureComponent<Props, State> {
 
     openMenuKeys = (event: KeyboardEvent): void => {
         event!.preventDefault();
+        const {onOpen = () => {}} = this.props;
+
+        onOpen();
         document.addEventListener('click', this.clickOutside);
 
         this.setState(
@@ -436,7 +461,6 @@ class OverflowMenu extends PureComponent<Props, State> {
             offsetVertical,
             position,
             qaOverride,
-            version = 'current',
             shouldFocusTriggerOnMenuItemSelect = true,
         } = this.props;
         const {collisions} = this.state;
@@ -447,7 +471,6 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         const classList = classNames({
             'cmds-overflow-menu': true,
-            [`cmds-overflow-menu--version-${version}`]: true,
             [`cmds-overflow-menu--${position}`]: position,
             [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,

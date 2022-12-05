@@ -179,6 +179,7 @@ const interactiveBox = ({controlState: exampleState}) => {
             [`c-preview--custom-box-${exampleState.custom}`]: exampleState.custom !== 'none',
         })}>
             <Box
+                id="interactive-example-box"
                 {...{
                     appearance: exampleState.appearance,
                     spacing: exampleState.spacing,
@@ -219,7 +220,8 @@ export const examples = [
 
             const boxChildren = appearanceContent[exampleState.appearance];
 
-            return `<Box${exampleState.spacing !== 'medium' ? `
+            return `<Box
+    id="interactive-example-box"${exampleState.spacing !== 'medium' ? `
     spacing="${exampleState.spacing}" // specific top/left/bottom/right override this` : ``}${exampleState.topSpacing !== undefined ? `
     topSpacing="${exampleState.topSpacing}"` : ``}${exampleState.bottomSpacing !== undefined ? `
     bottomSpacing="${exampleState.bottomSpacing}"` : ``}${exampleState.leftSpacing !== undefined ? `

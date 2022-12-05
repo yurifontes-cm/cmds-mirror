@@ -1,0 +1,23 @@
+.c-activity-gauge-example__legend-current,
+.c-activity-gauge-example__legend-prior {
+    position: relative;
+}
+
+.c-activity-gauge-example__legend-current::before,
+.c-activity-gauge-example__legend-prior::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: -16px;
+}
+
+.c-activity-gauge-example__legend-current::before {
+    background: #509cf6;
+}
+
+.c-activity-gauge-example__legend-prior::before {
+    background: #d1e2fc;
+}

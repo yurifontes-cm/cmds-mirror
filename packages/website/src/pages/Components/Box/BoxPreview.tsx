@@ -4,7 +4,7 @@ import {Spacing} from '@cmds/spacing';
 
 const BoxPreview = () => (
     <React.Fragment>
-        <Box>
+        <Box id="box-example">
             <Spacing between="base" horizontal="medium" vertical="medium">
                 <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
                 <p style={{marginBottom: '0'}}>

@@ -2,7 +2,6 @@ import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Choice} from './Choice';
-import {ChoiceGroup} from './ChoiceGroup';
 
 describe('Choice', () => {
     it('should have the correct qa hook', () => {
@@ -305,46 +304,5 @@ describe('Choice panel', () => {
         );
 
         expect(container).toMatchSnapshot();
-    });
-});
-
-describe('ChoiceGroup', () => {
-    it('should render', () => {
-        const {container} = render(
-            <ChoiceGroup id="test-1-tip">
-                <Choice type="checkbox" id="child1" label="food" defaultChecked={true} />
-                <Choice type="checkbox" id="child2" label="drinks" defaultChecked={true} />
-                <Choice type="checkbox" id="child3" label="dessert" />
-                <Choice type="checkbox" id="child4" label="food" defaultChecked={true} />
-                <Choice type="checkbox" id="child5" label="drinks" defaultChecked={true} />
-                <Choice type="checkbox" id="child6" label="dessert" />
-            </ChoiceGroup>
-        );
-
-        expect(container).toMatchSnapshot();
-    });
-
-    it('should render `ul` with items when ChoiceGroup is used', () => {
-        const {container} = render(
-            <ChoiceGroup id="parent" label="food selection">
-                <Choice type="checkbox" id="child1" label="food" />
-                <Choice type="checkbox" id="child2" label="drinks" />
-                <Choice type="checkbox" id="child3" label="dessert" defaultChecked={true} />
-            </ChoiceGroup>
-        );
-
-        expect(container.querySelector('.cmds-choice-group-list')).toBeTruthy();
-    });
-
-    it('should render indeterminate checkbox', () => {
-        const {container} = render(
-            <ChoiceGroup id="parent" label="food selection">
-                <Choice type="checkbox" id="child1" label="food" />
-                <Choice type="checkbox" id="child2" label="drinks" />
-                <Choice type="checkbox" id="child3" label="dessert" defaultChecked={true} />
-            </ChoiceGroup>
-        );
-
-        expect(container.querySelector('.is-indeterminate')).toBeTruthy();
     });
 });

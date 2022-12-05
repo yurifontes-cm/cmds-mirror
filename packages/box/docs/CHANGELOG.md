@@ -1,3 +1,9 @@
+#### 7.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
+#### 6.0.0 (19 Aug 2022)
+* Add: Required `id` property to pass to IconButton.
+
 #### 5.0.0 (19 Aug 2022)
 * Change: Replace close icon with IconButton.
 * Remove: Deprecate `--cmds-interface-box-close-icon-dimensions`, `--cmds-interface-box-close-icon-spacing-horizontal`, and `--cmds-interface-box-close-icon-spacing-vertical` as IconButton has been introduced to enforce consistency.

@@ -18,7 +18,12 @@
     width: 100%;
 }
 
-.cmds-search-input__field:focus {
+.cmds-search-input__field:hover {
+    box-shadow: $cmds-input-hover-shadow;
+}
+
+.cmds-search-input__field:focus,
+.cmds-search-input__field:focus:hover {
     box-shadow: $cmds-input-focus-shadow;
 }
 

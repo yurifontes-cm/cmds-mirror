@@ -1,3 +1,6 @@
+#### 3.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 2.0.2 (19 Jan 2022)
 * Fix: Various CSS bugs and improvements.
 

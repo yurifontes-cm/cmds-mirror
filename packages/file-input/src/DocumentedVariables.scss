@@ -1,0 +1,19 @@
+@import '@cmds/css-internal/index.scss';
+
+
+:root {
+
+--cmds-file-input-border-color: $cmds-g-color-border-primary;
+--cmds-file-input-hover-border-color: $cmds-g-color-border-primary-light;
+--cmds-file-input-focus-border-color: $cmds-g-form-focus-border-color;
+--cmds-file-input-focus-outer-ring-color: $cmds-g-color-blue-500;
+--cmds-file-input-button-background-color: $cmds-g-color-white;
+--cmds-file-input-transition: box-shadow $cmds-g-transition-instant ease;
+--cmds-file-input-hover-button-background-color: $cmds-g-color-bg-light;
+--cmds-file-input-button-text-color: $cmds-g-color-text-primary;
+--cmds-file-input-padding-vertical: $cmds-g-space-mini;
+--cmds-file-input-padding-horizontal: $cmds-g-space-regular;
+--cmds-file-input-height: $cmds-g-form-min-height;
+--cmds-file-input-min-height: $cmds-g-form-min-height;
+
+}

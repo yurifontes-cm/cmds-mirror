@@ -1,3 +1,13 @@
+#### 16.0.2 (16 Nov 2022)
+* Fix: Exclude elements passed into `customRowActionSlot` from inheriting link hover appearance.
+* Fix: Make alignment props for Th and Td optional.
+
+#### 16.0.0 (7 Oct 2022)
+* Change: remove Choice internally and replace with Checkbox. This is a breaking change because the monolith might not yet have Checkbox.
+
+#### 15.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 14.0.0 (10 Feb 2022)
 * Change: Move sticky header functionality to be based on `tr` element instead of `th`. This approach is now possible thanks to a June 2021 [Google Chrome update](https://developer.chrome.com/blog/tablesng/) that included a number of bug fixes.
 * Change: Move `stickyOffset` property from `Th` to `Table`. [See migration guide](https://git.campmon.com/CMDS/cmds/wiki/CMDS-Table-upgrade-guide).

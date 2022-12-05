@@ -3,7 +3,7 @@ import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {ActionBar} from '@cmds/action-bar';
 import {ActionBarButton} from '@cmds/action-bar';
 import {Button} from '@cmds/button';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {CopyIcon, DeleteIcon, PreviewIcon, TagIcon} from '@cmds/icon';
 import {Dialog} from '@cmds/dialog';
 import {InlineDialog} from '@cmds/inline-dialog';
@@ -206,31 +206,28 @@ const ActionBarExamples = () => {
             }
             contentSlot={
                 <Spacing inside="base">
-                    <Choice
+                    <Checkbox
                         id="shopping"
                         name="tag-name"
                         onChange={() => {
                             console.log('Option clicked');
                         }}
-                        type="checkbox"
                         label="🛍 Shopping"
                     />
-                    <Choice
+                    <Checkbox
                         id="newsletters"
                         name="tag-name"
                         onChange={() => {
                             console.log('Option clicked');
                         }}
-                        type="checkbox"
                         label="🗞 Newsletters"
                     />
-                    <Choice
+                    <Checkbox
                         id="cooking"
                         name="tag-name"
                         onChange={() => {
                             console.log('Option clicked');
                         }}
-                        type="checkbox"
                         label="🥘 Cooking"
                     />
                 </Spacing>
@@ -300,12 +297,14 @@ const ActionBarExamples = () => {
                                             <div>1 campaign selected</div>
                                             {exampleState.description === 'hasButton' && (
                                                 <div>
-                                                    <ActionBarButton
-                                                        text="Select all"
+                                                    <Button
+                                                        appearance="link"
+                                                        id="select-all"
                                                         onClick={() => {
                                                             console.log('Clicked the action');
-                                                        }}
-                                                    />
+                                                        }}>
+                                                        Select all
+                                                    </Button>
                                                 </div>
                                             )}
                                         </React.Fragment>
@@ -373,12 +372,14 @@ return (
             <React.Fragment>
                 <div>1 campaign selected</div>
                 <div>
-                    <ActionBarButton
-                        text="Select all"
+                    <Button
+                        appearance="link"
+                        id="select-all"
                         onClick={() => {
                             console.log('Clicked the action');
-                        }}
-                    />
+                        }}>
+                        Select all
+                    </Button>
                 </div>
             </React.Fragment>`
                         : ''
@@ -430,31 +431,28 @@ return (
                 }
                 contentSlot={
                     <Spacing inside="base">
-                        <Choice
+                        <Checkbox
                             id="shopping"
                             name="tag-name"
                             onChange={() => {
                                 console.log('Option clicked');
                             }}
-                            type="checkbox"
                             label="🛍 Shopping"
                         />
-                        <Choice
+                        <Checkbox
                             id="newsletters"
                             name="tag-name"
                             onChange={() => {
                                 console.log('Option clicked');
                             }}
-                            type="checkbox"
                             label="🗞 Newsletters"
                         />
-                        <Choice
+                        <Checkbox
                             id="cooking"
                             name="tag-name"
                             onChange={() => {
                                 console.log('Option clicked');
                             }}
-                            type="checkbox"
                             label="🥘 Cooking"
                         />
                     </Spacing>

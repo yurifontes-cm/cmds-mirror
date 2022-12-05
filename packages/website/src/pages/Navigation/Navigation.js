@@ -43,7 +43,6 @@ const Navigation = () => {
                     {to: '/overview/browse', title: 'Browse components'},
                     {to: '/overview/status', title: 'Component status'},
                     {to: '/overview/adding-to-the-library', title: 'Adding to the library'},
-                    {to: '/overview/versioning', title: 'Versioning'},
                 ]}
             />
 
@@ -57,7 +56,6 @@ const Navigation = () => {
                 categoryItems={[
                     {to: '/foundation/typography', title: 'Typography'},
                     {to: '/foundation/color', title: 'Color'},
-                    {to: '/foundation/layout', title: 'Layout'},
                     {to: '/foundation/variables', title: 'Variables'},
                     {to: '/foundation/css-library', title: 'CSS Library'},
                 ]}
@@ -82,10 +80,18 @@ const Navigation = () => {
                 isActive={activeCategory === 'ui-patterns'}
                 categoryItems={[
                     // {to: '/ui-patterns/forms', title: 'Forms'},
+                    {to: '/ui-patterns/buttons-links', title: 'Buttons and links'},
                     {to: '/ui-patterns/dialogs', title: 'Dialogs'},
+                    {to: '/ui-patterns/tables', title: 'Tables'},
+                    {to: '/ui-patterns/toggles-checkboxes', title: 'Toggles vs. checkboxes'},
+                    {to: '/ui-patterns/selection-patterns', title: 'Selection patterns'},
+                    {to: '/ui-patterns/tooltips', title: 'Tooltips'},
                     {to: '/ui-patterns/states', title: 'Interactive states'},
                     {to: '/ui-patterns/search', title: 'Searching and filtering'},
-                    {to: '/ui-patterns/tables', title: 'Tables'},
+                    {to: '/ui-patterns/errors', title: 'Errors'},
+                    {to: '/ui-patterns/layout', title: 'Layout'},
+                    {to: '/ui-patterns/mobile', title: 'Mobile Layouts'},
+                    {to: '/ui-patterns/data-visualisation', title: 'Data visualisation'},
                     // {to: '/ui-patterns/loading', title: 'Loading'},
                     // {to: '/ui-patterns/notifications', title: 'Notifications'},
                     // {to: '/ui-patterns/scrolling', title: 'Scrolling'},

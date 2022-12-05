@@ -8,10 +8,6 @@ interface Props {
      * Specifies amount of spacing above and below the Divider.
      */
     spacing: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 interface SpacingDictionary {
@@ -35,11 +31,10 @@ class Divider extends PureComponent<Props> {
 
     static defaultProps = {
         spacing: 'none',
-        version: 'current',
     };
 
     render() {
-        const {spacing, version} = this.props;
+        const {spacing} = this.props;
 
         const spacingTypes: SpacingDictionary = {
             tiny: 'tiny',
@@ -56,7 +51,6 @@ class Divider extends PureComponent<Props> {
 
         const classList = classNames({
             'cmds-divider': true,
-            [`cmds-divider--version-${version}`]: true,
             [`cmds-divider--spacing-${spacingType}`]: spacingType,
         });
 

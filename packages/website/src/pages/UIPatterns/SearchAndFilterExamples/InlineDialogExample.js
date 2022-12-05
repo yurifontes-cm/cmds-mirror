@@ -5,7 +5,7 @@ import {FilterButton} from '@cmds/button';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {SearchInput} from '@cmds/input';
 import {Select} from '@cmds/select';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {TagIcon} from '@cmds/icon';
 
 import {TooltipPopover} from '@cmds/tooltip';
@@ -79,29 +79,26 @@ const InlineDialogExample = () => {
                                 Campaigns tagged as
                             </div>
                             <div style={{paddingBottom: '8px'}}>
-                                <Choice
+                                <Checkbox
                                     id="2022"
                                     name="filter-tags-options"
                                     onChange={() => {}}
-                                    type="checkbox"
                                     label="2022"
                                     checked={true}
                                 />
                             </div>
                             <div style={{paddingBottom: '8px'}}>
-                                <Choice
+                                <Checkbox
                                     id="bread-talks"
                                     name="filter-tags-options"
                                     onChange={() => {}}
-                                    type="checkbox"
                                     label="Bread Talks"
                                 />
                             </div>
-                            <Choice
+                            <Checkbox
                                 id="devcamp"
                                 name="filter-tags-options"
                                 onChange={() => {}}
-                                type="checkbox"
                                 label="Devcamp"
                             />
                         </div>
