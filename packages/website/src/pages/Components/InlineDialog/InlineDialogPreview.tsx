@@ -3,7 +3,7 @@ import {InlineDialog} from '@cmds/inline-dialog';
 import {ViewportData} from '@cmds/inline-dialog/dist/InlineDialog';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 
 const InlineDialogPreview = () => {
     const [isDialogOpen, setDialogOpen] = useState(true);
@@ -40,25 +40,22 @@ const InlineDialogPreview = () => {
                offset={dialogOffset}
                contentSlot={
                <Spacing inside="base">
-                  <Choice
+                  <Checkbox
                       id="lists"
                       name="recipient-type"
                       onChange={() => {}}
-                      type="checkbox"
                       label="Lists"
                   />
-                  <Choice
+                  <Checkbox
                       id="segments"
                       name="recipient-type"
                       onChange={() => {}}
-                      type="checkbox"
                       label="Segments"
                   />
-                  <Choice
+                  <Checkbox
                       id="engagement-segments"
                       name="recipient-type"
                       onChange={() => {}}
-                      type="checkbox"
                       label="Engagement segments"
                   />
               </Spacing>

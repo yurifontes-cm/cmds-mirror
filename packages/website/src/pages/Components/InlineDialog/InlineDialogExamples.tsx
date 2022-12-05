@@ -3,7 +3,7 @@ import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
 import {InlineDialog, InlineDialogButton} from '@cmds/inline-dialog';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {TagIcon} from '@cmds/icon';
 
 import {ExampleControls} from '../../../components/ExampleControls';
@@ -28,37 +28,6 @@ const controls = [
             {
                 name: 'InlineDialogButton',
                 id: 'inline-dialog-button',
-            },
-        ],
-    },
-    {
-        name: 'Offsets',
-        id: 'offset',
-        type: 'union',
-        values: [
-            {
-                name: 'Top w/viewport detect',
-                id: 'top-viewport',
-            },
-
-            {
-                name: 'Top',
-                id: 'top',
-            },
-
-            {
-                name: 'Bottom',
-                id: 'bottom',
-            },
-
-            {
-                name: 'Left',
-                id: 'left',
-            },
-
-            {
-                name: 'Right',
-                id: 'right',
             },
         ],
     },
@@ -148,124 +117,6 @@ const InlineDialogExamples = () => {
 
     const [isDialogOpen, setDialogOpen] = useState(false);
 
-    const [dialogOffset, setDialogOffset] = useState<{[key: string]: string}>({
-        top: '50px',
-        bottom: 'auto',
-    });
-
-    const {offset} = exampleState;
-
-    const baseOffset: {[key: string]: {[key: string]: string}} = {
-        'top-viewport': {
-            top: '50px',
-            bottom: 'auto',
-        },
-        top: {
-            top: '50px',
-            bottom: 'auto',
-        },
-        bottom: {
-            top: 'auto',
-            bottom: '60px',
-        },
-        left: {
-            left: '60px',
-            right: 'auto',
-        },
-        right: {
-            right: '60px',
-            left: 'auto',
-        },
-    };
-
-    useEffect(() => {
-        const offsetProps = baseOffset[exampleState.offset];
-
-        setDialogOffset(offsetProps);
-    }, [offset]);
-
-    const viewportCheck = (viewportData: ViewportData) => {
-        const {isOutOfBoundsBottom, isOutOfBoundsTop} = viewportData;
-
-        if (!isOutOfBoundsBottom && !isOutOfBoundsTop) {
-            return;
-        }
-
-        if (isOutOfBoundsBottom) {
-            setDialogOffset({
-                bottom: '50px',
-                top: 'auto',
-            });
-
-            return;
-        }
-
-        if (isOutOfBoundsTop) {
-            setDialogOffset({
-                top: '50px',
-                bottom: 'auto',
-            });
-            return;
-        }
-    };
-
-    const insertedCodeByOffset: {[key: string]: string} = {
-        'top-viewport': `
-        \n\tconst viewportCheck = (viewportData) => {
-        const {isOutOfBoundsBottom, isOutOfBoundsTop} = viewportData;
-
-        if (!isOutOfBoundsBottom && !isOutOfBoundsTop) {
-            return;
-        }
-
-        if (isOutOfBoundsBottom) {
-            setDialogOffset({
-                bottom: '50px',
-                top: 'auto',
-            });
-
-            return;
-        }
-
-        if (isOutOfBoundsTop) {
-             setDialogOffset({
-                top: '50px',
-                bottom: 'auto',
-            });
-
-            return;
-        }
-    }`,
-        default: '',
-    };
-
-    const topString: {[key: string]: string} = {
-        'top-viewport': `top: '50px',`,
-        top: `top: '50px',`,
-        default: `top: 'auto',`,
-    };
-
-    const bottomString: {[key: string]: string} = {
-        bottom: `bottom: '60px'`,
-        default: `bottom: 'auto',`,
-    };
-
-    const rightString: {[key: string]: string} = {
-        right: `right: '60px',`,
-        default: `right: 'auto',`,
-    };
-
-    const leftString: {[key: string]: string} = {
-        left: `left: '60px',`,
-        default: `left: 'auto',`,
-    };
-
-    const useStateDefaultString = `{
-        ${topString[offset] || topString.default}
-        ${bottomString[offset] || bottomString.default}
-        ${rightString[offset] || rightString.default}
-        ${leftString[offset] || leftString.default}
-    }`;
 
     const showButton = {
         'default':
@@ -305,38 +156,26 @@ const InlineDialogExamples = () => {
                             <div style={{minHeight: '200px', paddingTop: '2rem'}}>
                                 <InlineDialog
                                     width={exampleState.width}
-                                    onTriggerClick={(openState) => {
-                                        setDialogOpen(openState as any);
-                                    }}
-                                    onClose={() => {
-                                        setDialogOpen(false);
-                                    }}
-                                    onOpenViewportCheck={offset === 'top-viewport' ? viewportCheck : undefined}
-                                    isDialogControlledOpen={isDialogOpen}
                                     id="dialog-preview"
                                     buttonSlot={showButton[exampleState.button]}
-                                    offset={dialogOffset}
                                     contentSlot={
                                         <Spacing inside="base">
-                                            <Choice
+                                            <Checkbox
                                                 id="lists-inline-dialog"
                                                 name="recipient-type"
                                                 onChange={() => {}}
-                                                type="checkbox"
                                                 label="Lists"
                                             />
-                                            <Choice
+                                            <Checkbox
                                                 id="segments"
                                                 name="lists-inline-dialog"
                                                 onChange={() => {}}
-                                                type="checkbox"
                                                 label="Segments"
                                             />
-                                            <Choice
+                                            <Checkbox
                                                 id="engagement-segments"
                                                 name="lists-inline-dialog"
                                                 onChange={() => {}}
-                                                type="checkbox"
                                                 label="Engagement segments"
                                             />
                                         </Spacing>
@@ -364,63 +203,43 @@ const InlineDialogExamples = () => {
                 overrideOutput={`
 import React, {useState} from 'react';
 import {InlineDialog} from '@cmds/inline-dialog';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {Spacing} from '@cmds/spacing';
 
 const Example = () => {
-    const [isDialogOpen, setDialogOpen] = useState(false);
-
-    const [dialogOffset, setDialogOffset] = useState(${useStateDefaultString});${insertedCodeByOffset[offset] ||
-                    insertedCodeByOffset.default}
-
-    const onCheckboxChange = () => {
-        // code to toggle checkboxes (not part of inline dialog)
-    }
 
     return (
         <InlineDialog ${exampleState.width !== 'auto' ? `
             width="${exampleState.width}"` : ''}
-            onClose={() => {
-                setDialogOpen(false);
-            }}
             onTriggerClick={(isActive) => {
-                // you do not need to negate this value
-                // as it will toggle between true and false.
-                setDialogOpen(isActive);
+                // some kind of analytics call if necessary
             }}
+            id="dialog-examplepreview"
             buttonSlot={
                 ${showExampleButtonCode[exampleState.button]}
             }
             contentSlot={
                 <Spacing inside="base">
-                    <Choice
+                    <Checkbox
                         id="lists"
                         name="recipient-type"
                         onChange={() => {onCheckboxChange()}} // your own function
-                        type="checkbox"
                         label="Lists"
                     />
-                    <Choice
+                    <Checkbox
                         id="segments"
                         name="recipient-type"
                         onChange={() => {onCheckboxChange()}} // your own function
-                        type="checkbox"
                         label="Segments"
                     />
-                    <Choice
+                    <Checkbox
                         id="engagement-segments"
                         name="recipient-type"
                         onChange={() => {onCheckboxChange()}} // your own function
-                        type="checkbox"
                         label="Engagement segments"
                     />
               </Spacing>
             }
-            offset={dialogOffset}
-            isDialogControlledOpen={isDialogOpen}${
-                exampleState.offset === 'top-viewport' ? `
-            onOpenViewportCheck={viewportCheck}` : ''}
-            id="dialog-examplepreview"
         />
     );
 }

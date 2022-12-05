@@ -17,11 +17,11 @@ interface Props {
     /**
      * Alignment of text in a table data cell.
      */
-    textAlign: string;
+    textAlign?: string;
     /**
      * Vertical alignment of text in a table data cell.
      */
-    verticalAlign: string;
+    verticalAlign?: string;
 }
 
 const Td = ({

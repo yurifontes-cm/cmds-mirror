@@ -1,6 +1,9 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-checkbox-label-font-size: rem($cmds-checkbox-label-font-size);
+}
 .cmds-checkbox {
     display: flex;
     margin-bottom: rem($cmds-g-space-tiny);
@@ -35,7 +38,7 @@
 .cmds-checkbox-label {
     color: $cmds-checkbox-label-color;
     flex: 1 1 auto;
-    font-size: rem($cmds-checkbox-label-font-size);
+    font-size: var(--cmds-interface-checkbox-label-font-size);
     padding-left: rem($cmds-g-space-tiny);
 }
 
@@ -171,6 +174,7 @@
 
 /**
  * Size 20
+ 1. Needs to be taller to capture the box-shadow part of the checkbox
  **/
 
 .cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-styled {
@@ -180,20 +184,25 @@
     width: rem($cmds-checkbox-size-20);
 }
 
+.cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-input {
+    height: rem(24); // [1]
+    width: rem(20);
+}
+
 .cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-styled .cmds-checkbox-styled__inner {
     border-width: rem(2);
     height: rem(6);
-    top: rem(3);
+    top: rem(4);
     width: rem(11);
 }
 
 .cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-input:focus + .cmds-checkbox-styled .cmds-checkbox-styled__inner {
-    top: rem(3);
+    top: rem(4);
 }
 
 .cmds-checkbox.cmds-checkbox--size-20 .cmds-checkbox-styled + .cmds-checkbox-label {
-    font-size: rem($cmds-g-form-font-size);
-    padding-left: rem($cmds-g-space-small);
+    font-size: var(--cmds-interface-checkbox-label-font-size);
+    padding-left: rem($cmds-g-space-tiny);
     position: relative;
     top: rem(3);
 }

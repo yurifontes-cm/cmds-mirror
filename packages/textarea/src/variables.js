@@ -59,6 +59,12 @@ const variables = [
         displayProperty: 'font-size',
     },
     {
+        id: '$cmds-textarea-hover-shadow',
+        value: 'inset 0 0 0 1px $cmds-g-color-grey-200, 0 0 0 6px $cmds-g-color-grey-100',
+        category: categories.shadow,
+        displayProperty: 'box-shadow',
+    },
+    {
         id: '$cmds-textarea-focus-shadow',
         value: 'inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
         category: categories.shadow,
@@ -67,6 +73,12 @@ const variables = [
     {
         id: '$cmds-textarea-invalid-shadow',
         value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color',
+        category: categories.shadow,
+        displayProperty: 'box-shadow',
+    },
+    {
+        id: '$cmds-textarea-invalid-hover-shadow',
+        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 0 6px $cmds-g-color-grey-100',
         category: categories.shadow,
         displayProperty: 'box-shadow',
     },

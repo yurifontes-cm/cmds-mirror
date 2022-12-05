@@ -7,6 +7,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
     return (
         <div style={{display: 'flex', justifyContent: 'center'}}>
             <OverflowMenu
+                onOpen={() => {console.log('i opened')}}
+                onClose={() => {console.log('i closed')}}
                 id="example-overflow-menu"
                 {...{
                     isActive: exampleState.isActive,

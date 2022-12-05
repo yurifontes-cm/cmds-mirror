@@ -84,10 +84,6 @@ interface Props {
      * Contents of the Textarea.
      */
     value: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTextAreaElement>>(({
@@ -111,7 +107,6 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
             qaOverride,
             toolbarSlot,
             value,
-            version = 'current',
             ...props
         }: Props & React.HTMLProps<HTMLTextAreaElement>, ref) => {
 
@@ -127,7 +122,6 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props & React.HTMLProps<HTMLTex
                     'cmds-textarea--has-toolbar': toolbarSlot,
                     [`cmds-textarea--resize-${resize}`]: resize,
                     [`cmds-textarea--${height}`]: height,
-                    [`cmds-textarea--version-${version}`]: true,
                 })}>
                 <label
                     className={classNames({

@@ -1,5 +1,6 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import classNames from 'classnames';
+import {Select as SolarSelect} from '@solar/react-select';
 import './TabFilters.scss';
 
 export interface TabFilterItem {
@@ -36,46 +37,68 @@ interface TabFiltersProps {
 }
 
 const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: TabFiltersProps) => {
-
     return (
         <div
             className={classNames({
-            'cmds-tab-filters': true,
-            [`qa-tab-filters-${id}`]: !qaOverride,
-            [`qa-${qaOverride}`]: qaOverride,
-        })}>
-             <ul className="cmds-tab-filters__button-list">
-                {tabs.map(({id: tabId, label, supplementaryText}, index) => {
-                    return (
-                        <li key={tabId}>
-                            <input
-                                className="cmds-tab-filters__input cmds-g-visuallyhidden"
-                                id={`input-${tabId}`}
-                                name={`cmds-tab-filters-${id}`}
-                                type="radio"
-                                onClick={() => {
-                                    onSelect(tabId);
-                                }}
+                'cmds-tab-filters': true,
+                [`qa-tab-filters-${id}`]: !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
+                'cmds-tab-filters--many': tabs.length > 4,
+            })}>
+            <div className="cmds-tab-filters__tabs">
+                <ul className="cmds-tab-filters__button-list">
+                    {tabs.map(({id: tabId, label, supplementaryText}, index) => {
+                        return (
+                            <li key={tabId}>
+                                <input
+                                    className="cmds-tab-filters__input cmds-g-visuallyhidden"
+                                    id={`input-${tabId}`}
+                                    name={`cmds-tab-filters-${id}`}
+                                    type="radio"
+                                    onClick={() => {
+                                        onSelect(tabId);
+                                    }}
                                 />
-                            <label
-                                className={classNames({
-                                    'cmds-tab-filters__button': true,
-                                    'is-active': activeTabId === tabId,
-                                    [`qa-tab-filters-${id}-${tabId}`]: true,
-                                    [`qa-tab-filters-button`]: true,
-                                })} htmlFor={`input-${tabId}`}>
-                                <span className="cmds-tab-filters__title">{label}</span> {supplementaryText && <span className="cmds-tab-filters__supplementary-text">{supplementaryText}</span>}
-                            </label>
-                        </li>
-                    )
-                })}
-             </ul>
-             <div className="cmds-tab-filters__content" aria-live="polite">
+                                <label
+                                    className={classNames({
+                                        'cmds-tab-filters__button': true,
+                                        'is-active': activeTabId === tabId,
+                                        [`qa-tab-filters-${id}-${tabId}`]: true,
+                                        [`qa-tab-filters-button`]: true,
+                                    })}
+                                    htmlFor={`input-${tabId}`}>
+                                    <span className="cmds-tab-filters__title">{label}</span>{' '}
+                                    {supplementaryText && (
+                                        <span className="cmds-tab-filters__supplementary-text">
+                                            {supplementaryText}
+                                        </span>
+                                    )}
+                                </label>
+                            </li>
+                        );
+                    })}
+                </ul>
+                <SolarSelect
+                    className="cmds-tab-filters__select"
+                    value={activeTabId}
+                    onChange={(event) => {
+                        onSelect(event.currentTarget.value);
+                    }}>
+                    {tabs.map(({id: tabId, label, supplementaryText}, index) => {
+                        return (
+                            <option value={tabId} key={tabId} id={`option-${tabId}`}>
+                                {label}
+                                {supplementaryText ? ` - ${supplementaryText}` : null}
+                            </option>
+                        );
+                    })}
+                </SolarSelect>
+            </div>
+            <div className="cmds-tab-filters__content" aria-live="polite">
                 {children}
-             </div>
-
+            </div>
         </div>
-    )
-}
+    );
+};
 
 export {TabFilters};

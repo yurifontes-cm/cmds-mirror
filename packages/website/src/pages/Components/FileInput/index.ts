@@ -1,0 +1,2 @@
+
+export { FileInputDocument } from './FileInputDocument';
