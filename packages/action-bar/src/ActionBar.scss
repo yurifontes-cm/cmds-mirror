@@ -46,7 +46,20 @@
     display: none;
 }
 
+/**
+* [1] if there are fewer or equal to 3 action buttons then show the text at this screen size
+*/
+
 @media (min-width: 740px) {
+    .cmds-action-bar__actions > *:nth-last-child(-n + 3):first-child .cmds-action-bar__button-text, //[1]
+    .cmds-action-bar__actions > *:nth-last-child(-n + 3):first-child
+        ~ *
+        .cmds-action-bar__button-text {
+        display: block;
+    }
+}
+
+@media (min-width: 900px) {
     .cmds-action-bar__button-text {
         display: block;
     }

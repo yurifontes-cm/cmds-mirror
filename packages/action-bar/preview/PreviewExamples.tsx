@@ -35,6 +35,10 @@ const controls = [
                 id: 'button',
             },
             {
+                name: 'Many Buttons',
+                id: 'manyButtons',
+            },
+            {
                 name: 'With inline dialog',
                 id: 'inlineDialog',
             },
@@ -87,6 +91,47 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 console.log('Delete button clicked');
             }}
         />,
+        ,
+        <ActionBarButton
+            icon={<PreviewIcon size="base" />}
+            text="Preview"
+            onClick={() => {
+                console.log('preview button clicked');
+            }}
+        />,
+    ];
+
+    const manyActionSlotButtons = [
+        <ActionBarButton
+            icon={<CopyIcon size="base" />}
+            text="Copy"
+            onClick={() => {
+                console.log('Copy button clicked');
+            }}
+        />,
+        <ActionBarButton
+            icon={<DeleteIcon size="base" />}
+            text="Delete"
+            onClick={() => {
+                console.log('Delete button clicked');
+            }}
+        />,
+        <ActionBarButton
+            icon={<PreviewIcon size="base" />}
+            text="Preview"
+            onClick={() => {
+                console.log('preview button clicked');
+            }}
+        />,
+        <div>
+            <ActionBarButton
+                icon={<TagIcon size="base" />}
+                text="tags"
+                onClick={() => {
+                    console.log('tag button clicked');
+                }}
+            />
+        </div>,
     ];
 
     const actionSlotInlineDialog = [
@@ -250,6 +295,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 }
                 actionSlot={
                     (exampleState.actionType === 'button' && actionSlotButtons) ||
+                    (exampleState.actionType === 'manyButtons' && manyActionSlotButtons) ||
                     (exampleState.actionType === 'inlineDialog' && actionSlotInlineDialog) ||
                     (exampleState.actionType === 'dialog' && actionSlotDialog) ||
                     (exampleState.actionType === 'actionDiv' && actionDiv) ||
