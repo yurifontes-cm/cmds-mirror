@@ -1,3 +1,10 @@
+#### 3.0.0 (25 Nov 2022)
+* Change: remove all external viewport functionality and bring it into the `InlineDialog` component to manage. 
+* Add: management of left and right viewport, automatic offsets are applied that will keep the inline-dialog vertically `4px` from the trigger button vertically.
+
+#### 2.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 1.1.4 (19 Jan 2022)
 * Fix: `package.json` inconsistencies.
 

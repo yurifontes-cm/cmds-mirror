@@ -1,3 +1,6 @@
+#### 7.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 6.0.0 (19 Aug 2022)
 * Add: Required `id` property to pass to IconButton.
 

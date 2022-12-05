@@ -44,10 +44,6 @@ interface DatepickerProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 type DateTypes = {
@@ -106,7 +102,6 @@ const Datepicker = ({
     onOpen = () => {},
     onClose = () => {},
     qaOverride,
-    version = 'current',
 }: DatepickerProps) => {
     const date = {
         year: rawDate.year,
@@ -609,7 +604,6 @@ const Datepicker = ({
     // classNames
     const datepickerClassNames = classNames({
         'cmds-datepicker': true,
-        [`cmds-datepicker--version-${version}`]: true,
         [`cmds-date-picker--direction-${popupDirection}`]: popupDirection,
         [`qa-datepicker-${qaOverride}`]: qaOverride,
         'has-no-label': hideLabel,

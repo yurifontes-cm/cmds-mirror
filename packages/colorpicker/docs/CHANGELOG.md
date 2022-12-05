@@ -1,3 +1,6 @@
+#### 3.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 2.5.1 (19 Oct 2021)
 * Fix: picker would trigger close event when clicked on the edges. 
 * Change: picker now relies on clickoutside for triggering close.

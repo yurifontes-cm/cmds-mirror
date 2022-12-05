@@ -1,3 +1,6 @@
+#### 3.0.0 (26 Sep 2022)
+* Remove: `version` property.
+
 #### 2.1.6 (2 Aug 2022)
 * Fix: Reduce opacity of disabled dates for greater contrast between selectable and disabled dates.
 

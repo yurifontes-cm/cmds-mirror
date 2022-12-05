@@ -66,16 +66,3 @@
 .cmds-select__connect-right > .cmds-select {
     margin-left: rem($cmds-select-connect-right-spacing);
 }
-
-/**
- * Envelope bridging theme, 16px font sizes, margin on select label to match
- */
-
-.cmds-theme-envelope-bridge .cmds-select .cmds-label {
-    font-size: rem($cmds-select-theme-envelope-bridge-label-font-size);
-    margin-bottom: rem($cmds-select-theme-envelope-bridge-label-spacing-below);
-}
-
-.cmds-theme-envelope-bridge .cmds-select__control {
-    font-size: rem($cmds-select-theme-envelope-bridge-control-font-size);
-}

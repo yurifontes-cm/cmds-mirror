@@ -287,7 +287,7 @@ describe('Card', () => {
         );
 
         expect(container.querySelector('.cmds-card.is-selectable')).toBeTruthy();
-        expect(container.querySelector('.cmds-card.is-selectable .cmds-choice')).toBeTruthy();
+        expect(container.querySelector('.cmds-card.is-selectable .cmds-checkbox')).toBeTruthy();
     });
 
     it('should hide overflow menu if actions hidden', () => {

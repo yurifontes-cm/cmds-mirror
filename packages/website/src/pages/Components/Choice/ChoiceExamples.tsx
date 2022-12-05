@@ -76,17 +76,6 @@ const controls = [
         },
         values: [
             {
-                name: 'None',
-                id: 'none',
-            },
-            {
-                name: 'List',
-                id: 'list',
-                hideOption: (exampleState: any) => {
-                    return exampleState.type === 'radio' || exampleState.isHorizontal === true;
-                },
-            },
-            {
                 name: 'Panel',
                 id: 'panel',
             },
@@ -264,7 +253,7 @@ export {Example};
 
 const ChoiceExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'none',
+        appearance: 'panel',
         type: 'checkbox',
         isHorizontal: false,
         viewCategory: 'choice',

@@ -1,11 +1,10 @@
 import React, {PureComponent} from 'react';
 import {CardActionsData} from './CardActionsDataType';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {StarIcon} from '@cmds/icon';
 import './Card.scss';
 
@@ -152,10 +151,6 @@ interface CardProps {
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
 class Card extends PureComponent<CardProps> {
@@ -190,7 +185,6 @@ class Card extends PureComponent<CardProps> {
             titleContent,
             titleIcon,
             qaOverride,
-            version = 'current',
         } = this.props;
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
@@ -199,7 +193,6 @@ class Card extends PureComponent<CardProps> {
 
         const classList = classNames({
             'cmds-card': true,
-            [`cmds-card--version-${version}`]: true,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
             'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
@@ -256,9 +249,9 @@ class Card extends PureComponent<CardProps> {
         return (
             <div className={classList}>
                 {isSelectable && onSelect && (
-                    <Choice
+                    <Checkbox
+                        size="20"
                         id={`card-choice-${id}`}
-                        type="checkbox"
                         checked={isSelected}
                         disabled={isSelectableVisible === false} // disallow keyboard access to component
                         hideLabel={true}

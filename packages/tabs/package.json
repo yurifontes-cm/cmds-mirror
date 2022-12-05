@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tabs",
-  "version": "5.4.0",
+  "version": "7.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -50,6 +50,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-internal": "^6.1.0",
+    "@solar/react-select": "^0.0.25",
     "prop-types": "^15.7.2"
   },
   "peerDependencies": {
