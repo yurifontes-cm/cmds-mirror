@@ -277,53 +277,53 @@
     position: relative;
 }
 
-.cmds-card.is-selectable > .cmds-choice {
+.cmds-card.is-selectable > .cmds-checkbox {
     bottom: 0;
     display: flex;
-    left: rem(-$cmds-g-space-medium);
+    left: rem(-28);
     position: absolute;
-    top: 0;
+    top: -4px;
 }
 
-.cmds-card.is-selectable > .cmds-choice--none {
-    .cmds-choice-input {
+.cmds-card.is-selectable > .cmds-checkbox {
+    .cmds-checkbox-input {
         top: initial;
     }
 
-    .cmds-choice-input {
+    .cmds-checkbox-input {
         // [1]
         opacity: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
 }
 
-.cmds-card.is-selectable > .cmds-choice--none.is-selected .cmds-choice-input,
-.cmds-card.is-selectable > .cmds-choice--none:hover .cmds-choice-input,
-.cmds-card.is-selectable > .cmds-choice--none:focus .cmds-choice-input {
+.cmds-card.is-selectable > .cmds-checkbox.is-selected .cmds-checkbox-input,
+.cmds-card.is-selectable > .cmds-checkbox:hover .cmds-checkbox-input,
+.cmds-card.is-selectable > .cmds-checkbox:focus .cmds-checkbox-input {
     opacity: 1; // [1]
 }
 
 @supports (-webkit-appearance: none) {
     // [2]
-    .cmds-card.is-selectable > .cmds-choice--none .cmds-choice-input,
-    .cmds-card.is-selectable.is-selected > .cmds-choice--none .cmds-choice-input,
-    .cmds-card.is-selectable:hover > .cmds-choice--none .cmds-choice-input,
-    .cmds-card.is-selectable:focus > .cmds-choice--none .cmds-choice-input {
+    .cmds-card.is-selectable > .cmds-checkbox .cmds-checkbox-input,
+    .cmds-card.is-selectable.is-selected > .cmds-checkbox .cmds-checkbox-input,
+    .cmds-card.is-selectable:hover > .cmds-checkbox .cmds-checkbox-input,
+    .cmds-card.is-selectable:focus > .cmds-checkbox .cmds-checkbox-input {
         opacity: 0; // [3]
     }
 
-    .cmds-card.is-selectable > .cmds-choice--none .cmds-choice-styled {
+    .cmds-card.is-selectable > .cmds-checkbox .cmds-checkbox-styled {
         opacity: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
     }
 
-    .cmds-card.is-selectable > .cmds-choice--none .cmds-choice-input:focus + .cmds-choice-styled {
+    .cmds-card.is-selectable > .cmds-checkbox .cmds-checkbox-input:focus + .cmds-checkbox-styled {
         box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
         opacity: 1;
     }
 
-    .cmds-card.is-selectable:hover > .cmds-choice--none .cmds-choice-styled,
-    .cmds-card.is-selectable:focus > .cmds-choice--none .cmds-choice-styled {
+    .cmds-card.is-selectable:hover > .cmds-checkbox .cmds-checkbox-styled,
+    .cmds-card.is-selectable:focus > .cmds-checkbox .cmds-checkbox-styled {
         opacity: 1;
     }
 }
@@ -332,16 +332,16 @@
  * Checkboxes always visible.
  */
 
-.cmds-card.is-selectable.is-selectable--visible > .cmds-choice--none {
-    .cmds-choice-input,
-    .cmds-choice-styled {
+.cmds-card.is-selectable.is-selectable--visible > .cmds-checkbox {
+    .cmds-checkbox-input,
+    .cmds-checkbox-styled {
         opacity: 1;
     }
 }
 
 @supports (-webkit-appearance: none) {
     // [3]
-    .cmds-card.is-selectable.is-selectable--visible > .cmds-choice--none .cmds-choice-input {
+    .cmds-card.is-selectable.is-selectable--visible > .cmds-checkbox .cmds-checkbox-input {
         opacity: 0;
     }
 }
@@ -350,44 +350,15 @@
  * Checkboxes hidden.
  */
 
-.cmds-card.is-selectable.is-selectable--hidden > .cmds-choice--none {
-    .cmds-choice-input {
+.cmds-card.is-selectable.is-selectable--hidden > .cmds-checkbox {
+    .cmds-checkbox-input {
         pointer-events: none;
     }
 
-    .cmds-choice-input,
-    .cmds-choice-input:focus + .cmds-choice-styled,
-    .cmds-choice-styled {
+    .cmds-checkbox-input,
+    .cmds-checkbox-input:focus + .cmds-checkbox-styled,
+    .cmds-checkbox-styled {
         opacity: 0;
-    }
-}
-
-/**
- * Total annihilation of checkbox styles.
- */
-
-.cmds-card.is-selectable > .cmds-choice--none {
-    .cmds-choice-styled--checkbox {
-        top: 0;
-    }
-
-    .cmds-choice-input.cmds-choice-input--checkbox {
-        height: rem($cmds-card-choice-checkbox-size);
-        width: rem($cmds-card-choice-checkbox-size);
-    }
-
-    .cmds-choice-styled.cmds-choice-styled--checkbox {
-        border-radius: rem($cmds-card-choice-border-radius);
-        border-width: $cmds-card-choice-checkbox-border-width;
-        height: rem($cmds-card-choice-checkbox-size);
-        width: rem($cmds-card-choice-checkbox-size);
-    }
-
-    .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
-        border-width: $cmds-card-choice-checkbox-inner-border-width;
-        height: rem($cmds-card-choice-checkbox-inner-height);
-        top: rem(4);
-        width: rem($cmds-card-choice-checkbox-inner-width);
     }
 }
 

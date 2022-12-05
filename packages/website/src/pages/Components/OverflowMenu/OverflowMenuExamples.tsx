@@ -123,9 +123,13 @@ const controls = [
                     return exampleState.hasDestructiveAction === false ? {
                         hasDivider: true,
                     } : {
-                        hasDivider: false
+                        hasDivider: false,
                     }
                 },
+            },
+            {
+                name: 'Open / close callbacks',
+                id: 'hasOpenClose',
             },
         ],
     },
@@ -151,6 +155,7 @@ const OverflowMenuExamples = () => {
         hasTooltipPopover: false,
         hasDivider: true,
         hasDestructiveAction: true,
+        hasOpenClose: false,
     });
 
     useEffect(() => {
@@ -346,6 +351,15 @@ const OverflowMenuExamples = () => {
         ) : menuItem;
     }
 
+    const openCloseCallbacks = exampleState.hasOpenClose ? {
+        onOpen: () => {
+            console.log('OverflowMenu opened!');
+        },
+        onClose: () => {
+            console.log('OverflowMenu closed!');
+        },
+    } : {};
+
     return (
         <div>
             <div className="cmds-docs-example-panel">
@@ -354,6 +368,7 @@ const OverflowMenuExamples = () => {
                         componentSlot={
                             <OverflowMenu
                                 id="example-overflow-menu"
+                                {...openCloseCallbacks}
                                 {...{
                                     isActive: exampleState.isActive,
                                     position: exampleState.position,
@@ -443,7 +458,9 @@ const Example = () => {
                 ? `
             buttonSlot={<button><SearchIcon /></button>}`
                 : ``
-        } ${
+        }${exampleState.hasOpenClose ? `
+        onOpen={() => { console.log('OverflowMenu opened!') }}
+        onClose={() => { console.log('OverflowMenu closed!') }}`: ``} ${
             exampleState.minWidth !== 'default'
                 ? `
             minWidth="${exampleState.minWidth}"`

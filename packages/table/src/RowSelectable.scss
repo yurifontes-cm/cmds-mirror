@@ -35,21 +35,21 @@
     transform: none;
 }
 
-.cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice--none .cmds-choice-input {
+.cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-checkbox--none .cmds-checkbox-input {
     top: initial;
 }
 
-.cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-styled {
+.cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-checkbox-styled {
     opacity: 0;
     transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
 }
 
-.cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input:focus + .cmds-choice-styled {
+.cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-checkbox-input:focus + .cmds-checkbox-styled {
     opacity: 1;
 }
 
-.cmds-tr.is-selectable:not(.is-selectable--hidden):hover .cmds-td__choice-wrapper .cmds-choice-styled,
-.cmds-tr.is-selectable:not(.is-selectable--hidden):focus .cmds-td__choice-wrapper .cmds-choice-styled {
+.cmds-tr.is-selectable:not(.is-selectable--hidden):hover .cmds-td__choice-wrapper .cmds-checkbox-styled,
+.cmds-tr.is-selectable:not(.is-selectable--hidden):focus .cmds-td__choice-wrapper .cmds-checkbox-styled {
     opacity: 1;
 }
 
@@ -57,7 +57,7 @@
  * Checkboxes always visible.
  */
 
-.cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-styled {
+.cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-checkbox-styled {
     opacity: 1;
 }
 
@@ -66,13 +66,13 @@
  */
 
 .cmds-tr.is-selectable.is-selectable--hidden {
-    .cmds-td__choice-wrapper .cmds-choice-input {
+    .cmds-td__choice-wrapper .cmds-checkbox-input {
         pointer-events: none;
     }
 
-    .cmds-td__choice-wrapper .cmds-choice-input,
-    .cmds-td__choice-wrapper .cmds-choice-input:focus + .cmds-choice-styled,
-    .cmds-td__choice-wrapper .cmds-choice-styled {
+    .cmds-td__choice-wrapper .cmds-checkbox-input,
+    .cmds-td__choice-wrapper .cmds-checkbox-input:focus + .cmds-checkbox-styled,
+    .cmds-td__choice-wrapper .cmds-checkbox-styled {
         opacity: 0;
     }
 }
@@ -81,22 +81,26 @@
  * Total annihilation of checkbox styles.
  */
 
-.cmds-td__choice-wrapper .cmds-choice--none .cmds-choice-styled--checkbox {
+.cmds-td__choice-wrapper .cmds-checkbox--none .cmds-checkbox-styled--checkbox {
     top: 0;
 }
 
-.cmds-table .cmds-tr .cmds-choice-input.cmds-choice-input--checkbox {
+.cmds-table .cmds-tr .cmds-checkbox-input.cmds-checkbox-input--checkbox {
     height: rem($cmds-table-choice-input-size);
     width: rem($cmds-table-choice-input-size);
 }
 
-.cmds-table .cmds-tr .cmds-choice-styled.cmds-choice-styled--checkbox {
+.cmds-table .cmds-tr .cmds-checkbox-styled.cmds-checkbox-styled--checkbox {
     border-width: rem($cmds-table-choice-border-width);
     height: rem($cmds-table-choice-input-size);
     width: rem($cmds-table-choice-input-size);
 }
 
-.cmds-table .cmds-tr .cmds-choice--none .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+.cmds-table
+    .cmds-tr
+    .cmds-checkbox--none
+    .cmds-checkbox-styled.cmds-checkbox-styled--checkbox
+    .cmds-checkbox-styled__inner {
     height: rem($cmds-table-choice-input-inner-size);
     top: rem(4);
 }

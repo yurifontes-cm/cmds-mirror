@@ -147,7 +147,6 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                 </div>
                                                                 <div className="">
                                                                     <CopyButton
-                                                                        onClick={() => {}}
                                                                         style={{textAlign: 'left'}}>
                                                                         {value}
                                                                     </CopyButton>
@@ -160,7 +159,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                                     <FontSizeVariableDisplay />
                                                                 </div>
                                                                 <div style={{paddingLeft: '8px'}}>
-                                                                    <CopyButton onClick={() => {}}>{value}</CopyButton>
+                                                                    <CopyButton>{value}</CopyButton>
                                                                 </div>
                                                             </div>
                                                         )}
@@ -169,7 +168,7 @@ const DesignSpecs = ({componentSpecs}: DesignSpecs) => {
                                                             displayProperty !== 'box-shadow' &&
                                                             displayProperty !== 'font-size' && (
                                                                 <React.Fragment>
-                                                                    <CopyButton onClick={() => {}}>{value}</CopyButton>
+                                                                    <CopyButton>{value}</CopyButton>
                                                                 </React.Fragment>
                                                             )}
                                                     </React.Fragment>

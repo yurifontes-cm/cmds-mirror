@@ -4,6 +4,7 @@ import {InlineDialogPreview} from './InlineDialogPreview';
 import {InlineDialogExamples} from './InlineDialogExamples';
 import {Guideline} from '../../../components/Guideline';
 import {InteractionPanel} from '../InteractionPanel';
+import {Link} from 'react-router-dom';
 
 const InlineDialogDocument = ({routeProps}: any) => {
     useEffect(() => {
@@ -19,9 +20,16 @@ const InlineDialogDocument = ({routeProps}: any) => {
                 guideSlot={
                     <Guideline title="Guidelines">
                         <p className="cmds-docs-styled-links">
-                            The Inline Dialog is a user triggered popup which can contain anything except menu items and
-                            contains focus behaviour and keyboard interactions for closing. For menu items, use&nbsp;
-                            <a href="/#/components/overflow-menu">OverflowMenu</a>.
+                            The Inline Dialog is a user triggered popup which can contain quick actions
+                            in the context of a page, such as filtering or quickly switching functionality
+                            on or off. It has built-in focus behaviour and keyboard interactions for closing.
+                        </p>
+                        <p className="cmds-docs-styled-links">
+                            Inline dialogs should not contain menu items. Use&nbsp;
+                            <Link to="/components/overflow-menu">OverflowMenu</Link> instead.
+                        </p>
+                        <p className="cmds-docs-styled-links">
+                            For more complex tasks, use <Link to="/components/dialog">Dialog</Link>.
                         </p>
                     </Guideline>
                 }
