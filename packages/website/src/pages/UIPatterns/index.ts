@@ -8,3 +8,5 @@ export {Tooltips} from './Tooltips';
 export {ErrorPatterns} from './ErrorPatterns';
 export {ButtonsLinks} from './ButtonsLinks';
 export {TogglesCheckboxes} from './TogglesCheckboxes';
+export {SelectionPatterns} from './SelectionPatterns';
+export {DataVisualisation} from './DataVisualisation';

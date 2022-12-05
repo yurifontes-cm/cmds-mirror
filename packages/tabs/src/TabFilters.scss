@@ -1,4 +1,5 @@
 @import '@cmds/css-internal/index.scss';
+@import '@solar/react-select/dist/style.css';
 @import './ComponentVariables.scss';
 
 .cmds-tab-filters {
@@ -8,10 +9,38 @@
     font-size: rem($cmds-g-font-size--base);
 }
 
+.cmds-tab-filters__tabs {
+    padding-bottom: rem($cmds-g-space-base);
+}
+
+.cmds-tab-filters__select {
+    --solar-interface-select-focus-border-color: $cmds-g-color-border-primary;
+    --solar-interface-select-focus-outer-ring-color: $cmds-g-color-blue-500;
+}
+
 .cmds-tab-filters__button-list {
     align-items: flex-end;
-    display: flex;
-    padding-bottom: rem($cmds-g-space-base);
+    display: none;
+}
+
+@media (min-width: 600px) {
+    .cmds-tab-filters:not(.cmds-tab-filters--many) .cmds-tab-filters__button-list {
+        display: flex;
+    }
+
+    .cmds-tab-filters:not(.cmds-tab-filters--many) .cmds-tab-filters__select {
+        display: none;
+    }
+}
+
+@media (min-width: 1050px) {
+    .cmds-tab-filters__button-list {
+        display: flex;
+    }
+
+    .cmds-tab-filters__select {
+        display: none;
+    }
 }
 
 .cmds-tab-filters__button {

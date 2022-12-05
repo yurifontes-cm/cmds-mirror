@@ -317,8 +317,8 @@ describe('Table', () => {
             </Table>
         );
 
+        expect(container.querySelector('.cmds-td--has-custom-action-slot')).toBeTruthy();
         expect(container.querySelector('.qa-my-custom')).toBeTruthy();
-
 
     });
 
@@ -351,8 +351,8 @@ describe('Table', () => {
             </Table>
         );
 
+        expect(container.querySelector('.cmds-td--has-custom-action-slot')).toBeFalsy();
         expect(container.querySelector('.qa-my-custom')).toBeFalsy();
-
 
     });
 

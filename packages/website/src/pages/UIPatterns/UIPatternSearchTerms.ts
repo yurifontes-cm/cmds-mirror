@@ -127,4 +127,20 @@ export const UIPatternSearchTerms = [
         displayText: 'Toggles vs. checkboxes',
         identifier: '/ui-patterns/toggles-checkboxes',
     },
+    {
+        searchType: 'patterns',
+        name: 'Selection patterns',
+        id: 'selection-patterns',
+        keywords: ['select', 'typeahead', 'checkbox', 'search', 'options'],
+        displayText: 'Selection patterns',
+        identifier: '/ui-patterns/selection-patterns',
+    },
+    {
+        searchType: 'patterns',
+        name: 'Data visualisaion',
+        id: 'data-visualisation',
+        keywords: ['activty', 'graph', 'line', 'bar', 'pie'],
+        displayText: 'Data visualisaion',
+        identifier: '/ui-patterns/data-visualisation',
+    },
 ];

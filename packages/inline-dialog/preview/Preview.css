@@ -23,3 +23,13 @@
     font-weight: 600;
     src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
 }
+
+:root {
+    --preview-overflow-x: hidden;
+    --preview-overflow-y: auto;
+}
+.cmds-preview-site {
+    overflow-x: var(--preview-overflow-x) !important;
+    overflow-y: var(--preview-overflow-y) !important;
+    
+}

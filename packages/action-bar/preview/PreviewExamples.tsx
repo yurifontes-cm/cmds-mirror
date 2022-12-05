@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
-import {UserCheckIcon, CopyIcon, DeleteIcon, PreviewIcon, TagIcon} from '@cmds/icon';
+import {ArrowDownIcon, CopyIcon, DeleteIcon, PreviewIcon, TagIcon} from '@cmds/icon';
 import {Dialog} from '@cmds/dialog';
 import {InlineDialog} from '@cmds/inline-dialog';
 import {Spacing} from '@cmds/spacing';
@@ -35,6 +35,10 @@ const controls = [
                 id: 'button',
             },
             {
+                name: 'Many Buttons',
+                id: 'manyButtons',
+            },
+            {
                 name: 'With inline dialog',
                 id: 'inlineDialog',
             },
@@ -59,12 +63,10 @@ const controlSetup = {
     defaultState: {
         description: 'hasButton',
         actionType: 'button',
-    }
-}
-
+    },
+};
 
 const InteractiveExample = ({controlState: exampleState}) => {
-
     const [isInlineDialogOpen, setInlineDialogOpen] = useState(true);
     const [inlineDialogOffset, setInlineDialogOffset] = useState({
         top: '60px',
@@ -88,7 +90,48 @@ const InteractiveExample = ({controlState: exampleState}) => {
             onClick={() => {
                 console.log('Delete button clicked');
             }}
-        />
+        />,
+        ,
+        <ActionBarButton
+            icon={<PreviewIcon size="base" />}
+            text="Preview"
+            onClick={() => {
+                console.log('preview button clicked');
+            }}
+        />,
+    ];
+
+    const manyActionSlotButtons = [
+        <ActionBarButton
+            icon={<CopyIcon size="base" />}
+            text="Copy"
+            onClick={() => {
+                console.log('Copy button clicked');
+            }}
+        />,
+        <ActionBarButton
+            icon={<DeleteIcon size="base" />}
+            text="Delete"
+            onClick={() => {
+                console.log('Delete button clicked');
+            }}
+        />,
+        <ActionBarButton
+            icon={<PreviewIcon size="base" />}
+            text="Preview"
+            onClick={() => {
+                console.log('preview button clicked');
+            }}
+        />,
+        <div>
+            <ActionBarButton
+                icon={<TagIcon size="base" />}
+                text="tags"
+                onClick={() => {
+                    console.log('tag button clicked');
+                }}
+            />
+        </div>,
     ];
 
     const actionSlotInlineDialog = [
@@ -154,29 +197,24 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const actionSlotDialog = [
         <React.Fragment>
-            <button
-                className="cmds-action-bar__button cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
+            <ActionBarButton
+                icon={<DeleteIcon size="base" />}
+                text="Delete"
                 onClick={() => {
                     setDialogActive(true);
                 }}
-            >
-                <DeleteIcon size="base" />
-                <span>Delete</span>
-            </button>
+            />
+
             {dialogActive && (
                 <Dialog
                     appearance="dialog"
                     onClose={() => setDialogActive(false)}
-                    headingSlot={
-                        <h1 className="cmds-font-size--large">
-                            Delete ‘dancing with a ghost (copy 6)’?
-                        </h1>
-                    }
+                    headingSlot={<h1 className="cmds-font-size--large">Delete ‘dancing with a ghost (copy 6)’?</h1>}
                     contentSlot={
                         <Spacing inside="medium" between="medium">
                             <div>
-                                You can restore this campaign from the <strong>Deleted</strong> view
-                                for 30 days after deletion.
+                                You can restore this campaign from the <strong>Deleted</strong> view for 30 days after
+                                deletion.
                             </div>
                         </Spacing>
                     }
@@ -213,7 +251,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
             <button>div with button 😊</button>
         </div>,
         <div>
-            <ActionBarButton text="div w/ ActionBarButton 😊" />
+            <ActionBarButton icon={<ArrowDownIcon size="base" />} text="div w/ ActionBarButton 😊" />
         </div>,
     ];
 
@@ -228,10 +266,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
             />
         </div>,
         <div>
-            <ActionBarButton text="ellooo" />
+            <ActionBarButton icon={<ArrowDownIcon size="base" />} text="ellooo" />
         </div>,
         <div>
-            <ActionBarButton text="The 1975" />
+            <ActionBarButton icon={<ArrowDownIcon size="base" />} text="The 1975" />
         </div>,
     ];
 
@@ -243,27 +281,30 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         <div>1 campaign selected</div>
                         {exampleState.description === 'hasButton' && (
                             <div>
-                                <ActionBarButton
-                                    text="Select all"
+                                <Button
+                                    id="select-all"
+                                    appearance="link"
                                     onClick={() => {
                                         console.log('Clicked the action');
-                                    }}
-                                />
+                                    }}>
+                                    Select all
+                                </Button>
                             </div>
                         )}
                     </React.Fragment>
                 }
                 actionSlot={
-                    exampleState.actionType === 'button' && actionSlotButtons ||
-                    exampleState.actionType === 'inlineDialog' && actionSlotInlineDialog ||
-                    exampleState.actionType === 'dialog' && actionSlotDialog ||
-                    exampleState.actionType === 'actionDiv' && actionDiv ||
-                    exampleState.actionType === 'withinDivs' && withinDivs
+                    (exampleState.actionType === 'button' && actionSlotButtons) ||
+                    (exampleState.actionType === 'manyButtons' && manyActionSlotButtons) ||
+                    (exampleState.actionType === 'inlineDialog' && actionSlotInlineDialog) ||
+                    (exampleState.actionType === 'dialog' && actionSlotDialog) ||
+                    (exampleState.actionType === 'actionDiv' && actionDiv) ||
+                    (exampleState.actionType === 'withinDivs' && withinDivs)
                 }
             />
         </div>
-    )
-}
+    );
+};
 
 const getActionSlotOutput = {
     button: `[
@@ -390,7 +431,7 @@ const getActionSlotOutput = {
             )}
         </React.Fragment>,
     ]`,
-}
+};
 
 const examples = [
     {
@@ -402,7 +443,9 @@ const examples = [
             return `<ActionBar
     descriptionSlot={
         <React.Fragment>
-            <div>1 campaign selected</div> ${controlState.description === 'hasButton' ? `
+            <div>1 campaign selected</div> ${
+                controlState.description === 'hasButton'
+                    ? `
             <div>
                 <ActionBarButton
                     text="Select all"
@@ -410,11 +453,13 @@ const examples = [
                         console.log('Clicked the action');
                     }}
                 />
-            </div>` : ''}
+            </div>`
+                    : ''
+            }
         </React.Fragment>
     }
     actionSlot={${getActionSlotOutput[controlState.actionType]}}
-/>`
+/>`;
         },
     },
 ];
