@@ -317,8 +317,8 @@ describe('Table', () => {
             </Table>
         );
 
+        expect(container.querySelector('.cmds-td--has-custom-action-slot')).toBeTruthy();
         expect(container.querySelector('.qa-my-custom')).toBeTruthy();
-
 
     });
 
@@ -351,8 +351,8 @@ describe('Table', () => {
             </Table>
         );
 
+        expect(container.querySelector('.cmds-td--has-custom-action-slot')).toBeFalsy();
         expect(container.querySelector('.qa-my-custom')).toBeFalsy();
-
 
     });
 
@@ -495,7 +495,7 @@ describe('Table', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tr.is-selectable').length).toEqual(2);
-        expect(container.querySelectorAll('.cmds-tr.is-selectable .cmds-td:first-child .cmds-choice').length).toEqual(
+        expect(container.querySelectorAll('.cmds-tr.is-selectable .cmds-td:first-child .cmds-checkbox').length).toEqual(
             2
         );
     });

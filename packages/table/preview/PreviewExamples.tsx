@@ -171,7 +171,16 @@ const controls = [
                 id: 'hasCustomActions',
                 hideOption: (exampleState: any) => {
                     return (
-                        exampleState.tableRow === 'html'
+                        exampleState.tableRow === 'html' || exampleState.hasCustomLinkActions === true
+                    );
+                },
+            },
+            {
+                name: 'Custom actions are anchor (on hover)',
+                id: 'hasCustomLinkActions',
+                hideOption: (exampleState: any) => {
+                    return (
+                        exampleState.tableRow === 'html' || exampleState.hasCustomActions === true
                     );
                 },
             },
@@ -245,6 +254,7 @@ const controlSetup = {
         isSelectable: false,
         showMenuOnHover: false,
         hasCustomActions: false,
+        hasCustomLinkActions: false,
         isFavoriteEnabled: false,
         isOverflow: false,
     }
@@ -288,7 +298,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     return (
-        <div style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}>
+        <div className="c-table-preview" style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}>
             {isBannerActive && (
                 <Spacing below="large">
                     <PreviewBanner state={exampleState} onClose={() => setBannerActive(false)} />
@@ -408,31 +418,51 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                         : false
                                 }
                                 customRowActionSlot={
-                                    exampleState.hasCustomActions && (
-                                        <div
-                                            style={{
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                width: '246px',
-                                                justifyContent: 'flex-end',
-                                                height: '100%',
-                                                paddingRight: '8px',
-                                            }}>
-                                            <button
+                                    <React.Fragment>
+                                        {exampleState.hasCustomActions && (
+                                            <div
                                                 style={{
-                                                    background: '#fff',
-                                                    border: '1px solid #d2d7df',
-                                                    height: '32px',
-                                                    borderRadius: '3px',
-                                                    padding: '1px 8px',
-                                                }}
-                                                onClick={() => {
-                                                    console.log('you clicked Copy!');
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    width: '246px',
+                                                    justifyContent: 'flex-end',
+                                                    height: '100%',
+                                                    paddingRight: '8px',
                                                 }}>
-                                                Copy
-                                            </button>
-                                        </div>
-                                    )
+                                                <button
+                                                    style={{
+                                                        background: '#fff',
+                                                        border: '1px solid #d2d7df',
+                                                        height: '32px',
+                                                        borderRadius: '3px',
+                                                        padding: '1px 8px',
+                                                    }}
+                                                    onClick={() => {
+                                                        console.log('you clicked Copy!');
+                                                    }}>
+                                                    Copy
+                                                </button>
+                                            </div>
+                                        )}
+                                        {exampleState.hasCustomLinkActions && (
+                                            <div
+                                                style={{
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    width: '246px',
+                                                    justifyContent: 'flex-end',
+                                                    height: '100%',
+                                                    paddingRight: '8px',
+                                                }}>
+                                                <a
+                                                    className="c-table-preview__custom-action-slot"
+                                                    href="#"
+                                                >
+                                                    Copy link
+                                                </a>
+                                            </div>
+                                        )}
+                                    </React.Fragment>
                                 }
                                 isActionsHidden={selectedRows.length > 0}
                                 id={item.id}

@@ -27,15 +27,15 @@ const ErrorPatterns = () => {
                         they can do.
                     </p>
                     <p>
-                        Proper error handling reduces stress and confusion with the user when things go wrong,
-                        meaning they'll have a more positive outlook on a negative experience.
+                        Proper error handling reduces stress and confusion with the user when things go wrong, meaning
+                        they'll have a more positive outlook on a negative experience.
                     </p>
                     <p>
-                        See <Link href="/writing/errors">our error writing guide</Link> for tone and language around
+                        See <Link to="/writing/errors">our error writing guide</Link> for tone and language around
                         errors.
                     </p>
                     <p>
-                        See <Link href="/writing/validation">our validation writing guide</Link> for tone and language
+                        See <Link to="/writing/validation">our validation writing guide</Link> for tone and language
                         around validation errors.
                     </p>
                     <HeadingWithLink
@@ -48,26 +48,31 @@ const ErrorPatterns = () => {
                         through the form to find the problem, enabling them to correct problems faster.
                     </p>
                 </div>
-                <div
-                    style={{
-                        alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
-                        display: 'flex',
-                        justifyContent: 'center',
-                    }}>
-                    <div style={{background: '#fff', width: '500px', padding: '24px', margin: '32px'}}>
-                        <div style={{fontSize: '16px'}}>Your email</div>
-                        <div
-                            style={{
-                                border: '1px solid #dd362a',
-                                borderRadius: '3px',
-                                height: '3rem',
-                                marginTop: '0.5rem',
-                                width: '100%',
-                            }}></div>
-                        <div style={{fontSize: '16px', color: '#dd362a'}}>Enter a valid email address</div>
+                <figure id="inline-errors">
+                    <div
+                        style={{
+                            alignItems: 'center',
+                            background: 'rgb(189, 189, 203)',
+                            display: 'flex',
+                            justifyContent: 'center',
+                        }}>
+                        <div style={{background: '#fff', width: '500px', padding: '24px', margin: '32px'}}>
+                            <div style={{fontSize: '16px'}}>Your email</div>
+                            <div
+                                style={{
+                                    border: '1px solid #dd362a',
+                                    borderRadius: '3px',
+                                    height: '3rem',
+                                    marginTop: '0.5rem',
+                                    width: '100%',
+                                }}></div>
+                            <div style={{fontSize: '16px', color: '#dd362a'}}>Enter a valid email address</div>
+                        </div>
                     </div>
-                </div>
+                    <figcaption>
+                        Example of an error message under an input for an email address.
+                    </figcaption>
+                </figure>
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -96,91 +101,97 @@ const ErrorPatterns = () => {
                         be as close as possible to where the error occured so that the user has context.
                     </p>
                 </div>
-                <div
-                    style={{
-                        alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
-                        display: 'flex',
-                        justifyContent: 'center',
-                        minHeight: '550px',
-                    }}>
+                <figure id="banner-errors">
                     <div
                         style={{
-                            background: '#fff',
-                            borderRadius: '8px 8px 0 0',
+                            alignItems: 'center',
+                            background: 'rgb(189, 189, 203)',
                             display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'space-between',
-                            position: 'relative',
-                            width: 'min(75%, 620px)',
-                            marginTop: '12px',
+                            justifyContent: 'center',
+                            minHeight: '550px',
                         }}>
                         <div
                             style={{
-                                borderBottom: '1px solid #e9ebef',
+                                background: '#fff',
+                                borderRadius: '8px 8px 0 0',
                                 display: 'flex',
+                                flexDirection: 'column',
                                 justifyContent: 'space-between',
-                                padding: '1.5rem 2rem',
-                            }}>
-                            <div>
-                                <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
-                                    Edit your details
-                                </p>
-                            </div>
-                            <div style={{alignItems: 'center', display: 'flex'}}>
-                                <CloseIcon size="base" />
-                            </div>
-                        </div>
-                        <div style={{padding: '2rem'}}>
-                            <div className="c-error-patterns__banner">
-                                <p>There was a problem sending the form, please try again.</p>
-                            </div>
-                            <div style={{fontSize: '16px', paddingTop: '16px'}}>Your name</div>
-                            <div
-                                style={{
-                                    border: '1px solid #d2d7df',
-                                    borderRadius: '3px',
-                                    height: '3rem',
-                                    marginTop: '0.5rem',
-                                    width: '100%',
-                                }}></div>
-                            <div style={{fontSize: '16px', paddingTop: '16px'}}>Your address</div>
-                            <div
-                                style={{
-                                    border: '1px solid #d2d7df',
-                                    borderRadius: '3px',
-                                    height: '3rem',
-                                    marginTop: '0.5rem',
-                                    width: '100%',
-                                }}></div>
-                        </div>
-                        <div
-                            style={{
-                                alignItems: 'center',
-                                borderTop: '1px solid #e9ebef',
-                                display: 'flex',
-                                flexDirection: 'row',
-                                padding: '1.5rem 2rem',
+                                position: 'relative',
+                                width: 'min(75%, 620px)',
+                                marginTop: '12px',
                             }}>
                             <div
                                 style={{
-                                    backgroundColor: 'rgb(232, 232, 232)',
-                                    borderRadius: '3px',
-                                    lineHeight: '1.5',
-                                    marginRight: '24px',
-                                    padding: '0.5rem 1rem',
+                                    borderBottom: '1px solid #e9ebef',
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    padding: '1.5rem 2rem',
                                 }}>
-                                Save
+                                <div>
+                                    <p className="cmds-font-graphik cmds-font-size--large" style={{fontWeight: '500'}}>
+                                        Edit your details
+                                    </p>
+                                </div>
+                                <div style={{alignItems: 'center', display: 'flex'}}>
+                                    <CloseIcon size="base" />
+                                </div>
                             </div>
-                            <div>Cancel</div>
+                            <div style={{padding: '2rem'}}>
+                                <div className="c-error-patterns__banner">
+                                    <p>There was a problem sending the form, please try again.</p>
+                                </div>
+                                <div style={{fontSize: '16px', paddingTop: '16px'}}>Your name</div>
+                                <div
+                                    style={{
+                                        border: '1px solid #d2d7df',
+                                        borderRadius: '3px',
+                                        height: '3rem',
+                                        marginTop: '0.5rem',
+                                        width: '100%',
+                                    }}></div>
+                                <div style={{fontSize: '16px', paddingTop: '16px'}}>Your address</div>
+                                <div
+                                    style={{
+                                        border: '1px solid #d2d7df',
+                                        borderRadius: '3px',
+                                        height: '3rem',
+                                        marginTop: '0.5rem',
+                                        width: '100%',
+                                    }}></div>
+                            </div>
+                            <div
+                                style={{
+                                    alignItems: 'center',
+                                    borderTop: '1px solid #e9ebef',
+                                    display: 'flex',
+                                    flexDirection: 'row',
+                                    padding: '1.5rem 2rem',
+                                }}>
+                                <div
+                                    style={{
+                                        backgroundColor: 'rgb(232, 232, 232)',
+                                        borderRadius: '3px',
+                                        lineHeight: '1.5',
+                                        marginRight: '24px',
+                                        padding: '0.5rem 1rem',
+                                    }}>
+                                    Save
+                                </div>
+                                <div>Cancel</div>
+                            </div>
                         </div>
                     </div>
-                </div>
+                    <figcaption>
+                        Example of a dialog with a form containing an error message in a <Link to="/components/banner">banner</Link>,
+                        indicating that the form could not be submitted.
+                    </figcaption>
+                </figure>
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <p>
-                        Examples of <Link to="/components/tooltip?type=infotip">banners as errors</Link>:
+                        Examples of <Link to="/components/banner">banners as errors</Link>:
                     </p>
                     <ul>
                         <li>
@@ -216,18 +227,24 @@ const ErrorPatterns = () => {
                         action.
                     </p>
                 </div>
-                <div
-                    style={{
-                        alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
-                        display: 'flex',
-                        justifyContent: 'center',
-                    }}>
-                    <div className="c-error-patterns__toast">
-                        <p>Can’t duplicate ‘The Curse – Atreyu’ right now.</p>
-                        <a href="">Refresh</a>
+                <figure id="toast-errors">
+                    <div
+                        style={{
+                            alignItems: 'center',
+                            background: 'rgb(189, 189, 203)',
+                            display: 'flex',
+                            justifyContent: 'center',
+                        }}>
+                        <div className="c-error-patterns__toast">
+                            <p>Can’t duplicate ‘The Curse – Atreyu’ right now.</p>
+                            <a href="">Refresh</a>
+                        </div>
                     </div>
-                </div>
+                    <figcaption>
+                        Example of a possible toast error indicating that a campaign cannot be copied. This would normally
+                        be placed in the bottom left corner of the screen with other toast messages.
+                    </figcaption>
+                </figure>
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -265,21 +282,26 @@ const ErrorPatterns = () => {
                         form with inline or banner errors.
                     </p>
                 </div>
-                <div
-                    style={{
-                        alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
-                        display: 'flex',
-                        justifyContent: 'center',
-                    }}>
-                    <div className="c-error-patterns__snackbar">
-                        <CautionIcon size="20" />
-                        <p>An error occurred while saving changes</p>
-                        <button style={{color: '#51cfdb'}} onClick={() => {}}>
-                            Retry
-                        </button>
+                <figure id="snackbar-errors">
+                    <div
+                        style={{
+                            alignItems: 'center',
+                            background: 'rgb(189, 189, 203)',
+                            display: 'flex',
+                            justifyContent: 'center',
+                        }}>
+                        <div className="c-error-patterns__snackbar">
+                            <CautionIcon size="20" />
+                            <p>An error occurred while saving changes</p>
+                            <button style={{color: '#51cfdb'}} onClick={() => {}}>
+                                Retry
+                            </button>
+                        </div>
                     </div>
-                </div>
+                    <figcaption>
+                        Example of a possible snackbar error, normally shown at the bottom of the screen, overlaying content.
+                    </figcaption>
+                </figure>
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -302,48 +324,53 @@ const ErrorPatterns = () => {
                         recoverable outside of a refresh or going back to a previous page.
                     </p>
                     <p>
-                        It is recommended that a suggested action is given to the user to have a way forward. This
-                        could be instructions to refresh or go to a previous page.
+                        It is recommended that a suggested action is given to the user to have a way forward. This could
+                        be instructions to refresh or go to a previous page.
                     </p>
                     <p>
-                        If the error is an authorisation or permission error then redirecting is preferred over an
-                        error page.
+                        If the error is an authorisation or permission error then redirecting is preferred over an error
+                        page.
                     </p>
                 </div>
-                <div
-                    style={{
-                        alignItems: 'center',
-                        background: 'rgb(189, 189, 203)',
-                        display: 'flex',
-                        justifyContent: 'center',
-                    }}>
+                <figure id="page-error">
                     <div
                         style={{
-                            width: '95%',
-                            height: '300px',
-                            margin: '1rem',
-                            background: '#fff',
+                            alignItems: 'center',
+                            background: 'rgb(189, 189, 203)',
+                            display: 'flex',
+                            justifyContent: 'center',
                         }}>
-                        <div style={{width: '100%', background: '#000', height: '20px'}}></div>
                         <div
                             style={{
-                                display: 'flex',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                height: '100%',
+                                width: '95%',
+                                height: '300px',
+                                margin: '1rem',
+                                background: '#fff',
                             }}>
-                            <div className="c-error-patterns__page">
-                                <p>There was a problem loading the page.</p>
-                                <p>
-                                    Please <Link>Refresh</Link> the page.
-                                </p>
-                                <p>
-                                    We have updates about outages on <Link>our status page</Link>.
-                                </p>
+                            <div style={{width: '100%', background: '#000', height: '20px'}}></div>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    height: '100%',
+                                }}>
+                                <div className="c-error-patterns__page">
+                                    <p>There was a problem loading the page.</p>
+                                    <p>
+                                        Please <Link>Refresh</Link> the page.
+                                    </p>
+                                    <p>
+                                        We have updates about outages on <Link>our status page</Link>.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                    <figcaption>
+                        Example of a possible page error, suggesting the user reload the page.
+                    </figcaption>
+                </figure>
             </div>
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">

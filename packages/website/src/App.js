@@ -64,6 +64,7 @@ import '@cmds/avatar/dist/component.css';
 import '@cmds/sub-navigation/dist/component.css';
 import '@cmds/radio/dist/component.css';
 import '@cmds/checkbox/dist/component.css';
+import '@cmds/file-input/dist/component.css';
 
 import './App.css';
 
@@ -100,6 +101,8 @@ import {
     ErrorPatterns,
     ButtonsLinks,
     TogglesCheckboxes,
+    SelectionPatterns,
+    DataVisualisation,
 } from './pages/UIPatterns';
 
 import {
@@ -167,9 +170,11 @@ function Transitions() {
                     <Route exact={true} path="/ui-patterns/states" render={() => <InteractiveStates />} />
                     <Route exact={true} path="/ui-patterns/buttons-links" render={() => <ButtonsLinks />} />
                     <Route exact={true} path="/ui-patterns/toggles-checkboxes" render={() => <TogglesCheckboxes />} />
+                    <Route exact={true} path="/ui-patterns/selection-patterns" render={() => <SelectionPatterns />} />
                     <Route exact={true} path="/ui-patterns/layout" render={() => <Layout />} />
                     <Route exact={true} path="/ui-patterns/mobile" render={() => <MobileResponsive />} />
                     <Route exact={true} path="/ui-patterns/errors" render={() => <ErrorPatterns />} />
+                    <Route exact={true} path="/ui-patterns/data-visualisation" render={() => <DataVisualisation />} />
 
                     {/* Writing */}
                     <Route exact={true} path="/writing/voice-and-tone" render={() => <VoiceAndTone />} />

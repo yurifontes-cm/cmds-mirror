@@ -297,12 +297,14 @@ const ActionBarExamples = () => {
                                             <div>1 campaign selected</div>
                                             {exampleState.description === 'hasButton' && (
                                                 <div>
-                                                    <ActionBarButton
-                                                        text="Select all"
+                                                    <Button
+                                                        appearance="link"
+                                                        id="select-all"
                                                         onClick={() => {
                                                             console.log('Clicked the action');
-                                                        }}
-                                                    />
+                                                        }}>
+                                                        Select all
+                                                    </Button>
                                                 </div>
                                             )}
                                         </React.Fragment>
@@ -370,12 +372,14 @@ return (
             <React.Fragment>
                 <div>1 campaign selected</div>
                 <div>
-                    <ActionBarButton
-                        text="Select all"
+                    <Button
+                        appearance="link"
+                        id="select-all"
                         onClick={() => {
                             console.log('Clicked the action');
-                        }}
-                    />
+                        }}>
+                        Select all
+                    </Button>
                 </div>
             </React.Fragment>`
                         : ''

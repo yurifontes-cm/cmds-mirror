@@ -6,7 +6,8 @@
 @import '@cmds/spinner/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/overflow-menu/dist/component.css';
-@import '@cmds/choice/dist/component.css';
+/* @import '@cmds/choice/dist/component.css'; */
+@import '@cmds/checkbox/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
 @import '@cmds/card-layout/dist/component.css';
 
