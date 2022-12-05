@@ -46,6 +46,7 @@
 
 .cmds-select__connect-right {
     display: flex;
+    gap: rem($cmds-select-connect-right-spacing);
 }
 
 .cmds-select__connect-right .cmds-select-inner,
@@ -55,14 +56,5 @@
 
 .cmds-select__connect-right .cmds-button {
     align-self: flex-start;
-    height: rem($cmds-select-control-min-height);
-    margin-left: rem($cmds-select-connect-right-spacing);
-}
-
-/**
- * Connecting with Select
- */
-
-.cmds-select__connect-right > .cmds-select {
-    margin-left: rem($cmds-select-connect-right-spacing);
+    height: rem(40);
 }
