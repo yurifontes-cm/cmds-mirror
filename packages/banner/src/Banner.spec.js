@@ -81,7 +81,7 @@ describe('Banner', () => {
             </Banner>
         );
 
-        expect(container.querySelector('.qa-banner--warning-campaign')).toBeTruthy();
+        expect(container.querySelector('.qa-banner-warning-campaign')).toBeTruthy();
     });
 
     it('should not render the icon', () => {

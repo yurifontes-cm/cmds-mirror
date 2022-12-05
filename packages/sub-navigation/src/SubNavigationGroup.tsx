@@ -8,7 +8,10 @@ interface SubNavigationGroupProps {
     /**
      * Name of the group
      */
-    name: string;
+    name: React.ReactNode | React.ReactNode[];
+    /**
+     * Items in the group. Should be SubNavigationItem.
+     */
     children: React.ReactNode | React.ReactNode[];
     /**
      * Group type changes appearance and behaviour of the group

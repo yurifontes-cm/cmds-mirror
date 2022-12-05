@@ -1,3 +1,6 @@
+#### 14.0.0 (18 Oct 2022)
+* Change: incorrect `qa-hook` class. This now follows the convention `qa-banner-${id}`
+
 #### 13.0.0 (26 Sep 2022)
 * Remove: `version` property.
 

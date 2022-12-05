@@ -17,7 +17,12 @@ const ActivityGaugeDocument = ({routeProps}: any) => {
                 previewSlot={<ActivityGaugePreview />}
                 guideSlot={
                     <Guideline title="Guidelines">
-                        <p>The ActivityGuide's purpose is to compare two data points.</p>
+                        <p>
+                            The ActivityGauge's purpose is to compare two percentile data points and show the difference
+                            between them. On hover of the rings it will show the actual number connected to the
+                            percentile.
+                        </p>
+                        <p>ActivityGauge will not perform calculations for you to give flexibility to the consumer.</p>
                     </Guideline>
                 }
                 exampleSlot={<ActivityGaugeExamples />}

@@ -16,9 +16,9 @@ interface ActionBarButonProps {
      */
     disabled?: boolean;
     /**
-     * Optional icon that displays on the left side of the button.
+     * Icon that displays on the left side of the button. On small screens only the icon shows.
      */
-    icon?: React.ReactNode | React.ReactNode[];
+    icon: React.ReactNode;
     /**
      * Signals if the button is in an active state, for example, when an associated menu is open.
      */
@@ -26,7 +26,7 @@ interface ActionBarButonProps {
     /**
      * The text content of the button.
      */
-    text: React.ReactNode | React.ReactNode[];
+    text: React.ReactNode;
     /**
      * Callback for key press on the button.
      */
@@ -41,25 +41,39 @@ interface ActionBarButonProps {
     qaOverride?: string;
 }
 
-const ActionBarButton = ({id, className, disabled, icon, isActive, text, onKeyDown, onClick, qaOverride}: ActionBarButonProps) => {
+// 700 - bring in button text
+
+const ActionBarButton = ({
+    id,
+    className,
+    disabled,
+    icon,
+    isActive,
+    text,
+    onKeyDown,
+    onClick,
+    qaOverride,
+}: ActionBarButonProps) => {
     return (
         <button
             id={id}
-            className={classNames({
-                'cmds-action-bar__button': true,
-                'cmds-g-layout-grouping': true,
-                'cmds-g-layout-grouping--tiny': true,
-                'is-active': isActive,
-                'is-disabled': disabled,
-                [`qa-${qaOverride}`]: qaOverride,
-            }, className)}
+            className={classNames(
+                {
+                    'cmds-action-bar__button': true,
+                    'cmds-g-layout-grouping': true,
+                    'cmds-g-layout-grouping--tiny': true,
+                    'is-active': isActive,
+                    'is-disabled': disabled,
+                    [`qa-${qaOverride}`]: qaOverride,
+                },
+                className
+            )}
             disabled={disabled}
             onClick={onClick}
             onKeyDown={onKeyDown}
-            type="button"
-        >
-            {icon && <span className="cmds-action-bar__button-icon">{icon}</span>}
-            <span>{text}</span>
+            type="button">
+            <span className="cmds-action-bar__button-icon">{icon}</span>
+            <span className="cmds-action-bar__button-text">{text}</span>
         </button>
     );
 };

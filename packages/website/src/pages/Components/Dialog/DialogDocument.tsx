@@ -24,6 +24,11 @@ const DialogDocument = ({routeProps}: any) => {
                             anything that is used within the content area, and the size of the Dialog itself.
                         </p>
                         <p className="cmds-docs-styled-links">
+                            Contents of a dialog have their own context and can involve a complex decision that is still
+                            in the context of the page, such as managing tags, or selecting recipients for a campaign.
+                            Simpler tasks should use <Link to="/components/inline-dialog">InlineDialog</Link>.
+                        </p>
+                        <p className="cmds-docs-styled-links">
                             View the <Link to="/ui-patterns/dialogs">dialog composition patterns</Link> available in our
                             UI patterns section.
                         </p>

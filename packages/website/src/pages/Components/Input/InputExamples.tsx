@@ -49,6 +49,7 @@ const controls = [
     {
         name: 'Connect right',
         viewCategories: ['single'],
+        viewSubCategories: ['input'],
         id: 'connectRight',
         type: 'union',
         values: [

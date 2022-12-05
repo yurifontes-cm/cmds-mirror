@@ -39,10 +39,6 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Dialog',
-                id: 'dialog',
-            },
-            {
                 name: 'AlertDialog',
                 id: 'alertdialog',
             },
@@ -57,6 +53,10 @@ const controls = [
             {
                 name: 'ContentDialog',
                 id: 'contentdialog',
+            },
+            {
+                name: 'Dialog',
+                id: 'dialog',
             },
         ],
     },
@@ -312,7 +312,7 @@ const mappedOptions: {[key: string]: (state: any) => void} = {};
 // eslint-disable-next-line complexity
 const DialogExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
-        appearance: 'dialog',
+        appearance: 'alertdialog',
         hasDividers: true,
         hasActions: true,
         hasCloseButton: true,

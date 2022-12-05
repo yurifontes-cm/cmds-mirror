@@ -2,46 +2,57 @@
  * Inner spacing, applies padding
  */
 
+.cmds-g-spacing--inner-2x-small,
 .cmds-spacing--inner-2x-small {
     padding: rem($cmds-g-spacing-2x-small);
 }
 
+.cmds-g-spacing--inner-x-small,
 .cmds-spacing--inner-x-small {
     padding: rem($cmds-g-spacing-x-small);
 }
 
+.cmds-g-spacing--inner-small,
 .cmds-spacing--inner-small {
     padding: rem($cmds-g-spacing-small);
 }
 
+.cmds-g-spacing--inner,
 .cmds-spacing--inner {
     padding: rem($cmds-g-spacing);
 }
 
+.cmds-g-spacing--inner-large,
 .cmds-spacing--inner-large {
     padding: rem($cmds-g-spacing-large);
 }
 
+.cmds-g-spacing--inner-x-large,
 .cmds-spacing--inner-x-large {
     padding: rem($cmds-g-spacing-x-large);
 }
 
+.cmds-g-spacing--inner-2x-large,
 .cmds-spacing--inner-2x-large {
     padding: rem($cmds-g-spacing-2x-large);
 }
 
+.cmds-g-spacing--inner-3x-large,
 .cmds-spacing--inner-3x-large {
     padding: rem($cmds-g-spacing-3x-large);
 }
 
+.cmds-g-spacing--inner-4x-large,
 .cmds-spacing--inner-4x-large {
     padding: rem($cmds-g-spacing-4x-large);
 }
 
+.cmds-g-spacing--inner-5x-large,
 .cmds-spacing--inner-5x-large {
     padding: rem($cmds-g-spacing-5x-large);
 }
 
+.cmds-g-spacing--inner-6x-large,
 .cmds-spacing--inner-6x-large {
     padding: rem($cmds-g-spacing-6x-large);
 }
