@@ -1,3 +1,7 @@
+#### 9.1.0 (5 Dec 2022)
+* Add: `onOpen` and `onClose` hooks.
+* Fixes: `clickOutside` to only trigger when the `OverflowMenu` is open.
+
 #### 9.0.0 (26 Sep 2022)
 * Remove: `version` property.
 

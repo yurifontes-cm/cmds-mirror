@@ -1,3 +1,9 @@
+#### 5.1.2 (30 Oct 2022)
+* Fix: Radio now correctly exports Es modules.
+
+#### 5.1.1 (25 Oct 2022)
+* Fix: added in `qa-choice-label` hook to reduce upgrade friction from `<Choice>` with regression tests.
+
 #### 5.1.0 (21 Sep 2022)
 * Add: `size` property - defaults to `16` with option for larger checkbox `20` in rarer cases.
 

@@ -1184,7 +1184,70 @@ const InteractionClasses = () => (
     </div>
 );
 
+const ButtonComponent = () => {
+    return (
+        <div style={{display: 'flex', gap: '12px'}}>
+            <button className="cmds-g-button cmds-g-button--primary">Create campaign</button>
+            <button disabled={true} className="cmds-g-button cmds-g-button--primary">Create campaign</button>
+            <button className="cmds-g-button cmds-g-button--secondary">Export</button>
+            <button disabled={true} className="cmds-g-button cmds-g-button--secondary">Export</button>
+
+            <button className="cmds-g-button cmds-g-button--primary">
+                <span class="cmds-g-button__inner">
+                    <span class="cmds-g-button__text">Define details</span>
+                    <svg aria-hidden="true" class="cmds-g-icon cmds-g-icon--size-16" fill="currentColor" viewBox="0 0 14 12">
+                        <path
+                            d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                            fill-rule="evenodd"></path>
+                    </svg>
+                </span>
+            </button>
+            <button className="cmds-g-button cmds-g-button--secondary">
+                <span class="cmds-g-button__inner">
+                    <span class="cmds-g-button__text">Define details</span>
+                    <svg aria-hidden="true" class="cmds-g-icon cmds-g-icon--size-16" fill="currentColor" viewBox="0 0 14 12">
+                        <path
+                            d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+                            fill-rule="evenodd"></path>
+                    </svg>
+                </span>
+            </button>
+
+        </div>
+    )
+}
+
+const IconComponent = () => {
+    return (
+        <div>
+            <svg
+                aria-hidden="true"
+                className={`cmds-g-icon cmds-g-icon--size-16 cmds-g-icon--block`}
+                focusable="false"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke={'currentColor'}
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{}}
+                xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 16v-4M12 8h.01" />
+            </svg>
+        </div>
+    )
+}
+
 const examples = [
+    {
+        name: 'Button component',
+        component: ButtonComponent,
+    },
+    {
+        name: 'Icon component',
+        component: IconComponent,
+    },
     {
         name: 'Envelope typography',
         component: EnvelopeTypographyExample,

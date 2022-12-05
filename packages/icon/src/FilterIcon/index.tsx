@@ -13,7 +13,7 @@ class FilterIcon extends PureComponent<Props, {}> {
         return (
             <Icon
                 fill="none"
-                viewBox="0 -2 24 22"
+                viewBox="0 -2 18 18"
                 stroke={color}
                 strokeWidth="1.5"
                 strokeLinecap="round"
