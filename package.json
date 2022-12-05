@@ -90,7 +90,7 @@
     "@cmds/modal": "^16.2.1",
     "@cmds/overflow-menu": "^9.1.0",
     "@cmds/progress": "^6.0.0",
-    "@cmds/radio": "^5.1.2",
+    "@cmds/radio": "^5.1.3-0",
     "@cmds/radio-panel": "^5.0.2",
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^13.0.0",
