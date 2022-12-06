@@ -56,8 +56,6 @@ interface RadioProps {
     size?: '16' | '20';
 }
 
-// TODO: investigate radio's last change in master
-
 const Radio = forwardRef<HTMLInputElement, RadioProps>(({
     autoFocus,
     checked,
@@ -76,7 +74,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
             className={classNames({
                 'cmds-radio': true,
                 [`cmds-radio--size-${size}`]: true,
-                [`cmds-radio--hide-label`]: hideLabel,
                 [`qa-radio-${id}`]: !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
                 [`cmds-radio--is-disabled`]: disabled,
@@ -88,6 +85,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(({
             name={name}
             ref={ref}
             label={label}
+            hideLabel={hideLabel}
             {...inputProps}
         />
     );
