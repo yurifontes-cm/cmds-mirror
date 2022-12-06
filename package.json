@@ -103,7 +103,7 @@
     "@cmds/steps": "^1.9.2",
     "@cmds/sub-navigation": "^1.3.0",
     "@cmds/table": "^16.0.2",
-    "@cmds/tabs": "^7.0.0",
+    "@cmds/tabs": "^7.0.1",
     "@cmds/tag": "^0.3.0",
     "@cmds/textarea": "^14.0.0",
     "@cmds/toast": "^11.0.0",
