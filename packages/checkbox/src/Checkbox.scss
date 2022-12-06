@@ -14,17 +14,17 @@
     --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
     --solar-interface-checkbox-hover-box-outer-ring-size: 0px;
 
-    --solar-interface-checkbox-focus-box-border-color: var($cmds-g-color-blue-400);
+    --solar-interface-checkbox-focus-box-border-color: $cmds-g-color-blue-400;
 
-    --solar-interface-checkbox-checked-box-background: var($cmds-g-color-blue-400);
-    --solar-interface-checkbox-checked-box-border-color: var($cmds-g-color-blue-400);
+    --solar-interface-checkbox-checked-box-background: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-box-border-color: $cmds-g-color-blue-400;
 
-    --solar-interface-checkbox-checked-hover-box-border-color: var($cmds-g-color-blue-400);
+    --solar-interface-checkbox-checked-hover-box-border-color: $cmds-g-color-blue-400;
 
     --solar-interface-checkbox-checked-focus-box-inner-ring-size: 2px;
     --solar-interface-checkbox-checked-focus-box-inner-ring-color: $cmds-g-color-white;
     --solar-interface-checkbox-checked-focus-box-outer-ring-size: 4px;
-    --solar-interface-checkbox-checked-focus-box-outer-ring-color: var($cmds-g-color-blue-400);
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;
     --solar-interface-checkbox-sibling-margin: rem($cmds-g-space-small) 0 0 0;
     --solar-interface-checkbox-label-font-size: var(--cmds-interface-checkbox-label-font-size);   
 }
