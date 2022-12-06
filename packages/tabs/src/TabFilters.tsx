@@ -1,13 +1,8 @@
 import React from 'react';
 import classNames from 'classnames';
 import {Select as SolarSelect} from '@solar/react-select';
+import {TabFilterItem} from './TabFilterItemDataType';
 import './TabFilters.scss';
-
-export interface TabFilterItem {
-    label: string;
-    supplementaryText?: string;
-    id: string;
-}
 
 interface TabFiltersProps {
     /**
