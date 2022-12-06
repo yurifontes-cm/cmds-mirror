@@ -1,5 +1,5 @@
-#### 16.0.0 (2022)
-* Change: Update internals to use Solar (universal component library).
+#### 16.0.0 (7 Dec 2022)
+* Change: Update internals to use our @solar library.
 * Change: Remove HTML Input props extension of type.
 
 #### 15.0.1 (29 Sep 2022)
