@@ -35,9 +35,9 @@
     --solar-interface-toggle-checked-focus-track-background-color: $cmds-toggle-checked-background-color;
     --solar-interface-toggle-checked-focus-thumb-background-color: $cmds-toggle-nib-background-color;
     --solar-interface-toggle-checked-focus-thumb-box-shadow: $cmds-toggle-focus-shadow;
-    user-select: none;
     position: relative;
     transition: background-color $cmds-g-transition-base $cmds-g-transition-ease;
+    user-select: none;
 }
 
 .cmds-toggle.cmds-toggle--orientation-default {
