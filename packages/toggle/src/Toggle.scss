@@ -1,91 +1,54 @@
 @import '@cmds/css-internal/index.scss';
+@import '@solar/react-toggle/dist/style.css';
 @import './ComponentVariables.scss';
 
-.cmds-toggle.is-disabled .cmds-toggle__inner {
-    opacity: $cmds-g-opacity-disabled;
-}
-
-.cmds-toggle.is-disabled .cmds-toggle__label {
-    cursor: auto;
-}
-
-.cmds-toggle__inner {
-    align-items: center;
-    display: flex;
-}
-
 /**
- * Text-only label for the toggle.
+ * Solar things
  */
 
-.cmds-toggle__legend {
-    color: $cmds-g-color-dark-grey;
-    cursor: pointer;
+.cmds-toggle {
+    --solar-interface-toggle-font-size: 16px;
+
+    --solar-interface-toggle-track-background-color: $cmds-toggle-background-color;
+    --solar-interface-toggle-height: rem($cmds-toggle-height);
+    --solar-interface-toggle-width: rem($cmds-toggle-width);
+
+    --solar-interface-toggle-gap: 10px;
+
+    --solar-interface-toggle-thumb-background-color: $cmds-toggle-nib-background-color;
+    --solar-interface-toggle-thumb-size: rem($cmds-toggle-nib-size);
+    --solar-interface-toggle-thumb-box-shadow: $cmds-toggle-nib-shadow;
+    --solar-interface-toggle-thumb-transform: translateX(-9px);
+
+    --solar-interface-toggle-hover-track-background-color: $cmds-toggle-hover-background-color;
+    --solar-interface-toggle-hover-thumb-box-shadow: $cmds-toggle-nib-shadow;
+
+    --solar-interface-toggle-focus-thumb-box-shadow: $cmds-toggle-focus-shadow;
+
+    --solar-interface-toggle-checked-track-background-color: $cmds-toggle-checked-background-color;
+    --solar-interface-toggle-checked-thumb-box-shadow: $cmds-toggle-nib-shadow;
+    --solar-interface-toggle-checked-thumb-transform: translateX(10px);
+
+    --solar-interface-toggle-checked-hover-track-background-color: $cmds-toggle-checked-hover-background-color;
+    --solar-interface-toggle-checked-hover-thumb-box-shadow: $cmds-toggle-nib-shadow;
+
+    --solar-interface-toggle-checked-focus-track-background-color: $cmds-toggle-checked-background-color;
+    --solar-interface-toggle-checked-focus-thumb-background-color: $cmds-toggle-nib-background-color;
+    --solar-interface-toggle-checked-focus-thumb-box-shadow: $cmds-toggle-focus-shadow;
+    position: relative;
+    transition: background-color $cmds-g-transition-base $cmds-g-transition-ease;
+    user-select: none;
 }
 
-.cmds-toggle.cmds-toggle--orientation-reversed .cmds-toggle__legend {
-    margin-left: rem(10);
+.cmds-toggle.cmds-toggle--orientation-default {
+    --solar-interface-toggle-label-order: -1;
+    --solar-interface-toggle-gap: 0;
 }
 
-/**
- * The Toggle “checkbox”.
- *
- * This rule uses `:not` to avoid breaking any associated snapshot tests (in implementation) in 6.7.6.
- * Normally this would be scoped to `.cmds-toggle--orientation-default` and the .tsx file updated.
- */
-
-.cmds-toggle:not(.cmds-toggle--orientation-reversed) .cmds-toggle__box {
-    margin-left: rem(10);
-}
-
-.cmds-toggle.cmds-toggle--orientation-reversed .cmds-toggle__box {
-    order: -1;
-}
-
-.cmds-g-visuallyhidden:not(.cmds-toggle--orientation-reversed) + .cmds-toggle__box {
-    margin-left: 0;
+.cmds-toggle.cmds-toggle--orientation-default .cmds-toggle__label {
+    margin-right: rem(10);
 }
 
 .cmds-toggle__label {
-    background-color: $cmds-toggle-background-color;
-    border-radius: rem($cmds-toggle-border-radius);
-    display: block;
-    height: rem($cmds-toggle-height);
-    position: relative;
-    transition: background-color $cmds-g-transition-base $cmds-g-transition-ease;
-    width: rem($cmds-toggle-width);
-}
-
-.cmds-toggle__label::after {
-    background-color: $cmds-toggle-nib-background-color;
-    border-radius: 50%;
-    box-shadow: $cmds-toggle-nib-shadow;
-    content: '';
-    height: rem($cmds-toggle-nib-size);
-    left: 0;
-    position: absolute;
-    top: rem($cmds-toggle-nib-inset);
-    transition: transform $cmds-g-transition-fast, box-shadow $cmds-g-transition-instant;
-    width: rem($cmds-toggle-nib-size);
-}
-
-.cmds-toggle__checkbox:checked + .cmds-toggle__label {
-    background-color: $cmds-toggle-checked-background-color;
-}
-
-.cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
-    transform: translateX(19px);
-}
-
-.cmds-toggle__checkbox:hover + .cmds-toggle__label {
-    background-color: $cmds-toggle-hover-background-color;
-}
-
-.cmds-toggle__checkbox:checked:hover + .cmds-toggle__label {
-    background-color: $cmds-toggle-checked-hover-background-color;
-}
-
-.cmds-toggle__checkbox:focus + .cmds-toggle__label::after {
-    box-shadow: $cmds-toggle-focus-shadow;
-    outline: 0;
+    color: $cmds-toggle-label-text-color;
 }

@@ -72,6 +72,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const {size} = exampleState;
 
+    console.log('checked items: ', checkedItems);
+
     return (
         <div style={parentStyles}>
            <React.Fragment>
