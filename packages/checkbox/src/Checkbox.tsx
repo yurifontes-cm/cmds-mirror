@@ -4,6 +4,10 @@ import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
 import './Checkbox.scss';
 
 interface CheckboxProps {
+    /**
+     *  For use when a ReactNode is used for label so screen readers can better represent the checkbox.
+     */
+    ariaLabel?: string;
      /**
      * Allows the Checkbox to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
@@ -60,6 +64,7 @@ interface CheckboxProps {
 }
 
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
+    ariaLabel,
     autoFocus,
     checked,
     disabled = false,
@@ -77,6 +82,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
 
     return (
         <SolarCheckbox
+            aria-label={ariaLabel}
             autoFocus={autoFocus}
             ref={ref}
             label={label}
