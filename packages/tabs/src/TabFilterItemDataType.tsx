@@ -1,6 +1,6 @@
 import React from 'react';
 
-export interface TabFilterItem {
+interface TabFilterItem {
     label: string;
     supplementaryText?: string;
     id: string;
@@ -10,4 +10,4 @@ const NoOpComponent = (props: TabFilterItem) => {
     return <div />;
 };
 
-export {NoOpComponent};
+export {NoOpComponent, TabFilterItem};
