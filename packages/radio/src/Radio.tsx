@@ -32,7 +32,7 @@ interface RadioProps {
     /**
      * Provides a label for the component. Hide with `hideLabel`.
      */
-    label: string;
+    label: React.ReactNode;
     /**
      * Sets the component to require user input for successful form submission.
      */
