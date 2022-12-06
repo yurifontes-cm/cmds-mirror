@@ -1,3 +1,6 @@
+#### 11.0.0 (6 Dec 2022)
+* Change: re-do the internals of CMDS checkbox to use our @solar library. This is a defensive breaking change, and does not change the interface at all.
+
 #### 10.2.1 (11 Nov 2022)
 * Fix: Ensure size doesn't override the font size label variable
 
