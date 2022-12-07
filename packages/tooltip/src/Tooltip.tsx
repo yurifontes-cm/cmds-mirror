@@ -145,16 +145,7 @@ const Tooltip = ({
     textAlign,
 }: Props) => {
 
-    const classList = classNames({
-        'cmds-tooltip': true,
-        'cmds-tooltip--nowrap': width === 'auto',
-        [`cmds-tooltip--${type}`]: type,
-        [`cmds-tooltip--${position}`]: position,
-        'cmds-tooltip--block': !isInline,
-        [`cmds-tooltip--text-align-${textAlign}`]: textAlign,
-        [`qa-tooltip-${id}`]: id && !qaOverride,
-        [`qa-${qaOverride}`]: qaOverride,
-    });
+  
 
     const Tag = isInline ? 'span' : 'div';
 
@@ -190,6 +181,18 @@ const Tooltip = ({
         'left-middle': 'right-middle',
         'right-middle': 'left-middle',
     }
+
+    const classList = classNames({
+        'cmds-tooltip': true,
+        'cmds-tooltip--nowrap': width === 'auto',
+        [`cmds-tooltip--${type}`]: type,
+        [`cmds-tooltip--${position}`]: position,
+        [`cmds-tooltip--arrow-${arrowPositions[position]}`]: true,
+        'cmds-tooltip--block': !isInline,
+        [`cmds-tooltip--text-align-${textAlign}`]: textAlign,
+        [`qa-tooltip-${id}`]: id && !qaOverride,
+        [`qa-${qaOverride}`]: qaOverride,
+    });
 
     const displayTooltipBubble = (content: React.ReactNode) => {
         return (
