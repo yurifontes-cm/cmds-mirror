@@ -283,6 +283,7 @@ const conditionalProperties: ConditionalProperty[] = [];
  */
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
+// eslint-disable-next-line complexity
 const TooltipExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         position: 'bottom-right',
@@ -633,8 +634,8 @@ console.log('Clicked the star button')
                                             {exampleState.trigger === 'inline' && ` to your page`}
                                         </React.Fragment>
                                     ) : null}
-                                    {exampleState.viewCategory === 'component-tooltipcontrolled' ?
-                                        <React.Fragment>
+                                    {exampleState.viewCategory === 'component-tooltipcontrolled'
+                                        ? <React.Fragment>
                                             <TooltipControlled
                                                 id="default-tooltipcontrolled"
                                                 type={exampleState.type}
