@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
-import {Checkbox} from '@cmds/checkbox';
+import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
 import {StarIcon} from '@cmds/icon';
 import './Card.scss';
 
@@ -249,14 +249,14 @@ class Card extends PureComponent<CardProps> {
         return (
             <div className={classList}>
                 {isSelectable && onSelect && (
-                    <Checkbox
-                        size="20"
+                    <SolarCheckbox
+                        className="cmds-card__checkbox"
                         id={`card-choice-${id}`}
                         checked={isSelected}
                         disabled={isSelectableVisible === false} // disallow keyboard access to component
                         hideLabel={true}
                         name="selectable-cards"
-                        label={label}
+                        label={label as string}
                         onChange={onSelect}
                     />
                 )}
