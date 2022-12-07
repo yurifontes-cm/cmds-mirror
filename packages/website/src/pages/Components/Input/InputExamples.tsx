@@ -70,6 +70,7 @@ const controls = [
     {
         name: 'Attributes',
         viewCategories: ['single'],
+        viewSubCategories: ['input'],
         id: 'attributes',
         type: 'options',
         values: [

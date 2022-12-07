@@ -1,50 +1,43 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
-
-/**
- * Styles
- */
+@import '@solar/react-input/dist/style.css';
 
 .cmds-input {
-    -webkit-appearance: none;
-    background-color: $cmds-input-background-color;
-    border: 0;
-    border-radius: rem($cmds-input-border-radius);
-    box-shadow: $cmds-input-box-shadow;
-    box-sizing: border-box;
-    color: $cmds-input-text-color;
-    font-size: rem($cmds-input-font-size);
-    line-height: $cmds-input-line-height;
+    --solar-interface-input-border-color: $cmds-g-color-border-primary;
+    --solar-interface-input-hover-border-color: $cmds-g-color-grey-200;
+
+    --solar-interface-input-hover-shadow-size: 6px;
+    --solar-interface-input-hover-shadow-color: $cmds-g-color-grey-100;
+
+    --solar-interface-input-hover-outer-ring-size: 0;
+
+    --solar-interface-input-focus-inner-ring-size: 2px;
+    --solar-interface-input-focus-inner-ring-color: $cmds-g-color-white;
+
+    --solar-interface-input-focus-outer-ring-size: 4px;
+    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
+
     min-height: rem($cmds-input-min-height);
-    outline: 0;
-    padding: rem($cmds-input-padding-vertical) rem($cmds-input-padding-horizontal);
-    transition: $cmds-input-transition;
-    width: 100%;
+}
 
-    &:hover {
-        box-shadow: $cmds-input-hover-shadow;
-    }
+.cmds-input:focus {
+    --solar-interface-input-border-color: $cmds-g-form-focus-border-color;
+}
 
-    &:focus {
-        box-shadow: $cmds-input-focus-shadow;
-    }
+.cmds-input.is-invalid {
+    --solar-interface-input-border-color: $cmds-g-form-invalid-focus-border-color;
+    --solar-interface-input-hover-border-color: $cmds-g-form-invalid-focus-border-color;
 
-    &:disabled {
-        opacity: $cmds-g-opacity-disabled;
-    }
+    --solar-interface-input-hover-inner-ring-size: 6px;
+    --solar-interface-input-hover-inner-ring-color: $cmds-g-color-grey-100;
 
-    &.is-invalid {
-        box-shadow: $cmds-input-invalid-shadow;
-    }
+    --solar-interface-input-hover-outer-ring-size: 0;
 
-    &.is-invalid:hover {
-        box-shadow: $cmds-input-invalid-hover-shadow;
-    }
+    --solar-interface-input-focus-inner-ring-size: 2px;
+    --solar-interface-input-focus-inner-ring-color: $cmds-g-color-white;
 
-    &.is-invalid:focus,
-    &.is-invalid:focus:hover {
-        box-shadow: $cmds-input-invalid-focus-shadow;
-    }
+    --solar-interface-input-focus-outer-ring-size: 4px;
+    --solar-interface-input-focus-outer-ring-color: $cmds-g-color-blue-400;
 }
 
 /**
