@@ -83,7 +83,7 @@
     "@cmds/textarea": "^15.0.0",
     "@cmds/toast": "^11.0.0",
     "@cmds/toggle": "^8.0.0",
-    "@cmds/tooltip": "^9.0.1-2",
+    "@cmds/tooltip": "^9.0.1-3",
     "@cmds/typeahead": "^16.0.0",
     "clipboard": "^2.0.4",
     "copy-webpack-plugin": "^9.0.1",
