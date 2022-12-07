@@ -1,4 +1,5 @@
 @import '@cmds/css-internal/index.scss';
+@import '@solar/react-checkbox/dist/style.css';
 @import './ComponentVariables.scss';
 
 :root {
@@ -100,11 +101,13 @@
 }
 
 .cmds-card__thumbnail {
+    --cmds-card-border-radius: rem($cmds-card-border-radius);
+
     align-items: flex-start;
     background-color: rgba($cmds-g-color-light-grey, 0.5);
     border-bottom: 1px solid $cmds-card-thumbnail-border-color;
-    border-top-left-radius: inherit;
-    border-top-right-radius: inherit;
+    border-top-left-radius: calc(var(--cmds-card-border-radius) - 1px);
+    border-top-right-radius: calc(var(--cmds-card-border-radius) - 1px);
     display: flex;
     height: var(--cmds-interface-card-thumbnail-height);
     justify-content: center;
@@ -267,99 +270,61 @@
  *
  * These styles are isolated to selectable Cards only. They follow the same methods used in the Tr selectable data table.
  * ⚠️ These must be descendant selectors to avoid styles leaking into checkboxes used in the flexible content area.
- *
- * 1. Required for IE11.
- * 2. This will appear in any modern browser that supports @supports, so this will not show in IE11.
- * 3. Override IE11 styles in modern browsers – all can be removed when we stop supporting IE11.
  */
+
+.cmds-card__checkbox {
+    --solar-interface-checkbox-box-border-color: $cmds-g-color-grey-medium;
+    --solar-interface-checkbox-hover-box-border-color: var(--solar-interface-checkbox-box-border-color);
+    --solar-interface-checkbox-focus-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-box-border-weight: 2px;
+    --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
+    --solar-interface-checkbox-box-height: 20px;
+    --solar-interface-checkbox-box-width: 20px;
+    --solar-interface-checkbox-tick-top: 4px;
+    --solar-interface-checkbox-tick-short-tail-length: 6px;
+    --solar-interface-checkbox-tick-long-tail-length: 11px;
+    --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
+    --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
+    --solar-interface-checkbox-focus-box-inner-ring-size: 4px;
+    --solar-interface-checkbox-focus-box-inner-ring-color: rgba(240, 240, 240, 0.5);
+    --solar-interface-checkbox-checked-hover-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-box-background: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;
+}
 
 .cmds-card.is-selectable {
     position: relative;
 }
 
-.cmds-card.is-selectable > .cmds-checkbox {
-    bottom: 0;
-    display: flex;
+.cmds-card.is-selectable > .cmds-card__checkbox {
     left: rem(-28);
+    opacity: 0;
     position: absolute;
-    top: -4px;
+    transition: opacity 0.1s $cmds-g-transition-ease-out;
 }
 
-.cmds-card.is-selectable > .cmds-checkbox {
-    .cmds-checkbox-input {
-        top: initial;
-    }
-
-    .cmds-checkbox-input {
-        // [1]
-        opacity: 0;
-        transition: opacity 0.1s $cmds-g-transition-ease-out;
-    }
-}
-
-.cmds-card.is-selectable > .cmds-checkbox.is-selected .cmds-checkbox-input,
-.cmds-card.is-selectable > .cmds-checkbox:hover .cmds-checkbox-input,
-.cmds-card.is-selectable > .cmds-checkbox:focus .cmds-checkbox-input {
-    opacity: 1; // [1]
-}
-
-@supports (-webkit-appearance: none) {
-    // [2]
-    .cmds-card.is-selectable > .cmds-checkbox .cmds-checkbox-input,
-    .cmds-card.is-selectable.is-selected > .cmds-checkbox .cmds-checkbox-input,
-    .cmds-card.is-selectable:hover > .cmds-checkbox .cmds-checkbox-input,
-    .cmds-card.is-selectable:focus > .cmds-checkbox .cmds-checkbox-input {
-        opacity: 0; // [3]
-    }
-
-    .cmds-card.is-selectable > .cmds-checkbox .cmds-checkbox-styled {
-        opacity: 0;
-        transition: opacity 0.1s $cmds-g-transition-ease-out, box-shadow 0.1s $cmds-g-transition-ease-in-out;
-    }
-
-    .cmds-card.is-selectable > .cmds-checkbox .cmds-checkbox-input:focus + .cmds-checkbox-styled {
-        box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
-        opacity: 1;
-    }
-
-    .cmds-card.is-selectable:hover > .cmds-checkbox .cmds-checkbox-styled,
-    .cmds-card.is-selectable:focus > .cmds-checkbox .cmds-checkbox-styled {
-        opacity: 1;
-    }
+.cmds-card.is-selectable:hover > .cmds-card__checkbox,
+.cmds-card.is-selectable:focus > .cmds-card__checkbox,
+.cmds-card.is-selectable > .cmds-card__checkbox:focus-within {
+    opacity: 1;
 }
 
 /**
  * Checkboxes always visible.
  */
 
-.cmds-card.is-selectable.is-selectable--visible > .cmds-checkbox {
-    .cmds-checkbox-input,
-    .cmds-checkbox-styled {
-        opacity: 1;
-    }
-}
-
-@supports (-webkit-appearance: none) {
-    // [3]
-    .cmds-card.is-selectable.is-selectable--visible > .cmds-checkbox .cmds-checkbox-input {
-        opacity: 0;
-    }
+.cmds-card.is-selectable.is-selectable--visible > .cmds-card__checkbox {
+    opacity: 1;
 }
 
 /**
  * Checkboxes hidden.
  */
 
-.cmds-card.is-selectable.is-selectable--hidden > .cmds-checkbox {
-    .cmds-checkbox-input {
-        pointer-events: none;
-    }
-
-    .cmds-checkbox-input,
-    .cmds-checkbox-input:focus + .cmds-checkbox-styled,
-    .cmds-checkbox-styled {
-        opacity: 0;
-    }
+.cmds-card.is-selectable.is-selectable--hidden > .cmds-card__checkbox {
+    opacity: 0;
+    pointer-events: none;
 }
 
 /**

@@ -1,4 +1,5 @@
 import React, {useRef, forwardRef, useEffect} from 'react';
+import {Input as SolarInput} from '@solar/react-input';
 import classNames from 'classnames';
 import {IconButton} from '@cmds/button';
 import {SearchIcon, CloseIcon} from '@cmds/icon';
@@ -55,7 +56,7 @@ interface Props {
     qaOverride?: string;
 }
 
-const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
+const SearchInput = forwardRef<HTMLInputElement, Props>(({
     autoFocus,
     hideLabel = true,
     id,
@@ -67,7 +68,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
     qaOverride,
     value,
     ...props
-}: Props & React.HTMLProps<HTMLInputElement>, ref) => {
+}: Props, ref) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -96,7 +97,7 @@ const SearchInput = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInp
                     className="cmds-search-input__inner"
                     ref={inputRef}
                 >
-                    <input
+                    <SolarInput
                         {...props}
                         aria-label={label}
                         autoFocus={autoFocus}

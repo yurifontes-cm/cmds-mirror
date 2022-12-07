@@ -1,6 +1,6 @@
 {
   "name": "@cmds/card",
-  "version": "8.0.1",
+  "version": "9.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -48,7 +48,8 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/checkbox": "^10.1.5",
-    "@cmds/css-internal": "^6.1.0"
+    "@cmds/css-internal": "^7.0.0",
+    "@solar/react-checkbox": "^0.0.29"
   },
   "devDependencies": {
     "@cmds/card-layout": "^0.3.0",

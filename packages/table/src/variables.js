@@ -10,20 +10,6 @@ const categories = {
 }
 
 const variables = [
-
-    {
-        'id': '$cmds-table-choice-input-size',
-        'value': '20',
-        category: categories.size,
-        displayProperty: 'padding',
-    },
-    {
-        'id': '$cmds-table-choice-input-inner-size',
-        'value': '6',
-        category: categories.size,
-        displayProperty: 'padding',
-    },
-
     {
         'id': '$cmds-tr-favorite-icon-dimensions',
         'value': '40',
@@ -173,18 +159,6 @@ const variables = [
         'value': '$cmds-g-space-tiny',
         category: categories.spacing,
         displayProperty: 'padding',
-    },
-    {
-        'id': '$cmds-table-choice-border-radius',
-        'value': '$cmds-g-border-radius-small',
-        category: categories.border,
-        displayProperty: 'border-radius',
-    },
-    {
-        'id': '$cmds-table-choice-border-width',
-        'value': '2',
-        category: categories.border,
-        displayProperty: 'border',
     },
     {
         'id': '$cmds-table-th-text-color',
