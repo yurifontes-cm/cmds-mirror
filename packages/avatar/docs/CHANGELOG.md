@@ -1,3 +1,6 @@
+#### 1.0.0 (8 Dec 2022)
+* Change: Replace internals with `@solar/react-avatar`.
+
 #### 0.2.0 (23 May 2022)
 * Add: `customFallback` property to allow a custom fallback when `name` does not return initials and no `avatarUrl` is returned.
 
