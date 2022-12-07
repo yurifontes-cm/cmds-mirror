@@ -48,7 +48,7 @@
   "dependencies": {
     "@cm-utils/react-click-outside": "^3.0.2",
     "@cmds/css-internal": "^6.1.0",
-    "@solar/react-tooltip": "^0.0.32",
+    "@solar/react-tooltip": "^0.0.33",
     "prop-types": "^15.7.2"
   },
   "peerDependencies": {
