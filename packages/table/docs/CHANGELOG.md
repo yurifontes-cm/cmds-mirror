@@ -1,4 +1,4 @@
-#### 17.0.0 (17 Nov 2022)
+#### 17.0.1 (7 Dec 2022)
 * Change: Replace checkbox in selectable table rows with `@solar/react-checkbox`.
 
 #### 16.0.2 (16 Nov 2022)
