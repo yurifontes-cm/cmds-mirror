@@ -145,8 +145,6 @@ const Tooltip = ({
     textAlign,
 }: Props) => {
 
-  
-
     const Tag = isInline ? 'span' : 'div';
 
     const tooltipVisibilityStyle = generateTooltipVisibilityStyle({
@@ -187,7 +185,6 @@ const Tooltip = ({
         'cmds-tooltip--nowrap': width === 'auto',
         [`cmds-tooltip--${type}`]: type,
         [`cmds-tooltip--${position}`]: position,
-        [`cmds-tooltip--arrow-${arrowPositions[position]}`]: true,
         'cmds-tooltip--block': !isInline,
         [`cmds-tooltip--text-align-${textAlign}`]: textAlign,
         [`qa-tooltip-${id}`]: id && !qaOverride,
