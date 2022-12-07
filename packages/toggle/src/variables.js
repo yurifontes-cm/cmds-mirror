@@ -23,10 +23,16 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-toggle-border-radius',
-        'value': '10',
-        category: categories.border,
-        displayProperty: 'border-radius',
+        'id': '$cmds-toggle-nib-background-color',
+        'value': '$cmds-g-color-white',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-toggle-nib-size',
+        'value': '24',
+        category: categories.size,
+        displayProperty: 'padding',
     },
     {
         'id': '$cmds-toggle-height',
@@ -41,52 +47,10 @@ const variables = [
         displayProperty: 'padding',
     },
     {
-        'id': '$cmds-toggle-nib-background-color',
-        'value': '$cmds-g-color-white',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         'id': '$cmds-toggle-nib-size',
         'value': '24',
         category: categories.size,
         displayProperty: 'padding',
-    },
-    {
-        'id': '$cmds-toggle-nib-inset',
-        'value': '-4',
-        category: categories.size,
-        displayProperty: 'padding',
-    },
-    {
-        'id': '$cmds-toggle-checked-background-color',
-        'value': '$cmds-g-color-green-700',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-toggle-focus-border-color',
-        'value': '$cmds-g-color-blue-500',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-toggle-focus-glow-color',
-        'value': 'rgba(63, 71, 80, 0.25)',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        'id': '$cmds-toggle-focus-shadow',
-        'value': 'inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-toggle-focus-border-color, 0 0 0 2px $cmds-toggle-focus-glow-color',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
-        'id': '$cmds-toggle-hover-background-color',
-        'value': '$cmds-g-color-grey-600',
-        category: categories.color,
-        displayProperty: 'background',
     },
     {
         'id': '$cmds-toggle-nib-shadow',
@@ -97,6 +61,12 @@ const variables = [
     {
         'id': '$cmds-toggle-checked-background-color',
         'value': '$cmds-g-legacy-color-green-700',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-toggle-hover-background-color',
+        'value': '$cmds-g-color-grey-600',
         category: categories.color,
         displayProperty: 'background',
     },

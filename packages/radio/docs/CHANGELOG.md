@@ -1,3 +1,6 @@
+#### 6.0.0 (7 Dec 2022)
+* Change: Replace internals of CMDS Radio with `@solar/react-radio`.
+
 #### 5.1.2 (30 Oct 2022)
 * Fix: Radio now correctly exports Es modules.
 
