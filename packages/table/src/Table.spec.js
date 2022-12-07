@@ -495,7 +495,7 @@ describe('Table', () => {
         );
 
         expect(container.querySelectorAll('.cmds-tr.is-selectable').length).toEqual(2);
-        expect(container.querySelectorAll('.cmds-tr.is-selectable .cmds-td:first-child .cmds-checkbox').length).toEqual(
+        expect(container.querySelectorAll('.cmds-tr.is-selectable .cmds-td:first-child .cmds-td__checkbox').length).toEqual(
             2
         );
     });

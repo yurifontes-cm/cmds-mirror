@@ -44,6 +44,7 @@ const controls = [
         name: 'Size',
         id: 'size',
         type: 'union',
+        viewCategories: ['choice'],
         values: [
             {
                 id: '16',

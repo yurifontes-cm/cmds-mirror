@@ -16,35 +16,7 @@ import {Lozenge} from '@cmds/lozenge';
  */
 const controls = [
     {
-        name: 'Examples',
-        id: 'viewCategory',
-        type: 'union',
-        values: [
-            {
-                name: 'Choice',
-                id: 'choice',
-            },
-            {
-                name: 'Compositions',
-                id: 'compositions',
-            },
-        ],
-    },
-    {
-        name: 'Composition',
-        type: 'union',
-        id: 'compositionType',
-        viewCategories: ['compositions'],
-        values: [
-            {
-                name: 'Nested',
-                id: 'nested',
-            },
-        ],
-    },
-    {
         name: 'Type',
-        viewCategories: ['choice'],
         id: 'type',
         type: 'union',
         values: [

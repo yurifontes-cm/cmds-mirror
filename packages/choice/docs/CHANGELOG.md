@@ -1,3 +1,6 @@
+#### 5.0.0 (7 Dec 2022)
+* Change: Replace internals of Choice with `@solar/react-choice`.
+
 #### 4.0.1 (4 Oct 2022)
 * Remove: `none` and `list` from appearance types.
 

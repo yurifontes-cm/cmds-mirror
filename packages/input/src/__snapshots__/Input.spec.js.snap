@@ -19,10 +19,11 @@ exports[`Input should render correctly 1`] = `
           class=""
         >
           <input
-            class="cmds-input qa-input-yep"
+            class="solar-input qa-input-yep cmds-input qa-input-yep"
             id="yep"
             maxlength="255"
             type="text"
+            value=""
           />
         </div>
         <div
