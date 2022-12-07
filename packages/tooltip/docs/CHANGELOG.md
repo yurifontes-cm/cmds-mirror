@@ -1,4 +1,4 @@
-#### 10.0.0 ()
+#### 10.0.0 (8 Dec 2022)
 * Change: Update internals to use Solar (universal component library).
 * Change: Rewrite component in Typescript with Type definitions.
 * Remove: `version` property.
