@@ -1,3 +1,6 @@
+#### 14.0.0 (7 Dec 2022)
+* Change: Replace the internals of the Select with `@solar/react-select`.
+
 #### 13.0.0 (29 Sep 2022)
 * Update: Focus state with existing CMDS focus ring style for consistency.
 * Add: Hover state to introduce consistency.

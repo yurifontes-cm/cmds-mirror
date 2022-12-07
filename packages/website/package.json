@@ -67,7 +67,7 @@
     "@cmds/progress": "^6.0.0",
     "@cmds/radio": "^6.0.0",
     "@cmds/radio-panel": "^5.0.2",
-    "@cmds/select": "^13.0.0",
+    "@cmds/select": "^13.0.1-2",
     "@cmds/skeleton-loader": "^3.2.4",
     "@cmds/snackbar": "^0.1.4",
     "@cmds/spacing": "^3.2.4",

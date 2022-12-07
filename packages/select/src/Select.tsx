@@ -1,8 +1,8 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import {Select as SolarSelect} from '@solar/react-select';
 import './Select.scss';
-import {CaretIcon} from '@cmds/icon';
 import {FormHint} from '@cmds/form-hint';
 
 interface Props {
@@ -109,6 +109,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             disabled,
             required,
             qaOverride,
+            ref,
             ...props
         } = this.props;
 
@@ -133,7 +134,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                 <div className={classNames({'cmds-select__connect-right': connectRight})}>
                     <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
                         <span className="cmds-select-inner">
-                            <select
+                            <SolarSelect
                                 {...props}
                                 aria-invalid={isInvalid && true}
                                 className={classNames({
@@ -153,10 +154,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                                 )}
 
                                 {children}
-                            </select>
-                            <span className="cmds-select__icon">
-                                <CaretIcon size="16" />
-                            </span>
+                            </SolarSelect>
                         </span>
                         {Boolean(description || isInvalid) && (
                             <FormHint
