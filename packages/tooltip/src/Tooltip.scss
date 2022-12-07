@@ -107,6 +107,16 @@
     // transform: translateY(-50%);
 }
 
+.cmds-tooltip--left-middle .cmds-tooltip__solar-tooltip.cmds-tooltip__solar-tooltip {
+    --solar-interface-tooltip-arrow-position-right: 0;
+    --solar-interface-tooltip-arrow-position-left: auto;
+}
+
+.cmds-tooltip--right-middle .cmds-tooltip__solar-tooltip.cmds-tooltip__solar-tooltip {
+    --solar-interface-tooltip-arrow-position-right: auto;
+    --solar-interface-tooltip-arrow-position-left: 0;
+}
+
 .cmds-tooltip[class*='top-'] .cmds-tooltip__inner {
     bottom: 100%;
     margin-bottom: rem($cmds-g-spacing);
