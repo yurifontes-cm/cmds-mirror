@@ -34,7 +34,8 @@
 }
 
 .cmds-choice.cmds-choice--panel {
-    --solar-interface-choice-panel-label-padding: var(--cmds-interface-choice-panel-spacing-horizontal) var(--cmds-interface-choice-panel-spacing-vertical);
+    --solar-interface-choice-panel-label-padding: var(--cmds-interface-choice-panel-spacing-horizontal)
+        var(--cmds-interface-choice-panel-spacing-vertical);
     display: var(--cmds-interface-choice-panel-display);
     height: var(--cmds-interface-choice-panel-height);
     width: var(--cmds-interface-choice-panel-width);
@@ -97,7 +98,6 @@
         box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
     width: var(--cmds-interface-choice-panel-width);
 }
-
 
 .cmds-choice__label {
     border: 1px solid $cmds-g-color-grey-300;
