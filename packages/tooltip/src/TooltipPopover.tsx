@@ -50,10 +50,10 @@ const TooltipPopover = forwardRef<HTMLSpanElement, Props>(({
         arrowPosition = 'top-center',
         children,
         id,
-        width,
+        width = '268px',
         qaOverride,
         textAlign,
-        type,
+        type = 'tooltip',
 }: Props, ref) => {
 
     const classList = classNames({
