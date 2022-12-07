@@ -1,3 +1,6 @@
+#### 17.0.0 (17 Nov 2022)
+* Change: Replace checkbox in selectable table rows with `@solar/react-checkbox`.
+
 #### 16.0.2 (16 Nov 2022)
 * Fix: Exclude elements passed into `customRowActionSlot` from inheriting link hover appearance.
 * Fix: Make alignment props for Th and Td optional.
