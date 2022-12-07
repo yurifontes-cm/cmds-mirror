@@ -27,6 +27,10 @@ const controls = [
                 name: 'Horizontal',
                 id: 'isHorizontal',
             },
+            {
+                name: 'Disabled',
+                id: 'isDisabled',
+            },
         ],
     },
 ];
@@ -41,7 +45,7 @@ const controlSetup = {
 
 const InteractiveExample = ({controlState: exampleState}) => {
 
-    const {size} = exampleState;
+    const {size, isDisabled} = exampleState;
 
     const [checkedRadio, setCheckedRadio] = useState('');
 
@@ -70,6 +74,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
            <React.Fragment>
                 <Radio
                     size={size}
+                    disabled={isDisabled}
                     checked={isChecked('1')}
                     onChange={() => {
                         toggleChecked('1');
@@ -80,6 +85,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 />
                 <Radio
                     size={size}
+                    disabled={isDisabled}
                     checked={isChecked('2')}
                     onChange={() => {
                         toggleChecked('2');
@@ -90,6 +96,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 />
                 <Radio
                     size={size}
+                    disabled={isDisabled}
                     checked={isChecked('3')}
                     onChange={() => {
                         toggleChecked('3');
@@ -100,6 +107,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 />
                 <Radio
                     size={size}
+                    disabled={isDisabled}
                     checked={isChecked('4')}
                     onChange={() => {
                         toggleChecked('4');
@@ -107,7 +115,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     name="edibles"
                     label="Are green and stuff"
                     id="example-choice-4"
-                    disabled={true}
                 />
                 <Radio
                     size={size}

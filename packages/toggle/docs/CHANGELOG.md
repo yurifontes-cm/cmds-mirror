@@ -1,3 +1,7 @@
+#### 8.0.0 (6 Dec 2022)
+* Change: Update internals to use our @solar library.
+* Remove: `version` property.
+
 #### 7.0.0 (20 Sep 2022)
 * Remove: `space-between` behaviour for toggle and label.
 * Remove: `appearance` property.

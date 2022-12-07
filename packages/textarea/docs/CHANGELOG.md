@@ -1,3 +1,7 @@
+#### 15.0.0 (7 Dec 2022)
+* Change: Update internals to use our @solar library.
+* Change: Remove HTML Textarea props extension of type.
+
 #### 14.0.0 (29 Sep 2022)
 * Add: Hover state to introduce consistency.
 * Remove: `version` property.

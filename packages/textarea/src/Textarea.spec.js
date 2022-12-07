@@ -1,4 +1,5 @@
 import {render, fireEvent} from '@testing-library/react';
+import {Textarea as SolarTextarea} from '@solar/react-textarea';
 import '@testing-library/jest-dom/extend-expect';
 import React, {useRef} from 'react';
 import {Textarea} from './Textarea';
