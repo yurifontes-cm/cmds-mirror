@@ -310,6 +310,7 @@ const CardExamples = () => {
                                                     ? true
                                                     : false
                                             }
+                                            isActionsHidden={selectedCards.length > 0}
                                             isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
                                             customActionSlot={
                                                 exampleState.hasCustomActions ? showCustomActions : undefined
