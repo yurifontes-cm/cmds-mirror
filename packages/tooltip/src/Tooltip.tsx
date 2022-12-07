@@ -86,15 +86,15 @@ interface Props {
     /**
      * Determines if the tooltip is controlled by CSS on hover.
      */
-    isCssControlled: boolean;
+    isCssControlled?: boolean;
     /**
      * Signals if the tooltip is inline, i.e. within a paragraph of text.
      */
-    isInline: boolean;
+    isInline?: boolean;
     /**
      * Signals if the `tooltipTrigger` contains a button or other focusable element, and ensures that the tooltip appears only when that element is focused.
      */
-    isTriggerFocusableElement: boolean;
+    isTriggerFocusableElement?: boolean;
     /**
      * Applies a pixel value offset for the tooltip. Useful for positioning a tooltip with an icon. Can be a negative or positive integer. Will apply along the x or y axis depending on `position`. `top-right` and `bottom-right` will calculate the offset from the right hand side.
      */
@@ -102,7 +102,7 @@ interface Props {
     /**
      * Specifies the position of the tooltip relative to the target element.
      */
-    position: Position;
+    position?: Position;
     /**
      * Sets the width of the tooltip. The default size is 268 pixels. `auto` will allow the tooltip bubble to grow to the width required for a single line of text.
      */
@@ -126,7 +126,7 @@ interface Props {
     /**
      * Specifies the type of Tooltip.
      */
-    type: 'tooltip' | 'infotip';
+    type?: 'tooltip' | 'infotip';
 }
 
 const Tooltip = ({
