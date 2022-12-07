@@ -1,5 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
+@import '@solar/react-avatar/dist/style.css';
 
 :root {
     --cmds-interface-avatar-background-color: $cmds-avatar-background-color;
@@ -11,63 +12,23 @@
  */
 
 .cmds-avatar {
-    align-items: center;
-    background-color: var(--cmds-interface-avatar-background-color);
-    border-radius: 50%;
-    color: var(--cmds-interface-avatar-text-color);
-    display: flex;
-    justify-content: center;
-}
-
-.cmds-avatar.cmds-avatar--is-gravatar-active {
-    background-color: none;
-}
-
-.cmds-avatar__gravatar {
-    border-radius: 50%;
-}
-
-.cmds-avatar__initials {
+    --solar-interface-avatar-background-color: var(--cmds-interface-avatar-background-color);
+    --solar-interface-avatar-text-color: var(--cmds-interface-avatar-text-color);
     font-family: $cmds-g-font-family-graphik;
-    font-size: rem($cmds-avatar-size-base-font-size);
-    font-weight: $cmds-avatar-font-weight;
-    text-align: center;
 }
 
-.cmds-avatar.cmds-avatar--size-small,
-.cmds-avatar.cmds-avatar--size-small .cmds-avatar__gravatar {
-    height: rem($cmds-avatar-size-small-dimensions);
-    width: rem($cmds-avatar-size-small-dimensions);
+.cmds-avatar.cmds-avatar--size-small {
+    --solar-interface-avatar-size: rem($cmds-avatar-size-small-dimensions);
 }
 
-.cmds-avatar.cmds-avatar--size-small .cmds-avatar__gravatar {
-    min-width: rem($cmds-avatar-size-small-dimensions);
+.cmds-avatar.cmds-avatar--size-base {
+    --solar-interface-avatar-size: rem($cmds-avatar-size-base-dimensions);
 }
 
-.cmds-avatar.cmds-avatar--size-base,
-.cmds-avatar.cmds-avatar--size-base .cmds-avatar__gravatar {
-    height: rem($cmds-avatar-size-base-dimensions);
-    width: rem($cmds-avatar-size-base-dimensions);
+.cmds-avatar.cmds-avatar--size-large {
+    --solar-interface-avatar-size: rem($cmds-avatar-size-large-dimensions);
 }
 
-.cmds-avatar.cmds-avatar--size-base .cmds-avatar__gravatar {
-    min-width: rem($cmds-avatar-size-base-dimensions);
-}
-
-.cmds-avatar.cmds-avatar--size-large,
-.cmds-avatar.cmds-avatar--size-large .cmds-avatar__gravatar {
-    height: rem($cmds-avatar-size-large-dimensions);
-    width: rem($cmds-avatar-size-large-dimensions);
-}
-
-.cmds-avatar.cmds-avatar--size-large .cmds-avatar__gravatar {
-    min-width: rem($cmds-avatar-size-large-dimensions);
-}
-
-.cmds-avatar.cmds-avatar--size-small .cmds-avatar__initials {
-    font-size: rem($cmds-avatar-size-small-font-size);
-}
-
-.cmds-avatar.cmds-avatar--is-inactive .cmds-avatar__gravatar {
+.cmds-avatar.cmds-avatar--is-inactive {
     filter: grayscale(100%);
 }

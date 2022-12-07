@@ -262,7 +262,7 @@ const InteractiveExample = ({controlState}) => {
         'icon': HelpIcon,
     }
 
-    const showAvatarExample = <Avatar
+    const showAvatarExample = (<Avatar
         id="avatar-example"
         customFallback={controlState.customFallback !== 'none' ? getCustomFallback[controlState.customFallback] : undefined}
         size={controlState.size}
@@ -270,7 +270,7 @@ const InteractiveExample = ({controlState}) => {
         avatarUrl={gravatarUrl}
         hasValidAvatarUrl={controlState.hasValidAvatarUrl}
         isActive={controlState.isActive}
-    />;
+    />);
 
     const showExample = {
         'default': showAvatarExample,
@@ -278,7 +278,8 @@ const InteractiveExample = ({controlState}) => {
     }
 
     return (
-        <div className={classNames({
+        <div
+            className={classNames({
             'c-preview': true,
             'c-preview--has-custom-properties': controlState.hasCustomProps,
         })}>
@@ -295,7 +296,7 @@ const examples = [
         component: InteractiveExample,
         controlSetup,
         codeSample: ({controlState}) => `<MyComponents type="${controlState.type}" appearance="${controlState.appearance}" />`,
-    }
+    },
 ];
 
 export {examples};
