@@ -1,6 +1,6 @@
 {
   "name": "@cmds/select",
-  "version": "13.0.0",
+  "version": "14.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -41,7 +41,9 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {},
+  "dependencies": {
+    "@solar/react-select": "^0.0.24"
+  },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
     "@cmds/icon": "^10.0.0",

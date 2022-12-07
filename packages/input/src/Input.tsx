@@ -1,13 +1,10 @@
 import React, {forwardRef} from 'react';
+import {Input as SolarInput} from '@solar/react-input';
 import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
 
 interface Props {
-    /**
-     * Specifies if the Input should have autocomplete functionality or explicitly turned off. See [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for more information.
-     */
-    autoComplete?: string;
     /**
      * Allows the input to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
@@ -16,6 +13,10 @@ interface Props {
      * Allows you to add a component or element that appears to the right of the Input.
      */
     connectRight?: React.ReactNode | React.ReactNode[];
+    /**
+     * Default value of the input.
+     */
+    defaultValue?: string | undefined;
     /**
      * Allows you to add descriptive text below the Input.
      */
@@ -69,6 +70,26 @@ interface Props {
      */
     maxLength?: number;
     /**
+     * Callback for the blur event.
+     */
+    onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
+    /**
+     * A function that is called when a change in the component is detected.
+     */
+    onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
+    /**
+     * A function that is called when focus in the component is detected.
+     */
+    onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
+    /**
+     * A function that is called when paste in the component is detected.
+     */
+    onPaste?: (event: React.ClipboardEvent<HTMLInputElement>) => void;
+    /**
+     * Placeholder text for the component.
+     */
+    placeholder?: string;
+    /**
      * Sets the component to require user input for successful form submission.
      */
     required?: boolean;
@@ -89,6 +110,7 @@ interface Props {
 const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
     autoFocus,
     connectRight,
+    defaultValue,
     description,
     descriptionAction,
     disabled,
@@ -103,7 +125,13 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     type = 'text',
     label,
     maxLength = 255,
+    onBlur,
+    onChange,
+    onFocus,
+    onPaste,
+    placeholder,
     qaOverride,
+    value,
     ...props
 }: Props & React.HTMLProps<HTMLInputElement>, ref) => {
 
@@ -122,69 +150,75 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
     }
 
     return (
-            <div>
-                <label
-                    className={classNames({
-                        'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true,
-                    })}
-                    htmlFor={id}>
-                    {label}
-                </label>
-                <div className={classNames({'cmds-input__connect-right': connectRight})}>
-                    <div className={classNames({'cmds-input__connect-right-inner': connectRight})}>
-                        <div
+        <div>
+            <label
+                className={classNames({
+                    'cmds-g-visuallyhidden': hideLabel,
+                    'cmds-label': true,
+                })}
+                htmlFor={id}>
+                {label}
+            </label>
+            <div className={classNames({'cmds-input__connect-right': connectRight})}>
+                <div className={classNames({'cmds-input__connect-right-inner': connectRight})}>
+                    <div
+                        className={classNames({
+                            'cmds-input-icon-wrapper': iconSlotLeft || iconSlotRight,
+                            'cmds-input-icon-wrapper--position-left': iconSlotLeft,
+                            'cmds-input-icon-wrapper--position-right': iconSlotRight,
+                        })}>
+                        {iconSlotLeft && (
+                            <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft}</div>
+                        )}
+                        <SolarInput
+                            {...props}
                             className={classNames({
-                                'cmds-input-icon-wrapper': iconSlotLeft || iconSlotRight,
-                                'cmds-input-icon-wrapper--position-left': iconSlotLeft,
-                                'cmds-input-icon-wrapper--position-right': iconSlotRight,
-                            })}>
-                            {iconSlotLeft && (
-                                <div className="cmds-input__icon cmds-input__icon--position-left">{iconSlotLeft}</div>
-                            )}
-                            <input
-                                {...props}
-                                aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                                aria-invalid={isInvalid || undefined}
-                                autoFocus={autoFocus}
-                                className={classNames({
-                                    'cmds-input': true,
-                                    [`qa-input-${id}`]: id && !qaOverride,
-                                    [`qa-${qaOverride}`]: qaOverride,
-                                    'is-invalid': isInvalid,
-                                })}
-                                disabled={disabled}
-                                id={id}
-                                maxLength={maxLength}
-                                required={required}
-                                type={type}
-                                ref={ref}
-                            />
-                            {iconSlotRight && (
-                                <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
-                            )}
-                        </div>
-
-                        <div className="cmds-input__below">
-                            <div>{Boolean(description || isInvalid) && formHint}</div>
-                            {(descriptionAction || isCounterVisible) && (
-                                <div className="cmds-input__below-actions">
-                                    {descriptionAction && (
-                                        <div>{descriptionAction}</div>
-                                    )}
-                                    {isCounterVisible && (
-                                        <div className="cmds-input__counter">
-                                            {props.value ? props.value.length : 0} / {maxLength}
-                                        </div>
-                                    )}
-                                </div>
-                            )}
-                        </div>
+                                'cmds-input': true,
+                                [`qa-input-${id}`]: id && !qaOverride,
+                                [`qa-${qaOverride}`]: qaOverride,
+                                'is-invalid': isInvalid,
+                            })}
+                            aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                            aria-invalid={isInvalid || undefined}
+                            autoFocus={autoFocus}
+                            defaultValue={defaultValue}
+                            disabled={disabled}
+                            id={id}
+                            maxLength={maxLength}
+                            onBlur={onBlur}
+                            onChange={onChange}
+                            onFocus={onFocus}
+                            onPaste={onPaste}
+                            placeholder={placeholder}
+                            required={required}
+                            type={type}
+                            ref={ref}
+                            value={value}
+                        />
+                        {iconSlotRight && (
+                            <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
+                        )}
                     </div>
-                    {connectRight}
+                    <div className="cmds-input__below">
+                        <div>{Boolean(description || isInvalid) && formHint}</div>
+                        {(descriptionAction || isCounterVisible) && (
+                            <div className="cmds-input__below-actions">
+                                {descriptionAction && (
+                                    <div>{descriptionAction}</div>
+                                )}
+                                {isCounterVisible && (
+                                    <div className="cmds-input__counter">
+                                        {value ? value.length : 0} / {maxLength}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
                 </div>
+                {connectRight}
             </div>
-        );
+        </div>
+    );
 
 });
 
