@@ -1,3 +1,6 @@
+#### 8.0.0 (8 Dec 2022)
+* Remove: `children` prop from `TabFilters` to increase the flexibility of its use cases, we encourage the addition of an `aria-live="polite"` on the recipient of the state changes.
+
 #### 7.0.1 (6 Dec 2022)
 * Add: export interface `TabFilterItems`
 

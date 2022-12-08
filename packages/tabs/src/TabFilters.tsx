@@ -14,10 +14,6 @@ interface TabFiltersProps {
      */
     id: string;
     /**
-     * Conents of the Tabs. TabFilters expects this to be something dynamic. Like a table with differing data.
-     */
-    children: React.ReactNode;
-    /**
      * Handler for changing tabs.
      */
     onSelect: (tabId: string) => void;
@@ -31,7 +27,7 @@ interface TabFiltersProps {
     qaOverride?: string;
 }
 
-const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: TabFiltersProps) => {
+const TabFilters = ({id, tabs, onSelect, activeTabId, qaOverride}: TabFiltersProps) => {
     return (
         <div
             className={classNames({
@@ -88,9 +84,6 @@ const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: Tab
                         );
                     })}
                 </SolarSelect>
-            </div>
-            <div className="cmds-tab-filters__content" aria-live="polite">
-                {children}
             </div>
         </div>
     );
