@@ -75,6 +75,7 @@ const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: Tab
                 </ul>
                 <SolarSelect
                     className="cmds-tab-filters__select"
+                    id="tab-filters-select"
                     value={activeTabId}
                     onChange={(event) => {
                         onSelect(event.currentTarget.value);
