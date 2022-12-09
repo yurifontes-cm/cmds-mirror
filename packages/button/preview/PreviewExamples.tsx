@@ -187,7 +187,7 @@ const controls = [
         name: 'Disabled',
         id: 'disabled',
         viewCategories: ['button', 'iconButton'],
-        viewSubCategories: ['primary', 'secondary', 'simple', 'none'],
+        viewSubCategories: ['flat-primary', 'secondary', 'simple', 'none'],
         type: 'options',
         values: [
             {

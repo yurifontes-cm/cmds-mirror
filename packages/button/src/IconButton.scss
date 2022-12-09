@@ -115,6 +115,12 @@
     font-weight: $cmds-g-font-weight--medium;
 }
 
+.cmds-icon-button.cmds-icon-button--flat-primary:disabled,
+.cmds-icon-button.cmds-icon-button--flat-primary.is-disabled {
+    border-color: $cmds-button-primary-disabled-background-color;
+    box-shadow: none;
+}
+
 /**
  * Secondary.
  */
