@@ -3,37 +3,60 @@
 exports[`Choice panel should render with aria label 1`] = `
 <div>
   <div
-    class="cmds-choice cmds-choice--version-current cmds-choice--panel cmds-choice--base-panel"
+    class="cmds-choice cmds-choice--base-panel"
   >
-    <input
-      aria-label="Reuse"
-      class="cmds-g-visuallyhidden qa-input-radio-1 cmds-choice-input"
-      id="radio-1"
-      name="radio-panel"
-      type="radio"
-    />
-    <label
-      class="cmds-choice-label qa-choice-label-radio-1"
-      for="radio-1"
+    <div
+      class="solar-choice-panel solar-choice-panel--radio qa-choice-radio-1 cmds-choice__panel"
     >
-      <div
-        class="c-design-email-options__label"
+      <input
+        class="solar-choice-panel__input qa-input qa-input-radio-1 cmds-choice__input"
+        id="radio-1"
+        name="radio-panel"
+        type="radio"
+      />
+      <label
+        class="solar-choice-panel__label qa-choice-label-radio-1 cmds-choice__label"
+        for="radio-1"
       >
+        <svg
+          class="solar-radio-icon solar-choice-panel__icon cmds-choice__icon"
+          fill="none"
+          height="20px"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="20px"
+        >
+          <path
+            class="solar-radio-icon__path"
+            d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
         <div
-          class="c-design-email-options__icon"
-        />
-        <h2
-          class="c-design-email-options__title"
+          class="solar-choice-panel__text"
         >
-          Reuse
-        </h2>
-        <p
-          class="c-design-email-options__description cmds-font-size--small"
-        >
-          Perfect for saving time if this email is similar to a previous one.
-        </p>
-      </div>
-    </label>
+          <div
+            class="c-design-email-options__label"
+          >
+            <div
+              class="c-design-email-options__icon"
+            />
+            <h2
+              class="c-design-email-options__title"
+            >
+              Reuse
+            </h2>
+            <p
+              class="c-design-email-options__description cmds-font-size--small"
+            >
+              Perfect for saving time if this email is similar to a previous one.
+            </p>
+          </div>
+        </div>
+      </label>
+    </div>
   </div>
 </div>
 `;
@@ -42,114 +65,266 @@ exports[`Choice should render a group of radio buttons 1`] = `
 <div>
   <form>
     <div
-      class="cmds-choice cmds-choice--version-current cmds-choice--none"
+      class="cmds-choice cmds-choice--panel"
     >
       <div
-        class="cmds-choice__inner"
+        class="solar-choice-panel solar-choice-panel--radio qa-choice-songs_1 cmds-choice__panel"
       >
         <input
-          aria-label="Island in the Sun 🌴"
-          class="cmds-choice-input cmds-choice-input--radio qa-input-songs_1"
+          class="solar-choice-panel__input qa-input qa-input-songs_1 cmds-choice__input"
           id="songs_1"
           name="songs"
           type="radio"
         />
-        <div
-          class="cmds-choice-styled cmds-choice-styled--radio"
-        >
-          <div
-            class="cmds-choice-styled__inner"
-          />
-        </div>
         <label
-          class="qa-choice-label-songs_1 cmds-choice-label cmds-g-break-word"
+          class="solar-choice-panel__label qa-choice-label-songs_1 cmds-choice__label"
           for="songs_1"
         >
-          Island in the Sun 🌴
+          <svg
+            class="solar-radio-icon solar-choice-panel__icon cmds-choice__icon"
+            fill="none"
+            height="20px"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20px"
+          >
+            <path
+              class="solar-radio-icon__path"
+              d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div
+            class="solar-choice-panel__text"
+          >
+            <span>
+              <h2
+                class="cmds-choice-heading"
+              >
+                Island in the Sun 🌴
+              </h2>
+              <span
+                class="cmds-choice__panel-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="cmds-icon cmds-icon--size-20 cmds-icon--block"
+                  fill="none"
+                  focusable="false"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20 6L9 17l-5-5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </div>
         </label>
       </div>
     </div>
     <div
-      class="cmds-choice cmds-choice--version-current cmds-choice--none"
+      class="cmds-choice cmds-choice--panel"
     >
       <div
-        class="cmds-choice__inner"
+        class="solar-choice-panel solar-choice-panel--radio qa-choice-songs_2 cmds-choice__panel"
       >
         <input
-          aria-label="Video Killed the Radio Star 📼"
-          class="cmds-choice-input cmds-choice-input--radio qa-input-songs_2"
+          class="solar-choice-panel__input qa-input qa-input-songs_2 cmds-choice__input"
           id="songs_2"
           name="songs"
           type="radio"
         />
-        <div
-          class="cmds-choice-styled cmds-choice-styled--radio"
-        >
-          <div
-            class="cmds-choice-styled__inner"
-          />
-        </div>
         <label
-          class="qa-choice-label-songs_2 cmds-choice-label cmds-g-break-word"
+          class="solar-choice-panel__label qa-choice-label-songs_2 cmds-choice__label"
           for="songs_2"
         >
-          Video Killed the Radio Star 📼
+          <svg
+            class="solar-radio-icon solar-choice-panel__icon cmds-choice__icon"
+            fill="none"
+            height="20px"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20px"
+          >
+            <path
+              class="solar-radio-icon__path"
+              d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div
+            class="solar-choice-panel__text"
+          >
+            <span>
+              <h2
+                class="cmds-choice-heading"
+              >
+                Video Killed the Radio Star 📼
+              </h2>
+              <span
+                class="cmds-choice__panel-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="cmds-icon cmds-icon--size-20 cmds-icon--block"
+                  fill="none"
+                  focusable="false"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20 6L9 17l-5-5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </div>
         </label>
       </div>
     </div>
     <div
-      class="cmds-choice cmds-choice--version-current cmds-choice--none"
+      class="cmds-choice cmds-choice--panel"
     >
       <div
-        class="cmds-choice__inner"
+        class="solar-choice-panel solar-choice-panel--radio qa-choice-songs_3 cmds-choice__panel"
       >
         <input
-          aria-label="Lightning Crashes 🌩"
-          class="cmds-choice-input cmds-choice-input--radio qa-input-songs_3"
+          class="solar-choice-panel__input qa-input qa-input-songs_3 cmds-choice__input"
           id="songs_3"
           name="songs"
           type="radio"
         />
-        <div
-          class="cmds-choice-styled cmds-choice-styled--radio"
-        >
-          <div
-            class="cmds-choice-styled__inner"
-          />
-        </div>
         <label
-          class="qa-choice-label-songs_3 cmds-choice-label cmds-g-break-word"
+          class="solar-choice-panel__label qa-choice-label-songs_3 cmds-choice__label"
           for="songs_3"
         >
-          Lightning Crashes 🌩
+          <svg
+            class="solar-radio-icon solar-choice-panel__icon cmds-choice__icon"
+            fill="none"
+            height="20px"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20px"
+          >
+            <path
+              class="solar-radio-icon__path"
+              d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div
+            class="solar-choice-panel__text"
+          >
+            <span>
+              <h2
+                class="cmds-choice-heading"
+              >
+                Lightning Crashes 🌩
+              </h2>
+              <span
+                class="cmds-choice__panel-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="cmds-icon cmds-icon--size-20 cmds-icon--block"
+                  fill="none"
+                  focusable="false"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20 6L9 17l-5-5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </div>
         </label>
       </div>
     </div>
     <div
-      class="cmds-choice cmds-choice--version-current cmds-choice--none"
+      class="cmds-choice cmds-choice--panel"
     >
       <div
-        class="cmds-choice__inner"
+        class="solar-choice-panel solar-choice-panel--radio qa-choice-songs_4 cmds-choice__panel"
       >
         <input
-          aria-label="The Ballad of John and Yoko 🎶"
-          class="cmds-choice-input cmds-choice-input--radio qa-input-songs_4"
+          class="solar-choice-panel__input qa-input qa-input-songs_4 cmds-choice__input"
           id="songs_4"
           name="songs"
           type="radio"
         />
-        <div
-          class="cmds-choice-styled cmds-choice-styled--radio"
-        >
-          <div
-            class="cmds-choice-styled__inner"
-          />
-        </div>
         <label
-          class="qa-choice-label-songs_4 cmds-choice-label cmds-g-break-word"
+          class="solar-choice-panel__label qa-choice-label-songs_4 cmds-choice__label"
           for="songs_4"
         >
-          The Ballad of John and Yoko 🎶
+          <svg
+            class="solar-radio-icon solar-choice-panel__icon cmds-choice__icon"
+            fill="none"
+            height="20px"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20px"
+          >
+            <path
+              class="solar-radio-icon__path"
+              d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div
+            class="solar-choice-panel__text"
+          >
+            <span>
+              <h2
+                class="cmds-choice-heading"
+              >
+                The Ballad of John and Yoko 🎶
+              </h2>
+              <span
+                class="cmds-choice__panel-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="cmds-icon cmds-icon--size-20 cmds-icon--block"
+                  fill="none"
+                  focusable="false"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20 6L9 17l-5-5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </div>
         </label>
       </div>
     </div>

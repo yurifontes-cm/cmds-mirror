@@ -1,6 +1,6 @@
 {
   "name": "@cmds/textarea",
-  "version": "14.0.0",
+  "version": "15.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -42,7 +42,9 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {},
+  "dependencies": {
+    "@solar/react-textarea": "^0.0.23"
+  },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
     "react": "^16.13.1"

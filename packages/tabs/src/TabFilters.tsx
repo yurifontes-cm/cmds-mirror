@@ -1,13 +1,8 @@
 import React from 'react';
 import classNames from 'classnames';
 import {Select as SolarSelect} from '@solar/react-select';
+import {TabFilterItem} from './TabFilterItemDataType';
 import './TabFilters.scss';
-
-export interface TabFilterItem {
-    label: string;
-    supplementaryText?: string;
-    id: string;
-}
 
 interface TabFiltersProps {
     /**
@@ -80,6 +75,7 @@ const TabFilters = ({id, children, tabs, onSelect, activeTabId, qaOverride}: Tab
                 </ul>
                 <SolarSelect
                     className="cmds-tab-filters__select"
+                    id="tab-filters-select"
                     value={activeTabId}
                     onChange={(event) => {
                         onSelect(event.currentTarget.value);

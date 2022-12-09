@@ -12,11 +12,12 @@ describe('Toggle', () => {
 
         expect(container.querySelector('.qa-toggle-label-testymctest')).toBeTruthy();
     });
+
     it('should accept a label for the toggle', () => {
         const {container} = render(<Toggle label="hokay" id="yep"
             name="bob" />);
 
-        expect(container.querySelector('.qa-toggle-legend').textContent).toEqual('hokay');
+        expect(container.querySelector('.qa-toggle-label-yep').textContent).toEqual('hokay');
     });
 
     it('should accept the checked attribute', () => {
@@ -34,7 +35,7 @@ describe('Toggle', () => {
             name="bob"
             onChange={testFn} />);
 
-        fireEvent.click(container.querySelector('.qa-input-yep'));
+        fireEvent.click(container.querySelector('.qa-toggle-yep input'));
 
         expect(testFn).toHaveBeenCalled();
     });
@@ -47,17 +48,9 @@ describe('Toggle', () => {
             onClick={testFn} />);
 
 
-        fireEvent.click(container.querySelector('.qa-input-yep'));
+        fireEvent.click(container.querySelector('.qa-toggle-yep input'));
 
         expect(testFn).toHaveBeenCalled();
-    });
-
-    it('should not have extensible class name', () => {
-        const {container} = render(<Toggle className="hi"
-            id="yep"
-            name="bob" />);
-
-        expect(container.querySelectorAll('.hi').length).toEqual(0);
     });
 
     it('should apply disabled class', () => {

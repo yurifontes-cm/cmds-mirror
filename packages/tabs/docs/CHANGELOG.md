@@ -1,3 +1,9 @@
+#### 7.0.2 (8 Dec 2022)
+* Fix: add id to `TabFilter` select so qa hook has unique name
+
+#### 7.0.1 (6 Dec 2022)
+* Add: export interface `TabFilterItems`
+
 #### 7.0.0 (22 Nov 2022)
 * Add: `@solar/react-select` to enable responsive `TabFilter`
 

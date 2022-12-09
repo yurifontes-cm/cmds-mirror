@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "15.0.1",
+  "version": "16.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -47,7 +47,9 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {},
+  "dependencies": {
+    "@solar/react-input": "^0.0.41"
+  },
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
     "react": "^16.13.1"

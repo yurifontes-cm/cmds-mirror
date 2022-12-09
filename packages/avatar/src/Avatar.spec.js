@@ -15,7 +15,7 @@ describe('Avatar', () => {
             />
         );
 
-        const gravatar = container.querySelector('.cmds-avatar__gravatar');
+        const gravatar = container.querySelector('.cmds-avatar img');
 
         expect(container.querySelector('.cmds-avatar--is-inactive')).toBeFalsy();
         expect(container.querySelector('.cmds-avatar--is-gravatar-active')).toBeTruthy();
