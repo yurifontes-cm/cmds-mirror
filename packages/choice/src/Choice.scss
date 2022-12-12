@@ -23,6 +23,11 @@
     --solar-interface-choice-panel-checked-icon-color: var(--cmds-interface-choice-checked-color);
     --solar-interface-choice-panel-checked-label-border-color: var(--cmds-interface-choice-checked-color);
     position: relative;
+    margin-bottom: rem($cmds-g-space-tiny);
+}
+
+.cmds-choice:last-child {
+    margin-bottom: 0;
 }
 
 .cmds-choice.cmds-choice--base-panel {
