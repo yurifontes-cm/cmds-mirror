@@ -1,3 +1,6 @@
+#### 11.0.1 (13 Dec 2022)
+* Fix: Standard html input props will now properly apply.
+
 #### 11.0.0 (6 Dec 2022)
 * Change: re-do the internals of CMDS checkbox to use our @solar library. This is a defensive breaking change, and does not change the interface at all.
 
