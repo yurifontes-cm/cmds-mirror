@@ -39,15 +39,24 @@
 }
 
 .cmds-choice.cmds-choice--panel {
-    --solar-interface-choice-panel-label-padding: var(--cmds-interface-choice-panel-spacing-horizontal)
-        var(--cmds-interface-choice-panel-spacing-vertical);
+    --solar-interface-choice-panel-label-padding: var(--cmds-interface-choice-panel-spacing-vertical)
+        var(--cmds-interface-choice-panel-spacing-horizontal);
     display: var(--cmds-interface-choice-panel-display);
     height: var(--cmds-interface-choice-panel-height);
     width: var(--cmds-interface-choice-panel-width);
 }
 
+.cmds-choice.cmds-choice--compact-panel {
+    --solar-interface-choice-panel-label-padding: rem($cmds-g-space-mini) rem($cmds-g-space-large)
+        rem($cmds-g-space-mini) rem($cmds-g-space-mini);
+}
+
 .cmds-choice.cmds-choice--panel .cmds-choice__icon {
     display: none;
+}
+
+.cmds-choice__icon {
+    flex-shrink: 0;
 }
 
 .cmds-choice__panel-icon {
@@ -82,7 +91,7 @@
 }
 
 .cmds-choice-description {
-    color: #8e9aad;
+    color: $cmds-g-color-text-secondary-medium;
     font-size: rem($cmds-choice-description-font-size);
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
