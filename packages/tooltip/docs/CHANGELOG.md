@@ -1,3 +1,8 @@
+#### 10.0.0 (8 Dec 2022)
+* Change: Update internals to use Solar (universal component library).
+* Change: Rewrite component in Typescript with Type definitions.
+* Remove: `version` property.
+
 #### 9.0.0 (26 Aug 2022)
 * Remove: `offsetArrow` property from TooltipPopover. This is now deprecated. Available `arrowPosition` values should provide sufficient options, or the position of the component should be adjusted in the implementation.
 

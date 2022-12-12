@@ -21,7 +21,7 @@ import '@cmds/spacing/dist/component.css';
 import '@cmds/input/dist/component.css';
 import '@cmds/input/dist/DocumentedVariables.scss';
 import '@cmds/choice/dist/component.css';
-// import '@cmds/choice/dist/DocumentedVariables.scss';
+import '@cmds/choice/dist/DocumentedVariables.scss';
 import '@cmds/activity-gauge/dist/component.css';
 import '@cmds/banner/dist/component.css';
 import '@cmds/bar-chart/dist/component.css';

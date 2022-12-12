@@ -1,5 +1,5 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React, {forwardRef} from 'react';
+import {Tooltip as SolarTooltip} from '@solar/react-tooltip';
 import classNames from 'classnames';
 import './TooltipPopover.scss';
 
@@ -13,9 +13,7 @@ type ArrowPosition =
     | 'top-left'
     | 'top-right';
 
-interface DirectionDictionary {
-    [key: string]: object;
-}
+type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
 
 interface Props {
     /**
@@ -46,59 +44,48 @@ interface Props {
      * Specifies the type of TooltipPopover.
      */
     type?: 'tooltip' | 'infotip';
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
 }
 
-class TooltipPopover extends PureComponent<Props> {
-    static defaultProps = {
-        arrowPosition: 'top-center',
-        version: 'current',
-    };
+const TooltipPopover = forwardRef<HTMLSpanElement, Props>(({
+        arrowPosition = 'top-center',
+        children,
+        id,
+        width = '268px',
+        qaOverride,
+        textAlign,
+        type = 'tooltip',
+}: Props, ref) => {
 
-    convertPxToRem = (pxVal: number): string => {
-        return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
-    };
+    const classList = classNames({
+        'cmds-tooltip-popover': true,
+        'cmds-tooltip-popover--nowrap': width === 'auto',
+        [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
+        [`cmds-tooltip-popover--text-align-${textAlign}`]: textAlign,
+        [`cmds-tooltip-popover--${type}`]: type,
+        [`qa-tooltip-popover-${id}`]: id && !qaOverride,
+        [`qa-${qaOverride}`]: qaOverride,
+    });
 
-    render() {
-        const {
-            arrowPosition = 'top-center',
-            children,
-            id,
-            width,
-            qaOverride,
-            textAlign,
-            type,
-            version,
-        } = this.props;
+    const tooltipPopoverStyle = {width, '--solar-interface-tooltip-width': width};
 
-        const childrenArray = React.Children.toArray(this.props.children);
-
-        const classList = classNames({
-            'cmds-tooltip-popover': true,
-            [`cmds-tooltip-popover--version-${version}`]: true,
-            'cmds-tooltip-popover--nowrap': width === 'auto',
-            [`cmds-tooltip-popover--${arrowPosition}`]: arrowPosition,
-            [`cmds-tooltip-popover--text-align-${textAlign}`]: textAlign,
-            [`cmds-tooltip-popover--${type}`]: type,
-            [`qa-tooltip-popover-${id}`]: id && !qaOverride,
-            [`qa-${qaOverride}`]: qaOverride,
-        });
-
-        const tooltipPopoverStyle = {width};
-
-        return (
-            <span className={classList} id={id} role="tooltip" style={tooltipPopoverStyle}>
-                <span
-                    aria-hidden={false}
-                    className="cmds-tooltip-popover__arrow"
-                />
-                {children}
-            </span>
-        );
+    const arrowPositions: {[key: string]: SolarTooltipPosition} = {
+        'bottom-center': 'bottom-center',
+        'top-center': 'top-center',
+        'top-right': 'top-right',
+        'bottom-right': 'bottom-right',
+        'bottom-left': 'bottom-left',
+        'top-left': 'top-left',
+        'left-middle': 'left-middle',
+        'right-middle': 'right-middle',
     }
-}
+
+    return (
+        <span ref={ref} className={classList} id={id} style={tooltipPopoverStyle}>
+            <SolarTooltip className="cmds-tooltip-popover__solar-tooltip" arrowPosition={arrowPositions[arrowPosition]} id={`tooltip-popover-${id}`}>
+                {children}
+            </SolarTooltip>
+        </span>
+    );
+});
 
 export {TooltipPopover};

@@ -1,5 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
+@import '@solar/react-tooltip/dist/style.css';
 
 .cmds-tooltip {
     display: inline-block;
@@ -24,83 +25,20 @@
     pointer-events: auto;
 }
 
-.cmds-tooltip__box {
-    background-color: $cmds-tooltip-background-color;
-    border: 1px solid $cmds-tooltip-border-color;
-    border-radius: rem($cmds-tooltip-border-radius);
-    box-shadow: $cmds-tooltip-shadow;
-    color: $cmds-tooltip-text-color;
-    display: block;
-    font-size: rem($cmds-tooltip-font-size);
-    font-weight: normal;
-    padding: rem($cmds-tooltip-spacing-inside);
-    position: relative;
-    text-align: left;
-    text-transform: none;
-    width: rem($cmds-tooltip-width);
-
-    .cmds-tooltip--text-align-left & {
-        text-align: left;
-    }
-
-    .cmds-tooltip--text-align-center & {
-        text-align: center;
-    }
-}
-
 /**
- * Arrow for tooltip.
+ * Show tooltip on hover.
  */
 
-.cmds-tooltip__arrow {
-    height: rem($cmds-tooltip-arrow-height);
-    pointer-events: none;
-    position: absolute;
-    width: rem($cmds-tooltip-arrow-width);
-}
-
-.cmds-tooltip__arrow::before,
-.cmds-tooltip__arrow::after {
-    background-color: $cmds-tooltip-arrow-color;
-    content: '';
-    position: absolute;
-}
-
-.cmds-tooltip__arrow::before {
-    border: 1px solid $cmds-tooltip-arrow-border-color;
-    box-shadow: $cmds-tooltip-arrow-shadow;
-    height: rem($cmds-tooltip-arrow-size);
-    left: 50%;
-    transform: rotate(45deg) translateX(-50%);
-    transform-origin: center left;
-    width: rem($cmds-tooltip-arrow-size);
-}
-
-.cmds-tooltip__arrow::after {
-    height: rem(10);
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
+.cmds-tooltip .cmds-tooltip__trigger:hover + .cmds-tooltip__inner {
+    display: block;
 }
 
 /**
  * No-wrap for automatic width.
  */
 
-.cmds-tooltip.cmds-tooltip--nowrap .cmds-tooltip__box {
+.cmds-tooltip.cmds-tooltip--nowrap .cmds-tooltip__inner {
     white-space: nowrap;
-}
-
-/**
- * An area that covers up the part of the tooltip arrow that should not be visible.
- */
-
-.cmds-tooltip--left-middle .cmds-tooltip__arrow::after,
-.cmds-tooltip--right-middle .cmds-tooltip__arrow::after {
-    height: rem($cmds-tooltip-arrow-width); // inverted
-    top: 50%;
-    transform: translateY(-50%);
-    width: rem($cmds-tooltip-arrow-height); // inverted
 }
 
 /**
@@ -108,13 +46,28 @@
  */
 
 .cmds-tooltip--bottom-center .cmds-tooltip__inner {
+    --solar-interface-tooltip-arrow-position-left: 50%;
     left: 50%;
     transform: translateX(-50%);
 }
 
-.cmds-tooltip--bottom-center .cmds-tooltip__arrow {
-    left: 50%;
-    transform: translate(-50%, 50%);
+.cmds-tooltip--top-left .cmds-tooltip__inner {
+    --solar-interface-tooltip-arrow-position-right: -10px;
+    --solar-interface-tooltip-arrow-position-left: auto;
+    left: auto;
+    right: 0;
+}
+
+.cmds-tooltip--top-right .cmds-tooltip__inner {
+    --solar-interface-tooltip-arrow-position-right: auto;
+    --solar-interface-tooltip-arrow-position-left: 20px;
+    left: 0;
+    right: auto;
+}
+
+.cmds-tooltip[class*='bottom-'] .cmds-tooltip__inner {
+    margin-top: rem($cmds-g-spacing);
+    top: 100%;
 }
 
 .cmds-tooltip--top-center .cmds-tooltip__inner {
@@ -122,53 +75,18 @@
     transform: translateX(-50%);
 }
 
-.cmds-tooltip--top-center .cmds-tooltip__arrow {
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
 .cmds-tooltip--bottom-left .cmds-tooltip__inner {
+    --solar-interface-tooltip-arrow-position-right: -10px;
+    --solar-interface-tooltip-arrow-position-left: auto;
     left: auto;
     right: 0;
-}
-
-.cmds-tooltip--bottom-left .cmds-tooltip__arrow {
-    margin-right: rem(4);
-    right: 0;
-    transform: translateY(50%);
-}
-
-.cmds-tooltip--top-left .cmds-tooltip__inner {
-    left: auto;
-    right: 0;
-}
-
-.cmds-tooltip--top-left .cmds-tooltip__arrow {
-    margin-right: rem(4);
-    right: 0;
-    transform: translateY(-50%);
-}
-
-.cmds-tooltip--top-right .cmds-tooltip__inner {
-    left: 0;
-    right: auto;
-}
-
-.cmds-tooltip--top-right .cmds-tooltip__arrow {
-    left: 0;
-    margin-left: rem(4);
-    transform: translateY(-50%);
 }
 
 .cmds-tooltip--bottom-right .cmds-tooltip__inner {
+    --solar-interface-tooltip-arrow-position-right: auto;
+    --solar-interface-tooltip-arrow-position-left: 20px;
     left: 0;
     right: auto;
-}
-
-.cmds-tooltip--bottom-right .cmds-tooltip__arrow {
-    left: 0;
-    margin-left: rem(4);
-    transform: translateY(50%);
 }
 
 .cmds-tooltip--right-middle .cmds-tooltip__inner {
@@ -185,63 +103,9 @@
     transform: translateY(-50%);
 }
 
-.cmds-tooltip--left-middle .cmds-tooltip__arrow {
-    bottom: 50%;
-    right: 0;
-    transform: translate(50%, 50%);
-}
-
-.cmds-tooltip--right-middle .cmds-tooltip__arrow {
-    bottom: 50%;
-    left: 0;
-    transform: translate(-50%, 50%);
-}
-
-.cmds-tooltip--right-middle .cmds-tooltip__arrow::after {
-    left: auto;
-    right: 0;
-}
-
-.cmds-tooltip--left-middle .cmds-tooltip__arrow::after {
-    left: 0;
-}
-
-.cmds-tooltip[class*='bottom-'] .cmds-tooltip__inner {
-    margin-top: rem($cmds-g-spacing);
-    top: 100%;
-}
-
-.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow {
-    bottom: 100%;
-}
-
-.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow::before {
-    box-shadow: none;
-}
-
-.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow::after {
-    bottom: rem(-3);
-}
-
 .cmds-tooltip[class*='top-'] .cmds-tooltip__inner {
     bottom: 100%;
     margin-bottom: rem($cmds-g-spacing);
-}
-
-.cmds-tooltip[class*='top-'] .cmds-tooltip__arrow {
-    top: 100%;
-}
-
-.cmds-tooltip[class*='top-'] .cmds-tooltip__arrow::after {
-    top: rem(-3);
-}
-
-/**
- * Show tooltip on hover.
- */
-
-.cmds-tooltip .cmds-tooltip__trigger:hover + .cmds-tooltip__inner {
-    display: block;
 }
 
 /**
@@ -253,49 +117,35 @@
 }
 
 /**
- * Infotip type.
+ * Re-creating CMDS original Tooltip
  */
 
-.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__inner {
-    opacity: 0;
+.cmds-tooltip.cmds-tooltip--tooltip .cmds-tooltip__inner {
+    --solar-interface-tooltip-background-color: $cmds-tooltip-background-color;
+    --solar-interface-tooltip-border-radius: rem($cmds-tooltip-border-radius);
+    --solar-interface-tooltip-border-thickness: 1px;
+    --solar-interface-tooltip-border-color: $cmds-tooltip-border-color;
+    --solar-interface-tooltip-font-size: rem($cmds-tooltip-font-size);
+    --solar-interface-tooltip-padding: rem($cmds-tooltip-spacing-inside);
+    --solar-interface-tooltip-shadow: $cmds-tooltip-shadow;
+    --solar-interface-tooltip-text-color: $cmds-tooltip-text-color;
+    --solar-interface-tooltip-width: rem($cmds-tooltip-width);
+    font-weight: normal;
+    text-transform: none;
 }
 
-.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__box {
-    background-color: $cmds-tooltip-type-infotip-background-color;
-    border: none;
-    box-shadow: none;
-    color: $cmds-tooltip-type-infotip-text-color;
-    padding-bottom: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
-    padding-top: rem($cmds-tooltip-type-infotip-spacing-inside-ends);
-    text-align: left;
-}
-
-.cmds-tooltip.cmds-tooltip--infotip.cmds-tooltip--text-align-left .cmds-tooltip__box {
-    text-align: left;
-}
-
-.cmds-tooltip.cmds-tooltip--infotip.cmds-tooltip--text-align-center .cmds-tooltip__box {
-    text-align: center;
-}
-
-.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__arrow::before,
-.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__arrow::after {
-    background-color: $cmds-tooltip-type-infotip-arrow-color;
-    border: none;
-    box-shadow: none;
-}
-
-.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__trigger:hover + .cmds-tooltip__inner {
-    animation: cmds-slightfade $cmds-g-transition-base forwards;
-}
-
-.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__trigger:focus-within + .cmds-tooltip__inner {
-    opacity: 1;
-}
-
-/*
- * [1] Hide the tooltip arrow behind the tooltip content for the infotip to provent covering
+/**
+ * Text align
  */
-.cmds-tooltip.cmds-tooltip--infotip .cmds-tooltip__arrow {
-    z-index: -1; // [1]
+
+.cmds-tooltip__inner {
+    --solar-interface-tooltip-text-align: left;
+}
+
+.cmds-tooltip.cmds-tooltip--text-align-left .cmds-tooltip__inner {
+    --solar-interface-tooltip-text-align: left;
+}
+
+.cmds-tooltip.cmds-tooltip--text-align-center .cmds-tooltip__inner {
+    --solar-interface-tooltip-text-align: center;
 }

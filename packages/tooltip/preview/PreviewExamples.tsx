@@ -122,7 +122,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const viewportTestStyle = {
         'none': {
             left: '50%',
-            marginLeft: 'transformX(-50%)',
+            transform: 'translateX(-50%)',
             marginTop: '30px',
         },
         'left-edge': {

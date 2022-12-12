@@ -30,10 +30,22 @@
     width: var(--cmds-interface-icon-size-tiny);
 }
 
+.cmds-icon--is-exact-size.cmds-icon--size-8,
+.cmds-icon--is-exact-size.cmds-icon--size-tiny {
+    min-height: var(--cmds-interface-icon-size-tiny);
+    min-width: var(--cmds-interface-icon-size-tiny);
+}
+
 .cmds-icon--size-16,
 .cmds-icon--size-small {
     height: var(--cmds-interface-icon-size-small);
     width: var(--cmds-interface-icon-size-small);
+}
+
+.cmds-icon--is-exact-size.cmds-icon--size-16,
+.cmds-icon--is-exact-size.cmds-icon--size-small  {
+    min-height: var(--cmds-interface-icon-size-small);
+    min-width: var(--cmds-interface-icon-size-small);
 }
 
 .cmds-icon--size-24,
@@ -42,9 +54,20 @@
     width: var(--cmds-interface-icon-size-base);
 }
 
+.cmds-icon--is-exact-size.cmds-icon--size-24,
+.cmds-icon--is-exact-size.cmds-icon--size-base {
+    min-height: var(--cmds-interface-icon-size-base);
+    min-width: var(--cmds-interface-icon-size-base);
+}
+
 .cmds-icon--size-20 {
     height: rem(20);
     width: rem(20);
+}
+
+.cmds-icon--is-exact-size.cmds-icon--size-20 {
+    min-height: rem(20);
+    min-width: rem(20);
 }
 
 // [1]
@@ -53,16 +76,33 @@
     width: rem(28);
 }
 
+.cmds-icon--is-exact-size.cmds-icon--size-28 {
+    min-height: rem(28);
+    min-width: rem(28);
+}
+
 .cmds-icon--size-32,
 .cmds-icon--size-medium {
     height: var(--cmds-interface-icon-size-medium);
     width: var(--cmds-interface-icon-size-medium);
 }
 
+.cmds-icon--is-exact-size.cmds-icon--size-32,
+.cmds-icon--is-exact-size.cmds-icon--size-medium {
+    min-height: var(--cmds-interface-icon-size-medium);
+    min-width: var(--cmds-interface-icon-size-medium);
+}
+
 .cmds-icon--size-64,
 .cmds-icon--size-x-large {
     height: var(--cmds-interface-icon-size-x-large);
     width: var(--cmds-interface-icon-size-x-large);
+}
+
+.cmds-icon--is-exact-size.cmds-icon--size-64,
+.cmds-icon--is-exact-size.cmds-icon--size-x-large {
+    min-height: var(--cmds-interface-icon-size-x-large);
+    min-width: var(--cmds-interface-icon-size-x-large);
 }
 
 // HorizontalArrowIcon
