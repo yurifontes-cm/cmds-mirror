@@ -82,6 +82,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
 
     return (
         <SolarCheckbox
+            {...inputProps}
             aria-label={ariaLabel}
             autoFocus={autoFocus}
             ref={ref}
@@ -99,7 +100,6 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
             [`cmds-checkbox--is-indeterminate`]: isIndeterminate,
             [`qa-${qaOverride}`]: qaOverride,
             [`qa-checkbox-${id}`]: !qaOverride,
-            ...inputProps,
         })} />
     );
 });
