@@ -1,5 +1,5 @@
-#### 20.2.1 (13 Sep 2022)
-* Fix: Apply opacity for disabled `link`, `link-secondary`, and `link-destructive` appearances.
+#### 21.0.0 (12 Dev 2022)
+* Update: use `@solar/react-link` and `@solar/react-button` components in Button and IconButton
 
 #### 20.2.0 (17 Aug 2022)
 * Update: Disabled buttons no longer have selectable text.
