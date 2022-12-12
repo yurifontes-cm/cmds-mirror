@@ -1,5 +1,6 @@
-import React, {PureComponent} from 'react';
+import React from 'react';
 import classNames from 'classnames';
+import {Tooltip as SolarTooltip} from '@solar/react-tooltip';
 import './Tooltip.scss';
 
 export type Position =
@@ -11,6 +12,8 @@ export type Position =
     | 'top-center'
     | 'top-left'
     | 'top-right';
+
+type SolarTooltipPosition = | 'bottom-center' | 'left-middle' | 'right-middle' | 'top-center' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
 
 interface ToolTipVisibilityStyle {
     isCssControlled: boolean;
@@ -83,15 +86,15 @@ interface Props {
     /**
      * Determines if the tooltip is controlled by CSS on hover.
      */
-    isCssControlled: boolean;
+    isCssControlled?: boolean;
     /**
      * Signals if the tooltip is inline, i.e. within a paragraph of text.
      */
-    isInline: boolean;
+    isInline?: boolean;
     /**
      * Signals if the `tooltipTrigger` contains a button or other focusable element, and ensures that the tooltip appears only when that element is focused.
      */
-    isTriggerFocusableElement: boolean;
+    isTriggerFocusableElement?: boolean;
     /**
      * Applies a pixel value offset for the tooltip. Useful for positioning a tooltip with an icon. Can be a negative or positive integer. Will apply along the x or y axis depending on `position`. `top-right` and `bottom-right` will calculate the offset from the right hand side.
      */
@@ -99,7 +102,7 @@ interface Props {
     /**
      * Specifies the position of the tooltip relative to the target element.
      */
-    position: Position;
+    position?: Position;
     /**
      * Sets the width of the tooltip. The default size is 268 pixels. `auto` will allow the tooltip bubble to grow to the width required for a single line of text.
      */
@@ -123,99 +126,90 @@ interface Props {
     /**
      * Specifies the type of Tooltip.
      */
-    type: 'tooltip' | 'infotip';
-    /**
-     * Provides a way to manage visual breaking changes.
-     */
-    version?: 'legacy' | 'current' | 'next';
+    type?: 'tooltip' | 'infotip';
 }
 
-class Tooltip extends PureComponent<Props> {
-    static defaultProps = {
-        isCssControlled: true,
-        isInline: true,
-        position: 'bottom-center',
-        type: 'tooltip',
-        isTriggerFocusableElement: false,
-        version: 'current',
-    };
+const Tooltip = ({
+    isCssControlled = true,
+    id,
+    isActive,
+    isInline = true,
+    isTriggerFocusableElement = false,
+    offset,
+    position = 'bottom-center',
+    type = 'tooltip',
+    width = '268px',
+    qaOverride,
+    tooltipSlot,
+    tooltipTriggerSlot,
+    textAlign,
+}: Props) => {
 
-    convertPxToRem = (pxVal: number): string => {
-        return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
-    };
+    const Tag = isInline ? 'span' : 'div';
 
-    render() {
-        const {
-            isCssControlled,
-            id,
-            isActive,
-            isInline,
-            isTriggerFocusableElement,
-            offset,
-            position,
-            type,
-            width,
-            qaOverride,
-            tooltipSlot,
-            tooltipTriggerSlot,
-            textAlign,
-            version,
-        } = this.props;
+    const tooltipVisibilityStyle = generateTooltipVisibilityStyle({
+        isCssControlled,
+        isActive,
+        offset,
+        position,
+    });
 
-        const classList = classNames({
-            'cmds-tooltip': true,
-            [`cmds-tooltip--version-${version}`]: true,
-            'cmds-tooltip--nowrap': width === 'auto',
-            [`cmds-tooltip--${type}`]: type,
-            [`cmds-tooltip--${position}`]: position,
-            'cmds-tooltip--block': !isInline,
-            [`cmds-tooltip--text-align-${textAlign}`]: textAlign,
-            [`qa-tooltip-${id}`]: id && !qaOverride,
-            [`qa-${qaOverride}`]: qaOverride,
-        });
-
-        const tooltipWidth = {width};
-
-        const Tag = isInline ? 'span' : 'div';
-
-        const tooltipVisibilityStyle = generateTooltipVisibilityStyle({
-            isCssControlled,
-            isActive,
-            offset,
-            position,
-        });
-
-        const displayTooltipTrigger = (trigger: React.ReactNode) => {
-            return (
-                <Tag
-                    aria-describedby={id}
-                    className="cmds-tooltip__trigger"
-                    tabIndex={isCssControlled && !isActive && !isTriggerFocusableElement ? 0 : undefined}>
-                    {trigger}
-                </Tag>
-            );
-        };
-
-        const displayTooltipBubble = (content: React.ReactNode) => {
-            return (
-                <Tag className="cmds-tooltip__inner" style={tooltipVisibilityStyle}>
-                    <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipWidth}>
-                        <span aria-hidden={true} className="cmds-tooltip__arrow" />
-                        {content}
-                    </Tag>
-                </Tag>
-            );
-        };
-
-        const displayTooltipSlot = (
-            <div className={classList}>
-                {displayTooltipTrigger(tooltipTriggerSlot)}
-                {displayTooltipBubble(tooltipSlot)}
-            </div>
-        );
-
-        return displayTooltipSlot;
+    const customPropsWidth = {
+        '--solar-interface-tooltip-width': width,
     }
+
+    const displayTooltipTrigger = (trigger: React.ReactNode) => {
+        return (
+            <Tag
+                aria-describedby={id}
+                className="cmds-tooltip__trigger"
+                tabIndex={isCssControlled && !isActive && !isTriggerFocusableElement ? 0 : undefined}>
+                {trigger}
+            </Tag>
+        );
+    };
+
+    const arrowPositions: {[key: string]: SolarTooltipPosition} = {
+        'bottom-center': 'top-center',
+        'top-center': 'bottom-center',
+        'top-right': 'bottom-left',
+        'bottom-right': 'top-left',
+        'bottom-left': 'top-right',
+        'top-left': 'bottom-right',
+        'left-middle': 'right-middle',
+        'right-middle': 'left-middle',
+    }
+
+    const classList = classNames({
+        'cmds-tooltip': true,
+        'cmds-tooltip--nowrap': width === 'auto',
+        [`cmds-tooltip--${type}`]: type,
+        [`cmds-tooltip--${position}`]: position,
+        'cmds-tooltip--block': !isInline,
+        [`cmds-tooltip--text-align-${textAlign}`]: textAlign,
+        [`qa-tooltip-${id}`]: id && !qaOverride,
+        [`qa-${qaOverride}`]: qaOverride,
+    });
+
+    const displayTooltipBubble = (content: React.ReactNode) => {
+        return (
+            <Tag className="cmds-tooltip__inner" style={{...tooltipVisibilityStyle, ...customPropsWidth}}>
+                <SolarTooltip className="cmds-tooltip__solar-tooltip" arrowPosition={arrowPositions[position]} id={id}>
+                    {content}
+                </SolarTooltip>
+            </Tag>
+        );
+    };
+
+
+    const displayTooltipSlot = (
+        <div className={classList}>
+            {displayTooltipTrigger(tooltipTriggerSlot)}
+            {displayTooltipBubble(tooltipSlot)}
+        </div>
+    );
+
+    return displayTooltipSlot;
 }
 
 export {Tooltip};

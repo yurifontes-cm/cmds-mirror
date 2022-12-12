@@ -14,33 +14,6 @@ describe('Tooltip Slot', () => {
         expect(container.querySelectorAll('.qa-tooltip-test-1-tip').length).toEqual(1);
     });
 
-    it('should output correct custom width', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-1-tip"
-                width="120px"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<span>Tooltip text</span>}
-            />
-        );
-
-        expect(container.querySelector('.cmds-tooltip__box')).toHaveStyle(`width: 120px`);
-    });
-
-    it('should output automatic width', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-1-tip"
-                width="auto"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<span>Tooltip text</span>}
-            />
-        );
-
-        expect(container.querySelector('.cmds-tooltip__box')).toHaveStyle(`width: auto`);
-        expect(container.querySelector('.cmds-tooltip.cmds-tooltip--nowrap')).toBeTruthy();
-    });
-
     it('should always be visible if isActive is true', () => {
         const {container} = render(
             <Tooltip
@@ -173,126 +146,6 @@ describe('Tooltip Slot', () => {
 
         expect(container.querySelectorAll('.cmds-tooltip--left-middle').length).toEqual(1);
     });
-
-    it('should output correct offset (top center)', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-tooltip"
-                position="top-center"
-                offset="2"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
-            />
-        );
-
-        expect(container.querySelectorAll('.cmds-tooltip--top-center').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('left: 2px');
-    });
-
-    it('should output correct offset (bottom center)', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-tooltip"
-                position="bottom-center"
-                offset="2"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
-            />
-        );
-
-        expect(container.querySelectorAll('.cmds-tooltip--bottom-center').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('left: 2px');
-    });
-
-    it('should output correct offset (top left)', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-tooltip"
-                position="top-left"
-                offset="2"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
-            />
-        );
-
-        expect(container.querySelectorAll('.cmds-tooltip--top-left').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle('right: 2px');
-    });
-
-    it('should output correct offset (bottom left)', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-tooltip"
-                position="bottom-left"
-                offset="2"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
-            />
-        );
-
-        expect(container.querySelectorAll('.cmds-tooltip--bottom-left').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`right: 2px`);
-    });
-
-    it('should output correct offset (bottom right)', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-tooltip"
-                position="bottom-right"
-                offset="2"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
-            />
-        );
-
-        expect(container.querySelectorAll('.cmds-tooltip--bottom-right').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`left: 2px`);
-    });
-
-    it('should output correct offset (top right)', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-tooltip"
-                position="top-right"
-                offset="2"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
-            />
-        );
-
-        expect(container.querySelectorAll('.cmds-tooltip--top-right').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`left: 2px`);
-    });
-
-    it('should output correct offset (left middle)', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-tooltip"
-                position="left-middle"
-                offset="5"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
-            />
-        );
-
-        expect(container.querySelectorAll('.cmds-tooltip--left-middle').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`top: calc(50% + 5px)`);
-    });
-
-    it('should output correct offset (right middle)', () => {
-        const {container} = render(
-            <Tooltip
-                id="test-tooltip"
-                position="right-middle"
-                offset="2"
-                tooltipTriggerSlot={<p>Target</p>}
-                tooltipSlot={<div>Hey I’m just a little tooltip! 👋</div>}
-            />
-        );
-
-        expect(container.querySelectorAll('.cmds-tooltip--right-middle').length).toEqual(1);
-        expect(container.querySelector('.cmds-tooltip__inner')).toHaveStyle(`top: calc(50% + 2px)`);
-    });
 });
 
 describe('Tooltip Popover', () => {
@@ -314,17 +167,6 @@ describe('Tooltip Popover', () => {
         );
 
         expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: 120px`);
-    });
-
-    it('should output automatic width', () => {
-        const {container} = render(
-            <TooltipPopover id="test-tooltip" width="auto">
-                <span>Tooltip text</span>
-            </TooltipPopover>
-        );
-
-        expect(container.querySelector('.cmds-tooltip-popover')).toHaveStyle(`width: auto`);
-        expect(container.querySelector('.cmds-tooltip-popover.cmds-tooltip-popover--nowrap')).toBeTruthy();
     });
 
     it('should output correct arrow position (top left)', () => {

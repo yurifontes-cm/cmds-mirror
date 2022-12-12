@@ -283,6 +283,7 @@ const conditionalProperties: ConditionalProperty[] = [];
  */
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
+// eslint-disable-next-line complexity
 const TooltipExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         position: 'bottom-right',
@@ -617,6 +618,7 @@ console.log('Clicked the star button')
                                             {exampleState.trigger === 'inline' && `If you want to `}
                                             <Tooltip
                                                 id="example-tooltip"
+                                                isInline={true}
                                                 width={exampleState.width !== 'default' ? exampleState.width : undefined}
                                                 textAlign={exampleState.textAlign !== 'undefined' ? exampleState.textAlign : undefined}
                                                 offset={exampleState.trigger === 'icon' ? getIconOffset[exampleState.position] : exampleState.offset}
@@ -625,7 +627,7 @@ console.log('Clicked the star button')
                                                 isTriggerFocusableElement={exampleState.trigger === 'button' || exampleState.trigger === 'link'}
                                                 {...{
                                                     position: exampleState.position,
-                                                    cssControlled: !exampleState.alwaysVisible,
+                                                    isCssControlled: !exampleState.alwaysVisible,
                                                     isActive: exampleState.alwaysVisible,
                                                     type: exampleState.type,
                                                 }}
@@ -633,14 +635,15 @@ console.log('Clicked the star button')
                                             {exampleState.trigger === 'inline' && ` to your page`}
                                         </React.Fragment>
                                     ) : null}
-                                    {exampleState.viewCategory === 'component-tooltipcontrolled' ?
-                                        <React.Fragment>
+                                    {exampleState.viewCategory === 'component-tooltipcontrolled'
+                                        ? <React.Fragment>
                                             <TooltipControlled
                                                 id="default-tooltipcontrolled"
                                                 type={exampleState.type}
                                                 tooltipSlot={<p>Out of the box</p>}
                                                 buttonSlot={
                                                     <IconButton
+                                                        appearance="none"
                                                         id="tooltip-trigger"
                                                         iconTitle="Close this thing"
                                                     >
