@@ -1,3 +1,7 @@
+#### 17.0.0 (9 Dec 2022)
+* Change: `.cmds-g-layout-grouping` classes now use the property `gap` instead of `margin-left` for more resilience when the UI is smaller and has to wrap.
+* Add: `.cmds-g-layout-grouping--wrap` to make it easier to apply flex-wrap to groups.
+
 #### 16.2.0 (28 Oct 2022)
 * Add: Global classes for component shims. `cmds-g-button cmds-g-button--primary` and `cmds-g-button--secondary` as well as `cmds-g-icon` and `cmds-g-icon--size-` classes. For use in older `.aspx` and `.cshtml` pages without react.
 
