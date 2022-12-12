@@ -1,3 +1,6 @@
+#### 12.6.0 (8 Dec 2022)
+* Add: `isExactSize` prop to ensure all icon sizes have a min width and height and can not shrink.
+
 #### 12.5.7 (16 Nov 2022)
 * Fix: Viewbox of `FilterIcon` so it fills available space.
 

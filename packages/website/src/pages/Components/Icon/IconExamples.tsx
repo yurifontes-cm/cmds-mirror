@@ -339,6 +339,10 @@ const controls = [
                 name: 'Custom icon',
                 id: 'isCustom',
             },
+            {
+                name: 'isExactSize',
+                id: 'isExactSize',
+            }
         ],
     },
     {
@@ -414,6 +418,7 @@ const IconExamples = () => {
         color: 'currentColor',
         symbol: 'star',
         state: 'active',
+        isExactSize: false,
     });
 
     useEffect(() => {
@@ -524,7 +529,7 @@ const IconExamples = () => {
         `<${exampleState.icon} ${exampleState.color !== 'currentColor' ? `
             color="${exampleState.color}"
             ` : ''}size="${exampleState.size}" ${exampleState.color !== 'currentColor' ? `
-        `:''}/>`
+        `:''}${exampleState.isExactSize ? `isExactSize={${exampleState.isExactSize}}` : ``} />`
     );
 
     const showIconCode = `import React, {useState} from 'react';
@@ -536,6 +541,7 @@ const Example = () => {
             fill="none"
             size="${exampleState.size}"
             stroke="${exampleState.color}"
+            isExactSize={${exampleState.isExactSize}}
             strokeWidth="2"
             viewBox="0 0 24 24"
         >
@@ -555,6 +561,7 @@ const Example = () => {
             size="${exampleState.size}"` : '' } ${exampleState.state ? `
             state="${exampleState.state}"` : '' } ${exampleState.symbol ? `
             symbol="${exampleState.symbol}"` : '' }
+            isExactSize={${exampleState.isExactSize}}
         />
     );
 }
@@ -571,6 +578,7 @@ export {Example};`;
             <Tag
                 color={exampleState.color}
                 size={exampleState.size}
+                isExactSize={exampleState.isExactSize}
                 {...specialProps}
             />,
         'component-icon-custom':
@@ -578,6 +586,7 @@ export {Example};`;
                 fill="none"
                 size={exampleState.size}
                 stroke={exampleState.color}
+                isExactSize={exampleState.isExactSize}
                 strokeWidth="2"
                 viewBox="0 0 24 24"
             >
@@ -585,6 +594,7 @@ export {Example};`;
             </Icon>,
         'component-multi':
             <MultiStateIcon
+                isExactSize={exampleState.isExactSize}
                 size={exampleState.size}
                 color={exampleState.color}
                 state={exampleState.state}

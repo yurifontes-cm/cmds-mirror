@@ -12,6 +12,8 @@ export interface BaseIconProps {
     label?: string;
     /** Signals if the icon’s SVG is an inline element. */
     isInlineBlock?: boolean;
+    /** Ensures the icon can not be smaller than the dimensions given */
+    isExactSize?: boolean;
     /** Allows you to choose from a number of standard sizes. */
     size: '8' | '16' | '20' | '24' | '28' | '32' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large' | string;
 }
@@ -30,7 +32,16 @@ class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
     };
 
     render() {
-        const {color, label, size, viewBox, isInlineBlock, children, ...props} = this.props;
+        const {
+            color,
+            label,
+            size,
+            viewBox,
+            isInlineBlock,
+            children,
+            isExactSize = false,
+            ...props
+        } = this.props;
 
         const iconSizes = [
             '8', '16', '20', '24', '28', '32', '64', 'tiny', 'small', 'base', 'medium', 'x-large',
@@ -50,6 +61,7 @@ class Icon extends PureComponent<IconProps & SVGProps<SVGSVGElement>> {
                 className={classNames('cmds-icon', {
                     [`cmds-icon--size-${size}`]: isStandardSize,
                     'cmds-icon--block': !isInlineBlock,
+                    'cmds-icon--is-exact-size': isExactSize,
                 })}
                 focusable="false"
                 fill={color}

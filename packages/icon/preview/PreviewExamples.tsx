@@ -71,7 +71,7 @@ const controls = [
                 name: 'MultiStateIcon',
                 id: 'component-multi',
             },
-        ]
+        ],
     },
     {
         name: 'Symbol',
@@ -87,7 +87,7 @@ const controls = [
                 name: 'Tick',
                 id: 'tick',
             },
-        ]
+        ],
     },
     {
         name: 'State',
@@ -347,16 +347,16 @@ const controls = [
             },
             {
                 name: 'Custom – 78px',
-                id: '78px'
+                id: '78px',
             },
             {
                 name: 'Custom – 60rem',
-                id: '60rem'
+                id: '60rem',
             },
             {
                 name: 'Custom – 27px',
-                id: '27px'
-            }
+                id: '27px',
+            },
         ],
     },
     {
@@ -368,6 +368,10 @@ const controls = [
             {
                 name: 'Custom properties',
                 id: 'hasCustomProps',
+            },
+            {
+                name: 'isExactSize',
+                id: 'isExactSize',
             },
         ],
     },
@@ -407,6 +411,7 @@ const controlSetup = {
         color: 'currentColor',
         symbol: 'star',
         state: 'active',
+        isExactSize: false,
     },
 }
 
@@ -473,24 +478,26 @@ const InteractiveExample = ({controlState: exampleState}) => {
             : {};
 
     return (
-        <div className={classNames({
+        <div
+            className={classNames({
             'c-preview': true,
             'c-preview--has-custom-properties': exampleState.hasCustomProps,
         })}>
-            {exampleState.viewCategory === 'component-icon' ?
-                <Tag
-                    size={exampleState.size}
-                    color={exampleState.color}
-                    {...specialProps}
+            {exampleState.viewCategory === 'component-icon'
+                ? <Tag
+                        size={exampleState.size}
+                        color={exampleState.color}
+                        isExactSize={exampleState.isExactSize}
+                        {...specialProps}
                 />
-            :
-                <MultiStateIcon
+            : <MultiStateIcon
                     size={exampleState.size}
                     color={exampleState.color}
                     state={exampleState.state}
                     symbol={exampleState.symbol}
                     label="Example label"
                     isInlineBlock={false}
+                    isExactSize={exampleState.isExactSize}
                     {...specialProps}
                 />
             }
