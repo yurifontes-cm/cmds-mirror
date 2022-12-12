@@ -8,7 +8,7 @@ interface CheckboxProps {
      *  For use when a ReactNode is used for label so screen readers can better represent the checkbox.
      */
     ariaLabel?: string;
-     /**
+    /**
      * Allows the Checkbox to become automatically focused. Only one element in a form is permitted to have this set to `true`.
      */
     autoFocus?: boolean;
@@ -63,45 +63,46 @@ interface CheckboxProps {
     size?: '16' | '20';
 }
 
-const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
-    ariaLabel,
-    autoFocus,
-    checked,
-    disabled = false,
-    hideLabel = false,
-    id,
-    isIndeterminate = false,
-    label,
-    name,
-    qaOverride,
-    size = '16',
-    required,
-    onChange,
-    ...inputProps
-}: CheckboxProps, ref) => {
-
-    return (
-        <SolarCheckbox
-            {...inputProps}
-            aria-label={ariaLabel}
-            autoFocus={autoFocus}
-            ref={ref}
-            label={label}
-            id={id}
-            hideLabel={hideLabel}
-            onChange={onChange}
-            checked={checked}
-            required={required}
-            disabled={disabled}
-            className={classNames({
-            [`cmds-checkbox`]: true,
-            [`cmds-checkbox--is-disabled`]: disabled,
-            [`cmds-checkbox--size-${size}`]: true,
-            [`cmds-checkbox--is-indeterminate`]: isIndeterminate,
-            [`qa-${qaOverride}`]: qaOverride,
-            [`qa-checkbox-${id}`]: !qaOverride,
-        })} />
-    );
-});
+const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
+    (
+        {
+            ariaLabel,
+            autoFocus,
+            checked,
+            disabled = false,
+            hideLabel = false,
+            id,
+            isIndeterminate = false,
+            label,
+            size = '16',
+            required,
+            onChange,
+            ...inputProps
+        }: CheckboxProps,
+        ref
+    ) => {
+        return (
+            <SolarCheckbox
+                {...inputProps}
+                aria-label={ariaLabel}
+                autoFocus={autoFocus}
+                ref={ref}
+                label={label}
+                id={id}
+                hideLabel={hideLabel}
+                onChange={onChange}
+                checked={checked}
+                required={required}
+                disabled={disabled}
+                className={classNames({
+                    [`cmds-checkbox`]: true,
+                    [`cmds-checkbox--is-disabled`]: disabled,
+                    [`cmds-checkbox--size-${size}`]: true,
+                    [`cmds-checkbox--is-indeterminate`]: isIndeterminate,
+                })}
+            />
+        );
+    }
+);
 
 export {Checkbox};
