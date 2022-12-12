@@ -1,3 +1,6 @@
+#### 5.0.1 (12 Dec 2022)
+* Fix: Restore auto margin that existed for `Choice`.
+
 #### 5.0.0 (7 Dec 2022)
 * Change: Replace internals of Choice with `@solar/react-choice`.
 
