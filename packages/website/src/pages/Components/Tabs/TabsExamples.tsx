@@ -277,15 +277,20 @@ const TabsExamples = () => {
             'georgie': 'Georgie likes blue',
         }
 
-        return (<TabFilters
-             id="example-tab-filter" 
-             activeTabId={activeTabFilterId}
-             onSelect={(tabId) => {
-                setActiveTabFilterId(tabId);
-             }} 
-             tabs={tabLabels}>
-                {tabFilterContent[activeTabFilterId]}
-        </TabFilters>);
+        return (
+            <React.Fragment>
+                <TabFilters
+                    id="example-tab-filter" 
+                    activeTabId={activeTabFilterId}
+                    onSelect={(tabId) => {
+                        setActiveTabFilterId(tabId);
+                    }} 
+                    tabs={tabLabels} />
+                    <div aria-live="polite">
+                        {tabFilterContent[activeTabFilterId]}</div>
+                    </div>
+             </React.Fragment>
+            );
     }
 
     export {Example};
@@ -342,15 +347,17 @@ const TabsExamples = () => {
                                         </TemplatesTab>
                                     )}
                                 </Tabs> : null }
-                                {exampleState.viewCategory === 'tabFilters' ? <TabFilters
+                                {exampleState.viewCategory === 'tabFilters' ? <div><TabFilters
                                     activeTabId={activeTabFilterId}
                                     id="example-tabfilter"
                                     onSelect={(tabId) => {
                                         setActiveTabFilterId(tabId);
                                     }}
-                                    tabs={[{id: 'ryan', label: 'Ryan Yu'}, {id: 'chris', label: 'Chris Wright'}, {id: 'georgie', label: 'Georgie Cooke', supplementaryText: '2015'}]}>
+                                    tabs={[{id: 'ryan', label: 'Ryan Yu'}, {id: 'chris', label: 'Chris Wright'}, {id: 'georgie', label: 'Georgie Cooke', supplementaryText: '2015'}]} />
+                                    <div aria-live="polite">
                                         {tabFilterContent[activeTabFilterId]}
-                                </TabFilters> : null}
+                                    </div>
+                                        </div> : null}
                             </div>
                         }
                     />
