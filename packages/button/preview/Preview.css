@@ -1,4 +1,3 @@
-
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
@@ -26,21 +25,14 @@
 
 /** purple button **/
 .c-branded {
-    --cmds-interface-button-box-shadow: none;
-    --cmds-interface-button-primary-background: #7856FF;
-    --cmds-interface-button-primary-text-color: white;
-    --cmds-interface-button-primary-background-hover: #886aff;
-    --cmds-interface-button-border-color: none;
-    --cmds-interface-button-text-shadow: none;
-    --cmds-interface-button-border-radius: 3px;
-    --cmds-interface-button-font-weight: 400;
-    --cmds-interface-button-primary-box-shadow-active: none;
-    --cmds-interface-button-primary-text-shadow-active: none;
-    --cmds-interface-button-primary-focus-inset-shadow-color: #886aff;
-    --cmds-interface-button-primary-focus-ring-color: #886aff;
-    --cmds-interface-button-primary-focus-ring-gap-weight: 1px;
-    --cmds-interface-button-primary-focus-ring-weight: 2px;
-    --cmds-interface-button-font-size:  24px;
+    --cmds-interface-button-flat-primary-background: #7856ff;
+    --cmds-interface-button-flat-primary-text-color: white;
+    --cmds-interface-button-flat-primary-background-hover: #886aff;
+    --cmds-interface-button-focus-inset-shadow-color: #886aff;
+    --cmds-interface-button-focus-ring-color: #886aff;
+    --cmds-interface-button-focus-ring-gap-weight: 1px;
+    --cmds-interface-button-focus-ring-weight: 2px;
+    --cmds-interface-button-font-size: 24px;
 
     --cmds-interface-icon-button-border-radius: 3px;
     --cmds-interface-icon-button-focus-ring-color: #886aff;
@@ -48,14 +40,14 @@
     --cmds-interface-icon-button-focus-ring-weight: 2px;
 
     --cmds-interface-icon-button-primary-box-shadow: none;
-    --cmds-interface-icon-button-primary-background: #7856FF;
+    --cmds-interface-icon-button-primary-background: #7856ff;
     --cmds-interface-icon-button-primary-background-hover: #886aff;
     --cmds-interface-icon-button-primary-icon-color: white;
     --cmds-interface-icon-button-primary-border-color: none;
     --cmds-interface-icon-button-primary-box-shadow-active: none;
     --cmds-interface-icon-button-primary-focus-inset-shadow-color: #886aff;
 
-    --cmds-interface-icon-button-simple-icon-color: #7856FF;
+    --cmds-interface-icon-button-simple-icon-color: #7856ff;
     --cmds-interface-icon-button-simple-icon-hover-color: #7856ff;
     --cmds-interface-icon-button-simple-icon-focus-color: #7856ff;
     --cmds-interface-icon-button-simple-hover-background-color: #eeeaff;

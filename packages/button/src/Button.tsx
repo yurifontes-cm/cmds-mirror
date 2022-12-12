@@ -1,14 +1,15 @@
 import React, {PureComponent, forwardRef} from 'react';
 import classNames from 'classnames';
-import './Button.scss';
 import {Spinner} from '@cmds/spinner';
+import {Button as SolarButton} from '@solar/react-button';
+import {Link as SolarLink} from '@solar/react-link';
+import './Button.scss';
 
 export interface Props {
     /**
      * Adds base styling to the Button.
      */
     appearance:
-        | 'primary'
         | 'secondary'
         | 'link'
         | 'link-secondary'
@@ -49,10 +50,10 @@ export interface Props {
      * A unique identifier for the component.
      */
     id: string;
-    onBlur?: (event: React.FormEvent<HTMLButtonElement>) => void;
-    onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onBlur?: (event: React.FormEvent<HTMLButtonElement> | React.FocusEvent<HTMLAnchorElement>) => void;
+    onClick?: (event: React.FormEvent<HTMLButtonElement> | React.MouseEvent<HTMLAnchorElement>) => void;
     onKeyDown?: (event: React.KeyboardEvent) => void;
-    onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onFocus?: (event: React.FormEvent<HTMLButtonElement> | React.FocusEvent<HTMLAnchorElement>) => void;
     /**
      * Signals if the component is disabled.
      */
@@ -79,7 +80,7 @@ export interface Props {
      */
     target?: string;
     /** Specifies the button type in HTML. */
-    type?: string;
+    type?: 'button' | 'submit';
     /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
@@ -123,15 +124,15 @@ const Button = forwardRef<HTMLButtonElement, Props>(
         }: Props,
         ref
     ) => {
-        // Tag needs to be uppercase to work
-        const Tag = href ? 'a' : 'button';
+        const hasAttributeDisabled = isLoading || disabled;
+        const hasClassIsDisabled = isLoading || (disabled && href);
 
         const classList = classNames({
             'cmds-button': true,
             [`cmds-button--version-${version}`]: true,
             [`cmds-button--${appearance}`]: appearance && !isIconOnly,
             [`cmds-button--${size}`]: size,
-            'is-disabled': isLoading || (disabled && href),
+            'is-disabled': hasClassIsDisabled,
             'is-loading': isLoading,
             'cmds-button--none': isIconOnly,
             'cmds-button--has-icon': iconSlotLeft || iconSlotRight,
@@ -141,25 +142,56 @@ const Button = forwardRef<HTMLButtonElement, Props>(
             [`qa-${qaOverride}`]: qaOverride,
         });
 
-        return React.createElement(
-            Tag,
-            {
-                ...props,
-                'aria-disabled': disabled && href ? true : undefined,
-                'aria-live': 'polite',
-                autoFocus,
-                className: classList,
-                disabled: isLoading || (disabled && !href),
-                href: href && !disabled ? href : undefined,
-                form: !href && form ? form : undefined,
-                id,
-                ref,
-                role: href ? 'button' : null,
-                tabIndex: href && disabled ? -1 : undefined,
-                type: href ? undefined : type,
-                target: href && target ? target : undefined,
-            },
-            <span className="cmds-button__inner">
+        const url = href && !disabled ? href : '';
+
+        if (appearance.startsWith('link')) {
+            return (
+                <SolarLink
+                    {...props}
+                    className={classList}
+                    id={id}
+                    aria-disabled={disabled && href ? true : undefined}
+                    aria-live="polite"
+                    autoFocus={autoFocus}
+                    disabled={hasAttributeDisabled}
+                    href={href ? url : undefined}
+                    form={!href && form ? form : undefined}
+                    ref={ref}
+                    type={type}
+                    tabIndex={href && disabled ? -1 : undefined}
+                    target={target}
+                    useFocusVisible={hasFocusVisible}>
+                    {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
+                    {isLoading && (
+                        <span className="cmds-button__loading-wrapper">
+                            <span className="cmds-g-visuallyhidden">Currently loading...</span>
+                            <span className="cmds-button__spinner-wrapper">
+                                <Spinner />
+                            </span>
+                        </span>
+                    )}
+                    {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
+                    <span className="cmds-button__text">{children}</span>
+                    {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
+                </SolarLink>
+            );
+        }
+        return (
+            <SolarButton
+                {...props}
+                className={classList}
+                id={id}
+                aria-disabled={disabled && href ? true : undefined}
+                aria-live="polite"
+                autoFocus={autoFocus}
+                disabled={hasAttributeDisabled}
+                href={href ? url : undefined}
+                form={!href && form ? form : undefined}
+                ref={ref}
+                type={type}
+                tabIndex={href && disabled ? -1 : undefined}
+                target={target}
+                useFocusVisible={hasFocusVisible}>
                 {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
                 {isLoading && (
                     <span className="cmds-button__loading-wrapper">
@@ -170,7 +202,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(
                 {iconSlotLeft && <div className="cmds-button__icon-slot">{iconSlotLeft}</div>}
                 <span className="cmds-button__text">{children}</span>
                 {iconSlotRight && <div className="cmds-button__icon-slot">{iconSlotRight}</div>}
-            </span>
+            </SolarButton>
         );
     }
 );

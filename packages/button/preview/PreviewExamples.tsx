@@ -47,16 +47,6 @@ const controls = [
         type: 'union',
         values: [
             {
-                name: 'Primary (default for Button)',
-                id: 'primary',
-                default: true,
-                enableRule: (event: any, exampleState: any) => {
-                    return {
-                        isInlineText: false,
-                    };
-                },
-            },
-            {
                 name: 'Flat Primary',
                 id: 'flat-primary',
                 default: true,
@@ -152,7 +142,7 @@ const controls = [
         name: 'Size',
         id: 'size',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'flat-primary', 'secondary', 'text', 'outline'],
+        viewSubCategories: ['flat-primary', 'secondary', 'text', 'outline'],
         type: 'union',
         values: [
             {
@@ -197,7 +187,7 @@ const controls = [
         name: 'Disabled',
         id: 'disabled',
         viewCategories: ['button', 'iconButton'],
-        viewSubCategories: ['primary', 'secondary', 'simple', 'none'],
+        viewSubCategories: ['flat-primary', 'secondary', 'simple', 'none'],
         type: 'options',
         values: [
             {
@@ -213,7 +203,6 @@ const controls = [
         name: 'Loading',
         id: 'loading',
         viewCategories: ['button'],
-        viewSubCategories: ['primary', 'secondary', 'small'],
         type: 'options',
         values: [
             {
@@ -302,7 +291,7 @@ const controls = [
 const controlSetup = {
     controls,
     defaultState: {
-        appearance: 'primary',
+        appearance: 'flat-primary',
         size: 'large',
         icon: 'none',
         viewCategory: 'button',
@@ -316,7 +305,7 @@ const interactiveExample = ({controlState}) => {
         let btnText = '';
 
         switch (appearance) {
-            case 'primary':
+            case 'flat-primary':
                 btnText = 'Send a test campaign';
                 break;
             case 'secondary':
