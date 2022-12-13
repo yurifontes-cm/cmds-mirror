@@ -44,3 +44,8 @@
     --solar-interface-checkbox-tick-short-tail-length: 6px;
     --solar-interface-checkbox-tick-top: 4px;
 }
+
+.cmds-checkbox + .cmds-checkbox {
+    margin-bottom: 0;
+    margin-top: rem($cmds-g-space-small);
+}
