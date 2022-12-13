@@ -1,6 +1,11 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+$cmds-dialog-small-screen-breakpoint: 370px;
+$cmds-dialog-medium-screen-breakpoint: 550px;
+$cmds-dialog-large-screen-breakpoint: 1010px;
+
+
 .cmds-dialog {
     background-color: $cmds-dialog-overlay-background-color;
     bottom: 0;
@@ -14,6 +19,7 @@
     z-index: $cmds-dialog-overlay-zindex-layer;
 }
 
+
 .cmds-dialog__position {
     align-items: center;
     display: flex;
@@ -21,6 +27,13 @@
     justify-content: center;
     overflow: hidden;
     padding: rem($cmds-dialog-spacing);
+}
+
+@media (min-aspect-ratio: 2/4) {
+    .cmds-dialog__position {
+        align-items: flex-start;
+        height: auto;
+    }
 }
 
 .cmds-dialog__inner-wrapper {
