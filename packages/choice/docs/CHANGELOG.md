@@ -1,3 +1,6 @@
+#### 5.0.2 (13 Dec 2022)
+* Fix: Choice padding of panel to 24px.
+
 #### 5.0.1 (12 Dec 2022)
 * Fix: Restore auto margin that existed for `Choice`.
 * Fix: Incorrect padding for label.
