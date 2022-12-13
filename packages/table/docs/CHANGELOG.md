@@ -1,3 +1,6 @@
+#### 17.1.0 (14 Dec 2022)
+* Add: ability to adjust sticky z-index via css custom property `--cmds-interface-table-sticky-z-index` and set the z-index to `4`.
+
 #### 17.0.1 (7 Dec 2022)
 * Change: Replace checkbox in selectable table rows with `@solar/react-checkbox`.
 

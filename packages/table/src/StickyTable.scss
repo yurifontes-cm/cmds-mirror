@@ -3,6 +3,7 @@
 
 :root {
     --cmds-interface-table-sticky-offset: 0;
+    --cmds-interface-table-sticky-z-index: 4;
 }
 
 /**
@@ -25,7 +26,7 @@
         background-color: $cmds-g-color-white;
         position: sticky;
         top: var(--cmds-interface-table-sticky-offset);
-        z-index: $cmds-g-layer-sticky;
+        z-index: var(--cmds-interface-table-sticky-z-index);
     }
 
     .cmds-table.cmds-table--is-sticky .cmds-th {
