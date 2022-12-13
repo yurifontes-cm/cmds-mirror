@@ -1,5 +1,5 @@
 #### 5.0.3 (14 Dec 2022)
-* Fix: Choice with `panel` appearance set label `alignment-items` to `start`
+* Fix: Choice with `panel` appearance set label `align-items` to `start`
 * Fix: Choice with `panel` appearance set label `height` to `100%`
 
 #### 5.0.2 (13 Dec 2022)
