@@ -32,3 +32,9 @@
     --solar-interface-radio-tick-width: rem(8);
     --solar-interface-radio-tick-height: rem(8);
 }
+
+.cmds-radio + .cmds-radio {
+    margin-bottom: 0;
+    margin-top: rem($cmds-g-space-small);
+}
+
