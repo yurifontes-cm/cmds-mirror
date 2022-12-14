@@ -3,7 +3,7 @@
 
 :root {
     --cmds-interface-table-sticky-offset: 0;
-    --cmds-interface-table-sticky-z-index: 4;
+    --cmds-interface-table-sticky-z-index: $cmds-g-layer-sticky;
 }
 
 /**
