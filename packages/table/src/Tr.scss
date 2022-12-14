@@ -52,9 +52,16 @@
 }
 
 .cmds-tr .cmds-td.cmds-td--actions {
-    padding-left: rem($cmds-g-space-base);
+    padding-left: rem($cmds-g-space-small);
     position: relative;
-    width: rem($cmds-table-data-td-actions-width);
+    width: rem($cmds-table-data-small-screen-td-actions-width);
+}
+
+@media (min-width: 768px) {
+    .cmds-tr .cmds-td.cmds-td--actions {
+        padding-left: rem($cmds-g-space-base);
+        width: rem($cmds-table-data-td-actions-width);
+    }
 }
 
 .cmds-tr:hover .cmds-td__custom-action-slot,
