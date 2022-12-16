@@ -27,6 +27,7 @@ const externalPlugins = [
     'react-hotkeys',
     'react-focus-lock',
     'es7-object-polyfill',
+    // cmds
     '@cmds/datepicker',
     '@cmds/close-button',
     '@cmds/overflow-menu',
@@ -48,8 +49,24 @@ const externalPlugins = [
     '@cmds/input',
     '@cmds/select',
     '@cmds/tooltip',
+    // solar
+    '@solar/react-avatar',
+    '@solar/react-button',
+    '@solar/react-checkbox',
+    '@solar/react-choice-panel',
+    '@solar/react-file-input',
+    '@solar/react-input',
+    '@solar/react-radio',
+    '@solar/react-select',
+    '@solar/react-slider',
+    '@solar/react-textarea',
+    '@solar/react-toggle',
+    '@solar/react-tooltip',
+    '@solar/react-link',
+    // react router
     'react-router',
     'react-router-dom',
+    // cm utils
     '@cm-utils/dom-focus',
     '@cm-utils/hex-to-rgb',
     '@cm-utils/is-color-dark',
