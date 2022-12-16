@@ -1,6 +1,6 @@
 {
   "name": "@cmds/choice",
-  "version": "5.0.3",
+  "version": "5.0.4-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
