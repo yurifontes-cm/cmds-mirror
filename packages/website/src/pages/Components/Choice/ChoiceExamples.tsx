@@ -23,9 +23,6 @@ const controls = [
             {
                 name: 'Radio',
                 id: 'radio',
-                disableRule: (exampleState: any) => {
-                    return exampleState.appearance === 'list';
-                },
             },
             {
                 name: 'Checkbox',
@@ -65,7 +62,7 @@ const controls = [
     {
         name: 'Attributes',
         viewCategories: ['choice', 'appearance'],
-        viewSubCategories: ['none', 'panel', 'compact-panel', 'base-panel'],
+        viewSubCategories: ['panel', 'compact-panel', 'base-panel'],
         id: 'attributes',
         type: 'options',
         values: [
@@ -77,18 +74,19 @@ const controls = [
                 },
             },
             {
+                name: 'Disabled',
+                id: 'isDisabled',
+            },
+            {
                 name: 'Banner (select HTML/CSS Crew)',
                 id: 'hasBanner',
                 hideOption: (exampleState: any) => {
-                    return exampleState.appearance !== 'none' || exampleState.isHorizontal === true;
+                    return exampleState.isHorizontal === true;
                 },
             },
             {
                 name: 'Badge',
                 id: 'hasBadge',
-                hideOption: (exampleState: any) => {
-                    return exampleState.appearance === 'none';
-                },
             },
         ],
     },
@@ -104,125 +102,6 @@ const conditionalProperties: ConditionalProperty[] = [];
  */
 const mappedOptions: {[key: string]: (state: any) => void} = {};
 
-const ChoiceNested = () => {
-    const [topCategory, setTopCategory] = useState('1');
-
-    const [inputText, setInputText] = useState('Lunchtime ramen');
-
-    return (
-        <div
-            style={{
-                display: 'grid',
-                gridGap: '0.25rem',
-            }}>
-            <div>
-                <Choice
-                    checked={topCategory === '1'}
-                    name="top-category"
-                    id="example-choice1"
-                    onChange={(event) => {
-                        setTopCategory('1');
-                    }}
-                    label="Campaigns tagged as"
-                    type="radio"
-                    appearance="none"
-                />
-
-                {topCategory === '1' ? (
-                    <div style={{display: 'grid', paddingLeft: '1.5rem', paddingBottom: '1rem'}}>
-                        <Input
-                            label="Some label"
-                            hideLabel={true}
-                            id="topCategoryDetail"
-                            onChange={(e) => {
-                                setInputText(e.currentTarget.value);
-                            }}
-                            value={inputText}
-                        />
-                    </div>
-                ) : null}
-            </div>
-            <div>
-                <Choice
-                    checked={topCategory === '2'}
-                    name="top-category"
-                    id="example-choice2"
-                    onChange={(event) => {
-                        setTopCategory('2');
-                    }}
-                    label="All untagged campaigns"
-                    type="radio"
-                    appearance="none"
-                />
-            </div>
-        </div>
-    );
-};
-
-const NestedChoiceCSS = `.l-nested-choice-example {
-    display: grid;
-    grid-gap: 0.25rem;
-}
-
-.l-indented-input {
-    padding-bottom: 1rem;
-    padding-left: 1.5rem;
-}
-`;
-
-const NestedChoiceCode = `import React, {useState} from 'react';
-import {Choice} from '@cmds/choice';
-import {Input} from '@cmds/input';
-
-const Example = () => {
-
-    const [topCategory, setTopCategory] = useState('1');
-
-    const [inputText, setInputText] = useState('Lunchtime ramen');
-
-    return (
-        <div className="l-nested-choice-example>
-            <div>
-                <Choice
-                    checked={topCategory === '1'}
-                    name="top-category"
-                    id="example-choice1"
-                    onChange={(event) => {
-                        setTopCategory('1');
-                    }}
-                    label="Campaigns tagged as"
-                    type="radio"
-                    appearance="none"
-                />
-
-                {topCategory === '1'
-                ? <div className="l-indented-input">
-                    <Input
-                        label="Some label" hideLabel={true} id="topCategoryDetail" onChange={(e) => {
-                        setInputText(e.currentTarget.value);
-                    }} value={inputText} />
-                </div> : null}
-            </div>
-            <div>
-                <Choice
-                    checked={topCategory === '2'}
-                    name="top-category"
-                    id="example-choice2"
-                    onChange={(event) => {
-                        setTopCategory('2');
-                    }}
-                    label="All untagged campaigns"
-                    type="radio"
-                    appearance="none"
-                />
-            </div>
-        </div>
-    );
-}
-
-export {Example};
-`;
-
 const ChoiceExamples = () => {
     const [exampleState, setExampleState] = useState<any>({
         appearance: 'panel',
@@ -232,9 +111,10 @@ const ChoiceExamples = () => {
         compositionType: 'nested',
         hasBanner: false,
         hasBadge: false,
+        isDisabled: false,
     });
 
-    const [checkedItems, setCheckedItems] = useState([]);
+    const [checkedItems, setCheckedItems] = useState<string[]>([]);
 
     const [checkedRadio, setCheckedRadio] = useState('');
 
@@ -367,7 +247,7 @@ const ChoiceExamples = () => {
         : `${exampleState.appearance === 'panel' ? `"Affectionately known as Mega UX"` : `"Team Content"`}`;
 
     const shouldHaveBadge =
-        exampleState.hasBadge && exampleState.appearance !== 'none' && exampleState.appearance !== 'list';
+        exampleState.hasBadge;
     const badgeExample = shouldHaveBadge
         ? `
                     badgeSlot={
@@ -383,59 +263,6 @@ const ChoiceExamples = () => {
         </Lozenge>
     ) : (
         undefined
-    );
-
-    const showListAppearanceExample = () => (
-        <React.Fragment>
-            <Choice
-                appearance="list"
-                type="checkbox"
-                checked={isChecked('1')}
-                onChange={() => {
-                    toggleChecked('1');
-                }}
-                name="campaign-monitor"
-                label="UI Services"
-                id="example-choice-1"
-            />
-            <Choice
-                appearance="list"
-                type="checkbox"
-                checked={isChecked('2')}
-                onChange={() => {
-                    toggleChecked('2');
-                }}
-                name="campaign-monitor"
-                label={
-                    <div>
-                        <p>HTML/CSS Crew</p>
-                        {isChecked('2') && exampleState.hasBanner ? (
-                            <div role="alert">
-                                <Spacing vertical="tiny">
-                                    <Banner
-                                        id="choice-banner"
-                                        type="simple"
-                                        appearance="info"
-                                        heading="We will review your PR within 24 hours"></Banner>
-                                </Spacing>
-                            </div>
-                        ) : null}
-                    </div>
-                }
-                id="example-choice-2"
-            />
-            <Choice
-                appearance="list"
-                type="checkbox"
-                checked={isChecked('3')}
-                onChange={() => {
-                    toggleChecked('3');
-                }}
-                name="campaign-monitor"
-                label="Team Content"
-                id="example-choice-3"
-            />
-        </React.Fragment>
     );
 
     const showNonListAppearanceExample = () => {
@@ -549,7 +376,6 @@ const ChoiceExamples = () => {
                         name="campaign-monitor"
                         label={exampleState.appearance === 'panel' ? `Established 2017` : `UI Services`}
                         id="example-choice-1"
-                        heading={exampleState.appearance === 'panel' ? `UI Services` : null}
                     />
                 </div>
                 <div>
@@ -602,7 +428,6 @@ const ChoiceExamples = () => {
                         name="campaign-monitor"
                         label={exampleState.appearance === 'panel' ? `Affectionately known as Mega UX` : `Team Content`}
                         id="example-choice-3"
-                        heading={exampleState.appearance === 'panel' ? `Team Content` : null}
                     />
                 </div>
             </React.Fragment>
@@ -617,19 +442,9 @@ const ChoiceExamples = () => {
                         isResizable={true}
                         minWidth={400}
                         componentSlot={
-                            <React.Fragment>
-                                {exampleState.viewCategory === 'choice' ? (
-                                    <div style={parentStyles}>
-                                        {exampleState.appearance === 'list'
-                                            ? showListAppearanceExample()
-                                            : showNonListAppearanceExample()}
-                                    </div>
-                                ) : (
-                                    <div>
-                                        <ChoiceNested />
-                                    </div>
-                                )}
-                            </React.Fragment>
+                            <div style={parentStyles}>
+                                {showNonListAppearanceExample()}
+                            </div>
                         }
                     />
                     <ExampleControls
@@ -648,11 +463,8 @@ const ChoiceExamples = () => {
                 controls={controls}
                 conditionalProperties={conditionalProperties}
                 mappedOptions={mappedOptions}
-                cssCode={exampleState.viewCategory === 'compositions' ? NestedChoiceCSS : undefined}
-                overrideOutput={
-                    exampleState.viewCategory === 'compositions'
-                        ? NestedChoiceCode
-                        : `
+                cssCode={undefined}
+                overrideOutput={`
 import React, {useState} from 'react';
 import {Choice} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';
