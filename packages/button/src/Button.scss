@@ -228,10 +228,10 @@
 }
 
 .cmds-button.cmds-button--outline.cmds-button--small {
-    font-size: rem($cmds-g-font-size--small);
-    line-height: rem(22);
     --solar-interface-button-padding: rem($cmds-button-small-envelope-padding-ends)
         rem($cmds-button-small-envelope-padding-sides);
+    font-size: rem($cmds-g-font-size--small);
+    line-height: rem(22);
 }
 
 .cmds-button.cmds-button--outline:disabled,
@@ -356,16 +356,16 @@
 .cmds-button.cmds-button--link .cmds-button__loading-wrapper,
 .cmds-button.cmds-button--link-secondary .cmds-button__loading-wrapper,
 .cmds-button.cmds-button--link-destructive .cmds-button__loading-wrapper {
+    height: 10px;
     position: relative;
     width: 10px;
-    height: 10px;
 }
 
 .cmds-button__spinner-wrapper {
     --cmds-interface-spinner-weight: 2px;
     --cmds-interface-spinner-size: 14px;
-    position: absolute;
     left: 50%;
+    position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
 }
