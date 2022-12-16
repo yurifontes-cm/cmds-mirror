@@ -1,7 +1,6 @@
 import React, {Component, useState} from 'react';
 import {Select} from '../src';
 import {Button} from '@cmds/button';
-import {ThemeSwitcher} from '@cmds/theme-switcher';
 
 const controls = [
     {
@@ -16,10 +15,6 @@ const controls = [
             {
                 name: 'Controlled',
                 id: 'type-controlled',
-            },
-            {
-                name: 'Themed Envelope',
-                id: 'type-themed',
             },
         ],
     },
@@ -139,7 +134,7 @@ const controlSetup = {
 const InteractiveExample = ({controlState: exampleState}) => {
     const connectRight = {
         'none': undefined,
-        'button': <Button id="select-connect-right">Order</Button>,
+        'button': <Button appearance="flat-primary" id="select-connect-right">Order</Button>,
         'select':
             <Select
                 id="uidesign"
@@ -266,28 +261,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
         </Select>
     );
 
-    const ThemedSelect = () => (
-        <ThemeSwitcher theme="envelope-bridge">
-            <div className="example">
-                <Select label="Choose a name" id="example-select">
-                    <option>Chris Wright</option>
-                    <option>Ryan Yu</option>
-                    <option>Georgie Cooke</option>
-                    <option>Samantha Crome</option>
-                    <option>Emma Donnelly</option>
-                    <option>Daniel Salom</option>
-                    <option>Krystalyn De Mesa</option>
-                    <option>Jocelyn Nguyen</option>
-                    <option>Erika Stowe</option>
-                </Select>
-            </div>
-        </ThemeSwitcher>
-    );
-
     const showSelect = {
         'type-default': <DefaultSelect />,
         'type-controlled': <ControlledSelect />,
-        'type-themed': <ThemedSelect />,
     }
 
     return (
