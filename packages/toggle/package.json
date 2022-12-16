@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toggle",
-  "version": "8.0.0",
+  "version": "8.0.1-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -51,8 +51,8 @@
     "react": "^16.13.1"
   },
   "devDependencies": {
-    "cross-env": "^7.0.2",
-    "@solar/react-toggle": "^1.0.0"
+    "@solar/react-toggle": "^1.0.0",
+    "cross-env": "^7.0.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
