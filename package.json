@@ -117,6 +117,7 @@
     "@solar/react-choice-panel": "^1.0.0",
     "@solar/react-file-input": "^1.0.0",
     "@solar/react-input": "^1.0.0",
+    "@solar/react-link": "^1.0.1",
     "@solar/react-radio": "^1.0.2",
     "@solar/react-select": "^1.0.0",
     "@solar/react-slider": "^1.0.0",
