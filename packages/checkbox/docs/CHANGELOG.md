@@ -1,3 +1,6 @@
+#### 11.0.5 (16 Dec 2022)
+* Fix: Adjust top spacing for 20px size.
+
 #### 11.0.3 (13 Dec 2022)
 * Fix: Sibling spacing restored.
 
