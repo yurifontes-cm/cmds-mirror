@@ -47,9 +47,7 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {
-    "@solar/react-input": "^0.0.41"
-  },
+  "dependencies": {},
   "peerDependencies": {
     "@cmds/form-hint": "^4.0.0",
     "react": "^16.13.1"
@@ -57,6 +55,7 @@
   "devDependencies": {
     "@cmds/css-internal": "^6.1.0",
     "@cmds/form-hint": "^4.0.0",
+    "@solar/react-input": "^1.0.0",
     "cross-env": "^7.0.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

@@ -10,6 +10,7 @@
 @import '@cmds/select/dist/component.css';
 @import '@cmds/banner/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
+@import '@solar/react-input/dist/style.css';
 
 @font-face {
     font-family: 'Graphik';

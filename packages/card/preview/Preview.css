@@ -10,6 +10,7 @@
 @import '@cmds/checkbox/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
 @import '@cmds/card-layout/dist/component.css';
+@import '@solar/react-checkbox/dist/style.css';
 
 
 .c-preview.c-preview--has-custom-properties {

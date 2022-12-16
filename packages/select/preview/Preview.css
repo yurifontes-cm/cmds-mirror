@@ -8,6 +8,7 @@
 @import '@cmds/form-hint/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/input/dist/component.css';
+@import '@solar/react-select/dist/style.css';
 
 @font-face {
     font-family: 'Graphik';

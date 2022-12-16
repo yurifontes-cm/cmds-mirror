@@ -126,6 +126,7 @@ module.exports = function(env = 'dev') {
             "@solar/react-textarea": "@solar/react-textarea",
             "@solar/react-toggle": "@solar/react-toggle",
             "@solar/react-tooltip": "@solar/react-tooltip",
+            '@solar/react-link': '@solar/react-link',
         },
 
         resolve: {
