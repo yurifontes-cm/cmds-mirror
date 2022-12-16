@@ -190,26 +190,26 @@
 
 .cmds-button.cmds-button--outline {
     --solar-interface-button-disabled-opacity: 1;
-    --solar-interface-button-background: $cmds-button-envelope-outline-background-color;
-    --solar-interface-button-text-color: $cmds-button-envelope-outline-color;
+    --solar-interface-button-background: $cmds-button-appearance-outline-background-color;
+    --solar-interface-button-text-color: $cmds-button-appearance-outline-color;
     --solar-interface-button-padding: var(--cmds-interface-button-outline-padding);
 
     --solar-interface-button-box-shadow: none;
     --solar-interface-button-hover-box-shadow: none;
 
-    --solar-interface-button-hover-background: $cmds-button-envelope-outline-background-color;
-    --solar-interface-button-hover-text-color: $cmds-button-envelope-outline-color;
-    --solar-interface-button-focus-background: $cmds-button-envelope-outline-background-color;
-    --solar-interface-button-focus-text-color: $cmds-button-envelope-outline-color;
-    --solar-interface-button-active-background: $cmds-button-envelope-outline-background-color;
-    --solar-interface-button-active-text-color: $cmds-button-envelope-outline-color;
+    --solar-interface-button-hover-background: $cmds-button-appearance-outline-background-color;
+    --solar-interface-button-hover-text-color: $cmds-button-appearance-outline-color;
+    --solar-interface-button-focus-background: $cmds-button-appearance-outline-background-color;
+    --solar-interface-button-focus-text-color: $cmds-button-appearance-outline-color;
+    --solar-interface-button-active-background: $cmds-button-appearance-outline-background-color;
+    --solar-interface-button-active-text-color: $cmds-button-appearance-outline-color;
     --solar-interface-button-active-box-shadow: none;
-    --solar-interface-button-disabled-background: $cmds-button-envelope-outline-background-color;
-    --solar-interface-button-disabled-text-color: $cmds-button-envelope-outline-disabled-color;
+    --solar-interface-button-disabled-background: $cmds-button-appearance-outline-background-color;
+    --solar-interface-button-disabled-text-color: $cmds-button-appearance-outline-disabled-color;
     --solar-interface-button-disabled-opacity: 1;
 
     border: 1px solid;
-    border-color: $cmds-button-envelope-outline-border-color;
+    border-color: $cmds-button-appearance-outline-border-color;
     line-height: rem(24);
 
     &:active {
@@ -217,24 +217,24 @@
     }
 
     &:hover {
-        border-color: $cmds-button-envelope-outline-border-color-hover;
+        border-color: $cmds-button-appearance-outline-border-color-hover;
     }
 
     &:focus {
-        border-color: $cmds-button-envelope-outline-border-color-focus;
+        border-color: $cmds-button-appearance-outline-border-color-focus;
     }
 }
 
 .cmds-button.cmds-button--outline.cmds-button--small {
-    --solar-interface-button-padding: rem($cmds-button-small-envelope-padding-ends)
-        rem($cmds-button-small-envelope-padding-sides);
+    --solar-interface-button-padding: rem($cmds-button-small-appearance-outline-padding-ends)
+        rem($cmds-button-small-appearance-outline-padding-sides);
     font-size: rem($cmds-g-font-size--small);
     line-height: rem(22);
 }
 
 .cmds-button.cmds-button--outline:disabled,
 .cmds-button.cmds-button--outline.is-disabled {
-    border-color: $cmds-button-envelope-outline-disabled-border-color;
+    border-color: $cmds-button-appearance-outline-disabled-border-color;
 }
 
 /**
@@ -243,15 +243,15 @@
 
 .cmds-button.cmds-button--text {
     --solar-interface-button-disabled-opacity: 1;
-    --solar-interface-button-text-color: $cmds-button-envelope-text-color;
+    --solar-interface-button-text-color: $cmds-button-appearance-text-color;
     --solar-interface-button-background: $cmds-g-color-white;
-    --solar-interface-button-hover-background: $cmds-button-envelope-text-background-color;
-    --solar-interface-button-hover-text-color: $cmds-button-envelope-text-color;
-    --solar-interface-button-focus-background: $cmds-button-envelope-text-background-color-focus;
-    --solar-interface-button-focus-text-color: $cmds-button-envelope-text-color;
-    --solar-interface-button-active-background: $cmds-button-envelope-text-background-color-focus;
-    --solar-interface-button-active-text-color: $cmds-button-envelope-text-color;
-    --solar-interface-button-disabled-text-color: $cmds-button-envelope-text-disabled-color;
+    --solar-interface-button-hover-background: $cmds-button-appearance-text-background-color;
+    --solar-interface-button-hover-text-color: $cmds-button-appearance-text-color;
+    --solar-interface-button-focus-background: $cmds-button-appearance-text-background-color-focus;
+    --solar-interface-button-focus-text-color: $cmds-button-appearance-text-color;
+    --solar-interface-button-active-background: $cmds-button-appearance-text-background-color-focus;
+    --solar-interface-button-active-text-color: $cmds-button-appearance-text-color;
+    --solar-interface-button-disabled-text-color: $cmds-button-appearance-text-disabled-color;
     --solar-interface-button-disabled-background: $cmds-g-color-white;
 
     --solar-interface-button-box-shadow: none;
@@ -263,13 +263,13 @@
     line-height: rem(24);
 
     &:hover {
-        border-color: $cmds-button-envelope-text-border-color;
+        border-color: $cmds-button-appearance-text-border-color;
     }
 }
 
 .cmds-button.cmds-button--text.cmds-button--small {
-    --solar-interface-button-padding: rem($cmds-button-small-envelope-padding-ends)
-        rem($cmds-button-small-envelope-padding-sides);
+    --solar-interface-button-padding: rem($cmds-button-small-appearance-text-padding-ends)
+        rem($cmds-button-small-appearance-text-padding-sides);
     font-size: rem($cmds-g-font-size--small);
     line-height: rem(22);
 }

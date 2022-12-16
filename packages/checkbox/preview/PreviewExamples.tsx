@@ -27,10 +27,6 @@ const controls = [
                 name: 'Horizontal',
                 id: 'isHorizontal',
             },
-            {
-                name: 'Disabled',
-                id: 'disabled',
-            },
         ],
     },
 ];
@@ -40,7 +36,6 @@ const controlSetup = {
     defaultState: {
         size: '16',
         isHorizontal: false,
-        disabled: false,
     },
 };
 

@@ -44,7 +44,7 @@
         "@cmds/css-internal": "6.3.2"
     },
     "devDependencies": {
-        "@solar/react-checkbox": "^1.0.2",
+        "@solar/react-checkbox": "^1.0.3",
         "cross-env": "^5.2.0"
     },
     "peerDependencies": {
