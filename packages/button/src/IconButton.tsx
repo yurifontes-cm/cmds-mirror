@@ -59,7 +59,7 @@ export interface Props {
     qaOverride?: string;
 }
 
-const IconButton = forwardRef<HTMLButtonElement, Props>(
+const IconButton = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
     (
         {
             // Keeping default value just in case of non-typescript pages
