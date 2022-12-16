@@ -1,3 +1,6 @@
+#### 17.0.0 (16 Dec 2022)
+* Change: Externalise `@solar/file-input` dependency.
+
 #### 16.0.0 (7 Dec 2022)
 * Change: Update internals to use our @solar library.
 * Change: Remove HTML Input props extension of type.

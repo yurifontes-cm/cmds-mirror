@@ -1,3 +1,6 @@
+#### 12.0.0 (16 Dec 2022)
+* Change: Externalise `@solar/react-checkbox` dependency.
+
 #### 11.0.3 (13 Dec 2022)
 * Fix: Sibling spacing restored.
 

@@ -1,3 +1,6 @@
+#### 6.0.0 (16 Dec 2022)
+* Change: Externalise `@solar/choice-panel` dependency.
+
 #### 5.0.3 (14 Dec 2022)
 * Fix: Choice with `panel` appearance set label `align-items` to `start`
 * Fix: Choice with `panel` appearance set label `height` to `100%`

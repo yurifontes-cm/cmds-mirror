@@ -1,3 +1,6 @@
+#### 15.0.0 (16 Dec 2022)
+* Change: Externalise `@solar/react-select` dependency.
+
 #### 14.0.0 (7 Dec 2022)
 * Change: Replace the internals of the Select with `@solar/react-select`.
 

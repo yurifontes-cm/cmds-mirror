@@ -1,3 +1,6 @@
+#### 18.0.0 (16 Dec 2022)
+* Change: Externalise `@solar/react-checkbox` dependency.
+
 #### 17.0.1 (7 Dec 2022)
 * Change: Replace checkbox in selectable table rows with `@solar/react-checkbox`.
 
