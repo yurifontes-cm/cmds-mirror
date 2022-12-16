@@ -23,12 +23,6 @@ const variables = [
         displayProperty: 'background',
     },
     {
-        'id': '$cmds-avatar-font-weight',
-        'value': '$cmds-g-font-weight--medium',
-        category: categories.type,
-        displayProperty: 'font-weight',
-    },
-    {
         'id': '$cmds-avatar-size-small-dimensions',
         'value': 30,
         category: categories.spacing,
@@ -49,12 +43,6 @@ const variables = [
     {
         'id': '$cmds-avatar-size-small-font-size',
         'value': '$cmds-g-font-size--x-small',
-        category: categories.type,
-        displayProperty: 'font-size',
-    },
-    {
-        'id': '$cmds-avatar-size-base-font-size',
-        'value': '$cmds-g-font-size--base',
         category: categories.type,
         displayProperty: 'font-size',
     },
