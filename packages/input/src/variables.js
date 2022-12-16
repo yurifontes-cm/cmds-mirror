@@ -11,48 +11,6 @@ const categories = {
 
 const variables = [
     {
-        id: '$cmds-input-padding-vertical',
-        value: '$cmds-g-spacing-small',
-        category: categories.spacing,
-        displayProperty: 'padding',
-    },
-    {
-        id: '$cmds-input-padding-horizontal',
-        value: '$cmds-g-space-small',
-        category: categories.spacing,
-        displayProperty: 'padding',
-    },
-    {
-        id: '$cmds-input-transition',
-        value: 'box-shadow $cmds-g-transition-instant ease',
-        category: categories.motion,
-        displayProperty: 'transition',
-    },
-    {
-        id: '$cmds-input-background-color',
-        value: '$cmds-g-color-white',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-input-border-radius',
-        value: '$cmds-g-border-radius-small',
-        category: categories.border,
-        displayProperty: 'border-radius',
-    },
-    {
-        id: '$cmds-input-text-color',
-        value: '$cmds-g-color-text-primary',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-input-font-size',
-        value: '$cmds-g-form-font-size',
-        category: categories.type,
-        displayProperty: 'font-size',
-    },
-    {
         id: '$cmds-input-line-height',
         value: '1.5',
         category: categories.type,
@@ -63,42 +21,6 @@ const variables = [
         value: '$cmds-g-form-min-height',
         category: categories.size,
         displayProperty: 'padding',
-    },
-    {
-        id: '$cmds-input-box-shadow',
-        value: '$cmds-g-form-border-shadow',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
-        'id': '$cmds-input-hover-shadow',
-        value: 'inset 0 0 0 1px $cmds-g-color-grey-200, 0 0 0 6px $cmds-g-color-grey-100',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
-        id: '$cmds-input-focus-shadow',
-        value: 'inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
-        id: '$cmds-input-invalid-shadow',
-        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
-        'id': '$cmds-input-invalid-hover-shadow',
-        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 0 6px $cmds-g-color-grey-100',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
-    },
-    {
-        id: '$cmds-input-invalid-focus-shadow',
-        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
-        category: categories.shadow,
-        displayProperty: 'box-shadow',
     },
     {
         id: '$cmds-input-icon-position-left-spacing',
