@@ -274,6 +274,7 @@ const ChoiceExamples = () => {
                             type: exampleState.type,
                             hasBanner: exampleState.hasBanner,
                         }}
+                        disabled={exampleState.isDisabled}
                         appearance="base-panel"
                         checked={isChecked('1')}
                         onChange={() => {
@@ -304,6 +305,7 @@ const ChoiceExamples = () => {
                         {...{
                             type: exampleState.type,
                         }}
+                        disabled={exampleState.isDisabled}
                         badgeSlot={badge}
                         checked={isChecked('2')}
                         appearance="base-panel"
@@ -335,6 +337,7 @@ const ChoiceExamples = () => {
                         {...{
                             type: exampleState.type,
                         }}
+                        disabled={exampleState.isDisabled}
                         checked={isChecked('3')}
                         appearance="base-panel"
                         onChange={() => {
@@ -369,6 +372,7 @@ const ChoiceExamples = () => {
                             appearance: exampleState.appearance,
                             type: exampleState.type,
                         }}
+                        disabled={exampleState.isDisabled}
                         checked={isChecked('1')}
                         onChange={() => {
                             toggleChecked('1');
@@ -385,6 +389,7 @@ const ChoiceExamples = () => {
                             type: exampleState.type,
                             hasBanner: exampleState.hasBanner,
                         }}
+                        disabled={exampleState.isDisabled}
                         badgeSlot={badge}
                         checked={isChecked('2')}
                         onChange={() => {
@@ -421,6 +426,7 @@ const ChoiceExamples = () => {
                             appearance: exampleState.appearance,
                             type: exampleState.type,
                         }}
+                        disabled={exampleState.isDisabled}
                         checked={isChecked('3')}
                         onChange={() => {
                             toggleChecked('3');
@@ -493,7 +499,8 @@ const Example = () => {
                 <Choice
                     checked={${
                         exampleState.type === 'checkbox' ? `checkedItems.includes('1')` : `checkedRadio === '1'`
-                    }}
+                    }}${exampleState.isDisabled ? `
+                    disabled={${exampleState.isDisabled}}` : ''}
                     name="choice-examples"
                     id="example-choice1"
                     onChange={(event) => {
@@ -527,7 +534,8 @@ const Example = () => {
                 <Choice
                     checked={${
                         exampleState.type === 'checkbox' ? `checkedItems.includes('2')` : `checkedRadio === '2'`
-                    }}
+                    }}${exampleState.isDisabled ? `
+                    disabled={${exampleState.isDisabled}}` : ''}
                     name="choice-examples"
                     id="example-choice2"
                     onChange={(event) => {
@@ -561,7 +569,8 @@ const Example = () => {
                 <Choice
                     checked={${
                         exampleState.type === 'checkbox' ? `checkedItems.includes('3')` : `checkedRadio === '3'`
-                    }}
+                    }}${exampleState.isDisabled ? `
+                    disabled={${exampleState.isDisabled}}` : ''}
                     name="choice-examples"
                     id="example-choice3"
                     onChange={(event) => {
