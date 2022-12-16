@@ -1,6 +1,6 @@
 {
   "name": "@cmds/table",
-  "version": "17.0.2",
+  "version": "17.0.5-0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -61,9 +61,9 @@
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
-    "@solar/react-checkbox": "^1.0.2",
     "@cmds/icon": "^12.5.0",
     "@cmds/overflow-menu": "^8.2.1",
+    "@solar/react-checkbox": "^1.0.2",
     "cross-env": "^7.0.2"
   }
 }
