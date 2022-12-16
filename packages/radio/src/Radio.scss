@@ -26,10 +26,11 @@
 **/
 
 .cmds-radio.cmds-radio--size-20 {
-    --solar-interface-radio-box-width: rem(20);
-    --solar-interface-radio-box-height: rem(20);
+    --solar-interface-radio-box-width: rem($cmds-radio-size-20);
+    --solar-interface-radio-box-height: rem($cmds-radio-size-20);
     --solar-interface-radio-tick-width: rem(8);
     --solar-interface-radio-tick-height: rem(8);
+    --solar-interface-radio-box-top: 0;
 }
 
 .cmds-radio + .cmds-radio {

@@ -1,5 +1,6 @@
 #### 7.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/radio` dependency.
+* Fix: Adjust top spacing for 20px size.
 
 #### 6.0.3 (12 Dec 2022)
 * Fix: Sibling spacing restored.
