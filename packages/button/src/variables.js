@@ -35,18 +35,6 @@ const variables = [
         displayProperty: 'box-shadow',
     },
     {
-        id: '$cmds-link-outline-color-focus',
-        value: '$cmds-g-color-blue-400',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-link-secondary-outline-color-focus',
-        value: '$cmds-g-color-border-primary',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
         id: '$cmds-button-small-font-size',
         value: '$cmds-g-font-size-x-small',
         category: categories.type,
@@ -69,24 +57,6 @@ const variables = [
         value: '$cmds-g-color-red-700',
         category: categories.color,
         displayProperty: 'background',
-    },
-    {
-        id: '$cmds-button-link-destructive-font-weight',
-        value: '$cmds-g-font-weight-normal',
-        category: categories.type,
-        displayProperty: 'font-weight',
-    },
-    {
-        id: '$cmds-button-link-secondary-color',
-        value: '$cmds-g-color-grey-700',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-button-link-secondary-font-weight',
-        value: '$cmds-g-font-weight-normal',
-        category: categories.type,
-        displayProperty: 'font-weight',
     },
     {
         id: '$cmds-button-flat-primary-foreground-color',
@@ -145,12 +115,6 @@ const variables = [
     {
         id: '$cmds-button-link-foreground-color',
         value: '$cmds-g-color-blue-600',
-        category: categories.color,
-        displayProperty: 'background',
-    },
-    {
-        id: '$cmds-button-link-focus-color',
-        value: '$cmds-g-color-grey-900',
         category: categories.color,
         displayProperty: 'background',
     },
