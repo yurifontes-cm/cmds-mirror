@@ -113,6 +113,19 @@ module.exports = function(env = 'dev') {
             '@cm-utils/react-click-outside': '@cm-utils/react-click-outside',
             '@cm-utils/react-key-controls': '@cm-utils/react-key-controls',
             '@cm-utils/react-toggle-active': '@cm-utils/react-toggle-active',
+            // solar
+            "@solar/react-avatar": "@solar/react-avatar",
+            "@solar/react-button": "@solar/react-button",
+            "@solar/react-checkbox": "@solar/react-checkbox",
+            "@solar/react-choice-panel": "@solar/react-choice-panel",
+            "@solar/react-file-input": "@solar/react-file-input",
+            "@solar/react-input": "@solar/react-input",
+            "@solar/react-radio": "@solar/react-radio",
+            "@solar/react-select": "@solar/react-select",
+            "@solar/react-slider": "@solar/react-slider",
+            "@solar/react-textarea": "@solar/react-textarea",
+            "@solar/react-toggle": "@solar/react-toggle",
+            "@solar/react-tooltip": "@solar/react-tooltip",
         },
 
         resolve: {
