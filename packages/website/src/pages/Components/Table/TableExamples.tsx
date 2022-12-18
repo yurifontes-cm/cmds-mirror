@@ -228,7 +228,7 @@ const TableExamples = () => {
                     Sent
                 </Th>
                 <Th
-                    width="72px"
+                    className="c-campaigns-table-actions"
                 >
                     <span className="cmds-g-visuallyhidden">Other actions</span>
                 </Th>
@@ -362,7 +362,7 @@ const TableExamples = () => {
                         <Th className="c-campaigns-table-sent${exampleState.hasCustomActions ? ' c-campaigns-table-sent--has-custom-actions' : ''}" textAlign="${
                         exampleState.isLeftAligned ? 'left' : 'right'
                     }">Sent</Th>
-                        <Th width="72px">
+                        <Th className="c-campaigns-table-actions">
                             <span className="cmds-g-visuallyhidden">Other actions</span>
                         </Th>
                     </tr>
@@ -542,6 +542,16 @@ const TableExamples = () => {
 .c-campaigns-table-opened__tooltip {
     flex-shrink: 0;
     margin-bottom: -4px;
+}
+
+.c-campaigns-table-actions {
+    width: 48px;
+}
+
+@media (min-width: 768px) {
+    .c-campaigns-table-actions {
+        width: 72px;
+    }
 }
 
 @media (min-width: 1380px) {

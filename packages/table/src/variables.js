@@ -83,6 +83,12 @@ const variables = [
         displayProperty: 'padding',
     },
     {
+        'id': '$cmds-table-data-small-screen-td-actions-width',
+        'value': '48',
+        category: categories.size,
+        displayProperty: 'padding',
+    },
+    {
         'id': '$cmds-table-data-td-actions-width',
         'value': '72',
         category: categories.size,

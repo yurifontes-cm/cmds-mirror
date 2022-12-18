@@ -78,6 +78,16 @@
     margin-bottom: -4px;
 }
 
+.c-campaigns-table-actions {
+    width: 48px;
+}
+
+@media (min-width: 768px) {
+    .c-campaigns-table-actions {
+        width: 72px;
+    }
+}
+
 @media (min-width: 1380px) {
     .c-campaigns-table-name {
         width: 40%;

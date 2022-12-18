@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {Table, Tr, Th, Td} from '@cmds/table';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
+import './TablePreview.scss';
 
 const TablePreview = () => (
     <React.Fragment>
@@ -13,7 +14,7 @@ const TablePreview = () => (
                         <Th width="13%" textAlign="right">Clicked</Th>
                         <Th width="13%" textAlign="right">Recipients</Th>
                         <Th width="20%" textAlign="right">Sent</Th>
-                        <Th width="72px">
+                        <Th className="c-table-preview-actions">
                             <span className="cmds-g-visuallyhidden">Other actions</span>
                         </Th>
                     </tr>

@@ -1,7 +1,6 @@
 import React, {Component, useState} from 'react';
 import {Table, Tr, Th, Td} from '../src';
 import {selectableTableData, tableActionsData} from './selectableTableData';
-import {PreviewBanner} from './PreviewBanner';
 import {InfoIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
@@ -261,8 +260,6 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
-    const [isBannerActive, setBannerActive] = useState(true);
-
     const [selectedRows, updateSelectedRows] = useState([] as any);
     const [favoritedRows, updateFavoritedRows] = useState([] as any);
 
@@ -299,11 +296,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <div className="c-table-preview" style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}>
-            {isBannerActive && (
-                <Spacing below="large">
-                    <PreviewBanner state={exampleState} onClose={() => setBannerActive(false)} />
-                </Spacing>
-            )}
             {exampleState.hasStickyOffset &&
                 <div
                     style={{
@@ -390,7 +382,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             Last edited
                         </Th>
                         {exampleState.tableRow === 'component' &&
-                            <Th width="72px">
+                            <Th className="c-table-preview__other-actions">
                                 <span className="cmds-g-visuallyhidden">Other actions</span>
                             </Th>
                         }

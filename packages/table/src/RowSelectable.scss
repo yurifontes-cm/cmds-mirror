@@ -54,7 +54,7 @@
     align-items: center;
     bottom: 0;
     display: flex;
-    left: rem(-$cmds-g-space-medium);
+    left: rem(-$cmds-g-space-small);
     position: absolute;
     top: 0;
     transform: none;
@@ -86,4 +86,10 @@
 .cmds-tr.is-selectable.is-selectable--hidden .cmds-td__checkbox {
     opacity: 0;
     pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .cmds-tr.is-selectable .cmds-td__checkbox-wrapper {
+        left: rem(-$cmds-g-space-medium);
+    }
 }
