@@ -1,3 +1,6 @@
+#### 22.0.0 (16 Dec 2022)
+* Change: Externalise `@solar/react-link` and `@solar/react-button` dependencies.
+
 #### 21.0.0 (12 Dev 2022)
 * Update: use `@solar/react-link` and `@solar/react-button` components in Button and IconButton
 

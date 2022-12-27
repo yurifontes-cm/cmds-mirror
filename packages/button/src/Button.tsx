@@ -98,7 +98,7 @@ export interface Props {
  * The icon button should provide the accessible name through the `ariaLabel` prop.
  */
 
-const Button = forwardRef<HTMLButtonElement, Props>(
+const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
     (
         {
             // Keeping default value just in case of non-typescript pages
@@ -187,7 +187,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(
                 disabled={hasAttributeDisabled}
                 href={href ? url : undefined}
                 form={!href && form ? form : undefined}
-                ref={ref}
+                ref={ref as React.Ref<HTMLButtonElement | HTMLAnchorElement> | undefined}
                 type={type}
                 tabIndex={href && disabled ? -1 : undefined}
                 target={target}

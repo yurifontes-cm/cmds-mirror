@@ -4,7 +4,6 @@ import {Choice} from '../src';
 import uuid from 'uuid';
 import {Spacing} from '@cmds/spacing';
 import {AddIcon} from '@cmds/icon';
-import {ThemeSwitcher} from '@cmds/theme-switcher';
 import {Input} from '@cmds/input';
 import classNames from 'classnames';
 import './Preview.scss';

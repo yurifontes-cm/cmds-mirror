@@ -54,7 +54,6 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-internal": "^7.0.0",
-    "@solar/react-checkbox": "^1.0.2",
     "es7-object-polyfill": "^1.0.1"
   },
   "peerDependencies": {
@@ -62,9 +61,9 @@
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
-    "@cmds/checkbox": "^10.1.5",
     "@cmds/icon": "^12.5.0",
     "@cmds/overflow-menu": "^8.2.1",
+    "@solar/react-checkbox": "^1.0.2",
     "cross-env": "^7.0.2"
   }
 }

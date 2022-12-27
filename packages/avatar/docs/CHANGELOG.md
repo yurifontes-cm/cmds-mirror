@@ -1,4 +1,5 @@
-#### 1.0.1 (16 Dec 2022)
+#### 2.0.0 (16 Dec 2022)
+* Change: Externalise `@solar/react-avatar` dependency.
 * Fix: Restore small font size for small size avatar.
 
 #### 1.0.0 (8 Dec 2022)

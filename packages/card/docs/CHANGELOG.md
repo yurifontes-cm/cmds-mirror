@@ -1,3 +1,6 @@
+#### 10.0.0 (16 Dec 2022)
+* Change: Externalise `@solar/react-checkbox` dependency.
+
 #### 9.0.0 (7 Dec 2022)
 * Change: Replace checkbox in selectable cards with `@solar/react-checkbox`.
 

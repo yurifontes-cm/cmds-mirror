@@ -1,3 +1,6 @@
+#### 9.0.0 (16 Dec 2022)
+* Change: Externalise `@solar/react-toggle` dependency.
+
 #### 8.0.0 (6 Dec 2022)
 * Change: Update internals to use our @solar library.
 * Remove: `version` property.
