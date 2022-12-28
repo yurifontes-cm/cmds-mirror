@@ -1,3 +1,6 @@
+#### 15.0.1 (28 Dec 2022)
+* Change: Fix select border colour to be `#d2d7df`.
+
 #### 15.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/react-select` dependency.
 
