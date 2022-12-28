@@ -95,7 +95,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 }}
                 onChange={(event) => {
                     console.log('Toggle clicked', event.currentTarget.checked);
-                    setToggleState(event.currentTarget.checked);
+                    setToggleState(!toggleState);
                 }}
                 checked={toggleState}
             />,
@@ -111,7 +111,9 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 name="email-notifications"
                 label="Email notifications for updates"
                 onClick={handleDelayClick}
-                onChange={() => {}}
+                onChange={() => {
+                    setToggleState(!toggleState);
+                }}
                 checked={toggleState}
             />,
     }
