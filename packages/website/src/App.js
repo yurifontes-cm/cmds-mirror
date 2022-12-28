@@ -11,6 +11,21 @@ import './fonts/Graphik-Bold.ttf';
 import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 
 import './DocumentVariables.scss';
+import '@solar/react-avatar/css'
+import '@solar/react-button/css';
+import '@solar/react-link/css';
+import '@solar/react-checkbox/css';
+import '@solar/react-choice-panel/css';
+import '@solar/react-file-input/css';
+import '@solar/react-input/css';
+import '@solar/react-radio/css';
+import '@solar/react-select/css';
+import '@solar/react-slider/css';
+import '@solar/react-toggle/css';
+import '@solar/react-tooltip/css';
+import '@solar/react-textarea/css';
+
+
 import '@cmds/css-global/dist/cmds.css';
 import '@cmds/action-bar/dist/component.css';
 import '@cmds/button/dist/component.css';
