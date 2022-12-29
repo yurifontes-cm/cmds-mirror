@@ -1,3 +1,6 @@
+#### 1.4.0 (29 Dec 2022)
+* Add: Improved focus state on all links in `SubNavigation`
+
 #### 1.3.0 (25 Nov 2022)
 * Change: SubNavigationGroup `name` type to ReactNode.
 
