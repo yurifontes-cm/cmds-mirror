@@ -1,3 +1,6 @@
+#### 3.1.0 (29 Dec 2022)
+* Add: improved focus state for `Colorpicker` input.
+
 #### 3.0.0 (26 Sep 2022)
 * Remove: `version` property.
 

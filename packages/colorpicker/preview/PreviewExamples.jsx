@@ -30,12 +30,13 @@ const controlSetup = {
 const InteractiveExample = ({controlState: exampleState}) => {
 
     const [isPickerActive, setPickerActive] = useState(true);
+    const [outputColor, setOutputColor] = useState('#cc0000');
 
     return (<div>
             <ColorPicker
                 label="Favorite color"
                 hideLabel={!exampleState.label}
-                defaultColor="#cc0000"
+                defaultColor={outputColor}
                 id="example"
                 onInputClick={() => {
                     setPickerActive(true);
@@ -45,6 +46,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 }}
                 isColorpickerControlledOpen={exampleState.isManual ? isPickerActive : undefined}
                 onChange={(color) => {
+                    setOutputColor(color);
                     console.log('chosen color', color);
                 }}
             />
