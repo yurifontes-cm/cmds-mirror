@@ -1,3 +1,7 @@
+#### 1.0.2 (4 Jan 2023)
+* Fix: Positioning of infotip for close button.
+* Fix: Width of infotip for second panel option.
+
 #### 1.0.1 (26 Sep 2022)
 * Remove: `version` property.
 * Fix: Adjust positioning of Close button infotip.

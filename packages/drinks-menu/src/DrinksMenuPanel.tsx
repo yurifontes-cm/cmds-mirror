@@ -191,6 +191,7 @@ const DrinksMenuPanel = forwardRef<HTMLDivElement, PanelProps>(
                                                             arrowPosition="top-center"
                                                             type="infotip"
                                                             textAlign="center"
+                                                            width="auto"
                                                         >
                                                             {infotipText}
                                                         </TooltipPopover>
