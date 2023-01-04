@@ -103,7 +103,7 @@ const FullScreenHeight = () => {
                     width="1200px"
                     actionSlot={[
                         {
-                            appearance: 'primary',
+                            appearance: 'flat-primary',
                             text: 'Done',
                             onClick: () => {
                                 setDialogActive(false);
@@ -217,7 +217,7 @@ const FullScreenHeightNoDivider = () => {
                     width="1200px"
                     actionSlot={[
                         {
-                            appearance: 'primary',
+                            appearance: 'flat-primary',
                             text: 'Done',
                             onClick: () => {
                                 setDialogActive(false);

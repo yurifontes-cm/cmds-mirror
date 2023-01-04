@@ -47,7 +47,7 @@ const AlertDialog = () => {
                     contentSlot={<Spacing vertical="small" horizontal="base">Are you sure you want to do this?</Spacing>}
                     actionSlot={[
                         {
-                            appearance: 'primary',
+                            appearance: 'flat-primary',
                             text: 'Yes',
                             onClick: () => {
                                 setDialogActive(false);
@@ -217,7 +217,7 @@ const ConfirmationDialog = () => {
                     width="1200px"
                     actionSlot={[
                         {
-                            appearance: 'primary',
+                            appearance: 'flat-primary',
                             text: 'Done',
                             onClick: () => {
                                 setDialogActive(false);

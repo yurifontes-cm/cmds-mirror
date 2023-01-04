@@ -106,7 +106,7 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
     } = exampleState;
 
     const [isDialogActive, setDialogActive] = useState(false);
-    const [checkedItems, setCheckedItems] = useState([]);
+    const [checkedRadio, setCheckedRadio] = useState('');
     const [isSendStatus, setSendStatus] = useState(false);
     const [inputValue, setInputValue] = useState('');
     const [singleDate, setSingleDate] = useState({
@@ -117,14 +117,6 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
     const [isCalActive, setCalActive] = useState(false);
 
     const ref = useRef({scrollStatus: false});
-
-    const onToggleCheckbox = (id: string) => {
-        const newCheckedItems = checkedItems.includes(id)
-            ? checkedItems.concat(id)
-            : checkedItems.filter((checkedItem) => checkedItem !== id);
-
-        setCheckedItems(newCheckedItems);
-    };
 
     return (
         <div>
@@ -178,30 +170,30 @@ const AlertInteractiveExample = ({controlState: exampleState}) => {
                             <div className="cmds-g-layout-grouping">
                                 <div>
                                     <Choice
-                                        checked={checkedItems.includes('1')}
+                                        checked={checkedRadio === '1'}
                                         name="choice-examples"
                                         id="example-choice1"
                                         onChange={(event) => {
-                                            onToggleCheckbox('1');
+                                            setCheckedRadio('1');
                                             setSendStatus(false);
                                         }}
-                                        type="checkbox"
+                                        type="radio"
                                         appearance="panel"
-                                        heading="Immediately"
+                                        label="Immediately"
                                     />
                                 </div>
                                 <div>
                                     <Choice
-                                        checked={checkedItems.includes('2')}
+                                        checked={checkedRadio === '2'}
                                         name="choice-examples"
                                         id="example-choice2"
                                         onChange={(event) => {
-                                            onToggleCheckbox('2');
+                                            setCheckedRadio('2');
                                             setSendStatus(true);
                                         }}
-                                        type="checkbox"
+                                        type="radio"
                                         appearance="panel"
-                                        heading="Schedule for later"
+                                        label="Schedule for later"
                                     />
                                 </div>
                             </div>

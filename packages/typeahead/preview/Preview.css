@@ -10,6 +10,9 @@
 @import '@cmds/input/dist/component.css';
 @import '@cmds/select/dist/component.css';
 @import '@cmds/choice/dist/component.css';
+@import '@solar/react-button/dist/style.css';
+@import '@solar/react-select/dist/style.css';
+@import '@solar/react-input/dist/style.css';
 
 @font-face {
     font-family: 'Graphik';
@@ -26,5 +29,5 @@
 @font-face {
     font-family: 'Graphik';
     font-weight: 600;
-    src: url(../../..//fonts/Graphik-Semibold.ttf) format('truetype');
+    src: url(../../../fonts/Graphik-Semibold.ttf) format('truetype');
 }

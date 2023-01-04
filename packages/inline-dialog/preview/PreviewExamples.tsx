@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {InlineDialog} from '../src/InlineDialog';
 import {InlineDialogButton} from '../src/InlineDialogButton';
 import {Button} from '@cmds/button';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {Spacing} from '@cmds/spacing';
 import {TagIcon} from '@cmds/icon';
 
@@ -154,7 +154,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const testPositionStyle = testPositionMap[testPosition];
 
     return (
-        <div style={{minHeight: '200px', maxWidth: '100px', margin: '0 auto', paddingTop: '2rem', ...testPositionStyle}}>
+        <div style={{minHeight: '200px', maxWidth: '300px', margin: '0 auto', paddingTop: '2rem', ...testPositionStyle}}>
             <InlineDialog
                 width={exampleState.width}
                 onTriggerClick={(openState) => {
@@ -168,25 +168,22 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 buttonSlot={showButton[exampleState.button]}
                 contentSlot={
                     <Spacing inside="base">
-                        <Choice
+                        <Checkbox
                             id="lists-inline-dialog"
                             name="recipient-type"
                             onChange={() => {}}
-                            type="checkbox"
                             label="Lists"
                         />
-                        <Choice
+                        <Checkbox
                             id="segments"
                             name="lists-inline-dialog"
                             onChange={() => {}}
-                            type="checkbox"
                             label="Segments"
                         />
-                        <Choice
+                        <Checkbox
                             id="engagement-segments"
                             name="lists-inline-dialog"
                             onChange={() => {}}
-                            type="checkbox"
                             label="Engagement segments"
                         />
                     </Spacing>

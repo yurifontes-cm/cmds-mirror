@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {Dialog} from '../src';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
-import {Choice} from '@cmds/choice';
+import {Checkbox} from '@cmds/checkbox';
 import {Steps} from '@cmds/steps';
 import {Typeahead} from '@cmds/typeahead';
 import {Tabs, Tab} from '@cmds/tabs';
@@ -182,11 +182,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     action cannot be undone.
                 </div>
                 <div>Are you sure you want to do this?</div>
-                <Choice
+                <Checkbox
                     label="Yes, delete 1a COVID-19 New South Wales and 13 subscribers"
                     id="remove"
                     name="example-dialog-delete"
-                    type="checkbox"
                     onChange={() => {
                         console.log('Choice clicked');
                     }}

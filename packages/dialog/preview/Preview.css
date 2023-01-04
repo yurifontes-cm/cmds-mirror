@@ -1,5 +1,10 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
+@import '@solar/react-choice-panel/dist/style.css';
+@import '@solar/react-button/dist/style.css';
+@import '@solar/react-checkbox/dist/style.css';
+@import '@solar/react-tooltip/dist/style.css';
+@import '@solar/react-input/dist/style.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
 @import '@cmds/banner/dist/component.css';
@@ -13,6 +18,7 @@
 @import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
 @import '@cmds/calendar/dist/component.css';
+@import '@cmds/checkbox/dist/component.css';
 
 @font-face {
     font-family: 'Graphik';

@@ -205,7 +205,7 @@ class ActivityGauge extends PureComponent<Props, {}> {
                                 }
                                 id={tooltipId}
                                 position="right-middle"
-                                width={144}
+                                width="144px"
                             />
                         ) : (
                             <span className="cmds-activity-gauge__info">

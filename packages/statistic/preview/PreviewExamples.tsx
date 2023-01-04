@@ -224,7 +224,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
             <div className={classNames({
                 'c-preview': true,
                 [`c-preview--${exampleState.customProps}`]: exampleState.customProps,
-            })}>
+            })}
+            style={{marginTop: '10rem', marginLeft: '10rem'}}>
                 <Statistic
                     id="example-statistic"
                     indicatorColor={exampleState.hasIndicator && 'peachpuff'}
