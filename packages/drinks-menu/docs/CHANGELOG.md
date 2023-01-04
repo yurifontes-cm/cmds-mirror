@@ -1,4 +1,4 @@
-#### 1.0.2 (4 Jan 2023)
+#### 1.0.4 (4 Jan 2023)
 * Fix: Positioning of infotip for close button.
 * Fix: Width of infotip for second panel option.
 
