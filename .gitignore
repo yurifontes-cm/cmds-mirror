@@ -10,7 +10,6 @@ logs
 npm-debug.log*
 lerna_debug.log*
 proxyrep.config.js
-yarn.lock
 lib
 
 # Packages specific
