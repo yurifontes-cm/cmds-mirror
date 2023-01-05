@@ -50,7 +50,7 @@
     "@cmds/datepicker": "^3.0.0",
     "@cmds/dialog": "^7.0.0",
     "@cmds/divider": "^4.0.0",
-    "@cmds/drinks-menu": "^1.0.1",
+    "@cmds/drinks-menu": "^1.0.2",
     "@cmds/edit-inline": "^11.0.0",
     "@cmds/file-input": "^2.0.0",
     "@cmds/form-hint": "^4.0.2",

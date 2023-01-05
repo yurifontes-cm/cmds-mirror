@@ -1248,13 +1248,6 @@
   dependencies:
     "@cmds/css-internal" "5.2.16"
 
-"@cmds/button@20.1.0":
-  version "20.1.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-20.1.0.tgz#a4e4f90166a6b6881db93006413c14d015d3332e"
-  integrity sha512-cKA8tkSX7rO6xIi9n/YgRugo88lOpIuSSB4b+UcY6Apoigzd+aEQH+hStqh7AO9M/DEPswgu7CAbp1LtzXJlQQ==
-  dependencies:
-    "@cmds/css-internal" "^6.5.0"
-
 "@cmds/button@^22.0.0":
   version "22.0.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-22.0.0.tgz#388fb1d546a2c3200f7bfeb2f9629d70d7034332"
@@ -1474,13 +1467,13 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/drinks-menu@^1.0.1":
-  version "1.0.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/drinks-menu/-/drinks-menu-1.0.1.tgz#0f4d735c30ffa78bac911997555687c31727dc4e"
-  integrity sha512-u/dHKHf4sdPN6fck2SUZblUuOU9+80d+4HOgCkl04DElzz5f5dujeLCFc9XaEWcddwSZpg16Mc1WQFRzxbsKcA==
+"@cmds/drinks-menu@^1.0.2":
+  version "1.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/drinks-menu/-/drinks-menu-1.0.2.tgz#dfb1255cb6a7560c7b58224bad992d15468a7047"
+  integrity sha512-TR7FbyAgSwrvaV77C0YO7dCh9aKBC9wiTCL5XGBzFyTFDzj00GIF+QmlB8bmCeQW4vFSRxS03SNF+rtMIfW2bQ==
   dependencies:
     "@cm-utils/dom-focus" "^1.0.0"
-    "@cmds/button" "20.1.0"
+    "@cmds/button" "^22.0.0"
     "@cmds/css-internal" "^6.5.0"
 
 "@cmds/edit-inline@^11.0.0":
