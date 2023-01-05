@@ -1,3 +1,6 @@
+#### 16.0.1 (6 Jan 2022)
+* Fix: Adjust height of button in `connectRight` to match height of Typeahead.
+
 #### 16.0.0 (28 Sep 2022)
 * Update: Focus state with existing CMDS focus ring style for consistency.
 * Add: Hover state to introduce consistency.
