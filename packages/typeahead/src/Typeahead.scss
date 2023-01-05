@@ -85,6 +85,15 @@
     margin-left: rem($cmds-typeahead-connect-right-spacing);
 }
 
+/**
+ * Ensures that the button next to the Typeahead is the same height as the Typeahead, even in
+ * multi-select scenarios with multiple rows.
+ */
+
+.cmds-typeahead__connect-right .cmds-button {
+    height: auto;
+}
+
 .cmds-typeahead__choice-option.cmds-typeahead__option--is-selected {
     background: transparent;
 }
