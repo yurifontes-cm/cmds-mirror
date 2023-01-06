@@ -17,6 +17,10 @@ interface CodeblockProps {
      */
     density?: 'regular' | 'compact';
     /**
+     * Short description of the contents of the Codeblock, for assistive technologies.
+     */
+    description?: string;
+    /**
      * A unique identifier for the component.
      */
     id?: string;
@@ -49,6 +53,7 @@ interface CodeblockProps {
 const Codeblock = ({
     children,
     density = 'regular',
+    description,
     id,
     isButtonVisible,
     isScrollable = false,
@@ -58,6 +63,7 @@ const Codeblock = ({
     type = 'multi-line',
 }: CodeblockProps) => {
     const copyCodeButtonRef = useRef<HTMLButtonElement>(null);
+    const screenReaderRef = useRef<HTMLElement>(null);
     const codeSnippetRef = useRef<HTMLElement>(null);
 
     const [isCodeSelected, setCodeSelected] = useState(false);
@@ -68,8 +74,9 @@ const Codeblock = ({
 
         copy(rawMarkup!);
 
-        if (copyCodeButtonRef && copyCodeButtonRef.current) {
+        if (copyCodeButtonRef && copyCodeButtonRef.current && screenReaderRef.current) {
             copyCodeButtonRef.current.textContent = 'Copied';
+            screenReaderRef.current.textContent = 'Code snippet copied';
         }
 
         setCodeSelected(true);
@@ -78,8 +85,9 @@ const Codeblock = ({
     useEffect(() => {
         if (isCodeSelected) {
             setTimeout(() => {
-                if (copyCodeButtonRef && copyCodeButtonRef.current) {
+                if (copyCodeButtonRef && copyCodeButtonRef.current && screenReaderRef.current) {
                     copyCodeButtonRef.current.textContent = 'Copy';
+                    screenReaderRef.current.textContent = 'Copy code snippet to clipboard';
                 }
                 setCodeSelected(false);
             }, 1200);
@@ -100,14 +108,14 @@ const Codeblock = ({
             })}
             type="button"
             onClick={copyCode}
-            ref={copyCodeButtonRef}
         >
-            Copy
+            <span aria-hidden={true} ref={copyCodeButtonRef}>Copy</span>
+            <span className="cmds-g-visuallyhidden" ref={screenReaderRef}>Copy code snippet to clipboard</span>
         </button>
     );
 
     return (
-        <div
+        <figure
             className={classNames({
                 'cmds-codeblock': true,
                 [`cmds-codeblock--density-${density}`]: density,
@@ -119,12 +127,19 @@ const Codeblock = ({
                 'cmds-codeblock--no-syntax': !hasLanguageSet,
             })}
         >
+            <figcaption
+                className="cmds-g-visuallyhidden"
+                tabIndex={-1} // we do NOT want this element to be focusable by the screen reader
+            >
+                {description ? `Code snippet for ${description}` : 'Code snippet'}
+            </figcaption>
             <pre
                 className={classNames({
                     'cmds-codeblock__inner': true,
                     'cmds-g-break-word': !isScrollable,
                     [`language-${language}`]: hasLanguageSet,
                 })}
+                tabIndex={-1} // we do NOT want this element to be focusable, only the button/contents of this
             >
                 <div className="cmds-codeblock__button-wrapper">{copyCodeButton}</div>
                 {hasLanguageSet ? (
@@ -158,7 +173,7 @@ const Codeblock = ({
                     <span className="cmds-codeblock__suffix-text">{suffixText}</span>
                 )}
             </pre>
-        </div>
+        </figure>
     );
 };
 
