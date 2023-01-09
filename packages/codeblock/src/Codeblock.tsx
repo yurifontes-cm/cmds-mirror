@@ -87,7 +87,7 @@ const Codeblock = ({
             setTimeout(() => {
                 if (copyCodeButtonRef && copyCodeButtonRef.current && screenReaderRef.current) {
                     copyCodeButtonRef.current.textContent = 'Copy';
-                    screenReaderRef.current.textContent = 'Copy code snippet to clipboard';
+                    screenReaderRef.current.textContent = '';
                 }
                 setCodeSelected(false);
             }, 1200);
@@ -110,7 +110,7 @@ const Codeblock = ({
             onClick={copyCode}
         >
             <span aria-hidden={true} ref={copyCodeButtonRef}>Copy</span>
-            <span className="cmds-g-visuallyhidden" ref={screenReaderRef}>Copy code snippet to clipboard</span>
+            <span className="cmds-g-visuallyhidden">Copy code snippet to clipboard</span>
         </button>
     );
 
@@ -127,10 +127,7 @@ const Codeblock = ({
                 'cmds-codeblock--no-syntax': !hasLanguageSet,
             })}
         >
-            <figcaption
-                className="cmds-g-visuallyhidden"
-                tabIndex={-1} // we do NOT want this element to be focusable by the screen reader
-            >
+            <figcaption className="cmds-g-visuallyhidden">
                 {description ? `Code snippet for ${description}` : 'Code snippet'}
             </figcaption>
             <pre
@@ -139,9 +136,11 @@ const Codeblock = ({
                     'cmds-g-break-word': !isScrollable,
                     [`language-${language}`]: hasLanguageSet,
                 })}
-                tabIndex={-1} // we do NOT want this element to be focusable, only the button/contents of this
             >
-                <div className="cmds-codeblock__button-wrapper">{copyCodeButton}</div>
+                <div className="cmds-codeblock__button-wrapper">
+                    {copyCodeButton}
+                    <span role="alert" className="cmds-g-visuallyhidden" ref={screenReaderRef}></span>
+                </div>
                 {hasLanguageSet ? (
                     <code
                         className={classNames({
