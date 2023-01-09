@@ -79,7 +79,7 @@
     "@cmds/tag": "^0.3.0",
     "@cmds/textarea": "^16.0.0",
     "@cmds/toast": "^11.0.0",
-    "@cmds/toggle": "^9.0.0",
+    "@cmds/toggle": "^9.0.1",
     "@cmds/tooltip": "^11.0.0",
     "@cmds/typeahead": "^16.0.1",
     "@solar/react-avatar": "^1.0.0",
