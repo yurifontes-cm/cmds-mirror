@@ -1,3 +1,6 @@
+#### 9.0.1 (6 Jan 2023)
+* Fix: Improve screen reader experience by removing redundant `aria-label` as label is always visible to a screen reader.
+
 #### 9.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/react-toggle` dependency.
 

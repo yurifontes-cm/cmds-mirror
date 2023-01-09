@@ -51,11 +51,6 @@ interface Props {
     value?: string;
 }
 
-const inputStates = {
-    On: 'On',
-    Off: 'Off',
-};
-
 const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElement>>(({
     onClick = () => {},
     onChange = () => {},
@@ -90,7 +85,6 @@ const Toggle = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputEle
             <SolarToggle
                 {...props}
                 {...conditionalProps}
-                aria-label={checked ? inputStates.On : inputStates.Off}
                 disabled={disabled}
                 id={id}
                 name={name}
