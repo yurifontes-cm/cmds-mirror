@@ -1248,10 +1248,10 @@
   dependencies:
     "@cmds/css-internal" "5.2.16"
 
-"@cmds/button@22.0.1-0":
-  version "22.0.1-0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-22.0.1-0.tgz#df96bb2fe4f5994e3dd23c15301a85f160650494"
-  integrity sha512-ThfAW1Um/jYOzzQM1uAHIzFda6Na7lqVo6BYyYMNZUCGk1U6FxmWcUEMZqUiB2GKsnMnbkYAY1SUCZDLzXiXig==
+"@cmds/button@22.0.1-1":
+  version "22.0.1-1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-22.0.1-1.tgz#1512ba816cf0ca819e76a1bc2819b68db01984e4"
+  integrity sha512-/Wc5Gky6mF7MrBBj7FfNI36RtrYig0LCkGwFXbVt4soIYnsgjOdChgYnLNlW/Oj7t/GYZhbUbNHAbJ8wHV1GRQ==
   dependencies:
     "@cmds/css-internal" "^6.5.0"
 
