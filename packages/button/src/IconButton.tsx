@@ -97,6 +97,7 @@ const IconButton = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
                 id={id}
                 aria-label={iconTitle}
                 aria-disabled={disabled && href ? true : undefined}
+                aria-live="polite"
                 autoFocus={autoFocus}
                 disabled={disabled && !href}
                 href={href ? url : undefined}
@@ -107,7 +108,6 @@ const IconButton = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
                 target={href && target ? target : undefined}
                 useFocusVisible={hasFocusVisible}>
                 <span className="cmds-icon-button__inner">
-                    <span className="cmds-icon-button__svg-title">{iconTitle}</span>
                     {children}
                 </span>
             </SolarButton>

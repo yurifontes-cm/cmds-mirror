@@ -67,24 +67,9 @@
     display: inline-block;
 }
 
-/**
- * The order of the following two rules are important; we are using the cascade to avoid unwanted overriding.
- */
-
 .cmds-icon-button .cmds-icon,
 .cmds-icon-button svg {
     display: block; // [1]
-}
-
-.cmds-icon-button__svg-title {
-    border: 0;
-    clip: rect(0 0 0 0);
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
-    width: 1px;
 }
 
 /**
