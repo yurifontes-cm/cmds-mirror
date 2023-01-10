@@ -1,3 +1,6 @@
+#### 14.1.0 (10 Jan 2023)
+* Change: Improve screen reader experience by only using `role="alert"` on `error` appearance.
+
 #### 14.0.0 (18 Oct 2022)
 * Change: incorrect `qa-hook` class. This now follows the convention `qa-banner-${id}`
 

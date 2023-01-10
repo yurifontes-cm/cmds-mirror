@@ -91,8 +91,13 @@ class Banner extends PureComponent<Props, {}> {
 
         const AppearanceIcon = iconAppearanceTypes[appearance] as any || InfoIcon;
 
+        const isAlertBanner = appearance === 'error';
+
         return (
-            <div className={classList} role="alert">
+            <div
+                className={classList}
+                role={isAlertBanner ? 'alert' : undefined}
+            >
                 <div className="cmds-banner__inner">
                     {appearance && hasIcon && (
                         <div className="cmds-banner__icon">
