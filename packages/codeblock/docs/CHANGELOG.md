@@ -1,3 +1,6 @@
+#### 4.0.0 (9 Jan 2023)
+* Update: Improve screen reader experience.
+
 #### 3.0.0 (26 Sep 2022)
 * Remove: `version` property.
 

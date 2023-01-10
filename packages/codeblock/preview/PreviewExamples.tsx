@@ -190,8 +190,14 @@ const controlSetup = {
     },
 }
 
+const getCodeDescription = {
+    true: 'domain key',
+    false: 'component example'
+}
+
 const InteractiveExample = ({controlState: exampleState}) => {
     return (<div style={{maxWidth: '700px', width: '100%'}}>
+        <p>test intro text for accessibility</p>
         <Codeblock
             suffixText={exampleState.hasSuffixText ? `.ripcurl.com.au` : undefined}
             type={exampleState.isSingleLine ? 'single-line' : 'multi-line'}
@@ -199,9 +205,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
             isScrollable={exampleState.isScrollable}
             language={exampleState.viewCategory}
             density={exampleState.density}
+            description={getCodeDescription[exampleState.hasSuffixText]}
         >
             {exampleState.hasSuffixText ? `cm._domainkey` : codeSample[exampleState.viewCategory]}
         </Codeblock>
+        <p>test text after code</p>
+        <button onClick={() => {}} style={{backgroundColor: 'lavender', color: 'black', padding: '1rem 1.5rem', marginTop: '2rem'}}>Click me</button>
     </div>)
 }
 

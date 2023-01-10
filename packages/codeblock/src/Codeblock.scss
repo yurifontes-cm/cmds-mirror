@@ -22,6 +22,11 @@
         white-space: pre-wrap; // [1]
     }
 
+    .cmds-codeblock__inner:focus-visible {
+        box-shadow: $cmds-codeblock-box-shadow-focus;
+        outline: 0;
+    }
+
     .cmds-codeblock__code {
         background-color: $cmds-codeblock-background-color;
         font-size: rem($cmds-g-font-size);

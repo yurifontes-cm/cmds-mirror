@@ -47,6 +47,12 @@ const variables = [
         displayProperty: 'transition',
     },
     {
+        'id': '$cmds-codeblock-box-shadow-focus',
+        'value': 'inset 0 1px 0 0 $cmds-g-color-white, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
+        category: categories.shadow,
+        displayProperty: 'box-shadow',
+    },
+    {
         'id': '$cmds-codeblock-button-box-shadow-focus',
         'value': 'inset 0 1px 0 0 $cmds-g-color-white, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400',
         category: categories.shadow,
