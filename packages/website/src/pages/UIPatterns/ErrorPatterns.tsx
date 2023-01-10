@@ -13,7 +13,7 @@ const ErrorPatterns = () => {
     return (
         <div className="cmds-docs-styled-links">
             <PageHeading
-                title="Error Patterns"
+                title="Error oatterns"
                 introduction="When errors occur we may need to communicate to the user that there is a problem, or that an action needs to be taken."
             />
             <div className="cmds-docs-constrained-column">
@@ -94,11 +94,15 @@ const ErrorPatterns = () => {
                         id="banner-errors"
                     />
                     <p>
-                        Banner errors are used for synchronus network, application, and server side validation errors.
+                        <Link to="/components/banner/examples?appearance=error">Banner errors</Link> are used for synchronus
+                        network, application, and server side validation errors.
                     </p>
                     <p>
                         They are usually placed above the form or the section of the page that had the issue. It should
                         be as close as possible to where the error occured so that the user has context.
+                    </p>
+                    <p>
+                        Banner errors are automatically announced by a screen reader if they use the error appearance.
                     </p>
                 </div>
                 <figure id="banner-errors">
@@ -203,6 +207,11 @@ const ErrorPatterns = () => {
                             above the feedback letting the user know there was a problem submitting.
                         </li>
                     </ul>
+                    <p>
+                        For any other dynamic message that needs to be announced by a screen reader promptly, or if you are
+                        using a different banner appearance but need the message to be announced, use a wrapping element
+                        with <code>role="alert"</code>.
+                    </p>
                 </div>
             </div>
             <div className="cmds-docs-constrained-column">

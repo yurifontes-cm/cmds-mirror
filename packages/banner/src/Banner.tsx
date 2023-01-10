@@ -20,13 +20,6 @@ interface AppearanceDictionary {
     [key: string]: React.ReactNode;
 }
 
-/**
- * ## Accessibility
- *
- * This component uses `role="alert"` which will send out an accessible alert event to assistive technologies, which notifies the user.
- *
- * Using the alert role on an element implies that element has `aria-live="assertive"`.
- */
 class Banner extends PureComponent<Props, {}> {
     static propTypes = {
         /**
