@@ -97,7 +97,6 @@ const IconButton = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
                 id={id}
                 aria-label={iconTitle}
                 aria-disabled={disabled && href ? true : undefined}
-                aria-live="polite"
                 autoFocus={autoFocus}
                 disabled={disabled && !href}
                 href={href ? url : undefined}
