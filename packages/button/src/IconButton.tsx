@@ -106,7 +106,7 @@ const IconButton = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(
                 tabIndex={href && disabled ? -1 : undefined}
                 target={href && target ? target : undefined}
                 useFocusVisible={hasFocusVisible}>
-                <span className="cmds-icon-button__inner">
+                <span className="cmds-icon-button__inner" role="presentation">
                     {children}
                 </span>
             </SolarButton>
