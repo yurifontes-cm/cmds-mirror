@@ -13,7 +13,7 @@ const ErrorPatterns = () => {
     return (
         <div className="cmds-docs-styled-links">
             <PageHeading
-                title="Error oatterns"
+                title="Error patterns"
                 introduction="When errors occur we may need to communicate to the user that there is a problem, or that an action needs to be taken."
             />
             <div className="cmds-docs-constrained-column">
