@@ -25,7 +25,7 @@ const ActionBarPreview = () => {
                         <div>1 campaign selected</div>
                         <div>
                             <Button
-                                id="select-all"
+                                id="preview-select-all"
                                 appearance="link"
                                 onClick={() => {
                                     console.log('Clicked the action');
@@ -37,6 +37,7 @@ const ActionBarPreview = () => {
                 }
                 actionSlot={[
                     <ActionBarButton
+                        id="preview-copy"
                         icon={<CopyIcon size="base" />}
                         text="Copy"
                         onClick={() => {
@@ -45,6 +46,7 @@ const ActionBarPreview = () => {
                     />,
                     <React.Fragment>
                         <ActionBarButton
+                            id="preview-delete"
                             icon={<DeleteIcon size="base" />}
                             text="Delete"
                             onClick={() => {
@@ -94,6 +96,7 @@ const ActionBarPreview = () => {
                         }}
                         buttonSlot={
                             <ActionBarButton
+                                id="preview-tag"
                                 icon={<TagIcon size="base" />}
                                 text="Tag"
                                 onClick={() => {

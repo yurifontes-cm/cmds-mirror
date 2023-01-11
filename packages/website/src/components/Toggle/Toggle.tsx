@@ -47,7 +47,7 @@ const Toggle = ({
                             {...conditionalProps}
                             aria-label={checked ? inputStates.On : inputStates.Off}
                             className={classNames({
-                                'cmds-g-visuallyhidden': true,
+                                'cmds-docs-visuallyhidden': true,
                                 'cmds-docs-toggle__checkbox': true,
                             })}
                             id={id}
@@ -60,10 +60,10 @@ const Toggle = ({
                             className="cmds-docs-toggle__label"
                             htmlFor={id}
                         >
-                            <span className="cmds-g-visuallyhidden">
+                            <span className="cmds-docs-visuallyhidden">
                                 {inputStates.On}
                             </span>
-                            <span className="cmds-g-visuallyhidden">
+                            <span className="cmds-docs-visuallyhidden">
                                 {inputStates.Off}
                             </span>
                         </label>

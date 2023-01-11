@@ -83,7 +83,7 @@ const MainExample = () => {
                                 Sent
                             </Th>
                             <Th width="72px">
-                                <span className="cmds-g-visuallyhidden">Other actions</span>
+                                <span className="cmds-docs-visuallyhidden">Other actions</span>
                             </Th>
                         </tr>
                     </thead>

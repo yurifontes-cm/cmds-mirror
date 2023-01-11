@@ -128,7 +128,7 @@ const Tables = () => {
                             <thead>
                                 <tr>
                                     <Th width="16px">
-                                        <span className="cmds-g-visuallyhidden">Select</span>
+                                        <span className="cmds-docs-visuallyhidden">Select</span>
                                     </Th>
                                     <Th
                                         textAlign="left"
@@ -148,7 +148,7 @@ const Tables = () => {
                                         Sent
                                     </Th>
                                     <Th width="72px">
-                                        <span className="cmds-g-visuallyhidden">Other actions</span>
+                                        <span className="cmds-docs-visuallyhidden">Other actions</span>
                                     </Th>
                                 </tr>
                             </thead>
@@ -291,7 +291,7 @@ const Tables = () => {
                         <thead>
                             <tr>
                                 <Th width="16px">
-                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                    <span className="cmds-docs-visuallyhidden">Select</span>
                                 </Th>
                                 <Th
                                     textAlign="left"
@@ -311,7 +311,7 @@ const Tables = () => {
                                     Sent
                                 </Th>
                                 <Th width="72px">
-                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                    <span className="cmds-docs-visuallyhidden">Other actions</span>
                                 </Th>
                             </tr>
                         </thead>
@@ -405,7 +405,7 @@ const Tables = () => {
                         <thead>
                             <tr>
                                 <Th width="16px">
-                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                    <span className="cmds-docs-visuallyhidden">Select</span>
                                 </Th>
                                 <Th
                                     textAlign="left"
@@ -425,7 +425,7 @@ const Tables = () => {
                                     Sent
                                 </Th>
                                 <Th width="72px">
-                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                    <span className="cmds-docs-visuallyhidden">Other actions</span>
                                 </Th>
                             </tr>
                         </thead>
@@ -576,7 +576,7 @@ const Tables = () => {
                         <thead>
                             <tr>
                                 <Th width="16px">
-                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                    <span className="cmds-docs-visuallyhidden">Select</span>
                                 </Th>
                                 <Th
                                     textAlign="left"
@@ -596,7 +596,7 @@ const Tables = () => {
                                     Sent
                                 </Th>
                                 <Th width="72px">
-                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                    <span className="cmds-docs-visuallyhidden">Other actions</span>
                                 </Th>
                             </tr>
                         </thead>
@@ -813,7 +813,7 @@ const Tables = () => {
                             <thead>
                                 <tr>
                                     <Th width="16px">
-                                        <span className="cmds-g-visuallyhidden">Select</span>
+                                        <span className="cmds-docs-visuallyhidden">Select</span>
                                     </Th>
                                     <Th
                                         textAlign="left"
@@ -833,7 +833,7 @@ const Tables = () => {
                                         Sent
                                     </Th>
                                     <Th width="72px">
-                                        <span className="cmds-g-visuallyhidden">Other actions</span>
+                                        <span className="cmds-docs-visuallyhidden">Other actions</span>
                                     </Th>
                                 </tr>
                             </thead>
@@ -948,7 +948,7 @@ const Tables = () => {
                         <thead>
                             <tr>
                                 <Th width="16px">
-                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                    <span className="cmds-docs-visuallyhidden">Select</span>
                                 </Th>
                                 <Th
                                     textAlign="left"
@@ -968,7 +968,7 @@ const Tables = () => {
                                     Sent
                                 </Th>
                                 <Th width="72px">
-                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                    <span className="cmds-docs-visuallyhidden">Other actions</span>
                                 </Th>
                             </tr>
                         </thead>
@@ -1063,7 +1063,7 @@ const Tables = () => {
                         <thead>
                             <tr>
                                 <Th width="16px">
-                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                    <span className="cmds-docs-visuallyhidden">Select</span>
                                 </Th>
                                 <Th
                                     textAlign="left"
@@ -1083,7 +1083,7 @@ const Tables = () => {
                                     Sent
                                 </Th>
                                 <Th width="72px">
-                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                    <span className="cmds-docs-visuallyhidden">Other actions</span>
                                 </Th>
                             </tr>
                         </thead>
@@ -1290,7 +1290,7 @@ const Tables = () => {
                         <thead>
                             <tr>
                                 <Th width="16px">
-                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                    <span className="cmds-docs-visuallyhidden">Select</span>
                                 </Th>
                                 <Th
                                     textAlign="left"
@@ -1310,7 +1310,7 @@ const Tables = () => {
                                     Sent
                                 </Th>
                                 <Th width="72px">
-                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                    <span className="cmds-docs-visuallyhidden">Other actions</span>
                                 </Th>
                             </tr>
                         </thead>

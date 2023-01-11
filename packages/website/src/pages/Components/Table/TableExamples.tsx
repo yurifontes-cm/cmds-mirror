@@ -172,7 +172,7 @@ const TableExamples = () => {
                     <Th
                         width="16px"
                     >
-                        <span className="cmds-g-visuallyhidden">Select</span>
+                        <span className="cmds-docs-visuallyhidden">Select</span>
                     </Th>
                 )}
                 <Th
@@ -230,7 +230,7 @@ const TableExamples = () => {
                 <Th
                     className="c-campaigns-table-actions"
                 >
-                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                    <span className="cmds-docs-visuallyhidden">Other actions</span>
                 </Th>
             </tr>
         </thead>;

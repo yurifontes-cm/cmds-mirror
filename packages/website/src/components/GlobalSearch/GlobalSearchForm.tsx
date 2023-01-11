@@ -22,7 +22,7 @@ const GlobalSearchForm = ({
 }: GlobalSearchFormProps) => {
     return (
         <div className="cmds-docs-global-search-form">
-            <label className="cmds-g-visuallyhidden" htmlFor="global-search">Search the site</label>
+            <label className="cmds-docs-visuallyhidden" htmlFor="global-search">Search the site</label>
             <input
                 autoComplete="off"
                 placeholder="Search the Campaign Monitor Design System"

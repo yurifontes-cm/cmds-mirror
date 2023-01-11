@@ -271,6 +271,27 @@
     margin-top: 0;
 }
 
+.cmds-docs-visuallyhidden {
+    border: 0 !important;
+    clip: rect(0 0 0 0) !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    position: absolute !important;
+    width: 1px !important;
+}
+
+.cmds-docs-visuallyhidden.focusable:active,
+.cmds-docs-visuallyhidden.focusable:focus {
+    clip: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    position: static;
+    width: auto;
+}
+
 @keyframes cmds-docs-slightfade {
     0% {
         opacity: 0;

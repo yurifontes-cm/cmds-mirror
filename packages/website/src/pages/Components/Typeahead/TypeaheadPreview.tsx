@@ -4,7 +4,7 @@ import {Typeahead} from '@cmds/typeahead';
 const TypeaheadPreview = () => (
     <React.Fragment>
         <Typeahead
-            id="Default"
+            id="preview-example"
             label="Default typeahead"
             hideLabel={false}
             onChange={(selected) => {
