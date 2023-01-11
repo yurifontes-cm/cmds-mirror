@@ -20,13 +20,6 @@ interface AppearanceDictionary {
     [key: string]: React.ReactNode;
 }
 
-/**
- * ## Accessibility
- *
- * This component uses `role="alert"` which will send out an accessible alert event to assistive technologies, which notifies the user.
- *
- * Using the alert role on an element implies that element has `aria-live="assertive"`.
- */
 class Banner extends PureComponent<Props, {}> {
     static propTypes = {
         /**
@@ -91,8 +84,13 @@ class Banner extends PureComponent<Props, {}> {
 
         const AppearanceIcon = iconAppearanceTypes[appearance] as any || InfoIcon;
 
+        const isAlertBanner = appearance === 'error';
+
         return (
-            <div className={classList} role="alert">
+            <div
+                className={classList}
+                role={isAlertBanner ? 'alert' : undefined}
+            >
                 <div className="cmds-banner__inner">
                     {appearance && hasIcon && (
                         <div className="cmds-banner__icon">

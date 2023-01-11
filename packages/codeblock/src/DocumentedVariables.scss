@@ -9,6 +9,7 @@
 --cmds-codeblock-button-padding-sides: $cmds-g-spacing-large;
 --cmds-codeblock-button-transform-pressed: translateY(rem(1));
 --cmds-codeblock-button-transition: 0.1s;
+--cmds-codeblock-box-shadow-focus: inset 0 1px 0 0 $cmds-g-color-white, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
 --cmds-codeblock-button-box-shadow-focus: inset 0 1px 0 0 $cmds-g-color-white, 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
 --cmds-codeblock-background-color: $cmds-g-color-white;
 --cmds-codeblock-border-color: $cmds-g-color-grey-200;
@@ -35,5 +36,6 @@
 --cmds-codeblock-button-compact-padding-ends: 8;
 --cmds-codeblock-button-compact-padding-sides: 12;
 --cmds-codeblock-button-compact-spacing: 8;
+--cmds-codeblock-button-compact-single-line-spacing: 5;
 
 }
