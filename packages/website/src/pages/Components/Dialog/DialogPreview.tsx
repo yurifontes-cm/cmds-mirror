@@ -11,7 +11,7 @@ const DialogPreview = () => {
             style={{margin: '0 auto', width: 'min(100%, 666px)', position: 'static'}}>
             <div className="cmds-dialog__inner">
                 <div className="cmds-dialog__header" style={{paddingBottom: `24px`}}>
-                    <h3 className="cmds-typography-subtitle">Delete this list?</h3>
+                    <h2 className="cmds-typography-subtitle">Delete this list?</h2>
                 </div>
                 <div className="cmds-dialog__content" style={{borderTop: `1px solid #e9ebef`}}>
                     <Spacing inside="base" between="medium">

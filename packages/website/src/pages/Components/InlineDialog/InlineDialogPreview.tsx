@@ -27,7 +27,7 @@ const InlineDialogPreview = () => {
             // onOpenViewportCheck={viewportCheck}
              isFocusTrapEnabled={false}
                isDialogControlledOpen={isDialogOpen}
-               id="dialog-preview"
+               id="preview-inline-dialog"
                buttonSlot={
                 <Button
                     id="search-filter"

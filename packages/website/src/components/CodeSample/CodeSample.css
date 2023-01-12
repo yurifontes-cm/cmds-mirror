@@ -75,11 +75,11 @@
 }
 
 .c-code-sample .token.keyword {
-    color: cornflowerblue;
+    color: #356aca; /* based on cornflowerblue */
 }
 
 .c-code-sample .token.property {
-    color: darkcyan;
+    color: #0b7c7c; /* based on darkcyan */
 }
 
 .c-code-sample .token.attr-name {
