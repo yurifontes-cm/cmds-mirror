@@ -108,19 +108,25 @@ const variables = [
     },
     {
         'id': '$cmds-codeblock-css-attribute-value-color',
-        'value': '$cmds-g-color-periwinkle',
+        'value': '#1443df',
         category: categories.color,
         displayProperty: 'background',
     },
     {
         'id': '$cmds-codeblock-css-property-color',
-        'value': '$cmds-g-color-tangerine',
+        'value': '#b85602',
         category: categories.color,
         displayProperty: 'background',
     },
     {
         'id': '$cmds-codeblock-css-attribute-name-color',
-        'value': '$cmds-g-color-grey',
+        'value': '#6f6f74',
+        category: categories.color,
+        displayProperty: 'background',
+    },
+    {
+        'id': '$cmds-codeblock-js-class-color',
+        'value': '#228076',
         category: categories.color,
         displayProperty: 'background',
     },
