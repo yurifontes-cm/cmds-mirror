@@ -1,3 +1,6 @@
+#### 10.0.0 (13 Jan 2023)
+* Change: Deprecate `bright` appearance.
+
 #### 9.0.0 (19 Dec 2022)
 * Change: Make `@solar/react-select` and external.
 
