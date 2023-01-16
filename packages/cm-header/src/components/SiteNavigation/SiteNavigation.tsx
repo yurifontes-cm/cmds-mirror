@@ -179,4 +179,4 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     );
 };
 
-export {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks, getAgencyRefreshSiteSmallSubNavigationLinks};
+export {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks, getAgencyRefreshSiteSmallSubNavigationLinks, getAgencyRefreshedSubNavigationLinks};
