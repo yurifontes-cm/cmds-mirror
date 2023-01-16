@@ -52,11 +52,11 @@ const DataVisualisation = () => {
                     <p>Visualisations are not friendly to screen readers.</p>
                     <p>
                         Visualisations should at least have a caption available to screen readers that describes the
-                        graph in enough detail that the user undertstands what the graph is attempting to convery.
-                        Tables can help with this scenario.
+                        graph in enough detail that the user undertstands what the graph is attempting to convey. Tables
+                        can help with this scenario.
                     </p>
                     <p>
-                        Visible captions are best as then they can also be used and understood by non-sceen reader
+                        Visible captions are best as then they can also be used and understood by non-screen reader
                         users. However, potentially the design hasn't included, or doesn't have visual space for, a long
                         description. It is likely worth discussing with your team about communicating the same data in a
                         non-visual manner. Not everyone prefers visuals to text in order to understand the data. If the
@@ -66,9 +66,9 @@ const DataVisualisation = () => {
                     <p>
                         However if it is not possible to incorporate a caption into the visual design, it should be
                         semantically in the page. You can visually hide the caption and place it above the
-                        visualisation. We want it above the visualisation using "cmds-g-visuallyhidden" so it is easy
-                        for the screen reader to find and read before getting into the graph where it is less friendly.
-                        If the visualisation is an "img" alt text can be used in this case.
+                        visualisation. We want it above the visualisation using <code>cmds-g-visuallyhidden</code> so it
+                        is easy for the screen reader to find and read before getting into the graph where it is less
+                        friendly. If the visualisation is an <code>img</code> alt text can be used in this case.
                     </p>
                     <p>
                         Linking to a separate page that breaks down the information without visuals is also useful to
@@ -78,7 +78,7 @@ const DataVisualisation = () => {
                     <p>
                         W3C has a{' '}
                         <a href="https://www.w3.org/WAI/tutorials/images/complex/">
-                            tutorial on complex images and visusalisations
+                            tutorial on complex images and visualisations
                         </a>{' '}
                         which gives guidance on how to approach accessible figures. It is highly recommended to read
                         this for implementation examples.
