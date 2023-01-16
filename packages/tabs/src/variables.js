@@ -11,12 +11,6 @@ const categories = {
 
 const variables = [
 	{
-		'id': '$cmds-tabs-appearance-bright-color',
-		'value': '$cmds-g-color-blue-500',
-		category: categories.color,
-        displayProperty: 'background',
-	},
-	{
 		'id': '$cmds-tabs-appearance-dark-color',
 		'value': '$cmds-g-color-grey-900',
 		category: categories.color,

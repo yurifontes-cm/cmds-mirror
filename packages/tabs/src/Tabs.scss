@@ -10,10 +10,6 @@
     flex-direction: column;
 }
 
-.cmds-tabs.cmds-tabs--appearance-bright {
-    color: $cmds-tabs-appearance-bright-color;
-}
-
 .cmds-tabs.cmds-tabs--appearance-dark {
     color: $cmds-tabs-appearance-dark-color;
 }
@@ -72,7 +68,6 @@
  */
 
 .cmds-tabs__title::after {
-    color: $cmds-tabs-appearance-bright-color;
     content: attr(title);
     display: block;
     font-weight: $cmds-tabs-tab-title-active-font-weight;
