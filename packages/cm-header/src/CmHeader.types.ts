@@ -39,6 +39,7 @@ export type Permissions = {
     templates: boolean;
     admin: boolean;
     clientsettingsrefresh: boolean;
+    smssettingspage: boolean;
     [key: string]: string | boolean | ChromeOptions;
 };
 

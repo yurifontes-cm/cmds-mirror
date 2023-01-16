@@ -272,6 +272,10 @@ const controls = [
                 id: 'clientsettingsrefresh',
                 name: 'ClientSettingsRefresh',
             },
+            {
+                id: 'smssettingspage',
+                name: 'SmsSettingsPage',
+            },
         ],
     },
     {
@@ -320,6 +324,7 @@ const controlSetup = {
         setupguide: false,
         templates: true,
         clientsettingsrefresh: false,
+        smssettingspage: false,
         admin: false,
     },
 };
@@ -361,6 +366,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             setupguide: exampleState.setupguide,
                             templates: exampleState.templates,
                             clientsettingsrefresh: exampleState.clientsettingsrefresh,
+                            smssettingspage: exampleState.smssettingspage,
                             chromeOptions: exampleState.chromeOptions,
                             isCommerceInNewTab: true,
                             admin: exampleState.admin,
@@ -419,6 +425,7 @@ const InteractiveExampleResponsive = ({controlState: exampleState}) => {
                             setupguide: exampleState.setupguide,
                             templates: exampleState.templates,
                             clientsettingsrefresh: exampleState.clientsettingsrefresh,
+                            smssettingspage: exampleState.smssettingspage,
                             chromeOptions: exampleState.chromeOptions,
                             isCommerceInNewTab: true,
                             admin: exampleState.admin,

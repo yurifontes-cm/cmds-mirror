@@ -86,6 +86,7 @@ const CmHeader = ({
         isCommerceInNewTab: false,
         setupguide: false,
         clientsettingsrefresh: false,
+        smssettingspage: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
         notificationCenter: false,
     },

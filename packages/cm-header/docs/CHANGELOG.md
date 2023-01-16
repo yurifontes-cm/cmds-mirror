@@ -1,3 +1,6 @@
+### 17.1.0 (13 Jan 2023)
+* Add: "SMS setup" menu item under `smsSettingsPage` flag as a link to Compose team's new sms settings page.
+
 ### 17.0.0 (29 Sep 2022)
 * Update: CMDS Input dependency version.
 * Fix: Remove unneeded CSS import.

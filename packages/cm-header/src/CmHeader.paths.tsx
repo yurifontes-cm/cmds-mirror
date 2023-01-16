@@ -283,6 +283,14 @@ export const createRefreshedAgencySiteNavigationSecondaryLinks = (clientId: stri
         qaHook: 'emailsetup',
     },
     {
+        link: `/admin/settings/${clientId}/smssetup`,
+        name: 'SMS setup',
+        id: 'smssetup',
+        permissions: ['admin', 'smssettingspage'],
+        chromeOptions: ['all'],
+        qaHook: 'smssetup',
+    },
+    {
         link: `/admin/settings/${clientId}/analytics`,
         name: `Analytics`,
         id: 'analytics',

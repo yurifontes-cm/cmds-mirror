@@ -78,6 +78,11 @@ const getAgencyRefreshedSubNavigationLinks = (clientId: string, permissions: Per
             return true;
         }
 
+        if (item.id === 'smssetup') {
+            return permissions!.admin &&
+            (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
+        }
+
         return (
             permissions!.admin ||
             (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
