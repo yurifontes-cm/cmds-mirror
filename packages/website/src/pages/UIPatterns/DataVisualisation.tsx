@@ -46,6 +46,48 @@ const DataVisualisation = () => {
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
                     <HeadingWithLink
+                        component={<h2 className="cmds-docs-heading-size-large">Accessibility</h2>}
+                        id="accessibility"
+                    />
+                    <p>Visualisations are not friendly to screen readers.</p>
+                    <p>
+                        Visualisations should at least have a caption available to screen readers that describes the
+                        graph in enough detail that the user undertstands what the graph is attempting to convery.
+                        Tables can help with this scenario.
+                    </p>
+                    <p>
+                        Visible captions are best as then they can also be used and understood by non-sceen reader
+                        users. However, potentially the design hasn't included, or doesn't have visual space for, a long
+                        description. It is likely worth discussing with your team about communicating the same data in a
+                        non-visual manner. Not everyone prefers visuals to text in order to understand the data. If the
+                        designer does not always want it visible, being able to show or hide the caption is a potential
+                        solution and also works well for showing/hiding long descriptions.
+                    </p>
+                    <p>
+                        However if it is not possible to incorporate a caption into the visual design, it should be
+                        semantically in the page. You can visually hide the caption and place it above the
+                        visualisation. We want it above the visualisation using "cmds-g-visuallyhidden" so it is easy
+                        for the screen reader to find and read before getting into the graph where it is less friendly.
+                        If the visualisation is an "img" alt text can be used in this case.
+                    </p>
+                    <p>
+                        Linking to a separate page that breaks down the information without visuals is also useful to
+                        improve the accessibility and understanding of visualisations. This should always be visible to
+                        the user as well as accessible through screen readers.
+                    </p>
+                    <p>
+                        W3C has a{' '}
+                        <a href="https://www.w3.org/WAI/tutorials/images/complex/">
+                            tutorial on complex images and visusalisations
+                        </a>{' '}
+                        which gives guidance on how to approach accessible figures. It is highly recommended to read
+                        this for implementation examples.
+                    </p>
+                </div>
+            </div>
+            <div className="cmds-docs-constrained-column">
+                <div className="cmds-docs-typography">
+                    <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Line graph</h2>}
                         id="line-graph"
                     />
@@ -184,9 +226,9 @@ const DataVisualisation = () => {
                     <img
                         width="706px"
                         src={pieGraphExample}
-                        alt="Example pie graph graph showing email client percentages"
+                        alt="Example pie graph. Most popular email clients for the email. Values: 33.3% Gmail, 16.7% Outlook, 16.7% Undetectable, 16.7% Apple Mail 13 and 14, 16.7% Windows 10 Mail."
                     />
-                    <figcaption>Example pie graph graph showing email client percentages.</figcaption>
+                    <figcaption>Example pie graph showing email client percentages.</figcaption>
                 </figure>
             </div>
             <div className="cmds-docs-constrained-column">
