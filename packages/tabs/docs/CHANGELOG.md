@@ -2,6 +2,7 @@
 * Change: Deprecate `bright` appearance.
 * Update: Improve screen reader experience.
 * Change: Update component to be function-based.
+* Add: Focus ring to Tabs and TabFilter.
 
 #### 9.0.0 (19 Dec 2022)
 * Change: Make `@solar/react-select` and external.

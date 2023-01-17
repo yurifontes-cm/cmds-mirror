@@ -34,7 +34,7 @@
 }
 
 .cmds-tabs__input:focus + .cmds-tabs__label {
-    box-shadow: $cmds-tabs-tab-label-focus-shadow;
+    outline: 2px solid $cmds-tabs-tab-outline-color-focus;
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__label {
@@ -120,7 +120,15 @@
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__input:focus + .cmds-tabs__label {
     background-color: $cmds-g-color-blue-100;
-    box-shadow: $cmds-tabs-tab-label-focus-shadow;
+    outline-offset: 2px;
+}
+
+/**
+ * 1. Margin to allow for focus outline of previous tab.
+ */
+
+.cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__tab + .cmds-tabs__tab {
+    margin-left: 4px;
 }
 
 .cmds-tabs.cmds-tabs--appearance-lozenge .cmds-tabs__panel {
