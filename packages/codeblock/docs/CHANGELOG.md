@@ -1,3 +1,6 @@
+#### 4.0.1 (12 Jan 2023)
+* Update: Syntax highlighting colours to have higher contrast with background.
+
 #### 4.0.0 (9 Jan 2023)
 * Update: Improve screen reader experience.
 

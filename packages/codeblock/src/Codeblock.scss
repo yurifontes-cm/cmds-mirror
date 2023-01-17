@@ -46,6 +46,12 @@
     .token.attr-name {
         color: $cmds-codeblock-css-attribute-name-color;
     }
+
+    .token.class-name,
+    .token.boolean,
+    .token.number {
+        color: $cmds-codeblock-js-class-color;
+    }
 }
 
 .cmds-codeblock.cmds-codeblock--no-syntax .cmds-codeblock__inner {

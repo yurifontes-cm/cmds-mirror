@@ -334,25 +334,30 @@ export const codeColours = [
     },
     {
         id: 'syntax-attribute-color',
-        color: '#5675dc',
+        color: '#1443df',
         title: 'Attribute text',
         description: 'Attribute name color',
-        propertyName: '$cmds-g-color-periwinkle',
+        textColor: 'rgba(255, 255, 255, 0.8)',
     },
     {
         id: 'syntax-css-color',
-        color: '#dc7e56',
+        color: '#b85602',
         title: 'CSS text',
         description: 'CSS Color',
-        propertyName: '$cmds-g-color-tangerine',
     },
     {
         id: 'syntax-css-attribute-color',
-        color: '#8a8b93',
+        color: '#6f6f74',
         title: 'CSS attribute name text',
         description: 'CSS Attribute name color',
         textColor: 'rgba(255, 255, 255, 0.8)',
-        propertyName: '$cmds-g-color-grey',
+    },
+    {
+        id: 'syntax-js-class-color',
+        color: '#228076',
+        title: 'JS class name',
+        description: 'JS class name color',
+        textColor: 'rgba(255, 255, 255, 0.8)',
     },
 ];
 
