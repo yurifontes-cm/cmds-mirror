@@ -102,6 +102,7 @@ const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}
                                         'cmds-tabs__title': true,
                                         [`qa-tab-${tabId}`]: true,
                                     })}
+                                    title={title}
                                 >
                                     {title}
                                 </div>
