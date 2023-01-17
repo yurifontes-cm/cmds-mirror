@@ -1636,14 +1636,13 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/tabs@^9.0.0":
-  version "9.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tabs/-/tabs-9.0.0.tgz#fd48ef956129b7f985a9a919215e5b32dce9f3b2"
-  integrity sha512-TjgVxbnPubyCA7Bu/bqlfUJ9Yrdy1MTWyeCzvDlpsp0/IjOgu3tp7mBmVH2cSuTrOHAo8EL9DclhcDzAy8GfDg==
+"@cmds/tabs@^9.0.1-0":
+  version "9.0.1-0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tabs/-/tabs-9.0.1-0.tgz#133f5f1505167f12647ef545b04126b528e28114"
+  integrity sha512-A2LBLtmf0yz7LVgZQSuZaJer85bERNQtpH9PkE1jmZ1P/w+DVuYjWqAFj0Eb0A/oipRKqQfn8F7iNXGbn1v8eg==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
-    "@solar/react-select" "^0.0.25"
-    prop-types "^15.7.2"
+    "@solar/react-select" "^1.0.1"
 
 "@cmds/tag@^0.3.0":
   version "0.3.0"
@@ -2187,13 +2186,6 @@
   version "1.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-radio/-/react-radio-1.0.2.tgz#1f020716f6cb11a0aedcd857809c0f01c7c33ee5"
   integrity sha512-glUIRHXoRChNE89x5FKYDhwBDX1pRhLq/QvHyrXhYu7X1lT6b6AY1t1A4VdE6ji1kFnFUz8mylQVTgP/V/mRNw==
-  dependencies:
-    "@solar/react-preview-app" "^0.0.15"
-
-"@solar/react-select@^0.0.25":
-  version "0.0.25"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-select/-/react-select-0.0.25.tgz#6202e8b563151ae2cefca33f00bcc28026c450c8"
-  integrity sha512-7Q+HQ5XroTbmJxHGImTCENV2+4Ok3tQwPtGfYtODdiLcheIqGL1Ijbw5ehxgpFcRBFUUqvFVCHk1f2yXqFZOTQ==
   dependencies:
     "@solar/react-preview-app" "^0.0.15"
 

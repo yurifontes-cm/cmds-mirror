@@ -36,10 +36,6 @@ const controls = [
                 id: 'dark',
             },
             {
-                name: 'Bright',
-                id: 'bright',
-            },
-            {
                 name: 'Lozenge',
                 id: 'lozenge',
             },
