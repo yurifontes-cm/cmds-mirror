@@ -1326,10 +1326,10 @@
     md5 "^2.2.1"
     react-hotkeys "^2.0.0"
 
-"@cmds/codeblock@^4.0.1-0":
-  version "4.0.1-0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/codeblock/-/codeblock-4.0.1-0.tgz#ea7931f28a4921f0814c82567145d15c855fac30"
-  integrity sha512-LOoSWxtfqIFgVQvJuOGxNlbiPIgT/grADdGWr/WpEb+ciubVoxglyIC81DI3aZglUM/Y+FmZiao0O8ne5irN6A==
+"@cmds/codeblock@^4.0.1":
+  version "4.0.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/codeblock/-/codeblock-4.0.1.tgz#926f8aa6e4a21575bd83b44df72abaff1a5ecb64"
+  integrity sha512-TayZaUI1t8yiJQiz1urTiukCFSGARFFy9tXSjPi1O/xbzf2etaBvojoGPzeqcRkxORf6EpCjoCDaBgWKglM6bw==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
     "@types/prismjs" "^1.16.1"
