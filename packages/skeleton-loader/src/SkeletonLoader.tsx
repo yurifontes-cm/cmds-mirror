@@ -20,9 +20,7 @@ class SkeletonLoader extends PureComponent<Props> {
 
         return (
             <div className="cmds-skeleton-loader">
-                <p aria-live="polite" className="cmds-g-visuallyhidden" role="status">
-                    {I18N.EN_US.LOADING_TEXT}
-                </p>
+                <p className="cmds-g-visuallyhidden">{I18N.EN_US.LOADING_TEXT}</p>
                 <div aria-hidden="true">{children}</div>
             </div>
         );
