@@ -25,12 +25,20 @@ const AGENCY_LINKS = [
     },
     {
         link: `/admin/settings/123/emailsetup`,
-        name: `Email Setup`,
+        name: `Email setup`,
         id: 'emailsetup',
         permissions: ['admin'],
         chromeOptions: ['all'],
         qaHook: 'emailsetup',
         divider: true,
+    },
+    {
+        link: `/admin/settings/123/smssetup`,
+        name: 'SMS setup',
+        id: 'smssetup',
+        permissions: ['admin', 'smssettingspage'],
+        chromeOptions: ['all'],
+        qaHook: 'smssetup',
     },
     {
         link: `/admin/settings/123/analytics`,

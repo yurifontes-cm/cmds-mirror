@@ -1,6 +1,6 @@
 import React from 'react';
 import {HeaderUserDataProvider} from '../../HeaderUserDataContext';
-import {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks, getAgencyRefreshSiteSmallSubNavigationLinks} from './SiteNavigation';
+import {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks, getAgencyRefreshSiteSmallSubNavigationLinks, getAgencyRefreshedSubNavigationLinks} from './SiteNavigation';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 
@@ -260,5 +260,33 @@ describe('Navigation', () => {
 
         expect(results.length).toBe(1);
         expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
+    });
+
+    it('should get refreshed links for agency admin (without sms permissions) displayed correctly', () => {
+        const clientId = '123';
+        const permissions = {
+            admin: true,
+            smssettingspage: false,
+        };
+
+        const expectedLink = `/admin/settings/${clientId}/smssetup`;
+        const results = getAgencyRefreshedSubNavigationLinks(clientId, permissions, false);
+
+        expect(results.length).toBe(6);
+        expect(results.find(result => result.link === expectedLink)).toBeFalsy();
+    });
+
+    it('should get refreshed links for agency admin (with sms permissions) displayed correctly', () => {
+        const clientId = '123';
+        const permissions = {
+            admin: true,
+            smssettingspage: true,
+        };
+
+        const expectedLink = `/admin/settings/${clientId}/smssetup`;
+        const results = getAgencyRefreshedSubNavigationLinks(clientId, permissions, false);
+
+        expect(results.length).toBe(7);
+        expect(results.find(result => result.link === expectedLink)).toBeTruthy();
     });
 });

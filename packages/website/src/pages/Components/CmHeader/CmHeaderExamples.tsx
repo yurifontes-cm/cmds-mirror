@@ -251,6 +251,10 @@ const controls = [
                 id: 'clientsettingsrefresh',
                 name: 'ClientSettingsRefresh',
             },
+            {
+                id: 'smssettingspage',
+                name: 'SmsSettingsPage',
+            },
         ],
     },
 ];
@@ -319,6 +323,7 @@ const CmHeaderExamples = () => {
         admin: true,
         transactional: true,
         clientsettingsrefresh: false,
+        smssettingspage: false,
         commerce: false,
         campaigns: true,
         automation: true,
@@ -417,6 +422,7 @@ const CmHeaderExamples = () => {
                     commerce: exampleState.commerce,
                     templates: exampleState.templates,
                     clientsettingsrefresh: exampleState.clientsettingsrefresh,
+                    smssettingspage: exampleState.smssettingspage,
                     chromeOptions: exampleState.chromeOptions,
                 },
                 actions: {
