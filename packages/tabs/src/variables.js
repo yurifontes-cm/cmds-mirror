@@ -10,12 +10,12 @@ const categories = {
 }
 
 const variables = [
-	{
-		'id': '$cmds-tabs-appearance-bright-color',
-		'value': '$cmds-g-color-blue-500',
-		category: categories.color,
+    {
+        id: '$cmds-tabs-tab-outline-color-focus',
+        value: '$cmds-g-color-blue-400',
+        category: categories.color,
         displayProperty: 'background',
-	},
+    },
 	{
 		'id': '$cmds-tabs-appearance-dark-color',
 		'value': '$cmds-g-color-grey-900',
@@ -55,30 +55,6 @@ const variables = [
 		'value': '$cmds-g-space-tiny',
 		category: categories.spacing,
         displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-tabs-tab-label-focus-border-color',
-		'value': '$cmds-g-color-blue-400',
-		category: categories.color,
-        displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-tabs-tab-label-focus-glow-color-1',
-		'value': 'rgba($cmds-g-color-grey-400, 0.3)',
-		category: categories.color,
-        displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-tabs-tab-label-focus-glow-color-2',
-		'value': 'rgba($cmds-g-color-blue-500, 0.5)',
-		category: categories.color,
-        displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-tabs-tab-label-focus-shadow',
-		'value': '0 0 2px $cmds-tabs-tab-label-focus-border-color, 0 2px 0 $cmds-tabs-tab-label-focus-glow-color-1, 0 0 2px $cmds-tabs-tab-label-focus-glow-color-2',
-		category: categories.shadow,
-        displayProperty: 'box-shadow',
 	},
 	{
 		'id': '$cmds-tabs-tab-title-active-font-weight',

@@ -1125,18 +1125,18 @@
     re-resizable "^6.9.1"
     react-router-dom "5.2.0"
 
-"@cm-utils/react-preview-app@^8.2.5":
-  version "8.2.5"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-preview-app/-/react-preview-app-8.2.5.tgz#900f2eca494983c3157f2d2f388347da81796f11"
-  integrity sha512-yrzj3ncWUANYQ84+jOjqHJ7VJwiT4tcvkoY07uVgirk+T5E/ztzlsEfE9qRQE9M/W5p1wMJc7mU6Tyqjulp9Xg==
+"@cm-utils/react-preview-app@^8.2.7":
+  version "8.2.7"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-preview-app/-/react-preview-app-8.2.7.tgz#5b17da8ad1ffc229d037d4e72fe6b8cc937a675e"
+  integrity sha512-i67ufCct8z5GhdmRn72gz7apFA1WcCySTwjgr2s6npR5e3LrO3sLnCpPNXRan1UDN/duBXk8MM8j7OZ63N3f1Q==
   dependencies:
     "@cm-utils/use-media-query" "^1.0.0"
-    "@cmds/banner" "^11.3.0"
+    "@cmds/banner" "^14.1.0"
     "@cmds/close-button" "^1.0.1"
     "@cmds/css-global" "^17.0.0"
     "@cmds/css-internal" "^7.0.0"
-    "@cmds/icon" "^12.5.0"
-    "@cmds/tabs" "^5.3.3"
+    "@cmds/icon" "^12.6.0"
+    "@cmds/tabs" "^9.0.0"
     "@testing-library/react-hooks" "^3.4.1"
     classnames "^2.2.6"
     clipboard-copy "^3.2.0"
