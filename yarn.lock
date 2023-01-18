@@ -1686,6 +1686,14 @@
     "@cmds/css-internal" "^7.0.0"
     es7-object-polyfill "^1.0.1"
 
+"@cmds/tabs@^10.0.0":
+  version "10.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tabs/-/tabs-10.0.0.tgz#a6135410952aef25d07ebc204e68af15486f5f53"
+  integrity sha512-ZMw2fe3BKeNJrMboFpC8npgxtAUT10KX9R/xi8yBxTuRWR3a0E9yIn/Eb42avxoIW80WP0CUg40tLqIUkqzeKg==
+  dependencies:
+    "@cmds/css-internal" "^6.1.0"
+    "@solar/react-select" "^1.0.1"
+
 "@cmds/tabs@^5.3.3":
   version "5.3.3"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tabs/-/tabs-5.3.3.tgz#b40498b981bc96ceb492b301a5b6b74268becb03"
