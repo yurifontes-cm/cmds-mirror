@@ -1,4 +1,4 @@
-#### 3.2.1 (20 Jan 2022)
+#### 3.2.5 (20 Jan 2022)
 * Remove: `aria-live="polite"` and `role="status"` on SkeletonLoader due to over announcing and being interruptive for screen readers
 
 #### 3.2.0 (8 Jul 2020)
