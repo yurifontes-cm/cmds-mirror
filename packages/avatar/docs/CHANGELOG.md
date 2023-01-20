@@ -1,3 +1,6 @@
+#### 2.0.1 (20 Jan 2023)
+* Change: Update background colour of fallback to allow more contrast with text.
+
 #### 2.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/react-avatar` dependency.
 * Fix: Restore small font size for small size avatar.

@@ -12,7 +12,7 @@ const categories = {
 const variables = [
     {
         'id': '$cmds-avatar-background-color',
-        'value': '$cmds-g-color-text-secondary-dark',
+        'value': '$cmds-g-color-bg-dark',
         category: categories.color,
         displayProperty: 'background',
     },
