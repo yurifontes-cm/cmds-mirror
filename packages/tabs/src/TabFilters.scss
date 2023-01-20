@@ -40,6 +40,10 @@
     .cmds-tab-filters__select {
         display: none;
     }
+
+    .cmds-tab-filters__button-list > li + li {
+        margin-left: 4px;
+    }
 }
 
 .cmds-tab-filters__button {
@@ -59,7 +63,8 @@
 }
 
 .cmds-tab-filters__input:focus + .cmds-tab-filters__button {
-    box-shadow: $cmds-tabs-tab-label-focus-shadow;
+    outline: 2px solid $cmds-tabs-tab-outline-color-focus;
+    outline-offset: 2px;
 }
 
 .cmds-tab-filters__supplementary-text {

@@ -1185,10 +1185,10 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/activity-gauge/-/activity-gauge-6.0.0.tgz#01adcb0926304149474d7e7e3e7faea0811d8052"
   integrity sha512-nB4uc+ls4JvAbmIIy0cfsBXl2LKCf2h3oUzeDAyNt5FAPk2miYC32mu+JhXE91Qzxc+VuCRfKN/XxZsRJoW80w==
 
-"@cmds/avatar@^2.0.0":
-  version "2.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/avatar/-/avatar-2.0.0.tgz#fa4b23a9a6d2548e65ebb1b589242b4975609221"
-  integrity sha512-oqSUpi9hq1rdeHAVg+TwBunJ37Irm8gnB+xqqu63FpdarmdkDUUkI62ZYxju8i6PLE4UxxLAdH0uHCjr3VsTIw==
+"@cmds/avatar@^2.0.1":
+  version "2.0.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/avatar/-/avatar-2.0.1.tgz#a8cf32648e0d5882cb60e13e696412d17e3b469e"
+  integrity sha512-CInz7qryh0KYw4BuwDJgFNn+TIT6Fbt6zF3BFPK2VM//ZAYpzHMoizgRZvrhnzMJIVJyUFnLzg2YrY9xpmNvSQ==
   dependencies:
     "@cmds/css-internal" "^6.3.2"
 
@@ -1244,6 +1244,13 @@
   version "22.0.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-22.0.0.tgz#388fb1d546a2c3200f7bfeb2f9629d70d7034332"
   integrity sha512-D2RdzdYs4G18V0WsDV3oVhBIq6DbXLXMooygKBIFdWYyYXOWn2nf6KeDeScGvD+3m+2ivfePNQhjKVVBCg5MOg==
+  dependencies:
+    "@cmds/css-internal" "^6.5.0"
+
+"@cmds/button@^22.0.1":
+  version "22.0.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-22.0.1.tgz#69575ac2efa34f1dc4c1d69afbe4e4e2a85f5ef0"
+  integrity sha512-YUuGcg+T6jFQuKWKUxOtEu+EW7DMlS3yeGWdeVymc8dgi4nUHLuAGrNq+Kcmni7u+126qjVSqr6R+VuSUOnl8A==
   dependencies:
     "@cmds/css-internal" "^6.5.0"
 
@@ -1310,10 +1317,10 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/cm-header@^17.0.0":
-  version "17.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/cm-header/-/cm-header-17.0.0.tgz#12fa96d73d6d95ba1ebc238b15d522c97f5c9aa7"
-  integrity sha512-IipGmrUsYnc6PVCvesnSg0OUKSuGIhLJyvIaB9vyulyD95Cl5j0yBKL+Nj/vOcVVggSwk4lANk7KeC1qrT88CA==
+"@cmds/cm-header@^17.1.0":
+  version "17.1.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/cm-header/-/cm-header-17.1.0.tgz#e230093ca4debed257f84c1f7c3be941eceb43e8"
+  integrity sha512-DCHHuCdMHbkfNCS6VEpQVYL6BITyq7+7opdx8Mo1n6fU+bgqbhP1Z+3hHSuLO5b52+yfuyTfLN7fb3wJX5hJ/Q==
   dependencies:
     "@cm-utils/hex-to-rgb" "^3.2.0"
     "@cm-utils/is-color-dark" "^3.2.0"
@@ -1628,21 +1635,20 @@
     "@cmds/css-internal" "^7.0.0"
     es7-object-polyfill "^1.0.1"
 
+"@cmds/tabs@^10.0.0":
+  version "10.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tabs/-/tabs-10.0.0.tgz#a6135410952aef25d07ebc204e68af15486f5f53"
+  integrity sha512-ZMw2fe3BKeNJrMboFpC8npgxtAUT10KX9R/xi8yBxTuRWR3a0E9yIn/Eb42avxoIW80WP0CUg40tLqIUkqzeKg==
+  dependencies:
+    "@cmds/css-internal" "^6.1.0"
+    "@solar/react-select" "^1.0.1"
+
 "@cmds/tabs@^5.3.3":
   version "5.4.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tabs/-/tabs-5.4.0.tgz#04d6d3fca8c278c0375b6caa342182b1e2897132"
   integrity sha512-aNqw+jZr09SnZckLhr/VFgW1fuOdywOIUv/NZGp2EaII46Tb3O79piNrfaPkO0zlXYZ/mBLfeZ4LFEZAddYI2w==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
-    prop-types "^15.7.2"
-
-"@cmds/tabs@^9.0.0":
-  version "9.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tabs/-/tabs-9.0.0.tgz#fd48ef956129b7f985a9a919215e5b32dce9f3b2"
-  integrity sha512-TjgVxbnPubyCA7Bu/bqlfUJ9Yrdy1MTWyeCzvDlpsp0/IjOgu3tp7mBmVH2cSuTrOHAo8EL9DclhcDzAy8GfDg==
-  dependencies:
-    "@cmds/css-internal" "^6.1.0"
-    "@solar/react-select" "^0.0.25"
     prop-types "^15.7.2"
 
 "@cmds/tag@^0.3.0":
@@ -2187,13 +2193,6 @@
   version "1.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-radio/-/react-radio-1.0.2.tgz#1f020716f6cb11a0aedcd857809c0f01c7c33ee5"
   integrity sha512-glUIRHXoRChNE89x5FKYDhwBDX1pRhLq/QvHyrXhYu7X1lT6b6AY1t1A4VdE6ji1kFnFUz8mylQVTgP/V/mRNw==
-  dependencies:
-    "@solar/react-preview-app" "^0.0.15"
-
-"@solar/react-select@^0.0.25":
-  version "0.0.25"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-select/-/react-select-0.0.25.tgz#6202e8b563151ae2cefca33f00bcc28026c450c8"
-  integrity sha512-7Q+HQ5XroTbmJxHGImTCENV2+4Ok3tQwPtGfYtODdiLcheIqGL1Ijbw5ehxgpFcRBFUUqvFVCHk1f2yXqFZOTQ==
   dependencies:
     "@solar/react-preview-app" "^0.0.15"
 

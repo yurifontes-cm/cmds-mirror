@@ -1,144 +1,131 @@
-import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
+import React, {useState} from 'react';
 import classNames from 'classnames';
 import './Tabs.scss';
 
-interface Props {
+interface TabsProps {
+    /**
+     * The index of the active Tab, if required.
+     */
     activeTab?: number | string;
+    /**
+     * Contents of the Tabs. Must be the `Tab` component.
+     */
     children: React.ReactNode | React.ReactNode[];
+    /**
+     * Descriptive label for the component.
+     */
     label: string;
+    /**
+     * A function that is called when a Tab is selected.
+     */
     onSelect?: (index: number, tabId?: string) => void;
-    appearance: 'bright' | 'dark' | 'lozenge' | 'lozenge-unbordered';
+    /**
+     * Adds visual styling to the component.
+     */
+    appearance: 'dark' | 'lozenge' | 'lozenge-unbordered';
+    /**
+     * A unique identifier for the component. Required for a qa hook.
+     */
     id: string;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
+     */
     qaOverride?: string;
 }
 
-type State = {
+type TabsState = {
     currentIndex: number;
 };
 
-class Tabs extends PureComponent<Props, State> {
-    static propTypes = {
-        /**
-         * The index of the active Tab, if required.
-         */
-        activeTab: PropTypes.number,
-        /**
-         * Adds visual styling to the component.
-         */
-        appearance: PropTypes.oneOf(['bright', 'dark', 'lozenge']),
-        /**
-         * Conents of the Tabs. Must be the `Tab` component.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * A unique identifier for the component. Required for a qa hook.
-         */
-        id: PropTypes.string,
-        /**
-         * Descriptive label for the component.
-         */
-        label: PropTypes.string.isRequired,
-        /**
-         * A function that is called when a Tab is selected.
-         */
-        onSelect: PropTypes.func,
-        /**
-         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
-         */
-        qaOverride: PropTypes.string,
-    };
+const Tabs = ({activeTab, children, label, onSelect, appearance, id, qaOverride}: TabsProps) => {
+    const [tabState, setTabState] = useState({currentIndex: 0});
 
-    constructor(props: Props) {
-        super(props);
-
-        this.state = {
-            currentIndex: 0,
-        };
-    }
-
-    onTabSelect = (index: number, tabId: string) => () => {
-        const {onSelect} = this.props;
-
+    const onTabSelect = (index: number, tabId: string) => () => {
         if (onSelect) {
             onSelect(index, tabId);
         }
 
-        this.setState({currentIndex: index});
+        setTabState({currentIndex: index});
     };
 
-    render() {
-        const {activeTab, children, id, label, appearance = '', qaOverride} = this.props;
-        const {currentIndex} = this.state;
+    const {currentIndex} = tabState;
 
-        const currentTab = activeTab === undefined ? currentIndex : activeTab;
+    const currentTab = activeTab === undefined ? currentIndex : activeTab;
 
-        return (
-            <div
-                className={classNames(
-                    {
-                        [`cmds-tabs--appearance-${appearance}`]: appearance,
-                        'cmds-tabs--appearance-lozenge': appearance === 'lozenge' || appearance === 'lozenge-unbordered',
-                        [`qa-tabs-${id}`]: id && !qaOverride,
-                        [`qa-${qaOverride}`]: qaOverride,
-                    },
-                    'cmds-tabs'
-                )}>
-                <ul aria-label={label} className="cmds-tabs__tab-list" role="tablist">
-                    {React.Children.toArray(children).map((tab, index: number) => {
-                        const {props} = tab as React.ReactElement;
-                        const {id: tabId, supplementaryText, title} = props;
-                        const isCurrentTab = index === currentTab || tabId === currentTab;
-                        const ariaSelected = isCurrentTab ? 'true' : 'false';
-                        const tabindex = isCurrentTab ? undefined : -1;
+    return (
+        <div
+            className={classNames(
+                {
+                    [`cmds-tabs--appearance-${appearance}`]: appearance,
+                    'cmds-tabs--appearance-lozenge': appearance === 'lozenge' || appearance === 'lozenge-unbordered',
+                    [`qa-tabs-${id}`]: id && !qaOverride,
+                    [`qa-${qaOverride}`]: qaOverride,
+                },
+                'cmds-tabs'
+            )}>
+            <ul aria-label={label} className="cmds-tabs__tab-list" role="tablist">
+                {React.Children.toArray(children).map((tab, index: number) => {
+                    const {props} = tab as React.ReactElement;
+                    const {id: tabId, supplementaryText, title} = props;
+                    const isCurrentTab = index === currentTab || tabId === currentTab;
+                    const ariaSelected = isCurrentTab ? 'true' : 'false';
+                    const tabindex = isCurrentTab ? undefined : -1;
 
-                        return (
-                            <li
+                    return (
+                        <li
+                            role="presentation"
+                            key={`item-${tabId}`}
+                            className={classNames({
+                                'cmds-tabs__tab': true,
+                                'is-active': isCurrentTab,
+                            })}>
+                            <input
+                                className="cmds-tabs__input cmds-g-visuallyhidden"
+                                id={`input-${tabId}`}
+                                name={label}
+                                tabIndex={tabindex}
+                                type="radio"
+                                onClick={onTabSelect(index, tabId)}
+                                role="tab"
                                 aria-controls={`tab-${tabId}`}
                                 aria-selected={ariaSelected}
-                                key={`item-${tabId}`}
-                                className={classNames({
-                                    'cmds-tabs__tab': true,
-                                    'is-active': isCurrentTab,
-                                })}
-                                role="tab">
-                               <input
-                                   className="cmds-tabs__input cmds-g-visuallyhidden"
-                                   id={`input-${tabId}`}
-                                   name={label}
-                                   tabIndex={tabindex}
-                                   type="radio"
-                                   onClick={this.onTabSelect(index, tabId)}
-                                />
-                                <label className="cmds-tabs__label" htmlFor={`input-${tabId}`}>
-                                    <div
-                                        id={`tab-name-${tabId}`} className={classNames({
-                                            'cmds-tabs__title': true,
-                                            [`qa-tab-${tabId}`]: true,
-                                    })} title={title}>
-                                        {title}
-                                    </div>
-                                    {supplementaryText && (
-                                        <span className="cmds-tabs__supplementary">{supplementaryText}</span>
-                                    )}
-                                </label>
-                            </li>
-                        );
-                    })}
-                </ul>
-                {React.Children.toArray(children).map((item, index) => {
-                    const {props} = item as React.ReactElement;
-                    const {id: tabId} = props;
-
-                    const isCurrentTab = index === currentTab || tabId === currentTab;
-
-                    return isCurrentTab ? (
-                        <React.Fragment key={tabId}>{item}</React.Fragment>
-                    ) : null
+                                aria-label={title}
+                            />
+                            <label
+                                className="cmds-tabs__label"
+                                htmlFor={`input-${tabId}`}
+                                role="presentation"
+                            >
+                                <div
+                                    id={`tab-name-${tabId}`}
+                                    className={classNames({
+                                        'cmds-tabs__title': true,
+                                        [`qa-tab-${tabId}`]: true,
+                                    })}
+                                    title={title}
+                                >
+                                    {title}
+                                </div>
+                                {supplementaryText && (
+                                    <span className="cmds-tabs__supplementary">{supplementaryText}</span>
+                                )}
+                            </label>
+                        </li>
+                    );
                 })}
-            </div>
-        );
-    }
+            </ul>
+            {React.Children.toArray(children).map((item, index) => {
+                const {props} = item as React.ReactElement;
+                const {id: tabId} = props;
+
+                const isCurrentTab = index === currentTab || tabId === currentTab;
+
+                return isCurrentTab ? (
+                    <React.Fragment key={tabId}>{item}</React.Fragment>
+                ) : null
+            })}
+        </div>
+    );
 }
 
 export {Tabs};

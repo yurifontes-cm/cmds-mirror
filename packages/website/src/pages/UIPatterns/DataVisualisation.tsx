@@ -20,8 +20,8 @@ const DataVisualisation = () => {
     return (
         <div>
             <PageHeading
-                title="Data Visualisations"
-                introduction="Visualisations are used to help users undersand their data. Below are current UI patterns around visualisation of data."
+                title="Data visualisations"
+                introduction="Visualisations are used to help users understand their data. Below are current UI patterns around visualisation of data."
             />
             <div className="cmds-docs-constrained-column">
                 <div className="cmds-docs-typography">
@@ -35,7 +35,7 @@ const DataVisualisation = () => {
                     </p>
                     <p>
                         While visualisation is helpful, it is important to present the same or similar information in
-                        text form so it is more accessible.
+                        text form, both as an alternative and to help the user digest the visual interpretation.
                     </p>
                     <p>
                         This document will focus on how visualisation can be most useful in the context of Campaign
@@ -44,7 +44,7 @@ const DataVisualisation = () => {
                 </div>
             </div>
             <div className="cmds-docs-constrained-column">
-                <div className="cmds-docs-typography">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Accessibility</h2>}
                         id="accessibility"
@@ -53,7 +53,7 @@ const DataVisualisation = () => {
                     <p>
                         Visualisations should at least have a caption available to screen readers that describes the
                         graph in enough detail that the user undertstands what the graph is attempting to convey. Tables
-                        can help with this scenario.
+                        can be an alternative way of breaking down the information in this scenario.
                     </p>
                     <p>
                         Visible captions are best as then they can also be used and understood by non-screen reader
@@ -65,10 +65,10 @@ const DataVisualisation = () => {
                     </p>
                     <p>
                         However if it is not possible to incorporate a caption into the visual design, it should be
-                        semantically in the page. You can visually hide the caption and place it above the
-                        visualisation. We want it above the visualisation using <code>cmds-g-visuallyhidden</code> so it
-                        is easy for the screen reader to find and read before getting into the graph where it is less
-                        friendly. If the visualisation is an <code>img</code> alt text can be used in this case.
+                        semantically in the page without necessarily being visible. We recommend placing it above the
+                        visualisation using <code>cmds-g-visuallyhidden</code> so it is easy for the screen reader to locate
+                        and is announced before the graph, which can be less friendly. If the visualisation is
+                        an <code>img</code>, <code>alt</code> text can be used in this case.
                     </p>
                     <p>
                         Linking to a separate page that breaks down the information without visuals is also useful to
@@ -93,7 +93,7 @@ const DataVisualisation = () => {
                     />
                     <p>
                         Line graphs are useful when showing data over a continuous scale. Line graphs can also be used
-                        to compare 2 or more categories of data. In Campaign Monitor "time" is the common x-axis with a
+                        to compare 2 or more categories of data. In Campaign Monitor, “time” is the common x-axis with a
                         count of some kind being the y-axis.
                     </p>
                     <p>
@@ -116,10 +116,10 @@ const DataVisualisation = () => {
                     </p>
                 </div>
             </div>
-            <div className="cmds-docs-constrained-column">
+            <div>
                 <figure id="line-graph-example">
                     <img
-                        width="525px"
+                        width="555px"
                         src={lineGraphExample}
                         alt="Example line graph showing opens and clicks over 24hr or 7day period"
                     />

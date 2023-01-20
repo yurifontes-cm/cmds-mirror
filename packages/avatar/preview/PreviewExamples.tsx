@@ -61,7 +61,7 @@ const controls = [
         values: [
             {
                 name: 'None/empty',
-                id: 'none',
+                id: 'empty',
             },
             {
                 name: 'Ryan Yu',
@@ -213,7 +213,7 @@ const controlSetup = {
     defaultState: {
         configuration: 'default',
         size: 'base',
-        name: 'none',
+        name: 'empty',
         hasValidAvatarUrl: true,
         isActive: true,
         hasCustomProps: false,
@@ -225,12 +225,12 @@ const InteractiveExample = ({controlState}) => {
     const gravatarUrl = `https://secure.gravatar.com/avatar/beb3f11c01e185260c554cfea6f6b037?d=404&s=70`;
 
     const shouldShowName =
-        controlState.name !== 'none' ||
+        controlState.name !== 'empty' ||
         controlState.hasValidAvatarUrl === false ||
         controlState.hasQuestionMark === false;
 
     const getExampleName = {
-        'none': undefined,
+        'empty': undefined,
         'ryan': 'Ryan Yu',
         'georgie': 'Georgie Celestine Cooke',
         'richard': 'Richard da Silva',
