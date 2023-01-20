@@ -1,3 +1,6 @@
+#### 22.0.1 (20 Jan 2023)
+* Remove: `aria-live="polite"` as it is not required for a button UI, and gave screen reader users a poor experience.
+
 #### 22.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/react-link` and `@solar/react-button` dependencies.
 
