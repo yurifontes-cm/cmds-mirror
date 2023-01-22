@@ -87,7 +87,7 @@
     "@cmds/radio": "^7.0.0",
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^15.0.1",
-    "@cmds/skeleton-loader": "^3.2.4",
+    "@cmds/skeleton-loader": "^3.2.5",
     "@cmds/snackbar": "^0.1.4",
     "@cmds/spacing": "^3.2.4",
     "@cmds/statistic": "^7.0.3",

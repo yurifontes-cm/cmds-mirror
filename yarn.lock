@@ -1619,10 +1619,10 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/select/-/select-15.0.1.tgz#7702796088496ce9bad91e434ad8041867205211"
   integrity sha512-aux+RD999UE/DlzI7lf+TdcJJEwhFrxPIMqByuuSPBISSGc0vOGAFAmaTdi/3Va6op+0PNXIuR42Qb7/hUyTUA==
 
-"@cmds/skeleton-loader@^3.2.4":
-  version "3.2.4"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/skeleton-loader/-/skeleton-loader-3.2.4.tgz#020ac7ccf3d7b0ab050f097f7ed6282678493134"
-  integrity sha512-cmbGL1OUhAG9l22JYICN0paKUJhUIybam5d4pkX9hjUZMyJBlbTEVYBDrXJ6R8VAZWNJ5yqAkI6EkSVCWwtbjw==
+"@cmds/skeleton-loader@^3.2.5":
+  version "3.2.5"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/skeleton-loader/-/skeleton-loader-3.2.5.tgz#015b4a477839e7039a19286bb0c2acc33850ed2d"
+  integrity sha512-Y4pYIwjzKtysWjytB3d14NNpYHVMcMzMTK/KaEs1DLPCkO6z5iBIeudcJ+T992ilCjPZk+vRxWwcQUdvj6vNfg==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
