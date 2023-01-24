@@ -7,7 +7,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const {type, hasButtonText} = exampleState;
 
-    const [inputState, setInputState] = useState('My first campaign');
+    const [inputState, setInputState] = useState('Newsletter January 2022');
     const [isTextPrinted, setTextPrinted] = useState(false);
 
     const onExampleExit = () => {
@@ -23,6 +23,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (
         <div>
+            <p style={{marginBottom: '2rem'}}>Intro text before component</p>
             <EditInline
                 buttonText={hasButtonText ? 'Rename' : undefined}
                 id="default"
@@ -41,6 +42,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     {showMessage[type]}
                 </div>
             )}
+            <p style={{marginTop: '2rem'}}>Text after component</p>
         </div>
     )
 }
