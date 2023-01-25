@@ -37,6 +37,14 @@ export const typographyColours = [
         title: 'Inactive',
         propertyName: '$cmds-g-color-text-inactive',
     },
+    {
+        id: 'text-error',
+        color: '#ad0201',
+        textColor: 'rgba(255, 255, 255, 0.8)',
+        description: 'Error text color',
+        title: 'Error',
+        propertyName: '$cmds-g-color-text-error',
+    },
 ];
 
 export const feedbackColours = [

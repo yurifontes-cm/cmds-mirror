@@ -5,44 +5,31 @@ import {spacing} from './spacing';
 import {fontFamily, fontSize, fontWeight, font} from './typography';
 import {stringReplace} from '@cm-utils/string-replace';
 
-
 // our interface needs to be simple like sass
 
 // the downside is we need to lookup the variable
 
-
-const valueMap = [
-    color,
-    border,
-    layers,
-    spacing,
-    fontFamily,
-    fontSize,
-    fontWeight,
-    font,
-].flat().reduce((acc, curr) => {
+const valueMap = [color, border, layers, spacing, fontFamily, fontSize, fontWeight, font].flat().reduce((acc, curr) => {
     const {id, value} = curr;
 
     return {
         ...acc,
         [id]: value,
-    }
+    };
 }, {});
 
 const values = Object.keys(valueMap);
 
-const replacements = values.sort((a, b) => {
-    return b.localeCompare(a);
-}).map(value => {
-
-    return {
-        target: new RegExp(`\\${value}`),
-        replacement: valueMap[value],
-    }
-});
-
-
-
+const replacements = values
+    .sort((a, b) => {
+        return b.localeCompare(a);
+    })
+    .map((value) => {
+        return {
+            target: new RegExp(`\\${value}`),
+            replacement: valueMap[value],
+        };
+    });
 
 // need to interpolate any string values to create actual values
 
@@ -52,8 +39,7 @@ const colorMap = color.reduce((colorHash, colorItem) => {
     return {
         ...colorHash,
         [id]: colorItem,
-    }
-
+    };
 }, {});
 
 // wishing for typescript enums here
@@ -62,7 +48,7 @@ const colorCategories = {
     text: 'Text',
     background: 'Background',
     border: 'Border',
-}
+};
 
 const generalCategories = {
     color: 'Color',
@@ -71,7 +57,7 @@ const generalCategories = {
     size: 'Size',
     spacing: 'Spacing',
     typography: 'Typography',
-}
+};
 
 const colorCategoryKeys = Object.keys(colorCategories);
 
@@ -82,13 +68,13 @@ const formCategories = {
     formFont: 'Form font size',
     formSpacing: 'Form spacing',
     formSizing: 'Form sizing',
-}
+};
 
 const categories = {
     ...formCategories,
     ...colorCategories,
     ...generalCategories,
-}
+};
 /**
  * Interface
  * hidden - can hide it from the variables page
@@ -102,9 +88,18 @@ const categories = {
  *  to set this manually
  */
 
-const createGlobalToken = ({hidden = false, displayProperty = 'background', aliasIds = [], id, category, value, description, keywords = [], actualValue}) => {
-
-    const isCategoryColor = colorCategoryKeys.some(categoryKey => {
+const createGlobalToken = ({
+    hidden = false,
+    displayProperty = 'background',
+    aliasIds = [],
+    id,
+    category,
+    value,
+    description,
+    keywords = [],
+    actualValue,
+}) => {
+    const isCategoryColor = colorCategoryKeys.some((categoryKey) => {
         return colorCategories[categoryKey] !== undefined;
     });
 
@@ -124,12 +119,11 @@ const createGlobalToken = ({hidden = false, displayProperty = 'background', alia
         keywords: isCategoryColor && colorMapValue ? [...colorMapValue.keywords, ...keywords] : keywords,
         // give it a helping hand when it can't easily interpolate values
         actualvalue: actualValue || valueItem,
-    }
-}
+    };
+};
 
 const extractTokenValue = (tokenSet, tokenId) => {
-
-    const tokenMatch = tokenSet.find(tokenObject => {
+    const tokenMatch = tokenSet.find((tokenObject) => {
         return tokenObject.id === tokenId;
     });
 
@@ -149,7 +143,7 @@ const extractTokenValue = (tokenSet, tokenId) => {
     const newValue = value.startsWith('rgb') ? value.replace(interpolatedVariableRegex, valueMapValue) : valueMapValue;
 
     return newValue;
-}
+};
 
 const textTokens = [
     // default grey
@@ -188,6 +182,13 @@ const textTokens = [
     }),
 
     createGlobalToken({
+        id: '$cmds-g-color-text-error',
+        value: '#ad0201',
+        description: 'Error text colour',
+        category: categories.color,
+    }),
+
+    createGlobalToken({
         id: '$cmds-g-label-color',
         // should map to $cmds-g-color-text-primary
         // once we fix the code that reads this
@@ -218,8 +219,7 @@ const textTokens = [
         description: 'The main link colour for our application',
         category: categories.color,
     }),
-
-]
+];
 
 const statusBadgeTokens = [
     // component - status badge
@@ -241,7 +241,7 @@ const statusBadgeTokens = [
 ];
 
 const primaryBackgrounds = [
-     // section - backgrounds
+    // section - backgrounds
     createGlobalToken({
         id: '$cmds-g-color-bg-light',
         value: '$cmds-g-color-grey-100',
@@ -293,7 +293,6 @@ const statusBackgrounds = [
         description: 'Status colour for warning',
         category: categories.background,
     }),
-
 ];
 
 const borders = [
@@ -318,11 +317,9 @@ const borders = [
         description: 'Primary border colour light',
         category: categories.border,
     }),
-
 ];
 
 const formBase = [
-
     createGlobalToken({
         id: '$cmds-g-form-focus-border-color',
         value: '$cmds-g-color-blue-500',
@@ -341,7 +338,6 @@ const formBase = [
         description: 'Focus colour used on the outer ring of the box shadow of form focus',
     }),
 
-
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-border-color',
         value: '$cmds-g-color-red-700',
@@ -357,10 +353,9 @@ const formBase = [
         keywords: ['form error'],
         description: 'Focus colour used on the outer ring of the box shadow of invalid form focus',
     }),
-]
+];
 
 const form = [
-
     // shadows
     createGlobalToken({
         id: '$cmds-g-form-border-shadow',
@@ -376,7 +371,10 @@ const form = [
         id: '$cmds-g-form-focus-shadow',
         displayProperty: 'box-shadow',
         value: `inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color`,
-        actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-focus-border-color')}, 0 0 0 3px ${extractTokenValue(formBase, '$cmds-g-form-focus-glow-color')}`,
+        actualValue: `inset 0 0 0 1px ${extractTokenValue(
+            formBase,
+            '$cmds-g-form-focus-border-color'
+        )}, 0 0 0 3px ${extractTokenValue(formBase, '$cmds-g-form-focus-glow-color')}`,
         category: categories.shadow,
         keywords: ['form focus'],
         description: 'Box shadow to create a faux-border around form elements',
@@ -387,7 +385,13 @@ const form = [
         displayProperty: 'box-shadow',
         value: `inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color`,
         keywords: ['form error'],
-        actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-invalid-focus-border-color')}, 0 0 4px 0 ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}, 0 0 2px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
+        actualValue: `inset 0 0 0 1px ${extractTokenValue(
+            formBase,
+            '$cmds-g-form-invalid-focus-border-color'
+        )}, 0 0 4px 0 ${extractTokenValue(
+            formBase,
+            '$cmds-g-form-invalid-glow-color'
+        )}, 0 0 2px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
         category: categories.shadow,
         description: 'Box shadow to create an invalid state around a form element',
     }),
@@ -395,8 +399,15 @@ const form = [
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-shadow',
         displayProperty: 'box-shadow',
-        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 11px -2px $cmds-g-form-invalid-glow-color',
-        actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-invalid-focus-border-color')}, 0 0 4px 0 ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}, 0 0 11px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
+        value:
+            'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 11px -2px $cmds-g-form-invalid-glow-color',
+        actualValue: `inset 0 0 0 1px ${extractTokenValue(
+            formBase,
+            '$cmds-g-form-invalid-focus-border-color'
+        )}, 0 0 4px 0 ${extractTokenValue(
+            formBase,
+            '$cmds-g-form-invalid-glow-color'
+        )}, 0 0 11px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
         keywords: ['form error'],
         category: categories.shadow,
         description: 'Box shadow to create an invalid state around a form element while focused',
@@ -458,8 +469,6 @@ const form = [
         category: categories.size,
         description: 'Minimum height for elements like select and input',
     }),
-
-
 ];
 
 const layerTokens = [
