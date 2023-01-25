@@ -129,7 +129,7 @@ const extractTokenValue = (tokenSet, tokenId) => {
 
     const {value} = tokenMatch;
 
-    const variableRegex = /\$[a-z-0-9]+/gi;
+    const variableRegex = /\$[a-z-0-9]+/ig;
 
     const matchingVariable = value.match(variableRegex);
 
