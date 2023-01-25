@@ -105,6 +105,18 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-color-text-error",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Color",
+		"value": "#ad0201",
+		"description": "Error text colour",
+		"keywords": [],
+		"actualvalue": "#ad0201"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-label-color",
 		"hidden": false,
 		"type": "global-token",
