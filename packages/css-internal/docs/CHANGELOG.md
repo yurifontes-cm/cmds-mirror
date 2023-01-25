@@ -1,3 +1,6 @@
+#### 7.1.0 (25 Jan 2023)
+* Add: `$cmds-g-color-text-error` for `#ad0201` hex value.
+
 #### 7.0.0 (29 Aug 2022)
 * Change: Separate out `scss` utilities from main `index` file. These are now accessible by importing `index-utility.scss`;
 
