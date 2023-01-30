@@ -1,3 +1,6 @@
+#### 9.2.0 (29 Dec 2022)
+* Add: Improved focus state on the trigger button.
+
 #### 9.1.0 (5 Dec 2022)
 * Add: `onOpen` and `onClose` hooks.
 * Fixes: `clickOutside` to only trigger when the `OverflowMenu` is open.
