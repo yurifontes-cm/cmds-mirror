@@ -8,25 +8,25 @@ const componentsArray = [
         name: 'dialog',
         id: 'dialog',
         displayText: 'Dialog',
-        identifier: '/components/dialog'
+        identifier: '/components/dialog',
     },
     {
         name: 'table',
         id: 'table',
         displayText: 'Table',
-        identifier: '/components/table'
+        identifier: '/components/table',
     },
     {
         name: 'tooltip',
         id: 'tooltip',
         displayText: 'Tooltip',
-        identifier: '/components/tooltip'
+        identifier: '/components/tooltip',
     },
     {
         name: 'icon',
         id: 'icon',
         displayText: 'Icon',
-        identifier: '/components/icon'
+        identifier: '/components/icon',
     },
 ];
 
@@ -35,19 +35,25 @@ const pagesArray = [
         name: 'dates-times',
         id: 'dates-times',
         displayText: 'Dates and times',
-        identifier: '/writing/dates-and-times'
+        identifier: '/writing/dates-and-times',
     },
     {
         name: 'variables',
         id: 'variables',
         displayText: 'Variables',
-        identifier: '/foundation/variables'
+        identifier: '/foundation/variables',
     },
     {
         name: 'css-library',
         id: 'css-library',
         displayText: 'CSS Library',
-        identifier: '/foundation/css-library'
+        identifier: '/foundation/css-library',
+    },
+    {
+        name: 'helpers',
+        id: 'helpers',
+        displayText: 'Helpers',
+        identifier: '/foundation/helpers',
     },
 ];
 
@@ -70,8 +76,7 @@ const GlobalSearchSuggestions = ({onClose, onKeyDown}: GlobalSearchSuggestionsPr
                             onClick={() => {
                                 window.location.assign(`/#${componentItem.identifier}`);
                                 onClose();
-                            }}
-                        >
+                            }}>
                             {componentItem.displayText}
                         </GlobalSearchResultItem>
                     );
@@ -87,8 +92,7 @@ const GlobalSearchSuggestions = ({onClose, onKeyDown}: GlobalSearchSuggestionsPr
                             onClick={() => {
                                 window.location.assign(`/#${pageItem.identifier}`);
                                 onClose();
-                            }}
-                        >
+                            }}>
                             {pageItem.displayText}
                         </GlobalSearchResultItem>
                     );
@@ -96,6 +100,6 @@ const GlobalSearchSuggestions = ({onClose, onKeyDown}: GlobalSearchSuggestionsPr
             </GlobalSearchResultGroup>
         </div>
     );
-}
+};
 
 export {GlobalSearchSuggestions};

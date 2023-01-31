@@ -11,7 +11,7 @@ import './fonts/Graphik-Bold.ttf';
 import {HashRouter as Router, Route, Switch, useParams, useLocation, useHistory, useRouteMatch} from 'react-router-dom';
 
 import './DocumentVariables.scss';
-import '@solar/react-avatar/css'
+import '@solar/react-avatar/css';
 import '@solar/react-button/css';
 import '@solar/react-link/css';
 import '@solar/react-checkbox/css';
@@ -24,7 +24,6 @@ import '@solar/react-slider/css';
 import '@solar/react-toggle/css';
 import '@solar/react-tooltip/css';
 import '@solar/react-textarea/css';
-
 
 import '@cmds/css-global/dist/cmds.css';
 import '@cmds/action-bar/dist/component.css';
@@ -103,7 +102,7 @@ import {
     HooksInPractice,
 } from './pages/Overview';
 
-import {Color, Typography, LegacyTypography, CSSLibrary, Variables, Accessibility} from './pages/Foundation';
+import {Color, Typography, LegacyTypography, CSSLibrary, Variables, Accessibility, Helpers} from './pages/Foundation';
 
 import {
     Dialogs,
@@ -176,6 +175,7 @@ function Transitions() {
                     <Route exact={true} path="/foundation/variables" render={() => <Variables />} />
                     <Route exact={true} path="/foundation/css-library" render={(routeProps) => <CSSLibrary />} />
                     <Route exact={true} path="/foundation/accessibility" render={() => <Accessibility />} />
+                    <Route exact={true} path="/foundation/helpers" render={() => <Helpers />} />
 
                     {/* UI Patterns */}
                     <Route exact={true} path="/ui-patterns/dialogs" render={() => <Dialogs />} />
