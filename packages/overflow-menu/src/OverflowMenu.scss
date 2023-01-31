@@ -26,6 +26,12 @@
     outline: 0;
 }
 
+.cmds-overflow-menu__trigger:focus {
+    box-shadow: inset 0 0 0 0 rgb(0 0 0 / 0%), 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+    transition: background-color 0.1s $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-instant $cmds-g-transition-ease;
+}
+
 .cmds-overflow-menu__inner {
     padding-top: rem($cmds-g-space-tiny);
     position: absolute;
