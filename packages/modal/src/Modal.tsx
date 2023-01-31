@@ -209,7 +209,7 @@ class Modal extends PureComponent<Props> {
         });
 
         const modalStyle = {
-            width: width && size !== 'large' ? width + 'px' : 'initial',
+            '--cmds-interface-modal-width': width && size !== 'large' ? width + 'px' : 'initial',
         };
 
         // display a warning message that having a `large` `size` will disable `width`
@@ -223,14 +223,13 @@ class Modal extends PureComponent<Props> {
 
         return (
             <FocusLock disabled={isFocusLockDisabled} autoFocus={isAutofocused}>
-                <div className={modalClassList}>
+                <div className={modalClassList} style={modalStyle as React.CSSProperties}>
                     <div
                         {...props}
                         aria-label={ariaLabel || heading}
                         aria-modal="true"
                         className={modalInnerClassList}
                         role="dialog"
-                        style={modalStyle}
                     >
                         <ReactClickOutside id={`modal-${id}`} callback={isDismissibleOutside ? onClose : () => {}}>
                             <div className="cmds-modal__inner-padding">

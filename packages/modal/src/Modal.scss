@@ -1,6 +1,9 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-interface-modal-width: initial;
+}
 /* =Styles
 ----------------------------------------------------------------------------- */
 .cmds-modal {
@@ -13,7 +16,14 @@
     position: fixed;
     right: 0;
     top: 0;
+    width: 100vw;
     z-index: $cmds-modal-overlay-zindex-layer;
+}
+
+@media (min-width: 600px) {
+    .cmds-modal {
+        width: auto;
+    }
 }
 
 .cmds-modal.cmds-modal--appearance-takeover {
@@ -65,12 +75,18 @@
     flex-direction: column;
     justify-content: space-between;
     left: 50%;
-    margin-bottom: rem($cmds-modal-inner-bottom-margin);
     position: relative;
-    top: rem(100);
     transform: translateX(-50%);
+    width: var(--cmds-interface-modal-width);
     will-change: transform;
     z-index: $cmds-modal-inner-zindex-layer;
+}
+
+@media (min-width: 600px) {
+    .cmds-modal__inner {
+        top: rem(100);
+        margin-bottom: rem($cmds-modal-inner-bottom-margin);
+    }
 }
 
 .cmds-modal__inner-padding {

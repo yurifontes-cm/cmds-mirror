@@ -1,3 +1,6 @@
+#### 16.2.2 (31 Jan 2023)
+* Fix: Below 600px modal escaping screen.
+
 #### 16.2.1 (19 Aug 2020)
 * Fix: Move Dependencies with CSS into peer dependencies.
 
