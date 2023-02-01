@@ -35,7 +35,7 @@ describe('Modal', () => {
     it('opens modal with width set to pixels when width prop is used', () => {
         const {container} = render(<Modal id="modal" width={651}>651 pixels!</Modal>);
 
-        expect(container.querySelector('.cmds-modal__inner')).toHaveStyle('width: 651px');
+        expect(container.querySelector('.cmds-modal')).toHaveStyle('--cmds-interface-modal-width: 651px');
     });
 
     it('opens modal with `overflow-y: auto` when scrollableContent prop is set to true', () => {
