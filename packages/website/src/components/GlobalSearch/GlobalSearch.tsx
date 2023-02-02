@@ -191,7 +191,7 @@ const GlobalSearch = () => {
                     normalizeString(actualvalue || '').includes(searchWord) ||
                     normalizeString(id || '').includes(searchWord) ||
                     (aliasIdAggregate && normalizeString(aliasIdAggregate).includes(searchWord)) ||
-                    (keywords && (keywordsString as any).includes(searchWord)) ||
+                    (keywords && keywordsString && (keywordsString as any).includes(searchWord)) ||
                     normalizeString(searchType).includes(searchWord)
                 );
             }
