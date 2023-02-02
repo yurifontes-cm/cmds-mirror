@@ -2,6 +2,14 @@ export const typographySearchTerms = [
     {
         searchType: 'pages',
         name: 'typography',
+        id: 'Typography',
+        keywords: ['typography'],
+        displayText: 'typography',
+        identifier: '/foundation/typography',
+    },
+    {
+        searchType: 'pages',
+        name: 'typography',
         id: 'cmds-typography-title-xl',
         keywords: ['cmds-typography-title-xl', 'typography', '42px', 'graphik', 'heading'],
         displayText: 'cmds-typography-title-xl',

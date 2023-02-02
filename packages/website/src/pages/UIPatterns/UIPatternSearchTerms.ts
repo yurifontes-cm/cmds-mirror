@@ -101,7 +101,7 @@ export const UIPatternSearchTerms = [
         id: 'Tooltips',
         keywords: ['tooltips', 'information', 'popover', 'infotip'],
         displayText: 'Tooltips',
-        identifier: '/ui-patterns/tooltip',
+        identifier: '/ui-patterns/tooltips',
     },
     {
         searchType: 'patterns',
