@@ -1,3 +1,10 @@
+#### 19.0.0 (8 Feb 2023)
+* Change: star filled color to blue.
+* Change: hover state inline with button icon none (outline goes from grey to dark).
+* Change: size of star wrapper to 20px.
+* Add: focus state in line with our global focus ring.
+* Remove: multi state icon and added star filled icon.
+
 #### 18.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/react-checkbox` dependency.
 
