@@ -3,7 +3,8 @@ import classNames from 'classnames';
 import {RowActionsData} from './RowActionsDataType';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Checkbox as SolarCheckbox} from '@solar/react-checkbox';
-import {MultiStateIcon} from '@cmds/icon';
+import {StarFilledIcon} from './StarFilledIcon';
+import {StarIcon} from '@cmds/icon';
 import './Tr.scss';
 import './RowSelectable.scss';
 import './RowFavourite.scss';
@@ -196,11 +197,7 @@ const Tr = ({
                                         onChange={onFavorite}
                                     />
                                     <div className="cmds-tr__favorite-styled">
-                                        <MultiStateIcon
-                                            size="16"
-                                            state={isFavorited ? 'active' : 'inactive'}
-                                            symbol="star"
-                                        />
+                                        {isFavorited ? <StarFilledIcon color="#509cf6" /> :<StarIcon size="16" />}
                                     </div>
                                     <label className="cmds-g-visuallyhidden" htmlFor={`tr-favorite-${id}`}>
                                         Favorite {label}

@@ -6,45 +6,38 @@
  *
  * 1. Remove left padding in first cell regardless of table row selectability or not; the first cell should be
  *    flush with the left edge of the Table.
- * 2. Custom padding and height on favoriteable non-selectable rows to ensure height consistency is maintained.
- * 3. Set specific height and `z-index` so input is clickable.
- * 4. Set specific height for wrapper for Chrome only (🐛 it kills two pixels from height when rendered).
- * 5. Position the star in the same place as the clickable input.
- * 6. Removes vertical whitespace around the icon in an icon button.
+ * 2. Set specific height and `z-index` so input is clickable.
+ * 3. Set specific height for wrapper for Chrome only (🐛 it kills two pixels from height when rendered).
+ * 4. Position the star in the same place as the clickable input.
+ * 5. Removes vertical whitespace around the icon in an icon button.
  */
 
 .cmds-tr.is-favorite .cmds-td:first-child {
     padding-left: 0; // [1]
 }
 
-.cmds-tr.is-favorite .cmds-td {
-    // [2]
-    height: rem($cmds-td-height);
-    padding-bottom: rem($cmds-table-tr-favourite-vertical-spacing);
-    padding-top: rem($cmds-table-tr-favourite-vertical-spacing);
-}
-
 .cmds-tr__favorite-wrapper {
-    height: rem($cmds-tr-favorite-icon-dimensions); // [4]
-    margin-right: rem($cmds-table-tr-favourite-right-spacing);
+    height: rem($cmds-tr-favorite-icon-dimensions); // [3]
+    margin-right: rem(16);
     position: relative;
-    width: rem($cmds-tr-favorite-icon-dimensions); // [4]
+    width: rem($cmds-tr-favorite-icon-dimensions); // [3]
 }
 
 .cmds-tr__favorite-input {
-    height: rem($cmds-tr-favorite-icon-dimensions); // [3]
+    cursor: pointer;
+    height: rem($cmds-tr-favorite-icon-dimensions); // [2]
     opacity: 0;
     position: relative;
-    width: rem($cmds-tr-favorite-icon-dimensions); // [3]
-    z-index: $cmds-table-tr-favourite-input-zindex-layer; // [3]
+    width: rem($cmds-tr-favorite-icon-dimensions); // [2]
+    z-index: $cmds-table-tr-favourite-input-zindex-layer; // [2]
 }
 
 .cmds-tr__favorite-input:hover + .cmds-tr__favorite-styled {
-    background-color: $cmds-table-tr-favourite-hover-background-color;
+    color: $cmds-g-color-grey-900;
 }
 
 .cmds-tr__favorite-input:focus + .cmds-tr__favorite-styled {
-    background-color: $cmds-table-tr-favourite-focus-background-color;
+    box-shadow: inset 0 0 0 0 transparent, 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
 }
 
 .cmds-tr__favorite-styled {
@@ -55,10 +48,11 @@
     height: rem($cmds-tr-favorite-icon-dimensions);
     justify-content: center;
     position: absolute;
-    top: 0; // [5]
+    top: 0; // [4]
+    transition: background-color .1s cubic-bezier(.42,0,1,1), color .1s cubic-bezier(.42,0,1,1),box-shadow .2s cubic-bezier(.17,.67,.83,.67);
     width: rem($cmds-tr-favorite-icon-dimensions);
 }
 
 .cmds-tr__favorite-styled .cmds-icon {
-    display: block; // [6]
+    display: block; // [5]
 }
