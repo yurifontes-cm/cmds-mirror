@@ -47,7 +47,7 @@ const controls = [
                 enableRule: (event: any, exampleState: any) => {
                     if (exampleState.isSticky) {
                         return {
-                            hasStickyOffset: false
+                            hasStickyOffset: false,
                         }
                     }
                 },
@@ -68,6 +68,10 @@ const controls = [
             {
                 name: 'Custom actions (on hover)',
                 id: 'hasCustomActions',
+            },
+            {
+                name: 'Favorite rows',
+                id: 'isFavoriteEnabled',
             },
         ],
     },
@@ -92,7 +96,7 @@ const conditionalProperties: ConditionalProperty[] = [];
 /**
  * 3. The attribues/options are a special case and add things inside the component tag, we render them as a string
  */
-const mappedOptions: {[key: string]: (state: any) => void} = {};
+const mappedOptions: { [key: string]: (state: any) => void } = {};
 
 const TableExamples = () => {
     const [isTakeoverActive, setTakeoverActive] = useState(false);
@@ -101,12 +105,15 @@ const TableExamples = () => {
         isSticky: false,
         hasStickyOffset: false,
         isSelectable: false,
+        isFavoriteEnabled: false,
         hasCustomActions: false,
         density: 'x-compact',
         isLeftAligned: false,
     });
 
     const [selectedTableRows, updateSelectedTableRows] = useState([] as any);
+
+    const [favouritedTableRows, updateFavoritedTableRows] = useState([] as any);
 
     const onSelectChange = (rowId: string) => {
         const isSelected = (selectedTableRows as any).includes(rowId);
@@ -117,6 +124,16 @@ const TableExamples = () => {
             updateSelectedTableRows([rowId, ...selectedTableRows]);
         }
     };
+
+    const onFavoriteChange = (rowId: string) => {
+        const isFavorited = (favouritedTableRows as any).includes(rowId);
+
+        if (isFavorited) {
+            updateFavoritedTableRows(favouritedTableRows.filter((id: string) => id !== rowId));
+        } else {
+            updateFavoritedTableRows([rowId, ...favouritedTableRows]);
+        }
+    }
 
     useEffect(() => {
         const queryProps = getPropsFromQueryString();
@@ -136,6 +153,7 @@ const TableExamples = () => {
 
         const queryState = allowedProps.reduce((acc, curr) => {
             const propValue = queryProps[curr];
+
             if (propValue === undefined) {
                 return {...acc};
             }
@@ -161,12 +179,12 @@ const TableExamples = () => {
     }, [exampleState]);
 
     const showBanner =
-        <div className="cmds-docs-example-component-table__banner">
+        (<div className="cmds-docs-example-component-table__banner">
             <h2><span role="img">🍯</span> Welcome to a good serving of honeypot</h2>
-        </div>
+        </div>)
 
     const showTableHeader =
-        <thead>
+        (<thead>
             <tr>
                 {exampleState.isSelectable && (
                     <Th
@@ -222,7 +240,7 @@ const TableExamples = () => {
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
                     className={classNames({
                         'c-campaigns-table-sent': true,
-                        'c-campaigns-table-sent--has-custom-actions': exampleState.hasCustomActions
+                        'c-campaigns-table-sent--has-custom-actions': exampleState.hasCustomActions,
                     })}
                 >
                     Sent
@@ -233,19 +251,20 @@ const TableExamples = () => {
                     <span className="cmds-docs-visuallyhidden">Other actions</span>
                 </Th>
             </tr>
-        </thead>;
+        </thead>);
 
-    const showTableContents = (data: {[key: string]: any}) =>
+    const showTableContents = (data: { [key: string]: any }) =>
         data.map((item, i) => (
             <Tr
                 key={item.id}
+                isFavoriteEnabled={exampleState.isFavoriteEnabled}
+                isFavorited={favouritedTableRows.includes(item.id)}
+                onFavorite={() => onFavoriteChange(item.id)}
                 onSelect={() => onSelectChange(item.id)}
                 isSelectable={exampleState.isSelectable}
                 isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
                 isSelected={
                     exampleState.isSelectable && selectedTableRows.includes(item.id)
-                        ? true
-                        : false
                 }
                 customRowActionSlot={
                     exampleState.hasCustomActions && (
@@ -288,7 +307,7 @@ const TableExamples = () => {
                     className="c-campaigns-table-opened"
                     verticalAlign="middle"
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}>
-                        {item.opens}
+                    {item.opens}
                 </Td>
                 <Td
                     className="c-campaigns-table-clicked"
@@ -307,7 +326,7 @@ const TableExamples = () => {
                     textAlign={exampleState.isLeftAligned ? 'left' : 'right'}
                     className={classNames({
                         'c-campaigns-table-sent': true,
-                        'c-campaigns-table-sent--has-custom-actions': exampleState.hasCustomActions
+                        'c-campaigns-table-sent--has-custom-actions': exampleState.hasCustomActions,
                     })}>
                     {item.sent}
                 </Td>
@@ -320,23 +339,22 @@ const TableExamples = () => {
             </div>`;
 
     const getTableCode =
-            `<Table
+        `<Table
                 id="example-table"
                 density="${exampleState.density}" ${exampleState.isSticky === true ? `
                 isSticky={true}`
-                    : ''} ${exampleState.hasStickyOffset ? `
+            : ''} ${exampleState.hasStickyOffset ? `
                 stickyOffset="60px"`
-                    : ''}
+                : ''}
             >
                 <thead>
-                    <tr>${
-                        exampleState.isSelectable
-                            ? `
+                    <tr>${exampleState.isSelectable
+            ? `
                         <Th width="16px">
                             <span className="cmds-g-visuallyhidden">Select</span>
                         </Th>`
-                            : ``
-                    }
+            : ``
+        }
                         <Th textAlign="left"${exampleState.isSelectable ? ` cellSpacing="none"` : ''}>Campaign</Th>
                         <Th className="c-campaigns-table-opened" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">
                             <div className="c-campaigns-table-opened__text">Opened</div>
@@ -359,9 +377,8 @@ const TableExamples = () => {
                         </Th>
                         <Th className="c-campaigns-table-clicked" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Clicked</Th>
                         <Th className="c-campaigns-table-recipients" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Recipients</Th>
-                        <Th className="c-campaigns-table-sent${exampleState.hasCustomActions ? ' c-campaigns-table-sent--has-custom-actions' : ''}" textAlign="${
-                        exampleState.isLeftAligned ? 'left' : 'right'
-                    }">Sent</Th>
+                        <Th className="c-campaigns-table-sent${exampleState.hasCustomActions ? ' c-campaigns-table-sent--has-custom-actions' : ''}" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'
+        }">Sent</Th>
                         <Th className="c-campaigns-table-actions">
                             <span className="cmds-g-visuallyhidden">Other actions</span>
                         </Th>
@@ -394,22 +411,23 @@ const TableExamples = () => {
                                 },
                                 isDestructiveAction: true,
                             },
-                        ]} ${
-                            exampleState.isSelectable
-                                ? `
+                        ]}${exampleState.isFavoriteEnabled ? `
+                        isFavoriteEnabled={true}
+                        isFavorited={favouritedTableRows.includes(id)} // write your own function
+                        onFavorite={() => onFavoriteChange(id)}` : ``} ${exampleState.isSelectable
+            ? `
                         isSelectable={true}
-                        onSelect={() => {onSelectChange()}} // write your own function`
-                                : ''
-                        } ${
-                        exampleState.hasCustomActions
-                            ? `
+                        onSelect={() => {onSelectChange(id)}} // write your own function`
+            : ''
+        } ${exampleState.hasCustomActions
+            ? `
                         customRowActionSlot={
                             <button onClick={() => {console.log('you clicked copy')}}>
                                 Copy
                             </button>
                         }`
-                            : ''
-                    }
+            : ''
+        }
                     >
                         <Td verticalAlign="middle">This Time Tomorrow</Td>
                         <Td className="c-campaigns-table-opened" verticalAlign="middle" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">100%</Td>
