@@ -12,7 +12,7 @@ const categories = {
 const variables = [
     {
         'id': '$cmds-tr-favorite-icon-dimensions',
-        'value': '40',
+        'value': '20',
         category: categories.size,
         displayProperty: 'padding',
     },
