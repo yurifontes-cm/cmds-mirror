@@ -2308,12 +2308,12 @@
   dependencies:
     "@sinonjs/commons" "^1.7.0"
 
-"@solar/react-avatar@^1.0.0":
-  version "1.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-avatar/-/react-avatar-1.0.0.tgz#caa99f356ac1bc8aeae23acca8f5d11724715f9e"
-  integrity sha512-5JyjabMGU5HUGJENqYupw62xbsiwNokoIwUZOgllFkdkMqmZ/GwFrCJoVEeYtcMU7UggmBoniQYbIXVJFNVA7A==
+"@solar/react-avatar@^1.0.1":
+  version "1.0.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-avatar/-/react-avatar-1.0.1.tgz#fe40ef1f2027504389d6e09e3cb4e830da48fad7"
+  integrity sha512-yMah7MVKQEEVG2GlSrraAyForwsjyqwA8jKWajesoDh654uXfSQooMmNo3i3PsUARqx/dIkos+tSQqo+3xhwZg==
   dependencies:
-    "@solar/react-preview-app" "^0.0.15"
+    "@solar/react-preview-app" "^1.1.0"
 
 "@solar/react-button@^1.0.1":
   version "1.0.1"

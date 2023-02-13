@@ -1,3 +1,6 @@
+#### 2.0.2 (13 Feb 2023)
+* Dependency update to improve the Avatar by defensively making it unable to shrink.
+
 #### 2.0.1 (20 Jan 2023)
 * Change: Update background colour of fallback to allow more contrast with text.
 
