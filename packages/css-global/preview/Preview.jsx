@@ -4,6 +4,8 @@ import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
 import '../src/index.scss';
 import '@cmds/css-global/dist/cmds.css';
+import {CSSInputExample} from './CSSInputExample';
+import {CSSTextareaExample} from './CSSTextareaExample';
 
 class Preview extends Component {
     render() {
@@ -1240,6 +1242,16 @@ const IconComponent = () => {
 }
 
 const examples = [
+    {
+        name: 'Input',
+        component: CSSInputExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'Textarea',
+        component: CSSTextareaExample,
+        category: 'CSS only',
+    },
     {
         name: 'Button component',
         component: ButtonComponent,
