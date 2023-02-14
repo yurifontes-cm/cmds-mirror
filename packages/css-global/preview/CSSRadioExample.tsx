@@ -33,7 +33,15 @@ const CSSRadioExample = ({children}: CSSRadioExample) => {
             </div>
             <div style={{marginTop: `32px`}}>
                 <pre>
-                    {``}
+                    {`<div class="cmds-g-radio">
+    <input type="radio" name="ui-servo" id="chris" />
+    <label for="chris">Chris</label>
+</div>
+<div class="cmds-g-radio">
+    <input type="radio" name="ui-servo" id="ryan" />
+    <label for="ryan">Ryan</label>
+</div>
+`}
                 </pre>
             </div>
         </React.Fragment>

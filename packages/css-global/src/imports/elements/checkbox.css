@@ -1,0 +1,82 @@
+/**
+ * CSS Checkbox
+ */
+
+.cmds-g-checkbox {
+    align-items: flex-start;
+    box-sizing: border-box;
+    color: #1e2e3b;
+    display: flex;
+    font-size: 14px;
+    position: relative;
+    user-select: none;
+}
+
+.cmds-g-checkbox > input {
+    cursor: pointer;
+    flex: 0 0 auto;
+    height: 16px;
+    opacity: 0;
+    margin: 0;
+    position: relative;
+    top: 3px;
+    width: 16px;
+    z-index: 1;
+}
+
+.cmds-g-checkbox > label {
+    cursor: pointer;
+    padding-left: 8px;
+}
+
+/**
+ * Tick.
+ */
+
+.cmds-g-checkbox > label::after {
+    content: '';
+    border: 2px solid #fff;
+    border-right: none;
+    border-top: none;
+    height: 6px;
+    left: 3px;
+    position: absolute;
+    top: 7px;
+    -webkit-transform: rotate(-50deg);
+    transform: rotate(-50deg);
+    width: 10px;
+    transition: opacity .3s ease 0s;
+}
+
+.cmds-g-checkbox > label::before {
+    content: '';
+    align-items: center;
+    background: #fff;
+    border: 1px solid #bebec2;
+    border-radius: 2px;
+    display: flex;
+    height: 16px;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    top: 3px;
+    transition: box-shadow .2s cubic-bezier(.17, .67, .83, .67);
+    width: 16px;
+}
+
+.cmds-g-checkbox > input:checked + label::before {
+    background-color: #63b1f9;
+    border: 5px solid #63b1f9;
+}
+
+.cmds-g-checkbox > input:hover + label::before {
+    box-shadow: 0 0 0 4px #f5f6f8;
+}
+
+.cmds-g-checkbox > input:focus + label::before {
+    border: 2px solid #63b1f9;
+}
+
+.cmds-g-checkbox > input:checked:focus + label::before {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
+}
