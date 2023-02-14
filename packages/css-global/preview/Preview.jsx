@@ -7,6 +7,7 @@ import '@cmds/css-global/dist/cmds.css';
 import {CSSInputExample} from './CSSInputExample';
 import {CSSTextareaExample} from './CSSTextareaExample';
 import {CSSSelectExample} from './CSSSelectExample';
+import {CSSRadioExample} from './CSSRadioExample';
 
 class Preview extends Component {
     render() {
@@ -1256,6 +1257,11 @@ const examples = [
     {
         name: 'Select',
         component: CSSSelectExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'Radio',
+        component: CSSRadioExample,
         category: 'CSS only',
     },
     {
