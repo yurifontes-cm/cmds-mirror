@@ -6,6 +6,7 @@ import '../src/index.scss';
 import '@cmds/css-global/dist/cmds.css';
 import {CSSInputExample} from './CSSInputExample';
 import {CSSTextareaExample} from './CSSTextareaExample';
+import {CSSSelectExample} from './CSSSelectExample';
 
 class Preview extends Component {
     render() {
@@ -1250,6 +1251,11 @@ const examples = [
     {
         name: 'Textarea',
         component: CSSTextareaExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'Select',
+        component: CSSSelectExample,
         category: 'CSS only',
     },
     {
