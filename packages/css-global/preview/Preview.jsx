@@ -9,6 +9,7 @@ import {CSSTextareaExample} from './CSSTextareaExample';
 import {CSSSelectExample} from './CSSSelectExample';
 import {CSSRadioExample} from './CSSRadioExample';
 import {CSSCheckboxExample} from './CSSCheckboxExample';
+import {CSSToggleExample} from './CSSToggleExample';
 
 class Preview extends Component {
     render() {
@@ -1268,6 +1269,11 @@ const examples = [
     {
         name: 'Checkbox',
         component: CSSCheckboxExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'Toggle',
+        component: CSSToggleExample,
         category: 'CSS only',
     },
     {
