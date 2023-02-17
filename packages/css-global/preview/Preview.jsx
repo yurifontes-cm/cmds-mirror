@@ -10,6 +10,7 @@ import {CSSSelectExample} from './CSSSelectExample';
 import {CSSRadioExample} from './CSSRadioExample';
 import {CSSCheckboxExample} from './CSSCheckboxExample';
 import {CSSToggleExample} from './CSSToggleExample';
+import {CSSFileInputExample} from './CSSFileInputExample';
 
 class Preview extends Component {
     render() {
@@ -1274,6 +1275,11 @@ const examples = [
     {
         name: 'Toggle',
         component: CSSToggleExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'FileInput',
+        component: CSSFileInputExample,
         category: 'CSS only',
     },
     {
