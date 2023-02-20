@@ -1,3 +1,6 @@
+#### 17.1.0 (20 Feb 2023)
+* Add: Global classes for common CMDS components (Input, Textarea, Select, Radio, Checkbox, Toggle, FileInput).
+
 #### 17.0.0 (9 Dec 2022)
 * Change: `.cmds-g-layout-grouping` classes now use the property `gap` instead of `margin-left` for more resilience when the UI is smaller and has to wrap.
 * Add: `.cmds-g-layout-grouping--wrap` to make it easier to apply flex-wrap to groups.
