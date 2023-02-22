@@ -1385,6 +1385,13 @@
   dependencies:
     "@cmds/css-internal" "^7.0.0"
 
+"@cmds/css-global@^17.1.0":
+  version "17.1.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-17.1.0.tgz#f4db63bff75e506185539ca591296054774c615e"
+  integrity sha512-1+hsPbSFSTSSJEmeZ5AD1TO1BXe40GLOmxIeqYPFFXMqI+oUDy76kF/KKVLQT1quu9SS+uGdl4RFs9cfkt/UCw==
+  dependencies:
+    "@cmds/css-internal" "^7.0.0"
+
 "@cmds/css-internal@*", "@cmds/css-internal@^6.1.0", "@cmds/css-internal@^6.2.3", "@cmds/css-internal@^6.3.2":
   version "6.4.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-6.4.0.tgz#13fb96d2dc6af7433bd1713014cc7883737dd2bf"
