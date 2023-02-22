@@ -1356,17 +1356,17 @@
     "@cm-utils/rgb-to-string" "^3.2.0"
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/css-global@^16.2.0-0":
-  version "16.2.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-16.2.0.tgz#9879b25bd95132e8e043ab952669f4f93e0ad3b5"
-  integrity sha512-vBgKbaO1/p8AHHL9F1aI5rNLNPR81nnsz/CotKu4cEW+YlFp7ehDdVnb5S1DMV8AejTLisklHACUnhWHpUmKiA==
-  dependencies:
-    "@cmds/css-internal" "^7.0.0"
-
 "@cmds/css-global@^17.0.0":
   version "17.0.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-17.0.0.tgz#272ea5741931a19b634a0088d9e32172f679f52f"
   integrity sha512-3UvuRIYyV3ZAnNyvfzok9rdqHbjbo8TvRL/eeOKK62LmqP/wL1vt9JgwDMUAUYpw7Drikw12MgLDRkRZEaKZaQ==
+  dependencies:
+    "@cmds/css-internal" "^7.0.0"
+
+"@cmds/css-global@^17.0.1-2":
+  version "17.0.1-2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-17.0.1-2.tgz#ca2a7bd09a6fc936f1b5277f5dcd1e73cccd08fd"
+  integrity sha512-uc7gNgeDdpkKlLx0VOREPP6VKQOMEsUkcSYBcSP0QY1OlaQTWgvpgED0hbO9X1WzhebfZWoczXUjNUoUJj67ig==
   dependencies:
     "@cmds/css-internal" "^7.0.0"
 

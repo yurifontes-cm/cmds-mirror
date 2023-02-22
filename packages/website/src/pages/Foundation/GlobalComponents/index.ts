@@ -1,0 +1,1 @@
+export {GlobalComponents} from './GlobalComponents';

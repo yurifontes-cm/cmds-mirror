@@ -69,6 +69,18 @@
 @import 'imports/elements/components.scss';
 
 /**
+ * CSS-only CMDS components.
+ */
+
+@import 'imports/elements/input.css';
+@import 'imports/elements/textarea.css';
+@import 'imports/elements/select.css';
+@import 'imports/elements/radio.css';
+@import 'imports/elements/checkbox.css';
+@import 'imports/elements/toggle.css';
+@import 'imports/elements/fileinput.css';
+
+/**
  * Print.
  */
 

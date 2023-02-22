@@ -58,6 +58,7 @@ const Navigation = () => {
                     {to: '/foundation/color', title: 'Color'},
                     {to: '/foundation/variables', title: 'Variables'},
                     {to: '/foundation/css-library', title: 'CSS Library'},
+                    {to: '/foundation/global-components', title: 'Global component markup'},
                     {to: '/foundation/helpers', title: 'Helpers'},
                 ]}
             />

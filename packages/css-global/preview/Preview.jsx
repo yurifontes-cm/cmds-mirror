@@ -4,6 +4,13 @@ import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
 import '../src/index.scss';
 import '@cmds/css-global/dist/cmds.css';
+import {CSSInputExample} from './CSSInputExample';
+import {CSSTextareaExample} from './CSSTextareaExample';
+import {CSSSelectExample} from './CSSSelectExample';
+import {CSSRadioExample} from './CSSRadioExample';
+import {CSSCheckboxExample} from './CSSCheckboxExample';
+import {CSSToggleExample} from './CSSToggleExample';
+import {CSSFileInputExample} from './CSSFileInputExample';
 
 class Preview extends Component {
     render() {
@@ -1240,6 +1247,41 @@ const IconComponent = () => {
 }
 
 const examples = [
+    {
+        name: 'Input',
+        component: CSSInputExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'Textarea',
+        component: CSSTextareaExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'Select',
+        component: CSSSelectExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'Radio',
+        component: CSSRadioExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'Checkbox',
+        component: CSSCheckboxExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'Toggle',
+        component: CSSToggleExample,
+        category: 'CSS only',
+    },
+    {
+        name: 'FileInput',
+        component: CSSFileInputExample,
+        category: 'CSS only',
+    },
     {
         name: 'Button component',
         component: ButtonComponent,

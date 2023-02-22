@@ -1,0 +1,57 @@
+/**
+ * CSS Select
+ */
+
+.cmds-g-select {
+    line-height: 1.5;
+}
+
+.cmds-g-select__inner {
+    position: relative;
+}
+
+.cmds-g-select select {
+    appearance: none;
+    background: #fff;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px #d2d7df, 0 0 0 6px transparent;
+    box-sizing: border-box;
+    color: #374c5d;
+    cursor: pointer;
+    display: block;
+    font-size: 14px;
+    height: 46px;
+    outline: 0;
+    padding: 12px 40px 12px 16px;
+    text-align: left;
+    transition: box-shadow .2s cubic-bezier(.17, .67, .83, .67);
+    width: 100%;
+}
+
+.cmds-g-select select:hover {
+    box-shadow: inset 0 0 0 1px #e9ebef, 0 0 0 6px #f5f6f8;
+}
+
+.cmds-g-select:focus-within select {
+    box-shadow: inset 0 0 0 1px #d2d7df, 0 0 0 2px #fff, 0 0 0 4px #509cf6;
+}
+
+.cmds-g-select > label {
+    color: #434d5d;
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.cmds-g-select__inner > svg {
+    color: #434d5d;
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+}

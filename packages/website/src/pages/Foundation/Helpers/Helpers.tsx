@@ -27,7 +27,7 @@ const Helpers = () => {
                 </div>
             </div>
             <div className="cmds-docs-constrained-column">
-                <div className="cmds-docs-typography">
+                <div className="cmds-docs-typography cmds-docs-styled-links">
                     <HeadingWithLink
                         component={<h2 className="cmds-docs-heading-size-large">Layout helpers</h2>}
                         id="layout-helpers"
