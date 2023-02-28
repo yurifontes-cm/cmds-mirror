@@ -188,12 +188,11 @@ const Variables = () => {
                 normalizeString(actualvalue).includes(normalizedSearchString) ||
                 normalizeString(id).includes(normalizedSearchString) ||
                 (aliasIdAggregate && normalizeString(aliasIdAggregate).includes(normalizedSearchString)) ||
-                (keywords && (keywordAggregate as any).includes(normalizedSearchString))
+                (keywords && keywordAggregate && (keywordAggregate as any).includes(normalizedSearchString))
             );
         });
 
         const allMatching = showLegacyVars ? valuesMatching : filterLegacyVars(valuesMatching);
-
         return allMatching;
     };
 
