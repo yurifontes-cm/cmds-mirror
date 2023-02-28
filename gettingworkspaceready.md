@@ -149,4 +149,4 @@ export {examples};
 Preview.css allows you to override any CSS provided by the preview app, in case you need to change the z-index of the sidebar for example.
 
 ### Wrapping up
-Nice work! you should have a working interactive example by now. Any questions, ask in the #ui-cm channel.
+Nice work! you should have a working interactive example by now. Any questions, ask in the #cm-ui channel.

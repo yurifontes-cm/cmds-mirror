@@ -27,4 +27,4 @@ The code gets merged, we publish a version based on the agreed upon versioning.
 
 - Step 9. Website documentation
 The update is added to the website
-- Step 10. Website publish & announce in #ui-cm
+- Step 10. Website publish & announce in #cm-ui

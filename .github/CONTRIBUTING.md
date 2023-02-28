@@ -34,5 +34,5 @@ The update is added to the website, test how it works on the website.
 
 - Step 10. Website publish
 
-- Step 11. Announce in #ui-cm
+- Step 11. Announce in #cm-ui
 

@@ -19,7 +19,7 @@ const Home = () => {
                 <ul>
                     <li>Press <kbd>Cmd + K</kbd> or <kbd>Ctrl + K</kbd> to use global search</li>
                     <li><a href="https://git.campmon.com/CMDS/cmds/issues/new">Submit an issue</a> in our repo</li>
-                    <li><a href="https://campaignmonitor.slack.com/archives/C8T77GM0T">Ask a question</a> in <mark>#ui-cm</mark></li>
+                    <li><a href="https://campaignmonitor.slack.com/archives/C8T77GM0T">Ask a question</a> in <mark>#cm-ui</mark></li>
                 </ul>
             </div>
         </div>
