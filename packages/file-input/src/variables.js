@@ -30,7 +30,7 @@ const variables = [
     },
     {
         id: '$cmds-file-input-focus-outer-ring-color',
-        value: '$cmds-g-color-blue-500',
+        value: '$cmds-g-color-blue-400',
         category: categories.border,
         displayProperty: 'background',
     },
