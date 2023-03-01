@@ -29,6 +29,7 @@ import {
     ResetIcon,
     SearchIcon,
     StarIcon,
+    StarFilledIcon,
     StepsIcon,
     TagIcon,
     ThumbnailIcon,
@@ -251,6 +252,10 @@ const IconPreview = () => {
             {/* Row 11 */}
 
             <div className="cmds-docs-icon-preview__icon">
+                <StarFilledIcon size={SIZE} isInlineBlock={true} />
+                <p>StarFilled</p>
+            </div>
+            <div className="cmds-docs-icon-preview__icon">
                 <TagIcon size={SIZE} isInlineBlock={true} />
                 <p>Tag</p>
             </div>
@@ -262,13 +267,13 @@ const IconPreview = () => {
                 <TickIcon size={SIZE} isInlineBlock={true} isActive={true} />
                 <p>Tick</p>
             </div>
+
+            {/* Row 12 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <UserIcon size={SIZE} isInlineBlock={true} />
                 <p>User</p>
             </div>
-
-            {/* Row 12 */}
-
             <div className="cmds-docs-icon-preview__icon">
                 <UserCheckIcon size={SIZE} isInlineBlock={true} />
                 <p>UserCheck</p>
@@ -281,6 +286,9 @@ const IconPreview = () => {
                 <VisibleIcon size={SIZE} isInlineBlock={true} />
                 <p>Visible</p>
             </div>
+
+            {/* Row 13 */}
+
             <div className="cmds-docs-icon-preview__icon">
                 <WarningIcon size={SIZE} isInlineBlock={true} />
                 <p>Warning</p>

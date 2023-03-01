@@ -29,6 +29,7 @@ import IconSet, {
     ResetIcon,
     SearchIcon,
     StarIcon,
+    StarFilledIcon,
     StepsIcon,
     TagIcon,
     ThumbnailIcon,
@@ -252,6 +253,10 @@ const controls = [
             {
                 name: 'StarIcon',
                 id: 'StarIcon',
+            },
+            {
+                name: 'StarFilledIcon',
+                id: 'StarFilledIcon',
             },
             {
                 name: 'ArrowDownIcon',
@@ -482,6 +487,7 @@ const IconExamples = () => {
         OverflowIcon,
         SearchIcon,
         StarIcon,
+        StarFilledIcon,
         ArrowDownIcon,
         CheckIcon,
         CautionIcon,
