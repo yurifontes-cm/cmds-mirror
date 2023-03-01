@@ -1,3 +1,6 @@
+#### 12.7.1 (1 Mar 2023)
+* Fix: Viewbox of `StarFilledIcon`.
+
 #### 12.7.0 (1 Mar 2023)
 * Add: New `StarFilledIcon`.
 

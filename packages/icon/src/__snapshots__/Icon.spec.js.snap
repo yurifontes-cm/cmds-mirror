@@ -790,7 +790,7 @@ exports[`Icon should render StarFilledIcon 1`] = `
     class="cmds-icon cmds-icon--size-16 cmds-icon--block"
     fill="none"
     focusable="false"
-    viewBox="0 0 24 24"
+    viewBox="0 0 16 16"
     xmlns="http://www.w3.org/2000/svg"
   >
     <path
