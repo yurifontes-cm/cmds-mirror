@@ -1,3 +1,6 @@
+#### 12.7.0 (1 Mar 2022)
+* Add: New `StarFilledIcon`.
+
 #### 12.6.0 (8 Dec 2022)
 * Add: `isExactSize` prop to ensure all icon sizes have a min width and height and can not shrink.
 

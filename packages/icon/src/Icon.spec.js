@@ -47,6 +47,7 @@ import {
     ResetIcon,
     SearchIcon,
     StarIcon,
+    StarFilledIcon,
     StepsIcon,
     TagIcon,
     ThumbnailIcon,
@@ -219,6 +220,12 @@ describe('Icon', () => {
 
     it('should render StarIcon', () => {
         const {container} = render(<StarIcon size="16" />);
+
+        expect(container).toMatchSnapshot();
+    });
+
+    it('should render StarFilledIcon', () => {
+        const {container} = render(<StarFilledIcon size="16" />);
 
         expect(container).toMatchSnapshot();
     });

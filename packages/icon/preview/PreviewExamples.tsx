@@ -22,6 +22,7 @@ import {
     ResetIcon,
     SearchIcon,
     StarIcon,
+    StarFilledIcon,
     StepsIcon,
     TickIcon,
     UserIcon,
@@ -236,6 +237,10 @@ const controls = [
                 id: 'StarIcon',
             },
             {
+                name: 'StarFilledIcon',
+                id: 'StarFilledIcon',
+            },
+            {
                 name: 'ArrowDownIcon',
                 id: 'ArrowDownIcon',
             },
@@ -425,6 +430,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
         DownloadIcon,
         SearchIcon,
         StarIcon,
+        StarFilledIcon,
         ArrowDownIcon,
         CheckIcon,
         CautionIcon,
