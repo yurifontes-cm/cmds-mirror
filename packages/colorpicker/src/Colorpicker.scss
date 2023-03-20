@@ -1,6 +1,10 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
+:root {
+    --cmds-colorpicker-spacing: 20px;
+}
+
 .cmds-colorpicker-wrapper {
     display: inline-block;
     position: relative;
@@ -29,8 +33,10 @@
     box-shadow: $cmds-colorpicker-shadow;
     height: rem($cmds-colorpicker-height);
     left: 0;
+    // space between the picker itself and the popup
     margin-top: rem(8);
-    padding: rem($cmds-colorpicker-spacing);
+    // spacing inside the colorpicker
+    padding: var(--cmds-colorpicker-spacing);
     position: absolute;
     top: 47px;
     width: rem($cmds-colorpicker-width);
