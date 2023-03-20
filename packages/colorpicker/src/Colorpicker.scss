@@ -3,6 +3,7 @@
 
 :root {
     --cmds-colorpicker-spacing: 20px;
+    --cmds-colorpicker-width: 320px;
 }
 
 .cmds-colorpicker-wrapper {
@@ -39,7 +40,8 @@
     padding: var(--cmds-colorpicker-spacing);
     position: absolute;
     top: 47px;
-    width: rem($cmds-colorpicker-width);
+    // the actual width of the box
+    width: var(--cmds-colorpicker-width);
     z-index: $cmds-colorpicker-zindex-layer;
 
     .cmds-label:not(.cmds-g-visuallyhidden) + .cmds-colorpicker-inner & {

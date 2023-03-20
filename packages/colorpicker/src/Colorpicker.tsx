@@ -232,7 +232,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                 <div className="cmds-colorpicker-inner">
                     <ColorpickerOutput background={defaultColor} onClick={this.onFocus} />
                     <div className="picker picker-right">
-                        <div id={`colorpicker-${id}`} style={{maxWidth: '202px'}} className={colorClassnames}>
+                        <div id={`colorpicker-${id}`} className={colorClassnames}>
                             <div className="colorpicker__preview">
                                 <button
                                     className="cmds-colorpicker__preview-box"
