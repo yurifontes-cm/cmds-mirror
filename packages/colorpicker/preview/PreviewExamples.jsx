@@ -34,7 +34,15 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (<div>
             <ColorPicker
-                popupBeforeSlot={<div>hi</div>}
+                popupBeforeSlot={<div style={{display: 'flex', gap: '4px'}}>
+                    <button style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(68, 168, 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                        setOutputColor('rgb(68, 168, 199)');
+                    }} />
+                    <button style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(201, 84, 84)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                        setOutputColor('rgb(201, 84, 84)');
+                    }} />
+                    <button style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(68, 168, 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {}} />
+                </div>}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 defaultColor={outputColor}

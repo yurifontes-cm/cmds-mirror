@@ -54,7 +54,7 @@
     }
 }
 
-.cmds-colorpicker__popup * + * {
+.cmds-colorpicker__popup > * + * {
     margin-top: var(--cmds-g-colorpicker-internal-spacing);
 }
 
