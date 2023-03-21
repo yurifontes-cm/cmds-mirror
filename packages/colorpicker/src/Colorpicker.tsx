@@ -40,7 +40,11 @@ type ColorPickerProps = {
      */
     onClose?: () => void;
     /**
-     * Allows for insertion of an element in the popup
+     * Allows for insertion of an element in the popup after the color map
+     */
+    popupAfterSlot?: React.ReactNode;
+    /**
+     * Allows for insertion of an element in the popup before the color map
      */
     popupBeforeSlot?: React.ReactNode;
     /**
@@ -205,6 +209,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             qaOverride,
             isColorpickerControlledOpen,
             popupBeforeSlot,
+            popupAfterSlot,
         } = this.props;
         const {color, isActive, inputValue, initLoading} = this.state;
         const [hue, saturation, value] = color;
@@ -266,6 +271,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                                     onChange={this.handleHueChange}
                                                 />
                                             </div>
+                                            {popupAfterSlot}
                                         </div>
                                     </ColorKeys>
                                 </ReactClickOutside>

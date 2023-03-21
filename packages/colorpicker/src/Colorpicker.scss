@@ -2,10 +2,13 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-colorpicker-spacing: 20px;
-    --cmds-colorpicker-width: 320px;
-    --cmds-colorpicker-output-gutter: 8px;
-    --cmds-colorpicker-output-swatch-size: 32px;
+    --cmds-g-colorpicker-spacing: 20px;
+    --cmds-g-colorpicker-internal-spacing: 10px;
+    --cmds-g-colorpicker-width: 320px;
+    --cmds-g-colorpicker-output-gutter: 8px;
+    --cmds-g-colorpicker-output-swatch-size: 32px;
+    --cmds-g-colorpicker-popup-background: $cmds-colorpicker-background;
+    --cmds-g-colorpicker-map-border-color: $cmds-g-color-grey-300;
 }
 
 .cmds-colorpicker {
@@ -19,7 +22,7 @@
     border-radius: rem($cmds-colorpicker-inner-border-radius);
     box-shadow: inset 0 0 0 1px $cmds-g-color-border-primary;
     display: flex;
-    gap: var(--cmds-colorpicker-output-gutter);
+    gap: var(--cmds-g-colorpicker-output-gutter);
     height: rem(46);
     padding: rem(6) rem(7);
     transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
@@ -31,7 +34,7 @@
 }
 
 .cmds-colorpicker__popup {
-    background-color: $cmds-colorpicker-background;
+    background-color: var(--cmds-g-colorpicker-popup-background);
     border: 1px solid $cmds-colorpicker-border-color;
     border-radius: $cmds-colorpicker-border-radius;
     box-shadow: $cmds-colorpicker-shadow;
@@ -39,11 +42,11 @@
     // space between the picker itself and the popup
     margin-top: rem(8);
     // spacing inside the colorpicker
-    padding: var(--cmds-colorpicker-spacing);
+    padding: var(--cmds-g-colorpicker-spacing);
     position: absolute;
     top: 47px;
     // the actual width of the box
-    width: var(--cmds-colorpicker-width);
+    width: var(--cmds-g-colorpicker-width);
     z-index: $cmds-colorpicker-zindex-layer;
 
     .cmds-label:not(.cmds-g-visuallyhidden) + .cmds-colorpicker__inner & {
@@ -52,7 +55,7 @@
 }
 
 .cmds-colorpicker__popup * + * {
-    margin-top: 10px;
+    margin-top: var(--cmds-g-colorpicker-internal-spacing);
 }
 
 .cmds-colorpicker__preview-text {
@@ -67,9 +70,9 @@
 .cmds-colorpicker__output {
     border: 1px solid $cmds-colorpicker-output-border-color;
     border-radius: rem($cmds-colorpicker-output-border-radius);
-    height: var(--cmds-colorpicker-output-swatch-size);
+    height: var(--cmds-g-colorpicker-output-swatch-size);
     position: relative;
-    width: var(--cmds-colorpicker-output-swatch-size);
+    width: var(--cmds-g-colorpicker-output-swatch-size);
 }
 
 .cmds-colorpicker__output-icon {
@@ -83,7 +86,7 @@
  */
 
 .cmds-colorpicker__map {
-    border: 1px solid $cmds-g-color-grey-300;
+    border: 1px solid var(--cmds-g-colorpicker-map-border-color);
     // not sure why this is 0.25em?
     border-radius: 0.25em;
     height: 260px;
