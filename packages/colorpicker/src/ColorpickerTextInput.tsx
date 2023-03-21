@@ -12,7 +12,7 @@ interface ColorpickerTextInputProps {
 
 const ColorpickerTextInput = forwardRef<HTMLInputElement, ColorpickerTextInputProps>(({id, onTabKeyPress, onFocus, onInputChange, onClickButton, backgroundColor, displayColor}, ref) => {
     return (
-        <div className="colorpicker__preview">
+        <div className="cmds-colorpicker__text-input">
             <button
                 className="cmds-colorpicker__preview-box"
                 style={{backgroundColor}}

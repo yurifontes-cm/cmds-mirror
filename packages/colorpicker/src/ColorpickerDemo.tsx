@@ -13,7 +13,6 @@ const ColorPickerDemo = () => {
         <div className="colorpicker">
             <div className="hue-slider">
                 <PureSlider
-                    vertical={true}
                     value={hue}
                     max={360}
                     onChange={() => {}}

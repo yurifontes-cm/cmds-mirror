@@ -229,11 +229,20 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                     htmlFor={id}>
                     {label}
                 </label>
-                <div className="cmds-colorpicker-inner">
+                <div className="cmds-colorpicker__inner">
                     <ColorpickerOutput background={defaultColor} onClick={this.onFocus} />
-                    <div className="picker picker-right">
-                        <div id={`colorpicker-${id}`} className="colorpicker-container">
-                            <ColorpickerTextInput displayColor={displayColor} id={id} onFocus={this.onFocus} onInputChange={this.onInputChange} onTabKeyPress={this.onToggleClosed} backgroundColor={toRgbString(color)} onClickButton={this.onToggleActive} />
+
+                        <div id={`colorpicker-${id}`}>
+                            <ColorpickerTextInput
+                                ref={this.inputRef}
+                                displayColor={displayColor}
+                                id={id}
+                                onFocus={this.onFocus}
+                                onInputChange={this.onInputChange}
+                                onTabKeyPress={this.onToggleClosed}
+                                backgroundColor={toRgbString(color)}
+                                onClickButton={this.onToggleActive}
+                             />
                             {activeProperty && (
                                 <ReactClickOutside
                                     id={`click-colorpicker-${id}`} callback={() => {
@@ -264,7 +273,6 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                         </div>
                     </div>
                 </div>
-            </div>
         );
     }
 }
