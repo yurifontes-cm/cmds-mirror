@@ -35,7 +35,6 @@
     border: 1px solid $cmds-colorpicker-border-color;
     border-radius: $cmds-colorpicker-border-radius;
     box-shadow: $cmds-colorpicker-shadow;
-    // height: rem($cmds-colorpicker-height);
     left: 0;
     // space between the picker itself and the popup
     margin-top: rem(8);
@@ -50,6 +49,10 @@
     .cmds-label:not(.cmds-g-visuallyhidden) + .cmds-colorpicker-inner & {
         top: 76px;
     }
+}
+
+.cmds-colorpicker * + * {
+    margin-top: 10px;
 }
 
 .cmds-colorpicker__preview-text {
@@ -83,14 +86,10 @@
     border: 1px solid $cmds-g-color-grey-300;
     // not sure why this is 0.25em?
     border-radius: 0.25em;
-    // 70% is the spacing x2 (40px, plus 30 offset for the slider)
-    // height: calc(100% - 70px);
     height: 260px;
     overflow: hidden;
     position: relative;
     user-select: none;
-    // the picker - 100% minus the spacing
-    // width: calc(100% - var(--cmds-colorpicker-spacing) - var(--cmds-colorpicker-spacing));
 }
 
 .cmds-colorpicker__map.is-dark .cmds-colorpicker__pointer {
@@ -148,84 +147,62 @@
 .cmds-colorpicker__slider {
     position: relative;
     user-select: none;
-
-    .cmds-colorpicker__track {
-        background: #888;
-        border-radius: 3px;
-    }
-
-    .cmds-colorpicker__pointer {
-        background: rgba(255, 255, 255, 0.5);
-        border: 2px solid #fff;
-        border-radius: 16px;
-        bottom: calc(50% + 1px);
-        box-shadow: rgba(0, 0, 0, 0.5) 0 0 5px 0;
-        height: 16px;
-        left: 50%;
-        margin-bottom: -8px;
-        margin-left: -8px;
-        position: absolute;
-        width: 16px;
-        will-change: left, bottom;
-    }
 }
 
-.cmds-colorpicker__slider.is-vertical {
-    bottom: 0;
-    cursor: ns-resize;
+.cmds-colorpicker__slider .cmds-colorpicker__track {
+    background: #888;
+    border-radius: 3px;
+}
+
+.cmds-colorpicker__slider .cmds-colorpicker__pointer {
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px solid #fff;
+    border-radius: 16px;
+    bottom: calc(50% + 1px);
+    box-shadow: rgba(0, 0, 0, 0.5) 0 0 5px 0;
+    height: 16px;
     left: 50%;
-    top: 0;
-    width: 10px;
-
-    .cmds-colorpicker__track {
-        bottom: 0;
-        left: 50%;
-        margin-left: -4px;
-        position: absolute;
-        top: 0;
-        width: 8px;
-    }
+    margin-bottom: -8px;
+    margin-left: -8px;
+    position: absolute;
+    width: 16px;
+    will-change: left, bottom;
 }
 
-.cmds-colorpicker__slider.is-horizontal {
+.cmds-colorpicker__slider {
     cursor: ew-resize;
     height: 10px;
     left: 0;
     right: 0;
-    top: 50%;
+    top: 50%;    
+}
 
-    .cmds-colorpicker__track {
-        height: 8px;
-        left: 0;
-        position: absolute;
-        right: 0;
-    }
+.cmds-colorpicker__slider .cmds-colorpicker__track {
+    height: 8px;
+    left: 0;
+    position: absolute;
+    right: 0;
 }
 
 .cmds-colorpicker__hue-slider {
-    position: absolute;
-
-    .cmds-colorpicker__track {
-        background: linear-gradient(
-            to left,
-            #f00 0%,
-            #f09 10%,
-            #cd00ff 20%,
-            #3200ff 30%,
-            #06f 40%,
-            #00fffd 50%,
-            #0f6 60%,
-            #35ff00 70%,
-            #cdff00 80%,
-            #f90 90%,
-            #f00 100%
-        );
-    }
+    position: relative;
 }
 
-.is-horizontal .cmds-colorpicker__hue-slider {
-    bottom: 30px;
-    width: calc(100% - 40px);
+.cmds-colorpicker__hue-slider .cmds-colorpicker__track {
+    background: linear-gradient(
+        to left,
+        #f00 0%,
+        #f09 10%,
+        #cd00ff 20%,
+        #3200ff 30%,
+        #06f 40%,
+        #00fffd 50%,
+        #0f6 60%,
+        #35ff00 70%,
+        #cdff00 80%,
+        #f90 90%,
+        #f00 100%
+    );
 }
 
 .cmds-colorpicker__opacity-slider {
@@ -241,10 +218,10 @@
         repeat;
     background-size: 8px 8px;
     height: 8px;
+}
 
-    .cmds-colorpicker__track {
-        background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #fff 100%);
-        height: 8px;
-        margin-top: -4px;
-    }
+.cmds-colorpicker__opacity-slider .cmds-colorpicker__slider .cmds-colorpicker__track {
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #fff 100%);
+    height: 8px;
+    margin-top: -4px;
 }
