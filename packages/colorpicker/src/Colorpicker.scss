@@ -4,6 +4,8 @@
 :root {
     --cmds-colorpicker-spacing: 20px;
     --cmds-colorpicker-width: 320px;
+    --cmds-colorpicker-output-gutter: 8px;
+    --cmds-colorpicker-output-swatch-size: 32px;
 }
 
 .cmds-colorpicker-wrapper {
@@ -17,6 +19,7 @@
     border-radius: rem($cmds-colorpicker-inner-border-radius);
     box-shadow: inset 0 0 0 1px $cmds-g-color-border-primary;
     display: flex;
+    gap: var(--cmds-colorpicker-output-gutter);
     height: rem(46);
     padding: rem(6) rem(7);
     transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
@@ -32,7 +35,7 @@
     border: 1px solid $cmds-colorpicker-border-color;
     border-radius: $cmds-colorpicker-border-radius;
     box-shadow: $cmds-colorpicker-shadow;
-    height: rem($cmds-colorpicker-height);
+    // height: rem($cmds-colorpicker-height);
     left: 0;
     // space between the picker itself and the popup
     margin-top: rem(8);
@@ -61,14 +64,187 @@
 .cmds-colorpicker__output {
     border: 1px solid $cmds-colorpicker-output-border-color;
     border-radius: rem($cmds-colorpicker-output-border-radius);
-    height: rem($cmds-colorpicker-output-size);
-    margin-right: 1rem;
+    height: var(--cmds-colorpicker-output-swatch-size);
     position: relative;
-    width: rem($cmds-colorpicker-output-size);
+    width: var(--cmds-colorpicker-output-swatch-size);
 }
 
 .cmds-colorpicker__output-icon {
     bottom: 3px;
     position: absolute;
     right: 3px;
+}
+
+/**
+ * Map 
+ */
+
+.cmds-colorpicker__map {
+    border: 1px solid $cmds-g-color-grey-300;
+    // not sure why this is 0.25em?
+    border-radius: 0.25em;
+    // 70% is the spacing x2 (40px, plus 30 offset for the slider)
+    // height: calc(100% - 70px);
+    height: 260px;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+    // the picker - 100% minus the spacing
+    // width: calc(100% - var(--cmds-colorpicker-spacing) - var(--cmds-colorpicker-spacing));
+}
+
+.cmds-colorpicker__map.is-dark .cmds-colorpicker__pointer {
+    border-color: $cmds-g-color-white;
+}
+
+.cmds-colorpicker__map.is-light .cmds-colorpicker__pointer {
+    border-color: $cmds-g-color-black;
+}
+
+.cmds-colorpicker__map .cmds-colorpicker__pointer {
+    background: rgba(255, 255, 255, 0.4);
+    border: 2px solid $cmds-g-color-black;
+    border-radius: 100%;
+    height: 16px;
+    margin-bottom: -5px;
+    margin-left: -5px;
+    position: absolute;
+    width: 16px;
+    will-change: left, bottom;
+}
+
+.cmds-colorpicker__map .cmds-colorpicker__background {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+
+    &::before,
+    &::after {
+        bottom: 0;
+        content: '';
+        display: block;
+        left: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+
+    &::after {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%);
+    }
+
+    &::before {
+        background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+}
+
+
+/**
+ *  Slider
+ */
+
+.cmds-colorpicker__slider {
+    position: relative;
+    user-select: none;
+
+    .cmds-colorpicker__track {
+        background: #888;
+        border-radius: 3px;
+    }
+
+    .cmds-colorpicker__pointer {
+        background: rgba(255, 255, 255, 0.5);
+        border: 2px solid #fff;
+        border-radius: 16px;
+        bottom: calc(50% + 1px);
+        box-shadow: rgba(0, 0, 0, 0.5) 0 0 5px 0;
+        height: 16px;
+        left: 50%;
+        margin-bottom: -8px;
+        margin-left: -8px;
+        position: absolute;
+        width: 16px;
+        will-change: left, bottom;
+    }
+}
+
+.cmds-colorpicker__slider.is-vertical {
+    bottom: 0;
+    cursor: ns-resize;
+    left: 50%;
+    top: 0;
+    width: 10px;
+
+    .cmds-colorpicker__track {
+        bottom: 0;
+        left: 50%;
+        margin-left: -4px;
+        position: absolute;
+        top: 0;
+        width: 8px;
+    }
+}
+
+.cmds-colorpicker__slider.is-horizontal {
+    cursor: ew-resize;
+    height: 10px;
+    left: 0;
+    right: 0;
+    top: 50%;
+
+    .cmds-colorpicker__track {
+        height: 8px;
+        left: 0;
+        position: absolute;
+        right: 0;
+    }
+}
+
+.cmds-colorpicker__hue-slider {
+    position: absolute;
+
+    .cmds-colorpicker__track {
+        background: linear-gradient(
+            to left,
+            #f00 0%,
+            #f09 10%,
+            #cd00ff 20%,
+            #3200ff 30%,
+            #06f 40%,
+            #00fffd 50%,
+            #0f6 60%,
+            #35ff00 70%,
+            #cdff00 80%,
+            #f90 90%,
+            #f00 100%
+        );
+    }
+}
+
+.is-horizontal .cmds-colorpicker__hue-slider {
+    bottom: 30px;
+    width: calc(100% - 40px);
+}
+
+.cmds-colorpicker__opacity-slider {
+    bottom: 1.3em;
+    left: 1em;
+    position: absolute;
+    right: 2em;
+}
+
+.cmds-colorpicker__opacity-slider .cmds-colorpicker__slider {
+    background: #fff
+        url('data:image/gif;base64,R0lGODdhEAAQAPEAAMvLy8zMzP///wAAACwAAAAAEAAQAEACHYxvosstCAEMrq6Jj812Y59NIDQipdY5XLWqH4sVADs=')
+        repeat;
+    background-size: 8px 8px;
+    height: 8px;
+
+    .cmds-colorpicker__track {
+        background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #fff 100%);
+        height: 8px;
+        margin-top: -4px;
+    }
 }

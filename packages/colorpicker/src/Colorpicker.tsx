@@ -263,14 +263,10 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                 }}>
                                     <ColorKeys keyMap={{Escape: this.onToggleClosed}}>
                                         <div className="cmds-colorpicker">
-                                            <div className="cmds-colorpicker__hue-slider">
-                                                <PureSlider
-                                                    vertical={this.state.isSliderVertical}
-                                                    value={hue}
-                                                    max={360}
-                                                    onChange={this.handleHueChange}
-                                                />
+                                            <div style={{height: '20px', background: '#f0f', marginBottom: '20px'}}>
+                                                hello UI services!
                                             </div>
+                                            
                                             <MapSquare
                                                 x={saturation}
                                                 y={value}
@@ -279,6 +275,14 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                                 backgroundColor={getBackgroundHue(color)}
                                                 onChange={this.handleSaturationValueChange}
                                             />
+                                            <div className="cmds-colorpicker__hue-slider">
+                                                <PureSlider
+                                                    vertical={this.state.isSliderVertical}
+                                                    value={hue}
+                                                    max={360}
+                                                    onChange={this.handleHueChange}
+                                                />
+                                            </div>
                                         </div>
                                     </ColorKeys>
                                 </ReactClickOutside>
