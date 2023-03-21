@@ -239,6 +239,8 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                     onClick={this.onToggleActive}
                                 />
                                 <input
+                                    autoComplete="none"
+                                    autoCorrect="none"
                                     onFocus={this.onFocus}
                                     className="cmds-colorpicker__preview-text"
                                     type="text"
