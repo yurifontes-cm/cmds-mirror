@@ -217,7 +217,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         return (
             <div
                 className={classNames({
-                'cmds-colorpicker-wrapper': true,
+                'cmds-colorpicker': true,
                 [`qa-colorpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
@@ -249,7 +249,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                     this.onToggleClosed();
                                 }}>
                                     <ColorKeys keyMap={{Escape: this.onToggleClosed}}>
-                                        <div className="cmds-colorpicker">
+                                        <div className="cmds-colorpicker__popup">
                                             {popupBeforeSlot}
                                             <MapSquare
                                                 x={saturation}
