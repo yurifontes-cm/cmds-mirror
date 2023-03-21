@@ -34,6 +34,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (<div>
             <ColorPicker
+                popupBeforeSlot={<div>hi</div>}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 defaultColor={outputColor}

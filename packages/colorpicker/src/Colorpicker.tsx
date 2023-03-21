@@ -39,6 +39,10 @@ type ColorPickerProps = {
      */
     onClose?: () => void;
     /**
+     * Allows for insertion of an element in the popup
+     */
+    popupBeforeSlot?: React.ReactNode;
+    /**
      * Manually sets the colorpicker open.
      */
     isColorpickerControlledOpen?: boolean;
@@ -199,15 +203,10 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             defaultColor,
             qaOverride,
             isColorpickerControlledOpen,
-            onClose = () => {},
+            popupBeforeSlot,
         } = this.props;
         const {color, isActive, inputValue, initLoading} = this.state;
         const [hue, saturation, value] = color;
-
-        const colorClassnames = classNames({
-            'colorpicker-container': true,
-            'is-horizontal': !this.state.isSliderVertical,
-        });
 
         const displayColor = initLoading ? defaultColor : inputValue;
 
@@ -232,7 +231,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                 <div className="cmds-colorpicker-inner">
                     <ColorpickerOutput background={defaultColor} onClick={this.onFocus} />
                     <div className="picker picker-right">
-                        <div id={`colorpicker-${id}`} className={colorClassnames}>
+                        <div id={`colorpicker-${id}`} className="colorpicker-container">
                             <div className="colorpicker__preview">
                                 <button
                                     className="cmds-colorpicker__preview-box"
@@ -263,6 +262,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                 }}>
                                     <ColorKeys keyMap={{Escape: this.onToggleClosed}}>
                                         <div className="cmds-colorpicker">
+                                            {popupBeforeSlot}
                                             <MapSquare
                                                 x={saturation}
                                                 y={value}
@@ -273,7 +273,6 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                             />
                                             <div className="cmds-colorpicker__hue-slider">
                                                 <PureSlider
-                                                    vertical={this.state.isSliderVertical}
                                                     value={hue}
                                                     max={360}
                                                     onChange={this.handleHueChange}

@@ -1,7 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
 import {ColorpickerHelper} from './ColorpickerHelper';
-import './map-square.scss';
 
 type MapSquareProps = {
     backgroundColor: string;
