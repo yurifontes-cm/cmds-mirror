@@ -1,0 +1,43 @@
+import React, {forwardRef} from 'react';
+
+interface ColorpickerTextInputProps {
+    backgroundColor: string;
+    displayColor: string;
+    id: string;
+    onFocus: (event: React.FocusEvent) => void;
+    onClickButton: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onInputChange: (event: React.FormEvent<HTMLInputElement>) => void;
+    onTabKeyPress: () => void;
+}
+
+const ColorpickerTextInput = forwardRef<HTMLInputElement, ColorpickerTextInputProps>(({id, onTabKeyPress, onFocus, onInputChange, onClickButton, backgroundColor, displayColor}, ref) => {
+    return (
+        <div className="colorpicker__preview">
+            <button
+                className="cmds-colorpicker__preview-box"
+                style={{backgroundColor}}
+                onClick={onClickButton}
+            />
+            <input
+                autoComplete="none"
+                autoCorrect="none"
+                onFocus={onFocus}
+                className="cmds-colorpicker__preview-text"
+                type="text"
+                onKeyDown={(event) => {
+                    if (event.key === 'Tab') {
+                        onTabKeyPress();
+                    }
+                }}
+                spellCheck={false}
+                maxLength={7}
+                onChange={onInputChange}
+                value={displayColor}
+                ref={ref}
+                id={id}
+            />
+        </div>
+    )
+});
+
+export {ColorpickerTextInput};

@@ -5,6 +5,7 @@ import {PureSlider} from './PureSlider';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ColorKeys} from './Keys';
 import {ColorpickerOutput} from './ColorpickerOutput';
+import {ColorpickerTextInput} from './ColorpickerTextInput';
 
 import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
 import './Colorpicker.scss';
@@ -232,31 +233,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                     <ColorpickerOutput background={defaultColor} onClick={this.onFocus} />
                     <div className="picker picker-right">
                         <div id={`colorpicker-${id}`} className="colorpicker-container">
-                            <div className="colorpicker__preview">
-                                <button
-                                    className="cmds-colorpicker__preview-box"
-                                    style={{backgroundColor: toRgbString(color)}}
-                                    onClick={this.onToggleActive}
-                                />
-                                <input
-                                    autoComplete="none"
-                                    autoCorrect="none"
-                                    onFocus={this.onFocus}
-                                    className="cmds-colorpicker__preview-text"
-                                    type="text"
-                                    onKeyDown={(event) => {
-                                        if (event.key === 'Tab') {
-                                            this.onToggleClosed();
-                                        }
-                                    }}
-                                    spellCheck={false}
-                                    maxLength={7}
-                                    onChange={this.onInputChange}
-                                    value={displayColor}
-                                    ref={this.inputRef}
-                                    id={id}
-                                />
-                            </div>
+                            <ColorpickerTextInput displayColor={displayColor} id={id} onFocus={this.onFocus} onInputChange={this.onInputChange} onTabKeyPress={this.onToggleClosed} backgroundColor={toRgbString(color)} onClickButton={this.onToggleActive} />
                             {activeProperty && (
                                 <ReactClickOutside
                                     id={`click-colorpicker-${id}`} callback={() => {
