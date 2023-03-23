@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React, {PureComponent, useRef, useEffect, useState} from 'react';
 import classNames from 'classnames';
 import {MapSquare} from './MapSquare';
 import {PureSlider} from './PureSlider';
@@ -52,118 +52,83 @@ type ColorPickerState = {
     isActive: boolean;
     inputValue: string;
     color: number[];
-    isSliderVertical: boolean;
     initLoading: boolean;
 };
 
-class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
-    inputRef!: React.RefObject<HTMLInputElement>;
+const ColorPicker = ({
+    id,
+    label,
+    hideLabel = false,
+    defaultColor = 'rgba(0,0,0,1)',
+    qaOverride,
+    isColorpickerControlledOpen,
+    onClose = () => { },
+    onChange = () => { },
+    onInputClick = () => { },
+}: ColorPickerProps) => {
 
-    static defaultProps = {
-        hideLabel: false,
-    };
+    const inputRef = useRef();
 
-    constructor(props: ColorPickerProps) {
-        super(props);
+    const [isActive, setIsActive] = useState(false);
+    const [inputValue, setInputValue] = useState('');
+    const [color, setColor] = useState([0, 0, 0]);
+    const [initLoading, setInitLoading] = useState(true);
 
-        this.inputRef = React.createRef();
+    useEffect(() => {
 
-        const {defaultColor = 'rgba(0,0,0,1)'} = this.props;
         const hsvColor = parseToHsv(defaultColor);
         const hex = hsvToHex(hsvColor);
 
-        this.state = {
-            isActive: false,
-            color: hsvColor,
-            inputValue: hex,
-            isSliderVertical: false,
-            initLoading: true,
-        };
-    }
+        setColor(hsvColor);
+        setInputValue(hex);
 
-    getStateFrom = (props: ColorPickerProps) => {
-        return {
-            color: parseToHsv(props.defaultColor),
-        };
-    };
+    }, []);
 
-    updateInputValue = (color: number[]) => {
-        this.setState(() => {
-            return {
-                inputValue: hsvToHex(color),
-            };
-        });
-    };
 
-    handleHueChange = (hue: number) => {
-        const {color} = this.state;
-        const [, s, v, a] = color;
-
-        this.updateInputValue(color);
-        this.update([hue, s, v, a]);
-    };
-
-    handleSaturationValueChange = (saturation: number, value?: number) => {
-        const {color} = this.state;
-        const [h, , , a] = color;
-
-        this.updateInputValue([h, saturation, value as any, a]);
-        this.update([h, saturation, value as any, a]);
-    };
-
-    onToggleActive = () => {
-        this.setState(({isActive}) => {
-            return {
-                isActive: !isActive,
-            };
-        });
-    };
-
-    onToggleClosed = () => {
-        const {onClose = () => {}} = this.props;
-
-        onClose();
-
-        this.setState(() => {
-            return {
-                isActive: false,
-            }
-        })
-    }
-
-    onFocus = () => {
-        const {onInputClick = () => {}} = this.props;
-
-        onInputClick();
-        if (this.state.initLoading) {
-            this.setState({initLoading: false});
-        }
-
-        (this.inputRef as any).current.focus();
-
-        const {defaultColor} = this.props;
-        const hsvColor = parseToHsv(defaultColor);
-        const hex = hsvToHex(hsvColor);
-
-        this.setState(() => ({
-            isActive: true,
-            color: hsvColor,
-            inputValue: hex,
-        }));
-    };
-
-    update = (color: number[]) => {
-        const {onChange} = this.props;
+    const update = (hsvColor: number[]) => {
+        setColor(hsvColor);
 
         // when we get the hsv, lets save input value
-        this.setState({
-            color,
-        });
-
         onChange(hsvToHex(color));
     };
 
-    onInputChange = (event: React.FormEvent<HTMLInputElement>): void => {
+    const updateInputValue = (hsvColor: number[]) => {
+        setInputValue(hsvToHex(hsvColor))
+    };
+
+    const handleHueChange = (hue: number) => {
+        const [, s, v, a] = color;
+
+        updateInputValue(color);
+        update([hue, s, v, a]);
+    };
+
+    const handleSaturationValueChange = (saturation: number, value?: number) => {
+        const [h, , , a] = color;
+
+        updateInputValue([h, saturation, value as any, a]);
+        update([h, saturation, value as any, a]);
+    };
+
+
+    const onFocus = () => {
+
+        onInputClick();
+        if (initLoading) {
+            setInitLoading(false);
+        }
+
+        (inputRef as any).current.focus();
+
+        const hsvColor = parseToHsv(defaultColor);
+        const hex = hsvToHex(hsvColor);
+
+        setIsActive(true);
+        setColor(hsvColor);
+        setInputValue(hex);
+    };
+
+    const onInputChange = (event: React.FormEvent<HTMLInputElement>): void => {
         const {currentTarget} = event;
         const {value} = currentTarget;
 
@@ -177,118 +142,105 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
 
         const isValidUpdate = newColorValid.length === 4;
 
-        this.setState(
-            () => {
-                return {
-                    inputValue: hashValue,
-                };
-            },
-            () => {
-                if (isValidUpdate) {
-                    this.update(newColor);
-                }
-            }
-        );
+        setInputValue(hashValue);
+
+        if (isValidUpdate) {
+            update(newColor);
+        }
+
     };
 
-    render() {
-        const {
-            id,
-            label,
-            hideLabel,
-            defaultColor,
-            qaOverride,
-            isColorpickerControlledOpen,
-            onClose = () => {},
-        } = this.props;
-        const {color, isActive, inputValue, initLoading} = this.state;
-        const [hue, saturation, value] = color;
+    const onToggleActive = () => {
+        setIsActive(!isActive);
+    }
 
-        const colorClassnames = classNames({
-            'colorpicker-container': true,
-            'is-horizontal': !this.state.isSliderVertical,
-        });
+    const onToggleClosed = () => {
+        setIsActive(false);
+    }
 
-        const displayColor = initLoading ? defaultColor : inputValue;
+    const [hue, saturation, value] = color;
 
-        const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isActive;
+    const displayColor = initLoading ? defaultColor : inputValue;
+
+    const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isActive;
 
 
-        return (
-            <div
-                className={classNames({
+    return (
+        <div
+            className={classNames({
                 'cmds-colorpicker-wrapper': true,
                 [`qa-colorpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
-                <label
-                    className={classNames({
-                        'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true,
-                    })}
-                    htmlFor={id}>
-                    {label}
-                </label>
-                <div className="cmds-colorpicker-inner">
-                    <ColorpickerOutput background={defaultColor} onClick={this.onFocus} />
-                    <div className="picker picker-right">
-                        <div id={`colorpicker-${id}`} style={{maxWidth: '202px'}} className={colorClassnames}>
-                            <div className="colorpicker__preview">
-                                <button
-                                    className="cmds-colorpicker__preview-box"
-                                    style={{backgroundColor: toRgbString(color)}}
-                                    onClick={this.onToggleActive}
-                                />
-                                <input
-                                    onFocus={this.onFocus}
-                                    className="cmds-colorpicker__preview-text"
-                                    type="text"
-                                    onKeyDown={(event) => {
-                                        if (event.key === 'Tab') {
-                                            this.onToggleClosed();
-                                        }
-                                    }}
-                                    spellCheck={false}
-                                    maxLength={7}
-                                    onChange={this.onInputChange}
-                                    value={displayColor}
-                                    ref={this.inputRef}
-                                    id={id}
-                                />
-                            </div>
-                            {activeProperty && (
-                                <ReactClickOutside
-                                    id={`click-colorpicker-${id}`} callback={() => {
-                                    this.onToggleClosed();
+            <label
+                className={classNames({
+                    'cmds-g-visuallyhidden': hideLabel,
+                    'cmds-label': true,
+                })}
+                htmlFor={id}>
+                {label}
+            </label>
+            <div className="cmds-colorpicker-inner">
+                <ColorpickerOutput background={defaultColor} onClick={onFocus} />
+                <div className="picker picker-right">
+                    <div id={`colorpicker-${id}`} style={{maxWidth: '202px'}} className="colorpicker-container is-horizontal">
+                        <div className="colorpicker__preview">
+                            <button
+                                className="cmds-colorpicker__preview-box"
+                                style={{backgroundColor: toRgbString(color)}}
+                                onClick={onToggleActive}
+                            />
+                            <input
+                                onFocus={onFocus}
+                                className="cmds-colorpicker__preview-text"
+                                type="text"
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Tab') {
+                                        onToggleClosed();
+                                    }
+                                }}
+                                spellCheck={false}
+                                maxLength={7}
+                                onChange={onInputChange}
+                                value={displayColor}
+                                ref={inputRef}
+                                id={id}
+                            />
+                        </div>
+                        {activeProperty && (
+                            <ReactClickOutside
+                                id={`click-colorpicker-${id}`} callback={() => {
+                                    onToggleClosed();
                                 }}>
-                                    <ColorKeys keyMap={{Escape: this.onToggleClosed}}>
-                                        <div className="cmds-colorpicker">
-                                            <div className="cmds-colorpicker__hue-slider">
-                                                <PureSlider
-                                                    vertical={this.state.isSliderVertical}
-                                                    value={hue}
-                                                    max={360}
-                                                    onChange={this.handleHueChange}
-                                                />
-                                            </div>
-                                            <MapSquare
-                                                x={saturation}
-                                                y={value}
-                                                max={100}
-                                                className={isDark(color) ? 'is-dark' : 'is-light'}
-                                                backgroundColor={getBackgroundHue(color)}
-                                                onChange={this.handleSaturationValueChange}
+                                <ColorKeys keyMap={{Escape: onToggleClosed}}>
+                                    <div className="cmds-colorpicker">
+                                        <div className="cmds-colorpicker__hue-slider">
+                                            <PureSlider
+                                                vertical={false}
+                                                value={hue}
+                                                max={360}
+                                                onChange={handleHueChange}
                                             />
                                         </div>
-                                    </ColorKeys>
-                                </ReactClickOutside>
-                            )}
-                        </div>
+                                        <MapSquare
+                                            x={saturation}
+                                            y={value}
+                                            max={100}
+                                            className={isDark(color) ? 'is-dark' : 'is-light'}
+                                            backgroundColor={getBackgroundHue(color)}
+                                            onChange={handleSaturationValueChange}
+                                        />
+                                    </div>
+                                </ColorKeys>
+                            </ReactClickOutside>
+                        )}
                     </div>
                 </div>
             </div>
-        );
-    }
+        </div>
+    )
+
+
 }
 
 export {ColorPicker};
