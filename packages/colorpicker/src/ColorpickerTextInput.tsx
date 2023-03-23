@@ -1,21 +1,21 @@
 import React, {forwardRef} from 'react';
 
 interface ColorpickerTextInputProps {
-    backgroundColor: string;
-    displayColor: string;
+    swatchColor: string;
+    inputText: string;
     id: string;
     onFocus: (event: React.FocusEvent) => void;
     onClickButton: (event: React.FormEvent<HTMLButtonElement>) => void;
     onInputChange: (event: React.FormEvent<HTMLInputElement>) => void;
-    onTabKeyPress: () => void;
+    onTabKeyPress: (event: React.FormEvent<HTMLInputElement>) => void;
 }
 
-const ColorpickerTextInput = forwardRef<HTMLInputElement, ColorpickerTextInputProps>(({id, onTabKeyPress, onFocus, onInputChange, onClickButton, backgroundColor, displayColor}, ref) => {
+const ColorpickerTextInput = forwardRef<HTMLInputElement, ColorpickerTextInputProps>(({id, onTabKeyPress, onFocus, onInputChange, onClickButton, swatchColor, inputText}, ref) => {
     return (
         <div className="cmds-colorpicker__text-input">
             <button
                 className="cmds-colorpicker__preview-box"
-                style={{backgroundColor}}
+                style={{backgroundColor: swatchColor}}
                 onClick={onClickButton}
             />
             <input
@@ -26,13 +26,13 @@ const ColorpickerTextInput = forwardRef<HTMLInputElement, ColorpickerTextInputPr
                 type="text"
                 onKeyDown={(event) => {
                     if (event.key === 'Tab') {
-                        onTabKeyPress();
+                        onTabKeyPress(event);
                     }
                 }}
                 spellCheck={false}
                 maxLength={7}
                 onChange={onInputChange}
-                value={displayColor}
+                value={inputText}
                 ref={ref}
                 id={id}
             />

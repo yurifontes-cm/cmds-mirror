@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React, {PureComponent, useRef, useState, useEffect} from 'react';
 import classNames from 'classnames';
 import {MapSquare} from './MapSquare';
 import {PureSlider} from './PureSlider';
@@ -57,167 +57,158 @@ type ColorPickerProps = {
     qaOverride?: string;
 };
 
-type ColorPickerState = {
-    isActive: boolean;
-    inputValue: string;
-    color: number[];
-    isSliderVertical: boolean;
-    initLoading: boolean;
-};
+// anywhere it tries to set a value where it needs a hash, insert a hash
 
-class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
-    inputRef!: React.RefObject<HTMLInputElement>;
 
-    static defaultProps = {
-        hideLabel: false,
-    };
+const insertHashIfNotPresent = (colorString: string) => {
+    return colorString.startsWith('#') ? colorString : `#${colorString}`;
+}
 
-    constructor(props: ColorPickerProps) {
-        super(props);
+const ColorPicker = ({
+    defaultColor = 'rgba(0,0,0,1)',
+    hideLabel = false,
+    onClose = () => {},
+    onChange,
+    onInputClick = () => {},
+    id,
+    label,
+    qaOverride,
+    isColorpickerControlledOpen,
+    popupBeforeSlot,
+    popupAfterSlot,
+}: ColorPickerProps) => {
 
-        this.inputRef = React.createRef();
+    const inputRef = useRef<HTMLInputElement>();
+    const [HSVColor, setHSVColor] = useState([0, 0, 0]);
+    const [isActive, setIsActive] = useState(false);
+    const [inputValue, setInputValue] = useState('');
 
-        const {defaultColor = 'rgba(0,0,0,1)'} = this.props;
+    const [tempInputValue, setTempInputValue] = useState('');
+
+
+    useEffect(() => {
+
         const hsvColor = parseToHsv(defaultColor);
         const hex = hsvToHex(hsvColor);
 
-        this.state = {
-            isActive: false,
-            color: hsvColor,
-            inputValue: hex,
-            isSliderVertical: false,
-            initLoading: true,
-        };
-    }
+        setHSVColor(hsvColor);
+        setInputValue(hex);
 
-    getStateFrom = (props: ColorPickerProps) => {
-        return {
-            color: parseToHsv(props.defaultColor),
-        };
-    };
+    }, []);
 
-    updateInputValue = (color: number[]) => {
-        this.setState(() => {
-            return {
-                inputValue: hsvToHex(color),
-            };
-        });
-    };
 
-    handleHueChange = (hue: number) => {
-        const {color} = this.state;
-        const [, s, v, a] = color;
+    useEffect(() => {
+        // any time HSV color changes, update the input value
+        // setInputValue(hsvToHex(HSVColor));
 
-        this.updateInputValue(color);
-        this.update([hue, s, v, a]);
-    };
+    }, [HSVColor]);
 
-    handleSaturationValueChange = (saturation: number, value?: number) => {
-        const {color} = this.state;
-        const [h, , , a] = color;
+    useEffect(() => {
+        // potentially we should validate on blur, or always assume there's a # for conversion
+    }, [inputValue]);
 
-        this.updateInputValue([h, saturation, value as any, a]);
-        this.update([h, saturation, value as any, a]);
-    };
 
-    onToggleActive = () => {
-        this.setState(({isActive}) => {
-            return {
-                isActive: !isActive,
-            };
-        });
-    };
+    const handleHSVUpdate = (tempColor: number[]) => {
 
-    onToggleClosed = () => {
-        const {onClose = () => {}} = this.props;
-
-        onClose();
-
-        this.setState(() => {
-            return {
-                isActive: false,
-            }
-        })
-    }
-
-    onFocus = () => {
-        const {onInputClick = () => {}} = this.props;
-
-        onInputClick();
-        if (this.state.initLoading) {
-            this.setState({initLoading: false});
-        }
-
-        (this.inputRef as any).current.focus();
-
-        const {defaultColor} = this.props;
-        const hsvColor = parseToHsv(defaultColor);
-        const hex = hsvToHex(hsvColor);
-
-        this.setState(() => ({
-            isActive: true,
-            color: hsvColor,
-            inputValue: hex,
-        }));
-    };
-
-    update = (color: number[]) => {
-        const {onChange} = this.props;
+        setHSVColor(tempColor);
 
         // when we get the hsv, lets save input value
-        this.setState({
-            color,
-        });
-
-        onChange(hsvToHex(color));
+        onChange(hsvToHex(tempColor));
     };
 
-    onInputChange = (event: React.FormEvent<HTMLInputElement>): void => {
-        const {currentTarget} = event;
-        const {value} = currentTarget;
+    const updateInputValue = () => {
+        setInputValue(hsvToHex(HSVColor));
+    };
 
-        // if the first character is not a hash, add a hash
-        const hashValue = value.startsWith('#') ? value : `#${value}`;
+    const handleHueChange = (hue: number) => {
+        const [, s, v, a] = HSVColor;
 
-        // the input won't work because if the colour is invalid, it doesn't update
-        const newColor = value ? parseToHsv(hashValue) : [];
+        // updateInputValue();
+        handleHSVUpdate([hue, s, v, a]);
+    };
+
+    const onToggleClosed = () => {
+        onClose();
+        setIsActive(false);
+    }
+
+    const onFocus = () => {
+
+        onInputClick();
+
+        if (inputRef.current) {
+            (inputRef.current as any).focus();
+        }
+
+        // const hsvColor = parseToHsv(defaultColor);
+        // const hex = hsvToHex(hsvColor);
+
+        setIsActive(true);
+        // setColor(hsvColor);
+        // setInputValue(hex);
+
+    };
+
+
+    const handleSaturationValueChange = (saturation: number, value?: number) => {
+        const [h, , , a] = HSVColor;
+
+        // updateInputValue();
+
+        handleHSVUpdate([h, saturation, value as any, a]);
+    };
+
+
+    const updateIfValid = (value: string) => {
+        const newColor = value ? parseToHsv(value) : [];
 
         const newColorValid = newColor.filter((colorValue) => colorValue >= 0);
 
         const isValidUpdate = newColorValid.length === 4;
 
-        this.setState(
-            () => {
-                return {
-                    inputValue: hashValue,
-                };
-            },
-            () => {
-                if (isValidUpdate) {
-                    this.update(newColor);
-                }
-            }
-        );
+        if (isValidUpdate) {
+            handleHSVUpdate(newColor);
+        }
+    }
+
+    const handleTabKeyPress = (event: React.FormEvent<HTMLInputElement>) => {
+        console.log(event.currentTarget);
+        const {value} = event.currentTarget;
+
+        // const hashValue = value.startsWith('#') ? value : `#${value}`;
+
+        setInputValue(value);
+        updateIfValid(value);
+
+        onToggleClosed();
+    }
+
+
+    const onInputChange = (event: React.FormEvent<HTMLInputElement>): void => {
+        const {currentTarget} = event;
+        const {value} = currentTarget;
+
+        setInputValue(value);
+
+        // // if the first character is not a hash, add a hash
+        // const hashValue = value.startsWith('#') ? value : `#${value}`;
+
+        // // the input won't work because if the colour is invalid, it doesn't update
+        updateIfValid(value);
     };
 
-    render() {
-        const {
-            id,
-            label,
-            hideLabel,
-            defaultColor,
-            qaOverride,
-            isColorpickerControlledOpen,
-            popupBeforeSlot,
-            popupAfterSlot,
-        } = this.props;
-        const {color, isActive, inputValue, initLoading} = this.state;
-        const [hue, saturation, value] = color;
+    const [hue, saturation, value] = HSVColor;
 
-        const displayColor = initLoading ? defaultColor : inputValue;
+    // const hsvColor = parseToHsv(defaultColor);
+    // const inputText = hsvToHex(hsvColor);
 
-        const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isActive;
 
+
+    // On load we display a converted version of what they input. We expect a hex string
+
+    // the component needs to take some control because it needs to potentially validate
+
+    const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isActive;
 
         return (
             <div
@@ -235,40 +226,42 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                     {label}
                 </label>
                 <div className="cmds-colorpicker__inner">
-                    <ColorpickerOutput background={defaultColor} onClick={this.onFocus} />
+                    <ColorpickerOutput background={defaultColor} onClick={onFocus} />
 
                         <div id={`colorpicker-${id}`}>
                             <ColorpickerTextInput
-                                ref={this.inputRef}
-                                displayColor={displayColor}
+                                ref={inputRef}
+                                inputText={inputValue}
                                 id={id}
-                                onFocus={this.onFocus}
-                                onInputChange={this.onInputChange}
-                                onTabKeyPress={this.onToggleClosed}
-                                backgroundColor={toRgbString(color)}
-                                onClickButton={this.onToggleActive}
+                                onFocus={onFocus}
+                                onInputChange={onInputChange}
+                                onTabKeyPress={handleTabKeyPress}
+                                swatchColor={toRgbString(HSVColor)}
+                                onClickButton={() => {
+                                    // setIsActive(!isActive)
+                                }}
                              />
                             {activeProperty && (
                                 <ReactClickOutside
                                     id={`click-colorpicker-${id}`} callback={() => {
-                                    this.onToggleClosed();
+                                    onToggleClosed();
                                 }}>
-                                    <ColorKeys keyMap={{Escape: this.onToggleClosed}}>
+                                    <ColorKeys keyMap={{Escape: onToggleClosed}}>
                                         <div className="cmds-colorpicker__popup">
                                             {popupBeforeSlot}
                                             <MapSquare
                                                 x={saturation}
                                                 y={value}
                                                 max={100}
-                                                className={isDark(color) ? 'is-dark' : 'is-light'}
-                                                backgroundColor={getBackgroundHue(color)}
-                                                onChange={this.handleSaturationValueChange}
+                                                className={isDark(HSVColor) ? 'is-dark' : 'is-light'}
+                                                backgroundColor={getBackgroundHue(HSVColor)}
+                                                onChange={handleSaturationValueChange}
                                             />
                                             <div className="cmds-colorpicker__hue-slider">
                                                 <PureSlider
                                                     value={hue}
                                                     max={360}
-                                                    onChange={this.handleHueChange}
+                                                    onChange={handleHueChange}
                                                 />
                                             </div>
                                             {popupAfterSlot}
@@ -281,6 +274,5 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                 </div>
         );
     }
-}
 
 export {ColorPicker};
