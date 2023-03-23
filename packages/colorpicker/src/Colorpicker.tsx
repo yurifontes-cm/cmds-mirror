@@ -6,7 +6,7 @@ import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ColorKeys} from './Keys';
 import {ColorpickerOutput} from './ColorpickerOutput';
 import {ColorpickerTextInput} from './ColorpickerTextInput';
-
+import {namedColorDictionary} from './namedColorDictionary';
 import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
 import './Colorpicker.scss';
 
@@ -60,8 +60,10 @@ type ColorPickerProps = {
 // anywhere it tries to set a value where it needs a hash, insert a hash
 
 
-const insertHashIfNotPresent = (colorString: string) => {
-    return colorString.startsWith('#') ? colorString : `#${colorString}`;
+const createHexStringFromColorInput = (colorString: string) => {
+    const processedColor = namedColorDictionary[colorString] || colorString;
+
+    return processedColor.startsWith('#') ? processedColor : `#${processedColor}`;
 }
 
 const ColorPicker = ({
@@ -78,34 +80,28 @@ const ColorPicker = ({
     popupAfterSlot,
 }: ColorPickerProps) => {
 
+    // input should be a hex code
+    // output should be a hex code
+
     const inputRef = useRef<HTMLInputElement>();
     const [HSVColor, setHSVColor] = useState([0, 0, 0]);
-    const [isActive, setIsActive] = useState(false);
+    const [isPopupActive, setIsPopupActive] = useState(false);
     const [inputValue, setInputValue] = useState('');
+
+    const [validHexColor, setValidHexColor] = useState('#000');
 
     const [tempInputValue, setTempInputValue] = useState('');
 
 
     useEffect(() => {
+        // on first render we want to check what they passed in
 
-        const hsvColor = parseToHsv(defaultColor);
-        const hex = hsvToHex(hsvColor);
+        // if they passed in an invalid color we set to the default
 
-        setHSVColor(hsvColor);
-        setInputValue(hex);
+        // if they passed in something that can be converted to a color we set the valid color
 
+        // we also need to store the HSV color
     }, []);
-
-
-    useEffect(() => {
-        // any time HSV color changes, update the input value
-        // setInputValue(hsvToHex(HSVColor));
-
-    }, [HSVColor]);
-
-    useEffect(() => {
-        // potentially we should validate on blur, or always assume there's a # for conversion
-    }, [inputValue]);
 
 
     const handleHSVUpdate = (tempColor: number[]) => {
@@ -116,9 +112,9 @@ const ColorPicker = ({
         onChange(hsvToHex(tempColor));
     };
 
-    const updateInputValue = () => {
-        setInputValue(hsvToHex(HSVColor));
-    };
+    // const updateInputValue = () => {
+    //     setInputValue(hsvToHex(HSVColor));
+    // };
 
     const handleHueChange = (hue: number) => {
         const [, s, v, a] = HSVColor;
@@ -128,13 +124,13 @@ const ColorPicker = ({
     };
 
     const onToggleClosed = () => {
-        onClose();
-        setIsActive(false);
+    //     onClose();
+    //     setIsActive(false);
     }
 
     const onFocus = () => {
 
-        onInputClick();
+        // onInputClick();
 
         if (inputRef.current) {
             (inputRef.current as any).focus();
@@ -143,7 +139,7 @@ const ColorPicker = ({
         // const hsvColor = parseToHsv(defaultColor);
         // const hex = hsvToHex(hsvColor);
 
-        setIsActive(true);
+        // setIsActive(true);
         // setColor(hsvColor);
         // setInputValue(hex);
 
@@ -155,32 +151,32 @@ const ColorPicker = ({
 
         // updateInputValue();
 
-        handleHSVUpdate([h, saturation, value as any, a]);
+        // handleHSVUpdate([h, saturation, value as any, a]);
     };
 
 
     const updateIfValid = (value: string) => {
-        const newColor = value ? parseToHsv(value) : [];
+        // const newColor = value ? parseToHsv(value) : [];
 
-        const newColorValid = newColor.filter((colorValue) => colorValue >= 0);
+        // const newColorValid = newColor.filter((colorValue) => colorValue >= 0);
 
-        const isValidUpdate = newColorValid.length === 4;
+        // const isValidUpdate = newColorValid.length === 4;
 
-        if (isValidUpdate) {
-            handleHSVUpdate(newColor);
-        }
+        // if (isValidUpdate) {
+        //     handleHSVUpdate(newColor);
+        // }
     }
 
     const handleTabKeyPress = (event: React.FormEvent<HTMLInputElement>) => {
-        console.log(event.currentTarget);
-        const {value} = event.currentTarget;
+        // console.log(event.currentTarget);
+        // const {value} = event.currentTarget;
 
         // const hashValue = value.startsWith('#') ? value : `#${value}`;
 
-        setInputValue(value);
-        updateIfValid(value);
+        // setInputValue(value);
+        // updateIfValid(value);
 
-        onToggleClosed();
+        // onToggleClosed();
     }
 
 
@@ -194,8 +190,12 @@ const ColorPicker = ({
         // const hashValue = value.startsWith('#') ? value : `#${value}`;
 
         // // the input won't work because if the colour is invalid, it doesn't update
-        updateIfValid(value);
+        // updateIfValid(value);
     };
+
+    const handleBlur = (event: React.FormEvent<HTMLInputElement>) => {
+
+    }
 
     const [hue, saturation, value] = HSVColor;
 
@@ -208,7 +208,7 @@ const ColorPicker = ({
 
     // the component needs to take some control because it needs to potentially validate
 
-    const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isActive;
+    const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isPopupActive;
 
         return (
             <div
@@ -235,6 +235,7 @@ const ColorPicker = ({
                                 id={id}
                                 onFocus={onFocus}
                                 onInputChange={onInputChange}
+                                onBlur={handleBlur}
                                 onTabKeyPress={handleTabKeyPress}
                                 swatchColor={toRgbString(HSVColor)}
                                 onClickButton={() => {

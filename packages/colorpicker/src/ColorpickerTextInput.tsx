@@ -8,9 +8,10 @@ interface ColorpickerTextInputProps {
     onClickButton: (event: React.FormEvent<HTMLButtonElement>) => void;
     onInputChange: (event: React.FormEvent<HTMLInputElement>) => void;
     onTabKeyPress: (event: React.FormEvent<HTMLInputElement>) => void;
+    onBlur: (event: React.FormEvent<HTMLInputElement>) => void;
 }
 
-const ColorpickerTextInput = forwardRef<HTMLInputElement, ColorpickerTextInputProps>(({id, onTabKeyPress, onFocus, onInputChange, onClickButton, swatchColor, inputText}, ref) => {
+const ColorpickerTextInput = forwardRef<HTMLInputElement, ColorpickerTextInputProps>(({id, onTabKeyPress, onFocus, onInputChange, onBlur, onClickButton, swatchColor, inputText}, ref) => {
     return (
         <div className="cmds-colorpicker__text-input">
             <button
@@ -22,6 +23,7 @@ const ColorpickerTextInput = forwardRef<HTMLInputElement, ColorpickerTextInputPr
                 autoComplete="none"
                 autoCorrect="none"
                 onFocus={onFocus}
+                onBlur={onBlur}
                 className="cmds-colorpicker__preview-text"
                 type="text"
                 onKeyDown={(event) => {

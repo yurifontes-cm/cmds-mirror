@@ -1,4 +1,4 @@
-export const namedColorDictionary = {
+export const namedColorDictionary: {[key: string]: string} = {
     'aliceblue': '#f0f8ff',
     'antiquewhite': '#faebd7',
     'aqua': '#00ffff',
