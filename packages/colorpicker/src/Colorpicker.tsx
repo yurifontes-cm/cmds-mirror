@@ -48,13 +48,6 @@ type ColorPickerProps = {
     qaOverride?: string;
 };
 
-type ColorPickerState = {
-    isActive: boolean;
-    inputValue: string;
-    color: number[];
-    initLoading: boolean;
-};
-
 const ColorPicker = ({
     id,
     label,
@@ -62,12 +55,12 @@ const ColorPicker = ({
     defaultColor = 'rgba(0,0,0,1)',
     qaOverride,
     isColorpickerControlledOpen,
-    onClose = () => { },
-    onChange = () => { },
-    onInputClick = () => { },
+    onClose = () => {},
+    onChange = () => {},
+    onInputClick = () => {},
 }: ColorPickerProps) => {
 
-    const inputRef = useRef();
+    const inputRef = useRef<HTMLInputElement>(null);
 
     const [isActive, setIsActive] = useState(false);
     const [inputValue, setInputValue] = useState('');
@@ -156,6 +149,7 @@ const ColorPicker = ({
 
     const onToggleClosed = () => {
         setIsActive(false);
+        onClose();
     }
 
     const [hue, saturation, value] = color;
