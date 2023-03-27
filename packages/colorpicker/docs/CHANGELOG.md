@@ -1,3 +1,6 @@
+#### 4.0.0 (23 Mar 2023)
+* Change: Underlying structure of the Colorpicker changes to a function component from a PureComponent - while this is very similar, this is defensively put under a breaking change.
+
 #### 3.1.0 (29 Dec 2022)
 * Add: improved focus state for `Colorpicker` input.
 
