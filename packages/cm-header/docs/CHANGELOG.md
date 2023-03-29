@@ -1,3 +1,6 @@
+### 17.1.1 (29 Mar 2023)
+* Fix: AccountType check in Member Navigation now treats MultiTeam and Agency as the same for what links should appear.
+
 ### 17.1.0 (18 Jan 2023)
 * Add: "SMS setup" menu item under `smsSettingsPage` flag as a link to Compose team's new sms settings page.
 

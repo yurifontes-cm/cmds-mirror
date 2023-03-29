@@ -48,6 +48,11 @@ const getMemberLinks = (clientId: string, permissions: Permissions, accountType?
     );
 };
 
+
+const getNormalizedAccountType = (accountType: string) => {
+    return accountType !== 'Direct' ? 'Agency' : 'Direct';
+}
+
 const MemberNavigation = () => {
     const {notifications, notificationsActions} = useContext(NotificationsContext);
     const {setHeaderLayer} = useContext(ActiveLayerContext);
@@ -55,7 +60,9 @@ const MemberNavigation = () => {
         HeaderUserDataContext
     );
 
-    const links = getMemberLinks(clientId!, permissions!, accountType);
+    const normalizedAccountType = getNormalizedAccountType(accountType!);
+
+    const links = getMemberLinks(clientId!, permissions!, normalizedAccountType);
 
     const menuPanel = useRef(null);
     const trigger = useRef(null);
