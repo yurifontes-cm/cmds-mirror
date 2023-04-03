@@ -162,7 +162,7 @@ const ColorPicker = ({
     return (
         <div
             className={classNames({
-                'cmds-colorpicker-wrapper': true,
+                'cmds-colorpicker': true,
                 [`qa-colorpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>
@@ -174,7 +174,7 @@ const ColorPicker = ({
                 htmlFor={id}>
                 {label}
             </label>
-            <div className="cmds-colorpicker-inner">
+            <div className="cmds-colorpicker__inner">
                 <ColorpickerOutput background={defaultColor} onClick={onFocus} />
                 <div className="picker picker-right">
                     <div id={`colorpicker-${id}`} style={{maxWidth: '202px'}} className="colorpicker-container is-horizontal">
@@ -207,7 +207,7 @@ const ColorPicker = ({
                                     onToggleClosed();
                                 }}>
                                 <ColorKeys keyMap={{Escape: onToggleClosed}}>
-                                    <div className="cmds-colorpicker">
+                                    <div className="cmds-colorpicker__popup">
                                         <div className="cmds-colorpicker__hue-slider">
                                             <PureSlider
                                                 vertical={false}
