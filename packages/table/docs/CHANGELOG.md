@@ -1,3 +1,8 @@
+#### 20.0.0 (3 Apr 2023)
+* Remove: `hasStickyHeaderCover` property from `Table`. Its behaviour will now be automatically applied any time `isSticky={true}`.
+* Remove: `isMenuVisible` property from `Tr`.
+* Remove: `hasSubtleLink` property from `Td`.
+
 #### 19.0.0 (8 Feb 2023)
 * Change: star filled color to blue.
 * Change: hover state inline with button icon none (outline goes from grey to dark).

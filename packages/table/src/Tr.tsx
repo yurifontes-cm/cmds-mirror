@@ -43,10 +43,6 @@ interface TrProps {
      */
     isHighlighted?: boolean;
     /**
-     * Signals if the component’s actions are visible at all times. Will be visible only on hover if set to false.
-     */
-    isMenuVisible?: boolean;
-    /**
      * Signals if the component has the ability to be favorited.
      */
     isFavoriteEnabled?: boolean;
@@ -127,7 +123,6 @@ const Tr = ({
     isSelectable,
     isSelectableVisible,
     isSelected,
-    isMenuVisible = true,
     id,
     isActive,
     label,
@@ -144,7 +139,6 @@ const Tr = ({
                 'cmds-tr': true,
                 'is-active': isActive,
                 'is-highlighted': isHighlighted,
-                'is-menu-visible': isMenuVisible,
                 'is-disabled': isDisabled,
                 'is-selectable': isSelectable,
                 'is-selectable--visible': !isDisabled && isSelectableVisible,
@@ -169,7 +163,7 @@ const Tr = ({
                 </td>
             )}
             {React.Children.toArray(children).map((tableCell: any, index: number) => {
-                const {hasSubtleLink, textAlign, verticalAlign, className} = tableCell.props;
+                const {textAlign, verticalAlign, className} = tableCell.props;
 
                 const cellContent = tableCell.props.children;
                 const hasRowHref = href && index === 0;
@@ -178,7 +172,6 @@ const Tr = ({
                 const classList = classNames({
                     'cmds-td': true,
                     'cmds-td--left-padding': textAlign !== 'right',
-                    'cmds-td--subtle-link': hasSubtleLink,
                     [`cmds-td--text-align-${textAlign}`]: true,
                     [`cmds-td--vertical-align-${verticalAlign}`]: true,
                     [`${className}`]: className,

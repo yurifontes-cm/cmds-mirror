@@ -13,7 +13,6 @@ const PreviewBanner = ({state, onClose}: PreviewBannerProps) => {
         tableRow,
         isSticky,
         hasStickyOffset,
-        hasStickyHeaderCover,
         isFavoriteEnabled,
         isSelectable,
     } = state;
@@ -26,7 +25,6 @@ const PreviewBanner = ({state, onClose}: PreviewBannerProps) => {
                         <p>This example uses the <code>Tr</code> component.{' '}
                         {isSticky && <span>This table has a sticky header.</span>}{' '}
                         {hasStickyOffset && <span>It has an offset since we have some content above the table that we want to appear above the sticky header while scrolling.</span>}{' '}
-                        {!hasStickyHeaderCover && <span>Usually, while scrolling, the checkboxes in a selectable table will be covered by the sticky header on the left, but in this case it is turned off.</span>}
                         </p>
                         {isFavoriteEnabled && <p>Unfilled stars should be visible at all times.</p>}
                         {(isSelectable && isFavoriteEnabled) && (

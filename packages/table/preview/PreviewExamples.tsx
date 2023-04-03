@@ -148,15 +148,6 @@ const controls = [
                 },
             },
             {
-                name: 'Sticky header covers checkboxes',
-                id: 'hasStickyHeaderCover',
-                hideOption: (exampleState: any) => {
-                    return (
-                        exampleState.isOverflow === true || exampleState.tableRow === 'html'
-                    );
-                },
-            },
-            {
                 name: 'Selectable rows',
                 id: 'isSelectable',
                 hideOption: (exampleState: any) => {
@@ -180,15 +171,6 @@ const controls = [
                 hideOption: (exampleState: any) => {
                     return (
                         exampleState.tableRow === 'html' || exampleState.hasCustomActions === true
-                    );
-                },
-            },
-            {
-                name: 'Show menu on hover',
-                id: 'showMenuOnHover',
-                hideOption: (exampleState: any) => {
-                    return (
-                        exampleState.tableRow === 'html'
                     );
                 },
             },
@@ -249,9 +231,7 @@ const controlSetup = {
         hasBorderBottom: false,
         isSticky: false,
         hasStickyOffset: false,
-        hasStickyHeaderCover: true,
         isSelectable: false,
-        showMenuOnHover: false,
         hasCustomActions: false,
         hasCustomLinkActions: false,
         isFavoriteEnabled: false,
@@ -320,7 +300,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 appearance={exampleState.appearance}
                 density={exampleState.density}
                 cellSpacing={exampleState.cellSpacing === 'cellspacing-default' ? 'default' : 'none'}
-                hasStickyHeaderCover={exampleState.hasStickyHeaderCover}
                 hasBorderBottom={exampleState.hasBorderBottom}
                 isFlexible={!exampleState.isOverflow}
                 stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
@@ -393,7 +372,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         selectableTableData.map((item, i) => (
                             <Tr
                                 key={`key-${i}`}
-                                isMenuVisible={!exampleState.showMenuOnHover}
                                 onSelect={() => onSelectChange(item.id)}
                                 isSelectable={exampleState.isSelectable}
                                 isSelectableVisible={selectedRows.length >= 1 ? true : undefined}

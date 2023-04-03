@@ -20,7 +20,7 @@ describe('Table', () => {
                     </thead>
                     <tbody>
                         <tr>
-                            <Td verticalAlign="middle" hasSubtleLink={true}>
+                            <Td verticalAlign="middle">
                                 <a href="#">Why Don’t We Do Something</a>
                             </Td>
                             <Td verticalAlign="middle" textAlign="right">
@@ -107,35 +107,6 @@ describe('Table', () => {
         expect(container.querySelector('.cmds-table--has-border-bottom')).toBeTruthy();
     });
 
-    it('should render subtle link', () => {
-        const {container} = render(
-            <Table id="subtlelink">
-                <thead>
-                    <tr>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <Td verticalAlign="middle" hasSubtleLink={true}>
-                            <a href="#">Why Don’t We Do Something</a>
-                        </Td>
-                        <Td verticalAlign="middle" textAlign="right">
-                            2 days ago
-                        </Td>
-                        <Td verticalAlign="middle" textAlign="right">
-                            blah
-                        </Td>
-                    </tr>
-                </tbody>
-            </Table>
-        );
-
-        expect(container.querySelector('.cmds-td--subtle-link')).toBeTruthy();
-    });
-
     it('should apply the density class to the table', () => {
         const {container} = render(
             <div>
@@ -149,7 +120,7 @@ describe('Table', () => {
                     </thead>
                     <tbody>
                         <tr>
-                            <Td verticalAlign="middle" hasSubtleLink={true}>
+                            <Td verticalAlign="middle">
                                 <a href="#">Why Don’t We Do Something</a>
                             </Td>
                             <Td verticalAlign="middle" textAlign="right">
@@ -748,59 +719,6 @@ describe('Sticky header table', () => {
 
         expect(container.querySelectorAll('.cmds-table.cmds-table--is-sticky').length).toEqual(1);
         expect(container.querySelectorAll('.cmds-table--has-sticky-header-cover').length).toEqual(1);
-    });
-
-    it('should not render sticky header cover', () => {
-        const {container} = render(
-            <Table id="sticky" appearance="data-table" isSticky={true} hasStickyHeaderCover={false}>
-                <thead>
-                    <tr>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <Tr
-                        isSelectable={true}
-                        onSelect={() => {}}
-                        id="1"
-                        actions={[
-                            {
-                                id: 'duplicate',
-                                name: 'Duplicate',
-                                onClick: () => {
-                                    console.log('you clicked duplicate');
-                                },
-                            },
-                            {
-                                id: 'design-spam-test',
-                                name: 'Run a design and spam test',
-                                onClick: () => {
-                                    console.log('you clicked run a design and spam test');
-                                },
-                            },
-                            {
-                                id: 'delete-campaign',
-                                name: 'Delete',
-                                onClick: () => {
-                                    console.log('you clicked delete');
-                                },
-                                isDestructiveAction: true,
-                            },
-                        ]}
-                        href="https://cmds.campmon.com/">
-                        <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">
-                            3 minutes ago
-                        </Td>
-                    </Tr>
-                </tbody>
-            </Table>
-        );
-
-        expect(container.querySelectorAll('.cmds-table.cmds-table--is-sticky').length).toEqual(1);
-        expect(container.querySelectorAll('.cmds-table--has-sticky-header-cover').length).toEqual(0);
     });
 
     it('should render sticky offset', () => {
