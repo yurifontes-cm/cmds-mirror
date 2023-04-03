@@ -15,6 +15,14 @@ const controls = [
                 name: 'Manual control',
                 id: 'isManual',
             },
+            {
+                name: 'Before slot',
+                id: 'hasBeforeSlot',
+            },
+            {
+                name: 'After slot',
+                id: 'hasAfterSlot',
+            },
         ],
     },
 ];
@@ -32,8 +40,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
+    const {hasAfterSlot, hasBeforeSlot} = exampleState;
+
     return (<div>
             <ColorPicker
+                afterMapSlot={hasAfterSlot ? <div>Hello friends!</div> : undefined}
+                beforeMapSlot={hasBeforeSlot ? <div>Hello friends!</div> : undefined}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 defaultColor={outputColor}
