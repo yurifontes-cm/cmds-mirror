@@ -10,6 +10,8 @@ import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './col
 import './Colorpicker.scss';
 
 type ColorPickerProps = {
+    afterMapSlot: React.ReactNode;
+    beforeMapSlot: React.ReactNode;
     /**
      * Sets a default color for the Colorpicker.
      */
@@ -49,6 +51,8 @@ type ColorPickerProps = {
 };
 
 const ColorPicker = ({
+    afterMapSlot,
+    beforeMapSlot,
     id,
     label,
     hideLabel = false,
@@ -208,6 +212,7 @@ const ColorPicker = ({
                                 }}>
                                 <ColorKeys keyMap={{Escape: onToggleClosed}}>
                                     <div className="cmds-colorpicker__popup">
+                                        {beforeMapSlot}
                                         <MapSquare
                                             x={saturation}
                                             y={value}
@@ -216,6 +221,7 @@ const ColorPicker = ({
                                             backgroundColor={getBackgroundHue(color)}
                                             onChange={handleSaturationValueChange}
                                         />
+
                                         <div className="cmds-colorpicker__hue-slider">
                                             <PureSlider
                                                 vertical={false}
@@ -224,6 +230,7 @@ const ColorPicker = ({
                                                 onChange={handleHueChange}
                                             />
                                         </div>
+                                        {afterMapSlot}
                                     </div>
                                 </ColorKeys>
                             </ReactClickOutside>

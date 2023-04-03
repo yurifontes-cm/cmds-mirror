@@ -1,3 +1,6 @@
+#### 4.0.1 (3 Apr 2023)
+* Add: ability to add content to the `Colorpicker` popup with `beforeMapSlot` and `afterMapSlot`.
+
 #### 4.0.0 (23 Mar 2023)
 * Change: Underlying structure of the Colorpicker changes to a function component from a PureComponent - while this is very similar, this is defensively put under a breaking change.
 
