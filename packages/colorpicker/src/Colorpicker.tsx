@@ -208,14 +208,6 @@ const ColorPicker = ({
                                 }}>
                                 <ColorKeys keyMap={{Escape: onToggleClosed}}>
                                     <div className="cmds-colorpicker__popup">
-                                        <div className="cmds-colorpicker__hue-slider">
-                                            <PureSlider
-                                                vertical={false}
-                                                value={hue}
-                                                max={360}
-                                                onChange={handleHueChange}
-                                            />
-                                        </div>
                                         <MapSquare
                                             x={saturation}
                                             y={value}
@@ -224,6 +216,14 @@ const ColorPicker = ({
                                             backgroundColor={getBackgroundHue(color)}
                                             onChange={handleSaturationValueChange}
                                         />
+                                        <div className="cmds-colorpicker__hue-slider">
+                                            <PureSlider
+                                                vertical={false}
+                                                value={hue}
+                                                max={360}
+                                                onChange={handleHueChange}
+                                            />
+                                        </div>
                                     </div>
                                 </ColorKeys>
                             </ReactClickOutside>

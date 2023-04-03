@@ -38,7 +38,6 @@
     border: 1px solid $cmds-colorpicker-border-color;
     border-radius: $cmds-colorpicker-border-radius;
     box-shadow: $cmds-colorpicker-shadow;
-    height: rem($cmds-colorpicker-height);
     left: 0;
     // space between the picker itself and the popup
     margin-top: rem(8);
@@ -72,7 +71,6 @@
     border: 1px solid $cmds-colorpicker-output-border-color;
     border-radius: rem($cmds-colorpicker-output-border-radius);
     height: rem($cmds-colorpicker-output-size);
-    margin-right: 1rem;
     position: relative;
     width: var(--cmds-g-colorpicker-output-swatch-size);
 }
