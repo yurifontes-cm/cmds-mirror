@@ -45,7 +45,22 @@ const InteractiveExample = ({controlState: exampleState}) => {
     return (<div>
             <ColorPicker
                 afterMapSlot={hasAfterSlot ? <div>Hello friends!</div> : undefined}
-                beforeMapSlot={hasBeforeSlot ? <div>Hello friends!</div> : undefined}
+                beforeMapSlot={hasBeforeSlot ? <div style={{paddingBottom: '4px'}}>
+                    <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
+                    <div style={{display: 'flex', gap: '4px'}}>
+                        <button
+                            style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(68, 168, 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                        setOutputColor('rgb(68, 168, 199)');
+                    }} />
+                        <button
+                            style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(201, 84, 84)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                        setOutputColor('rgb(201, 84, 84)');
+                    }} />
+                        <button style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(155 68 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                            setOutputColor('rgb(155 68 199)');
+                        }} />
+                </div>
+            </div> : undefined}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
                 defaultColor={outputColor}
