@@ -1,3 +1,6 @@
+### 17.1.2 (4 Apr 2023)
+* Fix: Behavior of cmHeader on TabsMode is not different.
+
 ### 17.1.1 (29 Mar 2023)
 * Fix: AccountType check in Member Navigation now treats MultiTeam and Agency as the same for what links should appear.
 

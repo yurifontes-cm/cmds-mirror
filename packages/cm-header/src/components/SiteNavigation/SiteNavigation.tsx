@@ -40,7 +40,7 @@ const getNavigationLinks = (clientId: string, permissions: Permissions) => {
     });
 };
 
-const getAgencyClientSubNavigationLinks = (clientId: string, permissions: Permissions, isTabsMode: boolean) => {
+const getAgencyClientSubNavigationLinks = (clientId: string, permissions: Permissions) => {
     return createAgencySiteNavigationSecondaryLinks(clientId!).filter((item) => {
         const hasNoPermissionRequirement = item.permissions.length === 0;
 
@@ -50,12 +50,12 @@ const getAgencyClientSubNavigationLinks = (clientId: string, permissions: Permis
 
         return (
             permissions!.admin ||
-            (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
+            (item.permissions.every((permission) => permissions![permission] as boolean))
         );
     });
 };
 
-const getAgencyRefreshSiteSmallSubNavigationLinks = (clientId: string, permissions: Permissions, isTabsMode: boolean) => {
+const getAgencyRefreshSiteSmallSubNavigationLinks = (clientId: string, permissions: Permissions) => {
     return createRefreshAgencySiteSmallScreenNavigationSecondaryLinks(clientId!).filter((item) => {
         const hasNoPermissionRequirement = item.permissions.length === 0;
 
@@ -65,12 +65,12 @@ const getAgencyRefreshSiteSmallSubNavigationLinks = (clientId: string, permissio
 
         return (
             permissions!.admin ||
-            (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
+            (item.permissions.every((permission) => permissions![permission] as boolean))
         );
     });
 };
 
-const getAgencyRefreshedSubNavigationLinks = (clientId: string, permissions: Permissions, isTabsMode: boolean) => {
+const getAgencyRefreshedSubNavigationLinks = (clientId: string, permissions: Permissions) => {
     return createRefreshedAgencySiteNavigationSecondaryLinks(clientId!).filter((item) => {
         const hasNoPermissionRequirement = item.permissions.length === 0;
 
@@ -80,12 +80,12 @@ const getAgencyRefreshedSubNavigationLinks = (clientId: string, permissions: Per
 
         if (item.id === 'smssetup') {
             return permissions!.admin &&
-            (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
+            (item.permissions.every((permission) => permissions![permission] as boolean))
         }
 
         return (
             permissions!.admin ||
-            (item.permissions.every((permission) => permissions![permission] as boolean) && !isTabsMode)
+            (item.permissions.every((permission) => permissions![permission] as boolean))
         );
     });
 }
@@ -97,11 +97,11 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
     const siteLinksWithPermissions = getNavigationLinks(clientId!, permissions!);
 
     const agencyClientSubNavigation = !isDirectAccount
-        ? getAgencyClientSubNavigationLinks(clientId!, permissions!, isTabsMode!)
+        ? getAgencyClientSubNavigationLinks(clientId!, permissions!)
         : undefined;
 
     const agencyClientSmallScreenSubNavigation = shouldDisplayAlternativeSettings(permissions!)
-        ? getAgencyRefreshSiteSmallSubNavigationLinks(clientId!, permissions!, isTabsMode!)
+        ? getAgencyRefreshSiteSmallSubNavigationLinks(clientId!, permissions!)
         : agencyClientSubNavigation;
 
     return (
@@ -148,7 +148,7 @@ const SiteNavigation = ({hasErrors}: SiteNavigationProps) => {
             {!isDirectAccount ? (
                 <React.Fragment>
                     {shouldDisplayAlternativeSettings(permissions!)
-                    ? <SettingsMenu links={getAgencyRefreshedSubNavigationLinks(clientId!, permissions!, isTabsMode!)} />
+                    ? <SettingsMenu links={getAgencyRefreshedSubNavigationLinks(clientId!, permissions!)} />
                     : <nav
                             aria-label="Sub navigation"
                             className="qa-agency-secondary-links cmds-site-navigation__large-screen-wrapper"
