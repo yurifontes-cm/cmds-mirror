@@ -7,7 +7,6 @@ import {ColorKeys} from './Keys';
 import {ColorpickerOutput} from './ColorpickerOutput';
 import {namedColorDictionary} from './namedColorDictionary';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
-import { parseHex } from '@cm-utils/color-string-to-rgb';
 import {parseCSSColorString} from './colorHelpers';
 
 import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';

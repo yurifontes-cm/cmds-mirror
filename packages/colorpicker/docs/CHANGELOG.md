@@ -1,5 +1,9 @@
-#### 4.0.1 (3 Apr 2023)
+#### 5.0.0 (3 Apr 2023)
+* Change: `defaultColor` to `color`
+* Change: underlying control of color property - the one passed in is now the source of truth.
 * Add: ability to add content to the `Colorpicker` popup with `beforeMapSlot` and `afterMapSlot`.
+* Add: ability for the `Colorpicker` to accept named colors
+* Add: ability for the `Colorpicker` to be set outside of the `Colorpicker` via the `color` prop.
 
 #### 4.0.0 (23 Mar 2023)
 * Change: Underlying structure of the Colorpicker changes to a function component from a PureComponent - while this is very similar, this is defensively put under a breaking change.
