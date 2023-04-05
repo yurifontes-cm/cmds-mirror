@@ -7,6 +7,7 @@ import {ColorKeys} from './Keys';
 import {ColorpickerOutput} from './ColorpickerOutput';
 import {namedColorDictionary} from './namedColorDictionary';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
+import { parseHex } from '@cm-utils/color-string-to-rgb';
 import {parseCSSColorString} from './colorHelpers';
 
 import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
@@ -86,8 +87,17 @@ const ColorPicker = ({
 
         const namedMatch = namedColorDictionary[color];
 
+        const newColor = parseToHsv(namedMatch || color);
 
-        setColorAsHSV(parseToHsv(namedMatch || color));
+        const newColorValid = newColor.filter((colorValue) => colorValue >= 0);
+
+        const isValidUpdate = newColorValid.length === 4;
+
+        if (isValidUpdate) {
+            setLastValidColor(newColor);
+        }
+
+        setColorAsHSV(newColor);
 
     }, [color]);
 
@@ -132,23 +142,30 @@ const ColorPicker = ({
 
         const parsedCSSString = parseCSSColorString(color);
 
+        const isValidHexString = colorStringToRgb(`#${color}`).filter((c) => !isNaN(c)).length >= 3;
 
-        // check if you can convert it from `fff` to `#fff`
+        if (isValidHexString) {
+            onChange(`#${color}`);
+            return;
+        }
 
         if (namedMatch) {
             onChange(namedMatch);
+            return;
         }
 
         if (isRGBArray) {
             onChange(rgbToHex(RGBArray));
+            return;
         }
 
-        // only applie HSV
         if (parsedCSSString && parsedCSSString.prefix === 'hsv') {
             onChange(hsvToHex(parsedCSSString.args));
+            return;
         }
 
-        // at this point there is no conversion that can be made, so we want to revert to last valid color
+        // if no valid color is applied at this point - set to the last valid color
+        onChange(hsvToHex(lastValidColor));
     }
 
     const onToggleActive = () => {
