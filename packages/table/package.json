@@ -63,7 +63,7 @@
   "devDependencies": {
     "@cmds/icon": "^12.5.0",
     "@cmds/overflow-menu": "^8.2.1",
-    "@solar/react-checkbox": "^1.0.2",
+    "@solar/react-checkbox": "^1.0.3",
     "cross-env": "^7.0.2"
   }
 }
