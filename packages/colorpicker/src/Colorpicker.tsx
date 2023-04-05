@@ -171,7 +171,7 @@ const ColorPicker = ({
                                     }
                                 }}
                                 spellCheck={false}
-                                maxLength={15}
+                                maxLength={20}
                                 onChange={onInputChange}
                                 value={color}
                                 ref={inputRef}
