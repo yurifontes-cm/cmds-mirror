@@ -6,9 +6,12 @@ import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ColorKeys} from './Keys';
 import {ColorpickerOutput} from './ColorpickerOutput';
 import {namedColorDictionary} from './namedColorDictionary';
+import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
+import {parseCSSColorString} from './colorHelpers';
 
 import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
 import './Colorpicker.scss';
+import {rgbToHex} from '@cm-utils/rgb-to-hex';
 
 
 type ColorPickerProps = {
@@ -75,11 +78,14 @@ const ColorPicker = ({
     const inputRef = useRef<HTMLInputElement>(null);
     const [isActive, setIsActive] = useState(false);
 
+    const [lastValidColor, setLastValidColor] = useState([0, 0, 0]);
+
     const [colorAsHSV, setColorAsHSV] = useState([0, 0, 0]);
 
     useEffect(() => {
 
         const namedMatch = namedColorDictionary[color];
+
 
         setColorAsHSV(parseToHsv(namedMatch || color));
 
@@ -102,7 +108,6 @@ const ColorPicker = ({
         const {value} = currentTarget;
 
         onChange(value);
-
     }
 
     const handleHueChange = (hueValue: number) => {
@@ -113,7 +118,37 @@ const ColorPicker = ({
     }
 
     const onFocus = () => {
+        onInputClick();
         setIsActive(true);
+    }
+
+    const applyColorConversion = () => {
+
+        const namedMatch = namedColorDictionary[color];
+
+        const RGBArray = colorStringToRgb(color);
+
+        const isRGBArray = Array.isArray(RGBArray);
+
+        const parsedCSSString = parseCSSColorString(color);
+
+
+        // check if you can convert it from `fff` to `#fff`
+
+        if (namedMatch) {
+            onChange(namedMatch);
+        }
+
+        if (isRGBArray) {
+            onChange(rgbToHex(RGBArray));
+        }
+
+        // only applie HSV
+        if (parsedCSSString && parsedCSSString.prefix === 'hsv') {
+            onChange(hsvToHex(parsedCSSString.args));
+        }
+
+        // at this point there is no conversion that can be made, so we want to revert to last valid color
     }
 
     const onToggleActive = () => {
@@ -122,13 +157,7 @@ const ColorPicker = ({
 
     const onToggleClosed = () => {
 
-        const namedMatch = namedColorDictionary[color];
-
-        if (namedMatch) {
-            onChange(namedMatch);
-        }
-
-
+        applyColorConversion();
         setIsActive(false);
         onClose();
     }

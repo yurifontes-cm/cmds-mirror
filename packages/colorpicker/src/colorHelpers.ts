@@ -5,6 +5,25 @@ import {rgbToHsv} from '@cm-utils/rgb-to-hsv';
 import {rgbToHex} from '@cm-utils/rgb-to-hex';
 import {isColorDark} from '@cm-utils/is-color-dark';
 
+
+export const parseCSSColorString = (colorString: string) => {
+
+    const acceptedPrefixes = ['hsv', 'rgb', 'rgba'];
+
+    const [prefix] = colorString.split('(');
+
+    if (!acceptedPrefixes.includes(prefix)) {
+        return null;
+    }
+
+    const args = colorString.split('(')[1].split(')')[0].split(',').map(Number);
+
+    return {
+        prefix,
+        args,
+    };
+}
+
 // rgba or hex to HSV array
 export const parseToHsv = (color: string) => {
     const newColor = colorStringToRgb(color);
