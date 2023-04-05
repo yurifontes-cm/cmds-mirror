@@ -5,6 +5,7 @@ import {PureSlider} from './PureSlider';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ColorKeys} from './Keys';
 import {ColorpickerOutput} from './ColorpickerOutput';
+import {namedColorDictionary} from './namedColorDictionary';
 
 import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
 import './Colorpicker.scss';
@@ -77,7 +78,9 @@ const ColorPicker = ({
 
     useEffect(() => {
 
-        setColorAsHSV(parseToHsv(color));
+        const namedMatch = namedColorDictionary[color]
+
+        setColorAsHSV(parseToHsv(namedMatch || color));
 
     }, [color]);
 
@@ -97,7 +100,14 @@ const ColorPicker = ({
         const {currentTarget} = event;
         const {value} = currentTarget;
 
-        onChange(value);
+        const namedMatch = namedColorDictionary[value];
+
+        if (namedMatch) {
+            onChange(namedMatch)
+        } else {
+            onChange(value);
+        }
+
     }
 
     const handleHueChange = (hueValue: number) => {
