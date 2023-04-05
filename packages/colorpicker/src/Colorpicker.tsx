@@ -10,6 +10,7 @@ import {namedColorDictionary} from './namedColorDictionary';
 import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
 import './Colorpicker.scss';
 
+
 type ColorPickerProps = {
     /*
      * Slot to add custom content after the color map in the popup.
@@ -78,7 +79,7 @@ const ColorPicker = ({
 
     useEffect(() => {
 
-        const namedMatch = namedColorDictionary[color]
+        const namedMatch = namedColorDictionary[color];
 
         setColorAsHSV(parseToHsv(namedMatch || color));
 
@@ -100,13 +101,7 @@ const ColorPicker = ({
         const {currentTarget} = event;
         const {value} = currentTarget;
 
-        const namedMatch = namedColorDictionary[value];
-
-        if (namedMatch) {
-            onChange(namedMatch)
-        } else {
-            onChange(value);
-        }
+        onChange(value);
 
     }
 
@@ -126,6 +121,14 @@ const ColorPicker = ({
     }
 
     const onToggleClosed = () => {
+
+        const namedMatch = namedColorDictionary[color];
+
+        if (namedMatch) {
+            onChange(namedMatch);
+        }
+
+
         setIsActive(false);
         onClose();
     }
@@ -159,6 +162,7 @@ const ColorPicker = ({
                             />
                             <input
                                 onFocus={onFocus}
+                                onSelect={onFocus}
                                 className="cmds-colorpicker__preview-text"
                                 type="text"
                                 onKeyDown={(event) => {

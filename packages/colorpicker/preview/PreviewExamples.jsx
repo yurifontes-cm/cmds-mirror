@@ -1,7 +1,7 @@
 import React, {useState, Component} from 'react';
 import {ColorPicker} from '../src';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
-import { rgbToHex } from '@cm-utils/rgb-to-hex';
+import {rgbToHex} from '@cm-utils/rgb-to-hex';
 
 const controls = [
     {
