@@ -1,5 +1,7 @@
 import React, {useState, Component} from 'react';
 import {ColorPicker} from '../src';
+import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
+import { rgbToHex } from '@cm-utils/rgb-to-hex';
 
 const controls = [
     {
@@ -42,6 +44,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     const {hasAfterSlot, hasBeforeSlot} = exampleState;
 
+    const updateColorWithRGB = (rgbString) => {
+
+        const rgbAsArray = colorStringToRgb(rgbString);
+
+        setOutputColor(rgbToHex(rgbAsArray));
+    }
+
     return (<div>
             <ColorPicker
                 afterMapSlot={hasAfterSlot ? <div>Hello friends!</div> : undefined}
@@ -50,20 +59,20 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <div style={{display: 'flex', gap: '4px'}}>
                         <button
                             style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(68, 168, 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
-                        setOutputColor('rgb(68, 168, 199)');
+                                updateColorWithRGB('rgb(68, 168, 199)');
                     }} />
                         <button
                             style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(201, 84, 84)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
-                        setOutputColor('rgb(201, 84, 84)');
+                                updateColorWithRGB('rgb(201, 84, 84)');
                     }} />
                         <button style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(155 68 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
-                            setOutputColor('rgb(155 68 199)');
+                            updateColorWithRGB('rgb(155, 68, 199)');
                         }} />
                 </div>
             </div> : undefined}
                 label="Favorite color"
                 hideLabel={!exampleState.label}
-                defaultColor={outputColor}
+                color={outputColor}
                 id="example"
                 onInputClick={() => {
                     setPickerActive(true);

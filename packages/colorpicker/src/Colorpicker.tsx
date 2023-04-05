@@ -21,7 +21,7 @@ type ColorPickerProps = {
     /**
      * Sets a default color for the Colorpicker.
      */
-    defaultColor: string;
+    color: string;
     /**
      * Visually hides the label.
      */
@@ -62,7 +62,7 @@ const ColorPicker = ({
     id,
     label,
     hideLabel = false,
-    defaultColor = 'rgba(0,0,0,1)',
+    color = '#000000',
     qaOverride,
     isColorpickerControlledOpen,
     onClose = () => {},
@@ -71,87 +71,45 @@ const ColorPicker = ({
 }: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
-
     const [isActive, setIsActive] = useState(false);
-    const [inputValue, setInputValue] = useState('');
-    const [color, setColor] = useState([0, 0, 0]);
-    const [initLoading, setInitLoading] = useState(true);
+
+    const [colorAsHSV, setColorAsHSV] = useState([0, 0, 0]);
 
     useEffect(() => {
 
-        const hsvColor = parseToHsv(defaultColor);
-        const hex = hsvToHex(hsvColor);
+        setColorAsHSV(parseToHsv(color));
 
-        setColor(hsvColor);
-        setInputValue(hex);
-
-    }, []);
+    }, [color]);
 
 
-    const update = (hsvColor: number[]) => {
-        setColor(hsvColor);
-
-        // when we get the hsv, lets save input value
-        onChange(hsvToHex(color));
-    };
-
-    const updateInputValue = (hsvColor: number[]) => {
-        setInputValue(hsvToHex(hsvColor))
-    };
-
-    const handleHueChange = (hue: number) => {
-        const [, s, v, a] = color;
-
-        updateInputValue(color);
-        update([hue, s, v, a]);
-    };
-
-    const handleSaturationValueChange = (saturation: number, value?: number) => {
-        const [h, , , a] = color;
-
-        updateInputValue([h, saturation, value as any, a]);
-        update([h, saturation, value as any, a]);
-    };
+    const [hue, saturation, colorValue] = colorAsHSV;
 
 
-    const onFocus = () => {
+    const handleSaturationValueChange = (saturationValue: number, optionalValue?: number) => {
 
-        onInputClick();
-        if (initLoading) {
-            setInitLoading(false);
-        }
+        const newColorAsHSV = [hue, saturationValue, optionalValue!];
 
-        (inputRef as any).current.focus();
+        onChange(hsvToHex(newColorAsHSV));
 
-        const hsvColor = parseToHsv(defaultColor);
-        const hex = hsvToHex(hsvColor);
+    }
 
-        setIsActive(true);
-        setColor(hsvColor);
-        setInputValue(hex);
-    };
-
-    const onInputChange = (event: React.FormEvent<HTMLInputElement>): void => {
+    const onInputChange = (event: React.FormEvent<HTMLInputElement>) => {
         const {currentTarget} = event;
         const {value} = currentTarget;
 
-        // if the first character is not a hash, add a hash
-        const hashValue = value.startsWith('#') ? value : `#${value}`;
+        onChange(value);
+    }
 
-        // the input won't work because if the colour is invalid, it doesn't update
-        const newColor = value ? parseToHsv(hashValue) : [];
+    const handleHueChange = (hueValue: number) => {
 
-        const newColorValid = newColor.filter((colorValue) => colorValue >= 0);
+        const newColorAsHSV = [hueValue, saturation, colorValue];
 
-        const isValidUpdate = newColorValid.length === 4;
+        onChange(hsvToHex(newColorAsHSV));
+    }
 
-        setInputValue(hashValue);
-
-        if (isValidUpdate) {
-            update(newColor);
-        }
-
-    };
+    const onFocus = () => {
+        setIsActive(true);
+    }
 
     const onToggleActive = () => {
         setIsActive(!isActive);
@@ -162,12 +120,7 @@ const ColorPicker = ({
         onClose();
     }
 
-    const [hue, saturation, value] = color;
-
-    const displayColor = initLoading ? defaultColor : inputValue;
-
     const activeProperty = isColorpickerControlledOpen !== undefined ? isColorpickerControlledOpen : isActive;
-
 
     return (
         <div
@@ -185,13 +138,13 @@ const ColorPicker = ({
                 {label}
             </label>
             <div className="cmds-colorpicker__inner">
-                <ColorpickerOutput background={defaultColor} onClick={onFocus} />
+                <ColorpickerOutput background={color} onClick={onFocus} />
                 <div className="picker picker-right">
                     <div id={`colorpicker-${id}`} style={{maxWidth: '202px'}} className="colorpicker-container is-horizontal">
                         <div className="colorpicker__preview">
                             <button
                                 className="cmds-colorpicker__preview-box"
-                                style={{backgroundColor: toRgbString(color)}}
+                                style={{backgroundColor: toRgbString(colorAsHSV)}}
                                 onClick={onToggleActive}
                             />
                             <input
@@ -204,9 +157,9 @@ const ColorPicker = ({
                                     }
                                 }}
                                 spellCheck={false}
-                                maxLength={7}
+                                maxLength={15}
                                 onChange={onInputChange}
-                                value={displayColor}
+                                value={color}
                                 ref={inputRef}
                                 id={id}
                             />
@@ -221,10 +174,10 @@ const ColorPicker = ({
                                         {beforeMapSlot}
                                         <MapSquare
                                             x={saturation}
-                                            y={value}
+                                            y={colorValue}
                                             max={100}
-                                            className={isDark(color) ? 'is-dark' : 'is-light'}
-                                            backgroundColor={getBackgroundHue(color)}
+                                            className={isDark(colorAsHSV) ? 'is-dark' : 'is-light'}
+                                            backgroundColor={getBackgroundHue(colorAsHSV)}
                                             onChange={handleSaturationValueChange}
                                         />
 
