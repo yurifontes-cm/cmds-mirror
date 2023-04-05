@@ -29,7 +29,7 @@
 }
 
 .cmds-tr .cmds-td:first-child {
-    padding-left: rem($cmds-table-data-th-td-left-spacing);
+    padding-right: rem($cmds-table-data-th-td-left-spacing); // todo: rename this var
 }
 
 .cmds-tr .cmds-td.cmds-td--actions {

@@ -308,7 +308,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     <tr>
                         {(exampleState.tableRow === 'component' && exampleState.isSelectable) && (
                             <Th
-                                width={exampleState.isFavoriteEnabled ? '0' : '16px'}
+                                width="36px"
                                 textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                                 cellSpacing={
                                     exampleState.isSelectable || exampleState.isFavoriteEnabled

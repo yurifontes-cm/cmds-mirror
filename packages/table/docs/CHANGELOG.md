@@ -1,6 +1,7 @@
 #### 20.0.0 (3 Apr 2023)
+* Change: Show `isSelectable` checkboxes at all times in the Table.
 * Fix: Vertical alignment of checkbox in selectable table.
-* Remove: `hasStickyHeaderCover` property from `Table`. Its behaviour will now be automatically applied any time `isSticky={true}`.
+* Remove: `hasStickyHeaderCover` property from `Table`. It is no longer needed as checkboxes are visible in the table at all times.
 * Remove: `isMenuVisible` property from `Tr`.
 * Remove: `hasSubtleLink` property from `Td`.
 

@@ -61,14 +61,6 @@ interface TrProps {
      */
     isSelectable?: boolean;
     /**
-     * Signals if the selectable checkboxes are visible.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
-     * - `onSelect` must be defined
-     */
-    isSelectableVisible?: boolean;
-    /**
      * Signals if the component is selected. Controls the checkbox.
      *
      * Requirements:
@@ -121,7 +113,6 @@ const Tr = ({
     isFavorited,
     isHighlighted,
     isSelectable,
-    isSelectableVisible,
     isSelected,
     id,
     isActive,
@@ -141,19 +132,19 @@ const Tr = ({
                 'is-highlighted': isHighlighted,
                 'is-disabled': isDisabled,
                 'is-selectable': isSelectable,
-                'is-selectable--visible': !isDisabled && isSelectableVisible,
-                'is-selectable--hidden': isDisabled || isSelectableVisible === false,
+                'is-selectable--visible': !isDisabled,
+                'is-selectable--hidden': isDisabled,
                 'is-selected': isSelected,
                 'is-favorite': isFavoriteEnabled,
             })}>
             {isSelectable && onSelect && (
-                <td className="cmds-td">
+                <td className="cmds-td cmds-td--vertical-align-middle">
                     <div className="cmds-td__checkbox-wrapper">
                         <SolarCheckbox
                             className="cmds-td__checkbox"
                             id={`tr-choice-${id}`}
                             checked={isSelected}
-                            disabled={isSelectableVisible === false} // disallow keyboard access to component
+                            disabled={isDisabled} // disallow keyboard access to component
                             hideLabel={true}
                             name="selectable-table"
                             label={label as string}

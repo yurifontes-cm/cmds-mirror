@@ -26,7 +26,6 @@
 /**
  * Table: Th.
  *
- * 1. Apply padding to first Th in data-table.
  * 2. Sledgehammer automatic left padding in data-table Th.
  */
 
@@ -39,10 +38,6 @@
 
 .cmds-th:not(:first-child) {
     padding-left: rem($cmds-table-th-left-spacing);
-}
-
-.cmds-table:not(.cmds-table--cellspacing-none) .cmds-th:first-child {
-    padding-left: rem($cmds-table-data-th-first-child-left-spacing); // [1]
 }
 
 .cmds-th.cmds-th--cellspacing-none,

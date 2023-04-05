@@ -53,44 +53,11 @@
 
 .cmds-tr.is-selectable .cmds-td__checkbox-wrapper {
     align-items: center;
-    bottom: 0;
     display: flex;
-    left: rem(-$cmds-g-space-small);
-    position: absolute;
-    top: 0;
-    transform: none;
+    justify-content: center;
+    height: 100%;
 }
-
-.cmds-tr.is-selectable .cmds-td__checkbox {
-    opacity: 0;
-    transition: opacity 0.1s $cmds-g-transition-ease-out;
-}
-
-.cmds-tr.is-selectable:not(.is-selectable--hidden):hover .cmds-td__checkbox,
-.cmds-tr.is-selectable:not(.is-selectable--hidden):focus .cmds-td__checkbox,
-.cmds-tr.is-selectable .cmds-td__checkbox:focus-within {
-    opacity: 1;
-}
-
-/**
- * Checkboxes always visible.
- */
-
-.cmds-tr.is-selectable.is-selectable--visible .cmds-td__checkbox {
-    opacity: 1;
-}
-
-/**
- * Checkboxes hidden.
- */
 
 .cmds-tr.is-selectable.is-selectable--hidden .cmds-td__checkbox {
-    opacity: 0;
     pointer-events: none;
-}
-
-@media (min-width: 768px) {
-    .cmds-tr.is-selectable .cmds-td__checkbox-wrapper {
-        left: rem(-$cmds-g-space-medium);
-    }
 }

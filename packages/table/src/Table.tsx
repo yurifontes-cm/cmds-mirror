@@ -70,7 +70,6 @@ const Table = ({
         {
             'cmds-table': true,
             [`cmds-table--is-sticky`]: isSticky,
-            [`cmds-table--has-sticky-header-cover`]: isSticky,
             [`cmds-table--density-${density}`]: density,
             [`cmds-table--is-flexible`]: isFlexible,
             [`cmds-table--${appearance}`]: appearance,
