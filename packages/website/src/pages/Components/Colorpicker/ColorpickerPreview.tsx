@@ -1,33 +1,19 @@
-import React, {Component} from 'react';
+import React, {useState} from 'react';
 import {ColorPicker} from '@cmds/colorpicker';
 
-class ColorpickerExample extends Component<any, any> {
-    constructor(props: any) {
-        super(props);
+const ColorpickerPreview = () => {
+    const [color, setColor] = useState('#cc0000');
 
-        this.state = {
-            color: '#bada55',
-        };
-    }
-
-    handleColorChange = (color: any) => {
-        this.setState({color});
-    };
-
-    render() {
-        const {color} = this.state;
-
-        return (
-            <ColorPicker
-                defaultColor={color}
-                onChange={this.handleColorChange}
-                label="Colorpicker preview"
-                id="preview"
-            />
-        );
-    }
+    return (
+        <ColorPicker
+            color={color}
+            onChange={(newColor) => {
+                setColor(newColor);
+            }}
+            label="Colorpicker preview"
+            id="preview"
+        />
+    )
 }
-
-const ColorpickerPreview = () => <ColorpickerExample />;
 
 export {ColorpickerPreview};
