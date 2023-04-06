@@ -2,11 +2,11 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-g-colorpicker-spacing: 20px;
-    --cmds-g-colorpicker-internal-spacing: 10px;
-    --cmds-g-colorpicker-width: 320px;
-    --cmds-g-colorpicker-output-gutter: 8px;
-    --cmds-g-colorpicker-output-swatch-size: 32px;
+    --cmds-g-colorpicker-spacing: px($cmds-colorpicker-spacing);
+    --cmds-g-colorpicker-internal-spacing: px($cmds-colorpicker-internal-spacing);
+    --cmds-g-colorpicker-width: px($cmds-colorpicker-width);
+    --cmds-g-colorpicker-output-gutter: px($cmds-colorpicker-output-gutter);
+    --cmds-g-colorpicker-output-swatch-size: px($cmds-colorpicker-output-size);
     --cmds-g-colorpicker-popup-background: $cmds-colorpicker-background;
     --cmds-g-colorpicker-map-border-color: $cmds-g-color-grey-300;
 }
