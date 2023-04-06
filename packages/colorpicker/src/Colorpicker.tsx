@@ -6,13 +6,8 @@ import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ColorKeys} from './Keys';
 import {ColorpickerOutput} from './ColorpickerOutput';
 import {namedColorDictionary} from './namedColorDictionary';
-import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
-import {parseCSSColorString} from './colorHelpers';
-
-import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
+import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue, convertColorToAcceptedHex} from './colorHelpers';
 import './Colorpicker.scss';
-import {rgbToHex} from '@cm-utils/rgb-to-hex';
-
 
 type ColorPickerProps = {
     /*
@@ -131,49 +126,13 @@ const ColorPicker = ({
         setIsActive(true);
     }
 
-    const applyColorConversion = () => {
-
-        const namedMatch = namedColorDictionary[color];
-
-        const RGBArray = colorStringToRgb(color);
-
-        const isRGBArray = Array.isArray(RGBArray);
-
-        const parsedCSSString = parseCSSColorString(color);
-
-        const isValidHexString = colorStringToRgb(`#${color}`).filter((c) => !isNaN(c)).length >= 3;
-
-        if (isValidHexString) {
-            onChange(`#${color}`);
-            return;
-        }
-
-        if (namedMatch) {
-            onChange(namedMatch);
-            return;
-        }
-
-        if (isRGBArray) {
-            onChange(rgbToHex(RGBArray));
-            return;
-        }
-
-        if (parsedCSSString && parsedCSSString.prefix === 'hsv') {
-            onChange(hsvToHex(parsedCSSString.args));
-            return;
-        }
-
-        // if no valid color is applied at this point - set to the last valid color
-        onChange(hsvToHex(lastValidColor));
-    }
-
     const onToggleActive = () => {
         setIsActive(!isActive);
     }
 
     const onToggleClosed = () => {
 
-        applyColorConversion();
+        onChange(convertColorToAcceptedHex(color, lastValidColor));
         setIsActive(false);
         onClose();
     }
