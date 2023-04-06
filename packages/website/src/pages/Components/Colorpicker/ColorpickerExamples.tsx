@@ -165,16 +165,24 @@ const ColorpickerExamples = () => {
                 hiddenProps={['isManual']}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {ColorPicker} from '@cmds/colorpicker';
+import {ColorPicker} from '@cmds/colorpicker';${exampleState.hasBeforeMapSlot ? `
+import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
+import {rgbToHex} from '@cm-utils/rgb-to-hex';
+` : ''}
 
 const Example = () => {
 
-    const [color, setColor] = useState('#cc0000');
+    const [color, setColor] = useState('#cc0000');${exampleState.hasBeforeMapSlot ? `
+    
+    const updateColorWithRGB = (rbgString: string) => {
+        const rgbAsArray = colorStringToRgb(rbgString);
+
+        setColor(rgbToHex(rgbAsArray));
+    }`: ``}
     ${
         exampleState.isManual
             ? `
-    const [isPickerActive, setPickerActive] = useState(${isPickerActive});
-`
+    const [isPickerActive, setPickerActive] = useState(${isPickerActive});`
             : ''
     }
     return (
@@ -192,9 +200,25 @@ const Example = () => {
                 : ``
         }
             id="example-colorpicker"
-            defaultColor={color}
-            onChange={(color) => {
-                setColor(color);
+            color={color} ${exampleState.hasBeforeMapSlot ? `
+            beforeMapSlot={<div style={{paddingBottom: '4px'}}>
+                <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
+                <div style={{display: 'flex', gap: '4px'}}>
+                    <button
+                        style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(68, 168, 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                            updateColorWithRGB('rgb(68, 168, 199)');
+                }} />
+                    <button
+                        style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(201, 84, 84)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                            updateColorWithRGB('rgb(201, 84, 84)');
+                }} />
+                    <button style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(155 68 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                        updateColorWithRGB('rgb(155, 68, 199)');
+                    }} />
+                </div>
+            </div>}` : ''}
+            onChange={(newColor) => {
+                setColor(newColor);
             }}${
                 exampleState.label
                     ? `
