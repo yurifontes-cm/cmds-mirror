@@ -42,10 +42,6 @@
         width: 100%;
     }
 
-    .cmds-table.cmds-table--is-sticky:not(.cmds-table--cellspacing-none) .cmds-th:first-child {
-        padding-left: rem($cmds-table-data-th-td-left-spacing);
-    }
-
     // sticky + density x-compact
     .cmds-table.cmds-table--density-x-compact.cmds-table--is-sticky .cmds-th {
         height: rem($cmds-th-sticky-base-compact-height);

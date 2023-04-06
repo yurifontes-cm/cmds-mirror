@@ -71,7 +71,7 @@ const variables = [
         displayProperty: 'padding',
     },
     {
-        'id': '$cmds-table-data-th-td-left-spacing',
+        'id': '$cmds-table-tr-selectable-checkbox-right-spacing',
         'value': '$cmds-g-space-small',
         category: categories.spacing,
         displayProperty: 'padding',

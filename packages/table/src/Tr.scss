@@ -29,10 +29,6 @@
     border-color: transparent;
 }
 
-.cmds-tr .cmds-td:first-child {
-    padding-right: rem($cmds-table-data-th-td-left-spacing); // todo: rename this var
-}
-
 .cmds-tr .cmds-td.cmds-td--actions {
     padding-left: rem($cmds-g-space-small);
     position: relative;
