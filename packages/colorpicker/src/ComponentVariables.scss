@@ -1,8 +1,9 @@
 @import '@cmds/css-internal/index.scss';
 
-$cmds-colorpicker-width: 304;
-$cmds-colorpicker-height: 338;
+$cmds-colorpicker-width: 320;
 $cmds-colorpicker-spacing: 20;
+$cmds-colorpicker-output-gutter: 8;
+$cmds-colorpicker-internal-spacing: 10;
 $cmds-colorpicker-background: $cmds-g-color-white;
 $cmds-colorpicker-border-radius: 0.25em;
 $cmds-colorpicker-border-color: rgba(0, 0, 0, 0.2);

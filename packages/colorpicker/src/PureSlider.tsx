@@ -1,7 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
 import {ColorpickerHelper} from './ColorpickerHelper';
-import './pure-slider.scss';
 
 type PureSliderProps = {
     max: number;
