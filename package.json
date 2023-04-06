@@ -64,7 +64,7 @@
     "@cmds/close-button": "^1.0.3",
     "@cmds/cm-header": "^17.1.3",
     "@cmds/codeblock": "^4.0.1",
-    "@cmds/colorpicker": "^4.0.0",
+    "@cmds/colorpicker": "^5.0.0",
     "@cmds/css-global": "^17.1.0",
     "@cmds/css-internal": "^7.1.0",
     "@cmds/date-picker": "^2.0.2",
