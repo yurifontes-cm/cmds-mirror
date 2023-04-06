@@ -1,4 +1,5 @@
 import React, {Component, useState} from 'react';
+import classNames from 'classnames';
 import {Table, Tr, Th, Td} from '../src';
 import {selectableTableData, tableActionsData} from './selectableTableData';
 import {InfoIcon} from '@cmds/icon';
@@ -354,6 +355,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             </div>
                         </Th>
                         <Th
+                            className={classNames({
+                                'c-table-preview-cell-edited': exampleState.hasCustomActions,
+                                'c-table-preview-cell-edited--wide': exampleState.hasCustomLinkActions,
+                            })}
                             width="19%"
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}
@@ -397,7 +402,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                     width: '246px',
                                                     justifyContent: 'flex-end',
                                                     height: '100%',
-                                                    paddingRight: '8px',
+                                                    right: '-8px',
+                                                    position: 'absolute',
                                                 }}>
                                                 <button
                                                     style={{
@@ -422,7 +428,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                     width: '246px',
                                                     justifyContent: 'flex-end',
                                                     height: '100%',
-                                                    paddingRight: '8px',
+                                                    right: '-8px',
+                                                    position: 'absolute',
                                                 }}>
                                                 <a
                                                     className="c-table-preview__custom-action-slot"
@@ -463,6 +470,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     />
                                 </Td>
                                 <Td
+                                    className={classNames({
+                                        'c-table-preview-cell-edited': exampleState.hasCustomActions,
+                                        'c-table-preview-cell-edited--wide': exampleState.hasCustomLinkActions,
+                                    })}
                                     minWidth={exampleState.isOverflow ? `200px` : undefined}
                                     verticalAlign={exampleState.verticalAlign}
                                     textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}

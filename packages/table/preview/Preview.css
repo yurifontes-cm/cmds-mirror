@@ -59,12 +59,20 @@
     text-decoration: none;
 }
 
+.c-table-preview-cell-edited {
+    padding-right: 50px;
+}
+
+.c-table-preview-cell-edited--wide {
+    padding-right: 78px;
+}
+
 .c-table-preview__other-actions {
     width: 48px;
 }
 
 @media (min-width: 768px) {
     .c-table-preview__other-actions {
-        width: 72px;
+        width: 56px;
     }
 }

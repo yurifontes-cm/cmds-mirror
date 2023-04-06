@@ -90,7 +90,7 @@ const variables = [
     },
     {
         'id': '$cmds-table-data-td-actions-width',
-        'value': '72',
+        'value': '56',
         category: categories.size,
         displayProperty: 'padding',
     },
