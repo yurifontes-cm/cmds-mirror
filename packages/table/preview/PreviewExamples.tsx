@@ -7,6 +7,8 @@ import {IconButton} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Tooltip, TooltipControlled} from '@cmds/tooltip';
 
+import {Checkbox} from '@cmds/checkbox';
+
 const controls = [
     {
         name: 'Table contents',
@@ -241,8 +243,14 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
+    const tableId = `table-preview`;
+
     const [selectedRows, updateSelectedRows] = useState([] as any);
     const [favoritedRows, updateFavoritedRows] = useState([] as any);
+    const isAllSelected = selectedRows.length === selectableTableData.length;
+    const isIndeterminateSelected = !isAllSelected && selectedRows.length !== 0;
+
+    const toggleSelectAll = () => updateSelectedRows(isAllSelected ? [] : selectableTableData.map((row) => row.id));
 
     const onSelectChange = (rowId: string) => {
         const isSelected = (selectedRows as any).includes(rowId);
@@ -296,7 +304,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 </div>
             }
             <Table
-                id="table-preview"
+                id={tableId}
                 isSticky={exampleState.isSticky}
                 appearance={exampleState.appearance}
                 density={exampleState.density}
@@ -311,18 +319,30 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             <Th
                                 width="36px"
                                 textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                                verticalAlign="middle"
                                 cellSpacing={
                                     exampleState.isSelectable || exampleState.isFavoriteEnabled
                                         ? 'none'
                                         : undefined
                                 }
                             >
-                                <span className="cmds-g-visuallyhidden">Select</span>
+                                <div className="c-table-preview__select-all">
+                                    <Checkbox
+                                        id={`tr-choice-select-all-${tableId}`}
+                                        checked={isAllSelected}
+                                        isIndeterminate={isIndeterminateSelected}
+                                        hideLabel={true}
+                                        name="selectable"
+                                        label="Select all items"
+                                        onChange={toggleSelectAll}
+                                    />
+                                </div>
                             </Th>
                         )}
                         <Th
                             minWidth={exampleState.isOverflow ? `600px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                            verticalAlign="middle"
                             cellSpacing={
                                 exampleState.isSelectable || exampleState.isFavoriteEnabled
                                     ? 'none'
@@ -334,6 +354,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             width="19%"
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                            verticalAlign="middle"
                         >
                             <div style={{alignItems: 'center', display: 'inline-flex'}}>
                                 <div style={{marginRight: '4px'}}>Something fun</div>
@@ -362,6 +383,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             width="19%"
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}
+                            verticalAlign="middle"
                         >
                             Last edited
                         </Th>
@@ -442,7 +464,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     </React.Fragment>
                                 }
                                 isActionsHidden={selectedRows.length > 0}
-                                id={item.id}
+                                id={`${tableId}-${item.id}`}
                                 actions={tableActionsData}
                                 href={item.href}
                                 label={item.campaignName}
@@ -463,7 +485,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                                 >
                                     <Tooltip
-                                        id={item.id}
+                                        id={`${tableId}-${item.id}`}
                                         tooltipSlot="I think we’d better go"
                                         tooltipTriggerSlot="Fun extra cell"
                                         position="top-center"

@@ -8,6 +8,7 @@
 @import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
+@import '@cmds/checkbox/dist/component.css';
 @import '@solar/react-checkbox/dist/style.css';
 
 @font-face {
@@ -57,6 +58,35 @@
     color: inherit;
     padding: 4px 8px;
     text-decoration: none;
+}
+
+.c-table-preview__select-all {
+    /** props copied from Tr.scss */
+/*    --solar-interface-checkbox-box-border-color: $cmds-g-color-grey-medium;*/
+    --solar-interface-checkbox-box-border-color: #bebec2;
+    --solar-interface-checkbox-hover-box-border-color: var(--solar-interface-checkbox-box-border-color);
+/*    --solar-interface-checkbox-focus-box-border-color: $cmds-g-color-blue-400;*/
+    --solar-interface-checkbox-focus-box-border-color: #63b1f9;
+    --solar-interface-checkbox-box-border-weight: 2px;
+    --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
+    --solar-interface-checkbox-box-top: 0;
+    --solar-interface-checkbox-box-height: 20px;
+    --solar-interface-checkbox-box-width: 20px;
+    --solar-interface-checkbox-tick-top: 4px;
+    --solar-interface-checkbox-tick-short-tail-length: 6px;
+    --solar-interface-checkbox-tick-long-tail-length: 11px;
+    --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
+    --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
+    --solar-interface-checkbox-focus-box-inner-ring-size: 4px;
+    --solar-interface-checkbox-focus-box-inner-ring-color: rgba(240, 240, 240, 0.5);
+/*    --solar-interface-checkbox-checked-hover-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-box-background: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;*/
+    --solar-interface-checkbox-checked-hover-box-border-color: #63b1f9;
+    --solar-interface-checkbox-checked-box-border-color: #63b1f9;
+    --solar-interface-checkbox-checked-box-background: #63b1f9;
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: #63b1f9;
 }
 
 .c-table-preview-cell-edited {
