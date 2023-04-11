@@ -1,0 +1,42 @@
+@import '@cmds/css-internal/index.scss';
+
+.cmds-table-header__checkbox {
+    --solar-interface-checkbox-box-border-color: $cmds-g-color-grey-medium;
+    --solar-interface-checkbox-hover-box-border-color: var(--solar-interface-checkbox-box-border-color);
+    --solar-interface-checkbox-focus-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-box-border-weight: 2px;
+    --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
+    --solar-interface-checkbox-box-top: 0;
+    --solar-interface-checkbox-box-height: 20px;
+    --solar-interface-checkbox-box-width: 20px;
+    --solar-interface-checkbox-tick-top: 4px;
+    --solar-interface-checkbox-tick-short-tail-length: 6px;
+    --solar-interface-checkbox-tick-long-tail-length: 11px;
+    --solar-interface-checkbox-hover-box-inner-ring-size: 4px;
+    --solar-interface-checkbox-hover-box-inner-ring-color: rgba(240, 240, 240, 0.5);
+    --solar-interface-checkbox-focus-box-inner-ring-size: 4px;
+    --solar-interface-checkbox-focus-box-inner-ring-color: rgba(240, 240, 240, 0.5);
+    --solar-interface-checkbox-checked-hover-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-box-background: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-checked-focus-box-outer-ring-color: $cmds-g-color-blue-400;
+}
+
+.cmds-table-header.cmds-table-header--is-indeterminate .cmds-table-header__checkbox {
+    --solar-interface-checkbox-box-border-color: #63b1f9;
+    --solar-interface-checkbox-box-background: #63b1f9;
+
+    position: relative;
+}
+
+.cmds-table-header.cmds-table-header--is-indeterminate .cmds-table-header__checkbox::after {
+    border-bottom: 2px solid #fff;
+    content: '';
+    display: flex;
+    height: 0;
+    justify-content: center;
+    left: 5px;
+    position: absolute;
+    width: 10px;
+    top: calc(50% - 1px);
+}

@@ -1,5 +1,6 @@
 #### 20.0.0 (3 Apr 2023)
 * Change: Show `isSelectable` checkboxes at all times in the Table, and integrate checkboxes into the table layout.
+* Add: New `TableHeader` component to create a table header and apply “Select all” functionality.
 * Change: Remove padding to left and right of table so that items are flush with the edges.
 * Fix: Vertical alignment of checkbox in selectable table.
 * Remove: `hasStickyHeaderCover` property from `Table`. It is no longer needed as checkboxes are visible in the table at all times.

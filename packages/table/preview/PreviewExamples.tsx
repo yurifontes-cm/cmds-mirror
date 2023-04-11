@@ -1,6 +1,6 @@
 import React, {Component, useState} from 'react';
 import classNames from 'classnames';
-import {Table, Tr, Th, Td} from '../src';
+import {Table, TableHeader, Tr, Th, Td} from '../src';
 import {selectableTableData, tableActionsData} from './selectableTableData';
 import {InfoIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
@@ -282,6 +282,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
         }
     }
 
+    const showSelectAllCheckbox = exampleState.tableRow === 'component' && exampleState.isSelectable;
+
     return (
         <div className="c-table-preview" style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}>
             {exampleState.hasStickyOffset &&
@@ -313,33 +315,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
             >
                 <thead>
-                    <tr>
-                        {(exampleState.tableRow === 'component' && exampleState.isSelectable) && (
-                            <Th
-                                width="36px"
-                                textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
-                                verticalAlign="middle"
-                                cellSpacing={
-                                    exampleState.isSelectable || exampleState.isFavoriteEnabled
-                                        ? 'none'
-                                        : undefined
-                                }
-                            >
-                                <div className={classNames({
-                                    'c-table-preview-select-all-checkbox': true,
-                                    'c-table-preview-select-all-checkbox--is-indeterminate': isIndeterminateSelected,
-                                })}>
-                                    <Checkbox
-                                        id={`tr-choice-select-all-${tableId}`}
-                                        checked={isAllSelected}
-                                        hideLabel={true}
-                                        name="selectable"
-                                        label="Select all items"
-                                        onChange={toggleSelectAll}
-                                    />
-                                </div>
-                            </Th>
-                        )}
+                    <TableHeader
+                        id={tableId}
+                        isIndeterminateSelected={isIndeterminateSelected}
+                        isSelectAllChecked={isAllSelected}
+                        onSelectAllChange={showSelectAllCheckbox ? toggleSelectAll : null}
+                    >
                         <Th
                             minWidth={exampleState.isOverflow ? `600px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
@@ -393,7 +374,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 <span className="cmds-g-visuallyhidden">Other actions</span>
                             </Th>
                         }
-                    </tr>
+                    </TableHeader>
                 </thead>
                 <tbody>
                     {exampleState.tableRow === 'component' ? (
