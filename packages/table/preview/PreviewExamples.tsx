@@ -6,8 +6,7 @@ import {InfoIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Tooltip, TooltipControlled} from '@cmds/tooltip';
-
-import {Checkbox} from '@cmds/checkbox';
+import {Checkbox} from '@solar/react-checkbox';
 
 const controls = [
     {
@@ -326,11 +325,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                         : undefined
                                 }
                             >
-                                <div className="c-table-preview__select-all">
+                                <div className={classNames({
+                                    'c-table-preview-select-all-checkbox': true,
+                                    'c-table-preview-select-all-checkbox--is-indeterminate': isIndeterminateSelected,
+                                })}>
                                     <Checkbox
                                         id={`tr-choice-select-all-${tableId}`}
                                         checked={isAllSelected}
-                                        isIndeterminate={isIndeterminateSelected}
                                         hideLabel={true}
                                         name="selectable"
                                         label="Select all items"

@@ -60,7 +60,7 @@
     text-decoration: none;
 }
 
-.c-table-preview__select-all {
+.c-table-preview-select-all-checkbox {
     /** props copied from Tr.scss */
 /*    --solar-interface-checkbox-box-border-color: $cmds-g-color-grey-medium;*/
     --solar-interface-checkbox-box-border-color: #bebec2;
@@ -87,6 +87,25 @@
     --solar-interface-checkbox-checked-box-border-color: #63b1f9;
     --solar-interface-checkbox-checked-box-background: #63b1f9;
     --solar-interface-checkbox-checked-focus-box-outer-ring-color: #63b1f9;
+}
+
+.c-table-preview-select-all-checkbox--is-indeterminate {
+    --solar-interface-checkbox-box-border-color: #63b1f9;
+    --solar-interface-checkbox-box-background: #63b1f9;
+
+    position: relative;
+}
+
+.c-table-preview-select-all-checkbox--is-indeterminate::after {
+    border-bottom: 2px solid #fff;
+    content: '';
+    display: flex;
+    height: 0;
+    justify-content: center;
+    left: 5px;
+    position: absolute;
+    width: 10px;
+    top: calc(50% - 1px);
 }
 
 .c-table-preview-cell-edited {
