@@ -272,9 +272,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     const getStyles = {
-        'default': {
-            paddingTop: '1.5rem',
-        },
         'overflow': {
             maxWidth: '700px',
             overflowX: 'auto',
@@ -317,7 +314,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <thead>
                     <TableHeader
                         id={tableId}
-                        isIndeterminateSelected={isIndeterminateSelected}
+                        hasActions={exampleState.tableRow === 'component' ? true : false}
+                        isSelectAllIndeterminate={isIndeterminateSelected}
                         isSelectAllChecked={isAllSelected}
                         onSelectAllChange={showSelectAllCheckbox ? toggleSelectAll : null}
                     >
@@ -369,11 +367,6 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         >
                             Last edited
                         </Th>
-                        {exampleState.tableRow === 'component' &&
-                            <Th className="c-table-preview__other-actions">
-                                <span className="cmds-g-visuallyhidden">Other actions</span>
-                            </Th>
-                        }
                     </TableHeader>
                 </thead>
                 <tbody>

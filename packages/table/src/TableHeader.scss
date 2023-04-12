@@ -23,8 +23,8 @@
 }
 
 .cmds-table-header.cmds-table-header--is-indeterminate .cmds-table-header__checkbox {
-    --solar-interface-checkbox-box-border-color: #63b1f9;
-    --solar-interface-checkbox-box-background: #63b1f9;
+    --solar-interface-checkbox-box-border-color: $cmds-g-color-blue-400;
+    --solar-interface-checkbox-box-background: $cmds-g-color-blue-400;
 
     position: relative;
 }
@@ -37,6 +37,14 @@
     justify-content: center;
     left: 5px;
     position: absolute;
-    width: 10px;
     top: calc(50% - 1px);
+    width: 10px;
+}
+
+/**
+ * Width of header cell = width of actions overflow menu (32px) + left padding (24px).
+ */
+
+.cmds-table-header__actions {
+    width: 56px;
 }

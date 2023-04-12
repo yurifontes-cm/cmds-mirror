@@ -54,9 +54,9 @@
 .cmds-tr.is-selectable .cmds-td__checkbox-wrapper {
     align-items: center;
     display: flex;
-    justify-content: center;
     height: 100%;
-    padding-right: rem($cmds-table-tr-selectable-checkbox-right-spacing); // todo: rename this var
+    justify-content: center;
+    padding-right: rem($cmds-table-tr-selectable-checkbox-right-spacing);
 }
 
 .cmds-tr.is-selectable.is-selectable--hidden .cmds-td__checkbox {

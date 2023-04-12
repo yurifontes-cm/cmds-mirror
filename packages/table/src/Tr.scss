@@ -17,6 +17,7 @@
     align-items: center;
     display: flex;
     justify-content: flex-end;
+    width: rem($cmds-g-space-medium);
 }
 
 .cmds-tr:hover .cmds-overflow-menu__trigger {

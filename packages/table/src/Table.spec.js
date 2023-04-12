@@ -2,6 +2,7 @@ import {render, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Table} from './Table';
+import {TableHeader} from './TableHeader';
 import {Td} from './Td';
 import {Th} from './Th';
 import {Tr} from './Tr';
@@ -715,5 +716,119 @@ describe('Sticky header table', () => {
         );
 
         expect(container.querySelector('.cmds-table.cmds-table--is-sticky')).toHaveStyle('--cmds-interface-table-sticky-offset: 60px');
+    });
+});
+
+describe('TableHeader', () => {
+    it('should render table header correctly', () => {
+        const {container} = render(
+            <Table id="sticky" appearance="data-table" isSticky={true}>
+                <thead>
+                    <TableHeader
+                        id="header-test"
+                        onSelectAllChange={() => {}}
+                    >
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </TableHeader>
+                </thead>
+                <tbody>
+                    <Tr
+                        isSelectable={true}
+                        onSelect={() => {}}
+                        id="1"
+                        actions={[
+                            {
+                                id: 'duplicate',
+                                name: 'Duplicate',
+                                onClick: () => {
+                                    console.log('you clicked duplicate');
+                                },
+                            },
+                            {
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
+                                onClick: () => {
+                                    console.log('you clicked run a design and spam test');
+                                },
+                            },
+                            {
+                                id: 'delete-campaign',
+                                name: 'Delete',
+                                onClick: () => {
+                                    console.log('you clicked delete');
+                                },
+                                isDestructiveAction: true,
+                            },
+                        ]}
+                        href="https://cmds.campmon.com/">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(container.querySelectorAll('.cmds-table-header').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-table-header__checkbox').length).toEqual(1);
+    });
+
+    it('should render with indeterminate checkbox', () => {
+        const {container} = render(
+            <Table id="sticky" appearance="data-table" isSticky={true}>
+                <thead>
+                    <TableHeader
+                        id="header-test"
+                        onSelectAllChange={() => {}}
+                        isSelectAllIndeterminate={true}
+                    >
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </TableHeader>
+                </thead>
+                <tbody>
+                    <Tr
+                        isSelectable={true}
+                        onSelect={() => {}}
+                        id="1"
+                        actions={[
+                            {
+                                id: 'duplicate',
+                                name: 'Duplicate',
+                                onClick: () => {
+                                    console.log('you clicked duplicate');
+                                },
+                            },
+                            {
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
+                                onClick: () => {
+                                    console.log('you clicked run a design and spam test');
+                                },
+                            },
+                            {
+                                id: 'delete-campaign',
+                                name: 'Delete',
+                                onClick: () => {
+                                    console.log('you clicked delete');
+                                },
+                                isDestructiveAction: true,
+                            },
+                        ]}
+                        href="https://cmds.campmon.com/">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(container.querySelectorAll('.cmds-table-header.cmds-table-header--is-indeterminate').length).toEqual(1);
     });
 });

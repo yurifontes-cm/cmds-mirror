@@ -10,13 +10,17 @@ interface TableHeaderProps {
      */
     children: React.ReactNode | React.ReactNode[];
     /**
+     * Signals if the table rows have actions (in an overflow menu).
+     */
+    hasActions?: boolean;
+    /**
      * A unique identifier for the component.
      */
     id: string;
     /**
      * Signals if the “Select all” checkbox is in an indeterminate state.
      */
-    isIndeterminateSelected?: boolean;
+    isSelectAllIndeterminate?: boolean;
     /**
      * Signals if the “Select all” checkbox is in a checked state.
      */
@@ -29,8 +33,9 @@ interface TableHeaderProps {
 
 const TableHeader = ({
     children,
+    hasActions = true,
     id,
-    isIndeterminateSelected,
+    isSelectAllIndeterminate,
     isSelectAllChecked,
     onSelectAllChange,
     ...props
@@ -41,7 +46,7 @@ const TableHeader = ({
             {...props}
             className={classNames({
                 'cmds-table-header': true,
-                'cmds-table-header--is-indeterminate': isIndeterminateSelected,
+                'cmds-table-header--is-indeterminate': isSelectAllIndeterminate,
             })}>
             {onSelectAllChange && (
                 <Th
@@ -62,6 +67,11 @@ const TableHeader = ({
                 </Th>
             )}
             {children}
+            {hasActions && (
+                <Th className="cmds-table-header__actions">
+                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                </Th>
+            )}
         </tr>
     );
 }
