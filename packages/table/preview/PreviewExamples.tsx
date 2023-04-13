@@ -374,16 +374,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
                         selectableTableData.map((item, i) => (
                             <Tr
                                 key={`key-${i}`}
-                                onSelect={() => onSelectChange(item.id)}
-                                isSelectable={exampleState.isSelectable}
-                                isSelectableVisible={selectedRows.length >= 1 ? true : undefined}
+                                onSelect={exampleState.isSelectable ? () => onSelectChange(item.id) : undefined}
                                 isSelected={
                                     exampleState.isSelectable && selectedRows.includes(item.id)
                                         ? true
                                         : false
                                 }
-                                onFavorite={() => onFavoriteChange(item.id)}
-                                isFavoriteEnabled={exampleState.isFavoriteEnabled}
+                                onFavorite={exampleState.isFavoriteEnabled ? () => onFavoriteChange(item.id) : undefined}
                                 isFavorited={
                                     exampleState.isFavoriteEnabled && favoritedRows.includes(item.id)
                                         ? true

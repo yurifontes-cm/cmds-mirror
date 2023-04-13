@@ -383,7 +383,7 @@ describe('Table', () => {
         );
     });
 
-    it('should render checkbox only when isSelectable is true and onSelect is supplied', () => {
+    it('should render checkbox when onSelect is supplied', () => {
         const {container} = render(
             <Table id="selectable" appearance="data-table">
                 <thead>
@@ -395,7 +395,6 @@ describe('Table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[
@@ -429,7 +428,6 @@ describe('Table', () => {
                         </Td>
                     </Tr>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="2"
                         actions={[
@@ -484,7 +482,6 @@ describe('Table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         isActionsHidden={true}
                         onSelect={() => {}}
                         id="1"
@@ -540,7 +537,6 @@ describe('Table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[
@@ -593,7 +589,7 @@ describe('Table', () => {
                     </tr>
                 </thead>
                 <tbody>
-                    <Tr isFavoriteEnabled={true} onFavorite={testFn} id="1">
+                    <Tr onFavorite={testFn} id="1">
                         <Td verticalAlign="middle">Down to the Sea</Td>
                         <Td verticalAlign="middle" textAlign="right">
                             3 minutes ago
@@ -626,7 +622,6 @@ describe('Sticky header table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[
@@ -678,7 +673,6 @@ describe('Sticky header table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[
@@ -735,7 +729,6 @@ describe('TableHeader', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[
@@ -792,7 +785,6 @@ describe('TableHeader', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[

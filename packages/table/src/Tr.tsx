@@ -43,37 +43,19 @@ interface TrProps {
      */
     isHighlighted?: boolean;
     /**
-     * Signals if the component has the ability to be favorited.
-     */
-    isFavoriteEnabled?: boolean;
-    /**
      * Signals if the component favorite state (star) is on.
-     *
-     * Requirements:
-     * - `isFavoriteEnabled={true}`
      */
     isFavorited?: boolean;
-    /**
-     * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover.
-     *
-     * Requirements:
-     * - `onSelect` must be defined
-     */
-    isSelectable?: boolean;
     /**
      * Signals if the component is selected. Controls the checkbox.
      *
      * Requirements:
-     * - `isSelectable={true}`
      * - `onSelect` must be defined
      * - cannot be disabled
      */
     isSelected?: boolean;
     /**
      * Descriptive label for the component.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
      */
     label?: string;
     /**
@@ -84,17 +66,11 @@ interface TrProps {
      */
     customRowActionSlot?: React.ReactNode;
     /**
-     * Function to pass to the component for `isFavoriteEnabled`.
-     *
-     * Requirements:
-     * - `isFavoriteEnabled={true}`
+     * Function to pass to the component if it can be favorited/starred.
      */
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
-     * Function to pass to the component for `isSelectable`.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
+     * Function to pass to the component if it is a selectable row.
      */
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
@@ -109,10 +85,8 @@ const Tr = ({
     href,
     isActionsHidden,
     isDisabled,
-    isFavoriteEnabled,
     isFavorited,
     isHighlighted,
-    isSelectable,
     isSelected,
     id,
     isActive,
@@ -131,13 +105,13 @@ const Tr = ({
                 'is-active': isActive,
                 'is-highlighted': isHighlighted,
                 'is-disabled': isDisabled,
-                'is-selectable': isSelectable,
+                'is-selectable': onSelect,
                 'is-selectable--visible': !isDisabled,
                 'is-selectable--hidden': isDisabled,
                 'is-selected': isSelected,
-                'is-favorite': isFavoriteEnabled,
+                'is-favorite': onFavorite,
             })}>
-            {isSelectable && onSelect && (
+            {onSelect && (
                 <td className="cmds-td cmds-td--vertical-align-middle">
                     <div className="cmds-td__checkbox-wrapper">
                         <SolarCheckbox
@@ -158,7 +132,7 @@ const Tr = ({
 
                 const cellContent = tableCell.props.children;
                 const hasRowHref = href && index === 0;
-                const isRowFavorite = isFavoriteEnabled && index === 0;
+                const isRowFavorite = onFavorite && index === 0;
 
                 const classList = classNames({
                     'cmds-td': true,

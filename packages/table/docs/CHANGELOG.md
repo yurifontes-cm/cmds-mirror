@@ -1,13 +1,15 @@
 #### 20.0.0 (3 Apr 2023)
-* Change: Show `isSelectable` checkboxes at all times in the Table, and integrate checkboxes into the table layout.
-* Add: New `TableHeader` component to create a table header, apply “Select all” functionality, and automatically apply table header for actions menu.
+* Change: Show checkboxes at all times in selectable tables, and integrate checkboxes into the table layout.
 * Change: Remove padding to left and right of table so that items are flush with the edges; also changes positioning of `customRowActionSlot`.
 * Change: Right align actions menu in `Tr`.
-* Change: Apply fixed with to actions menu in `Tr`.
-* Fix: Vertical alignment of checkbox in selectable table.
+* Change: Apply fixed width to actions menu in `Tr`.
+* Remove: `isSelectable` property from `Tr`; supplying `onSelect` alone will determine whether a row is selectable.
+* Remove: `isFavoriteEnabled` property from `Tr`; supplying `onFavorite` alone will determine whether a row is able to be favorited/starred.
+* Add: New `TableHeader` component to create a table header, apply “Select all” functionality, and automatically apply table header for actions menu.
 * Remove: `hasStickyHeaderCover` property from `Table`. It is no longer needed as checkboxes are visible in the table at all times.
 * Remove: `isMenuVisible` property from `Tr`.
 * Remove: `hasSubtleLink` property from `Td`.
+* Fix: Vertical alignment of checkbox in selectable table.
 
 #### 19.0.0 (8 Feb 2023)
 * Change: star filled color to blue.
