@@ -6,7 +6,7 @@ import './TableHeader.scss';
 
 interface TableHeaderProps {
     /**
-     * Contents of the table row. Should be the `th` or `td` elements or `Th` or `Td` components.
+     * Contents of the table header. Should be `Th` component or `th` element.
      */
     children: React.ReactNode | React.ReactNode[];
     /**
