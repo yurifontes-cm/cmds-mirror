@@ -40,8 +40,9 @@
   "cmds:component": "table",
   "cmds:menuname": "Table",
   "cmds:shortdesc": "A component that is used for displaying tabular data with built-in options for actions and sticky headers.",
-  "cmds:imports": "Table, Tr, Th, Td",
+  "cmds:imports": "Table, TableHeader, Tr, Th, Td",
   "cmds:childcomponents": [
+    "table-header",
     "tr",
     "th",
     "td"
