@@ -12,19 +12,25 @@ const categories = {
 const variables = [
 	{
 		'id': '$cmds-colorpicker-width',
-		'value': '304',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-colorpicker-height',
-		'value': '338',
+		'value': '320',
 		category: categories.size,
 		displayProperty: 'padding',
 	},
 	{
 		'id': '$cmds-colorpicker-spacing',
 		'value': '20',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-colorpicker-output-gutter',
+		'value': '8',
+		category: categories.spacing,
+		displayProperty: 'padding',
+	},
+	{
+		'id': '$cmds-colorpicker-internal-spacing',
+		'value': '10',
 		category: categories.spacing,
 		displayProperty: 'padding',
 	},

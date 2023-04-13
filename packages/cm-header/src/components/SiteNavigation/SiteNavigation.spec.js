@@ -1,6 +1,12 @@
 import React from 'react';
 import {HeaderUserDataProvider} from '../../HeaderUserDataContext';
-import {SiteNavigation, getNavigationLinks, getAgencyClientSubNavigationLinks, getAgencyRefreshSiteSmallSubNavigationLinks, getAgencyRefreshedSubNavigationLinks} from './SiteNavigation';
+import {
+    SiteNavigation,
+    getNavigationLinks,
+    getAgencyClientSubNavigationLinks,
+    getAgencyRefreshSiteSmallSubNavigationLinks,
+    getAgencyRefreshedSubNavigationLinks,
+} from './SiteNavigation';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 
@@ -128,7 +134,7 @@ describe('Navigation', () => {
         };
 
         const expected = [`/templates/`, `/admin/client/settings/${clientId}`];
-        const results = getAgencyClientSubNavigationLinks(clientId, permissions, false);
+        const results = getAgencyClientSubNavigationLinks(clientId, permissions);
 
         expect(results.length).toBe(2);
         expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
@@ -150,7 +156,7 @@ describe('Navigation', () => {
         };
 
         const expected = [`/admin/settings/${clientId}/clientdetails`];
-        const results = getAgencyRefreshSiteSmallSubNavigationLinks(clientId, permissions, false);
+        const results = getAgencyRefreshSiteSmallSubNavigationLinks(clientId, permissions);
 
         expect(results.length).toBe(1);
         expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
@@ -165,26 +171,13 @@ describe('Navigation', () => {
         };
 
         const expected = [`/templates/`];
-        const results = getAgencyClientSubNavigationLinks(clientId, permissions, false);
+        const results = getAgencyClientSubNavigationLinks(clientId, permissions);
 
         expect(results.length).toBe(1);
         expect(expected.every((expectedLink) => results.some((result) => result.link === expectedLink))).toBeTruthy();
     });
 
-    it('should not get secondary links for person with tabsMode true', () => {
-        const clientId = '123';
-
-        const permissions = {
-            admin: false,
-            templates: true,
-        };
-
-        const results = getAgencyClientSubNavigationLinks(clientId, permissions, true);
-
-        expect(results.length).toBe(0);
-    });
-
-    it('should get secondary links for person client no tempaltes', () => {
+    it('should not get secondary links for person client no tempaltes', () => {
         const clientId = '123';
 
         const permissions = {
@@ -200,7 +193,7 @@ describe('Navigation', () => {
             commerce: true,
         };
 
-        const results = getAgencyClientSubNavigationLinks(clientId, permissions, false);
+        const results = getAgencyClientSubNavigationLinks(clientId, permissions);
 
         expect(results.length).toBe(0);
     });
@@ -270,10 +263,10 @@ describe('Navigation', () => {
         };
 
         const expectedLink = `/admin/settings/${clientId}/smssetup`;
-        const results = getAgencyRefreshedSubNavigationLinks(clientId, permissions, false);
+        const results = getAgencyRefreshedSubNavigationLinks(clientId, permissions);
 
         expect(results.length).toBe(6);
-        expect(results.find(result => result.link === expectedLink)).toBeFalsy();
+        expect(results.find((result) => result.link === expectedLink)).toBeFalsy();
     });
 
     it('should get refreshed links for agency admin (with sms permissions) displayed correctly', () => {
@@ -284,9 +277,9 @@ describe('Navigation', () => {
         };
 
         const expectedLink = `/admin/settings/${clientId}/smssetup`;
-        const results = getAgencyRefreshedSubNavigationLinks(clientId, permissions, false);
+        const results = getAgencyRefreshedSubNavigationLinks(clientId, permissions);
 
         expect(results.length).toBe(7);
-        expect(results.find(result => result.link === expectedLink)).toBeTruthy();
+        expect(results.find((result) => result.link === expectedLink)).toBeTruthy();
     });
 });
