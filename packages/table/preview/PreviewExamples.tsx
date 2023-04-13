@@ -399,7 +399,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                     width: '246px',
                                                     justifyContent: 'flex-end',
                                                     height: '100%',
-                                                    right: '-8px',
+                                                    right: '0',
                                                     position: 'absolute',
                                                 }}>
                                                 <button

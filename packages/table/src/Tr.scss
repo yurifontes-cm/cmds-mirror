@@ -50,7 +50,7 @@
 
 /**
  * 1. Custom action slot needs to be positioned right because of variable widths
- *    This is a rough calculation of the width of the cell and the overflow menu button
+ *    This is a rough calculation of the width of the cell and the overflow menu button, plus 8px padding
  * 2. Minimum height needed so that row height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
  */
 
@@ -58,7 +58,7 @@
     display: none;
     height: 100%;
     position: absolute;
-    right: rem(48); // [1]
+    right: rem(40); // [1]
     top: 0;
 }
 
