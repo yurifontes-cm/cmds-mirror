@@ -19,6 +19,12 @@ const TableDocument = ({routeProps}: any) => {
                 previewSlot={<TablePreview />}
                 techSpecDescription={
                     {
+                        'table-header':
+                            <p>
+                                A table header. Provides “Select all” functionality and is used with selectable versions of the Tr
+                                component. Should be placed directly in <code>&lt;thead&gt;</code>, and child components
+                                should be Th.
+                            </p>,
                         'tr':
                             <p>
                                 A table row element (<code>&lt;tr&gt;</code>) that contains rows of cells within a table.
