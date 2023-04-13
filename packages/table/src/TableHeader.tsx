@@ -43,7 +43,6 @@ const TableHeader = ({
 
     return (
         <tr
-            {...props}
             className={classNames({
                 'cmds-table-header': true,
                 'cmds-table-header--is-indeterminate': isSelectAllIndeterminate,
@@ -59,7 +58,7 @@ const TableHeader = ({
                             id={`table-header-select-all-${id}`}
                             checked={isSelectAllChecked}
                             hideLabel={true}
-                            name="selectable"
+                            name={`select-all-${id}`}
                             label="Select all items"
                             onChange={onSelectAllChange}
                         />
