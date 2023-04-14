@@ -1,4 +1,4 @@
-#### 20.0.0 (3 Apr 2023)
+#### 20.0.0 (14 Apr 2023)
 * Change: Show checkboxes at all times in selectable tables, and integrate checkboxes into the table layout.
 * Change: Remove padding to left and right of table so that items are flush with the edges; also changes positioning of `customRowActionSlot`.
 * Change: Right align actions menu in `Tr`.
