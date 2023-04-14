@@ -355,7 +355,7 @@ const TableExamples = () => {
                 <thead>
                     <TableHeader
                         id="website-example"${exampleState.isSelectable ? `
-                        isSelectAllIndeterminate={!isAllSelected && selectedRows.length !== 0} // example only
+                        isSelectAllIndeterminate={isIndeterminateSelected} // example only
                         isSelectAllChecked={isAllSelected} // example only
                         onSelectAllChange={toggleSelectAll} // example only` : '' }
                     >
