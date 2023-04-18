@@ -9,6 +9,7 @@
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/tooltip/dist/component.css';
 @import '@cmds/checkbox/dist/component.css';
+@import '@solar/react-tooltip/dist/style.css';
 @import '@solar/react-checkbox/dist/style.css';
 
 @font-face {
@@ -71,4 +72,18 @@
 
 .c-table-preview-cell-edited--wide {
     padding-right: 78px;
+}
+
+.c-table-preview-campaign-name-cell {
+    width: 60%;
+}
+
+.c-table-preview-fun-cell {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .c-table-preview-fun-cell {
+        display: table-cell;
+    }
 }

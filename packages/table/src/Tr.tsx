@@ -190,20 +190,22 @@ const Tr = ({
                     }
                     {!isActionsHidden && !isDisabled ? (
                         <div className="cmds-td__overflow-actions-menu">
-                            <OverflowMenu id={`tr-${id}`} position="bottom-left">
-                                {actions.map((actionItem, index) => (
-                                    <OverflowMenuItem
-                                        key={`${id}-menu-item-${index}`}
-                                        href={actionItem.href}
-                                        onClick={actionItem.onClick}
-                                        id={actionItem.id}
-                                        isDestructiveAction={actionItem.isDestructiveAction}
-                                        hasDivider={actionItem.hasDivider}
-                                        iconSlot={actionItem.iconSlot}>
-                                        {actionItem.name}
-                                    </OverflowMenuItem>
-                                ))}
-                            </OverflowMenu>
+                            <div className="cmds-td__overflow-actions-menu-inner">
+                                <OverflowMenu id={`tr-${id}`} position="bottom-left">
+                                    {actions.map((actionItem, index) => (
+                                        <OverflowMenuItem
+                                            key={`${id}-menu-item-${index}`}
+                                            href={actionItem.href}
+                                            onClick={actionItem.onClick}
+                                            id={actionItem.id}
+                                            isDestructiveAction={actionItem.isDestructiveAction}
+                                            hasDivider={actionItem.hasDivider}
+                                            iconSlot={actionItem.iconSlot}>
+                                            {actionItem.name}
+                                        </OverflowMenuItem>
+                                    ))}
+                                </OverflowMenu>
+                            </div>
                         </div>
                     ) : (
                         <div className="cmds-td__actions-hidden"></div>

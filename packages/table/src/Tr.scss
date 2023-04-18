@@ -17,6 +17,9 @@
     align-items: center;
     display: flex;
     justify-content: flex-end;
+}
+
+.cmds-tr .cmds-td__overflow-actions-menu-inner {
     width: rem($cmds-g-space-medium);
 }
 

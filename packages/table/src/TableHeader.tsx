@@ -56,6 +56,8 @@ const TableHeader = ({
         if (isSelectAllIndeterminate) {
             return 'mixed';
         }
+
+        return undefined;
     }
 
     return (

@@ -7,6 +7,7 @@ import {IconButton} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Tooltip, TooltipControlled} from '@cmds/tooltip';
 import {Checkbox} from '@solar/react-checkbox';
+import './Preview.css';
 
 const controls = [
     {
@@ -327,7 +328,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                 exampleState.isSelectable || exampleState.isFavoriteEnabled
                                     ? 'none'
                                     : undefined
-                            }>
+                            }
+                            className="c-table-preview-campaign-name-cell">
                             Campaign
                         </Th>
                         <Th
@@ -335,6 +337,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                             verticalAlign="middle"
+                            className="c-table-preview-fun-cell"
                         >
                             <div style={{alignItems: 'center', display: 'inline-flex'}}>
                                 <div style={{marginRight: '4px'}}>Something fun</div>
@@ -455,6 +458,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     minWidth={exampleState.isOverflow ? `200px` : undefined}
                                     verticalAlign={exampleState.verticalAlign}
                                     textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                                    className="c-table-preview-fun-cell"
                                 >
                                     <Tooltip
                                         id={`${tableId}-${item.id}`}
@@ -487,6 +491,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
                                 </Td>
                                 <Td
+                                    className="c-table-preview-fun-cell"
                                     verticalAlign={exampleState.verticalAlign}
                                     textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                                 >
