@@ -10,6 +10,10 @@ interface TableHeaderProps {
      */
     children: React.ReactNode | React.ReactNode[];
     /**
+     * Allows a CSS class to be applied to the component. Useful to handle tooltips and other content added to the table header.
+     */
+    className?: string;
+    /**
      * Signals if the table rows have actions (in an overflow menu).
      */
     hasActions?: boolean;
@@ -33,12 +37,12 @@ interface TableHeaderProps {
 
 const TableHeader = ({
     children,
+    className,
     hasActions = true,
     id,
     isSelectAllIndeterminate,
     isSelectAllChecked,
     onSelectAllChange,
-    ...props
 }: TableHeaderProps) => {
 
     return (
@@ -46,7 +50,8 @@ const TableHeader = ({
             className={classNames({
                 'cmds-table-header': true,
                 'cmds-table-header--is-indeterminate': isSelectAllIndeterminate,
-            })}>
+            }, className)}
+        >
             {onSelectAllChange && (
                 <Th
                     width="36px"
