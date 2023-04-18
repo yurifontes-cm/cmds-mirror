@@ -44,6 +44,19 @@ const TableHeader = ({
     isSelectAllChecked,
     onSelectAllChange,
 }: TableHeaderProps) => {
+    const getCheckedAriaState = () => {
+        if (!isSelectAllChecked && !isSelectAllIndeterminate) {
+            return 'false';
+        }
+
+        if (isSelectAllChecked) {
+            return 'true';
+        }
+
+        if (isSelectAllIndeterminate) {
+            return 'mixed';
+        }
+    }
 
     return (
         <tr
@@ -60,6 +73,7 @@ const TableHeader = ({
                 >
                     <div className="cmds-table-header__checkbox">
                         <SolarCheckbox
+                            aria-checked={getCheckedAriaState()}
                             id={`table-header-select-all-${id}`}
                             checked={isSelectAllChecked}
                             hideLabel={true}
