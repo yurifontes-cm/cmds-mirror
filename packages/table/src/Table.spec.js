@@ -2,6 +2,7 @@ import {render, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Table} from './Table';
+import {TableHeader} from './TableHeader';
 import {Td} from './Td';
 import {Th} from './Th';
 import {Tr} from './Tr';
@@ -20,7 +21,7 @@ describe('Table', () => {
                     </thead>
                     <tbody>
                         <tr>
-                            <Td verticalAlign="middle" hasSubtleLink={true}>
+                            <Td verticalAlign="middle">
                                 <a href="#">Why Don’t We Do Something</a>
                             </Td>
                             <Td verticalAlign="middle" textAlign="right">
@@ -107,35 +108,6 @@ describe('Table', () => {
         expect(container.querySelector('.cmds-table--has-border-bottom')).toBeTruthy();
     });
 
-    it('should render subtle link', () => {
-        const {container} = render(
-            <Table id="subtlelink">
-                <thead>
-                    <tr>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <Td verticalAlign="middle" hasSubtleLink={true}>
-                            <a href="#">Why Don’t We Do Something</a>
-                        </Td>
-                        <Td verticalAlign="middle" textAlign="right">
-                            2 days ago
-                        </Td>
-                        <Td verticalAlign="middle" textAlign="right">
-                            blah
-                        </Td>
-                    </tr>
-                </tbody>
-            </Table>
-        );
-
-        expect(container.querySelector('.cmds-td--subtle-link')).toBeTruthy();
-    });
-
     it('should apply the density class to the table', () => {
         const {container} = render(
             <div>
@@ -149,7 +121,7 @@ describe('Table', () => {
                     </thead>
                     <tbody>
                         <tr>
-                            <Td verticalAlign="middle" hasSubtleLink={true}>
+                            <Td verticalAlign="middle">
                                 <a href="#">Why Don’t We Do Something</a>
                             </Td>
                             <Td verticalAlign="middle" textAlign="right">
@@ -411,7 +383,7 @@ describe('Table', () => {
         );
     });
 
-    it('should render checkbox only when isSelectable is true and onSelect is supplied', () => {
+    it('should render checkbox when onSelect is supplied', () => {
         const {container} = render(
             <Table id="selectable" appearance="data-table">
                 <thead>
@@ -423,7 +395,6 @@ describe('Table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[
@@ -457,7 +428,6 @@ describe('Table', () => {
                         </Td>
                     </Tr>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="2"
                         actions={[
@@ -512,7 +482,6 @@ describe('Table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         isActionsHidden={true}
                         onSelect={() => {}}
                         id="1"
@@ -556,7 +525,7 @@ describe('Table', () => {
         expect(container.querySelector('.cmds-td--min-height')).toBeTruthy();
     });
 
-    it('should show checkbox if isSelectableVisible is true', () => {
+    it('should show checkbox for selectable table', () => {
         const {container} = render(
             <Table id="selectable" appearance="data-table">
                 <thead>
@@ -568,8 +537,6 @@ describe('Table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
-                        isSelectableVisible={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[
@@ -610,60 +577,6 @@ describe('Table', () => {
         expect(container.querySelector('.cmds-tr.is-selectable.is-selectable--hidden')).toBeFalsy();
     });
 
-    it('should hide checkbox if isSelectableVisible is false', () => {
-        const {container} = render(
-            <Table id="selectable" appearance="data-table">
-                <thead>
-                    <tr>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <Tr
-                        isSelectable={true}
-                        isSelectableVisible={false}
-                        onSelect={() => {}}
-                        id="1"
-                        actions={[
-                            {
-                                id: 'duplicate',
-                                name: 'Duplicate',
-                                onClick: () => {
-                                    console.log('you clicked duplicate');
-                                },
-                            },
-                            {
-                                id: 'design-spam-test',
-                                name: 'Run a design and spam test',
-                                onClick: () => {
-                                    console.log('you clicked run a design and spam test');
-                                },
-                            },
-                            {
-                                id: 'delete-campaign',
-                                name: 'Delete',
-                                onClick: () => {
-                                    console.log('you clicked delete');
-                                },
-                                isDestructiveAction: true,
-                            },
-                        ]}
-                        href="https://cmds.campmon.com/">
-                        <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">
-                            3 minutes ago
-                        </Td>
-                    </Tr>
-                </tbody>
-            </Table>
-        );
-
-        expect(container.querySelector('.cmds-tr.is-selectable.is-selectable--visible')).toBeFalsy();
-        expect(container.querySelector('.cmds-tr.is-selectable.is-selectable--hidden')).toBeTruthy();
-    });
-
     it('should show favorite star and it should trigger onFavorite func', () => {
         const testFn = jest.fn();
         const {container} = render(
@@ -676,7 +589,7 @@ describe('Table', () => {
                     </tr>
                 </thead>
                 <tbody>
-                    <Tr isFavoriteEnabled={true} onFavorite={testFn} id="1">
+                    <Tr onFavorite={testFn} id="1">
                         <Td verticalAlign="middle">Down to the Sea</Td>
                         <Td verticalAlign="middle" textAlign="right">
                             3 minutes ago
@@ -709,7 +622,6 @@ describe('Sticky header table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[
@@ -747,60 +659,6 @@ describe('Sticky header table', () => {
         );
 
         expect(container.querySelectorAll('.cmds-table.cmds-table--is-sticky').length).toEqual(1);
-        expect(container.querySelectorAll('.cmds-table--has-sticky-header-cover').length).toEqual(1);
-    });
-
-    it('should not render sticky header cover', () => {
-        const {container} = render(
-            <Table id="sticky" appearance="data-table" isSticky={true} hasStickyHeaderCover={false}>
-                <thead>
-                    <tr>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <Tr
-                        isSelectable={true}
-                        onSelect={() => {}}
-                        id="1"
-                        actions={[
-                            {
-                                id: 'duplicate',
-                                name: 'Duplicate',
-                                onClick: () => {
-                                    console.log('you clicked duplicate');
-                                },
-                            },
-                            {
-                                id: 'design-spam-test',
-                                name: 'Run a design and spam test',
-                                onClick: () => {
-                                    console.log('you clicked run a design and spam test');
-                                },
-                            },
-                            {
-                                id: 'delete-campaign',
-                                name: 'Delete',
-                                onClick: () => {
-                                    console.log('you clicked delete');
-                                },
-                                isDestructiveAction: true,
-                            },
-                        ]}
-                        href="https://cmds.campmon.com/">
-                        <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">
-                            3 minutes ago
-                        </Td>
-                    </Tr>
-                </tbody>
-            </Table>
-        );
-
-        expect(container.querySelectorAll('.cmds-table.cmds-table--is-sticky').length).toEqual(1);
-        expect(container.querySelectorAll('.cmds-table--has-sticky-header-cover').length).toEqual(0);
     });
 
     it('should render sticky offset', () => {
@@ -815,7 +673,6 @@ describe('Sticky header table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isSelectable={true}
                         onSelect={() => {}}
                         id="1"
                         actions={[
@@ -853,5 +710,117 @@ describe('Sticky header table', () => {
         );
 
         expect(container.querySelector('.cmds-table.cmds-table--is-sticky')).toHaveStyle('--cmds-interface-table-sticky-offset: 60px');
+    });
+});
+
+describe('TableHeader', () => {
+    it('should render table header correctly', () => {
+        const {container} = render(
+            <Table id="sticky" appearance="data-table" isSticky={true}>
+                <thead>
+                    <TableHeader
+                        id="header-test"
+                        onSelectAllChange={() => {}}
+                    >
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </TableHeader>
+                </thead>
+                <tbody>
+                    <Tr
+                        onSelect={() => {}}
+                        id="1"
+                        actions={[
+                            {
+                                id: 'duplicate',
+                                name: 'Duplicate',
+                                onClick: () => {
+                                    console.log('you clicked duplicate');
+                                },
+                            },
+                            {
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
+                                onClick: () => {
+                                    console.log('you clicked run a design and spam test');
+                                },
+                            },
+                            {
+                                id: 'delete-campaign',
+                                name: 'Delete',
+                                onClick: () => {
+                                    console.log('you clicked delete');
+                                },
+                                isDestructiveAction: true,
+                            },
+                        ]}
+                        href="https://cmds.campmon.com/">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(container.querySelectorAll('.cmds-table-header').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-table-header__checkbox').length).toEqual(1);
+    });
+
+    it('should render with indeterminate checkbox', () => {
+        const {container} = render(
+            <Table id="sticky" appearance="data-table" isSticky={true}>
+                <thead>
+                    <TableHeader
+                        id="header-test"
+                        onSelectAllChange={() => {}}
+                        isSelectAllIndeterminate={true}
+                    >
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </TableHeader>
+                </thead>
+                <tbody>
+                    <Tr
+                        onSelect={() => {}}
+                        id="1"
+                        actions={[
+                            {
+                                id: 'duplicate',
+                                name: 'Duplicate',
+                                onClick: () => {
+                                    console.log('you clicked duplicate');
+                                },
+                            },
+                            {
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
+                                onClick: () => {
+                                    console.log('you clicked run a design and spam test');
+                                },
+                            },
+                            {
+                                id: 'delete-campaign',
+                                name: 'Delete',
+                                onClick: () => {
+                                    console.log('you clicked delete');
+                                },
+                                isDestructiveAction: true,
+                            },
+                        ]}
+                        href="https://cmds.campmon.com/">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3 minutes ago
+                        </Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(container.querySelectorAll('.cmds-table-header.cmds-table-header--is-indeterminate').length).toEqual(1);
     });
 });

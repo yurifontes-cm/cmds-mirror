@@ -21,6 +21,7 @@
     --solar-interface-checkbox-focus-box-border-color: $cmds-g-color-blue-400;
     --solar-interface-checkbox-box-border-weight: 2px;
     --solar-interface-checkbox-hover-box-border-weight: var(--solar-interface-checkbox-box-border-weight);
+    --solar-interface-checkbox-box-top: 0;
     --solar-interface-checkbox-box-height: 20px;
     --solar-interface-checkbox-box-width: 20px;
     --solar-interface-checkbox-tick-top: 4px;
@@ -52,44 +53,12 @@
 
 .cmds-tr.is-selectable .cmds-td__checkbox-wrapper {
     align-items: center;
-    bottom: 0;
     display: flex;
-    left: rem(-$cmds-g-space-small);
-    position: absolute;
-    top: 0;
-    transform: none;
+    height: 100%;
+    justify-content: center;
+    padding-right: rem($cmds-table-tr-selectable-checkbox-right-spacing);
 }
-
-.cmds-tr.is-selectable .cmds-td__checkbox {
-    opacity: 0;
-    transition: opacity 0.1s $cmds-g-transition-ease-out;
-}
-
-.cmds-tr.is-selectable:not(.is-selectable--hidden):hover .cmds-td__checkbox,
-.cmds-tr.is-selectable:not(.is-selectable--hidden):focus .cmds-td__checkbox,
-.cmds-tr.is-selectable .cmds-td__checkbox:focus-within {
-    opacity: 1;
-}
-
-/**
- * Checkboxes always visible.
- */
-
-.cmds-tr.is-selectable.is-selectable--visible .cmds-td__checkbox {
-    opacity: 1;
-}
-
-/**
- * Checkboxes hidden.
- */
 
 .cmds-tr.is-selectable.is-selectable--hidden .cmds-td__checkbox {
-    opacity: 0;
     pointer-events: none;
-}
-
-@media (min-width: 768px) {
-    .cmds-tr.is-selectable .cmds-td__checkbox-wrapper {
-        left: rem(-$cmds-g-space-medium);
-    }
 }

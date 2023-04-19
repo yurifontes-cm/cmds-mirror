@@ -1,6 +1,6 @@
 {
   "name": "@cmds/table",
-  "version": "19.0.0",
+  "version": "19.0.1-5",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -40,8 +40,9 @@
   "cmds:component": "table",
   "cmds:menuname": "Table",
   "cmds:shortdesc": "A component that is used for displaying tabular data with built-in options for actions and sticky headers.",
-  "cmds:imports": "Table, Tr, Th, Td",
+  "cmds:imports": "Table, TableHeader, Tr, Th, Td",
   "cmds:childcomponents": [
+    "table-header",
     "tr",
     "th",
     "td"
@@ -63,7 +64,7 @@
   "devDependencies": {
     "@cmds/icon": "^12.5.0",
     "@cmds/overflow-menu": "^8.2.1",
-    "@solar/react-checkbox": "^1.0.2",
+    "@solar/react-checkbox": "^1.0.3",
     "cross-env": "^7.0.2"
   }
 }

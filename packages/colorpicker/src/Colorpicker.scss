@@ -85,7 +85,7 @@
  * Map 
  */
 
- .cmds-colorpicker__map {
+.cmds-colorpicker__map {
     border: 1px solid var(--cmds-g-colorpicker-map-border-color);
     // not sure why this is 0.25em?
     border-radius: 0.25em;
@@ -142,7 +142,6 @@
     }
 }
 
-
 /**
  *  Slider
  */
@@ -177,7 +176,7 @@
     height: 10px;
     left: 0;
     right: 0;
-    top: 50%;    
+    top: 50%;
 }
 
 .cmds-colorpicker__slider .cmds-colorpicker__track {

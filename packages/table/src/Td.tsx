@@ -11,10 +11,6 @@ interface Props {
      */
     children?: React.ReactNode | React.ReactNode[];
     /**
-     * Signals if the component includes a link that needs a subtle appearance.
-     */
-    hasSubtleLink?: boolean;
-    /**
      * Alignment of text in a table data cell.
      */
     textAlign?: string;
@@ -27,7 +23,6 @@ interface Props {
 const Td = ({
     children,
     className,
-    hasSubtleLink,
     textAlign = 'left',
     verticalAlign = 'top',
     ...props
@@ -37,7 +32,6 @@ const Td = ({
         {
             'cmds-td': true,
             'cmds-td--left-padding': textAlign !== 'right',
-            'cmds-td--subtle-link': hasSubtleLink,
             [`cmds-td--text-align-${textAlign}`]: true,
             [`cmds-td--vertical-align-${verticalAlign}`]: true,
         },

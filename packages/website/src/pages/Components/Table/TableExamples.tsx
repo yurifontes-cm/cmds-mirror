@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import classNames from 'classnames';
 import {getPropsFromQueryString, setQueryFromState} from '../../../utils';
-import {Table, Tr, Th, Td} from '@cmds/table';
+import {Table, TableHeader, Tr, Th, Td} from '@cmds/table';
 import {Button} from '@cmds/button';
 import {InfoIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
@@ -115,6 +115,21 @@ const TableExamples = () => {
 
     const [favouritedTableRows, updateFavoritedTableRows] = useState([] as any);
 
+    const isAllSelected = {
+        'regular': selectedTableRows.length === tableData.length,
+        'large': selectedTableRows.length === largeTableData.length,
+    }
+
+    const isIndeterminateSelected = {
+        'regular': !isAllSelected['regular'] && selectedTableRows.length !== 0,
+        'large': !isAllSelected['large'] && selectedTableRows.length !== 0,
+    }
+
+    const toggleSelectAll = {
+        'regular': () => updateSelectedTableRows(isAllSelected['regular'] ? [] : tableData.map((row) => row.id)),
+        'large': () => updateSelectedTableRows(isAllSelected['large'] ? [] : largeTableData.map((row) => row.id)),
+    }
+
     const onSelectChange = (rowId: string) => {
         const isSelected = (selectedTableRows as any).includes(rowId);
 
@@ -183,16 +198,14 @@ const TableExamples = () => {
             <h2><span role="img">🍯</span> Welcome to a good serving of honeypot</h2>
         </div>)
 
-    const showTableHeader =
-        (<thead>
-            <tr>
-                {exampleState.isSelectable && (
-                    <Th
-                        width="16px"
-                    >
-                        <span className="cmds-docs-visuallyhidden">Select</span>
-                    </Th>
-                )}
+    const showTableHeader = (dataSize: string) => (
+        <thead>
+            <TableHeader
+                id="website-example"
+                isSelectAllIndeterminate={isIndeterminateSelected[dataSize]}
+                isSelectAllChecked={isAllSelected[dataSize]}
+                onSelectAllChange={exampleState.isSelectable ? toggleSelectAll[dataSize] : undefined}
+            >
                 <Th
                     className="c-campaigns-table-name"
                     textAlign="left"
@@ -245,24 +258,17 @@ const TableExamples = () => {
                 >
                     Sent
                 </Th>
-                <Th
-                    className="c-campaigns-table-actions"
-                >
-                    <span className="cmds-docs-visuallyhidden">Other actions</span>
-                </Th>
-            </tr>
-        </thead>);
+            </TableHeader>
+        </thead>
+    );
 
     const showTableContents = (data: { [key: string]: any }) =>
         data.map((item, i) => (
             <Tr
                 key={item.id}
-                isFavoriteEnabled={exampleState.isFavoriteEnabled}
                 isFavorited={favouritedTableRows.includes(item.id)}
-                onFavorite={() => onFavoriteChange(item.id)}
-                onSelect={() => onSelectChange(item.id)}
-                isSelectable={exampleState.isSelectable}
-                isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
+                onFavorite={exampleState.isFavoriteEnabled ? () => onFavoriteChange(item.id) : undefined}
+                onSelect={exampleState.isSelectable ? () => onSelectChange(item.id) : undefined}
                 isSelected={
                     exampleState.isSelectable && selectedTableRows.includes(item.id)
                 }
@@ -272,10 +278,9 @@ const TableExamples = () => {
                             style={{
                                 display: 'flex',
                                 alignItems: 'center',
-                                width: '246px',
+                                width: '236px',
                                 justifyContent: 'flex-end',
                                 height: '100%',
-                                paddingRight: '8px',
                             }}>
                             <button
                                 style={{
@@ -348,13 +353,12 @@ const TableExamples = () => {
                 : ''}
             >
                 <thead>
-                    <tr>${exampleState.isSelectable
-            ? `
-                        <Th width="16px">
-                            <span className="cmds-g-visuallyhidden">Select</span>
-                        </Th>`
-            : ``
-        }
+                    <TableHeader
+                        id="website-example"${exampleState.isSelectable ? `
+                        isSelectAllIndeterminate={isIndeterminateSelected} // example only
+                        isSelectAllChecked={isAllSelected} // example only
+                        onSelectAllChange={toggleSelectAll} // example only` : '' }
+                    >
                         <Th textAlign="left"${exampleState.isSelectable ? ` cellSpacing="none"` : ''}>Campaign</Th>
                         <Th className="c-campaigns-table-opened" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">
                             <div className="c-campaigns-table-opened__text">Opened</div>
@@ -379,10 +383,7 @@ const TableExamples = () => {
                         <Th className="c-campaigns-table-recipients" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'}">Recipients</Th>
                         <Th className="c-campaigns-table-sent${exampleState.hasCustomActions ? ' c-campaigns-table-sent--has-custom-actions' : ''}" textAlign="${exampleState.isLeftAligned ? 'left' : 'right'
         }">Sent</Th>
-                        <Th className="c-campaigns-table-actions">
-                            <span className="cmds-g-visuallyhidden">Other actions</span>
-                        </Th>
-                    </tr>
+                    </TableHeader>
                 </thead>
                 <tbody>
                     <Tr
@@ -412,11 +413,9 @@ const TableExamples = () => {
                                 isDestructiveAction: true,
                             },
                         ]}${exampleState.isFavoriteEnabled ? `
-                        isFavoriteEnabled={true}
                         isFavorited={favouritedTableRows.includes(id)} // write your own function
                         onFavorite={() => onFavoriteChange(id)}` : ``} ${exampleState.isSelectable
             ? `
-                        isSelectable={true}
                         onSelect={() => {onSelectChange(id)}} // write your own function`
             : ''
         } ${exampleState.hasCustomActions
@@ -471,7 +470,7 @@ const TableExamples = () => {
                                                     isSticky={exampleState.isSticky}
                                                     stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
                                                 >
-                                                    {showTableHeader}
+                                                    {showTableHeader('large')}
                                                     <tbody>
                                                         {showTableContents(largeTableData)}
                                                     </tbody>
@@ -493,7 +492,7 @@ const TableExamples = () => {
                                             isSticky={exampleState.isSticky}
                                             stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
                                         >
-                                            {showTableHeader}
+                                            {showTableHeader('regular')}
                                             <tbody>{showTableContents(tableData)}</tbody>
                                         </Table>
                                     </div>
@@ -562,16 +561,6 @@ const TableExamples = () => {
     margin-bottom: -4px;
 }
 
-.c-campaigns-table-actions {
-    width: 48px;
-}
-
-@media (min-width: 768px) {
-    .c-campaigns-table-actions {
-        width: 72px;
-    }
-}
-
 @media (min-width: 1380px) {
     .c-campaigns-table-name {
         width: 40%;
@@ -586,12 +575,18 @@ const TableExamples = () => {
 }`}
                 overrideOutput={`
 import React, {useState} from 'react';
-import {Table, Th, Td, Tr} from '@cmds/table';
+import {Table, TableHeader, Th, Td, Tr} from '@cmds/table';
 import {InfoIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
 import {TooltipControlled} from '@cmds/tooltip';
 
-const Example = () => {
+const Example = () => {${exampleState.isSelectable ? `
+    // Example use of state
+    const [selectedRows, updateSelectedRows] = useState([]);
+    const isAllSelected = selectedRows.length === exampleTableData.length;
+    const isIndeterminateSelected = !isAllSelected && selectedRows.length !== 0;
+    const toggleSelectAll = () => updateSelectedRows(isAllSelected ? [] : exampleTableData.map((row) => row.id));
+    ` : ''}
     return (
         <React.Fragment>
             ${exampleState.hasStickyOffset ? `${getBannerCode}

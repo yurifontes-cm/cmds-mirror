@@ -2337,10 +2337,10 @@
   dependencies:
     "@solar/react-preview-app" "^0.0.15"
 
-"@solar/react-checkbox@^1.0.2":
-  version "1.0.2"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-checkbox/-/react-checkbox-1.0.2.tgz#7a487e1bfd39ffc30b782be755ba4e183216778b"
-  integrity sha512-bkEMv6LSAh5O+4hv54vjsbrJCjlceV4qZ64yE6NPeqahMmetLgz9sGUbQ3Jd58NAL5VVRj9uxipsTwx8GWh55g==
+"@solar/react-checkbox@^1.0.3":
+  version "1.0.3"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@solar/react-checkbox/-/react-checkbox-1.0.3.tgz#351942ea0d8de148a7a5daea9729ba74bf1472fb"
+  integrity sha512-CaAPRmqHEmt40I49+IFmK0Qmb0qf/vlRtC6lfl5RltXZTuDj89TlEMsXboBjrDALLdzRdjckMbZrA23jqhDlOA==
   dependencies:
     "@solar/react-preview-app" "^0.0.15"
 

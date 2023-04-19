@@ -1,23 +1,19 @@
 import React, {Component} from 'react';
-import {Table, Tr, Th, Td} from '@cmds/table';
+import {Table, TableHeader, Tr, Th, Td} from '@cmds/table';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
-import './TablePreview.scss';
 
 const TablePreview = () => (
     <React.Fragment>
         <div style={{paddingTop: '1.5rem'}}>
             <Table id="table-preview" appearance="data-table" density="x-compact">
                 <thead>
-                    <tr>
+                    <TableHeader id="table-preview-header">
                         <Th textAlign="left">Campaign</Th>
                         <Th width="13%" textAlign="right">Opened</Th>
                         <Th width="13%" textAlign="right">Clicked</Th>
                         <Th width="13%" textAlign="right">Recipients</Th>
                         <Th width="20%" textAlign="right">Sent</Th>
-                        <Th className="c-table-preview-actions">
-                            <span className="cmds-g-visuallyhidden">Other actions</span>
-                        </Th>
-                    </tr>
+                    </TableHeader>
                 </thead>
                 <tbody>
                     <Tr

@@ -1,10 +1,13 @@
 import React, {Component, useState} from 'react';
-import {Table, Tr, Th, Td} from '../src';
+import classNames from 'classnames';
+import {Table, TableHeader, Tr, Th, Td} from '../src';
 import {selectableTableData, tableActionsData} from './selectableTableData';
 import {InfoIcon} from '@cmds/icon';
 import {IconButton} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Tooltip, TooltipControlled} from '@cmds/tooltip';
+import {Checkbox} from '@solar/react-checkbox';
+import './Preview.css';
 
 const controls = [
     {
@@ -148,15 +151,6 @@ const controls = [
                 },
             },
             {
-                name: 'Sticky header covers checkboxes',
-                id: 'hasStickyHeaderCover',
-                hideOption: (exampleState: any) => {
-                    return (
-                        exampleState.isOverflow === true || exampleState.tableRow === 'html'
-                    );
-                },
-            },
-            {
                 name: 'Selectable rows',
                 id: 'isSelectable',
                 hideOption: (exampleState: any) => {
@@ -180,15 +174,6 @@ const controls = [
                 hideOption: (exampleState: any) => {
                     return (
                         exampleState.tableRow === 'html' || exampleState.hasCustomActions === true
-                    );
-                },
-            },
-            {
-                name: 'Show menu on hover',
-                id: 'showMenuOnHover',
-                hideOption: (exampleState: any) => {
-                    return (
-                        exampleState.tableRow === 'html'
                     );
                 },
             },
@@ -249,9 +234,7 @@ const controlSetup = {
         hasBorderBottom: false,
         isSticky: false,
         hasStickyOffset: false,
-        hasStickyHeaderCover: true,
         isSelectable: false,
-        showMenuOnHover: false,
         hasCustomActions: false,
         hasCustomLinkActions: false,
         isFavoriteEnabled: false,
@@ -260,8 +243,14 @@ const controlSetup = {
 }
 
 const InteractiveExample = ({controlState: exampleState}) => {
+    const tableId = `table-preview`;
+
     const [selectedRows, updateSelectedRows] = useState([] as any);
     const [favoritedRows, updateFavoritedRows] = useState([] as any);
+    const isAllSelected = selectedRows.length === selectableTableData.length;
+    const isIndeterminateSelected = !isAllSelected && selectedRows.length !== 0;
+
+    const toggleSelectAll = () => updateSelectedRows(isAllSelected ? [] : selectableTableData.map((row) => row.id));
 
     const onSelectChange = (rowId: string) => {
         const isSelected = (selectedRows as any).includes(rowId);
@@ -284,15 +273,14 @@ const InteractiveExample = ({controlState: exampleState}) => {
     }
 
     const getStyles = {
-        'default': {
-            paddingTop: '1.5rem',
-        },
         'overflow': {
             maxWidth: '700px',
             overflowX: 'auto',
             paddingTop: '1.5rem',
         }
     }
+
+    const showSelectAllCheckbox = exampleState.tableRow === 'component' && exampleState.isSelectable;
 
     return (
         <div className="c-table-preview" style={exampleState.isOverflow ? getStyles['overflow'] : getStyles['default']}>
@@ -315,45 +303,41 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 </div>
             }
             <Table
-                id="table-preview"
+                id={tableId}
                 isSticky={exampleState.isSticky}
                 appearance={exampleState.appearance}
                 density={exampleState.density}
                 cellSpacing={exampleState.cellSpacing === 'cellspacing-default' ? 'default' : 'none'}
-                hasStickyHeaderCover={exampleState.hasStickyHeaderCover}
                 hasBorderBottom={exampleState.hasBorderBottom}
                 isFlexible={!exampleState.isOverflow}
                 stickyOffset={exampleState.hasStickyOffset ? '60px' : undefined}
             >
                 <thead>
-                    <tr>
-                        {(exampleState.tableRow === 'component' && exampleState.isSelectable) && (
-                            <Th
-                                width={exampleState.isFavoriteEnabled ? '0' : '16px'}
-                                textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
-                                cellSpacing={
-                                    exampleState.isSelectable || exampleState.isFavoriteEnabled
-                                        ? 'none'
-                                        : undefined
-                                }
-                            >
-                                <span className="cmds-g-visuallyhidden">Select</span>
-                            </Th>
-                        )}
+                    <TableHeader
+                        id={tableId}
+                        hasActions={exampleState.tableRow === 'component' ? true : false}
+                        isSelectAllIndeterminate={isIndeterminateSelected}
+                        isSelectAllChecked={isAllSelected}
+                        onSelectAllChange={showSelectAllCheckbox ? toggleSelectAll : null}
+                    >
                         <Th
                             minWidth={exampleState.isOverflow ? `600px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                            verticalAlign="middle"
                             cellSpacing={
                                 exampleState.isSelectable || exampleState.isFavoriteEnabled
                                     ? 'none'
                                     : undefined
-                            }>
+                            }
+                            className="c-table-preview-campaign-name-cell">
                             Campaign
                         </Th>
                         <Th
                             width="19%"
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                            verticalAlign="middle"
+                            className="c-table-preview-fun-cell"
                         >
                             <div style={{alignItems: 'center', display: 'inline-flex'}}>
                                 <div style={{marginRight: '4px'}}>Something fun</div>
@@ -375,35 +359,31 @@ const InteractiveExample = ({controlState: exampleState}) => {
                             </div>
                         </Th>
                         <Th
+                            className={classNames({
+                                'c-table-preview-cell-edited': exampleState.hasCustomActions,
+                                'c-table-preview-cell-edited--wide': exampleState.hasCustomLinkActions,
+                            })}
                             width="19%"
                             minWidth={exampleState.isOverflow ? `200px` : undefined}
                             textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}
+                            verticalAlign="middle"
                         >
                             Last edited
                         </Th>
-                        {exampleState.tableRow === 'component' &&
-                            <Th className="c-table-preview__other-actions">
-                                <span className="cmds-g-visuallyhidden">Other actions</span>
-                            </Th>
-                        }
-                    </tr>
+                    </TableHeader>
                 </thead>
                 <tbody>
                     {exampleState.tableRow === 'component' ? (
                         selectableTableData.map((item, i) => (
                             <Tr
                                 key={`key-${i}`}
-                                isMenuVisible={!exampleState.showMenuOnHover}
-                                onSelect={() => onSelectChange(item.id)}
-                                isSelectable={exampleState.isSelectable}
-                                isSelectableVisible={selectedRows.length >= 1 ? true : undefined}
+                                onSelect={exampleState.isSelectable ? () => onSelectChange(item.id) : undefined}
                                 isSelected={
                                     exampleState.isSelectable && selectedRows.includes(item.id)
                                         ? true
                                         : false
                                 }
-                                onFavorite={() => onFavoriteChange(item.id)}
-                                isFavoriteEnabled={exampleState.isFavoriteEnabled}
+                                onFavorite={exampleState.isFavoriteEnabled ? () => onFavoriteChange(item.id) : undefined}
                                 isFavorited={
                                     exampleState.isFavoriteEnabled && favoritedRows.includes(item.id)
                                         ? true
@@ -419,7 +399,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                     width: '246px',
                                                     justifyContent: 'flex-end',
                                                     height: '100%',
-                                                    paddingRight: '8px',
+                                                    right: '0',
+                                                    position: 'absolute',
                                                 }}>
                                                 <button
                                                     style={{
@@ -444,7 +425,8 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                                     width: '246px',
                                                     justifyContent: 'flex-end',
                                                     height: '100%',
-                                                    paddingRight: '8px',
+                                                    right: '-8px',
+                                                    position: 'absolute',
                                                 }}>
                                                 <a
                                                     className="c-table-preview__custom-action-slot"
@@ -457,7 +439,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     </React.Fragment>
                                 }
                                 isActionsHidden={selectedRows.length > 0}
-                                id={item.id}
+                                id={`${tableId}-${item.id}`}
                                 actions={tableActionsData}
                                 href={item.href}
                                 label={item.campaignName}
@@ -476,15 +458,20 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     minWidth={exampleState.isOverflow ? `200px` : undefined}
                                     verticalAlign={exampleState.verticalAlign}
                                     textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
+                                    className="c-table-preview-fun-cell"
                                 >
                                     <Tooltip
-                                        id={item.id}
+                                        id={`${tableId}-${item.id}`}
                                         tooltipSlot="I think we’d better go"
                                         tooltipTriggerSlot="Fun extra cell"
                                         position="top-center"
                                     />
                                 </Td>
                                 <Td
+                                    className={classNames({
+                                        'c-table-preview-cell-edited': exampleState.hasCustomActions,
+                                        'c-table-preview-cell-edited--wide': exampleState.hasCustomLinkActions,
+                                    })}
                                     minWidth={exampleState.isOverflow ? `200px` : undefined}
                                     verticalAlign={exampleState.verticalAlign}
                                     textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `right`}
@@ -504,6 +491,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                                     <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
                                 </Td>
                                 <Td
+                                    className="c-table-preview-fun-cell"
                                     verticalAlign={exampleState.verticalAlign}
                                     textAlign={exampleState.textAlign !== 'default' ? exampleState.textAlign : `left`}
                                 >

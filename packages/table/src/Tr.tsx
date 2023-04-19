@@ -43,49 +43,19 @@ interface TrProps {
      */
     isHighlighted?: boolean;
     /**
-     * Signals if the component’s actions are visible at all times. Will be visible only on hover if set to false.
-     */
-    isMenuVisible?: boolean;
-    /**
-     * Signals if the component has the ability to be favorited.
-     */
-    isFavoriteEnabled?: boolean;
-    /**
      * Signals if the component favorite state (star) is on.
-     *
-     * Requirements:
-     * - `isFavoriteEnabled={true}`
      */
     isFavorited?: boolean;
-    /**
-     * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover.
-     *
-     * Requirements:
-     * - `onSelect` must be defined
-     */
-    isSelectable?: boolean;
-    /**
-     * Signals if the selectable checkboxes are visible.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
-     * - `onSelect` must be defined
-     */
-    isSelectableVisible?: boolean;
     /**
      * Signals if the component is selected. Controls the checkbox.
      *
      * Requirements:
-     * - `isSelectable={true}`
      * - `onSelect` must be defined
      * - cannot be disabled
      */
     isSelected?: boolean;
     /**
      * Descriptive label for the component.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
      */
     label?: string;
     /**
@@ -96,17 +66,11 @@ interface TrProps {
      */
     customRowActionSlot?: React.ReactNode;
     /**
-     * Function to pass to the component for `isFavoriteEnabled`.
-     *
-     * Requirements:
-     * - `isFavoriteEnabled={true}`
+     * Function to pass to the component if it can be favorited/starred.
      */
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
-     * Function to pass to the component for `isSelectable`.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
+     * Function to pass to the component if it is a selectable row.
      */
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
@@ -121,13 +85,9 @@ const Tr = ({
     href,
     isActionsHidden,
     isDisabled,
-    isFavoriteEnabled,
     isFavorited,
     isHighlighted,
-    isSelectable,
-    isSelectableVisible,
     isSelected,
-    isMenuVisible = true,
     id,
     isActive,
     label,
@@ -144,22 +104,21 @@ const Tr = ({
                 'cmds-tr': true,
                 'is-active': isActive,
                 'is-highlighted': isHighlighted,
-                'is-menu-visible': isMenuVisible,
                 'is-disabled': isDisabled,
-                'is-selectable': isSelectable,
-                'is-selectable--visible': !isDisabled && isSelectableVisible,
-                'is-selectable--hidden': isDisabled || isSelectableVisible === false,
+                'is-selectable': onSelect,
+                'is-selectable--visible': !isDisabled,
+                'is-selectable--hidden': isDisabled,
                 'is-selected': isSelected,
-                'is-favorite': isFavoriteEnabled,
+                'is-favorite': onFavorite,
             })}>
-            {isSelectable && onSelect && (
-                <td className="cmds-td">
+            {onSelect && (
+                <td className="cmds-td cmds-td--vertical-align-middle">
                     <div className="cmds-td__checkbox-wrapper">
                         <SolarCheckbox
                             className="cmds-td__checkbox"
                             id={`tr-choice-${id}`}
                             checked={isSelected}
-                            disabled={isSelectableVisible === false} // disallow keyboard access to component
+                            disabled={isDisabled} // disallow keyboard access to component
                             hideLabel={true}
                             name="selectable-table"
                             label={label as string}
@@ -169,16 +128,15 @@ const Tr = ({
                 </td>
             )}
             {React.Children.toArray(children).map((tableCell: any, index: number) => {
-                const {hasSubtleLink, textAlign, verticalAlign, className} = tableCell.props;
+                const {textAlign, verticalAlign, className} = tableCell.props;
 
                 const cellContent = tableCell.props.children;
                 const hasRowHref = href && index === 0;
-                const isRowFavorite = isFavoriteEnabled && index === 0;
+                const isRowFavorite = onFavorite && index === 0;
 
                 const classList = classNames({
                     'cmds-td': true,
                     'cmds-td--left-padding': textAlign !== 'right',
-                    'cmds-td--subtle-link': hasSubtleLink,
                     [`cmds-td--text-align-${textAlign}`]: true,
                     [`cmds-td--vertical-align-${verticalAlign}`]: true,
                     [`${className}`]: className,
@@ -232,20 +190,22 @@ const Tr = ({
                     }
                     {!isActionsHidden && !isDisabled ? (
                         <div className="cmds-td__overflow-actions-menu">
-                            <OverflowMenu id={`tr-${id}`} position="bottom-left">
-                                {actions.map((actionItem, index) => (
-                                    <OverflowMenuItem
-                                        key={`${id}-menu-item-${index}`}
-                                        href={actionItem.href}
-                                        onClick={actionItem.onClick}
-                                        id={actionItem.id}
-                                        isDestructiveAction={actionItem.isDestructiveAction}
-                                        hasDivider={actionItem.hasDivider}
-                                        iconSlot={actionItem.iconSlot}>
-                                        {actionItem.name}
-                                    </OverflowMenuItem>
-                                ))}
-                            </OverflowMenu>
+                            <div className="cmds-td__overflow-actions-menu-inner">
+                                <OverflowMenu id={`tr-${id}`} position="bottom-left">
+                                    {actions.map((actionItem, index) => (
+                                        <OverflowMenuItem
+                                            key={`${id}-menu-item-${index}`}
+                                            href={actionItem.href}
+                                            onClick={actionItem.onClick}
+                                            id={actionItem.id}
+                                            isDestructiveAction={actionItem.isDestructiveAction}
+                                            hasDivider={actionItem.hasDivider}
+                                            iconSlot={actionItem.iconSlot}>
+                                            {actionItem.name}
+                                        </OverflowMenuItem>
+                                    ))}
+                                </OverflowMenu>
+                            </div>
                         </div>
                     ) : (
                         <div className="cmds-td__actions-hidden"></div>
