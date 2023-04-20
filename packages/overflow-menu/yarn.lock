@@ -50,10 +50,10 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/icon@^10.0.0":
-  version "10.0.2"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-10.0.2.tgz#96c37830b56f11dace8c802940be9e997df6a9a4"
-  integrity sha512-NqoXJBLCeb25qy6ev1KL5jo96eW6jw1XGZoHGKreCvJpCE3ei2sdhXXnPho2PnmryiRQ0+if6iffhrR2OGngeA==
+"@cmds/icon@^12.7.1":
+  version "12.7.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-12.7.1.tgz#28488198e6954cefbd7913429140de825183c6a0"
+  integrity sha512-K+CHnSWKs5LUtX5B0kXcU7d3xGOQy9YpHH3aVrGwPNwXe1yJiZG9+jomYKcNiauJ3hR8Oyrs/99s79bfKC5cKA==
   dependencies:
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"

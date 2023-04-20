@@ -548,7 +548,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                                 Additional actions {menuTitle && `for ${menuTitle}`}
                             </span>
                             <span className="cmds-button__text-wrapper">
-                                <OverflowIcon size="16" />
+                                <OverflowIcon isExactSize={true} size="16" />
                             </span>
                         </span>
                     </button>

@@ -4,58 +4,65 @@ import {SearchIcon} from '@cmds/icon';
 import {staticExamples} from './StaticExamples';
 
 const InteractiveExample = ({controlState: exampleState}) => {
+    const showMenu = (
+        <OverflowMenu
+            onOpen={() => {console.log('i opened')}}
+            onClose={() => {console.log('i closed')}}
+            id="example-overflow-menu"
+            {...{
+                isActive: exampleState.isActive,
+                position: exampleState.position,
+                minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
+                offsetHorizontal: exampleState.offsetHorizontal,
+                offsetVertical: exampleState.offsetVertical,
+            }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
+            {exampleState.isLinkNewWindow ? (
+                <React.Fragment>
+                    <OverflowMenuItem
+                        id="example-item-1"
+                        href="https://campaignmonitor.com/"
+                        isLinkNewWindow={true}
+                        isDisabled={exampleState.hasDisabledAction}>
+                        Campaign Monitor
+                    </OverflowMenuItem>
+                    <OverflowMenuItem
+                        hasDestructiveAction={exampleState.hasDestructiveAction}
+                        id="example-item-2"
+                        href="https://cmds.campmon.com/"
+                        isLinkNewWindow={true}>
+                        CMDS docs
+                    </OverflowMenuItem>
+                </React.Fragment>
+            ) : (
+                <React.Fragment>
+                    <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
+                        Duplicate
+                    </OverflowMenuItem>
+                    <OverflowMenuItem
+                        id="example-item-2"
+                        hasDivider={exampleState.hasDivider}
+                        onClick={() => console.log('Rename')}
+                        isDisabled={exampleState.hasDisabledAction}>
+                        Rename
+                    </OverflowMenuItem>
+                    <OverflowMenuItem
+                        hasDestructiveAction={exampleState.hasDestructiveAction}
+                        id="example-item-3"
+                        isDestructiveAction={true}
+                        onClick={() => console.log('Delete!')}>
+                        Delete
+                    </OverflowMenuItem>
+                </React.Fragment>
+            )}
+        </OverflowMenu>
+    );
+
     return (
-        <div style={{display: 'flex', justifyContent: 'center'}}>
-            <OverflowMenu
-                onOpen={() => {console.log('i opened')}}
-                onClose={() => {console.log('i closed')}}
-                id="example-overflow-menu"
-                {...{
-                    isActive: exampleState.isActive,
-                    position: exampleState.position,
-                    minWidth: exampleState.minWidth !== 'default' ? exampleState.minWidth : undefined,
-                    offsetHorizontal: exampleState.offsetHorizontal,
-                    offsetVertical: exampleState.offsetVertical,
-                }} buttonSlot={exampleState.hasCustomTrigger ? <button><SearchIcon /></button> : undefined}>
-                {exampleState.isLinkNewWindow ? (
-                    <React.Fragment>
-                        <OverflowMenuItem
-                            id="example-item-1"
-                            href="https://campaignmonitor.com/"
-                            isLinkNewWindow={true}
-                            isDisabled={exampleState.hasDisabledAction}>
-                            Campaign Monitor
-                        </OverflowMenuItem>
-                        <OverflowMenuItem
-                            hasDestructiveAction={exampleState.hasDestructiveAction}
-                            id="example-item-2"
-                            href="https://cmds.campmon.com/"
-                            isLinkNewWindow={true}>
-                            CMDS docs
-                        </OverflowMenuItem>
-                    </React.Fragment>
-                ) : (
-                    <React.Fragment>
-                        <OverflowMenuItem id="example-item-1" onClick={() => console.log('Duplicate')}>
-                            Duplicate
-                        </OverflowMenuItem>
-                        <OverflowMenuItem
-                            id="example-item-2"
-                            hasDivider={exampleState.hasDivider}
-                            onClick={() => console.log('Rename')}
-                            isDisabled={exampleState.hasDisabledAction}>
-                            Rename
-                        </OverflowMenuItem>
-                        <OverflowMenuItem
-                            hasDestructiveAction={exampleState.hasDestructiveAction}
-                            id="example-item-3"
-                            isDestructiveAction={true}
-                            onClick={() => console.log('Delete!')}>
-                            Delete
-                        </OverflowMenuItem>
-                    </React.Fragment>
-                )}
-            </OverflowMenu>
+        <div style={{display: 'flex', justifyContent: 'center', backgroundColor: 'pink'}}>
+            {exampleState.hasContainingElementWidth ?
+                <div style={{width: '25px'}}>
+                    {showMenu}
+                </div> : showMenu}
         </div>
     )
 }
@@ -170,6 +177,10 @@ const controls = [
             {
                 name: 'Keep menu open',
                 id: 'isActive',
+            },
+            {
+                name: 'Wrapper squash test',
+                id: 'hasContainingElementWidth',
             },
         ]
     }

@@ -1,3 +1,6 @@
+#### 9.2.1 (20 April 2023)
+* Fix: Update Icon package to fix icon shrinking when there is not enough available space.
+
 #### 9.2.0 (29 Dec 2022)
 * Add: Improved focus state on the trigger button.
 
