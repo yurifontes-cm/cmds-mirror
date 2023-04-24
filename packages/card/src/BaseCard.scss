@@ -1,0 +1,92 @@
+@import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
+
+:root {
+    --cmds-interface-card-border-radius: rem($cmds-card-border-radius);
+}
+
+.cmds-base-card {
+    background-color: var(--cmds-interface-card-background-color);
+    border: 1px solid var(--cmds-interface-card-border-color);
+    border-radius: var(--cmds-interface-card-border-radius);
+    box-shadow: var(--cmds-interface-card-box-shadow);
+    display: flex;
+    flex-direction: column;
+    transition: var(--cmds-interface-card-transition);
+    width: var(--cmds-interface-card-width);
+}
+
+.cmds-base-card__thumbnail {
+    --cmds-card-border-radius: rem($cmds-card-border-radius);
+
+    align-items: flex-start;
+    background-color: rgba($cmds-g-color-light-grey, 0.5);
+    border-bottom: 1px solid $cmds-card-thumbnail-border-color;
+    border-top-left-radius: calc(var(--cmds-card-border-radius) - 1px);
+    border-top-right-radius: calc(var(--cmds-card-border-radius) - 1px);
+    display: flex;
+    height: var(--cmds-interface-card-thumbnail-height);
+    justify-content: center;
+    max-width: var(--cmds-interface-card-thumbnail-width);
+    overflow: hidden;
+}
+
+.cmds-base-card__thumbnail:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: calc(var(--cmds-card-border-radius) - 1px);
+    border-bottom-right-radius: calc(var(--cmds-card-border-radius) - 1px);
+}
+
+.cmds-base-card__thumbnail-inner {
+    align-items: flex-start;
+    display: flex;
+    height: var(--cmds-interface-card-thumbnail-height);
+    justify-content: center;
+    text-decoration: none;
+    width: var(--cmds-interface-card-thumbnail-width);
+}
+
+.cmds-base-card__thumbnail-slot {
+    align-self: center;
+    color: $cmds-card-thumbnail-slot-text-color;
+    display: flex;
+    font-size: rem($cmds-card-thumbnail-slot-font-size);
+}
+
+.cmds-base-card__thumbnail-inner:focus {
+    opacity: $cmds-card-thumbnail-link-focus-opacity;
+    outline: 0;
+}
+
+.cmds-base-card__thumbnail-icon-wrapper {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    width: 100%;
+}
+
+.cmds-base-card__thumbnail.is-loading {
+    align-items: center;
+    width: 100%;
+}
+
+.cmds-base-card__thumbnail img {
+    height: auto;
+    max-width: var(--cmds-interface-card-width);
+    width: auto;
+}
+
+.cmds-base-card__content {
+    padding-left: var(--cmds-interface-card-spacing);
+    padding-right: var(--cmds-interface-card-spacing);
+    padding-top: var(--cmds-interface-card-spacing);
+}
+
+.cmds-base-card__content:last-child {
+    padding-bottom: var(--cmds-interface-card-spacing);
+}
+
+.cmds-base-card__action-slot {
+    padding: var(--cmds-interface-card-spacing);
+}

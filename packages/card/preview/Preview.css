@@ -68,3 +68,9 @@
     padding-left: 64px;
     padding-top: 64px;
 }
+
+.c-preview-base-card.c-preview-base-card--custom {
+    --cmds-interface-card-width: 330px;
+    --cmds-interface-card-thumbnail-height: 380px;
+    --cmds-interface-card-thumbnail-width: 330px;
+}

@@ -9,6 +9,7 @@ import {PreviewIcon} from './PreviewIcon';
 import {ABTestIcon} from './ABTestIcon';
 
 import {selectableCardExamples} from './SelectableCardExamples';
+import {baseCardExamples} from './BaseCardExamples';
 
 
 const controls = [
@@ -363,6 +364,7 @@ const examples = [
         controlSetup,
     },
     ...selectableCardExamples,
+    ...baseCardExamples,
 ];
 
 export {examples};
