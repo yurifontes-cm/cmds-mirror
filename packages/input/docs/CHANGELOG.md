@@ -1,3 +1,6 @@
+#### 17.0.1 (21 Apr 2023)
+* Fix: Hide empty `div` below Input when there is nothing to display.
+
 #### 17.0.0 (16 Dec 2022)
 * Change: Externalise `@solar/file-input` dependency.
 

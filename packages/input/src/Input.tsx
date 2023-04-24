@@ -149,6 +149,10 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
         console.error('You must provide a label. Use hideLabel={true} to remove it visually');
     }
 
+    const shouldShowFormHint = Boolean(description || isInvalid);
+    const shouldShowActionsBelowInput = Boolean(descriptionAction || isCounterVisible);
+    const shouldShowBelowInputDiv = shouldShowFormHint || shouldShowActionsBelowInput;
+
     return (
         <div>
             <label
@@ -199,21 +203,23 @@ const Input = forwardRef<HTMLInputElement, Props & React.HTMLProps<HTMLInputElem
                             <div className="cmds-input__icon cmds-input-icon--position-right">{iconSlotRight}</div>
                         )}
                     </div>
-                    <div className="cmds-input__below">
-                        <div>{Boolean(description || isInvalid) && formHint}</div>
-                        {(descriptionAction || isCounterVisible) && (
-                            <div className="cmds-input__below-actions">
-                                {descriptionAction && (
-                                    <div>{descriptionAction}</div>
-                                )}
-                                {isCounterVisible && (
-                                    <div className="cmds-input__counter">
-                                        {value ? value.length : 0} / {maxLength}
-                                    </div>
-                                )}
-                            </div>
-                        )}
-                    </div>
+                    {shouldShowBelowInputDiv &&
+                        <div className="cmds-input__below">
+                            <div>{shouldShowFormHint && formHint}</div>
+                            {shouldShowActionsBelowInput && (
+                                <div className="cmds-input__below-actions">
+                                    {descriptionAction && (
+                                        <div>{descriptionAction}</div>
+                                    )}
+                                    {isCounterVisible && (
+                                        <div className="cmds-input__counter">
+                                            {value ? value.length : 0} / {maxLength}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    }
                 </div>
                 {connectRight}
             </div>
