@@ -38,10 +38,6 @@ interface CardProps {
      */
     id: string;
     /**
-     * Signals if the `customActionSlot` is visible at all times. By default, appears on hover only. Will be visible at all times if set to true, or if only `customActionSlot` is supplied without `actions`.
-     */
-    isCustomActionsAlwaysVisible?: boolean;
-    /**
      * Signals if the component is in an active state.
      */
     isActive?: boolean;
@@ -53,14 +49,7 @@ interface CardProps {
      */
     isActionsHidden?: boolean;
     /**
-     * Signals if the component has the ability to be favorited.
-     */
-    isFavoriteEnabled?: boolean;
-    /**
      * Signals if the component favorite state (star) is on.
-     *
-     * Requirements:
-     * - `isFavoriteEnabled={true}`
      */
     isFavorited?: boolean;
     /**
@@ -75,25 +64,7 @@ interface CardProps {
      */
     isLoading?: boolean;
     /**
-     * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover.
-     *
-     * Requirements:
-     * - `onSelect` must be defined
-     */
-    isSelectable?: boolean;
-    /**
-     * Signals if the selectable checkboxes are visible.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
-     * - `onSelect` must be defined
-     */
-    isSelectableVisible?: boolean;
-    /**
      * Signals if the component is selected. Controls the checkbox.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
      */
     isSelected?: boolean;
     /**
@@ -108,19 +79,15 @@ interface CardProps {
      * Descriptive label for the component.
      *
      * Requirements:
-     * - `isSelectable={true}`
      * - `onSelect` must be defined
      */
     label?: string;
     /**
-     * Function to pass to the component for `isFavoriteEnabled`, which should also be true.
+     * Function to pass to the component if it can be favorited/starred.
      */
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
-     * Function to pass to the component.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
+     * Function to pass to the component if it is a selectable card.
      */
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
@@ -165,13 +132,9 @@ class Card extends PureComponent<CardProps> {
             id,
             isActionsHidden,
             isActive,
-            isFavoriteEnabled,
             isFavorited,
             isLoading,
             isSelected,
-            isSelectable,
-            isSelectableVisible,
-            isCustomActionsAlwaysVisible,
             isHighlighted,
             label,
             isThumbnailLinked = true,
@@ -189,18 +152,17 @@ class Card extends PureComponent<CardProps> {
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
 
-        const hasActionsOrFavorite = actions || isFavoriteEnabled || customActionSlot;
+        const hasActionsOrFavorite = actions || onFavorite || customActionSlot;
 
         const classList = classNames({
             'cmds-card': true,
             [`qa-card-${id}`]: id && !qaOverride,
             [`qa-${qaOverride}`]: qaOverride,
-            'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
+            'is-custom-actions-always-visible': !actions && customActionSlot,
             'is-highlighted': isHighlighted,
             'is-active': isActive,
-            'is-selectable': isSelectable,
-            'is-selectable--visible': isSelectableVisible === true,
-            'is-selectable--hidden': isSelectableVisible === false,
+            'is-selectable': true,
+            'is-selectable--visible': true,
             'is-selected': isSelected,
         });
 
@@ -248,12 +210,11 @@ class Card extends PureComponent<CardProps> {
 
         return (
             <div className={classList}>
-                {isSelectable && onSelect && (
+                {onSelect && (
                     <SolarCheckbox
                         className="cmds-card__checkbox"
                         id={`card-choice-${id}`}
                         checked={isSelected}
-                        disabled={isSelectableVisible === false} // disallow keyboard access to component
                         hideLabel={true}
                         name="selectable-cards"
                         label={label as string}
@@ -285,7 +246,7 @@ class Card extends PureComponent<CardProps> {
                 </div>
                 {hasActionsOrFavorite && (
                     <div className="cmds-card__overflow-actions">
-                        {isFavoriteEnabled && (
+                        {onFavorite && (
                             <div className="cmds-card__favorite-wrapper">
                                 <input
                                     id={`card-favorite-${id}`}
@@ -305,11 +266,11 @@ class Card extends PureComponent<CardProps> {
                                 </label>
                             </div>
                         )}
-                        {
+                        {customActionSlot && (
                             <div className="cmds-card__custom-action-slot">
                                 {customActionSlot}
                             </div>
-                        }
+                        )}
                         {actions &&
                             actions.length >= 0 &&
                             (!isActionsHidden ? (

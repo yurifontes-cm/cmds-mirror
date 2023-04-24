@@ -10,6 +10,7 @@
 * Remove: `isMenuVisible` property from `Tr`.
 * Remove: `hasSubtleLink` property from `Td`.
 * Fix: Vertical alignment of checkbox in selectable table.
+* Remove: `isSelectableVisible` property as checkboxes are always visible.
 
 #### 19.0.0 (8 Feb 2023)
 * Change: star filled color to blue.
