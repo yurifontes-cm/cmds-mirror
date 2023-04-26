@@ -1,5 +1,6 @@
 #### 11.0.0 (24 Apr 2022)
 * Add: New `BaseCard` export for a simple version of a card. Can be used to build a more custom card.
+* Change: Update `Card` component to be function based.
 * Change: Show checkboxes at all times in selectable cards.
 * Remove: `isSelectable` property from `Card`; supplying `onSelect` alone will determine whether a card is selectable.
 * Remove: `isFavoriteEnabled` property from `Card`; supplying `onFavorite` alone will determine whether a card is able to be favorited/starred.

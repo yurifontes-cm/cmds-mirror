@@ -303,12 +303,12 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 subtitle={showSubtitle[exampleState.subtitle]}
                 href="https://cmds.campmon.com/"
                 label="Juice"
-                onFavorite={() => onFavoriteChange('card-1')}
+                onFavorite={exampleState.isFavoriteEnabled ? () => onFavoriteChange('card-1') : undefined}
                 isFavorited={favoritedCards.includes('card-1')}
                 thumbnailUrl={exampleState.thumbnail === 'url' ? `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1` : undefined}
                 thumbnailSlot={shouldShowThumbnailSlot && showThumbnailSlot[exampleState.thumbnail]}
                 actions={exampleState.hasActions ? cardActions : undefined}
-                onSelect={() => onSelectChange('card-1')}
+                onSelect={exampleState.isSelectable ? () => onSelectChange('card-1') : undefined}
                 isSelected={
                     exampleState.isSelectable && selectedCards.includes('card-1') ? true : false
                 }
