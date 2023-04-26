@@ -196,22 +196,24 @@ const ColorPicker = ({
                                 <ColorKeys keyMap={{Escape: onToggleClosed}}>
                                     <div className="cmds-colorpicker__popup">
                                         {beforeMapSlot}
-                                        <MapSquare
-                                            x={saturation}
-                                            y={colorValue}
-                                            max={100}
-                                            className={isDark(colorAsHSV) ? 'is-dark' : 'is-light'}
-                                            backgroundColor={getBackgroundHue(colorAsHSV)}
-                                            onChange={handleSaturationValueChange}
-                                        />
-
-                                        <div className="cmds-colorpicker__hue-slider">
-                                            <PureSlider
-                                                vertical={false}
-                                                value={hue}
-                                                max={360}
-                                                onChange={handleHueChange}
+                                        <div className="cmds-colorpicker__map-hue">
+                                            <MapSquare
+                                                x={saturation}
+                                                y={colorValue}
+                                                max={100}
+                                                className={isDark(colorAsHSV) ? 'is-dark' : 'is-light'}
+                                                backgroundColor={getBackgroundHue(colorAsHSV)}
+                                                onChange={handleSaturationValueChange}
                                             />
+
+                                            <div className="cmds-colorpicker__hue-slider">
+                                                <PureSlider
+                                                    vertical={hueSliderOrientation === 'vertical'}
+                                                    value={hue}
+                                                    max={360}
+                                                    onChange={handleHueChange}
+                                                />
+                                            </div>
                                         </div>
                                         {afterMapSlot}
                                     </div>
