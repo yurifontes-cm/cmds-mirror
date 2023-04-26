@@ -38,7 +38,7 @@ const controlSetup = {
     defaultState: {
         label: true,
         isManual: false,
-        hasVerticalSlider: true,
+        hasVerticalSlider: false,
     },
 }
 

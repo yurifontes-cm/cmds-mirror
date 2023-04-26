@@ -68,7 +68,7 @@ const ColorPicker = ({
     hideLabel = false,
     color = '#000000',
     qaOverride,
-    hueSliderOrientation ='horizontal',
+    hueSliderOrientation = 'horizontal',
     isColorpickerControlledOpen,
     onClose = () => {},
     onChange = () => {},
