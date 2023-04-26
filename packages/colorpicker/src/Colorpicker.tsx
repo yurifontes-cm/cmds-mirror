@@ -51,6 +51,10 @@ type ColorPickerProps = {
      */
     isColorpickerControlledOpen?: boolean;
     /**
+     * Allows setting the hue slider orientation. Defaults to horizontal.
+     */
+    hueSliderOrientation?: 'horizontal' | 'vertical';
+    /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
@@ -64,6 +68,7 @@ const ColorPicker = ({
     hideLabel = false,
     color = '#000000',
     qaOverride,
+    hueSliderOrientation ='horizontal',
     isColorpickerControlledOpen,
     onClose = () => {},
     onChange = () => {},
@@ -143,6 +148,7 @@ const ColorPicker = ({
         <div
             className={classNames({
                 'cmds-colorpicker': true,
+                [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
                 [`qa-colorpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
             })}>

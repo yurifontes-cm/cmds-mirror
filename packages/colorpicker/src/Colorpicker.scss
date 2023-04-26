@@ -55,7 +55,7 @@
 }
 
 .cmds-colorpicker__popup > * + * {
-    margin-top: var(--cmds-g-colorpicker-internal-spacing);
+    // margin-top: var(--cmds-g-colorpicker-internal-spacing);
 }
 
 .cmds-colorpicker__preview-text {
@@ -171,7 +171,15 @@
     will-change: left, bottom;
 }
 
-.cmds-colorpicker__slider {
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__slider {
+    cursor: ns-resize;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 10px;
+}
+
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__slider {
     cursor: ew-resize;
     height: 10px;
     left: 0;
@@ -179,7 +187,16 @@
     top: 50%;
 }
 
-.cmds-colorpicker__slider .cmds-colorpicker__track {
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__track {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 8px;
+    margin-left: -4px;
+}
+
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__track {
     height: 8px;
     left: 0;
     position: absolute;
@@ -227,3 +244,47 @@
     height: 8px;
     margin-top: -4px;
 }
+
+
+/**
+&.vertical {
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 10px;
+        cursor: ns-resize;
+
+        .track {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 8px;
+            margin-left: -4px;
+        }
+    }
+
+    &.horizontal {
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 10px;
+        cursor: ew-resize;
+
+        .track {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 8px;
+        }
+    }
+
+    .hue-slider {
+    position: absolute;
+
+    .is-horizontal & {
+        width: calc(100% - 40px);
+        bottom: 30px;
+    }
+
+*/
