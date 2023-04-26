@@ -47,6 +47,42 @@ const customProps = [
     {
         name:'--cmds-interface-card-thumbnail-width',
         description: 'Width of thumbnail. Can also use values such as `min()`.',
+    },
+    {
+        name:'--cmds-interface-base-card-spacing',
+        description: 'Spacing for BaseCard content area. Should be complete value including units.',
+    },
+    {
+        name:'--cmds-interface-base-card-width',
+        description: 'Width of BaseCard. Can also use values such as `min()`.',
+    },
+    {
+        name:'--cmds-interface-base-card-background-color',
+        description: 'BaseCard background color.',
+    },
+    {
+        name:'--cmds-interface-base-card-border-color',
+        description: 'BaseCard border color. Can be transparent.',
+    },
+    {
+        name:'--cmds-interface-base-card-border-radius',
+        description: 'BaseCard border radius, including units.',
+    },
+    {
+        name:'--cmds-interface-base-card-box-shadow',
+        description: 'BaseCard box shadow, including size and color values.',
+    },
+    {
+        name:'--cmds-interface-base-card-transition',
+        description: 'BaseCard transition, including property, duration, and delay. Applies to the whole BaseCard.',
+    },
+    {
+        name:'--cmds-interface-base-card-thumbnail-height',
+        description: 'Height of BaseCard thumbnail. Can also use values such as `min()`.',
+    },
+    {
+        name:'--cmds-interface-base-card-thumbnail-width',
+        description: 'Width of BaseCard thumbnail. Can also use values such as `min()`.',
     }
 ];
 

@@ -2,48 +2,54 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-card-border-radius: rem($cmds-card-border-radius);
+    --cmds-interface-base-card-border-radius: rem($cmds-card-border-radius);
+    --cmds-interface-base-card-background-color: var(--cmds-interface-card-background-color);
+    --cmds-interface-base-card-border-color: var(--cmds-interface-card-border-color);
+    --cmds-interface-base-card-box-shadow: var(--cmds-interface-card-box-shadow);
+    --cmds-interface-base-card-transition: var(--cmds-interface-card-transition);
+    --cmds-interface-base-card-width: var(--cmds-interface-card-width);
+    --cmds-interface-base-card-thumbnail-height: var(--cmds-interface-card-thumbnail-height);
+    --cmds-interface-base-card-thumbnail-width: var(--cmds-interface-card-thumbnail-width);
+    --cmds-interface-base-card-spacing: var(--cmds-interface-card-spacing);
 }
 
 .cmds-base-card {
-    background-color: var(--cmds-interface-card-background-color);
-    border: 1px solid var(--cmds-interface-card-border-color);
-    border-radius: var(--cmds-interface-card-border-radius);
-    box-shadow: var(--cmds-interface-card-box-shadow);
+    background-color: var(--cmds-interface-base-card-background-color);
+    border: 1px solid var(--cmds-interface-base-card-border-color);
+    border-radius: var(--cmds-interface-base-card-border-radius);
+    box-shadow: var(--cmds-interface-base-card-box-shadow);
     display: flex;
     flex-direction: column;
-    transition: var(--cmds-interface-card-transition);
-    width: var(--cmds-interface-card-width);
+    transition: var(--cmds-interface-base-card-transition);
+    width: var(--cmds-interface-base-card-width);
 }
 
 .cmds-base-card__thumbnail {
-    --cmds-card-border-radius: rem($cmds-card-border-radius);
-
     align-items: flex-start;
     background-color: rgba($cmds-g-color-light-grey, 0.5);
     border-bottom: 1px solid $cmds-card-thumbnail-border-color;
-    border-top-left-radius: calc(var(--cmds-card-border-radius) - 1px);
-    border-top-right-radius: calc(var(--cmds-card-border-radius) - 1px);
+    border-top-left-radius: calc(var(--cmds-interface-base-card-border-radius) - 1px);
+    border-top-right-radius: calc(var(--cmds-interface-base-card-border-radius) - 1px);
     display: flex;
-    height: var(--cmds-interface-card-thumbnail-height);
+    height: var(--cmds-interface-base-card-thumbnail-height);
     justify-content: center;
-    max-width: var(--cmds-interface-card-thumbnail-width);
+    max-width: var(--cmds-interface-base-card-thumbnail-width);
     overflow: hidden;
 }
 
 .cmds-base-card__thumbnail:last-child {
     border-bottom: none;
-    border-bottom-left-radius: calc(var(--cmds-card-border-radius) - 1px);
-    border-bottom-right-radius: calc(var(--cmds-card-border-radius) - 1px);
+    border-bottom-left-radius: calc(var(--cmds-interface-base-card-border-radius) - 1px);
+    border-bottom-right-radius: calc(var(--cmds-interface-base-card-border-radius) - 1px);
 }
 
 .cmds-base-card__thumbnail-inner {
     align-items: flex-start;
     display: flex;
-    height: var(--cmds-interface-card-thumbnail-height);
+    height: var(--cmds-interface-base-card-thumbnail-height);
     justify-content: center;
     text-decoration: none;
-    width: var(--cmds-interface-card-thumbnail-width);
+    width: var(--cmds-interface-base-card-thumbnail-width);
 }
 
 .cmds-base-card__thumbnail-slot {
@@ -73,20 +79,20 @@
 
 .cmds-base-card__thumbnail img {
     height: auto;
-    max-width: var(--cmds-interface-card-width);
+    max-width: var(--cmds-interface-base-card-width);
     width: auto;
 }
 
 .cmds-base-card__content {
-    padding-left: var(--cmds-interface-card-spacing);
-    padding-right: var(--cmds-interface-card-spacing);
-    padding-top: var(--cmds-interface-card-spacing);
+    padding-left: var(--cmds-interface-base-card-spacing);
+    padding-right: var(--cmds-interface-base-card-spacing);
+    padding-top: var(--cmds-interface-base-card-spacing);
 }
 
 .cmds-base-card__content:last-child {
-    padding-bottom: var(--cmds-interface-card-spacing);
+    padding-bottom: var(--cmds-interface-base-card-spacing);
 }
 
 .cmds-base-card__action-slot {
-    padding: var(--cmds-interface-card-spacing);
+    padding: var(--cmds-interface-base-card-spacing);
 }

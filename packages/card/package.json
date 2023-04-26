@@ -31,6 +31,7 @@
     "dist"
   ],
   "category": "structure",
+  "cmds:qahook": "qa-card-${id}",
   "cmds:status": "stable",
   "cmds:component": "card",
   "cmds:menuname": "Card",
