@@ -2,6 +2,7 @@ import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Card} from './Card';
+import {BaseCard} from './BaseCard';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 
 describe('Card', () => {
@@ -377,5 +378,79 @@ describe('Card', () => {
         );
 
         expect(container.querySelector('.cmds-card.is-highlighted')).toBeTruthy();
+    });
+});
+
+
+describe('BaseCard', () => {
+    it('should render a thumbnail image and not a custom thumbnail slot', () => {
+        const {container} = render(
+            <BaseCard
+                id="base-card"
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-base-card__thumbnail-inner img')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__thumbnail-slot')).toBeFalsy();
+    });
+
+    it('should render a custom thumbnail slot and not a thumbnail image', () => {
+        const {container} = render(
+            <BaseCard
+                id="base-card"
+                thumbnailSlot={
+                    <div>
+                        <img
+                            src="https://img.deploycreatesend.com/static/ts/r/56/11F/5B0/5611F5B0-620x760.jpg?1202115212"
+                            alt="thumbnail image"
+                        />
+                    </div>
+                }
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-base-card__thumbnail-inner > img')).toBeFalsy();
+        expect(container.querySelector('.cmds-card__thumbnail-slot')).toBeTruthy();
+    });
+
+    it('should render a loading state', () => {
+        const {container} = render(
+            <BaseCard
+                id="base-card"
+                isLoading={true}
+                thumbnailSlot={
+                    <div>
+                        <img
+                            src="https://img.deploycreatesend.com/static/ts/r/56/11F/5B0/5611F5B0-620x760.jpg?1202115212"
+                            alt="thumbnail image"
+                        />
+                    </div>
+                }
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-base-card__thumbnail.is-loading')).toBeTruthy();
+    });
+
+    it('should render the actions slot', () => {
+        const mockFn = jest.fn();
+        const {container} = render(
+            <BaseCard
+                id="base-card"
+                actionSlot={
+                    <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                        <button onClick={() => {}}>Click</button>
+                    </div>
+                }
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-base-card__action-slot')).toBeTruthy();
     });
 });
