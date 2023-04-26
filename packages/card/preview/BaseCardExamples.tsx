@@ -16,6 +16,16 @@ const controls = [
             {
                 name: 'Title',
                 id: 'hasTitle',
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasLinkedTitle === true;
+                },
+            },
+            {
+                name: 'Linked title (custom hover test)',
+                id: 'hasLinkedTitle',
+                hideOption: (exampleState: any) => {
+                    return exampleState.hasTitle === true;
+                },
             },
             {
                 name: 'Content',
@@ -79,7 +89,7 @@ const controlSetup = {
 }
 
 const InteractiveBaseCardExample = ({controlState: exampleState}) => {
-    const hasCardContent = exampleState.hasTitle || exampleState.hasContent;
+    const hasCardContent = exampleState.hasTitle || exampleState.hasLinkedTitle || exampleState.hasContent;
 
     return (
         <CardLayout>
@@ -127,6 +137,11 @@ const InteractiveBaseCardExample = ({controlState: exampleState}) => {
                         {hasCardContent &&
                             <React.Fragment>
                                 {exampleState.hasTitle && <h3 className="cmds-typography-subtitle">{card.title}</h3>}
+                                {exampleState.hasLinkedTitle && (
+                                    <a className="c-preview-base-card__link" href="https://cmds.campmon.com/">
+                                        <h3 className="cmds-typography-subtitle">{card.title}</h3>
+                                    </a>
+                                )}
                                 {exampleState.hasContent && (
                                     <React.Fragment>
                                         <p>Last edited {card.lastEdited}</p>

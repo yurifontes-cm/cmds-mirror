@@ -74,3 +74,12 @@
     --cmds-interface-card-thumbnail-height: 380px;
     --cmds-interface-card-thumbnail-width: 330px;
 }
+
+.c-preview-base-card a.c-preview-base-card__link {
+    text-decoration: none;
+}
+
+.c-preview-base-card:hover a.c-preview-base-card__link {
+    background-color: pink;
+    display: inline-block;
+}

@@ -1,7 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import {CardActionsData} from './CardActionsDataType';
-import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 import './BaseCard.scss';
@@ -20,7 +18,7 @@ interface BaseCardProps {
      */
     className?: string;
     /**
-     * A `href` value for the location the thumbnail links to. Will not render a link if not provided.
+     * A `href` value for the location the thumbnail links to. Will only render a link if this value is provided.
      */
     href?: string;
     /**
