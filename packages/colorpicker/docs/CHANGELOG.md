@@ -1,3 +1,6 @@
+#### 5.1.1 (27 Apr 2023)
+* Fix: ensure custom property interfaces are correctly named with `cmds-interface-colorpicker` prefix.
+
 #### 5.1.0 (26 Apr 2023)
 * Add: `hueSliderOrientation` can be provided to give the hue slider a vertical orientation next to the color map.
 
