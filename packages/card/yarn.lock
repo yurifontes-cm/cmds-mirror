@@ -2,6 +2,11 @@
 # yarn lockfile v1
 
 
+"@cm-utils/dom-click-outside@^2.2.0":
+  version "2.2.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/dom-click-outside/-/dom-click-outside-2.2.0.tgz#e87ad0c702672fd74a8ffe0c33d9465a384cf5a7"
+  integrity sha512-Rih1NzZ7hLYVL7ZKDVzCZlL4zFMhSeI9TkIKmwJnDQHOJulxljTexJr1y1jhwPrA8oV/EveWWDdPSWpGWa0w1A==
+
 "@cm-utils/string-replace@^3.2.0":
   version "3.2.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/string-replace/-/string-replace-3.2.0.tgz#b68ece9675e907b6b84c86dbbfaa2ca902259ab1"
@@ -68,11 +73,12 @@
     "@cmds/css-internal" "^6.1.0"
     prop-types "^15.7.2"
 
-"@cmds/overflow-menu@6.1.0":
-  version "6.1.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-6.1.0.tgz#030974b42e574a0cda98216217a54c7df1f6328a"
-  integrity sha512-yDLsNfX+00Q1gv8S2AhjFpxHsMH562aWckYQuxAwNnTauP1iEKwVjebfXLDlJNwLvXF7oaAm0UFnHuRFI/fZLA==
+"@cmds/overflow-menu@^9.2.1":
+  version "9.2.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/overflow-menu/-/overflow-menu-9.2.1.tgz#7714a73e8c6e3ab2038088da06d280f5c8ef2412"
+  integrity sha512-/TVNE90sSO/B0yV/ZoEKcrd80LMyxiAt7w3DiotL9ymAK2HD5hw/gYUXvGgtOHVC5t5Z64EF4e/QP+M8PBiPiw==
   dependencies:
+    "@cm-utils/dom-click-outside" "^2.2.0"
     es7-object-polyfill "^1.0.1"
     react-hotkeys "^2.0.0"
 

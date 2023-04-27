@@ -1273,10 +1273,10 @@
   dependencies:
     "@cmds/css-internal" "^6.1.0"
 
-"@cmds/card@^10.0.0":
-  version "10.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-10.0.0.tgz#286fc87ed07a2b57f0e026b4239898d59458e553"
-  integrity sha512-SKtJi6pPq/nfuh76usFcNScAkcBK3T4MsrfpWlA+6wHkXzuRtYgbyxpB5TNJMvcuJTSU8t0njRKi6aZ+AJNBBQ==
+"@cmds/card@^10.0.1-1":
+  version "10.0.1-1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/card/-/card-10.0.1-1.tgz#b356731bbf41f953f5e7280ca37a9a31708e0816"
+  integrity sha512-2T5uCd4GGUw3h/Nn4c1rvx3aT/NMHC3YqPBx0ldZcvQtJSOYD71/3Yvg3ufjCzPBJKR/HjdNDfXywXUmHkec+g==
   dependencies:
     "@cmds/checkbox" "^10.1.5"
     "@cmds/css-internal" "^7.0.0"

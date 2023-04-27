@@ -170,8 +170,6 @@ const InteractiveSelectableCardExample = ({controlState: exampleState}) => {
                         thumbnailUrl={card.thumbnailUrl}
                         href={card.href}
                         isLoading={exampleState.isLoading}
-                        isSelectable={exampleState.isSelectable}
-                        isSelectableVisible={exampleState.isSelectable && selectedCards.length >= 1 ? true : undefined}
                         isSelected={exampleState.isSelectable && selectedCards.includes(card.id)}
                         isActionsHidden={selectedCards.length > 0}
                         onSelect={() => onSelectChange(card.id)}
@@ -200,7 +198,6 @@ const InteractiveSelectableCardExample = ({controlState: exampleState}) => {
 
 const SelectableCardInheritance = () => (
     <Card
-        isSelectable={true}
         onSelect={() => {
             console.log('hello, you clicked');
         }}

@@ -2,6 +2,7 @@ import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Card} from './Card';
+import {BaseCard} from './BaseCard';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 
 describe('Card', () => {
@@ -47,36 +48,12 @@ describe('Card', () => {
 
     });
 
-    it('should set custom actions to always be visible', () => {
+    it('should set custom actions to always be visible if there is only a custom action slot and no actions', () => {
         const {container} = render(
             <Card
                 id="seventh"
                 title="Can I please have a hot dog?"
                 customActionSlot={<div className="qa-custom-slot"><button className="qa-custom-button">custom button</button></div>}
-                actions={[
-                    {
-                        id: "duplicate",
-                        name: "Duplicate",
-                        onClick: () => {
-                            console.log("you clicked edit draft");
-                        }
-                    },
-                    {
-                        id: "duplicate-campaign",
-                        name: "Duplicate",
-                        onClick: () => {
-                            console.log("you clicked duplicate campaign");
-                        }
-                    },
-                    {
-                        id: "delete-campaign",
-                        name: "Delete",
-                        onClick: () => {
-                            console.log("you clicked delete");
-                        }
-                    }
-                ]}
-                isCustomActionsAlwaysVisible={true}
                 thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
                 href="https://cmds.campmon.com/"
             />
@@ -84,8 +61,7 @@ describe('Card', () => {
 
         expect(container.querySelector('.is-custom-actions-always-visible')).toBeTruthy();
 
-    })
-
+    });
 
     it('should render thumbnail if provided', () => {
         const {container} = render(
@@ -247,10 +223,9 @@ describe('Card', () => {
         expect(container.querySelector('.cmds-overflow-menu__item')).toBeTruthy();
     });
 
-    it('should render checkbox only when isSelectable is true and onSelect is supplied', () => {
+    it('should render checkbox when onSelect is supplied', () => {
         const {container} = render(
             <Card
-                isSelectable={true}
                 onSelect={() => {}}
                 id="second"
                 title="I Need A Woman"
@@ -293,7 +268,6 @@ describe('Card', () => {
     it('should hide overflow menu if actions hidden', () => {
         const {container} = render(
             <Card
-                isSelectable={true}
                 isActionsHidden={true}
                 onSelect={() => {}}
                 id="second"
@@ -333,11 +307,9 @@ describe('Card', () => {
         expect(container.querySelector('.cmds-card.is-selectable .cmds-card__overflow-actions-menu .cmds-overflow-menu')).toBeFalsy();
     });
 
-    it('should show checkbox if isSelectableVisible is true', () => {
+    it('should show checkbox', () => {
         const {container} = render(
             <Card
-                isSelectable={true}
-                isSelectableVisible={true}
                 onSelect={() => {}}
                 id="second"
                 title="I Need A Woman"
@@ -377,50 +349,6 @@ describe('Card', () => {
         expect(container.querySelector('.cmds-card.is-selectable.is-selectable--hidden')).toBeFalsy();
     });
 
-    it('should hide checkbox if isSelectableVisible is false', () => {
-        const {container} = render(
-            <Card
-                isSelectable={true}
-                isSelectableVisible={false}
-                onSelect={() => {}}
-                id="second"
-                title="I Need A Woman"
-                subtitle="Last edited 30 Dec 2019"
-                actions={[
-                    {
-                        id: "star",
-                        name: "Favorite",
-                        onClick: () => {
-                            console.log("you clicked favorite");
-                        }
-                    },
-                    {
-                        id: "download",
-                        name: "Download images",
-                        onClick: () => {
-                            console.log("you clicked download images");
-                        }
-                    },
-                    {
-                        id: "delete",
-                        name: "Delete",
-                        onClick: () => {
-                            console.log("you clicked delete");
-                        },
-                        isDestructiveAction: true
-                    }
-                ]}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Inj6WkK4RX0EoWAcDiLLlQHaE6%26pid%3DApi&f=1"
-                href="https://cmds.campmon.com/"
-            >
-                Paint it red and yellow, white, and don't forget the skull. Give it just some mellow vibes. Try not to make it dull. Give it time and she'll be all mine, just like Juliet
-            </Card>
-        );
-
-        expect(container.querySelector('.cmds-card.is-selectable.is-selectable--visible')).toBeFalsy();
-        expect(container.querySelector('.cmds-card.is-selectable.is-selectable--hidden')).toBeTruthy();
-    });
-
     it('should show favorite star and it should trigger onFavorite func', () => {
         const testFn = jest.fn();
         const {container} = render(
@@ -450,5 +378,79 @@ describe('Card', () => {
         );
 
         expect(container.querySelector('.cmds-card.is-highlighted')).toBeTruthy();
+    });
+});
+
+
+describe('BaseCard', () => {
+    it('should render a thumbnail image and not a custom thumbnail slot', () => {
+        const {container} = render(
+            <BaseCard
+                id="base-card"
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-base-card__thumbnail-inner img')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__thumbnail-slot')).toBeFalsy();
+    });
+
+    it('should render a custom thumbnail slot and not a thumbnail image', () => {
+        const {container} = render(
+            <BaseCard
+                id="base-card"
+                thumbnailSlot={
+                    <div>
+                        <img
+                            src="https://img.deploycreatesend.com/static/ts/r/56/11F/5B0/5611F5B0-620x760.jpg?1202115212"
+                            alt="thumbnail image"
+                        />
+                    </div>
+                }
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-base-card__thumbnail-inner > img')).toBeFalsy();
+        expect(container.querySelector('.cmds-card__thumbnail-slot')).toBeTruthy();
+    });
+
+    it('should render a loading state', () => {
+        const {container} = render(
+            <BaseCard
+                id="base-card"
+                isLoading={true}
+                thumbnailSlot={
+                    <div>
+                        <img
+                            src="https://img.deploycreatesend.com/static/ts/r/56/11F/5B0/5611F5B0-620x760.jpg?1202115212"
+                            alt="thumbnail image"
+                        />
+                    </div>
+                }
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-base-card__thumbnail.is-loading')).toBeTruthy();
+    });
+
+    it('should render the actions slot', () => {
+        const mockFn = jest.fn();
+        const {container} = render(
+            <BaseCard
+                id="base-card"
+                actionSlot={
+                    <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                        <button onClick={() => {}}>Click</button>
+                    </div>
+                }
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
+
+        expect(container.querySelector('.cmds-base-card__action-slot')).toBeTruthy();
     });
 });

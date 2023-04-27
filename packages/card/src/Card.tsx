@@ -38,10 +38,6 @@ interface CardProps {
      */
     id: string;
     /**
-     * Signals if the `customActionSlot` is visible at all times. By default, appears on hover only. Will be visible at all times if set to true, or if only `customActionSlot` is supplied without `actions`.
-     */
-    isCustomActionsAlwaysVisible?: boolean;
-    /**
      * Signals if the component is in an active state.
      */
     isActive?: boolean;
@@ -53,14 +49,7 @@ interface CardProps {
      */
     isActionsHidden?: boolean;
     /**
-     * Signals if the component has the ability to be favorited.
-     */
-    isFavoriteEnabled?: boolean;
-    /**
      * Signals if the component favorite state (star) is on.
-     *
-     * Requirements:
-     * - `isFavoriteEnabled={true}`
      */
     isFavorited?: boolean;
     /**
@@ -75,25 +64,7 @@ interface CardProps {
      */
     isLoading?: boolean;
     /**
-     * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover.
-     *
-     * Requirements:
-     * - `onSelect` must be defined
-     */
-    isSelectable?: boolean;
-    /**
-     * Signals if the selectable checkboxes are visible.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
-     * - `onSelect` must be defined
-     */
-    isSelectableVisible?: boolean;
-    /**
      * Signals if the component is selected. Controls the checkbox.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
      */
     isSelected?: boolean;
     /**
@@ -108,19 +79,15 @@ interface CardProps {
      * Descriptive label for the component.
      *
      * Requirements:
-     * - `isSelectable={true}`
      * - `onSelect` must be defined
      */
     label?: string;
     /**
-     * Function to pass to the component for `isFavoriteEnabled`, which should also be true.
+     * Function to pass to the component if it can be favorited/starred.
      */
     onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
-     * Function to pass to the component.
-     *
-     * Requirements:
-     * - `isSelectable={true}`
+     * Function to pass to the component if it is a selectable card.
      */
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     /**
@@ -153,189 +120,179 @@ interface CardProps {
     qaOverride?: string;
 }
 
-class Card extends PureComponent<CardProps> {
-    render() {
-        const {
-            aboveTitleSlot,
-            actions,
-            children,
-            customActionSlot,
-            defaultMenuPosition = 'bottom-left',
-            href,
-            id,
-            isActionsHidden,
-            isActive,
-            isFavoriteEnabled,
-            isFavorited,
-            isLoading,
-            isSelected,
-            isSelectable,
-            isSelectableVisible,
-            isCustomActionsAlwaysVisible,
-            isHighlighted,
-            label,
-            isThumbnailLinked = true,
-            isTitleLinked = true,
-            onFavorite,
-            onSelect,
-            subtitle,
-            thumbnailSlot,
-            thumbnailUrl,
-            title,
-            titleContent,
-            titleIcon,
-            qaOverride,
-        } = this.props;
+const Card = ({
+    aboveTitleSlot,
+    actions,
+    children,
+    customActionSlot,
+    defaultMenuPosition = 'bottom-left',
+    href,
+    id,
+    isActionsHidden,
+    isActive,
+    isFavorited,
+    isLoading,
+    isSelected,
+    isHighlighted,
+    label,
+    isThumbnailLinked = true,
+    isTitleLinked = true,
+    onFavorite,
+    onSelect,
+    subtitle,
+    thumbnailSlot,
+    thumbnailUrl,
+    title,
+    titleContent,
+    titleIcon,
+    qaOverride,
+}: CardProps) => {
+    const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
 
-        const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
+    const hasActionsOrFavorite = actions || onFavorite || customActionSlot;
 
-        const hasActionsOrFavorite = actions || isFavoriteEnabled || customActionSlot;
+    const classList = classNames({
+        'cmds-card': true,
+        [`qa-card-${id}`]: id && !qaOverride,
+        [`qa-${qaOverride}`]: qaOverride,
+        'is-custom-actions-always-visible': !actions && customActionSlot,
+        'is-highlighted': isHighlighted,
+        'is-active': isActive,
+        'is-selectable': true,
+        'is-selectable--visible': true,
+        'is-selected': isSelected,
+    });
 
-        const classList = classNames({
-            'cmds-card': true,
-            [`qa-card-${id}`]: id && !qaOverride,
-            [`qa-${qaOverride}`]: qaOverride,
-            'is-custom-actions-always-visible': isCustomActionsAlwaysVisible || (!actions && customActionSlot),
-            'is-highlighted': isHighlighted,
-            'is-active': isActive,
-            'is-selectable': isSelectable,
-            'is-selectable--visible': isSelectableVisible === true,
-            'is-selectable--hidden': isSelectableVisible === false,
-            'is-selected': isSelected,
-        });
-
-        const showCardTitle = (showCardTitleLink: boolean, showCardTitleIcon: React.ReactNode) => {
-            const showTitleIcon = showCardTitleIcon && (
-                <div className="cmds-card__title-icon">
-                    <div className="cmds-card__title-icon-inner">{showCardTitleIcon}</div>
-                </div>
-            );
-
-            const showTitleContent = (
-                <span className="cmds-card__title-display">{titleContent || title}</span>
-            );
-
-            return showCardTitleLink ? (
-                <a
-                    className="cmds-card__title-link cmds-g-line-clamp"
-                    href={href}
-                    title={`${title}`}
-                >
-                    {showTitleIcon}
-                    {showTitleContent}
-                </a>
-            ) : (
-                <span className="cmds-g-line-clamp">
-                    {showTitleIcon}
-                    {showTitleContent}
-                </span>
-            );
-        };
-
-        const showLoadingState = (
-            <CardThumbnailIcon>
-                <Spinner />
-            </CardThumbnailIcon>
-        );
-
-        const showThumbnail = thumbnailSlot ? (
-            <div className="cmds-card__thumbnail-slot">{thumbnailSlot}</div>
-        ) : (
-            <img alt={`Thumbnail preview for ${title}`} src={thumbnailUrl} />
-        );
-
-        const Tag = isThumbnailLinked ? 'a' : 'div';
-
-        return (
-            <div className={classList}>
-                {isSelectable && onSelect && (
-                    <SolarCheckbox
-                        className="cmds-card__checkbox"
-                        id={`card-choice-${id}`}
-                        checked={isSelected}
-                        disabled={isSelectableVisible === false} // disallow keyboard access to component
-                        hideLabel={true}
-                        name="selectable-cards"
-                        label={label as string}
-                        onChange={onSelect}
-                    />
-                )}
-                {hasThumbnailOrThumbnailUrl && (
-                    <div
-                        className={classNames({
-                            'cmds-card__thumbnail': true,
-                            'is-loading': isLoading,
-                        })}>
-                        <Tag className="cmds-card__thumbnail-inner" href={href}>
-                            {isLoading ? showLoadingState : showThumbnail}
-                        </Tag>
-                    </div>
-                )}
-                <div className="cmds-card__content">
-                    {aboveTitleSlot && (
-                        <div className="cmds-card__above-title-slot">
-                            {aboveTitleSlot}
-                        </div>
-                    )}
-                    <h2 className="cmds-card__title cmds-g-break-word">
-                        {showCardTitle(isTitleLinked!, titleIcon)}
-                    </h2>
-                    {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
-                    {children && <div className="cmds-card__supporting-text">{children}</div>}
-                </div>
-                {hasActionsOrFavorite && (
-                    <div className="cmds-card__overflow-actions">
-                        {isFavoriteEnabled && (
-                            <div className="cmds-card__favorite-wrapper">
-                                <input
-                                    id={`card-favorite-${id}`}
-                                    className="cmds-card__favorite-input"
-                                    type="checkbox"
-                                    checked={isFavorited}
-                                    onChange={onFavorite}
-                                />
-                                <div className="cmds-card__favorite-styled">
-                                    <StarIcon size="16" isActive={isFavorited} />
-                                </div>
-                                <label
-                                    className="cmds-g-visuallyhidden"
-                                    htmlFor={`card-favorite-${id}`}
-                                >
-                                    Favorite {label}
-                                </label>
-                            </div>
-                        )}
-                        {
-                            <div className="cmds-card__custom-action-slot">
-                                {customActionSlot}
-                            </div>
-                        }
-                        {actions &&
-                            actions.length >= 0 &&
-                            (!isActionsHidden ? (
-                                <div className="cmds-card__overflow-actions-menu">
-                                    <OverflowMenu id={id} position={defaultMenuPosition}>
-                                        {actions.map((actionItem, index) => (
-                                            <OverflowMenuItem
-                                                key={`${id}-menu-item-${index}`}
-                                                isDestructiveAction={actionItem.isDestructiveAction}
-                                                href={actionItem.href}
-                                                onClick={actionItem.onClick}
-                                                id={actionItem.id}
-                                                iconSlot={actionItem.iconSlot}>
-                                                {actionItem.name}
-                                            </OverflowMenuItem>
-                                        ))}
-                                    </OverflowMenu>
-                                </div>
-                            ) : (
-                                <div className="cmds-card__actions-hidden"></div>
-                            ))}
-                    </div>
-                )}
+    const showCardTitle = (showCardTitleLink: boolean, showCardTitleIcon: React.ReactNode) => {
+        const showTitleIcon = showCardTitleIcon && (
+            <div className="cmds-card__title-icon">
+                <div className="cmds-card__title-icon-inner">{showCardTitleIcon}</div>
             </div>
         );
-    }
+
+        const showTitleContent = (
+            <span className="cmds-card__title-display">{titleContent || title}</span>
+        );
+
+        return showCardTitleLink ? (
+            <a
+                className="cmds-card__title-link cmds-g-line-clamp"
+                href={href}
+                title={`${title}`}
+            >
+                {showTitleIcon}
+                {showTitleContent}
+            </a>
+        ) : (
+            <span className="cmds-g-line-clamp">
+                {showTitleIcon}
+                {showTitleContent}
+            </span>
+        );
+    };
+
+    const showLoadingState = (
+        <CardThumbnailIcon>
+            <Spinner />
+        </CardThumbnailIcon>
+    );
+
+    const showThumbnail = thumbnailSlot ? (
+        <div className="cmds-card__thumbnail-slot">{thumbnailSlot}</div>
+    ) : (
+        <img alt={`Thumbnail preview for ${title}`} src={thumbnailUrl} />
+    );
+
+    const Tag = isThumbnailLinked ? 'a' : 'div';
+
+    return (
+        <div className={classList}>
+            {onSelect && (
+                <SolarCheckbox
+                    className="cmds-card__checkbox"
+                    id={`card-choice-${id}`}
+                    checked={isSelected}
+                    hideLabel={true}
+                    name="selectable-cards"
+                    label={label as string}
+                    onChange={onSelect}
+                />
+            )}
+            {hasThumbnailOrThumbnailUrl && (
+                <div
+                    className={classNames({
+                        'cmds-card__thumbnail': true,
+                        'is-loading': isLoading,
+                    })}>
+                    <Tag className="cmds-card__thumbnail-inner" href={href}>
+                        {isLoading ? showLoadingState : showThumbnail}
+                    </Tag>
+                </div>
+            )}
+            <div className="cmds-card__content">
+                {aboveTitleSlot && (
+                    <div className="cmds-card__above-title-slot">
+                        {aboveTitleSlot}
+                    </div>
+                )}
+                <h2 className="cmds-card__title cmds-g-break-word">
+                    {showCardTitle(isTitleLinked!, titleIcon)}
+                </h2>
+                {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
+                {children && <div className="cmds-card__supporting-text">{children}</div>}
+            </div>
+            {hasActionsOrFavorite && (
+                <div className="cmds-card__overflow-actions">
+                    {onFavorite && (
+                        <div className="cmds-card__favorite-wrapper">
+                            <input
+                                id={`card-favorite-${id}`}
+                                className="cmds-card__favorite-input"
+                                type="checkbox"
+                                checked={isFavorited}
+                                onChange={onFavorite}
+                            />
+                            <div className="cmds-card__favorite-styled">
+                                <StarIcon size="16" isActive={isFavorited} />
+                            </div>
+                            <label
+                                className="cmds-g-visuallyhidden"
+                                htmlFor={`card-favorite-${id}`}
+                            >
+                                Favorite {label}
+                            </label>
+                        </div>
+                    )}
+                    {customActionSlot && (
+                        <div className="cmds-card__custom-action-slot">
+                            {customActionSlot}
+                        </div>
+                    )}
+                    {actions &&
+                        actions.length >= 0 &&
+                        (!isActionsHidden ? (
+                            <div className="cmds-card__overflow-actions-menu">
+                                <OverflowMenu id={id} position={defaultMenuPosition}>
+                                    {actions.map((actionItem, index) => (
+                                        <OverflowMenuItem
+                                            key={`${id}-menu-item-${index}`}
+                                            isDestructiveAction={actionItem.isDestructiveAction}
+                                            href={actionItem.href}
+                                            onClick={actionItem.onClick}
+                                            id={actionItem.id}
+                                            iconSlot={actionItem.iconSlot}>
+                                            {actionItem.name}
+                                        </OverflowMenuItem>
+                                    ))}
+                                </OverflowMenu>
+                            </div>
+                        ) : (
+                            <div className="cmds-card__actions-hidden"></div>
+                        ))}
+                </div>
+            )}
+        </div>
+    );
 };
 
 export {Card};

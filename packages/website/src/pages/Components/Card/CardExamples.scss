@@ -1,0 +1,10 @@
+.c-example-base-card {
+    --cmds-interface-base-card-width: 330px;
+    --cmds-interface-base-card-thumbnail-height: 380px;
+    --cmds-interface-base-card-thumbnail-width: 330px;
+}
+
+.c-example-base-card__content,
+.c-example-base-card__content > * + * {
+    margin-top: 8px;
+}
