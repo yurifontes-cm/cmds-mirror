@@ -9,6 +9,7 @@
     --cmds-interface-colorpicker-output-swatch-size: px($cmds-colorpicker-output-size);
     --cmds-interface-colorpicker-popup-background: $cmds-colorpicker-background;
     --cmds-interface-colorpicker-map-border-color: $cmds-g-color-grey-300;
+    --cmds-interface-colorpicker-output-swatch-border-radius: rem($cmds-colorpicker-inner-border-radius);
 }
 
 .cmds-colorpicker {
@@ -16,7 +17,7 @@
     position: relative;
 }
 
-.cmds-colorpicker__inner {
+.cmds-colorpicker.cmds-colorpicker--trigger-type-input .cmds-colorpicker__inner {
     align-items: center;
     background: $cmds-colorpicker-background;
     border-radius: rem($cmds-colorpicker-inner-border-radius);
@@ -31,7 +32,22 @@
         box-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white,
             0 0 0 4px $cmds-g-color-blue-400;
     }
+
 }
+
+.cmds-colorpicker.cmds-colorpicker--trigger-type-button .cmds-colorpicker__inner {
+    border-radius: var(--cmds-interface-colorpicker-output-swatch-border-radius);
+    height: var(--cmds-interface-colorpicker-output-swatch-size);
+    width: var(--cmds-interface-colorpicker-output-swatch-size);
+
+    &:focus-within {
+        box-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white,
+            0 0 0 4px $cmds-g-color-blue-400;
+    }
+}
+
+// the width needs to change
+// the top figure
 
 .cmds-colorpicker__popup {
     background-color: var(--cmds-interface-colorpicker-popup-background);
@@ -50,9 +66,22 @@
     z-index: $cmds-colorpicker-zindex-layer;
 }
 
-.cmds-label:not(.cmds-g-visuallyhidden) + .cmds-colorpicker__inner .cmds-colorpicker__popup {
+.cmds-colorpicker.cmds-colorpicker--trigger-type-input .cmds-label:not(.cmds-g-visuallyhidden) + .cmds-colorpicker__inner .cmds-colorpicker__popup {
     top: 76px;
 }
+
+.cmds-colorpicker.cmds-colorpicker--trigger-type-button .cmds-colorpicker__inner .cmds-colorpicker__popup {
+    top: 31px;
+}
+
+.cmds-colorpicker__button-trigger {
+    cursor: pointer;
+}
+
+// .cmds-colorpicker__button-trigger:focus {
+//     box-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white,
+//     0 0 0 4px $cmds-g-color-blue-400;
+// }
 
 .cmds-colorpicker__popup > * + * {
     margin-top: var(--cmds-interface-colorpicker-internal-spacing);
@@ -69,7 +98,7 @@
 
 .cmds-colorpicker__output {
     border: 1px solid $cmds-colorpicker-output-border-color;
-    border-radius: rem($cmds-colorpicker-output-border-radius);
+    border-radius: var(--cmds-interface-colorpicker-output-swatch-border-radius);
     height: var(--cmds-interface-colorpicker-output-swatch-size);
     position: relative;
     width: var(--cmds-interface-colorpicker-output-swatch-size);

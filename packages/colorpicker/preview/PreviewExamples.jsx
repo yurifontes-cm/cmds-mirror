@@ -5,6 +5,21 @@ import {rgbToHex} from '@cm-utils/rgb-to-hex';
 
 const controls = [
     {
+        name: 'Variant',
+        id: 'variant',
+        type: 'select',
+        values: [
+            {
+                name: 'Input',
+                id: 'input',
+            },
+            {
+                name: 'Button',
+                id: 'button',
+            },
+        ],
+    },
+    {
         name: 'Attributes',
         id: 'attributes',
         type: 'options',
@@ -39,6 +54,7 @@ const controlSetup = {
         label: true,
         isManual: false,
         hasVerticalSlider: false,
+        variant: 'input',
     },
 }
 
@@ -56,8 +72,13 @@ const InteractiveExample = ({controlState: exampleState}) => {
         setOutputColor(rgbToHex(rgbAsArray));
     }
 
+    const {variant} = exampleState;
+
+
+
     return (<div>
             <ColorPicker
+                triggerType={variant}
                 hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
                 afterMapSlot={hasAfterSlot ? <div>Hello friends!</div> : undefined}
                 beforeMapSlot={hasBeforeSlot ? <div style={{paddingBottom: '4px'}}>

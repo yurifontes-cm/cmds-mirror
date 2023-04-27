@@ -28,6 +28,10 @@ const customProps = [
         name: '--cmds-interface-colorpicker-map-border-color',
         description: 'Border color around the color map',
     },
+    {
+        name: '--cmds-interface-colorpicker-output-swatch-border-radius',
+        description: 'Allows control of the border radius of the swatch',
+    },
 ];
 
 module.exports = customProps;

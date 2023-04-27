@@ -55,6 +55,10 @@ type ColorPickerProps = {
      */
     hueSliderOrientation?: 'horizontal' | 'vertical';
     /**
+     * Allows for different configurations.
+     */
+    triggerType?: 'input' | 'button';
+    /**
      * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook.
      */
     qaOverride?: string;
@@ -73,6 +77,7 @@ const ColorPicker = ({
     onClose = () => {},
     onChange = () => {},
     onInputClick = () => {},
+    triggerType = 'input',
 }: ColorPickerProps) => {
 
     const inputRef = useRef<HTMLInputElement>(null);
@@ -148,6 +153,7 @@ const ColorPicker = ({
         <div
             className={classNames({
                 'cmds-colorpicker': true,
+                [`cmds-colorpicker--trigger-type-${triggerType}`]: true,
                 [`cmds-colorpicker--hue-orientation-${hueSliderOrientation}`]: true,
                 [`qa-colorpicker-${id}`]: id && !qaOverride,
                 [`qa-${qaOverride}`]: qaOverride,
@@ -162,32 +168,26 @@ const ColorPicker = ({
             </label>
             <div className="cmds-colorpicker__inner">
                 <ColorpickerOutput background={color} onClick={onFocus} />
-                <div className="picker picker-right">
+                <div>
                     <div id={`colorpicker-${id}`} style={{maxWidth: '202px'}} className="colorpicker-container is-horizontal">
-                        <div className="colorpicker__preview">
-                            <button
-                                className="cmds-colorpicker__preview-box"
-                                style={{backgroundColor: toRgbString(colorAsHSV)}}
-                                onClick={onToggleActive}
-                            />
-                            <input
-                                onFocus={onFocus}
-                                onSelect={onFocus}
-                                className="cmds-colorpicker__preview-text"
-                                type="text"
-                                onKeyDown={(event) => {
+                        {triggerType === 'input'
+                            ? <input
+                                    onFocus={onFocus}
+                                    onSelect={onFocus}
+                                    className="cmds-colorpicker__preview-text"
+                                    type="text"
+                                    onKeyDown={(event) => {
                                     if (event.key === 'Tab') {
                                         onToggleClosed();
                                     }
                                 }}
-                                spellCheck={false}
-                                maxLength={20}
-                                onChange={onInputChange}
-                                value={color}
-                                ref={inputRef}
-                                id={id}
-                            />
-                        </div>
+                                    spellCheck={false}
+                                    maxLength={20}
+                                    onChange={onInputChange}
+                                    value={color}
+                                    ref={inputRef}
+                                    id={id}
+                            /> : null}
                         {activeProperty && (
                             <ReactClickOutside
                                 id={`click-colorpicker-${id}`} callback={() => {
