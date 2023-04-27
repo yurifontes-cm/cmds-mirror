@@ -1,3 +1,6 @@
+#### 5.1.0 (26 Apr 2023)
+* Add: `hueSliderOrientation` can be provided to give the hue slider a vertical orientation next to the color map.
+
 #### 5.0.0 (3 Apr 2023)
 * Change: `defaultColor` to `color`
 * Change: underlying control of color property - the one passed in is now the source of truth.

@@ -9,6 +9,7 @@
     --cmds-g-colorpicker-output-swatch-size: px($cmds-colorpicker-output-size);
     --cmds-g-colorpicker-popup-background: $cmds-colorpicker-background;
     --cmds-g-colorpicker-map-border-color: $cmds-g-color-grey-300;
+    --cmds-g-colorpicker-popup-spacing: rem($cmds-colorpicker-spacing);
 }
 
 .cmds-colorpicker {
@@ -42,7 +43,7 @@
     // space between the picker itself and the popup
     margin-top: rem(8);
     // spacing inside the colorpicker
-    padding: rem($cmds-colorpicker-spacing);
+    padding: var(--cmds-g-colorpicker-popup-spacing);
     position: absolute;
     top: 47px;
     // the actual width of the box
@@ -87,7 +88,6 @@
 
 .cmds-colorpicker__map {
     border: 1px solid var(--cmds-g-colorpicker-map-border-color);
-    // not sure why this is 0.25em?
     border-radius: 0.25em;
     height: 260px;
     overflow: hidden;
@@ -171,7 +171,25 @@
     will-change: left, bottom;
 }
 
-.cmds-colorpicker__slider {
+.cmds-colorpicker__map-hue {
+    display: grid;
+    gap: 12px;
+}
+
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__map-hue {
+    grid-template-columns: 1fr 10px;
+}
+
+
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__slider {
+    bottom: 0;
+    cursor: ns-resize;
+    position: absolute;
+    top: 0;
+    width: 10px;
+}
+
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__slider {
     cursor: ew-resize;
     height: 10px;
     left: 0;
@@ -179,7 +197,16 @@
     top: 50%;
 }
 
-.cmds-colorpicker__slider .cmds-colorpicker__track {
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__track {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 8px;
+    margin-left: -4px;
+}
+
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__track {
     height: 8px;
     left: 0;
     position: absolute;
@@ -190,7 +217,7 @@
     position: relative;
 }
 
-.cmds-colorpicker__hue-slider .cmds-colorpicker__track {
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__track {
     background: linear-gradient(
         to left,
         #f00 0%,
@@ -207,23 +234,19 @@
     );
 }
 
-.cmds-colorpicker__opacity-slider {
-    bottom: 1.3em;
-    left: 1em;
-    position: absolute;
-    right: 2em;
-}
-
-.cmds-colorpicker__opacity-slider .cmds-colorpicker__slider {
-    background: #fff
-        url('data:image/gif;base64,R0lGODdhEAAQAPEAAMvLy8zMzP///wAAACwAAAAAEAAQAEACHYxvosstCAEMrq6Jj812Y59NIDQipdY5XLWqH4sVADs=')
-        repeat;
-    background-size: 8px 8px;
-    height: 8px;
-}
-
-.cmds-colorpicker__opacity-slider .cmds-colorpicker__slider .cmds-colorpicker__track {
-    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #fff 100%);
-    height: 8px;
-    margin-top: -4px;
+.cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__track {
+    background: linear-gradient(
+        to bottom,
+        #f00 0%,
+        #f09 10%,
+        #cd00ff 20%,
+        #3200ff 30%,
+        #06f 40%,
+        #00fffd 50%,
+        #0f6 60%,
+        #35ff00 70%,
+        #cdff00 80%,
+        #f90 90%,
+        #f00 100%
+    );
 }

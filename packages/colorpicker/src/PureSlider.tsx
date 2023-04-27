@@ -15,6 +15,7 @@ const PureSlider = ({max, vertical, value, onChange}: PureSliderProps) => {
     return (
         <ColorpickerHelper
             max={max}
+            vertical={vertical}
             value={value}
             onChange={onChange}
             render={({startUpdates, getCss}) => (

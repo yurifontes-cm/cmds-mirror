@@ -25,6 +25,10 @@ const controls = [
                 name: 'After slot',
                 id: 'hasAfterSlot',
             },
+            {
+                name: 'Alternate hue orientation',
+                id: 'hasVerticalSlider',
+            },
         ],
     },
 ];
@@ -34,6 +38,7 @@ const controlSetup = {
     defaultState: {
         label: true,
         isManual: false,
+        hasVerticalSlider: false,
     },
 }
 
@@ -42,7 +47,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
     const [isPickerActive, setPickerActive] = useState(true);
     const [outputColor, setOutputColor] = useState('#cc0000');
 
-    const {hasAfterSlot, hasBeforeSlot} = exampleState;
+    const {hasAfterSlot, hasBeforeSlot, hasVerticalSlider} = exampleState;
 
     const updateColorWithRGB = (rgbString) => {
 
@@ -53,6 +58,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
     return (<div>
             <ColorPicker
+                hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
                 afterMapSlot={hasAfterSlot ? <div>Hello friends!</div> : undefined}
                 beforeMapSlot={hasBeforeSlot ? <div style={{paddingBottom: '4px'}}>
                     <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
@@ -80,7 +86,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 onClose={() => {
                     setPickerActive(false);
                 }}
-                isColorpickerControlledOpen={exampleState.isManual ? isPickerActive : undefined}
+                isColorpickerControlledOpen={exampleState.isManual ? true : undefined}
                 onChange={(color) => {
                     setOutputColor(color);
                     console.log('chosen color', color);
