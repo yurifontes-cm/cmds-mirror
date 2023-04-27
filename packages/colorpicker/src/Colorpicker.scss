@@ -1,7 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import './ComponentVariables.scss';
 
-// --cmds-interface-button-border-color
 :root {
     --cmds-interface-colorpicker-spacing: px($cmds-colorpicker-spacing);
     --cmds-interface-colorpicker-internal-spacing: px($cmds-colorpicker-internal-spacing);
@@ -10,7 +9,6 @@
     --cmds-interface-colorpicker-output-swatch-size: px($cmds-colorpicker-output-size);
     --cmds-interface-colorpicker-popup-background: $cmds-colorpicker-background;
     --cmds-interface-colorpicker-map-border-color: $cmds-g-color-grey-300;
-    --cmds-interface-colorpicker-popup-spacing: rem($cmds-colorpicker-spacing);
 }
 
 .cmds-colorpicker {
@@ -44,7 +42,7 @@
     // space between the picker itself and the popup
     margin-top: rem(8);
     // spacing inside the colorpicker
-    padding: var(--cmds-interface-colorpicker-popup-spacing);
+    padding: var(--cmds-interface-colorpicker-spacing);
     position: absolute;
     top: 47px;
     // the actual width of the box
@@ -72,7 +70,7 @@
 .cmds-colorpicker__output {
     border: 1px solid $cmds-colorpicker-output-border-color;
     border-radius: rem($cmds-colorpicker-output-border-radius);
-    height: rem($cmds-colorpicker-output-size);
+    height: var(--cmds-interface-colorpicker-output-swatch-size);
     position: relative;
     width: var(--cmds-interface-colorpicker-output-swatch-size);
 }
