@@ -1358,10 +1358,10 @@
     clipboard-copy "^3.1.0"
     prismjs "^1.20.0"
 
-"@cmds/colorpicker@^5.0.0":
-  version "5.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/colorpicker/-/colorpicker-5.0.0.tgz#c25c25552180376642e72b50a3264edb30100cb2"
-  integrity sha512-OTl+imH4TYFsA4vBybGkZCWIhBOukMdqtYmeDni75/3QgOGFnkoljJLWagXhFoC+xWEGqjRiMELDZQI/wyvafA==
+"@cmds/colorpicker@^5.1.1":
+  version "5.1.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/colorpicker/-/colorpicker-5.1.1.tgz#c8cbe50e4691ab15191d62ebaf9508a8ebfc55a7"
+  integrity sha512-RP96Qjg0fRGk8wT+G2Wumcce4vzLoeT0vlTt+z2giFkLN3E37aYe4GKAOmaTgdeXZheOPnP5t95W63kz1Cg6Gg==
   dependencies:
     "@cm-utils/clamp" "^3.2.0"
     "@cm-utils/color-string-to-rgb" "^3.2.0"
