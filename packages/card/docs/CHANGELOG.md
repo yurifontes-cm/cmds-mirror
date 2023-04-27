@@ -1,4 +1,4 @@
-#### 11.0.0 (24 Apr 2022)
+#### 11.0.0 (27 Apr 2023)
 * Add: New `BaseCard` export for a simple version of a card. Can be used to build a more custom card.
 * Change: Update `Card` component to be function based.
 * Change: Show checkboxes at all times in selectable cards.

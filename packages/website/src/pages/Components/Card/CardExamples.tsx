@@ -475,9 +475,9 @@ const CardExamples = () => {
         }`;
 
     const showBaseCardCss = `.c-example-base-card {
-    --cmds-interface-card-width: 330px;
-    --cmds-interface-card-thumbnail-height: 380px;
-    --cmds-interface-card-thumbnail-width: 330px;
+    --cmds-interface-base-card-width: 330px;
+    --cmds-interface-base-card-thumbnail-height: 380px;
+    --cmds-interface-base-card-thumbnail-width: 330px;
 }`;
 
     return (
