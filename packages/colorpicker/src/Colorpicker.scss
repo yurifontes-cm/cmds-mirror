@@ -179,7 +179,6 @@
     grid-template-columns: 1fr 10px;
 }
 
-
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__slider {
     bottom: 0;
     cursor: ns-resize;
@@ -197,12 +196,12 @@
 }
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__track {
-    position: absolute;
-    top: 0;
     bottom: 0;
     left: 50%;
-    width: 8px;
     margin-left: -4px;
+    position: absolute;
+    top: 0;
+    width: 8px;
 }
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__track {
