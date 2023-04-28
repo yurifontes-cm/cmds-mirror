@@ -215,6 +215,25 @@ const ColorPicker = ({
                                                 />
                                             </div>
                                         </div>
+                                        {triggerType === 'button'
+                                        ? <div className="cmds-colorpicker__popup-input">
+                                        <input
+                                            className="cmds-colorpicker__button-input"
+                                            onFocus={onFocus}
+                                            onSelect={onFocus}
+                                            type="text"
+                                            onKeyDown={(event) => {
+                                    if (event.key === 'Tab') {
+                                        onToggleClosed();
+                                    }
+                                }}
+                                            spellCheck={false}
+                                            maxLength={20}
+                                            onChange={onInputChange}
+                                            value={color}
+                                            ref={inputRef}
+                                            id={id}
+                            /></div> : null}
                                         {afterMapSlot}
                                     </div>
                                 </ColorKeys>

@@ -44,14 +44,11 @@
     height: var(--cmds-interface-colorpicker-output-swatch-size);
     width: var(--cmds-interface-colorpicker-output-swatch-size);
 
-    &:focus-within {
-        box-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white,
-            0 0 0 4px $cmds-g-color-blue-400;
-    }
 }
 
-// the width needs to change
-// the top figure
+.cmds-colorpicker__popup-input {
+    padding-top: 8px;
+}
 
 .cmds-colorpicker__popup {
     background-color: var(--cmds-interface-colorpicker-popup-background);
@@ -78,6 +75,26 @@
     cursor: pointer;
 }
 
+/** for button mode */
+.cmds-colorpicker__button-input {
+    appearance: none;
+    background: #fff;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px #d2d7df;
+    color: $cmds-colorpicker-preview-text-color;
+    height: 40px;
+    line-height: 1.5;
+    padding: 0 16px;
+    transition: box-shadow .2s cubic-bezier(.17, .67, .83, .67);
+    width: 100%;
+}
+
+.cmds-colorpicker__button-input:focus {
+    outline: 0;
+    box-shadow: inset 0 0 0 1px #509cf6, 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
+}
+
 .cmds-colorpicker__popup > * + * {
     margin-top: var(--cmds-interface-colorpicker-internal-spacing);
 }
@@ -97,7 +114,15 @@
     height: var(--cmds-interface-colorpicker-output-swatch-size);
     position: relative;
     width: var(--cmds-interface-colorpicker-output-swatch-size);
+
+    &:focus {
+        box-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white,
+                0 0 0 4px $cmds-g-color-blue-400;
+        outline: 0;
+            
+    }
 }
+
 
 .cmds-colorpicker__output-icon {
     bottom: 3px;

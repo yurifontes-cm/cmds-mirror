@@ -10,7 +10,6 @@ type PureSliderProps = {
 };
 
 const PureSlider = ({max, vertical, value, onChange}: PureSliderProps) => {
-    const classes = classNames('cmds-colorpicker__slider', vertical ? 'is-vertical' : 'is-horizontal');
 
     return (
         <ColorpickerHelper
@@ -19,7 +18,7 @@ const PureSlider = ({max, vertical, value, onChange}: PureSliderProps) => {
             value={value}
             onChange={onChange}
             render={({startUpdates, getCss}) => (
-                <div className={classes} onMouseDown={startUpdates} onTouchStart={startUpdates}>
+                <div className="cmds-colorpicker__slider" onMouseDown={startUpdates} onTouchStart={startUpdates}>
                     <div className="cmds-colorpicker__track" />
                     <div className="cmds-colorpicker__pointer" style={getCss()} />
                 </div>
