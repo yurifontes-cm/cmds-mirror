@@ -169,7 +169,7 @@ const ColorPicker = ({
             <div className="cmds-colorpicker__inner">
                 <ColorpickerOutput background={color} onClick={onFocus} />
                 <div>
-                    <div id={`colorpicker-${id}`} style={{maxWidth: '202px'}} className="colorpicker-container is-horizontal">
+                    <div id={`colorpicker-${id}`}>
                         {triggerType === 'input'
                             ? <input
                                     onFocus={onFocus}
