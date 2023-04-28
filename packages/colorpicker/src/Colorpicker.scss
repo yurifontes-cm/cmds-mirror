@@ -17,6 +17,10 @@
     position: relative;
 }
 
+.cmds-colorpicker__inner {
+    position: relative;
+}
+
 .cmds-colorpicker.cmds-colorpicker--trigger-type-input .cmds-colorpicker__inner {
     align-items: center;
     background: $cmds-colorpicker-background;
@@ -66,10 +70,6 @@
     z-index: $cmds-colorpicker-zindex-layer;
 }
 
-.cmds-colorpicker.cmds-colorpicker--trigger-type-input .cmds-label:not(.cmds-g-visuallyhidden) + .cmds-colorpicker__inner .cmds-colorpicker__popup {
-    top: 76px;
-}
-
 .cmds-colorpicker.cmds-colorpicker--trigger-type-button .cmds-colorpicker__inner .cmds-colorpicker__popup {
     top: 31px;
 }
@@ -77,11 +77,6 @@
 .cmds-colorpicker__button-trigger {
     cursor: pointer;
 }
-
-// .cmds-colorpicker__button-trigger:focus {
-//     box-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 2px $cmds-g-color-white,
-//     0 0 0 4px $cmds-g-color-blue-400;
-// }
 
 .cmds-colorpicker__popup > * + * {
     margin-top: var(--cmds-interface-colorpicker-internal-spacing);
