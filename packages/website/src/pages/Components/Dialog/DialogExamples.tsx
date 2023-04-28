@@ -5,6 +5,7 @@ import {Dialog, AlertDialog, CreateDialog, ChoiceDialog, ContentDialog} from '@c
 import {Input} from '@cmds/input';
 import {Spacing} from '@cmds/spacing';
 import {Checkbox} from '@cmds/checkbox';
+import {Choice} from '@cmds/choice';
 import {Calendar} from '@cmds/calendar';
 import {ExampleControls} from '../../../components/ExampleControls';
 import {ExampleRender} from '../../../components/ExampleRender';
@@ -1219,7 +1220,7 @@ export {Example};
                                                     <Spacing inside="base">
                                                         <div className="cmds-g-layout-grouping">
                                                             <div>
-                                                                <Checkbox
+                                                                <Choice
                                                                     checked={checkedItems.includes('1')}
                                                                     name="checkbox-examples"
                                                                     id="example-checkbox1"
@@ -1232,7 +1233,7 @@ export {Example};
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <Checkbox
+                                                                <Choice
                                                                     checked={checkedItems.includes('2')}
                                                                     name="checkbox-examples"
                                                                     id="example-checkbox2"
@@ -1674,7 +1675,7 @@ export {Example};
                                                                 </div>
                                                             ) : (
                                                                 <div>
-                                                                    <p>This is a immediate send</p>
+                                                                    <p>This is an immediate send</p>
                                                                 </div>
                                                             )}
                                                         </Spacing>
