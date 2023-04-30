@@ -1,3 +1,6 @@
+#### 5.2.0 (1 May 2023)
+* Add: `triggerType` to allow for the `Colorpicker` to be launched from just the swatch. This includes the input within the picker itself.
+
 #### 5.1.1 (27 Apr 2023)
 * Fix: ensure custom property interfaces are correctly named with `cmds-interface-colorpicker` prefix.
 
