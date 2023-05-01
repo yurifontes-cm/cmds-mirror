@@ -8,15 +8,19 @@
     --cmds-interface-colorpicker-output-gutter: px($cmds-colorpicker-output-gutter);
     --cmds-interface-colorpicker-output-swatch-size: px($cmds-colorpicker-output-size);
     --cmds-interface-colorpicker-popup-background: $cmds-colorpicker-background;
-    --cmds-interface-colorpicker-map-border-color: $cmds-g-color-grey-300;
+    --cmds-interface-colorpicker-map-border: 1px solid  $cmds-g-color-grey-300;
     --cmds-interface-colorpicker-output-swatch-border-radius: rem($cmds-colorpicker-inner-border-radius);
     --cmds-interface-colorpicker-hue-gradient-direction: to left;
     --cmds-interface-colorpicker-hue-slider-height: 10px;
-    --cmds-interface-colorpicker-pointer-size: 16px;
+    --cmds-interface-colorpicker-hue-slider-track-size: 8px;
+    --cmds-interface-colorpicker-pointer-size: 16;
     --cmds-interface-colorpicker-pointer-radius: 16px;
     --cmds-interface-colorpicker-map-hue-gutter: 12px;
     --cmds-interface-colorpicker-popup-border: 1px solid $cmds-colorpicker-border-color;
     --cmds-interface-colorpicker-button-height: 40px;
+    --cmds-interface-colorpicker-map-height: 260px;
+    --cmds-interface-colorpicker-map-pointer-size: 16px;
+    --cmds-interface-colorpicker-map-hue-gutter: 10px;
 }
 
 .cmds-colorpicker {
@@ -31,12 +35,12 @@
 .cmds-colorpicker.cmds-colorpicker--trigger-type-input .cmds-colorpicker__inner {
     align-items: center;
     background: $cmds-colorpicker-background;
-    border-radius: rem($cmds-colorpicker-inner-border-radius);
+    border-radius: px($cmds-colorpicker-inner-border-radius);
     box-shadow: inset 0 0 0 1px $cmds-g-color-border-primary;
     display: flex;
     gap: var(--cmds-interface-colorpicker-output-gutter);
-    height: rem(46);
-    padding: rem(6) rem(7);
+    height: px(46);
+    padding: px(6) px(7);
     transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
 
     &:focus-within {
@@ -52,7 +56,7 @@
 }
 
 .cmds-colorpicker__popup-input {
-    padding-top: 8px;
+    padding-top: px(8);
 }
 
 .cmds-colorpicker__popup {
@@ -62,7 +66,7 @@
     box-shadow: $cmds-colorpicker-shadow;
     left: 0;
     // space between the picker itself and the popup
-    margin-top: rem(8);
+    margin-top: px(8);
     // spacing inside the colorpicker
     padding: var(--cmds-interface-colorpicker-spacing);
     position: absolute;
@@ -73,26 +77,24 @@
 }
 
 .cmds-colorpicker.cmds-colorpicker--trigger-type-button .cmds-colorpicker__inner .cmds-colorpicker__popup {
-    top: 31px;
+    top: px(31);
 }
 
 .cmds-colorpicker__button-trigger {
     cursor: pointer;
 }
 
-
-
 /** for button mode */
 .cmds-colorpicker__button-input {
     appearance: none;
     background: #fff;
     border: 0;
-    border-radius: 3px;
-    box-shadow: inset 0 0 0 1px #d2d7df;
+    border-radius: px($cmds-g-border-radius-small);
+    box-shadow: inset 0 0 0 1px $cmds-g-color-grey-300;
     color: $cmds-colorpicker-preview-text-color;
     height: var(--cmds-interface-colorpicker-button-height);
     line-height: 1.5;
-    padding: 0 16px;
+    padding: 0 px(16);
     transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
     width: 100%;
 }
@@ -111,8 +113,8 @@
     color: $cmds-colorpicker-preview-text-color;
     line-height: 1.5;
     outline: 0;
-    padding: rem(4) 0;
-    width: rem($cmds-colorpicker-preview-text-width);
+    padding: px(4) 0;
+    width: px($cmds-colorpicker-preview-text-width);
 }
 
 .cmds-colorpicker__output {
@@ -128,20 +130,14 @@
     }
 }
 
-.cmds-colorpicker__output-icon {
-    bottom: 3px;
-    position: absolute;
-    right: 3px;
-}
-
 /**
  * Map 
  */
 
 .cmds-colorpicker__map {
-    border: 1px solid var(--cmds-interface-colorpicker-map-border-color);
-    border-radius: 0.25em;
-    height: 260px;
+    border: var(--cmds-interface-colorpicker-map-border);
+    border-radius: px($cmds-g-border-radius-small);
+    height: var(--cmds-interface-colorpicker-map-height);
     overflow: hidden;
     position: relative;
     user-select: none;
@@ -159,11 +155,11 @@
     background: rgba(255, 255, 255, 0.4);
     border: 2px solid $cmds-g-color-black;
     border-radius: 100%;
-    height: 16px;
+    height: var(--cmds-interface-colorpicker-map-pointer-size);
     margin-bottom: -5px;
     margin-left: -5px;
     position: absolute;
-    width: 16px;
+    width: var(--cmds-interface-colorpicker-map-pointer-size);
     will-change: left, bottom;
 }
 
@@ -204,8 +200,8 @@
 }
 
 .cmds-colorpicker__slider .cmds-colorpicker__track {
-    background: #888;
-    border-radius: 3px;
+    background: $cmds-g-color-black;
+    border-radius: px($cmds-g-border-radius-small);
 }
 
 .cmds-colorpicker__slider .cmds-colorpicker__pointer {
@@ -214,12 +210,12 @@
     border-radius: var(--cmds-interface-colorpicker-pointer-radius);
     bottom: calc(50% + 1px);
     box-shadow: rgba(0, 0, 0, 0.5) 0 0 5px 0;
-    height: var(--cmds-interface-colorpicker-pointer-size);
+    height: calc(var(--cmds-interface-colorpicker-pointer-size) * 1px);
     left: 50%;
-    margin-bottom: -8px;
-    margin-left: -8px;
+    margin-bottom: calc(var(--cmds-interface-colorpicker-pointer-size) / 2 * -1px);
+    margin-left: calc(var(--cmds-interface-colorpicker-pointer-size) / 2 * -1px);
     position: absolute;
-    width: var(--cmds-interface-colorpicker-pointer-size);
+    width: calc(var(--cmds-interface-colorpicker-pointer-size) * 1px);
     will-change: left, bottom;
 }
 
@@ -229,7 +225,7 @@
 }
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__map-hue {
-    grid-template-columns: 1fr 10px;
+    grid-template-columns: 1fr var(--cmds-interface-colorpicker-map-hue-gutter);
 }
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__slider {
@@ -254,11 +250,11 @@
     margin-left: -4px;
     position: absolute;
     top: 0;
-    width: 8px;
+    width: var(--cmds-interface-colorpicker-hue-slider-track-size);
 }
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__track {
-    height: 8px;
+    height: var(--cmds-interface-colorpicker-hue-slider-track-size);
     left: 0;
     position: absolute;
     right: 0;
