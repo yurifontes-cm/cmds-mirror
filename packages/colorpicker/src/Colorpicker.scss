@@ -10,6 +10,11 @@
     --cmds-interface-colorpicker-popup-background: $cmds-colorpicker-background;
     --cmds-interface-colorpicker-map-border-color: $cmds-g-color-grey-300;
     --cmds-interface-colorpicker-output-swatch-border-radius: rem($cmds-colorpicker-inner-border-radius);
+    --cmds-interface-colorpicker-hue-gradient-direction: to left;
+    --cmds-interface-colorpicker-hue-slider-height: 10px;
+    --cmds-interface-colorpicker-pointer-size: 16px;
+    --cmds-interface-colorpicker-pointer-radius: 16px;
+    --cmds-colorpicker-interface-map-hue-gutter: 12px;
 }
 
 .cmds-colorpicker {
@@ -202,21 +207,21 @@
 .cmds-colorpicker__slider .cmds-colorpicker__pointer {
     background: rgba(255, 255, 255, 0.5);
     border: 2px solid #fff;
-    border-radius: 16px;
+    border-radius: var(--cmds-interface-colorpicker-pointer-radius);
     bottom: calc(50% + 1px);
     box-shadow: rgba(0, 0, 0, 0.5) 0 0 5px 0;
-    height: 16px;
+    height: var(--cmds-interface-colorpicker-pointer-size);
     left: 50%;
     margin-bottom: -8px;
     margin-left: -8px;
     position: absolute;
-    width: 16px;
+    width: var(--cmds-interface-colorpicker-pointer-size);
     will-change: left, bottom;
 }
 
 .cmds-colorpicker__map-hue {
     display: grid;
-    gap: 12px;
+    gap: var(--cmds-colorpicker-interface-map-hue-gutter);
 }
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__map-hue {
@@ -233,7 +238,7 @@
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__slider {
     cursor: ew-resize;
-    height: 10px;
+    height: var(--cmds-interface-colorpicker-hue-slider-height);
     left: 0;
     right: 0;
     top: 50%;
@@ -259,9 +264,9 @@
     position: relative;
 }
 
-.cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__track {
+.cmds-colorpicker .cmds-colorpicker__track {
     background: linear-gradient(
-        to left,
+        var(--cmds-interface-colorpicker-hue-gradient-direction),
         #f00 0%,
         #f09 10%,
         #cd00ff 20%,
@@ -277,18 +282,5 @@
 }
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__track {
-    background: linear-gradient(
-        to bottom,
-        #f00 0%,
-        #f09 10%,
-        #cd00ff 20%,
-        #3200ff 30%,
-        #06f 40%,
-        #00fffd 50%,
-        #0f6 60%,
-        #35ff00 70%,
-        #cdff00 80%,
-        #f90 90%,
-        #f00 100%
-    );
+    --cmds-interface-colorpicker-hue-gradient-direction: to bottom;
 }
