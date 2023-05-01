@@ -14,7 +14,9 @@
     --cmds-interface-colorpicker-hue-slider-height: 10px;
     --cmds-interface-colorpicker-pointer-size: 16px;
     --cmds-interface-colorpicker-pointer-radius: 16px;
-    --cmds-colorpicker-interface-map-hue-gutter: 12px;
+    --cmds-interface-colorpicker-map-hue-gutter: 12px;
+    --cmds-interface-colorpicker-popup-border: 1px solid $cmds-colorpicker-border-color;
+    --cmds-interface-colorpicker-button-height: 40px;
 }
 
 .cmds-colorpicker {
@@ -55,7 +57,7 @@
 
 .cmds-colorpicker__popup {
     background-color: var(--cmds-interface-colorpicker-popup-background);
-    border: 1px solid $cmds-colorpicker-border-color;
+    border: var(--cmds-interface-colorpicker-popup-border);
     border-radius: $cmds-colorpicker-border-radius;
     box-shadow: $cmds-colorpicker-shadow;
     left: 0;
@@ -78,6 +80,8 @@
     cursor: pointer;
 }
 
+
+
 /** for button mode */
 .cmds-colorpicker__button-input {
     appearance: none;
@@ -86,7 +90,7 @@
     border-radius: 3px;
     box-shadow: inset 0 0 0 1px #d2d7df;
     color: $cmds-colorpicker-preview-text-color;
-    height: 40px;
+    height: var(--cmds-interface-colorpicker-button-height);
     line-height: 1.5;
     padding: 0 16px;
     transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
@@ -221,7 +225,7 @@
 
 .cmds-colorpicker__map-hue {
     display: grid;
-    gap: var(--cmds-colorpicker-interface-map-hue-gutter);
+    gap: var(--cmds-interface-colorpicker-map-hue-gutter);
 }
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__map-hue {
