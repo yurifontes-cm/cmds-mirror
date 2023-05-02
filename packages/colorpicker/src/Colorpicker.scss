@@ -2,25 +2,25 @@
 @import './ComponentVariables.scss';
 
 :root {
-    --cmds-interface-colorpicker-spacing: px($cmds-colorpicker-spacing);
-    --cmds-interface-colorpicker-internal-spacing: px($cmds-colorpicker-internal-spacing);
-    --cmds-interface-colorpicker-width: px($cmds-colorpicker-width);
-    --cmds-interface-colorpicker-output-gutter: px($cmds-colorpicker-output-gutter);
-    --cmds-interface-colorpicker-output-swatch-size: px($cmds-colorpicker-output-size);
+    --cmds-interface-colorpicker-spacing: px($cmds-colorpicker-spacing); // 20
+    --cmds-interface-colorpicker-internal-spacing: px($cmds-colorpicker-internal-spacing); // 10
+    --cmds-interface-colorpicker-width: px($cmds-colorpicker-width); // 320
+    --cmds-interface-colorpicker-output-gutter: px($cmds-colorpicker-output-gutter); // 8
+    --cmds-interface-colorpicker-output-swatch-size: px($cmds-colorpicker-output-size); // 32
     --cmds-interface-colorpicker-popup-background: $cmds-colorpicker-background;
-    --cmds-interface-colorpicker-map-border: 1px solid  $cmds-g-color-grey-300;
-    --cmds-interface-colorpicker-output-swatch-border-radius: rem($cmds-colorpicker-inner-border-radius);
+    --cmds-interface-colorpicker-map-border: 1px solid $cmds-g-color-grey-300;
+    --cmds-interface-colorpicker-output-swatch-border-radius: px($cmds-colorpicker-inner-border-radius); // 3px
     --cmds-interface-colorpicker-hue-gradient-direction: to left;
-    --cmds-interface-colorpicker-hue-slider-height: 10px;
-    --cmds-interface-colorpicker-hue-slider-track-size: 8px;
+    --cmds-interface-colorpicker-hue-slider-height: px(10);
+    --cmds-interface-colorpicker-hue-slider-track-size: px(8);
     --cmds-interface-colorpicker-pointer-size: 16;
-    --cmds-interface-colorpicker-pointer-radius: 16px;
-    --cmds-interface-colorpicker-map-hue-gutter: 12px;
+    --cmds-interface-colorpicker-pointer-radius: px(16);
+    --cmds-interface-colorpicker-map-hue-gutter: px(12);
     --cmds-interface-colorpicker-popup-border: 1px solid $cmds-colorpicker-border-color;
-    --cmds-interface-colorpicker-button-height: 40px;
-    --cmds-interface-colorpicker-map-height: 260px;
-    --cmds-interface-colorpicker-map-pointer-size: 16px;
-    --cmds-interface-colorpicker-map-hue-gutter: 10px;
+    --cmds-interface-colorpicker-button-height: px(40);
+    --cmds-interface-colorpicker-map-height: px(260);
+    --cmds-interface-colorpicker-map-pointer-size: px(16);
+    --cmds-interface-colorpicker-map-hue-gutter: px(10);
 }
 
 .cmds-colorpicker {
