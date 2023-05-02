@@ -55,7 +55,7 @@
     width: var(--cmds-interface-colorpicker-output-swatch-size);
 }
 
-.cmds-colorpicker__popup-input {
+.cmds-colorpicker__popup-input-section {
     padding-top: px(8);
 }
 
@@ -75,7 +75,7 @@
 }
 
 .cmds-colorpicker.cmds-colorpicker--trigger-type-button .cmds-colorpicker__inner .cmds-colorpicker__popup {
-    top: px(31);
+    top: px(39);
 }
 
 .cmds-colorpicker__button-trigger {

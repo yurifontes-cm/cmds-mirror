@@ -216,7 +216,7 @@ const ColorPicker = ({
                                             </div>
                                         </div>
                                         {triggerType === 'button'
-                                        ? <div className="cmds-colorpicker__popup-input">
+                                        ? <div className="cmds-colorpicker__popup-input-section">
                                         <input
                                             className="cmds-colorpicker__button-input"
                                             onFocus={onFocus}
