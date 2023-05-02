@@ -231,7 +231,7 @@
     cursor: ns-resize;
     position: absolute;
     top: 0;
-    width: 10px;
+    width: px(10);
 }
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-horizontal .cmds-colorpicker__slider {
@@ -281,4 +281,10 @@
 
 .cmds-colorpicker.cmds-colorpicker--hue-orientation-vertical .cmds-colorpicker__track {
     --cmds-interface-colorpicker-hue-gradient-direction: to bottom;
+}
+
+.cmds-colorpicker__output-icon {
+    bottom: px(3);
+    position: absolute;
+    right: px(3);
 }
