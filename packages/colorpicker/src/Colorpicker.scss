@@ -65,12 +65,10 @@
     border-radius: $cmds-colorpicker-border-radius;
     box-shadow: $cmds-colorpicker-shadow;
     left: 0;
-    // space between the picker itself and the popup
-    margin-top: px(8);
     // spacing inside the colorpicker
     padding: var(--cmds-interface-colorpicker-spacing);
     position: absolute;
-    top: 47px;
+    top: px(55);
     // the actual width of the box
     width: var(--cmds-interface-colorpicker-width);
     z-index: $cmds-colorpicker-zindex-layer;
