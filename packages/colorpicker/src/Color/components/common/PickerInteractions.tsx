@@ -159,7 +159,7 @@ return;
         {...rest}
         onTouchStart={handleMoveStart}
         onMouseDown={handleMoveStart}
-        className="cmds-colorpicker__interactive"
+        className="cmds-colorpicker__interactions"
         ref={container}
         onKeyDown={handleKeyDown}
         tabIndex={0}
