@@ -1,5 +1,5 @@
 import {hexToRgba} from './convert';
-import {ObjectColor} from '../types';
+import {ObjectColor} from '../ColorPanelTypes';
 
 export const equalColorObjects = (first: ObjectColor, second: ObjectColor): boolean => {
   if (first === second) {

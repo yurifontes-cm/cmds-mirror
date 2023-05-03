@@ -1,7 +1,7 @@
 import {useState, useEffect, useCallback, useRef} from 'react';
+import {useEventCallback} from '@cm-utils/use-event-callback';
+import {hsvaToHex, hexToHsva} from './utils/convert';
 import {equalColorObjects} from './utils/compare';
-import {useEventCallback} from './useEventCallback';
-import {hexToHsva, hsvaToHex} from './utils/convert';
 
 export interface HsvColor {
   h: number;

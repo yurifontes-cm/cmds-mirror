@@ -1,9 +1,27 @@
+@import '@cmds/css-internal/index.scss';
+@import '../ComponentVariables.scss';
 
-
-.cmds-colorpicker__color-panel-input {
-
+:root {
+    --cmds-interface-colorpicker-input-height: 40px;
+    --cmds-interface-colorpicker-input-padding: px(16);
 }
 
 .cmds-colorpicker__color-panel-input-text {
-    
+    appearance: none;
+    background: #fff;
+    border: 0;
+    border-radius: px($cmds-g-border-radius-small);
+    box-shadow: inset 0 0 0 1px $cmds-g-color-grey-300;
+    color: $cmds-colorpicker-preview-text-color;
+    height: var(--cmds-interface-colorpicker-input-height);
+    line-height: 1.5;
+    padding: var(--cmds-interface-colorpicker-input-padding);
+    transition: box-shadow 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+    width: 100%;
+
+}
+
+.cmds-colorpicker__color-panel-input-text:focus {
+    box-shadow: inset 0 0 0 1px #509cf6, 0 0 0 2px #fff, 0 0 0 4px #63b1f9;
+    outline: 0;
 }

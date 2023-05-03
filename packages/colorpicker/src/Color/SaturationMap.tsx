@@ -4,7 +4,7 @@ import {Pointer} from './Pointer';
 
 import {hsvaToHslString} from './utils/convert';
 import {clamp} from '@cm-utils/clamp';
-import {round} from './utils/round';
+import {round} from '@cm-utils/round';
 
 interface SaturationMapProps {
   hsva: {

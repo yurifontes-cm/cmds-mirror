@@ -1,6 +1,5 @@
 import React, {useRef, useMemo, useEffect} from 'react';
-
-import {useEventCallback} from './useEventCallback';
+import {useEventCallback} from '@cm-utils/use-event-callback';
 import {clamp} from '@cm-utils/clamp';
 
 export interface Interaction {

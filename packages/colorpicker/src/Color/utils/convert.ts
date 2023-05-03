@@ -1,5 +1,5 @@
-import {round} from './round';
-import {RgbaColor, RgbColor, HslaColor, HslColor, HsvaColor, HsvColor} from '../types';
+import {round} from '@cm-utils/round';
+import {RgbaColor, RgbColor, HslaColor, HslColor, HsvaColor, HsvColor} from '../ColorPanelTypes';
 
 /**
  * Valid CSS <angle> units.
