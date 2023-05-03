@@ -1,6 +1,6 @@
 import React, {useRef, useMemo, useEffect} from 'react';
 import {useEventCallback} from '@cm-utils/use-event-callback';
-import {Interaction, isTouch, getTouchPoint, getParentWindow, getRelativePosition, preventDefaultMove, isInvalid} from './colorHelpers';
+import {Interaction, isTouch, getParentWindow, getRelativePosition, preventDefaultMove, isInvalid} from './colorHelpers';
 
 interface PickerInteractionProps {
   onMove: (interaction: Interaction) => void;
@@ -16,31 +16,33 @@ const PickerInteractionsBase = ({onMove, onKey, ...rest}: PickerInteractionProps
   const hasTouch = useRef(false);
 
   const [handleMoveStart, handleKeyDown, toggleDocumentEvents] = useMemo(() => {
+    // eslint-disable-next-line
     const handleMoveStart = ({nativeEvent}: React.MouseEvent | React.TouchEvent) => {
       const el = container.current;
 
       if (!el) {
-return;
-}
+        return;
+      }
 
       // Prevent text selection
       preventDefaultMove(nativeEvent);
 
       if (isInvalid(nativeEvent, hasTouch.current) || !el) {
-return;
-}
+        return;
+      }
 
       if (isTouch(nativeEvent)) {
         hasTouch.current = true;
         const changedTouches = nativeEvent.changedTouches || [];
 
         if (changedTouches.length) {
-touchId.current = changedTouches[0].identifier;
-}
+          touchId.current = changedTouches[0].identifier;
+        }
       }
 
       el.focus();
       onMoveCallback(getRelativePosition(el, nativeEvent, touchId.current));
+      // eslint-disable-next-line
       toggleDocumentEvents(true);
     };
 
@@ -58,30 +60,34 @@ touchId.current = changedTouches[0].identifier;
       if (isDown && container.current) {
         onMoveCallback(getRelativePosition(container.current, event, touchId.current));
       } else {
+        // eslint-disable-next-line
         toggleDocumentEvents(false);
       }
     };
 
+    // eslint-disable-next-line
     const handleMoveEnd = () => toggleDocumentEvents(false);
 
+    // eslint-disable-next-line
     const handleKeyDown = (event: React.KeyboardEvent) => {
       const keyCode = event.which || event.keyCode;
 
       // Ignore all keys except arrow ones
       if (keyCode < 37 || keyCode > 40) {
-return;
-}
+        return;
+      }
       // Do not scroll page by arrow keys when document is focused on the element
       event.preventDefault();
-      // Send relative offset to the parent component.
-      // We use codes (37←, 38↑, 39→, 40↓) instead of keys ('ArrowRight', 'ArrowDown', etc)
-      // to reduce the size of the library
+
       onKeyCallback({
+        // eslint-disable-next-line
         left: keyCode === 39 ? 0.05 : keyCode === 37 ? -0.05 : 0,
+        // eslint-disable-next-line
         top: keyCode === 40 ? 0.05 : keyCode === 38 ? -0.05 : 0,
       });
     };
 
+    // eslint-disable-next-line
     function toggleDocumentEvents(state?: boolean) {
       const touch = hasTouch.current;
       const el = container.current;
