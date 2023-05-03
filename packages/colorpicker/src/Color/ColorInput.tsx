@@ -1,7 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
 
-import {useEventCallback} from '../../hooks/useEventCallback';
-import {ColorInputBaseProps} from '../../types';
+import {useEventCallback} from './useEventCallback';
+import {ColorInputBaseProps} from './types';
 
 interface Props extends ColorInputBaseProps {
   /** Blocks typing invalid characters and limits string length */

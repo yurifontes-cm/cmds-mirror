@@ -1,7 +1,7 @@
 import React, {useRef, useMemo, useEffect} from 'react';
 
-import {useEventCallback} from '../../hooks/useEventCallback';
-import {clamp} from '../../utils/clamp';
+import {useEventCallback} from './useEventCallback';
+import {clamp} from './utils/clamp';
 
 export interface Interaction {
   left: number;

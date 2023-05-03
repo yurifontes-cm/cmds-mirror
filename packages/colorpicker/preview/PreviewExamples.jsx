@@ -114,7 +114,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     console.log('chosen color', color);
                 }}
             />
-            <ColorPanel color={outputColor} onChange={setOutputColor} />
+            <div style={{position: 'absolute', left: '100px'}}><ColorPanel color={outputColor} onChange={setOutputColor} /></div>
         </div>);
 }
 

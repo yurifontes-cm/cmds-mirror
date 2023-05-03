@@ -1,3 +1,5 @@
+@import '@cmds/css-internal/index.scss';
+
 :root {
   --cmds-interface-colorpicker-panel-height: 260px;
 
@@ -6,6 +8,7 @@
 
   --cmds-interface-colorpicker-hue-slider-direction: to right;
   --cmds-interface-colorpicker-hue-slider-height: 10px;
+  --cmds-interface-colorpicker-hue-slider-border-radius: 3px;
 
   --cmds-interface-colorpicker-pointer-size: 16px;
   --cmds-interface-colorpicker-pointer-border: 2px solid #fff;
@@ -48,6 +51,7 @@
     #f0f 83%,
     #f00 100%
   );
+  border-radius: var(--cmds-interface-colorpicker-hue-slider-border-radius);
   cursor: ew-resize;
   height: var(--cmds-interface-colorpicker-hue-slider-height);
   position: relative;

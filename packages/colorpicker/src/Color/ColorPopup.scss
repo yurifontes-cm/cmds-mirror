@@ -1,0 +1,24 @@
+@import '@cmds/css-internal/index.scss';
+@import '../ComponentVariables.scss';
+
+:root {
+    --cmds-interface-colorpicker-popup-width: 320px;
+    --cmds-interface-colorpicker-popup-background: white;
+    --cmds-interface-colorpicker-popup-border: 1px solid $cmds-colorpicker-border-color;
+    --cmds-interface-colorpicker-popup-spacing: 20px;
+}
+
+.cmds-colorpicker__popup {
+    background-color: var(--cmds-interface-colorpicker-popup-background);
+    border: var(--cmds-interface-colorpicker-popup-border);
+    border-radius: $cmds-colorpicker-border-radius;
+    box-shadow: $cmds-colorpicker-shadow;
+    left: 0;
+    // spacing inside the colorpicker
+    padding: var(--cmds-interface-colorpicker-popup-spacing);
+    position: absolute;
+    top: px(55);
+    // the actual width of the box
+    width: var(--cmds-interface-colorpicker-popup-width);
+    z-index: $cmds-colorpicker-zindex-layer;
+}

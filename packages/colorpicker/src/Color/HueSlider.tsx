@@ -3,9 +3,9 @@ import React from 'react';
 import {PickerInteractions, Interaction} from './PickerInteractions';
 import {Pointer} from './Pointer';
 
-import {hsvaToHslString} from '../../utils/convert';
-import {clamp} from '../../utils/clamp';
-import {round} from '../../utils/round';
+import {hsvaToHslString} from './utils/convert';
+import {clamp} from './utils/clamp';
+import {round} from './utils/round';
 
 interface HueSliderProps {
   hue: number;

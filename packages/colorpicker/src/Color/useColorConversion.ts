@@ -1,9 +1,9 @@
 import {useState, useEffect, useCallback, useRef} from 'react';
-import {AnyColor, HsvaColor} from '../types';
-import {equalColorObjects} from '../utils/compare';
+import {AnyColor, HsvaColor} from './types';
+import {equalColorObjects} from './utils/compare';
 import {useEventCallback} from './useEventCallback';
-import {equalHex} from '../utils/compare';
-import {hexToHsva, hsvaToHex} from '../utils/convert';
+import {equalHex} from './utils/compare';
+import {hexToHsva, hsvaToHex} from './utils/convert';
 
 const convertFromHsva = ({h, s, v}) => hsvaToHex({h, s, v, a: 1});
 
