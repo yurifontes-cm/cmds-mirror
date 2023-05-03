@@ -51,6 +51,7 @@
     "@cm-utils/clamp": "^3.2.0",
     "@cm-utils/color-string-to-rgb": "^3.2.0",
     "@cm-utils/hsv-to-rgb": "^3.2.0",
+    "@cm-utils/hsva-conversion": "^0.0.2",
     "@cm-utils/rgb-to-hex": "^3.2.0",
     "@cm-utils/rgb-to-hsv": "^3.2.0",
     "@cm-utils/rgb-to-string": "^3.2.0",

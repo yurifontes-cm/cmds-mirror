@@ -2,7 +2,7 @@ import React from 'react';
 import {PickerInteractions, Interaction} from './PickerInteractions';
 import {Pointer} from './Pointer';
 
-import {hsvaToHslString} from './utils/convert';
+import {hsvaToHslString} from '@cm-utils/hsva-conversion';
 import {clamp} from '@cm-utils/clamp';
 import {round} from '@cm-utils/round';
 

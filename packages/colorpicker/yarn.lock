@@ -19,6 +19,13 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/hsv-to-rgb/-/hsv-to-rgb-3.2.0.tgz#bbe7722b1ac58515d27492a7f5cbe3ecd81ee70f"
   integrity sha512-CIEFqobxqUMBSvYnk88J02dJ6/Hd+YxEviZpezsRttMVTqY+Xt66gxJrfOgfmmp1XUFjbZnscOommHvQPwgaYg==
 
+"@cm-utils/hsva-conversion@^0.0.2":
+  version "0.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/hsva-conversion/-/hsva-conversion-0.0.2.tgz#130fb025380b9507f7ff86e0b8d2c8f1cd66d6cd"
+  integrity sha512-3Ip8nAjCbsCMgjEGzo/bj3fWKBktLG1NdVdeR1Y8bcipfRQogkX0rmWQtDZ4hYFxBNO9CrO7tv4ACCBcUs/ScQ==
+  dependencies:
+    "@cm-utils/round" "^0.0.2"
+
 "@cm-utils/rgb-to-hex@^3.2.0":
   version "3.2.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/rgb-to-hex/-/rgb-to-hex-3.2.0.tgz#dd495f8238a9bb7158bbe1b4bd89584cd281bb98"

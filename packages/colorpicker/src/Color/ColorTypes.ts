@@ -28,4 +28,4 @@ export interface HsvaColor extends HsvColor {
   a: number;
 }
 
-export type ObjectColor = RgbColor | HslColor | HsvColor | RgbaColor | HslaColor | HsvaColor;
+export type AllColors = RgbColor | HslColor | HsvColor | RgbaColor | HslaColor | HsvaColor;
