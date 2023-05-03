@@ -1,5 +1,6 @@
 import React, {useState, Component} from 'react';
 import {ColorPicker} from '../src';
+import {ColorPanel} from '../src/Color/ColorPanel';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex} from '@cm-utils/rgb-to-hex';
 
@@ -113,6 +114,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     console.log('chosen color', color);
                 }}
             />
+            <ColorPanel color={outputColor} onChange={setOutputColor} />
         </div>);
 }
 
