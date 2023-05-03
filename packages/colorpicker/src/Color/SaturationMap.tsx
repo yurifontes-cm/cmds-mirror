@@ -1,13 +1,18 @@
 import React from 'react';
 import {PickerInteractions, Interaction} from './PickerInteractions';
 import {Pointer} from './Pointer';
-import {HsvaColor} from './types';
+
 import {hsvaToHslString} from './utils/convert';
-import {clamp} from './utils/clamp';
+import {clamp} from '@cm-utils/clamp';
 import {round} from './utils/round';
 
 interface SaturationMapProps {
-  hsva: HsvaColor;
+  hsva: {
+    h: number;
+    s: number;
+    v: number;
+    a: number;
+  };
   onChange: (newColor: { s: number; v: number }) => void;
 }
 

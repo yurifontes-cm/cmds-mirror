@@ -1,25 +1,43 @@
 import {useState, useEffect, useCallback, useRef} from 'react';
-import {AnyColor, HsvaColor} from './types';
 import {equalColorObjects} from './utils/compare';
 import {useEventCallback} from './useEventCallback';
-import {equalHex} from './utils/compare';
 import {hexToHsva, hsvaToHex} from './utils/convert';
 
-const convertFromHsva = ({h, s, v}) => hsvaToHex({h, s, v, a: 1});
+export interface HsvColor {
+  h: number;
+  s: number;
+  v: number;
+}
 
-export function useColorConversion<T extends AnyColor>(
-  color: T,
-  onChange?: (color: T) => void
+export interface HsvaColor extends HsvColor {
+  a: number;
+}
+
+interface convertFromHsvaProps {
+  h: number;
+  s: number;
+  v: number;
+}
+
+const convertFromHsva = ({h, s, v}: convertFromHsvaProps) => hsvaToHex({h, s, v, a: 1});
+
+const isHexEqual = (first: string, second: string): boolean => {
+  return first.toLowerCase() === second.toLowerCase();
+}
+
+export function useColorConversion(
+  color: string,
+  onChange?: (color: string) => void
 ): [HsvaColor, (color: Partial<HsvaColor>) => void] {
 
-  const onChangeCallback = useEventCallback<T>(onChange);
+  const onChangeCallback = useEventCallback<string>(onChange);
 
   const [hsva, updateHsva] = useState<HsvaColor>(() => hexToHsva(color));
 
   const cache = useRef({color, hsva});
 
   useEffect(() => {
-    if (!equalHex(color, cache.current.color)) {
+    if (!isHexEqual(color, cache.current.color)) {
       const newHsva = hexToHsva(color);
 
       cache.current = {hsva: newHsva, color};
@@ -32,7 +50,7 @@ export function useColorConversion<T extends AnyColor>(
 
     if (
       !equalColorObjects(hsva, cache.current.hsva) &&
-      !equalHex((newColor = convertFromHsva(hsva)), cache.current.color)
+      !isHexEqual((newColor = convertFromHsva(hsva)), cache.current.color)
     ) {
       cache.current = {hsva, color: newColor};
       onChangeCallback(newColor);

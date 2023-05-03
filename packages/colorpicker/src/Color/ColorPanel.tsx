@@ -6,26 +6,25 @@ import {ColorPopup} from './ColorPopup';
 import './ColorPanel.scss';
 
 import {useColorConversion} from './useColorConversion';
-import {AnyColor} from './types';
 
 type ColorPickerHTMLAttributes = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   'color' | 'onChange' | 'onChangeCapture'
 >;
 
-export interface ColorPanelProps<T extends AnyColor> extends ColorPickerHTMLAttributes {
-  color: T;
-  onChange: (newColor: T) => void;
+export interface ColorPanelProps extends ColorPickerHTMLAttributes {
+  color: string;
+  onChange: (newColor: string) => void;
   hueSliderOrientation?: 'horizontal' | 'vertical';
 }
 
-const ColorPanel = <T extends AnyColor>({
+const ColorPanel = ({
   color = '#000',
   onChange,
   hueSliderOrientation = 'horizontal',
-}: ColorPanelProps<T>) => {
+}: ColorPanelProps) => {
 
-  const [hsva, updateHsva] = useColorConversion<T>(color, onChange);
+  const [hsva, updateHsva] = useColorConversion(color, onChange);
 
   return (
     <ColorPopup>

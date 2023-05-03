@@ -78,7 +78,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 
     return (<div>
-            <ColorPicker
+            {/* <ColorPicker
                 triggerType={variant}
                 hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
                 afterMapSlot={hasAfterSlot ? <div>Hello friends!</div> : undefined}
@@ -113,7 +113,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                     setOutputColor(color);
                     console.log('chosen color', color);
                 }}
-            />
+            /> */}
             <div style={{position: 'absolute', left: '100px'}}><ColorPanel color={outputColor} onChange={setOutputColor} /></div>
         </div>);
 }

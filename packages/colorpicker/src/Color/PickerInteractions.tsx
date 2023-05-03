@@ -1,7 +1,7 @@
 import React, {useRef, useMemo, useEffect} from 'react';
 
 import {useEventCallback} from './useEventCallback';
-import {clamp} from './utils/clamp';
+import {clamp} from '@cm-utils/clamp';
 
 export interface Interaction {
   left: number;
@@ -38,8 +38,8 @@ const getRelativePosition = (
   const pointer = isTouch(event) ? getTouchPoint(event.touches, touchId) : (event as MouseEvent);
 
   return {
-    left: clamp((pointer.pageX - (rect.left + getParentWindow(node).pageXOffset)) / rect.width),
-    top: clamp((pointer.pageY - (rect.top + getParentWindow(node).pageYOffset)) / rect.height),
+    left: clamp((pointer.pageX - (rect.left + getParentWindow(node).pageXOffset)) / rect.width, 0, 1),
+    top: clamp((pointer.pageY - (rect.top + getParentWindow(node).pageYOffset)) / rect.height, 0, 1),
   };
 };
 

@@ -4,7 +4,7 @@ import {PickerInteractions, Interaction} from './PickerInteractions';
 import {Pointer} from './Pointer';
 
 import {hsvaToHslString} from './utils/convert';
-import {clamp} from './utils/clamp';
+import {clamp} from '@cm-utils/clamp';
 import {round} from './utils/round';
 
 interface HueSliderProps {
