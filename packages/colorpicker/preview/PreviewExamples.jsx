@@ -1,6 +1,7 @@
 import React, {useState, Component} from 'react';
 import {ColorPanel} from '../src/Color/ColorPanel';
-import {ColorPanelInput} from '../src/Color/ColorPanelInput';
+import {ColorInput} from '../src/Color/ColorInput';
+import {ColorSwatch} from '../src/Color/ColorSwatch';
 import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
 import {rgbToHex} from '@cm-utils/rgb-to-hex';
 
@@ -115,7 +116,10 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 }}
             /> */}
             <div>
-                <ColorPanelInput color={outputColor} onChange={setOutputColor} />
+                <ColorInput color={outputColor} onChange={setOutputColor} />
+            </div>
+            <div>
+                <ColorSwatch color={outputColor} onClick={() => {}} />
             </div>
             <div style={{position: 'absolute', left: '100px'}}><ColorPanel color={outputColor} onChange={setOutputColor} /></div>
         </div>);

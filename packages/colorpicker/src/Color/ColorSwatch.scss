@@ -1,0 +1,20 @@
+@import '@cmds/css-internal/index.scss';
+@import '../ComponentVariables.scss';
+
+:root {
+    --cmds-interface-colorpicker-swatch-size: px($cmds-colorpicker-output-size); // 32
+    --cmds-interface-colorpicker-swatch-border-radius: px($cmds-colorpicker-inner-border-radius); // 3px
+}
+
+.cmds-colorpicker__swatch {
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    border-radius: var(--cmds-interface-colorpicker-swatch-border-radius);
+    height: var(--cmds-interface-colorpicker-swatch-size);
+    position: relative;
+    width: var(--cmds-interface-colorpicker-swatch-size);
+
+    &:focus {
+        box-shadow: 0 0 0 2px $cmds-g-color-white, 0 0 0 4px $cmds-g-color-blue-400;
+        outline: 0;
+    }
+}

@@ -1,8 +1,13 @@
 import React, {useRef, useMemo, useEffect} from 'react';
 import {useEventCallback} from '@cm-utils/use-event-callback';
-import {Interaction, isTouch, getParentWindow, getRelativePosition, preventDefaultMove, isInvalid} from './colorHelpers';
+import {isTouch, getParentWindow, getRelativePosition, preventDefaultMove, isInvalid} from './colorHelpers';
 
-interface PickerInteractionProps {
+export interface Interaction {
+  left: number;
+  top: number;
+}
+
+export interface PickerInteractionProps {
   onMove: (interaction: Interaction) => void;
   onKey: (offset: Interaction) => void;
   children: React.ReactNode;

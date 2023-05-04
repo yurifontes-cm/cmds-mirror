@@ -1,4 +1,5 @@
 import React from 'react';
+import './ColorSwatch.scss';
 
 interface ColorSwatchProps {
     color: string;
