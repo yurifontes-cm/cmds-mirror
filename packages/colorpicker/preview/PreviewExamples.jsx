@@ -53,6 +53,29 @@ const controls = [
     },
 ];
 
+const BeforeSlotDemo = ({onClick}) => {
+    return (
+        <div style={{paddingBottom: '4px'}}>
+        <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
+            <div style={{display: 'flex', gap: '4px'}}>
+                <button
+                    style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(68, 168, 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                        onClick('rgb(68, 168, 199)');
+            }} />
+                <button
+                    style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(201, 84, 84)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                        onClick('rgb(201, 84, 84)');
+            }} />
+                <button
+                    style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(155 68 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
+                    onClick('rgb(155, 68, 199)');
+                }} />
+            </div>
+        </div>
+    )
+}
+
+
 const controlSetup = {
     controls,
     defaultState: {
@@ -82,42 +105,18 @@ const InteractiveExample = ({controlState: exampleState}) => {
 
 
     return (<div>
-            {/* <ColorPicker
-                triggerType={variant}
-                hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
-                afterMapSlot={hasAfterSlot ? <div>Hello friends!</div> : undefined}
-                beforeMapSlot={hasBeforeSlot ? <div style={{paddingBottom: '4px'}}>
-                    <h3 style={{fontSize: '10px', fontWeight: '500', textTransform: 'uppercase', marginBottom: '4px'}}>Recent colors</h3>
-                    <div style={{display: 'flex', gap: '4px'}}>
-                        <button
-                            style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(68, 168, 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
-                                updateColorWithRGB('rgb(68, 168, 199)');
-                    }} />
-                        <button
-                            style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(201, 84, 84)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
-                                updateColorWithRGB('rgb(201, 84, 84)');
-                    }} />
-                        <button style={{width: '18px', height: '18px', borderColor: 'rgba(0,0,0,.3)', backgroundColor: 'rgb(155 68 199)', borderRadius: '2px', borderWidth: '1px', borderStyle: 'solid inset', padding: '2px'}} onClick={() => {
-                            updateColorWithRGB('rgb(155, 68, 199)');
-                        }} />
-                </div>
-            </div> : undefined}
+
+        <div>
+            <Colorpicker
                 label="Favorite color"
                 hideLabel={!exampleState.label}
-                color={outputColor}
                 id="example"
-                onInputClick={() => {
-                    setPickerActive(true);
-                }}
-                onClose={() => {
-                    setPickerActive(false);
-                }}
+                color={outputColor}
                 isColorpickerControlledOpen={exampleState.isManual ? true : undefined}
-                onChange={(color) => {
-                    setOutputColor(color);
-                    console.log('chosen color', color);
-                }}
-            /> */}
+                hueSliderOrientation={hasVerticalSlider ? 'vertical' : 'horizontal'}
+                beforeMapSlot={<BeforeSlotDemo onClick={updateColorWithRGB} />}
+                onChange={setOutputColor} />
+            </div>
             {/* <div>
                 <h2>ColorInput</h2>
                 <ColorInput color={outputColor} onChange={setOutputColor} />
@@ -142,15 +141,7 @@ const InteractiveExample = ({controlState: exampleState}) => {
                 <ColorPopup><ColorPanel color={outputColor} onChange={setOutputColor} /></ColorPopup>
             </div> */}
 
-            <div>
 
-                <Colorpicker
-                    label="Favorite color"
-                    hideLabel={!exampleState.label}
-                    id="example"
-                    color={outputColor}
-                    onChange={setOutputColor} />
-            </div>
         </div>);
 }
 
