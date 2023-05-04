@@ -26,15 +26,25 @@ const SwatchInput = forwardRef<HTMLInputElement, SwatchInputProps>(({color, onCh
 
     }
 
+    const onKeys = (event: React.KeyboardEvent) => {
+
+        if (event.key === 'ArrowDown' || event.key === 'Enter') {
+            event.preventDefault();
+            onClick();
+        }
+    }
+
     return (
         <div className="cmds-colorpicker-swatch-input">
 
-            <ColorSwatch hasFocusRing={false} color={color} onClick={onSwatchClick} />
+            <ColorSwatch hasFocusRing={false} onKeyDown={onKeys} color={color} onClick={onSwatchClick} />
 
             <input
+                onClick={onClick}
                 className="cmds-colorpicker-swatch-input__text"
                 onFocus={onFocus}
                 onSelect={onFocus}
+                onKeyDown={onKeys}
                 type="text"
                 spellCheck={false}
                 maxLength={30}

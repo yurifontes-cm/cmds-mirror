@@ -6,12 +6,14 @@ interface ColorSwatchProps {
     color: string;
     onClick: (event: React.FormEvent<HTMLButtonElement>) => void;
     hasFocusRing?: boolean;
+    onKeyDown?: (event: React.KeyboardEvent) => void;
 }
 
-const ColorSwatch = ({color, onClick, hasFocusRing = true}: ColorSwatchProps) => {
+const ColorSwatch = ({color, onClick, hasFocusRing = true, onKeyDown}: ColorSwatchProps) => {
 
     return (
         <button
+            onKeyDown={onKeyDown}
             type="button" className={classNames({
             'cmds-colorpicker-swatch': true,
             'cmds-colorpicker-swatch--has-focus-ring': hasFocusRing,
